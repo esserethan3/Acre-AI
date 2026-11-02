@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 71,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Currie, et ux, Wilford",
+   "grantor": "H. S. Moss",
+   "kind": "Rd. Mtg.",
+   "inst_date": "10 18 60",
+   "file_date": "11 2 60",
+   "file_time": "",
+   "book": "33",
+   "page": "33",
+   "remarks": "E/2 Sec. 39, B-35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Curry, W. L (Sonny)",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W. D.",
+   "inst_date": "12 7 60",
+   "file_date": "3 7 61",
+   "file_time": "",
+   "book": "34",
+   "page": "265",
+   "remarks": "E/2 of Lot 175, Blk 73; Evergreen Cemetery"
+  },
+  {
+   "grantee": "Cummins, et al, Ralph H.",
+   "grantor": "Ruth L. Street, et al",
+   "kind": "Pooling Agreem.",
+   "inst_date": "2 27 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "35",
+   "page": "067",
+   "remarks": "SE/4 Sec. 10, B-36, T-1S"
+  },
+  {
+   "grantee": "Currie, et ux, S. A.",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "7 11 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "287",
+   "remarks": "(See Vol. 13, Page 142)"
+  }
+ ],
+ "notes": "Page number 59. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name are in separate columns. The Acres column is filled for the first two rows only. The rest of the page is blank. Some handwriting is hard to read, so the book and page numbers are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 578,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

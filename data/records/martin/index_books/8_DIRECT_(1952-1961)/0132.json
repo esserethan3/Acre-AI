@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 132,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Equitable Life Assur., Society of U.S.",
+   "grantee": "R. K. Patterson + John L. Kelly",
+   "kind": "Subord",
+   "inst_date": "8 30 61",
+   "file_date": "16 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "429",
+   "remarks": ""
+  },
+  {
+   "grantor": "Equitable Life Assur., Society of U.S., et al",
+   "grantee": "R. K. Patterson + John L. Kelly, et al",
+   "kind": "Subord",
+   "inst_date": "9 11 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "518",
+   "remarks": ""
+  },
+  {
+   "grantor": "Evergreen Cemetery Assn.",
+   "grantee": "Robert Jones",
+   "kind": "W.D.",
+   "inst_date": "11 7 61",
+   "file_date": "11 13 61",
+   "file_time": "",
+   "book": "86",
+   "page": "502",
+   "remarks": "2 spaces out of SE corner Lot 6, Blk-46, Evergreen Cemetery Part 3/2"
+  },
+  {
+   "grantor": "Entity, Inc.",
+   "grantee": "",
+   "kind": "Certificate of Resolution",
+   "inst_date": "11 9 61",
+   "file_date": "11 15 61",
+   "file_time": "",
+   "book": "86",
+   "page": "512",
+   "remarks": "sec 8, B-35, T-3d"
+  },
+  {
+   "grantor": "Entity, Inc.",
+   "grantee": "Pat S. Holloway",
+   "kind": "W.D.",
+   "inst_date": "10 20 61",
+   "file_date": "11 15 61",
+   "file_time": "",
+   "book": "86",
+   "page": "513",
+   "remarks": "sec 8, B-35, T-3d; 240 acres"
+  },
+  {
+   "grantor": "Evergreen Cemetery Assn.",
+   "grantee": "Julius G. Cross",
+   "kind": "W.D.",
+   "inst_date": "4 3 28",
+   "file_date": "11 29 61",
+   "file_time": "",
+   "book": "86",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Evergreen Cemetery Assn.",
+   "grantee": "Julius G. Cross",
+   "kind": "W.D.",
+   "inst_date": "12 5 28",
+   "file_date": "11 29 61",
+   "file_time": "",
+   "book": "86",
+   "page": "578",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Evergreen Cemetery Assn.",
+   "grantee": "J. G. Cross",
+   "kind": "W.D.",
+   "inst_date": "11 30 61",
+   "file_date": "12 1 61",
+   "file_time": "",
+   "book": "86",
+   "page": "583",
+   "remarks": "Lots 20 & 21 Old north Driveway Section SW/4"
+  },
+  {
+   "grantor": "Entity, Inc.",
+   "grantee": "William E. Chandler",
+   "kind": "W.D.",
+   "inst_date": "9 21 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "12",
+   "remarks": "sec 72 B-B, B+C W/2 Lot 174, B-74"
+  },
+  {
+   "grantor": "Evergreen Cemetery Assn.",
+   "grantee": "Mrs. James Cross",
+   "kind": "W.D.",
+   "inst_date": "11 17 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "23",
+   "remarks": "Evergreen Cemetery"
+  },
+  {
+   "grantor": "Equitable Life Assur. Society of U.S., et al",
+   "grantee": "Cities Service",
+   "kind": "Subord",
+   "inst_date": "- - -",
+   "file_date": "12 26 61",
+   "file_time": "",
+   "book": "36",
+   "page": "229",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 99 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor given in a single column in the entries (surname/given split not used). First row's filing month appears as '16' (as written). Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1231,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

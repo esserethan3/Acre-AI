@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 32,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Boone, et al, Carson E.",
+   "grantor": "B S A oil Producers",
+   "kind": "assign.",
+   "inst_date": "10 23 61",
+   "file_date": "2 7 62",
+   "file_time": "",
+   "book": "87",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bond, Ruby",
+   "grantor": "David L Bond, Jr., et al",
+   "kind": "Deed of Gift",
+   "inst_date": "12 31 63",
+   "file_date": "2 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "476",
+   "remarks": "S\u00bd of Sec 23, B.35, T-3-N"
+  },
+  {
+   "grantee": "Boone, et al, Carson E.",
+   "grantor": "Tri-Service Drlg. Co.,",
+   "kind": "Assign. of Oil Payment No. 82",
+   "inst_date": "2 18 64",
+   "file_date": "2 22 64",
+   "file_time": "",
+   "book": "95",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonhanan, Sue, Marion, Jr.",
+   "grantor": "E. P. White, et ux",
+   "kind": "W D",
+   "inst_date": "1 1 64",
+   "file_date": "3 5 64",
+   "file_time": "",
+   "book": "95",
+   "page": "189",
+   "remarks": "NE\u00bc of Sec 3, B.37, T-1-S"
+  },
+  {
+   "grantee": "Boren, et al, William J.",
+   "grantor": "L. E. Mabee",
+   "kind": "Min. Deed",
+   "inst_date": "8 28 64",
+   "file_date": "9 2 64",
+   "file_time": "",
+   "book": "96",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Nancy D.",
+   "grantor": "Carson E. Boone, et al",
+   "kind": "Partition of Community Property",
+   "inst_date": "3 24 65",
+   "file_date": "4 29 65",
+   "file_time": "",
+   "book": "98",
+   "page": "243",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Boone, et al, Carson E. Boone",
+   "grantor": "Nancy D. Boone, et al",
+   "kind": "Partition of Community Property",
+   "inst_date": "3 24 65",
+   "file_date": "4 29 65",
+   "file_time": "",
+   "book": "98",
+   "page": "243",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Boone, et al, Nancy D.",
+   "grantor": "Carlton Beal, et al",
+   "kind": "assign.",
+   "inst_date": "5 20 66",
+   "file_date": "11 9 66",
+   "file_time": "",
+   "book": "103",
+   "page": "491",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Bookhout, John",
+   "grantor": "R. M. Iglehart",
+   "kind": "Mineral Deed",
+   "inst_date": "4 3 67",
+   "file_date": "4 4 67",
+   "file_time": "",
+   "book": "106",
+   "page": "101",
+   "remarks": "n/2 rec 65, BLK A, B+C; 20.624 acres"
+  },
+  {
+   "grantee": "Booth, et al, Arthur",
+   "grantor": "Mallard Petroleum, Inc.",
+   "kind": "Assign. OG+MX",
+   "inst_date": "5 27 67",
+   "file_date": "5 31 67",
+   "file_time": "",
+   "book": "107",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bamer, Don Q.",
+   "grantor": "Tom Brown Drilling Co., Inc., et al",
+   "kind": "Assign. Overriding Royalty Int.",
+   "inst_date": "7 10 67",
+   "file_date": "9 28 67",
+   "file_time": "",
+   "book": "108",
+   "page": "267",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 25 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns. No filing time column used. Handwriting partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1218,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

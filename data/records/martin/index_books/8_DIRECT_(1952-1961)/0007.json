@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 7,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Last Will + Testament",
+   "grantor": "Allen, Francis J.",
+   "kind": "Exemplified Copy",
+   "inst_date": "2 3 61",
+   "file_date": "4 4 61",
+   "file_time": "",
+   "book": "84",
+   "page": "414",
+   "remarks": ""
+  },
+  {
+   "grantee": "Deceased",
+   "grantor": "Allen, Francis J.",
+   "kind": "Order Admitting Will to Probate",
+   "inst_date": "2 7 61",
+   "file_date": "4 4 61",
+   "file_time": "",
+   "book": "84",
+   "page": "427",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Allmond, et vir, Cora L.",
+   "kind": "O&G+M L",
+   "inst_date": "5 8 61",
+   "file_date": "6 2 61",
+   "file_time": "",
+   "book": "34",
+   "page": "2",
+   "remarks": "NW/4 Sec. 33, B-35, T-1N"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Allen, et vir, Ada",
+   "kind": "O&G+M L",
+   "inst_date": "5 23 61",
+   "file_date": "6 6 61",
+   "file_time": "",
+   "book": "34",
+   "page": "13",
+   "remarks": "E/2 of NE/4 Sec 46, Blk 36, T-1N; 80 acres"
+  },
+  {
+   "grantee": "D. E. Roberts",
+   "grantor": "Allred, et vir, Ruby",
+   "kind": "O&G+M L",
+   "inst_date": "6 2 61",
+   "file_date": "6 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "41",
+   "remarks": "SW/4 Sec 59, B-\"A\" BRC Survey; 160 acres"
+  },
+  {
+   "grantee": "H. R. Coffey",
+   "grantor": "Allmond, et vir, Cora",
+   "kind": "X.D.",
+   "inst_date": "8 8 61",
+   "file_date": "8 15 61",
+   "file_time": "",
+   "book": "85",
+   "page": "643",
+   "remarks": "NW/4 Sec 33, B-35, T-1N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Allmond, et al, L. E.",
+   "kind": "Affidavit",
+   "inst_date": "8 9 61",
+   "file_date": "8 15 61",
+   "file_time": "",
+   "book": "85",
+   "page": "644",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Alsup, G. H.",
+   "kind": "Sa Lord",
+   "inst_date": "8 16 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "30",
+   "remarks": "NW/4 Sec 39, B-35, T-1N"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Alsup, Guy",
+   "kind": "Sa Lord",
+   "inst_date": "10 23 61",
+   "file_date": "11 10 61",
+   "file_time": "",
+   "book": "35",
+   "page": "535",
+   "remarks": "NW/4 Sec 39, B-35, T-1N"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Alsup, et al, G. H.",
+   "kind": "Ratification of Lease",
+   "inst_date": "11 7 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "36",
+   "page": "40",
+   "remarks": "N/2 of NE/4 Sec 34, B-36, T-1S"
+  },
+  {
+   "grantee": "Mrs. Ruth Garman",
+   "grantor": "Allen, Hale R.",
+   "kind": "Min. D.",
+   "inst_date": "11 29 61",
+   "file_date": "12 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "586",
+   "remarks": "S/2 Sec 09, B-39, T-1S; 32 acres"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Alexander, J. H.",
+   "kind": "Assign. O&G L.",
+   "inst_date": "7 31 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "36",
+   "page": "172",
+   "remarks": "SW/4 of Sec 8 Blk 34, T3N"
+  }
+ ],
+ "notes": "Direct General Index to Deeds, Martin County, Texas; page number 3 at top right. Handwritten entries 1961. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1360,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

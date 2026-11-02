@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 151,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jetee, et ux, R. E.",
+   "grantor": "P. J. Rollow, et al",
+   "kind": "Release",
+   "inst_date": "2 16 49",
+   "file_date": "6 9 49",
+   "file_time": "",
+   "book": "56",
+   "page": "299",
+   "remarks": "Several tracts, See Record; Martin & Terry Co."
+  },
+  {
+   "grantee": "Jennings, et al, J. C.",
+   "grantor": "C. H. Snoddy",
+   "kind": "Assign. O.G.L.",
+   "inst_date": "10 27 49",
+   "file_date": "11 12 49",
+   "file_time": "",
+   "book": "17",
+   "page": "121",
+   "remarks": "N/2 Sec 9, Blk 35, T-1N"
+  },
+  {
+   "grantee": "Jenkins, et al, James C.",
+   "grantor": "Pearl C. Jenkins",
+   "kind": "W.D.",
+   "inst_date": "5 18 50",
+   "file_date": "5 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "222",
+   "remarks": "Several tracts, See Record; W/2 of"
+  },
+  {
+   "grantee": "Jensen, C. J.",
+   "grantor": "Murphy H. Baxter",
+   "kind": "Roy. D.",
+   "inst_date": "4 20 51",
+   "file_date": "5 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "63",
+   "remarks": "Sec 15, B-35, T-1S"
+  },
+  {
+   "grantee": "Jensen, C. J.",
+   "grantor": "Raymond Cosby",
+   "kind": "Roy. D.",
+   "inst_date": "11 17 50",
+   "file_date": "5 17 51",
+   "file_time": "",
+   "book": "62",
+   "page": "332",
+   "remarks": "Sec 17, B-38, T-1N"
+  },
+  {
+   "grantee": "Jensen, Carl D.F.",
+   "grantor": "Paul S. Oles",
+   "kind": "Roy. D.",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "310",
+   "remarks": "Sec 9, B-38, T-1N"
+  },
+  {
+   "grantee": "Jensen, William S.F.",
+   "grantor": "Paul S. Oles",
+   "kind": "Roy. D.",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "311",
+   "remarks": "Sec 9, B-38, T-1N"
+  },
+  {
+   "grantee": "Jensen, Mark A.F.",
+   "grantor": "Paul S. Oles",
+   "kind": "Roy. D.",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "316",
+   "remarks": "Sec 9, B-38, T-1N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 79. Columns include Description of Land and No. of Acres or Lot or Blk. Remainder of page blank. The first row's acres column reads 'Martin & Terry Co.'",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 954,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

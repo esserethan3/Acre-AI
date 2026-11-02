@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 182,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jimmy Henson",
+   "grantor": "Henson, et al, Homer, Ind. Exec, et al",
+   "kind": "O,G+M Lse",
+   "inst_date": "8 8 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "552",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jimmy Henson",
+   "grantor": "Henson, et al Est., of F.W., Dec'd",
+   "kind": "O,G+M Lse",
+   "inst_date": "8 8 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "552",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed Watts",
+   "grantor": "Henson, Jimmy",
+   "kind": "Assgn. O,G+M",
+   "inst_date": "8 8 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed Watts",
+   "grantor": "Henson, Jimmy",
+   "kind": "Assgn. O,G+M",
+   "inst_date": "9 7 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. S. Adkins, Jr., et al.",
+   "grantor": "Hinds, et al, B.L.",
+   "kind": "Assgn. of Int. in O&G Lse.",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Holding Co.",
+   "grantor": "Henry, James C., Indiv.",
+   "kind": "Ratif. & Corr. Assgn.",
+   "inst_date": "9 28 84",
+   "file_date": "10 3 84",
+   "file_time": "",
+   "book": "246",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Henry, et al, James C.",
+   "kind": "Corr. Assgn.",
+   "inst_date": "9 12 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MB F Oil Corp, et al",
+   "grantor": "Henry, et al, James C.",
+   "kind": "Operating Agmt.",
+   "inst_date": "9 12 79",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy C. Henson, et al",
+   "grantor": "Henson, et al, Guy C.",
+   "kind": "Deed of Partition",
+   "inst_date": "10 18 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy C. Henson, et al",
+   "grantor": "Henson, et al, Homer E.",
+   "kind": "Deed of Partition",
+   "inst_date": "10 18 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oeo Alma Henson, et al",
+   "grantor": "Henson, et al, Zeta Franklin",
+   "kind": "Contract of Survivorship Between Tenants in Common",
+   "inst_date": "11 14 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oeo Alma Henson, et al",
+   "grantor": "Henson, et al, Oeo Alma",
+   "kind": "Contract of Survivorship Between Tenants in Common",
+   "inst_date": "11 14 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John S. Harris, suc. trustee Badox Oil Co. trust",
+   "grantor": "Hendrix, Ed (formerly suc. trustee of Unsecured Creditors Trust of Badox Oil Co.)",
+   "kind": "Assgn.",
+   "inst_date": "8 27 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John S. Harris, suc. trustee Badox Oil Co. trust",
+   "grantor": "Hendrix, Ed, formerly suc. trustee of Unsecured Creditors Trust of Badox Oil Co.",
+   "kind": "Assgn.",
+   "inst_date": "8 27 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "94",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis R. Johnson",
+   "grantor": "Henry, James C.",
+   "kind": "Assgn. of Oil & Gas Lse.",
+   "inst_date": "12 3 84",
+   "file_date": "12 6 84",
+   "file_time": "",
+   "book": "248",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis R. Johnson",
+   "grantor": "Henry, James C.",
+   "kind": "W.D.",
+   "inst_date": "12 3 84",
+   "file_date": "12 6 84",
+   "file_time": "",
+   "book": "248",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp., et al.",
+   "grantor": "Henry, et al, James C.",
+   "kind": "Farmout Agmt & Assgn.",
+   "inst_date": "9 27 84",
+   "file_date": "12 6 84",
+   "file_time": "",
+   "book": "248",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp., et al.",
+   "grantor": "Henry, et al, James C.",
+   "kind": "Farmout Lse. & Assgn.",
+   "inst_date": "10 10 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Henry, et al, James C.",
+   "kind": "Ratif. & Corr. Assgn.",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries are partly illegible; some readings are uncertain. Description column reads 'See Record' on all lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2109,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

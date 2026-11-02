@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 213,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Knox, et vir, Kitta Belle",
+   "grantor": "The Ohio Oil Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "10 27 52",
+   "file_date": "11 13 52",
+   "file_time": "",
+   "book": "24",
+   "page": "105",
+   "remarks": "Several tracts See Record"
+  },
+  {
+   "grantee": "Knox, et vir, Kitta Belle",
+   "grantor": "The Ohio Oil Co",
+   "kind": "Rel O&G L",
+   "inst_date": "10 27 52",
+   "file_date": "11 28 52",
+   "file_time": "",
+   "book": "24",
+   "page": "109",
+   "remarks": "W/2 of Leag 245 Dickens Co. Sev. Land"
+  },
+  {
+   "grantee": "Knight Petroleum Enterprises",
+   "grantor": "William L. Knight, et al",
+   "kind": "Assgn. O&G L",
+   "inst_date": "1 5 53",
+   "file_date": "1 19 53",
+   "file_time": "",
+   "book": "24",
+   "page": "137",
+   "remarks": "Lot 7, B-82, Stanton"
+  },
+  {
+   "grantee": "Knox, et vir, Kitta Belle",
+   "grantor": "Tob Foster",
+   "kind": "Rel. O&G L",
+   "inst_date": "1 14 54",
+   "file_date": "2 24 54",
+   "file_time": "",
+   "book": "25",
+   "page": "5",
+   "remarks": "League 321, Rusk Co. Sch.; 256 acres"
+  },
+  {
+   "grantee": "Kamilton, C. M.",
+   "grantor": "Evergreen Cemetery assn",
+   "kind": "W.D.",
+   "inst_date": "11 15 53",
+   "file_date": "6 9 54",
+   "file_time": "",
+   "book": "71",
+   "page": "129",
+   "remarks": "W1/2 Lot 150, B-74"
+  },
+  {
+   "grantee": "Klein, Mrs. Marian Williams, Gdn.",
+   "grantor": "Deep Rock Oil Corp.",
+   "kind": "Rel O&G L",
+   "inst_date": "7 30 56",
+   "file_date": "9 2 56",
+   "file_time": "",
+   "book": "25",
+   "page": "381",
+   "remarks": "SE1/4 Sec. 28, B-35, T-1N"
+  },
+  {
+   "grantee": "Knight, Jack",
+   "grantor": "Lloyd L. White, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 17 56",
+   "file_date": "3 17 56",
+   "file_time": "",
+   "book": "73",
+   "page": "660",
+   "remarks": "Lot 7, B-1 Clary's addn"
+  },
+  {
+   "grantee": "Klein, et al, Marian Williams, Gdn.",
+   "grantor": "Standard Oil & Gas Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "6 14 56",
+   "file_date": "6 20 56",
+   "file_time": "",
+   "book": "27",
+   "page": "379",
+   "remarks": "NE1/4 Sec. 28, B-35, T-1N"
+  },
+  {
+   "grantee": "Kluthe, Joseph G.",
+   "grantor": "R. O. Lang, Jr.",
+   "kind": "Roy. D.",
+   "inst_date": "3 18 57",
+   "file_date": "4 1 57",
+   "file_time": "",
+   "book": "75",
+   "page": "292",
+   "remarks": "NW1/4 Sec. 23, B-36, T-3N; 170.5 acres"
+  },
+  {
+   "grantee": "Knox, et ux, Richard H.",
+   "grantor": "The Texas Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "3 14 57",
+   "file_date": "4 12 57",
+   "file_time": "",
+   "book": "28",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et ux, Richard H.",
+   "grantor": "Jack M. Hawkins",
+   "kind": "Assgn. O&G L",
+   "inst_date": "6 5 57",
+   "file_date": "9 6 57",
+   "file_time": "",
+   "book": "28",
+   "page": "411",
+   "remarks": "E1/2 League 252, Mare Co. Shoreland; 133"
+  },
+  {
+   "grantee": "Knox, George M.",
+   "grantor": "Kitta Belle Knox, et vir",
+   "kind": "Roy. D.",
+   "inst_date": "9 19 58",
+   "file_date": "9 30 58",
+   "file_time": "",
+   "book": "78",
+   "page": "373",
+   "remarks": "W1/2 League 253 & E1/4 League 254, Hancock land; 3,386.2"
+  },
+  {
+   "grantee": "Knight, et al, Sam W.",
+   "grantor": "Placid Oil Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "- - 58",
+   "file_date": "10 6 58",
+   "file_time": "",
+   "book": "30",
+   "page": "8",
+   "remarks": "Sec. 10, B-36, T-3N; stipulation"
+  },
+  {
+   "grantee": "Knight, et al, Jennie Sue",
+   "grantor": "Y. D. McMurry, et al",
+   "kind": "Agrmt",
+   "inst_date": "7 30 58",
+   "file_date": "11 19 58",
+   "file_time": "",
+   "book": "78",
+   "page": "542",
+   "remarks": "Sec. 10, B-36, T-3N"
+  },
+  {
+   "grantee": "Knox, George Walcott",
+   "grantor": "I. W. Lovelady",
+   "kind": "Rel O&G L",
+   "inst_date": "6 21 61",
+   "file_date": "6 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "136",
+   "remarks": "NE1/4 Sec. 5, B-65, T-1N"
+  },
+  {
+   "grantee": "Knox, George Walcott",
+   "grantor": "I. W. Lovelady",
+   "kind": "Rel O&G L",
+   "inst_date": "6 21 61",
+   "file_date": "6 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "137",
+   "remarks": "NW1/4 Sec. 5, B-65, T-1N"
+  },
+  {
+   "grantee": "Knippen, Beth M.",
+   "grantor": "B. M. McGarr",
+   "kind": "Roy. D.",
+   "inst_date": "8 14 61",
+   "file_date": "8 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "38",
+   "remarks": "Sec. 10, B-36, T-1S"
+  },
+  {
+   "grantee": "Knippen, Beth M.",
+   "grantor": "B. M. McGarr",
+   "kind": "Roy. D.",
+   "inst_date": "9 1 61",
+   "file_date": "9 14 61",
+   "file_time": "",
+   "book": "86",
+   "page": "176",
+   "remarks": "SE1/4 Sec. 9, B-36, T-1S"
+  },
+  {
+   "grantee": "Knight, Est. of Vera Willy Dix",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "9 18 61",
+   "file_date": "9 29 61",
+   "file_time": "",
+   "book": "86",
+   "page": "290",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et vir, Kitta Belle",
+   "grantor": "Pioneer Natural Gas Co.",
+   "kind": "Agrmt",
+   "inst_date": "10 9 61",
+   "file_date": "11 13 61",
+   "file_time": "",
+   "book": "86",
+   "page": "473",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kluthe, Joseph G.",
+   "grantor": "Richard R. Morrison",
+   "kind": "Assgn. O&G L",
+   "inst_date": "10 31 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "485",
+   "remarks": "SW1/4 Sec. 6, B-35, T-1S"
+  }
+ ],
+ "notes": "Page 91, Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Handwritten; columns include No. of Acres or Lot, Description of Land. No filing times. Lower part of page blank. Some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2466,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

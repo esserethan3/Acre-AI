@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 230,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ramirez, et ux, Jose",
+   "grantor": "Enrique Cazares, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 11 91",
+   "file_date": "1 11 91",
+   "file_time": "",
+   "book": "1",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsey, et ux, Earl",
+   "grantor": "Margaret Elouise Miller, Indiv & Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "2 15 91",
+   "file_date": "2 15 91",
+   "file_time": "",
+   "book": "2",
+   "page": "630",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ragsdale, Decd, Catherine H.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "6 5 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Radliff, et al, Dorothy Doran",
+   "grantor": "Sun Operating, LP, et al",
+   "kind": "Joint Rel. O&GL",
+   "inst_date": "12 2 91",
+   "file_date": "12 9 91",
+   "file_time": "",
+   "book": "12",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Radliff, et al, Dorothy Doran",
+   "grantor": "Sun Operating LP, et al",
+   "kind": "Joint Rel. O&GL",
+   "inst_date": "12 2 91",
+   "file_date": "1 10 92",
+   "file_time": "",
+   "book": "13",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Radliff, et al, Dorothy Doran",
+   "grantor": "Sun Operating LP, et al",
+   "kind": "Joint Rel. O&GL",
+   "inst_date": "12 2 91",
+   "file_date": "1 20 92",
+   "file_time": "",
+   "book": "13",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Radmin, et al, Marris, Trustee",
+   "grantor": "Patricia Ann Schaen, Trst, et al",
+   "kind": "Assign",
+   "inst_date": "7 1 92",
+   "file_date": "8 21 92",
+   "file_time": "",
+   "book": "21",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Radcliff, et al, Lorena",
+   "grantor": "Lorena Radcliff",
+   "kind": "Mineral Deed",
+   "inst_date": "6 30 92",
+   "file_date": "8 31 92",
+   "file_time": "",
+   "book": "21",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Radcliff, et al, Preston C",
+   "grantor": "Lorena Radcliff",
+   "kind": "Mineral Deed",
+   "inst_date": "6 30 92",
+   "file_date": "8 31 92",
+   "file_time": "",
+   "book": "21",
+   "page": "347",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87 of Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres or Lot or Blk (blank). No time of filing column. Handwritten surnames are partly uncertain (Ramirez, Ramsey, Ragsdale, Radliff, Radmin).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1064,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

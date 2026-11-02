@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 193,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McCauley, Levi G.",
+   "grantor": "Ada McCauley",
+   "kind": "QCD",
+   "inst_date": "10 - 51",
+   "file_date": "10 12 51",
+   "file_time": "",
+   "book": "64",
+   "page": "207",
+   "remarks": "W/2 of NE/4, Sec 46, B-36, T-1N"
+  },
+  {
+   "grantee": "McCauley, Ada",
+   "grantor": "Levi G.",
+   "kind": "QCD",
+   "inst_date": "10 - 51",
+   "file_date": "10 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "524",
+   "remarks": "E/2 of NE/4, Sec. 46, B-36, T-1N"
+  },
+  {
+   "grantee": "McCright, E. V.",
+   "grantor": "J. J. Coyle",
+   "kind": "Roy D",
+   "inst_date": "7 30 51",
+   "file_date": "10 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "534",
+   "remarks": "Lot 2, Leag 259, Borden Co. School Land"
+  },
+  {
+   "grantee": "McCright, E. V.",
+   "grantor": "J. J. Coyle",
+   "kind": "Roy D",
+   "inst_date": "7 30 51",
+   "file_date": "10 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "536",
+   "remarks": "Lot 11, Leag 259, Borden Co. School Land"
+  },
+  {
+   "grantee": "McCright, E. V.",
+   "grantor": "E. T. Aycock",
+   "kind": "Roy D",
+   "inst_date": "7 16 51",
+   "file_date": "10 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "538",
+   "remarks": "Sec 20, B-37, T-1S"
+  }
+ ],
+ "notes": "Page number 29. Heading: Reverse General Index to Deeds - Martin County, Texas. Printed Cottco Universal Index form. Remaining lines are blank. No Hour/Min columns on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 610,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

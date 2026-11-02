@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 206,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "E. O. Tilbert",
+   "grantor": "Muks, J. W.",
+   "kind": "Ray D.",
+   "inst_date": "7 27 51",
+   "file_date": "8 10 51",
+   "file_time": "",
+   "book": "63",
+   "page": "366",
+   "remarks": "SW/4 & W/2 of SE/4, Sec 47, B-36, T-1N"
+  },
+  {
+   "grantee": "R. B. Creech, et ux",
+   "grantor": "Muks, et ux, J. W.",
+   "kind": "W.D.",
+   "inst_date": "11 5 50",
+   "file_date": "9 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "77",
+   "remarks": "NW/4, Sec 45, B-36, T-1N"
+  },
+  {
+   "grantee": "R. B. Creech, et ux",
+   "grantor": "Muks, et ux, J. W.",
+   "kind": "W.D.",
+   "inst_date": "8 29 51",
+   "file_date": "9 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "107",
+   "remarks": "W/2 + SE/4, Sec 5, B-38, T-2N"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Muks, et ux, J. W.",
+   "kind": "Min D.",
+   "inst_date": "7 28 51",
+   "file_date": "9 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "122",
+   "remarks": "E/2, Sec 39, B-36, T-2N"
+  },
+  {
+   "grantee": "Francemia Wilcox Ladd",
+   "grantor": "Miller, W. R.",
+   "kind": "Min D.",
+   "inst_date": "9 14 51",
+   "file_date": "9 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "124",
+   "remarks": "NW/4, Sec 41, B-34, T-3N"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "Muks, J. W.",
+   "kind": "R W E.",
+   "inst_date": "7 9 51",
+   "file_date": "10 6 51",
+   "file_time": "",
+   "book": "64",
+   "page": "189",
+   "remarks": "W/2, Sec 1, B-35, T-1S"
+  },
+  {
+   "grantee": "John M. Fitzgerald",
+   "grantor": "Muks, et ux, J. W.",
+   "kind": "Ray D.",
+   "inst_date": "9 24 51",
+   "file_date": "10 10 51",
+   "file_time": "",
+   "book": "63",
+   "page": "503",
+   "remarks": "NW/4, Sec 44, B-36, T-1N"
+  },
+  {
+   "grantee": "R. C. Campbell",
+   "grantor": "Muks, J. W.",
+   "kind": "Rel V.L.",
+   "inst_date": "9 24 51",
+   "file_date": "11 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "591",
+   "remarks": "NW/4, Sec 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Albert Grantham, et ux",
+   "grantor": "Meek, J. W.",
+   "kind": "Ray D.",
+   "inst_date": "12 10 51",
+   "file_date": "12 11 51",
+   "file_time": "",
+   "book": "64",
+   "page": "342",
+   "remarks": "E/2, Sec 39, B-36, T-2-N"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "Millhallon, Mrs J. E. Rec #379",
+   "kind": "C/C Judgment",
+   "inst_date": "12 13 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "346",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas. Page has no filing time column. Handwritten; some names uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1153,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

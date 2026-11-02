@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 111,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fasken, Barbara",
+   "grantor": "The Allar Co.",
+   "kind": "O&G L",
+   "inst_date": "12 21 89",
+   "file_date": "1 26 90",
+   "file_time": "",
+   "book": "316",
+   "page": "213",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Farley, et al, Gerald R.",
+   "grantor": "Parker & Parsley Priv. Inv. 88GP, et al",
+   "kind": "Part assign O&G L",
+   "inst_date": "12 14 89",
+   "file_date": "2 28 90",
+   "file_time": "",
+   "book": "317",
+   "page": "482",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Farley, et al, Gerald R.",
+   "grantor": "Parker & Parsley Priv. Inv. 88GP, et al",
+   "kind": "Corr. Part. assign O&G L",
+   "inst_date": "3 12 90",
+   "file_date": "3 15 90",
+   "file_time": "",
+   "book": "318",
+   "page": "142",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Farahi, et al, William F.",
+   "grantor": "Shell Western E&P Inc, a subsidiary of Shell Oil Co., et al",
+   "kind": "assign of O&G L",
+   "inst_date": "12 14 89",
+   "file_date": "4 2 90",
+   "file_time": "",
+   "book": "318",
+   "page": "588",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Faught, Jr., et al, Jesse A.",
+   "grantor": "Jesse A. Faught, Jr., et al",
+   "kind": "Min. Deed & Partition Exchange",
+   "inst_date": "10 1 90",
+   "file_date": "10 12 90",
+   "file_time": "",
+   "book": "323",
+   "page": "567",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Faught, et al, Brenda J.",
+   "grantor": "Jesse A. Faught, Jr., et al",
+   "kind": "Min. Deed & Partition in Exchange",
+   "inst_date": "10 1 90",
+   "file_date": "10 12 90",
+   "file_time": "",
+   "book": "323",
+   "page": "567",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Fasken, Barbara",
+   "grantor": "Helen M. Williams, et vir",
+   "kind": "OG & ML",
+   "inst_date": "10 10 90",
+   "file_date": "12 3 90",
+   "file_time": "",
+   "book": "325",
+   "page": "1",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 15. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns are Grantee (surname, given name), Grantor, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. No filing time column. Handwriting is partly uncertain, and the grantee names Farley/Farahi/Faught are best readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 941,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

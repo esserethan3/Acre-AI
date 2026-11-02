@@ -1,0 +1,14 @@
+{
+ "source": "US Census TIGERweb, State_County MapServer layer 1 (full-resolution county geometry)",
+ "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+ "license": "public domain (US Census Bureau)",
+ "crs": "EPSG:4326, lon/lat",
+ "simplification": "Douglas-Peucker 20 m, coordinates rounded to 5 decimals, no ring dropped",
+ "max_displacement_m": 20.4,
+ "max_displacement_county": "Navarro",
+ "counties_measured": 254,
+ "counties": 254,
+ "vertices": 94555,
+ "bytes": 2009330,
+ "note": "containment authority, not a display layer \u2014 platform/app/tx/counties.geojson is the one the browser downloads and is generalized twice over. Nothing inside max_displacement_m of this line is evidence of anything; see county_shapes.BAND_M."
+}

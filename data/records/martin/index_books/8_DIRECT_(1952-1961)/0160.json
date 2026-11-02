@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 160,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jim Walter Cage",
+   "grantor": "Gaston, et ux, James Willie",
+   "kind": "M+M x",
+   "inst_date": "8 18 60",
+   "file_date": "8 30 60",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "213",
+   "remarks": "Lot 11, B-26, Stanton"
+  },
+  {
+   "grantee": "G. M. McGorr, et al",
+   "grantor": "Garner, et al, N. B.",
+   "kind": "Pooling Agreement",
+   "inst_date": "2 27 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "473",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "R. C. Hunt",
+   "grantor": "Gaultney, et al, Charlie",
+   "kind": "Power of Attorney",
+   "inst_date": "6 16 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "495",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. C. Hunt",
+   "grantor": "Gaultney, et al, Charlie",
+   "kind": "Power of Attorney",
+   "inst_date": "6 16 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "495",
+   "remarks": ""
+  },
+  {
+   "grantee": "B. H. Clements",
+   "grantor": "Gary, et al, alta (nee Anderson) et vir",
+   "kind": "R.D.",
+   "inst_date": "12 1 44",
+   "file_date": "8 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "10",
+   "remarks": "NW/4 Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Elizabeth Louise Speck Garland",
+   "grantor": "Garland, Edwin",
+   "kind": "J.C. Deed",
+   "inst_date": "9 28 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "111",
+   "remarks": "E 120.7 ft. Lot 10, B-K North addn, town of Stanton"
+  },
+  {
+   "grantee": "R. K. Patterson",
+   "grantor": "Gaultney, et al, Charlie",
+   "kind": "O,G+M Lse",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "124",
+   "remarks": "S/2 Sec 33, B-35, T-3N"
+  },
+  {
+   "grantee": "R. K. Patterson",
+   "grantor": "Gaultney, et al, Vida",
+   "kind": "O,G+M Lse",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "124",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. K. Patterson",
+   "grantor": "Garrett, Eleanor S., Ind + Executrix, et al",
+   "kind": "O+G L",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "143",
+   "remarks": "N 1/2 Sur 28, B-35, T-2N"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Gaskins, et ux, J. W.",
+   "kind": "O,G+M L",
+   "inst_date": "6 7 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "147",
+   "remarks": "NW/4 + pt. SW/4 Sur 48, B-A, B+C Survey"
+  }
+ ],
+ "notes": "Page 33, Direct General Index to Deeds, Martin County, Texas. One line (Gibson, George R. to Eleanor Hatley Gibson, E/2 of NW/4 Sec 2, B-36, T-1S, 80 acres, 7 3 61 / 9 25 61, 85/510) is struck through and marked 'Error', so it is omitted. Acres column values (80, 320, 320, 323.9, 210) were not included in the keys.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1244,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

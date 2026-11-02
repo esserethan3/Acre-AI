@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 181,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Emma Faye Hawkins",
+   "grantor": "Holloway, et al, Norwood",
+   "kind": "W.D.",
+   "inst_date": "6 17 78",
+   "file_date": "6 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emma Faye Hawkins",
+   "grantor": "Holloway, et al, Elton L.",
+   "kind": "W.D.",
+   "inst_date": "6 17 78",
+   "file_date": "6 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emma Faye Hawkins",
+   "grantor": "Holloway, et al, Glean, atty in fact, Indiv +",
+   "kind": "W.D.",
+   "inst_date": "6 17 78",
+   "file_date": "6 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Holloway, Luther May, decd",
+   "kind": "Cert. Showing Lse.",
+   "inst_date": "7 10 78",
+   "file_date": "7 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don D. Holcomb, et al",
+   "grantor": "Holcomb, et al, Don D.",
+   "kind": "Lease Agreement",
+   "inst_date": "7 5 78",
+   "file_date": "7 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op Inc",
+   "grantor": "Holladay, Wayland",
+   "kind": "R/W Ease",
+   "inst_date": "4 17 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op Inc",
+   "grantor": "Holladay, Wayland",
+   "kind": "R/W Ease",
+   "inst_date": "4 17 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc",
+   "grantor": "Holladay, Wayland",
+   "kind": "R/W Ease",
+   "inst_date": "4 17 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc",
+   "grantor": "Holladay, Wayland",
+   "kind": "R/W Ease",
+   "inst_date": "4 17 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dan V. Rodgers",
+   "grantor": "Hoffman, et al, Wm. Charles J., by Trustee",
+   "kind": "O&GL",
+   "inst_date": "8 28 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Holden, James H.",
+   "kind": "O&G M2",
+   "inst_date": "8 15 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co",
+   "grantor": "Holladay, et al, Gilbert",
+   "kind": "Pipeline Easement",
+   "inst_date": "10 18 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Holladay, et al, Wayland",
+   "kind": "Pipeline Easement",
+   "inst_date": "10 18 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Holladay, et al, Harold",
+   "kind": "Pipeline Easement",
+   "inst_date": "10 18 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Holcomb, Artie Marion, decd",
+   "kind": "Probate",
+   "inst_date": "10 27 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "Holcomb, et ux, E. D.",
+   "kind": "Mining Lse Change Assign.",
+   "inst_date": "12 12 78",
+   "file_date": "12 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl Whisenand",
+   "grantor": "Holdrege, Mary Ann (Budlove)",
+   "kind": "O&G L2",
+   "inst_date": "10 26 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Holt, Bess M., decd",
+   "kind": "Probate",
+   "inst_date": "11 29 78",
+   "file_date": "12 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "869",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 65, Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and blank Acres column. No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1856,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

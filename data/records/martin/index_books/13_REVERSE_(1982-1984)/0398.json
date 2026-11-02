@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 398,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed key/subindex sheet, not a filled-in deed index page. It is headed 'Frequently Occurring Corporations, Firms, Etc.' (Cottco Universal Index No. 1-4, made by The Cott Index Company, Columbus, Ohio). The ruled lines have two columns, 'Column 2' and 'Enter Names First in Column 1', each with a PAGE column, and none of them carries an entry. The right-hand key table lists S (Page 79), T (Page 81), U V (Page 83), W (Page 85) and X Y Z (Page 87). The tab on the right edge reads 'S to Z Corporations, Firms and Special'. The bottom of the page has printed instructions, 'Cottco Universal - The Adaptable Index - Instructions'. There are no handwritten or typed entries and no crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 301,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

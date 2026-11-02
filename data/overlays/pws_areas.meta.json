@@ -1,0 +1,170 @@
+{
+ "source": "Texas Water Development Board \u2014 Water Service Boundary Viewer, public water system service areas (provisional, as submitted by the systems)",
+ "source_url": "https://services.twdb.texas.gov/arcgis/rest/services/PWS/Public_Water_Service_Areas/MapServer/0",
+ "vintage": "TWDB map service as read 2026-09-16",
+ "retrieved": "2026-09-16",
+ "features": 4590,
+ "active": 4590,
+ "simplify_tolerance_m": 50,
+ "served": 4621,
+ "reread_at_full_precision": 31,
+ "dropped_without_geometry": 31,
+ "without_geometry": [
+  {
+   "pwsid": "TX0200639",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX0200791",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX0200804",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX0230005",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX0260043",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX0310154",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX0360151",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX0700054",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX0940100",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1013734",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1013785",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1013797",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1013817",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1013861",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1013878",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1210068",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1460199",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1500127",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1650035",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1650209",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1650210",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1700858",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1700911",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1700918",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1700931",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1700966",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1760025",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1840114",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1840225",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1840229",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  },
+  {
+   "pwsid": "TX1840231",
+   "name": "",
+   "why": "no rings at the service, at full precision too"
+  }
+ ],
+ "note": "PWSID is the TCEQ public water system id, NAME the system's name, ACTIVE TWDB's flag, SOURCE who drew the boundary, UPDATED when. Where a utility reports serving \u2014 never a will-serve, a capacity figure or a tap. Read at render time by pwsarea.py for the water-system line."
+}

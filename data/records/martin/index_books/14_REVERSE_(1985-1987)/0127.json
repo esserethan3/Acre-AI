@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 127,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Exxon Corporation, et al",
+   "grantor": "Exxon Corporation, et al",
+   "kind": "Assign",
+   "inst_date": "8 16 84",
+   "file_date": "11 3 85",
+   "file_time": "",
+   "book": "249",
+   "page": "708",
+   "remarks": "See Record; line appears struck through"
+  },
+  {
+   "grantee": "Eesench Exploration Inc",
+   "grantor": "Walker Bailey, et ux",
+   "kind": "OG&ML",
+   "inst_date": "12 6 84",
+   "file_date": "1 16 85",
+   "file_time": "",
+   "book": "250",
+   "page": "471",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 99 of the Reverse General Index to Deeds, Martin County, Texas. The page has about 45 handwritten lines, and I could not transcribe them reliably. The first two lines (Exxon) look struck through or overwritten and are left out of the real entries. The rows above are a partial sample only, and the first one is the struck-through line, so it should not count as an entry. The page is incomplete and should not be treated as a full transcription.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 350,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 379,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sun Exploration & Production Co.",
+   "grantor": "Soderman, et al, J. W., A-2-7",
+   "kind": "Coll. Assign.",
+   "inst_date": "3 16 84",
+   "file_date": "5 24 85",
+   "file_time": "",
+   "book": "257",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maria Olivia Rodriguez",
+   "grantor": "Sotello, et al, Emma R.",
+   "kind": "Gift Deed",
+   "inst_date": "4 30 85",
+   "file_date": "6 13 85",
+   "file_time": "",
+   "book": "257",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anastacio Marquez",
+   "grantor": "Soto, Oscar",
+   "kind": "W.D.",
+   "inst_date": "9 9 85",
+   "file_date": "9 19 85",
+   "file_time": "",
+   "book": "262",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fritzanna Dactwiler Kading",
+   "grantor": "Soule, Lura Madge",
+   "kind": "W.D.",
+   "inst_date": "9 3 86",
+   "file_date": "9 3 86",
+   "file_time": "",
+   "book": "276",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed. Lawson, et al.",
+   "grantor": "Sorley, Jr., et al, Floyd H.",
+   "kind": "Removal of Trustee & Appointment of Sub. Trustee",
+   "inst_date": "3 13 87",
+   "file_date": "3 16 87",
+   "file_time": "",
+   "book": "283",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed. Lawson, et al.",
+   "grantor": "Sorley, et al., Peggy C.",
+   "kind": "Removal of Trustee & Appointment of Sub. Trustee",
+   "inst_date": "3 13 87",
+   "file_date": "3 16 87",
+   "file_time": "",
+   "book": "283",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sorley, et al, Floyd H., Jr.",
+   "kind": "Affd. Regarding Notice of Foreclosure",
+   "inst_date": "3 16 87",
+   "file_date": "4 1 87",
+   "file_time": "",
+   "book": "283",
+   "page": "781",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sorley, et al, Peggy C.",
+   "kind": "Affd. Regarding Notice of Foreclosure",
+   "inst_date": "3 16 87",
+   "file_date": "4 1 87",
+   "file_time": "",
+   "book": "283",
+   "page": "781",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Small Business Admin., et al",
+   "grantor": "Sorley, et al, Floyd H. Jr.",
+   "kind": "Sub. Trustee Deed",
+   "inst_date": "4 7 87",
+   "file_date": "4 27 87",
+   "file_time": "",
+   "book": "284",
+   "page": "504",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Small Business Admin., et al",
+   "grantor": "Sorley, et al, Peggy",
+   "kind": "Sub. Trustee Deed",
+   "inst_date": "4 7 87",
+   "file_date": "4 27 87",
+   "file_time": "",
+   "book": "284",
+   "page": "504",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonita M. Hart",
+   "grantor": "Soule, Lura Madge",
+   "kind": "W.D.",
+   "inst_date": "7 31 87",
+   "file_date": "8 10 87",
+   "file_time": "",
+   "book": "287",
+   "page": "415",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17 of Direct General Index to Deeds, Martin County, Texas. Grantor split into Surname/Given Name columns. The 'See Record' text is in the Description of Land column. No Filing time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1230,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

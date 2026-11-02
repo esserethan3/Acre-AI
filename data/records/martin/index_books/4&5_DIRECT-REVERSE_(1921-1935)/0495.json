@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 495,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martin Co",
+   "grantor": "Vance, J. R. et ux",
+   "kind": "Easement",
+   "inst_date": "Dec 6 33",
+   "file_date": "Mar 24 34",
+   "file_time": "8 18 am",
+   "book": "37",
+   "page": "34-2",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "J. Turner Vance",
+   "grantor": "Vance, J. R. et ux",
+   "kind": "Pr. Atty",
+   "inst_date": "Apr 16 34",
+   "file_date": "Apr 19 34",
+   "file_time": "11 30 am",
+   "book": "37",
+   "page": "440",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "Land Bk Comr",
+   "grantor": "Vance, J. R.",
+   "kind": "Tr & Assn",
+   "inst_date": "Apr 25 34",
+   "file_date": "May 2 34",
+   "file_time": "10 am",
+   "book": "37",
+   "page": "449-5",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Vance, J. R. et al",
+   "kind": "Affi",
+   "inst_date": "July 12 34",
+   "file_date": "July 19 34",
+   "file_time": "1 pm",
+   "book": "37",
+   "page": "600",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "Land Bank Comr.",
+   "grantor": "Vance, J. R.",
+   "kind": "Rel. Lien",
+   "inst_date": "Aug 18 34",
+   "file_date": "Aug 18 34",
+   "file_time": "5 pm",
+   "book": "38",
+   "page": "1",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "Nell B. Casey",
+   "grantor": "Vance, J. R.",
+   "kind": "Ext of Lien",
+   "inst_date": "July 6 34",
+   "file_date": "Aug 21 34",
+   "file_time": "10 AM",
+   "book": "38",
+   "page": "2",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "J. F. Ury",
+   "grantor": "Vance, J. R.",
+   "kind": "Ext. Lien",
+   "inst_date": "Jan. 9 34",
+   "file_date": "Aug 21 34",
+   "file_time": "10 01 AM",
+   "book": "38",
+   "page": "3",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "Land Bank Comr",
+   "grantor": "Vance, J. R. et al",
+   "kind": "Rel Lien",
+   "inst_date": "Dec 17 34",
+   "file_date": "Dec 27 34",
+   "file_time": "10 01 am",
+   "book": "38",
+   "page": "236",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "R. P. Martin",
+   "grantor": "Vance, J. R.",
+   "kind": "Extension",
+   "inst_date": "Sept 27 34",
+   "file_date": "Jan 14 35",
+   "file_time": "11 30 am",
+   "book": "38",
+   "page": "286",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "C. B. Werner",
+   "grantor": "Varner, E. B. Aux",
+   "kind": "Min. D",
+   "inst_date": "Feb 10 36",
+   "file_date": "June 10 35",
+   "file_time": "9 am",
+   "book": "38",
+   "page": "675-76",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "B. A. Crumley",
+   "grantor": "Varner, E. B. etux",
+   "kind": "W. D.",
+   "inst_date": "Feb 10 35",
+   "file_date": "Oct 7 35",
+   "file_time": "3 30 pm",
+   "book": "39",
+   "page": "120-21",
+   "remarks": "Fee Rec"
+  },
+  {
+   "grantee": "Martin Gibson et al",
+   "grantor": "Vance, J. R.",
+   "kind": "Release Judg.",
+   "inst_date": "Oct 22 35",
+   "file_date": "Oct 25 35",
+   "file_time": "9 am",
+   "book": "39",
+   "page": "152",
+   "remarks": "Fee Rec"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014DIRECT. Rest of page blank. Some readings are uncertain (e.g., the 'Feb 10 36' date on the Varner\u2013Werner line, the ditto-marked description 'Fee Rec' repeated down the column).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 1325,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

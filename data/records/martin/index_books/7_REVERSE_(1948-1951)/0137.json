@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 137,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Holcomb, W. C.",
+   "grantor": "Martin County Judge, et al",
+   "kind": "Agree",
+   "inst_date": "4 5 51",
+   "file_date": "5 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "19",
+   "remarks": "N/2, Sec 7, B-35, T-2N"
+  },
+  {
+   "grantee": "Hoey, W. T.",
+   "grantor": "C. A. McAdams, et ux",
+   "kind": "Min. D.",
+   "inst_date": "2 17 51",
+   "file_date": "5 8 51",
+   "file_time": "",
+   "book": "62",
+   "page": "265",
+   "remarks": "SE/4 of SE/4, Sec 27, B-35, T-1-N"
+  },
+  {
+   "grantee": "Holder, et ux, Truett",
+   "grantor": "Louis V. Thompson",
+   "kind": "W. D.",
+   "inst_date": "6 20 51",
+   "file_date": "6 25 51",
+   "file_time": "",
+   "book": "63",
+   "page": "174",
+   "remarks": "Lot 4, B-6, Park Place Addn"
+  },
+  {
+   "grantee": "Hoffman, Jr., Ray",
+   "grantor": "C. E. McCaughey",
+   "kind": "Min. D.",
+   "inst_date": "7 23 51",
+   "file_date": "7 26 51",
+   "file_time": "",
+   "book": "62",
+   "page": "573",
+   "remarks": "N/2, Sec 12, B-37, T-1S"
+  },
+  {
+   "grantee": "Holder, et ux, John",
+   "grantor": "John Atchison, et ux",
+   "kind": "W. D.",
+   "inst_date": "6 8 51",
+   "file_date": "8 8 51",
+   "file_time": "",
+   "book": "62",
+   "page": "640",
+   "remarks": "Lot 5, B-4, Ridglea Addn"
+  },
+  {
+   "grantee": "Holder, L. P.",
+   "grantor": "N. S. Blocker, et al",
+   "kind": "W. D.",
+   "inst_date": "9 7 51",
+   "file_date": "9 20 51",
+   "file_time": "",
+   "book": "64",
+   "page": "120",
+   "remarks": "Lots 1+2, B-4, Ridglea Addn"
+  },
+  {
+   "grantee": "Holmes, Dr. Nancy",
+   "grantor": "Mayer N. Halff",
+   "kind": "Min. D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "480",
+   "remarks": "N/2, Sec 9, B-36, T-2N"
+  },
+  {
+   "grantee": "Holmes, Dr. Nancy",
+   "grantor": "Mayer N. Halff",
+   "kind": "Min. D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "482",
+   "remarks": "Secs 22+26, B-34, T-3N"
+  },
+  {
+   "grantee": "Holmes, Dr. Nancy",
+   "grantor": "Mayer N. Halff",
+   "kind": "Min. D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "483",
+   "remarks": "Sec 30, B-36, T-3N"
+  },
+  {
+   "grantee": "Holmes, Dr. Nancy",
+   "grantor": "Mayer N. Halff",
+   "kind": "Min. D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "484",
+   "remarks": "Sec 4, B-36, T-2N"
+  },
+  {
+   "grantee": "Hoover, et ux, Robert",
+   "grantor": "Brick P. Eidson, et ux",
+   "kind": "W. D.",
+   "inst_date": "10 30 51",
+   "file_date": "10 30 51",
+   "file_time": "",
+   "book": "63",
+   "page": "569",
+   "remarks": "Lot 4, B-4, Park Place Addn"
+  },
+  {
+   "grantee": "Hooser, Jr., Harvey C.",
+   "grantor": "John A. Coffee, et al",
+   "kind": "Min. D.",
+   "inst_date": "3 20 51",
+   "file_date": "11 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "610",
+   "remarks": "Sec 24, B-35, T-2N"
+  },
+  {
+   "grantee": "Hoover, et ux, Robert",
+   "grantor": "Brick P. Eidson et ux",
+   "kind": "W. D.",
+   "inst_date": "12 14 51",
+   "file_date": "12 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "373",
+   "remarks": "Lot 15, B-37, Stanton"
+  },
+  {
+   "grantee": "Hogg, C. B.",
+   "grantor": "Amarillo Life Ins. Co.",
+   "kind": "Rl. V. L.",
+   "inst_date": "1 15 51",
+   "file_date": "1 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "425",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 65. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Holcomb through Hogg. Surnames read approximately (handwriting). No time-of-filing column on page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1594,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 185,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Haney, et al Sandra",
+   "grantor": "Elgar Phillips, A-I-F, et al",
+   "kind": "Gift Deed",
+   "inst_date": "3 30 87",
+   "file_date": "4 13 87",
+   "file_time": "",
+   "book": "284",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanson, et al Gerald, Trustee",
+   "grantor": "R.O. Anderson, Trustee, et al; Nettie Mellhaller Ed. Jr. Est",
+   "kind": "Amended Designation of Trustee",
+   "inst_date": "4 14 87",
+   "file_date": "4 20 87",
+   "file_time": "",
+   "book": "284",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hasley, et al A.W.",
+   "grantor": "Brazos Petroleum Co, et al",
+   "kind": "Assign O/R",
+   "inst_date": "2 22 87",
+   "file_date": "4 29 87",
+   "file_time": "",
+   "book": "284",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley, et al A.W.",
+   "grantor": "Brazos Petroleum Co, et al",
+   "kind": "Assign O/R",
+   "inst_date": "2 17 87",
+   "file_date": "4 29 87",
+   "file_time": "",
+   "book": "284",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hancock, et al George",
+   "grantor": "Alhanco Energy Corp.",
+   "kind": "Assign O+G2",
+   "inst_date": "3 3 87",
+   "file_date": "7 15 87",
+   "file_time": "",
+   "book": "286",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, Allen R., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Ct Probate Proceeding",
+   "inst_date": "6 29 87",
+   "file_date": "7 27 87",
+   "file_time": "",
+   "book": "287",
+   "page": "46",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, et al Allen, Long Indiv Exec.",
+   "grantor": "Union Tex Petroleum Corp",
+   "kind": "Rel O+G2",
+   "inst_date": "7 31 87",
+   "file_date": "8 12 87",
+   "file_time": "",
+   "book": "287",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamby, et al Lonny",
+   "grantor": "Paul Bishop, et ux",
+   "kind": "Trustee & Removal & appoint of Succ Trustee",
+   "inst_date": "8 14 87",
+   "file_date": "8 21 87",
+   "file_time": "",
+   "book": "287",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hancock, et al George",
+   "grantor": "Alhanco Energy Corp",
+   "kind": "Assign O+G2",
+   "inst_date": "9 18 87",
+   "file_date": "9 21 87",
+   "file_time": "",
+   "book": "288",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ham, et al Carl S., Jr.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Unit Agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ham, et al Jamie L.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Unit Agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ham, et al Kathryn N.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Unit Agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, Allen R. Dec'd",
+   "grantor": "Est of",
+   "kind": "Exemplified Copy of Probate Proceeding",
+   "inst_date": "9 21 87",
+   "file_date": "9 23 87",
+   "file_time": "",
+   "book": "288",
+   "page": "702",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, et al J.C.",
+   "grantor": "Birta H. Frazier, A-I-F, et al",
+   "kind": "Q-C Deed",
+   "inst_date": "12 21 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "315",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres. Handwriting is hard to read, so some names are uncertain. Side tab marks appear at the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1569,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

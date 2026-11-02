@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 220,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alexander Houck",
+   "grantor": "Wilson, D. J.",
+   "kind": "W. D.",
+   "inst_date": "May 27 1907",
+   "file_date": "June 24 1907",
+   "file_time": "11 a m",
+   "book": "7",
+   "page": "453",
+   "remarks": ""
+  },
+  {
+   "grantee": "Weaver & Todd",
+   "grantor": "Wilson, D. J.",
+   "kind": "W. D.",
+   "inst_date": "May 17 1907",
+   "file_date": "July 4 1907",
+   "file_time": "9:30 a m",
+   "book": "7",
+   "page": "469",
+   "remarks": ""
+  },
+  {
+   "grantee": "Carl Gulstorf",
+   "grantor": "Wilson, D. J.",
+   "kind": "W. D.",
+   "inst_date": "May 27 1907",
+   "file_date": "July 8 1907",
+   "file_time": "8 a m",
+   "book": "7",
+   "page": "471",
+   "remarks": ""
+  },
+  {
+   "grantee": "Theodor Mezee",
+   "grantor": "Wilson, D. J.",
+   "kind": "W. D.",
+   "inst_date": "May 24 1907",
+   "file_date": "July 9 1907",
+   "file_time": "10 a m",
+   "book": "7",
+   "page": "476",
+   "remarks": ""
+  },
+  {
+   "grantee": "John Frerichs",
+   "grantor": "Wilson, D. J.",
+   "kind": "W. D.",
+   "inst_date": "May 24 1907",
+   "file_date": "July 17 1907",
+   "file_time": "10 a m",
+   "book": "7",
+   "page": "488",
+   "remarks": ""
+  },
+  {
+   "grantee": "S. S. Megonigle",
+   "grantor": "Wilson, D. J.",
+   "kind": "W. D.",
+   "inst_date": "Apr 29 1907",
+   "file_date": "July 13 1907",
+   "file_time": "1 p m",
+   "book": "8",
+   "page": "271",
+   "remarks": ""
+  },
+  {
+   "grantee": "Muke & Cockran",
+   "grantor": "Wilson, D. J.",
+   "kind": "W. D.",
+   "inst_date": "July 8 1907",
+   "file_date": "Aug 31 1907",
+   "file_time": "1 p m",
+   "book": "7",
+   "page": "690",
+   "remarks": ""
+  },
+  {
+   "grantee": "Austin W. Irwin",
+   "grantor": "Wilson, D. J.",
+   "kind": "W. D.",
+   "inst_date": "May 23 1907",
+   "file_date": "Sep 2 1907",
+   "file_time": "11:05 a m",
+   "book": "7",
+   "page": "595",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. All entries are for grantor Wilson, D. J. (written 'Wilson D.J.'). Rest of page blank. Some names and numbers are uncertain in the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 828,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

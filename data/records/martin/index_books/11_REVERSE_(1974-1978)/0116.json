@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 116,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "4 17 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "734",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "4 11 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "4 11 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "1 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "738",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 9 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 20 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "J. A. Matthews, known right = A-I-?, etal",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil + Gas Corp.",
+   "grantor": "R K Petroleum Corp.,",
+   "kind": "Partial Rel. O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evans Products Co.",
+   "grantor": "Ted R. Gates, et al",
+   "kind": "Memo Cont",
+   "inst_date": "12 14 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Fay Holt Flynt, et al",
+   "kind": "OG+M L",
+   "inst_date": "12 15 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Lynn Franklin Cowden",
+   "kind": "Ratif. of OG+M L",
+   "inst_date": "12 26 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "44",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Mont Glass Johnson, Sub-co-Trustee, et al",
+   "kind": "Ratif. of OG+M L",
+   "inst_date": "12 15 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "46",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Equitable Life Assurance Society of U.S.",
+   "grantor": "Tom K. Gates, et ux",
+   "kind": "Texas Homestead Desig.",
+   "inst_date": "7 27 78",
+   "file_date": "12 29 78",
+   "file_time": "",
+   "book": "183",
+   "page": "61",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 99 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname column holds full names; given name column blank. Several handwritten digits are uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1659,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

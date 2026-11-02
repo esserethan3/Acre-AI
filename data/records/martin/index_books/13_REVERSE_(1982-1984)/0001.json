@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries on any ruled line, so there is nothing to transcribe. It is a Cott Universal Index No. 1-4 (1961) ledger sheet headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW'. The column headings printed on this page are Column 4, PAGE, Column 3, PAGE, Column 2, PAGE, 'Enter Names First in Column 1', PAGE, and they differ from the stated Grantee/Grantor layout. On the right is a KEY TABLE FOR MIXED NAMES covering the A, Ba-By, Ca-Cu, Da-Dy letter groups (pages 1-75). The side tab reads 'A to D, Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The page is divided into seven ruled blocks, each with blank lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 340,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

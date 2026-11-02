@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 443,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Welch, Harold B.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Corrected Release",
+   "inst_date": "3 29 68",
+   "file_date": "5 6 68",
+   "file_time": "",
+   "book": "112",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilkinson, et ux, S. M.",
+   "grantor": "H. S. Blocker",
+   "kind": "Quit Claim Deed",
+   "inst_date": "6 17 68",
+   "file_date": "6 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "195",
+   "remarks": "Sec. 5, Blk. 35, T-1S"
+  },
+  {
+   "grantee": "Wilson, J. Earl",
+   "grantor": "Mary K. Self",
+   "kind": "OG+ML",
+   "inst_date": "7 1 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "323",
+   "remarks": "SW/4 Sec. 40, Blk. 36, T-4N; 160 acres"
+  },
+  {
+   "grantee": "Wilson, J. Earl",
+   "grantor": "Clarence B. Self, et ux",
+   "kind": "OG+ML",
+   "inst_date": "7 1 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "325",
+   "remarks": "E/2 Sec. 40, Blk. 36, T-4N; 320 acres"
+  },
+  {
+   "grantee": "Wilson, J. Earl",
+   "grantor": "E. B. Holcomb, et al",
+   "kind": "OG+ML",
+   "inst_date": "7 2 68",
+   "file_date": "7 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "354",
+   "remarks": "E/2 Sec. 45, Blk. 36, T-4N; 320 acres"
+  },
+  {
+   "grantee": "Wilson, J. Earl",
+   "grantor": "D. E. Richards, et ux",
+   "kind": "OG+ML",
+   "inst_date": "7 1 68",
+   "file_date": "7 26 68",
+   "file_time": "",
+   "book": "114",
+   "page": "413",
+   "remarks": "W/2 Sec. 45, Blk. 36, T-4N; 320 acres"
+  },
+  {
+   "grantee": "Wilson, J. Earl",
+   "grantor": "The Federal Land Bank of Houston",
+   "kind": "Subord.",
+   "inst_date": "7 5 68",
+   "file_date": "8 10 68",
+   "file_time": "",
+   "book": "115",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Williams, Kenneth",
+   "grantor": "H. D. Williams, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 19 68",
+   "file_date": "9 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "325",
+   "remarks": "SW/4 Sec. 36, Blk. 36, T-2-N"
+  },
+  {
+   "grantee": "Welch, Mattie M.",
+   "grantor": "Charlie W. Welch, et al",
+   "kind": "W.D.",
+   "inst_date": "9 19 68",
+   "file_date": "10 2 68",
+   "file_time": "",
+   "book": "115",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilderspin, Clifton",
+   "grantor": "E. B. McCulloch, et ux",
+   "kind": "OG+ML",
+   "inst_date": "8 29 68",
+   "file_date": "10 3 68",
+   "file_time": "",
+   "book": "115",
+   "page": "435",
+   "remarks": "SW/4 Sec. 39, Blk. 36, T-4N; 160 acres"
+  },
+  {
+   "grantee": "Welch, et ux, Coy",
+   "grantor": "Carruth Trucking Co., Inc.",
+   "kind": "W.D.",
+   "inst_date": "11 12 68",
+   "file_date": "11 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "37",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1271,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

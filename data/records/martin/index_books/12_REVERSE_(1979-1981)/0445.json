@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 445,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zant, et al, Dale Gene, trustee",
+   "grantor": "Dale Gene Zant, et al",
+   "kind": "Deed",
+   "inst_date": "1 1 77",
+   "file_date": "1 11 79",
+   "file_time": "",
+   "book": "183",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dudley D., trustee",
+   "grantor": "Dale Gene Zant, et al",
+   "kind": "Deed",
+   "inst_date": "1 1 77",
+   "file_date": "1 11 79",
+   "file_time": "",
+   "book": "183",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant Family Revocable Trust, et al",
+   "grantor": "Dale Gene Zant, et al",
+   "kind": "Deed",
+   "inst_date": "1 1 77",
+   "file_date": "1 11 79",
+   "file_time": "",
+   "book": "183",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, Rae",
+   "grantor": "C.C. Grigg, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 12 79",
+   "file_date": "2 12 79",
+   "file_time": "",
+   "book": "183",
+   "page": "708",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dale Gene, Trustee",
+   "grantor": "Dale Gene Zant, et al",
+   "kind": "Deed",
+   "inst_date": "1 1 77",
+   "file_date": "3 19 79",
+   "file_time": "",
+   "book": "184",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dudley D., Trustee",
+   "grantor": "Dale Gene Zant, et al",
+   "kind": "Deed",
+   "inst_date": "1 1 77",
+   "file_date": "3 19 79",
+   "file_time": "",
+   "book": "184",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant Family Revocable Trust, trustees, et al, by",
+   "grantor": "Dale Gene Zant, et al",
+   "kind": "Deed",
+   "inst_date": "1 1 77",
+   "file_date": "3 19 79",
+   "file_time": "",
+   "book": "184",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, John, Sr.",
+   "grantor": "R.O. Anderson, Sr., et al",
+   "kind": "Amended Trustees",
+   "inst_date": "6 12 79",
+   "file_date": "6 13 79",
+   "file_time": "",
+   "book": "186",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zentell, et al, Eva Colleen Brown",
+   "grantor": "J.C. McKinney, Jr.",
+   "kind": "Power of atty.",
+   "inst_date": "9 28 79",
+   "file_date": "11 15 79",
+   "file_time": "",
+   "book": "189",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zentell, et al, Eva Colleen Brown",
+   "grantor": "Wanda Faye Croy",
+   "kind": "Power of atty.",
+   "inst_date": "9 20 79",
+   "file_date": "11 15 79",
+   "file_time": "",
+   "book": "189",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zentell, et al, Eva Colleen Brown",
+   "grantor": "Jo Ann Quinn",
+   "kind": "Power of atty.",
+   "inst_date": "9 20 79",
+   "file_date": "11 15 79",
+   "file_time": "",
+   "book": "189",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zentell, et al, Eva Colleen Brown",
+   "grantor": "Kenneth Lee Brown",
+   "kind": "Power of atty.",
+   "inst_date": "9 20 79",
+   "file_date": "11 15 79",
+   "file_time": "",
+   "book": "189",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zentell, et al, Eva Colleen Brown",
+   "grantor": "Patsy Ruth Shelton",
+   "kind": "Power of atty.",
+   "inst_date": "9 20 79",
+   "file_date": "11 15 79",
+   "file_time": "",
+   "book": "189",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zentell, et al, Eva Colleen Brown",
+   "grantor": "Eunice Flusche",
+   "kind": "Power of atty.",
+   "inst_date": "9 20 79",
+   "file_date": "11 15 79",
+   "file_time": "",
+   "book": "189",
+   "page": "380",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zentell, et al, Eva Colleen Brown",
+   "grantor": "Lois Darwin",
+   "kind": "Power of atty.",
+   "inst_date": "9 21 79",
+   "file_date": "11 15 79",
+   "file_time": "",
+   "book": "189",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zentell, et al, Eva Colleen Brown",
+   "grantor": "Betty Farthing",
+   "kind": "Power of atty.",
+   "inst_date": "9 28 79",
+   "file_date": "11 15 79",
+   "file_time": "",
+   "book": "189",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zetzman, et al, Milton",
+   "grantor": "B.H. Boney, et al",
+   "kind": "Rel. Be. Cont. W.I. assign.",
+   "inst_date": "3 1 80",
+   "file_date": "4 10 80",
+   "file_time": "",
+   "book": "195",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zetzman, et al, Milton",
+   "grantor": "B.H. Boney, et al",
+   "kind": "Assign. Trustee's",
+   "inst_date": "3 1 80",
+   "file_date": "8 20 80",
+   "file_time": "",
+   "book": "200",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, Derwood",
+   "grantor": "Roy Pickett, sub-trustee",
+   "kind": "Deed",
+   "inst_date": "3 3 81",
+   "file_date": "3 6 81",
+   "file_time": "",
+   "book": "204",
+   "page": "568",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 75 of Reverse General Index to Deeds, Martin County, Texas. Grantee index with columns for description, acres, and kind of instrument; no filing time column filled. Some kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2021,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

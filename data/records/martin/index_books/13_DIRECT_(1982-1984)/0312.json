@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 312,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Pearson, Garry a (dba: Magic Pet) et al",
+   "kind": "Affid.",
+   "inst_date": "1 19 82",
+   "file_date": "1 29 82",
+   "file_time": "",
+   "book": "213",
+   "page": "696",
+   "remarks": "See Record; No. of acres column: Affid."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pearson, George A. (dba: Magic Petroleum Co.)",
+   "kind": "Affid.",
+   "inst_date": "4 2 82",
+   "file_date": "4 7 82",
+   "file_time": "",
+   "book": "215",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tenneco Oil Co.",
+   "grantor": "Pickens, et al, R. H. Trustee",
+   "kind": "Oil & Gas",
+   "inst_date": "3 23 82",
+   "file_date": "4 21 82",
+   "file_time": "",
+   "book": "216",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tenneco Oil Co.",
+   "grantor": "Pickens, et al, W. Z. Joint Venture Grandchildren",
+   "kind": "Oil & Gas",
+   "inst_date": "3 23 82",
+   "file_date": "4 21 82",
+   "file_time": "",
+   "book": "216",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "Pelham, Otis",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "4 2 82",
+   "file_date": "5 10 82",
+   "file_time": "",
+   "book": "216",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "Pelham, et al, Otis",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "4 6 82",
+   "file_date": "5 10 82",
+   "file_time": "",
+   "book": "216",
+   "page": "610",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tenneco Oil Co., et al",
+   "grantor": "Pickens, et al, R. H. Trustee",
+   "kind": "Rental D/O",
+   "inst_date": "3 26 82",
+   "file_date": "5 12 82",
+   "file_time": "",
+   "book": "216",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tenneco Oil Co., et al",
+   "grantor": "Pickens, et al, H. C. Trustee",
+   "kind": "Rental D/O",
+   "inst_date": "3 26 82",
+   "file_date": "5 12 82",
+   "file_time": "",
+   "book": "216",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tenneco Oil Co., et al",
+   "grantor": "Pickens, et al, W. Z. Joint Venture Grandchildren",
+   "kind": "Rental D/O",
+   "inst_date": "3 26 82",
+   "file_date": "5 12 82",
+   "file_time": "",
+   "book": "216",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donnell L. Crane",
+   "grantor": "Pierce, Paul H.",
+   "kind": "N.S.",
+   "inst_date": "4 15 82",
+   "file_date": "5 19 82",
+   "file_time": "",
+   "book": "217",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daytech, Inc.",
+   "grantor": "Pierce, Glenn L.",
+   "kind": "Assgn.",
+   "inst_date": "5 16 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "718",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pelham, Est., Otis (In Re:)",
+   "kind": "Affid.",
+   "inst_date": "3 23 83",
+   "file_date": "4 4 83",
+   "file_time": "",
+   "book": "226",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pelham, Annie Dell (In Re: Est.)",
+   "kind": "Affid.",
+   "inst_date": "4 4 83",
+   "file_date": "4 14 83",
+   "file_time": "",
+   "book": "227",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary M. Labiak, et al",
+   "grantor": "Pickett, Ray, Trustee",
+   "kind": "Trustee's Deed",
+   "inst_date": "6 7 83",
+   "file_date": "7 7 83",
+   "file_time": "",
+   "book": "229",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert F. Duke",
+   "grantor": "Peck, Henrietta",
+   "kind": "Royalty Deed",
+   "inst_date": "4 10 84",
+   "file_date": "4 23 84",
+   "file_time": "",
+   "book": "239",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pitch, et al, Charlie",
+   "kind": "Affid. & Heirship",
+   "inst_date": "11 13 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "701",
+   "remarks": "See Record; 'enki' before Charlie"
+  },
+  {
+   "grantee": "The Superior Oil Co., et al",
+   "grantor": "Pitch, et al, Charles",
+   "kind": "Assgn.",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "757",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71. Heading: Direct General Index to Deeds - Martin County, Texas. Handwriting is hard to read; many names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5398,
+  "output_tokens": 1759,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

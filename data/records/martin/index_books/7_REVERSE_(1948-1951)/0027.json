@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 27,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bowden, R.C.",
+   "grantor": "B. H. Grube",
+   "kind": "R.D.",
+   "inst_date": "2 19 48",
+   "file_date": "3 11 48",
+   "file_time": "",
+   "book": "53",
+   "page": "627",
+   "remarks": "N/2 Sec 35, Blk 35, T-3-N"
+  },
+  {
+   "grantee": "Bowden, R.C.",
+   "grantor": "Carson Echols, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "1 7 50",
+   "file_date": "3 22 50",
+   "file_time": "",
+   "book": "17",
+   "page": "609",
+   "remarks": "Labor 20, League 264, Kent Co School Ld; 177.12 acres"
+  },
+  {
+   "grantee": "Bowden, R.C.",
+   "grantor": "Carson Echols, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "1 7 50",
+   "file_date": "3 22 50",
+   "file_time": "",
+   "book": "17",
+   "page": "602",
+   "remarks": "Labor 6, League 263, Kent Co Sch Ld; 177.12 acres"
+  },
+  {
+   "grantee": "Bowden, R.C.",
+   "grantor": "Carson Echols, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "1 7 50",
+   "file_date": "3 22 50",
+   "file_time": "",
+   "book": "17",
+   "page": "605",
+   "remarks": "Labor 10, League 264, Kent Co Sch Ld; 177.12 acres"
+  },
+  {
+   "grantee": "Boyd, Emmitt",
+   "grantor": "J. C. Moore, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "7 14 49",
+   "file_date": "4 21 50",
+   "file_time": "",
+   "book": "18",
+   "page": "132",
+   "remarks": "Lots 1+2, B-7, Ackerly"
+  },
+  {
+   "grantee": "Boyd, Emmitt",
+   "grantor": "D. L. Rasberry, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "7 14 49",
+   "file_date": "4 21 50",
+   "file_time": "",
+   "book": "18",
+   "page": "136",
+   "remarks": "Lots 7+8, B-19, Ackerly"
+  },
+  {
+   "grantee": "Bowden, R.C.",
+   "grantor": "Carson Echols, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "1 7 50",
+   "file_date": "5 9 50",
+   "file_time": "",
+   "book": "18",
+   "page": "237",
+   "remarks": "Labor 19, League 264, Kent Co Sch Land; 177.12 acres"
+  },
+  {
+   "grantee": "Bowden, R.C.",
+   "grantor": "Carson Echols, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "1 7 50",
+   "file_date": "5 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "247",
+   "remarks": "Labor 5, League 263, Kent Co Sch Ld; 177.12 acres"
+  },
+  {
+   "grantee": "Bowden, R.C.",
+   "grantor": "Carson Echols, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "1 7 50",
+   "file_date": "5 11 50",
+   "file_time": "",
+   "book": "18",
+   "page": "259",
+   "remarks": "Labor 1, League 264, Kent Co School Land; 177.12 acres"
+  },
+  {
+   "grantee": "Bowen, Trustee, C. F.",
+   "grantor": "C. F. Sears",
+   "kind": "Roy D.",
+   "inst_date": "8 23 50",
+   "file_date": "8 25 50",
+   "file_time": "",
+   "book": "58",
+   "page": "619",
+   "remarks": "Several tracts, See Record"
+  },
+  {
+   "grantee": "Bowden, R.C.",
+   "grantor": "County of Kent",
+   "kind": "Sub of/Agree",
+   "inst_date": "9 11 50",
+   "file_date": "10 23 50",
+   "file_time": "",
+   "book": "19",
+   "page": "514",
+   "remarks": "Labor 20, League 264, Kent Co. Sch. Land"
+  },
+  {
+   "grantee": "Bozeman, J. R.",
+   "grantor": "D. E. Richards, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "2 23 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "22",
+   "page": "5",
+   "remarks": "S/2, Sec 41, B-36, T-4N"
+  },
+  {
+   "grantee": "Bozeman, J. R.",
+   "grantor": "Earl Neald, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "2 24 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "22",
+   "page": "11",
+   "remarks": "SW/4, Sec 6, B-36, T-3N"
+  },
+  {
+   "grantee": "Bozeman, J. R.",
+   "grantor": "E. L. Richards",
+   "kind": "O,G+M L.",
+   "inst_date": "2 23 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "21",
+   "page": "194",
+   "remarks": "W/2, Sec 44, B-36, T-4N"
+  },
+  {
+   "grantee": "Bozeman, J. R.",
+   "grantor": "E. E. Richards, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "2 23 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "22",
+   "page": "18",
+   "remarks": "E/2, Sec 44, B-36, T-4N"
+  },
+  {
+   "grantee": "Bozeman, J. R.",
+   "grantor": "N. G. Braden",
+   "kind": "O,G+M L.",
+   "inst_date": "2 22 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "21",
+   "page": "188",
+   "remarks": "S/20 of N/2, Sec 42, B-36, T-4N"
+  },
+  {
+   "grantee": "Bozeman, J. R.",
+   "grantor": "Carl Rountree, et al",
+   "kind": "O,G+M L.",
+   "inst_date": "3 5 51",
+   "file_date": "5 21 51",
+   "file_time": "",
+   "book": "22",
+   "page": "235",
+   "remarks": "S/2, Sec 44, B-35, T-4N"
+  },
+  {
+   "grantee": "Bozeman, J. R.",
+   "grantor": "D. E. Richards et ux",
+   "kind": "Lease",
+   "inst_date": "3 16 51",
+   "file_date": "7 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "115",
+   "remarks": "E/2, Sec 44, B-36, T-4-N"
+  },
+  {
+   "grantee": "Bozeman, J. R.",
+   "grantor": "D. E. Richards et al",
+   "kind": "Rental Div. Order",
+   "inst_date": "3 16 51",
+   "file_date": "7 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "119",
+   "remarks": "E/2, Sec 44, B-36, T-4-N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 27. Columns include Description of Land and No. of Acres. No filing times column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2234,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

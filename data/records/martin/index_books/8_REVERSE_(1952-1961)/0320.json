@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 320,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Public, the",
+   "grantor": "Charlie Brewer, et al",
+   "kind": "Affid. of Heirship",
+   "inst_date": "9 9 61",
+   "file_date": "10 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "323",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Lenorah B. Epley",
+   "kind": "Affid.",
+   "inst_date": "10 10 61",
+   "file_date": "10 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "345",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Murray Cook",
+   "kind": "Affid.",
+   "inst_date": "10 12 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "398",
+   "remarks": "SE-14, Sec. 14, B-35, T-3N"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Jack Hale, et al",
+   "kind": "Affid.",
+   "inst_date": "10 19 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "399",
+   "remarks": "SE-14, Sec. 31, B-34, T-3N"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "E. F. Ray",
+   "kind": "Affid.",
+   "inst_date": "10 13 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "401",
+   "remarks": "SE pt., Sur. 42, B-34, T-3N"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Vida E. Hale",
+   "kind": "Affid.",
+   "inst_date": "10 3 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "402",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "J. E. Hale, et al",
+   "kind": "Affid.",
+   "inst_date": "10 20 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "404",
+   "remarks": "Sec. 42, B-34, T-3N"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "J. C. Mott",
+   "kind": "Affid.",
+   "inst_date": "10 6 61",
+   "file_date": "10 31 61",
+   "file_time": "",
+   "book": "86",
+   "page": "425",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Ira Glosscock, Jr.",
+   "kind": "Affid.",
+   "inst_date": "10 4 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "86",
+   "page": "435",
+   "remarks": "N 1/2, Sec. 3, B-35, T-1N"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Alotta Puckett Mock",
+   "kind": "Affid.",
+   "inst_date": "11 3 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "86",
+   "page": "447",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Charlie E. Christopher, et al",
+   "kind": "Proof of Heirship",
+   "inst_date": "10 31 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "86",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Loy Chesser",
+   "kind": "Affid.",
+   "inst_date": "11 6 61",
+   "file_date": "11 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "454",
+   "remarks": "SW 1/4, Sec. 12, B-36, T-1S"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Clara McAdams",
+   "kind": "Statement",
+   "inst_date": "8 24 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "465",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "George W. Dabney",
+   "kind": "Affid.",
+   "inst_date": "11 15 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "520",
+   "remarks": "Lot 4, B-1, Belvue Addn."
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "T. W. Thomas Sr., et al",
+   "kind": "Affid. Homestead Designation",
+   "inst_date": "8 29 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "543",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Larry Shaw, et ux",
+   "kind": "Affid.",
+   "inst_date": "11 17 61",
+   "file_date": "11 18 61",
+   "file_time": "",
+   "book": "86",
+   "page": "568",
+   "remarks": "E 200 ac. of N 1/2, Sec. 17, B-35, T-3N"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Marlene Jeanette O'Bannon, et al",
+   "kind": "Affid. of Heirship",
+   "inst_date": "11 22 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "86",
+   "page": "570",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Martin L. Gibson, et al",
+   "kind": "Affid.",
+   "inst_date": "12 5 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, the",
+   "grantor": "Martin L. Gibson, et al",
+   "kind": "Affid. with Wills attached",
+   "inst_date": "11 15 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "26",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "",
+   "grantor": "A. J. Nolen",
+   "kind": "Affid. of Heirship",
+   "inst_date": "12 20 61",
+   "file_date": "12 20 61",
+   "file_time": "",
+   "book": "87",
+   "page": "103",
+   "remarks": "Labor 1, League 259, Borden Co. School land"
+  }
+ ],
+ "notes": "Page 111, Martin County Texas. Heading 'DIRECT' struck out and 'REVERSE' written above; GRANTOR/GRANTEE headings corrected by hand. Grantee 'Public, the' with ditto marks for subsequent rows; last row grantee blank. No time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2008,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

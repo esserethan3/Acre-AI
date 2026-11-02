@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 299,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "J. O. Reese",
+   "kind": "Change Deposit",
+   "inst_date": "4 24 47",
+   "file_date": "5 1 47",
+   "file_time": "",
+   "book": "12",
+   "page": "563",
+   "remarks": "all Sec. 36, T-3-N, T+P Ry Co. Sur."
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "A. J. Pirkle",
+   "kind": "Change Deposit",
+   "inst_date": "6 30 47",
+   "file_date": "7 3 47",
+   "file_time": "",
+   "book": "12",
+   "page": "612-3",
+   "remarks": "200a Sec 66, Blk. D, Bauer + Cockrell Sur."
+  },
+  {
+   "grantee": "Standolind Oil + Gas Co",
+   "grantor": "Geo. S. Turner",
+   "kind": "assign. O+G L.",
+   "inst_date": "3 27 47",
+   "file_date": "7 14 47",
+   "file_time": "",
+   "book": "12",
+   "page": "618-19",
+   "remarks": "N/2 SE/4 Sec 18, Blk 36, T-2-N."
+  },
+  {
+   "grantee": "Standolind Oil + Gas Co",
+   "grantor": "Geo. S. Turner",
+   "kind": "assign. O+G L.",
+   "inst_date": "3 6 47",
+   "file_date": "7 14 47",
+   "file_time": "",
+   "book": "12",
+   "page": "617-18",
+   "remarks": "NE/4 Sec 5, Blk 36, T-2-N."
+  },
+  {
+   "grantee": "Standolind Oil + Gas Co",
+   "grantor": "Geo. S. Turner",
+   "kind": "assign. O+G L.",
+   "inst_date": "3 6 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "619-20",
+   "remarks": "SE/4 Sec 17, Blk 36, T-2-N."
+  },
+  {
+   "grantee": "Standolind Oil + Gas Co",
+   "grantor": "Geo. S. Turner",
+   "kind": "assign. O+G L.",
+   "inst_date": "3 6 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "621-22",
+   "remarks": "S/2 Sec 9, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Standolind Oil + Gas Co",
+   "grantor": "Geo. S. Turner",
+   "kind": "assign. O+G L.",
+   "inst_date": "3 6 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "622-3",
+   "remarks": "NE/4 Sec 17, Blk 36, T-2-N."
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Federal Bank-Houston",
+   "kind": "S. of L. to O.G+M.L.",
+   "inst_date": "5 20 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "104-5",
+   "remarks": "Sec 26-Blk-35-Twp. 3-N."
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "W. R. Miller",
+   "kind": "O.G+M.L.",
+   "inst_date": "9 16 47",
+   "file_date": "9 30 47",
+   "file_time": "",
+   "book": "13",
+   "page": "131",
+   "remarks": "NW/4 Sec 41, Blk 34, 3-N."
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Erva Robertson etc",
+   "kind": "O.G+M.L.",
+   "inst_date": "8 20 47",
+   "file_date": "9 30 47",
+   "file_time": "",
+   "book": "13",
+   "page": "134",
+   "remarks": "NW/4 Sec 24, Blk 35, 3-N."
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Albert Grantham et al",
+   "kind": "Subjection",
+   "inst_date": "8 1947",
+   "file_date": "10 2 47",
+   "file_time": "",
+   "book": "13",
+   "page": "149-50",
+   "remarks": "Sec 43 Blk 34 Twp. 3-No T&P."
+  },
+  {
+   "grantee": "Sun Oil Co",
+   "grantor": "A. B. Hapos etrel",
+   "kind": "O.G+M.L.",
+   "inst_date": "8 19 47",
+   "file_date": "10 2 47",
+   "file_time": "",
+   "book": "13",
+   "page": "156-7",
+   "remarks": "Sec 43 Blk 34 Twp. 3 No. T&P Ry Co."
+  }
+ ],
+ "notes": "Page 44, General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Handwritten; some readings uncertain (e.g. grantor of last line, 'Sun Oil Company' ditto lines expanded). Date columns show instrument date above filing date in each entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1507,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

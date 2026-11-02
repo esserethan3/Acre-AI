@@ -1,0 +1,180 @@
+{
+  "generated": "2026-08-27T01:15:05",
+  "readings": {
+    "bseacd_drought_v1": {
+      "parser_id": "bseacd_drought_v1",
+      "ok": true,
+      "source_url": "https://bseacd.org/drought-status/",
+      "as_of": "2026-08-27",
+      "note": "drought-status page [HTTP 200, 103850 bytes]",
+      "current_stage": "Stage 3 Exceptional Drought",
+      "new_permit_moratorium": false,
+      "curtailment_pct": null,
+      "confidence": 0.9,
+      "evidence": "'District is in Stage 3 Exceptional Drought', effective 2025-10-01",
+      "declared_on": "2025-10-01"
+    },
+    "swtcgcd_drought_v1": {
+      "parser_id": "swtcgcd_drought_v1",
+      "ok": false,
+      "source_url": "https://www.swtcgcd.org/",
+      "as_of": "2026-08-27",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": "",
+      "declared_on": null
+    },
+    "htgcd_drought_v1": {
+      "parser_id": "htgcd_drought_v1",
+      "ok": false,
+      "source_url": "https://haysgroundwater.com/drought-management/",
+      "as_of": "2026-08-27",
+      "note": "fetch blocked (HTTP 202, 190 bytes (challenge/stub?)) \u2014 keeping verified spec value",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": "",
+      "declared_on": null
+    },
+    "eaa_cpm_v1": {
+      "parser_id": "eaa_cpm_v1",
+      "ok": true,
+      "source_url": "https://www.edwardsaquifer.org/",
+      "as_of": "2026-08-27",
+      "note": "San Antonio pool current-status widget [HTTP 200, 598939 bytes]",
+      "current_stage": "Stage 2 CPM (San Antonio Pool)",
+      "new_permit_moratorium": false,
+      "curtailment_pct": {
+        "san_antonio_pool": 30
+      },
+      "confidence": 0.9,
+      "evidence": "'30% CURRENT REDUCTION', J-17 10-day avg 641.2 ft",
+      "declared_on": null
+    },
+    "bpgcd_drought_v1": {
+      "parser_id": "bpgcd_drought_v1",
+      "ok": true,
+      "source_url": "https://www.blancogroundwatertx.gov/drought",
+      "as_of": "2026-04-16",
+      "note": "dated district press release (2026-04-16) [HTTP 200, 108926 bytes]",
+      "current_stage": "Stage 2 (Moderate Drought)",
+      "new_permit_moratorium": false,
+      "curtailment_pct": {
+        "district_goal": 10
+      },
+      "confidence": 0.85,
+      "evidence": "Drought Update 20260416 Drought Stage 2",
+      "declared_on": null
+    },
+    "ctgcd_drought_v1": {
+      "parser_id": "ctgcd_drought_v1",
+      "ok": true,
+      "source_url": "https://www.centraltexasgcd.org/",
+      "as_of": "2026-08-27",
+      "note": "stage taken from a district ANNOUNCEMENT, not a live status widget; the post carries no publish date, so it cannot be aged against the drought TTL \u2014 treat as evidence of the current stage, not proof [HTTP 200, 276225 bytes]",
+      "current_stage": "Stage 2 (Moderate)",
+      "new_permit_moratorium": false,
+      "curtailment_pct": null,
+      "confidence": 0.7,
+      "evidence": "'Drought Stage from 3 to 2' (moved 3 -> 2)",
+      "declared_on": null
+    },
+    "hcuwcd_drought_v1": {
+      "parser_id": "hcuwcd_drought_v1",
+      "ok": true,
+      "source_url": "https://hcuwcd.org/",
+      "as_of": "2026-08-27",
+      "note": "district public-notices banner [HTTP 200, 207538 bytes]",
+      "current_stage": "Stage 4 Drought - Critical",
+      "new_permit_moratorium": false,
+      "curtailment_pct": {
+        "voluntary_daily_demand": 20
+      },
+      "confidence": 0.4,
+      "evidence": "public notice 'Stage 4 Drought - Critical', declared 2023-08-08; 20% reduction RECOMMENDED, not ordered",
+      "declared_on": "2023-08-08"
+    },
+    "cowcreek_drought_v1": {
+      "parser_id": "cowcreek_drought_v1",
+      "ok": false,
+      "source_url": "https://www.ccgcd.org/",
+      "as_of": "2026-08-27",
+      "note": "fetch blocked (HTTP 403) \u2014 keeping verified spec value",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": "",
+      "declared_on": null
+    },
+    "bcragd_drought_v1": {
+      "parser_id": "bcragd_drought_v1",
+      "ok": false,
+      "source_url": "https://www.bcragd.org/",
+      "as_of": "2026-08-27",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": "",
+      "declared_on": null
+    },
+    "medina_gcd_v1": {
+      "parser_id": "medina_gcd_v1",
+      "ok": false,
+      "source_url": "https://medinagwcd.org/",
+      "as_of": "2026-08-27",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": "",
+      "declared_on": null
+    },
+    "evergreen_v1": {
+      "parser_id": "evergreen_v1",
+      "ok": false,
+      "source_url": "https://www.evergreenuwcd.org/",
+      "as_of": "2026-08-27",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": "",
+      "declared_on": null
+    },
+    "comaltrinity_v1": {
+      "parser_id": "comaltrinity_v1",
+      "ok": false,
+      "source_url": "https://www.comaltrinitygcd.com/",
+      "as_of": "2026-08-27",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": "",
+      "declared_on": null
+    },
+    "guadalupe_gcd_v1": {
+      "parser_id": "guadalupe_gcd_v1",
+      "ok": false,
+      "source_url": "https://www.gcgcd.org/",
+      "as_of": "2026-08-27",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": "",
+      "declared_on": null
+    }
+  }
+}

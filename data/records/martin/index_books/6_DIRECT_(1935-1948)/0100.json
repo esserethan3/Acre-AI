@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 100,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Equitable Life Assn. Soc.",
+   "grantor": "First Natl Bk. Big Spring",
+   "kind": "Release of Lien",
+   "inst_date": "4 24 47",
+   "file_date": "6 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "172-3",
+   "remarks": "E/2 Sec 23, Blk 35 T-1-N."
+  },
+  {
+   "grantee": "A. J. Pickle",
+   "grantor": "Federal Life Ins. Co.",
+   "kind": "Rel. of V.L. & D/T",
+   "inst_date": "6 9 47",
+   "file_date": "6 25 47",
+   "file_time": "",
+   "book": "22",
+   "page": "635",
+   "remarks": "See Record: (Note) This is also indexed in D/T Record as it is Rel of D/T also of V.L."
+  },
+  {
+   "grantee": "G. W. Teague et ux",
+   "grantor": "First Natl Bk of Lamesa",
+   "kind": "Rel of Lien",
+   "inst_date": "1 21 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "23",
+   "page": "253",
+   "remarks": "Labor 24, League 259, Labor 3+4, League 260"
+  },
+  {
+   "grantee": "Leo W. Kang",
+   "grantor": "First Natl Bk of Stanton",
+   "kind": "Trustee's Vd.",
+   "inst_date": "10 24 47",
+   "file_date": "11 3 47",
+   "file_time": "",
+   "book": "53",
+   "page": "411",
+   "remarks": "Lot 14 Blk 31 Stanton"
+  },
+  {
+   "grantee": "Paul R. Kang",
+   "grantor": "First Natl Bk of Stanton",
+   "kind": "Trustee's Vd.",
+   "inst_date": "10 24 47",
+   "file_date": "11 3 47",
+   "file_time": "",
+   "book": "53",
+   "page": "412",
+   "remarks": "Lots 1,2+3 Blk 19 Stanton"
+  },
+  {
+   "grantee": "D. E. Richards",
+   "grantor": "First Natl Bank of Lamesa",
+   "kind": "Bil Of L",
+   "inst_date": "10 29 47",
+   "file_date": "11 26 47",
+   "file_time": "",
+   "book": "54",
+   "page": "187-88",
+   "remarks": "E/2 of Sec 44 Blk 36 T-4-N"
+  },
+  {
+   "grantee": "E. L. Richards",
+   "grantor": "First Natl Bank of Lamesa",
+   "kind": "Bil Of L",
+   "inst_date": "11 4 47",
+   "file_date": "11 26 47",
+   "file_time": "",
+   "book": "54",
+   "page": "188-9",
+   "remarks": "Parts of Sec 44, Blk 36, Sec 6, Blk 36. T-4-N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Handwritten; several readings uncertain (kind of instrument for the Stanton lines, grantee surnames Kang/Kaag).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 924,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

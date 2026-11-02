@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 112,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Caprock Electric Coop, Inc.",
+   "grantor": "Ellsberry, Salome",
+   "kind": "R.W.E.",
+   "inst_date": "8 29 81",
+   "file_date": "1 20 82",
+   "file_time": "",
+   "book": "213",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tennaco Oil Co.",
+   "grantor": "Elrod, et ux, David",
+   "kind": "O,G&M L",
+   "inst_date": "2 16 82",
+   "file_date": "3 17 82",
+   "file_time": "",
+   "book": "215",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tennaco Oil Co., et al",
+   "grantor": "Elrod, et ux, David",
+   "kind": "Rental D/O",
+   "inst_date": "2 19 82",
+   "file_date": "4 7 82",
+   "file_time": "",
+   "book": "215",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. G. Langley, et al",
+   "grantor": "Ellison, et al, Luther F. (agent)",
+   "kind": "Lease",
+   "inst_date": "1 26 82",
+   "file_date": "4 27 82",
+   "file_time": "",
+   "book": "216",
+   "page": "319",
+   "remarks": "See Record; A-2-7"
+  },
+  {
+   "grantee": "J. C. Tubb",
+   "grantor": "Elliot, H. S.",
+   "kind": "Assgn of O.R.I.",
+   "inst_date": "8 4 82",
+   "file_date": "8 12 82",
+   "file_time": "",
+   "book": "219",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Ellis, C. B. (Inc: Anglo Resources, Inc.)",
+   "kind": "Affid",
+   "inst_date": "2 9 83",
+   "file_date": "2 9 83",
+   "file_time": "",
+   "book": "224",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Lenze",
+   "grantor": "Elston, Alfred F.",
+   "kind": "W.D.",
+   "inst_date": "6 28 83",
+   "file_date": "7 13 83",
+   "file_time": "",
+   "book": "229",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mable E. Elmore",
+   "grantor": "Elmore, et ux, Charles D.",
+   "kind": "Deed",
+   "inst_date": "6 30 83",
+   "file_date": "7 28 83",
+   "file_time": "",
+   "book": "230",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Elliott, et al, W. Doyle (Inc: Home Savings Assn)",
+   "kind": "Affid of Service",
+   "inst_date": "10 4 83",
+   "file_date": "10 6 83",
+   "file_time": "",
+   "book": "232",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lubbock Lobi-Built Homes, et al",
+   "grantor": "Elmore, et al, Charles D.",
+   "kind": "M.M.L.",
+   "inst_date": "3 24 83",
+   "file_date": "10 5 83",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald Nichols, et al",
+   "grantor": "Elam, et al, Joseph B., A-2-7",
+   "kind": "Oil Lease",
+   "inst_date": "12 2 83",
+   "file_date": "2 15 84",
+   "file_time": "",
+   "book": "237",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Forest Oil Corp",
+   "grantor": "Elrod, et al, Kathrine",
+   "kind": "O,G&M L",
+   "inst_date": "1 10 84",
+   "file_date": "2 22 84",
+   "file_time": "",
+   "book": "237",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Forest Oil Corp.",
+   "grantor": "Elrod, Kathrine",
+   "kind": "O,G&M Lse",
+   "inst_date": "1 10 84",
+   "file_date": "2 22 84",
+   "file_time": "",
+   "book": "237",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Forest Oil Corp.",
+   "grantor": "Elrod, Joe",
+   "kind": "O,G&M Lse",
+   "inst_date": "1 10 84",
+   "file_date": "2 22 84",
+   "file_time": "",
+   "book": "237",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Forest Oil Corp.",
+   "grantor": "Elrod, David E.",
+   "kind": "O,G&M Lse",
+   "inst_date": "1 10 84",
+   "file_date": "2 22 84",
+   "file_time": "",
+   "book": "237",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florence Marie Hall",
+   "grantor": "Elam, et al, Joseph B. A-1-F",
+   "kind": "Release of other Hydrocarbon Sec.",
+   "inst_date": "2 9 84",
+   "file_date": "3 1 84",
+   "file_time": "",
+   "book": "237",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florence Marie Hall",
+   "grantor": "Elam, et al, Joseph B A-1-F",
+   "kind": "Release of Lease",
+   "inst_date": "2 9 84",
+   "file_date": "3 1 84",
+   "file_time": "",
+   "book": "237",
+   "page": "727",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark E. Payne",
+   "grantor": "Elrod, et al, Joseph",
+   "kind": "D&M L",
+   "inst_date": "8 9 83",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark E. Payne",
+   "grantor": "Elrod, et al, David E.",
+   "kind": "D&M L",
+   "inst_date": "8 9 83",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark E. Payne",
+   "grantor": "Elrod, et al, Kathrine",
+   "kind": "D&M L",
+   "inst_date": "8 9 83",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. Louis Renaud",
+   "grantor": "Elliott, Judy Carol",
+   "kind": "Ratf R&L",
+   "inst_date": "11 16 84",
+   "file_date": "11 26 84",
+   "file_time": "",
+   "book": "248",
+   "page": "300",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds \u2014 Martin County, Texas; page number 5. Columns also include Description of Land, No. of Acres (all blank). Entries are handwritten, many readings uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2167,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

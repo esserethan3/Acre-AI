@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 62,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Currie, et al, Robert W., Ind. Exec.",
+   "grantor": "Phillips Petroleum Corp.",
+   "kind": "Ltd. Rel. of Release O,G+M",
+   "inst_date": "1 28 79",
+   "file_date": "2 5 79",
+   "file_time": "",
+   "book": "183",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, et al, R.W.",
+   "grantor": "Amoco Prod. Co., by A-I-F, et al",
+   "kind": "Release O,G+M",
+   "inst_date": "5 24 79",
+   "file_date": "5 30 79",
+   "file_time": "",
+   "book": "185",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Frances Bush, Trustee",
+   "grantor": "Frances Bush Cunningham, Trustee, et al",
+   "kind": "Decl. amend. Mort. + Cont. Trust",
+   "inst_date": "1 21 80",
+   "file_date": "3 21 80",
+   "file_time": "",
+   "book": "194",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, John Blythe, Beneficiary",
+   "grantor": "Frances Bush Cunningham, Trustee, et al",
+   "kind": "Decl. amend. Mort. + Cont. Trust",
+   "inst_date": "1 21 80",
+   "file_date": "3 21 80",
+   "file_time": "",
+   "book": "194",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Lee Rose, Beneficiary",
+   "grantor": "Frances Bush Cunningham, Trustee, et al",
+   "kind": "Decl. amend. Mort. + Cont. Trust",
+   "inst_date": "1 21 80",
+   "file_date": "3 21 80",
+   "file_time": "",
+   "book": "194",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curry, et al, Michel E.",
+   "grantor": "W. C. Blanks",
+   "kind": "Assgn. Partial O&G",
+   "inst_date": "3 27 80",
+   "file_date": "5 5 80",
+   "file_time": "",
+   "book": "196",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, et ux, James R.",
+   "grantor": "Geo. Bec, as Defined Benefit Pension Plan",
+   "kind": "Partial Assgn. O&G",
+   "inst_date": "5 1 80",
+   "file_date": "8 12 80",
+   "file_time": "",
+   "book": "199",
+   "page": "630",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, Cunningham Oil Co., Grafe, d/b/a",
+   "grantor": "C. A. Nichols, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "2 13 81",
+   "file_date": "3 20 81",
+   "file_time": "",
+   "book": "205",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curnutt, etal, James W.",
+   "grantor": "Stringer Joint Venture DBA Stringer Oil & Gas, etal",
+   "kind": "Assign. of O,G & M Lse. Acre.",
+   "inst_date": "4 29 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "234",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curnutt, etal, James W.",
+   "grantor": "Stringer Joint Venture DBA Stringer Oil & Gas, etal",
+   "kind": "Assign. of O,G & M Lse. Acre.",
+   "inst_date": "4 29 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "238",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curnutt, etal, James W.",
+   "grantor": "P. D. Martin",
+   "kind": "Assign. of O,G & M Lse. Acre.",
+   "inst_date": "5 1 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curnutt, et al, James W.",
+   "grantor": "Stringer Joint Venture d/b/a Stringer Oil + Gas, et al",
+   "kind": "C/N Lease cont",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, et al, James R.",
+   "grantor": "Britton Management Corp",
+   "kind": "Stip & Int",
+   "inst_date": "8 1 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curle, et ux, Albert S.",
+   "grantor": "K & S Land Co., Inc.",
+   "kind": "W.D.",
+   "inst_date": "8 28 81",
+   "file_date": "9 3 81",
+   "file_time": "",
+   "book": "210",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cuneo, Trustee, Francis J. Jr.",
+   "grantor": "Francis J. Cuneo, successor trustee, etal",
+   "kind": "Roy. Ded",
+   "inst_date": "2 28 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "84",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas, page 59. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Handwriting is hard to read; several names and kinds are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1800,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

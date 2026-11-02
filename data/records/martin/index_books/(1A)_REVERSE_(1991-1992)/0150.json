@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 150,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Letcher, et al, Howard, Trustee",
+   "grantor": "River Oaks Trust Co. Admin, etal",
+   "kind": "Deed, Assign, BOS & Conv",
+   "inst_date": "5 1 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, Margaret Strozier",
+   "grantor": "Rosamunde S. Stewart",
+   "kind": "W.D. Gift Deed",
+   "inst_date": "10 18 90",
+   "file_date": "6 14 91",
+   "file_time": "",
+   "book": "6",
+   "page": "730",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, James B",
+   "grantor": "Charles B. Lewis, etal",
+   "kind": "Rel & Lien",
+   "inst_date": "7 17 91",
+   "file_date": "7 24 91",
+   "file_time": "",
+   "book": "8",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, Charles B",
+   "grantor": "Stanton Nat'l Bank",
+   "kind": "Partial Rel & Lien",
+   "inst_date": "7 17 91",
+   "file_date": "7 24 91",
+   "file_time": "",
+   "book": "8",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewas, Earl",
+   "grantor": "Prime Energy Management Corp. etal",
+   "kind": "Lse. P/A",
+   "inst_date": "10 8 91",
+   "file_date": "10 30 91",
+   "file_time": "",
+   "book": "11",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, Margaret Strozier",
+   "grantor": "Rosamunde Strozier Stewart",
+   "kind": "W.D. Gift Deed",
+   "inst_date": "10 18 90",
+   "file_date": "4 27 92",
+   "file_time": "",
+   "book": "17",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lively, etal, B.D.",
+   "grantor": "Coseka Resources Ltd, etal",
+   "kind": "Corr. to Assign.",
+   "inst_date": "7 17 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "549",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records, Martin County, Texas; page number 9. Columns include Description of Land (filled 'See Record') and No. of Acres (blank). Remaining lines blank. Hole-punch marks at left.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5311,
+  "output_tokens": 813,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

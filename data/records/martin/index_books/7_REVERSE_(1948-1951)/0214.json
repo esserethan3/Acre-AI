@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 214,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Norsworthy, Clarence",
+   "grantor": "W. B. Collins",
+   "kind": "M.D.",
+   "inst_date": "2 28 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "67",
+   "remarks": "S/138 ac of W/278 ac of Sec. 47, Blk 34-T-3N; 138 acres"
+  },
+  {
+   "grantee": "Norsworthy, Clarence",
+   "grantor": "W. B. Collins",
+   "kind": "M.D.",
+   "inst_date": "2 28 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "68",
+   "remarks": "N/140 of W/278 ac - Sec. 47, Blk 34-T-3N; 140 acres"
+  },
+  {
+   "grantee": "Norsworthy, Clarence",
+   "grantor": "W. B. Collins",
+   "kind": "M.D.",
+   "inst_date": "2 28 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "69",
+   "remarks": "NW/4 Sec. 37, B-35-T-3N; 160 acres"
+  },
+  {
+   "grantee": "Norsworthy, Clarence",
+   "grantor": "W. B. Collins",
+   "kind": "M.D.",
+   "inst_date": "2 28 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "70",
+   "remarks": "E/2 Sec. 36, B-35-T-3N; 320 acres"
+  },
+  {
+   "grantee": "Norsworthy, Clarence",
+   "grantor": "W. B. Collins",
+   "kind": "M.D.",
+   "inst_date": "2 28 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "72",
+   "remarks": "W/2 & NE/4 of Sec. 31-B-34-T-3N; 480 acres"
+  },
+  {
+   "grantee": "Nolen, A. J.",
+   "grantor": "Borden County",
+   "kind": "Ref-N.L.",
+   "inst_date": "6 16 48",
+   "file_date": "6 23 48",
+   "file_time": "",
+   "book": "54",
+   "page": "569",
+   "remarks": "Labor 1, League 259; 190.42 acres"
+  },
+  {
+   "grantee": "Norman, Ruby Stone",
+   "grantor": "Estate of Annie Stone, Dec'd",
+   "kind": "Cert. Copy Pr. Proc.",
+   "inst_date": "11 24 48",
+   "file_date": "12 10 48",
+   "file_time": "",
+   "book": "55",
+   "page": "410",
+   "remarks": ""
+  },
+  {
+   "grantee": "Norwood, Mary E.",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel-OtG L",
+   "inst_date": "2 14 49",
+   "file_date": "2 17 49",
+   "file_time": "",
+   "book": "15",
+   "page": "570",
+   "remarks": "Sec. 26, B-35, T-3N"
+  },
+  {
+   "grantee": "Norton Estate, Eckstein",
+   "grantor": "Plymouth Oil Co.",
+   "kind": "Rel-OtG L",
+   "inst_date": "3 17 49",
+   "file_date": "6 14 49",
+   "file_time": "",
+   "book": "16",
+   "page": "381",
+   "remarks": "See O&G Lease Record Vol. 8 Page 356-9; 160 acres"
+  },
+  {
+   "grantee": "Nolen, A. J., Jr.",
+   "grantor": "Mattie Mary Nolen",
+   "kind": "Q.C.D.",
+   "inst_date": "10 4 50",
+   "file_date": "11 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "526",
+   "remarks": "Labor 1 Leag 259 Borden Co Sch Ld."
+  },
+  {
+   "grantee": "Nolte, et al, Wm. J.",
+   "grantor": "Standard Oil & Gas Co.",
+   "kind": "Power of atty",
+   "inst_date": "1 2 51",
+   "file_date": "2 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "175",
+   "remarks": ""
+  },
+  {
+   "grantee": "Nordan, L. A.",
+   "grantor": "Harold D. Herndon",
+   "kind": "Roy. D.",
+   "inst_date": "2 23 51",
+   "file_date": "3 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "315",
+   "remarks": "E/2, Sec. 9, B-35, T-1S"
+  },
+  {
+   "grantee": "Nordan, L. A.",
+   "grantor": "Harold D. Herndon",
+   "kind": "Roy. D.",
+   "inst_date": "3 21 51",
+   "file_date": "3 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "26",
+   "remarks": "Sec. 30, B-35, T-1N"
+  },
+  {
+   "grantee": "Nordan, L. A.",
+   "grantor": "W. A. Howe",
+   "kind": "Roy. D.",
+   "inst_date": "3 29 51",
+   "file_date": "4 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "94",
+   "remarks": "Sec. 12, B-39, T-1N"
+  },
+  {
+   "grantee": "Noack, Will",
+   "grantor": "C. C. Forrest, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "7 14 51",
+   "file_date": "7 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "549",
+   "remarks": "E/80, W/160 of N/2, Sec. 46, B-36"
+  },
+  {
+   "grantee": "Nowlin, Claude N.",
+   "grantor": "T. J. Holloway, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 1 51",
+   "file_date": "9 5 51",
+   "file_time": "",
+   "book": "64",
+   "page": "69",
+   "remarks": "N/2 of NW/4, B-7, Tinsham Addn"
+  },
+  {
+   "grantee": "Nordan and Company",
+   "grantor": "L. A. Nordan",
+   "kind": "Min Cony",
+   "inst_date": "10 2 51",
+   "file_date": "10 6 51",
+   "file_time": "",
+   "book": "64",
+   "page": "192",
+   "remarks": "Sec. 12, B-39, T-1N"
+  }
+ ],
+ "notes": "Page 59, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Surname/Given name columns; Description of Land and No. of Acres columns included in remarks. No filing time column. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1982,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

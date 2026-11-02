@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 60,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Carr, Maurice L.",
+   "kind": "Assign. ORRI.",
+   "inst_date": "9 27 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "532",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Carlson, Donna L.",
+   "kind": "Assign. ORRI.",
+   "inst_date": "8 27 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "533",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Eagle Oil & Gas Co.",
+   "grantor": "Carlson, et al, Burton G., Co-trustee",
+   "kind": "Misc. Rec. OR Ratification Comm. Deed",
+   "inst_date": "7 24 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "158",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ollie White, Gdn, etal",
+   "grantor": "Carlin, et al, Paul C., E-2-7",
+   "kind": "Rel. Lease",
+   "inst_date": "10 15 84",
+   "file_date": "10 30 84",
+   "file_time": "",
+   "book": "247",
+   "page": "175",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 41 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Two lines (Campbell, et al, N. Scott, Partner to John J. Darr, Misc. Participating, filed 10 25 84, Book 247 pages 29 and 31) are struck through and marked 'Error', so they are omitted. Handwritten readings of some names and instrument kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 585,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

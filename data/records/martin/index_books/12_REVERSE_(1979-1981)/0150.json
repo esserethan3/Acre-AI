@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 150,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hair, et al, C.N., Jr.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign. O&G M L",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, Shelly Furr",
+   "grantor": "Henry Petroleum, Corp.",
+   "kind": "Assign O&G M L",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, Lazelle Sorrell",
+   "grantor": "Ruby Sorrell Hall, Indep. Exec., et al",
+   "kind": "Coll. N. D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haggard, et ux, J. Alex",
+   "grantor": "Willie Mae Howell",
+   "kind": "WD",
+   "inst_date": "8 21 81",
+   "file_date": "8 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haley, Richard C., Jr.",
+   "grantor": "Dan Saunders, Sheriff Martin Co., Texas",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "10 26 81",
+   "file_time": "",
+   "book": "211",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, Florence Marie",
+   "grantor": "John L. Cox",
+   "kind": "Desig. of Pooled Unit",
+   "inst_date": "10 30 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, Nettie a/k/a Elizabeth Rose Hale",
+   "grantor": "Lynn D. Durham, Trustee, et al",
+   "kind": "Release of O&G L",
+   "inst_date": "10 16 81",
+   "file_date": "12 1 81",
+   "file_time": "",
+   "book": "212",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haggard, et al, Robert F.",
+   "grantor": "Reagan State Bank, et al",
+   "kind": "Appoint. of Sub. Trustee",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haggard, et al, Kenneth R.",
+   "grantor": "Reagan State Bank, et al",
+   "kind": "Appoint. of Sub. Trustee",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haggard, et al, Robert I.",
+   "grantor": "Reagan State Bank, et al",
+   "kind": "Appoint. of Sub. Trustee",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 51 of Reverse General Index to Deeds, Martin County, Texas. Columns are Grantee surname/given, Grantor, Description of Land (\"See Record\"), No. of Acres (blank), Kind of Instrument, dates, Book, Page. No hour/min columns. Remaining lines blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1195,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

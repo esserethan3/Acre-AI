@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 118,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eiland, et al, Paige",
+   "grantor": "John Edward Epley, Indep Exec, et al",
+   "kind": "W.D",
+   "inst_date": "2 2 82",
+   "file_date": "2 3 82",
+   "file_time": "",
+   "book": "213",
+   "page": "761",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Paige",
+   "grantor": "Paige Eiland, et al",
+   "kind": "M.M. Lien",
+   "inst_date": "6 7 82",
+   "file_date": "6 15 82",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "745",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, Aux, Walter Paige",
+   "grantor": "D.B. Keaton et ux",
+   "kind": "W.D",
+   "inst_date": "8 11 82",
+   "file_date": "8 11 82",
+   "file_time": "",
+   "book": "219",
+   "page": "181",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Paige",
+   "grantor": "First Natl Bank Stanton",
+   "kind": "Rel of Lien",
+   "inst_date": "10 25 82",
+   "file_date": "10 29 82",
+   "file_time": "",
+   "book": "221",
+   "page": "555",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eidson, Buck P, Dec'd, Est of",
+   "grantor": "Dan Saunders",
+   "kind": "W.D",
+   "inst_date": "11 16 82",
+   "file_date": "11 18 82",
+   "file_time": "",
+   "book": "222",
+   "page": "192",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Paige, Trustee",
+   "grantor": "Leonard Brown et ux",
+   "kind": "W.D",
+   "inst_date": "2 15 83",
+   "file_date": "2 17 83",
+   "file_time": "",
+   "book": "225",
+   "page": "185",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Paige",
+   "grantor": "Mary Helena Babbitt",
+   "kind": "W.D",
+   "inst_date": "2 15 83",
+   "file_date": "2 23 83",
+   "file_time": "",
+   "book": "225",
+   "page": "353",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Amelia Elaine",
+   "grantor": "L.C. Hazlewood et al",
+   "kind": "Mineral Deed",
+   "inst_date": "4 22 83",
+   "file_date": "5 2 83",
+   "file_time": "",
+   "book": "227",
+   "page": "545",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eidson, Buck P, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Ct Probate Proceedings",
+   "inst_date": "10 28 83",
+   "file_date": "11 2 83",
+   "file_time": "",
+   "book": "233",
+   "page": "580",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eidson, Dec'd, Leta B.",
+   "grantor": "In Re: Est of",
+   "kind": "Ct Probate Proceedings",
+   "inst_date": "1 10 84",
+   "file_date": "1 23 84",
+   "file_time": "",
+   "book": "236",
+   "page": "260",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eidson, Dec'd, Leta B",
+   "grantor": "In Re Est of",
+   "kind": "Ct Probate Proceedings",
+   "inst_date": "1 16 84",
+   "file_date": "1 23 84",
+   "file_time": "",
+   "book": "236",
+   "page": "273",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, Walter Paige",
+   "grantor": "Guy Vernon Eiland",
+   "kind": "W.D.",
+   "inst_date": "2 - 84",
+   "file_date": "2 24 84",
+   "file_time": "",
+   "book": "237",
+   "page": "645",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eidson, et al, Buck P.",
+   "grantor": "Cities Service Oil & Gas Corp, et al",
+   "kind": "Rel of O&GL",
+   "inst_date": "1 16 84",
+   "file_date": "3 30 84",
+   "file_time": "",
+   "book": "238",
+   "page": "723",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Paige, Trustee",
+   "grantor": "R.O. Anderson Trustee et al, In Re: Nettie Millhollon Col Trust Est",
+   "kind": "Amended Designation of Trustee",
+   "inst_date": "4 10 84",
+   "file_date": "4 11 84",
+   "file_time": "",
+   "book": "239",
+   "page": "227",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Amelia Elaine",
+   "grantor": "L.C. Hazlewood, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "5 28 84",
+   "file_date": "6 1 84",
+   "file_time": "",
+   "book": "241",
+   "page": "271",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Amelia Elaine",
+   "grantor": "L.C. Hazlewood, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "5 28 84",
+   "file_date": "6 1 84",
+   "file_time": "",
+   "book": "241",
+   "page": "273",
+   "remarks": ""
+  },
+  {
+   "grantee": "Egan, Margaret Townsend, Dec'd",
+   "grantor": "Est of",
+   "kind": "Ct Probate Proceedings",
+   "inst_date": "8 2 84",
+   "file_date": "8 13 84",
+   "file_time": "",
+   "book": "244",
+   "page": "207",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, et al, Paige, Trustee",
+   "grantor": "Suzanne B. Douglas, et al",
+   "kind": "W.D.",
+   "inst_date": "9 20 84",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "703",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, William C.",
+   "grantor": "Fay Bullard",
+   "kind": "Mineral Deed",
+   "inst_date": "11 19 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "535",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 3 of Reverse General Index to Deeds, Martin County, Texas. One line (after the Amelia Elaine entry) is struck through and marked 'Error' (Book 230 page 309, filed 8 1 83); omitted. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1947,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

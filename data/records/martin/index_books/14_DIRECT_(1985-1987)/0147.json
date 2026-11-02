@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 147,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ronald D Gilbreath, etal See Record",
+   "grantor": "Gilbreath, Mary Lou",
+   "kind": "Power of Atty",
+   "inst_date": "10 22 87",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "523",
+   "remarks": ""
+  },
+  {
+   "grantee": "American Trading + Production Co. See Record",
+   "grantor": "Gilmer, Joe D.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 29 85",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "543",
+   "remarks": ""
+  },
+  {
+   "grantee": "American Trading + Production Co. See Record",
+   "grantor": "Gilmer, Joe D.",
+   "kind": "Assign O&G L",
+   "inst_date": "12 27 85",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "545",
+   "remarks": ""
+  },
+  {
+   "grantee": "American Trading + Production Co. See Record",
+   "grantor": "Gilmer, Joe D.",
+   "kind": "Assign O&G L",
+   "inst_date": "12 27 85",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "547",
+   "remarks": ""
+  },
+  {
+   "grantee": "American Trading + Production Co. See Record",
+   "grantor": "Gilmer, Joe D.",
+   "kind": "Assign O&G L",
+   "inst_date": "1 15 86",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "549",
+   "remarks": ""
+  },
+  {
+   "grantee": "American Trading + Production Co. See Record",
+   "grantor": "Gilmer, Joe D.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 86",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "551",
+   "remarks": ""
+  },
+  {
+   "grantee": "American Trading + Production Co. See Record",
+   "grantor": "Gilmer, Joe D.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 86",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "553",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co, etal See Record",
+   "grantor": "Gibson, etal, Randall",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "724",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co, etal See Record",
+   "grantor": "Gibson, etal, Richard C",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "729",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co, etal See Record",
+   "grantor": "Gibson, etal, George R.",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "764",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co, etal See Record",
+   "grantor": "George, etal, Clyde",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 3 87",
+   "file_time": "",
+   "book": "290",
+   "page": "40",
+   "remarks": ""
+  },
+  {
+   "grantee": "Texas Commerce Bank NA, Trustee, etal See Record",
+   "grantor": "Gillmore, etal, Carolyn C, Ind + Trustee",
+   "kind": "Ben Conveyance Assign + Trans",
+   "inst_date": "10 1 87",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "290",
+   "page": "467",
+   "remarks": ""
+  },
+  {
+   "grantee": "Texas Commerce Bank, NA, Trustee, etal See Record",
+   "grantor": "Gillmore Oil Trust, etal, Carolyn C, Trustee",
+   "kind": "Ben Conveyance Assign + Trans",
+   "inst_date": "10 1 87",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "290",
+   "page": "469",
+   "remarks": ""
+  },
+  {
+   "grantee": "Texas Commerce Bank NA, Trustee, etal See Record",
+   "grantor": "Gillmore, etal, Frederick H., Jr.",
+   "kind": "Ben Conveyance Assign + Trans",
+   "inst_date": "10 1 87",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "290",
+   "page": "467",
+   "remarks": ""
+  },
+  {
+   "grantee": "Melvin E George, etal See Record",
+   "grantor": "George, etal, Rosa Lee Rosa Gonzales",
+   "kind": "Agree.",
+   "inst_date": "6 16 87",
+   "file_date": "11 23 87",
+   "file_time": "",
+   "book": "290",
+   "page": "583",
+   "remarks": ""
+  },
+  {
+   "grantee": "Melvin E George, etal See Record",
+   "grantor": "George, etal, Melvin E",
+   "kind": "Agree.",
+   "inst_date": "6 16 87",
+   "file_date": "11 23 87",
+   "file_time": "",
+   "book": "290",
+   "page": "583",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jans Production Co. See Record",
+   "grantor": "Gentile, etal, Paula C, Erwin",
+   "kind": "Mineral Deed",
+   "inst_date": "11 17 87",
+   "file_date": "12 1 87",
+   "file_time": "",
+   "book": "290",
+   "page": "695",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co, etal See Record",
+   "grantor": "Gibson, etal, George R.",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "766",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 35 handwritten top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Handwriting is hard to read; some names and instrument kinds are best guesses. No file time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1974,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017VXVmaj6pb2gcCaUGXDtoJ"
+ },
+ "read": "2026-10-15 04:54"
+}

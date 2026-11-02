@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 289,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oliver, et al, William B., Trust",
+   "grantor": "NCNB Tx Nat'l Bank, Trustee, et al",
+   "kind": "assign & B.O.S.",
+   "inst_date": "1 1 90",
+   "file_date": "4 12 90",
+   "file_time": "",
+   "book": "319",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver, et al Agnes C. Pthe, Trust",
+   "grantor": "NCNB Tx Nat'l Bank Trustee, et al",
+   "kind": "assign & B.O.S.",
+   "inst_date": "7 7 89",
+   "file_date": "4 12 90",
+   "file_time": "",
+   "book": "319",
+   "page": "106",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odle, et al E.C., Trustee",
+   "grantor": "E. C. Odle, Trustee, et al; Edgar Blair",
+   "kind": "Notice of Lien & Trustee Sale",
+   "inst_date": "7 25 90",
+   "file_date": "7 31 90",
+   "file_time": "",
+   "book": "321",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oden, et al, Sydnor",
+   "grantor": "In Re: Blair Energy Inc",
+   "kind": "Affid of Non-compliance etc",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver, et al, J. N.",
+   "grantor": "Adobe Drilling Prog. 1972, Ltd, et al",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oden, Sydnor",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Oil & Reassign B.O.&G.L.",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Dell, Lois L. Franklin, Decd",
+   "grantor": "Est. of",
+   "kind": "Probate Proceedings",
+   "inst_date": "12 13 90",
+   "file_date": "12 20 90",
+   "file_time": "",
+   "book": "325",
+   "page": "523",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns are Grantee (surname, given name), Grantor, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. The description column reads 'See Record' on every row. Handwriting is hard to read, so some entries are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 922,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

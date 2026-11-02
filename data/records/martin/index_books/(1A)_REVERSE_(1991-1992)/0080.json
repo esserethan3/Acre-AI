@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 80,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fair, et al, William R.",
+   "grantor": "James C. Henry",
+   "kind": "assign and BOS",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fair, et al, William R.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "7 22 91",
+   "file_date": "10 23 91",
+   "file_time": "",
+   "book": "11",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fallon, et al, Betty H.",
+   "grantor": "J. Cleo Thompson and James C. Thompson, Jr. & Pership, et al",
+   "kind": "Assign",
+   "inst_date": "6 1 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fallon, et al, Betty H.",
+   "grantor": "J. Cleo Thompson & James C. Thompson, Jr. & Pership, et al",
+   "kind": "Stipulation",
+   "inst_date": "6 1 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "381",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13. Heading: Reverse General Index to Official Public Records, Martin County, Texas. The description of land column holds 'See Record' with ditto marks on later lines; I put it in remarks. Only four lines are filled in. Grantor on the third and fourth lines and 'Pership' are uncertain readings. The kind on line 2 is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 547,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

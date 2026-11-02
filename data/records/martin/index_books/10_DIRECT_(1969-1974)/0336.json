@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 336,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Howard A Parker, et al",
+   "grantor": "Parker, et al, Howard A.",
+   "kind": "Assign. of Unit",
+   "inst_date": "8 - 72",
+   "file_date": "5 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard A Parker, et al",
+   "grantor": "Parsley, et al, Joe M.",
+   "kind": "Assign. of Unit",
+   "inst_date": "8 - 72",
+   "file_date": "5 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard A Parker, et al",
+   "grantor": "Parker, et al, Howard A.",
+   "kind": "Assign. of Unit",
+   "inst_date": "8 - 72",
+   "file_date": "5 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard A Parker, et al",
+   "grantor": "Parsley, et al, Joe M.",
+   "kind": "Assign. of Unit",
+   "inst_date": "8 - 72",
+   "file_date": "5 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp",
+   "grantor": "Parker, et al, Howard A.",
+   "kind": "Assign.",
+   "inst_date": "2 1 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp",
+   "grantor": "Parsley, et al, Joe M.",
+   "kind": "Assign.",
+   "inst_date": "2 1 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp",
+   "grantor": "Parker, et al, Howard A.",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "6 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp",
+   "grantor": "Parsley, et al, Joe M.",
+   "kind": "Assign.",
+   "inst_date": "9 1 72",
+   "file_date": "6 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jana H. Patterson",
+   "grantor": "Patterson, Tommy J.",
+   "kind": "S D",
+   "inst_date": "4 17 73",
+   "file_date": "6 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaparral Drilling Co. Inc.",
+   "grantor": "Parter, J. Rhodes",
+   "kind": "Assign.",
+   "inst_date": "10 16 73",
+   "file_date": "10 16 73",
+   "file_time": "",
+   "book": "150",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard S. Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "534",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard S. Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard S. Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard S. Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winn Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winn Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winn Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "540",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winn Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winn Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "542",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winn Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard S. Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "544",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard S. Parker",
+   "grantor": "Parker, Howard W.",
+   "kind": "Assign. O R",
+   "inst_date": "1 1 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "545",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 69 handwritten top left. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no time columns. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 2182,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

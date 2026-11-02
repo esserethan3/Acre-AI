@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 435,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ward, Elvin",
+   "grantor": "Mary Barba Neville",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "8 29 62",
+   "file_date": "8 31 62",
+   "file_time": "",
+   "book": "90",
+   "page": "133",
+   "remarks": "Lot 16, B12, Stanton"
+  },
+  {
+   "grantee": "Ward, et ux, Elvin",
+   "grantor": "Driver Truck & Implement",
+   "kind": "WD",
+   "inst_date": "8 29 62",
+   "file_date": "9 13 62",
+   "file_time": "",
+   "book": "90",
+   "page": "181",
+   "remarks": "SE1/4 Sec 14, B36, T-1-S"
+  },
+  {
+   "grantee": "Ward, et al, A. W., Jr",
+   "grantor": "A. G. Weaver",
+   "kind": "Assign. of Overriding Roy.",
+   "inst_date": "6 23 62",
+   "file_date": "9 13 62",
+   "file_time": "",
+   "book": "90",
+   "page": "183",
+   "remarks": "Labor 5, League 261, Borden Co School Land"
+  },
+  {
+   "grantee": "Ware, Thomas Kendrick, Decd.",
+   "grantor": "Est. of",
+   "kind": "& Probate Proceeding",
+   "inst_date": "2 6 64",
+   "file_date": "3 12 64",
+   "file_time": "",
+   "book": "95",
+   "page": "210",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ward, Elvin",
+   "grantor": "Edna Ward",
+   "kind": "Deed",
+   "inst_date": "6 7 65",
+   "file_date": "6 26 65",
+   "file_time": "",
+   "book": "98",
+   "page": "571",
+   "remarks": "SE1/4 Sec. 14, B.36, T-1-S"
+  },
+  {
+   "grantee": "Ward, A. C.",
+   "grantor": "The First Nat'l Bank, Big Spring, Texas",
+   "kind": "Release",
+   "inst_date": "5 21 65",
+   "file_date": "12 6 65",
+   "file_time": "",
+   "book": "MML 6",
+   "page": "45",
+   "remarks": "Lot 3, B.37, orig. Twn. of City of Stanton, Martin Co."
+  },
+  {
+   "grantee": "Ward, et ux, A. C.",
+   "grantor": "Elvin Ward",
+   "kind": "WD",
+   "inst_date": "12 20 65",
+   "file_date": "12 22 65",
+   "file_time": "",
+   "book": "100",
+   "page": "362",
+   "remarks": "Part of SE1/4 Sec. 14, B.36, T-1-S"
+  },
+  {
+   "grantee": "Ward, et ux, A. C.",
+   "grantor": "Elvin Ward",
+   "kind": "Corr. WD",
+   "inst_date": "12 20 65",
+   "file_date": "2 24 66",
+   "file_time": "",
+   "book": "101",
+   "page": "65",
+   "remarks": "Part of SE/4 of Sec. 14, B.36, T-1-S; Part of B.6 in Funk addn"
+  },
+  {
+   "grantee": "Ward, Bessie",
+   "grantor": "H. L. Shipp",
+   "kind": "Quitclaim Deed",
+   "inst_date": "10 26 67",
+   "file_date": "10 31 67",
+   "file_time": "",
+   "book": "109",
+   "page": "326",
+   "remarks": "Lot 11, Blk 37, O.T. Stanton"
+  }
+ ],
+ "notes": "Page number 51. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname column only; no time column used.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1074,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

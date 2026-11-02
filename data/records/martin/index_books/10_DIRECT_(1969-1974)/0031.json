@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 31,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kelly Bell '69 LTD",
+   "grantor": "Bell, Kelly",
+   "kind": "Assign.",
+   "inst_date": "12 15 72",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "440",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L.R. Graves, et ux",
+   "grantor": "Bell, Kelly",
+   "kind": "Release",
+   "inst_date": "8 30 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ernest W. Beam, et ux",
+   "grantor": "Beam, et ux, W.E.",
+   "kind": "W.D.",
+   "inst_date": "10 1 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eula Preston Madison, et vir",
+   "grantor": "Billingsley, et ux, John B. Jr.",
+   "kind": "W.D.",
+   "inst_date": "10 31 73",
+   "file_date": "11 1 73",
+   "file_time": "",
+   "book": "150",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eula Preston Madison, et al",
+   "grantor": "Billingsley, et ux, John B. Jr. By Trustee",
+   "kind": "W.D.",
+   "inst_date": "10 31 73",
+   "file_date": "11 1 73",
+   "file_time": "",
+   "book": "150",
+   "page": "226",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown Inc.",
+   "grantor": "Bell, et al, Emily Jane Hight",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds \u2013 Martin County, Texas. Page number 17 handwritten at top left. Cott index form, letter tabs at right edge. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 665,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

@@ -1,0 +1,212 @@
+{
+ "meta": {
+  "version": "district-producer-sheets-1",
+  "district": "Lost Pines Groundwater Conservation District",
+  "received": "2026-11-02",
+  "retrieved": "2026-11-02",
+  "request_ref": "frac24 n=23",
+  "imported": "2026-11-02",
+  "years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "layout": "one workbook a year: per producer its permit total (acre-feet a year) beside its monthly production (thousands of gallons) and the year in acre-feet, and the sheet's own totals at the foot",
+  "units": "acre-feet; the sheets' months are thousands of gallons, converted at 325,851 gallons an acre-foot as the sheets themselves convert",
+  "kept_apart": [
+   "the sheet's printed totals vs the same sums over every producer row (they differ where the printed pumped total leaves rows out; printed_pumped_total_adds says how many it adds)",
+   "permitted (what the permits allow) vs pumped (what the producers reported) vs exported (the part the sheet counts as moved out of the District)"
+  ],
+  "what_is_not_here": "no holder, permit number, well or per-producer figure \u2014 no label is read, and a sum over fewer than three producer rows is not carried; exempt wells' use is not on the sheets",
+  "is_not": "not any parcel's share, not water available to a buyer, not sustainable yield; a permitted volume is not a pumped one, and pumping under the permitted total is a fact about permits and reports, not unused water"
+ },
+ "years": {
+  "2021": {
+   "year": 2021,
+   "title": "Well Producers 2021 YTD BASED ON PERMITTED VOLUME",
+   "producer_rows": 23,
+   "producer_rows_with_a_permit_total": 22,
+   "months_with_production": 12,
+   "printed": {
+    "permitted_af_per_year": 118274.0,
+    "pumped_af": 20621.9995458047,
+    "exported_af": 5470.17497567907,
+    "pumped_share_of_permitted": 0.174357843192964
+   },
+   "from_every_producer_row": {
+    "permitted_af_per_year": 118274.0,
+    "pumped_af": 27844.674
+   },
+   "checks": {
+    "months_sum_to_year": "22 of 23",
+    "year_converts_to_acre_feet": "22 of 23",
+    "share_of_permit_matches": "22 of 23"
+   },
+   "size_distribution_of_permit_totals_af": {
+    "0-10": 0,
+    "10-50": 0,
+    "50-100": 1,
+    "100-500": 6,
+    "500-1000": 0,
+    "1000-5000": 8,
+    "5000-10000": 4,
+    "10000-": 3
+   },
+   "printed_pumped_total_adds": "17 of 23 producer rows",
+   "producer_rows_left_out_of_printed_pumped_total": 6,
+   "printed_permit_total_adds": "22 of 22 permit totals",
+   "source_file": "LPGCD_WProd2021.xls",
+   "source_sha256": "efa64bd1d789437df486c90c0fad0b6009d8544f1adae3b2cfa7d83863a849e3"
+  },
+  "2022": {
+   "year": 2022,
+   "title": "Well Producers 2022 YTD BASED ON PERMITTED VOLUME",
+   "producer_rows": 23,
+   "producer_rows_with_a_permit_total": 21,
+   "months_with_production": 12,
+   "printed": {
+    "permitted_af_per_year": 118273.0,
+    "pumped_af": 30374.3879411142,
+    "exported_af": 5839.02294913933,
+    "pumped_share_of_permitted": 0.256815908458517
+   },
+   "from_every_producer_row": {
+    "permitted_af_per_year": 118273.0,
+    "pumped_af": 31922.908
+   },
+   "checks": {
+    "months_sum_to_year": "22 of 23",
+    "year_converts_to_acre_feet": "22 of 23",
+    "share_of_permit_matches": "21 of 23"
+   },
+   "size_distribution_of_permit_totals_af": {
+    "0-10": 0,
+    "10-50": 0,
+    "50-100": 1,
+    "100-500": 6,
+    "500-1000": 0,
+    "1000-5000": 8,
+    "5000-10000": 2,
+    "10000-": 4
+   },
+   "printed_pumped_total_adds": "20 of 23 producer rows",
+   "producer_rows_left_out_of_printed_pumped_total": 3,
+   "printed_permit_total_adds": "21 of 21 permit totals",
+   "source_file": "LPGCD_WProd2022.xls",
+   "source_sha256": "16436c6437d0a3c0c9a5f9a3f16e3427be67e7e643a4ab5f85b7bbec400de46e"
+  },
+  "2023": {
+   "year": 2023,
+   "title": "Well Producers 2023 YTD BASED ON PERMITTED VOLUME",
+   "producer_rows": 23,
+   "producer_rows_with_a_permit_total": 22,
+   "months_with_production": 12,
+   "printed": {
+    "permitted_af_per_year": 136773.0,
+    "pumped_af": 32357.4683858573,
+    "exported_af": 5338.15793414782,
+    "pumped_share_of_permitted": 0.236577894656528
+   },
+   "from_every_producer_row": {
+    "permitted_af_per_year": 136773.0,
+    "pumped_af": 33477.882
+   },
+   "checks": {
+    "months_sum_to_year": "22 of 23",
+    "year_converts_to_acre_feet": "22 of 23",
+    "share_of_permit_matches": "22 of 23"
+   },
+   "size_distribution_of_permit_totals_af": {
+    "0-10": 0,
+    "10-50": 0,
+    "50-100": 1,
+    "100-500": 6,
+    "500-1000": 0,
+    "1000-5000": 8,
+    "5000-10000": 2,
+    "10000-": 5
+   },
+   "printed_pumped_total_adds": "20 of 23 producer rows",
+   "producer_rows_left_out_of_printed_pumped_total": 3,
+   "printed_permit_total_adds": "22 of 22 permit totals",
+   "source_file": "LPGCD_WProd2023.xls",
+   "source_sha256": "09f48c4f99d841fbc4f8309e18003c66cd97fb4495f195792114bf4956a72157"
+  },
+  "2024": {
+   "year": 2024,
+   "title": "Well Producers 2024 YTD BASED ON PERMITTED VOLUME",
+   "producer_rows": 25,
+   "producer_rows_with_a_permit_total": 24,
+   "months_with_production": 12,
+   "printed": {
+    "permitted_af_per_year": 153735.0,
+    "pumped_af": 32671.5654486253,
+    "exported_af": 4969.39096089931,
+    "pumped_share_of_permitted": 0.212518720191403
+   },
+   "from_every_producer_row": {
+    "permitted_af_per_year": 153735.0,
+    "pumped_af": 33829.462
+   },
+   "checks": {
+    "months_sum_to_year": "24 of 25",
+    "year_converts_to_acre_feet": "24 of 25",
+    "share_of_permit_matches": "24 of 25"
+   },
+   "size_distribution_of_permit_totals_af": {
+    "0-10": 0,
+    "10-50": 0,
+    "50-100": 1,
+    "100-500": 6,
+    "500-1000": 0,
+    "1000-5000": 9,
+    "5000-10000": 3,
+    "10000-": 5
+   },
+   "printed_pumped_total_adds": "21 of 25 producer rows",
+   "producer_rows_left_out_of_printed_pumped_total": 4,
+   "printed_permit_total_adds": "24 of 24 permit totals",
+   "source_file": "LPGCD_WProd2024.xls",
+   "source_sha256": "dbc9b9881759a9365f3457a31609c2be69c32dbf24bc2b4d62faff9412b86b60"
+  },
+  "2025": {
+   "year": 2025,
+   "title": "Well Producers 2025 YTD BASED ON PERMITTED VOLUME",
+   "producer_rows": 25,
+   "producer_rows_with_a_permit_total": 24,
+   "months_with_production": 12,
+   "printed": {
+    "permitted_af_per_year": 156790.0,
+    "pumped_af": 34444.7644199343,
+    "exported_af": 5092.32952791306,
+    "pumped_share_of_permitted": 0.219687253140725
+   },
+   "from_every_producer_row": {
+    "permitted_af_per_year": 156790.0,
+    "pumped_af": 35828.168
+   },
+   "checks": {
+    "months_sum_to_year": "24 of 25",
+    "year_converts_to_acre_feet": "24 of 25",
+    "share_of_permit_matches": "24 of 25"
+   },
+   "size_distribution_of_permit_totals_af": {
+    "0-10": 0,
+    "10-50": 0,
+    "50-100": 1,
+    "100-500": 6,
+    "500-1000": 0,
+    "1000-5000": 9,
+    "5000-10000": 3,
+    "10000-": 5
+   },
+   "printed_pumped_total_adds": "21 of 25 producer rows",
+   "producer_rows_left_out_of_printed_pumped_total": 4,
+   "printed_permit_total_adds": "24 of 24 permit totals",
+   "source_file": "LPGCD_WProd2025.xls",
+   "source_sha256": "085088311c253bde1baad6aed4610e40916d9a51b6dec55d881eb77cece44be7"
+  }
+ }
+}

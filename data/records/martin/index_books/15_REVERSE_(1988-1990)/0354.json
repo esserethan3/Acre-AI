@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 354,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rinewalt, Kent",
+   "grantor": "Lamesa Nat'l Bank, Lamesa, TX",
+   "kind": "Rel of Vendors Lien",
+   "inst_date": "2 2 88",
+   "file_date": "2 9 88",
+   "file_time": "",
+   "book": "293",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rinewalt, Lyndell",
+   "grantor": "Lamesa Nat'l Bank, Lamesa, TX",
+   "kind": "Rel of Vendors Lien",
+   "inst_date": "2 2 88",
+   "file_date": "2 9 88",
+   "file_time": "",
+   "book": "293",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rittenhouse, etal, Dale K., dba Rittenhouse Oil & Gas Co.",
+   "grantor": "Dale K. Rittenhouse d/b/a Rittenhouse Oil & Gas Co., etal",
+   "kind": "assign Salt Water Disposal Surface Lease",
+   "inst_date": "1 5 88",
+   "file_date": "2 23 88",
+   "file_time": "",
+   "book": "294",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rittenhouse, etal, Dale K. dba Rittenhouse Oil & Gas Co.",
+   "grantor": "Federal Deposit Insurance Corp as Liquidator, etal",
+   "kind": "Rel",
+   "inst_date": "5 6 88",
+   "file_date": "5 12 88",
+   "file_time": "",
+   "book": "297",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reynolds, Wilma Sidley",
+   "grantor": "Stanley Byron Reynolds",
+   "kind": "Gift Deed",
+   "inst_date": "5 23 88",
+   "file_date": "5 25 88",
+   "file_time": "",
+   "book": "297",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rix, Jessie Ree, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "12 10 85",
+   "file_date": "9 12 88",
+   "file_time": "",
+   "book": "301",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renninger, Kathleen E.",
+   "grantor": "Robert J. Kramer",
+   "kind": "assign",
+   "inst_date": "7 31 88",
+   "file_date": "10 6 88",
+   "file_time": "",
+   "book": "302",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renninger, Kathleen E.",
+   "grantor": "Robert J. Kramer",
+   "kind": "assign",
+   "inst_date": "7 31 88",
+   "file_date": "10 6 88",
+   "file_time": "",
+   "book": "302",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renninger, Kathleen E.",
+   "grantor": "Robert J. Kramer",
+   "kind": "assign",
+   "inst_date": "7 31 88",
+   "file_date": "10 6 88",
+   "file_time": "",
+   "book": "302",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renninger, Kathleen E.",
+   "grantor": "Robert J. Kramer, etal",
+   "kind": "assign",
+   "inst_date": "7 31 88",
+   "file_date": "10 6 88",
+   "file_time": "",
+   "book": "302",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rios, et ux, Alejandro, Jr.",
+   "grantor": "Alton Turner Indep Exec",
+   "kind": "W.D.",
+   "inst_date": "2 1 89",
+   "file_date": "2 15 89",
+   "file_time": "",
+   "book": "306",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ringener, etal, Victoria L.",
+   "grantor": "Kristi Turner Huffman",
+   "kind": "Easement",
+   "inst_date": "4 22 89",
+   "file_date": "5 4 89",
+   "file_time": "",
+   "book": "308",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rivas, et ux, Antonio",
+   "grantor": "Eva Burns",
+   "kind": "Release of Lien",
+   "inst_date": "8 7 89",
+   "file_date": "8 17 89",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reyes, et al, Marie Lydia",
+   "grantor": "Wallace George Chars, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 5 89",
+   "file_date": "10 5 89",
+   "file_time": "",
+   "book": "312",
+   "page": "612",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reyes, et al, Christina Esperanza",
+   "grantor": "Wallace George Chars, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 5 89",
+   "file_date": "10 5 89",
+   "file_time": "",
+   "book": "312",
+   "page": "612",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reyna, et al, Salvador",
+   "grantor": "Salvador Reyna, et al",
+   "kind": "mechanics Lien Contract",
+   "inst_date": "11 4 89",
+   "file_date": "11 6 89",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reveira, Alfredo",
+   "grantor": "H. L. Blocker, et al",
+   "kind": "W.D.",
+   "inst_date": "1 24 90",
+   "file_date": "2 1 90",
+   "file_time": "",
+   "book": "316",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rix, etal, Jessie Ree",
+   "grantor": "Parker & Parsley Producing Properties 87-A, Ltd, etal",
+   "kind": "Rel of O&G Mt",
+   "inst_date": "3 30 90",
+   "file_date": "4 12 90",
+   "file_time": "",
+   "book": "319",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rivas, etal, Joe T.",
+   "grantor": "Richard Padilla, etal",
+   "kind": "M&ML",
+   "inst_date": "6 12 90",
+   "file_date": "6 14 90",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "249",
+   "remarks": ""
+  },
+  {
+   "grantee": "Reyna, Isidra",
+   "grantor": "Derwood Zant",
+   "kind": "W.D.",
+   "inst_date": "8 31 90",
+   "file_date": "9 4 90",
+   "file_time": "",
+   "book": "322",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rivas, et al, Albert",
+   "grantor": "American Home Mortgage Co. Inc. aka American Home Mortgage",
+   "kind": "Release",
+   "inst_date": "11 28 90",
+   "file_date": "11 30 90",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rivas, et al, Laura D.",
+   "grantor": "American Home Mortgage Co. Inc. aka American Home Mortgage",
+   "kind": "Release",
+   "inst_date": "11 28 90",
+   "file_date": "11 30 90",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "275",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 93, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames beginning Ri-Re. The description column is 'See Record' on each line (put in remarks). No struck lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2404,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FxUUPMXzhxn1pa5yCRVZkf"
+ },
+ "read": "2026-10-15 13:50"
+}

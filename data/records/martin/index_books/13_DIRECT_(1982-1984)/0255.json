@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 255,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Urban, et al",
+   "grantor": "Manning, et al, Ina Corene",
+   "kind": "W.D.",
+   "inst_date": "4 5 82",
+   "file_date": "4 23 82",
+   "file_time": "",
+   "book": "216",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juan Cazares, et ux",
+   "grantor": "Manning, Corene",
+   "kind": "W.D.",
+   "inst_date": "4 22 82",
+   "file_date": "4 26 82",
+   "file_time": "",
+   "book": "216",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt Oil Co, et al",
+   "grantor": "Manaugh, et al, Jacque",
+   "kind": "Design of Pooled Unit",
+   "inst_date": "2 10 82",
+   "file_date": "2 11 83",
+   "file_time": "",
+   "book": "225",
+   "page": "26",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt Oil Co.",
+   "grantor": "Manaugh, et al, J. W.",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 21 83",
+   "file_date": "8 8 83",
+   "file_time": "",
+   "book": "230",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Manning, et al, (Ina) J. M. Yetter, et al",
+   "kind": "Affid. of Possession",
+   "inst_date": "11 11 83",
+   "file_date": "11 17 83",
+   "file_time": "",
+   "book": "234",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Manning, Ina Corene",
+   "kind": "Affid",
+   "inst_date": "2 13 84",
+   "file_date": "2 13 84",
+   "file_time": "",
+   "book": "237",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James D. Mitchell",
+   "grantor": "Manning, et al, Ina Corene Cook",
+   "kind": "O&G L",
+   "inst_date": "2 2 84",
+   "file_date": "3 20 84",
+   "file_time": "",
+   "book": "238",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "APD Co.",
+   "grantor": "Mandrell, et al, J. C., et al",
+   "kind": "Assign. O&G & M",
+   "inst_date": "10 1 82",
+   "file_date": "3 29 84",
+   "file_time": "",
+   "book": "238",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark F. Schweinfurth",
+   "grantor": "Manaugh, Jacque W.",
+   "kind": "Assign. O&G L",
+   "inst_date": "4 1 84",
+   "file_date": "4 2 84",
+   "file_time": "",
+   "book": "239",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis + Atkins oil + Gas Inc",
+   "grantor": "Manning, et al, Ina Corene Cook",
+   "kind": "O&G L",
+   "inst_date": "4 1 84",
+   "file_date": "5 10 84",
+   "file_time": "",
+   "book": "240",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark F. Schweinfurth",
+   "grantor": "Manaugh, Jacque W.",
+   "kind": "Correction Assign. O&G Lse.",
+   "inst_date": "4 1 84",
+   "file_date": "5 25 84",
+   "file_time": "",
+   "book": "241",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gertrude Wilson",
+   "grantor": "Manning, Corene",
+   "kind": "Deed",
+   "inst_date": "6 1 84",
+   "file_date": "7 10 84",
+   "file_time": "",
+   "book": "242",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carolyn Manning Lowe",
+   "grantor": "Manning, Corene",
+   "kind": "Min. Deed",
+   "inst_date": "5 15 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sheila Eck",
+   "grantor": "Manning, Corene",
+   "kind": "Min. Deed",
+   "inst_date": "5 15 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Linda Manning Fole",
+   "grantor": "Manning, Corene",
+   "kind": "Min. Deed",
+   "inst_date": "5 15 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "221",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19 of Direct General Index to Deeds, Martin County, Texas. Grantor surname column has Manning/Manaugh variants. No crossed-out lines. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1515,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

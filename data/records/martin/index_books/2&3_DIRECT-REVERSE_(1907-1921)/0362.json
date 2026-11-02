@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 362,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Turner, W. H. et ux",
+   "grantee": "O. B. Holt",
+   "kind": "W. D.",
+   "inst_date": "Feb 7 1921",
+   "file_date": "Mar 9 1921",
+   "file_time": "8 a.m.",
+   "book": "15",
+   "page": "604",
+   "remarks": "Sec No 5 - Blk H.A"
+  },
+  {
+   "grantor": "Taylor, M. J. Executrix",
+   "grantee": "W. A. Kaderli",
+   "kind": "Deed",
+   "inst_date": "Nov 6 1920",
+   "file_date": "July 1 1921",
+   "file_time": "4 05 PM",
+   "book": "19",
+   "page": "270",
+   "remarks": "Pt Blk No 3 in 3rd Add. Stanton"
+  },
+  {
+   "grantor": "Tunstill, W. A.",
+   "grantee": "Jim Tom",
+   "kind": "Quit Claim Deed",
+   "inst_date": "June 1 1921",
+   "file_date": "June 20 1921",
+   "file_time": "3 05 PM",
+   "book": "15",
+   "page": "607",
+   "remarks": "E 1/2 of Sec No 16 Blk 36 Twp 2 N"
+  },
+  {
+   "grantor": "Tarrant, A. L.",
+   "grantee": "Mrs. C. Palmer",
+   "kind": "W. D.",
+   "inst_date": "Aug 8 1921",
+   "file_date": "Aug 8 1921",
+   "file_time": "9 30 AM",
+   "book": "15",
+   "page": "611",
+   "remarks": "Blk 2, Grisham Add. to Stanton"
+  },
+  {
+   "grantor": "Tom, Jim",
+   "grantee": "E. Price",
+   "kind": "Rel V.L.N.",
+   "inst_date": "Aug 5 1921",
+   "file_date": "Sept 29 1921",
+   "file_time": "10 30 AM",
+   "book": "19",
+   "page": "380",
+   "remarks": "Lots 9 & 10, in Blk No 29, Stanton"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Only five entries; rest of page blank. Ditto marks expanded; some handwriting uncertain (e.g. filing minutes and hours for some rows, 'Rel V.L.N.' kind, page 270 may carry a trailing mark).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 719,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MszFeAQupU5BgQaFPKrrUd"
+ },
+ "read": "2026-10-15 11:25"
+}

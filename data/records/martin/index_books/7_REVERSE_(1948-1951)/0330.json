@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 330,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wright, Jr. etal, Gilbert G.",
+   "grantor": "Dela Slaughter Wright",
+   "kind": "Mineral D.",
+   "inst_date": "12 30 47",
+   "file_date": "1 22 48",
+   "file_time": "",
+   "book": "53",
+   "page": "528-9",
+   "remarks": "NW/4 Sec 28 Blk 34 T-3-N; 160 acres"
+  },
+  {
+   "grantee": "Wright, Jr. etal, Gilbert G.",
+   "grantor": "Dela Slaughter Wright",
+   "kind": "Mins. D.",
+   "inst_date": "12 30 47",
+   "file_date": "2 24 48",
+   "file_time": "",
+   "book": "53",
+   "page": "584-5",
+   "remarks": "Several tracts: See Record"
+  },
+  {
+   "grantee": "Wright, Jr. et al, Gilbert G.",
+   "grantor": "Dela Slaughter Wright",
+   "kind": "W.D.",
+   "inst_date": "11 19 48",
+   "file_date": "11 26 48",
+   "file_time": "",
+   "book": "55",
+   "page": "373",
+   "remarks": "NW/4 of Sec. 28, B-34, T-3N"
+  },
+  {
+   "grantee": "Wright, Ray",
+   "grantor": "L. B. Hedrick, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 21 48",
+   "file_date": "12 16 48",
+   "file_time": "",
+   "book": "55",
+   "page": "457",
+   "remarks": "Lot 12, Blk 85 - Standard"
+  },
+  {
+   "grantee": "Wright, Ray",
+   "grantor": "Mrs. Lenorah B. Epley",
+   "kind": "W.D.",
+   "inst_date": "6 21 48",
+   "file_date": "2 16 49",
+   "file_time": "",
+   "book": "56",
+   "page": "57",
+   "remarks": "Lot 11, Blk 85"
+  },
+  {
+   "grantee": "Wright, Fred S.",
+   "grantor": "J. W. McMillen",
+   "kind": "Min. D.",
+   "inst_date": "3 1 49",
+   "file_date": "3 2 49",
+   "file_time": "",
+   "book": "56",
+   "page": "99",
+   "remarks": "N/2 of SW/4 Sec. 69 Blk B; N/2 of SW/4 Sec. 70 B&G Survey"
+  },
+  {
+   "grantee": "Wurtz, Dec'd, Charlotte H. W.",
+   "grantor": "Michael E. Wurtz, Exec.",
+   "kind": "Cert Copy Pr. Record",
+   "inst_date": "2 14 49",
+   "file_date": "3 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "106",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, G. C.",
+   "grantor": "Johnie Sherman, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 8 49",
+   "file_date": "6 8 49",
+   "file_time": "",
+   "book": "56",
+   "page": "297",
+   "remarks": "Lots 9 & 10, Blk 90; Stanton"
+  },
+  {
+   "grantee": "Wurtz, et al, Michael E.",
+   "grantor": "Paul L. Davis",
+   "kind": "Ref-Or Zt.",
+   "inst_date": "5 12 49",
+   "file_date": "7 20 49",
+   "file_time": "",
+   "book": "16",
+   "page": "434",
+   "remarks": "N/2 Sec 20, B-35, T-2N"
+  },
+  {
+   "grantee": "Wren, Mrs. Ila",
+   "grantor": "Chas Ebberson, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 30 49",
+   "file_date": "8 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "436",
+   "remarks": "Pt. Lots 1, 2 & 3, Blk 27; Stanton"
+  },
+  {
+   "grantee": "Wurtz, Michael E.",
+   "grantor": "Estate of Charlotte Henrietta Weber Wurtz",
+   "kind": "Cert. Copy of Probate",
+   "inst_date": "6 30 49",
+   "file_date": "8 8 49",
+   "file_time": "",
+   "book": "56",
+   "page": "438",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wren, Mrs. L. A.",
+   "grantor": "H. A. Kaderli, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 24 49",
+   "file_date": "8 31 49",
+   "file_time": "",
+   "book": "56",
+   "page": "486",
+   "remarks": "Lot 14, Blk 12"
+  },
+  {
+   "grantee": "Wren, L. A.",
+   "grantor": "J. S. Lamar, Guardian etal",
+   "kind": "W.D.",
+   "inst_date": "9 16 49",
+   "file_date": "11 14 49",
+   "file_time": "",
+   "book": "56",
+   "page": "615",
+   "remarks": "Lot 6, Blk 11"
+  },
+  {
+   "grantee": "Wren, L. A.",
+   "grantor": "J. C. (Clark) Brothers, et ux",
+   "kind": "2CD.",
+   "inst_date": "11 14 49",
+   "file_date": "11 14 49",
+   "file_time": "",
+   "book": "56",
+   "page": "616",
+   "remarks": "Lot 6, Blk 11"
+  },
+  {
+   "grantee": "Wrightsman, Charles B.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "105",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Wrightsman Oil Company",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "106",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Wren, L. A.",
+   "grantor": "Lillian C. Stevens, et vir",
+   "kind": "W.D.",
+   "inst_date": "4 14 50",
+   "file_date": "4 26 50",
+   "file_time": "",
+   "book": "58",
+   "page": "70",
+   "remarks": "1 lot in Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Wright, M. A.",
+   "grantor": "B. S. Reed, et ux",
+   "kind": "C/C Deed",
+   "inst_date": "5 4 50",
+   "file_date": "5 9 50",
+   "file_time": "",
+   "book": "58",
+   "page": "145",
+   "remarks": "Sec 8, B-34, T-3N"
+  },
+  {
+   "grantee": "Wren, L. A.",
+   "grantor": "Fred E. Holder",
+   "kind": "W.D.",
+   "inst_date": "5 26 51",
+   "file_date": "6 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "431",
+   "remarks": "40 ft of Lot in Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Wright, Ray",
+   "grantor": "Calvin Baker, et ux",
+   "kind": "Cor. W.D.",
+   "inst_date": "5 12 51",
+   "file_date": "7 27 51",
+   "file_time": "",
+   "book": "62",
+   "page": "579",
+   "remarks": "Pt of Sec 24, B-36, T-1S"
+  },
+  {
+   "grantee": "Wrightsman, Charles B.",
+   "grantor": "Mrs. Margaret D. Graham, et al",
+   "kind": "Deed & Assign.",
+   "inst_date": "3 30 51",
+   "file_date": "7 30 51",
+   "file_time": "",
+   "book": "66",
+   "page": "302",
+   "remarks": "Sec 34, B-35, T-3N"
+  }
+ ],
+ "notes": "Page 65 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee names W (Wr...). Hole punches at left margin. Remaining lines blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2456,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

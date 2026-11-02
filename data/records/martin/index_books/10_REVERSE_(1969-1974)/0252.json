@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 252,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McDonald, et al, Raphie M.",
+   "grantor": "John L. Cox",
+   "kind": "Decl. of Posting",
+   "inst_date": "7 8 69",
+   "file_date": "9 3 69",
+   "file_time": "",
+   "book": "121",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mc Daniel, Wallace, Trustee",
+   "grantor": "Adobe-Sale Land, LTD, et al",
+   "kind": "Consent of Third Party",
+   "inst_date": "12 16 69",
+   "file_date": "2 19 70",
+   "file_time": "",
+   "book": "124",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, et al, Wallace M.",
+   "grantor": "Adobe Refining Co.",
+   "kind": "Assign.",
+   "inst_date": "2 12 71",
+   "file_date": "2 15 71",
+   "file_time": "",
+   "book": "133",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElroy, et al, Courtney Schmeeke Davis",
+   "grantor": "Fort Worth Nat'l Bank, Successor Indep. Exec. Trustee, et al",
+   "kind": "Amend. Correct.",
+   "inst_date": "4 23 71",
+   "file_date": "5 26 71",
+   "file_time": "",
+   "book": "136",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEntire, et al, Betty",
+   "grantor": "First Natl. Bank of Midland, Indep. Executor, et al",
+   "kind": "Certified Examination",
+   "inst_date": "6 8 71",
+   "file_date": "7 15 71",
+   "file_time": "",
+   "book": "137",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, et al, Wallace M.",
+   "grantor": "W. R. Davis, et al",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 26 71",
+   "file_time": "",
+   "book": "137",
+   "page": "923",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, Wallace",
+   "grantor": "Melba Davis Greenlee, Indep. Exec., et al",
+   "kind": "Power of Atty.",
+   "inst_date": "5 28 71",
+   "file_date": "8 5 71",
+   "file_time": "",
+   "book": "138",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, Wallace",
+   "grantor": "Ralph D. Greenlee, Jr., et al",
+   "kind": "Power of Atty.",
+   "inst_date": "5 28 71",
+   "file_date": "8 5 71",
+   "file_time": "",
+   "book": "138",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G.K.",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Assign.",
+   "inst_date": "2 24 72",
+   "file_date": "3 13 72",
+   "file_time": "",
+   "book": "142",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, George Richard",
+   "grantor": "Geo. H. W. Bush, Agent",
+   "kind": "Roy. Deed",
+   "inst_date": "1 27 72",
+   "file_date": "3 17 72",
+   "file_time": "",
+   "book": "142",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Ruth Lee 1964 Trust",
+   "grantor": "G. K. McDonald, et ux",
+   "kind": "Assign.",
+   "inst_date": "3 9 72",
+   "file_date": "4 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "991",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G. K. + Ruth Lee Insurance Trust",
+   "grantor": "G. K. McDonald, et ux",
+   "kind": "Assign.",
+   "inst_date": "3 9 72",
+   "file_date": "4 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "991",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G K",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Assign. O.L.",
+   "inst_date": "4 27 72",
+   "file_date": "5 9 72",
+   "file_time": "",
+   "book": "143",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, R. G.",
+   "grantor": "J. Coley Cowden",
+   "kind": "Assign.",
+   "inst_date": "1 1 73",
+   "file_date": "1 9 73",
+   "file_time": "",
+   "book": "146",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, The Ruth Lee 1964 Trust by Trustee",
+   "grantor": "William N. Beach",
+   "kind": "Assign.",
+   "inst_date": "8 28 72",
+   "file_date": "1 31 73",
+   "file_time": "",
+   "book": "146",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, The G.K. + Ruth Lee Insurance Trust by Trustee",
+   "grantor": "William N. Beach",
+   "kind": "Assign.",
+   "inst_date": "8 28 72",
+   "file_date": "1 31 73",
+   "file_time": "",
+   "book": "146",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Ruth Lee 1964 Trust by Trustee",
+   "grantor": "William N. Beach",
+   "kind": "Assign.",
+   "inst_date": "11 20 72",
+   "file_date": "1 31 73",
+   "file_time": "",
+   "book": "146",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, The G.K. + Ruth Lee Insurance Trust by Trustee",
+   "grantor": "William N. Beach",
+   "kind": "Assign.",
+   "inst_date": "11 20 72",
+   "file_date": "1 31 73",
+   "file_time": "",
+   "book": "146",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, R. G.",
+   "grantor": "Hooker - O'Kelley Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "1 1 73",
+   "file_date": "2 27 73",
+   "file_time": "",
+   "book": "146",
+   "page": "936",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31, Reverse General Index to Deeds, Martin County, Texas. Last line (McFarlane, et al, Wayne Hoyer?, First Nat'l Bank Trustee, Assign. 1 25 73, filed 3 12 73) is marked 'Error' and omitted. File time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2098,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

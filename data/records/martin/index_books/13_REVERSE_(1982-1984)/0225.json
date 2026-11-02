@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 225,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Irwin, et al David D. Jr., Trustee",
+   "grantor": "David D. Irwin",
+   "kind": "Mineral Deed & Royalty Transfer",
+   "inst_date": "4 13 84",
+   "file_date": "5 7 84",
+   "file_time": "",
+   "book": "240",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irwin, et al Jeremy James",
+   "grantor": "David D. Irwin",
+   "kind": "Mineral Deed & Royalty Transfer",
+   "inst_date": "4 13 84",
+   "file_date": "5 7 84",
+   "file_time": "",
+   "book": "240",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irwin, et al David D. Jr., Trustee",
+   "grantor": "David D. Irwin",
+   "kind": "Mineral Deed & Royalty Transfer",
+   "inst_date": "4 13 84",
+   "file_date": "5 7 84",
+   "file_time": "",
+   "book": "240",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irwin, et al Jeremy James",
+   "grantor": "David D. Irwin",
+   "kind": "Mineral Deed & Royalty Deed",
+   "inst_date": "4 13 84",
+   "file_date": "5 7 84",
+   "file_time": "",
+   "book": "240",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al L. Edward, Jr.",
+   "grantor": "HCW Exploration Inc.",
+   "kind": "assignment",
+   "inst_date": "5 14 84",
+   "file_date": "5 15 84",
+   "file_time": "",
+   "book": "240",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al L. Edward, Jr.",
+   "grantor": "HCW Exploration Inc.",
+   "kind": "assignment",
+   "inst_date": "5 14 84",
+   "file_date": "5 15 84",
+   "file_time": "",
+   "book": "240",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al Paige K., Trustee",
+   "grantor": "L. Edward Innerarity Jr.",
+   "kind": "assign of O/R Int",
+   "inst_date": "12 1 83",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al Sarah K.",
+   "grantor": "L. Edward Innerarity Jr.",
+   "kind": "assign of O/R Int",
+   "inst_date": "12 1 83",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al Rebecca A.",
+   "grantor": "L. Edward Innerarity Jr.",
+   "kind": "assign of O/R",
+   "inst_date": "12 1 83",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al L. Edward",
+   "grantor": "HCW Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "7 31 84",
+   "file_date": "8 2 84",
+   "file_time": "",
+   "book": "243",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al L. Edward",
+   "grantor": "HCW Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "7 31 84",
+   "file_date": "8 2 84",
+   "file_time": "",
+   "book": "243",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al L. Edward",
+   "grantor": "HCW Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "7 31 84",
+   "file_date": "8 2 84",
+   "file_time": "",
+   "book": "243",
+   "page": "628",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al Paige K., Trustee",
+   "grantor": "Trinity Production Co.",
+   "kind": "assign of O/R Roy",
+   "inst_date": "11 10 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al Sarah K.",
+   "grantor": "Trinity Production Co.",
+   "kind": "assign of O/R Roy",
+   "inst_date": "11 10 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, et al Rebecca A.",
+   "grantor": "Trinity Production Co.",
+   "kind": "assign of O/R Roy",
+   "inst_date": "11 10 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "481",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75. Heading: Reverse General Index to Deeds, Martin County, Texas. One line (Innerarity, et al L. Edward; HCW Exploration, Inc.; assign 7 31 84; filed 8 2 84; Book 243) is struck through and marked 'Error', so it was omitted. Filing time column not present. 'See Record' is in the land description column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1668,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

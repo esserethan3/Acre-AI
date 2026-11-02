@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 108,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Haggerton, et al, Jerry Dell",
+   "grantor": "Samson Exploration Co., et al",
+   "kind": "Part. Rel. OG&ML",
+   "inst_date": "7 6 92",
+   "file_date": "7 17 92",
+   "file_time": "",
+   "book": "20",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Habeck, et al, Mark F., E.L.",
+   "grantor": "Dr. Wayne E. Jones, et al",
+   "kind": "Memo. Trust Ex. Pool.",
+   "inst_date": "5 8 92",
+   "file_date": "7 29 92",
+   "file_time": "",
+   "book": "20",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, Larry D.",
+   "grantor": "Larry D. Hall, et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "5 18 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Hubert",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Flo",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Charles",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Sylvia",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Bill",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Kenneth",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Bobbie Faye",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Doyle Leonard",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Clarece M.",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Conv.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Hubert",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Flo",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Charles",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Sylvia",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Bill",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Kenneth",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, Bobbie Faye",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee split into Surname and Given Name. Columns include Description of Land, No. of Acres; no time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2009,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

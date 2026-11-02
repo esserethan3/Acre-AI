@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 171,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a grantor/grantee deed ledger page. It is a Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.', a key table that refers to pages for mixed-group names, with instructions printed at the bottom (Geo. D. Barnard Stationery Co., Dallas, Texas). It has no grantor, grantee, instrument kind, date, or book columns. The columns are Column 2 / PAGE / Enter Names First in Column 1 / PAGE / First Letter of First Principal Word. Handwritten name-to-page entries, in order: Land Commissioner 113 (L, page 99); Martin County 101; Magnolia Petroleum Co. 102; Mid-Continent Pet. Corp. 111 (M, page 101); Murray Company, The 101; Ohio Oil Co., The 105 (O, page 105); Phillips Petroleum Corp. 115; Placid Oil Company 107 (P, Q, page 107); Richfield Oil Corp. 109 (R, page 109). The N section, page 103, is blank. The side tab reads 'L to R Corporations, Firms and Special'. No deed rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 415,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

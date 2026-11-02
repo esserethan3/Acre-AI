@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 505,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Yeager Development Co. LTD-83",
+   "grantor": "Pitts Energy Co., et al",
+   "kind": "amend Agree",
+   "inst_date": "9 19 84",
+   "file_date": "1 21 85",
+   "file_time": "",
+   "book": "256",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X-Oil 1981 Special Drilling Partners L.P. et al",
+   "grantor": "A. B. McInnis, et al, Temporary admin., et al",
+   "kind": "assign & O/R Int",
+   "inst_date": "6 30 85",
+   "file_date": "5 13 85",
+   "file_time": "",
+   "book": "256",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X-Oil Energy Resources Inc, et al",
+   "grantor": "A. B. McInnis, et al",
+   "kind": "assign & O/R Int",
+   "inst_date": "6 30 84",
+   "file_date": "5 13 85",
+   "file_time": "",
+   "book": "256",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X-Oil 1981 Special Drilling Partners L.P. et al",
+   "grantor": "A. B. McInnis, et al",
+   "kind": "assign & O/R",
+   "inst_date": "6 30 84",
+   "file_date": "5 13 85",
+   "file_time": "",
+   "book": "256",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X-Oil Energy Resources Inc, et al",
+   "grantor": "A. B. McInnis, et al",
+   "kind": "assign & O/R",
+   "inst_date": "6 30 84",
+   "file_date": "5 13 85",
+   "file_time": "",
+   "book": "256",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hooker Co. State Bank, Democrat, TX, et al",
+   "grantor": "David L. Riker, Ind. Exec., et al",
+   "kind": "Ratif &, O&G Lse",
+   "inst_date": "6 18 85",
+   "file_date": "7 16 85",
+   "file_time": "",
+   "book": "259",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Xanthus Associates II",
+   "grantor": "Atkins Petroleum Corp.",
+   "kind": "Partial Assign & Distr",
+   "inst_date": "3 16 86",
+   "file_date": "3 26 86",
+   "file_time": "",
+   "book": "271",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yeager Properties Inc",
+   "grantor": "Yeager Development Co., Ltd-81, et al",
+   "kind": "assign & Convey",
+   "inst_date": "4 1 86",
+   "file_date": "6 20 86",
+   "file_time": "",
+   "book": "273",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yeager Properties Inc",
+   "grantor": "Yeager Development Co. Ltd 83, et al",
+   "kind": "assign & Convey",
+   "inst_date": "4 1 86",
+   "file_date": "6 20 86",
+   "file_time": "",
+   "book": "273",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Y-J's Oil & Gas Properties, Inc.",
+   "grantor": "N.B.N. Exploration, Inc.",
+   "kind": "assign O&G",
+   "inst_date": "4 - 87",
+   "file_date": "4 7 87",
+   "file_time": "",
+   "book": "284",
+   "page": "95",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 87, heading 'Reverse General Index to Deeds \u2014 Martin County, Texas'. Grantee column is not split into surname/given. Handwriting is hard to read in places, so some entries are uncertain, especially row 2 (its dates and page look overwritten) and the kind-of-instrument entries. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1194,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

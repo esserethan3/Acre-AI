@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 358,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sale, etal, Jim",
+   "grantor": "Hiney Petroleum Corp.",
+   "kind": "District Assign",
+   "inst_date": "8 8 77",
+   "file_date": "8 10 77",
+   "file_time": "",
+   "book": "125",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salmon, Warren G., dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Letters",
+   "inst_date": "10 20 77",
+   "file_date": "12 5 77",
+   "file_time": "",
+   "book": "126",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salmon, Warren G., dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Order",
+   "inst_date": "10 14 77",
+   "file_date": "12 5 77",
+   "file_time": "",
+   "book": "126",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etal, Juan",
+   "grantor": "Felipe Saenz",
+   "kind": "W.D.",
+   "inst_date": "1 16 78",
+   "file_date": "1 16 78",
+   "file_time": "",
+   "book": "177",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etal, Roy",
+   "grantor": "Felipe Saenz",
+   "kind": "W.D.",
+   "inst_date": "1 16 78",
+   "file_date": "1 16 78",
+   "file_time": "",
+   "book": "177",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etal, Adam",
+   "grantor": "Felipe Saenz",
+   "kind": "W.D.",
+   "inst_date": "1 16 78",
+   "file_date": "1 16 78",
+   "file_time": "",
+   "book": "177",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etal, Adolfa",
+   "grantor": "Felipe Saenz",
+   "kind": "W.D.",
+   "inst_date": "1 16 78",
+   "file_date": "1 16 78",
+   "file_time": "",
+   "book": "177",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salazar, etal, Jesus (Jesse)",
+   "grantor": "Sands Consolidated Indep. School Dist, etal (formerly Ackerly Indep. School Dist)",
+   "kind": "Resolution & Agree.",
+   "inst_date": "1 12 78",
+   "file_date": "1 18 78",
+   "file_time": "",
+   "book": "177",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etal, Roy",
+   "grantor": "Adam Saenz, Jr., etal",
+   "kind": "Partition Agree.",
+   "inst_date": "3 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etal, Juan",
+   "grantor": "Adam Saenz, Jr., etal",
+   "kind": "Partition Agree.",
+   "inst_date": "3 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etal, Adolfa",
+   "grantor": "Adam Saenz, Jr., etal",
+   "kind": "Partition Agree.",
+   "inst_date": "3 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etal, Adam, Jr.",
+   "grantor": "Adam Saenz, Jr., etal",
+   "kind": "Partition Agree.",
+   "inst_date": "3 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, etux, Juan",
+   "grantor": "Pablo Padron, etux",
+   "kind": "W.D.",
+   "inst_date": "3 29 78",
+   "file_date": "3 29 78",
+   "file_time": "",
+   "book": "178",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparkitt, etal, J. B.",
+   "grantor": "H. C. Broughton, Jr., etal",
+   "kind": "Contract & Sale",
+   "inst_date": "1 24 74",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "160",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sampson, etal, R. E.",
+   "grantor": "Cities Service Co.",
+   "kind": "A.O.A.",
+   "inst_date": "8 30 78",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 1 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. Several readings of handwriting (e.g. surnames Sale, Sparkitt, 'Hiney') are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1577,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

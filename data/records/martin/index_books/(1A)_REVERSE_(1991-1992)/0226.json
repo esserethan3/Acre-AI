@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 226,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Parker & Parsley Development Co, et al",
+   "grantor": "Parker & Parsley Development Co, et al",
+   "kind": "Part. Rel. BO&GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "file_time": "",
+   "book": "24",
+   "page": "316",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Dorothy Rogers On Re: Delbert Darrell Baker, Dec'd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "11 23 92",
+   "file_date": "12 14 92",
+   "file_time": "",
+   "book": "24",
+   "page": "338",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Phillips 66 Natural Gas Company, et al",
+   "grantor": "Barbara Fasken",
+   "kind": "Mem. Gas Purchase Contr. Amend.",
+   "inst_date": "9 25 92",
+   "file_date": "12 18 92",
+   "file_time": "",
+   "book": "24",
+   "page": "449",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Udell Marris, etal, Inre: Estate of Reatha Mozelle Marris, Dec'd",
+   "kind": "Affid of Heirship",
+   "inst_date": "9 23 92",
+   "file_date": "12 22 92",
+   "file_time": "",
+   "book": "24",
+   "page": "491",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Ellie L. Odom, etux",
+   "kind": "Designation of Homestead etc.",
+   "inst_date": "12 23 92",
+   "file_date": "12 23 92",
+   "file_time": "",
+   "book": "24",
+   "page": "537",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Pacesetter Corp., The",
+   "grantor": "Joe C. Ramos, et al",
+   "kind": "Notice FF Term",
+   "inst_date": "- - -",
+   "file_date": "12 28 92",
+   "file_time": "",
+   "book": "24",
+   "page": "592",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Wilma A. Johnson (Inre: Lloyd R. Johnson, Dec'd)",
+   "kind": "Affid Heirship & Maridal Hx.",
+   "inst_date": "12 22 92",
+   "file_date": "12 28 92",
+   "file_time": "",
+   "book": "24",
+   "page": "593",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Purvis Oil Corp., et al",
+   "grantor": "Purvis Oil Corp.",
+   "kind": "Assign & BOS",
+   "inst_date": "12 28 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "603",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Joe M. Long, Jr., etal On Re: Ruth L. Kermath, Dec'd",
+   "kind": "Affid. Heirship; Marital Hx.",
+   "inst_date": "12 3 92",
+   "file_date": "12 30 92",
+   "file_time": "",
+   "book": "24",
+   "page": "627",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Official Public Records \u2014 Martin County, Texas', page number 107. Grantee column is a single surname/given name field; given name column empty. Lower part of page is blank. Columns for acreage/lot are empty; no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1111,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

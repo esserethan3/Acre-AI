@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 89,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "DeLauw, et al, Est. of John Duer (By Ind. Exec.)",
+   "kind": "Ease.",
+   "inst_date": "6 18 74",
+   "file_date": "4 6 81",
+   "file_time": "",
+   "book": "285",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Dennis, et vir, Hellen L.",
+   "kind": "O,G+M",
+   "inst_date": "3 4 81",
+   "file_date": "5 7 81",
+   "file_time": "",
+   "book": "206",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Dennis, et vir, Hellen L.",
+   "kind": "Ratif & Rent DO c/c",
+   "inst_date": "3 23 81",
+   "file_date": "5 7 81",
+   "file_time": "",
+   "book": "206",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Dennison, Edith Lyga, Dec'd",
+   "kind": "Probate",
+   "inst_date": "7 15 81",
+   "file_date": "7 17 81",
+   "file_time": "",
+   "book": "208",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Marion Diamuke?",
+   "grantor": "Diamukes, Francis",
+   "kind": "Road.",
+   "inst_date": "8 11 81",
+   "file_date": "8 17 81",
+   "file_time": "",
+   "book": "209",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lydia Runge, Indiv. and Exec., et al",
+   "grantor": "DeZeregu, et al, Thomas W.",
+   "kind": "Rel. O+G L",
+   "inst_date": "3 12 79",
+   "file_date": "9 10 81",
+   "file_time": "",
+   "book": "210",
+   "page": "319",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas; page number 67 at top right. Handwritten entries; only 6 lines used, the rest blank. Some names are uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 695,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

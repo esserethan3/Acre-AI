@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 95,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dreier, Frances H.",
+   "grantor": "W. I. Reid",
+   "kind": "Roy D.",
+   "inst_date": "6 24 52",
+   "file_date": "7 1 52",
+   "file_time": "",
+   "book": "66",
+   "page": "411",
+   "remarks": "Labores 4 & 5, League 259, Borden Co. School Land"
+  },
+  {
+   "grantee": "Driscoll, et ux, Edward T.",
+   "grantor": "J. Fillmore Egley, et al",
+   "kind": "W. D.",
+   "inst_date": "3 12 53",
+   "file_date": "6 9 53",
+   "file_time": "",
+   "book": "69",
+   "page": "129",
+   "remarks": "NW/4, Sec. 14, B-37 T-1S"
+  },
+  {
+   "grantee": "Dreier, Frances H.",
+   "grantor": "W. I. Reid",
+   "kind": "Roy D.",
+   "inst_date": "7 7 53",
+   "file_date": "7 25 53",
+   "file_time": "",
+   "book": "64",
+   "page": "637",
+   "remarks": "Labor 4 & 5, League 259, Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Dreier, et al, Frances H.",
+   "grantor": "Wyllye Ross, h Widow",
+   "kind": "Judgment",
+   "inst_date": "11 3 58",
+   "file_date": "11 3 58",
+   "file_time": "",
+   "book": "78",
+   "page": "489",
+   "remarks": "Labors 4&5, League 259, Borden Co. Sch. Land; C J"
+  },
+  {
+   "grantee": "Driscoll, et ux, Edward T.",
+   "grantor": "J. F. Egley",
+   "kind": "Rel. Lien",
+   "inst_date": "11 17 58",
+   "file_date": "12 16 58",
+   "file_time": "",
+   "book": "79",
+   "page": "156",
+   "remarks": "NW/4 Sec. 14, B-37, T-1S"
+  },
+  {
+   "grantee": "Driskl, et ux, Phillip B.",
+   "grantor": "J. H. Martin, et ux",
+   "kind": "W. D.",
+   "inst_date": "8 17 59",
+   "file_date": "8 19 59",
+   "file_time": "",
+   "book": "80",
+   "page": "346",
+   "remarks": "W1/2 Sec. 41, B-36, T-1N; 663 acres"
+  },
+  {
+   "grantee": "Drum, Gay Nell",
+   "grantor": "Gay Webb, et ux",
+   "kind": "W. D.",
+   "inst_date": "7 28 60",
+   "file_date": "7 30 60",
+   "file_time": "",
+   "book": "82",
+   "page": "541",
+   "remarks": "Labor 23, League 259, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Drum, et al, Gay Nell",
+   "grantor": "Gay Webb, et ux",
+   "kind": "Roy D.",
+   "inst_date": "7 29 60",
+   "file_date": "7 30 60",
+   "file_time": "",
+   "book": "82",
+   "page": "543",
+   "remarks": "Labors 12, 16, 18, 19, 23, League 259, Borden Co. Sch. Land"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 73. Cotto Universal Index form. Handwritten entries; the grantee is split into surname and given name columns. The page has no hour/minute filing columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1029,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

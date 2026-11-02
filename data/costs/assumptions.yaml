@@ -1,0 +1,85 @@
+# Planning allowances for the Development Cost Estimator (platform/etl/costs.py),
+# 2026 dollars, Texas. Every figure is an assumption a bid replaces: a low and a
+# high, so the site page prints a range and never one number. Edit here; the
+# site page and the memo name this file as the basis.
+version: "2026-09-08"
+land:
+  assessed_to_market: [1.3, 2.5]        # a non-disclosure state: assessed land value runs under market; the price card's own estimate stands first
+  closing_pct: [0.02, 0.04]             # title, survey, legal, recording
+developed_share:                        # the share of the acreage that becomes pad, yard, roads and ponds
+  data_center: [0.35, 0.50]
+  industrial: [0.45, 0.60]
+  residential: [0.55, 0.70]
+  land: [0.0, 0.0]
+clearing_per_acre:                      # of the developed area, by NLCD tree share
+  wooded: [2500, 6000]                  # 50% trees and over
+  mixed: [1200, 3000]                   # 20–50%
+  open: [300, 900]
+grading_per_acre:                       # of the developed area, by the 3DEP mean grade
+  flat: [12000, 25000]                  # under 2%
+  gentle: [25000, 45000]                # 2–5%
+  moderate: [45000, 90000]              # 5–8%
+  steep: [90000, 180000]                # over 8%
+access_road_per_lf: [300, 550]          # a two-lane rural road from the nearest mapped public road to the tract
+driveway_and_turn_lanes: [150000, 450000]   # a TxDOT access permit with turn lanes on state-highway frontage
+transmission_line_per_mile:             # a new line from the nearest HV line, by class
+  "345": [3500000, 6000000]
+  "138": [1500000, 3000000]
+  "69": [800000, 1600000]
+interconnection_per_mw: [60000, 140000] # the customer's share of a new bay or transformer, per MW of load
+water:
+  ccn_extension_allowance: [500000, 2500000]    # a main extension to a certificated provider
+  well_per_300_afy: [600000, 1500000]           # a production well, pump and storage per 300 AF/yr where no CCN serves and a district allows
+  treatment_per_afy: [1500, 4000]               # on-site treatment and storage for a data center or plant, per AF/yr
+wastewater:
+  ccn_extension_allowance: [500000, 2500000]
+  onsite_treatment:
+    data_center: [1500000, 4000000]
+    industrial: [2000000, 6000000]
+    residential: [4000000, 12000000]
+    land: [0, 0]
+drainage_per_developed_acre: [15000, 40000]     # detention and conveyance
+environmental:
+  wetland_mitigation_per_acre: [60000, 150000]
+  habitat_consultation: [100000, 500000]
+  phase_i_and_surveys: [40000, 120000]
+soft_and_contingency_pct: [0.15, 0.25]          # engineering, permits, fees, contingency on the hard costs
+residual:                                       # what the finished program is worth and what it costs above the ground
+  data_center:
+    value_per_mw: [1000000, 2500000]            # what an entitled, powered site sells for per MW of capacity — the land developer's product; the halls are the tenant's
+    vertical_per_mw: [0, 0]                     # nothing vertical in the land developer's program
+    margin_pct: [0.15, 0.25]                    # the developer's required return on cost
+  industrial:
+    coverage: 0.30                              # building square feet as a share of the developed area
+    value_per_sf: [110, 160]
+    vertical_per_sf: [70, 100]
+    margin_pct: [0.15, 0.25]                    # return on cost
+  residential:
+    lots_per_acre: [2.5, 4.0]                   # of the developed area
+    finished_lot_value: [70000, 110000]
+    lot_dev_cost: [35000, 55000]                # streets, utilities, amenities per lot, beside the site work above
+    margin_pct: [0.15, 0.25]
+underwriting:                                   # the investment model's planning assumptions — a range, never a quote
+  discount_rate: 0.12                           # the NPV rate: an opportunistic land investor's hurdle
+  closing_costs_pct: 0.03                       # title, survey, legal, recording on the way in
+  selling_costs_pct: 0.025                      # brokerage and closing on the way out
+  property_tax_rate_default: 0.020              # where the parcel's known taxing units are not stamped: 2.0% of value a year
+  land_play:                                    # buy, entitle, secure power and water, sell the entitled site
+    hold_months: 24
+    entitlement_soft: [250000, 600000]          # zoning or platting, studies, the interconnection request and its deposits, legal
+    ltc: 0.0                                    # land loans are scarce and dear; the base case is all equity
+    rate: 0.09
+    served_site_share: [0.35, 0.60]             # an entitled site with power and water asked for but no agreement signed sells at this share of the developer's residual — the buyer carries the interconnection risk
+    served_site_share_confirmed: [0.60, 0.85]   # with the utility's capacity answer and the district's permit answer verified on file, the share rises
+    land_hold_uplift_pct: [0.10, 0.30]          # a land hold with no program exits at the offer plus market appreciation over the hold; a program's land play exits at its residual land value
+  develop:                                      # build the program, lease it, sell it stabilised
+    ltc: 0.55                                   # construction loan at 55% of cost
+    rate: 0.085                                 # interest-only, paid from equity during the build
+    construction_months: 18
+    lease_up_months: 6
+    hold_years_after_stabilisation: 3
+    exit_cap_rate: {data_center: [0.060, 0.075], industrial: [0.055, 0.070]}
+    programs:
+      data_center: {lease_per_kw_month: [140, 190], opex_ratio: 0.10, vertical_per_mw: [9000000, 12000000]}   # a turnkey hall leases at $140–190/kW-month NNN and costs $9–12M an MW to build
+      industrial: {rent_psf: [7.5, 10.5], opex_ratio: 0.05, vertical_per_sf: [70, 100], coverage: 0.30}     # NNN rent per sq ft a year; shell at $70–100/sf; 30% coverage of the developed acres
+      residential: {absorption_months: 24}                                                                    # finished lots sold over two years at the residual's lot values and costs

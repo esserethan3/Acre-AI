@@ -1,0 +1,10 @@
+{
+ "generated": "2026-08-17 18:35 UTC",
+ "minerals": [],
+ "counties": [],
+ "county_boundaries": {
+  "file": "counties.geojson",
+  "count": 254,
+  "bytes": 377273
+ }
+}

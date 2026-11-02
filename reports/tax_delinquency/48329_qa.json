@@ -1,0 +1,109 @@
+{
+ "ambiguous": 0,
+ "attached": 33241,
+ "by_match_confidence": {
+  "EXACT": 33241,
+  "UNMATCHED": 2818
+ },
+ "checked_at": "2026-09-12",
+ "county": "Midland",
+ "county_fips": "48329",
+ "current_balance_records": 0,
+ "deferred_records": 4679,
+ "delinquent_records": 31380,
+ "duplicate_count": 0,
+ "excluded_not_real_property": 457325,
+ "findings": [],
+ "invalid_record_count": 0,
+ "match_rate": 0.9219,
+ "max_tax_year": 2024,
+ "min_tax_year": 2004,
+ "paid_records": 0,
+ "parcels_with_delinquency_or_deferral": 2934,
+ "parsed_record_count": 36059,
+ "parser": "tx_midland_csv_v1",
+ "publishable": true,
+ "reconciliation": {
+  "agreement": 0.9655,
+  "available": true,
+  "control_total": null,
+  "data_total": null,
+  "detail": [
+   {
+    "control": "0.00",
+    "data": "12.73",
+    "field": "tax",
+    "key": "R000214801"
+   },
+   {
+    "control": "0.00",
+    "data": "9.44",
+    "field": "tax",
+    "key": "R000214801"
+   },
+   {
+    "control": "0.00",
+    "data": "16.49",
+    "field": "tax",
+    "key": "R000214801"
+   },
+   {
+    "control": "0.00",
+    "data": "14.02",
+    "field": "tax",
+    "key": "R000214801"
+   },
+   {
+    "control": "0.79",
+    "data": "1.58",
+    "field": "tax",
+    "key": "R000209932"
+   },
+   {
+    "control": "0.00",
+    "data": "14.65",
+    "field": "tax",
+    "key": "R000214801"
+   },
+   {
+    "control": "711.96",
+    "data": "829.97",
+    "field": "tax",
+    "key": "R000008416"
+   },
+   {
+    "control": "158.72",
+    "data": "158.52",
+    "field": "tax",
+    "key": "R000003360"
+   },
+   {
+    "control": "223.72",
+    "data": "197.76",
+    "field": "tax",
+    "key": "R000004885"
+   },
+   {
+    "control": "58.64",
+    "data": "40.73",
+    "field": "tax",
+    "key": "R000005577"
+   }
+  ],
+  "keys": 36010,
+  "kind": "levy_equals_value_times_rate",
+  "mismatched": 1241,
+  "note": "34,769 of 36,010 rows recompute to the published tax (needed 95%); 250 rows carry no taxable value and were not checked",
+  "ok": true,
+  "rows_without_a_taxable_value": 250
+ },
+ "reject_reasons": [],
+ "sha256": "c7f92cf03e07c66dd56307e6f3871249d7cc2b04059c8352f9aab29b9ff9bc96",
+ "source_date": "2025-12-31",
+ "source_record_count": 493384,
+ "source_url": "https://midcad.org/wp-content/uploads/2026/01/2024-and-Prior-Years-Delinquent-Attorney-File-2.zip",
+ "sum_base_tax": "6520783.90",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 2818
+}

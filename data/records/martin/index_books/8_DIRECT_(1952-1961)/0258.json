@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 258,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index ledger. It is a Cott Universal Index sheet headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW', with the columns Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column, and a key table of surname letter groups (L, Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q, R) with page numbers. The only handwritten entry is 'Mac Donnell' with page number 37, in the 'Enter Names First in Column 1' column. It is a surname index reference, not a deed entry, so it is not transcribed as a row. The page has no grantor, grantee, instrument kind, dates, book or page columns. Footer: 'TO THE INDEXER: Assign the first \"set out\" name of this unit to page 111'. The right edge is marked 'L TO R Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 342,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

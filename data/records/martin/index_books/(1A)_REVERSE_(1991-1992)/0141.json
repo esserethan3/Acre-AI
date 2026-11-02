@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 141,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kyggers, et al, Murray",
+   "grantor": "Conoco Inc., et al",
+   "kind": "Release & Quitclaim O&GL",
+   "inst_date": "1 14 91",
+   "file_date": "2 6 91",
+   "file_time": "",
+   "book": "2",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kyggers, et al, Melvin C.",
+   "grantor": "Conoco Inc., et al",
+   "kind": "Release & Quitclaim O&GL",
+   "inst_date": "1 14 91",
+   "file_date": "2 6 91",
+   "file_time": "",
+   "book": "2",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuykendall, et al, Jian",
+   "grantor": "Ellen Oaks Robinson",
+   "kind": "W.D.",
+   "inst_date": "3 25 91",
+   "file_date": "5 3 91",
+   "file_time": "",
+   "book": "5",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmich, et al, John Tracy",
+   "grantor": "John Tracy Kuzmich, et al",
+   "kind": "Prenuptial Agreement",
+   "inst_date": "6 1 90",
+   "file_date": "8 27 91",
+   "file_time": "",
+   "book": "9",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmich, et al, Clinton J.",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Assign O/R Int.",
+   "inst_date": "5 1 91",
+   "file_date": "8 28 91",
+   "file_time": "",
+   "book": "9",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmich, et al, Stephen",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Assign O/R Int.",
+   "inst_date": "5 1 91",
+   "file_date": "8 28 91",
+   "file_time": "",
+   "book": "9",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmich, et al, Clinton J.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign Int O&GL",
+   "inst_date": "1 1 92",
+   "file_date": "1 22 92",
+   "file_time": "",
+   "book": "14",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmich, et al, John T.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign Int O&GL",
+   "inst_date": "1 1 92",
+   "file_date": "1 22 92",
+   "file_time": "",
+   "book": "14",
+   "page": "72",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmich, et al, Stephen",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign Int O&GL",
+   "inst_date": "1 1 92",
+   "file_date": "1 22 92",
+   "file_time": "",
+   "book": "14",
+   "page": "72",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmich, et al, Thomas M.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign Int O&GL",
+   "inst_date": "1 1 92",
+   "file_date": "1 22 92",
+   "file_time": "",
+   "book": "14",
+   "page": "72",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 97 of Reverse General Index to Official Public Records, Martin County, Texas. Remaining lines blank. The 'Description of Land' column reads 'See Record' and is placed in remarks. Spellings of surnames (Kyggers, Kuzmich) are uncertain readings of the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1147,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

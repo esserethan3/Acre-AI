@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 151,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Don Saunders",
+   "grantor": "Good, et ux, Joe G.",
+   "kind": "Q-C Deed",
+   "inst_date": "1 5 82",
+   "file_date": "3 18 82",
+   "file_time": "",
+   "book": "215",
+   "page": "85",
+   "remarks": ""
+  },
+  {
+   "grantee": "Richard C. Haley",
+   "grantor": "Good, et al, Joe G.",
+   "kind": "Q-C Deed",
+   "inst_date": "1 5 82",
+   "file_date": "4 21 82",
+   "file_time": "",
+   "book": "216",
+   "page": "148",
+   "remarks": ""
+  },
+  {
+   "grantee": "Richard C. Haley",
+   "grantor": "Good, et al, Ruth",
+   "kind": "Q-C Deed",
+   "inst_date": "1 5 82",
+   "file_date": "4 21 82",
+   "file_time": "",
+   "book": "216",
+   "page": "148",
+   "remarks": ""
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Goodwin, Roy E.",
+   "kind": "Assig. of Int. in O&G Lse",
+   "inst_date": "2 22 82",
+   "file_date": "6 4 82",
+   "file_time": "",
+   "book": "217",
+   "page": "336",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. B. White, Jr.",
+   "grantor": "Good, Clarence H.",
+   "kind": "O&G Mnl",
+   "inst_date": "4 19 82",
+   "file_date": "6 21 82",
+   "file_time": "",
+   "book": "217",
+   "page": "701",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Good, et al, Minnie Mae, Dec'd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "4 19 82",
+   "file_date": "6 21 82",
+   "file_time": "",
+   "book": "217",
+   "page": "710",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Good, et al, C. H. (aka Chester Henry Good, Dec'd)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "4 19 82",
+   "file_date": "6 21 82",
+   "file_time": "",
+   "book": "217",
+   "page": "710",
+   "remarks": ""
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Goolsby, Samuel F., Dec'd",
+   "kind": "Inheritance Tax Cert. of No Tax Due",
+   "inst_date": "9 14 82",
+   "file_date": "9 22 82",
+   "file_time": "",
+   "book": "220",
+   "page": "413",
+   "remarks": ""
+  },
+  {
+   "grantee": "McMorries Limousin Ranch, Inc.",
+   "grantor": "Gorman, et al, Joyce",
+   "kind": "Partial Rel.",
+   "inst_date": "10 11 82",
+   "file_date": "10 29 82",
+   "file_time": "",
+   "book": "221",
+   "page": "543",
+   "remarks": ""
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Goolsby, Samuel Fritz, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "10 18 82",
+   "file_date": "11 3 82",
+   "file_time": "",
+   "book": "221",
+   "page": "599",
+   "remarks": ""
+  },
+  {
+   "grantee": "B. H. Boney, et al",
+   "grantor": "Goodwin, et al, Ray E.",
+   "kind": "Relinquish. of Poss. to County",
+   "inst_date": "2 18 83",
+   "file_date": "5 26 83",
+   "file_time": "",
+   "book": "228",
+   "page": "203",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sabine Production Co.",
+   "grantor": "Goulding, et ux, Etha Lee",
+   "kind": "O&G Mnl",
+   "inst_date": "9 12 83",
+   "file_date": "10 31 83",
+   "file_time": "",
+   "book": "233",
+   "page": "523",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gorton, et al, Est. of Lawrence F., Dec'd",
+   "kind": "Affid. w/ Copy of attach.",
+   "inst_date": "6 18 82",
+   "file_date": "11 11 83",
+   "file_time": "",
+   "book": "234",
+   "page": "81",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shell Western E+P Inc, et al",
+   "grantor": "Goode, et al, R. L., a-i-f",
+   "kind": "Convey. of Easmt.",
+   "inst_date": "1 1 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "204",
+   "remarks": ""
+  },
+  {
+   "grantee": "Estate of:",
+   "grantor": "Gorman, Joyce W., Dec'd",
+   "kind": "Letters Testamentary",
+   "inst_date": "2 10 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "257",
+   "remarks": ""
+  },
+  {
+   "grantee": "McMorries Limousin Ranch, Inc.",
+   "grantor": "Gorman, et al, Est. of Joyce, Dec'd",
+   "kind": "Rel. Lien",
+   "inst_date": "2 1 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "259",
+   "remarks": ""
+  },
+  {
+   "grantee": "McMorries Limousin Ranch, Inc.",
+   "grantor": "Gorman, et al, Jack S., Ind. Exec.",
+   "kind": "Rel. Lien",
+   "inst_date": "2 1 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "259",
+   "remarks": ""
+  },
+  {
+   "grantee": "James D. Mitchell",
+   "grantor": "Gosdin, et al, Elizabeth Ann",
+   "kind": "O&G Lse",
+   "inst_date": "2 2 84",
+   "file_date": "3 20 84",
+   "file_time": "",
+   "book": "238",
+   "page": "429",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lewis & Atkins Oil & Gas, Inc.",
+   "grantor": "Gosdin, et al, Elizabeth Ann",
+   "kind": "O&G Lse",
+   "inst_date": "4 1 84",
+   "file_date": "5 10 84",
+   "file_time": "",
+   "book": "240",
+   "page": "372",
+   "remarks": ""
+  },
+  {
+   "grantee": "Valero Producing Co.",
+   "grantor": "Gorman, Johnnie M.",
+   "kind": "O&G Mnl",
+   "inst_date": "4 23 84",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "212",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 43 of Direct General Index to Deeds, Martin County, Texas. Handwritten; the lower half of the page is blank. Several readings of kind and names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2048,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

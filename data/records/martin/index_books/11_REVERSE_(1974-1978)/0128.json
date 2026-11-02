@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 128,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fulton, et al, Dorothy A.",
+   "grantor": "Parker Ausley, et al",
+   "kind": "Assign",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, et al, Harold A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, et al, Dorothy A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, et al, Harold A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign",
+   "inst_date": "6 20 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, et al, Dorothy A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign",
+   "inst_date": "6 20 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, et al, Harold A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, et al, Dorothy A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land or Addition (filled 'See Record') and No. of Acres or Lot or Blk (blank); no filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 786,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

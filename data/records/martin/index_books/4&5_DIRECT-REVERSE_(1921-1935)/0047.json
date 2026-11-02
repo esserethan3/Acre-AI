@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 47,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Empire Southern Gas Co",
+   "grantor": "Brigham, J. E.",
+   "kind": "Agreement",
+   "inst_date": "July 10 35",
+   "file_date": "Sept 6 35",
+   "file_time": "9 01 AM",
+   "book": "39",
+   "page": "45-6",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "W. D. Widner",
+   "grantor": "Becker, H. S. et al",
+   "kind": "W.D.",
+   "inst_date": "Oct 9 35",
+   "file_date": "Oct 10 35",
+   "file_time": "5 01 PM",
+   "book": "39",
+   "page": "124-5",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Brookes Theological Seminary",
+   "kind": "Cont",
+   "inst_date": "Sept 27 35",
+   "file_date": "Nov 1 35",
+   "file_time": "2 PM",
+   "book": "39",
+   "page": "156",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014DIRECT. Only three entries; the rest of the page is blank. The first grantor surname is uncertain (read as Brigham). The third grantor is uncertain (read as 'Bonebrake Theological Seminary'; 'Seminary' is written above the line). The description column holds 'See Rec.' on the first line and ditto marks on the others.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 451,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V3iCoZkuyLu7LfLv6NfQjN"
+ },
+ "read": "2026-10-15 06:42"
+}

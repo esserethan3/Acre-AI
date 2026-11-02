@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 257,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Merrex, et al, Ken",
+   "grantor": "D. E. Rudarlas, et ux",
+   "kind": "O,G&M L",
+   "inst_date": "6 7 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "424",
+   "remarks": "W1/2 Sec. 26, B-36, T-1N; 322.75 acres; to-file"
+  },
+  {
+   "grantee": "Merrex, et al, Ken",
+   "grantor": "D. E. Rudarlas, et ux",
+   "kind": "O,G&M L",
+   "inst_date": "6 7 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "425",
+   "remarks": "E1/2 Sec. 26, B-36, T-1N; 322.75 acres; to-file"
+  },
+  {
+   "grantee": "Merrex, et al, Ken",
+   "grantor": "Brick P. Edison, et ux",
+   "kind": "O,G&M L",
+   "inst_date": "5 26 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "33",
+   "remarks": "S/2 Sec. 24, B-35, T-1N; 324.7 acres"
+  },
+  {
+   "grantee": "Merrex, et al, Ken",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "8 21 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "35",
+   "remarks": ""
+  },
+  {
+   "grantee": "Merrex, et al, Ken",
+   "grantor": "Shirley Fryar",
+   "kind": "O,G&M L",
+   "inst_date": "8 4 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "36",
+   "remarks": "S/2 Sec. 24, B-35, T-1N; 324.7 acres"
+  },
+  {
+   "grantee": "Merrex, et al, Ken",
+   "grantor": "C. B. Jones, et ux",
+   "kind": "O,G&M L",
+   "inst_date": "5 25 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "38",
+   "remarks": "Sec. 24, B-35, T-1N; 324.7 acres"
+  },
+  {
+   "grantee": "Meyer, et al, Maurice, Jr.",
+   "grantor": "Texas Pacific Land Trust",
+   "kind": "Cert. of Election",
+   "inst_date": "10 2 61",
+   "file_date": "10 10 61",
+   "file_time": "",
+   "book": "86",
+   "page": "332",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 43, Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; grantee surnames (Merrex, Meyer) and some words are hard to read. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 886,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

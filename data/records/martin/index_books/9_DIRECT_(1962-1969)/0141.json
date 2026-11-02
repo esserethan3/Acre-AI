@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 141,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Joy Hooks",
+   "grantor": "Feaster, et vir, Ewen",
+   "kind": "Cd. V.L.",
+   "inst_date": "12 22 61",
+   "file_date": "6 9 62",
+   "file_time": "",
+   "book": "88",
+   "page": "385",
+   "remarks": "S1/2 Sec 2, B-36, T-1N; 280 acres"
+  },
+  {
+   "grantee": "Urban Renewal Agency, City of Marfa",
+   "grantor": "Fields, Sol, Queenie Glaze, et vir",
+   "kind": "W.D.",
+   "inst_date": "8 15 62",
+   "file_date": "8 16 62",
+   "file_time": "",
+   "book": "90",
+   "page": "92",
+   "remarks": "Lot 8, B-5, Rigglesworth Addn"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Feaster, et vir, Velma",
+   "kind": "OG+ML",
+   "inst_date": "9 12 62",
+   "file_date": "10 5 62",
+   "file_time": "",
+   "book": "38",
+   "page": "309",
+   "remarks": "Sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Fell, Harald B. Dec'd",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "9 24 63",
+   "file_date": "3 5 64",
+   "file_time": "",
+   "book": "95",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. M. Davis, et ux",
+   "grantor": "Fields, et al, Alyne, Trust",
+   "kind": "Rel O+ML",
+   "inst_date": "2 16 65",
+   "file_date": "2 26 65",
+   "file_time": "",
+   "book": "41",
+   "page": "341",
+   "remarks": ""
+  },
+  {
+   "grantee": "S. I. Fee, et al",
+   "grantor": "Fee, et al, S. I.",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "10 28 65",
+   "file_date": "11 27 65",
+   "file_time": "",
+   "book": "100",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Republic Nat'l Bank, Dallas, Trustee",
+   "grantor": "Fier, et al, Elihu, Trustee",
+   "kind": "Assign.",
+   "inst_date": "3 25 66",
+   "file_date": "4 7 66",
+   "file_time": "",
+   "book": "101",
+   "page": "315",
+   "remarks": "Vol. 89, Page 63"
+  },
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Fields, E. Kirven",
+   "kind": "OG+ML",
+   "inst_date": "2 2 67",
+   "file_date": "3 9 67",
+   "file_time": "",
+   "book": "44",
+   "page": "359",
+   "remarks": "138 ac out of Sec 42, Blk-34"
+  },
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Fields, E. Kirven",
+   "kind": "OG+ML",
+   "inst_date": "2 2 67",
+   "file_date": "3 9 67",
+   "file_time": "",
+   "book": "44",
+   "page": "360",
+   "remarks": "E/2 Sec 36, Blk-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Fields, E. Kirven",
+   "kind": "OG+ML",
+   "inst_date": "7 27 67",
+   "file_date": "8 11 67",
+   "file_time": "",
+   "book": "45",
+   "page": "116",
+   "remarks": "N 140 ac. of W 278 ac. Sec 42, Blk-34, T-3N; 140 acres"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Fell, Georgie S. Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "10 9 67",
+   "file_date": "12 5 68",
+   "file_time": "",
+   "book": "117",
+   "page": "189",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17, Direct General Index to Deeds, Martin County, Texas. Surname and given name columns for grantor. Several entries are handwritten and hard to read; the grantee on row 2 is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1281,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

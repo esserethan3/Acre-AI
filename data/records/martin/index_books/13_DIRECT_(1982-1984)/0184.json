@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 184,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Hernandez, Senaido",
+   "kind": "Affid.",
+   "inst_date": "3 30 83",
+   "file_date": "4 6 83",
+   "file_time": "",
+   "book": "226",
+   "page": "715",
+   "remarks": "(In Re: E.G. Hinojos); \"etc\" written above the given name"
+  },
+  {
+   "grantee": "Freddy Hernandez, Jr.",
+   "grantor": "Hernandez, Jr, et al, Senaido",
+   "kind": "Deed",
+   "inst_date": "2 24 83",
+   "file_date": "4 6 83",
+   "file_time": "",
+   "book": "226",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freddy Hernandez, Jr.",
+   "grantor": "Hernandez, et al, Felipe",
+   "kind": "Deed",
+   "inst_date": "2 24 83",
+   "file_date": "4 6 83",
+   "file_time": "",
+   "book": "226",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freddy Hernandez, Jr.",
+   "grantor": "Hernandez, et al, Frank",
+   "kind": "Deed",
+   "inst_date": "2 24 83",
+   "file_date": "4 6 83",
+   "file_time": "",
+   "book": "226",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freddy Hernandez, Jr.",
+   "grantor": "Hernandez, Jr. et al, Senaido",
+   "kind": "Deed",
+   "inst_date": "2 24 83",
+   "file_date": "4 6 83",
+   "file_time": "",
+   "book": "226",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freddy Hernandez, Jr.",
+   "grantor": "Hernandez, et al, Fred",
+   "kind": "Deed",
+   "inst_date": "2 24 83",
+   "file_date": "4 6 83",
+   "file_time": "",
+   "book": "226",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freddy Hernandez, Jr.",
+   "grantor": "Hernandez, et al, Manuel N.",
+   "kind": "Deed",
+   "inst_date": "2 24 83",
+   "file_date": "4 6 83",
+   "file_time": "",
+   "book": "226",
+   "page": "719",
+   "remarks": "See Records"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "Heredia, et al, Altagracia",
+   "kind": "O&G L",
+   "inst_date": "3 10 83",
+   "file_date": "5 27 83",
+   "file_time": "",
+   "book": "228",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "Heredia, et al, Alberto",
+   "kind": "O&G L",
+   "inst_date": "3 10 83",
+   "file_date": "5 27 83",
+   "file_time": "",
+   "book": "228",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ray L. Valencia, et al",
+   "grantor": "Hernandez, et al, Antonio Jr.",
+   "kind": "M&M L",
+   "inst_date": "5 12 83",
+   "file_date": "5 25 83",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frontier Homes, et al",
+   "grantor": "Hernandez, et al, Freddy",
+   "kind": "M&M L",
+   "inst_date": "6 6 83",
+   "file_date": "6 9 83",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francis Rosa",
+   "grantor": "Hernandez, Freddy, Jr.",
+   "kind": "Deed",
+   "inst_date": "8 26 83",
+   "file_date": "8 29 83",
+   "file_time": "",
+   "book": "231",
+   "page": "654",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cathy McCool, et al",
+   "grantor": "Herring, Bess",
+   "kind": "Deed",
+   "inst_date": "9 14 83",
+   "file_date": "9 20 83",
+   "file_time": "",
+   "book": "232",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. C. Slape",
+   "grantor": "Herzog, Robert",
+   "kind": "N.D.",
+   "inst_date": "10 11 83",
+   "file_date": "10 26 83",
+   "file_time": "",
+   "book": "233",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Hernandez, Freddy, Jr.",
+   "kind": "Easement + R/W",
+   "inst_date": "7 21 83",
+   "file_date": "11 7 83",
+   "file_time": "",
+   "book": "233",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp., et al",
+   "grantor": "Heredia, et al, Altagracia",
+   "kind": "Rental D/O",
+   "inst_date": "5 2 83",
+   "file_date": "11 28 83",
+   "file_time": "",
+   "book": "234",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp., et al",
+   "grantor": "Heredia, et al, Alberto",
+   "kind": "Rental D/O",
+   "inst_date": "5 2 83",
+   "file_date": "11 28 83",
+   "file_time": "",
+   "book": "234",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley 83-B Ltd.",
+   "grantor": "Herk, et al, J. H.",
+   "kind": "Assign.",
+   "inst_date": "6 8 84",
+   "file_date": "6 18 84",
+   "file_time": "",
+   "book": "241",
+   "page": "690",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raul Marquez, et al",
+   "grantor": "Hernandez Jr., et al, Freddy",
+   "kind": "Mtn M Lien, D.T. + Escrow & Lien",
+   "inst_date": "12 21 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raul Marquez, et al",
+   "grantor": "Hernandez, et al, Frances",
+   "kind": "Mtn M Lien, D.T. + Escrow & Lien",
+   "inst_date": "12 21 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "345",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor index with surname and given name columns, plus a column for description of land (all 'See Record') and blank acreage column. Remaining ruled lines are empty. Kind of instrument entries partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2104,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

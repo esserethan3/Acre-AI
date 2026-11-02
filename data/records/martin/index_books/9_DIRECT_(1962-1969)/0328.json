@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 328,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eota Lee McDowell",
+   "grantor": "Nuttall, Linda Lee",
+   "kind": "Deed",
+   "inst_date": "9 8 64",
+   "file_date": "9 8 64",
+   "file_time": "",
+   "book": "96",
+   "page": "365",
+   "remarks": "Vol. 72, Page 523"
+  },
+  {
+   "grantee": "Vincent Nuccio, et al",
+   "grantor": "Nuccio, et al, Vincent",
+   "kind": "Partial assign. O+G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 26 67",
+   "file_time": "",
+   "book": "108",
+   "page": "246",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vincent Nuccio, et al",
+   "grantor": "Nuccio, et al, Vincent",
+   "kind": "Partial assign. O+G L",
+   "inst_date": "2 5 68",
+   "file_date": "2 22 68",
+   "file_time": "",
+   "book": "111",
+   "page": "282",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vincent Nuccio, et al",
+   "grantor": "Nuccio, et al, Vincent",
+   "kind": "Partial assign. O+G L",
+   "inst_date": "6 10 68",
+   "file_date": "6 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "179",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61. Heading: Direct General Index to Deeds, Martin County, Texas. Only four entries; the rest of the page is blank. Surname spellings (Nuccio) are uncertain from handwriting. The kind of instrument is partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 510,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

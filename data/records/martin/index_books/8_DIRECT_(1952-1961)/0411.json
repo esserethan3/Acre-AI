@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 411,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R B Mitchell",
+   "grantor": "Terrill, J.V.",
+   "kind": "Roy D.",
+   "inst_date": "11 30 49",
+   "file_date": "9 3 53",
+   "file_time": "",
+   "book": "69",
+   "page": "309",
+   "remarks": "Sec. 9, Blk-HA; 819 acres"
+  },
+  {
+   "grantee": "H. T. Brady",
+   "grantor": "Terrill, J.V.",
+   "kind": "Roy D.",
+   "inst_date": "9 5 51",
+   "file_date": "9 24 53",
+   "file_time": "",
+   "book": "69",
+   "page": "355",
+   "remarks": "See Record; 6,320 acres"
+  },
+  {
+   "grantee": "James H. Neil, Jr. Trustee",
+   "grantor": "Terrill, J.V.",
+   "kind": "Rel D of T",
+   "inst_date": "12 20 51",
+   "file_date": "10 30 53",
+   "file_time": "",
+   "book": "24",
+   "page": "361",
+   "remarks": "E1/2 Sec. 23, B-38, T-1N"
+  },
+  {
+   "grantee": "Annie Catherine Odell",
+   "grantor": "Tipton, et al, Clara Myrtle",
+   "kind": "Power of atty.",
+   "inst_date": "3 9 54",
+   "file_date": "4 16 54",
+   "file_time": "",
+   "book": "70",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Tipton, et al, Clara Myrtle",
+   "kind": "O,G+M L",
+   "inst_date": "5 5 54",
+   "file_date": "6 19 54",
+   "file_time": "",
+   "book": "25",
+   "page": "367",
+   "remarks": "N1/2 of NE1/4 Sec. 3, B-36, T-1N; 80 acres"
+  },
+  {
+   "grantee": "John Davis",
+   "grantor": "Tipton, et al, Clara Myrtle",
+   "kind": "O,G+M L",
+   "inst_date": "7 28 54",
+   "file_date": "8 31 54",
+   "file_time": "",
+   "book": "25",
+   "page": "371",
+   "remarks": "SW1/4 Sec. 3, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Phillips Pet. Co.",
+   "grantor": "Tipton, et al, Clara Myrtle",
+   "kind": "Change of Depositary",
+   "inst_date": "3 7 57",
+   "file_date": "3 25 57",
+   "file_time": "",
+   "book": "28",
+   "page": "219",
+   "remarks": "NW1/4 Sec. 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Leroy Odell",
+   "grantor": "Tipton, et al, Clara Myrtle",
+   "kind": "Partition Deed",
+   "inst_date": "9 30 58",
+   "file_date": "12 4 58",
+   "file_time": "",
+   "book": "79",
+   "page": "16",
+   "remarks": "N1/2 + SW1/4 Sec. 3, B-36, T-1N"
+  }
+ ],
+ "notes": "Page 31, Direct General Index to Deeds, Martin County, Texas. Grantor column has surname and given name; the last two grantors are ditto marks. The filing year of the 6th row reads '50' but is probably 54. No hour/minute columns on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1004,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

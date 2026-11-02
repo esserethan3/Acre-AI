@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 480,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Estate of",
+   "grantor": "Wright, G. G., Dec'd",
+   "kind": "c/c Probate",
+   "inst_date": "6 24 68",
+   "file_date": "10 22 68",
+   "file_time": "",
+   "book": "116",
+   "page": "222",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: 'Direct General Index to Deeds \u2014 Marfin County, Texas' (Cottco Universal Index No. 1-4). Page number 65 at top left. Only one line is filled in; the rest of the page is blank. The description column reads 'See Record' and the acres column is blank. The kind of instrument is written 'Probate' with 'c/c' above it.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 225,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TSeyEhjNegY13Lvs2AQf5C"
+ },
+ "read": "2026-10-15 06:02"
+}

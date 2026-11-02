@@ -1,0 +1,2511 @@
+{
+ "bytes_total": 3686052427,
+ "files": {
+  "cad_local/.delinquency.json": {
+   "bytes": 56954,
+   "group": "ledger",
+   "sha256": "c1fd28eb024350282d15c83924c3ccbb123a1caf98a1d2883799ce81fe33b508"
+  },
+  "cad_local/Angelina.delinquency.json": {
+   "bytes": 4455970,
+   "group": "artifacts",
+   "sha256": "8673ca11d012a3ed43889dd2916dd7088f84f311a5076e0992aec3add0a156c6"
+  },
+  "cad_local/Angelina.delinquency.records.jsonl": {
+   "bytes": 36725024,
+   "group": "artifacts",
+   "sha256": "7c326432682d5cfd7e6b8a2a3ab4a6c45a936a91bb4694c2752bbb9ab19aa14d"
+  },
+  "cad_local/Angelina.delinquency.sales.json": {
+   "bytes": 34515,
+   "group": "artifacts",
+   "sha256": "a4d187a512b8b2c7f9d407e75fad1eb463fe6865d02b8c8394d91cb425b99ee8"
+  },
+  "cad_local/Angelina.delinquency.sales.records.json": {
+   "bytes": 46604,
+   "group": "artifacts",
+   "sha256": "56873e2e177e16ce872918924204b79868e27e825a3f1edcf3acedae90eb5542"
+  },
+  "cad_local/Aransas.delinquency.sales.json": {
+   "bytes": 7512,
+   "group": "artifacts",
+   "sha256": "1fccbe353b79cc4e7ba4a2af03cecfb5530098eee5fad24a4d70e081a0061874"
+  },
+  "cad_local/Aransas.delinquency.sales.records.json": {
+   "bytes": 10704,
+   "group": "artifacts",
+   "sha256": "56777f5c4ba235126254b6069c0833ee73aca26acd65f56b0db4df7e60241374"
+  },
+  "cad_local/Atascosa.delinquency.sales.json": {
+   "bytes": 65629,
+   "group": "artifacts",
+   "sha256": "c1a9171f4792dfbba9405d8b593b35c31bad38fb7fdeba2857b1bc6f0c8eb00a"
+  },
+  "cad_local/Atascosa.delinquency.sales.records.json": {
+   "bytes": 89003,
+   "group": "artifacts",
+   "sha256": "7bbdae598b19f9862e465c3cbda9392d9a3a35adde06a7dfde6401bb6feef3cc"
+  },
+  "cad_local/Bandera.delinquency.mvba.json": {
+   "bytes": 32940,
+   "group": "artifacts",
+   "sha256": "5c45c2484ed6167a0421fdebcc26c0cfc8620ced6398fe3ea84acae3c6b66eb7"
+  },
+  "cad_local/Bandera.delinquency.mvba.records.json": {
+   "bytes": 50372,
+   "group": "artifacts",
+   "sha256": "23ce8c73d0631d81bd55b239187ea9e26d609b27e1063475565229e8ec192b77"
+  },
+  "cad_local/Bee.delinquency.sales.json": {
+   "bytes": 4200,
+   "group": "artifacts",
+   "sha256": "988f856f0cae8cb0d3c0497c9d13817c16e50d11b9745a8dc2e4876c61f37494"
+  },
+  "cad_local/Bee.delinquency.sales.records.json": {
+   "bytes": 5392,
+   "group": "artifacts",
+   "sha256": "81aed77636b3fab220cbe63a748e11a938204331321b1ff03022de5e596b0ff2"
+  },
+  "cad_local/Bell.delinquency.json": {
+   "bytes": 6407033,
+   "group": "artifacts",
+   "sha256": "949bac9abc091db88ef6ef87c0e0c72be239b2dc020faf9c748c45b30ce8ced5"
+  },
+  "cad_local/Bell.delinquency.records.jsonl": {
+   "bytes": 2988381,
+   "group": "artifacts",
+   "sha256": "b912b7103a7fe3572b5ef534c23ba7b0e4b22900aab6c965e62fc1a9f2f74aa6"
+  },
+  "cad_local/Bexar.delinquency.sales.json": {
+   "bytes": 76637,
+   "group": "artifacts",
+   "sha256": "4f0c02a785357293d35c9cbcf7efba03f54bcd69cee9b2a7da6dfe2bf97d3b43"
+  },
+  "cad_local/Bexar.delinquency.sales.records.json": {
+   "bytes": 105617,
+   "group": "artifacts",
+   "sha256": "ad3217facbcd199e3695efe9eca6315c3d0b62e4e35ef5dd29f2ece1168d4db9"
+  },
+  "cad_local/Bosque.delinquency.sales.json": {
+   "bytes": 16668,
+   "group": "artifacts",
+   "sha256": "4d3b7a6455eca6fa83a22111db01d7920899efd4968c082a69259e0ca6c7180a"
+  },
+  "cad_local/Bosque.delinquency.sales.records.json": {
+   "bytes": 22908,
+   "group": "artifacts",
+   "sha256": "c5daa3852d3aa00f2e923386442bc6b45c3ff8af962b1204354513cf6b262a64"
+  },
+  "cad_local/Brown.delinquency.mvba.json": {
+   "bytes": 32520,
+   "group": "artifacts",
+   "sha256": "c0b6a19800c600cbc825e32f203bb20434fbb5442dfe31724c7c5180e4a26d54"
+  },
+  "cad_local/Brown.delinquency.mvba.records.json": {
+   "bytes": 49011,
+   "group": "artifacts",
+   "sha256": "7c3062c9e58cf2f1d2ff8c51a19ef21cec31b7ee02a64e11ae1e9f09ba9cb306"
+  },
+  "cad_local/Caldwell.delinquency.sales.json": {
+   "bytes": 2981,
+   "group": "artifacts",
+   "sha256": "2fcab2e5c7f23a5298c28ff2a196fd2e2bb777cf2b7c2e4aadccf3ca21a15139"
+  },
+  "cad_local/Caldwell.delinquency.sales.records.json": {
+   "bytes": 3789,
+   "group": "artifacts",
+   "sha256": "3885c3b5305fdfceeb9dff5dc308584b2308bc025952c84da214e972ec24f4be"
+  },
+  "cad_local/Cameron.delinquency.json": {
+   "bytes": 10940981,
+   "group": "artifacts",
+   "sha256": "f27a4b3ae4139c280fad8a51f8adaa7d6d7d6a40ece24f63667890d1ac98df79"
+  },
+  "cad_local/Cameron.delinquency.records.jsonl": {
+   "bytes": 159989815,
+   "group": "artifacts",
+   "sha256": "db4bed37ec95107a76a24f88fcc9907e2acced6ef81d0fbf6e4c4219754da520"
+  },
+  "cad_local/Cameron.delinquency.sales.json": {
+   "bytes": 85585,
+   "group": "artifacts",
+   "sha256": "fc22d473cab867fc5fa190b95f481d892862dbcb7f1e76e8f681940f952ab893"
+  },
+  "cad_local/Cameron.delinquency.sales.records.json": {
+   "bytes": 117657,
+   "group": "artifacts",
+   "sha256": "c5b85da1d5ddb16ea1604da752a7cc5c088788234d44eac7b14befe9297a0bc1"
+  },
+  "cad_local/Camp.delinquency.sales.json": {
+   "bytes": 1946,
+   "group": "artifacts",
+   "sha256": "159c009da4c291eef654e848a66aad42404ef0bfd0fcee04a3a53a2121ab8ab9"
+  },
+  "cad_local/Camp.delinquency.sales.records.json": {
+   "bytes": 2340,
+   "group": "artifacts",
+   "sha256": "15e514f3d7714100dd549a81c7d56732de8d9b20f814ac1447ddfe905974d960"
+  },
+  "cad_local/Cass.delinquency.sales.json": {
+   "bytes": 47338,
+   "group": "artifacts",
+   "sha256": "03153a5498aa8a576ae147e939f7d433dbfd35868152368f213d845525617108"
+  },
+  "cad_local/Cass.delinquency.sales.records.json": {
+   "bytes": 65314,
+   "group": "artifacts",
+   "sha256": "6d37e002d4fc2161b63955a1535c3bef73b338a36377a23d2c9ffe12a9a0e83a"
+  },
+  "cad_local/Coleman.delinquency.sales.json": {
+   "bytes": 9394,
+   "group": "artifacts",
+   "sha256": "7e2b9c99fe6745aca62d3c06061781fca768efb7a29501203c67e38e1cc56a38"
+  },
+  "cad_local/Coleman.delinquency.sales.records.json": {
+   "bytes": 12818,
+   "group": "artifacts",
+   "sha256": "044319f76f1b6b36fc4a15d0043848f06bad34e5e9e66b0d089451a699670b59"
+  },
+  "cad_local/Collin.delinquency.json": {
+   "bytes": 6421470,
+   "group": "artifacts",
+   "sha256": "9de991ff4d85d8af83afe712bbd2fb85655af4029328e2333a8caac6f99db64f"
+  },
+  "cad_local/Collin.delinquency.records.jsonl": {
+   "bytes": 29372756,
+   "group": "artifacts",
+   "sha256": "b8c0af7a015133f611bb83069ca831258d30402919029d7f90f2040cc9604c55"
+  },
+  "cad_local/Collin.delinquency.sales.json": {
+   "bytes": 1930,
+   "group": "artifacts",
+   "sha256": "bf9f80de046747396ae038c978c477759a34bb40fc56e42f22ba2de2478ff2e3"
+  },
+  "cad_local/Collin.delinquency.sales.records.json": {
+   "bytes": 2351,
+   "group": "artifacts",
+   "sha256": "2f0d0e3148206f1fd9d65bdf7a4d7d4e709bd62eb4683a9f2af2e6c8eb941706"
+  },
+  "cad_local/Concho.delinquency.sales.json": {
+   "bytes": 608,
+   "group": "artifacts",
+   "sha256": "0377d7c5fef594e746e1c18bd7d8ca06b2a5650927d55d40cc2f185988336f59"
+  },
+  "cad_local/Concho.delinquency.sales.records.json": {
+   "bytes": 608,
+   "group": "artifacts",
+   "sha256": "bef08c4fe042752f1bb8a7faef8052670a086c70ea68842bfc979f771de4a90e"
+  },
+  "cad_local/Dallas.delinquency.json": {
+   "bytes": 31565762,
+   "group": "artifacts",
+   "sha256": "bac3c9fe2f7902e3ebd1d4f27ea4ba195ebc3a550b626c72e5d5c7dd28af9778"
+  },
+  "cad_local/Dallas.delinquency.records.jsonl": {
+   "bytes": 364215953,
+   "group": "artifacts",
+   "sha256": "79c7fe37051fb85d14fc1a0986e6e01548d4291c5e078a869f66226ee7ab5ef8"
+  },
+  "cad_local/Dallas.delinquency.sales.json": {
+   "bytes": 569844,
+   "group": "artifacts",
+   "sha256": "d635dfbc71d5426c7f29bb4528944021d27cb5c633e1b5a4fa452b8ca204c076"
+  },
+  "cad_local/Dallas.delinquency.sales.records.json": {
+   "bytes": 787217,
+   "group": "artifacts",
+   "sha256": "a8f7c0fd00a917440234221751558d8380b44a8a5afe728c9a92f3414f2aeec1"
+  },
+  "cad_local/DeWitt.delinquency.sales.json": {
+   "bytes": 4096,
+   "group": "artifacts",
+   "sha256": "a3f70c336574df7a07adb8258fe810727e60a14a58a57253f77a6367a114c50d"
+  },
+  "cad_local/DeWitt.delinquency.sales.records.json": {
+   "bytes": 5420,
+   "group": "artifacts",
+   "sha256": "24b22b78760f5d58d1b9e528730e71749f8360e4de76c93b74fd6fa05f7a6307"
+  },
+  "cad_local/Denton.delinquency.json": {
+   "bytes": 4064788,
+   "group": "artifacts",
+   "sha256": "6effabf99076d51b245c48c6351b10e6a9a38af2f376b02e7e49bd9900b757a9"
+  },
+  "cad_local/Denton.delinquency.records.jsonl": {
+   "bytes": 11635084,
+   "group": "artifacts",
+   "sha256": "766295f0b447f37e1b20687fcaf907783604d0084155b3ebd0ab89c22b0daff7"
+  },
+  "cad_local/Ector.delinquency.json": {
+   "bytes": 9739993,
+   "group": "artifacts",
+   "sha256": "e7c6ba28c9efc7fbd647c81f36619de787b6df2b4ded5400d35d42e1adf6af83"
+  },
+  "cad_local/Ector.delinquency.records.jsonl": {
+   "bytes": 138827921,
+   "group": "artifacts",
+   "sha256": "004287376d834ffc9e0640633664a7695cb9ceba477fa7b60e17c8f5e9f7407b"
+  },
+  "cad_local/Ector.delinquency.sales.json": {
+   "bytes": 52115,
+   "group": "artifacts",
+   "sha256": "78aa34365ee9c8c2391f391bfedd0ac20a0133d6b17f7b8dc5d766354c27b697"
+  },
+  "cad_local/Ector.delinquency.sales.records.json": {
+   "bytes": 71583,
+   "group": "artifacts",
+   "sha256": "55960a3d76450769edb2c88254c962d8879b8a12090f40d5395061a2d0273011"
+  },
+  "cad_local/El Paso.delinquency.sales.json": {
+   "bytes": 46494,
+   "group": "artifacts",
+   "sha256": "181293a386a7991fcb2048facd92c5a4a7126c747881e13917a7f4e1fea7d9c1"
+  },
+  "cad_local/El Paso.delinquency.sales.records.json": {
+   "bytes": 63919,
+   "group": "artifacts",
+   "sha256": "4079e4f7f715adb985f79041c075ebed825c927bd11243eb61b4ec6bfa79ef2f"
+  },
+  "cad_local/Falls.delinquency.sales.json": {
+   "bytes": 11782,
+   "group": "artifacts",
+   "sha256": "dc909f2b3d13c4fbe7252a475dcc4c54e1f50a7bb6a01e9b9d64384503b968b9"
+  },
+  "cad_local/Falls.delinquency.sales.records.json": {
+   "bytes": 15954,
+   "group": "artifacts",
+   "sha256": "c2b05443c4588d11762190cf4e3f4b548e17be671afb52d2a04db43daa2b2d23"
+  },
+  "cad_local/Fannin.delinquency.sales.json": {
+   "bytes": 6296,
+   "group": "artifacts",
+   "sha256": "04ea0f2d696de7bf48433736ad47463bae4967ade5e3b411f627507f33beb54f"
+  },
+  "cad_local/Fannin.delinquency.sales.records.json": {
+   "bytes": 8426,
+   "group": "artifacts",
+   "sha256": "84a540fe218a348c1ae5222ec933b7802b1b8813a528bff65bc3db60a0f69d3a"
+  },
+  "cad_local/Franklin.delinquency.sales.json": {
+   "bytes": 1954,
+   "group": "artifacts",
+   "sha256": "8ad9f63e4aa095ad3cc632c0954cc47de19084e91ab99f21ad2de2a86a552819"
+  },
+  "cad_local/Franklin.delinquency.sales.records.json": {
+   "bytes": 2376,
+   "group": "artifacts",
+   "sha256": "caaca304c0af90491245ba0c3b27755ccffa21d434aeb837f5622704c1839e63"
+  },
+  "cad_local/Freestone.delinquency.mvba.json": {
+   "bytes": 22892,
+   "group": "artifacts",
+   "sha256": "e03c9232d6f66ecb2876b0607cf44601d076d2988411d55fa4f8129e344aa9c6"
+  },
+  "cad_local/Freestone.delinquency.mvba.records.json": {
+   "bytes": 51623,
+   "group": "artifacts",
+   "sha256": "76d2163c8665df7bab736e44090f56c5c968a2f1b5e6479719391e1529822330"
+  },
+  "cad_local/Frio.delinquency.sales.json": {
+   "bytes": 11711,
+   "group": "artifacts",
+   "sha256": "1032568f699178b4bb09e0a61fef86ac01ba2b9cdbe8171b6f309890f41c97e3"
+  },
+  "cad_local/Frio.delinquency.sales.records.json": {
+   "bytes": 15853,
+   "group": "artifacts",
+   "sha256": "9dccf36cbfe4d36bc726100226cd781a4a3cbd21f0f5829d64dffcd0751efdca"
+  },
+  "cad_local/Galveston.delinquency.sales.json": {
+   "bytes": 183264,
+   "group": "artifacts",
+   "sha256": "00debf96924e81d55f923481caa288c6a9e9f46bf809d8823b57e7736b876f65"
+  },
+  "cad_local/Galveston.delinquency.sales.records.json": {
+   "bytes": 251864,
+   "group": "artifacts",
+   "sha256": "f99a708725c6992654026f8df1b45230e71afc5657e70679d51a433e6f241cc4"
+  },
+  "cad_local/Goliad.delinquency.sales.json": {
+   "bytes": 1938,
+   "group": "artifacts",
+   "sha256": "df2d989a4605cfd041a5358b7edf09fe9c3a4f5866047744c20a000c0c216a7a"
+  },
+  "cad_local/Goliad.delinquency.sales.records.json": {
+   "bytes": 2364,
+   "group": "artifacts",
+   "sha256": "5226c61021016ff761e9230ccfe4c62b3f60a668536bdf6bf795503e87b1eec7"
+  },
+  "cad_local/Gonzales.delinquency.sales.json": {
+   "bytes": 13863,
+   "group": "artifacts",
+   "sha256": "59841c80c0b888cc5cb8f09465aaa6ee751395d8e8ea1897dc5e68bb04841e15"
+  },
+  "cad_local/Gonzales.delinquency.sales.records.json": {
+   "bytes": 19325,
+   "group": "artifacts",
+   "sha256": "a216cc623abe6d48a1661bf19730d5d1e7b1ecb77febc613cc9bbfa6e6cc841d"
+  },
+  "cad_local/Harris.delinquency.sales.json": {
+   "bytes": 203911,
+   "group": "artifacts",
+   "sha256": "25e2b6e312b78342c81102cc11c628d61d1c8b4aad1ec8481fd303b77b4ced63"
+  },
+  "cad_local/Harris.delinquency.sales.records.json": {
+   "bytes": 281429,
+   "group": "artifacts",
+   "sha256": "214d6d77da24d93d102d2977266a82fedf6c66b2df5e6d793a3004c70bdc3017"
+  },
+  "cad_local/Hays.delinquency.sales.json": {
+   "bytes": 7536,
+   "group": "artifacts",
+   "sha256": "00a28ed2354823f3fa4de8bc7a52026f0c936611c9408656bea8f4d03c61c0b6"
+  },
+  "cad_local/Hays.delinquency.sales.records.json": {
+   "bytes": 10104,
+   "group": "artifacts",
+   "sha256": "79801e97e4a345aaaf3da5988bc696066c0a3187fc2a718be2f7a0d30615f4de"
+  },
+  "cad_local/Hidalgo.delinquency.sales.json": {
+   "bytes": 66012,
+   "group": "artifacts",
+   "sha256": "17844b3bdf16bbd8b3c06df6d4d716edbf2c97d3bf03d9304b35f7e31f0b3ae8"
+  },
+  "cad_local/Hidalgo.delinquency.sales.records.json": {
+   "bytes": 90952,
+   "group": "artifacts",
+   "sha256": "d798fb710c31856598115a9d2c551bbee7bd56cf496205abbea4965a4725accb"
+  },
+  "cad_local/Hill.delinquency.mvba.json": {
+   "bytes": 65852,
+   "group": "artifacts",
+   "sha256": "08782df03f548b0651d7773f57ea97441319e208fe0b555e4fdf9c3f22f5115e"
+  },
+  "cad_local/Hill.delinquency.mvba.records.json": {
+   "bytes": 100634,
+   "group": "artifacts",
+   "sha256": "5c935f17ce808b85beb384b5dd2a6713c53b351c696a611b650fd776eb49c124"
+  },
+  "cad_local/Houston.delinquency.sales.json": {
+   "bytes": 4100,
+   "group": "artifacts",
+   "sha256": "5cb28cd6c7a5874a2531f3739cddb6074b412c30c1e92df9031319ea9a648cee"
+  },
+  "cad_local/Houston.delinquency.sales.records.json": {
+   "bytes": 5356,
+   "group": "artifacts",
+   "sha256": "4b6eeedecd5667bee524895f14395783a85ff74da31349fbe744146ab7f41cc3"
+  },
+  "cad_local/Jackson.delinquency.sales.json": {
+   "bytes": 17470,
+   "group": "artifacts",
+   "sha256": "e519ee4593a08ff136f3be3f878a09b1c99d80f311cacad11d41d2072ea47226"
+  },
+  "cad_local/Jackson.delinquency.sales.records.json": {
+   "bytes": 23815,
+   "group": "artifacts",
+   "sha256": "58e7157f5aca71f99a56128d4c1b015eef7793739997f104ce0c5af7ce704436"
+  },
+  "cad_local/Jasper.delinquency.sales.json": {
+   "bytes": 158012,
+   "group": "artifacts",
+   "sha256": "53de41592d6469ac4542334a6431552ed99c1cfdb6e3f5fa3102b03bd5f0e6ff"
+  },
+  "cad_local/Jasper.delinquency.sales.records.json": {
+   "bytes": 217706,
+   "group": "artifacts",
+   "sha256": "ef90849dd42ce58e8066a5c2ba52e2fb3d30e8984a6a74f5ebc52f7e61a28dbd"
+  },
+  "cad_local/Jefferson.delinquency.sales.json": {
+   "bytes": 250813,
+   "group": "artifacts",
+   "sha256": "9c513da7766dc6e69dc267e66db6b9c6415ebbbf9dd23af17582a39c1b4b7f77"
+  },
+  "cad_local/Jefferson.delinquency.sales.records.json": {
+   "bytes": 346140,
+   "group": "artifacts",
+   "sha256": "6f4b40a850a1005183c105bd10e2206b22aafb9350521b3d86cd30bb05319c05"
+  },
+  "cad_local/Jim Wells.delinquency.sales.json": {
+   "bytes": 25286,
+   "group": "artifacts",
+   "sha256": "076d946130863865ba3af0403a0a3ed5138aabea1cb804e5963704054f5e0c0f"
+  },
+  "cad_local/Jim Wells.delinquency.sales.records.json": {
+   "bytes": 34592,
+   "group": "artifacts",
+   "sha256": "ef090e32f986378ec118078954068014f0d6a27384933144c0bba39a0c710b5a"
+  },
+  "cad_local/Kaufman.delinquency.sales.json": {
+   "bytes": 13318,
+   "group": "artifacts",
+   "sha256": "9c29d0d8bb81e0a74a293ea0b3d442692f56f460c207c3b06e87117fbe5fc171"
+  },
+  "cad_local/Kaufman.delinquency.sales.records.json": {
+   "bytes": 17678,
+   "group": "artifacts",
+   "sha256": "a5ba59c31390e2c5aa36daabf87bfccfe27dcc4baed3c4774b8578b28eaa4bcd"
+  },
+  "cad_local/Kerr.delinquency.sales.json": {
+   "bytes": 8364,
+   "group": "artifacts",
+   "sha256": "ab212800dc38e9fc6138009a3e42d2cbe3b07a2c30570c18be8d25b9324a4162"
+  },
+  "cad_local/Kerr.delinquency.sales.records.json": {
+   "bytes": 11342,
+   "group": "artifacts",
+   "sha256": "e0713a99b9c9e679f3da930e292a271bb6f28f6fd586cd3f7db6fc045c23494a"
+  },
+  "cad_local/La Salle.delinquency.sales.json": {
+   "bytes": 6424,
+   "group": "artifacts",
+   "sha256": "b21063905c8f3a50311a833d3033b1cd1185e2aad92defd5b20e501800b1103d"
+  },
+  "cad_local/La Salle.delinquency.sales.records.json": {
+   "bytes": 8564,
+   "group": "artifacts",
+   "sha256": "daa7093f6c0fba93c2c844f61957af05ee026913c2700cfd74ea5fbac2828aac"
+  },
+  "cad_local/Lampasas.delinquency.mvba.json": {
+   "bytes": 6462,
+   "group": "artifacts",
+   "sha256": "643f6643762775fd9ce3e8b085ce00f10fc842a1867535b75f45203cedacf067"
+  },
+  "cad_local/Lampasas.delinquency.mvba.records.json": {
+   "bytes": 9652,
+   "group": "artifacts",
+   "sha256": "b1c4307231b271a42089d1ee61d5730d08b76f48fb79f3f7b09525599ed8dbe0"
+  },
+  "cad_local/Leon.delinquency.sales.json": {
+   "bytes": 89352,
+   "group": "artifacts",
+   "sha256": "0d66258691ab2a9f655ec6ff7437b8d01b46e032d0c270e6737639541993adb7"
+  },
+  "cad_local/Leon.delinquency.sales.records.json": {
+   "bytes": 125478,
+   "group": "artifacts",
+   "sha256": "d8b5c90c5f14a26013ea6e3f9c00b446a2a95050993c86a874a646be7fa13cdc"
+  },
+  "cad_local/Liberty.delinquency.sales.json": {
+   "bytes": 92494,
+   "group": "artifacts",
+   "sha256": "0373e67de99d290ba1aefb1d090ecb5572f32715041684e5eefab6726029327f"
+  },
+  "cad_local/Liberty.delinquency.sales.records.json": {
+   "bytes": 127180,
+   "group": "artifacts",
+   "sha256": "25ab623c4441eacabf0469ce08966a513b50577e2f77fdeae5f1c964981e080b"
+  },
+  "cad_local/McLennan.delinquency.sales.json": {
+   "bytes": 46536,
+   "group": "artifacts",
+   "sha256": "c2b423ce67da9287c5dd25e4dfc42d82feb6e31f0dab735fc8fd711e49009241"
+  },
+  "cad_local/McLennan.delinquency.sales.records.json": {
+   "bytes": 63961,
+   "group": "artifacts",
+   "sha256": "0e8c6d3be2321056ae16524cb800d04d31df285611c6036441094e06fbc55a0f"
+  },
+  "cad_local/Midland.delinquency.json": {
+   "bytes": 2840164,
+   "group": "artifacts",
+   "sha256": "a0f2d040a90e2239f2ac118df5be909c1924f36624df5ad8577e0507681b63dd"
+  },
+  "cad_local/Midland.delinquency.mvba.json": {
+   "bytes": 20868,
+   "group": "artifacts",
+   "sha256": "02642e45d3df8cedb6b759b7bd75f7c969025e1006faa8263659bd5e34e443af"
+  },
+  "cad_local/Midland.delinquency.mvba.records.json": {
+   "bytes": 32184,
+   "group": "artifacts",
+   "sha256": "e1342509b24816a6086193484e4305b8b9c83361fd5520c6b7ad9a5d7e1dda9a"
+  },
+  "cad_local/Midland.delinquency.records.jsonl": {
+   "bytes": 18326580,
+   "group": "artifacts",
+   "sha256": "af817fe2e83a527ee5964e0817466177a2434796b63559ad4b326f0c3860c365"
+  },
+  "cad_local/Morris.delinquency.sales.json": {
+   "bytes": 6280,
+   "group": "artifacts",
+   "sha256": "9c34ccbd1b2c9eb1ef05544f2116fba80196f717576806127408a881dd2db677"
+  },
+  "cad_local/Morris.delinquency.sales.records.json": {
+   "bytes": 8457,
+   "group": "artifacts",
+   "sha256": "a0e6e492bb0c5820d0e043feacf60d028a144919304886859a7eb1cd96ec3f28"
+  },
+  "cad_local/Navarro.delinquency.sales.json": {
+   "bytes": 212876,
+   "group": "artifacts",
+   "sha256": "83909493b19c6be09be74470a9bab51e26020d93e6380a92583f0340b77bfbf0"
+  },
+  "cad_local/Navarro.delinquency.sales.records.json": {
+   "bytes": 311576,
+   "group": "artifacts",
+   "sha256": "181eeab8796e8e9e7a254be85fb042be1e4e1ede0432e60f12bb13b1dc6a4b74"
+  },
+  "cad_local/Newton.delinquency.mvba.json": {
+   "bytes": 21864,
+   "group": "artifacts",
+   "sha256": "3b8372d64bc377b409b4b80dd5f0aa94d06702b3c068372e6d2c02d25ae68f0d"
+  },
+  "cad_local/Newton.delinquency.mvba.records.json": {
+   "bytes": 35339,
+   "group": "artifacts",
+   "sha256": "7f26f889d6c9b853c776b00445d9ba48126554466a08269dfa3af5540d91c463"
+  },
+  "cad_local/Nueces.delinquency.sales.json": {
+   "bytes": 52414,
+   "group": "artifacts",
+   "sha256": "8aa7aaf4522aa888ac3b55a8a92ea4935bc05751b004f52c226634af30ffc20c"
+  },
+  "cad_local/Nueces.delinquency.sales.records.json": {
+   "bytes": 72328,
+   "group": "artifacts",
+   "sha256": "7676c4c027e68a4908721aa42e8c9228650850eea0e693e3eb4fe15ff0061c73"
+  },
+  "cad_local/Orange.delinquency.sales.json": {
+   "bytes": 244801,
+   "group": "artifacts",
+   "sha256": "a8fd1a3feffa6e09e233d362b0e1f22e1aab217b53e2afe9577cbb17bfb5e728"
+  },
+  "cad_local/Orange.delinquency.sales.records.json": {
+   "bytes": 337861,
+   "group": "artifacts",
+   "sha256": "b9b14a45bd035d9e60235be29978f4ce6a16ac986161092ffab69cfc6b9ae5af"
+  },
+  "cad_local/Pecos.delinquency.sales.json": {
+   "bytes": 1910,
+   "group": "artifacts",
+   "sha256": "ae7eb0d80f2c739a9838a5010c6e78c64562b5a2984d245a0121e2c5a4f04f0f"
+  },
+  "cad_local/Pecos.delinquency.sales.records.json": {
+   "bytes": 2365,
+   "group": "artifacts",
+   "sha256": "95f8d92a0cb9ad865f6174e1dc9ba6eb6e594855a123dd48b1536e04df66756b"
+  },
+  "cad_local/Polk.delinquency.sales.json": {
+   "bytes": 21774,
+   "group": "artifacts",
+   "sha256": "34ca83931ace4e08eaba5f57c67531d8a881a45ff901aa7851664182bf14c282"
+  },
+  "cad_local/Polk.delinquency.sales.records.json": {
+   "bytes": 29773,
+   "group": "artifacts",
+   "sha256": "13d37636021ac53242444a157cdbf650acaf8b5098d19ac97879b9d6715a119e"
+  },
+  "cad_local/Red River.delinquency.sales.json": {
+   "bytes": 14350,
+   "group": "artifacts",
+   "sha256": "026766fb56ef14280c4fd02d29b0db0b943f579ebea93253ec22548e79d22ef5"
+  },
+  "cad_local/Red River.delinquency.sales.records.json": {
+   "bytes": 19506,
+   "group": "artifacts",
+   "sha256": "d7565a7a87cd8aa590af0dff37f030ed4434e22334b967da839f861906c87c98"
+  },
+  "cad_local/Robertson.delinquency.sales.json": {
+   "bytes": 17022,
+   "group": "artifacts",
+   "sha256": "2eb86e64c9630e33469082da027e4fead8897398886afd47d3c94d12c17b454c"
+  },
+  "cad_local/Robertson.delinquency.sales.records.json": {
+   "bytes": 23367,
+   "group": "artifacts",
+   "sha256": "00761bb2b8aac439f548fae7f132af414ff4127365058c4f36977b005bc7c99e"
+  },
+  "cad_local/Rockwall.delinquency.sales.json": {
+   "bytes": 610,
+   "group": "artifacts",
+   "sha256": "ccf0f18552b1de72972911a4f34ea496a2a750db4d22e7a126d783796fa8ff9d"
+  },
+  "cad_local/Rockwall.delinquency.sales.records.json": {
+   "bytes": 610,
+   "group": "artifacts",
+   "sha256": "1384be746ba291f8a921ab9fdff061ddb49d53f8e6b37603dda669a9ed86bb39"
+  },
+  "cad_local/Rusk.delinquency.sales.json": {
+   "bytes": 1906,
+   "group": "artifacts",
+   "sha256": "311f59684a67357ae14a0af0e46983048b379fee38d91b633ae7effb8eaca107"
+  },
+  "cad_local/Rusk.delinquency.sales.records.json": {
+   "bytes": 2362,
+   "group": "artifacts",
+   "sha256": "6dba0e42d2e74ce886465eda9b3d28ec93cdcf7d2c5f85c4c264172c704d78e4"
+  },
+  "cad_local/Sabine.delinquency.json": {
+   "bytes": 2383337,
+   "group": "artifacts",
+   "sha256": "691c818bb01ce7c7ec469683d737b3bf9fd21cd2dcab492195f73f4d84774211"
+  },
+  "cad_local/Sabine.delinquency.records.jsonl": {
+   "bytes": 23298778,
+   "group": "artifacts",
+   "sha256": "6715c575a1910c5c22c2645704fa9c9ebe723110d2bc17a218f80a6602951c1a"
+  },
+  "cad_local/San Augustine.delinquency.sales.json": {
+   "bytes": 1874,
+   "group": "artifacts",
+   "sha256": "a35a895632043aa9a20e95dd17b1f8266249b7a2fd6027df87a316d6990e06ff"
+  },
+  "cad_local/San Augustine.delinquency.sales.records.json": {
+   "bytes": 2331,
+   "group": "artifacts",
+   "sha256": "c4abc046bd9c38bbc83bea7ddfffe015c9d12be5829ea92371fe18e143775960"
+  },
+  "cad_local/San Patricio.delinquency.sales.json": {
+   "bytes": 113329,
+   "group": "artifacts",
+   "sha256": "d47aa2514c94d48b597105104c0a4e0204512682f7498e637c2321e3a9d50725"
+  },
+  "cad_local/San Patricio.delinquency.sales.records.json": {
+   "bytes": 153763,
+   "group": "artifacts",
+   "sha256": "290261ef134ea4525df6316a17b2f83c2b701845576639a1c4705016bd5ff5f6"
+  },
+  "cad_local/Shelby.delinquency.sales.json": {
+   "bytes": 14297,
+   "group": "artifacts",
+   "sha256": "a7e0d881f9e65372e3df401ad6be7715471e04821fa9550a8f057424d3e52308"
+  },
+  "cad_local/Shelby.delinquency.sales.records.json": {
+   "bytes": 19289,
+   "group": "artifacts",
+   "sha256": "cdf3dbdf231708bc7369570eeffd04134f3b6d0d8e00dcea2db3c9882874adeb"
+  },
+  "cad_local/Tarrant.delinquency.json": {
+   "bytes": 21756762,
+   "group": "artifacts",
+   "sha256": "4af686de98382b0e35667d16eab733498dfa8c0d01f31b36a2837d2ef4de50cd"
+  },
+  "cad_local/Tarrant.delinquency.records.jsonl": {
+   "bytes": 147133712,
+   "group": "artifacts",
+   "sha256": "8e7077376375c5923b20d233506ab40fd59484b981be19d5d7603dbd7f9de4e4"
+  },
+  "cad_local/Tarrant.delinquency.sales.json": {
+   "bytes": 426764,
+   "group": "artifacts",
+   "sha256": "75e923858ea4dc2e0d8c790c8163d1e7f14b6dc06053d608e87dc5a71b359a95"
+  },
+  "cad_local/Tarrant.delinquency.sales.records.json": {
+   "bytes": 591955,
+   "group": "artifacts",
+   "sha256": "5433ba78554940e4ff8a97cbedc9dee4e8b6d2fa73870bd05272b4ef9f9d5971"
+  },
+  "cad_local/Taylor.delinquency.json": {
+   "bytes": 1334356,
+   "group": "artifacts",
+   "sha256": "1bb170c02e660b5a6897e860884c8eeb0938b896011768f16c2ec88ff95e31d1"
+  },
+  "cad_local/Taylor.delinquency.records.jsonl": {
+   "bytes": 6981157,
+   "group": "artifacts",
+   "sha256": "0434802391f8bcbd363cc56f8b3fb0c0b48496bc888cfcbc3301f2f4ad3a2375"
+  },
+  "cad_local/Titus.delinquency.sales.json": {
+   "bytes": 5278,
+   "group": "artifacts",
+   "sha256": "ae0ef97b409b74ae76bc109fd333fea2f8d8e8cbe1dd44f9cd4aacfccba16c6d"
+  },
+  "cad_local/Titus.delinquency.sales.records.json": {
+   "bytes": 7490,
+   "group": "artifacts",
+   "sha256": "afe60ed83caf123c9e00e347910f1c727e52a27d0f1d519280e382ed254378cf"
+  },
+  "cad_local/Tom Green.delinquency.sales.json": {
+   "bytes": 6306,
+   "group": "artifacts",
+   "sha256": "27d410b2101c4ed9ecd6272ff39e2604644717110a0717a7b63b7d91b7ec3189"
+  },
+  "cad_local/Tom Green.delinquency.sales.records.json": {
+   "bytes": 8456,
+   "group": "artifacts",
+   "sha256": "ad962a1064a28603ddb6031ab651be646de0d499e13e3553c18f92fd3523fa84"
+  },
+  "cad_local/Travis.delinquency.json": {
+   "bytes": 2998443,
+   "group": "artifacts",
+   "sha256": "e7c68ee821f7c0eaab71be89372670919fc0b2a161677a4092537bc3f43ad9a8"
+  },
+  "cad_local/Travis.delinquency.records.json": {
+   "bytes": 11779685,
+   "group": "artifacts",
+   "sha256": "441cc97f3019c9e7548e6c305d98c6a435d73f9e7c6051bcbb69c752873ef9ba"
+  },
+  "cad_local/Tyler.delinquency.sales.json": {
+   "bytes": 31506,
+   "group": "artifacts",
+   "sha256": "5ffb339b34398e4db985aa3d58ec082afb6c4490ec82aeea3a28143cc516838a"
+  },
+  "cad_local/Tyler.delinquency.sales.records.json": {
+   "bytes": 43182,
+   "group": "artifacts",
+   "sha256": "7b8a985c1f5d1f694ae9cedc7bfe2b012556dfe2c781f05122c049078ca0eebb"
+  },
+  "cad_local/Val Verde.delinquency.sales.json": {
+   "bytes": 35353,
+   "group": "artifacts",
+   "sha256": "ccd86a9d6c261d679a6038eccee3f6e30db5133c3a300aa2c364d1e785f2b9d5"
+  },
+  "cad_local/Val Verde.delinquency.sales.records.json": {
+   "bytes": 48373,
+   "group": "artifacts",
+   "sha256": "4eec6545d0b45cf3c9f0a1de1c878ae1948a8452b56c06d1e38c1d7adf77cae8"
+  },
+  "cad_local/Victoria.delinquency.sales.json": {
+   "bytes": 50810,
+   "group": "artifacts",
+   "sha256": "29fd0c7c1790431c65dd574990b157859d79d48bfc40b9579f713dd381c94df5"
+  },
+  "cad_local/Victoria.delinquency.sales.records.json": {
+   "bytes": 69717,
+   "group": "artifacts",
+   "sha256": "94fbd4649d8c9da7fcd529c199c4160f718930e6e4f96d10e4520af1ed5f8ef2"
+  },
+  "cad_local/Williamson.delinquency.json": {
+   "bytes": 2757843,
+   "group": "artifacts",
+   "sha256": "666afa644ce53ae9383c1e0b9406b8766daf44388ca37edbc815aae390a7d507"
+  },
+  "cad_local/Williamson.delinquency.records.jsonl": {
+   "bytes": 19529211,
+   "group": "artifacts",
+   "sha256": "18ccf04fb8ab83a01745f6d5996bd8a042c560a579554b39b57bd5630430a050"
+  },
+  "cad_local/Wood.delinquency.sales.json": {
+   "bytes": 17544,
+   "group": "artifacts",
+   "sha256": "f017008f815f4c8619f318e0d370376d1eb4bbfc715b65b4fbc6ef2b82dc405f"
+  },
+  "cad_local/Wood.delinquency.sales.records.json": {
+   "bytes": 23649,
+   "group": "artifacts",
+   "sha256": "e3471e1be35f1e28b05cbf6169bcbcabc0dc1914aa4604884341d87270c856e0"
+  },
+  "cad_local/Zapata.delinquency.sales.json": {
+   "bytes": 13062,
+   "group": "artifacts",
+   "sha256": "8259cb9614d121d345fa7004dfd04add2626e609587564bfac6201fd48cf7fa9"
+  },
+  "cad_local/Zapata.delinquency.sales.records.json": {
+   "bytes": 17737,
+   "group": "artifacts",
+   "sha256": "3f46efa8556f2a0d9cbd795ddcda5398c757c1d10586a29a8f01fe7cd716f24b"
+  },
+  "cad_local/Zavala.delinquency.sales.json": {
+   "bytes": 16233,
+   "group": "artifacts",
+   "sha256": "6ea421c692e95e483c23cc66b0a5e9159d4711f1ddc1415bff4a06d21eec5454"
+  },
+  "cad_local/Zavala.delinquency.sales.records.json": {
+   "bytes": 22099,
+   "group": "artifacts",
+   "sha256": "fdab3a614dd68eac1e1eb20d0e336c447d8ae29763d44eeae00cdcae524d8331"
+  },
+  "cad_local/crosswalks/Angelina.json": {
+   "bytes": 3813100,
+   "group": "crosswalks",
+   "sha256": "43e928084efc1c6221fdee61c568287277862b17bebc0f76d61f30e73b56ba98"
+  },
+  "cad_local/crosswalks/Aransas.json": {
+   "bytes": 1615998,
+   "group": "crosswalks",
+   "sha256": "197ccd5b614712e5d77be7bd059ec75a9bcdb3ce3e95d304bf4187733a0c5863"
+  },
+  "cad_local/crosswalks/Atascosa.json": {
+   "bytes": 2360011,
+   "group": "crosswalks",
+   "sha256": "2ec2640d5dea727c1375965d5abc77c5a6e306b8d2eda98cfe5ad7b6f90be67b"
+  },
+  "cad_local/crosswalks/Bandera.json": {
+   "bytes": 2089705,
+   "group": "crosswalks",
+   "sha256": "25f12696c7571b4ff1ffee5004f719e7b2518fd089d8e953a1b7a3392ea5b69a"
+  },
+  "cad_local/crosswalks/Bee.json": {
+   "bytes": 1262619,
+   "group": "crosswalks",
+   "sha256": "de3ce789e36ad31a678ad3a6dc5579394d94f2b47b7d902c9aa3d9926644fa10"
+  },
+  "cad_local/crosswalks/Bell.json": {
+   "bytes": 3499906,
+   "group": "crosswalks",
+   "sha256": "266c6fb200975801df5dd70cba16e9f002a8e1b62d521510a4192692cc106e7d"
+  },
+  "cad_local/crosswalks/Brown.json": {
+   "bytes": 1801914,
+   "group": "crosswalks",
+   "sha256": "4792d9eb2e88dc5760913d1b4edc441e82d2814b0c606521feafcc6179df3d75"
+  },
+  "cad_local/crosswalks/Caldwell.json": {
+   "bytes": 1707796,
+   "group": "crosswalks",
+   "sha256": "e47136aa6b5804cfe96528ef032c24523de2e53f58d6d0a05fe5135ba95fc26a"
+  },
+  "cad_local/crosswalks/Camp.json": {
+   "bytes": 904961,
+   "group": "crosswalks",
+   "sha256": "5aecfac097c86fa1e8fa1a13dac30741dc99ac36d3767ac290ffd8ea22babc3e"
+  },
+  "cad_local/crosswalks/DeWitt.json": {
+   "bytes": 4251570,
+   "group": "crosswalks",
+   "sha256": "2a06051cc4813a6dafcbcc7b666c4c2cc67577749819c03013887f4744c02459"
+  },
+  "cad_local/crosswalks/Delta.json": {
+   "bytes": 397961,
+   "group": "crosswalks",
+   "sha256": "7c15f98c87b5bc7add1d8c74090d2b645195d4be85591c33a54aed846b204912"
+  },
+  "cad_local/crosswalks/Denton.json": {
+   "bytes": 20814223,
+   "group": "crosswalks",
+   "sha256": "6f64b3de4dd6010df2440fe4feaab4eeedf322415131d62ebfa4778da99e8f8c"
+  },
+  "cad_local/crosswalks/Ector.json": {
+   "bytes": 3432715,
+   "group": "crosswalks",
+   "sha256": "ad16704add7d7bfc9bf79d562c6d0a48d197e44aae4c1d2c64c6f5eeca87d067"
+  },
+  "cad_local/crosswalks/Fort Bend.json": {
+   "bytes": 12739537,
+   "group": "crosswalks",
+   "sha256": "9f3d86f162948e695b72008c627b4dc4a41b7053f432a752efbade9a04369aba"
+  },
+  "cad_local/crosswalks/Franklin.json": {
+   "bytes": 5202993,
+   "group": "crosswalks",
+   "sha256": "6afed461e7d3858ed6af350ab488ea81583cc2e3fa4a97a92f27c4e1bf490f39"
+  },
+  "cad_local/crosswalks/Freestone.json": {
+   "bytes": 3870376,
+   "group": "crosswalks",
+   "sha256": "63994f3fbeac424cb55ba7ab590e885958cbf8be1260e6a2cbba25aab43d4f88"
+  },
+  "cad_local/crosswalks/Goliad.json": {
+   "bytes": 1279597,
+   "group": "crosswalks",
+   "sha256": "f08103249dc01e7490abc67b964d020ba2249109eab38b787670f0fcc3c1ffe8"
+  },
+  "cad_local/crosswalks/Gonzales.json": {
+   "bytes": 2765735,
+   "group": "crosswalks",
+   "sha256": "896dc0e12d772475f19f6a7405949923ca9a7a2dc4d02f4c25e27551bac2b7e5"
+  },
+  "cad_local/crosswalks/Hardin.json": {
+   "bytes": 2220220,
+   "group": "crosswalks",
+   "sha256": "e5393eafd7e5061b72ee7cb5eba102a86d39ab1d06bafd44a7ce56d78bf589ae"
+  },
+  "cad_local/crosswalks/Hill.json": {
+   "bytes": 3160257,
+   "group": "crosswalks",
+   "sha256": "ce36c01b66261fb390a15de11068e773bdeca58596dfaeb02b892d6337e1d424"
+  },
+  "cad_local/crosswalks/Houston.json": {
+   "bytes": 4288708,
+   "group": "crosswalks",
+   "sha256": "1e53a8115d4f84f880d725e30b7f77ff54bf591313390b893c438d1201dbb600"
+  },
+  "cad_local/crosswalks/Jim Hogg.json": {
+   "bytes": 596775,
+   "group": "crosswalks",
+   "sha256": "f4e6e3a4f03ade30df1487a0264526371a0f53b24465b2897625b54139c53019"
+  },
+  "cad_local/crosswalks/Kaufman.json": {
+   "bytes": 7792827,
+   "group": "crosswalks",
+   "sha256": "a2e2e7771c1454f73c6048cdbe32d5fc2f0d6ebb8ea1060d7002af65da92888d"
+  },
+  "cad_local/crosswalks/Kendall.json": {
+   "bytes": 4662,
+   "group": "crosswalks",
+   "sha256": "e14165f65b69aaf97ef856cd820088e703e8c3e78dbe8a2d718c239c2589e80c"
+  },
+  "cad_local/crosswalks/Lampasas.json": {
+   "bytes": 2481328,
+   "group": "crosswalks",
+   "sha256": "831535d22c415c73b5808bb6480f5cf928e5539de686d99130500ab90d745c2c"
+  },
+  "cad_local/crosswalks/Leon.json": {
+   "bytes": 4578426,
+   "group": "crosswalks",
+   "sha256": "366a620ea1d6807df32213a9f29ec47e787b96b350960cf799bcbf7570590b19"
+  },
+  "cad_local/crosswalks/Marion.json": {
+   "bytes": 5351592,
+   "group": "crosswalks",
+   "sha256": "3138170ea7c551648e0a838a4a81f1c6e7eb82a08be2db55316273a55fa0a2b8"
+  },
+  "cad_local/crosswalks/Midland.json": {
+   "bytes": 4748202,
+   "group": "crosswalks",
+   "sha256": "7177c8e067127c431607a95d8249f01c1ef6a10ecb4bdae46aa0cf5a0de8d00f"
+  },
+  "cad_local/crosswalks/Morris.json": {
+   "bytes": 642362,
+   "group": "crosswalks",
+   "sha256": "38a959f5d97d4e089eace32cd3a4a123ee7860165cb9b42f50bd3ce8b10b5b34"
+  },
+  "cad_local/crosswalks/Navarro.json": {
+   "bytes": 3239349,
+   "group": "crosswalks",
+   "sha256": "313e291ae09ad051669394a2c39b6213edeb97f061f8afafb8f4c6346d569f92"
+  },
+  "cad_local/crosswalks/Newton.json": {
+   "bytes": 837786,
+   "group": "crosswalks",
+   "sha256": "508bd1942f3e9363045ed0e5632b561102921d0df3565df3eb5fff70716a6364"
+  },
+  "cad_local/crosswalks/Panola.json": {
+   "bytes": 2679944,
+   "group": "crosswalks",
+   "sha256": "97520ea1c817aeb4b08c9bbb0aecfc8d01ac7b8fce26d73c1484ab65faae0688"
+  },
+  "cad_local/crosswalks/Pecos.json": {
+   "bytes": 2106496,
+   "group": "crosswalks",
+   "sha256": "db1ae63bedc6b7d04e61d7d1d010b7e4b6f43cedcd29e9efcaecf9fb6e8cda28"
+  },
+  "cad_local/crosswalks/Rusk.json": {
+   "bytes": 5780190,
+   "group": "crosswalks",
+   "sha256": "f6e0646227551b84bdea8a5957fe70c0a5a6ad34edd7036d0244e671ccb86990"
+  },
+  "cad_local/crosswalks/San Augustine.json": {
+   "bytes": 1459678,
+   "group": "crosswalks",
+   "sha256": "227bbd54da4056b7cdd551c23f6a469fcf388124c4f1eb6f938eb1ada978bb91"
+  },
+  "cad_local/crosswalks/San Patricio.json": {
+   "bytes": 2643135,
+   "group": "crosswalks",
+   "sha256": "4f1e1f5257fa104c6b95035b9de5d07f22e7cb9fcd626540ccf9f30b72a1026c"
+  },
+  "cad_local/crosswalks/Shelby.json": {
+   "bytes": 1474558,
+   "group": "crosswalks",
+   "sha256": "4b758e4070be92d615ae6f283d80e689e0e5eeb72ee7ba818c8fb4228c007e60"
+  },
+  "cad_local/crosswalks/Tarrant.json": {
+   "bytes": 34223680,
+   "group": "crosswalks",
+   "sha256": "5650e70392d3c394cb4ce5274094ff43f76ec18be1695968dd4bb1ffb93faada"
+  },
+  "cad_local/crosswalks/Titus.json": {
+   "bytes": 1340677,
+   "group": "crosswalks",
+   "sha256": "5394322d740e5a694c429169f65655ba0d53c040b11206ff400dcfcfe5680186"
+  },
+  "cad_local/crosswalks/Wilson.json": {
+   "bytes": 1788120,
+   "group": "crosswalks",
+   "sha256": "4a9cca4849e6f492519ba87245a640507ba00e2fb501cd7b381386130881135c"
+  },
+  "cad_local/crosswalks/Wood.json": {
+   "bytes": 5687606,
+   "group": "crosswalks",
+   "sha256": "4d600a868939024b39ae6a39d50a87d44cb439a40f6ece4b205b223789ef8b4c"
+  },
+  "cad_local/raw/tax_delinquency/48005/2026-09-11/trwfile.110125.zip": {
+   "bytes": 6447662,
+   "group": "raw_snapshots",
+   "sha256": "2a3e03c94fda3f8a02abcc3d6233f09d87dfd1b9c6287e1eb0b49f42523664e4"
+  },
+  "cad_local/raw/tax_delinquency/48005/2026-09-14/trwfile.110125.zip": {
+   "bytes": 6447662,
+   "group": "raw_snapshots",
+   "sha256": "2a3e03c94fda3f8a02abcc3d6233f09d87dfd1b9c6287e1eb0b49f42523664e4"
+  },
+  "cad_local/raw/tax_delinquency/48027/2026-09-12/BellCAD_Delinquent_Roll_Condensed_20260717.xlsx": {
+   "bytes": 2833515,
+   "group": "raw_snapshots",
+   "sha256": "d0cbf4a836bac283d233af383adde68872b2247a1a49e80aa08c0b64c5673f20"
+  },
+  "cad_local/raw/tax_delinquency/48061/2026-09-11/TXTRWT-WEEKLY-TXT-9-4-2026.zip": {
+   "bytes": 40735386,
+   "group": "raw_snapshots",
+   "sha256": "78f8540d8744c3f2d29146c546d5e994258a7ce619272c9970f227983777c848"
+  },
+  "cad_local/raw/tax_delinquency/48085/2026-09-11/delinquent-tax-roll.zip": {
+   "bytes": 5756535,
+   "group": "raw_snapshots",
+   "sha256": "47124db03e4dc44fc447fe8d027073ab0450ab0ab1e3050c398a1ac3db4d71d8"
+  },
+  "cad_local/raw/tax_delinquency/48085/2026-09-14/delinquent-tax-roll.zip": {
+   "bytes": 5726893,
+   "group": "raw_snapshots",
+   "sha256": "9e3ab6488c9b8eba598a155a7ccbc38489f945c06fd6356475d2e41a6279b53f"
+  },
+  "cad_local/raw/tax_delinquency/48113/2026-09-10/trwfile.752039.zip": {
+   "bytes": 276761043,
+   "group": "raw_snapshots",
+   "sha256": "3451d92cf8fe503cb5b86da9a4e2ecba977adf62d6f3254adaa07c1f69123126"
+  },
+  "cad_local/raw/tax_delinquency/48113/2026-09-11/trwfile.752039.zip": {
+   "bytes": 276761043,
+   "group": "raw_snapshots",
+   "sha256": "3451d92cf8fe503cb5b86da9a4e2ecba977adf62d6f3254adaa07c1f69123126"
+  },
+  "cad_local/raw/tax_delinquency/48113/2026-09-14/trwfile.752039.zip": {
+   "bytes": 276761043,
+   "group": "raw_snapshots",
+   "sha256": "3451d92cf8fe503cb5b86da9a4e2ecba977adf62d6f3254adaa07c1f69123126"
+  },
+  "cad_local/raw/tax_delinquency/48113/2026-09-14/trwfile.752447.zip": {
+   "bytes": 276626434,
+   "group": "raw_snapshots",
+   "sha256": "cbceabed881a130e5b4f082c5fa31540c9cd8a2facbcde6ddadafa9494a70f65"
+  },
+  "cad_local/raw/tax_delinquency/48121/2026-09-12/TaxRoll_V1_20260908_085155.zip": {
+   "bytes": 7981009,
+   "group": "raw_snapshots",
+   "sha256": "5c2f34876e7417eadf77b7d33fd8fcf0f2d600c0224783a67a24b05aba7ae13b"
+  },
+  "cad_local/raw/tax_delinquency/48121/2026-09-14/TaxRoll_V1_20260908_084508.zip": {
+   "bytes": 104737718,
+   "group": "raw_snapshots",
+   "sha256": "71f6629aa62b3b90b21459775856b4df1fcda79bbc34d4df547c5d3932e86cbf"
+  },
+  "cad_local/raw/tax_delinquency/48135/2026-09-12/UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP": {
+   "bytes": 52520459,
+   "group": "raw_snapshots",
+   "sha256": "16eb98c26f100be8720596d61bdea57688fffe4adcf832bbd412ee20ae1dd242"
+  },
+  "cad_local/raw/tax_delinquency/48135/2026-09-14/UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP": {
+   "bytes": 52520459,
+   "group": "raw_snapshots",
+   "sha256": "16eb98c26f100be8720596d61bdea57688fffe4adcf832bbd412ee20ae1dd242"
+  },
+  "cad_local/raw/tax_delinquency/48259/2026-09-12/KENDALL-COUNTY-AS-OF-8-31-26.xlsx": {
+   "bytes": 124673,
+   "group": "raw_snapshots",
+   "sha256": "81b243e015093748d9f2edf437444540068c781ce1b7351d31132981770b56ba"
+  },
+  "cad_local/raw/tax_delinquency/48259/2026-09-14/KENDALL-COUNTY-AS-OF-8-31-26.xlsx": {
+   "bytes": 124673,
+   "group": "raw_snapshots",
+   "sha256": "81b243e015093748d9f2edf437444540068c781ce1b7351d31132981770b56ba"
+  },
+  "cad_local/raw/tax_delinquency/48329/2026-09-12/2024-and-Prior-Years-Delinquent-Attorney-File-2.zip": {
+   "bytes": 120361355,
+   "group": "raw_snapshots",
+   "sha256": "c7f92cf03e07c66dd56307e6f3871249d7cc2b04059c8352f9aab29b9ff9bc96"
+  },
+  "cad_local/raw/tax_delinquency/48403/2026-09-12/DELINQUENT%20ROLL%2007-27-2026.xlsx": {
+   "bytes": 11354410,
+   "group": "raw_snapshots",
+   "sha256": "92ba324fe5580f07e15a3396ce1fdf3f868d3a19175be19657349db1cf6e6752"
+  },
+  "cad_local/raw/tax_delinquency/48439/2026-09-11/TaxRoll20260903.zip": {
+   "bytes": 419209636,
+   "group": "raw_snapshots",
+   "sha256": "50af78609e86ed373aba5e5aa52972ce9d5aa335b056d0cf8e2a060f88ad6a56"
+  },
+  "cad_local/raw/tax_delinquency/48439/2026-09-14/TaxRoll20260903.zip": {
+   "bytes": 419209636,
+   "group": "raw_snapshots",
+   "sha256": "50af78609e86ed373aba5e5aa52972ce9d5aa335b056d0cf8e2a060f88ad6a56"
+  },
+  "cad_local/raw/tax_delinquency/48441/2026-09-12/TaylorCAD_CollData_Delinquent_11Sep26.zip": {
+   "bytes": 1625341,
+   "group": "raw_snapshots",
+   "sha256": "2db93fd0bf9f6f6a08956f6e75c13299f58752de6af103f9f70c96a5cd95b4f0"
+  },
+  "cad_local/raw/tax_delinquency/48453/2026-09-11/TaxDelqOpenData.csv": {
+   "bytes": 1910509,
+   "group": "raw_snapshots",
+   "sha256": "15fccef3027343b21d310478fc82d42ffbcd68545f960946db37623627caa1c9"
+  },
+  "cad_local/raw/tax_delinquency/48491/2026-09-12/6539": {
+   "bytes": 15750,
+   "group": "raw_snapshots",
+   "sha256": "a4c2b71b7612a3ac3dcd438d02e875a9f676ed1c85cd1f47da0e79068533b602"
+  },
+  "cad_local/raw/tax_delinquency/48491/2026-09-12/Current-Year-and-Prior-Taxes-Due-zip-9-8-2026": {
+   "bytes": 5535943,
+   "group": "raw_snapshots",
+   "sha256": "a6e131afa79358314db10cc6c826e3449c7292b59a2789bdbc66c36d42e76b67"
+  },
+  "cad_local/raw/tax_delinquency/48491/2026-09-14/Current-Year-and-Prior-Taxes-Due-zip-9-8-2026.zip": {
+   "bytes": 5535943,
+   "group": "raw_snapshots",
+   "sha256": "a6e131afa79358314db10cc6c826e3449c7292b59a2789bdbc66c36d42e76b67"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "bdaad9ba38fd7e71ac305aa1e42ea4e8b9386eac8686499f50b6aa51bad7d8b8"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232141.json": {
+   "bytes": 2394,
+   "group": "raw_snapshots",
+   "sha256": "4cf7059ccc684bdf680dd88ebb3ac47aa435d99cb90495160628f6e49ec7d2e5"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232218.json": {
+   "bytes": 2388,
+   "group": "raw_snapshots",
+   "sha256": "7daf254951786f392941fa21df274e80a720d2fe3385c82481aefd0be19379c3"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232240.json": {
+   "bytes": 2390,
+   "group": "raw_snapshots",
+   "sha256": "cf3dc50be862d0f94dbf0036e4fd7d5d7a1d8365033396c740e06954076b2e81"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232300.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "7db900921ed07f6870f87d02c3299cdcbe071c5ae1f3cfdb08990fc08b1640d1"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232321.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "44aabb6914964cfaf32e8a413cfbda08d7fb08cbc1626addef918c429c8e039b"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.2.json": {
+   "bytes": 713033,
+   "group": "raw_snapshots",
+   "sha256": "ae22346909f492d9c7edad960b13ed500d0ab2f3d4c9aa673b7e261249c4997c"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.3.json": {
+   "bytes": 713033,
+   "group": "raw_snapshots",
+   "sha256": "c1925b212dbb66144a3fc812eb87826d5fe696b9b47ba696b56bae4eca281f98"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.4.json": {
+   "bytes": 713392,
+   "group": "raw_snapshots",
+   "sha256": "816b175ade9f06db910c510c1c357e1121d8b5a80250a9be1868b1729e1a8d86"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.5.json": {
+   "bytes": 713387,
+   "group": "raw_snapshots",
+   "sha256": "e928ab3766b74393cc37bd7899f55916b9e751b917cc5e1b0f119a64adc0a414"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.json": {
+   "bytes": 713033,
+   "group": "raw_snapshots",
+   "sha256": "95b3683ea07b6c2b81774e5351bc0d5d383cc752b9b41347840049c92b61d599"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_001000.2.json": {
+   "bytes": 685658,
+   "group": "raw_snapshots",
+   "sha256": "2956eb8b01bec8f0c2b1f75fe4cb3b6fe0f1b5c914f826abe0e72a953cd46264"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_001000.3.json": {
+   "bytes": 685663,
+   "group": "raw_snapshots",
+   "sha256": "2b286f02e517bae23337a930c9af89f8445806c44d210f847f72c52b675973ce"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_001000.json": {
+   "bytes": 685641,
+   "group": "raw_snapshots",
+   "sha256": "5c4edf6df342f8677c4d264a58e3d22661892c160ef4740b5cc5b6de05751242"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_002000.2.json": {
+   "bytes": 685786,
+   "group": "raw_snapshots",
+   "sha256": "8fe29727b65950150dbc17b38835a391eb9f082f040c47fc699f76513298aa06"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_002000.3.json": {
+   "bytes": 685786,
+   "group": "raw_snapshots",
+   "sha256": "d33c2da5b2aad3ade4f660eaed249ee3959b173fa50c16077c2a13042ccfce2c"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_002000.4.json": {
+   "bytes": 686052,
+   "group": "raw_snapshots",
+   "sha256": "6f13e4ac26defd30228469ff68b390a50f8d29379d0778c31ae83e254e2c0557"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_002000.json": {
+   "bytes": 685843,
+   "group": "raw_snapshots",
+   "sha256": "f60b8947aeb776cf65586eb0e0644c2dda2e0561a1ed2797ed996aa7ef7fab92"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_003000.2.json": {
+   "bytes": 692037,
+   "group": "raw_snapshots",
+   "sha256": "8536e090fcf37d4075b4a6f5d46094d894c487178f394518c8ca06b88befa748"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_003000.3.json": {
+   "bytes": 692046,
+   "group": "raw_snapshots",
+   "sha256": "c20eafdd240f4787a9aeaf4f89055b0c79de08460431f6b7818f0500c911ac7b"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_003000.4.json": {
+   "bytes": 691919,
+   "group": "raw_snapshots",
+   "sha256": "ea17498af6e379e794bbbb6fd02fdc201e4e64b3ffa6836b34e54cf6937a9988"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_003000.5.json": {
+   "bytes": 691919,
+   "group": "raw_snapshots",
+   "sha256": "a4dadd27b6616d4a7826c942c3bb81d8170235ff8fde4cc25f812be012f3fdf5"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_003000.json": {
+   "bytes": 691980,
+   "group": "raw_snapshots",
+   "sha256": "884d35407e3e5b1ebf20b9c1f314a9f444f2c128a76da482f61f6fb28b05caee"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_004000.2.json": {
+   "bytes": 689191,
+   "group": "raw_snapshots",
+   "sha256": "70ae7893872c302262b7a50bfe0c1d6c4b08a51beec0f231fc4e5af8a3531f4d"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_004000.json": {
+   "bytes": 686891,
+   "group": "raw_snapshots",
+   "sha256": "ce1225c34f97eb9305780f9ab101423cf282f7d6e0a91aa87263a076930b4569"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_005000.2.json": {
+   "bytes": 687122,
+   "group": "raw_snapshots",
+   "sha256": "a090f3720e7b8c77f6f81fadcdd2332fc8297eed7b72db010a2cf77b440b6c1b"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_005000.3.json": {
+   "bytes": 686938,
+   "group": "raw_snapshots",
+   "sha256": "f45cbff71abf6c662196a66b8028ac8c9aa3e539a7bf6e3b467396eb9eec76df"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_005000.json": {
+   "bytes": 687122,
+   "group": "raw_snapshots",
+   "sha256": "db86a205b77287e9bc90ff35aa71e6862ae3ef4e6e5d1562405870f7aa0a3db9"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_006000.2.json": {
+   "bytes": 158939,
+   "group": "raw_snapshots",
+   "sha256": "8d4a8ceb4707e1bc0fa5a546525937f7f7260ad2c1c06f2f1df3502d392aa4e5"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_006000.3.json": {
+   "bytes": 176127,
+   "group": "raw_snapshots",
+   "sha256": "3254b868b269959ba39bd4b148c1099d504b7330b2e4535505e1d910d3f84055"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_006000.4.json": {
+   "bytes": 176127,
+   "group": "raw_snapshots",
+   "sha256": "3e4e780ee1f9967710363954b285892a138d8b669d2ec76dc65e690a377c5a84"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_006000.json": {
+   "bytes": 158939,
+   "group": "raw_snapshots",
+   "sha256": "ba93e39112c3aecdb70af9c646b7c957aa66c144a3c85319be651fd23768f51b"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T143504.json": {
+   "bytes": 2380,
+   "group": "raw_snapshots",
+   "sha256": "ffb7c5596829e5a777fd892fdc39bd22461a0d765949dc4ea4bfb8833b80d2c5"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T143717.json": {
+   "bytes": 2373,
+   "group": "raw_snapshots",
+   "sha256": "097776feee5cf2804a177ba8b6400df3221bceb4829aece35cf656e1fbd28ceb"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T143929.json": {
+   "bytes": 2385,
+   "group": "raw_snapshots",
+   "sha256": "7e9802a9397bad5e2d93a33e84ddedb7cdac8336b5bfe2a60396491d9fb0c970"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T144141.json": {
+   "bytes": 2381,
+   "group": "raw_snapshots",
+   "sha256": "da85332fb656ec285efb2a9dfba92a98205189a33a404df3659c1bbff2e3b261"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T144352.json": {
+   "bytes": 2376,
+   "group": "raw_snapshots",
+   "sha256": "0b12b4966c26cd55a62240098fd02d047c1434edd1854835ed494e871d519cfd"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T144603.json": {
+   "bytes": 2375,
+   "group": "raw_snapshots",
+   "sha256": "dc8bce08a38cd3c1af0df4b20294b5adfd01cdd26708eb810649d24c4711a71f"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T144819.json": {
+   "bytes": 2394,
+   "group": "raw_snapshots",
+   "sha256": "42b1ca79ae3cfae97ff1c2eb7f35891692e321fe42863be79ff5fa70e827561b"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T145030.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "ac7ded859747d36b8b43ccd638d9b69b94c78a2c78e47241fad3e3847d04f595"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T145243.json": {
+   "bytes": 2394,
+   "group": "raw_snapshots",
+   "sha256": "625a9bb855e90dd64ad7f47eca3b1a604a7a9de3845eee8ac4002380ff68d516"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T145456.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "50e3720b5621d34384f241bbdeffa31712929a01438ac97e086f4e228aa64e63"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T145710.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "614dea2fe5729adf70fcc54143747c8969cea77a5f3398e3b82f980b911968be"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T145923.json": {
+   "bytes": 2392,
+   "group": "raw_snapshots",
+   "sha256": "5176be0300188fe5c9d5ad5c8482b8a16100d40919ddfd424a75558cc918c775"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T150135.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "f2b1190471827edeebd1ef86d955339bd7a4576743d9b22c8ceb6a79b7193b66"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T150348.json": {
+   "bytes": 2390,
+   "group": "raw_snapshots",
+   "sha256": "cfb51f41440a800bf075df6bd0da65e64364e7d004faf48b458bac66b7914b33"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T150602.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "171c6dfb29b6106f74137517035a97973d6298bd79f4f58dc6718fa6597bb6e1"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T150815.json": {
+   "bytes": 2392,
+   "group": "raw_snapshots",
+   "sha256": "ccfb420e41ffb6fdcc2ecf592f9e81eb24ef471a85b196d6c7bc557b47e23646"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T151103.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "923f5d00742c2e26c76b68422622ff2f343c6542baf93d18c7481c9a9b310b8e"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_000000.2.json": {
+   "bytes": 713390,
+   "group": "raw_snapshots",
+   "sha256": "5ce34c2e75732dd764a62a7f06720a2eb13a88fd942d06ea04313b1b01e4f6f6"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_000000.3.json": {
+   "bytes": 713390,
+   "group": "raw_snapshots",
+   "sha256": "b1c2a26b3cace43e6328cd7872b8a88cc46cdd38651b2d1d8f750909029a730d"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_000000.4.json": {
+   "bytes": 713390,
+   "group": "raw_snapshots",
+   "sha256": "da17078a355e0a43a29e5c92c34a9978c6d499e65978b496bf122919c27edbc9"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_000000.5.json": {
+   "bytes": 713390,
+   "group": "raw_snapshots",
+   "sha256": "68d4af464337b9133d5f59a3c74dde6d0520c73cc835e5e587aae764b95a10d9"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_000000.6.json": {
+   "bytes": 713396,
+   "group": "raw_snapshots",
+   "sha256": "a0d85a40e12e9f4a9830a341657517f0fdf909ae14a78b84fa3199385b2db49c"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_000000.json": {
+   "bytes": 713390,
+   "group": "raw_snapshots",
+   "sha256": "433b134d7b062bea004e5f0222a33375dc3e1cdb1603de44548c47ec2b0e0b41"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_001000.2.json": {
+   "bytes": 685654,
+   "group": "raw_snapshots",
+   "sha256": "f043e8402b946c5734c3a25d0eb786b64c2837b8485fd7b7d91413a822814eb4"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_001000.3.json": {
+   "bytes": 685654,
+   "group": "raw_snapshots",
+   "sha256": "833556e5c8021709db734b4ec3294af06251afa35b60244433ecf5ccfdab02af"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_001000.4.json": {
+   "bytes": 685654,
+   "group": "raw_snapshots",
+   "sha256": "2f96c92cd049db025eb56e98b51edf94e650eda2e4817f2453832ef8a50aaeb0"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_001000.5.json": {
+   "bytes": 685654,
+   "group": "raw_snapshots",
+   "sha256": "e62bde682d942a34c02330c390b260125fdbf48f5cc580d6a626a16ec3062c6e"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_001000.6.json": {
+   "bytes": 685657,
+   "group": "raw_snapshots",
+   "sha256": "65fe83a7e5c24fc30333897e03099d201958aa858a2a7937dda6c8abf47b16eb"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_001000.json": {
+   "bytes": 685654,
+   "group": "raw_snapshots",
+   "sha256": "57307a049becf33b8e6be9bce0af8e0e030f73c61ce7ab8973f4a42bce166575"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_002000.2.json": {
+   "bytes": 686132,
+   "group": "raw_snapshots",
+   "sha256": "823711b3358f2fffd0a3c801bf39cf7eef3079f33878b6022940c431e9bd089c"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_002000.3.json": {
+   "bytes": 686300,
+   "group": "raw_snapshots",
+   "sha256": "8cd84ef33f3e7b906475c19cca8ff7f3b16000f524d68e52e5255d1be34d2649"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_002000.4.json": {
+   "bytes": 686351,
+   "group": "raw_snapshots",
+   "sha256": "521385da8acb9e3fce26510953f44126eeb405d5e3bf422adfdf02b240979467"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_002000.5.json": {
+   "bytes": 686489,
+   "group": "raw_snapshots",
+   "sha256": "965af8d31a80abda137b3d5e12a5d4ccafc524a0bebd3e38cd740570d4ea5eb5"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_002000.json": {
+   "bytes": 685923,
+   "group": "raw_snapshots",
+   "sha256": "b9354d46a287e58601c1840260845577cb7ecb03d4f00a25210800ed5ed8ac76"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_003000.2.json": {
+   "bytes": 692116,
+   "group": "raw_snapshots",
+   "sha256": "3cc7a40b20876432b1eb2ebf9a31623be3fe46ccee60475db325bc221893dda9"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_003000.3.json": {
+   "bytes": 692149,
+   "group": "raw_snapshots",
+   "sha256": "2bc1a0eea148634b22c9caf4d01336a02e28bea41865cea801d98e013fe3e28a"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_003000.4.json": {
+   "bytes": 692188,
+   "group": "raw_snapshots",
+   "sha256": "238a653a5d39d027abdb1ca4d6177f380cd2a5bbb0c2d17a71d09c2a28d40c3b"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_003000.5.json": {
+   "bytes": 692188,
+   "group": "raw_snapshots",
+   "sha256": "b71a8d27e59a8bfa102e9284f2d47e03c17dfa5ce0135bf53e2b0e8680c22f79"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_003000.6.json": {
+   "bytes": 692341,
+   "group": "raw_snapshots",
+   "sha256": "c603b23fb26bbdf885c1db805028e03cee4e2caedbbc70b8678be73d4217e5a3"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_003000.7.json": {
+   "bytes": 692188,
+   "group": "raw_snapshots",
+   "sha256": "5016c7c0709927686deb4e59d60aac998e89c86bf8811c78d2e0ceb5af6cda45"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_003000.json": {
+   "bytes": 692116,
+   "group": "raw_snapshots",
+   "sha256": "291f3522530a6bf3bc6d135be16024c51a162268b2fd806a600d0daaa8409584"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_004000.2.json": {
+   "bytes": 688855,
+   "group": "raw_snapshots",
+   "sha256": "bda9803c31d2cefd5bcfbc6081ddf29c0de655d2ac21e2632841bae4bd3e84fa"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_004000.3.json": {
+   "bytes": 688921,
+   "group": "raw_snapshots",
+   "sha256": "d5767ff48e901f6bcd4aa071d8b0044f4f0fb81d7d6997d43ecef2838e87727f"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_004000.4.json": {
+   "bytes": 689249,
+   "group": "raw_snapshots",
+   "sha256": "557acf1a5469402366fed07bb34ae2d61dd7a62c648432d32e2b6901dfaf7985"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_004000.5.json": {
+   "bytes": 689257,
+   "group": "raw_snapshots",
+   "sha256": "020ee23519e232c847a779691070413d114ad4d9cdcb6b686d6ccd62936e6441"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_004000.6.json": {
+   "bytes": 689357,
+   "group": "raw_snapshots",
+   "sha256": "a18a68fd62c598adc7905caff3dcce941d7f11eada166e34276d88f8f3df76ac"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_004000.json": {
+   "bytes": 688864,
+   "group": "raw_snapshots",
+   "sha256": "75255f9cad454c6a5664665549b3e6a165540b212a0150e12ff7ec268753c8ba"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_005000.2.json": {
+   "bytes": 686499,
+   "group": "raw_snapshots",
+   "sha256": "cb482e99aad4fcc653653c9a994137f815a421567f94536521285b37b74e3091"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_005000.3.json": {
+   "bytes": 686499,
+   "group": "raw_snapshots",
+   "sha256": "c568e59b50cca757832e0d17abccd039b0e139fc0111ae726f482b50547135dd"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_005000.4.json": {
+   "bytes": 686514,
+   "group": "raw_snapshots",
+   "sha256": "ae57dd5a1d81d7028a41041b2aaacb7c6c880af77e38381948277e223446694d"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_005000.5.json": {
+   "bytes": 686624,
+   "group": "raw_snapshots",
+   "sha256": "410850426c66d2feddf7edb62f41e9a2b09ec3d629ce133e9b592808dac5d934"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_005000.6.json": {
+   "bytes": 686624,
+   "group": "raw_snapshots",
+   "sha256": "33fa3340786123d3bbdca0c57a510bdff10b967b80b8885c7b4b8b5dc68f6378"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_005000.json": {
+   "bytes": 686499,
+   "group": "raw_snapshots",
+   "sha256": "bec1fff3fc986b034d25fa6cd1087ccc6dcadee50a88d056ae5adaa97bcd1c0c"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_006000.2.json": {
+   "bytes": 178671,
+   "group": "raw_snapshots",
+   "sha256": "70a50f09553a8fba739e9c74ac216b74ac4bd06bd5bcacf1aa695809f6c4f09f"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_006000.3.json": {
+   "bytes": 179329,
+   "group": "raw_snapshots",
+   "sha256": "0e84e2a3713d9895e9fad8b18d6039258f28687f1e14fed3621d7c4159dbd520"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-15/property_sales_TX_006000.json": {
+   "bytes": 178008,
+   "group": "raw_snapshots",
+   "sha256": "1717838316c409b7831f399da2238c1daa1352e5673af8f0c3b7a5d062183c22"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/1026_Bandera.pdf": {
+   "bytes": 325770,
+   "group": "raw_snapshots",
+   "sha256": "04beb1a8f3dc13f6d365c37c4f8e9bc850309c5a78ec6e15eda577bf1bacb11c"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/1026_Freestone.pdf": {
+   "bytes": 351973,
+   "group": "raw_snapshots",
+   "sha256": "a3677cd3ad5fee685bcec7b82fc169fdb2f4425d21bc6665ad7a19e30fd3d560"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/1026_Hill.pdf": {
+   "bytes": 295623,
+   "group": "raw_snapshots",
+   "sha256": "913e864ecc0b1739b5466f54d1f2c24250816587146b28dec6334e7b088e555b"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/1026_Lampasas.pdf": {
+   "bytes": 255229,
+   "group": "raw_snapshots",
+   "sha256": "f2867f7b9f4f8d219d52fb6bdf63e07d12d021e80b1102c5b6933dc0e19235f5"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/1026_Mason.pdf": {
+   "bytes": 320166,
+   "group": "raw_snapshots",
+   "sha256": "3d1a956cdf41456ad7b59332daf0b80f5ec8d3852e7d2df8926c4121110d3978"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/1026_Midland.pdf": {
+   "bytes": 375281,
+   "group": "raw_snapshots",
+   "sha256": "eafa8357a2736578d4bf7c310d03faaf749abf8406992ba302658b8441eef4be"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/1026_Newton.pdf": {
+   "bytes": 362840,
+   "group": "raw_snapshots",
+   "sha256": "16591bd4d6bfb9c9e7103a43c692b54a38ce4a2c2aaa4cd0baf6d8685edea688"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/BanderaTrust20260605.pdf": {
+   "bytes": 125625,
+   "group": "raw_snapshots",
+   "sha256": "260f6a31754ff8642c2fbe118f6e94ef24d8420a7b8f4a038e7273cedab006a7"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/Brown_Trust.pdf": {
+   "bytes": 298913,
+   "group": "raw_snapshots",
+   "sha256": "7ad1b05540bed135dde73b47ee6dd49c4465cb1e7241c8641eddf9c6a5a9867c"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/RunnelsTrust.pdf": {
+   "bytes": 38024,
+   "group": "raw_snapshots",
+   "sha256": "e3056bbd6cc01636a7a73ea51cceddd8a0efb80e849609cee294efeed0cd9f86"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/manifest.20260914T185933.json": {
+   "bytes": 966,
+   "group": "raw_snapshots",
+   "sha256": "8ee7311a197c2f9213e47fa8eac19aef7c1177b9de843df8fb35ef5feef32e52"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/manifest.20260914T190208.json": {
+   "bytes": 5875,
+   "group": "raw_snapshots",
+   "sha256": "9f1adb9cd9e73419f182e281590b2cbade01e5145f32261fcc1e80532c7994e6"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/month.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "811acb31ea47fe9f2bc97e063ee55aeef9ee586ec949f20fe626660182f2c2b4"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-14/trust.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "9bd5406acb38abaf9618d4700f5a78c48da3b68971e5d6d17d1def104a3b58e5"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/1026_Midland.pdf": {
+   "bytes": 375256,
+   "group": "raw_snapshots",
+   "sha256": "e9f016ca1f8e44d28e8d1971a1b2db74df2930f7719789e29ce5e325fdd2f74f"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T143526.json": {
+   "bytes": 5875,
+   "group": "raw_snapshots",
+   "sha256": "103b483da54812201ca53652ff598f93afb10fc723b296fc9b96680807a90f1d"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T143738.json": {
+   "bytes": 5879,
+   "group": "raw_snapshots",
+   "sha256": "4e15a4303dfb14d48cce6ac7903c248a6a06c05be4c6cb80a46323f95d1276a6"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T143949.json": {
+   "bytes": 5879,
+   "group": "raw_snapshots",
+   "sha256": "78d0992a3f71aa201bfc0e89b3af75338386474dfa8b812589ac601fb0ba5e99"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T144200.json": {
+   "bytes": 5879,
+   "group": "raw_snapshots",
+   "sha256": "da23218426fa07eb4125be0cf12930824f509b5dc0660c2e591009257aa63d9d"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T144411.json": {
+   "bytes": 5879,
+   "group": "raw_snapshots",
+   "sha256": "ee19deebf6e298372232a1ea29453119c393e591373db3e50d07c11d3f27a1d5"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T144627.json": {
+   "bytes": 5879,
+   "group": "raw_snapshots",
+   "sha256": "cee4b1a133920e3ac403e3b1f1b0e6c2b9d6edbffff2c105af4deaacdad4a213"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T144838.json": {
+   "bytes": 5879,
+   "group": "raw_snapshots",
+   "sha256": "49195b7580dedf2c5433a05c21ccefdd91167f39e3bad914606eb1f05bb52def"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T145052.json": {
+   "bytes": 5879,
+   "group": "raw_snapshots",
+   "sha256": "9585bbebc78b542190e32ccc7be5b5ad54c67658b06cb37bbf1ce1189fd4c36e"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T145304.json": {
+   "bytes": 5879,
+   "group": "raw_snapshots",
+   "sha256": "6c16356b010e226e4f50b2d89ec0ab380b2dc8f2623174c244807516d73e0dbf"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T145518.json": {
+   "bytes": 5881,
+   "group": "raw_snapshots",
+   "sha256": "4587d07cfe7fd46f6d05e0f8f5548b19ad95fc0c4c0be875c22c3c74dc180088"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T145732.json": {
+   "bytes": 5881,
+   "group": "raw_snapshots",
+   "sha256": "5d190b221b0245eae8f02fc9b4c868525896ec473ffa792cc04ee260ccc2e1e8"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T145943.json": {
+   "bytes": 5881,
+   "group": "raw_snapshots",
+   "sha256": "27f277b6c0d8b62174945b303d7193fc1a6b246409c850cafcc0675f070e974f"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T150156.json": {
+   "bytes": 5881,
+   "group": "raw_snapshots",
+   "sha256": "0cb8af59a68d30668954b6d095cac683259f51ffcaea92e7de69d89f8c2ac254"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T150408.json": {
+   "bytes": 5881,
+   "group": "raw_snapshots",
+   "sha256": "843a30ea8940769355ee9e3815163ab302eff248e007da29a51655e4b1f45c1d"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T150624.json": {
+   "bytes": 5881,
+   "group": "raw_snapshots",
+   "sha256": "055c5169bebf751f78d9d9c5a0fab1f70f82f72f6853133a7214ac5026bc9cef"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T150835.json": {
+   "bytes": 5881,
+   "group": "raw_snapshots",
+   "sha256": "ec6b3c49dcd415cae7c77a8930d900478f90e838b983ba17a720390d0fadea1a"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.10.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "0cb8a73122f7d28a1777489e680043df2bc68ea69cf4ff0a46a0f295b1243837"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.11.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "c2bc5da0dbfc295b283d2ff12086b324329d1ed149e0e92ce07d13d44b9ec540"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.12.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "68836a4fe46e4cd7c58764bb3ac2c950a35bb5bb2511d7d80ecc3a5c4947c196"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.13.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "bf87e6193a4160fc201c80233f42d3457477cecf9200e142f48520ed12e5d55b"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.14.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "34f38c64a7e7abc912b9184a8729908d6c46c7636839349c98d79f75eb00a456"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.15.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "3d1dac279665a7fb530a3a9565767f35ac85a0d9f3105965968a04f5528fa087"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.16.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "951d3f543a88df6697b9383a2d056d2ce2676cdc31e4ff2bc6ec6eeb7ae7d317"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.2.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "4e22d1bf667cc71a75eb3be50c969ed1a5df4e3fe8425db568a284fd38d3d705"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.3.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "e8cc2334f2fb22b01858305a2a045af91b4829a3c980d5e39bae41887c9cadc9"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.4.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "fba3d64f5bec9ea07aa61d7e86add6e7b296e9ef01b8b590f6f14cdcffeefe64"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.5.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "c26ee3fffa028e78758bc3dfb4b0e876cce58f4902198eb2664c9c4af9da68fb"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.6.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "3f9d9faceb87d3348ebd9854038ffe5b2c86086a2d7ba5c152933c448ed9c2ab"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.7.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "3ec5d4e94f7b2a8504111eba0ba81fc44acfd073298cfb156abe2ea078d35a59"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.8.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "e987859aa639f32f82dca04315a2ae22bae03c8e8975e331f3c32165bd4a6437"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.9.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "cfed1281a59c1dcd63278c6d36eb319bbcbe459058e139a1493e98d2ac6fe1d2"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/month.html": {
+   "bytes": 90823,
+   "group": "raw_snapshots",
+   "sha256": "dd37eb9f542c4c30d40f45aee5e21ffdbd4ff5de588561db67e859d5b3028f84"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.10.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "39bdb0d583ef5ef39f474323497a94ae713a58aa334d0926fed145e624b27627"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.11.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "dd0bb15a482424b80cd1fda0ef6e85f67fa7b3b26f1619f1b006b7b6a14575a3"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.12.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "eec9eed44c686f3b019bfa1e56ce579190d6c8838a634e07325de55430160afc"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.13.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "3f1e30c3d604ece89c0d3f9f1dd3aa43b6200e511bfc622b5a3fbc31c9ff75ec"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.14.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "209b45ea1f01bbfd30172b374ecf5613e5e990fe4fc58f84b0840e84acd0acca"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.15.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "7d7b2c212d65c3bbf3bd14be479bdd1ef9cf06e8989e9305eb368170b866bb37"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.16.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "c46dc4942617df50037627e1ca16048ac970c337fe1194a03ed3f71b276edde3"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.2.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "6c5f4a83747f2de2b8a2ab1222c9aae0c51892182759b971c686ac5abe9e5278"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.3.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "a55c7c9fe0d96e3d9e8f1fb506926bcfc30575ddf5549fcd2006a3cae751ee90"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.4.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "06df83fbe1d3f55ce91189b181a643585b1cda9b579a5c337d880367a667b7ab"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.5.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "be64d9d4d630aa594515337d176a56d16b30351ba565121658aed201c2d836ae"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.6.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "f70eb92d34c95df21bc93fe00793bc815ab9569b16d79d52e0e32d0d0420113e"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.7.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "014eaa70f26c0a323dcd62df18e9df5e93ab9657c7f06b93df6baee2d59c2c8b"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.8.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "80087183d5fd79df8b7e83c9d0a5b8245d99ccbc98a14fcb079c580727c0ee3e"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.9.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "b70796230cddbcafd6f516df38d2b9d4901de0ba1f33b31dfbe4cbf54b93f3dc"
+  },
+  "cad_local/raw/tax_delinquency/mvba/2026-09-15/trust.html": {
+   "bytes": 86755,
+   "group": "raw_snapshots",
+   "sha256": "f7713ff9f079f6ac6436a3ff2010afa54d3dd74dee900f1a32ebfe24c65a986b"
+  },
+  "reports/tax_delinquency/48001_sales_qa.json": {
+   "bytes": 2462,
+   "group": "qa_reports",
+   "sha256": "d8a403af8ab84078ef7127b8a9122c5fdf90995ce3962141f8e90b568c2d2abc"
+  },
+  "reports/tax_delinquency/48005_qa.json": {
+   "bytes": 1522,
+   "group": "qa_reports",
+   "sha256": "239abdff4ee16034308579551ea3ef1239426e5f0b07133278db62b759ba5f66"
+  },
+  "reports/tax_delinquency/48005_sales_qa.json": {
+   "bytes": 2577,
+   "group": "qa_reports",
+   "sha256": "5978b13e79eeb4ede1bf4122fda1eb6dd54ffd8ed3e1a5494efebf8edbdc485c"
+  },
+  "reports/tax_delinquency/48007_sales_qa.json": {
+   "bytes": 2178,
+   "group": "qa_reports",
+   "sha256": "5ad3a39c0ead901311dc4f0c7d43407b82f4e6905641aeff37778fb36084f9cf"
+  },
+  "reports/tax_delinquency/48013_sales_qa.json": {
+   "bytes": 2626,
+   "group": "qa_reports",
+   "sha256": "faa3f87465dbd6a5555a9d21def0d4a8a6b6041177d65bb55f40218ae7103ba3"
+  },
+  "reports/tax_delinquency/48019_mvba_qa.json": {
+   "bytes": 2229,
+   "group": "qa_reports",
+   "sha256": "8fc9911e238e75f255b7b61e675d11d645350da2c1a0394aaa5028d33a44a935"
+  },
+  "reports/tax_delinquency/48025_sales_qa.json": {
+   "bytes": 2353,
+   "group": "qa_reports",
+   "sha256": "df5cedb7512cbdd4bf126ae3993cb2454b998361102abab244df21250764764d"
+  },
+  "reports/tax_delinquency/48027_qa.json": {
+   "bytes": 992,
+   "group": "qa_reports",
+   "sha256": "8340b133e23dc98852a3ca88c5cfa2c6808c3c33e498f46bf07c4bedb5f3d96e"
+  },
+  "reports/tax_delinquency/48029_sales_qa.json": {
+   "bytes": 2262,
+   "group": "qa_reports",
+   "sha256": "1bc8d6a2bd2c3c91bd8924a1a0bb51bf6b66acd66e149f607bc0b9b496f9a39a"
+  },
+  "reports/tax_delinquency/48035_sales_qa.json": {
+   "bytes": 2556,
+   "group": "qa_reports",
+   "sha256": "c5cc4fb2f96de8e252a79d4940700cc7fd2832853b2dda16fe92bdc319fa6b99"
+  },
+  "reports/tax_delinquency/48047_sales_qa.json": {
+   "bytes": 2460,
+   "group": "qa_reports",
+   "sha256": "fde98a8476905949278af97a6e1001f723aaa107414adbfb2aadd8cd9c6b8569"
+  },
+  "reports/tax_delinquency/48049_mvba_qa.json": {
+   "bytes": 2181,
+   "group": "qa_reports",
+   "sha256": "2432a374a2ba738138c21fd689077cd56472970d8fe46fdaae36c5cab02521fc"
+  },
+  "reports/tax_delinquency/48055_sales_qa.json": {
+   "bytes": 2354,
+   "group": "qa_reports",
+   "sha256": "8096a684684b8aaf37552e369d5c86714a10a9724faca4fe54c5555a2f7c2a31"
+  },
+  "reports/tax_delinquency/48061_qa.json": {
+   "bytes": 1009,
+   "group": "qa_reports",
+   "sha256": "2e2998f0c855abbf89ce615104f48482ae66f8c0e2efef9b920ae113a7d90477"
+  },
+  "reports/tax_delinquency/48061_sales_qa.json": {
+   "bytes": 2291,
+   "group": "qa_reports",
+   "sha256": "b0cba188a3e4bbecdfe4d4e3eff838c4bee8414d85519975bcf86b4fb1dcb635"
+  },
+  "reports/tax_delinquency/48063_sales_qa.json": {
+   "bytes": 2335,
+   "group": "qa_reports",
+   "sha256": "cd6f1884a872079d018038331ab49494f31b637b6c376be7a23ec610bc4d1c4f"
+  },
+  "reports/tax_delinquency/48067_sales_qa.json": {
+   "bytes": 2253,
+   "group": "qa_reports",
+   "sha256": "8557ba384a71f18f987a06c7cbdde0ef983ecba88beb86f95cefed1cc9fd4bf9"
+  },
+  "reports/tax_delinquency/48073_sales_qa.json": {
+   "bytes": 2472,
+   "group": "qa_reports",
+   "sha256": "5a70119a6b93a84c6f23975741b06acf6461044952c93a8e2e11b5c4ed0fd71c"
+  },
+  "reports/tax_delinquency/48083_sales_qa.json": {
+   "bytes": 2223,
+   "group": "qa_reports",
+   "sha256": "51c9c9f3594f87b539023a356c8354849b34f2c77ed7c137dbb68c3cf6f5a6c9"
+  },
+  "reports/tax_delinquency/48085_qa.json": {
+   "bytes": 1472,
+   "group": "qa_reports",
+   "sha256": "6dbd05d0010019aed14ac88eb70e08a24ce65fe4ba1adc6215b313b18c599b93"
+  },
+  "reports/tax_delinquency/48085_sales_qa.json": {
+   "bytes": 2164,
+   "group": "qa_reports",
+   "sha256": "a343d5c4ca7ad66e1b2b3b2923d169e2b547640f4ba369c58d856015148851c1"
+  },
+  "reports/tax_delinquency/48095_sales_qa.json": {
+   "bytes": 2498,
+   "group": "qa_reports",
+   "sha256": "4c0725adab2b0e1a2341708b601c939a8c1691cb5ce7d53f743af51383507c37"
+  },
+  "reports/tax_delinquency/48113_qa.json": {
+   "bytes": 1661,
+   "group": "qa_reports",
+   "sha256": "5b3ca92254562db96f75abc297dcdd7481a84912a49cd1f2fad60229245ffd38"
+  },
+  "reports/tax_delinquency/48113_sales_qa.json": {
+   "bytes": 2581,
+   "group": "qa_reports",
+   "sha256": "bf5f407874292b17a89fa40609c2b80577c5ce77c3fc21f73fddf12947883267"
+  },
+  "reports/tax_delinquency/48119_sales_qa.json": {
+   "bytes": 2405,
+   "group": "qa_reports",
+   "sha256": "c481f0b0ccb7aca42b551884245a35e9cd5f4220aa3a2f947f17d816350b7057"
+  },
+  "reports/tax_delinquency/48121_qa.json": {
+   "bytes": 1497,
+   "group": "qa_reports",
+   "sha256": "41a0aac9d7c2cc0b5e093d1b061cfc53f6b61c580e0630d65719eaa44608ead0"
+  },
+  "reports/tax_delinquency/48123_sales_qa.json": {
+   "bytes": 2338,
+   "group": "qa_reports",
+   "sha256": "d0fb78f937cebaa7fd420acf6d03670f114e0f46be472dac61802cb210c7f747"
+  },
+  "reports/tax_delinquency/48131_sales_qa.json": {
+   "bytes": 2469,
+   "group": "qa_reports",
+   "sha256": "e414c948a4d57f02ceb2f0291bf2d4e9a2ce93af32f74db4a78fff1d45b5f638"
+  },
+  "reports/tax_delinquency/48135_qa.json": {
+   "bytes": 1562,
+   "group": "qa_reports",
+   "sha256": "2da7267f425a792b68df5ca1d30440b58de4b3c9ceafff34fe5ee36f7eca64fd"
+  },
+  "reports/tax_delinquency/48135_sales_qa.json": {
+   "bytes": 2591,
+   "group": "qa_reports",
+   "sha256": "437cfe220b6b6bff4f65fd1dfcd5c9ecf5f6953bb17e61e507babc07d233a5b8"
+  },
+  "reports/tax_delinquency/48139_sales_qa.json": {
+   "bytes": 2509,
+   "group": "qa_reports",
+   "sha256": "786da838fb2ec3e753e7e6aa6665e500219b9455c5f1bb171cae6cbde4c1942e"
+  },
+  "reports/tax_delinquency/48141_sales_qa.json": {
+   "bytes": 2244,
+   "group": "qa_reports",
+   "sha256": "d71906455db7cbe67f6c6ec79a64b077ce05e9f12569c0bd443ff041285e0094"
+  },
+  "reports/tax_delinquency/48143_sales_qa.json": {
+   "bytes": 2459,
+   "group": "qa_reports",
+   "sha256": "8efb9763a06b4f4e55fb9d342ef576a819655510d65954ce922b9bdbb08f3702"
+  },
+  "reports/tax_delinquency/48145_sales_qa.json": {
+   "bytes": 2468,
+   "group": "qa_reports",
+   "sha256": "11270acfbf330cc49cf1a038a6ec3a1b35455a821217a5162c3df4487bcf500a"
+  },
+  "reports/tax_delinquency/48147_sales_qa.json": {
+   "bytes": 2319,
+   "group": "qa_reports",
+   "sha256": "84a2fc0537fcdfa29b3ee40d7bcfbd4b5bbfbfe2509317fdbd8f6026910ed530"
+  },
+  "reports/tax_delinquency/48157_sales_qa.json": {
+   "bytes": 2420,
+   "group": "qa_reports",
+   "sha256": "1d938c1fa6194964489d85f301747035d5cca56a394ce40667a72cd23c89c5de"
+  },
+  "reports/tax_delinquency/48159_sales_qa.json": {
+   "bytes": 2358,
+   "group": "qa_reports",
+   "sha256": "485592beabc91d5a96f13567cfeedb400d77e22b73950d106af6ab97e8bafbd6"
+  },
+  "reports/tax_delinquency/48161_mvba_qa.json": {
+   "bytes": 2627,
+   "group": "qa_reports",
+   "sha256": "d75bf770c09cf0c287fac655bd82c2515162c5df7ac50a15da1de88b4a0c28cd"
+  },
+  "reports/tax_delinquency/48163_sales_qa.json": {
+   "bytes": 2262,
+   "group": "qa_reports",
+   "sha256": "8fab7729e9a68a0a8608c9ecc4756941621d6e3c0eba3676ca662efacf28d22a"
+  },
+  "reports/tax_delinquency/48167_sales_qa.json": {
+   "bytes": 2504,
+   "group": "qa_reports",
+   "sha256": "17b21e24f3520a0d2b5dca47dca6c433b438ac824eb4c4a50693d641ba7555a7"
+  },
+  "reports/tax_delinquency/48175_sales_qa.json": {
+   "bytes": 2337,
+   "group": "qa_reports",
+   "sha256": "5582fbd76676c76ae921da41dcdf790ffaaffabb864556d1184e00638cb4cb28"
+  },
+  "reports/tax_delinquency/48177_sales_qa.json": {
+   "bytes": 2300,
+   "group": "qa_reports",
+   "sha256": "93721d5bbadb481db1ede2df71846856f1646eabee2263eb8fa026e81158c608"
+  },
+  "reports/tax_delinquency/48183_sales_qa.json": {
+   "bytes": 2537,
+   "group": "qa_reports",
+   "sha256": "b1e8f47de5268527181a865439322b8370e3886bd1e439ba270f716c9e1dfb41"
+  },
+  "reports/tax_delinquency/48193_sales_qa.json": {
+   "bytes": 2452,
+   "group": "qa_reports",
+   "sha256": "c93eaea9d212a00b5b2d6159e693998c78c88434395da5d72cbccd75a20fc0f4"
+  },
+  "reports/tax_delinquency/48199_sales_qa.json": {
+   "bytes": 2450,
+   "group": "qa_reports",
+   "sha256": "75541b75f7fd4566f1248515bd5eaab5beea8f1e8292825a12342277d3f2aa70"
+  },
+  "reports/tax_delinquency/48201_sales_qa.json": {
+   "bytes": 2861,
+   "group": "qa_reports",
+   "sha256": "76cdd034af8e5e29e15bb627a704bc6238cd80000f26c1ab79250d05ccb77a34"
+  },
+  "reports/tax_delinquency/48209_sales_qa.json": {
+   "bytes": 2256,
+   "group": "qa_reports",
+   "sha256": "50ecc983d110faeb86860049eeef8b4fd0855baf72cd2240e92a8cbf1f00e6b2"
+  },
+  "reports/tax_delinquency/48213_sales_qa.json": {
+   "bytes": 2473,
+   "group": "qa_reports",
+   "sha256": "907af10c0face9b0ff541b6856d8c0acd148f3571de36536859d8531627324cc"
+  },
+  "reports/tax_delinquency/48215_sales_qa.json": {
+   "bytes": 2244,
+   "group": "qa_reports",
+   "sha256": "0a5e46c6cb4ff60243990a535fa18065e8621030e3ec11b4930002ac5f0514e9"
+  },
+  "reports/tax_delinquency/48217_mvba_qa.json": {
+   "bytes": 2195,
+   "group": "qa_reports",
+   "sha256": "c6c582ca69b5804c78f007371581e5244cab88410d432ca5ea05ffab6673b14b"
+  },
+  "reports/tax_delinquency/48223_sales_qa.json": {
+   "bytes": 2461,
+   "group": "qa_reports",
+   "sha256": "89ee3e6f625bf78b7a1dbfe7240d37cc4cbc20eda9ed551c0e4d12c65810312f"
+  },
+  "reports/tax_delinquency/48225_sales_qa.json": {
+   "bytes": 2202,
+   "group": "qa_reports",
+   "sha256": "186f6a526164ed3c3e0ccf64a9ad2b2003f86022c8541cdb78a1b581d0d153ca"
+  },
+  "reports/tax_delinquency/48231_sales_qa.json": {
+   "bytes": 2533,
+   "group": "qa_reports",
+   "sha256": "bbdf9a66fe5d49ba02fb76cff2e6ae732ca094d301e7b586cdc37d69bf7d489e"
+  },
+  "reports/tax_delinquency/48239_sales_qa.json": {
+   "bytes": 2470,
+   "group": "qa_reports",
+   "sha256": "99666200296c9105e1749ed541a5f9c15fe56d089e491551ab1694ca5aac6b9c"
+  },
+  "reports/tax_delinquency/48241_sales_qa.json": {
+   "bytes": 2404,
+   "group": "qa_reports",
+   "sha256": "a5effb476cc538360a32465504d612748e9788019991e45668f2417a69ddf2c1"
+  },
+  "reports/tax_delinquency/48245_sales_qa.json": {
+   "bytes": 2356,
+   "group": "qa_reports",
+   "sha256": "62394ddbb0ab0ea93036a247a840bdb3c062dd3428d05fcfbf6ca84609feab9f"
+  },
+  "reports/tax_delinquency/48247_sales_qa.json": {
+   "bytes": 2675,
+   "group": "qa_reports",
+   "sha256": "348bbb751ff26aeb3fb705d25ab0a7c1f0e8a356136bde3854e25c3870fbd70a"
+  },
+  "reports/tax_delinquency/48249_sales_qa.json": {
+   "bytes": 2267,
+   "group": "qa_reports",
+   "sha256": "e84cc2c14e509ca34eda5958829a9f2d41a273205b1a0dd04fc1eaa4970e1e08"
+  },
+  "reports/tax_delinquency/48257_sales_qa.json": {
+   "bytes": 2371,
+   "group": "qa_reports",
+   "sha256": "18b5498aa34b3b6bf49194943752d4db8a703606b113ea46961054b463245034"
+  },
+  "reports/tax_delinquency/48265_sales_qa.json": {
+   "bytes": 2318,
+   "group": "qa_reports",
+   "sha256": "e93c6ff347742551bc37b87a81681395cbc275d55201f7790aced4c5b7f6b9cc"
+  },
+  "reports/tax_delinquency/48273_sales_qa.json": {
+   "bytes": 2461,
+   "group": "qa_reports",
+   "sha256": "757f446a168ec23b975f3f3450d9fe78b8bc3fcf8efca9bccd129a3e8d3c7b5d"
+  },
+  "reports/tax_delinquency/48277_sales_qa.json": {
+   "bytes": 2537,
+   "group": "qa_reports",
+   "sha256": "4ca8cc2a2d5e8ebc5462270c3e29abad125fa9f18161227bf1c3185cb63aa483"
+  },
+  "reports/tax_delinquency/48281_mvba_qa.json": {
+   "bytes": 2372,
+   "group": "qa_reports",
+   "sha256": "02ecb8ff9a9bb8908526fda5faa6d890094483cb332d2b78a614ed76d0fc6854"
+  },
+  "reports/tax_delinquency/48283_sales_qa.json": {
+   "bytes": 2254,
+   "group": "qa_reports",
+   "sha256": "2366eded6e8e0f12584b1fcf9513529b753df2cb052d2960c78b55a615c84e05"
+  },
+  "reports/tax_delinquency/48289_sales_qa.json": {
+   "bytes": 2437,
+   "group": "qa_reports",
+   "sha256": "f6d2ae8677e23df78fd0fd7fff8a008c4d55ed0a5ea81c00f542fcea2ebce509"
+  },
+  "reports/tax_delinquency/48291_sales_qa.json": {
+   "bytes": 2205,
+   "group": "qa_reports",
+   "sha256": "517d395db925137498ab998895121ec6994590e68dc459270e4aafab285cf3a8"
+  },
+  "reports/tax_delinquency/48293_sales_qa.json": {
+   "bytes": 2463,
+   "group": "qa_reports",
+   "sha256": "b6d512f561c38b86ade77fe0ef5d52bd09a755fd0367818b89d19d0c652b05a8"
+  },
+  "reports/tax_delinquency/48297_sales_qa.json": {
+   "bytes": 2472,
+   "group": "qa_reports",
+   "sha256": "5edf3e3c5a0c2c0807c2d4cdfd3f84b5f20c0a525052e310615af5a694ac2921"
+  },
+  "reports/tax_delinquency/48299_sales_qa.json": {
+   "bytes": 2520,
+   "group": "qa_reports",
+   "sha256": "c154c71e7dbafb3faa5c14b0dfda37da86ab641dd9d73c1ce421f4ee0915e256"
+  },
+  "reports/tax_delinquency/48309_sales_qa.json": {
+   "bytes": 2520,
+   "group": "qa_reports",
+   "sha256": "a5d47b8481930d89b6f44ac3a0120bfd128b09f7a1b947bc99db4e4a70096034"
+  },
+  "reports/tax_delinquency/48313_sales_qa.json": {
+   "bytes": 2461,
+   "group": "qa_reports",
+   "sha256": "abd2ae29685a93064af16f3c4d14c3efe792bf0cd6e17aaf7403f051a0e47f67"
+  },
+  "reports/tax_delinquency/48315_sales_qa.json": {
+   "bytes": 2823,
+   "group": "qa_reports",
+   "sha256": "3862d23b2d385f875789cf048cb00200f883cb98d2bebfc7cb8858e54c492f89"
+  },
+  "reports/tax_delinquency/48319_mvba_qa.json": {
+   "bytes": 2364,
+   "group": "qa_reports",
+   "sha256": "45c2f2170ad125759b6a9480e2c4fe46a1ef59af4810cd4d07b29ee4da812a1a"
+  },
+  "reports/tax_delinquency/48321_sales_qa.json": {
+   "bytes": 2473,
+   "group": "qa_reports",
+   "sha256": "0d7e710253b8d63b57f9934c6f52f6ff281a7ce0beb9c2ddc2fc65d00ecefbbe"
+  },
+  "reports/tax_delinquency/48323_sales_qa.json": {
+   "bytes": 2472,
+   "group": "qa_reports",
+   "sha256": "79663c503c2569834c140586b1028970a805d9e0df454517b31242a1ba864612"
+  },
+  "reports/tax_delinquency/48329_mvba_qa.json": {
+   "bytes": 2208,
+   "group": "qa_reports",
+   "sha256": "02eff7a9c1cd2703ae817ffc89ee9524d7621d72cc330d0f740d51c29ac280cf"
+  },
+  "reports/tax_delinquency/48329_qa.json": {
+   "bytes": 2381,
+   "group": "qa_reports",
+   "sha256": "d0f7be5fb40aa5bf61a2deec8fe1978b60597a78663edb9a1e9cb0f9f943969c"
+  },
+  "reports/tax_delinquency/48337_sales_qa.json": {
+   "bytes": 2462,
+   "group": "qa_reports",
+   "sha256": "d9be4c72b305116144e21968d578f2ad5b55d5a74146129ccb64a39a02253084"
+  },
+  "reports/tax_delinquency/48339_sales_qa.json": {
+   "bytes": 2495,
+   "group": "qa_reports",
+   "sha256": "925cf9d23e53d924ba8ee5e32c359368bbae1205c52e90587f2c599cc506016e"
+  },
+  "reports/tax_delinquency/48343_sales_qa.json": {
+   "bytes": 2221,
+   "group": "qa_reports",
+   "sha256": "74c6e7b4dd905aba5a0f1569f18d4509b982c446e1439291b13dd4b6e2429f39"
+  },
+  "reports/tax_delinquency/48349_sales_qa.json": {
+   "bytes": 2472,
+   "group": "qa_reports",
+   "sha256": "f55e4b9e44b03a6af7fad7c1124c6e517add2171cebc0224c2ac26667103b379"
+  },
+  "reports/tax_delinquency/48351_mvba_qa.json": {
+   "bytes": 2220,
+   "group": "qa_reports",
+   "sha256": "79478c3e251e9d87453ec024772353194eb78c6e6a9d7bd89db29758de46d3fe"
+  },
+  "reports/tax_delinquency/48355_sales_qa.json": {
+   "bytes": 2336,
+   "group": "qa_reports",
+   "sha256": "8a54477e5e3e82863d7d671035b05acb5eae24d1f750e4df8868f8b2085fe847"
+  },
+  "reports/tax_delinquency/48361_sales_qa.json": {
+   "bytes": 2480,
+   "group": "qa_reports",
+   "sha256": "c7ca6b32dcad3b707d6f1cbd018979d5733293d75f38ae1c9b9a319b7de9e54e"
+  },
+  "reports/tax_delinquency/48365_sales_qa.json": {
+   "bytes": 2429,
+   "group": "qa_reports",
+   "sha256": "2147c0869241cf9a457994b900f7c2c5f2fd661d8764062ce8aa9587dd4749f7"
+  },
+  "reports/tax_delinquency/48367_sales_qa.json": {
+   "bytes": 2480,
+   "group": "qa_reports",
+   "sha256": "9797b5f1771062808989e0cfde27b13048a5617e87507ccc4e849e02906d5600"
+  },
+  "reports/tax_delinquency/48371_sales_qa.json": {
+   "bytes": 2199,
+   "group": "qa_reports",
+   "sha256": "4476fa3ea11103833142a0e1b7a705bfc1d559755dd9be07a6afffffa9f79e85"
+  },
+  "reports/tax_delinquency/48373_sales_qa.json": {
+   "bytes": 2241,
+   "group": "qa_reports",
+   "sha256": "6c503fe27f840035a5d4ada055e987c02473b169d170959dcd80abd11b547b05"
+  },
+  "reports/tax_delinquency/48387_sales_qa.json": {
+   "bytes": 2287,
+   "group": "qa_reports",
+   "sha256": "e62f96cd1fb8f515579b77089692ba8ad0a90436550d241d1936810c412ea9fc"
+  },
+  "reports/tax_delinquency/48389_sales_qa.json": {
+   "bytes": 2460,
+   "group": "qa_reports",
+   "sha256": "05dceb1460dbfaf00a4679e73a8f8d03dab22dc3edc9a74237ecb913532fb225"
+  },
+  "reports/tax_delinquency/48395_sales_qa.json": {
+   "bytes": 2289,
+   "group": "qa_reports",
+   "sha256": "ed367e7bf5d29e717683d78c1f2186f2ac743a69146c5f6038b7b1ed9b2e493c"
+  },
+  "reports/tax_delinquency/48397_sales_qa.json": {
+   "bytes": 2510,
+   "group": "qa_reports",
+   "sha256": "16c21e28b2fa1b7bb87c43985e8219f75d44f69fdc146cbfcfdb123f28b57549"
+  },
+  "reports/tax_delinquency/48399_mvba_qa.json": {
+   "bytes": 2296,
+   "group": "qa_reports",
+   "sha256": "23978d168cdbd7ae4df7004c095d18df623288a8d5c726bbf95a921982d89705"
+  },
+  "reports/tax_delinquency/48401_sales_qa.json": {
+   "bytes": 2199,
+   "group": "qa_reports",
+   "sha256": "13bcc9900e0091f20dc86505e82eef9f579476a0840099c914cda160c2b525c7"
+  },
+  "reports/tax_delinquency/48403_qa.json": {
+   "bytes": 2383,
+   "group": "qa_reports",
+   "sha256": "4026f4bc2de57c9e0a34d13b1d3d56d1df41ccf9ffc869c2cd7b0bddbc5e0836"
+  },
+  "reports/tax_delinquency/48403_sales_qa.json": {
+   "bytes": 2498,
+   "group": "qa_reports",
+   "sha256": "38f6f629dc35309a96d073afce520e79a0de9dc9ac1309610255ff914729080d"
+  },
+  "reports/tax_delinquency/48405_sales_qa.json": {
+   "bytes": 2334,
+   "group": "qa_reports",
+   "sha256": "a5445622ceefa706da31e0f8a76740c66b72f1a52edc9fd59faa4b6fa129b412"
+  },
+  "reports/tax_delinquency/48409_sales_qa.json": {
+   "bytes": 2591,
+   "group": "qa_reports",
+   "sha256": "d5591516ea83aeb9371249bf570d7c2547b3271558edfa472cd0cbf35f7808b8"
+  },
+  "reports/tax_delinquency/48419_sales_qa.json": {
+   "bytes": 2369,
+   "group": "qa_reports",
+   "sha256": "69356941f9308c962f4a4c69660677dc488ad262e6ab4fcd20f28e04b6156b00"
+  },
+  "reports/tax_delinquency/48423_sales_qa.json": {
+   "bytes": 2578,
+   "group": "qa_reports",
+   "sha256": "a3a251f7f631ab0318ea26219618cc552e91831c08561baf2fbb9a29e33abfb4"
+  },
+  "reports/tax_delinquency/48427_sales_qa.json": {
+   "bytes": 2469,
+   "group": "qa_reports",
+   "sha256": "6ae4351dd8a579976fe66bed3d07ed00a1e8e4838e5d81b1e67fbe6ec334bd4c"
+  },
+  "reports/tax_delinquency/48439_qa.json": {
+   "bytes": 2125,
+   "group": "qa_reports",
+   "sha256": "61b04634e6d29f68cc42d7c117c2b435c61c8ad583db91353f58bec503711bc7"
+  },
+  "reports/tax_delinquency/48439_sales_qa.json": {
+   "bytes": 2752,
+   "group": "qa_reports",
+   "sha256": "60e836fa6f8b5f526839998b42c002a96ccc9a9f649ca5f26d00e3ecfd7e83fa"
+  },
+  "reports/tax_delinquency/48441_qa.json": {
+   "bytes": 1206,
+   "group": "qa_reports",
+   "sha256": "2a6aa5514c646f2bb4f603ba3ba1f2d63aa5a573ada6136333d0d0c699ec7e7e"
+  },
+  "reports/tax_delinquency/48449_sales_qa.json": {
+   "bytes": 2176,
+   "group": "qa_reports",
+   "sha256": "14564eb25f369a735dba3b96fc3fd4a7901225d1dd8ffbd8312ba05028faded9"
+  },
+  "reports/tax_delinquency/48451_sales_qa.json": {
+   "bytes": 2278,
+   "group": "qa_reports",
+   "sha256": "e635ce2edfc9aff3c0d86b0d2233d4f788186d0326a8dd0e60f403569869aa60"
+  },
+  "reports/tax_delinquency/48453_qa.json": {
+   "bytes": 1158,
+   "group": "qa_reports",
+   "sha256": "60db15b174504098f22d7248ff3f7e60c3b1902ae52ca7f6dfc1e0f08f6ba077"
+  },
+  "reports/tax_delinquency/48457_sales_qa.json": {
+   "bytes": 2468,
+   "group": "qa_reports",
+   "sha256": "6fedf740caf02159a52c2338446afdd3f99dfacf91b587af2ece1be3e291afbc"
+  },
+  "reports/tax_delinquency/48459_sales_qa.json": {
+   "bytes": 2526,
+   "group": "qa_reports",
+   "sha256": "7e64f06f87848fb8dc55b9ed586ccc03b4d793279045110c878b3a4702cc2032"
+  },
+  "reports/tax_delinquency/48465_sales_qa.json": {
+   "bytes": 2198,
+   "group": "qa_reports",
+   "sha256": "cca3644dbf190b2ea86dba4aedc51047c312c49340845b456b7f5a0d7f4a79d0"
+  },
+  "reports/tax_delinquency/48467_sales_qa.json": {
+   "bytes": 2463,
+   "group": "qa_reports",
+   "sha256": "7efd1a9ff898ef354699b1735678c77222fe862face6d7f159e6aa4d18337e6d"
+  },
+  "reports/tax_delinquency/48469_sales_qa.json": {
+   "bytes": 2475,
+   "group": "qa_reports",
+   "sha256": "225ef1636dbd1082ffa179f8b7c3e8a49068135aa834c15e67b94481d32e35ae"
+  },
+  "reports/tax_delinquency/48491_qa.json": {
+   "bytes": 1291,
+   "group": "qa_reports",
+   "sha256": "2ac7b5b14827e03328c72cdbf84e9b705f37f20678dd7af4f3cd7f15e8c187d7"
+  },
+  "reports/tax_delinquency/48493_sales_qa.json": {
+   "bytes": 2646,
+   "group": "qa_reports",
+   "sha256": "8fbfa9540e191e61a338b0cdf99b8409e9907100ba87aaa857ea1b9fd9cb0dbd"
+  },
+  "reports/tax_delinquency/48497_sales_qa.json": {
+   "bytes": 2518,
+   "group": "qa_reports",
+   "sha256": "2b36c8de0c074e72ee4bb6da08a4b449b92b468fe2b0834f97b493569b06ccde"
+  },
+  "reports/tax_delinquency/48499_sales_qa.json": {
+   "bytes": 2231,
+   "group": "qa_reports",
+   "sha256": "52d27df32229053beff7b9330a33e4f23f1777d8d6ae42fd18e0108e5721dae0"
+  },
+  "reports/tax_delinquency/48505_sales_qa.json": {
+   "bytes": 2243,
+   "group": "qa_reports",
+   "sha256": "e1cca3189bd4f4545ba07120b5e5cdee5edcb5f530522b6129e8e48ed68902bd"
+  },
+  "reports/tax_delinquency/48507_sales_qa.json": {
+   "bytes": 2264,
+   "group": "qa_reports",
+   "sha256": "9d5f5cf31f37459844e92b909564222026e6bec2f92bb8b1276bf2aa21fedd54"
+  }
+ },
+ "files_total": 496,
+ "groups": {
+  "artifacts": {
+   "bytes": 1087467348,
+   "files": 160
+  },
+  "crosswalks": {
+   "bytes": 172937295,
+   "files": 41
+  },
+  "ledger": {
+   "bytes": 56954,
+   "files": 1
+  },
+  "qa_reports": {
+   "bytes": 272644,
+   "files": 118
+  },
+  "raw_snapshots": {
+   "bytes": 2425318186,
+   "files": 176
+  }
+ },
+ "means": "every file the delinquency layer cannot recreate from git, with its size and sha256; no content, no account, no owner \u2014 verify a restored tree with archive.py verify",
+ "root": "the repository root",
+ "written": "2026-09-15T15:33:02+00:00"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 122,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Folkner, Herbert N.",
+   "grantor": "Ada S. Folkner",
+   "kind": "P.O.A c/c",
+   "inst_date": "5 4 77",
+   "file_date": "3 9 77",
+   "file_time": "",
+   "book": "173",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folkner, A.S. dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "c/c order Probating",
+   "inst_date": "5 4 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "173",
+   "page": "478",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folkner, et ux Raymond O.",
+   "grantor": "Herbert N. Folkner, atty-in-fact",
+   "kind": "W.D.",
+   "inst_date": "5 14 77",
+   "file_date": "5 19 77",
+   "file_time": "",
+   "book": "173",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folkner, et ux Charles A.",
+   "grantor": "Herbert N. Folkner, atty-in-fact",
+   "kind": "W.D.",
+   "inst_date": "1 14 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "173",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folkner, et ux Raymond O.",
+   "grantor": "Herbert N. Folkner, atty-in-fact, etal",
+   "kind": "W.D.",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "178",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folkner, et ux Charles A.",
+   "grantor": "Herbert N. Folkner, atty-in-fact, etal",
+   "kind": "W.D.",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "178",
+   "page": "427",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land, No. of Acres; the Description column reads 'See Record' (put in remarks). Rest of page blank. Some digits (e.g. day 14/19 on row 3, page 425) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 732,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

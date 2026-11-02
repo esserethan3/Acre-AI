@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 485,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert C. Koger, et al",
+   "grantor": "White Investment Company, et al",
+   "kind": "Release of articles of merger",
+   "inst_date": "3 29 73",
+   "file_date": "4 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "851",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buddies Super Markets, Inc. et al",
+   "grantor": "Western Paper Co., Inc. et al",
+   "kind": "Release of articles of merger",
+   "inst_date": "3 31 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James H. Conine, Jr.",
+   "grantor": "Wolfson Oil Company, et al",
+   "kind": "Assign.",
+   "inst_date": "5 30 73",
+   "file_date": "7 5 73",
+   "file_time": "",
+   "book": "148",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Petroleum Corp.",
+   "grantor": "Western States Producing Company",
+   "kind": "Corrected Assign.",
+   "inst_date": "6 21 71",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "778",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry L. Graham",
+   "grantor": "Windsor Gas Corporation, et al",
+   "kind": "Assign.",
+   "inst_date": "12 19 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark Hursh, et ux",
+   "grantor": "Western Production Credit Ass'n.",
+   "kind": "Release of Lien",
+   "inst_date": "1 21 74",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "868",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. M. Wilkinson",
+   "grantor": "West Texas Compress + Warehouse Co.",
+   "kind": "M D",
+   "inst_date": "1 10 74",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "867",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. The 'See Record' text is in the Description of Land column. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 765,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 404,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wict, J. Don",
+   "grantor": "Fay Vanner",
+   "kind": "OG+ML",
+   "inst_date": "11 10 73",
+   "file_date": "12 21 73",
+   "file_time": "",
+   "book": "150",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wict, J. Don",
+   "grantor": "Carson Echols, et ux",
+   "kind": "OG+ML",
+   "inst_date": "1 4 74",
+   "file_date": "1 11 74",
+   "file_time": "",
+   "book": "151",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wict, J. Don",
+   "grantor": "Carson Echols, et ux",
+   "kind": "OG+ML",
+   "inst_date": "1 4 74",
+   "file_date": "1 11 74",
+   "file_time": "",
+   "book": "151",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wict, J. Don",
+   "grantor": "Carson Echols, et ux",
+   "kind": "OG+ML",
+   "inst_date": "1 4 74",
+   "file_date": "1 11 74",
+   "file_time": "",
+   "book": "151",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wict, J. Don",
+   "grantor": "Carson Echols, et ux",
+   "kind": "OG+ML",
+   "inst_date": "1 4 74",
+   "file_date": "1 11 74",
+   "file_time": "",
+   "book": "151",
+   "page": "347",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas; page number 55 at top left. The description of land column reads 'See Record' on each line (recorded in remarks). The surname is hard to read and could be 'Wict' or 'Wiet'. No Hour/Min columns are printed. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 576,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

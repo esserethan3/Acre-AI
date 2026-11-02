@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 430,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "X-Pert Energy Corp, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Partial Assign O&G Lse",
+   "inst_date": "2 23 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X-Pert Energy Corp, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Partial Assign O&G Lse",
+   "inst_date": "2 18 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X-Pert Energy Corp, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Partial Assign O&G Lse",
+   "inst_date": "2 26 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X-Pert Energy Corp, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Partial Assign O&G Lse",
+   "inst_date": "2 26 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "APC Operating Partnership",
+   "grantor": "XXL Oil + Gas 73B, et al",
+   "kind": "Assign O+G Lse",
+   "inst_date": "8 26 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "210",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "APC Operating Partnership",
+   "grantor": "XXL, Inc, Gen Partner, et al",
+   "kind": "Assign O+G Lse",
+   "inst_date": "8 24 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "210",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "APC Operating Partnership",
+   "grantor": "XXL Oil + Gas '76, et al",
+   "kind": "Assign O+G Lse",
+   "inst_date": "8 24 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "210",
+   "page": "390",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "APC Operating Partnership",
+   "grantor": "XXL, Inc, Gen Partner, et al",
+   "kind": "Assign O+G Lse",
+   "inst_date": "8 24 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "210",
+   "page": "390",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds \u2014 Martin County, Texas; page number 87. Grantor is not split into surname/given columns. Kind of instrument entries are hard to read. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 926,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

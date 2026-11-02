@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 38,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barnsdall Oil Co.",
+   "grantor": "Max Thomas Everts, et ux",
+   "kind": "O&G M. L.",
+   "inst_date": "9 10 48",
+   "file_date": "10 21 48",
+   "file_time": "",
+   "book": "15",
+   "page": "175",
+   "remarks": "SE/4 Sec. 70, Bk 6, Sur."
+  },
+  {
+   "grantee": "Barnsdall Oil Co.",
+   "grantor": "Bertie Mae Stone, et vir",
+   "kind": "O&G M. L.",
+   "inst_date": "9 13 48",
+   "file_date": "10 21 48",
+   "file_time": "",
+   "book": "15",
+   "page": "178",
+   "remarks": "SE/4 Sec. 70, Bk 6, Sur."
+  },
+  {
+   "grantee": "Barnsdall Oil Co.",
+   "grantor": "M. M. Pointer, et al",
+   "kind": "O&G M. L.",
+   "inst_date": "9 3 48",
+   "file_date": "10 21 48",
+   "file_time": "",
+   "book": "15",
+   "page": "181",
+   "remarks": "NW/4 Sec. 5, Blk 36, T-1 S"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 80 at top right. Only three entries; the rest of the page is blank. The ledger has no filing hour/minute columns. The kind of instrument is read as 'O&G M. L.' (oil, gas and mineral lease) and ditto marks were expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 481,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

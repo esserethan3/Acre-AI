@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 256,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Nunnelly, Lydia (In Re: Jack M. Harvard, et ux), et al",
+   "surname": "Nunnelly, et al",
+   "given": "Lydia (In Re: Jack M. Harvard, et ux)",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Affid. of Heirship",
+   "inst_date": "7 2 90",
+   "file_date": "7 9 90",
+   "book": "321",
+   "page": "249"
+  }
+ ],
+ "notes": "N tab (Nu-), first page; one row, rest blank"
+}

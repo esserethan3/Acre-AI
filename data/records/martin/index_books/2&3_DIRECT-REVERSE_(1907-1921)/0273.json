@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 273,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. C. McKinney",
+   "grantor": "Odle, H. C.",
+   "kind": "R. V. L.",
+   "inst_date": "Apr 11 1921",
+   "file_date": "Apr 18 1921",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "188",
+   "remarks": "See Deed Record 18 page 250"
+  },
+  {
+   "grantee": "Herman P. Faris",
+   "grantor": "Orson, Frank et ux",
+   "kind": "Homestead Designation",
+   "inst_date": "May 31 1921",
+   "file_date": "May 31 1921",
+   "file_time": "2:32 PM",
+   "book": "19",
+   "page": "220-22",
+   "remarks": "200 acres out of E 1/2 Sec 2, Blk 38 Tsp 2-N"
+  },
+  {
+   "grantee": "Roy A. Toombs",
+   "grantor": "Orsheer, F. B. Sr. et ux",
+   "kind": "W. D.",
+   "inst_date": "May 31 1921",
+   "file_date": "June 28 1921",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "257-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilmer Jones",
+   "grantor": "Odom, A. G. Co Judge",
+   "kind": "W. D.",
+   "inst_date": "Dec 13 1921",
+   "file_date": "Dec 13 1921",
+   "file_time": "4:30 PM",
+   "book": "15",
+   "page": "632",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Only four lines are filled in; the rest of the page is blank. Some handwriting is uncertain, including the grantee surname Toombs and the year digits on the first filing date. The ditto marks in the Dec 13 line were expanded to 1921.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 563,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

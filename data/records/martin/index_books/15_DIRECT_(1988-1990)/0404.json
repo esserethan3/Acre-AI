@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 404,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Zinn, Beatrice Hickman?",
+   "surname": "Zinn",
+   "given": "Beatrice Hickman?",
+   "grantee": "Frank B. Haughton, Jr.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Min. Deed",
+   "inst_date": "2 1 88",
+   "file_date": "2 9 88",
+   "book": "293",
+   "page": "597"
+  }
+ ],
+ "notes": "Z tab, second page (the book's last); one entry, rest of the page blank"
+}

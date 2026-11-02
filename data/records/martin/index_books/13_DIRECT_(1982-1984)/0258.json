@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 258,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. S. Adkin Jr., et al.",
+   "grantor": "Marshall, et al, Jim I.",
+   "kind": "Assigt of Int in O+G La",
+   "inst_date": "7 14 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc.",
+   "grantor": "Marschall, Malolyn",
+   "kind": "O,G+M L.",
+   "inst_date": "7 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc.",
+   "grantor": "Marschall, et al formerly Susan Mestona, trustee",
+   "kind": "O,G+M L.",
+   "inst_date": "7 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc.",
+   "grantor": "Marschall, et al W. M., William I., Jr. Dec'd",
+   "kind": "O,G+M L.",
+   "inst_date": "7 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas H. Christenson",
+   "grantor": "Martin, et al, Essie L.",
+   "kind": "O,G+M L.",
+   "inst_date": "10 1 84",
+   "file_date": "10 2 84",
+   "file_time": "",
+   "book": "246",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Corp., et al",
+   "grantor": "Martin, et al, Roy S., trustee",
+   "kind": "Assgn O,G+L",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clifford H. Brown",
+   "grantor": "Marshall, Katherine",
+   "kind": "Roy. D.",
+   "inst_date": "11 9 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James L. Brown",
+   "grantor": "Marshall, Katherine",
+   "kind": "Roy. D.",
+   "inst_date": "11 9 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. D. Taylor",
+   "grantor": "Martin, et al, Pauline Rogers",
+   "kind": "O+G L.",
+   "inst_date": "7 16 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raul Marquez, et al.",
+   "grantor": "Marquez, et al, Raul",
+   "kind": "Mr M Lien, D.T. & Assign of Lien",
+   "inst_date": "12 21 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "9",
+   "page": "345",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 21 at top right. Book for last row is a prefixed series (e.g. MML 9, unclear). A stray pen line is drawn below the last entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1109,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

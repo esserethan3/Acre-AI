@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 39,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brown, Herman",
+   "grantor": "Husky oil Co.",
+   "kind": "Assign.",
+   "inst_date": "11 4 58",
+   "file_date": "4 29 59",
+   "file_time": "",
+   "book": "30",
+   "page": "458",
+   "remarks": "W\u00bd League 253, E\u00bc League 254 Borden Co. Sch land; 3,386.2 acres"
+  },
+  {
+   "grantee": "Brown, et ux Genoy",
+   "grantor": "Roosevelt Williams, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 26 57",
+   "file_date": "6 27 59",
+   "file_time": "",
+   "book": "80",
+   "page": "154",
+   "remarks": "Lot 11, B-75, Stanton"
+  },
+  {
+   "grantee": "Brown, et ux Nathaniel",
+   "grantor": "Howard A. Autry, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 16 59",
+   "file_date": "11 19 59",
+   "file_time": "",
+   "book": "81",
+   "page": "64",
+   "remarks": "Lots 1+2, B-69 orig. town"
+  },
+  {
+   "grantee": "Brown, et al M.M.",
+   "grantor": "Bristol-American oil producing Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "7 7 60",
+   "file_date": "7 7 60",
+   "file_time": "",
+   "book": "32",
+   "page": "297",
+   "remarks": "Labor 16, League 262, Borden Co. Sch land; 190.42 acres"
+  },
+  {
+   "grantee": "Brown, et ux Glenn L.",
+   "grantor": "Willis H. Cook, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 28 60",
+   "file_date": "7 29 60",
+   "file_time": "",
+   "book": "82",
+   "page": "534",
+   "remarks": "Sec. 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Brown, M.M.",
+   "grantor": "J R. O'Brien, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 9 60",
+   "file_date": "8 18 60",
+   "file_time": "",
+   "book": "82",
+   "page": "579",
+   "remarks": "Labor 6, League 259, Borden Co. Sch land, WY; 121.45 acres"
+  },
+  {
+   "grantee": "Brown, Tom",
+   "grantor": "Elma L Slaughter, etal",
+   "kind": "O&G Mx Assign.",
+   "inst_date": "6 11 60",
+   "file_date": "9 14 60",
+   "file_time": "",
+   "book": "32",
+   "page": "450",
+   "remarks": "Sec. 74, B-8, B+C Sur.; 30 acres"
+  },
+  {
+   "grantee": "Brown, Tom",
+   "grantor": "James B. Getz",
+   "kind": "O&G L Assign.",
+   "inst_date": "7 12 60",
+   "file_date": "9 14 60",
+   "file_time": "",
+   "book": "32",
+   "page": "453",
+   "remarks": "Sec. 74, B-8, B+C Sur."
+  },
+  {
+   "grantee": "Brown, L.M.",
+   "grantor": "W. G. Reed, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "12 6 60",
+   "file_date": "12 10 60",
+   "file_time": "",
+   "book": "83",
+   "page": "305",
+   "remarks": "E\u00bd of SW\u00bc Sec. 10, B-34, T-3N; 60 acres"
+  },
+  {
+   "grantee": "Brown, L.M.",
+   "grantor": "Henry Kirk Pitts, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "12 6 60",
+   "file_date": "1 27 61",
+   "file_time": "",
+   "book": "83",
+   "page": "508",
+   "remarks": "W 60 ac. of E\u00bd of SW\u00bc Sec. 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Brookshire, Howard L, Trustee",
+   "grantor": "Continental Nat'l Bank Ft Worth",
+   "kind": "Roy. D.",
+   "inst_date": "2 16 61",
+   "file_date": "3 13 61",
+   "file_time": "",
+   "book": "84",
+   "page": "290",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, Judy Kay",
+   "grantor": "Lister M. Brown, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "3 24 61",
+   "file_date": "3 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "363",
+   "remarks": "SE 40 ac. of NW\u00bc + W\u00bd of SE\u00bc + E\u00bd of SW\u00bc Sec. 13, B-34, T-3N; 100"
+  },
+  {
+   "grantee": "Brown, Judy Kay",
+   "grantor": "Lister M. Brown, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "3 24 61",
+   "file_date": "3 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "364",
+   "remarks": "SE\u00bc Sec. 9, B-34, T-3N; 26.66 acres"
+  },
+  {
+   "grantee": "Brown, Judy Kay",
+   "grantor": "Lister M. Brown, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "3 24 61",
+   "file_date": "3 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "365",
+   "remarks": "W\u00bd of SW\u00bc Sec. 10, B-34, T-3N; 3.33 acres"
+  },
+  {
+   "grantee": "Brown, etal E.E., Trustee",
+   "grantor": "John H. + Isabelle Green",
+   "kind": "Trust agreem.",
+   "inst_date": "3 14 61",
+   "file_date": "4 27 61",
+   "file_time": "",
+   "book": "84",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, etal E.E., Trustee",
+   "grantor": "John H. Green, et ux",
+   "kind": "Ratification",
+   "inst_date": "5 1 61",
+   "file_date": "6 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "197",
+   "remarks": "Sec. 11, 13, 15, B-35, T-3N; NW\u00bc"
+  },
+  {
+   "grantee": "Brooks, Richard A.",
+   "grantor": "David Faskin",
+   "kind": "O&G L Assign.",
+   "inst_date": "9 8 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "35",
+   "page": "223",
+   "remarks": "Sec. 34, B-36, T-1S"
+  },
+  {
+   "grantee": "Brooks, Richard A.",
+   "grantor": "David Faskin",
+   "kind": "O&G L Assign.",
+   "inst_date": "11 9 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "35",
+   "page": "575",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Reverse General Index to Deeds, Martin County, Texas. One line (Brown, et ux C.M. / J. M. Cluck, et ux, Sec. 15 B-34 T-3N, W.D., 2 8 60, filed 2 23 60, 81/380) is struck through and marked Error in margin, so omitted. Handwriting is difficult; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2217,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

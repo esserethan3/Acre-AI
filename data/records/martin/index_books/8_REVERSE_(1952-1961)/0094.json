@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 94,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dorbandt, Arnett",
+   "grantor": "Valton (W.V.) Laird, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 29 51",
+   "file_date": "1 13 53",
+   "file_time": "",
+   "book": "64",
+   "page": "533",
+   "remarks": "N/2 of SE/4 - Sec. 15-B-36 T-1-S"
+  },
+  {
+   "grantee": "Doskiy, etux Milburn A.",
+   "grantor": "Harold G. Ervin, et al",
+   "kind": "W.D.",
+   "inst_date": "2 3 56",
+   "file_date": "2 3 56",
+   "file_time": "",
+   "book": "73",
+   "page": "484",
+   "remarks": "Lot 13, B-'M' Stanton"
+  },
+  {
+   "grantee": "Doskir, H.H.",
+   "grantor": "H.A. Kaderli, et al",
+   "kind": "W.D.",
+   "inst_date": "9 10 56",
+   "file_date": "10 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "455",
+   "remarks": "Lots 10, 11+12, B-87 Stanton; assgn."
+  },
+  {
+   "grantee": "Dorbandt, Arnett",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "O&GL assign.",
+   "inst_date": "1 23 58",
+   "file_date": "2 11 58",
+   "file_time": "",
+   "book": "76",
+   "page": "466",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doskir, J. Henry, Jr.",
+   "grantor": "\" \" \"",
+   "kind": "O&GL assign.",
+   "inst_date": "1 23 58",
+   "file_date": "2 12 58",
+   "file_time": "",
+   "book": "76",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et al Mrs. Lillie",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Rl. O&GL",
+   "inst_date": "2 28 58",
+   "file_date": "4 10 58",
+   "file_time": "",
+   "book": "29",
+   "page": "172",
+   "remarks": "NW/4, N/2 SW/4 Sec. 26, B-36, T-1S"
+  },
+  {
+   "grantee": "Doskir, H.H.",
+   "grantor": "H.A. Kaderli, et al",
+   "kind": "W.D.",
+   "inst_date": "12 6 58",
+   "file_date": "6 8 59",
+   "file_time": "",
+   "book": "80",
+   "page": "109",
+   "remarks": "Lot 2, B-83, Lot 8-B-91, Lot 9, B-91"
+  },
+  {
+   "grantee": "Dosir, etux H.M.",
+   "grantor": "Basin Oil Co., et al",
+   "kind": "Rl.",
+   "inst_date": "2 15 60",
+   "file_date": "3 25 60",
+   "file_time": "",
+   "book": "31",
+   "page": "521",
+   "remarks": "W220 ac of N/2 Sec. 13, B-34, T-3N"
+  },
+  {
+   "grantee": "Douglass, etux E.W.",
+   "grantor": "Honolulu Oil Corp.",
+   "kind": "Rl. O&GL",
+   "inst_date": "4 5 60",
+   "file_date": "5 12 60",
+   "file_time": "",
+   "book": "32",
+   "page": "114",
+   "remarks": "(See Vol. 18, Page 369)"
+  },
+  {
+   "grantee": "Doskir, H.H. 2nd H.E.",
+   "grantor": "R.L. Straub",
+   "kind": "W.D.",
+   "inst_date": "6 8 60",
+   "file_date": "6 8 60",
+   "file_time": "",
+   "book": "82",
+   "page": "394",
+   "remarks": "Lots 10, 11+12, B-63 orig. Town"
+  },
+  {
+   "grantee": "Dosir, etal H.M.",
+   "grantor": "State of Texas, et al",
+   "kind": "c/c Judgment",
+   "inst_date": "11 10 60",
+   "file_date": "11 14 60",
+   "file_time": "",
+   "book": "83",
+   "page": "207",
+   "remarks": "N/2 Sec. 13, B-34, T-3N; 0.395 acres"
+  },
+  {
+   "grantee": "Doskir, etux W.E.",
+   "grantor": "W.P. Pinkston, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 1 60",
+   "file_date": "12 13 60",
+   "file_time": "",
+   "book": "83",
+   "page": "315",
+   "remarks": "Lot 14, + S/2 lot 15 B-49, Stanton"
+  },
+  {
+   "grantee": "Doskir, etux W.E.",
+   "grantor": "H.W. Doskir, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 31 61",
+   "file_date": "8 14 61",
+   "file_time": "",
+   "book": "85",
+   "page": "640",
+   "remarks": "Lots 10, 11, 12, B-63, Stanton"
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas. Handwritten; names and some readings uncertain. Grantor of second row (J. Henry Jr.) is ditto marks. Headings on page include Description of Land, No. of Acres, Kind of Instrument.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1586,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 251,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petro Corp.",
+   "grantor": "L B Benton",
+   "kind": "Assn",
+   "inst_date": "May 20 1937",
+   "file_date": "Jun 14 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "54",
+   "remarks": "NE1/4 Sec 14 35-3-N."
+  },
+  {
+   "grantee": "Phillips Petro Corp.",
+   "grantor": "L B Benton",
+   "kind": "Assn",
+   "inst_date": "May 14 1937",
+   "file_date": "June 14 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "58",
+   "remarks": "W 320A Sec 32 34-3N."
+  },
+  {
+   "grantee": "Phillips Petro Corp.",
+   "grantor": "L B Benton",
+   "kind": "Assn",
+   "inst_date": "June 3 1937",
+   "file_date": "June 14 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "62",
+   "remarks": "NW1/4 Sec 5 34-2-N."
+  },
+  {
+   "grantee": "Phillips Petro Corp.",
+   "grantor": "L B Benton",
+   "kind": "Assn",
+   "inst_date": "May 21 1937",
+   "file_date": "June 14 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "66",
+   "remarks": "NW1/4 Sec 5 34-2-N."
+  },
+  {
+   "grantee": "Phillips Petro Corp.",
+   "grantor": "L B Benton",
+   "kind": "Assn",
+   "inst_date": "5 18 37",
+   "file_date": "6 30 37",
+   "file_time": "",
+   "book": "41",
+   "page": "571",
+   "remarks": "NW1/4 Sec 29 Blk 34-2N."
+  },
+  {
+   "grantee": "Phillips Petro Corp.",
+   "grantor": "L B Benton",
+   "kind": "Assn",
+   "inst_date": "6 12 37",
+   "file_date": "7 2 37",
+   "file_time": "",
+   "book": "41",
+   "page": "577",
+   "remarks": "N1/2 Sec 1 Blk 28-1N."
+  },
+  {
+   "grantee": "Phillips Petro Corp.",
+   "grantor": "L B Benton",
+   "kind": "Assn",
+   "inst_date": "6 28 37",
+   "file_date": "7 6 37",
+   "file_time": "",
+   "book": "41",
+   "page": "577",
+   "remarks": "Sec 5 - R. N. Brisken"
+  }
+ ],
+ "notes": "Partial, low-confidence transcription. The page is headed 'General Index to Deeds - GRANTEES - Martin County, Texas', page 49. It lists Phillips Petro Corp/Co/Phillips Petroleum Company as grantee on nearly every line (1937-1942), with grantors including L B Benton, Wm. B. Currie, Harris Anderson Corp, Federal Land Bk, Florence Thompson, T. N. Sloan, B. T. Hill, Nib Shaw et al, Doyle Davis, Mrs Florence T. Steves, Scharbauer Cattle Co, N. C. Glendening and Paul L. Davis. Many rows are not transcribed because the handwriting and the dates are hard to read. Remarks are mostly 'See Rec' on later lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1000,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

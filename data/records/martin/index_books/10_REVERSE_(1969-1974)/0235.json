@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 235,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lewis, et al, Velma",
+   "grantor": "David Gaskin",
+   "kind": "Release",
+   "inst_date": "2 13 69",
+   "file_date": "3 4 69",
+   "file_time": "",
+   "book": "119",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lisenbee, et al, Cora",
+   "grantor": "Atlantic Richfield Co., et al",
+   "kind": "Release",
+   "inst_date": "1 30 70",
+   "file_date": "3 23 70",
+   "file_time": "",
+   "book": "125",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et al, Richard L.",
+   "grantor": "Allied Chemical Corp.",
+   "kind": "Release",
+   "inst_date": "3 23 70",
+   "file_date": "4 7 70",
+   "file_time": "",
+   "book": "125",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lively, et ux, B.A.",
+   "grantor": "E. C. Bentley, et ux",
+   "kind": "Quit Claim Deed",
+   "inst_date": "2 20 70",
+   "file_date": "4 24 70",
+   "file_time": "",
+   "book": "126",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et al, Carrie Mae",
+   "grantor": "W. E. Huddleston, et al",
+   "kind": "Royalty Communitization Agreement",
+   "inst_date": "3 12 70",
+   "file_date": "5 15 70",
+   "file_time": "",
+   "book": "126",
+   "page": "406",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Litchfield, et al, Galen D.",
+   "grantor": "Tom Brown Drilling Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "3 10 71",
+   "file_date": "3 11 71",
+   "file_time": "",
+   "book": "134",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et al, Kathleen",
+   "grantor": "Petroleum Exploration & Development Corp.",
+   "kind": "Design. of Pooling",
+   "inst_date": "3 22 71",
+   "file_date": "4 27 71",
+   "file_time": "",
+   "book": "135",
+   "page": "484",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et ux, James B.",
+   "grantor": "First Savings & Loan Assn.",
+   "kind": "W.D.",
+   "inst_date": "4 29 71",
+   "file_date": "5 3 71",
+   "file_time": "",
+   "book": "136",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et al, Yale H.",
+   "grantor": "J. G. Alexander, et al",
+   "kind": "Release",
+   "inst_date": "2 20 70",
+   "file_date": "6 23 71",
+   "file_time": "",
+   "book": "137",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et al, Kathleen",
+   "grantor": "Petroleum Exploration & Development Corp.",
+   "kind": "Design. of Pool Unit",
+   "inst_date": "6 28 71",
+   "file_date": "7 2 71",
+   "file_time": "",
+   "book": "137",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et al, Robert H.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 1 71",
+   "file_date": "7 16 71",
+   "file_time": "",
+   "book": "137",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Litchfield, et al, Galen D., Trustee of the Roman Catholic Diocese of San Angelo, Inc.",
+   "grantor": "Galen D. Litchfield",
+   "kind": "Assign.",
+   "inst_date": "1 31 72",
+   "file_date": "2 3 72",
+   "file_time": "",
+   "book": "141",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leven, Stephen J., Bishop",
+   "grantor": "J. C. Greenshaw, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 2 73",
+   "file_date": "1 12 73",
+   "file_time": "",
+   "book": "146",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, Melton N., Trustee",
+   "grantor": "Nettie Lewis O'Briant",
+   "kind": "W.D.",
+   "inst_date": "11 5 71",
+   "file_date": "6 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lesley, et al, Kenneth",
+   "grantor": "Eddie Poage",
+   "kind": "Assign.",
+   "inst_date": "8 16 73",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lesley, et al, Kenneth",
+   "grantor": "Eddie Poage",
+   "kind": "Assign.",
+   "inst_date": "12 18 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "809",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 9 of Reverse General Index to Deeds, Martin County, Texas. One line (Lewis, et ux, R. S. / Connally Oil Co., Inc., Assignment, 5 26 71, filed 6 18 71, book 137) is struck through and marked 'error', so it was omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1709,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

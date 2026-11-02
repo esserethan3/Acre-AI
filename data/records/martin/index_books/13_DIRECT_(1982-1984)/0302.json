@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 302,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Oates, Lillie Mae",
+   "kind": "OG&MX",
+   "inst_date": "5 9 84",
+   "file_date": "6 13 84",
+   "file_time": "",
+   "book": "241",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Samuel M. Oglesby, II, etal",
+   "grantor": "Oglesby, Robert H.",
+   "kind": "Roy D.",
+   "inst_date": "7 5 84",
+   "file_date": "7 26 84",
+   "file_time": "",
+   "book": "243",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "O'Connor, Catherine Carey, Dec'd",
+   "kind": "C/U Probate",
+   "inst_date": "9 18 84",
+   "file_date": "10 5 84",
+   "file_time": "",
+   "book": "246",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorsey R. Creamer",
+   "grantor": "O'Leary, Peggy",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 2 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Exploration, Inc.",
+   "grantor": "O'Leary, Peggy",
+   "kind": "Assign.",
+   "inst_date": "10 2 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "311",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames O (Oates, Oglesby, O'Connor, O'Leary). Several handwritten readings are uncertain (e.g. kind of instrument, grantee names). Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 611,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

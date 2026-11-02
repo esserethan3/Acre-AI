@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 48,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Burrow, Celia D.",
+   "grantor": "Paul G. Burrow",
+   "kind": "Power of atty",
+   "inst_date": "7 22 86",
+   "file_date": "8 14 86",
+   "file_time": "",
+   "book": "275",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burch, et al C.R.",
+   "grantor": "J.C. Barnes Jr., Trustee, et al",
+   "kind": "Quit Deed",
+   "inst_date": "6 16 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burch, et al C.R.",
+   "grantor": "J.C. Barnes Jr., Trustee, et al",
+   "kind": "Quit Deed",
+   "inst_date": "6 16 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "689",
+   "remarks": "See Record; Re-"
+  },
+  {
+   "grantee": "Burnham, Rae O.",
+   "grantor": "Petroleum Reserve Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "10 1 86",
+   "file_date": "11 13 82",
+   "file_time": "",
+   "book": "278",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burton, Alvin",
+   "grantor": "Mary Elizabeth Moore, et al",
+   "kind": "M.D.",
+   "inst_date": "11 24 86",
+   "file_date": "12 17 86",
+   "file_time": "",
+   "book": "279",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burton, et al Alvin",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Release",
+   "inst_date": "11 4 86",
+   "file_date": "1 14 87",
+   "file_time": "",
+   "book": "280",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burton, et al John Alvin",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Release",
+   "inst_date": "11 4 86",
+   "file_date": "1 14 87",
+   "file_time": "",
+   "book": "280",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burton, et al Alvin",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Release",
+   "inst_date": "11 4 86",
+   "file_date": "1 14 87",
+   "file_time": "",
+   "book": "280",
+   "page": "696",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burton, et al John Alvin",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Release",
+   "inst_date": "11 4 86",
+   "file_date": "1 14 87",
+   "file_time": "",
+   "book": "280",
+   "page": "696",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burton, Alvin",
+   "grantor": "Mary Elizabeth Moore, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "1 14 87",
+   "file_date": "1 30 87",
+   "file_time": "",
+   "book": "281",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Butler, et al Blanche",
+   "grantor": "Blanche Butler, et al",
+   "kind": "Proof of Heirship, agree not to Probate Will & Deed",
+   "inst_date": "1 26 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Butler, et al Woodley D., Jr.",
+   "grantor": "Blanche Butler, et al",
+   "kind": "Proof of Heirship, agree not to Probate Will & Deed",
+   "inst_date": "1 26 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Butler, et al Wm. Burrow",
+   "grantor": "Blanche Butler, et al",
+   "kind": "Proof of Heirship, agree not to Probate Will & Deed",
+   "inst_date": "1 26 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buffington, et al James N.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of Int. O&GL",
+   "inst_date": "3 24 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Butler, et al Woodley D., Sr., Est.",
+   "grantor": "Blanche Butler, et al",
+   "kind": "Proof of Heirship & Warr. Deed",
+   "inst_date": "1 26 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bunn, et ux Gerald A.",
+   "grantor": "Nan C. Bunn",
+   "kind": "Assign",
+   "inst_date": "3 1 87",
+   "file_date": "4 28 87",
+   "file_time": "",
+   "book": "284",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bueno, et al Jesse, M.D.",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 30 86",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bursum, et al Eula P.",
+   "grantor": "Exxon Corp., et al",
+   "kind": "Rel of Lease",
+   "inst_date": "6 17 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "285",
+   "page": "748",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burrow, Gene",
+   "grantor": "Addie B. Burrow, Indiv & Indep Exec., et al",
+   "kind": "W.D.",
+   "inst_date": "10 8 84",
+   "file_date": "9 10 87",
+   "file_time": "",
+   "book": "288",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burton, et al Gayla, Partner",
+   "grantor": "Henry Petroleum Corp., et al",
+   "kind": "Unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burr, et al David",
+   "grantor": "Henry Petroleum Corp., et al",
+   "kind": "Unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns; entries in B (Bur-/But-) section. Description column says 'See Record' on every row; no acres column entries. Handwriting hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2212,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

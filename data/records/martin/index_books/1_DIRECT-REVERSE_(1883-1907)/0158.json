@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 158,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Smith, J. E.",
+   "grantor": "Silas King et ux",
+   "kind": "W.D.",
+   "inst_date": "Dec 10 1906",
+   "file_date": "Dec 31 1906",
+   "file_time": "9 A M",
+   "book": "7",
+   "page": "49",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shannon, E. C.",
+   "grantor": "J. J. Peters et ux",
+   "kind": "W.D.",
+   "inst_date": "Dec 8 1906",
+   "file_date": "Jan 2 1907",
+   "file_time": "5 P M",
+   "book": "7",
+   "page": "54",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Hiram",
+   "grantor": "Charley Glascock et ux",
+   "kind": "W.D.",
+   "inst_date": "Dec 21 1906",
+   "file_date": "Jan 29 1907",
+   "file_time": "10 A M",
+   "book": "7",
+   "page": "71",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stallings, Kelley",
+   "grantor": "B. T. Hambrick & B. T. Ash",
+   "kind": "W.D.",
+   "inst_date": "Dec 24 1906",
+   "file_date": "Jan 11 1907",
+   "file_time": "4 P M",
+   "book": "7",
+   "page": "107",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sisters of Mercy",
+   "grantor": "Anat. Peters",
+   "kind": "Deed",
+   "inst_date": "Feb 8 1907",
+   "file_date": "Feb 14 1907",
+   "file_time": "11 A M",
+   "book": "6",
+   "page": "426",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sisters of Mercy",
+   "grantor": "Pius Kramer",
+   "kind": "Deed",
+   "inst_date": "Feb 8 1907",
+   "file_date": "Feb 14 1907",
+   "file_time": "11:05 A M",
+   "book": "6",
+   "page": "427",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Hiram",
+   "grantor": "Grisham & Ebersol",
+   "kind": "W.D.",
+   "inst_date": "Feb 23 1907",
+   "file_date": "Feb 23 1907",
+   "file_time": "6 P M",
+   "book": "7",
+   "page": "139",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stallings, Kellie",
+   "grantor": "W. H. Warwick",
+   "kind": "W.D.",
+   "inst_date": "June 28 1906",
+   "file_date": "Feb 26 1907",
+   "file_time": "4:30 P M",
+   "book": "7",
+   "page": "140",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stanton",
+   "grantor": "Stanton Inv. Co",
+   "kind": "W.D.",
+   "inst_date": "Jan 3 1907",
+   "file_date": "Mar 6 1907",
+   "file_time": "6 P M",
+   "book": "6",
+   "page": "460",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stokes, B. F.",
+   "grantor": "J. J. Peters",
+   "kind": "W.D.",
+   "inst_date": "Dec 8 1906",
+   "file_date": "Mar 18 1907",
+   "file_time": "1 P M",
+   "book": "7",
+   "page": "181",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stokes, B. F.",
+   "grantor": "J. J. Peters",
+   "kind": "Release",
+   "inst_date": "Mar 20 1907",
+   "file_date": "Mar 21 1907",
+   "file_time": "8 A M",
+   "book": "6",
+   "page": "492",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stokes, B. F.",
+   "grantor": "Anna M. Kay",
+   "kind": "W.D.",
+   "inst_date": "Apr 1 1907",
+   "file_date": "Apr 1 1907",
+   "file_time": "6 P M",
+   "book": "7",
+   "page": "204",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shannon, E. C.",
+   "grantor": "F. H. Tyson",
+   "kind": "W.D.",
+   "inst_date": "Apr 1 1907",
+   "file_date": "Apr 1 1907",
+   "file_time": "11 A M",
+   "book": "7",
+   "page": "205",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stokes, B. F.",
+   "grantor": "Anna M. McKay",
+   "kind": "W.D.",
+   "inst_date": "Apr 1 1907",
+   "file_date": "May 1 1907",
+   "file_time": "1 P M",
+   "book": "7",
+   "page": "308",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stanton Lumber Co.",
+   "grantor": "Joseph H. Karl",
+   "kind": "Cert",
+   "inst_date": "Mch 13 1906",
+   "file_date": "Apr 30 1907",
+   "file_time": "8 A M",
+   "book": "6",
+   "page": "590",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stanton Lumber Co.",
+   "grantor": "Sisters of Charity of the Incarnate Word",
+   "kind": "Deed",
+   "inst_date": "Feby 1 1907",
+   "file_date": "Apr 30 1907",
+   "file_time": "8 A M",
+   "book": "6",
+   "page": "590",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slaughter, C. C.",
+   "grantor": "R. B. Odom",
+   "kind": "Transfer V.L.",
+   "inst_date": "May 10 1907",
+   "file_date": "May 11 1907",
+   "file_time": "9 A M",
+   "book": "8",
+   "page": "65",
+   "remarks": ""
+  },
+  {
+   "grantee": "?",
+   "grantor": "?",
+   "kind": "?",
+   "inst_date": "?",
+   "file_date": "?",
+   "file_time": "?",
+   "book": "7",
+   "page": "325",
+   "remarks": "faint, mostly illegible"
+  },
+  {
+   "grantee": "Sabin, E. H.",
+   "grantor": "Rev. C. A. Peters",
+   "kind": "W.D.",
+   "inst_date": "Apl 11 1907",
+   "file_date": "? 30 1907",
+   "file_time": "10 A M",
+   "book": "8",
+   "page": "167",
+   "remarks": ""
+  },
+  {
+   "grantee": "Suppiger, E. O.",
+   "grantor": "L. A. Berry",
+   "kind": "W.D.",
+   "inst_date": "July 1 1907",
+   "file_date": "July 3 1907",
+   "file_time": "1 P M",
+   "book": "7",
+   "page": "467",
+   "remarks": ""
+  },
+  {
+   "grantee": "Suppiger, E. O.",
+   "grantor": "C. S. Robinson",
+   "kind": "W.D.",
+   "inst_date": "July 17 1907",
+   "file_date": "July 23 1907",
+   "file_time": "5 P M",
+   "book": "7",
+   "page": "502",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'; columns are Grantee then Grantor (reverse index). Handwritten, 1906-1907, grantee surnames starting with S. Some entries (row 18) are faint and illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 2101,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

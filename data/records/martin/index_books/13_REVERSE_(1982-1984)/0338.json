@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 338,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pinkston, et al Terel Indiv Exec",
+   "grantor": "Lillie Pinkston, et al",
+   "kind": "C/C Compromise Settlement Agreement",
+   "inst_date": "8 30 84",
+   "file_date": "9 5 84",
+   "file_time": "",
+   "book": "245",
+   "page": "139",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkston, et al John H. Dec'd",
+   "grantor": "Lillie Pinkston, et al",
+   "kind": "C/C Compromise Settlement Agreement",
+   "inst_date": "8 30 84",
+   "file_date": "9 5 84",
+   "file_time": "",
+   "book": "245",
+   "page": "139",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Penn, et al Robert Read #2 Trust",
+   "grantor": "Henry Petroleum Corp et al",
+   "kind": "Assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Penn, et al David Cauthon #2 Trust",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Penn, et al William Travis #2 Trust",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Penn, et al Frank Welker Trust",
+   "grantor": "Henry Petroleum Corp et al",
+   "kind": "Assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "Axel Johnson Explr & Prod Corp, et al",
+   "kind": "Declaration & Stipulation Gdt",
+   "inst_date": "4 10 83",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "565",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "Walter Brady",
+   "kind": "Declaration & Stipulation Gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 19 84",
+   "file_time": "",
+   "book": "249",
+   "page": "317",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "Gerald Pinkerton, et al",
+   "kind": "Declaration & Stipulation Gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "209",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "Robert E. Beals",
+   "kind": "Declaration & Stipulation Gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "223",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "Harold Parker",
+   "kind": "Declaration & Stipulation Gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "237",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "James T. Hollis",
+   "kind": "Declaration & Stipulation Gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "Axel Johnson Explr & Prod Corp",
+   "kind": "Declaration & Stipulation Gdt",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "Warren F. Johnston",
+   "kind": "Declaration & Stipulation Gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Gerald",
+   "grantor": "Robert Holmes",
+   "kind": "Decl & Stip Gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "description: See Record"
+  }
+ ],
+ "notes": "Page 73 of Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. No time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1675,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 283,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wayman, et al, Rosemary Sharp",
+   "grantor": "Elizabeth Sharp Graham",
+   "kind": "Lease O&G (struck/overwritten, unclear)",
+   "inst_date": "8 ? 91",
+   "file_date": "8 26 91",
+   "file_time": "",
+   "book": "9",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Coy L.",
+   "grantor": "O'neill Properties, Ltd., et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "1 16 92",
+   "file_date": "1 20 92",
+   "file_time": "",
+   "book": "13",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Coy L.",
+   "grantor": "O'neill Properties, Ltd., et al",
+   "kind": "Corr. Assign of O&GL",
+   "inst_date": "2 24 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Ann Sheridan",
+   "grantor": "Ann Sheridan Watson",
+   "kind": "QC Min. Deed",
+   "inst_date": "3 16 92",
+   "file_date": "3 26 92",
+   "file_time": "",
+   "book": "16",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson Revocable Trust dated 3-11-92, the Ann Sheridan",
+   "grantor": "Ann Sheridan Watson",
+   "kind": "QC Min. Deed",
+   "inst_date": "3 16 92",
+   "file_date": "3 26 92",
+   "file_time": "",
+   "book": "16",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, W.D., G.P.",
+   "grantor": "Stanton Salt water Disposal Ltd., et al",
+   "kind": "B.O.S.",
+   "inst_date": "3 27 92",
+   "file_date": "3 27 92",
+   "file_time": "",
+   "book": "16",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wass, et al, Jean C., Trustee",
+   "grantor": "Frank H. Chappell, Jr., et al",
+   "kind": "Assign O&GL",
+   "inst_date": "3 1 91",
+   "file_date": "5 6 92",
+   "file_time": "",
+   "book": "18",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Waters, et al, Elouise Carter, Dec'd",
+   "grantor": "Roger E. Carter, Indep Exec., et al",
+   "kind": "Executor's Deed",
+   "inst_date": "9 14 92",
+   "file_date": "9 21 92",
+   "file_time": "",
+   "book": "22",
+   "page": "232",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53. Heading: Reverse General Index to Official Public Records - Martin County, Texas. Grantee index with Surname and Given Name columns. Remaining lines blank. First row's kind is overwritten and hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 964,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

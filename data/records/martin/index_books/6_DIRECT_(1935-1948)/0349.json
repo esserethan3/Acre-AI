@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 349,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert L. Ricker",
+   "grantor": "Yates, et ux, W. M.",
+   "kind": "W.D.",
+   "inst_date": "8 29 47",
+   "file_date": "8 29 47",
+   "file_time": "",
+   "book": "53",
+   "page": "324",
+   "remarks": "Labor 15, League 263, Kent Co. Sch. Land."
+  }
+ ],
+ "notes": "Page heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas (The Dorsey Co., Dallas). Only one entry on the page; the rest is blank. The given-name columns are split into A-H, I-O, and P-Z ranges, and the given name 'W. M.' is in the P-Z column. There is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 241,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016kDw7nM9Ce6MGum5oXXNKR"
+ },
+ "read": "2026-10-15 06:32"
+}

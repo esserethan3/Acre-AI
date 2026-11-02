@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 226,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. B. Gilmore",
+   "grantor": "Ingram, S. F. et ux",
+   "kind": "W. D.",
+   "inst_date": "Jan 1 1923",
+   "file_date": "Jan 22 1923",
+   "file_time": "5 PM",
+   "book": "21",
+   "page": "89",
+   "remarks": "W 3/4 of S.W 1/4 Sec. 31, Blk 36, Twp 1 N"
+  },
+  {
+   "grantee": "B. L. Russell et al",
+   "grantor": "Ingram, Mary",
+   "kind": "Cont. & Assignment of interest in Land",
+   "inst_date": "July 5 1923",
+   "file_date": "July 25 1923",
+   "file_time": "8 AM",
+   "book": "22",
+   "page": "270-1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary Ingram",
+   "grantor": "Ingram, S. F. vs",
+   "kind": "Contract of Separation",
+   "inst_date": "July 20 1923",
+   "file_date": "July 25 1923",
+   "file_time": "8 01 AM",
+   "book": "22",
+   "page": "271-74",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. L. Russell et al",
+   "grantor": "Ingram, S. F. et ux",
+   "kind": "Deed",
+   "inst_date": "- 20 1923",
+   "file_date": "July 25 1923",
+   "file_time": "8 02 AM",
+   "book": "22",
+   "page": "275-6",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. E. McKinney",
+   "grantor": "Ingram, Mary (Mrs)",
+   "kind": "W. D.",
+   "inst_date": "Nov 21 1923",
+   "file_date": "Jan 4 1924",
+   "file_time": "1 PM",
+   "book": "21",
+   "page": "198",
+   "remarks": "Labor no 6 out ..."
+  },
+  {
+   "grantee": "W. C. Freeman, et al",
+   "grantor": "Isbell, A. R. et ux et al",
+   "kind": "Cont",
+   "inst_date": "Mar 16 1925",
+   "file_date": "July 25 1925",
+   "file_time": "3 PM",
+   "book": "25",
+   "page": "429",
+   "remarks": "Labor no - 6 out League 262 Borden Co."
+  },
+  {
+   "grantee": "E. Clements",
+   "grantor": "Ingram, Owen, et ux",
+   "kind": "W. D.",
+   "inst_date": "Jan 25 1926",
+   "file_date": "Feb 3 1926",
+   "file_time": "2 05 PM",
+   "book": "26",
+   "page": "249-50",
+   "remarks": "8 1/2 Sec 23 Blk 35, Twp 2 N"
+  },
+  {
+   "grantee": "The Texas Land & Mort Co.",
+   "grantor": "Ingram, Owen et ux",
+   "kind": "Agreement as to priority of Lien",
+   "inst_date": "Apr 24 1926",
+   "file_date": "May 6 1926",
+   "file_time": "2 02 PM",
+   "book": "26",
+   "page": "453-454",
+   "remarks": "320 acres S 1/2 Sur 23 Blk 35 T-2-N"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Ingram, Owen",
+   "kind": "Petition",
+   "inst_date": "Aug 14 1926",
+   "file_date": "Aug 26 1926",
+   "file_time": "10 03 AM",
+   "book": "20",
+   "page": "264",
+   "remarks": "Sec 36 Blk 36 Twp 2 N"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Ingram, Owen",
+   "kind": "Designation of homestead",
+   "inst_date": "Jan 28 1927",
+   "file_date": "Jan 29 1927",
+   "file_time": "1 00 PM",
+   "book": "27",
+   "page": "508",
+   "remarks": "City lot in Abilene"
+  },
+  {
+   "grantee": "Bonanza Pet. Corp.",
+   "grantor": "Ingram, Mrs. Mary",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "Jan 25 1927",
+   "file_date": "Mar 5 1927",
+   "file_time": "1 30 PM",
+   "book": "28",
+   "page": "153-155",
+   "remarks": "Sec 42 Blk 36 Tp 1 N T&P RR"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Handwritten entries, all Ingram grantors; some readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1362,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014S72b4o2khzMLRBP26Yxtm"
+ },
+ "read": "2026-10-15 07:53"
+}

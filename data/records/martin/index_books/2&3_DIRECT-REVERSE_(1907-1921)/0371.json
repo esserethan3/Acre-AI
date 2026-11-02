@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 371,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vowell, A. C.",
+   "grantor": "S. E. J. Oil Company",
+   "kind": "Assignment",
+   "inst_date": "Feb 23 1921",
+   "file_date": "Mch 3 1921",
+   "file_time": "8 am",
+   "book": "1",
+   "page": "216",
+   "remarks": "Secd Rec"
+  },
+  {
+   "grantee": "Veal, Minnie Slaughter",
+   "grantor": "C. C. Slaughter Co.",
+   "kind": "Tr O. L.",
+   "inst_date": "Feb 23 1921",
+   "file_date": "Mch 1 1921",
+   "file_time": "8",
+   "book": "19",
+   "page": "156-157",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Vyaer, Alfred C.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Feb 24 1921",
+   "file_date": "Mch 7 1921",
+   "file_time": "8 20",
+   "book": "1",
+   "page": "289",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Voight, Henry G.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Jan 17 1921",
+   "file_date": "Feb 7 1921",
+   "file_time": "11 59 am",
+   "book": "1",
+   "page": "463",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Van Sull, A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Feb 1 1921",
+   "file_date": "Feb 21 1921",
+   "file_time": "8 30 am",
+   "book": "1",
+   "page": "485",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Voigt, A. E.",
+   "grantor": "Mrs Louisa C. Slagle",
+   "kind": "Will & Probate",
+   "inst_date": "May 27 1921",
+   "file_date": "June 2 1921",
+   "file_time": "3 AM",
+   "book": "19",
+   "page": "223-7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villemonte, Veronica",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "assign",
+   "inst_date": "Jan 29 1921",
+   "file_date": "June 29 1921",
+   "file_time": "1",
+   "book": "19",
+   "page": "247-8",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "J. D. Chesser",
+   "kind": "Cert copy of Judgement",
+   "inst_date": "July 8 1921",
+   "file_date": "July 8 1921",
+   "file_time": "11 am",
+   "book": "19",
+   "page": "272-273",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vukovich, Mike",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 29 1921",
+   "file_date": "July 25 1921",
+   "file_time": "10 01 am",
+   "book": "19",
+   "page": "325-326",
+   "remarks": ""
+  },
+  {
+   "grantee": "Viebahn, L.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Mar 12 1921",
+   "file_date": "Apr 25 1921",
+   "file_time": "2 32 PM",
+   "book": "2",
+   "page": "93",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Vukovich, Mike",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "May 6 1921",
+   "file_date": "May 30 1921",
+   "file_time": "10 30 am",
+   "book": "2",
+   "page": "125",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Venney, Mrs Catherine",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "May 20 1921",
+   "file_date": "June 22 1921",
+   "file_time": "11 53 am",
+   "book": "2",
+   "page": "243",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Van Velzer, R. F.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "May 12 1921",
+   "file_date": "June 22 1921",
+   "file_time": "12 21 PM",
+   "book": "2",
+   "page": "270",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Vettel, Erwin",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "June 13 1921",
+   "file_date": "July 30 1921",
+   "file_time": "3 28 PM",
+   "book": "2",
+   "page": "457",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Voris, R. L.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 13 1921",
+   "file_date": "Aug 19 1921",
+   "file_time": "10 02 AM",
+   "book": "2",
+   "page": "481",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Van Der Maden, F. H.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Aug 1 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1 02 PM",
+   "book": "2",
+   "page": "520",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Vilandre, Jean B.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1 24 PM",
+   "book": "2",
+   "page": "532",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Van Velzer, Anna",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "July 14 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 02 PM",
+   "book": "2",
+   "page": "570",
+   "remarks": "assign"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'; columns are Grantee then Grantor (grantee index, entries under V). Rest of page blank. Some dates/months inferred from ditto marks; the printed property-description column holds 'Secd Rec' / 'See Deed Record' / 'assign', recorded in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1986,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MszFeAQupU5BgQaFPKrrUd"
+ },
+ "read": "2026-10-15 11:25"
+}

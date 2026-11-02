@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 230,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Trinity Productions Co",
+   "grantor": "Kuzmick, R. W.",
+   "kind": "Assgn. Oil & Gas Lse",
+   "inst_date": "5 1 87",
+   "file_date": "5 18 87",
+   "file_time": "",
+   "book": "285",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sage Petroleum Corp",
+   "grantor": "Kyger, et al, Murray Co-Ind Exec",
+   "kind": "Ratif. Oil & Gas Lse",
+   "inst_date": "4 29 87",
+   "file_date": "5 20 87",
+   "file_time": "",
+   "book": "285",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Est. of",
+   "grantor": "Kizer, Magnus J., Dec'd",
+   "kind": "Ex Probate Proceedings",
+   "inst_date": "5 18 87",
+   "file_date": "6 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "578",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Corp, et al",
+   "grantor": "Kubica, et al, A. Frank",
+   "kind": "Desig. of Unit",
+   "inst_date": "1 19 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "285",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, et al, R. W., Ttr",
+   "kind": "Assign",
+   "inst_date": "5 28 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, et al, Maryann, Ttr",
+   "kind": "Assign",
+   "inst_date": "5 28 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, et al, Clinton J., Ttr",
+   "kind": "Assign",
+   "inst_date": "5 28 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, et al, Stephen W., Ttr",
+   "kind": "Assign",
+   "inst_date": "5 28 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, et al, John Tracy",
+   "kind": "Assign",
+   "inst_date": "5 28 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, et al, R. W.",
+   "kind": "Ratif. Pooled Unit",
+   "inst_date": "5 5 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "262",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Ross & Assoc, Inc",
+   "grantor": "Kyger, Murray",
+   "kind": "O G & M L",
+   "inst_date": "7 14 87",
+   "file_date": "8 6 87",
+   "file_time": "",
+   "book": "287",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Ross & Assoc, Inc",
+   "grantor": "Kyger, Melvin C.",
+   "kind": "O G & M L",
+   "inst_date": "7 14 87",
+   "file_date": "8 6 87",
+   "file_time": "",
+   "book": "287",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, R. W.",
+   "kind": "Assig. of Oil & Gas Lse",
+   "inst_date": "6 8 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, R. W.",
+   "kind": "Assig. of Oil & Gas Lse",
+   "inst_date": "6 8 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, R. W.",
+   "kind": "Assig. of Oil & Gas Lse",
+   "inst_date": "6 8 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, R. W.",
+   "kind": "Assig. of Oil & Gas Lse",
+   "inst_date": "6 8 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, R. W.",
+   "kind": "Assig. of Oil & Gas Lse",
+   "inst_date": "6 8 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Kuzmick, R. W.",
+   "kind": "Assig. of Oil & Gas Lse",
+   "inst_date": "6 8 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Ross & Assoc, Inc",
+   "grantor": "Kyger, et al, Murray Co-Ind Exec",
+   "kind": "Ratif. of Oil & Gas Lse",
+   "inst_date": "9 15 87",
+   "file_date": "11 23 87",
+   "file_time": "",
+   "book": "290",
+   "page": "574",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Ross & Assoc, Inc",
+   "grantor": "Kyger, Melvin C.",
+   "kind": "O G & M L",
+   "inst_date": "11 3 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Ross & Assoc, Inc",
+   "grantor": "Kyger, Murray",
+   "kind": "O G & M L",
+   "inst_date": "11 3 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "283",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 97 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Kind-of-instrument abbreviations are partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2289,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

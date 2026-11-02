@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 216,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kelly, et ux, Bobby Owen",
+   "grantor": "H. E. Kelly, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 27 68",
+   "file_date": "6 28 68",
+   "file_time": "",
+   "book": "114",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kefe, Edgar S.",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Revocation of Power of Atty.",
+   "inst_date": "9 16 68",
+   "file_date": "10 30 68",
+   "file_time": "",
+   "book": "116",
+   "page": "283",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: Reverse General Index to Deeds, Martin County, Texas. Page number 87 at top right. Only two lines are filled in; the rest of the page is blank. The grantee surname of the second entry is uncertain (read as Kefe). The page has no hour/min columns. The description column reads 'See Record' for both entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 327,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

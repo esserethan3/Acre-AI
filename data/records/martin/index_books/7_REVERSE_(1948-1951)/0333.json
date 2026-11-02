@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 333,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Western Cottonoil Co",
+   "grantor": "J. Hiram Moore",
+   "kind": "Repee",
+   "inst_date": "5 15 51",
+   "file_date": "5 21 51",
+   "file_time": "",
+   "book": "63",
+   "page": "91",
+   "remarks": "5 acres of SE/4, Sec 24, B-37, T-1S"
+  },
+  {
+   "grantee": "Warren Oil Corp.",
+   "grantor": "C. H. Roberts, Jr.",
+   "kind": "Assgn",
+   "inst_date": "10 13 50",
+   "file_date": "11 2 50",
+   "file_time": "",
+   "book": "19",
+   "page": "539",
+   "remarks": "NE/4 Sec 29, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 85 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Only two entries; rest of page blank. Grantee is in a single handwritten column, not split into surname and given name. The kind of instrument is hard to read; the first may be 'Release' or 'Lease' and the second 'Assign'. The No. of Acres column is blank, and the acreage appears in the description.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 373,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

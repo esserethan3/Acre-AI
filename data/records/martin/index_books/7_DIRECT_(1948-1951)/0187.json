@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 187,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S. C. Carlton",
+   "grantor": "Madison, et vir, Lois",
+   "kind": "O,G+M L",
+   "inst_date": "10 20 50",
+   "file_date": "3 2 51",
+   "file_time": "",
+   "book": "20",
+   "page": "594",
+   "remarks": "Sec 28, B-36, T-2N; SW/4, Sec 27, B-36, T-2N"
+  },
+  {
+   "grantee": "George Shelburne, et ux",
+   "grantor": "Madison, Lois",
+   "kind": "M+M L",
+   "inst_date": "3 2 51",
+   "file_date": "3 13 51",
+   "file_time": "",
+   "book": "3",
+   "page": "116",
+   "remarks": "Lots 4+5, B-24, Stanton; Pt of"
+  },
+  {
+   "grantee": "C. T. Standifer",
+   "grantor": "Madison, Lois",
+   "kind": "W.D.",
+   "inst_date": "3 9 51",
+   "file_date": "3 14 51",
+   "file_time": "",
+   "book": "60",
+   "page": "586",
+   "remarks": "SW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Lois Madison",
+   "grantor": "Madison, et ux, N.W.",
+   "kind": "W.D.",
+   "inst_date": "5 18 51",
+   "file_date": "5 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "346",
+   "remarks": "Lot 3, B-21, Stanton"
+  },
+  {
+   "grantee": "D. B. Wyatt",
+   "grantor": "Madison, et ux, T. I.",
+   "kind": "W.D.",
+   "inst_date": "1 18 51",
+   "file_date": "6 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "114",
+   "remarks": "Lot 6, B-4, Ridglea Addn, Stanton"
+  },
+  {
+   "grantee": "John Atchison Sr",
+   "grantor": "Madison, T. I.",
+   "kind": "Dr+V L",
+   "inst_date": "1 18 51",
+   "file_date": "6 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "116",
+   "remarks": "Lot 6, B-4, Ridglea Addn"
+  },
+  {
+   "grantee": "John Atchison Sr.",
+   "grantor": "Madison, T. I.",
+   "kind": "W.D.",
+   "inst_date": "3 19 51",
+   "file_date": "6 11 51",
+   "file_time": "",
+   "book": "63",
+   "page": "124",
+   "remarks": "Lot 5, B-4, Ridglea Addn; Pt. Sec. 28, B-36, T-2-N"
+  },
+  {
+   "grantee": "John M. Hale",
+   "grantor": "Madison, Lois",
+   "kind": "W.D.",
+   "inst_date": "6 1 51",
+   "file_date": "6 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "167",
+   "remarks": "Pt. Sec. 27, B-36, T-2-N"
+  },
+  {
+   "grantee": "Veterans Land Board",
+   "grantor": "Madison, et ux, Carl L.",
+   "kind": "W.D.",
+   "inst_date": "8 16 50",
+   "file_date": "7 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "514",
+   "remarks": "NW/4, Sec 10, Bl-36, T-1-N"
+  },
+  {
+   "grantee": "Birdie Lindsay Martin",
+   "grantor": "Madison, et vir, Lois C.",
+   "kind": "Cor. W.D.",
+   "inst_date": "7 3 51",
+   "file_date": "7 19 51",
+   "file_time": "",
+   "book": "63",
+   "page": "262",
+   "remarks": "N/2 of SE/4, Sec 14, B-37, T-2-N"
+  },
+  {
+   "grantee": "Orvel Keele",
+   "grantor": "Madison, et ux, T. I.",
+   "kind": "W.D.",
+   "inst_date": "7 23 51",
+   "file_date": "8 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "613",
+   "remarks": "Lot 3, B-3, Ridglea Addn."
+  },
+  {
+   "grantee": "W. J. Coates, et ux",
+   "grantor": "Madison, et ux, T. I.",
+   "kind": "W.D.",
+   "inst_date": "9 7 51",
+   "file_date": "9 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "104",
+   "remarks": "Lot 11, B-5, Ridglea Addn; S/2 of"
+  },
+  {
+   "grantee": "James A. Jones",
+   "grantor": "Madison, et ux, Lois C.",
+   "kind": "Cor W.D.",
+   "inst_date": "7 3 51",
+   "file_date": "9 14 51",
+   "file_time": "",
+   "book": "63",
+   "page": "435",
+   "remarks": "SE/4, Sec 14, B-37, T-2N"
+  },
+  {
+   "grantee": "First Fed. Savings+Loan Assn",
+   "grantor": "Madison, T. I.",
+   "kind": "Tr V L",
+   "inst_date": "9 19 51",
+   "file_date": "9 25 51",
+   "file_time": "",
+   "book": "63",
+   "page": "447",
+   "remarks": "Lot 11, B-5, Ridglea Addn"
+  },
+  {
+   "grantee": "C. B. Jones",
+   "grantor": "Madison, et ux, T. I.",
+   "kind": "W.D.",
+   "inst_date": "10 4 51",
+   "file_date": "10 8 51",
+   "file_time": "",
+   "book": "64",
+   "page": "194",
+   "remarks": "Lots 9+10, B-5, Ridglea Addn.; Pt of"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Madison, T. I.",
+   "kind": "RWE",
+   "inst_date": "10 18 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "249",
+   "remarks": "SE/4, Sec 17, B-36, T-2N"
+  },
+  {
+   "grantee": "Arvel Keele + Elma Nichols",
+   "grantor": "Madison, et ux, T. I.",
+   "kind": "W.D.",
+   "inst_date": "12 21 51",
+   "file_date": "12 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "426",
+   "remarks": "Lot 13, B-5, Ridglea Addn"
+  }
+ ],
+ "notes": "Page number 17. Heading: Direct General Index to Deeds, Martin County, Texas. All entries are Madison grantors. Description of Land column recorded in remarks; No. of Acres column blank. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1993,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

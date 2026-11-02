@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 291,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Quinn, Augusta",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 26 1921",
+   "file_date": "Feb 21 1921",
+   "file_time": "8:43 AM",
+   "book": "1",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinley, N. C.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 18 1921",
+   "file_date": "May 17 1921",
+   "file_time": "1:05 PM",
+   "book": "19",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinley, C. L.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 18 1921",
+   "file_date": "May 17 1921",
+   "file_time": "1:06 PM",
+   "book": "19",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinley, C. L.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 26 1921",
+   "file_date": "May 17 1921",
+   "file_time": "1:08 PM",
+   "book": "19",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinley, C. L.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 18 1921",
+   "file_date": "May 17 1921",
+   "file_time": "1:07 PM",
+   "book": "19",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quillen, Salista",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "July 9 1921",
+   "file_time": "8:05 AM",
+   "book": "19",
+   "page": "291-2",
+   "remarks": "Deed Record"
+  },
+  {
+   "grantee": "Quillen, Salista",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "July 9 1921",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "290-1",
+   "remarks": "Deed Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Only the first seven lines are filled; the rest of the page is blank. A dash mark appears beside the page number of the third Quinley entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 791,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 63,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Clements W. W.",
+   "grantor": "T. M. Tabor",
+   "kind": "Rel. V.L.N.",
+   "inst_date": "Feb 18 1920",
+   "file_date": "april 6 1920",
+   "file_time": "1 PM",
+   "book": "18",
+   "page": "538",
+   "remarks": "100 acres out of the N.W. 1/4 of Sec. No. 37 Blk. No. 37 Twp 1-N"
+  },
+  {
+   "grantee": "Cornelius W. A.",
+   "grantor": "W. W. Clements",
+   "kind": "W.D.",
+   "inst_date": "Apr 10 1920",
+   "file_date": "Apr 10 1920",
+   "file_time": "2 PM",
+   "book": "18",
+   "page": "543-544",
+   "remarks": "100 acres out of the N W 1/4 Sec 37 Blk 37 Twp 1-N"
+  },
+  {
+   "grantee": "Crowder T. S.",
+   "grantor": "A. L. Green",
+   "kind": "W.D.",
+   "inst_date": "Jan 13 1910",
+   "file_date": "May 6 1920",
+   "file_time": "4 PM",
+   "book": "15",
+   "page": "554",
+   "remarks": "Lots 2 and 12 in Blk 71 Stanton"
+  },
+  {
+   "grantee": "Clinton R. L.",
+   "grantor": "S. C. Houston",
+   "kind": "W.D.",
+   "inst_date": "May 15 1920",
+   "file_date": "May 15 1920",
+   "file_time": "3 PM",
+   "book": "15",
+   "page": "557",
+   "remarks": "All of Lots nos 36 & 38 Blk 36; 1/4 Sec no 32 Blk 35 Twp 2-N"
+  },
+  {
+   "grantee": "Chadd & McIver",
+   "grantor": "D. M. Witt",
+   "kind": "assign oil & gas",
+   "inst_date": "Apr 13 1920",
+   "file_date": "May 27 1920",
+   "file_time": "3 PM",
+   "book": "18",
+   "page": "590",
+   "remarks": "S 1/2 of Sec No 2 Blk 35 Twp 1-N"
+  },
+  {
+   "grantee": "Collamore H. B.",
+   "grantor": "R. E. Hubbard",
+   "kind": "assign oil & gas lease",
+   "inst_date": "May 17 1920",
+   "file_date": "May 22 1920",
+   "file_time": "8:05 am",
+   "book": "18",
+   "page": "591",
+   "remarks": "W 1/2 & N E 1/4 of Sec 44 Blk 36 Twp 1-N"
+  },
+  {
+   "grantee": "Crowder T. S.",
+   "grantor": "Green, A. L.",
+   "kind": "Sp W.D.",
+   "inst_date": "Jan 10 1910",
+   "file_date": "July 21 1920",
+   "file_time": "10 AM",
+   "book": "15",
+   "page": "559",
+   "remarks": "Lot 11 Block 71 Stanton"
+  },
+  {
+   "grantee": "Clements W. P.",
+   "grantor": "W. L. Clements, etux",
+   "kind": "Sp W.D.",
+   "inst_date": "Jan 6 1920",
+   "file_date": "July 12 1920",
+   "file_time": "9 AM",
+   "book": "18",
+   "page": "613-614",
+   "remarks": "180 acres out of Sec 6 Blk 38 Twp 1-N"
+  },
+  {
+   "grantee": "Connell W. N.",
+   "grantor": "Mrs Florence Konz",
+   "kind": "R.V.L.",
+   "inst_date": "Aug 26 1920",
+   "file_date": "Sept 3 1920",
+   "file_time": "2:05 PM",
+   "book": "19",
+   "page": "8-9",
+   "remarks": "Sec 42 Blk 36 T 1-N"
+  },
+  {
+   "grantee": "Clements J. R.",
+   "grantor": "J. H. White",
+   "kind": "W.D.",
+   "inst_date": "Sept 17 1920",
+   "file_date": "Oct 2 1920",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "34-35",
+   "remarks": "N 1/2 of NW 1/4 & S 1/2 of NE 1/4 of Sec 13 Blk 37 T 1-S"
+  },
+  {
+   "grantee": "Cooper W. S. Est",
+   "grantor": "A. W. Crawford Est",
+   "kind": "cert copy Prob. Ct.",
+   "inst_date": "Aug 28 1918",
+   "file_date": "Sept 26 1918",
+   "file_time": "11 am",
+   "book": "16",
+   "page": "517-576",
+   "remarks": "S 1/2 of Sec 20; Sec 7 Blk 34; Lots 639-622 League"
+  },
+  {
+   "grantee": "Crouch J. W.",
+   "grantor": "Cox Realization Co",
+   "kind": "Assignment",
+   "inst_date": "July 1 1920",
+   "file_date": "Nov 28 1920",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "70-71",
+   "remarks": "20% Ward Co. School land"
+  },
+  {
+   "grantee": "Cox S. E. J. Co",
+   "grantor": "G. W. Wolcott et ux et al",
+   "kind": "oil & Gas Lease",
+   "inst_date": "June 21 1920",
+   "file_date": "Dec 6 1920",
+   "file_time": "8 am",
+   "book": "19",
+   "page": "73-76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox S. E. J. Co",
+   "grantor": "G. W. Wolcott et ux et al",
+   "kind": "Extension",
+   "inst_date": "Nov 22 1920",
+   "file_date": "Dec 6 1920",
+   "file_time": "8:05 am",
+   "book": "19",
+   "page": "76-77",
+   "remarks": ""
+  },
+  {
+   "grantee": "Carroll Thos F.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 13 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1:37 PM",
+   "book": "1",
+   "page": "34",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Comis A. B.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1:44 PM",
+   "book": "1",
+   "page": "40",
+   "remarks": "assign"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS---REVERSE (grantee listed first). Remaining lines blank. Handwriting is difficult; some property descriptions are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2007,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017c9jUAtDfS1qxhTKBNKP85"
+ },
+ "read": "2026-10-15 09:54"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 144,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no entries. It is a blank printed Cott Universal Index form (No. 1-4), headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW', with ruled lines that are all empty. The columns are labeled Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. At the right is a 'KEY TABLE for MIXED NAMES' that lists alphabet divisions and page numbers for L, Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q and R. The side tab reads 'L to R, Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The page does not have the Grantee/Grantor/Kind/Date/Book/Page columns described in the prompt, and none of the lines carries handwritten or typed text.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 334,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

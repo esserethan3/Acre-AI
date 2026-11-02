@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 289,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Postelwaite, et al, Jack C.",
+   "grantor": "First Natl. Bank at Artesia, N.M., Trustee",
+   "kind": "Assign",
+   "inst_date": "2 24 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, et al, Hal C.",
+   "grantor": "First Natl. Bank at Artesia, N.M., Trustee",
+   "kind": "Assign.",
+   "inst_date": "2 24 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pollock, et al, James V.",
+   "grantor": "First Natl. Bank at Artesia, N.M., Trustee",
+   "kind": "Assign",
+   "inst_date": "2 24 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, et al, Hal C.",
+   "grantor": "Minerals, Ltd., et al",
+   "kind": "Assign",
+   "inst_date": "3 6 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pollock, et al, James V.",
+   "grantor": "Minerals, Ltd., et al",
+   "kind": "Assign",
+   "inst_date": "3 6 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poage, Eddie",
+   "grantor": "Reo E. Goodwin",
+   "kind": "Assign",
+   "inst_date": "3 20 73",
+   "file_date": "3 30 73",
+   "file_time": "",
+   "book": "147",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poage, et al, E. Don",
+   "grantor": "Eddie Poage",
+   "kind": "Carved-out OR Assign",
+   "inst_date": "4 16 73",
+   "file_date": "4 23 73",
+   "file_time": "",
+   "book": "147",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, et al, Edgar L.",
+   "grantor": "Earl B. Powell, Indiv. & Indep. Exec., et al",
+   "kind": "Convey",
+   "inst_date": "7 1 72",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "528",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, et al, Hal C.",
+   "grantor": "Murphy Minerals Corp., et al",
+   "kind": "Assign & Stip of int",
+   "inst_date": "5 1 73",
+   "file_date": "6 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Postlewaite, et al, Est. of Jack C., Decd.",
+   "grantor": "Murphy Minerals Corp., et al",
+   "kind": "Assign & Stip of int",
+   "inst_date": "5 1 73",
+   "file_date": "6 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poitevint, Betty Jean Adams (Brown)",
+   "grantor": "Dan P. Adams, et ux",
+   "kind": "W. D.",
+   "inst_date": "6 29 73",
+   "file_date": "7 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poage, et al, Peggy",
+   "grantor": "Eddie Poage",
+   "kind": "Assign",
+   "inst_date": "8 16 73",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poage, et al, E. Don",
+   "grantor": "Eddie Poage",
+   "kind": "Assign",
+   "inst_date": "8 16 73",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Potter, et al, Judy Prother, by Atty.",
+   "grantor": "Bernice Davis, et al",
+   "kind": "Lease Agreement",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pollock, Elmo",
+   "grantor": "G. B. Pollock",
+   "kind": "M. D.",
+   "inst_date": "7 12 41",
+   "file_date": "11 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poage, et al, Peggy",
+   "grantor": "Eddie Poage",
+   "kind": "Assign.",
+   "inst_date": "12 18 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "809",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poage, et al, E. Don",
+   "grantor": "Eddie Poage",
+   "kind": "Assign.",
+   "inst_date": "12 18 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "105",
+   "page": "809",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, et ux, Billy K.",
+   "grantor": "Mary George Neill",
+   "kind": "W. D.",
+   "inst_date": "12 21 73",
+   "file_date": "1 9 74",
+   "file_time": "",
+   "book": "151",
+   "page": "269",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of Land' column holds 'See Record'; I put it in remarks. Acres column blank. No file times. Some marginal marks are not entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1862,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

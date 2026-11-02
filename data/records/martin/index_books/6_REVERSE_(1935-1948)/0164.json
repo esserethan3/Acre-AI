@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 164,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Knowlton, Clarence B.",
+   "grantor": "Perry Knowlton etux",
+   "kind": "W.D.",
+   "inst_date": "12 28 47",
+   "file_date": "4 7 47",
+   "file_time": "",
+   "book": "52",
+   "page": "555-556",
+   "remarks": "Lots 7, 8 + 9, Blk. 9 Ackerly, Tex."
+  },
+  {
+   "grantee": "Konz, Paul",
+   "grantor": "Jim Tom et al",
+   "kind": "affidavit",
+   "inst_date": "3 29 47",
+   "file_date": "3 29 47",
+   "file_time": "",
+   "book": "52",
+   "page": "537",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kanz, Paul R.",
+   "grantor": "R.R. Herrington",
+   "kind": "W.D.",
+   "inst_date": "8 29 41",
+   "file_date": "10 1 47",
+   "file_time": "",
+   "book": "54",
+   "page": "119",
+   "remarks": "All Blk 1 - Stanton Heights, Stanton Texas"
+  },
+  {
+   "grantee": "Kanz, Leo W.",
+   "grantor": "First Natl Bank Stanton",
+   "kind": "D.V.L.",
+   "inst_date": "10 24 47",
+   "file_date": "11 3 47",
+   "file_time": "",
+   "book": "53",
+   "page": "411",
+   "remarks": "Lot 14 Blk 31 Stanton"
+  },
+  {
+   "grantee": "Kanz, Paul R.",
+   "grantor": "Fist Natl Bk Stanton",
+   "kind": "D.V.L.",
+   "inst_date": "10 24 47",
+   "file_date": "11 3 47",
+   "file_time": "",
+   "book": "53",
+   "page": "412",
+   "remarks": "Lots 42+3 Blk 19 Stanton"
+  },
+  {
+   "grantee": "Kanz, Leo W.",
+   "grantor": "K. H. McGibbon",
+   "kind": "W.V.L.",
+   "inst_date": "11 13 47",
+   "file_date": "11 25 47",
+   "file_time": "",
+   "book": "54",
+   "page": "185-6",
+   "remarks": "1 acre out of S.W. Cor of SW/4 Sec. 35, Blk 36, T-2-N, T+P."
+  },
+  {
+   "grantee": "Kanz, Mrs. Florence",
+   "grantor": "First Natl Bank",
+   "kind": "W.V.L.",
+   "inst_date": "12 2 47",
+   "file_date": "12 6 47",
+   "file_time": "",
+   "book": "54",
+   "page": "213-14",
+   "remarks": "Lots 12+13 Blk 30"
+  },
+  {
+   "grantee": "Kanz, Paul R. + Leo W. Kanz",
+   "grantor": "Johnie Sherman",
+   "kind": "W.V.L.",
+   "inst_date": "12 22 47",
+   "file_date": "12 30 47",
+   "file_time": "",
+   "book": "54",
+   "page": "228-9",
+   "remarks": "Lots 12+13 Blk 30 Stanton"
+  },
+  {
+   "grantee": "Koonce, M. L.",
+   "grantor": "John Turner Vance Jr., Ind.",
+   "kind": "W.D.",
+   "inst_date": "12 30 47",
+   "file_date": "12 30 47",
+   "file_time": "",
+   "book": "54",
+   "page": "236-7",
+   "remarks": "W/2 of the E/2 SW/4 of Sec 15, Blk 36, T-1-S"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Handwritten, hard to read; the dates column appears to hold two dates per entry (instrument and filing) and some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1109,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

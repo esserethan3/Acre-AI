@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 262,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H & L Consultants, et al",
+   "grantor": "Lone Star Producing Company, et al",
+   "kind": "Pool. Assign.",
+   "inst_date": "10 10 71",
+   "file_date": "2 2 72",
+   "file_time": "",
+   "book": "141",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Late Oil Company, et al",
+   "grantor": "Late Oil Company, et al",
+   "kind": "O&GL",
+   "inst_date": "1 3 72",
+   "file_date": "2 14 72",
+   "file_time": "",
+   "book": "142",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L & M Builders, et al",
+   "grantor": "L & M Builders, et al",
+   "kind": "Mtg. Cont. Contract",
+   "inst_date": "2 28 72",
+   "file_date": "3 8 72",
+   "file_time": "",
+   "book": "MML 6",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lula Brown, et al",
+   "grantor": "Lone Star Producing Co.",
+   "kind": "Release",
+   "inst_date": "3 21 72",
+   "file_date": "3 22 72",
+   "file_time": "",
+   "book": "142",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Federal Savings and Loan Association of Big Spring",
+   "grantor": "L & M Builders",
+   "kind": "Transfer of Lien",
+   "inst_date": "4 3 72",
+   "file_date": "4 17 72",
+   "file_time": "",
+   "book": "MML 6",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Lamesa Nat'l Bank of Lamesa, Tex, Trustee, et al",
+   "kind": "R/W Contract",
+   "inst_date": "4 27 72",
+   "file_date": "5 11 72",
+   "file_time": "",
+   "book": "143",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Lamesa Nat'l Bank of Lamesa, Tex, Trustee, et al",
+   "kind": "R/W Contract",
+   "inst_date": "4 27 72",
+   "file_date": "5 11 72",
+   "file_time": "",
+   "book": "143",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edgar L. Powell",
+   "grantor": "Land & Marine Rental Co, by Agent, et al",
+   "kind": "Bill of Sale & Assign",
+   "inst_date": "5 16 72",
+   "file_date": "5 19 72",
+   "file_time": "",
+   "book": "143",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Lamesa Nat'l Bank of Lamesa, Tex, Trustee, et al",
+   "kind": "R/W Contract",
+   "inst_date": "7 19 72",
+   "file_date": "7 31 72",
+   "file_time": "",
+   "book": "144",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Lamesa Nat'l Bank, Trustee",
+   "kind": "Easement",
+   "inst_date": "8 1 72",
+   "file_date": "8 31 72",
+   "file_time": "",
+   "book": "144",
+   "page": "904",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loma Calloway, et al",
+   "grantor": "Lenorak Baptist Church, et al",
+   "kind": "Resolution Amend. Res. Rest. & Stip",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "338",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loma Calloway, et al",
+   "grantor": "Lenorak Gin Co.",
+   "kind": "Amend. Res. Rest. & Stip",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Lamesa National Bank, Lamesa, Tex, Trustee, et al",
+   "kind": "R/W Contract",
+   "inst_date": "12 15 72",
+   "file_date": "1 8 73",
+   "file_time": "",
+   "book": "146",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Lamesa National Bank, Lamesa, Tex, Trustee, et al",
+   "kind": "R/W Contract",
+   "inst_date": "2 12 73",
+   "file_date": "2 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "917",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Lamesa Nat'l Bank, Lamesa, Tex, Trustee, et al",
+   "kind": "R/W Contract",
+   "inst_date": "2 12 73",
+   "file_date": "2 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "921",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Lamesa Nat'l Bank, Lamesa, Tex, Trustee, et al",
+   "kind": "R/W Contract",
+   "inst_date": "2 12 73",
+   "file_date": "2 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "925",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dale Howard Hayden, et ux",
+   "grantor": "Lubbock National Bank, Trustee, et al",
+   "kind": "Correction Deed",
+   "inst_date": "7 20 66",
+   "file_date": "4 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert C. Kozer, et al",
+   "grantor": "Lone Star Producing Company, et al",
+   "kind": "Release",
+   "inst_date": "3 29 73",
+   "file_date": "4 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "851",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. C. Wilson",
+   "grantor": "Lamesa National Bank, Trustee, et al",
+   "kind": "Release",
+   "inst_date": "4 17 73",
+   "file_date": "5 9 73",
+   "file_time": "",
+   "book": "148",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myrl D. Mitchell",
+   "grantor": "Lenorak Gin Company",
+   "kind": "V.L. Assign",
+   "inst_date": "6 4 73",
+   "file_date": "7 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "863",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Lamesa National Bank",
+   "grantor": "L & M Builders, Inc.",
+   "kind": "Assign of Lien",
+   "inst_date": "6 28 73",
+   "file_date": "1 23 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "133",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 99, Direct General Index to Deeds, Martin County, Texas. Handwritten; the kind column is partly illegible, and several readings are uncertain. The Description of Land column reads 'See Record' on every row, and I put it in remarks. The acreage column is blank, and there is no filing time.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2336,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

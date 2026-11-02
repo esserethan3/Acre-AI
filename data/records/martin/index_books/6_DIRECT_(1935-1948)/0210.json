@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 210,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Darrell Smith",
+   "grantor": "Mayo, A C et ux",
+   "kind": "W.D.",
+   "inst_date": "3 22 47",
+   "file_date": "3 22 47",
+   "file_time": "",
+   "book": "52",
+   "page": "529-530",
+   "remarks": "Lots 1+2 Blk. 19, in Ackerly, Tex."
+  }
+ ],
+ "notes": "Page heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Only one entry on the page; the rest of the ruled lines are blank. The page column shows 529 on the upper line and 530 on the lower line, so it is read as 529-530. The grantor given-name columns are blank, and 'A C et ux' is written in the surname and given-name area. The filing date matches the instrument date, and there is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 269,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

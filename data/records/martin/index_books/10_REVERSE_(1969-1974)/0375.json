@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 375,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Snell, et al, L. D.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Release",
+   "inst_date": "9 17 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Snell, et al, Glyn J.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Release",
+   "inst_date": "9 17 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Snell, et al, F. E.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Release",
+   "inst_date": "9 17 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Snell, et al, Alice A.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Release",
+   "inst_date": "9 17 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Snell, et ux, Marion Lee",
+   "grantor": "George Burnes, et al",
+   "kind": "W. D.",
+   "inst_date": "12 12 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "749",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 15 at top right. The 'Description of Land or Addition' column is filled with 'See Record' (put in remarks). The No. of Acres column is blank. There is no time of filing column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 575,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018mL86DKBzSvAegG6Yyoj57"
+ },
+ "read": "2026-10-15 14:52"
+}

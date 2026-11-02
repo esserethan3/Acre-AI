@@ -1,0 +1,7 @@
+{
+ "source": "TCEQ Water Rights Viewer \u2014 water rights as single points (diversion points)",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/WaterRights/WaterRightsViewer/MapServer/3",
+ "note": "Surface-water right diversion points with the right's id. A point nearby says a permitted surface diversion exists there; it says nothing about the right's priority, amount, or whether any of it is for sale.",
+ "retrieved": "2026-09-02",
+ "features": 15787
+}

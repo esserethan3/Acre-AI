@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 145,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gussin, et ux, Clyde H.",
+   "grantor": "Frances Y. Hurson, et vir",
+   "kind": "W.D.",
+   "inst_date": "1 21 69",
+   "file_date": "1 27 69",
+   "file_time": "",
+   "book": "118",
+   "page": "297",
+   "remarks": "Blk. A-29, East Addn., Stanton"
+  },
+  {
+   "grantee": "Gethman, et al, Milton A.",
+   "grantor": "Milton A. Gethman, et al",
+   "kind": "Easement",
+   "inst_date": "11 - 68",
+   "file_date": "2 21 69",
+   "file_time": "",
+   "book": "118",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gethman, et al, John E.",
+   "grantor": "Milton A. Gethman, et al",
+   "kind": "Easement",
+   "inst_date": "11 - 68",
+   "file_date": "2 21 69",
+   "file_time": "",
+   "book": "118",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gussin, et al, Perry C.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Release",
+   "inst_date": "3 6 69",
+   "file_date": "3 18 69",
+   "file_time": "",
+   "book": "119",
+   "page": "159",
+   "remarks": "NW/4 Sec. 15, Blk. 35, T-1-N"
+  },
+  {
+   "grantee": "Gist, J. J.",
+   "grantor": "Morgan Gist, et ux",
+   "kind": "Deed",
+   "inst_date": "12 21 71",
+   "file_date": "1 18 72",
+   "file_time": "",
+   "book": "141",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gussin, et ux, Perry C.",
+   "grantor": "Garner McAdams",
+   "kind": "W.D.",
+   "inst_date": "3 9 72",
+   "file_date": "3 9 72",
+   "file_time": "",
+   "book": "142",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gist, et al, Monty",
+   "grantor": "Arlen L. Edgar",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gethman, et al, Milton",
+   "grantor": "Milton Gethman, et al",
+   "kind": "Lease",
+   "inst_date": "1 23 73",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "594",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 37. Columns for acres/lot/block are blank. Surnames like Gussin/Gethman are hard to read; no crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 874,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

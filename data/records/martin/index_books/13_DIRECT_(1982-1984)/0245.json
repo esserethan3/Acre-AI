@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 245,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Resources Investment Corp.",
+   "grantor": "Lewis, et al, James B.",
+   "kind": "Assign. of O&G L",
+   "inst_date": "6 1 83",
+   "file_date": "7 21 83",
+   "file_time": "",
+   "book": "230",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans Land Board of State of Texas",
+   "grantor": "Lewis, Charles B.",
+   "kind": "W.D.",
+   "inst_date": "9 27 83",
+   "file_date": "9 27 83",
+   "file_time": "",
+   "book": "232",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Vasquez, et ux",
+   "grantor": "Lewis, et al, James B.",
+   "kind": "W.D.",
+   "inst_date": "11 22 83",
+   "file_date": "11 23 83",
+   "file_time": "",
+   "book": "234",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Vasquez, et ux",
+   "grantor": "Lewis, et al, Charles B.",
+   "kind": "W.D.",
+   "inst_date": "11 22 83",
+   "file_date": "11 23 83",
+   "file_time": "",
+   "book": "234",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald A. Domike",
+   "grantor": "Little, Wilfred R.",
+   "kind": "Partial Assign. of Oil Lease",
+   "inst_date": "10 31 83",
+   "file_date": "11 30 83",
+   "file_time": "",
+   "book": "234",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Lewis, Kathleen",
+   "kind": "Affid. of Non-Development",
+   "inst_date": "3 12 84",
+   "file_date": "3 16 84",
+   "file_time": "",
+   "book": "238",
+   "page": "364",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernell (Neel) Walker, etal",
+   "grantor": "Little, et al, Jack N., as co-trustee",
+   "kind": "Corr. Exec. Deed",
+   "inst_date": "3 19 84",
+   "file_date": "3 30 84",
+   "file_time": "",
+   "book": "238",
+   "page": "738",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis Land & Oil Co.",
+   "grantor": "Lewis, Charles B.",
+   "kind": "W.D.",
+   "inst_date": "4 2 84",
+   "file_date": "4 2 84",
+   "file_time": "",
+   "book": "239",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Elec. Co-op, Inc.",
+   "grantor": "Lewis, Richard L.",
+   "kind": "R/W Easmnt.",
+   "inst_date": "12 14 83",
+   "file_date": "4 26 84",
+   "file_time": "",
+   "book": "239",
+   "page": "698",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Lewis, Kathleen",
+   "kind": "Affid. of Non-Development",
+   "inst_date": "5 18 84",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terry S. Fields, et al",
+   "grantor": "Lewis, James B.",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "3 14 84",
+   "file_date": "6 14 84",
+   "file_time": "",
+   "book": "241",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Lewis, et al, Bob Lewis, trustee",
+   "kind": "O&G Lse",
+   "inst_date": "5 7 84",
+   "file_date": "6 15 84",
+   "file_time": "",
+   "book": "241",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis Land & Oil Co.",
+   "grantor": "Lewis, James B.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "3 1 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "242",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss",
+   "grantor": "Lewis, Louise McAdams",
+   "kind": "O&G Lse",
+   "inst_date": "4 10 84",
+   "file_date": "7 3 84",
+   "file_time": "",
+   "book": "242",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est of ?",
+   "grantor": "Lewis, Salina L., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "7 9 82",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Lewis, Kathleen",
+   "kind": "Affid. of Non-Development",
+   "inst_date": "7 19 84",
+   "file_date": "8 15 84",
+   "file_time": "",
+   "book": "244",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss, etal",
+   "grantor": "Lewis, Louise McAdams",
+   "kind": "Rental D/O",
+   "inst_date": "5 31 84",
+   "file_date": "10 26 84",
+   "file_time": "",
+   "book": "247",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles B. Lewis",
+   "grantor": "Lewis, James B.",
+   "kind": "W.D.",
+   "inst_date": "11 19 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stoney Oil Co.",
+   "grantor": "Little, Wilfred R.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 1 84",
+   "file_date": "12 6 84",
+   "file_time": "",
+   "book": "248",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis Land & Oil Co.",
+   "grantor": "Lewis, James B.",
+   "kind": "W.D.",
+   "inst_date": "12 31 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "666",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kathleen M. Lewis, Co-Trustee, et al",
+   "grantor": "Lewis, James B.",
+   "kind": "W.D.",
+   "inst_date": "12 28 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "668",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Filing time columns are not present. Handwritten and some words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 2129,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

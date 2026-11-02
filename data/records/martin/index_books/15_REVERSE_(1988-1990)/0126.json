@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 126,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gahr, et al, Jerry M.",
+   "grantor": "V.F. Petroleum Inc.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "7 1 89",
+   "file_date": "1 4 90",
+   "file_time": "",
+   "book": "315",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore, et al, Hazel, Trustee",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 27 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore Revokable Trust, et al, Hazel",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 27 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore, et al, Hazel, Trustee",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 29 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "494",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore Revokable Trust, et al, Hazel",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 29 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "494",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore, et al, Hazel, Trustee",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 27 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore Revokable Trust, et al, Hazel",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 27 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore, et al, Hazel, Trustee",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 27 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore Revokable Trust, et al, Hazel",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 27 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore, et al, Hazel, Trustee",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 27 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "500",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallemore Revokable Trust, et al, Hazel",
+   "grantor": "Hazel Gallemore",
+   "kind": "Min. Deed",
+   "inst_date": "4 27 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "500",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaddis, et al, Melinda Davidson",
+   "grantor": "Anadarko Petroleum Corp, et al",
+   "kind": "Rel",
+   "inst_date": "8 3 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaddy, et al, Richard S.",
+   "grantor": "Midland Oil & Gas, Inc.",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "12 7 90",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gamel, Velma L.",
+   "grantor": "Evergreen Cemetery Association",
+   "kind": "W.D.",
+   "inst_date": "11 16 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "443",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 31. Handwritten; the remainder of the page is blank. Grantee names are in single surname/given format, and the readings of some are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1517,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

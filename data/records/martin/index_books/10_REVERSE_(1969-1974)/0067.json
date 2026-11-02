@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 67,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Danielson, et al, Vernon S.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 1 71",
+   "file_date": "7 16 71",
+   "file_time": "",
+   "book": "89",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, et ux, Paul",
+   "grantor": "Texaco, Inc.",
+   "kind": "Release",
+   "inst_date": "9 7 70",
+   "file_date": "9 9 71",
+   "file_time": "",
+   "book": "138",
+   "page": "788",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D'Amato, et ux, Anthony",
+   "grantor": "Herbert C. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 1 72",
+   "file_date": "2 7 72",
+   "file_time": "",
+   "book": "141",
+   "page": "813",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D'Amato, et ux, Anthony",
+   "grantor": "Herbert C. Jones, et ux",
+   "kind": "Release of V.L. & D.T.",
+   "inst_date": "3 13 73",
+   "file_date": "3 20 73",
+   "file_time": "",
+   "book": "147",
+   "page": "283",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61 of Reverse General Index to Deeds, Martin County, Texas (Cott index form). Only four entries; the rest of the page is blank. The page number in the Daily row is hard to read (written over, possibly 788). The kind in the last row is uncertain, and the Danielson book number is partly overwritten.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 511,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

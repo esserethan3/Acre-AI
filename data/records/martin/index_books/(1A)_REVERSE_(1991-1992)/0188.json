@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 188,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Norwood Royalty Acquisition Fund",
+   "grantor": "Warren D. Barton",
+   "kind": "Mineral & Roy Deed",
+   "inst_date": "11 1 92",
+   "file_date": "10 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "40",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nationsbank of Texas, N.A.",
+   "grantor": "Cass Resources, Inc",
+   "kind": "DT, Mort., Assign Rent, etc.",
+   "inst_date": "10 21 92",
+   "file_date": "10 27 92",
+   "file_time": "",
+   "book": "23",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nationsbank of Texas, N.A.",
+   "grantor": "Texas Commerce Bank-Midland, N.A.",
+   "kind": "Assign Note, Lien, etc.",
+   "inst_date": "10 21 92",
+   "file_date": "10 29 92",
+   "file_time": "",
+   "book": "23",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nationsbank of Texas, N.A.",
+   "grantor": "CSL Partners, et al",
+   "kind": "DT, Mort., assign, etc.",
+   "inst_date": "10 1 92",
+   "file_date": "10 29 92",
+   "file_time": "",
+   "book": "23",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nationsbank of Texas, N.A.",
+   "grantor": "WAMCO I, Ltd, a Tx L.P., et al",
+   "kind": "DT, Mortg., Assign, etc.",
+   "inst_date": "10 21 92",
+   "file_date": "10 30 92",
+   "file_time": "",
+   "book": "23",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nationsbank of Texas, N.A., fka Republicbank, Dallas, N.A.",
+   "grantor": "TMBR/Sharp Drilling Inc, et al",
+   "kind": "Not. of FF Term.",
+   "inst_date": "",
+   "file_date": "11 2 92",
+   "file_time": "",
+   "book": "23",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nissho Iwai American Corp.",
+   "grantor": "Rio Grande Transmission, Inc.",
+   "kind": "Notice of FF Total Assign.",
+   "inst_date": "",
+   "file_date": "11 11 92",
+   "file_time": "",
+   "book": "23",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "N & N Trust",
+   "grantor": "Jim Tom, Inc.",
+   "kind": "W.D.",
+   "inst_date": "10 12 92",
+   "file_date": "11 18 92",
+   "file_time": "",
+   "book": "23",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norwood Royalty Acquisition Fund",
+   "grantor": "Richard Connell",
+   "kind": "Min & Roy Deed",
+   "inst_date": "12 16 92",
+   "file_date": "12 18 92",
+   "file_time": "",
+   "book": "24",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nationsbanc Mortgage Corp.",
+   "grantor": "Braxton Bed Glass, et ux",
+   "kind": "DT",
+   "inst_date": "12 28 92",
+   "file_date": "12 30 92",
+   "file_time": "",
+   "book": "24",
+   "page": "630",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Trust Co. as Trustee, et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int., et al",
+   "kind": "Corr. Mrtg DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Trust Co. as Trustee, et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int., et al",
+   "kind": "Corr. Mrtg DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Trust Co. as Trustee, et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int., et al",
+   "kind": "Corr. Mrtg DT, etc.",
+   "inst_date": "12 21 84",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "721",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 103 at top left. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Grantee column is a single column (surname/given not split). Rest of page blank; no filing time column; tab marks on right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1544,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

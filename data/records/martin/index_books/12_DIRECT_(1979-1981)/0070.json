@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 70,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Doris (Smiley) Henderson, et vir (See Record)",
+   "grantor": "Crownover, et ux, Frank",
+   "kind": "Royd",
+   "inst_date": "8 10 81",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "663",
+   "remarks": ""
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Crownover, Bess Eileen",
+   "kind": "O&G Lse",
+   "inst_date": "9 11 81",
+   "file_date": "9 23 81",
+   "file_time": "",
+   "book": "210",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson Exploration, Inc.",
+   "grantor": "Crow, et vir, Ava Jo",
+   "kind": "O&G Lse",
+   "inst_date": "8 6 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson Exploration, Inc., et al",
+   "grantor": "Crow, et vir, Ava Jo",
+   "kind": "Rental D/B",
+   "inst_date": "8 12 81",
+   "file_date": "10 8 81",
+   "file_time": "",
+   "book": "211",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Inv. of Estate of",
+   "grantor": "Crutsinger, Georgia C., Dec'd",
+   "kind": "Probate cert.",
+   "inst_date": "2 29 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Inv. of Estate of",
+   "grantor": "Crutsinger, Georgia C., Dec'd",
+   "kind": "Inher. tax cert. of no int. due",
+   "inst_date": "2 10 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "606",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 57, Direct General Index to Deeds, Martin County, Texas. Handwriting is hard to read; surnames and some kinds are best guesses. No file times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 685,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

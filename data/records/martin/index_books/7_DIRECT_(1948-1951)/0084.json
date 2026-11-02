@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 84,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H.C. English, Executor, etal",
+   "grantor": "English, Ellen Catherine",
+   "kind": "Agreement & Mutual Deed",
+   "inst_date": "10 30 47",
+   "file_date": "1 31 48",
+   "file_time": "",
+   "book": "54",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sohio Petroleum Co",
+   "grantor": "Emmons, et ux, T.A.",
+   "kind": "Oil & G L",
+   "inst_date": "1 10 50",
+   "file_date": "4 6 50",
+   "file_time": "",
+   "book": "58",
+   "page": "41",
+   "remarks": "NW/4, Sec 17, B-34, T-3N"
+  },
+  {
+   "grantee": "Guy Enloe, et al",
+   "grantor": "Enloe, Estate of, Marhannie E.",
+   "kind": "cert copy Will",
+   "inst_date": "7 12 50",
+   "file_date": "7 17 50",
+   "file_time": "",
+   "book": "59",
+   "page": "90",
+   "remarks": ""
+  },
+  {
+   "grantee": "Virginia B. Enloe",
+   "grantor": "Enloe, Estate of, George R.",
+   "kind": "Judgment c/c of Will",
+   "inst_date": "11 28 49",
+   "file_date": "8 4 50",
+   "file_time": "",
+   "book": "58",
+   "page": "506",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Emmons, Estate, T.",
+   "kind": "R W E",
+   "inst_date": "3 10 51",
+   "file_date": "3 19 51",
+   "file_time": "",
+   "book": "60",
+   "page": "598",
+   "remarks": "Pt of NW/4, Sec 17, B-34, T-3N"
+  },
+  {
+   "grantee": "Nannie E. Enloe",
+   "grantor": "Enloe, Estate of, T.R.",
+   "kind": "c/c of Probate Proc",
+   "inst_date": "5 4 42",
+   "file_date": "4 21 51",
+   "file_time": "",
+   "book": "61",
+   "page": "545",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Enloe, Nannie E.",
+   "kind": "affid",
+   "inst_date": "6 3 42",
+   "file_date": "4 21 51",
+   "file_time": "",
+   "book": "61",
+   "page": "554",
+   "remarks": "W/2, Sec 2, B-35, T-1S"
+  }
+ ],
+ "notes": "Page 7 of Direct General Index to Deeds, Martin County, Texas (Cott index). Rest of page blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 782,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

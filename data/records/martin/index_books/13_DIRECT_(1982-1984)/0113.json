@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 113,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Houston oil + minerals corp, et al",
+   "grantor": "English, et al, Ellen Catherine",
+   "kind": "O&G Lse",
+   "inst_date": "3 23 82",
+   "file_date": "5 5 82",
+   "file_time": "",
+   "book": "216",
+   "page": "478",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Embrey, et al, Jodie R.",
+   "kind": "Amend. Lease",
+   "inst_date": "11 20 81",
+   "file_date": "5 20 82",
+   "file_time": "",
+   "book": "217",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston oil + minerals corp, et al",
+   "grantor": "English, et al, Ellen Catherine",
+   "kind": "Rental D/O",
+   "inst_date": "4 12 82",
+   "file_date": "5 26 82",
+   "file_time": "",
+   "book": "217",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Embrey, et al, Jodie R.",
+   "kind": "Amend. agree.",
+   "inst_date": "8 10 82",
+   "file_date": "10 13 82",
+   "file_time": "",
+   "book": "221",
+   "page": "222",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clifford J. Schaefer, et al",
+   "grantor": "Embrey, et al, Kaye Ann",
+   "kind": "Corr. assign.",
+   "inst_date": "11 17 82",
+   "file_date": "12 7 82",
+   "file_time": "",
+   "book": "222",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clifford J. Schaefer, et al",
+   "grantor": "Embrey, et al, Boley B.",
+   "kind": "Corr. assign.",
+   "inst_date": "11 17 82",
+   "file_date": "12 7 82",
+   "file_time": "",
+   "book": "222",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clifford J. Schaefer, et al",
+   "grantor": "Embrey, et al, Mark",
+   "kind": "Corr. assign.",
+   "inst_date": "11 17 82",
+   "file_date": "12 7 82",
+   "file_time": "",
+   "book": "222",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Embrey, et al, Jodie R.",
+   "kind": "Ratification Agmt. Cont.",
+   "inst_date": "12 7 82",
+   "file_date": "1 20 83",
+   "file_time": "",
+   "book": "224",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conquest Exploration",
+   "grantor": "Engwall, et vir, Ruth",
+   "kind": "O&G Lse.",
+   "inst_date": "3 10 83",
+   "file_date": "3 28 83",
+   "file_time": "",
+   "book": "226",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Eoff, et ux, Elmo E.",
+   "kind": "Homestead Designation",
+   "inst_date": "3 26 83",
+   "file_date": "3 30 83",
+   "file_time": "",
+   "book": "226",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Eoff, Ervin",
+   "kind": "Right of Way Contract",
+   "inst_date": "5 24 83",
+   "file_date": "6 10 83",
+   "file_time": "",
+   "book": "228",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "Eoff, Genevieve",
+   "kind": "O&G Lease",
+   "inst_date": "8 19 83",
+   "file_date": "10 31 83",
+   "file_time": "",
+   "book": "233",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "Eoff, Genevieve",
+   "kind": "O&G Lease",
+   "inst_date": "8 17 83",
+   "file_date": "10 31 83",
+   "file_time": "",
+   "book": "233",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Helsing Co.",
+   "grantor": "Engwall, et al, Carl",
+   "kind": "Assign O&L Lse + Operating Agt",
+   "inst_date": "9 1 83",
+   "file_date": "11 7 83",
+   "file_time": "",
+   "book": "233",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epifanio Hinojosa, et ux",
+   "grantor": "English, Mattie K.",
+   "kind": "W.D.",
+   "inst_date": "12 14 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "197",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Em-/En-/Eo-. No filing time column. Kind of instrument entries are small and hard to read; some are guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1590,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

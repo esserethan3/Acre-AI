@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 229,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lacy, et ux, Sid",
+   "grantor": "Bonnie Shepard, Indiv & As Exty of Estate of Jim Lacy",
+   "kind": "W.D.",
+   "inst_date": "1 27 70",
+   "file_date": "1 28 70",
+   "file_time": "",
+   "book": "123",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lacy, et ux, Sid",
+   "grantor": "Bonnie Shepard, et al",
+   "kind": "Min. Deed",
+   "inst_date": "2 4 70",
+   "file_date": "2 18 70",
+   "file_time": "",
+   "book": "124",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambert, Daciel W.",
+   "grantor": "Veteran's Land Board, State of Tx",
+   "kind": "Deed",
+   "inst_date": "4 15 70",
+   "file_date": "4 22 70",
+   "file_time": "",
+   "book": "126",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambert, et ux, Charles D.",
+   "grantor": "Jackie D Thomason, et ux",
+   "kind": "Deed",
+   "inst_date": "4 7 70",
+   "file_date": "7 15 70",
+   "file_time": "",
+   "book": "128",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambert, et ux, Charles D.",
+   "grantor": "Jerry L Henson, et ux",
+   "kind": "Quitclaim Deed",
+   "inst_date": "7 10 70",
+   "file_date": "7 15 70",
+   "file_time": "",
+   "book": "128",
+   "page": "40",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambright, et ux, Billy Joe",
+   "grantor": "Warren T. Anderson, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 24 71",
+   "file_date": "3 10 71",
+   "file_time": "",
+   "book": "134",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lacy, et al, Sid",
+   "grantor": "John L Cox, et al",
+   "kind": "Declar of Pool",
+   "inst_date": "3 22 71",
+   "file_date": "4 13 71",
+   "file_time": "",
+   "book": "135",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambright, et ux, Billy Joe",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "2 25 71",
+   "file_date": "4 28 71",
+   "file_time": "",
+   "book": "135",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamb, Betty, decd.",
+   "grantor": "estate of",
+   "kind": "c/c Probate",
+   "inst_date": "2 22 72",
+   "file_date": "3 13 72",
+   "file_time": "",
+   "book": "142",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambright, Billy Joe",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "2 14 72",
+   "file_date": "4 3 72",
+   "file_time": "",
+   "book": "142",
+   "page": "897",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Labay, Joe E.",
+   "grantor": "Christian Care, Inc",
+   "kind": "Resolution",
+   "inst_date": "1 17 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "749",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 1. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Filing time columns are not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1157,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

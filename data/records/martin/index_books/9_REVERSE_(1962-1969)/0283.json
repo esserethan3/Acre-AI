@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 283,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Newington, etal, John C.",
+   "grantor": "John C. Newington, etal",
+   "kind": "Convey. + Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "431",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: 'Reverse General Index to Deeds - Martin County, Texas', page number 55. Only one entry on the page; all other ruled lines are blank. The printed filing-date columns are Month, Day, Year with no hour/minute columns. The number of acres/lot/block column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 212,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

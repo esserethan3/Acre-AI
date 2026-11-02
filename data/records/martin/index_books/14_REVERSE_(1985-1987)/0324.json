@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 324,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "O'Neil Properties, Ltd.",
+   "grantor": "Thomas C. Niebert, et ux",
+   "kind": "Convey Partial",
+   "inst_date": "6 1 87",
+   "file_date": "6 26 87",
+   "file_time": "",
+   "book": "286",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orsoth & Robinson, Inc., et al",
+   "grantor": "Orsoth & Robinson, Inc., et al",
+   "kind": "Assign",
+   "inst_date": "7 10 87",
+   "file_date": "7 20 87",
+   "file_time": "",
+   "book": "286",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orion Drilling, Inc., et al",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign Int O&G L",
+   "inst_date": "8 11 87",
+   "file_date": "9 9 87",
+   "file_time": "",
+   "book": "288",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brien, Gain, Simpson, Exploration Co., et al",
+   "grantor": "O'Brien, Gain Simpson Exploration Co. et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brien, Gain, Simpson, Exploration Co., et al",
+   "grantor": "O'Brien, Gain Simpson Exploration Co. et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "770",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brien, Gain, Simpson, Exploration Co., et al",
+   "grantor": "O'Brien, Gain Simpson Exploration Co. et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "773",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brien, Gain, Simpson, Exploration Co., et al",
+   "grantor": "O'Brien, Gain Simpson Exploration Co. et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brien, Gain, Simpson, Exploration Co., et al",
+   "grantor": "O'Brien, Gain Simpson Exploration Co. et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brien, Gain, Simpson, Exploration Co.",
+   "grantor": "O'Brien, Gain Simpson Exploration Co. et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "781",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brien, Gain, Simpson, Exploration Co., et al",
+   "grantor": "O'Brien, Gain Simpson Exploration Co. et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "783",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 105 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. First line (Olbis? et al, FTR Petroleum ... , Book 286 Page 97) is struck through and marked 'Error', so omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1261,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015m98jDWPYH7Rc4EeZE1Cxt"
+ },
+ "read": "2026-10-15 14:01"
+}

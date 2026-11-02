@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 418,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Soule, et al, Lura Malaze",
+   "grantor": "J. P. Stroud",
+   "kind": "Mineral Deed",
+   "inst_date": "4 30 85",
+   "file_date": "5 1 85",
+   "file_time": "",
+   "book": "255",
+   "page": "564",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Soule, Lura Malaze",
+   "grantor": "J. P. Stroud",
+   "kind": "Deed",
+   "inst_date": "1 2 86",
+   "file_date": "1 13 86",
+   "file_time": "",
+   "book": "268",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Solomon, Jim",
+   "grantor": "Kitthco operating Co., Inc.",
+   "kind": "assign OG&ML",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "268",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sonntag, et al, Walter",
+   "grantor": "Atkins Petroleum Corp",
+   "kind": "assign OG&ML",
+   "inst_date": "3 10 86",
+   "file_date": "3 26 86",
+   "file_time": "",
+   "book": "271",
+   "page": "397",
+   "remarks": "See Record; Partial"
+  },
+  {
+   "grantee": "Solmson, Harry B.",
+   "grantor": "Petroleum Reserve Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "10 1 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Soule, Lura Malaze",
+   "grantor": "Bonita M. Hart",
+   "kind": "W.D.",
+   "inst_date": "7 31 87",
+   "file_date": "8 10 87",
+   "file_time": "",
+   "book": "287",
+   "page": "413",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17, Reverse General Index to Deeds, Martin County, Texas. The 'Description of land' column holds 'See Record' on every row, and I put that in remarks. The 'No. of Acres or Lot or Blk' column is blank except for 'Partial' on the Sonntag row. Filing time is not a column on this page. Names are handwritten and some are uncertain (Kitthco, Solomon/Solmson, Malaze).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 736,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01P73V6pxBEaFZJrethrHUBB"
+ },
+ "read": "2026-10-15 14:01"
+}

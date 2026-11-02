@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 215,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Miller Exploration Co, Inc, et al",
+   "grantor": "Kozer, et al, Robert C., Indiv & Successor Trustee",
+   "kind": "O&G L",
+   "inst_date": "12 3 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller Exploration Co, Inc, et al",
+   "grantor": "Kozer, et al, Evelyn, Indiv & Successor Trustee",
+   "kind": "O&G L",
+   "inst_date": "12 3 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller Exploration Co, Inc, et al",
+   "grantor": "Kozer, et al, W/W C. C. Kozer, Decd.",
+   "kind": "O&G L",
+   "inst_date": "12 3 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy A. Spinks, et ux",
+   "grantor": "Kozer, et ux, M. L.",
+   "kind": "WD",
+   "inst_date": "1 4 77",
+   "file_date": "1 11 77",
+   "file_time": "",
+   "book": "171",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Co.",
+   "grantor": "Kozer, et al, Robert C., Indiv & Successor Trustee",
+   "kind": "Easement",
+   "inst_date": "2 11 77",
+   "file_date": "2 23 77",
+   "file_time": "",
+   "book": "172",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Co.",
+   "grantor": "Kozer, et al, Evelyn, Indiv & Successor Trustee",
+   "kind": "Easement",
+   "inst_date": "2 11 77",
+   "file_date": "2 23 77",
+   "file_time": "",
+   "book": "172",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Co.",
+   "grantor": "Kozer, et al, W/W C. C. Kozer",
+   "kind": "Easement",
+   "inst_date": "2 11 77",
+   "file_date": "2 23 77",
+   "file_time": "",
+   "book": "172",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred N. Hernandez",
+   "grantor": "Konz, et al, Paul L.",
+   "kind": "WD",
+   "inst_date": "2 1 77",
+   "file_date": "2 24 77",
+   "file_time": "",
+   "book": "172",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred N. Hernandez",
+   "grantor": "Konz, et al, Leo W.",
+   "kind": "WD",
+   "inst_date": "2 1 77",
+   "file_date": "2 24 77",
+   "file_time": "",
+   "book": "172",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juan B. Gonzales",
+   "grantor": "Konz, et al, Paul L.",
+   "kind": "Sel. V.L.",
+   "inst_date": "6 27 77",
+   "file_date": "7 6 77",
+   "file_time": "",
+   "book": "174",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juan B. Gonzales",
+   "grantor": "Konz, et al, Leo W.",
+   "kind": "Sel. V.L.",
+   "inst_date": "6 27 77",
+   "file_date": "7 6 77",
+   "file_time": "",
+   "book": "174",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. C. Hubbard",
+   "grantor": "Kozer, et al, Robert C., Indiv & Suc. Trustee",
+   "kind": "O&G M L",
+   "inst_date": "11 7 77",
+   "file_date": "1 11 78",
+   "file_time": "",
+   "book": "177",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. C. Hubbard",
+   "grantor": "Kozer, et al, Evelyn, Indiv & Suc. Trustee",
+   "kind": "O&G M L",
+   "inst_date": "11 7 77",
+   "file_date": "1 11 78",
+   "file_time": "",
+   "book": "177",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. C. Hubbard",
+   "grantor": "Kozer, et al, W/W W. C. by Suc. Trustee",
+   "kind": "O&G M L",
+   "inst_date": "11 7 77",
+   "file_date": "1 11 78",
+   "file_time": "",
+   "book": "177",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leroy Linney, et ux",
+   "grantor": "Konz, et al, Paul L.",
+   "kind": "WD",
+   "inst_date": "1 24 78",
+   "file_date": "2 8 78",
+   "file_time": "",
+   "book": "177",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leroy Linney, et ux",
+   "grantor": "Konz, et al, Leo W.",
+   "kind": "WD",
+   "inst_date": "1 24 78",
+   "file_date": "2 8 78",
+   "file_time": "",
+   "book": "177",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Kozer, et ux, Robert C.",
+   "kind": "O&G M L",
+   "inst_date": "1 10 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bethel Assembly of God Church, Trustees",
+   "grantor": "Kozer, et al, Robert C.",
+   "kind": "Deed",
+   "inst_date": "6 15 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bethel Assembly of God Church, Trustees",
+   "grantor": "Kozer, et al, Thomas C.",
+   "kind": "Deed",
+   "inst_date": "6 15 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. C. Hubbard",
+   "grantor": "Kozer, et al, Robert B.",
+   "kind": "O&G M L",
+   "inst_date": "8 7 78",
+   "file_date": "12 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "849",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. C. Hubbard",
+   "grantor": "Kozer, et al, Thomas C.",
+   "kind": "O&G M L",
+   "inst_date": "8 7 78",
+   "file_date": "12 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "849",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 93, Direct General Index to Deeds, Martin County, Texas. Surname spelling (Kozer/Konz/Koger) is uncertain in handwriting. Remarks 'See Record' is in the Description of Land column. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2226,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

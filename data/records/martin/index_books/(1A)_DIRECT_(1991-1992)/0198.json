@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 198,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Nurock, Arnold B.",
+   "surname": "Nurock",
+   "given": "Arnold B.",
+   "grantee": "Pentex Resources, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + B.O.S.",
+   "inst_date": "1 1 91",
+   "file_date": "6 4 91",
+   "book": "6",
+   "page": "567"
+  }
+ ],
+ "notes": "Nu tab"
+}

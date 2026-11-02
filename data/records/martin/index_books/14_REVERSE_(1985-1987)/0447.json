@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 447,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Terrell, et al, Charles T.",
+   "grantor": "Nobles Petroleum Co, Inc.",
+   "kind": "Misc Assign OG&ML",
+   "inst_date": "1 14 85",
+   "file_date": "1 15 85",
+   "file_time": "",
+   "book": "250",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Gladys",
+   "grantor": "Earl R. Bruno Jr. et al",
+   "kind": "Assign of OG&L",
+   "inst_date": "10 4 68",
+   "file_date": "4 1 85",
+   "file_time": "",
+   "book": "254",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Gladys",
+   "grantor": "Earl R. Bruno Jr. et al",
+   "kind": "Amend of Assign OG&L",
+   "inst_date": "10 4 68",
+   "file_date": "5 20 85",
+   "file_time": "",
+   "book": "256",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrell, Charles T.",
+   "grantor": "Joe E. Nobler, Indiv, et al",
+   "kind": "Assign of O/R",
+   "inst_date": "10 25 85",
+   "file_date": "10 28 85",
+   "file_time": "",
+   "book": "264",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tippie, et al, Henry B.",
+   "grantor": "HCW Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "9 30 85",
+   "file_date": "11 6 85",
+   "file_time": "",
+   "book": "264",
+   "page": "552",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Gladys",
+   "grantor": "Bdco Development Corp, et al",
+   "kind": "Partial Assign O&M & O.R.T.",
+   "inst_date": "9 24 85",
+   "file_date": "2 6 86",
+   "file_time": "",
+   "book": "269",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Gladys",
+   "grantor": "Bruce J. Pearson, et al",
+   "kind": "Amend Assign",
+   "inst_date": "12 16 85",
+   "file_date": "2 6 86",
+   "file_time": "",
+   "book": "269",
+   "page": "506",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Gladys",
+   "grantor": "Bdco Development Corp, et al",
+   "kind": "Amend Assign",
+   "inst_date": "5 14 85",
+   "file_date": "2 6 86",
+   "file_time": "",
+   "book": "269",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tippie, et al, Henry B.",
+   "grantor": "Carlow Corp.",
+   "kind": "Assign",
+   "inst_date": "3 25 86",
+   "file_date": "4 2 86",
+   "file_time": "",
+   "book": "271",
+   "page": "552",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Gladys",
+   "grantor": "Gladys Terrill, et al",
+   "kind": "Stipulation agree.",
+   "inst_date": "5 15 86",
+   "file_date": "8 28 86",
+   "file_time": "",
+   "book": "276",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tinner, et al, Mary F.",
+   "grantor": "M. D. Crain, et al",
+   "kind": "Assign",
+   "inst_date": "4 1 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Gladys",
+   "grantor": "Primary Fuels, Inc, et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "7 15 86",
+   "file_date": "9 15 86",
+   "file_time": "",
+   "book": "277",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tinsley, et al, Meredith G.",
+   "grantor": "Trinity Production Co, et al",
+   "kind": "Assign OG&ML",
+   "inst_date": "11 1 86",
+   "file_date": "1 2 87",
+   "file_time": "",
+   "book": "280",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tiney, Frank D.",
+   "grantor": "King Tiney Joint Venture, et al",
+   "kind": "Assign OG&L",
+   "inst_date": "5 12 87",
+   "file_date": "5 14 87",
+   "file_time": "",
+   "book": "285",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tixier, et al, Allene Kadeli",
+   "grantor": "Union Tex Petroleum Corp",
+   "kind": "Rel OG&L",
+   "inst_date": "7 31 87",
+   "file_date": "8 12 87",
+   "file_time": "",
+   "book": "287",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tiney, Frank D.",
+   "grantor": "King Tiney Joint Venture, et al",
+   "kind": "Ratify & Correct of assign of OG&ML",
+   "inst_date": "8 20 87",
+   "file_date": "10 21 87",
+   "file_time": "",
+   "book": "289",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Richard L., Trust",
+   "grantor": "Marcum Drilling Co, et al",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrill, et al, Richard L., Trustee",
+   "grantor": "Marcum Drilling Co, et al",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tippie, et al, Henry B.",
+   "grantor": "Carlow Corp",
+   "kind": "Amendment OG&ML",
+   "inst_date": "11 12 87",
+   "file_date": "11 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "535",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31 of Reverse General Index to Deeds, Martin County, Texas. One line (Tine, et al, James F. / Montgomery Production Co, assign OG&L, 8 1 85, filed 8 21 85, 261/199) is struck through and marked Error, so it is omitted. The Description of Land column holds 'See Record' on each line; it is placed in remarks. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2077,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01P73V6pxBEaFZJrethrHUBB"
+ },
+ "read": "2026-10-15 14:01"
+}

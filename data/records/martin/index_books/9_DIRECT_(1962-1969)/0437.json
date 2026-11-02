@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 437,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Earline Tucker, etal",
+   "grantor": "Tucker, etal, Earline",
+   "kind": "Partial assign. O+G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 21 67",
+   "file_time": "",
+   "book": "108",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. F. Ray, Jr., etal",
+   "grantor": "Turner, etal, Inez M.",
+   "kind": "O+G M L",
+   "inst_date": "7 16 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "45",
+   "page": "375",
+   "remarks": "W 200 ac. of 2/2 Sec. 1, Blk-36, T-3N; 200 acres"
+  },
+  {
+   "grantee": "G. F. Ray, Jr., etal",
+   "grantor": "Turner, etal, Inez M. agent + atty in fact for Mary Lou Peterson",
+   "kind": "O+G M L",
+   "inst_date": "7 16 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "45",
+   "page": "375",
+   "remarks": "\" \" \"; 200 acres"
+  },
+  {
+   "grantee": "G. F. Ray, Jr., etal",
+   "grantor": "Turner, etal, Inez M. agent + atty in fact for Dora H. Peterson",
+   "kind": "O+G M L",
+   "inst_date": "7 16 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "45",
+   "page": "375",
+   "remarks": "\" \" \"; 200 acres"
+  },
+  {
+   "grantee": "G. F. Ray, Jr., etal",
+   "grantor": "Turner, etal, Inez M. agent + atty in fact for Leroy Edward Turner",
+   "kind": "O+G M L",
+   "inst_date": "7 16 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "45",
+   "page": "375",
+   "remarks": "\" \" \"; 200 acres"
+  },
+  {
+   "grantee": "G. F. Ray, Jr., etal",
+   "grantor": "Turner, etal, Leroy Edward Turner, Inez M. agent + atty in fact for Shay M. Turner",
+   "kind": "O+G M L",
+   "inst_date": "7 16 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "45",
+   "page": "375",
+   "remarks": "\" \" \"; 200 acres"
+  },
+  {
+   "grantee": "Harriet E. Tucker",
+   "grantor": "Tucker, etal, Harriet C.",
+   "kind": "Partial assign. O+G L",
+   "inst_date": "2 5 68",
+   "file_date": "3 1 68",
+   "file_time": "",
+   "book": "111",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earline Tucker, etal",
+   "grantor": "Tucker, etal, Earline",
+   "kind": "Partial assign. O+G L",
+   "inst_date": "2 5 68",
+   "file_date": "3 2 68",
+   "file_time": "",
+   "book": "111",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buddie's Super Markets, Inc.",
+   "grantor": "Turner, etux, Alton",
+   "kind": "W.D.",
+   "inst_date": "2 3 68",
+   "file_date": "3 6 68",
+   "file_time": "",
+   "book": "111",
+   "page": "345",
+   "remarks": "Lots 11, 12 + 13, Blk-25, O.T. Stanton"
+  },
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Turnbow, Charley, Jr.",
+   "kind": "R/W Easement",
+   "inst_date": "8 14 68",
+   "file_date": "8 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. B. Ferguson",
+   "grantor": "Turney, B. J.",
+   "kind": "Mineral Deed",
+   "inst_date": "7 6 68",
+   "file_date": "9 30 68",
+   "file_time": "",
+   "book": "115",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mattie M. Welch",
+   "grantor": "Tunnell, etal, Glenda Rose",
+   "kind": "W.D.",
+   "inst_date": "9 19 68",
+   "file_date": "10 2 68",
+   "file_time": "",
+   "book": "115",
+   "page": "416",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 39 top right. Grantor surnames Tucker/Turner etc. Handwritten; some readings uncertain. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1444,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

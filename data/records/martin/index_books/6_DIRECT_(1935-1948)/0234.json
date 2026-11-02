@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 234,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. E. Mitchellon",
+   "grantor": "O'Connor, Daisy",
+   "kind": "W.D.",
+   "inst_date": "Jan 6 1936",
+   "file_date": "Jan 13 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "45",
+   "remarks": "Lots 7-8-9-10-11 Blk 89 Stanton"
+  },
+  {
+   "grantee": "The Texas Co.",
+   "grantor": "O'Neal, G. E. et ux",
+   "kind": "O. Lse",
+   "inst_date": "1 12 1938",
+   "file_date": "2 11 1938",
+   "file_time": "",
+   "book": "4",
+   "page": "128",
+   "remarks": "SW/4 Sec 15; Blk 36, T-1-N"
+  },
+  {
+   "grantee": "E M Dorsey Est",
+   "grantor": "O'Daniel, Ben",
+   "kind": "QCD",
+   "inst_date": "3 5 38",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "169",
+   "remarks": "S1/2 9-35-3N"
+  },
+  {
+   "grantee": "May Hedley",
+   "grantor": "O'Hara, J B",
+   "kind": "QCD",
+   "inst_date": "4 28 38",
+   "file_date": "12 17 38",
+   "file_time": "",
+   "book": "43",
+   "page": "538",
+   "remarks": "Eh of NE1/4 Sec 9-36-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "O'Briant, P. N.",
+   "kind": "Affi",
+   "inst_date": "9 9 44",
+   "file_date": "10 3 44",
+   "file_time": "",
+   "book": "49",
+   "page": "495-496",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Chas. J. Wolford",
+   "grantor": "O'Briant, Sarah H.",
+   "kind": "O.L.",
+   "inst_date": "4 28 44",
+   "file_date": "10 6 44",
+   "file_time": "",
+   "book": "10",
+   "page": "542-548",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "C. J. Wolford",
+   "grantor": "O'Briant, P. N.",
+   "kind": "O.L.",
+   "inst_date": "4 28 44",
+   "file_date": "10 23 44",
+   "file_time": "",
+   "book": "10",
+   "page": "584-586",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "G. I. Madison",
+   "grantor": "Odoin, Earnest L.",
+   "kind": "W.D.",
+   "inst_date": "11 20 44",
+   "file_date": "11 21 44",
+   "file_time": "",
+   "book": "51",
+   "page": "122-123",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "N. H. Madison",
+   "grantor": "Odom, E. L.",
+   "kind": "W.D.",
+   "inst_date": "11 24 44",
+   "file_date": "11 25 44",
+   "file_time": "",
+   "book": "49",
+   "page": "622-623",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Oles, Paul S.",
+   "kind": "Assn O.L.",
+   "inst_date": "11 17 44",
+   "file_date": "12 8 44",
+   "file_time": "",
+   "book": "11",
+   "page": "139-40",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "R. R. Hassell",
+   "grantor": "O'Neal, G. E. et ux",
+   "kind": "O.L.",
+   "inst_date": "7 3 45",
+   "file_date": "7 24 45",
+   "file_time": "",
+   "book": "12",
+   "page": "230-233",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hughie O'Dell et ux",
+   "grantor": "O'Dell et ux, W. A.",
+   "kind": "W.D.",
+   "inst_date": "8 27 45",
+   "file_date": "8 30 45",
+   "file_time": "",
+   "book": "53",
+   "page": "37-38",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "P. T. Ross",
+   "grantor": "O'Dell et ux, W. C.",
+   "kind": "W.D.",
+   "inst_date": "9 27 46",
+   "file_date": "9 27 46",
+   "file_time": "",
+   "book": "52",
+   "page": "329-330",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Sinclair Prairie Oil Co.",
+   "grantor": "O'Dell, W. C. et ux",
+   "kind": "Stipulation",
+   "inst_date": "1 15 47",
+   "file_date": "1 24 47",
+   "file_time": "",
+   "book": "12",
+   "page": "465-466",
+   "remarks": "See Rec; O+G Record"
+  },
+  {
+   "grantee": "Mrs. Lenorah S. Epley",
+   "grantor": "O'Brien, Chester",
+   "kind": "W.D.",
+   "inst_date": "2 27 47",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "1078",
+   "remarks": "Part of survey 35 Blk 36 1-S Field notes"
+  },
+  {
+   "grantee": "G. M. Hurley",
+   "grantor": "Oliver, Mary Ruth Culver",
+   "kind": "G/C/D.",
+   "inst_date": "2 15 47",
+   "file_date": "5 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "147-8",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 21 of General Index to Deeds\u2014Grantors, Martin County, Texas (Dorsey Co.). Several surnames have a small marginal annotation (e.g. 'Error'-like note) above Odoin, Odom, Oles; they were treated as valid entries. Page has a descriptive column rather than a filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1739,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 286,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McDaniel, Wallace",
+   "grantor": "Melba Jean Davis Whatley Indep Exec, et al",
+   "kind": "Revocation of Power of Atty",
+   "inst_date": "11 2 82",
+   "file_date": "11 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "727",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, Wallace",
+   "grantor": "Melba Jean Davis Whatley",
+   "kind": "Revocation of Power of Atty",
+   "inst_date": "11 2 82",
+   "file_date": "11 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, Betty Lou",
+   "grantor": "Wallace M. McDaniel",
+   "kind": "W.D.",
+   "inst_date": "3 3 83",
+   "file_date": "4 15 83",
+   "file_time": "",
+   "book": "227",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, Betty Lou",
+   "grantor": "Wallace McDaniel",
+   "kind": "Assign of O&GL",
+   "inst_date": "12 15 82",
+   "file_date": "4 28 83",
+   "file_time": "",
+   "book": "227",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, Betty A.",
+   "grantor": "Collin Diamond Cockdn?",
+   "kind": "Assign of O&G Lse",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "231",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, etal Albera B.",
+   "grantor": "Ben Herring",
+   "kind": "Deed",
+   "inst_date": "9 14 83",
+   "file_date": "9 20 83",
+   "file_time": "",
+   "book": "232",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElroy, et al Betty B.",
+   "grantor": "Ann E. Arick etal",
+   "kind": "Lease Amendment",
+   "inst_date": "11 27 83",
+   "file_date": "4 24 84",
+   "file_time": "",
+   "book": "239",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, etal Alan R, A-I-F",
+   "grantor": "Texaco Inc., et al",
+   "kind": "O&G Lse",
+   "inst_date": "7 5 84",
+   "file_date": "7 19 84",
+   "file_time": "",
+   "book": "243",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElroy, etal Courtney Schenecker D.",
+   "grantor": "Alpine Oil Co. etal",
+   "kind": "Partial Rel of O&GL",
+   "inst_date": "9 5 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, etal Alan R, A-I-F",
+   "grantor": "Texaco, Inc., etal",
+   "kind": "O&GL",
+   "inst_date": "9 17 84",
+   "file_date": "9 19 84",
+   "file_time": "",
+   "book": "245",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, etal Alan R, AA-F",
+   "grantor": "Texaco Inc., etal",
+   "kind": "O&G Lse",
+   "inst_date": "9 17 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "245-247",
+   "page": "",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDaniel, etal Alan R. A-I-F",
+   "grantor": "Texaco Inc., etal",
+   "kind": "O&GL",
+   "inst_date": "9 17 84",
+   "file_date": "10 26 84",
+   "file_time": "",
+   "book": "247",
+   "page": "48",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31, Reverse General Index to Deeds, Martin County, Texas. Omitted: the line for McDaniel, Betty Lou / Megan L. O'Hern (Assign of O&GL, 9 1 83, filed 10 24 83, 233/273) marked Error and struck through; two struck-through lines for MacDonald, Patti I. / TRC Gas Inc (Assign of Lease, 9 2 84, filed 10 3 84, 246/247 and 246/249) marked Error.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1389,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 51,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Donald Combs",
+   "grantor": "Carlile, et ux, Lewis",
+   "kind": "O,G+M L",
+   "inst_date": "2 16 78",
+   "file_date": "4 27 78",
+   "file_time": "",
+   "book": "179",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marilyn Joyce Carr",
+   "grantor": "Carr, et ux, Terry Don",
+   "kind": "W D",
+   "inst_date": "5 13 78",
+   "file_date": "5 18 78",
+   "file_time": "",
+   "book": "179",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Domingo N. Silva, et ux",
+   "grantor": "Carr, et ux, Joe W.",
+   "kind": "W D",
+   "inst_date": "8 15 78",
+   "file_date": "9 6 78",
+   "file_time": "",
+   "book": "180",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Carroll, et al, Juanita Maude",
+   "kind": "O,G+M L",
+   "inst_date": "6 27 78",
+   "file_date": "9 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "27",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 41 at top left. Heading: Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). The Date of Filing has only Month/Day/Year columns, with no time. The Description column reads 'See Record' on every line. The acreage column is blank. The rest of the page is empty. Some of the handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 515,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

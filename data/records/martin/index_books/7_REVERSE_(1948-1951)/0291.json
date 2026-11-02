@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 291,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "State National Bank, Big Spring",
+   "grantor": "First N. Bank - Big Spring",
+   "kind": "Tx. V. L.",
+   "inst_date": "1 1 49",
+   "file_date": "1 14 49",
+   "file_time": "",
+   "book": "55",
+   "page": "623",
+   "remarks": "NW/4 Sec. 34, Blk \"A\", B&C"
+  },
+  {
+   "grantee": "State National Bank, Big Spring",
+   "grantor": "B. T. Hill",
+   "kind": "Tx. V. L.",
+   "inst_date": "1 24 50",
+   "file_date": "2 7 50",
+   "file_time": "",
+   "book": "57",
+   "page": "345",
+   "remarks": "SW/4 Sec. 26, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 93 of the Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Only two lines are filled in. The rest of the page is blank. The number of acres or lot/block column is empty. The page number 623 and the township in the second remark (T-2N) are uncertain readings of the handwriting. The Kind of Instrument entries are read as Tx. V. L. (Texas Vendor's Lien). The filing-date columns have no hour or minute entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 405,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

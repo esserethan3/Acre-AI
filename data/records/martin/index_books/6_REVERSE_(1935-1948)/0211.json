@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 211,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martin County",
+   "grantor": "W. T. Egley",
+   "kind": "BCDE",
+   "inst_date": "2 14 44",
+   "file_date": "2 17 44",
+   "file_time": "",
+   "book": "51",
+   "page": "98-9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Gibson Ross Williams",
+   "kind": "RWE",
+   "inst_date": "11 3 44",
+   "file_date": "12 11 44",
+   "file_time": "",
+   "book": "52",
+   "page": "89-90",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "E. E. Hatchett",
+   "kind": "RWE",
+   "inst_date": "9 12 44",
+   "file_date": "12 11 44",
+   "file_time": "",
+   "book": "52",
+   "page": "93-94",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Otto Bearden",
+   "kind": "RWE",
+   "inst_date": "10 20 45",
+   "file_date": "4 26 45",
+   "file_time": "",
+   "book": "51",
+   "page": "270-71",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Elma Litcher Slaughter",
+   "kind": "RWE",
+   "inst_date": "3 31 45",
+   "file_date": "4 26 45",
+   "file_time": "",
+   "book": "51",
+   "page": "271-72",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Thelma Whitehead",
+   "kind": "RWE",
+   "inst_date": "3 27 45",
+   "file_date": "4 26 45",
+   "file_time": "",
+   "book": "51",
+   "page": "272-73",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Lucas Whitehead",
+   "kind": "",
+   "inst_date": "3 27 45",
+   "file_date": "4 26 45",
+   "file_time": "",
+   "book": "51",
+   "page": "273-74",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Ellis Everts",
+   "kind": "RWE",
+   "inst_date": "3 21 45",
+   "file_date": "4 26 45",
+   "file_time": "",
+   "book": "51",
+   "page": "274",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "J. L. Glaze et ux",
+   "kind": "RWE",
+   "inst_date": "10 21 45",
+   "file_date": "11 26 45",
+   "file_time": "",
+   "book": "50",
+   "page": "429-430",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "R. E. Cowart et ux",
+   "kind": "RWE",
+   "inst_date": "10 21 45",
+   "file_date": "11 26 45",
+   "file_time": "",
+   "book": "50",
+   "page": "430-431",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "W. A. Kaderli",
+   "kind": "RWE",
+   "inst_date": "7 8 46",
+   "file_date": "11 11 46",
+   "file_time": "",
+   "book": "52",
+   "page": "397-398",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "L. C. Hazlewood",
+   "kind": "RWE",
+   "inst_date": "10 25 46",
+   "file_date": "12 30 46",
+   "file_time": "",
+   "book": "52",
+   "page": "463-464",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Roy Freeman et ux",
+   "kind": "RWE",
+   "inst_date": "11 13 46",
+   "file_date": "1 14 47",
+   "file_time": "",
+   "book": "54",
+   "page": "18",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Gay Wade et ux",
+   "kind": "RWE",
+   "inst_date": "10 12 46",
+   "file_date": "1 14 47",
+   "file_time": "",
+   "book": "54",
+   "page": "17",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Sam W. Cox",
+   "kind": "RWE",
+   "inst_date": "2 14 47",
+   "file_date": "2 14 47",
+   "file_time": "",
+   "book": "54",
+   "page": "84-84",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Sam W. Cox",
+   "kind": "Correction of RWE",
+   "inst_date": "2 19 47",
+   "file_date": "2 19 47",
+   "file_time": "",
+   "book": "54",
+   "page": "85",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Mrs. Frances Cox et vir",
+   "kind": "RWE",
+   "inst_date": "2 24 47",
+   "file_date": "2 26 47",
+   "file_time": "",
+   "book": "52",
+   "page": "528-529",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Avery Looring et ux",
+   "kind": "RWE",
+   "inst_date": "2 24 47",
+   "file_date": "2 26 47",
+   "file_time": "",
+   "book": "52",
+   "page": "527-528",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "A. E. Pittman et ux",
+   "kind": "RWE",
+   "inst_date": "3 12 47",
+   "file_date": "3 18 47",
+   "file_time": "",
+   "book": "52",
+   "page": "616-17",
+   "remarks": "20 ft off of Sec 10, Blk 37 Twp 2-N."
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "O. T. Haden et ux",
+   "kind": "RWE",
+   "inst_date": "3 12 47",
+   "file_date": "3 17 47",
+   "file_time": "",
+   "book": "52",
+   "page": "617-18",
+   "remarks": "20 ft off of Sec 136, Simp. & Holloway sur."
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Grantee column uses 'Martin County' with ditto marks after the 11th row. Dates are given with instrument date above filing date in each cell; the first row's instrument date '2 14 44' is as read. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1891,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

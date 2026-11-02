@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 57,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texaco, Inc.",
+   "grantor": "Borden County, Texas",
+   "kind": "C/C of Subord.",
+   "inst_date": "10 24 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "36",
+   "page": "3",
+   "remarks": "Labor 25, League 261, Borden Co. School Land"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds - Martin County, Texas'. Handwritten page number 79 at top left. Only one entry; the rest of the page is blank. The grantor column is split into Surname and Given Name, but the entry is a county name written across both. There is no filing time column. The kind of instrument is read as 'C/C of Subord.', which is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 247,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

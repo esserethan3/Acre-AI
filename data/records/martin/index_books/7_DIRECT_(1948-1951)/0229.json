@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 229,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Higginbotham-Bartlett C.",
+   "grantor": "Pinkston, Exr. W. P.",
+   "kind": "Cont. for Lab. & Mat. & Tr. D.",
+   "inst_date": "7 19 49",
+   "file_date": "8 11 49",
+   "file_time": "",
+   "book": "3",
+   "page": "49",
+   "remarks": "marginal note in book column: m r m, 23"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Piner, et al, R. J.",
+   "kind": "O&G Lse",
+   "inst_date": "8 31 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "19",
+   "page": "432",
+   "remarks": "SW/4, Sec 7, B-34, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Elizabeth Ann Pinkerton",
+   "grantor": "Pinkerton, W. L.",
+   "kind": "W.D.",
+   "inst_date": "8 9 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "359",
+   "remarks": "Lots 8, 9 & 10, B-44, Stanton"
+  },
+  {
+   "grantee": "C. S. Britt",
+   "grantor": "Pinkston, et ux, J. H.",
+   "kind": "W.D.",
+   "inst_date": "9 17 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "64",
+   "page": "159",
+   "remarks": "Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "George Dennis",
+   "grantor": "Pinkerton, et ux, Nenny",
+   "kind": "W.D.",
+   "inst_date": "10 5 51",
+   "file_date": "10 10 51",
+   "file_time": "",
+   "book": "64",
+   "page": "198",
+   "remarks": "Lot 11, B-65, Stanton; 5/233 ac of ?"
+  },
+  {
+   "grantee": "Nellie A. Johnson",
+   "grantor": "Pinkerton, et ux, Robert C.",
+   "kind": "Q.C.D.",
+   "inst_date": "8 21 51",
+   "file_date": "10 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "533",
+   "remarks": "E/2, Sec 46, B-34, T-3N"
+  }
+ ],
+ "notes": "Page 73 of Direct General Index to Deeds, Martin County, Texas (Cott index form). Handwritten; some readings uncertain (names, kinds). Rest of page blank. No file time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 773,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

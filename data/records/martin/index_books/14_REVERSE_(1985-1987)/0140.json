@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 140,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Falkner, Velva",
+   "grantor": "Charles A. Falkner",
+   "kind": "Royalty Deed",
+   "inst_date": "1 22 85",
+   "file_date": "2 6 85",
+   "file_time": "",
+   "book": "251",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folse, etal John",
+   "grantor": "Syntexas Oil + Gas Co, Inc",
+   "kind": "assign O/R Int",
+   "inst_date": "9 22 84",
+   "file_date": "2 13 85",
+   "file_time": "",
+   "book": "251",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foster, etal John W.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "3 1 85",
+   "file_date": "3 6 85",
+   "file_time": "",
+   "book": "253",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folse, etal Joann",
+   "grantor": "L&B Oil Co, Inc.",
+   "kind": "assign O/R Int",
+   "inst_date": "7 11 85",
+   "file_date": "8 6 85",
+   "file_time": "",
+   "book": "260",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folson, C. Craig",
+   "grantor": "Cactus Resources, Inc.",
+   "kind": "assign of Int O&GL",
+   "inst_date": "9 11 85",
+   "file_date": "9 16 85",
+   "file_time": "",
+   "book": "262",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folsom, Robert S.",
+   "grantor": "Joe E. Noble",
+   "kind": "assign of O&GL Int",
+   "inst_date": "9 1 85",
+   "file_date": "9 2 85",
+   "file_time": "",
+   "book": "263",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folkner, Charles A.",
+   "grantor": "Velva Folkner",
+   "kind": "Revocation of Power of atty",
+   "inst_date": "9 16 85",
+   "file_date": "10 3 85",
+   "file_time": "",
+   "book": "263",
+   "page": "400",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Folsom, etal Robert Steve",
+   "grantor": "Nobler Petroleum Co, Inc.",
+   "kind": "Partial assign O&G ML",
+   "inst_date": "10 25 85",
+   "file_date": "10 28 85",
+   "file_time": "",
+   "book": "264",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foley, etal Patricia, A-I-F",
+   "grantor": "Davis Oil Co., etal",
+   "kind": "assign Int",
+   "inst_date": "8 14 86",
+   "file_date": "10 24 86",
+   "file_time": "",
+   "book": "278",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foley, etal Patricia, A-I-F",
+   "grantor": "Davis Oil Co., etal",
+   "kind": "assign Int",
+   "inst_date": "3 5 87",
+   "file_date": "10 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "99",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name columns are written together. The 'Description of Land' column reads 'See Record' on every line. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1068,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

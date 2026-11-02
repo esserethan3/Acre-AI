@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 268,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ohio Oil Co",
+   "grantor": "H. A. Yeager +  J. M. Armstrong",
+   "kind": "ass",
+   "inst_date": "10 23 44",
+   "file_date": "11 6 44",
+   "file_time": "",
+   "book": "9",
+   "page": "559-560",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "Jefferson Dowse",
+   "kind": "assn",
+   "inst_date": "9 8 44",
+   "file_date": "11 17 44",
+   "file_time": "",
+   "book": "9",
+   "page": "619-20",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ohio Oil Co.",
+   "grantor": "A. C. Woodward",
+   "kind": "O.L",
+   "inst_date": "1 10 45",
+   "file_date": "1 18 45",
+   "file_time": "",
+   "book": "11",
+   "page": "204-207",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "New York Trust Co.",
+   "grantor": "Alder Oil Co.",
+   "kind": "Chg Dpt.",
+   "inst_date": "11 29 44",
+   "file_date": "7 11 44",
+   "file_time": "",
+   "book": "12",
+   "page": "210-211",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Richfield Oil Co.",
+   "grantor": "Paul L. Dovis",
+   "kind": "Assn",
+   "inst_date": "9 10 43",
+   "file_date": "7 14 45",
+   "file_time": "",
+   "book": "11",
+   "page": "348-49",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Magnolia Petro Co.",
+   "grantor": "O. G. Peters & Mary Peters",
+   "kind": "assn",
+   "inst_date": "1 9 40",
+   "file_date": "7 16 45",
+   "file_time": "",
+   "book": "12",
+   "page": "211",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "McKague, Bruce C.",
+   "grantor": "Byrda Robertson Parker et al",
+   "kind": "O.L.",
+   "inst_date": "6 2 45",
+   "file_date": "7 18 45",
+   "file_time": "",
+   "book": "11",
+   "page": "352-53",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Roy Freeman",
+   "kind": "R-W-E",
+   "inst_date": "1 26 45",
+   "file_date": "7 21 45",
+   "file_time": "",
+   "book": "51",
+   "page": "340-341",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Clay Wade",
+   "kind": "R-W-E",
+   "inst_date": "1 26 45",
+   "file_date": "7 21 45",
+   "file_time": "",
+   "book": "51",
+   "page": "341-342",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Geo W. Teague",
+   "kind": "R-WE",
+   "inst_date": "1 26 45",
+   "file_date": "7 26 45",
+   "file_time": "",
+   "book": "50",
+   "page": "403-404",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "W. H. Freeman",
+   "kind": "R-WE",
+   "inst_date": "1 26 45",
+   "file_date": "7 21 45",
+   "file_time": "",
+   "book": "50",
+   "page": "405-406",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mahee Oil & Gas Company",
+   "grantor": "J. E. & L. E. Mahee",
+   "kind": "O.L.",
+   "inst_date": "9 1 42",
+   "file_date": "2 27 46",
+   "file_time": "",
+   "book": "11",
+   "page": "574-76",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mahee Oil & Gas Company",
+   "grantor": "J. E. & L. E. Mahee",
+   "kind": "O.L.",
+   "inst_date": "4 1 42",
+   "file_date": "2 27 46",
+   "file_time": "",
+   "book": "11",
+   "page": "576-578",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTEES - Martin County, Texas. The four 'Martin County' grantee entries are crossed out with large scrawled lines, but they still carry entries, so they are transcribed. Several entries have page numbers written above and below, and are given as ranges. Some handwriting is uncertain, including the surnames Yeager, Dowse, Dovis and Mahee, and some dates. Some cells have two figures stacked, and the figures are combined here.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1391,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

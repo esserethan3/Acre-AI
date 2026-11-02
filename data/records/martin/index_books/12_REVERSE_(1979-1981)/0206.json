@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 206,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Landerdale, et al, Alen Leon",
+   "grantor": "Nora Landerdale",
+   "kind": "Royalty Deed",
+   "inst_date": "11 11 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lawson, et al, Ed",
+   "grantor": "Myrl D Mitchell, Tax",
+   "kind": "W.D.",
+   "inst_date": "12 29 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "131",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 3 of Reverse General Index to Deeds, Martin County, Texas. Printed form has no hour/min columns. The description column reads 'See Record' on both lines, and the acres column is blank. The kind on line 1 is 'Royalty Deed' (Royalty written small above 'Deed'). Book on line 1 is uncertain (212 with a possible overwrite).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 335,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

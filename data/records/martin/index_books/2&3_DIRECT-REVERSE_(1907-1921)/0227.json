@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 227,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Joseph Bell",
+   "grantor": "Lee, W. J. et ux",
+   "kind": "R.V.L.",
+   "inst_date": "Nov 4 1916",
+   "file_date": "Nov 22 1916",
+   "file_time": "3",
+   "book": "17",
+   "page": "286-7",
+   "remarks": "E 1/2 Sec 10 Blk 36 Tsp 1N"
+  },
+  {
+   "grantee": "J. D. Chesser & wf",
+   "grantor": "Leech, Leonard & wf",
+   "kind": "W.D.",
+   "inst_date": "Jan 31 17",
+   "file_date": "Jan 31 17",
+   "file_time": "2 PM",
+   "book": "17",
+   "page": "370",
+   "remarks": "NW 1/4 of NE 1/4 Sec 25 Blk 36 Tsp 1S"
+  },
+  {
+   "grantee": "Mrs S. E. Draper",
+   "grantor": "Lloyd, A. J. et ux",
+   "kind": "W.D.",
+   "inst_date": "Dec 27 16",
+   "file_date": "Feb 1 17",
+   "file_time": "4 PM",
+   "book": "17",
+   "page": "369",
+   "remarks": "E 1/2 of SE 1/4 Sec 10 Blk 35 Tsp 1S"
+  },
+  {
+   "grantee": "S. L. Estes",
+   "grantor": "Locklar, J. L. et ux",
+   "kind": "W.D.",
+   "inst_date": "Apr 24 17",
+   "file_date": "Apr 27 17",
+   "file_time": "8 AM",
+   "book": "17",
+   "page": "463-4",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. L. Klepper",
+   "grantor": "Larkin, H. J.",
+   "kind": "W.D.",
+   "inst_date": "July 28 17",
+   "file_date": "July 28 17",
+   "file_time": "5 PM",
+   "book": "17",
+   "page": "530",
+   "remarks": "Lots 4, 5, 6 Blk 14 Stan"
+  },
+  {
+   "grantee": "J. L. Klepper",
+   "grantor": "Larkin, Florence & Dilk",
+   "kind": "Relinquishment",
+   "inst_date": "July 28 17",
+   "file_date": "July 28 17",
+   "file_time": "5 PM",
+   "book": "17",
+   "page": "530-1",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Jno. Burson",
+   "grantor": "Lilley, Jno. & wife",
+   "kind": "W.D.",
+   "inst_date": "Feb 7 1917",
+   "file_date": "Oct 17 1917",
+   "file_time": "8 AM",
+   "book": "17",
+   "page": "584",
+   "remarks": "N 1/2 of NE 1/4 Sec 13 Blk 39 Tsp 1S"
+  },
+  {
+   "grantee": "B. B. Rhea",
+   "grantor": "Lusk, C. W. Jr.",
+   "kind": "W.D.",
+   "inst_date": "June 4 1917",
+   "file_date": "Oct 17 1917",
+   "file_time": "3 PM",
+   "book": "17",
+   "page": "587",
+   "remarks": "1/2 int. Sec 15 Blk 35 Tsp 3N"
+  },
+  {
+   "grantee": "Mary Smith Tucker",
+   "grantor": "La Beff, H. C.",
+   "kind": "W.D.",
+   "inst_date": "Jan 18 1918",
+   "file_date": "Jan 23 1918",
+   "file_time": "6 PM",
+   "book": "18",
+   "page": "2",
+   "remarks": "S 1/2 of SW 1/4 Sec 48, Blk 36, Tsp 2N"
+  },
+  {
+   "grantee": "H. J. Flowers",
+   "grantor": "Lawler, A. J. et ux",
+   "kind": "W.D.",
+   "inst_date": "Oct 25 1917",
+   "file_date": "Feb 11 1918",
+   "file_time": "2 PM",
+   "book": "18",
+   "page": "17-18",
+   "remarks": "NW 1/4 Sec 18 Blk 39 Tsp 3N"
+  },
+  {
+   "grantee": "D. M. Witt",
+   "grantor": "Lawson, O. E. et ux",
+   "kind": "W.D.",
+   "inst_date": "May 7 1918",
+   "file_date": "May 13 1918",
+   "file_time": "10 AM",
+   "book": "18",
+   "page": "76",
+   "remarks": "SE 1/4 of SW 1/4 Sec 24, Blk 36, Tsp 1S; SW 1/4 Sec 34, Blk"
+  },
+  {
+   "grantee": "H. A. Haderli",
+   "grantor": "Lawson, H. L. et ux",
+   "kind": "O&G Lease",
+   "inst_date": "Apr 2 1919",
+   "file_date": "Apr 7 1919",
+   "file_time": "5 PM",
+   "book": "18",
+   "page": "221-222",
+   "remarks": "35, Tsp 1N, T P Ry Co."
+  },
+  {
+   "grantee": "C. C. Slaughter Co",
+   "grantor": "Lessy, Gus G.",
+   "kind": "Trans of Judgment",
+   "inst_date": "Jan 29 1920",
+   "file_date": "Jan 31 1920",
+   "file_time": "8 AM",
+   "book": "18",
+   "page": "462",
+   "remarks": "See Record; E 1/2 of SE 1/4 Sec no 10"
+  },
+  {
+   "grantee": "Mrs S. E. Draper",
+   "grantor": "Lloyd, A. J.",
+   "kind": "Rel V.L.",
+   "inst_date": "Oct 25 11",
+   "file_date": "Nov 1 11",
+   "file_time": "3 30 PM",
+   "book": "19",
+   "page": "47",
+   "remarks": "Blk 35 Tsp 1S"
+  },
+  {
+   "grantee": "J. H. White",
+   "grantor": "Louden, C. L.",
+   "kind": "W.D.",
+   "inst_date": "Jan 1 1921",
+   "file_date": "Jan 12 1921",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "131",
+   "remarks": "NW 1/4 Sec 11, Blk 37, Tsp 1 South"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds--Direct. First line (Loop, John M.? to John H. Lucas Jr. et al, Homestead Designation, Oct 1916, filed Nov 1 1917, 3:30 AM, 17/221) is struck through, so omitted. Grantors are the L surnames.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1955,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

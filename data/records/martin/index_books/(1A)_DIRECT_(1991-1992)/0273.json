@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 273,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Tidwell, Lee Roy, Dec'd",
+   "surname": "Tidwell, Dec'd",
+   "given": "Lee Roy",
+   "grantee": "In Re: Estate of",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "1 16 91",
+   "file_date": "1 22 91",
+   "book": "1",
+   "page": "739"
+  },
+  {
+   "grantor": "Timberlake, Dale L.",
+   "surname": "Timberlake",
+   "given": "Dale L.",
+   "grantee": "Parker + Parsley Development Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. of Int. + BOS",
+   "inst_date": "8 1 91",
+   "file_date": "11 7 91",
+   "book": "11",
+   "page": "682"
+  },
+  {
+   "grantor": "Teague, Robert F., A-I-F, Jr., et al",
+   "surname": "Teague, Jr., et al",
+   "given": "Robert F., A-I-F",
+   "grantee": "Citation Oil + Gas Corp.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey., Assign. + BOS",
+   "inst_date": "4 1 92",
+   "file_date": "4 9 92",
+   "book": "16",
+   "page": "716"
+  }
+ ],
+ "notes": "Te-Ti tab"
+}

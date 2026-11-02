@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 291,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Summers, Wm H.",
+   "grantor": "A J Mader Jr",
+   "kind": "Deed",
+   "inst_date": "Mar 22 1936",
+   "file_date": "Apr 7 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Summers, Floyd A.",
+   "grantor": "Jack Levering",
+   "kind": "M D",
+   "inst_date": "June 24 1936",
+   "file_date": "June 24 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "184",
+   "remarks": "1/64 int in Sec 36 - 1 South"
+  },
+  {
+   "grantee": "Swain, E. L.",
+   "grantor": "Otto Bearden",
+   "kind": "W.D.",
+   "inst_date": "4 29",
+   "file_date": "7 5",
+   "file_time": "",
+   "book": "42",
+   "page": "135",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sullivan, M. J.",
+   "grantor": "Borden Co.",
+   "kind": "Order",
+   "inst_date": "7 18 38",
+   "file_date": "9 24 38",
+   "file_time": "",
+   "book": "5",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sullivan, M. J.",
+   "grantor": "Borden Co",
+   "kind": "Oil Lse",
+   "inst_date": "7 18 38",
+   "file_date": "9 24 38",
+   "file_time": "",
+   "book": "5",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sullivan, M. J.",
+   "grantor": "Borden Co",
+   "kind": "Order",
+   "inst_date": "9 12 38",
+   "file_date": "9 24 38",
+   "file_time": "",
+   "book": "5",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swain, E. L.",
+   "grantor": "Otto Bearden",
+   "kind": "V.L.",
+   "inst_date": "5 15 40",
+   "file_date": "6 6 40",
+   "file_time": "",
+   "book": "45",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sullivan, A. M.",
+   "grantor": "T. R. Hall, et ux",
+   "kind": "W. D.",
+   "inst_date": "3 4 42",
+   "file_date": "5 25 42",
+   "file_time": "",
+   "book": "48",
+   "page": "989",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sutphen, Estate of G. C. Sutphen, Deceased",
+   "grantor": "",
+   "kind": "Probate",
+   "inst_date": "12 11 42",
+   "file_date": "2 10 43",
+   "file_time": "",
+   "book": "48",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sullivan, J. L.",
+   "grantor": "T. S. Patterson",
+   "kind": "Assg Judg",
+   "inst_date": "2 13 43",
+   "file_date": "2 13 43",
+   "file_time": "",
+   "book": "50",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sullivan, J. L.",
+   "grantor": "W. M. Cameron & Co. Judg",
+   "kind": "Assg Judg",
+   "inst_date": "2 13 43",
+   "file_date": "2 5 43",
+   "file_time": "",
+   "book": "50",
+   "page": "30",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sumner, Edmund E.",
+   "grantor": "Geo W. Lee",
+   "kind": "W D",
+   "inst_date": "3 11 43",
+   "file_date": "8 9 43",
+   "file_time": "",
+   "book": "49",
+   "page": "157",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Sutphen, C. L.",
+   "grantor": "I. B. Sutphen",
+   "kind": "Pos A.",
+   "inst_date": "12 30 43",
+   "file_date": "1 31 46",
+   "file_time": "",
+   "book": "48",
+   "page": "541-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sweetwater Cotton Oil Company",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "O. L.",
+   "inst_date": "2 27 46",
+   "file_date": "1 14 47",
+   "file_time": "",
+   "book": "11",
+   "page": "580",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Elmer Jeffcoat",
+   "kind": "Lease",
+   "inst_date": "2 1 47",
+   "file_date": "1 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "470",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sumner, Edmund E.",
+   "grantor": "Geo. W. Lee",
+   "kind": "Release V.L.",
+   "inst_date": "3 31 47",
+   "file_date": "8 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "140",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Z. Currie et ux",
+   "kind": "O&G Lease",
+   "inst_date": "10 1 47",
+   "file_date": "9 10 47",
+   "file_time": "",
+   "book": "13",
+   "page": "425",
+   "remarks": "W/2 Sec 32 Blk 34 Twp 3-N T&P"
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Cara Allmond et vir",
+   "kind": "O&G Lease",
+   "inst_date": "10 1 47",
+   "file_date": "2 5 45",
+   "file_time": "",
+   "book": "13",
+   "page": "468",
+   "remarks": "Mult Sec 41 Blk 34 Twp 3N T&P"
+  },
+  {
+   "grantee": "Sepulveda, Martha Pampa",
+   "grantor": "Mrs Lenora B Ogley",
+   "kind": "W D",
+   "inst_date": "12 1 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "54",
+   "page": "198",
+   "remarks": "Lot 11, Blk 56"
+  }
+ ],
+ "notes": "Page 15, General Index to Deeds\u2014Grantees, Martin County, Texas. Struck-through lines omitted: Sweetwater Cotton Oil Co. (A.W. Kesling, W D 40/24), Sutton John W. (Nathan Henderson, 40/545), and a Sun Oil Co. line. Some dates are ambiguous.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1916,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 345,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robbins, et al, Irvine",
+   "grantor": "? ? ? ? (? Oil Properties)",
+   "kind": "Partial Assign.",
+   "inst_date": "3 24 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodgers, Dan V.",
+   "grantor": "First Nat'l Bank of Ft. Worth, Trustee, et al",
+   "kind": "O+G L",
+   "inst_date": "8 28 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodgers, Dan V.",
+   "grantor": "Frank Kling, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "5 25 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodgers, Dan V.",
+   "grantor": "Alan L. Corey, Jr., et ux",
+   "kind": "O,G+M L",
+   "inst_date": "5 25 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodgers, Dan V.",
+   "grantor": "Boston W. Smith",
+   "kind": "O,G+M L",
+   "inst_date": "7 7 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodgers, et al, Dan V.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "9 7 78",
+   "file_date": "10 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rogers, et al, Robert W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rogers, et al, Margery C.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodgers, et al, Douglas",
+   "grantor": "Jimmy Bailey, et al",
+   "kind": "Sublease Assee.",
+   "inst_date": "10 31 78",
+   "file_date": "11 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodriguez, Pedro",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Special W.D.",
+   "inst_date": "4 6 78",
+   "file_date": "11 10 78",
+   "file_time": "",
+   "book": "181",
+   "page": "687",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Page number 95 at top right. Remaining lines are blank. First row's grantor is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1066,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

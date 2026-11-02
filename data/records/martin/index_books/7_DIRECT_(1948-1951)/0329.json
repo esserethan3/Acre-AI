@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 329,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. R. Herrell",
+   "grantor": "Woodley Petroleum Co.",
+   "kind": "Assign-O&L",
+   "inst_date": "12 20 47",
+   "file_date": "6 30 48",
+   "file_time": "",
+   "book": "14",
+   "page": "361",
+   "remarks": "4 Leases (See Record) McRoone, Stanley Bud, Byrde Robison Parker, J & T Elma R. Nichols (and ?)"
+  },
+  {
+   "grantee": "Anderson-Prichard Oil Corp.",
+   "grantor": "Wahl, Elmer H., Inc.",
+   "kind": "Assign-O&L",
+   "inst_date": "8 3 49",
+   "file_date": "8 19 49",
+   "file_time": "",
+   "book": "16",
+   "page": "551",
+   "remarks": "W/2 Sec 39, Blk 7, Univ Ld. 322 acres"
+  },
+  {
+   "grantee": "Earl B. Powell, et ux",
+   "grantor": "Woodley Petroleum Co",
+   "kind": "Rel of O&L",
+   "inst_date": "10 4 47",
+   "file_date": "3 31 50",
+   "file_time": "",
+   "book": "18",
+   "page": "12",
+   "remarks": "Several tracts See Record"
+  },
+  {
+   "grantee": "Halstead M. Carpenter, Jr.",
+   "grantor": "Woodley Petroleum Co",
+   "kind": "Rel O&L",
+   "inst_date": "10 4 47",
+   "file_date": "8 18 50",
+   "file_time": "",
+   "book": "18",
+   "page": "612",
+   "remarks": "N/2, Sec 8, B-35, T-1N, 5 acres out of"
+  },
+  {
+   "grantee": "J. Hiram Moore",
+   "grantor": "Western Cottonoil Co",
+   "kind": "O&G+ML",
+   "inst_date": "5 15 51",
+   "file_date": "6 14 51",
+   "file_time": "",
+   "book": "22",
+   "page": "339",
+   "remarks": "SE/4, Sec 24, B-37, T-1-S"
+  },
+  {
+   "grantee": "Anderson, Clayton + Co",
+   "grantor": "Western Cottonoil Co",
+   "kind": "Assign",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "62",
+   "page": "608",
+   "remarks": ""
+  },
+  {
+   "grantee": "Anderson, Clayton + Co",
+   "grantor": "Western Cottonoil Co",
+   "kind": "Deed",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "62",
+   "page": "609",
+   "remarks": "Several tracts See Record"
+  },
+  {
+   "grantee": "Anderson, Clayton + Co",
+   "grantor": "Western Cotton Oil Co",
+   "kind": "Resolution",
+   "inst_date": "7 25 51",
+   "file_date": "10 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "495",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 85, Direct General Index to Deeds, Martin County, Texas. Grantor column is not split into surname/given except Wahl, Inc. / Elmer H. The kind for the Wahl row is a ditto mark (expanded). Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 993,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Xheau9WwMGTdN79xFjwxh3"
+ },
+ "read": "2026-10-15 06:22"
+}

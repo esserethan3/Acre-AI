@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 169,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hazlewood, et ux, L C",
+   "grantor": "A. H. Dennison, et ux",
+   "kind": "Rd. V. L",
+   "inst_date": "4 20 59",
+   "file_date": "4 28 59",
+   "file_time": "",
+   "book": "79",
+   "page": "583",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hash, Bert",
+   "grantor": "Gorkey Investment Co, et al",
+   "kind": "W. D.",
+   "inst_date": "12 18 58",
+   "file_date": "4 29 59",
+   "file_time": "",
+   "book": "79",
+   "page": "583",
+   "remarks": "NE 1/4 Sec. 18, B-36, T-3N"
+  },
+  {
+   "grantee": "Hatfield, R",
+   "grantor": "R. O. Canon",
+   "kind": "Roy. D.",
+   "inst_date": "11 16 50",
+   "file_date": "11 25 59",
+   "file_time": "",
+   "book": "81",
+   "page": "107",
+   "remarks": "N 1/2 Sec. 11, B-38, T-1N"
+  },
+  {
+   "grantee": "Hazlewood, et ux, L C",
+   "grantor": "Pan American Petroleum Corp",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "4 7 60",
+   "file_date": "4 12 60",
+   "file_time": "",
+   "book": "32",
+   "page": "49",
+   "remarks": "Sec. 37, B-37, T-1N; 671.60 acres"
+  },
+  {
+   "grantee": "Hazlewood, et ux, L C",
+   "grantor": "J. C. Newland, et ux",
+   "kind": "Deed",
+   "inst_date": "5 12 60",
+   "file_date": "5 13 60",
+   "file_time": "",
+   "book": "82",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, L C",
+   "grantor": "Elma Nichols, et vir",
+   "kind": "W. D.",
+   "inst_date": "5 19 60",
+   "file_date": "9 28 60",
+   "file_time": "",
+   "book": "83",
+   "page": "108",
+   "remarks": "Sec. 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Hazlewood, et al, Roscoe",
+   "grantor": "American Production Corp",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "10 25 60",
+   "file_date": "10 29 60",
+   "file_time": "",
+   "book": "33",
+   "page": "25",
+   "remarks": "SW 1/4 Sec. 30, B-37, T-1N; 167.7 acres"
+  },
+  {
+   "grantee": "Hayes, Dortha M.",
+   "grantor": "Billy R. Hardison, et ux",
+   "kind": "W. D.",
+   "inst_date": "1 4 61",
+   "file_date": "1 9 61",
+   "file_time": "",
+   "book": "83",
+   "page": "429",
+   "remarks": "Lot 6, B-4, Ridglea Addn."
+  },
+  {
+   "grantee": "Hazlewood, L C",
+   "grantor": "Elma Nichols, et ux",
+   "kind": "W. D.",
+   "inst_date": "1 31 61",
+   "file_date": "2 4 61",
+   "file_time": "",
+   "book": "83",
+   "page": "573",
+   "remarks": "SW 1/4 Sec. 11, B-36, T-1S; 6 acres"
+  },
+  {
+   "grantee": "Hazlewood, L C, et al",
+   "grantor": "The Ohio Oil Co.",
+   "kind": "Blanket Rel.",
+   "inst_date": "4 25 61",
+   "file_date": "5 1 61",
+   "file_time": "",
+   "book": "33",
+   "page": "477",
+   "remarks": "W 1/2 Sec. 19, B-36, T-1N; 200 acres"
+  },
+  {
+   "grantee": "Haynie, Velma",
+   "grantor": "F. D. Watson, et al",
+   "kind": "W. D.",
+   "inst_date": "9 1 60",
+   "file_date": "5 26 61",
+   "file_time": "",
+   "book": "85",
+   "page": "96",
+   "remarks": "Lot 10 & S 1/2 lot 9, B-C, North Addn."
+  },
+  {
+   "grantee": "Hatter, Audie Hughes",
+   "grantor": "A. H. Hughes",
+   "kind": "Q-C Deed",
+   "inst_date": "6 29 61",
+   "file_date": "7 26 61",
+   "file_time": "",
+   "book": "85",
+   "page": "516",
+   "remarks": "S 1/2 Sec. 43, B-A, B&C Survey"
+  }
+ ],
+ "notes": "Page 57, Reverse General Index to Deeds, Martin County, Texas. Handwritten; some words are uncertain. An ink blot covers part of the grantor on the Roscoe Hazlewood line. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1436,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

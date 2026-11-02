@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 448,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Hilley, et al, Grover C.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 15 61",
+   "file_date": "10 30 61",
+   "file_time": "",
+   "book": "35",
+   "page": "433",
+   "remarks": "SW/4 sec 27, B-35, T-1N, 160 acres"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Hilley, et al, James Edward, et ux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 15 61",
+   "file_date": "10 30 61",
+   "file_time": "",
+   "book": "35",
+   "page": "433",
+   "remarks": "160 acres"
+  },
+  {
+   "grantee": "Margaret Scharf, et vir",
+   "grantor": "Hills, et al, Laura Lyn",
+   "kind": "C/C of Judgment",
+   "inst_date": "11 2 61",
+   "file_date": "11 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "432",
+   "remarks": "S/2 sec 53, B-A, B+C, 320 acres"
+  },
+  {
+   "grantee": "Margaret Scharf, et vir",
+   "grantor": "Hills, et al, Benjamin F.",
+   "kind": "C/C of Judgment",
+   "inst_date": "11 2 61",
+   "file_date": "11 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "432",
+   "remarks": "320 acres"
+  },
+  {
+   "grantee": "Martin L. Williams, et al",
+   "grantor": "Williams, et al, R. Ken",
+   "kind": "Notice of Lis Pendens?",
+   "inst_date": "11 1 61",
+   "file_date": "11 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "445",
+   "remarks": "NW/4 sec 8, B-36, T-1S, 16? acres"
+  },
+  {
+   "grantee": "Ben Foster, et ux",
+   "grantor": "Winn, et ux, Fus K.",
+   "kind": "N.D.",
+   "inst_date": "11 1 61",
+   "file_date": "11 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "455",
+   "remarks": "Lot 5, B-12, ?"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Wellmeyer, J. E.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 21 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "499",
+   "remarks": "NW/4 sec 30, B-35, T-2N, 163.49 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Williams, et al, Odie",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "11 22 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "86",
+   "page": "570",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Williams, et al, Elizabeth H. Whitaker, deceased (Dorothy Whitaker, Trustee)",
+   "kind": "Ratification etc.",
+   "inst_date": "1 13 61",
+   "file_date": "11 25 61",
+   "file_time": "",
+   "book": "36",
+   "page": "34",
+   "remarks": "N/2 and SW/4 sec 4, B-35, T-2N"
+  },
+  {
+   "grantee": "Robinson Bros. Oil Prod.",
+   "grantor": "Wilson, J. E.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 27 61",
+   "file_date": "11 28 61",
+   "file_time": "",
+   "book": "36",
+   "page": "52",
+   "remarks": "SE/4 of SE/4 sec 2, B-35, T-1N, 40 acres"
+  },
+  {
+   "grantee": "I. B. Stewart, Sr., et ux",
+   "grantor": "Williams, et al, R. Ken",
+   "kind": "Rel O+G L",
+   "inst_date": "8 25 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "66",
+   "remarks": "NE/4 sec 1, B-37, T-1S"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Wilson, J. E.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "11 14 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "36",
+   "page": "108",
+   "remarks": "NE/4 of SE/4 sec 27, B-35, T-1N, 40 acres"
+  },
+  {
+   "grantee": "Juliette Inge Hadcott",
+   "grantor": "Williamson, Trustee, J. C.",
+   "kind": "Conveyance Overriding Royalty",
+   "inst_date": "9 1 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Wilkinson, et al, S. M.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 4 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "127",
+   "remarks": "NW/4 sec 2, B-36, T-1S, 160 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "Willess, et vir, Beatrice",
+   "kind": "Gas Royalty Agreement Unit Area",
+   "inst_date": "1 9 58",
+   "file_date": "12 16 61",
+   "file_time": "",
+   "book": "87",
+   "page": "93",
+   "remarks": "sec 33 and 40, B-36, T-1S, 1,294.50 acres"
+  },
+  {
+   "grantee": "Jack G. Wilkinson, et al",
+   "grantor": "Wilkinson, et ux, H. H.",
+   "kind": "N.D.",
+   "inst_date": "12 22 61",
+   "file_date": "12 26 61",
+   "file_time": "",
+   "book": "87",
+   "page": "119",
+   "remarks": "SE/4 sec 37, B-A, B+C, 160 acres"
+  }
+ ],
+ "notes": "Page number 59 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Has columns for description of land, acres, kind of instrument; no filing time column. Handwriting hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1977,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

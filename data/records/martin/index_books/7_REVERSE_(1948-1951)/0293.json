@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 293,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Taylor, C B",
+   "grantor": "J I White, htux",
+   "kind": "WD",
+   "inst_date": "11 17 47",
+   "file_date": "1 8 48",
+   "file_time": "",
+   "book": "53",
+   "page": "504",
+   "remarks": "NE/4 Sec 41, T-3-N; Blk 34"
+  },
+  {
+   "grantee": "Taylor, Ellis",
+   "grantor": "W. W. McClure",
+   "kind": "Min. D.",
+   "inst_date": "4 22 49",
+   "file_date": "4 25 49",
+   "file_time": "",
+   "book": "56",
+   "page": "231",
+   "remarks": "N/2 SW/4 Sec 69, Blk B; N/2 SW/4 Sec 70, Brc Sur."
+  },
+  {
+   "grantee": "Taylor, C.B.",
+   "grantor": "R. I. Foster",
+   "kind": "Rel of L",
+   "inst_date": "11 12 49",
+   "file_date": "11 17 49",
+   "file_time": "",
+   "book": "56",
+   "page": "629",
+   "remarks": "NE/4 Sec 41, Blk 34, T3N"
+  },
+  {
+   "grantee": "Taylor, Andrew M.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "97",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Talton, Jessie H.",
+   "grantor": "S. W. Wheeler, Jr",
+   "kind": "W.D.",
+   "inst_date": "10 17 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "238",
+   "remarks": "Lots 1, 2, 3 & 4, B-4, Lot 1, B-5, Belvue Addn"
+  },
+  {
+   "grantee": "Tarbet, ux, J. A.",
+   "grantor": "D. L. Rasberry, ux",
+   "kind": "W.D.",
+   "inst_date": "12 18 51",
+   "file_date": "12 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "395",
+   "remarks": "Lots 7 & 8, B-19, 1st Addn Asbury"
+  }
+ ],
+ "notes": "Page 27 of Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. Handwritten; some readings of descriptions are uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 774,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

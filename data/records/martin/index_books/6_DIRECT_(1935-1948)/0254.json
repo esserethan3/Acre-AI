@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 254,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. E. Stary",
+   "grantor": "The Pure Oil Company",
+   "kind": "Release",
+   "inst_date": "2 9 43",
+   "file_date": "2 13 43",
+   "file_time": "",
+   "book": "6",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. L. Cross",
+   "grantor": "The Pure Oil Company",
+   "kind": "Release",
+   "inst_date": "2 10 43",
+   "file_date": "2 15 43",
+   "file_time": "",
+   "book": "6",
+   "page": "568",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. W. White",
+   "grantor": "The Pure Oil Co.",
+   "kind": "Rel O L",
+   "inst_date": "8 11 43",
+   "file_date": "8 14 43",
+   "file_time": "",
+   "book": "8",
+   "page": "5-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mary R. Beal et al",
+   "grantor": "The Pure Oil Co.",
+   "kind": "Rel O L",
+   "inst_date": "10 25 43",
+   "file_date": "11 5 43",
+   "file_time": "",
+   "book": "8",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. P. Myrick",
+   "grantor": "The Pure Oil Co.",
+   "kind": "Rel O L",
+   "inst_date": "9 4 43",
+   "file_date": "11 13 43",
+   "file_time": "",
+   "book": "7",
+   "page": "438",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. E. Hazlewood",
+   "grantor": "The Pure Oil Co.",
+   "kind": "Rel O L",
+   "inst_date": "12 11 43",
+   "file_date": "10 16 44",
+   "file_time": "",
+   "book": "10",
+   "page": "572",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "H. T. Powell",
+   "grantor": "The Pure Oil Co.",
+   "kind": "Rel O L",
+   "inst_date": "12 11 43",
+   "file_date": "11 25 44",
+   "file_time": "",
+   "book": "11",
+   "page": "109",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mary C. Kelley",
+   "grantor": "The Pure Oil Co.",
+   "kind": "Rel O L",
+   "inst_date": "12 21 43",
+   "file_date": "11 25 44",
+   "file_time": "",
+   "book": "11",
+   "page": "124",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Milt Yater",
+   "grantor": "The Pure Oil Co.",
+   "kind": "Rel O L",
+   "inst_date": "11 6 44",
+   "file_date": "1 26 45",
+   "file_time": "",
+   "book": "12",
+   "page": "24",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 49, General Index to Deeds\u2014Grantors\u2014Martin County, Texas. All grantors are The Pure Oil Co./Company; rest of page blank. Dates are read as month day year, and some handwriting is uncertain (e.g. the grantee names and the 12 21 43 date).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 926,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

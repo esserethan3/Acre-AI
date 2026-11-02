@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a set of index entries. It is a printed subdivision/guide table for the surname section A-B-C (side tabs A, B, C), headed 'If the SURNAME for which you are searching DOES NOT APPEAR IN FULL under the appropriate section below, THEN LOOK on the PAGE INDICATED BY THE PROPER SUBDIVISION TABLE.' It has no Grantee/Grantor/Kind/Date/Book/Page columns. It lists surname subdivisions with page numbers (Aa-Ak p.1, Al p.3, Am-Aq p.5, Ar-Az p.7, Ba-BD p.9, Be p.11, Bi p.13, Bl p.15, Bo p.17, Br p.19, Bu p.21, By p.23, Ca p.25, Ce/Ch/Ci p.27, Cl p.29, Co p.31, Cr p.33, Cu p.35, Cy p.37, Firms and Corporations A-C p.39, Firms and Corporations B p.41). Handwritten notations of where names are indexed: Atlantic Rfg Co 39; Bexton(?), L. B. 47; Boone, Garrett (struck through, with 'all'/'oil' crossed out) 43. Firms A-C: Borden Variety(?) 45 (struck through), Continental Oil Co 39, Atlantic Rfg Co 39, Amerada Oil Co 39 (partly struck), Combined Oil Co 46(?), Basin Pipe Line Co 39, American Rep Corp 11(?). Firms B: British American Oil Prod. Co. 41, Brown & Wheeler Inc 41, Barnsdall Oil Company 40-E. These are handwritten cross-references, not ruled-line deed entries, so none are transcribed as rows.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 626,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

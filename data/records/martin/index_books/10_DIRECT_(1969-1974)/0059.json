@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 59,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Christie, Charles B., Dec'd",
+   "kind": "C/c Prob. Proceed.",
+   "inst_date": "12 20 72",
+   "file_date": "12 22 72",
+   "file_time": "",
+   "book": "146",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. Alan Reed, Trustee, et al",
+   "grantor": "Chappell, et al, Glenn H., Trustee",
+   "kind": "Deed of Convey.",
+   "inst_date": "1 1 73",
+   "file_date": "1 9 73",
+   "file_time": "",
+   "book": "146",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KKA Corporation",
+   "grantor": "Churchill, et al, William H., Jr., Co-Trustee",
+   "kind": "Assign.",
+   "inst_date": "2 1 73",
+   "file_date": "4 2 73",
+   "file_time": "",
+   "book": "147",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert E. Christensen, et al",
+   "grantor": "Christensen, Max H.",
+   "kind": "Assign.",
+   "inst_date": "9 17 73",
+   "file_date": "9 18 73",
+   "file_time": "",
+   "book": "149",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenberger, Inc.",
+   "grantor": "Chandler, James H.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "11 7 73",
+   "file_date": "11 13 73",
+   "file_time": "",
+   "book": "150",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Christensen, Max H.",
+   "kind": "Assign.",
+   "inst_date": "1 14 74",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "645",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45 at top left. Heading: Direct General Index to Deeds \u2013 Martin County, Texas. Grantee column in the filing section has no hour/minute columns. The 'Description of Land' column reads 'See Record' for every row; I put it in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 695,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

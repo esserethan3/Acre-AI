@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 51,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no entries. It is a blank printed form headed 'REVERSE GENERAL INDEX TO DEEDS - Martin County, Texas'. The columns printed on it are GRANTEE (Surname, Given Name), GRANTOR, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument, Date of Instrument (Month, Day, Year), Date of Filing (Month, Day, Year), Book, and Page. A handwritten '45' appears at the top left. The right edge shows index tabs and a few small handwritten marks, but none of them are entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5399,
+  "output_tokens": 215,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

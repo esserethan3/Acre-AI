@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 421,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young, Jack W.",
+   "grantor": "R. L. Corley",
+   "kind": "Assign.",
+   "inst_date": "3 2 70",
+   "file_date": "3 9 70",
+   "file_time": "",
+   "book": "124",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, Jack W.",
+   "grantor": "R. L. Corley, et ux",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "4 27 70",
+   "file_date": "5 7 70",
+   "file_time": "",
+   "book": "126",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, Jack W.",
+   "grantor": "R. L. Corley, et ux",
+   "kind": "Assign.",
+   "inst_date": "4 27 70",
+   "file_date": "5 7 70",
+   "file_time": "",
+   "book": "126",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yorke, et al, A. Jones",
+   "grantor": "Kelly Bell",
+   "kind": "Assign.",
+   "inst_date": "8 18 70",
+   "file_date": "9 2 70",
+   "file_time": "",
+   "book": "129",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yorke, et al, A. Jones",
+   "grantor": "Kelly Bell",
+   "kind": "Assign.",
+   "inst_date": "9 7 72",
+   "file_date": "10 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yorke, et al, A. Jones",
+   "grantor": "Kelly Bell",
+   "kind": "Assign.",
+   "inst_date": "9 7 72",
+   "file_date": "10 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et ux, Bobby",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "12 18 72",
+   "file_date": "1 24 73",
+   "file_time": "",
+   "book": "146",
+   "page": "531",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns; the first row's given name may read 'Jack H.' or 'Jack W.' (assumed W.). No struck-through lines. The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 752,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

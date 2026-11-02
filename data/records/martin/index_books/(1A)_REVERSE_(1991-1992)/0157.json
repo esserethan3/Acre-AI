@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 157,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "madison, etal, Jay",
+   "grantor": "Johnny Thomas Christon, Jr., etal",
+   "kind": "Builders Mech. Lien Contract and Mortgage",
+   "inst_date": "11 19 92",
+   "file_date": "11 23 92",
+   "file_time": "",
+   "book": "MEML 10",
+   "page": "377",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page numbered 17, headed 'Reverse General Index to Official Public Records \u2014 Martin County, Texas'. Only one entry on the page; the remaining ruled lines are blank. The given name in the grantee cell is hard to read (possibly 'Jay'). The kind of instrument is written in small hand and is partly illegible. The book column reads 'MEML' over '10'. Page has scanning noise and tab marks on the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 279,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

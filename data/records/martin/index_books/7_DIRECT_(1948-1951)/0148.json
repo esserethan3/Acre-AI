@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 148,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. H. Black Drilling Co.",
+   "grantor": "Humble Oil & Refining Co.",
+   "kind": "Assgn-O&G L",
+   "inst_date": "9 10 48",
+   "file_date": "10 20 48",
+   "file_time": "",
+   "book": "15",
+   "page": "171",
+   "remarks": "See Record (on Handstad); description: See Record"
+  },
+  {
+   "grantee": "C. M. Hanstad, et ux",
+   "grantor": "Humble Oil & Refining Co.",
+   "kind": "Rel-O&G L",
+   "inst_date": "10 12 48",
+   "file_date": "10 20 48",
+   "file_time": "",
+   "book": "15",
+   "page": "172",
+   "remarks": "description: See Record; acres: 278"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Hunt Oil Co.",
+   "kind": "Corrected Assgn-O&G L",
+   "inst_date": "11 29 48",
+   "file_date": "12 27 48",
+   "file_time": "",
+   "book": "15",
+   "page": "392",
+   "remarks": "Sw.19, B-35, T-2N"
+  },
+  {
+   "grantee": "Senaido Hernandez, Jus",
+   "grantor": "Hancock Mut. Life Ins. Co. - John",
+   "kind": "Rel-Lien",
+   "inst_date": "2 23 49",
+   "file_date": "3 3 49",
+   "file_time": "",
+   "book": "D/T 24",
+   "page": "159",
+   "remarks": "D/T in left margin; Sec.20, B-36, T-2N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Humble Oil & Refining Co",
+   "kind": "Agree R/W",
+   "inst_date": "7 26 50",
+   "file_date": "7 31 50",
+   "file_time": "",
+   "book": "58",
+   "page": "481",
+   "remarks": "NW/4 + SW/4 of Sec 19, B-36 & Sec 18, B-36, T-1S"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Humble Oil & Refining Co",
+   "kind": "Agree consent",
+   "inst_date": "10 9 50",
+   "file_date": "10 12 50",
+   "file_time": "",
+   "book": "59",
+   "page": "348",
+   "remarks": "SW/4, Sec 48, B-37, T-1N; SE/4, Sec 47, B-37, T-1N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Humble Oil & Refining Co",
+   "kind": "Agree consent",
+   "inst_date": "10 9 50",
+   "file_date": "10 12 50",
+   "file_time": "",
+   "book": "59",
+   "page": "350",
+   "remarks": "Sec 13, B-37, T-1S"
+  },
+  {
+   "grantee": "York & Harper, Inc.",
+   "grantor": "Holland Oil Company",
+   "kind": "Assign",
+   "inst_date": "11 20 50",
+   "file_date": "12 13 50",
+   "file_time": "",
+   "book": "20",
+   "page": "203",
+   "remarks": "Ptn of Sec 16, B-37, T-1S"
+  },
+  {
+   "grantee": "Lenorah Gin Co",
+   "grantor": "Hardwicke-Etter Co",
+   "kind": "Release C/M",
+   "inst_date": "12 21 50",
+   "file_date": "12 29 50",
+   "file_time": "",
+   "book": "60",
+   "page": "292",
+   "remarks": ""
+  },
+  {
+   "grantee": "M. D. Bryant, et al",
+   "grantor": "Humble Oil & Refining Co",
+   "kind": "Release",
+   "inst_date": "12 21 50",
+   "file_date": "5 3 51",
+   "file_time": "",
+   "book": "21",
+   "page": "554",
+   "remarks": "NE/4 of SW/4, Sec 34, B-35, T-1N"
+  },
+  {
+   "grantee": "Charlie Cravens, et ux",
+   "grantor": "Humble Oil & Refining Co",
+   "kind": "Partial O&G L",
+   "inst_date": "8 23 51",
+   "file_date": "9 6 51",
+   "file_time": "",
+   "book": "23",
+   "page": "247",
+   "remarks": "N/2 of SW/4, Sec 14, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 105, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Handwritten. Page has no time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1323,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

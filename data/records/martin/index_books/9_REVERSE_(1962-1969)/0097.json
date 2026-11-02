@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 97,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Davis, et al, Claude",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "NW/4 Sec. 42, Blk. 36, T-1N; 162.0 acres"
+  },
+  {
+   "grantee": "Davis, et al, Claude",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Maggie E.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Bert",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "7 17 68",
+   "file_date": "7 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "7 29 68",
+   "file_date": "7 31 68",
+   "file_time": "",
+   "book": "114",
+   "page": "477",
+   "remarks": "N/2 Sec. 35, Blk. 35, T-1N"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 20 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "7 11 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 18 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "162",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "Alpine Oil Co., et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "7 8 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "7 30 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, Monroe",
+   "grantor": "Estate of Russell Maguire, et al",
+   "kind": "Release",
+   "inst_date": "6 10 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "305",
+   "remarks": "SE/4 Sec. 20, Blk. 34, T-3N; 162 acres"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "9 11 68",
+   "file_date": "10 24 68",
+   "file_time": "",
+   "book": "116",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "Otto Albers, et al",
+   "kind": "Assign.",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "Fred M. Cassidy, et al",
+   "kind": "Assign.",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "George Powell, et ux",
+   "kind": "Ratification of Lease",
+   "inst_date": "12 3 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "J. E. Graham",
+   "kind": "Ratification",
+   "inst_date": "12 18 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "351",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 63 at top right. Cottco Universal Index No. 14. Columns: Description of Land or Addition, No. of Acres, Kind of Instrument. No filing time column. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1841,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

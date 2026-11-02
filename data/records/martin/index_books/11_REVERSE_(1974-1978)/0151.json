@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 151,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Golden, et al, Samuel",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial assign. O+G+L",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Goldstein, et al, Frederic J.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial assign. O+G+L",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Goldstein, et al, Joseph M.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial assign. O+G+L",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page heading: Reverse General Index to Deeds, Martin County, Texas; page number 41 at top right. Only three lines are filled in; the rest is blank. The page has no hour/minute columns. The kind of instrument is hard to read and is given as my best reading. The surname 'Golden' is uncertain (could be 'Golder'). The given name 'Frederic' is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 467,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

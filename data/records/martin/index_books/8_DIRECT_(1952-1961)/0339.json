@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 339,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Federal National Petroleum Co",
+   "grantor": "Pipes, etal John R., trustee",
+   "kind": "Assgn.",
+   "inst_date": "8 25 61",
+   "file_date": "8 30 61",
+   "file_time": "",
+   "book": "34",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert M. Leibrock",
+   "grantor": "Pinkerton, Tom O.",
+   "kind": "Assign O & G L",
+   "inst_date": "11 30 61",
+   "file_date": "12 27 61",
+   "file_time": "",
+   "book": "36",
+   "page": "235",
+   "remarks": "N 1/4 Sec 30, B-36, T-1S, 160 acres"
+  }
+ ],
+ "notes": "Page number 73 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only two entries; the rest of the page is blank. Grantee on the first line is hard to read (possibly 'Federal National Petroleum Co'). The 'kind' on line 2 is read as 'Assign O & G L' and is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 346,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

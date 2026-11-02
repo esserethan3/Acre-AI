@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 124,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eoff, Ervin, oil Unit \"A\"",
+   "grantor": "Citation oil & Gas Corp.",
+   "kind": "Declaration of unit",
+   "inst_date": "1 16 85",
+   "file_date": "1 29 85",
+   "file_time": "",
+   "book": "251",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enriquez, et ux Cayetano S.",
+   "grantor": "Darrell Pallock, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 11 86",
+   "file_date": "12 17 86",
+   "file_time": "",
+   "book": "279",
+   "page": "642",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Boley B.",
+   "grantor": "Tamarack Petroleum Co., Inc., etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Mark C.",
+   "grantor": "Tamarack Petroleum Co. Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Boley B.",
+   "grantor": "Tamarack Petroleum Co. Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Mark C.",
+   "grantor": "Tamarack Petroleum Co. Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Boley B.",
+   "grantor": "Tamarack Petroleum Co., Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Mark C.",
+   "grantor": "Tamarack Petroleum Co., Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Boley B.",
+   "grantor": "Tamarack Petroleum Co., Inc etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Mark C.",
+   "grantor": "Tamarack Petroleum Co., Inc etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Boley B.",
+   "grantor": "Tamarack Petroleum Co., Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Mark C.",
+   "grantor": "Tamarack Petroleum Co. Inc. etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Boley B.",
+   "grantor": "Tamarack Petroleum Co. Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Mark C.",
+   "grantor": "Tamarack Petroleum Co. Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Boley B.",
+   "grantor": "Tamarack Petroleum Co. Inc. etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Mark C.",
+   "grantor": "Tamarack Petroleum Co. Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Boley B.",
+   "grantor": "Tamarack Petroleum Co. Inc, etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al Mark C.",
+   "grantor": "Tamarack Petroleum Co. Inc etal",
+   "kind": "assign Int OG&L",
+   "inst_date": "4 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eoff, etal Genevieve",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "unit agr",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7 of Reverse General Index to Deeds, Martin County, Texas. The columns are Grantee (surname and given name), Grantor, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book and Page. The remaining lines are blank. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2144,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

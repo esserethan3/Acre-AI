@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 379,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "J. Fillmore Ely, et al",
+   "kind": "Waiver + Agreement",
+   "inst_date": "9 1 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "277",
+   "remarks": "S1/2 of NW1/4 Sec. 17, B-36, T-1N"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord Lease",
+   "inst_date": "6 30 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "278",
+   "remarks": ""
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "Effie Cora Cave, et al",
+   "kind": "Ratification",
+   "inst_date": "7 12 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "282",
+   "remarks": "S1/2 Sec. 9, B-35, T-3N"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "Arthur Blagrave",
+   "kind": "Tenant's consent agreement",
+   "inst_date": "8 10 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "286",
+   "remarks": "N1/2 + SW1/4 Sec. 32, B-34, T-3N"
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Robert B. Eidson, et al",
+   "kind": "O&G Lse",
+   "inst_date": "9 8 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "338",
+   "remarks": "N1/2 Sec. 21, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Shelly Oil Co.",
+   "grantor": "Jefferson Davis",
+   "kind": "Assgn. O&G L",
+   "inst_date": "5 4 61",
+   "file_date": "10 14 61",
+   "file_time": "",
+   "book": "35",
+   "page": "360",
+   "remarks": "SE1/4 Sec. 7 + NE1/4 Sec. 14, B-37, T-2N"
+  },
+  {
+   "grantee": "Shelly Oil Co.",
+   "grantor": "Jefferson Davis",
+   "kind": "Assgn. O&G L",
+   "inst_date": "5 26 61",
+   "file_date": "10 14 61",
+   "file_time": "",
+   "book": "35",
+   "page": "361",
+   "remarks": "SE1/4 Sec. 7 + NE1/4 Sec. 14, B-37, T-2N"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Raymond Growler, et ux",
+   "kind": "Renewal O&G Mx",
+   "inst_date": "8 24 61",
+   "file_date": "10 14 61",
+   "file_time": "",
+   "book": "35",
+   "page": "362",
+   "remarks": "E1/2 of S 126 ac. of Sec. 5, B-36, T-1N; 63 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Leo O. Rogers",
+   "kind": "O&G Mx",
+   "inst_date": "6 15 61",
+   "file_date": "10 19 61",
+   "file_time": "",
+   "book": "35",
+   "page": "380",
+   "remarks": "Re-filed; Sec. 42, B-36, T-2N; 645 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "R. K. Patterson, et al",
+   "kind": "Assgn. O&G L",
+   "inst_date": "6 23 61",
+   "file_date": "10 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "427",
+   "remarks": "W1/2 of NW1/4 + E1/2 of NE1/4 Sec. 3, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "R. K. Patterson, et al",
+   "kind": "Assgn. O&G L",
+   "inst_date": "6 16 61",
+   "file_date": "10 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "428",
+   "remarks": "S1/2 Sec. 21, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Santiago Oil + Gas Co.",
+   "grantor": "Lester Blocox, et ux",
+   "kind": "O&G Mx",
+   "inst_date": "10 23 61",
+   "file_date": "11 1 61",
+   "file_time": "",
+   "book": "35",
+   "page": "445",
+   "remarks": "W1/2 of SE1/4, E1/2 of SW1/4 + SE1/4 of NW1/4 Sec. 10, B-34, T-3N; 200 acres"
+  },
+  {
+   "grantee": "Santiago Oil + Gas Co.",
+   "grantor": "Lester Blocox, et ux",
+   "kind": "O&G Mx",
+   "inst_date": "10 23 61",
+   "file_date": "11 1 61",
+   "file_time": "",
+   "book": "35",
+   "page": "447",
+   "remarks": "W1/2 of SW1/4 Sec. 10 + SE1/4 Sec. 9, B-34, T-3N; 280 acres"
+  },
+  {
+   "grantee": "Socony Mobil Co.",
+   "grantor": "Amicable Life Ins. Co.",
+   "kind": "Subord",
+   "inst_date": "7 25 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "35",
+   "page": "454",
+   "remarks": "N1/2 Sec. 35, B-35, T-2N"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Roscoe Hazlewood, et ux",
+   "kind": "O&G Mx",
+   "inst_date": "9 19 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "464",
+   "remarks": "W1/2 of SW1/4 Sec. 34, B-37, T-1N; 83.95 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Reuben R. Parker",
+   "kind": "O&G Mx",
+   "inst_date": "9 19 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "466",
+   "remarks": "E1/2 of SW1/4 Sec. 34, B-37, T-1N; 83.95 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "J. C. Hale, Ind. + Executor",
+   "kind": "O&G Mx",
+   "inst_date": "10 23 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "468",
+   "remarks": "NE1/4 Sec. 28 + NW1/4 Sec. 27, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "J. C. Hale, Ind. + Executor",
+   "kind": "O&G Mx",
+   "inst_date": "10 23 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "469",
+   "remarks": "N1/2 Sec. 33, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co.",
+   "grantor": "R. K. Patterson, et al",
+   "kind": "Assgn. O&G L",
+   "inst_date": "10 20 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "485",
+   "remarks": "Sec. 22, B-35, T-3N"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Co.",
+   "grantor": "N. A. Kaerli, et ux",
+   "kind": "Deposition Stipulation Pay Royalty Agreement",
+   "inst_date": "10 31 61",
+   "file_date": "11 10 61",
+   "file_time": "",
+   "book": "35",
+   "page": "527",
+   "remarks": "N1/2 Sec. 7, B-36, T-1S"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "Beatrice B. Willis, et vir",
+   "kind": "Dist. order",
+   "inst_date": "1 9 58",
+   "file_date": "12 16 61",
+   "file_time": "",
+   "book": "87",
+   "page": "93",
+   "remarks": "Sec. 33+40, B-36, T-1S; 1294.50 acres"
+  }
+ ],
+ "notes": "Page number 80 at top left. Heading 'DIRECT' struck out and replaced with 'REVERSE'; GRANTEE/GRANTOR headings corrected by hand. Handwriting is hard to read, so several entries are uncertain. Land descriptions and acreage are placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2771,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

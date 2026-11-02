@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 102,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Flanagan, Mary Frances, Ex Parte",
+   "kind": "C.C. Rev. Dist",
+   "inst_date": "5 8 45",
+   "file_date": "5 8 45",
+   "file_time": "",
+   "book": "51",
+   "page": "286-288",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Shell Pipe Line Co.",
+   "grantor": "Flowergrove Ind. School Dist",
+   "kind": "R-of-W",
+   "inst_date": "8 3 45",
+   "file_date": "8 30 45",
+   "file_time": "",
+   "book": "51",
+   "page": "373-74",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. B. McKaskle",
+   "grantor": "Foster, R.D.",
+   "kind": "Rel. V.L.",
+   "inst_date": "10 5 40",
+   "file_date": "10 8 45",
+   "file_time": "",
+   "book": "52",
+   "page": "182",
+   "remarks": "SW/4 Sec. 34 Blk 35 Twp 1-N."
+  },
+  {
+   "grantee": "Margaret Mundlock",
+   "grantor": "Flannagan, Curtis et al",
+   "kind": "2.C.D.",
+   "inst_date": "10 25 45",
+   "file_date": "12 8 45",
+   "file_time": "",
+   "book": "50",
+   "page": "438-439",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Mrs. Nora Taylor",
+   "grantor": "Flanagan, Lila",
+   "kind": "2 C D",
+   "inst_date": "10 16 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "50",
+   "page": "489",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "S. J. Foreman",
+   "grantor": "Foreman, Dave et ux",
+   "kind": "W.D.",
+   "inst_date": "12 21 45",
+   "file_date": "12 31 45",
+   "file_time": "",
+   "book": "52",
+   "page": "239-41",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "V. E. Jones + Robt. Sneed",
+   "grantor": "Ford, W. E. et ux",
+   "kind": "W.D.",
+   "inst_date": "4 12 46",
+   "file_date": "4 15 46",
+   "file_time": "",
+   "book": "51",
+   "page": "528-529",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Norris H. Sneed",
+   "grantor": "Forrest, C.C. et ux",
+   "kind": "W.D.",
+   "inst_date": "12 31 46",
+   "file_date": "1 29 47",
+   "file_time": "",
+   "book": "54",
+   "page": "50-1",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Farmers Home Adm.",
+   "grantor": "Flowers, et ux, Ralph L.",
+   "kind": "Assignment of Income",
+   "inst_date": "7 2 47",
+   "file_date": "7 8 47",
+   "file_time": "",
+   "book": "12",
+   "page": "615-17",
+   "remarks": ""
+  },
+  {
+   "grantee": "Grover Springer et al",
+   "grantor": "Fleming, A.C. et ux",
+   "kind": "W.D.",
+   "inst_date": "8 7 47",
+   "file_date": "8 9 47",
+   "file_time": "",
+   "book": "53",
+   "page": "285",
+   "remarks": "See orig."
+  },
+  {
+   "grantee": "S. J. Foreman",
+   "grantor": "Foreman, Dave et al",
+   "kind": "W.D.",
+   "inst_date": "5 23 47",
+   "file_date": "8 28 47",
+   "file_time": "",
+   "book": "53",
+   "page": "318",
+   "remarks": "Field notes"
+  },
+  {
+   "grantee": "A. B. Brown et ux",
+   "grantor": "Froman, et al (Trustees), Walter",
+   "kind": "Corr. Q.C.D.",
+   "inst_date": "6 17 47",
+   "file_date": "9 2 47",
+   "file_time": "",
+   "book": "53",
+   "page": "327",
+   "remarks": "NW/4 Sec 5 - Blk 34 Twp 2-N - Field Notes"
+  },
+  {
+   "grantee": "Jim Tom",
+   "grantor": "Farrish, C.C.",
+   "kind": "WD",
+   "inst_date": "10 17 47",
+   "file_date": "10 20 47",
+   "file_time": "",
+   "book": "53",
+   "page": "385-6",
+   "remarks": "77 ac. of the S end of E/2 NW/4 of Sec. 46 Blk 36 Twp 1-S"
+  },
+  {
+   "grantee": "W. B. Collins",
+   "grantor": "Forester, E.H. et ux",
+   "kind": "O.G.M.L.",
+   "inst_date": "10 3 47",
+   "file_date": "10 24 47",
+   "file_time": "",
+   "book": "13",
+   "page": "195-99",
+   "remarks": "W/2 Sec 6, Blk 34 Twp 2-N. T&P Ry Co."
+  }
+ ],
+ "notes": "Page 22, General Index to Deeds\u2014Grantors, Martin County, Texas. Surnames F (Fl\u2013Fo). The Flowergrove line has a flourish stroke but is not struck out. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1556,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

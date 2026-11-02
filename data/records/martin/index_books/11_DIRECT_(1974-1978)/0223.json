@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 223,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed index form (Cotton Universal Index No. 1-4, The Ott Index Company, Columbus, Ohio) headed 'First Search Frequently Occurring Names Below'. It has ruled lines in columns 1-4 with PAGE columns, plus a Key Table for Mixed Names covering L, Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q and R with page references. There are no handwritten or typed entries and no grantor, grantee, instrument, date, book or page data on any line. A side tab reads 'L to R, Corporations, Firms and Special'. The footer reads 'Assign additional set out Names to succeeding ODD numbered pages'. The scan has dark noise along the top edge and punch holes on the left.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 276,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

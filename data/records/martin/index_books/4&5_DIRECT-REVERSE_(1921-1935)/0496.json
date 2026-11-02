@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 496,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "Earl Baker et ux",
+   "kind": "W D",
+   "inst_date": "Dec 18 33",
+   "file_date": "Jan 5 34",
+   "file_time": "3 Pm",
+   "book": "37",
+   "page": "105-6",
+   "remarks": "Pt Sec 14-36-1D"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "I. T. Graves",
+   "kind": "Ext Ag",
+   "inst_date": "Jan 10 34",
+   "file_date": "Jan 11 34",
+   "file_time": "8 am",
+   "book": "37",
+   "page": "122-3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "E. H. Marrow",
+   "kind": "Ext Lien",
+   "inst_date": "Jan 5 34",
+   "file_date": "Jan 17 34",
+   "file_time": "3 03 Pm",
+   "book": "37",
+   "page": "140-41",
+   "remarks": "SW 1/4 11-37-1B"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "J. C. Brothers d-ux",
+   "kind": "Part Deed",
+   "inst_date": "Dec 20 33",
+   "file_date": "Feb 6 34",
+   "file_time": "9 am",
+   "book": "37",
+   "page": "200-202",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vance, J. Turner",
+   "grantor": "J. R. Vance",
+   "kind": "P of Atty",
+   "inst_date": "Apr 16 34",
+   "file_date": "Apr 19 34",
+   "file_time": "11 30 am",
+   "book": "37",
+   "page": "440-",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "Federal Land Bk",
+   "kind": "Assn of Lien",
+   "inst_date": "Jan 23 34",
+   "file_date": "July 12 34",
+   "file_time": "2 30 Pm",
+   "book": "37",
+   "page": "589-91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vance, J. R. Et al",
+   "grantor": "J. A. Zimmerman",
+   "kind": "Ext",
+   "inst_date": "Oct 11 34",
+   "file_date": "Oct 11 34",
+   "file_time": "5 Pm",
+   "book": "38",
+   "page": "121-2",
+   "remarks": "Pt Sec 22-36-1D"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "J. D. Hall",
+   "kind": "Ext",
+   "inst_date": "Sept 7 34",
+   "file_date": "Sept 16 34",
+   "file_time": "9 am",
+   "book": "38",
+   "page": "123-4",
+   "remarks": "Lots 9-10 Blk 30"
+  },
+  {
+   "grantee": "Vance, J. R. et al",
+   "grantor": "H. M. McReynolds",
+   "kind": "Ext DL",
+   "inst_date": "Nov 19 34",
+   "file_date": "Nov 20 34",
+   "file_time": "8 am",
+   "book": "38",
+   "page": "166-7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "W. W. Eakin",
+   "kind": "W D",
+   "inst_date": "July 22 35",
+   "file_date": "Aug 10 35",
+   "file_time": "10 30 am",
+   "book": "38",
+   "page": "574",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "H. M. McReynolds",
+   "kind": "W D",
+   "inst_date": "Nov 6 35",
+   "file_date": "Nov 7 35",
+   "file_time": "3 Pm",
+   "book": "39",
+   "page": "160-61",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014REVERSE; columns on this page are Grantee then Grantor. One line (R. P. Martin, Ext DL, inst Mar 13 35, filed June 14 35 9 am, Book 38) is struck through and was omitted. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1256,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

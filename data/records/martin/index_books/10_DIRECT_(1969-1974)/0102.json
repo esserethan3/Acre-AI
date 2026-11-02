@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 102,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Derrell H. Froman, et ux",
+   "grantor": "DePauw, et al, John",
+   "kind": "W.D.",
+   "inst_date": "4 13 73",
+   "file_date": "4 19 73",
+   "file_time": "",
+   "book": "147",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston, et al",
+   "grantor": "DePauw, et al, John",
+   "kind": "Transfer Vend. Lien",
+   "inst_date": "4 19 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "133",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "County of Martin",
+   "grantor": "DePauw, et al, John",
+   "kind": "R/W Esmt.",
+   "inst_date": "5 3 73",
+   "file_date": "5 10 73",
+   "file_time": "",
+   "book": "148",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "DePauw, et al, John",
+   "kind": "Assign. of Lien",
+   "inst_date": "5 9 73",
+   "file_date": "5 21 73",
+   "file_time": "",
+   "book": "148",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "DePauw, et al, John",
+   "kind": "Assign. of Lien",
+   "inst_date": "5 9 73",
+   "file_date": "5 21 73",
+   "file_time": "",
+   "book": "148",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K C M Company",
+   "grantor": "Denton, et al, Lillie L.",
+   "kind": "O&G L",
+   "inst_date": "5 15 73",
+   "file_date": "6 1 73",
+   "file_time": "",
+   "book": "148",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans Land Board of the State of Texas",
+   "grantor": "DePauw, et al, John",
+   "kind": "W.D.",
+   "inst_date": "5 22 73",
+   "file_date": "6 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans Land Board of the State of Texas",
+   "grantor": "DePauw, et al, John",
+   "kind": "W.D.",
+   "inst_date": "5 22 73",
+   "file_date": "6 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elmo E. Eoff, et ux",
+   "grantor": "DePauw, et al, John",
+   "kind": "W.D. with V.L.",
+   "inst_date": "2 9 73",
+   "file_date": "7 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "869",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tri-Service Drilling Co.-a Corp.",
+   "grantor": "Denton, et al, Lillie L.",
+   "kind": "O&G L",
+   "inst_date": "2 15 73",
+   "file_date": "8 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. H. Kluge, et al",
+   "grantor": "Dennis, et al, Robert L.",
+   "kind": "Contract",
+   "inst_date": "8 20 73",
+   "file_date": "8 22 73",
+   "file_time": "",
+   "book": "149",
+   "page": "?",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Primitivo Guerrero",
+   "grantor": "DePauw, et al, John",
+   "kind": "W D",
+   "inst_date": "12 29 72",
+   "file_date": "9 6 73",
+   "file_time": "",
+   "book": "149",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ernest W. Beam",
+   "grantor": "DePauw, et al, John",
+   "kind": "Easement",
+   "inst_date": "9 26 73",
+   "file_date": "10 26 73",
+   "file_time": "",
+   "book": "150",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. E. Beam, et ux",
+   "grantor": "DePauw, et al, Mary Indiv. Exec.",
+   "kind": "Release of Lien",
+   "inst_date": "10 23 73",
+   "file_date": "11 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. E. Beam, et ux",
+   "grantor": "DePauw, et al, Est. of John by Mary McWhirter, Trustee",
+   "kind": "Release of Lien",
+   "inst_date": "10 23 73",
+   "file_date": "11 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown Inc.",
+   "grantor": "Dixon, et al, Mary McWhirter",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres (blank). Page filing time column absent. Row 11 page number is partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1648,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

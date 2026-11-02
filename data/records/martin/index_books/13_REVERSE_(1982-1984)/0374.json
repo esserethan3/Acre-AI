@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 374,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rama, et al, Joe C",
+   "grantor": "Joe C. Rama, et al",
+   "kind": "Rel Install Contract assign & agree",
+   "inst_date": "6 4 82",
+   "file_date": "6 28 82",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rama, etal, Mary C",
+   "grantor": "Joe C. Rama, et al",
+   "kind": "Rel Install Contract assign & agree",
+   "inst_date": "6 4 82",
+   "file_date": "6 28 82",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Radford, etal, Vicky C",
+   "grantor": "McCarthy & Mickelson, Inc",
+   "kind": "Overriding Roy",
+   "inst_date": "8 5 82",
+   "file_date": "8 9 82",
+   "file_time": "",
+   "book": "219",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramstad, Allen",
+   "grantor": "Edmund J. Lebick, Jr",
+   "kind": "W.D.",
+   "inst_date": "12 10 82",
+   "file_date": "1 7 82",
+   "file_time": "",
+   "book": "223",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, et ux, Luciano",
+   "grantor": "Reynaldo (Randy) Ramos",
+   "kind": "Deed",
+   "inst_date": "5 16 83",
+   "file_date": "5 18 83",
+   "file_time": "",
+   "book": "228",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rainey, George H.",
+   "grantor": "Jet Oil Co.",
+   "kind": "Assign of O/R Int",
+   "inst_date": "4 1 78",
+   "file_date": "5 27 83",
+   "file_time": "",
+   "book": "228",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rainey, George H.",
+   "grantor": "Jet Oil Co.",
+   "kind": "Assign of O/R Int",
+   "inst_date": "1 1 83",
+   "file_date": "5 27 83",
+   "file_time": "",
+   "book": "228",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rainey, etal, George H.",
+   "grantor": "Jet Oil Co etal",
+   "kind": "Correct assign",
+   "inst_date": "5 19 83",
+   "file_date": "5 27 83",
+   "file_time": "",
+   "book": "228",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsland, etal, R. J.",
+   "grantor": "J. C. Barnes Jr, Trustee, etal",
+   "kind": "Dist Deed",
+   "inst_date": "1 17 82",
+   "file_date": "7 19 83",
+   "file_time": "",
+   "book": "230",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsland, etal, J. Barnes",
+   "grantor": "J. C. Barnes Jr, Trustee, etal",
+   "kind": "Dist Deed",
+   "inst_date": "1 17 82",
+   "file_date": "7 19 83",
+   "file_time": "",
+   "book": "230",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsland, etal, R. J., Jr.",
+   "grantor": "J. C. Barnes Jr, Trustee, etal",
+   "kind": "Dist Deed",
+   "inst_date": "1 17 82",
+   "file_date": "7 19 83",
+   "file_time": "",
+   "book": "230",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ragsdale, Michelle A.",
+   "grantor": "N.C. Dragisic, Co-Indep, Exec & Co-Trustee, et al",
+   "kind": "Assign of O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ragsdale, Michelle A.",
+   "grantor": "N.C. Dragisic, Co-Indep, Exec & Co-Trustee, et al",
+   "kind": "Assign of O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ragsdale, Michelle A.",
+   "grantor": "N.C. Dragisic, Co-Indep., Exec & Co-Trustee, et al",
+   "kind": "Assign of O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ragsdale, Michelle A.",
+   "grantor": "N.C. Dragisic, Co-Indep, Exec & Co-Trustee, et al",
+   "kind": "Assign of O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsey, et ux, W. L.",
+   "grantor": "Carolyn E. Stone",
+   "kind": "W.D.",
+   "inst_date": "2 22 84",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raddy, Lena",
+   "grantor": "Hiser Hotel, et al",
+   "kind": "S/C Deed",
+   "inst_date": "2 7 84",
+   "file_date": "3 1 84",
+   "file_time": "",
+   "book": "237",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ragsdale, Michelle A.",
+   "grantor": "N.C. Dragisic, Co-Indep Exec, etal",
+   "kind": "Assign of O/R",
+   "inst_date": "2 27 84",
+   "file_date": "4 5 84",
+   "file_time": "",
+   "book": "239",
+   "page": "83",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 87. Heading: Reverse General Index to Deeds, Martin County, Texas. First line (Rama, etal Joe C / First Natl Bank Stanton, Rel, 5 18 82, filed 5 28 82) is struck through and marked Error, so omitted. Description column 'See Record' on all lines; handwriting is uncertain in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2023,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

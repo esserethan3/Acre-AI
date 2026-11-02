@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 140,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Richard S. Brooks",
+   "grantor": "Fasken, David",
+   "kind": "Assigs.",
+   "inst_date": "5 15 68",
+   "file_date": "5 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Farah, et al, Wm. F.",
+   "kind": "Dunghead Gas Contract",
+   "inst_date": "5 6 68",
+   "file_date": "7 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "269",
+   "remarks": "NE/4 sec 22, Blk-35, T-1N"
+  },
+  {
+   "grantee": "Dora Rane Halsey",
+   "grantor": "Fasken, David",
+   "kind": "Release",
+   "inst_date": "7 3 68",
+   "file_date": "7 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "353",
+   "remarks": "SE/4 of sec. 24, Blk. 36-T-3-N"
+  },
+  {
+   "grantee": "E. H. Chandler, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "45",
+   "remarks": "E/2 sec 74, Blk B, B+C"
+  },
+  {
+   "grantee": "E. H. Chandler, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "46",
+   "remarks": "sec 28, Blk-35, T-3N"
+  },
+  {
+   "grantee": "E. H. Chandler, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "47",
+   "remarks": "sec 29, Blk 35, T-3N"
+  },
+  {
+   "grantee": "E. H. Chandler, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "48",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. H. Chandler, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "49",
+   "remarks": "sec 31, Blk 35, T-3N"
+  },
+  {
+   "grantee": "E. B. Halcomb, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "50",
+   "remarks": "SE/4, SW/4 and NW/4 sec 67, Blk A, B+C"
+  },
+  {
+   "grantee": "Elma L. Slaughter, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "51",
+   "remarks": "E/2 sec 74, Blk B, B+C"
+  },
+  {
+   "grantee": "Elma L. Slaughter, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "52",
+   "remarks": "sec 28, Blk-35, T-3N"
+  },
+  {
+   "grantee": "Elma L. Slaughter, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "53",
+   "remarks": "sec 29, Blk-35, T-3N"
+  },
+  {
+   "grantee": "Elma L. Slaughter, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "54",
+   "remarks": "sec 30, Blk-35, T-3N"
+  },
+  {
+   "grantee": "Elma L. Slaughter, et al",
+   "grantor": "Fasken, David",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "55",
+   "remarks": "sec 31, Blk-35, T-3N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Farah, et al, Williams F.",
+   "kind": "Dunghead Gas Contract",
+   "inst_date": "7 11 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mildred M. Dutz",
+   "grantor": "Favrot, et al, Estate of Lawrence H., Dec'd",
+   "kind": "Mineral Deed",
+   "inst_date": "9 20 68",
+   "file_date": "9 26 68",
+   "file_time": "",
+   "book": "115",
+   "page": "392",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mildred M. Dutz",
+   "grantor": "Favrot, et al, Johanna a.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 20 68",
+   "file_date": "9 26 68",
+   "file_time": "",
+   "book": "115",
+   "page": "392",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Favrot, Lawrence H. Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "4 20 67",
+   "file_date": "10 14 68",
+   "file_time": "",
+   "book": "116",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Fasken, David",
+   "kind": "Release",
+   "inst_date": "11 7 68",
+   "file_date": "11 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "57",
+   "remarks": "NW/4 sec 14, Blk 7, University Lands"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Fasken, David",
+   "kind": "Release",
+   "inst_date": "11 7 68",
+   "file_date": "11 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "58",
+   "remarks": "SW/4 sec 14, Blk 7, University Lands"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas; page number 15. Columns include Description of Land, No. of Acres or Lot & Blk (blank); no filing time column. Descriptions placed in remarks. Handwriting is hard to read; spellings such as Fasken/Farah/Favrot are best readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2242,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

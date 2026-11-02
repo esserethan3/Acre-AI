@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 33,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brubeck, etal, W.E.",
+   "grantor": "R.K. Petroleum Corp",
+   "kind": "Assign",
+   "inst_date": "10 23 70",
+   "file_date": "11 6 70",
+   "file_time": "",
+   "book": "130",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brubeck, etal, W.E.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign",
+   "inst_date": "12 4 70",
+   "file_date": "12 16 70",
+   "file_time": "",
+   "book": "131",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brubeck, etal, W.E.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign",
+   "inst_date": "12 1 70",
+   "file_date": "1 4 71",
+   "file_time": "",
+   "book": "132",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brubeck, etal, W.E.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "2 25 71",
+   "file_date": "3 9 71",
+   "file_time": "",
+   "book": "134",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brubeck, etal, W.E.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "12 8 70",
+   "file_date": "3 16 71",
+   "file_time": "",
+   "book": "134",
+   "page": "270",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brubeck, etal, W.E.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "3 10 71",
+   "file_date": "3 17 71",
+   "file_time": "",
+   "book": "134",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brubeck, etal, W.E.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "6 9 71",
+   "file_date": "7 13 71",
+   "file_time": "",
+   "book": "137",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brubeck, etal, W.E.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "7 1 71",
+   "file_date": "7 16 71",
+   "file_time": "",
+   "book": "137",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruner, etal, Shirley Laverne",
+   "grantor": "Amoco Production Co.",
+   "kind": "Release",
+   "inst_date": "10 13 71",
+   "file_date": "10 18 71",
+   "file_time": "",
+   "book": "139",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruner, etal, Shirley",
+   "grantor": "Donna J. Sawyer, etal",
+   "kind": "Agree.",
+   "inst_date": "11 3 71",
+   "file_date": "11 5 71",
+   "file_time": "",
+   "book": "139",
+   "page": "941",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, Earl R.",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Assign. Bill of Sale",
+   "inst_date": "1 1 73",
+   "file_date": "3 22 73",
+   "file_time": "",
+   "book": "147",
+   "page": "795",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruce, etal, In Re: Est. of Marle C., Dec'd.",
+   "grantor": "Virginia B. Madison, etal",
+   "kind": "Agmt. not to Probate",
+   "inst_date": "7 16 73",
+   "file_date": "8 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "217",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 35 of Reverse General Index to Deeds, Martin County, Texas. Rest of page is blank. Some digits are hard to read (e.g. book 131 page 323, 795, 941).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1249,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

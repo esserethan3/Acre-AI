@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 195,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jaso, Juan B.",
+   "grantor": "Grant Van Hoose, Insp",
+   "kind": "W.D.",
+   "inst_date": "8 30 52",
+   "file_date": "8 30 52",
+   "file_time": "",
+   "book": "67",
+   "page": "215",
+   "remarks": "Lot 1, B-78, Stanton"
+  },
+  {
+   "grantee": "Jackson, W.A.",
+   "grantor": "Albert & Emmett Grantham",
+   "kind": "Roy D.",
+   "inst_date": "9 20 52",
+   "file_date": "11 21 52",
+   "file_time": "",
+   "book": "64",
+   "page": "512",
+   "remarks": "Sec. 42, B-35, T-3-N; 640 acres"
+  },
+  {
+   "grantee": "Jackson, W.R.P.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "3 31 53",
+   "file_date": "4 4 53",
+   "file_time": "",
+   "book": "68",
+   "page": "283",
+   "remarks": "Jun 14, cert. 2774, B-21, T-1-N"
+  },
+  {
+   "grantee": "Jaso, Manuela B.",
+   "grantor": "Juan B. Jaso",
+   "kind": "W.D.",
+   "inst_date": "4 20 53",
+   "file_date": "4 21 53",
+   "file_time": "",
+   "book": "68",
+   "page": "359",
+   "remarks": "Lot 1, B-78, Stanton"
+  },
+  {
+   "grantee": "Jackson, J.S.",
+   "grantor": "Lena M. Dawson",
+   "kind": "Deed",
+   "inst_date": "11 22 54",
+   "file_date": "12 17 54",
+   "file_time": "",
+   "book": "71",
+   "page": "554",
+   "remarks": "W1/2 Sec. 8, B-37, T-2-N"
+  },
+  {
+   "grantee": "James, etal, O.L.",
+   "grantor": "Daniel R. Bullock, etal",
+   "kind": "Cons. & Longin.",
+   "inst_date": "9 1 53",
+   "file_date": "7 2 55",
+   "file_time": "",
+   "book": "26",
+   "page": "248",
+   "remarks": "Also filed 6 23 55, book 72 page 558"
+  },
+  {
+   "grantee": "Jackson, et ux, Arthur",
+   "grantor": "E. I. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 1 55",
+   "file_date": "9 9 55",
+   "file_time": "",
+   "book": "73",
+   "page": "103",
+   "remarks": "Lot 748, B-75, Stanton"
+  },
+  {
+   "grantee": "James, Paul J.",
+   "grantor": "James Harry Billington, Jr.",
+   "kind": "W.D.",
+   "inst_date": "10 14 55",
+   "file_date": "11 28 55",
+   "file_time": "",
+   "book": "73",
+   "page": "297",
+   "remarks": "Pt. Sec. 14, B-36, T-1-S"
+  },
+  {
+   "grantee": "Jackson, Billy Wayne",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "Contract of Sale",
+   "inst_date": "7 6 56",
+   "file_date": "8 2 56",
+   "file_time": "",
+   "book": "74",
+   "page": "292",
+   "remarks": "Pt of W1/2 Sec. 8, Blk 37, T2N; 67.896 acres"
+  },
+  {
+   "grantee": "James, etal, Cora",
+   "grantor": "Standard Oil Co. of Texas",
+   "kind": "Blanket Rel.",
+   "inst_date": "1 21 59",
+   "file_date": "1 28 59",
+   "file_time": "",
+   "book": "30",
+   "page": "197",
+   "remarks": ""
+  },
+  {
+   "grantee": "James, etal, Cora",
+   "grantor": "Standard Oil Co. of Texas",
+   "kind": "Blanket Rel.",
+   "inst_date": "2 27 59",
+   "file_date": "3 14 59",
+   "file_time": "",
+   "book": "30",
+   "page": "299",
+   "remarks": "See Vol. 15, Page 394"
+  },
+  {
+   "grantee": "Jackson, Laura",
+   "grantor": "Mariah White",
+   "kind": "W.D.",
+   "inst_date": "7 27 60",
+   "file_date": "7 27 60",
+   "file_time": "",
+   "book": "82",
+   "page": "520",
+   "remarks": "Lot 12, B-75, Stanton"
+  },
+  {
+   "grantee": "Jackson, Arthur",
+   "grantor": "E. I. Jones, et ux",
+   "kind": "Rel. Lien",
+   "inst_date": "10 1 56",
+   "file_date": "10 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "298",
+   "remarks": "Lots 748, B-75, Orig. Town"
+  }
+ ],
+ "notes": "Page 77, Reverse General Index to Deeds, Martin County, Texas. Handwritten; some readings uncertain. No crossed-out lines. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1469,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

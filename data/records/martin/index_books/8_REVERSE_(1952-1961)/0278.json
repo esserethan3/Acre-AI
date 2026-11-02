@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 278,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "O'Brien, et ux, George H.",
+   "grantor": "Union Oil Co of Calif.",
+   "kind": "Rel. O&G",
+   "inst_date": "9 19 60",
+   "file_date": "10 4 60",
+   "file_time": "",
+   "book": "32",
+   "page": "525",
+   "remarks": "NY2 Sec. 43, B-A, B&C Survey"
+  },
+  {
+   "grantee": "Olcott, et al, Hallie Barlow",
+   "grantor": "Hallie Barlow Olcott, et al",
+   "kind": "Clarification of Interest, assign. overriding Royalty",
+   "inst_date": "1 20 61",
+   "file_date": "2 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oldham, et al, L.C.",
+   "grantor": "Robert L. Gordon, trustee",
+   "kind": "Royalty",
+   "inst_date": "4 9 59",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "436",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "O'Brien, George H., Sr.",
+   "grantor": "George H. O'Brien, Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "6 30 61",
+   "file_date": "12 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "592",
+   "remarks": "NY2 Sec. 43, B-A, B&C Survey; SW/4"
+  },
+  {
+   "grantee": "Odom, Roy",
+   "grantor": "R. L. Gordon",
+   "kind": "Roy. D.",
+   "inst_date": "12 4 61",
+   "file_date": "12 12 61",
+   "file_time": "",
+   "book": "87",
+   "page": "72",
+   "remarks": "Sec. 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Ochoa, Pedro",
+   "grantor": "Basilia B. Martinez",
+   "kind": "W.D.",
+   "inst_date": "12 27 61",
+   "file_date": "12 27 61",
+   "file_time": "",
+   "book": "87",
+   "page": "137",
+   "remarks": "B-36, T-3N"
+  }
+ ],
+ "notes": "Page number 63. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames O (O'Brien, Olcott, Oldham, Odom, Ochoa). Rest of page blank. Some readings uncertain (Ochoa spelled 'Ochs/Ocha').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 775,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 270,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McElroy Ranch Co",
+   "grantor": "Logan, James E",
+   "kind": "assign. O&GL",
+   "inst_date": "9 23 53",
+   "file_date": "11 3 53",
+   "file_time": "",
+   "book": "24",
+   "page": "368",
+   "remarks": "NE\u00bd SE\u00bc Sec. 13, B-37, T-1S"
+  },
+  {
+   "grantee": "Vega Corp",
+   "grantor": "Logan, James E & Thomas H. Cole",
+   "kind": "assign. O&GL",
+   "inst_date": "12 9 53",
+   "file_date": "12 16 53",
+   "file_time": "",
+   "book": "24",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vega Corp",
+   "grantor": "Logan, James E & Thomas H. Cole",
+   "kind": "assign. O&GL",
+   "inst_date": "12 9 53",
+   "file_date": "12 16 53",
+   "file_time": "",
+   "book": "24",
+   "page": "475",
+   "remarks": "W\u00bd of SE\u00bc & all SW\u00bc Sec. 16, B-36, T-1S; 219 acres"
+  },
+  {
+   "grantee": "Mrs. Ollie W. Lite",
+   "grantor": "Lockhead, et ux James Robert",
+   "kind": "Q-C D",
+   "inst_date": "6 1 56",
+   "file_date": "12 20 56",
+   "file_time": "",
+   "book": "75",
+   "page": "77",
+   "remarks": "Secs. 5, 6 & 9, B-34, T-1N; 1920 acres"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Logan, et al James E",
+   "kind": "assign. O&GL",
+   "inst_date": "1 31 57",
+   "file_date": "2 9 57",
+   "file_time": "",
+   "book": "28",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. J. Hall",
+   "grantor": "Lockart, James E Jr.",
+   "kind": "Q C D",
+   "inst_date": "5 6 59",
+   "file_date": "5 27 59",
+   "file_time": "",
+   "book": "80",
+   "page": "95",
+   "remarks": "NE\u00bc Sec. 26, B-37, T-2N"
+  }
+ ],
+ "notes": "Page 11 of Direct General Index to Deeds, Martin County, Texas (Cott Universal Index). Handwritten entries; the rest of the page is blank. Some readings are uncertain (names, book numbers).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 753,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 303,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Preston, Martha Jane",
+   "kind": "O&G M&L",
+   "inst_date": "3 24 81",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Preston, W. B., Jr.",
+   "kind": "O&G M&L",
+   "inst_date": "3 24 81",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Preston, W. B., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "7 9 81",
+   "file_date": "8 10 81",
+   "file_time": "",
+   "book": "209",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Prather, Paul",
+   "kind": "OG&M Lse",
+   "inst_date": "10 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Prather, Paul",
+   "kind": "OG&M Lse",
+   "inst_date": "10 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Prather, Richard",
+   "kind": "OG&M Lse",
+   "inst_date": "10 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Prather, Richard",
+   "kind": "OG&M Lse",
+   "inst_date": "10 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Prather, Mark",
+   "kind": "OG&M Lse",
+   "inst_date": "10 11 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Prather, Mark",
+   "kind": "OG&M Lse",
+   "inst_date": "10 11 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "735",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81. Heading: Direct General Index to Deeds - Martin County, Texas. The 'Description of Land' column reads 'See Record' on every line, and I put that in remarks. The ledger has no time column. Handwriting is cursive, so surnames could be Preston/Prather and some kind-of-instrument entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 952,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

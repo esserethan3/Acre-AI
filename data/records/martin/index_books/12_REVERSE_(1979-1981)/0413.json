@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 413,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Van Sant, etal, Conley",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign. O,G+M",
+   "inst_date": "3 1 79",
+   "file_date": "4 18 79",
+   "file_time": "",
+   "book": "185",
+   "page": "45",
+   "remarks": "See Record; Corr. assign."
+  },
+  {
+   "grantee": "Van Sant, etal, Conley",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign. O,G+M",
+   "inst_date": "3 1 79",
+   "file_date": "5 2 79",
+   "file_time": "",
+   "book": "185",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vandever, Charles",
+   "grantor": "Evergreen cemetery assn",
+   "kind": "W.D.",
+   "inst_date": "6 16 80",
+   "file_date": "10 9 80",
+   "file_time": "",
+   "book": "201",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Van Huss, Earl Valentine",
+   "grantor": "In Re:",
+   "kind": "W.D.",
+   "inst_date": "2 11 81",
+   "file_date": "2 23 81",
+   "file_time": "",
+   "book": "204",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Van Huss, Earl Valentine",
+   "grantor": "In Re:",
+   "kind": "Ye Death Cert.",
+   "inst_date": "5 1 81",
+   "file_date": "5 14 81",
+   "file_time": "",
+   "book": "207",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Van Huss, Michael",
+   "grantor": "E. V. Van Huss",
+   "kind": "Royalty D.",
+   "inst_date": "12 5 79",
+   "file_date": "5 14 81",
+   "file_time": "",
+   "book": "207",
+   "page": "132",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 43, Reverse General Index to Deeds, Martin County, Texas. The first row (Van Sant, etal, Conley / Henry Petroleum Corp., Assign., 3 1 79, filed 4 18 79, 185/45) is the same as the line below it in the kind column area; I merged it as one entry, though the page appears to show a first line with the same data. Handwritten; some kind-of-instrument cells are hard to read. Surname/given name columns combined.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 744,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

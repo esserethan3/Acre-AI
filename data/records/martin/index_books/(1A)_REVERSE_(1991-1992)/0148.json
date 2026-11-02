@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 148,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lee, Jr., et al, Harrison Leander",
+   "grantor": "William A. Walker, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 18 91",
+   "file_date": "4 23 91",
+   "file_time": "",
+   "book": "5",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee, et al, Zona Abele Bibb",
+   "grantor": "William A. Walker, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 18 91",
+   "file_date": "4 23 91",
+   "file_time": "",
+   "book": "5",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leeper, David A.",
+   "grantor": "First City, Texas-Midland N.A.",
+   "kind": "Rel of DT Lien",
+   "inst_date": "8 30 91",
+   "file_date": "9 20 91",
+   "file_time": "",
+   "book": "10",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leeper, et al, Dorothy Magnuson, Indiv & Indep Exec",
+   "grantor": "First City, Texas-Midland, N.A.",
+   "kind": "Rel of DT Lien",
+   "inst_date": "9 10 91",
+   "file_date": "9 20 91",
+   "file_time": "",
+   "book": "10",
+   "page": "254",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leeper, et al, Alan B. Neil, Extr",
+   "grantor": "First City, Texas-Midland, N.A.",
+   "kind": "Rel of DT Lien",
+   "inst_date": "9 10 91",
+   "file_date": "9 20 91",
+   "file_time": "",
+   "book": "10",
+   "page": "254",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leeson, James R., Jr.",
+   "grantor": "Richard A. Jennings",
+   "kind": "Min & Roy Deed, Assign Roy. Amt.",
+   "inst_date": "3 1 92",
+   "file_date": "3 3 92",
+   "file_time": "",
+   "book": "15",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee, Doylene",
+   "grantor": "Dayco, Inc.",
+   "kind": "Assign O&R Ose.",
+   "inst_date": "5 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "384",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Liedtke, et al, Cadell O., GP",
+   "grantor": "Coseka Resources Ltd, et al",
+   "kind": "Assign BOS & Convey.",
+   "inst_date": "7 1 92",
+   "file_date": "8 25 92",
+   "file_time": "",
+   "book": "21",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Liedtke, et al, Cadell O.",
+   "grantor": "Texas Commerce Bank-Midland, N.A.",
+   "kind": "Partial Rel of Lien",
+   "inst_date": "9 25 92",
+   "file_date": "9 30 92",
+   "file_time": "",
+   "book": "22",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leaffer, et al, Marshall",
+   "grantor": "Richard K. White, et ux",
+   "kind": "DT",
+   "inst_date": "5 26 92",
+   "file_date": "12 1 92",
+   "file_time": "",
+   "book": "24",
+   "page": "58",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records - Martin County, Texas; page number 5. Columns include Description of Land, No. of Acres, which are used here as remarks ('See Record'). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1140,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

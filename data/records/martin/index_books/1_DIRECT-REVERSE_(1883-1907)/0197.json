@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 197,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fred. Schrack",
+   "grantor": "The Texas & Pacific Ry Co.",
+   "kind": "Deed",
+   "inst_date": "Jan. 19 1894",
+   "file_date": "Nov. 10 1894",
+   "file_time": "",
+   "book": "3",
+   "page": "166",
+   "remarks": ""
+  },
+  {
+   "grantee": "James M. Taylor",
+   "grantor": "Tessmer A. F. et wife",
+   "kind": "Deed",
+   "inst_date": "Feby 1899",
+   "file_date": "Sept 20 1899",
+   "file_time": "8 Am",
+   "book": "3",
+   "page": "414",
+   "remarks": ""
+  },
+  {
+   "grantee": "Winfield Scott",
+   "grantor": "The Texas Land and Mortgage Co. Limited",
+   "kind": "Deed",
+   "inst_date": "Jany 11 1899",
+   "file_date": "Oct. 12 1899",
+   "file_time": "9 Am",
+   "book": "3",
+   "page": "418",
+   "remarks": ""
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "The Texas & Pacific Ry Co",
+   "kind": "Patent",
+   "inst_date": "May 10 1880",
+   "file_date": "Jany 5 1900",
+   "file_time": "8 Am",
+   "book": "3",
+   "page": "463",
+   "remarks": ""
+  },
+  {
+   "grantee": "Howard P. Nelson",
+   "grantor": "Cooley & Wickwork",
+   "kind": "Deed",
+   "inst_date": "March 26 1901",
+   "file_date": "April 1 1901",
+   "file_time": "2 PM",
+   "book": "3",
+   "page": "475",
+   "remarks": "kind has a crossed-out/overwritten annotation above it"
+  },
+  {
+   "grantee": "B. G. Lewis",
+   "grantor": "The Texas & Pacific Ry Co.",
+   "kind": "Deed",
+   "inst_date": "Dec. 27 1904",
+   "file_date": "Feby 4 1905",
+   "file_time": "8 Am",
+   "book": "4",
+   "page": "446",
+   "remarks": ""
+  }
+ ],
+ "notes": "Printed heading 'General Index of Deeds\u2014Direct'. Handwritten entries only in the top portion; rest of page blank. Some readings of the handwriting are uncertain (e.g. grantor of row 5, filing dates of rows 4 and 5).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 702,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

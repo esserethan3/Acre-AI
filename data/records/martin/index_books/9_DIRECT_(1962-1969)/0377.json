@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 377,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no handwritten or typed entries. It is a blank printed Cott Index Company 'Universal Index No. 1-4' sheet headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW'. The columns are labeled Column 4, PAGE, Column 3, PAGE, Column 2, PAGE, 'Enter Names First in Column 1', and PAGE. On the right is a 'KEY TABLE FOR MIXED NAMES' covering surnames from Sa to Z, with page numbers. The side tab reads 'S to Z Corporations, Firms and ...'. The footer reads 'TO THE INDEXER: Assign the first set out name of this unit to page 89'. The ruled lines are all empty, so there are no rows to transcribe. The page has scanning noise and binder-hole marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 299,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

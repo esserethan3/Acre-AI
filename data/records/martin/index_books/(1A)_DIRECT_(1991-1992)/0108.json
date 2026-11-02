@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 108,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Glass, Lee Ann, et al",
+   "surname": "Glass, et al",
+   "given": "Lee Ann",
+   "grantee": "Scott Dickerson Homes",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "M.L. Contract",
+   "inst_date": "9 15 92",
+   "file_date": "Re- 12 21 92",
+   "book": "MML 10",
+   "page": "383"
+  },
+  {
+   "grantor": "Glass, Braxton Best, et ux",
+   "surname": "Glass, et ux",
+   "given": "Braxton Best",
+   "grantee": "NationsBanc Mortgage Corp.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "DT",
+   "inst_date": "12 28 92",
+   "file_date": "12 30 92",
+   "book": "24",
+   "page": "630"
+  },
+  {
+   "grantor": "Glaspie, Claude R., et ux, aka Claude Ray Glaspie",
+   "surname": "Glaspie, et ux, aka Claude Ray Glaspie",
+   "given": "Claude R.",
+   "grantee": "Farm Credit Bank of Texas",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "DT",
+   "inst_date": "12 22 92",
+   "file_date": "12 31 92",
+   "book": "24",
+   "page": "695"
+  }
+ ],
+ "notes": "Gl tab, second sheet"
+}

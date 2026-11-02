@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 195,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Superior Oil Co, et al",
+   "grantor": "Huckaby, et al, John, b-2-7",
+   "kind": "Lease",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co, et al",
+   "grantor": "Huckaby, et al, John, b-2-7",
+   "kind": "Lease",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co, et al",
+   "grantor": "Huckaby, et al, John, b-2-7",
+   "kind": "Lease",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co, et al",
+   "grantor": "Huckaby, et al, John, b-2-7",
+   "kind": "Lease",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "738",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co, et al",
+   "grantor": "Huckaby, et al, John, b-2-7",
+   "kind": "Lease",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co, et al",
+   "grantor": "Huckaby, et al, John, b-2-7",
+   "kind": "Lease",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "750",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co, et al",
+   "grantor": "Huckaby, et al, John, b-2-7",
+   "kind": "Lease",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co, et al",
+   "grantor": "Huckaby, et al, John, b-2-7",
+   "kind": "Lease",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ricky Hughes, et al",
+   "grantor": "Hughes, et ux, Calvin",
+   "kind": "Gift Deed",
+   "inst_date": "12 21 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "249",
+   "page": "560",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 69 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Kind of instrument for the first eight rows is hard to read, probably Lease.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 983,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

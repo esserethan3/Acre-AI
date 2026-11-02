@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 423,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. G. Herron",
+   "grantor": "State of Texas, The",
+   "kind": "Patent",
+   "inst_date": "12 3 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "313",
+   "remarks": "E/2 of SE/4 Sec 8, Blk-35, T-2N, 80 acres"
+  },
+  {
+   "grantee": "A. F. Hudgins",
+   "grantor": "State of Texas, The",
+   "kind": "Patent",
+   "inst_date": "12 3 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "314",
+   "remarks": "NE/4 Sec 8, Blk-34, T-2N, 160 acres"
+  },
+  {
+   "grantee": "A. F. Hudgins",
+   "grantor": "State of Texas, The",
+   "kind": "Patent",
+   "inst_date": "12 3 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "315",
+   "remarks": "W/2 of SE/4 & E/2 of SW/4 Sec 8, Blk-34, T-2N, 160 acres"
+  },
+  {
+   "grantee": "J. M. Patterson, et al",
+   "grantor": "Sinclair Oil Corporation",
+   "kind": "Release",
+   "inst_date": "11 29 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Sinclair Oil Corp., et al",
+   "kind": "Release",
+   "inst_date": "11 7 68",
+   "file_date": "12 28 68",
+   "file_time": "",
+   "book": "117",
+   "page": "483",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land or Addition and No. of Acres or Lot or Blk, which are put in remarks. Filing time column is not present. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 629,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

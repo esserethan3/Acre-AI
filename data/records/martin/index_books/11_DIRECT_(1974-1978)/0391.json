@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 391,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kenny Thompson, et al",
+   "grantor": "Thompson, et al, Kenny",
+   "kind": "M&ML",
+   "inst_date": "5 2 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William N. Beach",
+   "grantor": "Thompson, et al, James Cleo, Jr., Indiv. & Ind. Exec.",
+   "kind": "O&G ML",
+   "inst_date": "9 30 76",
+   "file_date": "6 1 77",
+   "file_time": "",
+   "book": "174",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William N. Beach",
+   "grantor": "Thompson, et al, J. Cleo, by Ind Exec",
+   "kind": "O&G ML",
+   "inst_date": "9 30 76",
+   "file_date": "6 1 77",
+   "file_time": "",
+   "book": "174",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank in Big Spring",
+   "grantor": "Thompson, Kenny",
+   "kind": "Transfer of Lien",
+   "inst_date": "6 3 77",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dow D. Holcomb, et ux",
+   "grantor": "Thompson, Kenny",
+   "kind": "Release of Lien",
+   "inst_date": "6 7 77",
+   "file_date": "6 23 77",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenny Thompson, et al",
+   "grantor": "Thompson, et al, Kenny",
+   "kind": "M&ML",
+   "inst_date": "7 26 77",
+   "file_date": "7 28 77",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Big Spring",
+   "grantor": "Thompson, Kenny",
+   "kind": "Transfer of Lien",
+   "inst_date": "7 26 77",
+   "file_date": "7 28 77",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jessie M. Clinton Roberts",
+   "grantor": "Thomas, et al, Verna",
+   "kind": "WD",
+   "inst_date": "2 16 76",
+   "file_date": "9 23 77",
+   "file_time": "",
+   "book": "125",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Milton M. Clinton",
+   "grantor": "Thomas, et al, Verna",
+   "kind": "WD",
+   "inst_date": "2 16 76",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beryl D. Clinton",
+   "grantor": "Thomas, et al, Verna",
+   "kind": "WD",
+   "inst_date": "2 16 76",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doyle Clinton",
+   "grantor": "Thomas, et al, Verna",
+   "kind": "WD",
+   "inst_date": "2 16 76",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy L. Clinton",
+   "grantor": "Thomas, et al, Verna",
+   "kind": "WD",
+   "inst_date": "2 16 76",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Thomas, Read Hurt, decd",
+   "kind": "Probate",
+   "inst_date": "10 12 77",
+   "file_date": "12 13 77",
+   "file_time": "",
+   "book": "176",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. B. Shockley",
+   "grantor": "Thompson, et al, Janie Ruth",
+   "kind": "WD",
+   "inst_date": "3 17 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc",
+   "grantor": "Thompson, Pat K.",
+   "kind": "Pw Esm.",
+   "inst_date": "5 5 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I-West, Inc, et al",
+   "grantor": "Thomas, et al, Howard W., Jr.",
+   "kind": "M&MS",
+   "inst_date": "9 29 78",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John W. Thompson",
+   "grantor": "Thompson, Seth S.",
+   "kind": "WD",
+   "inst_date": "11 22 78",
+   "file_date": "12 28 78",
+   "file_time": "",
+   "book": "183",
+   "page": "51",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor section Thompson/Thomas. Description of land column says 'See Record' for all; acres column blank. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1736,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

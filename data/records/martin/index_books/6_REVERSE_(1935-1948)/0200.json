@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 200,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Morgan, Lloyd H. - Margaret K.",
+   "grantor": "H. G. Keaton",
+   "kind": "W.D.",
+   "inst_date": "11 23 46",
+   "file_date": "11 25 46",
+   "file_time": "",
+   "book": "52",
+   "page": "416",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Montes, Jr., Jesus Jr.",
+   "grantor": "J. W. Haynie",
+   "kind": "W.D.",
+   "inst_date": "3 6 47",
+   "file_date": "3 7 47",
+   "file_time": "",
+   "book": "52",
+   "page": "468",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Moore, Mrs. Jewel",
+   "grantor": "E. B. Stafford, Exe.",
+   "kind": "R.D.",
+   "inst_date": "6 5 47",
+   "file_date": "6 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "167",
+   "remarks": "W/2 Sec 29, Blk 34, T2N"
+  },
+  {
+   "grantee": "Mott, J. C. et ux",
+   "grantor": "Superior Oil Co.",
+   "kind": "O+G L. Rel.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "77",
+   "remarks": "Part of Sec 22, Blk 36, T2"
+  },
+  {
+   "grantee": "Montez, D. E.",
+   "grantor": "Mike Equinone",
+   "kind": "W.D.",
+   "inst_date": "6 28 47",
+   "file_date": "11 13 47",
+   "file_time": "",
+   "book": "54",
+   "page": "158-9",
+   "remarks": "Lot 144 Blk 9L Stanton"
+  },
+  {
+   "grantee": "Monsen, H. P.",
+   "grantor": "A. C. Woodward",
+   "kind": "DC",
+   "inst_date": "11 2 47",
+   "file_date": "12 5 47",
+   "file_time": "",
+   "book": "54",
+   "page": "209",
+   "remarks": "W/2 of Sec 21, Blk 35, T-3-N"
+  },
+  {
+   "grantee": "Montez, D. C.",
+   "grantor": "Mike & Tomasa M. Equinoza",
+   "kind": "W.D.",
+   "inst_date": "12 5 47",
+   "file_date": "12 11 47",
+   "file_time": "",
+   "book": "53",
+   "page": "463-4",
+   "remarks": "Lot 5 Blk 94"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas; page marked (10-A). Handwritten entries; some readings uncertain, and the dates and remarks may be misaligned between lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 822,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

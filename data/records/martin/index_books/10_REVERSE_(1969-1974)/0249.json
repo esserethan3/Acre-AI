@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 249,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McAshan, et al, June Olcott",
+   "grantor": "Husky Oil Co. of Delaware",
+   "kind": "Assign.",
+   "inst_date": "1 2 69",
+   "file_date": "1 20 69",
+   "file_time": "",
+   "book": "118",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, Gurner",
+   "grantor": "John L. Cox, et al",
+   "kind": "Partial Release",
+   "inst_date": "2 25 69",
+   "file_date": "2 28 69",
+   "file_time": "",
+   "book": "119",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBride, Julie",
+   "grantor": "A. C. Woodward, et ux",
+   "kind": "Deed",
+   "inst_date": "12 15 64",
+   "file_date": "8 10 70",
+   "file_time": "",
+   "book": "128",
+   "page": "365",
+   "remarks": "See Record; Rem"
+  },
+  {
+   "grantee": "McAlpine, Adelia Robertson",
+   "grantor": "dec'd. Est. of",
+   "kind": "Ck Probate Record",
+   "inst_date": "10 1 70",
+   "file_date": "10 5 70",
+   "file_time": "",
+   "book": "129",
+   "page": "470",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBride, et al, Julie",
+   "grantor": "A. C. Woodward",
+   "kind": "Assign",
+   "inst_date": "9 10 71",
+   "file_date": "9 13 71",
+   "file_time": "",
+   "book": "138",
+   "page": "851",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBee, et al, Wm. S., Jr.",
+   "grantor": "Mary D. McBee",
+   "kind": "Convey.",
+   "inst_date": "4 1 71",
+   "file_date": "2 18 72",
+   "file_time": "",
+   "book": "142",
+   "page": "88",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBee, et al, M. A.",
+   "grantor": "Mary D. McBee",
+   "kind": "Convey.",
+   "inst_date": "4 1 71",
+   "file_date": "2 18 72",
+   "file_time": "",
+   "book": "142",
+   "page": "88",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McArthur, et ux, Floyd M.",
+   "grantor": "Ike Coats, et ux",
+   "kind": "W. D.",
+   "inst_date": "8 16 72",
+   "file_date": "8 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "794",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McArthur, et ux, Floyd M.",
+   "grantor": "Leland B. Nelson, et ux",
+   "kind": "W. D.",
+   "inst_date": "1 22 73",
+   "file_date": "2 5 73",
+   "file_time": "",
+   "book": "146",
+   "page": "706",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 27. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No hour/min column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 946,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

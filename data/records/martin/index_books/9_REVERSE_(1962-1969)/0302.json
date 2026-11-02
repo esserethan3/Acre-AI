@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 302,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pelham, Jack",
+   "grantor": "William L. Childress",
+   "kind": "M. D.",
+   "inst_date": "1 3 62",
+   "file_date": "2 7 62",
+   "file_time": "",
+   "book": "87",
+   "page": "437",
+   "remarks": "SE 1/4 Sec. 86, B-\"B\", B&C survey"
+  },
+  {
+   "grantee": "Pierce, et al, James L.",
+   "grantor": "Frank B. Jones",
+   "kind": "O&G M L",
+   "inst_date": "2 22 62",
+   "file_date": "4 14 62",
+   "file_time": "",
+   "book": "37",
+   "page": "310",
+   "remarks": "W 1/2 Sec. 83, B-\"B\", B&C survey; 344 acres"
+  },
+  {
+   "grantee": "Pierce, et al, James L.",
+   "grantor": "Frank B. Jones",
+   "kind": "O&G M L",
+   "inst_date": "2 22 62",
+   "file_date": "4 14 62",
+   "file_time": "",
+   "book": "37",
+   "page": "313",
+   "remarks": "E 1/2 Sec. 83, B-\"B\", B&C survey; 328 acres"
+  },
+  {
+   "grantee": "Peacock, George E.",
+   "grantor": "Robert J. Cook",
+   "kind": "Roy. Deed",
+   "inst_date": "12 11 63",
+   "file_date": "12 17 63",
+   "file_time": "",
+   "book": "94",
+   "page": "171",
+   "remarks": "SE 1/4 of Sec. 57, B-\"A\", Bauer & Cockrell Surv."
+  },
+  {
+   "grantee": "Pierce, Mary H.",
+   "grantor": "James L. Pierce",
+   "kind": "Assign.",
+   "inst_date": "11 13 64",
+   "file_date": "2 26 65",
+   "file_time": "",
+   "book": "98",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peeler, Warth",
+   "grantor": "Lois Madison",
+   "kind": "W D",
+   "inst_date": "7 2 65",
+   "file_date": "8 19 65",
+   "file_time": "",
+   "book": "99",
+   "page": "271",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Pickett, Roy",
+   "grantor": "Mid-State Homes, Inc.",
+   "kind": "Appointment of Sub Trustee Rel.",
+   "inst_date": "9 21 65",
+   "file_date": "11 2 65",
+   "file_time": "",
+   "book": "100",
+   "page": "73",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Peacock, et al, T. D.",
+   "grantor": "Murphy H. Baster, et al",
+   "kind": "Q+G L",
+   "inst_date": "12 1 65",
+   "file_date": "12 11 65",
+   "file_time": "",
+   "book": "42",
+   "page": "55",
+   "remarks": "W1/2 NE1/4 & S/2 NW1/4 Sec. 57, B-\"A\", Bauer & Cockrell"
+  },
+  {
+   "grantee": "Peeler, Warth",
+   "grantor": "Lois Madison, et ux",
+   "kind": "W D",
+   "inst_date": "1 27 66",
+   "file_date": "2 3 66",
+   "file_time": "",
+   "book": "100",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickett, Roy",
+   "grantor": "First Nat'l Bank, Big Spring, Texas",
+   "kind": "Release",
+   "inst_date": "5 12 66",
+   "file_date": "5 13 66",
+   "file_time": "",
+   "book": "mm 6",
+   "page": "105",
+   "remarks": "E. 34' of Lot 3, + W 34' of Lot 4, B. L. Clardy addn to Stanton, tract out of Survey 140"
+  },
+  {
+   "grantee": "Pierce, et ux, Troy",
+   "grantor": "Rose Harriett Peurifoy, et al",
+   "kind": "W. D.",
+   "inst_date": "1 15 67",
+   "file_date": "4 7 67",
+   "file_time": "",
+   "book": "106",
+   "page": "108",
+   "remarks": "216.3 acres; Blk A, Public School Land"
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames P (Pel-Pie). Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1311,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

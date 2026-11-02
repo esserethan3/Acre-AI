@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 226,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Leibrock, et al, Robert M.",
+   "grantor": "Chase Pet. Co.",
+   "kind": "assign O&G L",
+   "inst_date": "6 17 61",
+   "file_date": "6 20 61",
+   "file_time": "",
+   "book": "85",
+   "page": "280",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Leibrock, et al, Otto",
+   "grantor": "Chase Pet. Co.",
+   "kind": "assign O&G L",
+   "inst_date": "6 17 61",
+   "file_date": "6 20 61",
+   "file_time": "",
+   "book": "85",
+   "page": "280",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Leibrock, et al, Manila P.",
+   "grantor": "Chase Pet. Co.",
+   "kind": "assign O&G L",
+   "inst_date": "6 17 61",
+   "file_date": "6 20 61",
+   "file_time": "",
+   "book": "85",
+   "page": "280",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Lee, William S.",
+   "grantor": "Alvis Management, Co.",
+   "kind": "assign.",
+   "inst_date": "9 15 60",
+   "file_date": "7 22 61",
+   "file_time": "",
+   "book": "85",
+   "page": "505",
+   "remarks": "S1/2 Sec. 136, B-A, Hmp Holloway orig. grantee"
+  },
+  {
+   "grantee": "Lee, William S.",
+   "grantor": "Alvis Management, Co.",
+   "kind": "assign.",
+   "inst_date": "9 15 60",
+   "file_date": "7 22 61",
+   "file_time": "",
+   "book": "85",
+   "page": "506",
+   "remarks": "N1/2 Sec. 136, B-A, Mary A. Curtis survey"
+  },
+  {
+   "grantee": "Lee, et al, Ralph",
+   "grantor": "Y. D. McMurry, et ux",
+   "kind": "Ratification of O&G L",
+   "inst_date": "7 18 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "36",
+   "page": "227",
+   "remarks": "Sec. 42, B-35, T-1N; 685.6 acres"
+  },
+  {
+   "grantee": "Lee, et al, Ralph",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Judgard",
+   "inst_date": "3 21 58",
+   "file_date": "7 29 61",
+   "file_time": "",
+   "book": "36",
+   "page": "272",
+   "remarks": ""
+  },
+  {
+   "grantee": "Leibrock, et al, Robert M.",
+   "grantor": "H. L. Harrison",
+   "kind": "assign O&G L",
+   "inst_date": "8 21 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "60",
+   "remarks": "NW1/4 Sec. 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Lea, Ralph",
+   "grantor": "Vernon K. Petts",
+   "kind": "assign overriding Roy.",
+   "inst_date": "7 14 61",
+   "file_date": "8 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "70",
+   "remarks": "S1/2 Sec. 42, B-35, T-1"
+  },
+  {
+   "grantee": "Leibrock, et al, Robert M.",
+   "grantor": "Hugh Stacy",
+   "kind": "assign O&G L",
+   "inst_date": "8 30 61",
+   "file_date": "8 31 61",
+   "file_time": "",
+   "book": "36",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lea, Ralph",
+   "grantor": "Robinson Bros. oil Producers",
+   "kind": "assign overriding Roy. Int.",
+   "inst_date": "8 10 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leibrock, et al, Robert M. + Manilla P.",
+   "grantor": "John M. Clark",
+   "kind": "assign.",
+   "inst_date": "9 19 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leibrock, et al, Otto",
+   "grantor": "John M. Clark",
+   "kind": "assign.",
+   "inst_date": "9 19 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee, William S.",
+   "grantor": "Alvis Management Co.",
+   "kind": "assign O&G L",
+   "inst_date": "10 16 61",
+   "file_date": "10 20 61",
+   "file_time": "",
+   "book": "86",
+   "page": "394",
+   "remarks": "W1/2 Sec. 9, B-34, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Leibrock, et al, Robert M. + Manilla P.",
+   "grantor": "John M. Clark",
+   "kind": "assign. O&G L",
+   "inst_date": "11 15 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "518",
+   "remarks": "NW1/4 Sec. 30, B-36, T-1S"
+  },
+  {
+   "grantee": "Leibrock, et al, Otto",
+   "grantor": "John M. Clark",
+   "kind": "assign. O&G L",
+   "inst_date": "11 15 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "518",
+   "remarks": "NW1/4 Sec. 30, B-36, T-1S"
+  },
+  {
+   "grantee": "Leibrock, et al, Robert M.",
+   "grantor": "H. L. Harrison",
+   "kind": "assign O&G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Lee, William S.",
+   "grantor": "Alvis Management, Inc.",
+   "kind": "assign.",
+   "inst_date": "9 15 60",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "584",
+   "remarks": "Sec. 135, B-A, Hmp Holloway orig. grantee"
+  },
+  {
+   "grantee": "Leibrock, Robert M.",
+   "grantor": "Tom O. Pinkerton",
+   "kind": "assign O&G L",
+   "inst_date": "11 30 61",
+   "file_date": "12 27 61",
+   "file_time": "",
+   "book": "36",
+   "page": "235",
+   "remarks": "NW1/4 Sec. 30, B-34, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Lea, Ralph",
+   "grantor": "Robinson Bros. oil Producers",
+   "kind": "assign.",
+   "inst_date": "12 5 61",
+   "file_date": "12 27 61",
+   "file_time": "",
+   "book": "87",
+   "page": "135",
+   "remarks": "NW1/4 Sec. 32, B-35, T-1N"
+  }
+ ],
+ "notes": "Page numbered 5; heading 'Reverse General Index to Deeds - Martin County, Texas'. Handwritten, hard to read in places; the lower part of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2190,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

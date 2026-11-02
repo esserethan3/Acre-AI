@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 150,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. M. McGarr",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Subord",
+   "inst_date": "2 6 61",
+   "file_date": "3 22 61",
+   "file_time": "",
+   "book": "33",
+   "page": "382",
+   "remarks": ""
+  },
+  {
+   "grantee": "G. M. McGarr",
+   "grantor": "First Federal Savings + Loan Assn., Big Spring",
+   "kind": "Subord",
+   "inst_date": "2 7 61",
+   "file_date": "3 22 61",
+   "file_time": "",
+   "book": "33",
+   "page": "383",
+   "remarks": ""
+  },
+  {
+   "grantee": "Southern Natural Gas Co.",
+   "grantor": "Freeport Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "10 31 60",
+   "file_date": "4 13 61",
+   "file_time": "",
+   "book": "84",
+   "page": "472",
+   "remarks": ""
+  },
+  {
+   "grantee": "Howell Inst. Inc, et al",
+   "grantor": "First Nat'l Bank, Ft. Worth, Trustee, et al,",
+   "kind": "Release",
+   "inst_date": "8 30 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "112",
+   "remarks": ""
+  },
+  {
+   "grantee": "John C. Cole",
+   "grantor": "Federal Nat'l Mortgage Assn.",
+   "kind": "Power of Attorney + Resolution",
+   "inst_date": "4 14 60",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "188",
+   "remarks": ""
+  },
+  {
+   "grantee": "L. Donald Hull, et ux",
+   "grantor": "Federal Housing Commissioner",
+   "kind": "W.D.",
+   "inst_date": "9 28 61",
+   "file_date": "11 1 61",
+   "file_time": "",
+   "book": "86",
+   "page": "430",
+   "remarks": "Lot 10, B-1, Hardy Addit. Stanton"
+  },
+  {
+   "grantee": "",
+   "grantor": "Fellowship Baptist Church",
+   "kind": "Resolution",
+   "inst_date": "12 14 60",
+   "file_date": "2 14 61",
+   "file_time": "",
+   "book": "84",
+   "page": "151",
+   "remarks": ""
+  },
+  {
+   "grantee": "John S. Kelley, et al",
+   "grantor": "Federal Land Bank of Houston, et al,",
+   "kind": "Subord",
+   "inst_date": "11 20 61",
+   "file_date": "12 22 61",
+   "file_time": "",
+   "book": "36",
+   "page": "224",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "First Nat'l Bank, Midland, executor",
+   "kind": "O&G M L",
+   "inst_date": "10 10 61",
+   "file_date": "12 22 61",
+   "file_time": "",
+   "book": "36",
+   "page": "227",
+   "remarks": "SE/4 Sec 34, B-35, T-1-N; 160 acres"
+  }
+ ],
+ "notes": "Page number 101 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Description and acres columns included in remarks where present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 956,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

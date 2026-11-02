@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 70,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cook, et al, C. W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assignment O&G L",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Heading: REVERSE GENERAL INDEX TO DEEDS \u2014 Martin County, Texas. Page number 51 handwritten at top right. Only one line has an entry; the rest of the page is blank. The kind of instrument is hard to read (appears to be 'Partial Assignment O&G L'). Acres/Lot/Blk column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 236,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

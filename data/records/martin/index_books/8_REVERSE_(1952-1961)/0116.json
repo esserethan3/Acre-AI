@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 116,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fogelson, E.E.",
+   "grantor": "Edwin W. Pauley",
+   "kind": "Assign",
+   "inst_date": "1 4 52",
+   "file_date": "5 26 52",
+   "file_time": "",
+   "book": "23",
+   "page": "617",
+   "remarks": "W/2, S-130 acres of SW/4, Sec. 28, B-36, T-1-S; No. of acres blank"
+  },
+  {
+   "grantee": "Folkner, et ux, A.F.",
+   "grantor": "Pan American Pet. Corp, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 1 59",
+   "file_date": "1 23 60",
+   "file_time": "",
+   "book": "81",
+   "page": "372",
+   "remarks": "Labor 6, League 263, Borden Co. Sch. land; 190.12 acres"
+  },
+  {
+   "grantee": "Folkner, et ux, Alvie F.",
+   "grantor": "M. S. Reid",
+   "kind": "Q-C D",
+   "inst_date": "2 23 60",
+   "file_date": "3 2 60",
+   "file_time": "",
+   "book": "81",
+   "page": "422",
+   "remarks": "Labor 6, League 263, Borden Co. Sch. land; 190.42 acres"
+  }
+ ],
+ "notes": "Page 23 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only three lines are filled in; the rest of the page is blank. Handwritten entries are hard to read, so some spellings (Folkner, Pan American, Reid) are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 496,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

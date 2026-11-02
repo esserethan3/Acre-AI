@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 294,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mintirman, Paul H.",
+   "grantor": "J. W. Dickemon, Exx",
+   "kind": "Due (O,G+M. Int)",
+   "inst_date": "8 31 82",
+   "file_date": "10 27 82",
+   "file_time": "",
+   "book": "221",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et ux, Billy",
+   "grantor": "D. P. Howell, Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "1 5 83",
+   "file_date": "1 6 83",
+   "file_time": "",
+   "book": "223",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J.",
+   "grantor": "V-F Petro Inc, et al",
+   "kind": "agree.",
+   "inst_date": "9 23 83",
+   "file_date": "11 10 83",
+   "file_time": "",
+   "book": "234",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Lloyd",
+   "grantor": "V-F Petro, Inc, et al",
+   "kind": "Agree.",
+   "inst_date": "9 23 83",
+   "file_date": "11 10 83",
+   "file_time": "",
+   "book": "234",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Ricky",
+   "grantor": "V-F Petro, Inc, et al",
+   "kind": "Agree.",
+   "inst_date": "9 23 83",
+   "file_date": "11 10 83",
+   "file_time": "",
+   "book": "234",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et ux, B. H.",
+   "grantor": "Pennzoil Co.",
+   "kind": "Rel. of O,G+L",
+   "inst_date": "3 14 75",
+   "file_date": "11 14 83",
+   "file_time": "",
+   "book": "234",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Douglas",
+   "grantor": "Adobe Oil + Gas Corp.",
+   "kind": "Rel. O+G L",
+   "inst_date": "11 14 83",
+   "file_date": "11 18 83",
+   "file_time": "",
+   "book": "234",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Clay",
+   "grantor": "Adobe Oil + Gas Corp.",
+   "kind": "Rel. O+G L",
+   "inst_date": "11 14 83",
+   "file_date": "11 18 83",
+   "file_time": "",
+   "book": "234",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Jack",
+   "grantor": "Adobe Oil + Gas Corp.",
+   "kind": "Rel. O+G L",
+   "inst_date": "11 14 83",
+   "file_date": "11 18 83",
+   "file_time": "",
+   "book": "234",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Lloyd",
+   "grantor": "G. C. Broughton, Jr., et al",
+   "kind": "W.D.",
+   "inst_date": "4 13 83",
+   "file_date": "11 28 83",
+   "file_time": "",
+   "book": "234",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Ricky",
+   "grantor": "G. C. Broughton, Jr., et al",
+   "kind": "W.D.",
+   "inst_date": "4 13 83",
+   "file_date": "11 28 83",
+   "file_time": "",
+   "book": "234",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mendez, Raul",
+   "grantor": "Felix Manuel Salgado, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 3 84",
+   "file_date": "8 10 84",
+   "file_time": "",
+   "book": "244",
+   "page": "201",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41 of Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Handwritten; some names uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1266,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

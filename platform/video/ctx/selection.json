@@ -1,0 +1,28 @@
+{
+  "rule": "Facts only. A tract counts when the appraisal district's legal acreage, or its own drawn outline in the state parcel layer, is 2,500 acres or more (an outline more than half again the roll's figure is not counted: it is more often a merged or a neighbour's polygon than the account's). Each qualifying tract in the eighteen counties was screened for oil and gas subjects (no Railroad Commission well on the tract, no horizontal lateral under it, no pipeline crossing it), and each that passed was measured live on its own outline, found by the account's id. The largest that passed in each county was kept. No score, rank or model output was read.",
+  "rule_public": "Facts only. A tract counts when the appraisal district's legal acreage, or its own drawn outline, is 2,500 acres or more. Each qualifying tract was screened so that the subjects this demonstration leaves out are not on it, and measured live on its own outline. The largest that passed in each county was kept. No score, rank or model output was read. The screen itself is set out in selection.json.",
+  "min_acres": 2500,
+  "deep": ["Lampasas|20598-010-000-00", "Bell|532672", "Gillespie|A0511-0023-000000-00"],
+  "tracts": [
+    {"county": "Mason", "apn": "00531-02-00000", "why": "the only tract in Mason County at 2,500 acres: its own drawn outline measures 2,541 acres against 2,499.5 on the roll"},
+    {"county": "Kimble", "apn": "19353", "why": "the larger of Kimble County's two tracts of 2,500 acres or more; both are clear"},
+    {"county": "Lampasas", "apn": "20598-010-000-00", "why": "the only Lampasas tract of 2,500 acres or more clear of the excluded subjects (the other carries two pipeline crossings); inside Corix Utilities Texas Inc's water service area", "why_public": "the only Lampasas tract of 2,500 acres or more clear of the subjects this demonstration leaves out; inside Corix Utilities Texas Inc's water service area"},
+    {"county": "Burnet", "apn": "B0929-0000-00013-000", "why": "the largest Burnet tract of 2,500 acres or more clear of the excluded subjects (the 15,452-acre tract carries eight pipeline crossings)", "why_public": "the largest Burnet tract of 2,500 acres or more clear of the subjects this demonstration leaves out"},
+    {"county": "Blanco", "apn": "26870000001323001", "why": "Blanco County's only tract at 2,500 acres: its own drawn outline measures 3,037 acres against 2,359.5 on the roll"},
+    {"county": "Bell", "apn": "532672", "why": "the largest Bell tract (4,219 acres); the other, at 2,123 acres on the roll, has a drawn outline of 97 acres in the state layer, so it was not used"},
+    {"county": "Gillespie", "apn": "A0511-0023-000000-00", "why": "Gillespie County's only account of 2,500 acres or more on the roll (3,113.5); its own outline, found by its geographic id, measures 3,098 acres"}
+  ],
+  "gaps": [
+    {"county": "Erath", "why": "both of its tracts of 2,500 acres or more carry Railroad Commission wells on the tract (17 and 8), laterals under them and, on one, 14 pipeline crossings", "why_public": "its tracts of 2,500 acres or more carry subjects this demonstration leaves out", "kind": "excluded subjects"},
+    {"county": "Comanche", "why": "no tract of 2,500 acres or more in the index; the largest counted is 1,822 acres", "why_public": "no tract of 2,500 acres or more in the index (the largest is 1,822 acres)", "kind": "none at 2,500 acres"},
+    {"county": "Hamilton", "why": "no tract of 2,500 acres or more in the index; the largest counted is 1,627 acres", "why_public": "no tract of 2,500 acres or more in the index (the largest is 1,627 acres)", "kind": "none at 2,500 acres"},
+    {"county": "Mills", "why": "no tract of 2,500 acres or more in the index; the largest counted is 2,164 acres", "why_public": "no tract of 2,500 acres or more in the index (the largest is 2,164 acres)", "kind": "none at 2,500 acres"},
+    {"county": "San Saba", "why": "no tract of 2,500 acres or more in the index; the largest counted is 2,058 acres", "why_public": "no tract of 2,500 acres or more in the index (the largest is 2,058 acres)", "kind": "none at 2,500 acres"},
+    {"county": "Brown", "why": "both of its tracts of 2,500 acres or more carry Railroad Commission wells on the tract (2 and 3), one with 2 pipeline crossings", "why_public": "its tracts of 2,500 acres or more carry subjects this demonstration leaves out", "kind": "excluded subjects"},
+    {"county": "McCulloch", "why": "no tract of 2,500 acres or more in the index; the largest counted is 1,476 acres", "why_public": "no tract of 2,500 acres or more in the index (the largest is 1,476 acres)", "kind": "none at 2,500 acres"},
+    {"county": "Menard", "why": "no tract of 2,500 acres or more in the index; the largest counted is 936 acres", "why_public": "no tract of 2,500 acres or more in the index (the largest is 936 acres)", "kind": "none at 2,500 acres"},
+    {"county": "Kerr", "why": "both of its tracts of 2,500 acres or more carry Railroad Commission wells on the tract (2 and 3)", "why_public": "its tracts of 2,500 acres or more carry subjects this demonstration leaves out", "kind": "excluded subjects"},
+    {"county": "Kendall", "why": "no tract of 2,500 acres or more in the index; the largest counted is 1,768 acres", "why_public": "no tract of 2,500 acres or more in the index (the largest is 1,768 acres)", "kind": "none at 2,500 acres"},
+    {"county": "Llano", "why": "no tract of 2,500 acres or more in the index; the largest counted is 2,320 acres", "why_public": "no tract of 2,500 acres or more in the index (the largest is 2,320 acres)", "kind": "none at 2,500 acres"}
+  ]
+}

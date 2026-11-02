@@ -1,0 +1,4 @@
+*.bat text eol=crlf
+# append-only logs written by every machine reading the archive: a merge keeps both sides' lines
+data/records/*/pages/_runs.jsonl merge=union
+data/records/*/manifest/counted_at_processing.jsonl merge=union

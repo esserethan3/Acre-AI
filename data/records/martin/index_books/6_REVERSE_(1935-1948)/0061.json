@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 61,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "",
+   "grantor": "",
+   "kind": "",
+   "inst_date": "2 8 44",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "N1/2 NW1/4 Sec 17 Blk 36 2N"
+  },
+  {
+   "grantee": "Crockett, J. D. et ux",
+   "grantor": "Marvin Bedford",
+   "kind": "W.D.",
+   "inst_date": "2 9 44",
+   "file_date": "9 1 44",
+   "file_time": "",
+   "book": "51",
+   "page": "72-73",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Crone, W. D.",
+   "grantor": "Dr. Hall",
+   "kind": "W.D.",
+   "inst_date": "9 5 44",
+   "file_date": "9 12 44",
+   "file_time": "",
+   "book": "49",
+   "page": "472-508",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cravens, C. R.",
+   "grantor": "Joe Poindexter",
+   "kind": "W.D.",
+   "inst_date": "10 11 44",
+   "file_date": "1 1 44",
+   "file_time": "",
+   "book": "49",
+   "page": "560-216",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Cravens, Charlie",
+   "grantor": "Joe Poindexter",
+   "kind": "W.L.",
+   "inst_date": "12 28 44",
+   "file_date": "",
+   "file_time": "",
+   "book": "50",
+   "page": "217",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Cravens, Charlie",
+   "grantor": "Joe Poindexter",
+   "kind": "Rel.",
+   "inst_date": "9 13 44",
+   "file_date": "12 28 44",
+   "file_time": "",
+   "book": "50",
+   "page": "217-218",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Cravens, Charlie",
+   "grantor": "Joe Poindexter",
+   "kind": "E.L.",
+   "inst_date": "12 28 44",
+   "file_date": "4 17 45",
+   "file_time": "",
+   "book": "50",
+   "page": "218-340",
+   "remarks": ""
+  },
+  {
+   "grantee": "Criswell, G. E.",
+   "grantor": "Ackerly Cem. Assoc. by K. L. Keaton",
+   "kind": "W.D.",
+   "inst_date": "4 17 45",
+   "file_date": "12 18 45",
+   "file_time": "",
+   "book": "50",
+   "page": "41",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Crane, Sidney E. et ux",
+   "grantor": "Carl Cheedy &",
+   "kind": "W.D.",
+   "inst_date": "12 20 45",
+   "file_date": "12 1 45",
+   "file_time": "",
+   "book": "50",
+   "page": "468-9",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Criswell, E. L.",
+   "grantor": "J. H. Thomas",
+   "kind": "W.D.",
+   "inst_date": "12 31 45",
+   "file_date": "1 30 46",
+   "file_time": "",
+   "book": "52",
+   "page": "336-7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Cravens, C. R.",
+   "grantor": "Joe Poindexter",
+   "kind": "Rel.",
+   "inst_date": "2 9 46",
+   "file_date": "9 14 46",
+   "file_time": "",
+   "book": "50",
+   "page": "607-08",
+   "remarks": ""
+  },
+  {
+   "grantee": "Craven, Charlie",
+   "grantor": "Earl Hunter et ux",
+   "kind": "W.D.",
+   "inst_date": "9 17 46",
+   "file_date": "5 24 47",
+   "file_time": "",
+   "book": "52",
+   "page": "319",
+   "remarks": "See Rec. 78-9 69 Stanton"
+  },
+  {
+   "grantee": "Cross, D. B.",
+   "grantor": "J. C. Brothers",
+   "kind": "Release",
+   "inst_date": "5 24 47",
+   "file_date": "9 16 47",
+   "file_time": "",
+   "book": "52",
+   "page": "625-6",
+   "remarks": "Pt. E/2 Blk no. 6, Third addn"
+  },
+  {
+   "grantee": "Cristopher, C. E.",
+   "grantor": "Jim Tom",
+   "kind": "Rel V/L",
+   "inst_date": "9 16 47",
+   "file_date": "10 1 47",
+   "file_time": "",
+   "book": "53",
+   "page": "370",
+   "remarks": "Lot 8 Blk 22 Stanton"
+  },
+  {
+   "grantee": "Crow, Vera",
+   "grantor": "W. T. Rogers",
+   "kind": "W.D.",
+   "inst_date": "10 3 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "54",
+   "page": "121-2",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 34, General Index to Deeds\u2014Grantees, Martin County, Texas. Top line has a property description and dates but no names. Date columns are ambiguous with offset handwriting; several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1475,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

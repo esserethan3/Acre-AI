@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 434,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "5 26 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "82",
+   "remarks": "Labor 8, League 260 Borden CSL; 177.12"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "5 26 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "83",
+   "remarks": "Labor 9, League 260 Borden CSL; 177.12"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "9 25 59",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "84",
+   "remarks": "S/2 Labor 1 + 10 League 260 Borden CSL; 190.42"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "9 25 59",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "85",
+   "remarks": "N/2 Labor 22, League 260 Borden CSL"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "6 29 59",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "86",
+   "remarks": "Labor 6, 7, 13 + 14 League 260 Borden CSL"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "6 29 59",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "87",
+   "remarks": "Labor 24, League 260 Borden CSL"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "3 2 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "88",
+   "remarks": "Labor 15, League 261 Borden CSL"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "3 2 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "89",
+   "remarks": "N/2 Labor 1+10 League 260 Borden CSL; 190.42"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "3 2 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "90",
+   "remarks": "Labor 6, League 261 Borden CSL"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "3 2 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "91",
+   "remarks": "Labor 6, League 261 Borden CSL"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "4 17 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "92",
+   "remarks": "Labor 6, League 261 Borden CSL; 190.42"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "4 17 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "93",
+   "remarks": "Labor 6, League 261 Borden CSL; 190.42"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "4 17 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "94",
+   "remarks": "Labor 6, League 261 Borden CSL; 190.42"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "4 17 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "95",
+   "remarks": "Labor 6, League 261 Borden CSL; 190.42"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "4 29 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "96",
+   "remarks": "Labor 6, League 261 Borden CSL; 190.42"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "3 14 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "97",
+   "remarks": "Labor 16, League 261 Borden CSL"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "11 3 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "98",
+   "remarks": "E/2 Labor 22, League 260 Borden CSL"
+  },
+  {
+   "grantee": "Pan American Pet. Corp",
+   "grantor": "Walker, Hall, Jr.",
+   "kind": "Assign O+G Lse",
+   "inst_date": "11 7 61",
+   "file_date": "12 2 61",
+   "file_time": "",
+   "book": "36",
+   "page": "99",
+   "remarks": "Labor 23, League 260 Borden CSL"
+  },
+  {
+   "grantee": "R. Paul Ricker",
+   "grantor": "Walton, etux, J. S.",
+   "kind": "O&G Mt Lse",
+   "inst_date": "11 6 61",
+   "file_date": "12 5 61",
+   "file_time": "",
+   "book": "36",
+   "page": "101",
+   "remarks": "S/2 Sec 46, B-35, T-4-N; 320"
+  }
+ ],
+ "notes": "Page number 49 at top right. Grantor surname 'Walker' is a best reading of the handwriting (could be Shelker/Walker). Ditto marks expanded. Kind abbreviations are approximate readings of handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2337,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 103,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Deep Rock Oil Corp.",
+   "grantor": "Reed Alsabrook",
+   "kind": "O. L.",
+   "inst_date": "9 7 45",
+   "file_date": "11 9 45",
+   "file_time": "",
+   "book": "11",
+   "page": "431",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "T. L. Cursie",
+   "kind": "Transfer",
+   "inst_date": "2 14 46",
+   "file_date": "2 15 46",
+   "file_time": "",
+   "book": "50",
+   "page": "35",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Mrs. M. G. Parker etal",
+   "kind": "Sfc. + assign",
+   "inst_date": "5 5 47",
+   "file_date": "5 7 47",
+   "file_time": "",
+   "book": "52",
+   "page": "597-8",
+   "remarks": ""
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "L. L. Graves et ux",
+   "kind": "Agreement",
+   "inst_date": "6 10 47",
+   "file_date": "6 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "231-30",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTEES - Martin County, Texas. The page has no time column and no GRANTEE given-name entries. The book and page figures in rows 1 and 2 are uncertain: the entries are offset on the page, and 624 may be the page for row 2 (Book 11 p. 431, then 624). The kind in row 2 is hard to read. The 4th grantee is shown with ditto marks, expanded to Federal Land Bank. Several words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 549,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

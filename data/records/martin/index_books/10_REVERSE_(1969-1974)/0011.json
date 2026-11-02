@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 11,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Baird, Juanita",
+   "grantor": "Bessie Cook",
+   "kind": "Min. Deed",
+   "inst_date": "3 28 69",
+   "file_date": "4 2 69",
+   "file_time": "",
+   "book": "119",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Badgett, John A., Jr.",
+   "grantor": "Mary L. Badgett",
+   "kind": "Deed",
+   "inst_date": "3 21 69",
+   "file_date": "6 27 69",
+   "file_time": "",
+   "book": "120",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ballew, W. H.",
+   "grantor": "Charles F. Henderson, etux",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "1 6 70",
+   "file_date": "8 3 70",
+   "file_time": "",
+   "book": "128",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ballew, W. H.",
+   "grantor": "Charles F. Henderson, etux",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "2 2 70",
+   "file_date": "8 3 70",
+   "file_time": "",
+   "book": "128",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baca, Lupe Molinar",
+   "grantor": "Petra Molinar Valencia",
+   "kind": "W.D.",
+   "inst_date": "1 18 71",
+   "file_date": "2 22 71",
+   "file_time": "",
+   "book": "133",
+   "page": "508",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baca, Lupe Molinar",
+   "grantor": "Manuel V. Molinar, etux",
+   "kind": "W.D.",
+   "inst_date": "1 18 71",
+   "file_date": "2 22 71",
+   "file_time": "",
+   "book": "133",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baker, et al, Hines H., Jr., Trustee",
+   "grantor": "Livingstone Pierson Teas",
+   "kind": "Deed",
+   "inst_date": "12 5 68",
+   "file_date": "3 24 71",
+   "file_time": "",
+   "book": "134",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Badgett, et al, Mary L.",
+   "grantor": "First Nat'l Bank Stanton, Tex, et al",
+   "kind": "Ratif. + Extens. Agmt.",
+   "inst_date": "2 8 72",
+   "file_date": "3 3 72",
+   "file_time": "",
+   "book": "142",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Badgett, et al, John Jr.",
+   "grantor": "First Nat'l Bank Stanton, Tex, et al",
+   "kind": "Ratif. + Extens. Agmt.",
+   "inst_date": "2 8 72",
+   "file_date": "3 3 72",
+   "file_time": "",
+   "book": "142",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baldwin, et al, J. H.",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Assign.",
+   "inst_date": "2 24 72",
+   "file_date": "3 13 72",
+   "file_time": "",
+   "book": "142",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baldwin, et al, J. H.",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Assign. O.R.",
+   "inst_date": "4 27 72",
+   "file_date": "5 9 72",
+   "file_time": "",
+   "book": "143",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Balles, et ux, Ascension M.",
+   "grantor": "John Burleson",
+   "kind": "W.D.",
+   "inst_date": "9 13 72",
+   "file_date": "9 13 72",
+   "file_time": "",
+   "book": "145",
+   "page": "88",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baldwin, et al, J. H.",
+   "grantor": "William N. Beach",
+   "kind": "Assign.",
+   "inst_date": "8 28 72",
+   "file_date": "1 31 73",
+   "file_time": "",
+   "book": "146",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baldwin, et al, J. H.",
+   "grantor": "William N. Beach",
+   "kind": "Assign.",
+   "inst_date": "11 20 72",
+   "file_date": "1 31 73",
+   "file_time": "",
+   "book": "146",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baldwin, et al, Thelma H.",
+   "grantor": "Thelma H. Baldwin, Trustee, et al",
+   "kind": "Trustee's Deed",
+   "inst_date": "3 29 73",
+   "file_date": "4 4 73",
+   "file_time": "",
+   "book": "147",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bailey, et ux, Walker",
+   "grantor": "Juanita Frericha, et al",
+   "kind": "Release of Lien",
+   "inst_date": "6 25 73",
+   "file_date": "8 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "304",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 11 of Reverse General Index to Deeds, Martin County, Texas (grantee index, surnames Ba-). Description of land column reads 'See Record' on every line; no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1665,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 362,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Sims, et al, Margie, Est. of James Edward Willey, dec'd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "5 27 76",
+   "file_date": "11 10 76",
+   "file_time": "",
+   "book": "170",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John S. Wyckoff, et ux",
+   "grantor": "Sims, et ux, Garvin Owen",
+   "kind": "W D",
+   "inst_date": "12 1 76",
+   "file_date": "12 3 76",
+   "file_time": "",
+   "book": "170",
+   "page": "851",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Coop. Inc.",
+   "grantor": "Singleton, C.B.",
+   "kind": "Esmt & R/W",
+   "inst_date": "11 29 76",
+   "file_date": "12 23 76",
+   "file_time": "",
+   "book": "171",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Senaido Hernandez, Sr.",
+   "grantor": "Silva, et al, Belin",
+   "kind": "Deed",
+   "inst_date": "8 26 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aaron S. Giebel",
+   "grantor": "Sikes, et al, Arnold S.",
+   "kind": "Assign O&G L",
+   "inst_date": "1 5 77",
+   "file_date": "1 21 77",
+   "file_time": "",
+   "book": "171",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kerr-McGee Corp, et al",
+   "grantor": "Seely, et al, Orville",
+   "kind": "Memo of Mining Lease",
+   "inst_date": "12 15 76",
+   "file_date": "3 11 77",
+   "file_time": "",
+   "book": "172",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lanzy Operating Co.",
+   "grantor": "Simmons, et al, Benjamin S.",
+   "kind": "Assign",
+   "inst_date": "3 1 77",
+   "file_date": "4 11 77",
+   "file_time": "",
+   "book": "173",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op Inc.",
+   "grantor": "Sentee, J.P.",
+   "kind": "ROW Esmt",
+   "inst_date": "4 14 77",
+   "file_date": "4 27 77",
+   "file_time": "",
+   "book": "173",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co, et al",
+   "grantor": "Sinclair, et vir, Jimmie",
+   "kind": "Change of Depository",
+   "inst_date": "4 21 77",
+   "file_date": "5 25 77",
+   "file_time": "",
+   "book": "173",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Sivalls, Fannie Bess",
+   "kind": "O&G L",
+   "inst_date": "8 12 77",
+   "file_date": "9 1 77",
+   "file_time": "",
+   "book": "175",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "Sivalls, Fannie Bess",
+   "kind": "Ratif & Rent DO",
+   "inst_date": "8 15 77",
+   "file_date": "9 1 77",
+   "file_time": "",
+   "book": "175",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William N. Beck",
+   "grantor": "Sivalls, Fannie Bess",
+   "kind": "O,G&M L",
+   "inst_date": "9 19 77",
+   "file_date": "9 26 77",
+   "file_time": "",
+   "book": "175",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Segall, et ux, Lee",
+   "kind": "O,G&M L",
+   "inst_date": "8 30 77",
+   "file_date": "10 4 77",
+   "file_time": "",
+   "book": "175",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "Segall, et ux, Lee",
+   "kind": "Ratif & Rental DO",
+   "inst_date": "9 28 77",
+   "file_date": "10 4 77",
+   "file_time": "",
+   "book": "175",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald Nichols",
+   "grantor": "Self, et al, Wanda Pearl",
+   "kind": "W D",
+   "inst_date": "10 27 77",
+   "file_date": "12 21 77",
+   "file_time": "",
+   "book": "176",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald Combs",
+   "grantor": "Simmons, et al, Bill O.",
+   "kind": "O&G M L",
+   "inst_date": "3 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart Backman, Jr., Trustee, et al",
+   "grantor": "Severs, et al, James N.",
+   "kind": "Trust Amend.",
+   "inst_date": "5 5 78",
+   "file_date": "5 15 78",
+   "file_time": "",
+   "book": "179",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bethel Assembly of God Church, Trustees",
+   "grantor": "Sentee, et al, Kathryn Koger",
+   "kind": "Deed",
+   "inst_date": "6 15 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard Wright Self",
+   "grantor": "Self, et ux, John Nathaniel",
+   "kind": "P.O.A",
+   "inst_date": "11 30 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W.C. Hubbard",
+   "grantor": "Sentee, et al, Kathryn Koger",
+   "kind": "O&G M L",
+   "inst_date": "8 7 78",
+   "file_date": "12 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "849",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds \u2014 Martin County, Texas; page number 11 at top right. Filing hour/minute not recorded. Description column reads 'See Record' on each line, put in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2084,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

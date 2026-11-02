@@ -1,0 +1,77 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 129,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Fortune, Jimmy D.",
+   "surname": "Fortune",
+   "given": "Jimmy D.",
+   "grantee": "Michael S. Braun",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "O,G+M L.",
+   "inst_date": "1 31 87",
+   "file_date": "4 16 87",
+   "book": "284",
+   "page": "317"
+  },
+  {
+   "grantor": "Forrest, Johnnie Jones, et al",
+   "surname": "Forrest, et al",
+   "given": "Johnnie Jones",
+   "grantee": "Elma R. Nichols?",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Power of Atty.",
+   "inst_date": "3 10 87",
+   "file_date": "4 20 87",
+   "book": "284",
+   "page": "349"
+  },
+  {
+   "grantor": "Fox?, W. M., Jr., et al",
+   "surname": "Fox?, et al",
+   "given": "W. M., Jr.",
+   "grantee": "Trinity Production Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "7 1 87",
+   "file_date": "9 10 87",
+   "book": "288",
+   "page": "293"
+  },
+  {
+   "grantor": "Foster, Doris Jean, et al",
+   "surname": "Foster, et al",
+   "given": "Doris Jean",
+   "grantee": "Jay Bowden, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Unit Agreement",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "book": "288",
+   "page": "547"
+  },
+  {
+   "grantor": "Fowler, Beth Houston, et al",
+   "surname": "Fowler, et al",
+   "given": "Beth Houston",
+   "grantee": "Senaida Garza",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed",
+   "inst_date": "4 3 87",
+   "file_date": "11 5 87",
+   "book": "290",
+   "page": "85"
+  }
+ ],
+ "notes": "F tab (Fo- names), third page; lower rows blank"
+}

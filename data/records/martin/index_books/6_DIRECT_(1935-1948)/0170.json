@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 170,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mrs. Nettie D. Gadley",
+   "grantor": "Keele, Audie R.",
+   "kind": "Quit C.D.",
+   "inst_date": "4 24 46",
+   "file_date": "12 11 46",
+   "file_time": "",
+   "book": "52",
+   "page": "449-450",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "James McBiggs",
+   "grantor": "Keisling, A. W. et ux",
+   "kind": "W.D.",
+   "inst_date": "10 21 46",
+   "file_date": "12 31 46",
+   "file_time": "",
+   "book": "52",
+   "page": "465-466",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "H. Keaton",
+   "grantor": "Keisling, L. J.",
+   "kind": "Rel of Indorsish",
+   "inst_date": "11 30 46",
+   "file_date": "2 27 47",
+   "file_time": "",
+   "book": "54",
+   "page": "93",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "C. C. Christoper",
+   "grantor": "Keele, Audie et ux",
+   "kind": "W.D.",
+   "inst_date": "3 4 47",
+   "file_date": "3 4 47",
+   "file_time": "",
+   "book": "52",
+   "page": "488-9",
+   "remarks": "E1/2 Blk Suf 3rd Addition"
+  },
+  {
+   "grantee": "Edmund Tom Jr.",
+   "grantor": "Keaton, H. G. + Grady Acuff",
+   "kind": "Trans Lien",
+   "inst_date": "1 3 47",
+   "file_date": "1 4 47",
+   "file_time": "",
+   "book": "54",
+   "page": "7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Edmund + Jim Tom",
+   "grantor": "Keisling, A. W. et ux",
+   "kind": "W.D.",
+   "inst_date": "2 21 47",
+   "file_date": "3 24 47",
+   "file_time": "",
+   "book": "52",
+   "page": "531-532",
+   "remarks": "Part of Sec 19 Blk 37 2-N (Bowes) SW/4 19 Blk 37 2-N"
+  },
+  {
+   "grantee": "John Atchison",
+   "grantor": "Kelly, Wallace et ux",
+   "kind": "W.D.",
+   "inst_date": "3 27 47",
+   "file_date": "3 29 47",
+   "file_time": "",
+   "book": "52",
+   "page": "536",
+   "remarks": "all of Lot no 3 Blk 24 in N. Stanton"
+  },
+  {
+   "grantee": "Amicable Life Ins Co.",
+   "grantor": "Keaton, H. G. et ux",
+   "kind": "H.S. Deed",
+   "inst_date": "4 23 47",
+   "file_date": "4 29 47",
+   "file_time": "",
+   "book": "52",
+   "page": "591-2",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. E. Ramsey",
+   "grantor": "Keefe, Edgar S.",
+   "kind": "G.C. Deed",
+   "inst_date": "5 8 47",
+   "file_date": "5 8 47",
+   "file_time": "",
+   "book": "52",
+   "page": "602-3",
+   "remarks": ""
+  },
+  {
+   "grantee": "James D. Eiland",
+   "grantor": "Keefe, Edgar S.",
+   "kind": "G/c Deed",
+   "inst_date": "5 14 47",
+   "file_date": "5 29 47",
+   "file_time": "",
+   "book": "52",
+   "page": "639",
+   "remarks": "Pt of Lots 10, 11 + 12, Blk 6 Stanton"
+  },
+  {
+   "grantee": "O. D. Lawson",
+   "grantor": "Kelly, W. E. et ux",
+   "kind": "W.D.",
+   "inst_date": "7 11 47",
+   "file_date": "7 16 47",
+   "file_time": "",
+   "book": "53",
+   "page": "257-8",
+   "remarks": "E/2 Sec 11, Blk 37, T-1-S"
+  },
+  {
+   "grantee": "John M. Burleson",
+   "grantor": "Kelly, R. H.",
+   "kind": "Rel V.L.",
+   "inst_date": "10 25 47",
+   "file_date": "10 27 47",
+   "file_time": "",
+   "book": "53",
+   "page": "395-6",
+   "remarks": "All Blks. 11, 12, + 13 Stanton Heights"
+  },
+  {
+   "grantee": "Gertrude White Vance",
+   "grantor": "Kelly, W. E. et ux",
+   "kind": "C.C.D.",
+   "inst_date": "10 19 47",
+   "file_date": "10 27 47",
+   "file_time": "",
+   "book": "53",
+   "page": "397-8",
+   "remarks": "Part Sec 19, B 36 Sep 1-50"
+  },
+  {
+   "grantee": "W. S. Townsend",
+   "grantor": "Hunt County, Texas",
+   "kind": "Gdl Ld",
+   "inst_date": "10 13 47",
+   "file_date": "10 27 47",
+   "file_time": "",
+   "book": "53",
+   "page": "406-7",
+   "remarks": "Labor 11, League 263 Hunt Co. School Land"
+  },
+  {
+   "grantee": "Roy P. Simpson",
+   "grantor": "Keisling, A. W. et ux",
+   "kind": "W.D.",
+   "inst_date": "10 29 47",
+   "file_date": "11 4 47",
+   "file_time": "",
+   "book": "53",
+   "page": "414-15",
+   "remarks": "SE Corner of Sec 14 BLK 36 Sep 1-50"
+  },
+  {
+   "grantee": "Ike Tubbs",
+   "grantor": "Kitchens, S. J.",
+   "kind": "Affidavit",
+   "inst_date": "11 2 47",
+   "file_date": "11 28 47",
+   "file_time": "",
+   "book": "53",
+   "page": "441-2",
+   "remarks": "Block Stanton Heights"
+  },
+  {
+   "grantee": "Ike Tubbs",
+   "grantor": "Kitchens, et al, Maurice",
+   "kind": "\"",
+   "inst_date": "11 26 47",
+   "file_date": "11 28 47",
+   "file_time": "",
+   "book": "53",
+   "page": "442-3",
+   "remarks": "Stanton Height"
+  },
+  {
+   "grantee": "Glen Barber",
+   "grantor": "King, Lilly, et ux, R. T.",
+   "kind": "W.D.",
+   "inst_date": "11 11 47",
+   "file_date": "12 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "457-8",
+   "remarks": "Lots 1+2 in Blk 13, 1st Add to Ackerly"
+  },
+  {
+   "grantee": "The Plymouth Oil Co.",
+   "grantor": "King, Warren & Sije",
+   "kind": "Assig OR&L",
+   "inst_date": "",
+   "file_date": "12 31 47",
+   "file_time": "",
+   "book": "13",
+   "page": "313",
+   "remarks": "W/2 Sec 2 Blk 35 T-1-N"
+  },
+  {
+   "grantee": "The Plymouth Oil Co.",
+   "grantor": "King, Warren & Sije",
+   "kind": "Assig OR&L",
+   "inst_date": "",
+   "file_date": "12 31 47",
+   "file_time": "",
+   "book": "13",
+   "page": "314",
+   "remarks": "W/2 Sec 2 Blk 35 T-1-N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Handwritten; several readings uncertain. Lower half of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2230,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

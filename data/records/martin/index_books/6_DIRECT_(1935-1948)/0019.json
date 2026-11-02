@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 19,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Birge, R.A.",
+   "kind": "affid.",
+   "inst_date": "12 14 39",
+   "file_date": "2 4 40",
+   "file_time": "",
+   "book": "44",
+   "page": "533",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ray Alonzo",
+   "grantor": "Billings, R.A.",
+   "kind": "O L",
+   "inst_date": "1 29 41",
+   "file_date": "3 20 41",
+   "file_time": "",
+   "book": "5",
+   "page": "556",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Billingsley, Mrs. Minnie",
+   "kind": "R.R.C.",
+   "inst_date": "4 2 41",
+   "file_date": "4 4 41",
+   "file_time": "",
+   "book": "44",
+   "page": "621",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "Big Spring Oil & Royalty Co.",
+   "kind": "Rel.",
+   "inst_date": "5 21 41",
+   "file_date": "6 14 41",
+   "file_time": "",
+   "book": "6",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S.F. Weathers",
+   "grantor": "Big Springs Hospital Corp.",
+   "kind": "Rel. Jud.",
+   "inst_date": "11 2 43",
+   "file_date": "11 3 43",
+   "file_time": "",
+   "book": "50",
+   "page": "81-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fed. Land Bank",
+   "grantor": "Billington, Harry",
+   "kind": "Cly. Dep.",
+   "inst_date": "9 21 43",
+   "file_date": "11 15 43",
+   "file_time": "",
+   "book": "7",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. M. McReynolds",
+   "grantor": "Bishop, D.E.",
+   "kind": "Q C D",
+   "inst_date": "5 29 45",
+   "file_date": "6 6 45",
+   "file_time": "",
+   "book": "50",
+   "page": "388-390",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W B Preston",
+   "grantor": "Billings, Ray et ux",
+   "kind": "O.L.",
+   "inst_date": "3 23 45",
+   "file_date": "4 14 45",
+   "file_time": "",
+   "book": "12",
+   "page": "72-3",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "W B Preston",
+   "grantor": "Billings, Ray et ux",
+   "kind": "Min. D.",
+   "inst_date": "3 23 45",
+   "file_date": "4 14 45",
+   "file_time": "",
+   "book": "51",
+   "page": "254",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "W. D. Green etal",
+   "grantor": "Big Spring Hospital Corporation",
+   "kind": "Release of Judgment",
+   "inst_date": "4 27 46",
+   "file_date": "1 15 46",
+   "file_time": "",
+   "book": "54",
+   "page": "20-1",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Lamesa Cotton Oil Co.",
+   "grantor": "Big Spring Cotton Oil Company Corp.",
+   "kind": "W D",
+   "inst_date": "6 4 47",
+   "file_date": "11 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "418-9",
+   "remarks": "Sec 18 & 1st Add. Ackerly"
+  },
+  {
+   "grantee": "",
+   "grantor": "Big Spring Cotton Oil Company",
+   "kind": "Resolution",
+   "inst_date": "6 4 47",
+   "file_date": "11 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "420",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Billington, et ux, Harry",
+   "kind": "OvGL",
+   "inst_date": "10 14 47",
+   "file_date": "11 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "264-7",
+   "remarks": "3/27 Sec 14 Blk 35 T-3-N T&P"
+  },
+  {
+   "grantee": "Charlie Martin",
+   "grantor": "Bishop, et ux, S.J.",
+   "kind": "W.D.",
+   "inst_date": "12 18 47",
+   "file_date": "12 30 49",
+   "file_time": "",
+   "book": "53",
+   "page": "492-3",
+   "remarks": "E/2 Lots 9&10 Blk \"D\" North Stanton"
+  }
+ ],
+ "notes": "Page 13, General Index to Deeds - Grantors, Martin County, Texas. Filing hour/min not present. Some date cells are two-line (instrument date over filing date); some are partly overwritten/struck (e.g. 2/4/40 date). Strikethrough on grantee names W B Preston in two rows, kept as entries. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1480,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

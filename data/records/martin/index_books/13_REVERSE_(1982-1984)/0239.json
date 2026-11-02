@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 239,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jones & Ryoma Corp",
+   "grantor": "Edgar P. Phillips",
+   "kind": "Consent agreement",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J.M. Huber Corp.",
+   "grantor": "Cason Echols, et al",
+   "kind": "OG&ML",
+   "inst_date": "11 7 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J.M. Huber Corp.",
+   "grantor": "Johnnie C. Estes, Indiv and Exec, et al",
+   "kind": "OG&ML",
+   "inst_date": "11 7 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J.M. Huber Corp.",
+   "grantor": "Tom A. Estes, et ux",
+   "kind": "OG&ML",
+   "inst_date": "11 7 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis Land & Oil Co",
+   "grantor": "James B. Lewis",
+   "kind": "W.D.",
+   "inst_date": "12 31 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "666",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surname/given name columns are not split in entries. The first row's kind is written in the No. of Acres column area as 'Consent agreement' (partly illegible). Only five rows are filled; the rest are blank. Tab marks are in the right margin.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 607,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

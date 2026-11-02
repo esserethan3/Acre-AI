@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 259,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Republic N. Bank - Dallas",
+   "grantor": "W. L. Pickens",
+   "kind": "Dg. of Dep",
+   "inst_date": "12 6 48",
+   "file_date": "12 17 48",
+   "file_time": "",
+   "book": "15",
+   "page": "333",
+   "remarks": "NE/4 Sec. 25, B-36, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Republic Natural Gas Co",
+   "grantor": "John M. Fitzgerald",
+   "kind": "Assign",
+   "inst_date": "5 30 50",
+   "file_date": "6 12 50",
+   "file_time": "",
+   "book": "18",
+   "page": "386",
+   "remarks": "Sec 8, B-\"HA\"; J. Walvin Orig Grantee"
+  },
+  {
+   "grantee": "Republic Natural Gas Co",
+   "grantor": "John M. Fitzgerald",
+   "kind": "Assign",
+   "inst_date": "5 30 50",
+   "file_date": "6 12 50",
+   "file_time": "",
+   "book": "18",
+   "page": "388",
+   "remarks": "Sec 8, B-\"HA\"; J. N. O'brien Orig Grantee"
+  },
+  {
+   "grantee": "Republic Natural Gas Co",
+   "grantor": "John M. Fitzgerald",
+   "kind": "Assign",
+   "inst_date": "5 30 50",
+   "file_date": "6 12 50",
+   "file_time": "",
+   "book": "18",
+   "page": "389",
+   "remarks": "Sec 8, B-\"HA\"; J. N. O'brien Orig Grantee"
+  },
+  {
+   "grantee": "Republic Natural Gas Co",
+   "grantor": "Morris J. Stimson Jr., etal",
+   "kind": "O G L",
+   "inst_date": "6 22 50",
+   "file_date": "8 18 50",
+   "file_time": "",
+   "book": "18",
+   "page": "623",
+   "remarks": "NE/4 Sec 7, B-38, T-1S"
+  },
+  {
+   "grantee": "Republic Natural Gas Co",
+   "grantor": "Morris J. Stimson Jr., etal",
+   "kind": "O G L",
+   "inst_date": "6 22 50",
+   "file_date": "8 18 50",
+   "file_time": "",
+   "book": "18",
+   "page": "626",
+   "remarks": "SW/4 Sec 6, B-38, T-1S; SE/4 Sec 1, B-39, T-1S"
+  },
+  {
+   "grantee": "Republic Natural Gas Co",
+   "grantor": "Morris J. Stimson Jr., etal",
+   "kind": "O G L",
+   "inst_date": "6 22 50",
+   "file_date": "8 18 50",
+   "file_time": "",
+   "book": "18",
+   "page": "629",
+   "remarks": "SE/4 Sec 6, B-38, T-1S; SW/4 Sec 5, B-38, T-1S"
+  },
+  {
+   "grantee": "Republic Natural Gas Co",
+   "grantor": "Morris J. Stimson Jr., etal",
+   "kind": "O G L",
+   "inst_date": "6 22 50",
+   "file_date": "8 18 50",
+   "file_time": "",
+   "book": "18",
+   "page": "629",
+   "remarks": "SE/4 Sec 6, B-38, T-1S; SW/4 Sec 5, B-38, T-1S"
+  },
+  {
+   "grantee": "Republic Natural Gas Co.",
+   "grantor": "Chloe A. Nief, et al",
+   "kind": "Ratif. of O&G Lease",
+   "inst_date": "7 14 50",
+   "file_date": "8 18 50",
+   "file_time": "",
+   "book": "18",
+   "page": "632",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ryan Consolidated Pet Corp",
+   "grantor": "Minnie E. Abshier, et vir",
+   "kind": "Assign",
+   "inst_date": "2 10 51",
+   "file_date": "3 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "616",
+   "remarks": "NW/4 Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Ryan Consolidated Pet Corp",
+   "grantor": "Edward C. Harman",
+   "kind": "Assign",
+   "inst_date": "4 11 51",
+   "file_date": "4 17 51",
+   "file_time": "",
+   "book": "21",
+   "page": "491",
+   "remarks": "NE/4 & SE/4, Sec 11, B-36, T-1S; NE/4 NE/4 & S/2 of NE/4; pt of Sec 42"
+  },
+  {
+   "grantee": "Relylaw Corporation",
+   "grantor": "Forest R. Lawary",
+   "kind": "Min D.",
+   "inst_date": "4 27 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "296",
+   "remarks": "B-34, T-3N"
+  },
+  {
+   "grantee": "Relylaw Corporation",
+   "grantor": "Forest R. Lawary",
+   "kind": "Min D",
+   "inst_date": "4 27 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "297",
+   "remarks": "E/2, Sec 36, B-35, T-3N; W/2 +"
+  },
+  {
+   "grantee": "Relylaw Corporation",
+   "grantor": "Forest R. Lawary",
+   "kind": "Min D",
+   "inst_date": "4 27 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "298",
+   "remarks": "NE/4, Sec 31, B-34, T-3N"
+  },
+  {
+   "grantee": "Relylaw Corporation",
+   "grantor": "Forest R. Lawary",
+   "kind": "Min D",
+   "inst_date": "4 27 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "299",
+   "remarks": "NW/4, Sec 37, B-35, T-3N; pt of"
+  },
+  {
+   "grantee": "Relylaw Corporation",
+   "grantor": "Forest R. Lawary",
+   "kind": "Min D.",
+   "inst_date": "4 27 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "301",
+   "remarks": "Sec 42, B-34, T-3N; Pt of"
+  },
+  {
+   "grantee": "Ryan Consolidated Pet Corp",
+   "grantor": "Edward C. Harman",
+   "kind": "Assign",
+   "inst_date": "8 2 51",
+   "file_date": "8 13 51",
+   "file_time": "",
+   "book": "22",
+   "page": "525",
+   "remarks": "Sec 11, B-36, T-1S; 3 tracts in Secs 22, 23 +"
+  },
+  {
+   "grantee": "Rycade Oil Corp.",
+   "grantor": "C. A. Wiggins",
+   "kind": "Assign",
+   "inst_date": "12 20 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "23",
+   "page": "377",
+   "remarks": "24, B-36, T-3N"
+  },
+  {
+   "grantee": "Rycade Oil Corp",
+   "grantor": "C. A. Wiggins",
+   "kind": "Assign",
+   "inst_date": "12 20 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "23",
+   "page": "383",
+   "remarks": "SE/4, Sec 24, B-36, T-3N"
+  }
+ ],
+ "notes": "Page 109, Reverse General Index to Deeds, Martin County, Texas. The line for Richfield Oil Corp / Paul L. Davis (SW/4 Sec 18, B-35, T-2N, Dr. O G L, 12 27 44, filed 8 3 50, Book 18 p 566) is marked 'Error' in the margin and left out. Hour/min column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2344,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

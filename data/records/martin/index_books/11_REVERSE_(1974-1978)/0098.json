@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 98,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dickenson, et al, Wayne, by Agent and atty-in-fact",
+   "grantor": "Wayne Dickenson, by Agent & atty-in-fact, et al",
+   "kind": "mm+L",
+   "inst_date": "4 28 77",
+   "file_date": "5 6 77",
+   "file_time": "",
+   "book": "7",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, et al, D. Wayne",
+   "grantor": "Wayne Dickenson, by Agent & atty-in-fact, et al",
+   "kind": "mm+L",
+   "inst_date": "4 28 77",
+   "file_date": "5 6 77",
+   "file_time": "",
+   "book": "7",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deatherage, Lonnie W.",
+   "grantor": "Sue Aikin, Exec, etal",
+   "kind": "Mileage Lien",
+   "inst_date": "6 23 77",
+   "file_date": "7 6 77",
+   "file_time": "",
+   "book": "124",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Diaz, Gilbert",
+   "grantor": "George H Medford",
+   "kind": "W.D.",
+   "inst_date": "3 11 77",
+   "file_date": "8 30 77",
+   "file_time": "",
+   "book": "125",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dietrick, Nicholas J.",
+   "grantor": "In Re: Est. of",
+   "kind": "C/C Probate",
+   "inst_date": "12 13 77",
+   "file_date": "12 29 77",
+   "file_time": "",
+   "book": "126",
+   "page": "727",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dietrick, Nicholas J.",
+   "grantor": "In Re: Est. of",
+   "kind": "Inheritance Tax Receipt",
+   "inst_date": "12 2 77",
+   "file_date": "12 29 77",
+   "file_time": "",
+   "book": "126",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, etux, Carl D.",
+   "grantor": "Olton O. Dickenson, etux",
+   "kind": "W.D.",
+   "inst_date": "1 4 78",
+   "file_date": "1 4 78",
+   "file_time": "",
+   "book": "177",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Decker, etux, William S., Jr.",
+   "grantor": "Claude Buflee",
+   "kind": "W.D.",
+   "inst_date": "2 24 78",
+   "file_date": "2 24 78",
+   "file_time": "",
+   "book": "178",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dillion, etal, Carroll W.",
+   "grantor": "Marathon Oil Company",
+   "kind": "Lease",
+   "inst_date": "2 28 78",
+   "file_date": "3 7 78",
+   "file_time": "",
+   "book": "178",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dietrick, Margaret S.",
+   "grantor": "Joseph N. Dietrick, etal",
+   "kind": "Ac. Deed",
+   "inst_date": "3 24 78",
+   "file_date": "4 1 78",
+   "file_time": "",
+   "book": "179",
+   "page": "524",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Decker, etux, N/A",
+   "grantor": "William S. Decker, Jr, etux",
+   "kind": "W.D.",
+   "inst_date": "5 19 78",
+   "file_date": "6 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DeChickis, Romualdo, dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "11 15 77",
+   "file_date": "6 29 78",
+   "file_time": "",
+   "book": "180",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, etal, Wayne",
+   "grantor": "Mobil Oil Corp, etal",
+   "kind": "Partial Release, Production, Pooled Unit, Release",
+   "inst_date": "5 31 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dikeman, J. W.",
+   "grantor": "First Nat'l Bank & Trust Co. of Tulsa",
+   "kind": "R Mort. (Release)",
+   "inst_date": "5 24 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "De Loache, James Lea",
+   "grantor": "Re: Est. of Nell De Loache Davidson",
+   "kind": "Affd. Heirship by adm.",
+   "inst_date": "11 27 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "497",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index with Surname and Given Name columns. Land description column reads 'See Record' on every line. Some marginal marks at right. Many handwritten words uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1632,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

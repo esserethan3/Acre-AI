@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 181,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Maguire, Russell",
+   "grantor": "Maguire Industries, Inc",
+   "kind": "Ray D.",
+   "inst_date": "4 20 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "585",
+   "remarks": "SE/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Maguire, Russell",
+   "grantor": "Maguire Industries, Inc.",
+   "kind": "Ray D.",
+   "inst_date": "4 20 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "577",
+   "remarks": "NE/4, Sec 1, B-36, T-1S"
+  },
+  {
+   "grantee": "Maguire, Russell",
+   "grantor": "Maguire Industries, Inc",
+   "kind": "Ray D.",
+   "inst_date": "4 20 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "578",
+   "remarks": "NW/4 & N/2 SW; NE/4, Sec 12, B-36, T-1S"
+  },
+  {
+   "grantee": "Maguire, Russell",
+   "grantor": "Maguire Industries, Inc",
+   "kind": "Ray D.",
+   "inst_date": "4 20 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "580",
+   "remarks": "W/2, Sec 1, B-36, T-1S"
+  },
+  {
+   "grantee": "Madison, etal, G. I.",
+   "grantor": "L. P. Holder, et ux",
+   "kind": "W. D.",
+   "inst_date": "9 10 51",
+   "file_date": "11 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "302",
+   "remarks": "Lots 1 and 2, Blk 4, Ridgelaw addition"
+  },
+  {
+   "grantee": "Mabee, et ux, J. E.",
+   "grantor": "Mabee Petroleum Co.",
+   "kind": "Release O&G",
+   "inst_date": "9 1 51",
+   "file_date": "12 21 51",
+   "file_time": "",
+   "book": "23",
+   "page": "371",
+   "remarks": "Sec. 11, B-29, T-1-N"
+  },
+  {
+   "grantee": "Mabee, et ux, J. E.",
+   "grantor": "Mabee Petroleum Co.",
+   "kind": "Release O&G",
+   "inst_date": "9 1 51",
+   "file_date": "12 21 51",
+   "file_time": "",
+   "book": "23",
+   "page": "372",
+   "remarks": "Sec. 14, B-39, T-2-N"
+  }
+ ],
+ "notes": "Page number 17. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. Grantor/kind readings are partly uncertain; the heading has no hour/min columns, and the description and acres columns are included under remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 883,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

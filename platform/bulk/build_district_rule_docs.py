@@ -1,0 +1,521 @@
+"""Find, for every groundwater authority, the document its own site publishes
+as its rules — so that "86 districts unresearched" becomes 86 named documents
+to read, or a recorded reason why there is none to name.
+
+What this does and does not do
+------------------------------
+It fetches each district's home page and the pages its own navigation labels
+as rules, regulations, governing documents or management plan; it collects the
+candidate documents linked from those pages; and it asks each candidate's host
+how big it is (HTTP HEAD, Content-Length only). It downloads no document and
+extracts no rule. Reading a district's rules and quoting a limit with its rule
+number is the next step and a different standard of proof; this one only makes
+the queue real.
+
+Politeness and access
+---------------------
+One request at a time with a pause, an identifying user agent, two pages deep
+at most, and same-site links only. A site that refuses — a 403, a challenge
+page, a login — is recorded as refused with its status and left alone. Nothing
+here bypasses an access control, solves a challenge, or retries past a refusal.
+
+Every candidate keeps the page it was found on and the link text that named
+it, because "this PDF is the district's rules" is a claim that has to be
+checkable, and the link the district wrote is the evidence for it.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse as _up
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fetchguard                                                   # noqa: E402
+import storeio                                                      # noqa: E402
+
+DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
+OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
+VERSION = "district-rule-docs-9"
+PAUSE_S = 1.0
+TIMEOUT = 45
+UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
+# Link text or href that a district uses for the page holding its rules.
+# WHAT A DISTRICT CALLS THE PAGE ITS DOCUMENTS SIT ON. This already admitted
+# "documents"; it did not admit the two other names for the same page, and two
+# districts were lost to that alone — both link an ordinary .pdf named
+# "District Rules", so nothing about the DOCUMENT filter was wrong. Uvalde
+# County UWCD keeps its rulebook on a page called "Downloads" and Lone Wolf
+# GWCD on one called "District Information", and the crawl never opened either.
+# Only names demonstrated to hold a rulebook are added; both rank generic, so
+# they are followed after every rules-named and rules-adjacent page and cannot
+# crowd one out of the page budget.
+# A FOURTH KIND OF PAGE NAME: the district is a DEPARTMENT of a county
+# government, and the link to it is named after the district itself. Garza
+# County UWCD publishes "Garza County UWCD Rules.pdf" on a page the county calls
+# "UWCD/County Programs"; nothing in the vocabulary above names that page, so
+# the crawl never opened it. Culberson County GCD sits the same way under
+# "Ground Water Conservation". Measured against the 277 page URLs already held
+# this adds exactly one match — Culberson's own home page — so it costs the
+# six-page budget almost nothing, while "Conservation Tips", "Water Quality
+# Analysis" and "Water Level Monitoring" do not match it.
+#
+# A FIFTH, and the one that hid the last of the four reachable-but-unlinked
+# authorities. Real-Edwards CRD links its adopted rulebook — "2023 District
+# Rules.pdf" — from a page it calls "District Overview". Nothing above named
+# that page either, and the district read as publishing no rules for two
+# reasons at once: its site was recorded unreachable before the Brotli decoder
+# went in, and once readable, the only page carrying the link was one the
+# vocabulary had no word for. Measured the same way against the 278 page URLs
+# now held, "overview" adds exactly ZERO matches, so it costs the page budget
+# nothing at all on the present corpus.
+RULES_PAGE = re.compile(r"\b(rules?|regulat\w*|govern\w*|ordinance\w*|by[- ]?laws?|management[- ]plan|"
+                        r"district[- ]rules|permit\w*|polic\w*|legal|documents?|downloads?|"
+                        r"district[- ]inform\w*|resources?|overview)\b"
+                        r"|(?:under)?ground[- ]?water[- ]?conservation|\buwcd\b|\bgcd\b", re.I)
+# A candidate document: the district's own file, not a form or an agenda.
+DOC_EXT = re.compile(r"\.(pdf|docx?|rtf)(\?|$)", re.I)
+# WHY NOT \b. A filename separates its words with underscores as readily as with
+# spaces or hyphens, and "_" is a word character, so \b never fires between "_"
+# and the next letter. Southern Trinity GCD publishes its adopted rules as
+# .../Southern_Trinity_..._Conservation_District_Rules.doc and read as publishing
+# nothing at all: \brules?\b cannot see "_Rules", so the link failed the label
+# gate and was never even fetched. The boundary that matters here is a LETTER on
+# either side, not a word character — "_Rules", "-Rules" and " Rules" are the
+# same word, while "overruled" is not. Both gates get it, because widening only
+# the admitting one would let "Board_Minutes" through the gate meant to stop it.
+_L, _R = r"(?<![A-Za-z])", r"(?![A-Za-z])"
+SKIP_TEXT = re.compile(_L + r"(agenda|minutes|notice|newsletter|budget|audit|application|form|"
+                       r"invoice|calendar|map|brochure)" + _R, re.I)
+# Strongest signal first: what the link actually calls the document.
+STRONG = re.compile(_L + r"(district[ _-])?rules?" + _R + r"|" + _L + r"regulations?" + _R, re.I)
+# Pages that RULES_PAGE matches but that never hold a rulebook. The crawl may
+# follow only a handful of pages per site, so one of these spends a slot that a
+# real rules page needed. Two live examples: "polic\w*" in RULES_PAGE matches
+# "privacy policy" and "police", which is how Uvalde's crawl spent its budget on
+# /privacy-policy and the Corpus Christi ASR crawl ended up harvesting a police
+# academy roster. This vetoes those without narrowing "Policies", which some
+# districts do use as the nav name for their rules.
+SKIP_PAGE = re.compile(r"(?:\bpolice\b|\bprivacy\b|\bmailing[- ]?list\b|\bsign[- ]?up\b|"
+                       r"\bsubscribe\b|\bnewsletter\b|\baccessibility\b|\bsitemap\b|"
+                       r"\blog[- ]?in\b|\bemployment\b|\bcareers?\b|\bjob[- ]openings?\b|"
+                       r"\bstaff\b|\bboard[- ]members?\b|\bcontact[- ]us\b)", re.I)
+
+
+def _abs(base: str, href: str) -> str:
+    return _up.urljoin(base, html.unescape((href or "").strip()))
+
+
+def _same_site(a: str, b: str) -> bool:
+    ha, hb = _up.urlparse(a).netloc.lower(), _up.urlparse(b).netloc.lower()
+    ha, hb = ha[4:] if ha.startswith("www.") else ha, hb[4:] if hb.startswith("www.") else hb
+    return ha == hb and bool(ha)
+
+
+def _links(text: str, base: str) -> list[tuple[str, str]]:
+    out = []
+    for m in re.finditer(r'<a[^>]*href="([^"#][^"]*)"[^>]*>(.*?)</a>', text, re.S | re.I):
+        label = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
+        out.append((_abs(base, m.group(1)), label))
+    return out
+
+
+# A document a district EMBEDS rather than links. Mesa publishes its rulebook as
+# a Google Drive viewer on its own rules page and links no file at all, so a
+# crawl that reads only <a href> records the district as having published
+# nothing — which is not true and is a worse answer than "not found yet".
+EMBED = re.compile(r"<(?:iframe|embed|object)\b[^>]*>", re.I)
+EMBED_SRC = re.compile(r'\b(?:data-src|src|data)="([^"#][^"]*)"', re.I)
+EMBED_LABEL = re.compile(r'\b(?:aria-label|title)="([^"]*)"', re.I)
+# Drive serves a file id behind a viewer path; the same id downloads from /uc.
+DRIVE_FILE = re.compile(r"drive\.google\.com/file/d/([A-Za-z0-9_-]+)", re.I)
+# What _drive_download REWRITES a viewer link into. The admissibility test in
+# harvest() runs on the rewritten URL, so it has to match this form and not the
+# /file/d/ one — testing the viewer pattern against an already-rewritten URL
+# matches nothing, which is how the first version of this silently found zero.
+DRIVE_DL = re.compile(r"drive\.google\.com/uc\?export=download", re.I)
+
+
+def _drive_download(url: str) -> str | None:
+    """The download URL for a Drive viewer link, or None if it is not one.
+
+    This is the public share URL Google itself hands out for a file anyone can
+    view; it opens nothing that the embed on the district's page does not
+    already open, and it carries no credential.
+    """
+    m = DRIVE_FILE.search(url)
+    if not m:
+        return None
+    out = f"https://drive.google.com/uc?export=download&id={m.group(1)}"
+    rk = re.search(r"[?&]resourcekey=([^&\"']+)", url)
+    return f"{out}&resourcekey={rk.group(1)}" if rk else out
+
+
+def _embeds(text: str, base: str) -> list[tuple[str, str]]:
+    """(url, label) for each embedded document, Drive links resolved to files."""
+    out = []
+    for tag in EMBED.findall(text or ""):
+        m = EMBED_SRC.search(tag)
+        if not m:
+            continue
+        url = _abs(base, m.group(1))
+        lab = EMBED_LABEL.search(tag)
+        label = re.sub(r"\s+", " ", html.unescape(lab.group(1))).strip() if lab else ""
+        # An embed's aria-label is how the page names the file to a screen
+        # reader, and on Drive it is the filename itself — the same evidence a
+        # link's text gives, from the same page.
+        out.append((_drive_download(url) or url, label))
+    return out
+
+
+def _looks_undecoded(body: str) -> bool:
+    """True when a text/html 200 came back as something that is not markup.
+
+    THE HEADER CANNOT ANSWER THIS. urllib3 leaves content-encoding in place
+    whether or not it decoded the body, so `content-encoding: br` is present on
+    a page that decoded perfectly and on one that did not. The body is the only
+    honest witness: real markup has tags, and an undecoded Brotli stream has
+    essentially none.
+
+    The live case is Real-Edwards CRD, whose Sucuri proxy answers
+    `content-encoding: br` whether or not the client advertises it. With no
+    Brotli decoder installed the body is mojibake, the page parses to ZERO
+    LINKS, and that reads exactly like a client-rendered site — which is how it
+    was recorded. It is neither that nor a refusal. Naming a MISSING DECODER,
+    which is this crawler's limitation and fixable here, keeps it apart from a
+    district that declines to serve this crawler, which is the district's
+    decision and is not ours to defeat.
+    """
+    head = body[:4000]
+    return bool(head) and head.count("<") < 5
+
+
+def _get(s, url: str) -> tuple[int, str, str]:
+    """(status, final url, text). A refusal is a status, never an exception."""
+    try:
+        r = s.get(url, timeout=TIMEOUT, allow_redirects=True)
+        ct = (r.headers.get("content-type") or "").lower()
+        if r.status_code == 200 and "html" in ct and _looks_undecoded(r.text):
+            enc = (r.headers.get("content-encoding") or "an unknown coding").strip().lower()
+            return r.status_code, r.url, (
+                f"__error__the server answered 200 text/html but the body is not markup; it declares "
+                f"content-encoding: {enc}, and nothing here decoded it — install that decoder (see "
+                "requirements-optional.txt). A missing codec on this side, NOT a refusal by the district")
+        body = r.text if "html" in ct and r.status_code == 200 else ""
+        # A 200 is not proof of a page. TWDB serves its "404 Page Not Found"
+        # under a success status, and a proxy in front of a district may answer
+        # with its own error; either would otherwise be crawled as content.
+        why = fetchguard.error_page_reason(body, ct) if body else None
+        if why:
+            return r.status_code, r.url, f"__error__{why}"
+        return r.status_code, r.url, body
+    except Exception as exc:                                        # noqa: BLE001
+        return 0, url, f"__error__{type(exc).__name__}: {str(exc)[:120]}"
+
+
+def _head(s, url: str) -> dict:
+    try:
+        r = s.head(url, timeout=TIMEOUT, allow_redirects=True)
+        n = r.headers.get("Content-Length")
+        return {"status": r.status_code, "bytes": int(n) if n and n.isdigit() else None,
+                "content_type": (r.headers.get("content-type") or "").split(";")[0] or None,
+                "last_modified": r.headers.get("Last-Modified")}
+    except Exception as exc:                                        # noqa: BLE001
+        return {"status": 0, "error": f"{type(exc).__name__}: {str(exc)[:100]}"}
+
+
+NEAR_RULES = re.compile(r"\b(regulat\w*|govern\w*|ordinance\w*|by[- ]?laws?|management[- ]plan)\b", re.I)
+
+
+def _page_rank(url: str, label: str) -> int:
+    """Rank a candidate page: 0 says "rules", 1 is rules-adjacent, 2 is generic.
+
+    The crawl follows only a handful of pages per site, so this decides which
+    ones. It orders candidates; it never invents or rejects one.
+    """
+    if STRONG.search(label) or STRONG.search(url):
+        return 0
+    if NEAR_RULES.search(label) or NEAR_RULES.search(url):
+        return 1
+    return 2
+
+
+DOC_TYPES = ("application/pdf", "application/msword", "application/rtf", "text/rtf",
+             "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+
+
+def _served_document(s, url: str, pause: float) -> str | None:
+    """The content type, when the server says this URL is a document.
+
+    A THIRD KIND OF INVISIBLE RULEBOOK. Requiring .pdf in the URL dropped Drive
+    links, which the last fix recovered by name. It also drops every district
+    on a website builder that serves files from an opaque path: Gateway, Live
+    Oak and San Patricio all link "Rules" and "Approved Rules" to
+    nebula.wsimg.com/<hash>?AccessKeyId=..., which has no extension and is a
+    716 KB, 352 KB and 294 KB application/pdf respectively. Naming the host
+    would fix those three and miss the fourth builder, so the question is asked
+    of the server instead: what do you serve here?
+
+    ON THAT AccessKeyId. It is part of the public URL the district's own page
+    prints, in the HTML, for every anonymous visitor; it is how that page's
+    own "Rules" link works. It is not a credential of ours, it opens no
+    account, and nothing is authenticated, paid for or bypassed to reach it —
+    the same standing as the Drive download URL Google itself hands out. It is
+    stored because it IS the document's address and provenance needs one.
+
+    Only called for a link that has already passed the label filters, so a site
+    costs a handful of HEAD requests, each after the same pause as a GET.
+    """
+    time.sleep(pause)
+    h = _head(s, url)
+    ct = (h.get("content_type") or "").lower()
+    return ct if any(ct.startswith(t) for t in DOC_TYPES) else None
+
+
+def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
+    """Candidate rule documents on one district's site, with where each was found."""
+    import requests
+    s = requests.Session()
+    s.headers["User-Agent"] = UA
+    status, final, text = _get(s, site)
+    if text.startswith("__error__"):
+        return {"reachable": False, "reason": text[len("__error__"):], "status": status, "pages": [], "documents": []}
+    if status != 200 or not text:
+        return {"reachable": False, "reason": f"the site answered HTTP {status} without a readable page",
+                "status": status, "pages": [], "documents": []}
+
+    pages = [{"url": final, "status": status, "role": "home"}]
+    seen_pages, docs, seen_docs = {final}, [], set()
+
+    def harvest(page_url: str, page_text: str) -> None:
+        # Linked files first, then embedded ones. An embed carries no file
+        # extension in the page's own markup (a Drive viewer path has none at
+        # all), so it is admitted on its label instead, which is the filename
+        # the page gives a screen reader.
+        for url, label in _links(page_text, page_url):
+            # THE CHEAP TESTS RUN FIRST, and that ordering is what makes the
+            # expensive one affordable. What the link CALLS the document costs
+            # nothing to read; asking the server what it serves costs a request.
+            if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
+                continue
+            if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
+                continue
+            # A Drive viewer link carries no file extension, so requiring one
+            # here silently dropped a whole class of rulebook: Guadalupe County
+            # links "GCGCD Rules" — its adopted 71-page rules — as a plain
+            # anchor to drive.google.com/file/d/…/view, and the district read as
+            # publishing nothing. The embed branch below already resolved Drive
+            # links; a link is the same document reached the same public way.
+            served = None
+            drive = _drive_download(url)
+            if drive:
+                url = drive
+            elif not DOC_EXT.search(url):
+                # No extension and not Drive: ask the server rather than assume.
+                # A navigation link answers text/html and is dropped here, which
+                # is the cost of finding the ones that answer application/pdf.
+                served = _served_document(s, url, pause)
+                if not served:
+                    continue
+            if url in seen_docs:
+                continue
+            seen_docs.add(url)
+            docs.append({"url": url, "link_text": label or None, "found_on": page_url,
+                         # How this URL earned its place. An extension is the
+                         # page's claim; a content type is the server's.
+                         "admitted_by": ("the file extension in the URL" if not served else
+                                         f"the server answering {served} for a URL with no extension"),
+                         "served_content_type": served,
+                         "names_itself_rules": bool(STRONG.search(label) or STRONG.search(url))})
+        for url, label in _embeds(page_text, page_url):
+            if url in seen_docs or not (DOC_EXT.search(url) or DRIVE_DL.search(url)):
+                continue
+            if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
+                continue
+            if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
+                continue
+            seen_docs.add(url)
+            docs.append({"url": url, "link_text": label or None, "found_on": page_url,
+                         "embedded": True,
+                         "names_itself_rules": bool(STRONG.search(label) or STRONG.search(url))})
+
+    harvest(final, text)
+    # Follow the site's own rules-ish navigation, same site only, shallow.
+    cand = [(u, label) for u, label in _links(text, final)
+            if _same_site(u, final) and u not in seen_pages and not DOC_EXT.search(u)
+            and (RULES_PAGE.search(label) or RULES_PAGE.search(u))
+            and not (SKIP_PAGE.search(label) or SKIP_PAGE.search(u))]
+    # The page budget is small and a site's nav is wide, so spend it on the
+    # strongest names first: a link that says "rules" outranks one that says
+    # "documents". Ties keep the page's own order.
+    ranked = sorted(enumerate(cand), key=lambda e: (_page_rank(e[1][0], e[1][1]), e[0]))
+    # A site links the same page from its menu, its sidebar and its footer. Left
+    # as three candidates they would spend three of the few pages this crawl may
+    # fetch on one URL, so the first (best-ranked) mention of a URL is the only
+    # one kept.
+    todo, seen_todo = [], set()
+    for _, (url, _label) in ranked:
+        if url in seen_todo:
+            continue
+        seen_todo.add(url)
+        todo.append(url)
+    for u in todo[: max_pages - 1]:
+        time.sleep(pause)
+        st2, fin2, t2 = _get(s, u)
+        pages.append({"url": fin2, "status": st2, "role": "rules-page"})
+        if t2 and not t2.startswith("__error__"):
+            seen_pages.add(fin2)
+            harvest(fin2, t2)
+    for d in docs:
+        time.sleep(pause)
+        d.update(_head(s, d["url"]))
+    docs.sort(key=lambda d: (not d["names_itself_rules"], -(d.get("bytes") or 0)))
+    return {"reachable": True, "status": status, "pages": pages, "documents": docs}
+
+
+def recrawl_needed(rec: dict | None) -> bool:
+    """True when a held record is worth crawling again.
+
+    A ranking or filtering fix in this module is INERT without this, because
+    build() skips any district already in the store — the same trap the
+    doc_rank correction hit in fetch_district_rules.py, which needed --repick
+    for the same reason. The test is per-district and needs no version
+    bookkeeping: re-crawl only where the last crawl produced no document that
+    names itself rules, which is exactly the population a page-filter fix can
+    help. A district whose crawl already found a rules-named document is left
+    alone, so a good record is never traded for a fresh one.
+
+    A site that was unreachable stays in scope: a 503 may have been transient.
+    An unreachable site with no website listed is not — there is nothing to
+    crawl and re-asking changes nothing.
+
+    THE SECOND CLAUSE EXISTS BECAUSE A FILTER FIX CAN ALSO DEMOTE. "Found
+    nothing that names itself rules" is the right trigger for a fix that admits
+    MORE, and it is useless for one that admits less: a district whose held
+    record is wrong in the other direction passes the first test and is left
+    alone with its wrong record. Saratoga UWCD is the live case — its rules-named
+    document is agenda_rulemaking_notice_09282026.pdf, a notice of a hearing
+    ABOUT rules, which the skip gate now catches and did not before. So a held
+    document that names itself rules and would no longer survive SKIP_TEXT puts
+    the district back in scope. This reads only what is already stored; it costs
+    no request to decide.
+    """
+    if rec is None:
+        return True
+    if not rec.get("website"):
+        return False
+    if not any(d.get("names_itself_rules") for d in (rec.get("documents") or [])):
+        return True
+    return any(d.get("names_itself_rules")
+               and (SKIP_TEXT.search(d.get("link_text") or "")
+                    or SKIP_TEXT.search((d.get("url") or "").rsplit("/", 1)[-1]))
+               for d in (rec.get("documents") or []))
+
+
+def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
+          only_unresearched: bool = True, recrawl: bool = False) -> dict:
+    with open(DIRECTORY, encoding="utf-8") as fh:
+        directory = json.load(fh)["districts"]
+    held = {}
+    if os.path.exists(out_path):
+        with open(out_path, encoding="utf-8") as fh:
+            held = (json.load(fh).get("districts") or {})
+
+    want = [d for d in directory
+            if (not only_unresearched or d["rules_status"] == "NOT_RESEARCHED")]
+    todo = [d for d in want if d["name"] not in held]
+    again = []
+    if recrawl:
+        again = [d for d in want if d["name"] in held and recrawl_needed(held[d["name"]])]
+        todo = todo + again
+    print(f"{len(want)} authorities in scope, {len(held)} already looked at, {len(todo)} to go"
+          + (f" ({len(again)} of them a re-crawl of a record that found no rules-named document)"
+             if again else ""), flush=True)
+    n = 0
+    for d in todo:
+        if limit is not None and n >= limit:
+            break
+        rec = {"kind": d["kind"], "rules_status": d["rules_status"], "website": d["website"],
+               "contact_list": d["contact_list"],
+               "counties": (d.get("overlay") or {}).get("counties") or [],
+               "looked_at": _dt.date.today().isoformat()}
+        if not d["website"]:
+            rec.update({"reachable": False, "reason": "TWDB's directory lists no website for this authority",
+                        "pages": [], "documents": []})
+        else:
+            rec.update(discover(d["website"], pause))
+        held[d["name"]] = rec
+        n += 1
+        docs = rec.get("documents") or []
+        named = sum(1 for x in docs if x.get("names_itself_rules"))
+        print(f"  {d['name'][:52]:54} {'ok ' if rec.get('reachable') else 'no '}"
+              f"{len(docs):2} candidate(s), {named} calling itself rules"
+              + ("" if rec.get("reachable") else f" — {rec.get('reason', '')[:60]}"), flush=True)
+        _write(held, out_path)
+        time.sleep(pause)
+    return _write(held, out_path)
+
+
+def _write(held: dict, out_path: str) -> dict:
+    vals = list(held.values())
+    with_named = [k for k, v in held.items() if any(d.get("names_itself_rules") for d in (v.get("documents") or []))]
+    with_any = [k for k, v in held.items() if (v.get("documents") or [])]
+    unreachable = {k: v.get("reason") for k, v in held.items() if not v.get("reachable")}
+    meta = {
+        "version": VERSION, "built": _dt.date.today().isoformat(),
+        "source": "each groundwater authority's own website, entered from the URL TWDB publishes for it",
+        "directory": "data/water/gcd_directory.json",
+        "authorities_looked_at": len(held),
+        "with_a_document_naming_itself_rules": len(with_named),
+        "with_any_candidate": len(with_any),
+        "with_no_candidate": len(held) - len(with_any),
+        "unreachable": unreachable,
+        "documents": sum(len(v.get("documents") or []) for v in vals),
+        "method": ("home page plus up to five pages the district's own navigation labels rules, regulations or "
+                   "regulatory, governing or government documents, ordinances, bylaws, a management plan, "
+                   "permitting, policies, legal or documents; the pages a link calls rules are followed first, "
+                   "then the rules-adjacent ones, then the generic; same site only; one request at a time with "
+                   "a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is "
+                   "extracted."),
+        "with_no_candidate_means": ("no document this crawl could see from those pages, not that the district "
+                                    "publishes no rules; a district that posts its rules behind a search form, "
+                                    "a viewer or a login is counted here"),
+        "access": ("a site that refuses is recorded with its status and left alone. No challenge is solved, no "
+                   "login is attempted, no refusal is retried past."),
+        "what_a_candidate_is_not": ("a candidate is a document the district's own page links under a rules-ish "
+                                    "label. That is a lead, not a verified rule source: the file may be an old "
+                                    "vintage, a summary, or a management plan rather than the adopted rules. "
+                                    "Nothing enters data/water/district_rules.yaml until the text is read and the "
+                                    "value is quoted with its rule number."),
+    }
+    storeio.write_json(out_path, {"meta": meta, "districts": held}, indent=1, sort_keys=True)
+    print(f"→ {out_path}: {len(held)} authorities, {meta['documents']} candidate documents, "
+          f"{len(with_named)} with one that calls itself rules, {len(unreachable)} unreachable")
+    return meta
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--build", action="store_true")
+    ap.add_argument("--limit", type=int, help="stop after N authorities this run")
+    ap.add_argument("--pause", type=float, default=PAUSE_S)
+    ap.add_argument("--all", action="store_true", help="include authorities whose rules are already read")
+    ap.add_argument("--recrawl", action="store_true",
+                    help="also crawl again any authority already in the store whose last crawl found "
+                         "no document naming itself rules — what makes a page-filter fix reach the store")
+    a = ap.parse_args(argv)
+    if a.build:
+        build(a.limit, a.pause, only_unresearched=not a.all, recrawl=a.recrawl)
+    else:
+        ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

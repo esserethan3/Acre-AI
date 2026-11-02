@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 356,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. V. O'Neal, Indiv + Indep Exec, Trustee, et al",
+   "grantor": "Petroleum Exploration + Operating Corp",
+   "kind": "Release",
+   "inst_date": "5 25 73",
+   "file_date": "6 6 73",
+   "file_time": "",
+   "book": "148",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "of U.S., et al) Del Mar Petroleum, Inc.",
+   "grantor": "Prudential 1971 Annual Drilling Fund",
+   "kind": "Assign. of Int.",
+   "inst_date": "3 1 72",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Del Mar Petroleum, Inc.",
+   "grantor": "Prudential Funds, Inc., General Partner, et al",
+   "kind": "Assign. of Int.",
+   "inst_date": "3 1 72",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Del Mar Petroleum, Inc.",
+   "grantor": "Prudential 1971 Annual Drilling Fund of U.S.",
+   "kind": "Assign. of Int.",
+   "inst_date": "2 21 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Del Mar Petroleum, Inc.",
+   "grantor": "Prudential Funds, Inc., General Partner, et al",
+   "kind": "Assign. of Int.",
+   "inst_date": "2 21 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Petroleum Exploration + Operating Corp, et al",
+   "kind": "Amend. Agree.",
+   "inst_date": "4 10 73",
+   "file_date": "6 21 73",
+   "file_time": "",
+   "book": "148",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Phillips Petroleum Company, et al",
+   "kind": "Amend. Agree.",
+   "inst_date": "4 10 73",
+   "file_date": "6 21 73",
+   "file_time": "",
+   "book": "148",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Suddie's Super Markets, Inc., et al",
+   "grantor": "P+R Scottie Corporation, et al",
+   "kind": "Certificate of Articles of Merger",
+   "inst_date": "3 31 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James H. Conine, Jr.",
+   "grantor": "Prudential Funds, Inc., et al",
+   "kind": "Assign.",
+   "inst_date": "5 30 73",
+   "file_date": "7 5 73",
+   "file_time": "",
+   "book": "148",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Phillips Petroleum Co., et al",
+   "kind": "Change of Gas Cont.",
+   "inst_date": "6 29 73",
+   "file_date": "7 26 73",
+   "file_time": "",
+   "book": "149",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Phillips Petroleum Co., et al",
+   "kind": "Contract",
+   "inst_date": "7 17 73",
+   "file_date": "8 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jesse Burns, et ux",
+   "grantor": "Puritan Life Insurance Company",
+   "kind": "Release of DT + VL",
+   "inst_date": "6 12 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Phillips Petroleum Company, et al",
+   "kind": "Gas Contract",
+   "inst_date": "9 17 73",
+   "file_date": "10 26 73",
+   "file_time": "",
+   "book": "150",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Majestic Petroleum Corp",
+   "grantor": "Petrofunds, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 26 73",
+   "file_date": "11 7 73",
+   "file_time": "",
+   "book": "150",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flag-Redfern Oil Co., et al",
+   "grantor": "Pomaikai Oil Corporation, et al",
+   "kind": "Cert. of Merger",
+   "inst_date": "6 28 73",
+   "file_date": "11 26 73",
+   "file_time": "",
+   "book": "150",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. C. Osborne",
+   "grantor": "Polaris Oil Company",
+   "kind": "Assign. O.R. Royalty",
+   "inst_date": "11 19 73",
+   "file_date": "12 4 73",
+   "file_time": "",
+   "book": "150",
+   "page": "641",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; handwritten page number 107 at top left. Grantor column is not split into surname/given; full name is in the grantor field. The Description of Land column contains 'See Record' for every row (put in remarks). No filing times given. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1827,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 135,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R & S Petroleum Co. of Bakersfield, Cal.",
+   "grantor": "Gibbs, et al, Julian",
+   "kind": "Rental DO",
+   "inst_date": "3 10 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "479",
+   "remarks": "et al; See Record"
+  },
+  {
+   "grantee": "R & S Petroleum Co. of Bakersfield, Cal.",
+   "grantor": "Gibbs, et al, Cora Lee",
+   "kind": "Rental DO",
+   "inst_date": "3 10 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "479",
+   "remarks": "et al; See Record"
+  },
+  {
+   "grantee": "H. H. Wilkinson, et al",
+   "grantor": "Gibson, et al, George L.",
+   "kind": "Cal O&G L",
+   "inst_date": "2 10 81",
+   "file_date": "5 25 81",
+   "file_time": "",
+   "book": "207",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Stanton, Texas",
+   "grantor": "Gilmore, Inez",
+   "kind": "Ease.",
+   "inst_date": "5 14 81",
+   "file_date": "5 21 81",
+   "file_time": "",
+   "book": "207",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Randall Gibson",
+   "grantor": "George, Clem E.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 1 81",
+   "file_date": "6 30 81",
+   "file_time": "",
+   "book": "208",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James E. Wheeler, et ux",
+   "grantor": "Gibson, Ruth",
+   "kind": "WD",
+   "inst_date": "6 17 81",
+   "file_date": "7 2 81",
+   "file_time": "",
+   "book": "208",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Ginsel, Dora D.",
+   "kind": "O&G+MZ",
+   "inst_date": "6 18 81",
+   "file_date": "7 24 81",
+   "file_time": "",
+   "book": "209",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Durwood Blagrave, et al",
+   "grantor": "Gibbs, et al, Barbara June Sewell",
+   "kind": "Corr. M.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Randall Gibson, trustee, et al",
+   "grantor": "Gibson, George L.",
+   "kind": "Assign O&G L",
+   "inst_date": "10 30 81",
+   "file_date": "11 5 81",
+   "file_time": "",
+   "book": "211",
+   "page": "793",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten; several readings uncertain (kinds of instrument, some names). Date of filing has no hour/min columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 986,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

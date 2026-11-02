@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 158,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harris, decd, Odie L.",
+   "grantor": "In The Matter of The Estate",
+   "kind": "Ct Probate Proceeding",
+   "inst_date": "4 26 90",
+   "file_date": "4 30 90",
+   "file_time": "",
+   "book": "319",
+   "page": "422",
+   "remarks": ""
+  },
+  {
+   "grantee": "Harris, Clay d/b/a Bridle Bit Fencing Co.",
+   "grantor": "Franklin & Son, Inc.",
+   "kind": "Release",
+   "inst_date": "5 1 90",
+   "file_date": "5 1 90",
+   "file_time": "",
+   "book": "319",
+   "page": "475",
+   "remarks": ""
+  },
+  {
+   "grantee": "Harwell, et al, Mark",
+   "grantor": "Roger Miller, et al",
+   "kind": "W.D.",
+   "inst_date": "1 10 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Harris, Clayton Hugh",
+   "grantor": "Carlynn Cox Harris",
+   "kind": "Gift Deed of Life Estate",
+   "inst_date": "3 22 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "489",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hardwick, et al, Mark",
+   "grantor": "Lynn D. Durham Co-Trustee, et al",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "5 1 90",
+   "file_date": "5 30 90",
+   "file_time": "",
+   "book": "320",
+   "page": "189",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hardwick, et al, Mark",
+   "grantor": "Lynn D. Durham Ind Trustee, et al",
+   "kind": "Rat of Assign & B.O.S.",
+   "inst_date": "5 21 90",
+   "file_date": "5 30 90",
+   "file_time": "",
+   "book": "320",
+   "page": "194",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hardcastle, et al, Lenmore",
+   "grantor": "Seay Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "5 30 90",
+   "file_date": "6 4 90",
+   "file_time": "",
+   "book": "320",
+   "page": "300",
+   "remarks": ""
+  },
+  {
+   "grantee": "Harvard, Rita",
+   "grantor": "Kathy Harvard Malley",
+   "kind": "Mineral Deed",
+   "inst_date": "9 29 89",
+   "file_date": "6 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "555",
+   "remarks": ""
+  },
+  {
+   "grantee": "Harvard, Rita",
+   "grantor": "Barbara Harvard Shaunfield",
+   "kind": "Mineral Deed",
+   "inst_date": "9 29 89",
+   "file_date": "6 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "556",
+   "remarks": ""
+  },
+  {
+   "grantee": "Harvard, Rita",
+   "grantor": "Jack C. Harvard",
+   "kind": "Mineral Deed",
+   "inst_date": "9 29 89",
+   "file_date": "6 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "557",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hardwick, et al, Mark",
+   "grantor": "Fred C. Durham",
+   "kind": "Rat of Assign & B.O.S.",
+   "inst_date": "6 17 90",
+   "file_date": "6 26 90",
+   "file_time": "",
+   "book": "321",
+   "page": "5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Harris, Alvin",
+   "grantor": "The First Natl Bank of Lamesa",
+   "kind": "Release of Lien",
+   "inst_date": "12 4 90",
+   "file_date": "12 7 90",
+   "file_time": "",
+   "book": "325",
+   "page": "164",
+   "remarks": ""
+  },
+  {
+   "grantee": "Harris, et ux, Melvin",
+   "grantor": "The First Natl Bank of Lamesa",
+   "kind": "Release of Lien",
+   "inst_date": "12 4 90",
+   "file_date": "12 7 90",
+   "file_time": "",
+   "book": "325",
+   "page": "165",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 55. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surnames Har-; Description of Land column reads 'See Record' on every row (not captured in keys). Book for the 5th row may be 320 (written 326 in the original).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1359,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

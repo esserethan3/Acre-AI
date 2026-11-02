@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 202,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Hazlewood, et ux, L.C.",
+   "kind": "ROW",
+   "inst_date": "5 19 61",
+   "file_date": "6 10 61",
+   "file_time": "",
+   "book": "85",
+   "page": "219",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dec'd",
+   "grantor": "Haynes, F.E., Sr.",
+   "kind": "Affid.",
+   "inst_date": "6 27 61",
+   "file_date": "6 29 61",
+   "book": "85",
+   "file_time": "",
+   "page": "383",
+   "remarks": ""
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Hatten, et vir, Judie",
+   "kind": "O&M Lse",
+   "inst_date": "6 3 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "154",
+   "remarks": "S/2 sec 43, B-A, B+C; 320 acres"
+  },
+  {
+   "grantee": "Bud Hughes",
+   "grantor": "Hatten, et vir, Judie",
+   "kind": "M.A.",
+   "inst_date": "6 7 61",
+   "file_date": "7 10 61",
+   "file_time": "",
+   "book": "85",
+   "page": "396",
+   "remarks": "S/2 sec 43-B-A, B+C; 320 acres"
+  },
+  {
+   "grantee": "Nathan Hughes",
+   "grantor": "Hatten, et vir, Judie",
+   "kind": "M.A.",
+   "inst_date": "6 7 61",
+   "file_date": "7 10 61",
+   "file_time": "",
+   "book": "85",
+   "page": "397",
+   "remarks": "S/2 sec 43, B-A, B+C; 320 acres"
+  },
+  {
+   "grantee": "Gelene Morgan",
+   "grantor": "Hatten, et vir, Judie",
+   "kind": "M.A.",
+   "inst_date": "6 7 61",
+   "file_date": "7 10 61",
+   "file_time": "",
+   "book": "85",
+   "page": "398",
+   "remarks": "S/2 sec 43, B-A, B+C; 320 acres"
+  },
+  {
+   "grantee": "Jewell Tucker",
+   "grantor": "Haynie, et ux, J. W.",
+   "kind": "W.D.",
+   "inst_date": "7 10 61",
+   "file_date": "7 12 61",
+   "file_time": "",
+   "book": "85",
+   "page": "435",
+   "remarks": "Lot 7 B-L, North Horton"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Haston, et al, Willene Irwin, et vir",
+   "kind": "O&M Lse",
+   "inst_date": "6 7 61",
+   "file_date": "7 20 61",
+   "file_time": "",
+   "book": "34",
+   "page": "208",
+   "remarks": "S/2 sec 47, B-A, B+C except N/2 of SW/4; 240 acres"
+  },
+  {
+   "grantee": "J. A. Fraser",
+   "grantor": "Hazlewood, et ux, L.C.",
+   "kind": "O&M Lse",
+   "inst_date": "8 26 61",
+   "file_date": "9 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "258",
+   "remarks": "W/2 sec 19, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Hazlewood, et ux, Roscoe",
+   "kind": "O&M Lse",
+   "inst_date": "9 19 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "464",
+   "remarks": "W/2 of SW/4 sec 34, B-37, T-1N; 83.95 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Haynie, et al, J. W.",
+   "kind": "Affidavit",
+   "inst_date": "12 5 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "3f",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page numbered 57 at top right. The first line (Hyatt, et al, George R. to Forest Exploration Corp, League 254, Hard County School Land) is struck through and marked Error, so it is omitted. Handwritten entries are partly hard to read, so some values are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1295,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

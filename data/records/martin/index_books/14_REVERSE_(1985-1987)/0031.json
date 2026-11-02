@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 31,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bell, et al Lee",
+   "grantor": "J. D. Starner, Jr., Trustee In Re: Jack Pallick, et al",
+   "kind": "Trustee's Deed & affid.",
+   "inst_date": "4 7 87",
+   "file_date": "4 21 87",
+   "file_time": "",
+   "book": "284",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bell, et al N. J.",
+   "grantor": "J. D. Starner, Jr., Trustee In Re: Jack Pallick, et al",
+   "kind": "Trustee's Deeds & affid.",
+   "inst_date": "4 7 87",
+   "file_date": "4 21 87",
+   "file_time": "",
+   "book": "284",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billington, et al J. R.",
+   "grantor": "Coastal Oil & Gas Corp.",
+   "kind": "Ree O,G&M Lse",
+   "inst_date": "8 5 87",
+   "file_date": "8 10 87",
+   "file_time": "",
+   "book": "287",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beach, et al William N.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beach, et al Carl C.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, et al Carlton",
+   "grantor": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "kind": "assign",
+   "inst_date": "1 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, et al Carleton, Jr.",
+   "grantor": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "kind": "assign",
+   "inst_date": "1 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, et al Barry",
+   "grantor": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "kind": "assign",
+   "inst_date": "1 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, et al Spencer",
+   "grantor": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "kind": "assign",
+   "inst_date": "1 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, et al Kelly",
+   "grantor": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "kind": "assign",
+   "inst_date": "1 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, et al Barry Jr.",
+   "grantor": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "kind": "assign",
+   "inst_date": "1 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billingsley, Robert B.",
+   "grantor": "S. J. Johnson, Jr.",
+   "kind": "Rel of Lien",
+   "inst_date": "3 24 87",
+   "file_date": "11 6 87",
+   "file_time": "",
+   "book": "290",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bender, et ux Denell",
+   "grantor": "Thomas N. Horton, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 9 87",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bitt, et al Zona Adele",
+   "grantor": "William S. Walker, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 29 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "261",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17 of Reverse General Index to Deeds, Martin County, Texas. Handwritten entries, 1987. Description column reads 'See Record' on each line. Some surnames (Bell/Beal/Beach/Bitt) are uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1551,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 164,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McFarland, et al, Robert J.",
+   "grantor": "Bank IV Wichita, N.A., Co-Trustee, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "12 14 90",
+   "file_date": "1 2 91",
+   "file_time": "",
+   "book": "1",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McFadden, et al, Wayne A.",
+   "grantor": "Kanel Exploration, Inc.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "1 25 91",
+   "file_time": "",
+   "book": "1",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McFadden, et al, Wayne A.",
+   "grantor": "Kanel Exploration, Inc.",
+   "kind": "Correction Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "2 27 91",
+   "file_time": "",
+   "book": "3",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G.K.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "11 1 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McFarland, et al, Robert J.",
+   "grantor": "Elsie Mae Hill, Executor, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "2 25 91",
+   "file_date": "3 19 91",
+   "file_time": "",
+   "book": "4",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonough, et al, John M. Trustee",
+   "grantor": "River Oaks Trust Co, Admin, et al",
+   "kind": "Deed, Assign BOS & Convey",
+   "inst_date": "5 1 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonough Trust, et al, Susan J Moran",
+   "grantor": "River Oaks Trust Co, Admin, et al",
+   "kind": "Deed, Assign BOS & Convey",
+   "inst_date": "5 1 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Dorothy",
+   "grantor": "Pentex Resources, Inc.",
+   "kind": "Assign O & G L",
+   "inst_date": "5 31 91",
+   "file_date": "6 4 91",
+   "file_time": "",
+   "book": "6",
+   "page": "586",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Dorothy",
+   "grantor": "Pentex Resources, Inc.",
+   "kind": "Assign O & G L",
+   "inst_date": "5 31 91",
+   "file_date": "6 4 91",
+   "file_time": "",
+   "book": "6",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Dorothy",
+   "grantor": "Pentex Resources, Inc.",
+   "kind": "Assign O & G L",
+   "inst_date": "5 31 91",
+   "file_date": "7 29 91",
+   "file_time": "",
+   "book": "8",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Dorothy",
+   "grantor": "Pentex Resources, Inc.",
+   "kind": "Assign O & G L",
+   "inst_date": "5 31 91",
+   "file_date": "7 29 91",
+   "file_time": "",
+   "book": "8",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDowell, et al, Michael, A-I-F (FDIC)",
+   "grantor": "Hulan Lemon",
+   "kind": "Notice F.F. (F.S.)",
+   "inst_date": "- - -",
+   "file_date": "8 21 91",
+   "file_time": "",
+   "book": "8",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, D.K.",
+   "grantor": "Enron Oil & Gas Co. et al",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "7 1 91",
+   "file_date": "9 12 91",
+   "file_time": "",
+   "book": "9",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, D.K., A.I.F.",
+   "grantor": "Enron Oil & Gas Co., et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 91",
+   "file_date": "9 12 91",
+   "file_time": "",
+   "book": "9",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G.K.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "10 4 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McFarlane, et al, John",
+   "grantor": "Bettis Brothers, Inc.",
+   "kind": "Assign. O & G L",
+   "inst_date": "11 5 91",
+   "file_date": "11 26 91",
+   "file_time": "",
+   "book": "12",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDowell, et al, Neil",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "12 5 91",
+   "file_time": "",
+   "book": "12",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDowell, et al, Sue",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "12 5 91",
+   "file_time": "",
+   "book": "12",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonough, et al, John M. Trustee",
+   "grantor": "River Oaks Trust Co. Admin, et al",
+   "kind": "Correction Deed",
+   "inst_date": "5 1 91",
+   "file_date": "4 1 92",
+   "file_time": "",
+   "book": "16",
+   "page": "475",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31, Reverse General Index to Official Public Records, Martin County, Texas (grantee index, Mc names). Columns include Description of Land (all 'See Record') and No. of Acres (blank). No filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2090,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

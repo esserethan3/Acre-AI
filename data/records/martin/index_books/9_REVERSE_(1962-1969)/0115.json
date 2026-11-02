@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 115,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eoff, Genevieve",
+   "grantor": "Andy O'Neal, et ux",
+   "kind": "Deed",
+   "inst_date": "11 12 65",
+   "file_date": "11 17 65",
+   "file_time": "",
+   "book": "100",
+   "page": "186",
+   "remarks": "E\u00bd of NE\u00bc of Sec. 71, B. \"B\" Bauer + Cockrell Surv."
+  },
+  {
+   "grantee": "Eoff, Genevieve",
+   "grantor": "Andy O'Neal, et ux",
+   "kind": "Deed",
+   "inst_date": "1 6 66",
+   "file_date": "1 7 66",
+   "file_time": "",
+   "book": "100",
+   "page": "472",
+   "remarks": "E\u00bd of NE\u00bc of Sec. 71, B. \"B\" Bauer + Cockrell Surv."
+  },
+  {
+   "grantee": "English, Ellen Catherine",
+   "grantor": "Ellen Catherine English",
+   "kind": "Schedule of Separate Property",
+   "inst_date": "12 30 65",
+   "file_date": "2 9 66",
+   "file_time": "",
+   "book": "101",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, Ellen Catherine",
+   "grantor": "Union Producing Co.",
+   "kind": "Rel. of Oil & Gas Lease",
+   "inst_date": "6 30 66",
+   "file_date": "8 23 66",
+   "file_time": "",
+   "book": "43",
+   "page": "356",
+   "remarks": "See (Vol. 38, Page 133)"
+  },
+  {
+   "grantee": "English, et al, H. E.",
+   "grantor": "Union Producing Co.",
+   "kind": "Rel. of Oil & Gas Lease",
+   "inst_date": "6 30 66",
+   "file_date": "8 23 66",
+   "file_time": "",
+   "book": "43",
+   "page": "356",
+   "remarks": "See (Vol. 38, Page 134)"
+  },
+  {
+   "grantee": "Engwall, Ruth",
+   "grantor": "D. G. Roberts",
+   "kind": "Mineral Deed",
+   "inst_date": "5 21 54",
+   "file_date": "7 5 67",
+   "file_time": "",
+   "book": "107",
+   "page": "184",
+   "remarks": "N/2 of SW/4, Sec. 19, Blk 36, T-1-N, 80.85 acres"
+  },
+  {
+   "grantee": "Eoff, et al, Genevieve",
+   "grantor": "Doris Jean Foster, et vir",
+   "kind": "Min. Deed",
+   "inst_date": "5 31 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eoff, et al, Genevieve",
+   "grantor": "Sybil Parham, et vir",
+   "kind": "Min. Deed",
+   "inst_date": "5 31 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eoff, et al, Genevieve",
+   "grantor": "Kathleen Shafner, et vir",
+   "kind": "Min. Deed",
+   "inst_date": "5 31 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, Mildred Jeter",
+   "grantor": "Sinclair Oil Corp.",
+   "kind": "Release",
+   "inst_date": "11 29 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "325",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Page has columns for description of land and number of acres/lot/block; no time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1186,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

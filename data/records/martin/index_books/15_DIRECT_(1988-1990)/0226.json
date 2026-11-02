@@ -1,0 +1,64 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 226,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "McClain, Charles Otis",
+   "surname": "McClain",
+   "given": "Charles Otis",
+   "grantee": "Durham, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "6 16 90",
+   "file_date": "10 22 90",
+   "book": "323",
+   "page": "713"
+  },
+  {
+   "grantor": "McComb, Ann Currie, et al",
+   "surname": "McComb, et al",
+   "given": "Ann Currie",
+   "grantee": "Wilderspin, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "10 23 90",
+   "file_date": "11 21 90",
+   "book": "324",
+   "page": "585"
+  },
+  {
+   "grantor": "McCullough, Virginia Ann Wentzell (In Re: Virginia Wentzell, aka Mrs. George Wentzell)",
+   "surname": "McCullough",
+   "given": "Virginia Ann Wentzell (In Re: Virginia Wentzell, aka Mrs. George Wentzell)",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Identity",
+   "inst_date": "11 16 90",
+   "file_date": "11 26 90",
+   "book": "324",
+   "page": "617"
+  },
+  {
+   "grantor": "McCormick, Claudine, et al",
+   "surname": "McCormick, et al",
+   "given": "Claudine",
+   "grantee": "Southwest Royalties, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "10 22 90",
+   "file_date": "11 28 90",
+   "book": "324",
+   "page": "683"
+  }
+ ],
+ "notes": "M tab (McC-), second page; rest blank"
+}

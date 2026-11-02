@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 266,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "LeMonds, et al Dec Brown McWhorter",
+   "grantor": "Nora Hill McWhorter, et al",
+   "kind": "Stipulation of Interest",
+   "inst_date": "3 20 84",
+   "file_date": "4 6 84",
+   "file_time": "",
+   "book": "239",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leman, William Lee, Indep Exec.",
+   "grantor": "Carolyn Colby",
+   "kind": "W.D.",
+   "inst_date": "3 21 84",
+   "file_date": "4 12 84",
+   "file_time": "",
+   "book": "239",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leman, et al James Clay, est. Exec.",
+   "grantor": "Carolyn Colby",
+   "kind": "W.D.",
+   "inst_date": "3 21 84",
+   "file_date": "4 12 84",
+   "file_time": "",
+   "book": "239",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leman, et al Joseph Clay, Dec'd",
+   "grantor": "Carolyn Colby",
+   "kind": "W.D.",
+   "inst_date": "3 21 84",
+   "file_date": "4 12 84",
+   "file_time": "",
+   "book": "239",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindahl, George, III",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Conveyance of O/R Int",
+   "inst_date": "6 26 84",
+   "file_date": "7 9 84",
+   "file_time": "",
+   "book": "242",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindahl, George, III",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Conveyance of O/R Int",
+   "inst_date": "6 28 84",
+   "file_date": "7 9 84",
+   "file_time": "",
+   "book": "242",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindahl, George, III",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Conveyance of O/R Int",
+   "inst_date": "11 10 83",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Link, et al Peter J., Trustee",
+   "grantor": "Home Savings Assn.",
+   "kind": "Resignation of Trustee, Appointment of Sub Trustee, Correction",
+   "inst_date": "9 6 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindahl, George, III",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Assign of O/R Int",
+   "inst_date": "9 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "648",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lendrum, et al John J. III",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lendrum, et al John J. III",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lendrum, et al John J. III",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lendrum, et al John J. III",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lippen, et al Evelyn R., Ind. under suit agree dated 12-10-48",
+   "grantor": "Rehemer Oil Corp.",
+   "kind": "Assign of O&GL",
+   "inst_date": "2 1 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindahl, George, III",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Conveyance of O/R Royalty",
+   "inst_date": "11 7 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "492",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres (mostly blank/See Record). No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1649,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,11 @@
+{
+ "source": "Bureau of Economic Geology, Geologic Atlas of Texas (1:250,000), GIS by TNRIS/TxGIO \u2014 public domain",
+ "layer": "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database/GeologicDatabaseofTexas_250k/MapServer/7",
+ "simplified_m": 30,
+ "fields": {
+  "NAME": "collapse structure or diapir as the sheet labels it"
+ },
+ "note": "a mapped collapse structure or salt diapir under the parcel \u2014 geotechnical investigation before any pad",
+ "retrieved": "2026-09-02",
+ "features": 21
+}

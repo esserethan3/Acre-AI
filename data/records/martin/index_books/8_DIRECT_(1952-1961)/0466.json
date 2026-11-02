@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 466,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S. J. Devine",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 11 58",
+   "file_time": "",
+   "book": "76",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas B. Arnold",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 11 58",
+   "file_time": "",
+   "book": "76",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bert Kase",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 11 58",
+   "file_time": "",
+   "book": "76",
+   "page": "464",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arnett Dorbandt",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 11 58",
+   "file_time": "",
+   "book": "76",
+   "page": "466",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Henry Doscher Jr.",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 12 58",
+   "file_time": "",
+   "book": "76",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. Winn",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 12 58",
+   "file_time": "",
+   "book": "76",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. W. Carter",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 13 58",
+   "file_time": "",
+   "book": "76",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George S. Humphrey",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 14 58",
+   "file_time": "",
+   "book": "76",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. A. Peterson",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "2 14 58",
+   "file_time": "",
+   "book": "76",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louis F. Polk",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "3 8 58",
+   "file_time": "",
+   "book": "76",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen Carlton Clark",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "4 4 58",
+   "file_time": "",
+   "book": "77",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin F. Hauser",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "4 5 58",
+   "file_time": "",
+   "book": "77",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claude Arnold",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "1 23 58",
+   "file_date": "4 22 58",
+   "file_time": "",
+   "book": "77",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard F. Burdick",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign. O&GL",
+   "inst_date": "5 16 58",
+   "file_date": "5 17 58",
+   "file_time": "",
+   "book": "77",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Loeb, et al",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "assign O+G L",
+   "inst_date": "10 6 58",
+   "file_date": "10 29 58",
+   "file_time": "",
+   "book": "30",
+   "page": "40",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louis F. Polk",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "Assign O+G L",
+   "inst_date": "10 6 58",
+   "file_date": "10 29 58",
+   "file_time": "",
+   "book": "30",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack D. Hensley",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "Assign O+G L",
+   "inst_date": "10 6 58",
+   "file_date": "10 29 58",
+   "file_time": "",
+   "book": "30",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert Polk",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "Assign O+G L",
+   "inst_date": "10 6 58",
+   "file_date": "10 29 58",
+   "file_time": "",
+   "book": "30",
+   "page": "44",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87 of Direct General Index to Deeds, Martin County, Texas. Grantor Zapata Petroleum Corp. written once, then ditto marks. The 10/29/58 entries appear to have book 30 with pages 40/41 (first line has both 40 and 41 written), 41, 42, 43, 44; the line for Louis F. Polk may be page 42 and Jack D. Hensley 43 \u2014 the page numbers are uncertain due to overlapping. Land description is ditto of 'See Record'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1938,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019yKNxGisw9WaXiW8TexiKF"
+ },
+ "read": "2026-10-15 06:12"
+}

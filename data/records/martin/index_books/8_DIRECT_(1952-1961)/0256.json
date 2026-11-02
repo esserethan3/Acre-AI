@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 256,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Kydd, et ux, George",
+   "kind": "OGL",
+   "inst_date": "7 20 55",
+   "file_date": "9 15 55",
+   "file_time": "",
+   "book": "27",
+   "page": "54",
+   "remarks": "N/2 Sec. 13, B-35, T-1-N, 3 & P; 320 acres"
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Kydd, et al, George",
+   "kind": "Ratification of Lease",
+   "inst_date": "8 26 55",
+   "file_date": "10 19 56",
+   "file_time": "",
+   "book": "27",
+   "page": "103",
+   "remarks": "N/2 Sec. 13, B-35, T-1N"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Kydd, Anna M.",
+   "kind": "OG+M L",
+   "inst_date": "2 10 61",
+   "file_date": "3 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "377",
+   "remarks": "N/2 Sec 13, Blk 35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Kydd, George, Dec.",
+   "kind": "C/c of Probate",
+   "inst_date": "2 10 61",
+   "file_date": "4 13 61",
+   "file_time": "",
+   "book": "84",
+   "page": "496",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 97 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Some readings are uncertain, especially the kind of instrument on row 3 and the description of land.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 529,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

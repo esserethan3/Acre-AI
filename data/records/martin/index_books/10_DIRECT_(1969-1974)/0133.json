@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 133,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Flanary, et al, Nellie Helen by agent & atty-in-fact",
+   "kind": "O&G&ML",
+   "inst_date": "4 18 73",
+   "file_date": "5 21 73",
+   "file_time": "",
+   "book": "148",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K C M Company",
+   "grantor": "Flanary, et al, Nellie Helen by agent & atty in fact",
+   "kind": "O&G&ML",
+   "inst_date": "5 15 73",
+   "file_date": "6 5 73",
+   "file_time": "",
+   "book": "148",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K C M Company",
+   "grantor": "Flanary, et al, Nellie Helen by agent & atty in fact",
+   "kind": "O&G&ML",
+   "inst_date": "5 15 73",
+   "file_date": "6 18 73",
+   "file_time": "",
+   "book": "148",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco Crude Oil Co.",
+   "grantor": "Flynt, et vir, Mrs. Marion",
+   "kind": "Pipeline Easement",
+   "inst_date": "6 19 73",
+   "file_date": "7 6 73",
+   "file_time": "",
+   "book": "148",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Flanary, et al, Nellie Helen by agent & atty-in-fact",
+   "kind": "O&G&ML",
+   "inst_date": "7 20 73",
+   "file_date": "8 17 73",
+   "file_time": "",
+   "book": "149",
+   "page": "242",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Flanary, et al, Nellie Helen by agent & atty-in-fact",
+   "kind": "O&G&ML",
+   "inst_date": "10 12 72",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Corinne Garrison Sexton, et al",
+   "grantor": "Flynn, et al, John F., Trustee",
+   "kind": "MD",
+   "inst_date": "7 1 73",
+   "file_date": "8 22 73",
+   "file_time": "",
+   "book": "149",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corporation",
+   "grantor": "Flynt, Marion",
+   "kind": "Ease.",
+   "inst_date": "8 22 73",
+   "file_date": "9 14 73",
+   "file_time": "",
+   "book": "149",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corporation",
+   "grantor": "Flynt, Marion",
+   "kind": "Ease.",
+   "inst_date": "10 22 73",
+   "file_date": "11 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corporation",
+   "grantor": "Flynt, Marion",
+   "kind": "Ease.",
+   "inst_date": "9 19 73",
+   "file_date": "11 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "364",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eddie L. Odom",
+   "grantor": "Flowers, et al, Lorena",
+   "kind": "W.D.",
+   "inst_date": "11 20 73",
+   "file_date": "11 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Flanary, et al, Nellie Helen",
+   "kind": "O&G&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Flynt, et al, Fay Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Flynt, et al, Fay Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Flynt, et al, Fay Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Flynt, et al, Fay Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "90",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Flynt, et al, Fay Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Flynt, et al, Fay Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Flynt, et al, Fay Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "123",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 21. The 'Description of Land' column holds 'See Record' on every line (put in remarks). The acres column is blank except for an illegible smudge on line 1. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1989,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

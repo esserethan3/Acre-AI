@@ -1,0 +1,90 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 312,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Yeckel, Jane C., et al",
+   "surname": "Yeckel, et al",
+   "given": "Jane C.",
+   "grantee": "Wilco Western, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed, Convey., Assign.",
+   "inst_date": "3 1 92",
+   "file_date": "7 13 92",
+   "book": "20",
+   "page": "145"
+  },
+  {
+   "grantor": "Yeckel, Est. of Philip J., Dec'd, et al",
+   "surname": "Yeckel, et al",
+   "given": "Est. of Philip J., Dec'd",
+   "grantee": "Wilco Western, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed, Convey., Assign.",
+   "inst_date": "3 1 92",
+   "file_date": "7 13 92",
+   "book": "20",
+   "page": "145"
+  },
+  {
+   "grantor": "Yeckel, Carl L., Co-Ind. Exec., et al",
+   "surname": "Yeckel, et al",
+   "given": "Carl L., Co-Ind. Exec.",
+   "grantee": "Wilco Western, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed, Convey., Assign.",
+   "inst_date": "3 1 92",
+   "file_date": "7 13 92",
+   "book": "20",
+   "page": "145"
+  },
+  {
+   "grantor": "Yeckel, Jane C., et al",
+   "surname": "Yeckel, et al",
+   "given": "Jane C.",
+   "grantee": "Wilco Western, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed, Convey., Assign.",
+   "inst_date": "3 1 92",
+   "file_date": "7 13 92",
+   "book": "20",
+   "page": "149"
+  },
+  {
+   "grantor": "Yeckel, Est. of Philip J., Dec'd, et al",
+   "surname": "Yeckel, et al",
+   "given": "Est. of Philip J., Dec'd",
+   "grantee": "Wilco Western, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed, Convey., Assign.",
+   "inst_date": "3 1 92",
+   "file_date": "7 13 92",
+   "book": "20",
+   "page": "149"
+  },
+  {
+   "grantor": "Yeckel, Carl L., Co-Ind. Exec., et al",
+   "surname": "Yeckel, et al",
+   "given": "Carl L., Co-Ind. Exec.",
+   "grantee": "Wilco Western, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed, Convey., Assign.",
+   "inst_date": "3 1 92",
+   "file_date": "7 13 92",
+   "book": "20",
+   "page": "149"
+  }
+ ],
+ "notes": "Y tab, second page"
+}

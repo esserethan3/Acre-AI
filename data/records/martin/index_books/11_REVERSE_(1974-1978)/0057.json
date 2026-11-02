@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 57,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cazares, etal, Delia",
+   "grantor": "Adams Saenz, Jr. etal",
+   "kind": "Partition Agree.",
+   "inst_date": "3 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cassidy, etal, Fred M.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Division & Unit",
+   "inst_date": "2 2 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Casarez, etal, Atilano",
+   "grantor": "Texas Commerce Bank Nat'l Assoc. (Indiv, Exec. + Trustee, etal)",
+   "kind": "Release of Lien",
+   "inst_date": "4 20 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Catto, etal, Ed-Dela Wright",
+   "grantor": "John L. Cox, etal",
+   "kind": "Partial Release",
+   "inst_date": "7 12 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Catto, etal, Ed-Dela Wright",
+   "grantor": "John L. Cox, etal",
+   "kind": "Release",
+   "inst_date": "7 12 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caughman, et al, O.T. Trustee",
+   "grantor": "Robert B. Koger, et al",
+   "kind": "Deed",
+   "inst_date": "6 15 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cave, et al, Fred Trustee",
+   "grantor": "Robert B. Koger, et al",
+   "kind": "Deed",
+   "inst_date": "6 15 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cavett, etal, Deborah Ann Smith (Indiv. & Custodian)",
+   "grantor": "Ben Smith",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cavett, etal, Rodney C.",
+   "grantor": "Ben Smith",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cavett, etal, Sabitha Dell (by Custodian)",
+   "grantor": "Ben Smith",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "? , Virginia Smith",
+   "grantor": "Inv. Est of (decd)",
+   "kind": "Probate",
+   "inst_date": "8 17 78",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "127",
+   "remarks": "See Record; surname written over/struck"
+  },
+  {
+   "grantee": "Cave, etal, Jerry Wayne",
+   "grantor": "Jerry Wayne Cave, etal",
+   "kind": "M&ML",
+   "inst_date": "10 5 ?",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "23",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43. Reverse General Index to Deeds, Martin County, Texas. The 'Description of land' column holds 'See Record', placed in remarks. Row 11 surname appears overwritten and is illegible; kept as an entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1308,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

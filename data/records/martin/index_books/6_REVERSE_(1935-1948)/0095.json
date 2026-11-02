@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 95,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fitz Gerald, Jno. M.",
+   "grantor": "G. D. Madison",
+   "kind": "oil Lease",
+   "inst_date": "2 12 47",
+   "file_date": "4 3 47",
+   "file_time": "",
+   "book": "12",
+   "page": "525-529",
+   "remarks": "NE/4 Sec. 17, Blk. 36, Sep. 2-N, T+P Ry Co. Sur."
+  },
+  {
+   "grantee": "Fitz Gerald, John M.",
+   "grantor": "Luna Kolb",
+   "kind": "oil Lease",
+   "inst_date": "2 12 47",
+   "file_date": "4 9 47",
+   "file_time": "",
+   "book": "12",
+   "page": "542-545",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fitz Gerald, John M.",
+   "grantor": "Amicable Life Ins Co.",
+   "kind": "Subov.",
+   "inst_date": "3 18 47",
+   "file_date": "4 28 47",
+   "file_time": "",
+   "book": "52",
+   "page": "586-9",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fidelity + Columbia Trust Co.",
+   "grantor": "Mrs J. E. Mitchallon",
+   "kind": "G. C. Deed",
+   "inst_date": "7 30 47",
+   "file_date": "8 4 47",
+   "file_time": "",
+   "book": "53",
+   "page": "271",
+   "remarks": "E/2 of W/2 Sec 9, Blk 35, T-1-S"
+  },
+  {
+   "grantee": "Fidelity Oil + Royalty Co.",
+   "grantor": "Dorris Carmichael",
+   "kind": "Change of depository",
+   "inst_date": "8 12 47",
+   "file_date": "8 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "108",
+   "remarks": "161.75 a. of Sec 18, Blk 34, T-3-N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Grantee column split into surname and given names. Dates are given as instrument date and filing date. Some handwriting uncertain (e.g. Mitchallon, survey descriptions). The first row's remarks are placed in the second row's area on the page, so their placement is approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 695,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

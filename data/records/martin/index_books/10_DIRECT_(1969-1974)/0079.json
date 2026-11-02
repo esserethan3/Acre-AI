@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 79,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Cowden, et al, Frank, Jr.",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Cowden, et al, Courtney Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Cowden, et al, Frank, Jr.",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Cowden, et al, Courtney Holt",
+   "kind": "O&G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Est of",
+   "grantor": "Cowden, Gladys Holt, dec'd",
+   "kind": "Probate Proceedings Assign of Decree of ?",
+   "inst_date": "12 13 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Reserve Corp. et al",
+   "grantor": "Cox, et al, John L.",
+   "kind": "",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 73",
+   "file_time": "",
+   "book": "151",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Max H. Christensen, et al",
+   "grantor": "Cox, John L.",
+   "kind": "Assign",
+   "inst_date": "1 21 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Reserve Corporation et al",
+   "grantor": "Cox, John L.",
+   "kind": "Assign",
+   "inst_date": "1 11 74",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "787",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 53 at top right. Description of land column reads 'See Record' on each line. Remaining lines blank. Handwritten; the fifth row's kind and the file date year on row 6 are as written.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 885,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

@@ -1,0 +1,12 @@
+{
+  "_format": "Keyed by APN. Each record uses the same dotted field names as a manual parcel file. Rename to Comal.json (drop '.example') once you have licensed Comal Appraisal District data. Unknown keys are ignored.",
+  "12345": {
+    "parcel.gross_acres": 42.5,
+    "ownership.tenure_years": 27,
+    "ownership.owner_out_of_state": true,
+    "ownership.owner_occupied": false,
+    "ownership.owner_is_entity": false,
+    "ownership.ag_exempt": true,
+    "ownership.tax_delinquent_years": 0
+  }
+}

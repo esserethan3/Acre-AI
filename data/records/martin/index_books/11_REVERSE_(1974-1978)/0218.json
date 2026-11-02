@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 218,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Knox, et vir, Kitta Belle",
+   "grantor": "Ford D. Albritton, Jr. (Explanation Co.) (Ford D. Albritton)",
+   "kind": "Release",
+   "inst_date": "4 19 74",
+   "file_date": "8 9 74",
+   "file_time": "",
+   "book": "156",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluthe, Joseph G.",
+   "grantor": "Donna Bradley",
+   "kind": "Assign.",
+   "inst_date": "1 1 75",
+   "file_date": "1 20 75",
+   "file_time": "",
+   "book": "159",
+   "page": "628",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluthe, Joseph G.",
+   "grantor": "Donna Bradley",
+   "kind": "Assign.",
+   "inst_date": "1 1 75",
+   "file_date": "3 3 75",
+   "file_time": "",
+   "book": "160",
+   "page": "233",
+   "remarks": "See Record; Re:"
+  },
+  {
+   "grantee": "Klein, et al, Samuel",
+   "grantor": "Carlton Beal, etal",
+   "kind": "Assign.",
+   "inst_date": "1 1 75",
+   "file_date": "3 7 75",
+   "file_time": "",
+   "book": "160",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, George W.",
+   "grantor": "Kitta Belle Knox, et vir",
+   "kind": "Rel. of Lien",
+   "inst_date": "3 15 76",
+   "file_date": "3 16 76",
+   "file_time": "",
+   "book": "166",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluthe, Joseph G.",
+   "grantor": "W. C. Kimball",
+   "kind": "Assign. O.&G.L.",
+   "inst_date": "2 18 76",
+   "file_date": "3 22 76",
+   "file_time": "",
+   "book": "167",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, etal, Kitta Belle",
+   "grantor": "Amoco Production Company",
+   "kind": "Rel. of O.&G.L.",
+   "inst_date": "5 11 76",
+   "file_date": "5 17 76",
+   "file_time": "",
+   "book": "167",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, etal, Kitta Belle",
+   "grantor": "Hilliard Oil+Gas, Inc., etal",
+   "kind": "Surrender O&G L",
+   "inst_date": "9 21 76",
+   "file_date": "10 28 76",
+   "file_time": "",
+   "book": "170",
+   "page": "484",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluthe, etal, Joseph G.",
+   "grantor": "Joseph G. Kluthe, etal",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "10 6 76",
+   "file_date": "12 17 76",
+   "file_time": "",
+   "book": "171",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluin, etal, Betty H.",
+   "grantor": "Ceil W. Moore, Indiv+Indep Exec etal",
+   "kind": "Conveyance & Assignment",
+   "inst_date": "12 1 76",
+   "file_date": "12 23 76",
+   "file_time": "",
+   "book": "171",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluthe, dec'd, Joseph G.",
+   "grantor": "In Re: Est. of",
+   "kind": "Will Testament + Codicil",
+   "inst_date": "4 19 77",
+   "file_date": "5 10 77",
+   "file_time": "",
+   "book": "173",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, etal, Kitta Belle",
+   "grantor": "Kitta Belle Knox, etal",
+   "kind": "Lse.",
+   "inst_date": "5 18 77",
+   "file_date": "7 22 77",
+   "file_time": "",
+   "book": "174",
+   "page": "634",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, etal, George W. as Agent+Atty-in-fact",
+   "grantor": "Julietta Inge Walcott, etal",
+   "kind": "Amend.",
+   "inst_date": "2 22 78",
+   "file_date": "3 3 78",
+   "file_time": "",
+   "book": "178",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, etal, Kitta Belle",
+   "grantor": "Hilliard Oil+Gas, Inc., etal",
+   "kind": "Surrender O&G L",
+   "inst_date": "2 22 78",
+   "file_date": "3 16 78",
+   "file_time": "",
+   "book": "179",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knight, etal, Bob",
+   "grantor": "Sherry Henson, etal",
+   "kind": "M&L",
+   "inst_date": "4 28 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "M 7",
+   "page": "805",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, etal, George W.",
+   "grantor": "George W. Knox, etal",
+   "kind": "Easement",
+   "inst_date": "10 14 77",
+   "file_date": "5 8 78",
+   "file_time": "",
+   "book": "179",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et vir, Kitta Belle",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release O&G L",
+   "inst_date": "4 5 78",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "295",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 91. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns; columns include Description of Land, No. of Acres (blank). No file time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1828,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,15 @@
+{
+ "source": "U.S. Large-Scale Solar Photovoltaic Database (USGS, LBNL) \u2014 public domain",
+ "api": "https://eersc.usgs.gov/api/uspvdb/v1/projects",
+ "state": "TX",
+ "fields": {
+  "NAME": "project name",
+  "YEAR": "first operating year",
+  "MW_AC": "capacity, ac",
+  "ACRES": "array footprint",
+  "BATTERY": "co-located storage"
+ },
+ "note": "the array's centroid; a project nearby is an interconnection that exists, not this site's resource",
+ "retrieved": "2026-09-02",
+ "features": 187
+}

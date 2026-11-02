@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 101,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goodall, et al, Gregg E.",
+   "grantor": "Central Texas Operating, Inc. et al",
+   "kind": "Renewal and Extn Agreement",
+   "inst_date": "3 11 91",
+   "file_date": "4 10 91",
+   "file_time": "",
+   "book": "5",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et al, Margie",
+   "grantor": "Alba White",
+   "kind": "PIA",
+   "inst_date": "9 6 91",
+   "file_date": "9 6 91",
+   "file_time": "",
+   "book": "9",
+   "page": "449",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 43 of a Reverse General Index to Official Public Records, Martin County, Texas. Only two entries; the rest of the page is blank. The Description of Land column holds 'See Record' on the first line and ditto marks on the second. The No. of Acres column is blank. There is no filing time column. The grantee given names (Gregg E., Margie) are written after the surname, with the 'et al' following the surname.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 342,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

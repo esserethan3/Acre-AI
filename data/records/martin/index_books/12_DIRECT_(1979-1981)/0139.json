@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 139,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Walter S. Fransen, etux",
+   "grantor": "Glantz, etal, Fogay J.",
+   "kind": "Rel. DeEL",
+   "inst_date": "9 14 81",
+   "file_date": "10 29 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "Description of land: Sublease"
+  }
+ ],
+ "notes": "Page number 39 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Only one line is filled in; the rest of the page is blank. Handwriting is hard to read, so the grantor given name, the grantee name, and the kind of instrument are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 216,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

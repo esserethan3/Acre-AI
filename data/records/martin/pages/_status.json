@@ -1,0 +1,182 @@
+{
+ "pipeline": "pages-2",
+ "built": "2026-10-21 18:38",
+ "by_series": {
+  "ACL": {
+   "files": 22,
+   "page_occurrences": 15128,
+   "pages in progress": 0,
+   "pages awaiting": 14684,
+   "files_done": 1,
+   "pages transcribed": 312,
+   "pages handwriting_unreadable": 42,
+   "pages partial": 90
+  },
+  "Abstract of Judgement": {
+   "files": 2,
+   "page_occurrences": 1244,
+   "pages in progress": 0,
+   "pages awaiting": 762,
+   "files_done": 1,
+   "pages transcribed": 239,
+   "pages partial": 218,
+   "pages handwriting_unreadable": 23,
+   "pages image_mostly": 2
+  },
+  "DCM Index": {
+   "files": 5,
+   "files_not_paged": 5
+  },
+  "Deed Records": {
+   "files": 330,
+   "page_occurrences": 231941,
+   "files_done": 11,
+   "pages handwriting_unreadable": 676,
+   "pages image_mostly": 33,
+   "pages blank": 1,
+   "pages in progress": 0,
+   "pages awaiting": 225284,
+   "pages transcribed": 5377,
+   "pages partial": 570
+  },
+  "Deed Trust": {
+   "files": 32573,
+   "page_occurrences": 148739,
+   "pages in progress": 0,
+   "pages awaiting": 148661,
+   "paged_files_unknown_count": 32367,
+   "files_done": 1,
+   "pages transcribed": 76,
+   "pages partial": 2
+  },
+  "District Court Minutes": {
+   "files": 65,
+   "page_occurrences": 50583,
+   "pages in progress": 0,
+   "pages awaiting": 49933,
+   "files_done": 1,
+   "pages transcribed": 639,
+   "pages partial": 9,
+   "pages handwriting_unreadable": 2
+  },
+  "Federal Tax Lein": {
+   "files": 2,
+   "page_occurrences": 652,
+   "pages in progress": 0,
+   "pages awaiting": 578,
+   "files_done": 1,
+   "pages transcribed": 49,
+   "pages partial": 25
+  },
+  "Field Notes": {
+   "files": 2137,
+   "paged_files_unknown_count": 2132,
+   "page_occurrences": 2132,
+   "pages in progress": 0,
+   "pages awaiting": 2045,
+   "files_done": 1,
+   "pages partial": 9,
+   "pages handwriting_unreadable": 38,
+   "pages transcribed": 40
+  },
+  "Index Books": {
+   "files": 10559,
+   "page_occurrences": 10535,
+   "pages in progress": 0,
+   "pages awaiting": 10535,
+   "paged_files_unknown_count": 10533
+  },
+  "Mechanics Lein": {
+   "files": 6,
+   "page_occurrences": 4096,
+   "pages in progress": 0,
+   "pages awaiting": 3664,
+   "files_done": 1,
+   "pages transcribed": 416,
+   "pages partial": 16
+  },
+  "OGL Records": {
+   "files": 45,
+   "page_occurrences": 26734,
+   "pages in progress": 0,
+   "pages awaiting": 22598,
+   "files_done": 7,
+   "pages transcribed": 3808,
+   "pages partial": 313,
+   "pages handwriting_unreadable": 15
+  },
+  "OPR Index": {
+   "files": 751,
+   "page_occurrences": 23491,
+   "pages in progress": 0,
+   "pages awaiting": 23491,
+   "files_not_paged": 428
+  },
+  "Official Public Records": {
+   "files": 1123,
+   "page_occurrences": 899069,
+   "files_done": 360,
+   "pages transcribed": 262565,
+   "pages partial": 18655,
+   "pages handwriting_unreadable": 5330,
+   "pages blank": 264,
+   "pages image_mostly": 794,
+   "pages in progress": 196,
+   "pages awaiting": 611263,
+   "pages duplicate": 2
+  },
+  "Plats Vol 1-5": {
+   "files": 35,
+   "page_occurrences": 202,
+   "pages in progress": 0,
+   "pages awaiting": 201,
+   "files_done": 1,
+   "pages partial": 1
+  },
+  "Probate Index": {
+   "files": 23,
+   "files_not_paged": 23
+  },
+  "Probate Minutes": {
+   "files": 4416,
+   "files_not_paged": 21,
+   "page_occurrences": 57938,
+   "files_done": 2,
+   "pages transcribed": 624,
+   "pages in progress": 0,
+   "pages awaiting": 57163,
+   "pages partial": 149,
+   "pages image_mostly": 1,
+   "pages handwriting_unreadable": 1,
+   "paged_files_unknown_count": 4315
+  },
+  "State Tax Lein": {
+   "files": 1,
+   "page_occurrences": 178,
+   "files_done": 1,
+   "pages transcribed": 177,
+   "pages partial": 1
+  },
+  "Updated OPR Indexes": {
+   "files": 60,
+   "page_occurrences": 24068,
+   "pages in progress": 0,
+   "pages awaiting": 24068
+  }
+ },
+ "total": {
+  "files": 52155,
+  "page_occurrences": 1496730,
+  "pages in progress": 196,
+  "pages awaiting": 1194930,
+  "files_done": 389,
+  "pages transcribed": 274322,
+  "pages handwriting_unreadable": 6127,
+  "pages partial": 20058,
+  "pages image_mostly": 830,
+  "files_not_paged": 477,
+  "pages blank": 265,
+  "paged_files_unknown_count": 49347,
+  "pages duplicate": 2
+ }
+}

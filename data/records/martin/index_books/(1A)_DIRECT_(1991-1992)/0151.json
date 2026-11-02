@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 151,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Kluthe, Joseph G., Dec'd, et al",
+   "surname": "Kluthe, Dec'd, et al",
+   "given": "Joseph G.",
+   "grantee": "Enron Oil + Gas Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + B.O.S.",
+   "inst_date": "7 1 91",
+   "file_date": "1 24 92",
+   "book": "14",
+   "page": "114"
+  },
+  {
+   "grantor": "Klein, Robert E., et ux",
+   "surname": "Klein, et ux",
+   "given": "Robert E.",
+   "grantee": "First Nat'l Bank Stanton, Tx",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "DT",
+   "inst_date": "3 11 92",
+   "file_date": "3 12 92",
+   "book": "15",
+   "page": "759"
+  },
+  {
+   "grantor": "Klein, Robert E., et ux",
+   "surname": "Klein, et ux",
+   "given": "Robert E.",
+   "grantee": "Leslie R. Posey, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "WD/VL",
+   "inst_date": "7 1 92",
+   "file_date": "7 2 92",
+   "book": "19",
+   "page": "709"
+  },
+  {
+   "grantor": "Knox, George W., Ind. Exec., et al",
+   "surname": "Knox, Ind. Exec., et al",
+   "given": "George W.",
+   "grantee": "Seminole Pipeline Co., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Agreement",
+   "inst_date": "6 24 92",
+   "file_date": "7 8 92",
+   "book": "20",
+   "page": "43"
+  },
+  {
+   "grantor": "Knox, Estate of Kitta Belle, et al",
+   "surname": "Knox, et al",
+   "given": "Estate of Kitta Belle",
+   "grantee": "Seminole Pipeline Co., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Agreement",
+   "inst_date": "6 24 92",
+   "file_date": "7 8 92",
+   "book": "20",
+   "page": "43"
+  },
+  {
+   "grantor": "Knox, George W., et al",
+   "surname": "Knox, et al",
+   "given": "George W.",
+   "grantee": "Seminole Pipeline Co., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Agreement",
+   "inst_date": "6 24 92",
+   "file_date": "7 8 92",
+   "book": "20",
+   "page": "47"
+  },
+  {
+   "grantor": "Kleinschmidt, Robert",
+   "surname": "Kleinschmidt",
+   "given": "Robert",
+   "grantee": "Wm. B. Wilson Exploration, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "1 1 93",
+   "file_date": "8 25 92",
+   "book": "21",
+   "page": "218"
+  }
+ ],
+ "notes": "Kl-Kn tab"
+}

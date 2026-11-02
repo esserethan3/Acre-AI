@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 297,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sam Turner's Heirs, acts The Public",
+   "grantor": "Turner, Mrs. E. L.",
+   "kind": "Proof of Heirship",
+   "inst_date": "6 28 48",
+   "file_date": "6 28 48",
+   "file_time": "",
+   "book": "54",
+   "page": "581",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. E. Brow",
+   "grantor": "Turner, et al, E. L.",
+   "kind": "Rel of V.L.",
+   "inst_date": "6 9 48",
+   "file_date": "6 28 48",
+   "file_time": "",
+   "book": "54",
+   "page": "582",
+   "remarks": "Lots 6,7,8,9 & 10, Blk. 4, North Addn Stanton"
+  },
+  {
+   "grantee": "G. I. Madison",
+   "grantor": "Turner, et ux, H. V.",
+   "kind": "W. D.",
+   "inst_date": "6 30 48",
+   "file_date": "7 2 48",
+   "file_time": "",
+   "book": "54",
+   "page": "590",
+   "remarks": "Lots 6,7,8,9 & 10, Blk \"H\" North Addn Stanton"
+  },
+  {
+   "grantee": "Placid Oil Co.",
+   "grantor": "Turner, et al, Mrs. E. L.",
+   "kind": "OG & ML",
+   "inst_date": "4 17 48",
+   "file_date": "7 23 48",
+   "file_time": "",
+   "book": "14",
+   "page": "452",
+   "remarks": "E/2 Sec. 5, Blk 37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "M. G. Riggan",
+   "grantor": "Turner, et ux, Alton",
+   "kind": "W. D.",
+   "inst_date": "3 2 49",
+   "file_date": "3 4 49",
+   "file_time": "",
+   "book": "56",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. E. Turner",
+   "grantor": "Turner, etal, E. L.",
+   "kind": "Correction W. D.",
+   "inst_date": "9 2 49",
+   "file_date": "9 20 49",
+   "file_time": "",
+   "book": "56",
+   "page": "514",
+   "remarks": "Part of Sec. 22, Blk 36, T1S"
+  },
+  {
+   "grantee": "Dan McDonald",
+   "grantor": "Turner, et ux, L. E.",
+   "kind": "W. D.",
+   "inst_date": "9 22 49",
+   "file_date": "9 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "538",
+   "remarks": "Part of NE/4 Sec. 22, Blk 36, T1S"
+  },
+  {
+   "grantee": "H. C. Burnam",
+   "grantor": "Turner, et ux, Alton",
+   "kind": "W. D.",
+   "inst_date": "10 13 49",
+   "file_date": "10 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "581",
+   "remarks": "Lots 4 & 5, Blk. \"H\", North Addn Stanton"
+  },
+  {
+   "grantee": "J. D. Crockett, et ux",
+   "grantor": "Turner, Jr., Fred",
+   "kind": "Ref-Oil",
+   "inst_date": "7 30 47",
+   "file_date": "1 25 50",
+   "file_time": "",
+   "book": "17",
+   "page": "306",
+   "remarks": "SW/4 of E/2, NW/4 of Sec. 8 & Sec. 17, Blk. 36, T-2N"
+  },
+  {
+   "grantee": "Lois Madison",
+   "grantor": "Turner, et ux, Alton",
+   "kind": "W. D.",
+   "inst_date": "10 11 49",
+   "file_date": "1 28 50",
+   "file_time": "",
+   "book": "57",
+   "page": "316",
+   "remarks": "2 tracts - Pt. Sec. 28 & Pt. 27 both in B-36, T-2N; 345 F.J."
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "Turner, et ux, E. J.",
+   "kind": "O&G Min",
+   "inst_date": "8 15 50",
+   "file_date": "9 13 50",
+   "file_time": "",
+   "book": "19",
+   "page": "254",
+   "remarks": "W/200 ac of N/2, Sec. 1, B-36, T-3N"
+  },
+  {
+   "grantee": "H. V. Turner",
+   "grantor": "Turner, et ux, L. E.",
+   "kind": "Ray D.",
+   "inst_date": "10 28 50",
+   "file_date": "1 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "72",
+   "remarks": "Pt of SW/4, Sec. 2, B-37, T-1N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Turner, Mrs. Inez",
+   "kind": "R/W E.",
+   "inst_date": "1 26 51",
+   "file_date": "1 27 51",
+   "file_time": "",
+   "book": "60",
+   "page": "458",
+   "remarks": "Pt of Sec. 12, B-35, T-2N"
+  },
+  {
+   "grantee": "T. W. Edwards",
+   "grantor": "Turner, Oc.",
+   "kind": "Bill of Sale",
+   "inst_date": "5 10 51",
+   "file_date": "5 10 51",
+   "file_time": "",
+   "book": "misc 2",
+   "page": "100",
+   "remarks": ""
+  },
+  {
+   "grantee": "Standard Oil & Gas co",
+   "grantor": "Turner, Geo S.",
+   "kind": "Assign",
+   "inst_date": "3 23 51",
+   "file_date": "6 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "359",
+   "remarks": "SE/4, Sec 23, B-36, T-1N"
+  },
+  {
+   "grantee": "Gerald Fitz Gerald, et al",
+   "grantor": "Turner, Geo S.",
+   "kind": "Assign Cont. of Payment",
+   "inst_date": "6 29 51",
+   "file_date": "7 6 51",
+   "file_time": "",
+   "book": "22",
+   "page": "439",
+   "remarks": "SE/4, Sec 23, B-36, T-1N"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index). Grantor surname Turner. Handwritten page number at top right. Some readings uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1913,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

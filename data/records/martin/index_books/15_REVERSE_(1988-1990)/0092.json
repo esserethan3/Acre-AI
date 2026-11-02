@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 92,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Desert Wells Partnership, et al",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. assign. O&GL",
+   "inst_date": "11 1 90",
+   "file_date": "12 21 90",
+   "file_time": "",
+   "book": "325",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Desert Wells Partnership, et al",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "6 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "680",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Diverse Energy Investments, Inc.",
+   "grantor": "Venucot Resources, Inc.",
+   "kind": "cert of amend",
+   "inst_date": "12 6 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "685",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Description of Land column reads 'See Record' on each line. Acres column is blank. No Hour/Min columns on this page. Remaining lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 413,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

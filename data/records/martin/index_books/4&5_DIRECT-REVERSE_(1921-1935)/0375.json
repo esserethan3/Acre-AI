@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 375,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Quinn, Mabel Oxide",
+   "kind": "affidavit",
+   "inst_date": "12 3 26",
+   "file_date": "2 2 27",
+   "file_time": "11 30 am",
+   "book": "28",
+   "page": "88",
+   "remarks": "sec 46-40-35 Township 1 South"
+  }
+ ],
+ "notes": "Only one ruled line carries an entry; the rest of the page is blank. The grantor's name is partly unclear: it could be 'Quinn, Mabel Oxide' or 'Quinn, Mabel et al'. The tab on the left edge shows 'Q'. The printer's imprint at the top reads Hargreaves Printing Co., Dallas, Tex.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 240,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

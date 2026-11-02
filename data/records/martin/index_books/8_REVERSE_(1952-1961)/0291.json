@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 291,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Peters, B. A.",
+   "grantor": "Christine Fern Peters",
+   "kind": "Deed",
+   "inst_date": "10 26 59",
+   "file_date": "1 9 60",
+   "file_time": "",
+   "book": "81",
+   "page": "250",
+   "remarks": "Lot 8 B-A-26, East add'n"
+  },
+  {
+   "grantee": "Purdle, et ux, A. J.",
+   "grantor": "Texas Inc.",
+   "kind": "Rel.",
+   "inst_date": "11 27 59",
+   "file_date": "1 19 60",
+   "file_time": "",
+   "book": "81",
+   "page": "364",
+   "remarks": "W 200 ac. Sec. 66, B&C Sur.; 200 acres"
+  },
+  {
+   "grantee": "Petmax, et ux, J. J.",
+   "grantor": "Jack E Blake",
+   "kind": "Rel. D&Sd",
+   "inst_date": "2 9 60",
+   "file_date": "3 5 60",
+   "file_time": "",
+   "book": "31",
+   "page": "459",
+   "remarks": "SE 1/4 Sec. 43, B-36, T-4N"
+  },
+  {
+   "grantee": "Perkins, Myrtle C.",
+   "grantor": "Cathleen C. Griffin",
+   "kind": "Roy. D.",
+   "inst_date": "3 22 60",
+   "file_date": "3 24 60",
+   "file_time": "",
+   "book": "81",
+   "page": "522",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peters, C. R.",
+   "grantor": "C. D. Peters",
+   "kind": "W. D.",
+   "inst_date": "7 23 60",
+   "file_date": "7 23 60",
+   "file_time": "",
+   "book": "82",
+   "page": "514",
+   "remarks": "Lots 6,7,8,9,10 B-33, Stanton"
+  },
+  {
+   "grantee": "Puttman, et ux, A. E.",
+   "grantor": "Equitable Life Assurance Society",
+   "kind": "Subord. O&G L.",
+   "inst_date": "4 22 60",
+   "file_date": "9 2 60",
+   "file_time": "",
+   "book": "32",
+   "page": "424",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Peterson, et al, L. F.",
+   "grantor": "W. A. Moncrief, Jr.",
+   "kind": "Partial assign. O&G L.",
+   "inst_date": "8 29 60",
+   "file_date": "9 21 60",
+   "file_time": "",
+   "book": "83",
+   "page": "79",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Petmax, A. E.",
+   "grantor": "Daryl Davis",
+   "kind": "Rel. O&G L.",
+   "inst_date": "12 27 59",
+   "file_date": "10 1 60",
+   "file_time": "",
+   "book": "32",
+   "page": "523",
+   "remarks": "NW 1/4 Sec. 10, B-37, T-2N"
+  },
+  {
+   "grantee": "Pitts, et ux, Henry Kirk",
+   "grantor": "L. M. Brown, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "1 5 61",
+   "file_date": "2 2 61",
+   "file_time": "",
+   "book": "83",
+   "page": "560",
+   "remarks": "W 80 ac. of SW 1/4 Sec. 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Perry, M. E.",
+   "grantor": "H. L. Harrison",
+   "kind": "Min. D.",
+   "inst_date": "3 30 61",
+   "file_date": "4 1 61",
+   "file_time": "",
+   "book": "84",
+   "page": "406",
+   "remarks": "S 1/2 Sec. 65, B-A, B&C Survey; 320 acres"
+  },
+  {
+   "grantee": "Perry, M. E.",
+   "grantor": "H. L. Harrison",
+   "kind": "Min. D.",
+   "inst_date": "3 30 61",
+   "file_date": "4 1 61",
+   "file_time": "",
+   "book": "84",
+   "page": "407",
+   "remarks": "N 1/2 Sec. 65, B-A, B&C Survey; 320 acres"
+  },
+  {
+   "grantee": "Petmax, A. Emmet",
+   "grantor": "Lois Matoson, et vir",
+   "kind": "W. D.",
+   "inst_date": "5 3 61",
+   "file_date": "5 4 61",
+   "file_time": "",
+   "book": "84",
+   "page": "593",
+   "remarks": "NE 1/4 Sec. 29, B-37, T-2N"
+  },
+  {
+   "grantee": "Peters, George M.",
+   "grantor": "C. R. Peters",
+   "kind": "Power of Attorney",
+   "inst_date": "5 15 61",
+   "file_date": "5 19 61",
+   "file_time": "",
+   "book": "85",
+   "page": "67",
+   "remarks": ""
+  },
+  {
+   "grantee": "Perry, E. R.",
+   "grantor": "Ocie Smith, et ux",
+   "kind": "W. D.",
+   "inst_date": "7 11 61",
+   "file_date": "7 18 61",
+   "file_time": "",
+   "book": "85",
+   "page": "419",
+   "remarks": "Sec. 1, B-38, T-2N"
+  },
+  {
+   "grantee": "Pettis, et al, Vernon K.",
+   "grantor": "J. D. McMurry, et ux",
+   "kind": "Ratification O&G L.",
+   "inst_date": "7 18 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "38",
+   "page": "227",
+   "remarks": "Sec. 42, B-35, T-1N; 645.6 acres"
+  },
+  {
+   "grantee": "Pettis, et al, Vernon K.",
+   "grantor": "Ralph Lea",
+   "kind": "Ratification O&G L.",
+   "inst_date": "7 14 61",
+   "file_date": "8 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "71",
+   "remarks": "NE 1/4 Sec. 42, B-35, T-1N"
+  },
+  {
+   "grantee": "Peters, A. S.",
+   "grantor": "G. A. Eiland",
+   "kind": "Rel.",
+   "inst_date": "11 18 59",
+   "file_date": "8 24 61",
+   "file_time": "",
+   "book": "34",
+   "page": "489",
+   "remarks": "SE 1/4 Sec. 3, B-36, T-1S"
+  }
+ ],
+ "notes": "Page number 75. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee has surname and given name columns. No hour/min columns. Handwritten and some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1942,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

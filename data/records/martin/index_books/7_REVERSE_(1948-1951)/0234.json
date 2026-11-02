@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 234,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Ind. Inc.",
+   "kind": "Assign",
+   "inst_date": "12 28 50",
+   "file_date": "1 23 51",
+   "file_time": "",
+   "book": "20",
+   "page": "365",
+   "remarks": "SW/4, Sec 29, B-36, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Eulalia Whitefield Teisley, et al",
+   "kind": "Dec of Int",
+   "inst_date": "11 22 50",
+   "file_date": "1 24 51",
+   "file_time": "",
+   "book": "61",
+   "page": "116",
+   "remarks": "S/2, Sec 24, B-35, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Ish M. Knight",
+   "kind": "Assign",
+   "inst_date": "11 29 50",
+   "file_date": "3 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "298",
+   "remarks": "Pt of Sec 13, B-35 & Pt of Sec 7, B-34, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Ind.",
+   "kind": "Assign",
+   "inst_date": "3 9 51",
+   "file_date": "3 23 51",
+   "file_time": "",
+   "book": "21",
+   "page": "311",
+   "remarks": "NE/4, Sec 20, B-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Ind.",
+   "kind": "Assign",
+   "inst_date": "12 1 50",
+   "file_date": "3 26 51",
+   "file_time": "",
+   "book": "21",
+   "page": "342",
+   "remarks": "Blks 7, 8, 9 & 10, Tinhan Addn; Pt of Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Ft Worth Natl Bank, Trustee",
+   "kind": "Chg of Dep",
+   "inst_date": "3 6 51",
+   "file_date": "3 26 51",
+   "file_time": "",
+   "book": "22",
+   "page": "59",
+   "remarks": "N/2 N/2, Sec 1, B-38, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "J. W. Elrod, et ux",
+   "kind": "O,G&M Lse",
+   "inst_date": "3 15 51",
+   "file_date": "4 14 51",
+   "file_time": "",
+   "book": "21",
+   "page": "475",
+   "remarks": "E/2 SE/4, Sec 45, B-35, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Viola Clinton, et al",
+   "kind": "Chg of Dep",
+   "inst_date": "- - -",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "21",
+   "page": "489",
+   "remarks": "NE/4, Sec 10, B-35, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Henry T. Leigh",
+   "kind": "Assign",
+   "inst_date": "4 9 51",
+   "file_date": "5 8 51",
+   "file_time": "",
+   "book": "22",
+   "page": "205",
+   "remarks": "E/200 ac of SE/4, Sec 9, B-35, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Ind.",
+   "kind": "Assign",
+   "inst_date": "5 3 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "247",
+   "remarks": "N/2, Sec 6, B-36, T-3N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Ind.",
+   "kind": "Assign",
+   "inst_date": "5 3 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "248",
+   "remarks": "S/2, Sec 8, B-37, T-2N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Phil Yeckel",
+   "kind": "Assign",
+   "inst_date": "5 15 51",
+   "file_date": "5 25 51",
+   "file_time": "",
+   "book": "22",
+   "page": "275",
+   "remarks": "S/2 NW/4, Sec 10, B-35, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Ind.",
+   "kind": "Assign",
+   "inst_date": "2 6 51",
+   "file_date": "6 4 51",
+   "file_time": "",
+   "book": "22",
+   "page": "297",
+   "remarks": "E/2 of W/2, Sec 36, B-35, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Henry T. Leigh",
+   "kind": "Assign",
+   "inst_date": "4 9 51",
+   "file_date": "6 16 51",
+   "file_time": "",
+   "book": "23",
+   "page": "343",
+   "remarks": "SE/4, Sec 9, B-35, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Federal Land Bank-Houston",
+   "kind": "Subord",
+   "inst_date": "1 16 48",
+   "file_date": "7 17 51",
+   "file_time": "",
+   "book": "23",
+   "page": "125",
+   "remarks": "W/2, Sec 46, B-38, T-3-N; W/2 SW/4 Sec 10"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Verna Bell Clinton",
+   "kind": "Ratif",
+   "inst_date": "7 17 51",
+   "file_date": "7 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "474",
+   "remarks": "Bl. 35, T-1-S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "James Jones, et ux",
+   "kind": "Ratif",
+   "inst_date": "5 4 51",
+   "file_date": "8 4 51",
+   "file_time": "",
+   "book": "22",
+   "page": "512",
+   "remarks": "W/2 SW/4, Sec 15, B-35, T-1S; E/2 NW/4, Sec 15, B-35, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "R. E. Williams",
+   "kind": "Chg of Dep",
+   "inst_date": "11 19 51",
+   "file_date": "11 30 51",
+   "file_time": "",
+   "book": "23",
+   "page": "333",
+   "remarks": "E/2, Sec 41, B-37, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Mayer N. Kalff",
+   "kind": "Chg of Dep",
+   "inst_date": "11 29 51",
+   "file_date": "12 14 51",
+   "file_time": "",
+   "book": "23",
+   "page": "350",
+   "remarks": "SW/4, Sec 25, B-36, T-2N"
+  }
+ ],
+ "notes": "Page number 106 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. All entries have grantee Phillips Petroleum Co (ditto marks). Land description column is placed in remarks; acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2307,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

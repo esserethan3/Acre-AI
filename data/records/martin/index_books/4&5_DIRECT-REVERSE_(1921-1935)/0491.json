@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 491,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "M. A. Grisham",
+   "kind": "Quit. Deed",
+   "inst_date": "Feb. 29 27",
+   "file_date": "Mar. 15 27",
+   "file_time": "9 00 A.M",
+   "book": "20",
+   "page": "532-33",
+   "remarks": "Sec. 10, Blk. 36, Tap 1 S"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "J. J. Cook",
+   "kind": "Deed of Trust",
+   "inst_date": "Apr. 1 27",
+   "file_date": "Apr. 1 27",
+   "file_time": "5 00 P.M",
+   "book": "24",
+   "page": "338-340",
+   "remarks": "Lots 11-12, Blk 44"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "G. M. Webb",
+   "kind": "Deed of Trust",
+   "inst_date": "Mar. 25 27",
+   "file_date": "Dec 30 28",
+   "file_time": "2 30 P.M",
+   "book": "29",
+   "page": "91-92",
+   "remarks": "E1/2 of N.1/2 of N.W.1/4, Sec. 12, Blk 35, Tap 2 N"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "Home National Bank",
+   "kind": "",
+   "inst_date": "Apr. 11 27",
+   "file_date": "Apr. 12 27",
+   "file_time": "9 30 P.M",
+   "book": "26",
+   "page": "318-319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "Geo. L. Hogue",
+   "kind": "W.D.",
+   "inst_date": "Oct 7 27",
+   "file_date": "Oct 7 27",
+   "file_time": "2 00 P.M",
+   "book": "28",
+   "page": "535-536",
+   "remarks": "SW1/4 Sec. 10, Blk. 36, Tap 1-S"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "Clyde Harris",
+   "kind": "W.D.",
+   "inst_date": "Oct 25 27",
+   "file_date": "Oct 27 27",
+   "file_time": "3 20 P.M",
+   "book": "28",
+   "page": "577-78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villalobos, Ponciano",
+   "grantor": "N. R. Ebbersol",
+   "kind": "Quit Claim Deed",
+   "inst_date": "Dec 16 27",
+   "file_date": "Dec 16 27",
+   "file_time": "1 00 P.M",
+   "book": "30",
+   "page": "118-",
+   "remarks": "Lot 1, Blk 37, Stanton"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "C. A. Wright",
+   "kind": "W.D.",
+   "inst_date": "Dec 27 27",
+   "file_date": "Dec 29 27",
+   "file_time": "9 30 A.M",
+   "book": "30",
+   "page": "157-58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Van Huss, R. E.",
+   "grantor": "E. R. Bryan",
+   "kind": "Ret. L.",
+   "inst_date": "May 21 28",
+   "file_date": "Jun 13 28",
+   "file_time": "8 00 A.M",
+   "book": "30",
+   "page": "577",
+   "remarks": ""
+  },
+  {
+   "grantee": "Varner, Mrs. Lucile",
+   "grantor": "J. A. Dandy",
+   "kind": "W.D.",
+   "inst_date": "July 14 28",
+   "file_date": "Aug 16 28",
+   "file_time": "5 00 P.M",
+   "book": "31",
+   "page": "1-2",
+   "remarks": "See Record, Tap 1-N"
+  },
+  {
+   "grantee": "Van Huss, E. V.",
+   "grantor": "R. E. Van Huss",
+   "kind": "Release Trust",
+   "inst_date": "Aug 25 28",
+   "file_date": "Oct 25 28",
+   "file_time": "2 00 P.M",
+   "book": "31",
+   "page": "185",
+   "remarks": "Sec. 32, Blk. 40"
+  },
+  {
+   "grantee": "Vance, J. R.",
+   "grantor": "J. H. Burks",
+   "kind": "V.L.",
+   "inst_date": "Dec 3 27",
+   "file_date": "Dec 12 28",
+   "file_time": "11 30 A.M",
+   "book": "31",
+   "page": "309-310",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse (grantee listed first). Handwritten, V section. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1416,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

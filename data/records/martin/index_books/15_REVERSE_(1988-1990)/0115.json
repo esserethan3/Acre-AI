@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 115,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Folsom, et al, R. Steve",
+   "grantor": "R. Steve Folsom, et al",
+   "kind": "Correct assign O&G ML",
+   "inst_date": "3 1 88",
+   "file_date": "7 14 88",
+   "file_time": "",
+   "book": "299",
+   "page": "255",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page number 23. Only one entry; the rest of the page is blank. The kind of instrument is handwritten and hard to read (appears to be 'Correct assign O&G ML'). The page has no Hour/Min columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 219,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 148,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Kiehne, Gary L., Indiv. + Partner, et al",
+   "surname": "Kiehne, et al",
+   "given": "Gary L., Indiv. + Partner",
+   "grantee": "Texas Commerce Bank-Midland, N.A.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "1st Amend. D.T.",
+   "inst_date": "2 28 92",
+   "file_date": "9 22 92",
+   "book": "22",
+   "page": "248"
+  },
+  {
+   "grantor": "Kiehne, James E., Indiv. + Partner, et al",
+   "surname": "Kiehne, et al",
+   "given": "James E., Indiv. + Partner",
+   "grantee": "Texas Commerce Bank, Midland, N.A.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "1st Amend. D.T.",
+   "inst_date": "2 28 92",
+   "file_date": "9 22 92",
+   "book": "22",
+   "page": "248"
+  },
+  {
+   "grantor": "Kelly, Walter Owen, et ux",
+   "surname": "Kelly, et ux",
+   "given": "Walter Owen",
+   "grantee": "Cap Rock Electric Cooperative",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Water Well Agree.",
+   "inst_date": "6 18 92",
+   "file_date": "12 29 92",
+   "book": "24",
+   "page": "613"
+  }
+ ],
+ "notes": "Ke-Ki tab, second sheet"
+}

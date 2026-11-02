@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 492,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Whatley, et al, Melba Davis",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign",
+   "inst_date": "6 11 86",
+   "file_date": "7 10 86",
+   "file_time": "",
+   "book": "274",
+   "page": "276",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whatley, et al, Melba Davis",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign.",
+   "inst_date": "7 15 86",
+   "file_date": "7 23 86",
+   "file_time": "",
+   "book": "274",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whatley, et al, Melba Davis",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign.",
+   "inst_date": "7 10 86",
+   "file_date": "7 23 86",
+   "file_time": "",
+   "book": "274",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whatley, et al, Melba Davis",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign.",
+   "inst_date": "7 10 86",
+   "file_date": "7 23 86",
+   "file_time": "",
+   "book": "274",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, Myra Walker",
+   "grantor": "In Re. Est. of. Decd",
+   "kind": "Y/c Probate Proceeding",
+   "inst_date": "12 9 83",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et al, Larry D.",
+   "grantor": "Larry D. White, et al",
+   "kind": "Contract of Sale, Power of Attorney, Purchase and Deed Pursuant Thereto",
+   "inst_date": "8 22 86",
+   "file_date": "8 25 86",
+   "file_time": "",
+   "book": "275",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whatley, Melba Davis",
+   "grantor": "W.R. Davis, et al",
+   "kind": "W.D. mtn",
+   "inst_date": "9 19 86",
+   "file_date": "10 7 86",
+   "file_time": "",
+   "book": "278",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et ux, John",
+   "grantor": "Alva Lewis Hamm, et ux",
+   "kind": "Vendor's Lien",
+   "inst_date": "11 21 86",
+   "file_date": "11 24 86",
+   "file_time": "",
+   "book": "279",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitehead, et al, S.K.E.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Rel. O&G+M Correction",
+   "inst_date": "3 25 85",
+   "file_date": "3 29 85",
+   "file_time": "",
+   "book": "253",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et ux, John",
+   "grantor": "Alva Lewis Hamm, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 26 87",
+   "file_date": "2 25 87",
+   "file_time": "",
+   "book": "282",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et al, Michael",
+   "grantor": "Donnell L. Crane, et al",
+   "kind": "W.D.",
+   "inst_date": "3 9 87",
+   "file_date": "3 11 87",
+   "file_time": "",
+   "book": "283",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et al, Denise Ann",
+   "grantor": "Donnell L. Crane, et al",
+   "kind": "W.D.",
+   "inst_date": "3 9 87",
+   "file_date": "3 11 87",
+   "file_time": "",
+   "book": "283",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et al, Bonnie",
+   "grantor": "Jack G. Flukinger dba Legacy Energy",
+   "kind": "Rel of O&GL",
+   "inst_date": "3 2 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whatley, Melba Jean Davis",
+   "grantor": "Melazchel, Inc.",
+   "kind": "Assign of O&GL",
+   "inst_date": "4 23 87",
+   "file_date": "4 24 87",
+   "file_time": "",
+   "book": "284",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et al, Joy Walker, Ind. +",
+   "grantor": "Texaco Producing, Inc., et al",
+   "kind": "Rel. O&G+M",
+   "inst_date": "8 3 87",
+   "file_date": "8 5 87",
+   "file_time": "",
+   "book": "287",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wheeler, et al, James E.",
+   "grantor": "John Elward Epley, et al",
+   "kind": "W.D.",
+   "inst_date": "10 7 87",
+   "file_date": "10 8 87",
+   "file_time": "",
+   "book": "289",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whatley, et al, Melba Davis",
+   "grantor": "Alabe Resource Corp, et al",
+   "kind": "Assignment Sale Ranch Gasoline Plant Mechanics Lien",
+   "inst_date": "9 19 87",
+   "file_date": "10 9 87",
+   "file_time": "",
+   "book": "289",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wheeler, et al, Dave",
+   "grantor": "Marshall A. Yates, et al",
+   "kind": "Contract",
+   "inst_date": "10 23 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "737",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Rest of the page is blank. Columns include Description of Land and No. of Acres; no time column. Handwriting is hard to read, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1940,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

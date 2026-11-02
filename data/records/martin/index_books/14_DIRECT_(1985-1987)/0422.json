@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 422,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Floyd Alvin Ulmer",
+   "grantor": "Ulmer, et al, T. Ray",
+   "kind": "P.O.A.",
+   "inst_date": "9 10 84",
+   "file_date": "6 6 85",
+   "file_time": "",
+   "book": "257",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd Alvin Ulmer",
+   "grantor": "Ulmer, et al, Mucon A.",
+   "kind": "P.O.A.",
+   "inst_date": "9 10 84",
+   "file_date": "6 6 85",
+   "file_time": "",
+   "book": "257",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd Alvin Ulmer",
+   "grantor": "Ulmer, et al, Yuel O.",
+   "kind": "P.O.A.",
+   "inst_date": "9 10 84",
+   "file_date": "6 6 85",
+   "file_time": "",
+   "book": "257",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conquest Exploration Co.",
+   "grantor": "Ulmer, et al, Joy Lina",
+   "kind": "O.G.&M.",
+   "inst_date": "8 22 85",
+   "file_date": "1 29 86",
+   "file_time": "",
+   "book": "269",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynn Henson, et al.",
+   "grantor": "Unruh, et al, Keith",
+   "kind": "Partial Release O.G. Lse.",
+   "inst_date": "12 20 85",
+   "file_date": "4 15 86",
+   "file_time": "",
+   "book": "272",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynn Henson, et al.",
+   "grantor": "Unruh, et al, Ronald",
+   "kind": "Partial Release O.G. Lse.",
+   "inst_date": "12 20 85",
+   "file_date": "4 15 86",
+   "file_time": "",
+   "book": "272",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ulmer, Jacob Grady Dec'd",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "7 31 86",
+   "file_date": "10 16 86",
+   "file_time": "",
+   "book": "278",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Trading & Production Corp, et al",
+   "grantor": "Ulmer, et al, Joy Lina",
+   "kind": "Ratif & Cont. O.G.L.",
+   "inst_date": "9 10 86",
+   "file_date": "1 21 87",
+   "file_time": "",
+   "book": "281",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KMARS, Inc.",
+   "grantor": "Unruh, Keith",
+   "kind": "Partial Assign O.G.L.",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KMARS, Inc.",
+   "grantor": "Unruh, Keith",
+   "kind": "Partial Assign O.G.L.",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "642",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KMARS, Inc.",
+   "grantor": "Unruh, Keith",
+   "kind": "Assign O.G.L.",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KMARS, Inc.",
+   "grantor": "Unruh, Keith",
+   "kind": "Assign O.G.L.",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cadow Corp.",
+   "grantor": "Underwood, Nettie K. Frost",
+   "kind": "Assign O.G.L.",
+   "inst_date": "7 1 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "629",
+   "remarks": "See Record; dated 6-22-72"
+  },
+  {
+   "grantee": "G. H. O'Brien",
+   "grantor": "Ullrick, et al, Patrick D., trustee",
+   "kind": "Bill of Sale & Conveyance",
+   "inst_date": "11 1 86",
+   "file_date": "9 29 87",
+   "file_time": "",
+   "book": "288",
+   "page": "769",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas. Handwritten; several surnames (Ulmer/Unruh/Ullrick) and kinds of instrument are hard to read, so those are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1512,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

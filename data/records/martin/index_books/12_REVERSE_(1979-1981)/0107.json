@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 107,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fisher, O. J.",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Spec. W.D.",
+   "inst_date": "12 29 78",
+   "file_date": "1 8 79",
+   "file_time": "",
+   "book": "183",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fisher, O. J.",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Special W.D.",
+   "inst_date": "4 23 79",
+   "file_date": "4 25 79",
+   "file_time": "",
+   "book": "185",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fisher, Emma J., Decd",
+   "grantor": "Su Pe: Est. of:",
+   "kind": "Ct/Probate Proceeding assign.",
+   "inst_date": "6 7 79",
+   "file_date": "7 2 79",
+   "file_time": "",
+   "book": "186",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Findley, John E.",
+   "grantor": "W. R. D. Mc Lee, etal",
+   "kind": "D&Ex",
+   "inst_date": "11 1 79",
+   "file_date": "12 10 79",
+   "file_time": "",
+   "book": "190",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fisher, O. J.",
+   "grantor": "Mickey, Olivas",
+   "kind": "W.D.",
+   "inst_date": "6 3 80",
+   "file_date": "6 3 80",
+   "file_time": "",
+   "book": "197",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fisher, etal Herman, trustee Ebber",
+   "grantor": "R. E. Mims",
+   "kind": "W.D.",
+   "inst_date": "12 1 80",
+   "file_date": "12 18 80",
+   "file_time": "",
+   "book": "202",
+   "page": "668",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19 of Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No hour/min filing columns. Handwriting is hard to read; some names (grantors, row 3 and 6 grantee) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 694,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

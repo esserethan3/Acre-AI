@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 425,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Whitehead, et vir, Thelma L.",
+   "kind": "Okgmt",
+   "inst_date": "8 5 77",
+   "file_date": "9 1 77",
+   "file_time": "",
+   "book": "125",
+   "page": "290",
+   "remarks": "No. of acres: 0; land: See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "Whitehead, et vir, Thelma L.",
+   "kind": "Ratif & Rent DO",
+   "inst_date": "8 10 77",
+   "file_date": "9 1 77",
+   "file_time": "",
+   "book": "125",
+   "page": "293",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "W. E. Byrd, et ux",
+   "grantor": "White, et ux, Stanton A.",
+   "kind": "W.D.",
+   "inst_date": "10 24 77",
+   "file_date": "10 28 77",
+   "file_time": "",
+   "book": "125",
+   "page": "269",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Wheat, John",
+   "kind": "Tenant's Consent Agree.",
+   "inst_date": "10 19 77",
+   "file_date": "11 2 77",
+   "file_time": "",
+   "book": "126",
+   "page": "79",
+   "remarks": "land: See Record; grantor also noted Indiv. & Trustee"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "White, et al, DeLoris Wright",
+   "kind": "Agree.",
+   "inst_date": "6 4 77",
+   "file_date": "2 14 78",
+   "file_time": "",
+   "book": "128",
+   "page": "21",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "White, et al, Ivage",
+   "kind": "Road Easement",
+   "inst_date": "3 27 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "455",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "R. O. Anderson",
+   "grantor": "White, et al, Cora Beth",
+   "kind": "P.O.A.",
+   "inst_date": "3 14 78",
+   "file_date": "4 4 78",
+   "file_time": "",
+   "book": "178",
+   "page": "537",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "R. O. Anderson",
+   "grantor": "White, et al, Harriett Echols",
+   "kind": "P.O.A.",
+   "inst_date": "3 14 78",
+   "file_date": "4 4 78",
+   "file_time": "",
+   "book": "178",
+   "page": "537",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "Lyla Lovelle White",
+   "grantor": "White, et al, Richard L.",
+   "kind": "OG Deed",
+   "inst_date": "6 14 78",
+   "file_date": "6 14 78",
+   "file_time": "",
+   "book": "179",
+   "page": "705",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "Rodgers Burch, et ux",
+   "grantor": "Wheeler, Dora Belle",
+   "kind": "W.D.",
+   "inst_date": "6 12 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "159",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "J. L. Jamison",
+   "grantor": "Wheeler, Dora Belle",
+   "kind": "W.D.",
+   "inst_date": "7 20 78",
+   "file_date": "8 17 78",
+   "file_time": "",
+   "book": "180",
+   "page": "543",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "Olivei) In Re: Est. of",
+   "grantor": "White, David Milton",
+   "kind": "Cert. Show No Inherit Tax due",
+   "inst_date": "8 24 78",
+   "file_date": "9 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "749",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "Helen Jane Holt",
+   "grantor": "Whisnand, Earl",
+   "kind": "Assign OL Lt.",
+   "inst_date": "12 1 78",
+   "file_date": "12 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "843",
+   "remarks": "land: See Record"
+  },
+  {
+   "grantee": "Robert S. Holt",
+   "grantor": "Whisnand, Earl",
+   "kind": "Assign OG & L",
+   "inst_date": "12 1 78",
+   "file_date": "12 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "845",
+   "remarks": "land: See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas; page number 61 handwritten top right. Columns for Description of Land and No. of Acres exist; no hour/minute columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1482,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

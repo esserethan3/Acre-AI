@@ -1,0 +1,8 @@
+{
+ "source": "North American Rail Network Lines (FRA / BTS National Transportation Atlas Database), Texas subset",
+ "source_url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0",
+ "note": "Line centrelines with owning railroad (RROWNER1/2), trackage rights, subdivision, NET class (M main line, O branch, I industrial lead, Y yard, S siding, X out of service, A abandoned, R removed), track count, passenger and STRACNET flags. facilities_bulk measures parcels against M/O/I/S/Y only. Distance to a line is not a spur: a switch, a siding agreement and the railroad's industrial-development office decide rail service.",
+ "simplify_tolerance_m": 30.0,
+ "retrieved": "2026-09-02",
+ "features": 16522
+}

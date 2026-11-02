@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 185,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hanaker, et al, Dale E.",
+   "grantor": "Goldking Properties Co, et al",
+   "kind": "assign of Int in O&G L",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hansen, John E.",
+   "grantor": "Farmers Nat'l Bank, trustee",
+   "kind": "DT & M?",
+   "inst_date": "8 1 84",
+   "file_date": "9 19 84",
+   "file_time": "",
+   "book": "245",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, et ux, Clark S.",
+   "grantor": "Ruth Gibson",
+   "kind": "Corrective W.D.",
+   "inst_date": "3 18 91",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley, et al, A.W.",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "assign of O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley, et al, A.W.",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "assign of O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley, et al, A.W.",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "assign of O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley, et al, A.W.",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "assign of O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hansen, John E.",
+   "grantor": "Richard S. Anderson",
+   "kind": "OG&ML",
+   "inst_date": "8 28 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanks, Roger C.",
+   "grantor": "Andrea Holt Catonia, et al",
+   "kind": "assign",
+   "inst_date": "12 20 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "573",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee column has surname and given name; the description of land column reads 'See Record' and is placed in remarks. Remaining lines are blank. File time column is not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1006,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

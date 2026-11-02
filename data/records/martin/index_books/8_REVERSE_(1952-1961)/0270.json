@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 270,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nearburg, Eugene E.",
+   "grantor": "J. H. Crouch, Jr.",
+   "kind": "Roy. D.",
+   "inst_date": "7 7 52",
+   "file_date": "8 16 52",
+   "file_time": "",
+   "book": "67",
+   "page": "138",
+   "remarks": "NE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Newton, et al, Beatrice Williams",
+   "grantor": "O. Bernard Williams, dec",
+   "kind": "Partition Deed",
+   "inst_date": "2 9 52",
+   "file_date": "2 28 53",
+   "file_time": "",
+   "book": "68",
+   "page": "167",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Newton, et al, E. M.",
+   "grantor": "W. D. Pengh, et ux",
+   "kind": "W. D.",
+   "inst_date": "5 22 53",
+   "file_date": "7 8 53",
+   "file_time": "",
+   "book": "68",
+   "page": "611",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Neal, Bill",
+   "grantor": "F. N. Harding",
+   "kind": "Trans. V.L.",
+   "inst_date": "5 5 54",
+   "file_date": "5 7 54",
+   "file_time": "",
+   "book": "71",
+   "page": "5",
+   "remarks": "Sec. 140, B-A, C.C. Collins orig. Grantee; 294.75 acres"
+  },
+  {
+   "grantee": "Newman, et ux, Raeph",
+   "grantor": "Fred E. Alexander",
+   "kind": "WD",
+   "inst_date": "9 23 54",
+   "file_date": "9 23 54",
+   "file_time": "",
+   "book": "71",
+   "page": "373",
+   "remarks": "Lot 7, Blk 4, Belvue add"
+  },
+  {
+   "grantee": "Nelson, et al, Leo",
+   "grantor": "Daniel R. Bullard, dec",
+   "kind": "Conv. + Assign.",
+   "inst_date": "9 1 53",
+   "file_date": "6 23 55",
+   "file_time": "",
+   "book": "72",
+   "page": "550",
+   "remarks": "also filed 7 2 55, book 76 page 248"
+  },
+  {
+   "grantee": "Neal, H. F.",
+   "grantor": "W. D. Lane",
+   "kind": "Roy. D.",
+   "inst_date": "3 10 56",
+   "file_date": "3 31 56",
+   "file_time": "",
+   "book": "74",
+   "page": "21",
+   "remarks": "See Record; 20 acres"
+  },
+  {
+   "grantee": "Newnham, H. M.",
+   "grantor": "J. Holt Jowell, trustee",
+   "kind": "Roy. D.",
+   "inst_date": "8 27 56",
+   "file_date": "10 9 56",
+   "file_time": "",
+   "book": "74",
+   "page": "408",
+   "remarks": "Sec. 32, B-40, T-1N; 2 acres"
+  },
+  {
+   "grantee": "Newnham, H. M.",
+   "grantor": "J. Holt Jowell, trustee",
+   "kind": "Roy. D.",
+   "inst_date": "8 27 56",
+   "file_date": "10 9 56",
+   "file_time": "",
+   "book": "74",
+   "page": "409",
+   "remarks": "Sec. 33, B-40, T-1N; 4 acres"
+  },
+  {
+   "grantee": "Newnham, H. M.",
+   "grantor": "Jerelen Jowell",
+   "kind": "Roy. D.",
+   "inst_date": "8 31 56",
+   "file_date": "10 9 56",
+   "file_time": "",
+   "book": "74",
+   "page": "410",
+   "remarks": "Sec. 32, B-40, T-1N; 2 acres"
+  },
+  {
+   "grantee": "Newland, et ux, J. C.",
+   "grantor": "Honolulu Oil Corp.",
+   "kind": "Cl. Oil & Gas",
+   "inst_date": "6 16 58",
+   "file_date": "6 24 58",
+   "file_time": "",
+   "book": "29",
+   "page": "367",
+   "remarks": "SW/4 Sec. 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Nelson, et ux, Leland B.",
+   "grantor": "Elmore Jackson Brington, Jr.",
+   "kind": "W. D.",
+   "inst_date": "7 21 58",
+   "file_date": "8 11 58",
+   "file_time": "",
+   "book": "77",
+   "page": "398",
+   "remarks": "Lot 6, B-6, Park Place addn"
+  },
+  {
+   "grantee": "Nuslar, Chas. K.",
+   "grantor": "Jerome I. Ragsdale",
+   "kind": "Roy. D.",
+   "inst_date": "8 21 58",
+   "file_date": "9 2 58",
+   "file_time": "",
+   "book": "77",
+   "page": "566",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "Newland, et ux, J. C.",
+   "grantor": "Senray Mid-Continent Oil Co.",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "8 29 58",
+   "file_date": "10 8 58",
+   "file_time": "",
+   "book": "30",
+   "page": "13",
+   "remarks": "Labor 16, League 259, Borden Co. School land"
+  },
+  {
+   "grantee": "Nevarez, Jesus Abalos",
+   "grantor": "Francisco Escobeda, et ux",
+   "kind": "W. D.",
+   "inst_date": "12 12 58",
+   "file_date": "12 12 58",
+   "file_time": "",
+   "book": "79",
+   "page": "131",
+   "remarks": "Lot 9, B-75, Stanton"
+  },
+  {
+   "grantee": "Newton, et ux, B. M.",
+   "grantor": "Marion Newton, et al",
+   "kind": "W. D.",
+   "inst_date": "",
+   "file_date": "4 28 59",
+   "file_time": "",
+   "book": "79",
+   "page": "569",
+   "remarks": "B-6, Leid addn."
+  },
+  {
+   "grantee": "Newton, E. M., Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "4 24 59",
+   "file_date": "4 28 59",
+   "file_time": "",
+   "book": "79",
+   "page": "574",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newcomer, Eddie Earl",
+   "grantor": "Sands Consolidated Ind. Sch. Dist.",
+   "kind": "Deed",
+   "inst_date": "2 22 60",
+   "file_date": "2 23 60",
+   "file_time": "",
+   "book": "81",
+   "page": "383",
+   "remarks": "Lots 4+5, B-13, Ackerly"
+  },
+  {
+   "grantee": "Newcomer, Eddie Earl",
+   "grantor": "J. V. Bristow, et ux",
+   "kind": "W. D.",
+   "inst_date": "4 9 60",
+   "file_date": "4 12 60",
+   "file_time": "",
+   "book": "81",
+   "page": "655",
+   "remarks": "Lot 1, B-12, Ackerly"
+  },
+  {
+   "grantee": "Neely, Claude F.",
+   "grantor": "H. L. Harrison",
+   "kind": "Min. D.",
+   "inst_date": "1 30 61",
+   "file_date": "2 3 61",
+   "file_time": "",
+   "book": "83",
+   "page": "565",
+   "remarks": "N1/2 Sec. 65, B-A, B+C survey, 320 acres"
+  },
+  {
+   "grantee": "Neuman, Irving, Trustee",
+   "grantor": "Joseph D. Gross",
+   "kind": "Partial Assign.",
+   "inst_date": "7 3 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "34",
+   "page": "440",
+   "remarks": "NE/4, E1/2 SW/4 + NW 60 ac., SE/4 Sec. 4, B-36, T-1S; 300 acres"
+  }
+ ],
+ "notes": "Page 55, Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Handwritten entries; the rest of the page is blank. Headings are Grantee (Surname, Given Name), Grantor, Description of Land, No. of Acres, Kind of Instrument. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2465,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

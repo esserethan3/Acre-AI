@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 245,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sterling Corp.",
+   "grantor": "Lemon, Mark",
+   "kind": "Assign O&G L",
+   "inst_date": "10 1 87",
+   "file_date": "11 6 87",
+   "file_time": "",
+   "book": "290",
+   "page": "93",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Shell Western E+P Inc.",
+   "grantor": "Lemon, etal, Thomas M. Jr",
+   "kind": "Assign O+G L",
+   "inst_date": "12 4 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "209",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds \u2014 Martin County, Texas', page number 7 at top right. Grantor is split into Surname and Given Name columns. The page has no filing time columns. Only two lines are filled in; the rest are blank. The kind of instrument entries are hard to read (first likely 'Assign O&G L', second 'Assign O+G L').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 341,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 176,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lyerla, Mrs. Lois",
+   "grantor": "Laymon L. Baker et ux",
+   "kind": "W. D.",
+   "inst_date": "4 30 48",
+   "file_date": "5 15 48",
+   "file_time": "",
+   "book": "54",
+   "page": "480",
+   "remarks": "Lots 10, 11, + 12 in Blk 88"
+  },
+  {
+   "grantee": "Lumpkin, H.A.",
+   "grantor": "Olga Quattlebaum",
+   "kind": "R. D.",
+   "inst_date": "6 26 48",
+   "file_date": "6 30 48",
+   "file_time": "",
+   "book": "54",
+   "page": "586",
+   "remarks": "NW/4 + SW/4 Sec 43, Blk 36 T2N."
+  },
+  {
+   "grantee": "Lytle, et ux, C.E.",
+   "grantor": "James Albert Wilson, Jr. et ux",
+   "kind": "W. D.",
+   "inst_date": "10 22 46",
+   "file_date": "8 30 48",
+   "file_time": "",
+   "book": "55",
+   "page": "149",
+   "remarks": "Lots 1, 2+3, Blk 13"
+  },
+  {
+   "grantee": "Lumpkin, H.A.",
+   "grantor": "Willard Pollock et ux",
+   "kind": "M+R.D.",
+   "inst_date": "8 - 48",
+   "file_date": "8 31 48",
+   "file_time": "",
+   "book": "55",
+   "page": "151",
+   "remarks": "N. 80 A. of NW/4 Sec 36, Blk 36, T2N"
+  },
+  {
+   "grantee": "Lumpkin, W.A.",
+   "grantor": "Olga Quattlebaum",
+   "kind": "Ray. D.",
+   "inst_date": "1 4 49",
+   "file_date": "1 7 49",
+   "file_time": "",
+   "book": "55",
+   "page": "611",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lumpkin, W.A.",
+   "grantor": "Olga Quattlebaum",
+   "kind": "Ray. D.",
+   "inst_date": "1 4 49",
+   "file_date": "1 7 49",
+   "file_time": "",
+   "book": "55",
+   "page": "613",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lubbock N. Bank, Lubbock,",
+   "grantor": "T. E. Graham",
+   "kind": "Assign-L.",
+   "inst_date": "3 22 49",
+   "file_date": "3 22 49",
+   "file_time": "",
+   "book": "56",
+   "page": "154",
+   "remarks": "Lt 5, W/2 Blk C, N. Add. Stanton"
+  },
+  {
+   "grantee": "Lynch, Wroe",
+   "grantor": "J. D. Babb, et ux",
+   "kind": "Ray. D.",
+   "inst_date": "3 13 50",
+   "file_date": "3 15 50",
+   "file_time": "",
+   "book": "57",
+   "page": "470",
+   "remarks": "N/2 Sec 11, B-38, T-1N"
+  },
+  {
+   "grantee": "Lyerla, Mrs. Lois",
+   "grantor": "Carlton E. Hull, et ux",
+   "kind": "W. D.",
+   "inst_date": "3 20 50",
+   "file_date": "3 20 50",
+   "file_time": "",
+   "book": "57",
+   "page": "499",
+   "remarks": "Lot 3, Blk L, N. Stanton"
+  },
+  {
+   "grantee": "Lunt, Lamar",
+   "grantor": "W. C. Odell, et ux",
+   "kind": "Min. D.",
+   "inst_date": "4 25 50",
+   "file_date": "5 1 50",
+   "file_time": "",
+   "book": "58",
+   "page": "86",
+   "remarks": "NW/4, Sec 3, B-36, T-1-N"
+  },
+  {
+   "grantee": "Lunt, Lamar",
+   "grantor": "Ben Keele, et ux",
+   "kind": "Min. D.",
+   "inst_date": "5 15 50",
+   "file_date": "5 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "24",
+   "remarks": "S/2, Sec 46, B-36, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Lunt, Lamar",
+   "grantor": "W. C. Odell, et ux",
+   "kind": "Min. D.",
+   "inst_date": "5 30 50",
+   "file_date": "6 9 50",
+   "file_time": "",
+   "book": "58",
+   "page": "278",
+   "remarks": "SW/4, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Lunt, Lamar",
+   "grantor": "W. C. Odell, et ux",
+   "kind": "Ray. D.",
+   "inst_date": "10 7 50",
+   "file_date": "10 10 50",
+   "file_time": "",
+   "book": "59",
+   "page": "334",
+   "remarks": "S/2, Sec 35, B-37, T-1N"
+  },
+  {
+   "grantee": "Luce, et al, Inez W.",
+   "grantor": "B. F. Lankford, et ux",
+   "kind": "W. D.",
+   "inst_date": "11 25 50",
+   "file_date": "11 29 50",
+   "file_time": "",
+   "book": "59",
+   "page": "611",
+   "remarks": "E/2, Sec 23, B-37, T-2N"
+  },
+  {
+   "grantee": "Lyons, R. F.",
+   "grantor": "R. W. Kelly, et ux",
+   "kind": "Ray. D.",
+   "inst_date": "1 10 51",
+   "file_date": "1 15 51",
+   "file_time": "",
+   "book": "60",
+   "page": "348",
+   "remarks": "NW/4, Sec 9, B-37, T-1S"
+  },
+  {
+   "grantee": "Lyerla, Mrs. Lois",
+   "grantor": "First N. Bank, Stanton",
+   "kind": "Rel V.L.",
+   "inst_date": "3 8 51",
+   "file_date": "3 15 51",
+   "file_time": "",
+   "book": "61",
+   "page": "394",
+   "remarks": "Lot 3, B-L, N/Stanton"
+  },
+  {
+   "grantee": "Lunt, Lamar",
+   "grantor": "Mary Maxine Daly",
+   "kind": "Min. D.",
+   "inst_date": "3 28 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "46",
+   "remarks": "NW/4, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Lumpkin, W. C.",
+   "grantor": "W. C. Lankford, et ux",
+   "kind": "Ray. D.",
+   "inst_date": "4 5 51",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "149",
+   "remarks": "N/2 of SW/4 & S/4; NW/4, Sec 29, B-36, T-1S"
+  },
+  {
+   "grantee": "Lunt, Lamar",
+   "grantor": "Mary Maxine Daly, et vir",
+   "kind": "Min. D.",
+   "inst_date": "5 14 51",
+   "file_date": "5 18 51",
+   "file_time": "",
+   "book": "63",
+   "page": "85",
+   "remarks": "NW/4, Sec 3, B-34, T-1N"
+  }
+ ],
+ "notes": "Page number 15. Heading: Reverse General Index to Deeds, Martin County, Texas. No filing time column; Description, No. of Acres columns present. Ink is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2188,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

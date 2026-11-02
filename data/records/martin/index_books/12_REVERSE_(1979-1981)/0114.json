@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 114,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Froman, et al, Derrell",
+   "grantor": "Derrell Froman, et al",
+   "kind": "Assgn. O&G ML",
+   "inst_date": "6 23 81",
+   "file_date": "8 24 81",
+   "file_time": "",
+   "book": "210",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, Derrell W.",
+   "grantor": "Grady Cunningham d/b/a Cunningham Oil Co",
+   "kind": "Assign O&GL",
+   "inst_date": "5 19 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francis, et al, Carla C.",
+   "grantor": "Jack O McCall Trustee",
+   "kind": "Buyout O.G.&ML",
+   "inst_date": "9 16 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, et al, Derrell W.",
+   "grantor": "Ernest Beam",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 9 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, et al, Derrell W.",
+   "grantor": "W. E. Beam, et ux",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 4 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, et al, Derrell W.",
+   "grantor": "Emma Jane Beam Ward",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 15 81",
+   "file_date": "9 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, et al, Derrell W.",
+   "grantor": "Aubrey Neil Beam",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 15 81",
+   "file_date": "9 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fozan, Danny",
+   "grantor": "Dan Saunders Sheriff Martin County, Tex",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "10 15 81",
+   "file_time": "",
+   "book": "211",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, Ins, Walter G.",
+   "grantor": "RK Petro Corp et al",
+   "kind": "Rel of O&GL",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, Derrell W.",
+   "grantor": "Robert L. Riker",
+   "kind": "O.G.&ML",
+   "inst_date": "9 10 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, Derrell",
+   "grantor": "James K Francis, et al",
+   "kind": "O&GL",
+   "inst_date": "10 23 81",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, Derrell",
+   "grantor": "First Natl Bank Midland Co-Indep Exec, et al",
+   "kind": "O&GL",
+   "inst_date": "10 23 81",
+   "file_date": "12 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "775",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, et al, Derrell W.",
+   "grantor": "James P. Beam",
+   "kind": "Rental Div Order",
+   "inst_date": "11 28 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Froman, et al, Derrell W.",
+   "grantor": "Lynn S. Beam",
+   "kind": "Rental Div Order",
+   "inst_date": "11 28 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freeman, Elwood",
+   "grantor": "Irene Hague",
+   "kind": "Power of Atty",
+   "inst_date": "8 27 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "181",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 27. Rest of page blank. 'See Record' appears in the description column; placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1563,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

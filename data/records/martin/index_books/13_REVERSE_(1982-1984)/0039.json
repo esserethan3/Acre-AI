@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 39,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brady, et al Walter",
+   "grantor": "Robert E. Beal",
+   "kind": "Declaration and Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brady, et al Walter",
+   "grantor": "Ronald Parker",
+   "kind": "Declaration and Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brady, et al Walter",
+   "grantor": "James T. Hollis",
+   "kind": "Declaration and Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brady, et al Walter",
+   "grantor": "and Johnson Explor Prod Cop",
+   "kind": "Declaration and Stipulation of Int",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brady, et al Walter",
+   "grantor": "Warren F Johnston",
+   "kind": "Declaration and Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brady, et al Walter",
+   "grantor": "Roberta Holmes",
+   "kind": "Decl and Stip of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Remainder of page blank. Grantor names and the book on the last row (appears as 245) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 702,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 194,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Palermo, Trustee, William L, et al",
+   "grantor": "William L. Palermo, Ind Exec, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "3 9 91",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Paul",
+   "grantor": "Paul Page, et al",
+   "kind": "Ext of Real Est. Note Lien",
+   "inst_date": "6 10 91",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palmer, et al, Robert W.",
+   "grantor": "O'Neill Properties, Ltd, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "1 16 92",
+   "file_date": "1 20 92",
+   "file_time": "",
+   "book": "13",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palmer, et al, Robert W.",
+   "grantor": "O'Neill Properties, Ltd, et al",
+   "kind": "Corr Assign O&GL",
+   "inst_date": "2 24 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padgett, et al, Jean Ann",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Partition & Convey.",
+   "inst_date": "4 14 92",
+   "file_date": "4 14 92",
+   "file_time": "",
+   "book": "17",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padgett, et al, Jean Ann",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Partition & Convey.",
+   "inst_date": "4 14 92",
+   "file_date": "Re- 4 17 92",
+   "file_time": "",
+   "book": "17",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Jean Hillger",
+   "grantor": "Iva Doris Hillger, et al",
+   "kind": "Stip of Int Min & Royalt.",
+   "inst_date": "4 30 92",
+   "file_date": "6 23 92",
+   "file_time": "",
+   "book": "19",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et ux, Paul",
+   "grantor": "Charles Kellogg, et ux",
+   "kind": "Release of Lien",
+   "inst_date": "6 1 92",
+   "file_date": "7 23 92",
+   "file_time": "",
+   "book": "20",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padgett, et al, Jean Ann",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part & Convey.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padgett, et al, Jean Ann",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas; page number 67. Columns include Description of Land, No. of Acres (blank), with 'See Record' in description column. No hour/min columns. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1122,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 101,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W.A. Wood",
+   "grantor": "Fulton, H.H.",
+   "kind": "Bl V.L.",
+   "inst_date": "8 17 48",
+   "file_date": "9 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "160",
+   "remarks": "NW/4 Sec 15, Blk 36, T1N"
+  },
+  {
+   "grantee": "C.L. Griffin",
+   "grantor": "Funkhouser, E.M.",
+   "kind": "O&G-ML",
+   "inst_date": "11 18 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "19",
+   "page": "154",
+   "remarks": "Sec. 36, B-36, T-1S, Lot 4,5&6"
+  },
+  {
+   "grantee": "Finley Martin",
+   "grantor": "Fuquay, et ux, W.E.",
+   "kind": "W.D.",
+   "inst_date": "2 16 51",
+   "file_date": "2 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "534",
+   "remarks": "Blk 84, Stanton"
+  },
+  {
+   "grantee": "Walter L. Meadows, Jr.",
+   "grantor": "Funkhouser, E.M.",
+   "kind": "O&G L",
+   "inst_date": "3 3 51",
+   "file_date": "3 15 51",
+   "file_time": "",
+   "book": "21",
+   "page": "234",
+   "remarks": "E/2, Sec 25, B-36, T-1S"
+  },
+  {
+   "grantee": "T.A. Eland",
+   "grantor": "Fuquay, W.E.",
+   "kind": "Ex VL",
+   "inst_date": "3 15 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "620",
+   "remarks": "Lots 4,5&6, B.84, Stanton"
+  },
+  {
+   "grantee": "B.F. White",
+   "grantor": "Fuquay, et ux, W.E.",
+   "kind": "M+M L",
+   "inst_date": "2 26 51",
+   "file_date": "6 4 51",
+   "file_time": "",
+   "book": "M+M L 3",
+   "page": "154",
+   "remarks": "Lot 9, B-5, Park Place Addn"
+  },
+  {
+   "grantee": "Honolulu Oil Corp",
+   "grantor": "Funkhouser, E.M.",
+   "kind": "O&G L",
+   "inst_date": "6 30 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "22",
+   "page": "186",
+   "remarks": "W/2, Sec 25, B 36, T-1S"
+  }
+ ],
+ "notes": "Page 29 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 828,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

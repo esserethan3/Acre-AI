@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 244,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martin, et al, Marian Halton (fka Marian Halton Martin)",
+   "grantor": "",
+   "kind": "C/C order of Court",
+   "inst_date": "8 30 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, et al, Mark, Successor Trustee",
+   "grantor": "Central Texas Operating, Inc.",
+   "kind": "Appt of Successor Trustee & Reconveyance",
+   "inst_date": "10 10 90",
+   "file_date": "10 11 90",
+   "file_time": "",
+   "book": "323",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marschall, et al, Dorothy",
+   "grantor": "Conoco Inc., et al",
+   "kind": "Release & Quitclaim of O&GL",
+   "inst_date": "10 1 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marschall, et al, Madolyn",
+   "grantor": "Conoco Inc., et al",
+   "kind": "Release & Quitclaim of O&GL",
+   "inst_date": "10 1 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "243",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 21, headed 'Reverse General Index to Deeds - Martin County, Texas'. The Description of Land column reads 'See Record' on each line. The first grantee line is written 'fka Marian Halton Martin, et al, Marian Halton'. The kind-of-instrument text is cramped and partly illegible. No file time column is present. The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 569,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

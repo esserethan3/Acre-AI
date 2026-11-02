@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 445,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wallaston, et al, John L.",
+   "grantor": "Parker & Parsley Pric. Inv. 88 GP etal",
+   "kind": "Part assign O&GL",
+   "inst_date": "12 14 89",
+   "file_date": "2 28 90",
+   "file_time": "",
+   "book": "317",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wallaston, et al, John L.",
+   "grantor": "Parker & Parsley Pric. Inv. 88 GP etal",
+   "kind": "Corr. Part. assign O&GL",
+   "inst_date": "3 12 90",
+   "file_date": "3 15 90",
+   "file_time": "",
+   "book": "318",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woode, L. B.",
+   "grantor": "Mike Tarpley, G.P., etal",
+   "kind": "assign of O/R Int.",
+   "inst_date": "7 1 90",
+   "file_date": "9 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woody, Johncal",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial Rel. & Ex",
+   "inst_date": "5 31 90",
+   "file_date": "8 1 90",
+   "file_time": "",
+   "book": "321",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood, etal, Douglas & Kirsten",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood, etal, Douglas & Kirsten",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wolfinger, et ux, Thomas E.",
+   "grantor": "Midland American Bank",
+   "kind": "Release of Lien",
+   "inst_date": "10 10 90",
+   "file_date": "10 15 90",
+   "file_time": "",
+   "book": "323",
+   "page": "571",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Description of land column says 'See Record' on each line (placed in remarks). Remainder of page blank. Book number on the third row is partly illegible (read as 321).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 829,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

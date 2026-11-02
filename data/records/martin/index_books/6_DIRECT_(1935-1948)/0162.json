@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 162,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. T. Davis",
+   "grantor": "Jones, Jack, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 17 46",
+   "file_date": "10 17 46",
+   "file_time": "",
+   "book": "52",
+   "page": "352-353",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mrs. S. P. Reed",
+   "grantor": "Jones, Eugene et ux",
+   "kind": "W.D.",
+   "inst_date": "1 30 30",
+   "file_date": "5 5 47",
+   "file_time": "",
+   "book": "52",
+   "page": "592-3",
+   "remarks": "all lot 8 + 24 ft. E. of 9, Blk 12."
+  },
+  {
+   "grantee": "Mrs. S. P. Reed",
+   "grantor": "Jones, Eugene et ux",
+   "kind": "W.D.",
+   "inst_date": "1 30 30",
+   "file_date": "5 5 47",
+   "file_time": "",
+   "book": "52",
+   "page": "593-4",
+   "remarks": "Pt. of 9,10,11, 12 + 13, Blk. 12."
+  },
+  {
+   "grantee": "Equitable Life Assur. Soc.",
+   "grantor": "Jones, V. E.",
+   "kind": "Tfr of Lien",
+   "inst_date": "4 24 47",
+   "file_date": "6 2 47",
+   "file_time": "",
+   "book": "53",
+   "page": "173-4",
+   "remarks": "E/2 Sec 25, Blk 35, T-1-N."
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Jones, V. E. et ux",
+   "kind": "affid.",
+   "inst_date": "6 27 47",
+   "file_date": "7 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "238-9",
+   "remarks": "S/2 Sec 45, Blk 35, T-1-N."
+  },
+  {
+   "grantee": "J. B. Harvard",
+   "grantor": "Jones, V. E. et ux",
+   "kind": "Roy. D.",
+   "inst_date": "6 16 47",
+   "file_date": "7 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "239-40",
+   "remarks": "S/2 Sec 45, Blk 35, T-1-N."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Jones, Berry A.",
+   "kind": "affid.",
+   "inst_date": "10 31 45",
+   "file_date": "7 8 47",
+   "file_time": "",
+   "book": "53",
+   "page": "243",
+   "remarks": "SE/4 Sec 2, Blk 38, T-1-N."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Jones, V. E. et al",
+   "kind": "affid.",
+   "inst_date": "7 17 47",
+   "file_date": "7 18 47",
+   "file_time": "",
+   "book": "53",
+   "page": "258-260",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. W. Middleton",
+   "grantor": "Jones, Mildred M.",
+   "kind": "W.D.",
+   "inst_date": "8 30 47",
+   "file_date": "9 11 47",
+   "file_time": "",
+   "book": "53",
+   "page": "345",
+   "remarks": "W/2 Sec. 24, Blk. 34, T-3-N."
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Given-name columns (A-H, I-O, P-Z) are used. Surname Jones is dittoed down the page. Some rows have two lines of dates and page numbers, which I combined. No struck-through lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1071,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

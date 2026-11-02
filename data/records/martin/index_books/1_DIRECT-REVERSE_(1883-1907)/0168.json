@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 168,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Laughter, C. C.",
+   "grantor": "R. E. Simpson",
+   "kind": "W.D.",
+   "inst_date": "Nov 4 1915",
+   "file_date": "July 5 1916",
+   "file_time": "9 A.M.",
+   "book": "?",
+   "page": "?",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sawyer, J. D.",
+   "grantor": "William Weston",
+   "kind": "W.D.",
+   "inst_date": "June 5 1906",
+   "file_date": "July 14 1916",
+   "file_time": "9",
+   "book": "?",
+   "page": "?",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stannard, E. C.",
+   "grantor": "E. J. Pettice",
+   "kind": "Release",
+   "inst_date": "Mch 4 1916",
+   "file_date": "July 9 1916",
+   "file_time": "",
+   "book": "6",
+   "page": "?",
+   "remarks": ""
+  },
+  {
+   "grantee": "Standish, Frank",
+   "grantor": "Eckstein Mater Est.",
+   "kind": "Deed",
+   "inst_date": "July 22 1916",
+   "file_date": "July 22 1916",
+   "file_time": "8 A.M.",
+   "book": "6",
+   "page": "?",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dwight, E. C.",
+   "grantor": "Cox & Young",
+   "kind": "W.D.",
+   "inst_date": "June 10 1916",
+   "file_date": "June 1 1916",
+   "file_time": "",
+   "book": "7",
+   "page": "?",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "",
+   "kind": "",
+   "inst_date": "June 1 1916",
+   "file_date": "",
+   "file_time": "",
+   "book": "7",
+   "page": "?",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "G. Fom",
+   "kind": "Release",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "?",
+   "page": "?",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, H. L.",
+   "grantor": "H. L. Candlead",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "?",
+   "page": "246",
+   "remarks": ""
+  },
+  {
+   "grantee": "?",
+   "grantor": "?",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "?",
+   "grantor": "Appointment of Trustee",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Poor scan quality with faded handwriting; many cells are illegible, so the transcription is uncertain. The lower part of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5354,
+  "output_tokens": 838,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

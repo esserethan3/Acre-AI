@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 290,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texas Electric Service Company",
+   "grantor": "McReynolds, et al, Dr. S.A.",
+   "kind": "Esmt & R/W",
+   "inst_date": "3 20 73",
+   "file_date": "10 8 73",
+   "file_time": "",
+   "book": "150",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "McMorries, Nellie",
+   "kind": "R/W Grant",
+   "inst_date": "8 3 73",
+   "file_date": "11 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McNew, et al, Est. of Louise, decd",
+   "kind": "Affidavit",
+   "inst_date": "12 17 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "890",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John DePauw, et al",
+   "grantor": "McPherson, et al, J. B.",
+   "kind": "Quit claim Deed",
+   "inst_date": "9 25 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "McWhirter, et al, Emily Jane Brown",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record; by Trustee"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "McWhirter, et al, Arthur Melvin, Jr.",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record; by Trustee"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "McWhirter, et al, Lee Brown",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record; by Trustee"
+  },
+  {
+   "grantee": "Norma Grace McMillian",
+   "grantor": "McMillian, John G., Jr.",
+   "kind": "Deed",
+   "inst_date": "12 14 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "653",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Remaining lines blank. Kind 'O&G L' is a best reading of the handwriting ('O&SL').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 889,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 18,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barton, Roy T.",
+   "grantor": "Charles M. Linehan",
+   "kind": "Min D.",
+   "inst_date": "5 23 51",
+   "file_date": "7 2 51",
+   "file_time": "",
+   "book": "63",
+   "page": "189",
+   "remarks": "NW/4, Sec 48, B-36, T-2N"
+  },
+  {
+   "grantee": "Barnes, J. C.",
+   "grantor": "James D. Sadler",
+   "kind": "Rey D",
+   "inst_date": "2 10 50",
+   "file_date": "7 10 51",
+   "file_time": "",
+   "book": "63",
+   "page": "244",
+   "remarks": "N/2, Sec. 19, B-38, T-1-N"
+  },
+  {
+   "grantee": "Banking Commissioner of Texas",
+   "grantor": "Re: Liquidation of Abilene State Bank",
+   "kind": "Liquidation",
+   "inst_date": "6 13 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "307",
+   "remarks": "Lot 16, B-31, Stanton"
+  }
+ ],
+ "notes": "Page number 13 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only three entries; the rest of the page is blank. The kind of instrument on line 2 may be 'Rey D' (possibly Royalty Deed) with a small '1/2' mark beneath. Check marks appear after the page numbers on lines 2 and 3. Description column and acres column are used as in the remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 476,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

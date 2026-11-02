@@ -1,0 +1,2039 @@
+{
+ "_source": "Texas Office of Court Administration, 2025 County Clerk Offices directory (one page per county, dated 5/23/2025)",
+ "_url": "https://www.txcourts.gov/media/1460591/2025-county-clerk-offices.pdf",
+ "_read": "2026-09-25",
+ "counties": {
+  "Anderson": {
+   "clerk": "Mark Staples",
+   "clerk_email": "mstaples@co.anderson.tx.us",
+   "office_email": "mstaples@co.anderson.tx.us",
+   "phone": "(903) 723-7432",
+   "page": 1,
+   "date": "5/23/2025"
+  },
+  "Andrews": {
+   "clerk": "Vicki Scott",
+   "clerk_email": "vscott@co.andrews.tx.us",
+   "office_email": "vscott@co.andrews.tx.us",
+   "phone": "(432) 524-1426",
+   "page": 2,
+   "date": "5/23/2025"
+  },
+  "Angelina": {
+   "clerk": "Amy Fincher",
+   "clerk_email": "afincher@angelinacounty.net",
+   "office_email": "afincher@angelinacounty.net",
+   "phone": "(936) 634-8339",
+   "page": 3,
+   "date": "5/23/2025"
+  },
+  "Aransas": {
+   "clerk": "R.F. (Misty) Kimbrough",
+   "clerk_email": "vamason@aransascounty.org",
+   "office_email": "vamason@aransascounty.org",
+   "phone": "(361) 790-0122",
+   "page": 4,
+   "date": "5/23/2025"
+  },
+  "Archer": {
+   "clerk": "Karren Winter",
+   "clerk_email": "karren.winter@co.archer.tx.us",
+   "office_email": "karren.winter@co.archer.tx.us",
+   "phone": "(940) 574-4302",
+   "page": 5,
+   "date": "5/23/2025"
+  },
+  "Armstrong": {
+   "clerk": "Tawnee Blodgett",
+   "clerk_email": "tawnee.blodgett@co.armstrong.tx.us",
+   "office_email": "",
+   "phone": "(806) 553-2861",
+   "page": 6,
+   "date": "5/23/2025"
+  },
+  "Atascosa": {
+   "clerk": "Theresa Carrasco",
+   "clerk_email": "tcarrasco@co.atascosa.tx.us",
+   "office_email": "countyclerk@co.atascosa.tx.us",
+   "phone": "(830) 767-2511",
+   "page": 7,
+   "date": "5/23/2025"
+  },
+  "Austin": {
+   "clerk": "Diane Day",
+   "clerk_email": "dianed@austincounty.com",
+   "office_email": "countyc@austincounty.com",
+   "phone": "(979) 865-5911",
+   "page": 8,
+   "date": "5/23/2025"
+  },
+  "Bailey": {
+   "clerk": "Irene Espinoza",
+   "clerk_email": "iespinoza@co.bailey.tx.us",
+   "office_email": "iespinoza@co.bailey.tx.us",
+   "phone": "(806) 272-3077",
+   "page": 9,
+   "date": "5/23/2025"
+  },
+  "Bandera": {
+   "clerk": "Tandie Mansfield",
+   "clerk_email": "tandiem@banderacounty.org",
+   "office_email": "tandiem@banderacounty.org",
+   "phone": "(830) 796-3332",
+   "page": 10,
+   "date": "5/23/2025"
+  },
+  "Bastrop": {
+   "clerk": "Krista Bartsch",
+   "clerk_email": "krista.bartsch@co.bastrop.tx.us",
+   "office_email": "",
+   "phone": "(512) 332-7234",
+   "page": 11,
+   "date": "5/23/2025"
+  },
+  "Baylor": {
+   "clerk": "Chris Jakubicek",
+   "clerk_email": "bcclerk@srcaccess.net",
+   "office_email": "bcclerk@srcaccess.net",
+   "phone": "(940) 889-3322",
+   "page": 12,
+   "date": "5/23/2025"
+  },
+  "Bee": {
+   "clerk": "Michele Bridge",
+   "clerk_email": "michele.bridge@beecounty.texas.gov",
+   "office_email": "",
+   "phone": "(361) 621-1557",
+   "page": 13,
+   "date": "5/23/2025"
+  },
+  "Bell": {
+   "clerk": "Shelley Coston",
+   "clerk_email": "shelley.coston@bellcounty.texas.gov",
+   "office_email": "",
+   "phone": "(254) 933-5169",
+   "page": 14,
+   "date": "5/23/2025"
+  },
+  "Bexar": {
+   "clerk": "Lucy Adame-Clark",
+   "clerk_email": "lucy.adame-clark@bexar.org",
+   "office_email": "",
+   "phone": "(210) 335-2216",
+   "page": 15,
+   "date": "5/23/2025"
+  },
+  "Blanco": {
+   "clerk": "Laura Walla",
+   "clerk_email": "countyclerk@co.blanco.tx.us",
+   "office_email": "",
+   "phone": "(830) 868-7357",
+   "page": 16,
+   "date": "5/23/2025"
+  },
+  "Borden": {
+   "clerk": "Jana Underwood",
+   "clerk_email": "jana.underwood@co.borden.tx.us",
+   "office_email": "bordenco@poka.com",
+   "phone": "(806) 756-4312",
+   "page": 17,
+   "date": "5/23/2025"
+  },
+  "Bosque": {
+   "clerk": "Tabatha Ferguson",
+   "clerk_email": "county_clerk@bosquecounty.us",
+   "office_email": "court_records@bosquecounty.us",
+   "phone": "(254) 435-2201",
+   "page": 18,
+   "date": "5/23/2025"
+  },
+  "Bowie": {
+   "clerk": "Tina Petty",
+   "clerk_email": "tina.petty@bowiecounty.org",
+   "office_email": "",
+   "phone": "(903) 628-6740",
+   "page": 19,
+   "date": "5/23/2025"
+  },
+  "Brazoria": {
+   "clerk": "Joyce Hudman",
+   "clerk_email": "joyceh@brazoria-county.com",
+   "office_email": "",
+   "phone": "(979) 864-1355",
+   "page": 20,
+   "date": "5/23/2025"
+  },
+  "Brazos": {
+   "clerk": "Karen McQueen",
+   "clerk_email": "kmcqueen@brazoscountytx.gov",
+   "office_email": "kmcqueen@brazoscountytx.gov",
+   "phone": "(979) 361-4135",
+   "page": 21,
+   "date": "5/23/2025"
+  },
+  "Brewster": {
+   "clerk": "Sarah Vasquez",
+   "clerk_email": "svasquez@co.brewster.tx.us",
+   "office_email": "",
+   "phone": "(432) 837-3366",
+   "page": 22,
+   "date": "5/23/2025"
+  },
+  "Briscoe": {
+   "clerk": "Amy Fuston",
+   "clerk_email": "coclerk@co.briscoe.tx.us",
+   "office_email": "coclerk@co.briscoe.tx.us",
+   "phone": "(806) 823-2134",
+   "page": 23,
+   "date": "5/23/2025"
+  },
+  "Brooks": {
+   "clerk": "Elvaray B. Silvas",
+   "clerk_email": "esilvas@co.brooks.tx.us",
+   "office_email": "",
+   "phone": "(361) 325-5604",
+   "page": 24,
+   "date": "5/23/2025"
+  },
+  "Brown": {
+   "clerk": "Sharon Ferguson",
+   "clerk_email": "sharon.ferguson@browncountytx.gov",
+   "office_email": "",
+   "phone": "(325) 643-2594",
+   "page": 25,
+   "date": "5/23/2025"
+  },
+  "Burleson": {
+   "clerk": "Anna L. Schielack",
+   "clerk_email": "coclerk@burlesoncounty.org",
+   "office_email": "coclerk@burlesoncounty.org",
+   "phone": "(979) 567-2329",
+   "page": 26,
+   "date": "5/23/2025"
+  },
+  "Burnet": {
+   "clerk": "Vicinta Stafford",
+   "clerk_email": "vstafford@burnetcountytexas.org",
+   "office_email": "ctyclk@burnetcountytexas.org",
+   "phone": "(512) 756-5406",
+   "page": 27,
+   "date": "5/23/2025"
+  },
+  "Caldwell": {
+   "clerk": "Teresa Rodriguez",
+   "clerk_email": "teresa.rodriguez@co.caldwell.tx.us",
+   "office_email": "",
+   "phone": "(512) 398-1824",
+   "page": 28,
+   "date": "5/23/2025"
+  },
+  "Calhoun": {
+   "clerk": "Anna Goodman",
+   "clerk_email": "anna.goodman@calhouncotx.org",
+   "office_email": "",
+   "phone": "(361) 553-4411",
+   "page": 29,
+   "date": "5/23/2025"
+  },
+  "Callahan": {
+   "clerk": "Nicole Crocker",
+   "clerk_email": "nicole.crocker@callahancounty.org",
+   "office_email": "clerk.info@callahancounty.org",
+   "phone": "(325) 854-5815",
+   "page": 30,
+   "date": "5/23/2025"
+  },
+  "Cameron": {
+   "clerk": "Sylvia Garza-Perez",
+   "clerk_email": "sylvia.perez@co.cameron.tx.us",
+   "office_email": "ssanchez@co.cameron.tx.us",
+   "phone": "(956) 544-0826",
+   "page": 31,
+   "date": "5/23/2025"
+  },
+  "Camp": {
+   "clerk": "Sandra Knight",
+   "clerk_email": "sandra.knight@co.camp.tx.us",
+   "office_email": "",
+   "phone": "(903) 856-2731",
+   "page": 32,
+   "date": "5/23/2025"
+  },
+  "Carson": {
+   "clerk": "Gayla Cates",
+   "clerk_email": "gayla.cates@co.carson.tx.us",
+   "office_email": "",
+   "phone": "(806) 537-3873",
+   "page": 33,
+   "date": "5/23/2025"
+  },
+  "Cass": {
+   "clerk": "Amy L. Varnell",
+   "clerk_email": "amy.countyclerk@casscountytx.org",
+   "office_email": "",
+   "phone": "(903) 756-5071",
+   "page": 34,
+   "date": "5/23/2025"
+  },
+  "Castro": {
+   "clerk": "Amanda Fisher",
+   "clerk_email": "afisher@castrocounty.org",
+   "office_email": "jbclerk@castrocounty.org",
+   "phone": "(806) 647-3338",
+   "page": 35,
+   "date": "5/23/2025"
+  },
+  "Chambers": {
+   "clerk": "Heather H. Hawthorne",
+   "clerk_email": "hhawthorne@chamberstx.gov",
+   "office_email": "",
+   "phone": "(409) 267-2421",
+   "page": 36,
+   "date": "5/23/2025"
+  },
+  "Cherokee": {
+   "clerk": "Laverne Lusk",
+   "clerk_email": "coclerk@cocherokee.org",
+   "office_email": "coclerk@cocherokee.org",
+   "phone": "(903) 683-2350",
+   "page": 37,
+   "date": "5/23/2025"
+  },
+  "Childress": {
+   "clerk": "Tiffany Howard",
+   "clerk_email": "tiffany.howard@childresstx.us",
+   "office_email": "districtclerk@childresstx.us",
+   "phone": "(940) 937-6143",
+   "page": 38,
+   "date": "5/23/2025"
+  },
+  "Clay": {
+   "clerk": "Sasha Kelton",
+   "clerk_email": "ccclerk@claycountytx.com",
+   "office_email": "ccclerk@claycountytx.com",
+   "phone": "(940) 538-4631",
+   "page": 39,
+   "date": "5/23/2025"
+  },
+  "Cochran": {
+   "clerk": "Lisa Smith",
+   "clerk_email": "lisasmith@co.cochran.tx.us",
+   "office_email": "",
+   "phone": "(806) 266-5450",
+   "page": 40,
+   "date": "5/23/2025"
+  },
+  "Coke": {
+   "clerk": "Jennifer Burdett",
+   "clerk_email": "jennifer.burdett@co.coke.tx.us",
+   "office_email": "jennifer.burdett@co.coke.tx.us",
+   "phone": "(325) 453-2631",
+   "page": 41,
+   "date": "5/23/2025"
+  },
+  "Coleman": {
+   "clerk": "Stacey Mendoza",
+   "clerk_email": "cclerk@co.coleman.tx.us",
+   "office_email": "cclerk@co.coleman.tx.us",
+   "phone": "(325) 625-2889",
+   "page": 42,
+   "date": "5/23/2025"
+  },
+  "Collin": {
+   "clerk": "Stacey Kemp",
+   "clerk_email": "skemp@co.collin.tx.us",
+   "office_email": "ctyclerks@collincountytx.gov",
+   "phone": "(972) 548-6420",
+   "page": 43,
+   "date": "5/23/2025"
+  },
+  "Collingsworth": {
+   "clerk": "Jackie Johnson",
+   "clerk_email": "collingsworthclerk@co.collingsworth.tx.us",
+   "office_email": "",
+   "phone": "(806) 447-2408",
+   "page": 44,
+   "date": "5/23/2025"
+  },
+  "Colorado": {
+   "clerk": "Kimberly Menke",
+   "clerk_email": "kimberly.menke@co.colorado.tx.us",
+   "office_email": "",
+   "phone": "(979) 732-2155",
+   "page": 45,
+   "date": "5/23/2025"
+  },
+  "Comal": {
+   "clerk": "Bobbie Koepp",
+   "clerk_email": "koeppb@co.comal.tx.us",
+   "office_email": "",
+   "phone": "(830) 221-1230",
+   "page": 46,
+   "date": "5/23/2025"
+  },
+  "Comanche": {
+   "clerk": "Ruby Lesley",
+   "clerk_email": "rlesley@co.comanche.tx.us",
+   "office_email": "rlesley@co.comanche.tx.us",
+   "phone": "(325) 356-2655",
+   "page": 47,
+   "date": "5/23/2025"
+  },
+  "Concho": {
+   "clerk": "Amber Hall",
+   "clerk_email": "ahall@co.concho.tx.us",
+   "office_email": "ahall@co.concho.tx.us",
+   "phone": "(325) 732-4322",
+   "page": 48,
+   "date": "5/23/2025"
+  },
+  "Cooke": {
+   "clerk": "Pam Harrison",
+   "clerk_email": "pam.harrison@co.cooke.tx.us",
+   "office_email": "pam.harrison@co.cooke.tx.us",
+   "phone": "(940) 668-5437",
+   "page": 49,
+   "date": "5/23/2025"
+  },
+  "Coryell": {
+   "clerk": "Jennifer Newton",
+   "clerk_email": "county_clerk@coryellcounty.org",
+   "office_email": "report_clerk@coryellcounty.org",
+   "phone": "(254) 865-5911",
+   "page": 50,
+   "date": "5/23/2025"
+  },
+  "Cottle": {
+   "clerk": "Vickey Wederski",
+   "clerk_email": "dcclerk@co.cottle.tx.us",
+   "office_email": "dcclerk@co.cottle.tx.us",
+   "phone": "(806) 492-3823",
+   "page": 51,
+   "date": "5/23/2025"
+  },
+  "Crane": {
+   "clerk": "Andrea Flores",
+   "clerk_email": "andrea.flores@co.crane.tx.us",
+   "office_email": "coclerk@co.crane.tx.us",
+   "phone": "(432) 558-3581",
+   "page": 52,
+   "date": "5/23/2025"
+  },
+  "Crockett": {
+   "clerk": "Ninfa Preddy",
+   "clerk_email": "ninfa.preddy@co.crockett.tx.us",
+   "office_email": "",
+   "phone": "(325) 392-2022",
+   "page": 53,
+   "date": "5/23/2025"
+  },
+  "Crosby": {
+   "clerk": "Tammy Marshall",
+   "clerk_email": "countyclerk1@crosbycountytx.com",
+   "office_email": "",
+   "phone": "(806) 675-2334",
+   "page": 54,
+   "date": "5/23/2025"
+  },
+  "Culberson": {
+   "clerk": "Tina Urias",
+   "clerk_email": "tina.urias@co.culberson.tx.us",
+   "office_email": "tina.urias@co.culberson.tx.us",
+   "phone": "(432) 283-2058",
+   "page": 55,
+   "date": "5/23/2025"
+  },
+  "Dallam": {
+   "clerk": "Terri Banks",
+   "clerk_email": "clerk@dallam.org",
+   "office_email": "clerk@dallam.org",
+   "phone": "(806) 244-4751",
+   "page": 56,
+   "date": "5/23/2025"
+  },
+  "Dallas": {
+   "clerk": "John Warren",
+   "clerk_email": "john.warren@dallascounty.org",
+   "office_email": "",
+   "phone": "(214) 653-7096",
+   "page": 57,
+   "date": "5/23/2025"
+  },
+  "Dawson": {
+   "clerk": "Clare Christy",
+   "clerk_email": "clare.christy@co.dawson.tx.us",
+   "office_email": "clare.christy@co.dawson.tx.us",
+   "phone": "(806) 329-3311",
+   "page": 58,
+   "date": "5/23/2025"
+  },
+  "Deaf Smith": {
+   "clerk": "Rachel Garman",
+   "clerk_email": "rgarman@deafsmithcounty.texas.gov",
+   "office_email": "",
+   "phone": "(806) 363-7077",
+   "page": 59,
+   "date": "5/23/2025"
+  },
+  "Delta": {
+   "clerk": "Janice Roberts",
+   "clerk_email": "jroberts@deltacountytx.com",
+   "office_email": "jroberts@deltacountytx.com",
+   "phone": "(903) 395-4400",
+   "page": 60,
+   "date": "5/23/2025"
+  },
+  "Denton": {
+   "clerk": "Juli Luke",
+   "clerk_email": "juli.luke@dentoncounty.gov",
+   "office_email": "",
+   "phone": "(940) 349-2012",
+   "page": 61,
+   "date": "5/23/2025"
+  },
+  "DeWitt": {
+   "clerk": "Natalie Carson",
+   "clerk_email": "natalie.carson@dwcotx.org",
+   "office_email": "dewitt-county-clerk@dwcotx.org",
+   "phone": "(361) 275-0864",
+   "page": 62,
+   "date": "5/23/2025"
+  },
+  "Dickens": {
+   "clerk": "Danay Carnes",
+   "clerk_email": "coclerk@caprock-spur.com",
+   "office_email": "depclerk@caprock-spur.com",
+   "phone": "(806) 623-5531",
+   "page": 63,
+   "date": "5/23/2025"
+  },
+  "Dimmit": {
+   "clerk": "Claudia McDaniel",
+   "clerk_email": "cmcdaniel@dimmitcounty.org",
+   "office_email": "countyclerk@dimmitcounty.org",
+   "phone": "(830) 876-2323",
+   "page": 64,
+   "date": "5/23/2025"
+  },
+  "Donley": {
+   "clerk": "Vicky Tunnell",
+   "clerk_email": "doncoclerk@co.donley.tx.us",
+   "office_email": "doncoclerk@co.donley.tx.us",
+   "phone": "(806) 874-3436",
+   "page": 65,
+   "date": "5/23/2025"
+  },
+  "Duval": {
+   "clerk": "Araceli (Sally) Lichtenberger",
+   "clerk_email": "slichtenberger@co.duval.tx.us",
+   "office_email": "mggarcia@co.duval.tx.us",
+   "phone": "(361) 279-6272",
+   "page": 66,
+   "date": "5/23/2025"
+  },
+  "Eastland": {
+   "clerk": "Cathy Jentho",
+   "clerk_email": "ecco@eastlandcountytexas.com",
+   "office_email": "",
+   "phone": "(254) 629-1583",
+   "page": 67,
+   "date": "5/23/2025"
+  },
+  "Ector": {
+   "clerk": "Jennifer Martin",
+   "clerk_email": "jennifer.martin@ectorcountytx.gov",
+   "office_email": "",
+   "phone": "(432) 498-4130",
+   "page": 68,
+   "date": "5/23/2025"
+  },
+  "Edwards": {
+   "clerk": "Olga Lydia Reyes",
+   "clerk_email": "clerk@swtexas.net",
+   "office_email": "",
+   "phone": "(830) 683-2235",
+   "page": 69,
+   "date": "5/23/2025"
+  },
+  "El Paso": {
+   "clerk": "Delia Briones",
+   "clerk_email": "dbriones@epcounty.com",
+   "office_email": "countyclerk@epcounty.com",
+   "phone": "(915) 546-2071",
+   "page": 70,
+   "date": "5/23/2025"
+  },
+  "Ellis": {
+   "clerk": "Krystal Valdez",
+   "clerk_email": "krystal.valdez@co.ellis.tx.us",
+   "office_email": "elliscountyclerk@co.ellis.tx.us",
+   "phone": "(972) 825-5070",
+   "page": 71,
+   "date": "5/23/2025"
+  },
+  "Erath": {
+   "clerk": "Gwinda Jones",
+   "clerk_email": "countyclerk@co.erath.tx.us",
+   "office_email": "countyclerk@co.erath.tx.us",
+   "phone": "(254) 965-1482",
+   "page": 72,
+   "date": "5/23/2025"
+  },
+  "Falls": {
+   "clerk": "Elizabeth Perez",
+   "clerk_email": "e.perez@co.falls.tx.us",
+   "office_email": "",
+   "phone": "(254) 883-1408",
+   "page": 73,
+   "date": "5/23/2025"
+  },
+  "Fannin": {
+   "clerk": "Jenny Garner",
+   "clerk_email": "jgarner@fanninco.net",
+   "office_email": "countyclerk@fanninco.net",
+   "phone": "(903) 583-7486",
+   "page": 74,
+   "date": "5/23/2025"
+  },
+  "Fayette": {
+   "clerk": "Brenda Fietsam",
+   "clerk_email": "brenda.fietsam@co.fayette.tx.us",
+   "office_email": "county.clerk@co.fayette.tx.us",
+   "phone": "(979) 968-3251",
+   "page": 75,
+   "date": "5/23/2025"
+  },
+  "Fisher": {
+   "clerk": "Pat Thomson",
+   "clerk_email": "pat.thomson@fishercounty.org",
+   "office_email": "clerk.info@fishercounty.org",
+   "phone": "(325) 776-2401",
+   "page": 76,
+   "date": "5/23/2025"
+  },
+  "Floyd": {
+   "clerk": "KeeLee Rawls",
+   "clerk_email": "keelee@co.floyd.tx.us",
+   "office_email": "coclk@co.floyd.tx.us",
+   "phone": "(806) 983-4900",
+   "page": 77,
+   "date": "5/23/2025"
+  },
+  "Foard": {
+   "clerk": "Debra Hopkins",
+   "clerk_email": "foardcountyclerk@hotmail.com",
+   "office_email": "clerk@foardcounty.texas.gov",
+   "phone": "(940) 684-1365",
+   "page": 78,
+   "date": "5/23/2025"
+  },
+  "Fort Bend": {
+   "clerk": "Laura Richard",
+   "clerk_email": "laura.richard@fortbendcountytx.gov",
+   "office_email": "cclerk@fortbendcountytx.gov",
+   "phone": "(281) 341-8652",
+   "page": 79,
+   "date": "5/23/2025"
+  },
+  "Franklin": {
+   "clerk": "Brook Bussell",
+   "clerk_email": "bbussell@co.franklin.tx.us",
+   "office_email": "countyclerk@co.franklin.tx.us",
+   "phone": "(903) 537-8357",
+   "page": 80,
+   "date": "5/23/2025"
+  },
+  "Freestone": {
+   "clerk": "Renee Gregory",
+   "clerk_email": "renee.gregory@co.freestone.tx.us",
+   "office_email": "allison.french@co.freestone.tx.us",
+   "phone": "(903) 389-2635",
+   "page": 81,
+   "date": "5/23/2025"
+  },
+  "Frio": {
+   "clerk": "Aaron Ibarra",
+   "clerk_email": "aaron.ibarra@friocc.org",
+   "office_email": "",
+   "phone": "(830) 334-2214",
+   "page": 82,
+   "date": "5/23/2025"
+  },
+  "Gaines": {
+   "clerk": "Terri Berry",
+   "clerk_email": "terri.berry@co.gaines.tx.us",
+   "office_email": "",
+   "phone": "(432) 758-4003",
+   "page": 83,
+   "date": "5/23/2025"
+  },
+  "Galveston": {
+   "clerk": "Dwight D. Sullivan",
+   "clerk_email": "dwight.sullivan@co.galveston.tx.us",
+   "office_email": "",
+   "phone": "(409) 766-2200",
+   "page": 84,
+   "date": "5/23/2025"
+  },
+  "Garza": {
+   "clerk": "Terri Laurence",
+   "clerk_email": "terri.laurence@co.garza.tx.us",
+   "office_email": "terri.laurence@co.garza.tx.us",
+   "phone": "(806) 495-4430",
+   "page": 85,
+   "date": "5/23/2025"
+  },
+  "Gillespie": {
+   "clerk": "Lindsey Brown",
+   "clerk_email": "lbrown@gillespiecounty.org",
+   "office_email": "countyclerk@gillespiecounty.org",
+   "phone": "(830) 997-6515",
+   "page": 86,
+   "date": "5/23/2025"
+  },
+  "Glasscock": {
+   "clerk": "Rebecca Batla",
+   "clerk_email": "rebecca.batla@co.glasscock.tx.us",
+   "office_email": "",
+   "phone": "(432) 354-2371",
+   "page": 87,
+   "date": "5/23/2025"
+  },
+  "Goliad": {
+   "clerk": "Vickie Quinn",
+   "clerk_email": "vquinn@goliadcountytx.gov",
+   "office_email": "",
+   "phone": "(361) 645-3294",
+   "page": 88,
+   "date": "5/23/2025"
+  },
+  "Gonzales": {
+   "clerk": "Lona Ackman",
+   "clerk_email": "lackman@co.gonzales.tx.us",
+   "office_email": "gcc@co.gonzales.tx.us",
+   "phone": "(830) 672-2801",
+   "page": 89,
+   "date": "5/23/2025"
+  },
+  "Gray": {
+   "clerk": "Dee Dee Laramore",
+   "clerk_email": "deborah.laramore@graycch.com",
+   "office_email": "",
+   "phone": "(806) 669-8004",
+   "page": 90,
+   "date": "5/23/2025"
+  },
+  "Grayson": {
+   "clerk": "Deana Patterson",
+   "clerk_email": "deana.patterson@co.grayson.tx.us",
+   "office_email": "",
+   "phone": "(903) 813-4241",
+   "page": 91,
+   "date": "5/23/2025"
+  },
+  "Gregg": {
+   "clerk": "Michelle Gilley",
+   "clerk_email": "michelle.gilley@co.gregg.tx.us",
+   "office_email": "debbie.noble@co.gregg.tx.us",
+   "phone": "(903) 236-8430",
+   "page": 92,
+   "date": "5/23/2025"
+  },
+  "Grimes": {
+   "clerk": "Vanessa Burzynski",
+   "clerk_email": "vanessa.burzynski@grimescountytexas.gov",
+   "office_email": "",
+   "phone": "(936) 873-4407",
+   "page": 93,
+   "date": "5/23/2025"
+  },
+  "Guadalupe": {
+   "clerk": "Teresa Kiel",
+   "clerk_email": "tkiel@guadalupetx.gov",
+   "office_email": "cccourts@guadalupetx.gov",
+   "phone": "(830) 303-8861",
+   "page": 94,
+   "date": "5/23/2025"
+  },
+  "Hale": {
+   "clerk": "Christine Reyna",
+   "clerk_email": "reynac@halecounty.org",
+   "office_email": "lkemp@halecounty.org",
+   "phone": "(806) 291-5261",
+   "page": 95,
+   "date": "5/23/2025"
+  },
+  "Hall": {
+   "clerk": "Pat Snider",
+   "clerk_email": "psnider@co.hall.tx.us",
+   "office_email": "",
+   "phone": "(806) 259-2627",
+   "page": 96,
+   "date": "5/23/2025"
+  },
+  "Hamilton": {
+   "clerk": "Cynthia Puff",
+   "clerk_email": "countyclerk@hamiltoncountytx.org",
+   "office_email": "",
+   "phone": "(254) 386-1202",
+   "page": 97,
+   "date": "5/23/2025"
+  },
+  "Hansford": {
+   "clerk": "Janes Torres",
+   "clerk_email": "clerk@hansfordcountytx.com",
+   "office_email": "",
+   "phone": "(806) 659-4110",
+   "page": 98,
+   "date": "5/23/2025"
+  },
+  "Hardeman": {
+   "clerk": "Deborah Akers",
+   "clerk_email": "deborahthornhill@gmail.com",
+   "office_email": "deborah@co.hardeman.tx.us",
+   "phone": "(940) 663-2901",
+   "page": 99,
+   "date": "5/23/2025"
+  },
+  "Hardin": {
+   "clerk": "Connie Becton",
+   "clerk_email": "connie.becton@co.hardin.tx.us",
+   "office_email": "",
+   "phone": "(409) 246-5185",
+   "page": 100,
+   "date": "5/23/2025"
+  },
+  "Harris": {
+   "clerk": "Teneshia Hudspeth",
+   "clerk_email": "teneshia.hudspeth@cco.hctx.net",
+   "office_email": "county.clerk@cco.hctx.net",
+   "phone": "(713) 274-8600",
+   "page": 101,
+   "date": "5/23/2025"
+  },
+  "Harrison": {
+   "clerk": "Liz Whipkey James",
+   "clerk_email": "liz@co.harrison.tx.us",
+   "office_email": "liz@co.harrison.tx.us",
+   "phone": "(903) 935-8403",
+   "page": 102,
+   "date": "5/23/2025"
+  },
+  "Hartley": {
+   "clerk": "Melissa Mead",
+   "clerk_email": "mmead@hartleycountytx.gov",
+   "office_email": "mmead@hartleycountytx.gov",
+   "phone": "(806) 235-3582",
+   "page": 103,
+   "date": "5/23/2025"
+  },
+  "Haskell": {
+   "clerk": "Belia Abila",
+   "clerk_email": "belia.abila@co.haskell.tx.us",
+   "office_email": "belia.abila@co.haskell.tx.us",
+   "phone": "(940) 864-2451",
+   "page": 104,
+   "date": "5/23/2025"
+  },
+  "Hays": {
+   "clerk": "Elaine Cardenas",
+   "clerk_email": "elaine.cardenas@hayscountytx.gov",
+   "office_email": "ccsearches@hayscountytx.gov",
+   "phone": "(512) 393-7738",
+   "page": 105,
+   "date": "5/23/2025"
+  },
+  "Hemphill": {
+   "clerk": "Sylvia Guerrero",
+   "clerk_email": "sylviag@hemphill-clerk.com",
+   "office_email": "sylviag@hemphill-clerk.com",
+   "phone": "(806) 323-6212",
+   "page": 106,
+   "date": "5/23/2025"
+  },
+  "Henderson": {
+   "clerk": "Mary Margaret Wright",
+   "clerk_email": "mwright@co.henderson.tx.us",
+   "office_email": "",
+   "phone": "(903) 675-6140",
+   "page": 107,
+   "date": "5/23/2025"
+  },
+  "Hidalgo": {
+   "clerk": "Arturo Guajardo, Jr.",
+   "clerk_email": "arturo.guajardo@co.hidalgo.tx.us",
+   "office_email": "countyclerk@co.hidalgo.tx.us",
+   "phone": "(956) 318-2100",
+   "page": 108,
+   "date": "5/23/2025"
+  },
+  "Hill": {
+   "clerk": "Nicole Tanner",
+   "clerk_email": "countyclerk@co.hill.tx.us",
+   "office_email": "countyclerk@co.hill.tx.us",
+   "phone": "(254) 582-4030",
+   "page": 109,
+   "date": "5/23/2025"
+  },
+  "Hockley": {
+   "clerk": "Jennifer Palermo",
+   "clerk_email": "jpalermo@hockleycounty.org",
+   "office_email": "",
+   "phone": "(806) 894-3185",
+   "page": 110,
+   "date": "5/23/2025"
+  },
+  "Hood": {
+   "clerk": "Christine C. Leftwich",
+   "clerk_email": "cleftwich@hoodcounty.texas.gov",
+   "office_email": "",
+   "phone": "(817) 579-3222",
+   "page": 111,
+   "date": "5/23/2025"
+  },
+  "Hopkins": {
+   "clerk": "Tracy Smith",
+   "clerk_email": "tracy@hopkinscountytx.org",
+   "office_email": "cclerk@hopkinscountytx.org",
+   "phone": "(903) 438-4074",
+   "page": 112,
+   "date": "5/23/2025"
+  },
+  "Houston": {
+   "clerk": "Terri Meadows",
+   "clerk_email": "tmeadows@co.houston.tx.us",
+   "office_email": "tmeadows@co.houston.tx.us",
+   "phone": "(936) 544-3255",
+   "page": 113,
+   "date": "5/23/2025"
+  },
+  "Howard": {
+   "clerk": "Jury Padron",
+   "clerk_email": "jury.padron@howardcountytx.com",
+   "office_email": "",
+   "phone": "(432) 264-2213",
+   "page": 114,
+   "date": "5/23/2025"
+  },
+  "Hudspeth": {
+   "clerk": "Brenda Sanchez",
+   "clerk_email": "bsanchez@co.hudspeth.tx.us",
+   "office_email": "",
+   "phone": "(915) 369-2301",
+   "page": 115,
+   "date": "5/23/2025"
+  },
+  "Hunt": {
+   "clerk": "Becky Landrum",
+   "clerk_email": "blandrum@huntcounty.net",
+   "office_email": "",
+   "phone": "(903) 408-4130",
+   "page": 116,
+   "date": "5/23/2025"
+  },
+  "Hutchinson": {
+   "clerk": "Kelly Ratliff",
+   "clerk_email": "co.clerk@hutchinsoncnty.com",
+   "office_email": "co.clerk@hutchinsoncnty.com",
+   "phone": "(806) 878-4002",
+   "page": 117,
+   "date": "5/23/2025"
+  },
+  "Irion": {
+   "clerk": "Shirley Graham",
+   "clerk_email": "shirley.graham@co.irion.tx.us",
+   "office_email": "",
+   "phone": "(325) 835-2421",
+   "page": 118,
+   "date": "5/23/2025"
+  },
+  "Jack": {
+   "clerk": "Vanessa James",
+   "clerk_email": "countyclerk@jackcounty.org",
+   "office_email": "",
+   "phone": "(940) 567-2111",
+   "page": 119,
+   "date": "5/23/2025"
+  },
+  "Jackson": {
+   "clerk": "Katherine R. Brooks",
+   "clerk_email": "k.brooks@co.jackson.tx.us",
+   "office_email": "",
+   "phone": "(361) 782-3563",
+   "page": 120,
+   "date": "5/23/2025"
+  },
+  "Jasper": {
+   "clerk": "Holly Thomas",
+   "clerk_email": "holly.thomas@co.jasper.tx.us",
+   "office_email": "",
+   "phone": "(409) 384-2632",
+   "page": 121,
+   "date": "5/23/2025"
+  },
+  "Jeff Davis": {
+   "clerk": "Jennifer Wright",
+   "clerk_email": "jennifer.wright@jeffdaviscounty.texas.gov",
+   "office_email": "",
+   "phone": "(432) 426-3251",
+   "page": 122,
+   "date": "5/23/2025"
+  },
+  "Jefferson": {
+   "clerk": "Roxanne Acosta-Hellberg",
+   "clerk_email": "roxanne.acosta-hellberg@jeffcotx.us",
+   "office_email": "countyclerk@jeffcotx.us",
+   "phone": "(409) 835-8475",
+   "page": 123,
+   "date": "5/23/2025"
+  },
+  "Jim Hogg": {
+   "clerk": "Zonia Garza Morales",
+   "clerk_email": "zonia.morales@co.jim-hogg.tx.us",
+   "office_email": "",
+   "phone": "(361) 527-4031",
+   "page": 124,
+   "date": "5/23/2025"
+  },
+  "Jim Wells": {
+   "clerk": "J.C. Perez III",
+   "clerk_email": "jc.perez@co.jim-wells.tx.us",
+   "office_email": "jc.perez@co.jim-wells.tx.us",
+   "phone": "(361) 668-5702",
+   "page": 125,
+   "date": "5/23/2025"
+  },
+  "Johnson": {
+   "clerk": "April Long",
+   "clerk_email": "along@johnsoncountytx.org",
+   "office_email": "countyclerk@jocotx.org",
+   "phone": "(817) 556-6323",
+   "page": 126,
+   "date": "5/23/2025"
+  },
+  "Jones": {
+   "clerk": "LeeAnn Jennings",
+   "clerk_email": "leeann.jennings@co.jones.tx.us",
+   "office_email": "",
+   "phone": "(325) 823-3762",
+   "page": 127,
+   "date": "5/23/2025"
+  },
+  "Karnes": {
+   "clerk": "Carol Swize",
+   "clerk_email": "carol.swize@co.karnes.tx.us",
+   "office_email": "carol.swize@co.karnes.tx.us",
+   "phone": "(830) 780-3938",
+   "page": 128,
+   "date": "5/23/2025"
+  },
+  "Kaufman": {
+   "clerk": "Laura Hughes",
+   "clerk_email": "laura@kaufmancounty.net",
+   "office_email": "countyclerk@kaufmancounty.net",
+   "phone": "(469) 376-4735",
+   "page": 129,
+   "date": "5/23/2025"
+  },
+  "Kendall": {
+   "clerk": "Denise Maxwell",
+   "clerk_email": "denise.maxwell@co.kendall.tx.us",
+   "office_email": "denise.maxwell@co.kendall.tx.us",
+   "phone": "(830) 249-9343",
+   "page": 130,
+   "date": "5/23/2025"
+  },
+  "Kenedy": {
+   "clerk": "Veronica Vela",
+   "clerk_email": "vvela@co.kenedy.tx.us",
+   "office_email": "vvela@co.kenedy.tx.us",
+   "phone": "(361) 294-5220",
+   "page": 131,
+   "date": "5/23/2025"
+  },
+  "Kent": {
+   "clerk": "Craig Harrison",
+   "clerk_email": "kcdclerk@caprock-spur.com",
+   "office_email": "kcdclerk@caprock-spur.com",
+   "phone": "(806) 237-3881",
+   "page": 132,
+   "date": "5/23/2025"
+  },
+  "Kerr": {
+   "clerk": "Nadene Alford",
+   "clerk_email": "nalford@co.kerr.tx.us",
+   "office_email": "",
+   "phone": "(830) 792-2255",
+   "page": 133,
+   "date": "5/23/2025"
+  },
+  "Kimble": {
+   "clerk": "Karen Page",
+   "clerk_email": "k.page@co.kimble.tx.us",
+   "office_email": "k.page@co.kimble.tx.us",
+   "phone": "(325) 446-3353",
+   "page": 134,
+   "date": "5/23/2025"
+  },
+  "King": {
+   "clerk": "Jammye D. Timmons",
+   "clerk_email": "kcdclerk@gmail.com",
+   "office_email": "kcdclerk@gmail.com",
+   "phone": "(806) 596-4412",
+   "page": 135,
+   "date": "5/23/2025"
+  },
+  "Kinney": {
+   "clerk": "Rick Alvarado",
+   "clerk_email": "clerk.ralvarado@co.kinney.tx.us",
+   "office_email": "",
+   "phone": "(830) 563-2521",
+   "page": 136,
+   "date": "5/23/2025"
+  },
+  "Kleberg": {
+   "clerk": "Salvador Barrera",
+   "clerk_email": "sbarrera@co.kleberg.tx.us",
+   "office_email": "sbarrera@co.kleberg.tx.us",
+   "phone": "(361) 595-8548",
+   "page": 137,
+   "date": "5/23/2025"
+  },
+  "Knox": {
+   "clerk": "Lisa Cypert",
+   "clerk_email": "lisacypert@srcaccess.net",
+   "office_email": "cdclerk@knoxcountytexas.org",
+   "phone": "(940) 459-2441",
+   "page": 138,
+   "date": "5/23/2025"
+  },
+  "La Salle": {
+   "clerk": "Sonia Maldonado",
+   "clerk_email": "sonia.maldonado@co.la-salle.tx.us",
+   "office_email": "sonia.maldonado@co.la-salle.tx.us",
+   "phone": "(830) 483-5120",
+   "page": 139,
+   "date": "5/23/2025"
+  },
+  "Lamar": {
+   "clerk": "Ruth Sisson",
+   "clerk_email": "rsisson@co.lamar.tx.us",
+   "office_email": "",
+   "phone": "(903) 737-2420",
+   "page": 140,
+   "date": "5/23/2025"
+  },
+  "Lamb": {
+   "clerk": "Rene Trevino",
+   "clerk_email": "rtrevino@co.lamb.tx.us",
+   "office_email": "rtrevino@co.lamb.tx.us",
+   "phone": "(806) 385-4222",
+   "page": 141,
+   "date": "5/23/2025"
+  },
+  "Lampasas": {
+   "clerk": "Dianne Miller",
+   "clerk_email": "dianne.miller@co.lampasas.tx.us",
+   "office_email": "dianne.miller@co.lampasas.tx.us",
+   "phone": "(512) 556-8271",
+   "page": 142,
+   "date": "5/23/2025"
+  },
+  "Lavaca": {
+   "clerk": "Barbara K. Steffek",
+   "clerk_email": "barbaras@co.lavaca.tx.us",
+   "office_email": "countyclerk@co.lavaca.tx.us",
+   "phone": "(361) 798-3612",
+   "page": 143,
+   "date": "5/23/2025"
+  },
+  "Lee": {
+   "clerk": "Sharon Blasig",
+   "clerk_email": "sharon.blasig@co.lee.tx.us",
+   "office_email": "sharon.blasig@co.lee.tx.us",
+   "phone": "(979) 542-3684",
+   "page": 144,
+   "date": "5/23/2025"
+  },
+  "Leon": {
+   "clerk": "Amy L Kaiser",
+   "clerk_email": "amy.kaiser@co.leon.tx.us",
+   "office_email": "amy.kaiser@co.leon.tx.us",
+   "phone": "(903) 536-2352",
+   "page": 145,
+   "date": "5/23/2025"
+  },
+  "Liberty": {
+   "clerk": "Lee Chambers",
+   "clerk_email": "coclerk@co.liberty.tx.us",
+   "office_email": "coclerk@co.liberty.tx.us",
+   "phone": "(936) 336-4670",
+   "page": 146,
+   "date": "5/23/2025"
+  },
+  "Limestone": {
+   "clerk": "Kerrie Cobb",
+   "clerk_email": "kerrie.cobb@co.limestone.tx.us",
+   "office_email": "coclerk@co.limestone.tx.us",
+   "phone": "(254) 729-5504",
+   "page": 147,
+   "date": "5/23/2025"
+  },
+  "Lipscomb": {
+   "clerk": "Chrissy Dunn",
+   "clerk_email": "chrissy.dunn@co.lipscomb.tx.us",
+   "office_email": "chrissy.dunn@co.lipscomb.tx.us",
+   "phone": "(806) 862-3091",
+   "page": 148,
+   "date": "5/23/2025"
+  },
+  "Live Oak": {
+   "clerk": "Donna VanWay",
+   "clerk_email": "dvanway@co.live-oak.tx.us",
+   "office_email": "dvanway@co.live-oak.tx.us",
+   "phone": "(361) 449-2733",
+   "page": 149,
+   "date": "5/23/2025"
+  },
+  "Llano": {
+   "clerk": "Cecilia McClintock",
+   "clerk_email": "cecilia.mcclintock@co.llano.tx.us",
+   "office_email": "cecilia.mcclintock@co.llano.tx.us",
+   "phone": "(325) 247-4455",
+   "page": 150,
+   "date": "5/23/2025"
+  },
+  "Loving": {
+   "clerk": "Mozelle Carr",
+   "clerk_email": "cclerk@co.loving.tx.us",
+   "office_email": "",
+   "phone": "(432) 309-9500",
+   "page": 151,
+   "date": "5/23/2025"
+  },
+  "Lubbock": {
+   "clerk": "Kelly J. Pinion",
+   "clerk_email": "kpinion@lubbockcounty.gov",
+   "office_email": "countyclerk@lubbockcounty.gov",
+   "phone": "(806) 775-1076",
+   "page": 152,
+   "date": "5/23/2025"
+  },
+  "Lynn": {
+   "clerk": "Karen Strickland",
+   "clerk_email": "karen.strickland@co.lynn.tx.us",
+   "office_email": "",
+   "phone": "(806) 561-4750",
+   "page": 153,
+   "date": "5/23/2025"
+  },
+  "Madison": {
+   "clerk": "Adrian Lawson",
+   "clerk_email": "adrian.lawson@madisoncountytx.org",
+   "office_email": "",
+   "phone": "(936) 241-6210",
+   "page": 154,
+   "date": "5/23/2025"
+  },
+  "Marion": {
+   "clerk": "Kimberly Wise",
+   "clerk_email": "kim.wise@co.marion.tx.us",
+   "office_email": "kim.wise@co.marion.tx.us",
+   "phone": "(903) 665-3971",
+   "page": 155,
+   "date": "5/23/2025"
+  },
+  "Martin": {
+   "clerk": "Linda Gonzales",
+   "clerk_email": "lgonzales@co.martin.tx.us",
+   "office_email": "lgonzales@co.martin.tx.us",
+   "phone": "(432) 756-3412",
+   "page": 156,
+   "date": "5/23/2025"
+  },
+  "Mason": {
+   "clerk": "Pam Beam",
+   "clerk_email": "co.dist.clerk@co.mason.tx.us",
+   "office_email": "co.dist.clerk@co.mason.tx.us",
+   "phone": "(325) 347-5253",
+   "page": 157,
+   "date": "5/23/2025"
+  },
+  "Matagorda": {
+   "clerk": "Stephanie Wurtz",
+   "clerk_email": "swurtz@co.matagorda.tx.us",
+   "office_email": "",
+   "phone": "(979) 244-7680",
+   "page": 158,
+   "date": "5/23/2025"
+  },
+  "Maverick": {
+   "clerk": "Sara Montemayor",
+   "clerk_email": "sara.montemayor@co.maverick.tx.us",
+   "office_email": "",
+   "phone": "(830) 773-2829",
+   "page": 159,
+   "date": "5/23/2025"
+  },
+  "McCulloch": {
+   "clerk": "Christine Jones",
+   "clerk_email": "mccoclerk1@bradytx.net",
+   "office_email": "",
+   "phone": "(325) 597-2400",
+   "page": 160,
+   "date": "5/23/2025"
+  },
+  "McLennan": {
+   "clerk": "J. A. (Andy) Harwell",
+   "clerk_email": "andy.harwell@co.mclennan.tx.us",
+   "office_email": "",
+   "phone": "(254) 757-5140",
+   "page": 161,
+   "date": "5/23/2025"
+  },
+  "McMullen": {
+   "clerk": "Mattie Martinez",
+   "clerk_email": "mattie.martinez@mcmullencounty.org",
+   "office_email": "",
+   "phone": "(361) 274-3215",
+   "page": 162,
+   "date": "5/23/2025"
+  },
+  "Medina": {
+   "clerk": "Gina Champion",
+   "clerk_email": "gina.champion@medinatx.org",
+   "office_email": "countyclerk@medinatx.org",
+   "phone": "(830) 741-6040",
+   "page": 163,
+   "date": "5/23/2025"
+  },
+  "Menard": {
+   "clerk": "Christy Eggleston",
+   "clerk_email": "christy.eggleston@co.menard.tx.us",
+   "office_email": "",
+   "phone": "(325) 396-4682",
+   "page": 164,
+   "date": "5/23/2025"
+  },
+  "Midland": {
+   "clerk": "Alison Haley",
+   "clerk_email": "ahaley@mcounty.com",
+   "office_email": "ahaley@mcounty.com",
+   "phone": "(432) 688-4402",
+   "page": 165,
+   "date": "5/23/2025"
+  },
+  "Milam": {
+   "clerk": "Jodi Morgan",
+   "clerk_email": "jmorgan@milamcounty.net",
+   "office_email": "",
+   "phone": "(254) 697-7049",
+   "page": 166,
+   "date": "5/23/2025"
+  },
+  "Mills": {
+   "clerk": "Sonya Scott",
+   "clerk_email": "s.scott@millscountytx.gov",
+   "office_email": "",
+   "phone": "(325) 648-2711",
+   "page": 167,
+   "date": "5/23/2025"
+  },
+  "Mitchell": {
+   "clerk": "Carla Kern",
+   "clerk_email": "ckern@co.mitchell.tx.us",
+   "office_email": "",
+   "phone": "(325) 728-3481",
+   "page": 168,
+   "date": "5/23/2025"
+  },
+  "Montague": {
+   "clerk": "Kim Jones",
+   "clerk_email": "mcoclerk@windstream.net",
+   "office_email": "mcoclerk@windstream.net",
+   "phone": "(940) 894-2461",
+   "page": 169,
+   "date": "5/23/2025"
+  },
+  "Montgomery": {
+   "clerk": "Brandon Steinmann",
+   "clerk_email": "brandon.steinmann@mctx.org",
+   "office_email": "countyclerk@mctx.org",
+   "phone": "(936) 539-7890",
+   "page": 170,
+   "date": "5/23/2025"
+  },
+  "Moore": {
+   "clerk": "Brenda McKanna",
+   "clerk_email": "bmckanna@moore-tx.com",
+   "office_email": "",
+   "phone": "(806) 935-6164",
+   "page": 171,
+   "date": "5/23/2025"
+  },
+  "Morris": {
+   "clerk": "Brittany Andrews",
+   "clerk_email": "brittany.andrews@co.morris.tx.us",
+   "office_email": "",
+   "phone": "(903) 645-3911",
+   "page": 172,
+   "date": "5/23/2025"
+  },
+  "Motley": {
+   "clerk": "D\u2019anna Russell",
+   "clerk_email": "mcdcc@co.motley.tx.us",
+   "office_email": "",
+   "phone": "(806) 347-2621",
+   "page": 173,
+   "date": "5/23/2025"
+  },
+  "Nacogdoches": {
+   "clerk": "Sandy Yates",
+   "clerk_email": "cclk@co.nacogdoches.tx.us",
+   "office_email": "cclk@co.nacogdoches.tx.us",
+   "phone": "(936) 560-7733",
+   "page": 174,
+   "date": "5/23/2025"
+  },
+  "Navarro": {
+   "clerk": "Sherry Dowd",
+   "clerk_email": "sdowd@navarrocounty.org",
+   "office_email": "",
+   "phone": "(903) 654-3035",
+   "page": 175,
+   "date": "5/23/2025"
+  },
+  "Newton": {
+   "clerk": "Sandra K. Duckworth",
+   "clerk_email": "sandra.duckworth@co.newton.tx.us",
+   "office_email": "",
+   "phone": "(409) 379-5341",
+   "page": 176,
+   "date": "5/23/2025"
+  },
+  "Nolan": {
+   "clerk": "Sharla Keith",
+   "clerk_email": "sharla.keith@co.nolan.tx.us",
+   "office_email": "",
+   "phone": "(325) 235-2462",
+   "page": 177,
+   "date": "5/23/2025"
+  },
+  "Nueces": {
+   "clerk": "Kara Sands",
+   "clerk_email": "kara.sands@nuecesco.com",
+   "office_email": "",
+   "phone": "(361) 888-0862",
+   "page": 178,
+   "date": "5/23/2025"
+  },
+  "Ochiltree": {
+   "clerk": "Sandra I. Limas",
+   "clerk_email": "slimas@ochiltree.net",
+   "office_email": "countyclerk@ochiltree.net",
+   "phone": "(806) 435-8039",
+   "page": 179,
+   "date": "5/23/2025"
+  },
+  "Oldham": {
+   "clerk": "Darla Lookingbill",
+   "clerk_email": "darla.lookingbill@oldham-county.org",
+   "office_email": "ocdclerk@oldham-county.org",
+   "phone": "(806) 639-2119",
+   "page": 180,
+   "date": "5/23/2025"
+  },
+  "Orange": {
+   "clerk": "Brandy Robertson",
+   "clerk_email": "brobertson@co.orange.tx.us",
+   "office_email": "countyclerk@co.orange.tx.us",
+   "phone": "(409) 882-7055",
+   "page": 181,
+   "date": "5/23/2025"
+  },
+  "Palo Pinto": {
+   "clerk": "Janette K. Green",
+   "clerk_email": "janette.green@co.palo-pinto.tx.us",
+   "office_email": "countyclerks@co.palo-pinto.tx.us",
+   "phone": "(940) 659-1277",
+   "page": 182,
+   "date": "5/23/2025"
+  },
+  "Panola": {
+   "clerk": "Lindsey Smith",
+   "clerk_email": "lindsey.smith@co.panola.tx.us",
+   "office_email": "countyclerk@co.panola.tx.us",
+   "phone": "(903) 693-0302",
+   "page": 183,
+   "date": "5/23/2025"
+  },
+  "Parker": {
+   "clerk": "Lila Deakle",
+   "clerk_email": "lila.deakle@parkercountytx.com",
+   "office_email": "",
+   "phone": "(817) 598-6163",
+   "page": 184,
+   "date": "5/23/2025"
+  },
+  "Parmer": {
+   "clerk": "Susan Spring",
+   "clerk_email": "susie.spring@parmercounty.texas.gov",
+   "office_email": "",
+   "phone": "(806) 481-3691",
+   "page": 185,
+   "date": "5/23/2025"
+  },
+  "Pecos": {
+   "clerk": "Liz Chapman",
+   "clerk_email": "liz.chapman@co.pecos.tx.us",
+   "office_email": "",
+   "phone": "(432) 336-7555",
+   "page": 186,
+   "date": "5/23/2025"
+  },
+  "Polk": {
+   "clerk": "Schelana Hock",
+   "clerk_email": "shock@co.polk.tx.us",
+   "office_email": "paula.rinehart@co.polk.tx.us",
+   "phone": "(936) 327-6805",
+   "page": 187,
+   "date": "5/23/2025"
+  },
+  "Potter": {
+   "clerk": "Julie Smith",
+   "clerk_email": "juliesmith@co.potter.tx.us",
+   "office_email": "countyclerk@co.potter.tx.us",
+   "phone": "(806) 379-2275",
+   "page": 188,
+   "date": "5/23/2025"
+  },
+  "Presidio": {
+   "clerk": "Florcita Zubia",
+   "clerk_email": "flor.zubia@co.presidio.tx.us",
+   "office_email": "",
+   "phone": "(432) 729-4812",
+   "page": 189,
+   "date": "5/23/2025"
+  },
+  "Rains": {
+   "clerk": "Mandy Sawyer",
+   "clerk_email": "mandy.sawyer@co.rains.tx.us",
+   "office_email": "",
+   "phone": "(903) 473-5000",
+   "page": 190,
+   "date": "5/23/2025"
+  },
+  "Randall": {
+   "clerk": "Susan Allen",
+   "clerk_email": "susan.allen@randallcounty.gov",
+   "office_email": "countyclerk@randallcounty.gov",
+   "phone": "(806) 468-5505",
+   "page": 191,
+   "date": "5/23/2025"
+  },
+  "Reagan": {
+   "clerk": "Tammy Hodge",
+   "clerk_email": "tammy.hodge@reagancounty.org",
+   "office_email": "tammy.hodge@reagancounty.org",
+   "phone": "(325) 884-2442",
+   "page": 192,
+   "date": "5/23/2025"
+  },
+  "Real": {
+   "clerk": "D-Ann Green",
+   "clerk_email": "realcl@hctc.net",
+   "office_email": "realcl@hctc.net",
+   "phone": "(830) 232-5202",
+   "page": 193,
+   "date": "5/23/2025"
+  },
+  "Red River": {
+   "clerk": "Shawn Weemes",
+   "clerk_email": "redrivercountyclerk194@yahoo.com",
+   "office_email": "",
+   "phone": "(903) 427-2401",
+   "page": 194,
+   "date": "5/23/2025"
+  },
+  "Reeves": {
+   "clerk": "Yyvonne Natividad Abila",
+   "clerk_email": "yabila@reevescounty.org",
+   "office_email": "",
+   "phone": "(432) 445-5467",
+   "page": 195,
+   "date": "5/23/2025"
+  },
+  "Refugio": {
+   "clerk": "Margie Castellano",
+   "clerk_email": "margie.castellano@co.refugio.tx.us",
+   "office_email": "",
+   "phone": "(361) 526-2233",
+   "page": 196,
+   "date": "5/23/2025"
+  },
+  "Roberts": {
+   "clerk": "Toni Rankin",
+   "clerk_email": "toni.rankin@co.roberts.tx.us",
+   "office_email": "",
+   "phone": "(806) 868-2341",
+   "page": 197,
+   "date": "5/23/2025"
+  },
+  "Robertson": {
+   "clerk": "Stephanie M. Sanders",
+   "clerk_email": "stephanie.sanders@co.robertson.tx.us",
+   "office_email": "",
+   "phone": "(979) 828-4130",
+   "page": 198,
+   "date": "5/23/2025"
+  },
+  "Rockwall": {
+   "clerk": "Jennifer Fogg",
+   "clerk_email": "jfogg@rockwallcountytexas.com",
+   "office_email": "",
+   "phone": "(972) 204-6301",
+   "page": 199,
+   "date": "5/23/2025"
+  },
+  "Runnels": {
+   "clerk": "Jennifer Gray Hoffpauir",
+   "clerk_email": "jennifer.hoffpauir@runnelscounty.org",
+   "office_email": "",
+   "phone": "(325) 365-2720",
+   "page": 200,
+   "date": "5/23/2025"
+  },
+  "Rusk": {
+   "clerk": "Trudy McGill",
+   "clerk_email": "trudy.mcgill@co.rusk.tx.us",
+   "office_email": "trudy.mcgill@co.rusk.tx.us",
+   "phone": "(903) 657-0330",
+   "page": 201,
+   "date": "5/23/2025"
+  },
+  "Sabine": {
+   "clerk": "Jamie Clark",
+   "clerk_email": "countyclerk@co.sabine.tx.us",
+   "office_email": "countyclerk@co.sabine.tx.us",
+   "phone": "(409) 787-3786",
+   "page": 202,
+   "date": "5/23/2025"
+  },
+  "San Augustine": {
+   "clerk": "Margo Noble",
+   "clerk_email": "margo.noble@co.san-augustine.tx.us",
+   "office_email": "",
+   "phone": "(936) 275-2452",
+   "page": 203,
+   "date": "5/23/2025"
+  },
+  "San Jacinto": {
+   "clerk": "Dawn Wright",
+   "clerk_email": "dawn.wright@san-jac.us",
+   "office_email": "",
+   "phone": "(936) 653-2324",
+   "page": 204,
+   "date": "5/23/2025"
+  },
+  "San Patricio": {
+   "clerk": "Gracie Alaniz-Gonzales",
+   "clerk_email": "ggonzales@co.san-patricio.tx.us",
+   "office_email": "",
+   "phone": "(361) 364-9350",
+   "page": 205,
+   "date": "5/23/2025"
+  },
+  "San Saba": {
+   "clerk": "Christi Whitley",
+   "clerk_email": "clerk@co.san-saba.tx.us",
+   "office_email": "",
+   "phone": "(325) 372-3614",
+   "page": 206,
+   "date": "5/23/2025"
+  },
+  "Schleicher": {
+   "clerk": "Marsha Maskill",
+   "clerk_email": "marsha.maskill@co.schleicher.tx.us",
+   "office_email": "scclerk@co.schleicher.tx.us",
+   "phone": "(325) 853-2833",
+   "page": 207,
+   "date": "5/23/2025"
+  },
+  "Scurry": {
+   "clerk": "Melody Appleton",
+   "clerk_email": "melody.appleton@co.scurry.tx.us",
+   "office_email": "melody.appleton@co.scurry.tx.us",
+   "phone": "(325) 573-5332",
+   "page": 208,
+   "date": "5/23/2025"
+  },
+  "Shackelford": {
+   "clerk": "Cheri Hawkins",
+   "clerk_email": "cheri.hawkins@shackelfordcounty.org",
+   "office_email": "",
+   "phone": "(325) 762-9415",
+   "page": 209,
+   "date": "5/23/2025"
+  },
+  "Shelby": {
+   "clerk": "Jennifer L. Fountain",
+   "clerk_email": "jennifer.fountain@co.shelby.tx.us",
+   "office_email": "shelbycountyclerk@yahoo.com",
+   "phone": "(936) 598-6361",
+   "page": 210,
+   "date": "5/23/2025"
+  },
+  "Sherman": {
+   "clerk": "Laura Rogers",
+   "clerk_email": "laurarogers@co.sherman.tx.us",
+   "office_email": "",
+   "phone": "(806) 366-2371",
+   "page": 211,
+   "date": "5/23/2025"
+  },
+  "Smith": {
+   "clerk": "Karen Phillips",
+   "clerk_email": "kphillips@smith-county.com",
+   "office_email": "",
+   "phone": "(903) 590-4670",
+   "page": 212,
+   "date": "5/23/2025"
+  },
+  "Somervell": {
+   "clerk": "Michelle Reynolds",
+   "clerk_email": "michelle.reynolds@co.somervell.tx.us",
+   "office_email": "countyclerk@co.somervell.tx.us",
+   "phone": "(254) 897-4427",
+   "page": 213,
+   "date": "5/23/2025"
+  },
+  "Starr": {
+   "clerk": "Bert Gonzalez, Jr.",
+   "clerk_email": "hgonzalez@co.starr.tx.us",
+   "office_email": "",
+   "phone": "(956) 716-4800",
+   "page": 214,
+   "date": "5/23/2025"
+  },
+  "Stephens": {
+   "clerk": "Jackie Ensey",
+   "clerk_email": "jdecocl@stephenscountytx.gov",
+   "office_email": "selder-dc@stephenscountytx.gov",
+   "phone": "(254) 559-3700",
+   "page": 215,
+   "date": "5/23/2025"
+  },
+  "Sterling": {
+   "clerk": "Jerri McCutchen",
+   "clerk_email": "jerri.mccutchen@co.sterling.tx.us",
+   "office_email": "",
+   "phone": "(325) 378-5191",
+   "page": 216,
+   "date": "5/23/2025"
+  },
+  "Stonewall": {
+   "clerk": "Holly McLaury",
+   "clerk_email": "holly.mclaury@stonewallcountytx.org",
+   "office_email": "",
+   "phone": "(940) 989-2272",
+   "page": 217,
+   "date": "5/23/2025"
+  },
+  "Sutton": {
+   "clerk": "Pam Thorp",
+   "clerk_email": "pam.thorp@co.sutton.tx.us",
+   "office_email": "",
+   "phone": "(325) 387-3815",
+   "page": 218,
+   "date": "5/23/2025"
+  },
+  "Swisher": {
+   "clerk": "C. J. Chasco",
+   "clerk_email": "cj.chasco@swisher-tx.org",
+   "office_email": "cdclerk@swisher-tx.org",
+   "phone": "(806) 995-3294",
+   "page": 219,
+   "date": "5/23/2025"
+  },
+  "Tarrant": {
+   "clerk": "Mary Louise Nicholson",
+   "clerk_email": "mlnicholson@tarrantcounty.com",
+   "office_email": "",
+   "phone": "(817) 884-1070",
+   "page": 220,
+   "date": "5/23/2025"
+  },
+  "Taylor": {
+   "clerk": "Brittany Pesrson",
+   "clerk_email": "brittany.pearson@taylorcounty.texas.gov",
+   "office_email": "",
+   "phone": "(325) 674-1202",
+   "page": 221,
+   "date": "5/23/2025"
+  },
+  "Terrell": {
+   "clerk": "Raeline Thompson",
+   "clerk_email": "raeline@co.terrell.tx.us",
+   "office_email": "",
+   "phone": "(432) 345-2391",
+   "page": 222,
+   "date": "5/23/2025"
+  },
+  "Terry": {
+   "clerk": "Kim Carter",
+   "clerk_email": "kcarter@terrycounty.org",
+   "office_email": "",
+   "phone": "(806) 637-8551",
+   "page": 223,
+   "date": "5/23/2025"
+  },
+  "Throckmorton": {
+   "clerk": "Dianna Moore",
+   "clerk_email": "dianna.moore@throckmortoncounty.org",
+   "office_email": "",
+   "phone": "(940) 849-8815",
+   "page": 224,
+   "date": "5/23/2025"
+  },
+  "Titus": {
+   "clerk": "Leslie Brosnan",
+   "clerk_email": "lbrosnan@co.titus.tx.us",
+   "office_email": "lbrosnan@co.titus.tx.us",
+   "phone": "(903) 577-6796",
+   "page": 225,
+   "date": "5/23/2025"
+  },
+  "Tom Green": {
+   "clerk": "Christina Ubando",
+   "clerk_email": "christina.ubando@co.tom-green.tx.us",
+   "office_email": "ccadmin@co.tom-green.tx.us",
+   "phone": "(325) 659-6553",
+   "page": 226,
+   "date": "5/23/2025"
+  },
+  "Travis": {
+   "clerk": "Dyana Limon-Mercado",
+   "clerk_email": "dyana.limon-mercado@traviscountytx.gov",
+   "office_email": "",
+   "phone": "(512) 854-9188",
+   "page": 227,
+   "date": "5/23/2025"
+  },
+  "Trinity": {
+   "clerk": "Shasta Bergman",
+   "clerk_email": "shasta.bergman@co.trinity.tx.us",
+   "office_email": "",
+   "phone": "(936) 642-1208",
+   "page": 228,
+   "date": "5/23/2025"
+  },
+  "Tyler": {
+   "clerk": "Donece Gregory",
+   "clerk_email": "dgregory.cc@co.tyler.tx.us",
+   "office_email": "",
+   "phone": "(409) 283-2281",
+   "page": 229,
+   "date": "5/23/2025"
+  },
+  "Upshur": {
+   "clerk": "Terri Ross",
+   "clerk_email": "terri.ross@countyofupshur.com",
+   "office_email": "",
+   "phone": "(903) 843-4015",
+   "page": 230,
+   "date": "5/23/2025"
+  },
+  "Upton": {
+   "clerk": "LaWanda McMurray",
+   "clerk_email": "lmcmurray@co.upton.tx.us",
+   "office_email": "lmcmurray@co.upton.tx.us",
+   "phone": "(432) 693-2861",
+   "page": 231,
+   "date": "5/23/2025"
+  },
+  "Uvalde": {
+   "clerk": "Donna M. Williams",
+   "clerk_email": "donna.williams@uvaldecounty.gov",
+   "office_email": "vromero@uvaldecounty.com",
+   "phone": "(830) 278-6614",
+   "page": 232,
+   "date": "5/23/2025"
+  },
+  "Val Verde": {
+   "clerk": "Teresa Esther Chapoy",
+   "clerk_email": "tchapoy@valverdecounty.texas.gov",
+   "office_email": "",
+   "phone": "(830) 774-7564",
+   "page": 233,
+   "date": "5/23/2025"
+  },
+  "Van Zandt": {
+   "clerk": "Susan Strickland",
+   "clerk_email": "sstrickland@vanzandtcounty.org",
+   "office_email": "countyclerk@vanzandtcounty.org",
+   "phone": "(903) 567-6503",
+   "page": 234,
+   "date": "5/23/2025"
+  },
+  "Victoria": {
+   "clerk": "Heidi Easley",
+   "clerk_email": "heasley@vctx.org",
+   "office_email": "",
+   "phone": "(361) 575-1478",
+   "page": 235,
+   "date": "5/23/2025"
+  },
+  "Walker": {
+   "clerk": "Kari French",
+   "clerk_email": "kfrench@co.walker.tx.us",
+   "office_email": "",
+   "phone": "(936) 436-4922",
+   "page": 236,
+   "date": "5/23/2025"
+  },
+  "Waller": {
+   "clerk": "Debbie Hollan",
+   "clerk_email": "d.hollan@wallercounty.us",
+   "office_email": "",
+   "phone": "(979) 826-7711",
+   "page": 237,
+   "date": "5/23/2025"
+  },
+  "Ward": {
+   "clerk": "Denise Valles",
+   "clerk_email": "denise.valles@wardcountytx.org",
+   "office_email": "",
+   "phone": "(432) 943-3294",
+   "page": 238,
+   "date": "5/23/2025"
+  },
+  "Washington": {
+   "clerk": "Nicholas Prenzler",
+   "clerk_email": "nprenzler@washingtoncountytx.gov",
+   "office_email": "",
+   "phone": "(979) 277-6200",
+   "page": 239,
+   "date": "5/23/2025"
+  },
+  "Webb": {
+   "clerk": "Margie Ramirez Ibarra",
+   "clerk_email": "mibarra@webbcountytx.gov",
+   "office_email": "mibarra@webbcountytx.gov",
+   "phone": "(956) 523-4266",
+   "page": 240,
+   "date": "5/23/2025"
+  },
+  "Wharton": {
+   "clerk": "Barbara Svatek",
+   "clerk_email": "barbara.svatek@co.wharton.tx.us",
+   "office_email": "",
+   "phone": "(979) 532-2381",
+   "page": 241,
+   "date": "5/23/2025"
+  },
+  "Wheeler": {
+   "clerk": "Margaret Dorman",
+   "clerk_email": "margaret.dorman@co.wheeler.tx.us",
+   "office_email": "",
+   "phone": "(806) 826-5544",
+   "page": 242,
+   "date": "5/23/2025"
+  },
+  "Wichita": {
+   "clerk": "Annette C. Stanley",
+   "clerk_email": "annette.stanley@co.wichita.tx.us",
+   "office_email": "annette.stanley@co.wichita.tx.us",
+   "phone": "(940) 766-8195",
+   "page": 243,
+   "date": "5/23/2025"
+  },
+  "Wilbarger": {
+   "clerk": "Jana Kennon",
+   "clerk_email": "jkennon@co.wilbarger.tx.us",
+   "office_email": "jkennon@co.wilbarger.tx.us",
+   "phone": "(940) 552-5486",
+   "page": 244,
+   "date": "5/23/2025"
+  },
+  "Willacy": {
+   "clerk": "Susana Garza",
+   "clerk_email": "susan.garza@co.willacy.tx.us",
+   "office_email": "",
+   "phone": "(956) 689-2710",
+   "page": 245,
+   "date": "5/23/2025"
+  },
+  "Williamson": {
+   "clerk": "Nancy E. Rister",
+   "clerk_email": "nrister@wilco.org",
+   "office_email": "nrister@wilco.org",
+   "phone": "(512) 943-1515",
+   "page": 246,
+   "date": "5/23/2025"
+  },
+  "Wilson": {
+   "clerk": "Genevieve Martinez",
+   "clerk_email": "gmartinez@wilsoncountytx.gov",
+   "office_email": "countyclerk@wilsoncountytx.gov",
+   "phone": "(830) 393-7308",
+   "page": 247,
+   "date": "5/23/2025"
+  },
+  "Winkler": {
+   "clerk": "Pam Greene",
+   "clerk_email": "pgreene@co.winkler.tx.us",
+   "office_email": "",
+   "phone": "(432) 586-3401",
+   "page": 248,
+   "date": "5/23/2025"
+  },
+  "Wise": {
+   "clerk": "Blanca Tuma",
+   "clerk_email": "countyclerk@co.wise.tx.us",
+   "office_email": "countyclerk@co.wise.tx.us",
+   "phone": "(940) 627-3351",
+   "page": 249,
+   "date": "5/23/2025"
+  },
+  "Wood": {
+   "clerk": "Kelley Price",
+   "clerk_email": "kprice@mywoodcounty.com",
+   "office_email": "kprice@mywoodcounty.com",
+   "phone": "(903) 763-2711",
+   "page": 250,
+   "date": "5/23/2025"
+  },
+  "Yoakum": {
+   "clerk": "Summer L. Lovelace",
+   "clerk_email": "slovelace@yoakumcounty.org",
+   "office_email": "",
+   "phone": "(806) 456-7491",
+   "page": 251,
+   "date": "5/23/2025"
+  },
+  "Young": {
+   "clerk": "Tina Gilliam",
+   "clerk_email": "t.gilliam@youngcounty.org",
+   "office_email": "t.gilliam@youngcounty.org",
+   "phone": "(940) 549-8432",
+   "page": 252,
+   "date": "5/23/2025"
+  },
+  "Zapata": {
+   "clerk": "Mary Jayne Villarreal-Bonoan",
+   "clerk_email": "mjbonoancc2007@hotmail.com",
+   "office_email": "zapataclerk@yahoo.com",
+   "phone": "(956) 765-9915",
+   "page": 253,
+   "date": "5/23/2025"
+  },
+  "Zavala": {
+   "clerk": "Michelle Urrabazo",
+   "clerk_email": "coclerk@zavalacounty.org",
+   "office_email": "coclerk@zavalacounty.org",
+   "phone": "(830) 374-2331",
+   "page": 254,
+   "date": "5/23/2025"
+  }
+ }
+}

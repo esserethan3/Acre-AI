@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 258,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Russell, C L",
+   "grantor": "E. B. Dickinson",
+   "kind": "Rel V.L.",
+   "inst_date": "3 1 48",
+   "file_date": "3 15 48",
+   "file_time": "",
+   "book": "55",
+   "page": "51",
+   "remarks": "S/2 Sec 1, Blk 37, T-1N"
+  },
+  {
+   "grantee": "Ruth, Estate of, Elizabeth K.",
+   "grantor": "C.C. of Affidavit",
+   "kind": "Affi",
+   "inst_date": "3 18 48",
+   "file_date": "3 27 48",
+   "file_time": "",
+   "book": "54",
+   "page": "395",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ruth, Estate of, Elizabeth K.",
+   "grantor": "C.C. of Affidavit",
+   "kind": "Affi",
+   "inst_date": "3 18 48",
+   "file_date": "3 27 48",
+   "file_time": "",
+   "book": "54",
+   "page": "396",
+   "remarks": ""
+  },
+  {
+   "grantee": "Russell, C. L.",
+   "grantor": "M. L. Koonce, et ux",
+   "kind": "2 C D",
+   "inst_date": "11 15 49",
+   "file_date": "12 1 49",
+   "file_time": "",
+   "book": "57",
+   "page": "13",
+   "remarks": "NE/4 Sec 10, Blk 36, T1N; 160 acres"
+  },
+  {
+   "grantee": "Russell, C. L.",
+   "grantor": "E. B. Dickenson",
+   "kind": "Rel V.L.",
+   "inst_date": "11 17 49",
+   "file_date": "12 1 49",
+   "file_time": "",
+   "book": "57",
+   "page": "15",
+   "remarks": "NE/4 Sec 10, Blk 36, T1N"
+  },
+  {
+   "grantee": "Rutherford, P. R.",
+   "grantor": "Leland Davison",
+   "kind": "Assign O&G L",
+   "inst_date": "10 17 49",
+   "file_date": "12 13 49",
+   "file_time": "",
+   "book": "17",
+   "page": "196",
+   "remarks": "W/2 Sec 24, Blk 34, T3N"
+  },
+  {
+   "grantee": "Russell, Watkins",
+   "grantor": "R.D. & J.M. Burkeson",
+   "kind": "W.D.",
+   "inst_date": "4 28 50",
+   "file_date": "8 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "123",
+   "remarks": "Lots 1 & 14, B-1, Burkeson Addition"
+  },
+  {
+   "grantee": "Russell, Mrs. C. L.",
+   "grantor": "E. B. Dickenson",
+   "kind": "Roy D",
+   "inst_date": "10 10 50",
+   "file_date": "10 16 50",
+   "file_time": "",
+   "book": "60",
+   "page": "27",
+   "remarks": "Sec 44, Blk 37, T-1N; Sec 5, Blk 37, T-1S"
+  },
+  {
+   "grantee": "Russell, C. L.",
+   "grantor": "E. B. Dickenson",
+   "kind": "Rel V.L.",
+   "inst_date": "12 1 49",
+   "file_date": "10 26 50",
+   "file_time": "",
+   "book": "59",
+   "page": "460",
+   "remarks": "S/2 Sec 1, B-37, T-1N"
+  },
+  {
+   "grantee": "Rusk County",
+   "grantor": "The State of Texas",
+   "kind": "Deed of Acquisition",
+   "inst_date": "11 6 50",
+   "file_date": "11 8 50",
+   "file_time": "",
+   "book": "59",
+   "page": "501",
+   "remarks": "Survey 321, Rusk Co. School Land; 3.4 acres"
+  },
+  {
+   "grantee": "Ruppe, Joseph B.",
+   "grantor": "W. T. Epley, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "2 12 51",
+   "file_date": "3 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "605",
+   "remarks": "SE/4, Sec 31, B-36, T-2N"
+  },
+  {
+   "grantee": "Ruppe, Joseph B.",
+   "grantor": "E. Price, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "2 12 51",
+   "file_date": "3 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "609",
+   "remarks": "S/2, Sec 7, B-36, T-2N"
+  },
+  {
+   "grantee": "Ruppe, Joseph B.",
+   "grantor": "Edmund Lom, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "2 12 51",
+   "file_date": "3 7 51",
+   "file_time": "",
+   "book": "20",
+   "page": "627",
+   "remarks": "SW/4, Sec 20, B-36, T-2N"
+  },
+  {
+   "grantee": "Russell, et vir, Martha",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O&G L",
+   "inst_date": "3 1 51",
+   "file_date": "4 24 51",
+   "file_time": "",
+   "book": "21",
+   "page": "524",
+   "remarks": "NE/4, Sec 17, B-37, T-2N"
+  },
+  {
+   "grantee": "Russell, Martha",
+   "grantor": "Wat Russell",
+   "kind": "W.D.",
+   "inst_date": "7 16 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "362",
+   "remarks": "Lots 1 & 14, B-1, Burkeson Addn"
+  },
+  {
+   "grantee": "Rutter, Jr, A. W.",
+   "grantor": "J. Hugh Liedtke, et al",
+   "kind": "Roy D.",
+   "inst_date": "9 1 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "237",
+   "remarks": "W/2, Sec 41, B-37, T-1N"
+  }
+ ],
+ "notes": "Page 97, Reverse General Index to Deeds, Martin County, Texas. Handwritten entries are partly hard to read; remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1813,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

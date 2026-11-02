@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 164,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gering, Marcia Steiner",
+   "grantor": "Ruth Qualls",
+   "kind": "Deed",
+   "inst_date": "11 16 82",
+   "file_date": "11 17 82",
+   "file_time": "",
+   "book": "222",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Girdley, etal, Virginia L.",
+   "grantor": "K.A. Freeman d/b/a Tahoe Oil & Cattle Co",
+   "kind": "Assign of O&G L",
+   "inst_date": "2 15 83",
+   "file_date": "2 16 83",
+   "file_time": "",
+   "book": "225",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Girdley, etal, Virginia L.",
+   "grantor": "K.A. Freeman dba Tahoe Oil & Cattle Co.",
+   "kind": "Assign of O&G L",
+   "inst_date": "4 29 83",
+   "file_date": "5 16 83",
+   "file_time": "",
+   "book": "228",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Girdley, etal, Virginia L.",
+   "grantor": "Tahoe Oil & Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "4 20 83",
+   "file_date": "5 16 83",
+   "file_time": "",
+   "book": "228",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Girdley, etal, Virginia L.",
+   "grantor": "K.A. Freeman d/b/a Tahoe Oil & Cattle Co",
+   "kind": "Assign of O&G L",
+   "inst_date": "9 1 83",
+   "file_date": "9 1 83",
+   "file_time": "",
+   "book": "231",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Geran, etal, Cary F.",
+   "grantor": "High Plain Explor. Inc.",
+   "kind": "Assign of O&R",
+   "inst_date": "11 4 83",
+   "file_date": "11 9 83",
+   "file_time": "",
+   "book": "233",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Girdley, et al, Chris",
+   "grantor": "Doug Tull d/b/a Tull Oil + Gas Co.",
+   "kind": "Assign. O+G Lse",
+   "inst_date": "12 29 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "608",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Divens, Betty Alsup",
+   "grantor": "Emma Katherine Alsup",
+   "kind": "P.O.A.",
+   "inst_date": "1 26 84",
+   "file_date": "2 6 84",
+   "file_time": "",
+   "book": "237",
+   "page": "13",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 37, Reverse General Index to Deeds, Martin County, Texas. First line (Monty J., marked Error and struck through) omitted. Another struck-through line (Getty Oil Co / Mark Hobson?, 7 18 83, filed 8 3 83, book 230 page 395) marked Error in margin, omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 977,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

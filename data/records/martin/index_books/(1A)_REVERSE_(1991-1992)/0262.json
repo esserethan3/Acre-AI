@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 262,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tate, Newell",
+   "grantor": "Lindsay Credit Corporation",
+   "kind": "Release of Equip. Disclaimer",
+   "inst_date": "5 17 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "679",
+   "remarks": "In Re; See Record"
+  },
+  {
+   "grantee": "Tate, Newell",
+   "grantor": "Lindsay Credit Corporation",
+   "kind": "Release of Equip. Disclaimer",
+   "inst_date": "5 17 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "680",
+   "remarks": "In Re; See Record"
+  },
+  {
+   "grantee": "Tate, Newell",
+   "grantor": "Lindsay Credit Corporation",
+   "kind": "Release of Equip. Disclaimer",
+   "inst_date": "5 17 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "682",
+   "remarks": "In Re; See Record"
+  },
+  {
+   "grantee": "Taylor, et al, Mary Ann Glass",
+   "grantor": "Mary Ann Glass Taylor, Indep Co-Exec, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "6 15 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, et al, Jo Ann, Trustee",
+   "grantor": "Rogers H. Davis, et ux",
+   "kind": "Conveyance",
+   "inst_date": "6 1 91",
+   "file_date": "6 26 91",
+   "file_time": "",
+   "book": "7",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tatum, Jr., M.D., G. Douglas",
+   "grantor": "Team Bank Successor, et al",
+   "kind": "Release of Lien",
+   "inst_date": "7 12 91",
+   "file_date": "7 18 91",
+   "file_time": "",
+   "book": "8",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Takamine, et al, Robert K.",
+   "grantor": "Catherines-Takamune Joint Venture, et al",
+   "kind": "Assign & Slip. Int.",
+   "inst_date": "8 1 78",
+   "file_date": "10 15 91",
+   "file_time": "",
+   "book": "11",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tate, et al, Charles David",
+   "grantor": "O'Neill Properties, Ltd. et al",
+   "kind": "Pooling Design.",
+   "inst_date": "9 30 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tate, et al, Charles David",
+   "grantor": "Charles David Tate, et al",
+   "kind": "Pooling Design.",
+   "inst_date": "9 30 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "640",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tate, et al, Charles David",
+   "grantor": "MGM Oil Company",
+   "kind": "Pooling Design.",
+   "inst_date": "9 30 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, Steve",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "Contract of Sale and Purchase",
+   "inst_date": "10 26 92",
+   "file_date": "11 6 92",
+   "file_time": "",
+   "book": "23",
+   "page": "479",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas; page number 27. Columns include Description of Land, No. of Acres or Lot or Blk (blank). Filing time columns absent. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1235,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

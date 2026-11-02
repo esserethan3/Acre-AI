@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 411,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Trinity Production Co",
+   "grantor": "Bruce I Pearson, et al",
+   "kind": "Rcty & OGJML",
+   "inst_date": "10 1 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Triax Oil & Gas, Inc",
+   "grantor": "John R. Parish",
+   "kind": "assign of OJGL",
+   "inst_date": "11 4 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Triax Oil & Gas, Inc",
+   "grantor": "John R. Parish",
+   "kind": "assign of OJGL",
+   "inst_date": "11 4 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tamarack Petroleum Co, Inc",
+   "grantor": "Mildred M Reynolds, Ind. & Gen, etal",
+   "kind": "OGJML",
+   "inst_date": "11 18 81",
+   "file_date": "11 19 81",
+   "file_time": "",
+   "book": "212",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tamarack, Petro, Co Inc, et al",
+   "grantor": "Tamarack Petro Co Inc, et al",
+   "kind": "amend acqu",
+   "inst_date": "10 7 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "easement",
+   "inst_date": "8 14 81",
+   "file_date": "12 4 81",
+   "file_time": "",
+   "book": "212",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas City Refining Inc, et al",
+   "grantor": "R K Petroleum Corp",
+   "kind": "assign of ent in OJGL",
+   "inst_date": "7 1 80",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co",
+   "grantor": "Jack O. McCall, Trustee",
+   "kind": "Release of OJGL",
+   "inst_date": "12 11 81",
+   "file_date": "12 25 81",
+   "file_time": "",
+   "book": "212",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co",
+   "grantor": "Jack O. McCall, Trustee",
+   "kind": "Part assign of OGJML",
+   "inst_date": "12 11 81",
+   "file_date": "12 25 81",
+   "file_time": "",
+   "book": "212",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Transco Exploration Co, et al",
+   "grantor": "McCormick Properties Inc, etal",
+   "kind": "amend of assign",
+   "inst_date": "10 14 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "2/00 Oil Company",
+   "grantor": "M.M. Casey et al",
+   "kind": "OGJML",
+   "inst_date": "8 28 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co",
+   "grantor": "W. W. LaForce, Jr",
+   "kind": "assign of overriding Royalty Int",
+   "inst_date": "10 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co",
+   "grantor": "John D Swallow",
+   "kind": "assign of overriding Royalty Int",
+   "inst_date": "12 21 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "171",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81 handwritten top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1378,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

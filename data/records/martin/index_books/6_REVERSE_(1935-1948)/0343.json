@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 343,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wren, Rebecca A Est",
+   "grantor": "Jimmie Wren",
+   "kind": "Cert-Copy Rec.",
+   "inst_date": "Apr 15 1937",
+   "file_date": "June 12 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "45",
+   "remarks": "See Record Sec 27, Blk 38 Top 7N"
+  },
+  {
+   "grantee": "Wylie, Allan Executor",
+   "grantor": "Wm. O. Gilman",
+   "kind": "Cert-Copy Probate",
+   "inst_date": "6 26 31",
+   "file_date": "12 14 ",
+   "file_time": "",
+   "book": "",
+   "page": "546",
+   "remarks": "SE/4 Sec 9-36-1S"
+  },
+  {
+   "grantee": "Wright, C. A.",
+   "grantor": "Humble Oil",
+   "kind": "Rel O.L.",
+   "inst_date": "4 8 38",
+   "file_date": "",
+   "file_time": "",
+   "book": "4",
+   "page": "434",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wren, L. A.",
+   "grantor": "Lewis Dorman",
+   "kind": "J.C.D.",
+   "inst_date": "7 19 41",
+   "file_date": "8 14 41",
+   "file_time": "",
+   "book": "46",
+   "page": "282",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyche, O. W.",
+   "grantor": "E. Price, et al",
+   "kind": "Quit C.D.",
+   "inst_date": "8 15 42",
+   "file_date": "10 30 42",
+   "file_time": "",
+   "book": "47",
+   "page": "573-4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, J. D.",
+   "grantor": "J. K. Barfield, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 30 42",
+   "file_date": "11 15 43",
+   "file_time": "",
+   "book": "48",
+   "page": "1045-36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Claude",
+   "grantor": "J. E. & L. E. Moben",
+   "kind": "O.L.",
+   "inst_date": "11 29 43",
+   "file_date": "7 16 45",
+   "file_time": "",
+   "book": "10",
+   "page": "39-21",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wright, Della Slaughter",
+   "grantor": "Richfield Oil Co.",
+   "kind": "Rel O&G",
+   "inst_date": "7 19 45",
+   "file_date": "7 16 45",
+   "file_time": "",
+   "book": "12",
+   "page": "220-240",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wright, Roy et ux",
+   "grantor": "Jack Jones",
+   "kind": "W.D.",
+   "inst_date": "9 15 45",
+   "file_date": "12 31 45",
+   "file_time": "",
+   "book": "53",
+   "page": "67-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wright, Hobert L.",
+   "grantor": "W. S. McDonald",
+   "kind": "W.D.",
+   "inst_date": "12 31 45",
+   "file_date": "12 31 45",
+   "file_time": "",
+   "book": "52",
+   "page": "228-29",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wright, Hobert L.",
+   "grantor": "B. D. Garrett",
+   "kind": "W.D.",
+   "inst_date": "12 31 45",
+   "file_date": "1 5 46",
+   "file_time": "",
+   "book": "52",
+   "page": "229-30",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wright, Roy",
+   "grantor": "Calvin Baker, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 19 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "50",
+   "page": "631-33",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wright, Hobert L.",
+   "grantor": "W. S. McDonald",
+   "kind": "V.L.",
+   "inst_date": "8 23 46",
+   "file_date": "8 23 46",
+   "file_time": "",
+   "book": "53",
+   "page": "108-109",
+   "remarks": "(160 acres) NE/4 Sec 45, Blk 35, T1N-T&P"
+  },
+  {
+   "grantee": "Wright, J. D.",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O&G L",
+   "inst_date": "6 23 47",
+   "file_date": "6 28 47",
+   "file_time": "",
+   "book": "12",
+   "page": "609",
+   "remarks": "und. 1/5 int in SE/4 Sec 34 Blk 35 T 1N"
+  },
+  {
+   "grantee": "Wright, Homer C. et al",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O+G L",
+   "inst_date": "9 25 47",
+   "file_date": "10 4 47",
+   "file_time": "",
+   "book": "13",
+   "page": "155",
+   "remarks": "und. 1/5 int. SE/4 Sec 34, Blk 35 T 1N"
+  },
+  {
+   "grantee": "Wright, Chester L.",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O+G L",
+   "inst_date": "9 23 47",
+   "file_date": "10 4 47",
+   "file_time": "",
+   "book": "13",
+   "page": "154-5",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 37, General Index to Deeds - Grantees, Martin County, Texas. Two lines for Della Slaughter Wright (Richfield Oil Co., Rel O&G, book 12 pp 220 and 241) are struck through and omitted. Some values are hard to read; the filing date column has multiple stacked values.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1715,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NvWKYNkue6ymz8Zzq7D3nF"
+ },
+ "read": "2026-10-15 15:33"
+}

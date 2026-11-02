@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 396,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Urbina, et al, Josefina Sr., Agent & A-I-F, Ey Ind. Exec.",
+   "kind": "O,G&M Lse",
+   "inst_date": "3 22 79",
+   "file_date": "5 16 79",
+   "file_time": "",
+   "book": "185",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laguna Petroleum Co.",
+   "grantor": "Usry, et al, Est. of H. B., decd, Ey Ind. Exec.",
+   "kind": "O,G&M Lse",
+   "inst_date": "9 5 79",
+   "file_date": "10 4 79",
+   "file_time": "",
+   "book": "188",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laguna Petroleum Co.",
+   "grantor": "Usry, et al, Est. of Clara, decd, Ey Ind. Exec.",
+   "kind": "O,G&M Lse",
+   "inst_date": "9 5 79",
+   "file_date": "10 4 79",
+   "file_time": "",
+   "book": "188",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Urbina, et al, Hilario",
+   "kind": "O,G&M Lse",
+   "inst_date": "3 28 80",
+   "file_date": "4 1 80",
+   "file_time": "",
+   "book": "195",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Usry, Clara, Decd.",
+   "kind": "Probate",
+   "inst_date": "1 14 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Usry, Clara, Decd.",
+   "kind": "Inheritance Tax Ex. Dec. No Tax Due",
+   "inst_date": "1 10 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Usry, Hiram Bertle, Decd.",
+   "kind": "Probate",
+   "inst_date": "1 7 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Usry, Hiram Bertle, Decd. Ey Ind. Exec.",
+   "kind": "Inheritance Tax Ex. Dec. No Tax Due",
+   "inst_date": "1 10 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorotheil Garner",
+   "grantor": "Usry, et al, Est. of Hiram Bertle, decd, Ey Ind. Exec.",
+   "kind": "WD",
+   "inst_date": "6 18 80",
+   "file_date": "6 27 80",
+   "file_time": "",
+   "book": "198",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorotheil Garner",
+   "grantor": "Usry, et al, Est. of Clara, decd, Ey Ind. Exec.",
+   "kind": "WD",
+   "inst_date": "6 18 80",
+   "file_date": "6 27 80",
+   "file_time": "",
+   "book": "198",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcus L. Oquin",
+   "grantor": "Urbina, et al, Josefina White, Ey Sr., A-I-F",
+   "kind": "O,G&M Lse",
+   "inst_date": "9 24 80",
+   "file_date": "12 1 80",
+   "file_time": "",
+   "book": "202",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcus L. Oquin",
+   "grantor": "Urbina, et al, Josefina White",
+   "kind": "O,G&M Lse",
+   "inst_date": "9 24 80",
+   "file_date": "12 1 80",
+   "file_time": "",
+   "book": "202",
+   "page": "264",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas. Rest of page blank. Handwriting is hard to read; some names (Urbina/Usry) and annotations are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1393,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

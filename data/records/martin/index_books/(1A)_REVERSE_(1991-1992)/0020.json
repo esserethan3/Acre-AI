@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 20,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bolding, et al, Lloyd",
+   "grantor": "Walter Exploration, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 1 91",
+   "file_date": "12 23 91",
+   "file_time": "",
+   "book": "13",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, George N.",
+   "grantor": "William Krueger",
+   "kind": "Correction Part Assign.",
+   "inst_date": "10 15 79",
+   "file_date": "2 4 92",
+   "file_time": "",
+   "book": "14",
+   "page": "394",
+   "remarks": "See Record; RE-"
+  },
+  {
+   "grantee": "Bolton, et al, H. Ross",
+   "grantor": "William J. Krueger, et al.",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton Family Trust A, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, Janet E., Trustee",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton Family Trust A, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assignmnt O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, Janet E., Trustee",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assignmnt O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton Family Trust A, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, Janet E., Trustee",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton Family Trust A, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assignmnt O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, Janet E., Trustee",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton Family Trust A, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, Janet E., Trustee",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolzer, E. Perry",
+   "grantor": "Brazos Operating Company",
+   "kind": "Assign Int OG&ML",
+   "inst_date": "6 1 92",
+   "file_date": "6 23 92",
+   "file_time": "",
+   "book": "19",
+   "page": "392",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolzer, E. Perry",
+   "grantor": "Brazos Operating Company",
+   "kind": "Assign Int OG&ML",
+   "inst_date": "6 1 92",
+   "file_date": "6 23 92",
+   "file_time": "",
+   "book": "19",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolzer, E. Perry",
+   "grantor": "Casa Energy, Inc.",
+   "kind": "Assign Int OG&ML",
+   "inst_date": "6 1 92",
+   "file_date": "6 23 92",
+   "file_time": "",
+   "book": "19",
+   "page": "400",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolzer, E. Perry",
+   "grantor": "Casa Energy, Inc.",
+   "kind": "Assign Int OG&ML",
+   "inst_date": "6 1 92",
+   "file_date": "6 23 92",
+   "file_time": "",
+   "book": "19",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, H. Ross, Jr.",
+   "grantor": "Bank One Texas, N.A., fka The Deposit Ins. Bridge Bank, N.A., assignee, et al",
+   "kind": "Release of Lien",
+   "inst_date": "6 10 92",
+   "file_date": "6 24 92",
+   "file_time": "",
+   "book": "19",
+   "page": "439",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Columns: Grantee (surname, given), Grantor, Description of Land, No. of Acres, Kind of Instrument, dates, Book, Page. Remaining lines blank. Surname spellings of Bolzer/Bolger uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1963,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

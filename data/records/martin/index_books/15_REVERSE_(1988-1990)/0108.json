@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 108,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Energy Development Corp, et al",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assignment O&G L",
+   "inst_date": "8 25 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release O&G L",
+   "inst_date": "9 10 90",
+   "file_date": "9 11 90",
+   "file_time": "",
+   "book": "322",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp, et al",
+   "grantor": "Exxon Corp, et al",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Company, U.S.A. et al Ag & Alf, a div. of Enron Corp.",
+   "grantor": "Exxon Corp, et al",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enron Gas Processing Co.,",
+   "grantor": "R. J. Shorter",
+   "kind": "Pipeline Easement",
+   "inst_date": "7 19 90",
+   "file_date": "9 27 90",
+   "file_time": "",
+   "book": "323",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enron Corp, et al",
+   "grantor": "R. J. Shorter",
+   "kind": "Pipeline Easement",
+   "inst_date": "7 19 90",
+   "file_date": "9 27 90",
+   "file_time": "",
+   "book": "323",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enexy, Inc.",
+   "grantor": "Ruthco, Inc.",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "3 1 89",
+   "file_date": "9 28 90",
+   "file_time": "",
+   "book": "323",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Entercorp Resources, Inc.",
+   "grantor": "Rosewood Resources, Inc.",
+   "kind": "Assign O/R",
+   "inst_date": "9 1 90",
+   "file_date": "10 5 90",
+   "file_time": "",
+   "book": "323",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Esperanza Energy Corp, etal (successor to Francis E. LeJeune who was succ. to Enron Oil Corp)",
+   "grantor": "Francis E. LeJeune, Jr., etal",
+   "kind": "Corr Assign & B.O.S.",
+   "inst_date": "3 1 90",
+   "file_date": "10 5 90",
+   "file_time": "",
+   "book": "323",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Esperanza Energy Corp, etal, a/k/a Corp",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Ratif O&G L",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "Robert F. Brown, Indiv. & Trustee, et al",
+   "kind": "Ratification O&G & ML",
+   "inst_date": "8 13 90",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "Richard S. Anderson",
+   "kind": "Quitclaim Deed",
+   "inst_date": "8 22 90",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "Gregory Warren Madison",
+   "kind": "Quitclaim Deed",
+   "inst_date": "9 4 90",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "648",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp, et al",
+   "grantor": "RK Petroleum Corp, etal",
+   "kind": "Correction of Assign.",
+   "inst_date": "5 17 90",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enn Nominee Partnership Co, et al",
+   "grantor": "Enn Nominee Partnership Co, etal",
+   "kind": "Assign & BOS",
+   "inst_date": "9 1 90",
+   "file_date": "10 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp, etal",
+   "grantor": "First City, Texas-Midland N.A.",
+   "kind": "Subordin. Agree.",
+   "inst_date": "10 26 90",
+   "file_date": "11 5 90",
+   "file_time": "",
+   "book": "324",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "FAEE Enterprises, etal",
+   "kind": "Rat. of OG & ML",
+   "inst_date": "10 15 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "First City, Texas-Midland, N.A.",
+   "kind": "Subordination Agreement",
+   "inst_date": "10 30 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon, U.S.A.",
+   "grantor": "Adobe Resources Corp.",
+   "kind": "Part. assign O&G L",
+   "inst_date": "7 23 90",
+   "file_date": "11 28 90",
+   "file_time": "",
+   "book": "324",
+   "page": "678",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corporation",
+   "grantor": "Robert F. Brown, Individually and Trustee, etal",
+   "kind": "Road Easement",
+   "inst_date": "11 16 90",
+   "file_date": "12 17 90",
+   "file_time": "",
+   "book": "325",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "Robert F. Brown, Ind. & Trustee, etal",
+   "kind": "Corr. Ratif. OG & ML",
+   "inst_date": "11 30 90",
+   "file_date": "12 19 90",
+   "file_time": "",
+   "book": "325",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enron Corp, etal",
+   "grantor": "Enron Corp, etal",
+   "kind": "Conveyance Assign B.O.S.",
+   "inst_date": "12 31 90",
+   "file_date": "12 31 90",
+   "file_time": "",
+   "book": "325",
+   "page": "767",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 99. The Description column reads 'See Record' on every line and is placed in remarks. Handwriting is hard to read in places, so some names and instrument kinds are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2393,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

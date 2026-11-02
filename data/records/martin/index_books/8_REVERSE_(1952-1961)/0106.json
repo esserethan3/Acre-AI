@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 106,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Epley, Lenorah B.",
+   "grantor": "Lonestar Producing Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "1 29 59",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "30",
+   "page": "222",
+   "remarks": "NW/4 Sec. 2, B-36, T-1S; 80 acres"
+  },
+  {
+   "grantee": "Epley, et al, Lenorah B.",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "7 28 59",
+   "file_date": "8 7 59",
+   "file_time": "",
+   "book": "31",
+   "page": "86",
+   "remarks": "SE/4, Sec. 6, Blk 36 1N; SW/4, Sec. 9, 36 1N"
+  },
+  {
+   "grantee": "Epley, et al, J. F. & Wife",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "7 28 59",
+   "file_date": "8 7 59",
+   "file_time": "",
+   "book": "31",
+   "page": "86",
+   "remarks": "SE/4, NW/4 Sec. 7-36-1N"
+  },
+  {
+   "grantee": "Epley, et al, J. F.",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "9 28 59",
+   "file_date": "10 8 59",
+   "file_time": "",
+   "book": "31",
+   "page": "169",
+   "remarks": "NW/4 Sec. 15, B-36, T-1N"
+  },
+  {
+   "grantee": "Epley, et al, Mrs. Lenorah B.",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "9 28 59",
+   "file_date": "10 8 59",
+   "file_time": "",
+   "book": "31",
+   "page": "169",
+   "remarks": "NW/4 Sec. 6, B-36, T-1N & S/2; NW/4 Sec. 17, B-36, T-1N"
+  },
+  {
+   "grantee": "Equinoua, Candelaria",
+   "grantor": "Jose Valencia",
+   "kind": "W.D.",
+   "inst_date": "7 27 59",
+   "file_date": "1 27 60",
+   "file_time": "",
+   "book": "81",
+   "page": "305",
+   "remarks": "W 80 ft. Lot 12, B-78, Stanton"
+  },
+  {
+   "grantee": "Epley, et al, Lenorah B.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "3 21 60",
+   "file_date": "4 29 60",
+   "file_time": "",
+   "book": "32",
+   "page": "84",
+   "remarks": "NE/4 Sec. 6, B-36, T-1N"
+  },
+  {
+   "grantee": "Epley, Ilamae Son, Trustee, et al",
+   "grantor": "Eva Joyner",
+   "kind": "Min. D.",
+   "inst_date": "4 18 60",
+   "file_date": "5 3 60",
+   "file_time": "",
+   "book": "82",
+   "page": "142",
+   "remarks": "NW/4 of SW/4 Sec. 24, B-36, T-1S"
+  },
+  {
+   "grantee": "Epley, et al, Lenorah B.",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "4 28 60",
+   "file_date": "5 16 60",
+   "file_time": "",
+   "book": "32",
+   "page": "132",
+   "remarks": "NE/4, SW/4 Sec. 7, B-36, T-1N; SW/4 Sec. 6, B-36, T-1N"
+  },
+  {
+   "grantee": "Equinoua, et ux, Mike",
+   "grantor": "Catholic Bishop, John L. Markovsky",
+   "kind": "W.D.",
+   "inst_date": "10 7 59",
+   "file_date": "5 28 60",
+   "file_time": "",
+   "book": "82",
+   "page": "314",
+   "remarks": "Lot 7, B-78, Stanton"
+  },
+  {
+   "grantee": "Epley, et al, Lenorah B. & J. F., et ux",
+   "grantor": "Lenorah B. Epley, et al",
+   "kind": "Stipulation",
+   "inst_date": "7 21 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "563",
+   "remarks": "see Record"
+  },
+  {
+   "grantee": "Epley, et al, James Fillmore, Jr. & John Edwards, 2nd",
+   "grantor": "Lenorah B. Epley, et al",
+   "kind": "Stipulation",
+   "inst_date": "7 21 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "563",
+   "remarks": ""
+  },
+  {
+   "grantee": "Epley, et al, James Fillmore, Jr. & John Edwards, 2nd",
+   "grantor": "Lenorah B. Epley, et al",
+   "kind": "Stipulation",
+   "inst_date": "7 10 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "568",
+   "remarks": ""
+  },
+  {
+   "grantee": "Epley, et al, Lenorah B. & J. F., et ux",
+   "grantor": "Lenorah B. Epley, et al",
+   "kind": "Stipulation",
+   "inst_date": "7 10 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "568",
+   "remarks": ""
+  },
+  {
+   "grantee": "Epley, et al, Lenorah B. & J. F., et ux",
+   "grantor": "Lenorah B. Epley, et al",
+   "kind": "Stipulation",
+   "inst_date": "8 22 61",
+   "file_date": "9 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "108",
+   "remarks": ""
+  },
+  {
+   "grantee": "Epley, J. F., et al",
+   "grantor": "Lenorah B. Epley, et al",
+   "kind": "Stipulation",
+   "inst_date": "8 22 61",
+   "file_date": "9 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "108",
+   "remarks": ""
+  },
+  {
+   "grantee": "Epley, Lenorah B. & J. F., et ux",
+   "grantor": "Union Texas Natural Gas Corp.",
+   "kind": "Rel O&G L",
+   "inst_date": "6 19 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "86",
+   "page": "48",
+   "remarks": "SE/4 Sec. 44, B-36, T-2N"
+  },
+  {
+   "grantee": "Erwin, Curtis, Jr.",
+   "grantor": "Dudley H. Snyder, Jr., et al",
+   "kind": "Deed",
+   "inst_date": "10 25 61",
+   "file_date": "12 27 61",
+   "file_time": "",
+   "book": "87",
+   "page": "140",
+   "remarks": "Sec. 25, 26, 35 & N/2 Sec. 36, B-37, T-1S; 2840 acres"
+  },
+  {
+   "grantee": "Erwin, Curtis, Jr.",
+   "grantor": "Dudley H. Snyder, Jr., et al",
+   "kind": "Rel",
+   "inst_date": "11 24 61",
+   "file_date": "12 27 61",
+   "file_time": "",
+   "book": "87",
+   "page": "145",
+   "remarks": "Sec. 25, 26, 35 & N/2 Sec. 36, B-37, T-1S; 2840 acres"
+  }
+ ],
+ "notes": "Page 9, Reverse General Index to Deeds, Martin County, Texas. One line (Epley, Lenorah B. + J. F., et ux; grantor H. L. Harrison, Jr.; inst. date 9 19 60) is struck through and omitted. Several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2406,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

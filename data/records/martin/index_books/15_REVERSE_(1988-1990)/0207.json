@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 207,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kleinwatcher, et al, Paul J.",
+   "grantor": "Adobe Drilling Prog. 1973 Ltd, etal",
+   "kind": "Convey. Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 91; heading 'Reverse General Index to Deeds \u2014 Martin County, Texas'. The first line (Knox, Gordon L., grantor Knox Industries, Inc., Convey., inst 8 2 90, filed 8 2 90, book 321 page 715) is struck through and marked 'Error' in the margin and in the book/page column, so it is omitted. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 262,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

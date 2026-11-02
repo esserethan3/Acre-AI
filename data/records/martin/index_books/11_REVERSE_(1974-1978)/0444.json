@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 444,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zinn, Houston Jr.",
+   "grantor": "John L. Coy",
+   "kind": "Release of D.T.",
+   "inst_date": "5 29 74",
+   "file_date": "5 29 74",
+   "file_time": "",
+   "book": "155",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zimmerman, et al, Johnnie, Indiv. & Indep. Exec.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Rel. O&G L.",
+   "inst_date": "12 16 75",
+   "file_date": "12 19 75",
+   "file_time": "",
+   "book": "165",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zimmerman, et al, Est. of H.M. Dec'd.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Rel. O&G L.",
+   "inst_date": "12 16 75",
+   "file_date": "12 19 75",
+   "file_time": "",
+   "book": "165",
+   "page": "201",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77 of Reverse General Index to Deeds, Martin County, Texas. Only three lines are filled in; the rest are blank. The Date of Filing columns have no hour/minute. The kind entries and the book/page on the last two lines are hard to read. The last line's page may be 201 or 208, and the second line's page may be 201.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 445,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

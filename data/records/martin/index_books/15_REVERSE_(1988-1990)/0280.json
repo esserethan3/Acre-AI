@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 280,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nuslock III, et al, George H.",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Mem of Joint Oper Agree",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock, et al, Julia Jane",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Mem of Joint Oper Agrmt",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock III, et al, George H.",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Mem Appoint Oper. Agent",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock, et al, Julia Jane",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Mem Appoint Oper. Agent",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nunn, Thomas B.",
+   "grantor": "Eddie H. Schoolcraft",
+   "kind": "W.D.",
+   "inst_date": "10 25 89",
+   "file_date": "1 12 90",
+   "file_time": "",
+   "book": "315",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock, etal, George H. III (Successor to Omega Oil Corp)",
+   "grantor": "Edgar Blair; In Re: Blair Energy, Inc.",
+   "kind": "Affid of Non compliance etc",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock, etal, Julia Jane (Successor to Omega Oil Corp)",
+   "grantor": "Edgar Blair; In Re: Blair Energy, Inc.",
+   "kind": "Affid of Non compliance etc",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock, et al, George H, III",
+   "grantor": "Margaret Shelton Anderson, Indiv. & Ind. Executor, etal",
+   "kind": "Quit Claim Deed",
+   "inst_date": "9 13 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock, et al, Julia Jane",
+   "grantor": "Margaret Shelton Anderson, Indiv. & Ind. Exec., etal",
+   "kind": "Quit Claim Deed",
+   "inst_date": "9 13 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock, etal, George H, III, Successor (Omega Oil Corp)",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign O&G L",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslock, etal, Julia Jane, Successor (Omega Oil Corp)",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign O&G L",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nutt, Linda Fern Livingston",
+   "grantor": "Fern Livingston",
+   "kind": "Assign",
+   "inst_date": "8 1 90",
+   "file_date": "10 18 90",
+   "file_time": "",
+   "book": "323",
+   "page": "675",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61. Heading: Reverse General Index to Deeds, Martin County, Texas. Description of Land column reads 'See Record' on each line; acreage column blank. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1439,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

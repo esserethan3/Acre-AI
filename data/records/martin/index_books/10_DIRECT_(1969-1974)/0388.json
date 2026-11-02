@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 388,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mid-State Homes, Inc.",
+   "grantor": "Scurlark, et ux, Cleo",
+   "kind": "W. D.",
+   "inst_date": "4 24 69",
+   "file_date": "5 12 69",
+   "file_time": "",
+   "book": "120",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kimbell Inc.",
+   "grantor": "Scott, et al, A. L., Executor",
+   "kind": "Conveyance Assignment",
+   "inst_date": "4 28 69",
+   "file_date": "5 26 69",
+   "file_time": "",
+   "book": "120",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Scott, et ux, Floyd H.",
+   "kind": "Ratification",
+   "inst_date": "8 28 69",
+   "file_date": "9 23 69",
+   "file_time": "",
+   "book": "121",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosa M. Hightower",
+   "grantor": "Scott, et al, Culane",
+   "kind": "Conveyance",
+   "inst_date": "10 14 69",
+   "file_date": "11 10 69",
+   "file_time": "",
+   "book": "122",
+   "page": "242",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan american Pet corp",
+   "grantor": "Scott, J. D. Exe",
+   "kind": "Agree.",
+   "inst_date": "1 1 70",
+   "file_date": "1 20 70",
+   "file_time": "",
+   "book": "123",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan american Pet corp",
+   "grantor": "Scott, J. S. Estate (Exe)",
+   "kind": "Agree.",
+   "inst_date": "1 1 70",
+   "file_date": "1 20 70",
+   "file_time": "",
+   "book": "123",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. L. Carley",
+   "grantor": "Scott, et vir, Edwina",
+   "kind": "Oil+Mx",
+   "inst_date": "1 15 70",
+   "file_date": "3 9 70",
+   "file_time": "",
+   "book": "124",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Scott, et al, A. Crutcher",
+   "kind": "Affid",
+   "inst_date": "1 5 71",
+   "file_date": "1 11 71",
+   "file_time": "",
+   "book": "132",
+   "page": "207",
+   "remarks": "See Record; small note above grantor name: James Thomas Patterson, Mont. Sweeney (uncertain)"
+  },
+  {
+   "grantee": "The Permian Corp, et al",
+   "grantor": "Scott, Edwina",
+   "kind": "Ease",
+   "inst_date": "1 22 71",
+   "file_date": "3 17 71",
+   "file_time": "",
+   "book": "134",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Calvin Scoggins",
+   "grantor": "Scoggins, Dellia",
+   "kind": "Power of Attorney",
+   "inst_date": "6 3 71",
+   "file_date": "6 4 71",
+   "file_time": "",
+   "book": "137",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oleta Seitern Houston Sumrall",
+   "grantor": "Seitern, et vir, Delois",
+   "kind": "W. D.",
+   "inst_date": "3 1 72",
+   "file_date": "4 17 72",
+   "file_time": "",
+   "book": "143",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Scoley, et al, Ellis A. (Ind. Joe B. McReynolds)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "5 10 72",
+   "file_date": "5 22 72",
+   "file_time": "",
+   "book": "143",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carroll Choate, et ux",
+   "grantor": "Scott, et ux, Floyd H.",
+   "kind": "W. D.",
+   "inst_date": "9 28 72",
+   "file_date": "10 18 72",
+   "file_time": "",
+   "book": "145",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Federal Savings & Loan Assn, Big Spring, Tex.",
+   "grantor": "Scurlark, et al, J. C.",
+   "kind": "Contract for Labor & Mat. & Trust Deed",
+   "inst_date": "3 27 73",
+   "file_date": "4 17 73",
+   "file_time": "",
+   "book": "17?",
+   "page": "471",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 5 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Entries are in the Sc- surname section. No crossed-out lines. Book number on last row is partly unclear.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1491,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

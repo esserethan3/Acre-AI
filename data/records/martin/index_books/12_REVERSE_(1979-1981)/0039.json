@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 39,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Blain Energy Joint Venture",
+   "grantor": "Winnie Beatrice Coff",
+   "kind": "O.G.&M.L.",
+   "inst_date": "9 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blain Energy Joint Venture",
+   "grantor": "Rayburn E. Scott",
+   "kind": "O.G.&M.L.",
+   "inst_date": "9 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blain Energy Joint Venture",
+   "grantor": "William W. Scott",
+   "kind": "O.G.&M.L.",
+   "inst_date": "9 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blain Energy Joint Venture",
+   "grantor": "Samuel Alton Scott",
+   "kind": "O.G.&M.L.",
+   "inst_date": "9 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blain Energy Joint Venture",
+   "grantor": "Katye Ellen Scott",
+   "kind": "O.G.&M.L.",
+   "inst_date": "9 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blain Energy Joint Venture",
+   "grantor": "Daniel Edward Scott",
+   "kind": "O.G.&M.L.",
+   "inst_date": "9 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams, et al",
+   "grantor": "The First Natl Bank of Midland Trustee, et al",
+   "kind": "Ratfn & R.D.O.",
+   "inst_date": "10 30 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Board of Regents of the University of Texas System, etal",
+   "grantor": "Board of Regents of the University of Tex System etal",
+   "kind": "easement",
+   "inst_date": "8 14 81",
+   "file_date": "12 4 81",
+   "file_time": "",
+   "book": "212",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blain Energy, Inc, etal",
+   "grantor": "R.A. Jennings",
+   "kind": "assign of O.&G.L.",
+   "inst_date": "11 3 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bauer & Co., etal",
+   "grantor": "Sage Energy Co",
+   "kind": "assign",
+   "inst_date": "12 5 81",
+   "file_date": "12 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brazos Petroleum Co.",
+   "grantor": "Ken E. Moore",
+   "kind": "assign O.&G.L.",
+   "inst_date": "11 28 81",
+   "file_date": "12 15 81",
+   "file_time": "",
+   "book": "212",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baytech, Inc.",
+   "grantor": "Bennie Shepard",
+   "kind": "O.G.&M.L.",
+   "inst_date": "11 18 81",
+   "file_date": "12 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "771",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams",
+   "grantor": "Mildred Ashley Hall",
+   "kind": "O.G.&M.L.",
+   "inst_date": "10 29 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams",
+   "grantor": "Mildred Ashley Hall",
+   "kind": "Ratfn & Red Divorden",
+   "inst_date": "11 6 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "123",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 79 handwritten top left. The Description column reads 'See Record' on every line. The 'Joint Venture' wording on lines 2 and 3 was written over or corrected (Interest struck out), and I read it as Joint Venture. Some kind-of-instrument and grantee readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1539,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 359,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Coghorn Electric Coop. Inc.",
+   "grantor": "Sale Ranch, by First Nat'l Bank, Trustee",
+   "kind": "R.W.E.",
+   "inst_date": "10 17 83",
+   "file_date": "1 31 84",
+   "file_time": "",
+   "book": "236",
+   "page": "564",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc., et al",
+   "grantor": "Saleh, John",
+   "kind": "Gas Prod. Unit",
+   "inst_date": "2 7 84",
+   "file_date": "2 16 84",
+   "file_time": "",
+   "book": "239",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KK Petroleum Corp.",
+   "grantor": "Sale, J. Woodyard",
+   "kind": "Del. Prod. Payments",
+   "inst_date": "2 7 84",
+   "file_date": "4 6 84",
+   "file_time": "",
+   "book": "239",
+   "page": "90",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KK Petroleum Corp.",
+   "grantor": "Sale, J. Woodyard",
+   "kind": "Del. Prod. Payments",
+   "inst_date": "2 7 84",
+   "file_date": "4 6 84",
+   "file_time": "",
+   "book": "239",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. D. Ervin, et ux",
+   "grantor": "Sackett, et al, J. B.",
+   "kind": "W.D.",
+   "inst_date": "1 10 84",
+   "file_date": "4 17 84",
+   "file_time": "",
+   "book": "239",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terry S. Fields, et al",
+   "grantor": "Sale, James R.",
+   "kind": "Partial Assignment",
+   "inst_date": "3 14 84",
+   "file_date": "6 14 84",
+   "file_time": "",
+   "book": "241",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis (Land & Oil Co.)",
+   "grantor": "Sackett, James B.",
+   "kind": "OG&M Lse.",
+   "inst_date": "6 28 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "244",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis Land & Oil Co., et al",
+   "grantor": "Sackett, James B.",
+   "kind": "Partial D/O",
+   "inst_date": "7 31 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "244",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raul Mendez",
+   "grantor": "Salgado, et ux, Felix Manuel",
+   "kind": "W.D.",
+   "inst_date": "8 3 84",
+   "file_date": "8 10 84",
+   "file_time": "",
+   "book": "244",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrove, et ux",
+   "grantor": "Semply, Stacy Davidson",
+   "kind": "Deed",
+   "inst_date": "9 13 84",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrove",
+   "grantor": "Semply, Stacy",
+   "kind": "Min. Deed",
+   "inst_date": "9 13 84",
+   "file_date": "10 2 84",
+   "file_time": "",
+   "book": "246",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Helen Villoz, et vir",
+   "grantor": "Salgado, et ux, Frank N.",
+   "kind": "W.D.",
+   "inst_date": "10 22 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "217",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the description column says 'See Record' on every line. Handwriting is hard to read, so many names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1265,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

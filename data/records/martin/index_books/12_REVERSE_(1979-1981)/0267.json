@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 267,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nunn, et ux, Thomas B.",
+   "grantor": "Ivy May Maxson, Ind. Exec., Estate of Rosa Clark Maxson, Decd",
+   "kind": "W.D.",
+   "inst_date": "11 20 79",
+   "file_date": "11 29 79",
+   "file_time": "",
+   "book": "189",
+   "page": "739",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Only one line is filled in; the rest are blank. The grantor entry is hard to read (two lines of handwriting). The description column reads 'See Record'. The 'Date of Filing' columns have no hour/minute.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 244,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

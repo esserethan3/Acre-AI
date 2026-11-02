@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 93,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form (Cott Universal Index No. 54, \"First Search Frequently Occurring Names Below\") with no handwritten or typed entries in any ruled line. Its columns are Column 4, Column 3, Column 2 and Column 1, each with a PAGE column, plus a Key Table for Mixed Names covering E, F, G, Ha, He, Hi, Hy, Ho, Hu, I, J and K with page references. The side tab reads \"E to K, Corporations, Firms and Special\". The footer reads \"Assign additional 'set out' Names to succeeding ODD numbered pages\". The Grantee, Grantor, Kind of Instrument, date, Book and Page columns are not present on this page, so there is nothing to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5399,
+  "output_tokens": 270,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

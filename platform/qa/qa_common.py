@@ -1,0 +1,138 @@
+"""What the golden-row readers share (round 6, step 54): the parcel records, round 6's network rule, distances, and
+the comparison of what a reader found with the row as rendered.
+
+THE NETWORK RULE. A reset, a timeout, a rate limit (429) or a server error is tried again, three more times at most. A
+403 or 407 is a refusal: reported at once, never retried and never worked around. Certificate checks stay on. A body
+short of its stated length is an error; a reader that pages a source with no stated length holds the rows it read to
+the count the source publishes (the portal's count(*), ComCat's count method) where there is one.
+
+THE COMPARISON. A reader re-derives a row's checked facts from the source, apart from the builder, and writes each as
+the row phrases it. `compare` says, fact by fact, whether the row as rendered says the same; a difference is for a
+person to read, not a failure to hide: a source that moved on since the store was built is a difference with a cause.
+No reader reads or prints an operator, lease, well, supplier, trade, ingredient or facility name.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
+_GEOD = _Geod(ellps="GRS80")
+
+UA = "ACRE AI golden check"
+RETRIES = 3
+MILE = 1609.344
+
+
+class Refused(RuntimeError):
+    """A 403 or 407: never retried, never worked around."""
+
+
+def get(url: str, data: bytes | None = None, timeout: int = 300, headers: dict | None = None, context=None) -> bytes:
+    """One request's body, whole, under round 6's rule. `context` is an SSL context that verifies (never one that does not)."""
+    last: Exception | None = None
+    for attempt in range(RETRIES + 1):
+        try:
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
+            with urllib.request.urlopen(req, timeout=timeout, context=context) as r:
+                body = r.read()
+                n = r.headers.get("Content-Length")
+            if n is not None and len(body) != int(n):
+                raise OSError(f"{len(body):,} of {int(n):,} bytes")
+            return body
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 407):
+                raise Refused(f"{url[:160]}: {e.code} {e.reason} (not retried)") from e
+            if e.code != 429 and e.code < 500:
+                raise RuntimeError(f"{url[:160]}: {e.code} {e.reason}") from e
+            last = e
+        except OSError as e:                                  # a reset, a timeout, a short body
+            last = e
+        if attempt < RETRIES:
+            time.sleep(3 * 2 ** attempt)
+    raise RuntimeError(f"{url[:160]}: {last}")
+
+
+def mozilla_context():
+    """Verification on, against certifi's Mozilla roots joined to the agent proxy's CA bundle where there is one: TexNet's
+    certificates chain to a root (emSign Root CA - G1) that is in Mozilla's list but not every image's trust store."""
+    import os
+    import ssl
+
+    import certifi
+    ctx = ssl.create_default_context(cafile=certifi.where())
+    if os.path.exists("/root/.ccr/ca-bundle.crt"):
+        ctx.load_verify_locations(cafile="/root/.ccr/ca-bundle.crt")
+    return ctx
+
+
+def get_json(url: str, **kw):
+    return json.loads(get(url, **kw).decode("utf-8"))
+
+
+def soda(dataset: str, params: dict, host: str = "https://data.texas.gov") -> list:
+    """Rows from the Texas Open Data Portal, paged, then held to the portal's own count of the same query."""
+    out, off, page = [], 0, 50_000
+    base = {k: v for k, v in params.items() if k not in ("$limit", "$offset")}
+    while True:
+        rows = get_json(f"{host}/resource/{dataset}.json?" + urllib.parse.urlencode({**base, "$limit": page, "$offset": off}))
+        out += rows
+        if len(rows) < page:
+            break
+        off += page
+    if "$group" not in base and "$select" in base and "count(" not in base["$select"]:
+        q = {"$select": "count(*) as n", **({"$where": base["$where"]} if "$where" in base else {})}
+        n = int(get_json(f"{host}/resource/{dataset}.json?" + urllib.parse.urlencode(q))[0]["n"])
+        if n != len(out):
+            raise RuntimeError(f"{dataset}: {len(out):,} rows read against the {n:,} the portal counts")
+    return out
+
+
+def hav(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Metres along the GRS80 ellipsoid (the name is kept for the readers that call it)."""
+    return _GEOD.inv(lon1, lat1, lon2, lat2)[2]
+
+
+def box(lat: float, lon: float, miles: float) -> tuple[float, float, float, float]:
+    """(south, west, north, east) enclosing a circle of `miles` around a point, with a margin."""
+    dlat = miles * MILE / 111_000.0 * 1.02
+    dlon = dlat / math.cos(math.radians(lat))
+    return lat - dlat, lon - dlon, lat + dlat, lon + dlon
+
+
+def parcels(path: str) -> dict:
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)["parcels"]
+
+
+def compare(name: str, row: str, line: str | None, phrases: list[str], silent: bool = False) -> dict:
+    """Each phrase the reader wrote, found in the row as rendered or not."""
+    if silent or not phrases:
+        return {"parcel": name, "row": row, "silent_as_read": not phrases, "row_silent": line is None,
+                "agrees": (line is None) == (not phrases)}
+    found = [p for p in phrases if line and p in line]
+    return {"parcel": name, "row": row, "found": found, "not_found": [p for p in phrases if p not in found],
+            "agrees": len(found) == len(phrases)}
+
+
+def report(results: list[dict], out_path: str) -> int:
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(results, fh, indent=1, ensure_ascii=False)
+    bad = [r for r in results if not r.get("agrees")]
+    for r in results:
+        mark = "agrees" if r.get("agrees") else "DIFFERS"
+        print(f"{r['parcel']}/{r['row']}: {mark}" + ("" if r.get("agrees") else f" — not in the row: {r.get('not_found') or r}"))
+    print(f"{len(results) - len(bad)} of {len(results)} rows agree with what was read at source → {out_path}")
+    return 0
+
+
+def fmt(n: float, nd: int = 0) -> str:
+    return f"{n:,.{nd}f}"
+
+
+if __name__ == "__main__":
+    sys.exit("a library for the golden-row readers; run one of them")

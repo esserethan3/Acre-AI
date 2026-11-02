@@ -1,0 +1,1218 @@
+{
+"meta": {
+"source": "U.S. Census Bureau LEHD LODES 8, Texas Workplace Area Characteristics 2022 (all jobs, C000), summed by 2020 Census place (stplc) through the LODES block crosswalk; centroid weighted by block jobs",
+"wac": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/wac/tx_wac_S000_JT00_2022.csv.gz",
+"xwalk": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/tx_xwalk.csv.gz",
+"note": "LODES covers jobs in UI-covered employment and federal civilian jobs; it excludes active-duty military (so Fort Cavazos's soldiers are not in Killeen's figure) and the self-employed.",
+"min_jobs_kept": 5000,
+"built": "2026-10-07"
+},
+"places": {
+"4854708": {
+"name": "Palestine city, TX",
+"jobs": 9758,
+"lat": 31.74444,
+"lon": -95.63193
+},
+"4803216": {
+"name": "Andrews city, TX",
+"jobs": 5478,
+"lat": 32.32101,
+"lon": -102.55617
+},
+"4845072": {
+"name": "Lufkin city, TX",
+"jobs": 27484,
+"lat": 31.32577,
+"lon": -94.73158
+},
+"4805864": {
+"name": "Bastrop city, TX",
+"jobs": 7925,
+"lat": 30.10989,
+"lon": -97.32794
+},
+"4807192": {
+"name": "Beeville city, TX",
+"jobs": 5157,
+"lat": 28.40758,
+"lon": -97.74855
+},
+"4872176": {
+"name": "Temple city, TX",
+"jobs": 53845,
+"lat": 31.09721,
+"lon": -97.36527
+},
+"4807492": {
+"name": "Belton city, TX",
+"jobs": 12671,
+"lat": 31.05772,
+"lon": -97.46885
+},
+"4832312": {
+"name": "Harker Heights city, TX",
+"jobs": 7396,
+"lat": 31.0703,
+"lon": -97.66422
+},
+"4839148": {
+"name": "Killeen city, TX",
+"jobs": 30658,
+"lat": 31.09623,
+"lon": -97.7343
+},
+"4865000": {
+"name": "San Antonio city, TX",
+"jobs": 797782,
+"lat": 29.491,
+"lon": -98.52031
+},
+"4843096": {
+"name": "Live Oak city, TX",
+"jobs": 11552,
+"lat": 29.55911,
+"lon": -98.33601
+},
+"4866704": {
+"name": "Selma city, TX",
+"jobs": 7206,
+"lat": 29.58683,
+"lon": -98.30809
+},
+"4866128": {
+"name": "Schertz city, TX",
+"jobs": 19981,
+"lat": 29.59369,
+"lon": -98.27261
+},
+"4842388": {
+"name": "Leon Valley city, TX",
+"jobs": 24220,
+"lat": 29.48789,
+"lon": -98.60501
+},
+"4813276": {
+"name": "Castle Hills city, TX",
+"jobs": 5348,
+"lat": 29.52456,
+"lon": -98.51909
+},
+"4872368": {
+"name": "Texarkana city, TX",
+"jobs": 27877,
+"lat": 33.44943,
+"lon": -94.07679
+},
+"4856348": {
+"name": "Pearland city, TX",
+"jobs": 37345,
+"lat": 29.56353,
+"lon": -95.32578
+},
+"4802272": {
+"name": "Alvin city, TX",
+"jobs": 14547,
+"lat": 29.42011,
+"lon": -95.24165
+},
+"4840588": {
+"name": "Lake Jackson city, TX",
+"jobs": 7594,
+"lat": 29.03584,
+"lon": -95.44382
+},
+"4815652": {
+"name": "Clute city, TX",
+"jobs": 9360,
+"lat": 29.02079,
+"lon": -95.40541
+},
+"4827420": {
+"name": "Freeport city, TX",
+"jobs": 8917,
+"lat": 28.97251,
+"lon": -95.36818
+},
+"4810912": {
+"name": "Bryan city, TX",
+"jobs": 43288,
+"lat": 30.66068,
+"lon": -96.35886
+},
+"4815976": {
+"name": "College Station city, TX",
+"jobs": 57122,
+"lat": 30.60354,
+"lon": -96.31383
+},
+"4810780": {
+"name": "Brownwood city, TX",
+"jobs": 9951,
+"lat": 31.7011,
+"lon": -98.9877
+},
+"4846584": {
+"name": "Marble Falls city, TX",
+"jobs": 6996,
+"lat": 30.57122,
+"lon": -98.27707
+},
+"4865600": {
+"name": "San Marcos city, TX",
+"jobs": 38105,
+"lat": 29.87573,
+"lon": -97.93866
+},
+"4832372": {
+"name": "Harlingen city, TX",
+"jobs": 41984,
+"lat": 26.18705,
+"lon": -97.69036
+},
+"4865036": {
+"name": "San Benito city, TX",
+"jobs": 7226,
+"lat": 26.13691,
+"lon": -97.63585
+},
+"4810768": {
+"name": "Brownsville city, TX",
+"jobs": 66436,
+"lat": 25.93808,
+"lon": -97.4873
+},
+"4849068": {
+"name": "Mont Belvieu city, TX",
+"jobs": 5599,
+"lat": 29.84854,
+"lon": -94.87989
+},
+"4806128": {
+"name": "Baytown city, TX",
+"jobs": 32127,
+"lat": 29.76986,
+"lon": -94.97773
+},
+"4837216": {
+"name": "Jacksonville city, TX",
+"jobs": 7891,
+"lat": 31.96067,
+"lon": -95.26704
+},
+"4845744": {
+"name": "McKinney city, TX",
+"jobs": 66978,
+"lat": 33.18978,
+"lon": -96.65642
+},
+"4859696": {
+"name": "Prosper town, TX",
+"jobs": 10745,
+"lat": 33.23646,
+"lon": -96.79767
+},
+"4827684": {
+"name": "Frisco city, TX",
+"jobs": 91036,
+"lat": 33.12862,
+"lon": -96.82045
+},
+"4819000": {
+"name": "Dallas city, TX",
+"jobs": 961049,
+"lat": 32.83046,
+"lon": -96.81073
+},
+"4880356": {
+"name": "Wylie city, TX",
+"jobs": 12742,
+"lat": 33.00854,
+"lon": -96.54986
+},
+"4858016": {
+"name": "Plano city, TX",
+"jobs": 258108,
+"lat": 33.04966,
+"lon": -96.78083
+},
+"4861796": {
+"name": "Richardson city, TX",
+"jobs": 127183,
+"lat": 32.97418,
+"lon": -96.71454
+},
+"4801924": {
+"name": "Allen city, TX",
+"jobs": 38835,
+"lat": 33.10323,
+"lon": -96.67257
+},
+"4813024": {
+"name": "Carrollton city, TX",
+"jobs": 92788,
+"lat": 32.97441,
+"lon": -96.8916
+},
+"4850820": {
+"name": "New Braunfels city, TX",
+"jobs": 42559,
+"lat": 29.70799,
+"lon": -98.11377
+},
+"4827984": {
+"name": "Gainesville city, TX",
+"jobs": 9480,
+"lat": 33.63781,
+"lon": -97.14701
+},
+"4816624": {
+"name": "Copperas Cove city, TX",
+"jobs": 8066,
+"lat": 31.12376,
+"lon": -97.90624
+},
+"4825452": {
+"name": "Farmers Branch city, TX",
+"jobs": 79749,
+"lat": 32.92685,
+"lon": -96.86917
+},
+"4837000": {
+"name": "Irving city, TX",
+"jobs": 253600,
+"lat": 32.8788,
+"lon": -96.96932
+},
+"4821628": {
+"name": "Duncanville city, TX",
+"jobs": 11211,
+"lat": 32.64819,
+"lon": -96.91003
+},
+"4805372": {
+"name": "Balch Springs city, TX",
+"jobs": 7335,
+"lat": 32.72645,
+"lon": -96.61735
+},
+"4847892": {
+"name": "Mesquite city, TX",
+"jobs": 50432,
+"lat": 32.79026,
+"lon": -96.62426
+},
+"4829000": {
+"name": "Garland city, TX",
+"jobs": 78996,
+"lat": 32.90211,
+"lon": -96.65176
+},
+"4801240": {
+"name": "Addison town, TX",
+"jobs": 81889,
+"lat": 32.95671,
+"lon": -96.82946
+},
+"4816612": {
+"name": "Coppell city, TX",
+"jobs": 45700,
+"lat": 32.95719,
+"lon": -97.00652
+},
+"4830644": {
+"name": "Grapevine city, TX",
+"jobs": 86380,
+"lat": 32.92806,
+"lon": -97.06369
+},
+"4842508": {
+"name": "Lewisville city, TX",
+"jobs": 64679,
+"lat": 33.02813,
+"lon": -96.98006
+},
+"4830464": {
+"name": "Grand Prairie city, TX",
+"jobs": 81477,
+"lat": 32.73928,
+"lon": -97.02928
+},
+"4813492": {
+"name": "Cedar Hill city, TX",
+"jobs": 12649,
+"lat": 32.58931,
+"lon": -96.94682
+},
+"4820092": {
+"name": "DeSoto city, TX",
+"jobs": 16789,
+"lat": 32.61353,
+"lon": -96.85218
+},
+"4841212": {
+"name": "Lancaster city, TX",
+"jobs": 13511,
+"lat": 32.61145,
+"lon": -96.79285
+},
+"4835612": {
+"name": "Hutchins city, TX",
+"jobs": 6053,
+"lat": 32.65136,
+"lon": -96.70274
+},
+"4871156": {
+"name": "Sunnyvale town, TX",
+"jobs": 5253,
+"lat": 32.79091,
+"lon": -96.57087
+},
+"4863572": {
+"name": "Rowlett city, TX",
+"jobs": 12168,
+"lat": 32.91102,
+"lon": -96.55384
+},
+"4874492": {
+"name": "University Park city, TX",
+"jobs": 11166,
+"lat": 32.84869,
+"lon": -96.79307
+},
+"4833824": {
+"name": "Highland Park town, TX",
+"jobs": 5831,
+"lat": 32.83044,
+"lon": -96.80178
+},
+"4843012": {
+"name": "Little Elm city, TX",
+"jobs": 5593,
+"lat": 33.16922,
+"lon": -96.91904
+},
+"4819972": {
+"name": "Denton city, TX",
+"jobs": 70738,
+"lat": 33.20826,
+"lon": -97.13124
+},
+"4877620": {
+"name": "Westlake town, TX",
+"jobs": 15384,
+"lat": 32.9858,
+"lon": -97.1891
+},
+"4826232": {
+"name": "Flower Mound town, TX",
+"jobs": 35509,
+"lat": 33.03119,
+"lon": -97.06345
+},
+"4869032": {
+"name": "Southlake city, TX",
+"jobs": 32794,
+"lat": 32.945,
+"lon": -97.13824
+},
+"4862504": {
+"name": "Roanoke city, TX",
+"jobs": 7108,
+"lat": 33.00356,
+"lon": -97.23207
+},
+"4827000": {
+"name": "Fort Worth city, TX",
+"jobs": 468159,
+"lat": 32.7776,
+"lon": -97.31316
+},
+"4833848": {
+"name": "Highland Village city, TX",
+"jobs": 5052,
+"lat": 33.07773,
+"lon": -97.07141
+},
+"4872530": {
+"name": "The Colony city, TX",
+"jobs": 11628,
+"lat": 33.07692,
+"lon": -96.87511
+},
+"4853388": {
+"name": "Odessa city, TX",
+"jobs": 54208,
+"lat": 31.86541,
+"lon": -102.35537
+},
+"4877728": {
+"name": "West Odessa CDP, TX",
+"jobs": 5756,
+"lat": 31.84293,
+"lon": -102.46084
+},
+"4876816": {
+"name": "Waxahachie city, TX",
+"jobs": 21416,
+"lat": 32.41301,
+"lon": -96.84675
+},
+"4848096": {
+"name": "Midlothian city, TX",
+"jobs": 13086,
+"lat": 32.46697,
+"lon": -97.00323
+},
+"4846452": {
+"name": "Mansfield city, TX",
+"jobs": 30913,
+"lat": 32.57444,
+"lon": -97.13056
+},
+"4824348": {
+"name": "Ennis city, TX",
+"jobs": 10399,
+"lat": 32.32479,
+"lon": -96.62053
+},
+"4824000": {
+"name": "El Paso city, TX",
+"jobs": 299519,
+"lat": 31.78428,
+"lon": -106.40877
+},
+"4868636": {
+"name": "Socorro city, TX",
+"jobs": 5073,
+"lat": 31.64022,
+"lon": -106.26242
+},
+"4834832": {
+"name": "Horizon City city, TX",
+"jobs": 5233,
+"lat": 31.68697,
+"lon": -106.19246
+},
+"4870208": {
+"name": "Stephenville city, TX",
+"jobs": 12458,
+"lat": 32.21494,
+"lon": -98.2204
+},
+"4835000": {
+"name": "Houston city, TX",
+"jobs": 1851257,
+"lat": 29.78207,
+"lon": -95.44666
+},
+"4848804": {
+"name": "Missouri City city, TX",
+"jobs": 18896,
+"lat": 29.57791,
+"lon": -95.5432
+},
+"4869908": {
+"name": "Stafford city, TX",
+"jobs": 27222,
+"lat": 29.63223,
+"lon": -95.57176
+},
+"4870808": {
+"name": "Sugar Land city, TX",
+"jobs": 81556,
+"lat": 29.60783,
+"lon": -95.6216
+},
+"4838476": {
+"name": "Katy city, TX",
+"jobs": 27330,
+"lat": 29.78097,
+"lon": -95.83155
+},
+"4863284": {
+"name": "Rosenberg city, TX",
+"jobs": 21104,
+"lat": 29.54968,
+"lon": -95.78566
+},
+"4827648": {
+"name": "Friendswood city, TX",
+"jobs": 9471,
+"lat": 29.51683,
+"lon": -95.19636
+},
+"4841980": {
+"name": "League City city, TX",
+"jobs": 31171,
+"lat": 29.50857,
+"lon": -95.08232
+},
+"4872392": {
+"name": "Texas City city, TX",
+"jobs": 18886,
+"lat": 29.39566,
+"lon": -94.9577
+},
+"4828068": {
+"name": "Galveston city, TX",
+"jobs": 40167,
+"lat": 29.29757,
+"lon": -94.79996
+},
+"4827348": {
+"name": "Fredericksburg city, TX",
+"jobs": 8642,
+"lat": 30.26715,
+"lon": -98.87521
+},
+"4819900": {
+"name": "Denison city, TX",
+"jobs": 11296,
+"lat": 33.74446,
+"lon": -96.56522
+},
+"4867496": {
+"name": "Sherman city, TX",
+"jobs": 23811,
+"lat": 33.64376,
+"lon": -96.60895
+},
+"4843888": {
+"name": "Longview city, TX",
+"jobs": 51208,
+"lat": 32.51166,
+"lon": -94.74605
+},
+"4839124": {
+"name": "Kilgore city, TX",
+"jobs": 10048,
+"lat": 32.39466,
+"lon": -94.86604
+},
+"4866644": {
+"name": "Seguin city, TX",
+"jobs": 18584,
+"lat": 29.58379,
+"lon": -97.96792
+},
+"4857980": {
+"name": "Plainview city, TX",
+"jobs": 8838,
+"lat": 34.19421,
+"lon": -101.72739
+},
+"4801696": {
+"name": "Aldine CDP, TX",
+"jobs": 10620,
+"lat": 29.91848,
+"lon": -95.37369
+},
+"4835348": {
+"name": "Humble city, TX",
+"jobs": 24229,
+"lat": 30.00337,
+"lon": -95.26533
+},
+"4814236": {
+"name": "Channelview CDP, TX",
+"jobs": 10555,
+"lat": 29.78503,
+"lon": -95.12036
+},
+"4856000": {
+"name": "Pasadena city, TX",
+"jobs": 68658,
+"lat": 29.67314,
+"lon": -95.17108
+},
+"4876948": {
+"name": "Webster city, TX",
+"jobs": 22484,
+"lat": 29.54029,
+"lon": -95.12463
+},
+"4850376": {
+"name": "Nassau Bay city, TX",
+"jobs": 5509,
+"lat": 29.54942,
+"lon": -95.09075
+},
+"4841440": {
+"name": "La Porte city, TX",
+"jobs": 21026,
+"lat": 29.66693,
+"lon": -95.04884
+},
+"4819624": {
+"name": "Deer Park city, TX",
+"jobs": 32089,
+"lat": 29.69695,
+"lon": -95.11594
+},
+"4807300": {
+"name": "Bellaire city, TX",
+"jobs": 12323,
+"lat": 29.71009,
+"lon": -95.46304
+},
+"4833068": {
+"name": "Hedwig Village city, TX",
+"jobs": 13353,
+"lat": 29.78243,
+"lon": -95.51565
+},
+"4837612": {
+"name": "Jersey Village city, TX",
+"jobs": 6131,
+"lat": 29.89051,
+"lon": -95.57942
+},
+"4873316": {
+"name": "Tomball city, TX",
+"jobs": 16050,
+"lat": 30.08987,
+"lon": -95.6222
+},
+"4872656": {
+"name": "The Woodlands CDP, TX",
+"jobs": 64336,
+"lat": 30.17477,
+"lon": -95.48473
+},
+"4846776": {
+"name": "Marshall city, TX",
+"jobs": 11209,
+"lat": 32.53576,
+"lon": -94.3556
+},
+"4839952": {
+"name": "Kyle city, TX",
+"jobs": 8461,
+"lat": 30.00891,
+"lon": -97.86394
+},
+"4811080": {
+"name": "Buda city, TX",
+"jobs": 10169,
+"lat": 30.07875,
+"lon": -97.8389
+},
+"4805000": {
+"name": "Austin city, TX",
+"jobs": 823259,
+"lat": 30.31233,
+"lon": -97.74578
+},
+"4804504": {
+"name": "Athens city, TX",
+"jobs": 8994,
+"lat": 32.20434,
+"lon": -95.84416
+},
+"4848768": {
+"name": "Mission city, TX",
+"jobs": 30970,
+"lat": 26.21116,
+"lon": -98.30584
+},
+"4845384": {
+"name": "McAllen city, TX",
+"jobs": 88853,
+"lat": 26.21421,
+"lon": -98.23161
+},
+"4857200": {
+"name": "Pharr city, TX",
+"jobs": 32835,
+"lat": 26.18947,
+"lon": -98.18734
+},
+"4865516": {
+"name": "San Juan city, TX",
+"jobs": 6803,
+"lat": 26.20347,
+"lon": -98.15321
+},
+"4820884": {
+"name": "Donna city, TX",
+"jobs": 6909,
+"lat": 26.17254,
+"lon": -98.05123
+},
+"4877272": {
+"name": "Weslaco city, TX",
+"jobs": 22572,
+"lat": 26.1627,
+"lon": -97.98757
+},
+"4847700": {
+"name": "Mercedes city, TX",
+"jobs": 5247,
+"lat": 26.15434,
+"lon": -97.91332
+},
+"4822660": {
+"name": "Edinburg city, TX",
+"jobs": 49165,
+"lat": 26.28878,
+"lon": -98.17715
+},
+"4842448": {
+"name": "Levelland city, TX",
+"jobs": 5996,
+"lat": 33.5852,
+"lon": -102.36873
+},
+"4830416": {
+"name": "Granbury city, TX",
+"jobs": 10130,
+"lat": 32.44091,
+"lon": -97.77707
+},
+"4870904": {
+"name": "Sulphur Springs city, TX",
+"jobs": 10986,
+"lat": 33.13131,
+"lon": -95.60353
+},
+"4808236": {
+"name": "Big Spring city, TX",
+"jobs": 7616,
+"lat": 32.24305,
+"lon": -101.47641
+},
+"4830920": {
+"name": "Greenville city, TX",
+"jobs": 16899,
+"lat": 33.10701,
+"lon": -96.10497
+},
+"4809556": {
+"name": "Borger city, TX",
+"jobs": 5177,
+"lat": 35.66662,
+"lon": -101.3971
+},
+"4807000": {
+"name": "Beaumont city, TX",
+"jobs": 62243,
+"lat": 30.08205,
+"lon": -94.13321
+},
+"4858820": {
+"name": "Port Arthur city, TX",
+"jobs": 20295,
+"lat": 29.92031,
+"lon": -93.95419
+},
+"4850580": {
+"name": "Nederland city, TX",
+"jobs": 7484,
+"lat": 29.96529,
+"lon": -93.99873
+},
+"4801852": {
+"name": "Alice city, TX",
+"jobs": 10423,
+"lat": 27.75393,
+"lon": -98.06638
+},
+"4811428": {
+"name": "Burleson city, TX",
+"jobs": 16395,
+"lat": 32.53297,
+"lon": -97.32679
+},
+"4815364": {
+"name": "Cleburne city, TX",
+"jobs": 14487,
+"lat": 32.36392,
+"lon": -97.40584
+},
+"4801000": {
+"name": "Abilene city, TX",
+"jobs": 58038,
+"lat": 32.43532,
+"lon": -99.74432
+},
+"4826604": {
+"name": "Forney city, TX",
+"jobs": 7862,
+"lat": 32.74238,
+"lon": -96.44574
+},
+"4872284": {
+"name": "Terrell city, TX",
+"jobs": 13527,
+"lat": 32.73036,
+"lon": -96.29282
+},
+"4809160": {
+"name": "Boerne city, TX",
+"jobs": 11802,
+"lat": 29.78506,
+"lon": -98.72761
+},
+"4839040": {
+"name": "Kerrville city, TX",
+"jobs": 14409,
+"lat": 30.05013,
+"lon": -99.14444
+},
+"4839352": {
+"name": "Kingsville city, TX",
+"jobs": 8343,
+"lat": 27.51255,
+"lon": -97.86544
+},
+"4855080": {
+"name": "Paris city, TX",
+"jobs": 16112,
+"lat": 33.66339,
+"lon": -95.54372
+},
+"4815436": {
+"name": "Cleveland city, TX",
+"jobs": 5823,
+"lat": 30.3402,
+"lon": -95.08838
+},
+"4845000": {
+"name": "Lubbock city, TX",
+"jobs": 137682,
+"lat": 33.55862,
+"lon": -101.89085
+},
+"4876000": {
+"name": "Waco city, TX",
+"jobs": 89032,
+"lat": 31.53804,
+"lon": -97.15957
+},
+"4880224": {
+"name": "Woodway city, TX",
+"jobs": 5223,
+"lat": 31.4994,
+"lon": -97.21546
+},
+"4848072": {
+"name": "Midland city, TX",
+"jobs": 74091,
+"lat": 32.00162,
+"lon": -102.1144
+},
+"4805984": {
+"name": "Bay City city, TX",
+"jobs": 5905,
+"lat": 28.98067,
+"lon": -95.96445
+},
+"4821892": {
+"name": "Eagle Pass city, TX",
+"jobs": 10310,
+"lat": 28.7105,
+"lon": -100.48461
+},
+"4816432": {
+"name": "Conroe city, TX",
+"jobs": 57367,
+"lat": 30.31622,
+"lon": -95.47501
+},
+"4867400": {
+"name": "Shenandoah city, TX",
+"jobs": 9301,
+"lat": 30.18136,
+"lon": -95.45438
+},
+"4850256": {
+"name": "Nacogdoches city, TX",
+"jobs": 18562,
+"lat": 31.61492,
+"lon": -94.65411
+},
+"4817060": {
+"name": "Corsicana city, TX",
+"jobs": 13384,
+"lat": 32.08179,
+"lon": -96.47249
+},
+"4817000": {
+"name": "Corpus Christi city, TX",
+"jobs": 130551,
+"lat": 27.74928,
+"lon": -97.4089
+},
+"4854132": {
+"name": "Orange city, TX",
+"jobs": 7397,
+"lat": 30.11164,
+"lon": -93.76394
+},
+"4848684": {
+"name": "Mineral Wells city, TX",
+"jobs": 6302,
+"lat": 32.80933,
+"lon": -98.09681
+},
+"4813108": {
+"name": "Carthage city, TX",
+"jobs": 5216,
+"lat": 32.15518,
+"lon": -94.34226
+},
+"4876864": {
+"name": "Weatherford city, TX",
+"jobs": 16017,
+"lat": 32.74569,
+"lon": -97.79173
+},
+"4803000": {
+"name": "Amarillo city, TX",
+"jobs": 93754,
+"lat": 35.1902,
+"lon": -101.86791
+},
+"4812532": {
+"name": "Canyon city, TX",
+"jobs": 7633,
+"lat": 34.98141,
+"lon": -101.92206
+},
+"4862828": {
+"name": "Rockwall city, TX",
+"jobs": 25229,
+"lat": 32.91104,
+"lon": -96.45529
+},
+"4833212": {
+"name": "Henderson city, TX",
+"jobs": 6267,
+"lat": 32.15808,
+"lon": -94.79956
+},
+"4813732": {
+"name": "Center city, TX",
+"jobs": 5842,
+"lat": 31.79959,
+"lon": -94.17793
+},
+"4874144": {
+"name": "Tyler city, TX",
+"jobs": 78874,
+"lat": 32.31921,
+"lon": -95.2986
+},
+"4862168": {
+"name": "Rio Grande City city, TX",
+"jobs": 7887,
+"lat": 26.37626,
+"lon": -98.80937
+},
+"4864112": {
+"name": "Saginaw city, TX",
+"jobs": 10354,
+"lat": 32.86571,
+"lon": -97.37073
+},
+"4807552": {
+"name": "Benbrook city, TX",
+"jobs": 5734,
+"lat": 32.68589,
+"lon": -97.44776
+},
+"4824768": {
+"name": "Euless city, TX",
+"jobs": 16649,
+"lat": 32.8445,
+"lon": -97.09356
+},
+"4831928": {
+"name": "Haltom City city, TX",
+"jobs": 19690,
+"lat": 32.81158,
+"lon": -97.26716
+},
+"4841056": {
+"name": "Lake Worth city, TX",
+"jobs": 5008,
+"lat": 32.81112,
+"lon": -97.42669
+},
+"4817960": {
+"name": "Crowley city, TX",
+"jobs": 5337,
+"lat": 32.57611,
+"lon": -97.36404
+},
+"4804000": {
+"name": "Arlington city, TX",
+"jobs": 183978,
+"lat": 32.71738,
+"lon": -97.10202
+},
+"4852356": {
+"name": "North Richland Hills city, TX",
+"jobs": 23547,
+"lat": 32.85132,
+"lon": -97.21894
+},
+"4835576": {
+"name": "Hurst city, TX",
+"jobs": 18050,
+"lat": 32.83459,
+"lon": -97.1889
+},
+"4807132": {
+"name": "Bedford city, TX",
+"jobs": 23302,
+"lat": 32.84155,
+"lon": -97.13185
+},
+"4815988": {
+"name": "Colleyville city, TX",
+"jobs": 9435,
+"lat": 32.88787,
+"lon": -97.14435
+},
+"4838632": {
+"name": "Keller city, TX",
+"jobs": 15894,
+"lat": 32.92721,
+"lon": -97.2376
+},
+"4849800": {
+"name": "Mount Pleasant city, TX",
+"jobs": 14917,
+"lat": 33.15099,
+"lon": -94.9731
+},
+"4864472": {
+"name": "San Angelo city, TX",
+"jobs": 42698,
+"lat": 31.44688,
+"lon": -100.4543
+},
+"4807156": {
+"name": "Bee Cave city, TX",
+"jobs": 9770,
+"lat": 30.31177,
+"lon": -97.94517
+},
+"4877632": {
+"name": "West Lake Hills city, TX",
+"jobs": 5832,
+"lat": 30.28714,
+"lon": -97.81321
+},
+"4840984": {
+"name": "Lakeway city, TX",
+"jobs": 8287,
+"lat": 30.35332,
+"lon": -97.96995
+},
+"4813552": {
+"name": "Cedar Park city, TX",
+"jobs": 27755,
+"lat": 30.51448,
+"lon": -97.81777
+},
+"4842016": {
+"name": "Leander city, TX",
+"jobs": 16382,
+"lat": 30.57048,
+"lon": -97.85036
+},
+"4877196": {
+"name": "Wells Branch CDP, TX",
+"jobs": 8047,
+"lat": 30.44206,
+"lon": -97.68208
+},
+"4857176": {
+"name": "Pflugerville city, TX",
+"jobs": 21464,
+"lat": 30.45324,
+"lon": -97.6256
+},
+"4863500": {
+"name": "Round Rock city, TX",
+"jobs": 79769,
+"lat": 30.50968,
+"lon": -97.67483
+},
+"4874588": {
+"name": "Uvalde city, TX",
+"jobs": 6056,
+"lat": 29.21801,
+"lon": -99.7776
+},
+"4819792": {
+"name": "Del Rio city, TX",
+"jobs": 14165,
+"lat": 29.37609,
+"lon": -100.89639
+},
+"4875428": {
+"name": "Victoria city, TX",
+"jobs": 29343,
+"lat": 28.82614,
+"lon": -96.98711
+},
+"4835528": {
+"name": "Huntsville city, TX",
+"jobs": 24047,
+"lat": 30.71627,
+"lon": -95.56265
+},
+"4810156": {
+"name": "Brenham city, TX",
+"jobs": 13068,
+"lat": 30.15496,
+"lon": -96.39446
+},
+"4841464": {
+"name": "Laredo city, TX",
+"jobs": 95020,
+"lat": 27.5557,
+"lon": -99.48973
+},
+"4822864": {
+"name": "El Campo city, TX",
+"jobs": 5258,
+"lat": 29.20411,
+"lon": -96.27767
+},
+"4879000": {
+"name": "Wichita Falls city, TX",
+"jobs": 42939,
+"lat": 33.8921,
+"lon": -98.51462
+},
+"4875308": {
+"name": "Vernon city, TX",
+"jobs": 5123,
+"lat": 34.15785,
+"lon": -99.29987
+},
+"4829336": {
+"name": "Georgetown city, TX",
+"jobs": 29738,
+"lat": 30.64586,
+"lon": -97.68704
+},
+"4871948": {
+"name": "Taylor city, TX",
+"jobs": 5814,
+"lat": 30.57995,
+"lon": -97.42182
+},
+"4819528": {
+"name": "Decatur city, TX",
+"jobs": 7479,
+"lat": 33.22591,
+"lon": -97.59349
+}
+}
+}

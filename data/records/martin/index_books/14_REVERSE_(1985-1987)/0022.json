@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 22,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atlantic Refining Co., The",
+   "grantor": "Laurance H. Armour Jr., Trust, etal",
+   "kind": "Disclaimer",
+   "inst_date": "9 25 81",
+   "file_date": "12 9 87",
+   "file_time": "",
+   "book": "291",
+   "page": "319",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "A+A Energy Properties Ltd, et al",
+   "grantor": "Marcum Drilling Co, etal",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "321",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Acid Engineering of LA, et al",
+   "grantor": "Marcum Drilling Co, etal",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "321",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Atlantic Richfield Co",
+   "grantor": "Billy Ray McMorris, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 28 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "503",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Allar Co., The",
+   "grantor": "Forest Oil Corp., etal",
+   "kind": "OG&ML, Rel. of Int.",
+   "inst_date": "12 1 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "505",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Aspen Leasing, Inc., etal",
+   "grantor": "MGF 74-A Ltd., etal",
+   "kind": "Assign & Transfer of Int",
+   "inst_date": "8 1 87",
+   "file_date": "12 16 87",
+   "file_time": "",
+   "book": "291",
+   "page": "569",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Aspen Leasing, Inc., etal",
+   "grantor": "MGF 74-A Ltd., etal",
+   "kind": "Assign & Transfer of Int",
+   "inst_date": "8 1 87",
+   "file_date": "12 16 87",
+   "file_time": "",
+   "book": "291",
+   "page": "585",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Aspen Leasing, Inc., etal",
+   "grantor": "MGF-75-A Ltd., etal",
+   "kind": "Assign & Transfer of Int",
+   "inst_date": "8 1 87",
+   "file_date": "12 16 87",
+   "file_time": "",
+   "book": "291",
+   "page": "589",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anadarko Petroleum Corp",
+   "grantor": "Turman & Shaw, Inc.",
+   "kind": "Assign OG&L",
+   "inst_date": "6 26 87",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "21",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anadarko Petroleum Corp",
+   "grantor": "Turman & Shaw Inc",
+   "kind": "Assign OG&L",
+   "inst_date": "6 30 87",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "23",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anadarko Petroleum Corp.",
+   "grantor": "Turman & Shaw Inc.",
+   "kind": "Assign OG&L",
+   "inst_date": "7 1 87",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "25",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anadarko Petroleum Corp.",
+   "grantor": "Turman & Shaw, Inc.",
+   "kind": "Assign OG&L",
+   "inst_date": "7 13 87",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "27",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anadarko Petroleum Corp.",
+   "grantor": "Turman & Shaw, Inc.",
+   "kind": "Assign OG&L",
+   "inst_date": "7 22 87",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "29",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Amax Oil & Gas, Inc, etal",
+   "grantor": "Amax Petroleum Corp, etal",
+   "kind": "Deed Assign, Conveyance, Bill of Sale",
+   "inst_date": "12 31 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "325",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Amax Petroleum Corp, etal",
+   "grantor": "Amax Petroleum Corp, etal",
+   "kind": "Deed Conv, Assign, Bill of Sale",
+   "inst_date": "12 31 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "325",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 77. The top two entries (Payne, et al, Oliver H. David, Est of / Payne, et al, Lola G., Exec; grantor Lola G. Payne, Exec, etal; 9 1 87, filed 12 8 87, Book 291 Page 285) are struck through and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1756,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

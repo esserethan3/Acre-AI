@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 311,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vest, Earl",
+   "grantor": "Paul L. Davis",
+   "kind": "Min. D.",
+   "inst_date": "7 27 44",
+   "file_date": "10 4 48",
+   "file_time": "",
+   "book": "55",
+   "page": "202",
+   "remarks": "W/2 of Sec. 22, Blk. 35, T-2N; 322.8 acres"
+  },
+  {
+   "grantee": "Venable, R. H.",
+   "grantor": "J. V. Terrill",
+   "kind": "Min. D.",
+   "inst_date": "10 18 49",
+   "file_date": "2 2 50",
+   "file_time": "",
+   "book": "57",
+   "page": "331",
+   "remarks": "SW/4 of Sec. 9, B-37, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Venable, R. H.",
+   "grantor": "J. V. Terrill",
+   "kind": "Min. D.",
+   "inst_date": "10 18 49",
+   "file_date": "2 2 50",
+   "file_time": "",
+   "book": "57",
+   "page": "332",
+   "remarks": "SE/4 of Sec. 9, B-37, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Veterans Land Board of Texas",
+   "grantor": "Lee J. Harrison, et ux",
+   "kind": "W. D.",
+   "inst_date": "4 11 50",
+   "file_date": "4 11 50",
+   "file_time": "",
+   "book": "58",
+   "page": "54",
+   "remarks": "SW/4, Sec. 15, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Vermillion, Kenneth W.",
+   "grantor": "B. D. Buckley",
+   "kind": "Assign.",
+   "inst_date": "4 4 50",
+   "file_date": "10 9 50",
+   "file_time": "",
+   "book": "19",
+   "page": "414",
+   "remarks": "NE/4 ? NE/4, Sec. 47, B-A, B+C"
+  },
+  {
+   "grantee": "Veterans Land Board",
+   "grantor": "Carl L. Madison, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 16 50",
+   "file_date": "9 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "574",
+   "remarks": "NW/4, Sec. 10, Bl 36, T-1-N"
+  },
+  {
+   "grantee": "Vest, Earl",
+   "grantor": "M. B. Pitzer",
+   "kind": "Min. D.",
+   "inst_date": "7 27 51",
+   "file_date": "9 4 51",
+   "file_time": "",
+   "book": "64",
+   "page": "67",
+   "remarks": "NW/4 & SE/4, Sec. 10, B-37, T-1S"
+  },
+  {
+   "grantee": "Vest, Jr., etux, Robert C.",
+   "grantor": "S. M. Wilkinson",
+   "kind": "W. D.",
+   "inst_date": "9 20 51",
+   "file_date": "9 24 51",
+   "file_time": "",
+   "book": "64",
+   "page": "141",
+   "remarks": "Lot 12, B-3, Park Place Addn"
+  },
+  {
+   "grantee": "Villa, Maria S.",
+   "grantor": "D. E. Montez",
+   "kind": "W. D.",
+   "inst_date": "12 18 50",
+   "file_date": "12 10 51",
+   "file_time": "",
+   "book": "64",
+   "page": "340",
+   "remarks": "Lot 5, B-94 Stanton"
+  },
+  {
+   "grantee": "Villa, Lupe M.",
+   "grantor": "D. E. Montez",
+   "kind": "W. D.",
+   "inst_date": "12 18 50",
+   "file_date": "12 10 51",
+   "file_time": "",
+   "book": "64",
+   "page": "341",
+   "remarks": "Lots 3, 4; B-94 Stanton"
+  }
+ ],
+ "notes": "Page 45, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Columns include Description of Land, No. of Acres; remainder of page blank. No crossed-out lines. Filing time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1210,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

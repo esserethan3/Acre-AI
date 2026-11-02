@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 232,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil + Gas Corp",
+   "grantor": "Madison, et al, G. L.",
+   "kind": "Easement",
+   "inst_date": "10 14 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "809",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Madison, et ux, Glenn D.",
+   "kind": "Homest. Desig.",
+   "inst_date": "12 15 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "47",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 17 handwritten at top left. Only two lines are filled in; the rest of the page is blank. Handwriting is hard to read, so some readings are uncertain (the grantor's given name 'G. L.', the kind 'Easement', and 'Homest. Desig.'). There is no filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 340,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

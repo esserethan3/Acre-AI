@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 64,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Cohn, et al, Peter A.",
+   "kind": "Assign",
+   "inst_date": "11 15 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jim Cole, et al",
+   "grantor": "Cole, et al, Ann",
+   "kind": "Agree.",
+   "inst_date": "10 25 73",
+   "file_date": "12 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "802",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jim Cole, et al",
+   "grantor": "Cole, et al, Jim",
+   "kind": "Agree",
+   "inst_date": "10 25 73",
+   "file_date": "12 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "802",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas, page number 49. The page has no filing time column. The Description of Land column reads 'See Record' on each line, which I put under remarks. The No. of Acres column is blank. The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 388,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

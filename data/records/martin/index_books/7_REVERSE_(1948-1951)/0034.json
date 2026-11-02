@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 34,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brunson, Stanton",
+   "grantor": "A. J. Nolen",
+   "kind": "R.D.",
+   "inst_date": "4 6 48",
+   "file_date": "5 1 48",
+   "file_time": "",
+   "book": "54",
+   "page": "461",
+   "remarks": "Labor 1, League 259"
+  },
+  {
+   "grantee": "Brunson, Stanton",
+   "grantor": "A. J. Nolen",
+   "kind": "OG+M L",
+   "inst_date": "4 7 48",
+   "file_date": "5 1 48",
+   "file_time": "",
+   "book": "14",
+   "page": "140",
+   "remarks": "5/100 ac of Labor 1, League 259, Borden Co. Sch. Ld.; 100 acres"
+  },
+  {
+   "grantee": "Bruce, M. C.",
+   "grantor": "Borden County",
+   "kind": "Rel-V.L.",
+   "inst_date": "6 14 48",
+   "file_date": "6 26 48",
+   "file_time": "",
+   "book": "54",
+   "page": "577",
+   "remarks": "Labor 3, League 260; 177.12 acres"
+  },
+  {
+   "grantee": "Bruce, M. C.",
+   "grantor": "Federal Land Bank",
+   "kind": "Rel-D/T",
+   "inst_date": "4 16 51",
+   "file_date": "7 7 51",
+   "file_time": "",
+   "book": "26",
+   "page": "632",
+   "remarks": "Marginal note at left: \"See D/T\" (uncertain)"
+  }
+ ],
+ "notes": "Page 35 of Reverse General Index to Deeds, Martin County, Texas (Cott Index form). Only four lines are filled in; the rest are blank. Acres column is blank on rows 1 and 4.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 517,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 27,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In the Matter of the Estate of",
+   "grantor": "Bates, Allegra M., deceased",
+   "kind": "Ck Order approving Inventory",
+   "inst_date": "11 20 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "521",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 15 at top left. Heading: Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Only one entry on the page; the rest of the ruled lines are blank. The handwriting in the grantor given-name, grantee, and kind columns is hard to read, so those transcriptions are uncertain. There is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 241,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

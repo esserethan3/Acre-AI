@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 272,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Guadalupe Hinojosa",
+   "grantor": "Laura, et vir, Juan",
+   "kind": "W.D.",
+   "inst_date": "1 29 64",
+   "file_date": "1 29 64",
+   "file_time": "",
+   "book": "94",
+   "page": "448",
+   "remarks": "Lots 1&2, Blk Billingtons Add. 2nd Sec. addn to city of Stanton, Tex."
+  }
+ ],
+ "notes": "Page headed 'DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas', page number 11. Only one entry on the page; the rest of the ruled lines are blank. The grantor surname is hard to read: it looks like 'Laura, et ux' with given name 'Juan', and the description is partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 257,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

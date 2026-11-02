@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 15,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barnes, et al, William D.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "5 4 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barnes, et al, William D.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "8 7 73",
+   "file_date": "8 8 73",
+   "file_time": "",
+   "book": "149",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barnes, et al, William D.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "9 11 73",
+   "file_date": "9 17 73",
+   "file_time": "",
+   "book": "149",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barnes, et al, William D.",
+   "grantor": "John L. Cox",
+   "kind": "Amend. Assign.",
+   "inst_date": "6 1 73",
+   "file_date": "11 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "44",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barnhill, et ux, Jimmy Don",
+   "grantor": "Walter Graves, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 10 73",
+   "file_date": "12 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barron, et ux, Gary K.",
+   "grantor": "Virgil S. Barron, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 28 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barnes, et al, William D.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "1 21 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "763",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2013 Martin County, Texas; page number 13 handwritten top left. Description of land column reads 'See Record' on every row; acres column blank. A diagonal line crosses the acres column at rows 1-2 but doesn't strike out an entry. No time columns on page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 762,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

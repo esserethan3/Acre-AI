@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 336,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cap Rock Electric Co-op., Inc.",
+   "grantor": "Ragland, et al, Mary Lu.",
+   "kind": "Easement & R/W.",
+   "inst_date": "11 15 84",
+   "file_date": "3 8 85",
+   "file_time": "",
+   "book": "252",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruben Sanchez",
+   "grantor": "Ramsey, et al, Wilfred L., Indiv. & Ind. Exr.",
+   "kind": "Min. Deed",
+   "inst_date": "9 12 85",
+   "file_date": "10 15 85",
+   "file_time": "",
+   "book": "263",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruben Sanchez",
+   "grantor": "Ramsey, et al, Est. of W.E.",
+   "kind": "Min. Deed",
+   "inst_date": "9 12 85",
+   "file_date": "10 15 85",
+   "file_time": "",
+   "book": "263",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shirley S. Wynn, et al.",
+   "grantor": "Ramsland, Trustee, Jane Barnes",
+   "kind": "Administering Trust & Conveyance & Certificates",
+   "inst_date": "12 1 55",
+   "file_date": "1 23 86",
+   "file_time": "",
+   "book": "269",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jane Barnes Ramsland, Successor Trustee, et al)",
+   "grantor": "Ramsland, Trustee, et al, Jane Barnes",
+   "kind": "Acceptance of Successor Trustee D.T. etc.",
+   "inst_date": "6 30 51",
+   "file_date": "1 23 86",
+   "file_time": "",
+   "book": "269",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jane Barnes Ramsland, Successor Trustee, et al)",
+   "grantor": "Ramsland, et al, Jane Barnes",
+   "kind": "Acceptance of Successor Trustee D.T. etc.",
+   "inst_date": "6 30 51",
+   "file_date": "1 23 86",
+   "file_time": "",
+   "book": "269",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jane B. Ramsland et al, Jane Barnes Ramsland",
+   "grantor": "Ramsland, Trustee, Jane Barnes",
+   "kind": "Partial Termination of Trust etc.",
+   "inst_date": "8 1 53",
+   "file_date": "1 23 86",
+   "file_time": "",
+   "book": "269",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. J. Ramsland, et al.",
+   "grantor": "Ramsland, et al, Jane B., Trustee",
+   "kind": "Distribution Deed",
+   "inst_date": "6 16 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth Ann Ramsland, et al.",
+   "grantor": "Ramsland, et al, R. J.",
+   "kind": "Gift Conveyance",
+   "inst_date": "7 22 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth Ann Ramsland, et al.",
+   "grantor": "Ramsland, et al, J. Barnes",
+   "kind": "Gift Conveyance",
+   "inst_date": "7 22 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth Ann Ramsland, et al",
+   "grantor": "Ramsland, et al, R. J. Jr.",
+   "kind": "Gift Conveyance",
+   "inst_date": "7 22 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. J. Ramsland, et al",
+   "grantor": "Ramsland, et al, Jane B., Trustee",
+   "kind": "Distr. Deed",
+   "inst_date": "6 16 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "689",
+   "remarks": "See Record; Re-"
+  },
+  {
+   "grantee": "Federal Deposit Ins. Corp.",
+   "grantor": "Ramsland, Russell J., Sr.",
+   "kind": "Assign. Rents, Notes & Liens(?)",
+   "inst_date": "9 1 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "376",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87, Direct General Index to Deeds, Martin County, Texas. Remaining lines blank. Some handwriting in kind column is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1547,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

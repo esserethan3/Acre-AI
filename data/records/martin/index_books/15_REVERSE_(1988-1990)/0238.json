@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 238,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "L D Freeman, Jr. Farms, Inc. et al",
+   "grantor": "Lois Pointer Peters, et al",
+   "kind": "Right of Way Redemption Purchase",
+   "inst_date": "4 10 90",
+   "file_date": "4 19 90",
+   "file_time": "",
+   "book": "319",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. D. Freeman, Jr. Farms Inc.",
+   "grantor": "Lois Pointer Peters",
+   "kind": "W.D.",
+   "inst_date": "2 8 90",
+   "file_date": "4 19 90",
+   "file_time": "",
+   "book": "319",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leeper Oil Exploration & Production Inc.",
+   "grantor": "Trinity United Methodist Church",
+   "kind": "Assign O&G L",
+   "inst_date": "5 1 90",
+   "file_date": "5 30 90",
+   "file_time": "",
+   "book": "320",
+   "page": "174",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LJE Properties & Investments",
+   "grantor": "J. E. Kennedy, et ux",
+   "kind": "Release of Lien",
+   "inst_date": "5 6 90",
+   "file_date": "6 11 90",
+   "file_time": "",
+   "book": "320",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee & Hite, et al",
+   "grantor": "St. Paul Oil & Gas Corp, et al",
+   "kind": "Corr. Assign. ORRInt",
+   "inst_date": "7 16 87",
+   "file_date": "8 6 90",
+   "file_time": "",
+   "book": "321",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lanterra Resources, Inc.",
+   "grantor": "Ned R. Harris, et al",
+   "kind": "Assign Int. O&G L",
+   "inst_date": "7 1 90",
+   "file_date": "8 14 90",
+   "file_time": "",
+   "book": "322",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lanterra Resources, Inc.",
+   "grantor": "Pentex Land Co.",
+   "kind": "Min. Deed",
+   "inst_date": "8 10 90",
+   "file_date": "8 21 90",
+   "file_time": "",
+   "book": "322",
+   "page": "174",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa National Bank, Lamesa, Tx. et al",
+   "grantor": "Norman W. Cluck, et ux",
+   "kind": "Rat. & R.D.O.",
+   "inst_date": "8 13 90",
+   "file_date": "9 6 90",
+   "file_time": "",
+   "book": "322",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa National Bank, Inc. et al",
+   "grantor": "Larry Edward Turner",
+   "kind": "Ratif & R.D.O.",
+   "inst_date": "8 21 90",
+   "file_date": "9 7 90",
+   "file_time": "",
+   "book": "322",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa National Bank, Inc. et al",
+   "grantor": "Mary Lane Peterson",
+   "kind": "Ratif & R.D.O.",
+   "inst_date": "8 2 90",
+   "file_date": "9 7 90",
+   "file_time": "",
+   "book": "322",
+   "page": "478",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lehndorff-Lawrence Partnership",
+   "grantor": "Apache Pipeline Partnership, et al",
+   "kind": "Term. of Promissory Note & Lien",
+   "inst_date": "12 1 89",
+   "file_date": "10 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L&L Construction, et al",
+   "grantor": "David Brown, et al",
+   "kind": "Mechanic Lien contract",
+   "inst_date": "11 16 90",
+   "file_date": "12 3 90",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lancer Industries, Inc.",
+   "grantor": "Midland Oil & Gas, Inc.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "12 7 90",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L-Square, Inc., et al",
+   "grantor": "L-Square, Inc., et al",
+   "kind": "Part. Assign & R.O.S.",
+   "inst_date": "4 1 89",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Learner's Permit, Inc.",
+   "grantor": "John T. Whatley",
+   "kind": "Assign O&G ML",
+   "inst_date": "1 1 91",
+   "file_date": "12 20 90",
+   "file_time": "",
+   "book": "325",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LMN Associates Inc.",
+   "grantor": "New Operating Co.",
+   "kind": "Assign O/R Int.",
+   "inst_date": "12 1 90",
+   "file_date": "12 26 90",
+   "file_time": "",
+   "book": "325",
+   "page": "649",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 99 of Reverse General Index to Deeds, Martin County, Texas. Grantee column is not split into surname/given. Description column reads 'See Record' on each line; the rest of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1747,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

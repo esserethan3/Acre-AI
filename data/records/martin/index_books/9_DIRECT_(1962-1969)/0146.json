@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 146,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Folkner, A. F.",
+   "kind": "R/W Easement",
+   "inst_date": "4 8 68",
+   "file_date": "4 11 68",
+   "file_time": "",
+   "book": "112",
+   "page": "153",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23 of the Direct General Index to Deeds, Martin County, Texas. Only one line carries an entry. The rest of the page is blank apart from scanning specks. The grantor's surname is hard to read and could be Folkner or Falkner. The description of land column reads 'See Record' and the acres column is blank. The kind of instrument is written as 'R/W Easement'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 233,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

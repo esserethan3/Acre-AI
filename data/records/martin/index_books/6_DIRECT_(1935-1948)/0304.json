@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 304,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harris Anderson Corp.",
+   "grantor": "Tarth, T. W.",
+   "kind": "O L",
+   "inst_date": "7 22 37",
+   "file_date": "7 23 37",
+   "file_time": "",
+   "book": "43",
+   "page": "1-4",
+   "remarks": "1/2 of DE/4 Sec 46-B36-1N."
+  },
+  {
+   "grantee": "Lomesa Natl Bk",
+   "grantor": "Taylor, J. N.",
+   "kind": "J C L",
+   "inst_date": "Feb 18 38",
+   "file_date": "Feb 23 38",
+   "file_time": "",
+   "book": "44",
+   "page": "36",
+   "remarks": "See 14-B36 Twp 2-N."
+  },
+  {
+   "grantee": "J W Meek",
+   "grantor": "Talbot, C. E.",
+   "kind": "W D",
+   "inst_date": "2 10 38",
+   "file_date": "3 14 38",
+   "file_time": "",
+   "book": "43",
+   "page": "184",
+   "remarks": "W 1/2 Sec 36 B35-1N."
+  },
+  {
+   "grantee": "Casden Pet Co",
+   "grantor": "Talbot, A. G.",
+   "kind": "Assn",
+   "inst_date": "8 31 38",
+   "file_date": "1 16 39",
+   "file_time": "",
+   "book": "5",
+   "page": "295",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Casden Pet Co",
+   "grantor": "Talbot, A. G.",
+   "kind": "Assn",
+   "inst_date": "8 31 38",
+   "file_date": "1 16 39",
+   "file_time": "",
+   "book": "5",
+   "page": "296",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Martin Co.",
+   "grantor": "Taylor, J. N.",
+   "kind": "R W",
+   "inst_date": "4 6 39",
+   "file_date": "5 18 39",
+   "file_time": "",
+   "book": "44",
+   "page": "289",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tartt, J. W.",
+   "kind": "Affidavit",
+   "inst_date": "3 28 40",
+   "file_date": "4 2 40",
+   "file_time": "",
+   "book": "46",
+   "page": "22-24",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "N. Ray Ebbs",
+   "grantor": "Tartt, J. W. & Wife",
+   "kind": "W.D.",
+   "inst_date": "2 10 40",
+   "file_date": "4 11 40",
+   "file_time": "",
+   "book": "46",
+   "page": "34-35",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "O. E. Stoxy",
+   "grantor": "Taylor, J. N.",
+   "kind": "W.D.",
+   "inst_date": "5 16 40",
+   "file_date": "5 22 40",
+   "file_time": "",
+   "book": "45",
+   "page": "255-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "R. C. Hedrick",
+   "grantor": "Taylor, Mrs. M. R.",
+   "kind": "WD",
+   "inst_date": "12 1 41",
+   "file_date": "12 4 41",
+   "file_time": "",
+   "book": "46",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm E Read",
+   "grantor": "Talbot, A. G.",
+   "kind": "Rel. O.L.",
+   "inst_date": "4 17 44",
+   "file_date": "5 26 44",
+   "file_time": "",
+   "book": "9",
+   "page": "222-23",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "R. C. Hedrick",
+   "grantor": "Taylor, Mrs. M. R.",
+   "kind": "Rel. V.L.",
+   "inst_date": "3 29 45",
+   "file_date": "10 3 45",
+   "file_time": "",
+   "book": "53",
+   "page": "79-80",
+   "remarks": "Lots 11, 12, 13, 14, 15 & 16 Blk C Bell add. Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Taylor, Mrs. Nora Bowser",
+   "kind": "Affidavit",
+   "inst_date": "9 2 46",
+   "file_date": "9 4 46",
+   "file_time": "",
+   "book": "52",
+   "page": "300",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Tate, J. V.",
+   "kind": "Trans.",
+   "inst_date": "2 24 47",
+   "file_date": "3 10 47",
+   "file_time": "",
+   "book": "52",
+   "page": "501-2",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas, page 17. Some handwritten entries are hard to read; the Tarth/Tartt and Talbot surnames are uncertain. Several rows have curved pen strokes through the surname, which I treated as flourishes rather than strike-throughs. Layout is surname/given names, grantee, kind, book, page, instrument date and filing date, then remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1514,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

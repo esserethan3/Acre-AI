@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 313,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nrge, et al, Elgen B.",
+   "grantor": "BTA oil Producers, a Partnership, et al",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nrge, et al, Richard B.",
+   "grantor": "BTA oil Producers, a Partnership, et al",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nunley, Donald Roy, Sub. trustee",
+   "grantor": "Travelers Ins. Co.",
+   "kind": "Appoint. Sub. Trustee",
+   "inst_date": "2 4 86",
+   "file_date": "2 10 86",
+   "file_time": "",
+   "book": "269",
+   "page": "642",
+   "remarks": "See Deed; In Re: K+S Land Co."
+  }
+ ],
+ "notes": "Page 61 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name columns; the rest of the page is blank. Handwriting is hard to read, so the grantee names (Nrge/Nunley) and the kind on row 3 are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 433,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

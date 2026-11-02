@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 289,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Juick, Ernestetuy",
+   "grantee": "G. W. Arludge",
+   "kind": "W. D.",
+   "inst_date": "Oct 6 1917",
+   "file_date": "Jan 2 1919",
+   "file_time": "11 a.m.",
+   "book": "17",
+   "page": "632-8",
+   "remarks": "Sec 4, Blk 37 Tep 18"
+  },
+  {
+   "grantor": "Quinn, Mary L et al",
+   "grantee": "W. A. Dunn",
+   "kind": "Deed",
+   "inst_date": "May 10 1918",
+   "file_date": "May 13 1918",
+   "file_time": "9 a.m.",
+   "book": "18",
+   "page": "74",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed GENERAL INDEX OF DEEDS---DIRECT. A third line under the Quinn entry in the grantor column (\"Quinn, J...\") is struck through with no other entries, so it was left out. The rest of the page is blank. Handwriting is uncertain for the first grantor, the grantee surname and the description.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 337,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

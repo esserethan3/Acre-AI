@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 77,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "W. G. Reed",
+   "kind": "Assignment",
+   "inst_date": "1 1 48",
+   "file_date": "1 13 48",
+   "file_time": "",
+   "book": "53",
+   "page": "513",
+   "remarks": "assign"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Fillmore Ezzley, et ux",
+   "kind": "Homestead Designation",
+   "inst_date": "1 31 48",
+   "file_date": "2 4 48",
+   "file_time": "",
+   "book": "54",
+   "page": "319-20",
+   "remarks": "Part of Sec 5 Blk 36 T-1S0; 262 acres"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "J. D. Richards",
+   "kind": "Assign",
+   "inst_date": "1 15 48",
+   "file_date": "2 5 48",
+   "file_time": "",
+   "book": "53",
+   "page": "550",
+   "remarks": "SE/4 Sec 18, Blk 35, T-1No"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "First Natl Bk Big Spring",
+   "kind": "Assign",
+   "inst_date": "2 1 48",
+   "file_date": "2 13 48",
+   "file_time": "",
+   "book": "53",
+   "page": "560",
+   "remarks": "Sec 24 Blk 34 T-5No; first word of grantor partly struck/overwritten"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "C. F. Sears",
+   "kind": "Assign",
+   "inst_date": "8 6 48",
+   "file_date": "10 2 48",
+   "file_time": "",
+   "book": "15",
+   "page": "102",
+   "remarks": "E/2 Sec 23, N/2 Sec 24, Blk 36 T-2N"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "State Natl. Bank, Big Spring",
+   "kind": "Assign",
+   "inst_date": "12 1 48",
+   "file_date": "12 27 48",
+   "file_time": "",
+   "book": "55",
+   "page": "472",
+   "remarks": "Re: H. Scott & J. B. Hilyer Deed - Vol. 55, Pages 244-5"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Harry Billington, et ux",
+   "kind": "Design-H&t",
+   "inst_date": "2 1 49",
+   "file_date": "2 18 49",
+   "file_time": "",
+   "book": "56",
+   "page": "78",
+   "remarks": ""
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "P. M. Bristow II, et ux",
+   "kind": "Design-H&t",
+   "inst_date": "7 1 49",
+   "file_date": "7 18 49",
+   "file_time": "",
+   "book": "56",
+   "page": "408",
+   "remarks": "E/2 Sec 39, Blk 36, T2N"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "M. O. Hamby, et ux",
+   "kind": "Design-H&t",
+   "inst_date": "7 1 49",
+   "file_date": "7 20 49",
+   "file_time": "",
+   "book": "56",
+   "page": "410",
+   "remarks": "N/2 Sec 9, B-35, T-1N"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Slater H. Johnson, et ux",
+   "kind": "Designation of Homestead",
+   "inst_date": "8 1 49",
+   "file_date": "8 22 49",
+   "file_time": "",
+   "book": "56",
+   "page": "473",
+   "remarks": "Tract #16, League 261, Borden Co.; Sch. Ld."
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "State Natl. Bank, Big Spring",
+   "kind": "Assign",
+   "inst_date": "1 1 50",
+   "file_date": "2 8 50",
+   "file_time": "",
+   "book": "57",
+   "page": "346",
+   "remarks": "See Deed Records Vol. 56, Page 639"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "State Natl. Bank, Big Spring",
+   "kind": "Assign",
+   "inst_date": "1 18 50",
+   "file_date": "2 23 50",
+   "file_time": "",
+   "book": "57",
+   "page": "391",
+   "remarks": "Deed: Watkins Russell, et ux to L. E. Creel"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "W. C. Odell",
+   "kind": "Assign",
+   "inst_date": "4 1 50",
+   "file_date": "4 22 50",
+   "file_time": "",
+   "book": "57",
+   "page": "628",
+   "remarks": "S/2, Sec 35, B-37, T-1N"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Memorial Hosp., Martin County",
+   "kind": "Resolution",
+   "inst_date": "7 31 50",
+   "file_date": "8 8 50",
+   "file_time": "",
+   "book": "58",
+   "page": "524",
+   "remarks": ""
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "F. W. Trattie",
+   "kind": "Assign V.L.",
+   "inst_date": "12 1 50",
+   "file_date": "12 19 50",
+   "file_time": "",
+   "book": "60",
+   "page": "233",
+   "remarks": ""
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "P. J. Rallow, et al",
+   "kind": "Rel V.L.",
+   "inst_date": "3 31 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "61",
+   "page": "580",
+   "remarks": "S/3 of NE/4, Leag 253; Wardco Sch Lands; pt of Leag 252"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "R. T. Kingsfield, et ux",
+   "kind": "Homestead Designation",
+   "inst_date": "12 10 51",
+   "file_date": "12 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "396",
+   "remarks": "Wardco Sch Land"
+  }
+ ],
+ "notes": "Page 87, Reverse General Index to Deeds, Martin County, Texas. Handwritten; many readings uncertain. Ditto marks in grantee column expanded to Amicable Life Ins. Co. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2001,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

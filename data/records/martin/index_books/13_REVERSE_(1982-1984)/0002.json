@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 2,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index. It is a blank Cott Universal index sheet titled 'Frequently Occurring Corporations, Firms, Etc.' (Cottco Universal Index No. 1-4, 1961). It has ruled lines for 'Column 2' and 'Enter Names First in Column 1', each with a PAGE column. All ruled lines are empty. The right-hand margin lists mixed-group sections A (Page 77), B (Page 79), C (Page 81) and D (Page 83). The bottom of the page carries printed instructions. There are no grantee, grantor, instrument, date, book or page entries to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 227,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 213,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Thelma Barfield",
+   "grantor": "Thomas, et al, Glenn Alynee",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "7 3 69",
+   "file_date": "7 16 69",
+   "file_time": "",
+   "book": "120",
+   "page": "513",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73 of the Direct General Index to Deeds, Martin County, Texas (Cott Universal Index). Only the first ruled line has an entry; the rest are blank. The grantor surname is a handwritten 'Thomas' (could also be read as 'Hromas'), followed by 'et al'. The given name is read as 'Glenn Alynee' and is uncertain. The description of land column says 'See Record'. The acres/lot column is blank. There is no filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 275,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

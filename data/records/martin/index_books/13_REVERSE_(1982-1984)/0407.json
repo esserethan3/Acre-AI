@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 407,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shelton, et al, Fred",
+   "grantor": "Collin Diamond C Oil Inc",
+   "kind": "Partial Rel O G+ M L",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "501",
+   "remarks": "Description: See Record; also written 'Declaration &' above kind"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Axel Johnson Explor & Prod Corp, et al",
+   "kind": "Declaration & Stipulation gdnt",
+   "inst_date": "4 10 83",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Walter Brady",
+   "kind": "Declaration & Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 19 84",
+   "file_time": "",
+   "book": "249",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Gerald Pinkston",
+   "kind": "Declaration & Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Robert E. Beals",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Harold Parker",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Jame T. Hollis",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shelton, et al, Susan Batjer",
+   "grantor": "Lee Hayner Batjer",
+   "kind": "Mineral Deed",
+   "inst_date": "12 13 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Axel Johnson Explor & Prod Corp",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Warren F. Johnston",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shaw, et al, E. Dunwood",
+   "grantor": "Roberta Holmes",
+   "kind": "Declar & Stip gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shelby, et al, Ruth Co-Trustee",
+   "grantor": "James B. Lewis",
+   "kind": "W.D.",
+   "inst_date": "12 28 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "668",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 7 handwritten top left. Rest of page blank. Columns for hour/min not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1356,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

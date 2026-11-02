@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 318,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Phelan, et al, Est. of Anne Lee, dec'd",
+   "kind": "Appt.",
+   "inst_date": "2 13 84",
+   "file_date": "2 15 84",
+   "file_time": "",
+   "book": "237",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss",
+   "grantor": "Phillips, et ux, James D.",
+   "kind": "O,G&M Lse.",
+   "inst_date": "4 16 84",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jimmy Todd Foster, et al.",
+   "grantor": "Phemister, et ux, Roy",
+   "kind": "W.D.",
+   "inst_date": "6 4 84",
+   "file_date": "6 6 84",
+   "file_time": "",
+   "book": "241",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michael Van Huss aka E. Michael Van Huss, Jr. aka E. Michael Van Huss",
+   "grantor": "Phillips, et al, Juanita, A-L-F",
+   "kind": "Dig & Int.",
+   "inst_date": "7 23 84",
+   "file_date": "7 25 84",
+   "file_time": "",
+   "book": "243",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westmar Oil Co.",
+   "grantor": "Pflueger, Trustee, et al, Susan M.",
+   "kind": "O,G&M Lse.",
+   "inst_date": "8 6 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc.",
+   "grantor": "Pflueger, et al, Susan Meadows Mustell (formerly Susan Meadows Marshall)",
+   "kind": "O,G&M",
+   "inst_date": "7 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shirley R. Clark, Jr., trustee, et al",
+   "grantor": "Phillips, et al, Est. of Anne Windjuke, a minor",
+   "kind": "Conv. Lwyr Rights & Appt of Guardian",
+   "inst_date": "9 26 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Phillips, Edgar, Ind. & Howy L. Vaiuns, et al",
+   "kind": "Appt of Non-Lender",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, a Corp.",
+   "grantor": "Phillips, Edgar",
+   "kind": "Tenant Consent Agrmt.",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, a Corp.",
+   "grantor": "Phillips, Edgar",
+   "kind": "Tenant Consent Agrmt.",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Est. of Decd.",
+   "grantor": "Phillips, Samuel",
+   "kind": "Cp Probate Proceeding",
+   "inst_date": "8 30 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "563",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77. Heading: Direct General Index to Deeds, Martin County, Texas. Printed form has no time columns; Grantor split into Surname and Given Name. Handwriting is difficult, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1290,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 365,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Uder, Oscar M",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 21 1921",
+   "file_date": "Feb 1 1921",
+   "file_time": "1 03 PM",
+   "book": "1",
+   "page": "171",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Upham, W. A.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 19 1921",
+   "file_date": "Jan 21 1921",
+   "file_time": "10 05 AM",
+   "book": "1",
+   "page": "569",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Uphoff, Wm. C.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Mar 17 1921",
+   "file_date": "June 22 1921",
+   "file_time": "10 01 AM",
+   "book": "2",
+   "page": "131",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Ulrickson, C. F.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "May 20 1921",
+   "file_date": "June 22 1921",
+   "file_time": "12 05 PM",
+   "book": "2",
+   "page": "254",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Unsell, E.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "May 24 1921",
+   "file_date": "July 30 1921",
+   "file_time": "1 25 PM",
+   "book": "2",
+   "page": "324",
+   "remarks": "See assign Record"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'. Columns are Grantee, Grantor (grantee first). The first row's filing date was written over and the 1921 year and the 'Jan 21' instrument date appear to be as given. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 623,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MszFeAQupU5BgQaFPKrrUd"
+ },
+ "read": "2026-10-15 11:25"
+}

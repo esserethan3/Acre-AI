@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 203,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Monta Glass Trust (No. 2 & Trust No. 3) by Trustee, Enserch Exploration, Inc.",
+   "grantor": "Johnson, et al",
+   "kind": "O&G Lse",
+   "inst_date": "12 15 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Johnson, et al, Monta Glass, Substitute Co-Tr.",
+   "kind": "O&G Lse",
+   "inst_date": "12 15 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Johnson, et al, Monta Glass",
+   "kind": "Ratif O&G Lse",
+   "inst_date": "12 15 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "46",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 81 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Only three lines are filled in. The first line's grantee column is cramped and overlaps the given name column: 'Monta Glass Trust No. 2 & Trust No. 3) Enserch Exploration Inc.' with 'by Trustee' written above. The Description column has 'See Record' on each line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 491,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

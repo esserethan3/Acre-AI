@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 262,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McKernin, et al, Vincent L.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "4 19 78",
+   "file_date": "8 91 78",
+   "file_time": "",
+   "book": "180",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, et al, Jack",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign. See Rec.",
+   "inst_date": "10 11 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKinney, et ux, C. E.",
+   "grantor": "Raymond L. Strout, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 19 78",
+   "file_date": "12 29 78",
+   "file_time": "",
+   "book": "183",
+   "page": "65",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The Description of Land column holds 'See Record' for each row; the acres column is blank. The first row's file day is hard to read (written over, maybe 9 or 31), and its file year looks like 78. Rows 2 and 3 have file years that look like 76, though they are probably 78. There are no hour/minute columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 447,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

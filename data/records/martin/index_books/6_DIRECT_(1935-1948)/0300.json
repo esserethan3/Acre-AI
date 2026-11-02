@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 300,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Charlie Gill",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "2 4 46",
+   "file_date": "2 8 46",
+   "file_time": "",
+   "book": "50",
+   "page": "605-606",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "John Gettmann",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "3 18 46",
+   "file_date": "3 20 46",
+   "file_time": "",
+   "book": "52",
+   "page": "245-246",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Charlie Gill",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "4 10 46",
+   "file_date": "4 13 46",
+   "file_time": "",
+   "book": "51",
+   "page": "527-528",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Frank Orsax",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "8 9 46",
+   "file_date": "8 12 46",
+   "file_time": "",
+   "book": "52",
+   "page": "277",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Charlie Gill",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "8 29 46",
+   "file_date": "9 3 46",
+   "file_time": "",
+   "book": "52",
+   "page": "295",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Lorena Ware Wolcott",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "4 11 47",
+   "file_date": "4 17 47",
+   "file_time": "",
+   "book": "52",
+   "page": "573",
+   "remarks": "Sec. 14, Blk. 36 Twp. 3N."
+  },
+  {
+   "grantee": "R L Price (J.O. Reese place)",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "6 5 47",
+   "file_date": "6 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "183-4",
+   "remarks": "W/2 of N/2 Sec 36, Blk 35, T-3-N."
+  },
+  {
+   "grantee": "R L Price (J.O. Reese place)",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "6 5 47",
+   "file_date": "6 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "184-5",
+   "remarks": "W/2 of S/2 Sec 36, Blk 35, T-3-N."
+  },
+  {
+   "grantee": "B L Price",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "9 8 47",
+   "file_date": "9 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "347",
+   "remarks": "Sec 36 Blk 35 T-3-N"
+  },
+  {
+   "grantee": "B. L. Price",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "9 8 47",
+   "file_date": "9 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "548",
+   "remarks": "Sec 36 Blk 35 T-3-N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Grantor column handwritten 'State of Texas' with ditto marks. Date of instrument and filing are stacked in the same cells (first line instrument date, second line filing date). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1059,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

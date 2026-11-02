@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described ledger layout. It is a Cott Universal Index No. 1-4 form headed 'First Search Frequently Occurring Names Below', with columns Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. A 'Key Table for Mixed Names' sits on the right, with alphabet divisions A through Do/Dr/Du/Dw/Dy and page numbers. The page is otherwise blank except for one handwritten index entry, \"D'amata\" with page 75, in the Do section's Column 1 and its PAGE column. That is a name-to-page index reference, not a deed entry with grantee, grantor, kind, dates, book and page, so no rows are transcribed. The footer reads 'To the indexer: Assign the first set out name of this unit to page 85'. The side tab reads 'A to D Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 317,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

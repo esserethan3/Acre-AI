@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 2,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed Cott Universal index key sheet, not a filled-in deed index page. Its heading is 'Frequently Occurring Corporations, Firms, etc.' and its ruled lines have no handwritten or typed entries. The right-hand margin lists section letters with page references: A Page 77, B Page 79, C Page 81, D Page 83. The side tab reads 'A to D Corporations, Firms and Special'. The bottom of the page carries printed instructions. No grantor, grantee, instrument, date, book or page entries are present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 195,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 71,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eggleston, et ux, Don W.",
+   "grantor": "James B. Lewis Land & Oil Co",
+   "kind": "Assumpt. W.D.",
+   "inst_date": "11 30 92",
+   "file_date": "12 8 92",
+   "file_time": "",
+   "book": "24",
+   "page": "148",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 3 of the Reverse General Index to Official Public Records, Martin County, Texas. Only the first ruled line has an entry; the rest of the page is blank. The description of land column reads 'See Record', which is recorded in remarks. The page has no hour/minute filing columns, so file_time is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 221,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

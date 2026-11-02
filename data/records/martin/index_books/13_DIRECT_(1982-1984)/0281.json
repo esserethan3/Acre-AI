@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 281,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "William Moss (Properties, Inc.)",
+   "grantor": "Morris, et al, Scott Douglas",
+   "kind": "O G & M L",
+   "inst_date": "11 7 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 47 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Only one line has an entry; the rest are blank. The grantee and kind of instrument are hard to read in the handwriting, so the transcription of those fields is uncertain. The grantor surname is written 'Morris, et al' and the given name 'Scott Douglas'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 237,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

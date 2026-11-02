@@ -1,0 +1,68 @@
+{
+ "ambiguous": 0,
+ "attached": 4,
+ "by_match_confidence": {
+  "EXACT": 4,
+  "UNMATCHED": 3
+ },
+ "by_sale_type": {
+  "SALE": 7
+ },
+ "by_status": {
+  "Scheduled for Auction": 7
+ },
+ "checked_at": "2026-09-14",
+ "county": "Mason",
+ "county_fips": "48319",
+ "deferred_records": 0,
+ "delinquent_records": 7,
+ "duplicate_count": 0,
+ "excluded": {},
+ "excluded_not_real_by_master": 0,
+ "findings": [
+  {
+   "message": "this county has no account rule, crosswalk or registry statement of its identifier, and 0 proximity-corroborated match(es) are too few to establish that the collector's account is the apn (the floor is 5); nothing is published",
+   "severity": "FAIL"
+  }
+ ],
+ "geo": {
+  "agreement": null,
+  "agrees": 0,
+  "conflicts": 0,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
+  "tolerance_m": 2000.0,
+  "unverifiable": 4
+ },
+ "identifier_basis": "default",
+ "identifier_basis_text": "verbatim equality of the listing's account and ACRE's apn \u2014 no county rule, crosswalk or registry statement; the namespace is established only by the listings corroborated here",
+ "invalid_record_count": 0,
+ "kind": "sale_list",
+ "listings": 7,
+ "live_listings": 7,
+ "match_rate": 0.5714,
+ "max_tax_year": null,
+ "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
+ "min_tax_year": null,
+ "parcels_named": 4,
+ "parsed_record_count": 7,
+ "parser": "tx_mvba_bid_sheets_v1",
+ "partial_signal": true,
+ "provider": "McCreary, Veselka, Bragg & Allen, P.C.",
+ "provider_key": "mvba",
+ "publishable": false,
+ "reconciliation": null,
+ "reject_reasons": [],
+ "sha256": "3d1a956cdf41456ad7b59332daf0b80f5ec8d3852e7d2df8926c4121110d3978",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/mvba/2026-09-14/manifest.20260914T190208.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-14T19:02:08+00:00"
+ },
+ "source_date": "2026-09-14",
+ "source_record_count": 7,
+ "source_url": "https://mvbalaw.com/wp-content/TaxUploads/1026_Mason.pdf",
+ "sum_base_tax": "0",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 3
+}

@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 287,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Upton, Ingrid, fka Ingrid Cowan",
+   "surname": "Upton, fka Ingrid Cowan",
+   "given": "Ingrid",
+   "grantee": "Robert L. Cowan",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Rel. of Judgment Lien",
+   "inst_date": "3 15 91",
+   "file_date": "3 18 91",
+   "book": "4",
+   "page": "295"
+  }
+ ],
+ "notes": "U tab"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 119,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ira A. Abrahamson, Jr. et al",
+   "grantor": "Ducas, et al, Robert",
+   "kind": "Unit + Exchange Agreement",
+   "inst_date": "4 7 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arthur A. Abiles, et al",
+   "grantor": "Dunbar, et al, Alvin",
+   "kind": "Unit + Exchange Agreement",
+   "inst_date": "4 24 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ira A. Abrahamson, Jr. et al",
+   "grantor": "Dwyer, Frank A.",
+   "kind": "Unit + Exchange Agreement",
+   "inst_date": "5 24 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baca Feeders",
+   "grantor": "Dunigan, James P., Indiv + Trustee",
+   "kind": "Transfer of Leases",
+   "inst_date": "9 15 67",
+   "file_date": "10 11 67",
+   "file_time": "",
+   "book": "108",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "St. Louis Terminal Warehouse Co., a corp., et al",
+   "grantor": "Dunigan, et al, James P. Partner dba BACA Feeders",
+   "kind": "Lease",
+   "inst_date": "9 25 67",
+   "file_date": "1 20 68",
+   "file_time": "",
+   "book": "110",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Ducas, Robert",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "113",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Dwyer, Frank A.",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "113",
+   "page": "154",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Dunbar, Alvin L.",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "113",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Dye, et al, George J.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 20 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Dye, et al, George J.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "7 8 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Dye, et al, George J.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "7 30 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Dunbar, et al, Alvin L.",
+   "kind": "Suppl. Assign.",
+   "inst_date": "9 28 68",
+   "file_date": "10 7 68",
+   "file_time": "",
+   "book": "115",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Dye, et al, George J.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "9 11 68",
+   "file_date": "10 24 68",
+   "file_time": "",
+   "book": "116",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Ducas, et al, Robert",
+   "kind": "Suppl. Assign.",
+   "inst_date": "10 6 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Dwyer, et al, Frank A.",
+   "kind": "Suppl. Assign.",
+   "inst_date": "10 18 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. W. Purser",
+   "grantor": "Dyer, et vir, Bonnie Eugenia",
+   "kind": "OG&M L",
+   "inst_date": "12 3 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "323",
+   "remarks": "Sec 2, Blk-35, T-2N; 675.7 acres"
+  }
+ ],
+ "notes": "Page number 75 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Cottco Universal Index. Grantor surnames in D (Ducas to Dyer). Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1748,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

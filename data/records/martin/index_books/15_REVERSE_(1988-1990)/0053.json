@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 53,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Clark, et al, Cynthia Ann Cowden",
+   "grantor": "Courtney H. Cowden, Sr.",
+   "kind": "Deed",
+   "inst_date": "3 21 89",
+   "file_date": "6 13 89",
+   "file_time": "",
+   "book": "309",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clow, et al, Timothy J.",
+   "grantor": "NCNB Texas National Bank",
+   "kind": "Removal of Trust. & Appt of Sub. Trustee",
+   "inst_date": "7 7 89",
+   "file_date": "7 10 89",
+   "file_time": "",
+   "book": "310",
+   "page": "989",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, Carolyn a.",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Mem of Joint Oper Agree",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, Carolyn a.",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Mem of Joint Oper Agree",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, John M.",
+   "grantor": "Amerind Oil Co. G.P., et al",
+   "kind": "Mem of op agree, etc.",
+   "inst_date": "8 15 89",
+   "file_date": "10 4 89",
+   "file_time": "",
+   "book": "312",
+   "page": "540",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, Deceased, Harlie L.",
+   "grantor": "In The Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "2 8 89",
+   "file_date": "12 5 89",
+   "file_time": "",
+   "book": "314",
+   "page": "594",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, Deceased, Harrietta",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "6 29 89",
+   "file_date": "12 5 89",
+   "file_time": "",
+   "book": "314",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, June A., Trustee, Trust agree dated Feb. 1, 1979",
+   "grantor": "June A. Clark, aka June Ross Clark II",
+   "kind": "Gen. assign O&G Property",
+   "inst_date": "11 25 89",
+   "file_date": "4 6 90",
+   "file_time": "",
+   "book": "318",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, June A.",
+   "grantor": "June A. Clark, aka June Ross Clark II",
+   "kind": "Gen. assign O&G Property",
+   "inst_date": "11 25 89",
+   "file_date": "4 6 90",
+   "file_time": "",
+   "book": "318",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, Carolyn A. (successor to Omega oil Corp)",
+   "grantor": "Edgar Blair; In Re: Blair Energy Inc.",
+   "kind": "Affid of non-completion etc.",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, Carolyn A. (Omega Oil Corp.)",
+   "grantor": "Margaret Shelton Anderson, Indiv. & Ind. Exec., et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "9 13 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, Carolyn A. Successor",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign of O&G L",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, S.R., Trustee",
+   "grantor": "Anne Windfohr Phillips",
+   "kind": "C/C assign, BOS & Convey.",
+   "inst_date": "7 1 90",
+   "file_date": "10 13 90",
+   "file_time": "",
+   "book": "324",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark, et al, Cynthia Ann Cowden",
+   "grantor": "Courtney H. Cowden, Sr.",
+   "kind": "Deed",
+   "inst_date": "3 12 90",
+   "file_date": "12 17 90",
+   "file_time": "",
+   "book": "325",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clapp, et al, Ray",
+   "grantor": "Ray Clapp, et al",
+   "kind": "Stip. of Suit",
+   "inst_date": "7 21 61",
+   "file_date": "12 31 90",
+   "file_time": "",
+   "book": "325",
+   "page": "799",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 47 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres or Lot or Blk (blank). No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1748,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

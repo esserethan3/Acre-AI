@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 422,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Walker, et al, A. Lightfoot",
+   "grantor": "Ted Weiner dba Ted Weiner Oil Properties",
+   "kind": "Partial Assign.",
+   "inst_date": "9 1 77",
+   "file_date": "11 21 77",
+   "file_time": "",
+   "book": "126",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walker, et al, A. Lightfoot",
+   "grantor": "Ted Weiner dba Ted Weiner Oil Properties",
+   "kind": "Assign. O&G L",
+   "inst_date": "1 6 78",
+   "file_date": "2 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Waldrop, et al, A. S.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. Int. O&G L",
+   "inst_date": "1 2 78",
+   "file_date": "3 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walcher, et al, Jack",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 14 78",
+   "file_date": "8 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walker, et al, A. Lightfoot",
+   "grantor": "Ted Weiner dba Ted Weiner Oil Properties",
+   "kind": "Partial Assign.",
+   "inst_date": "9 1 77",
+   "file_date": "8 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walcher, et al, Jack",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign.",
+   "inst_date": "3 24 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walcher, et al, Jack",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "4 19 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walker, et al, A. Lightfoot",
+   "grantor": "Ted Weiner dba Ted Weiner Oil Properties",
+   "kind": "Partial Assign.",
+   "inst_date": "8 24 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Waller, et al, Berkly, Ann",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 11 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49. Heading: Reverse General Index to Deeds, Martin County, Texas. The No. of Acres column is blank. Rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1010,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

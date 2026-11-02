@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 170,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index. It is a Cott Universal Index 'First Search Frequently Occurring Names Below' sheet with a Key Table for Mixed Names (L to R). It has no Grantor/Grantee/Kind/Date/Book/Page columns. The printed columns are Column 4, Page, Column 3, Page, Column 2, Page, 'Enter Names First in Column 1', and Page. Only three handwritten name-index entries appear: 'Lemmes Investment Co.' (page 99, in the L block, Column 1; first word hard to read), 'Price' (page 82, in the P block), and 'Reid, Reed, Read' (page 92, in the R block; spellings uncertain). These are surname-to-index-page references, not deed records, so I have not transcribed them as rows. The footer reads 'To the Indexer: Assign the first set out name of this unit to page 111'. The right margin reads 'L to R Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 338,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

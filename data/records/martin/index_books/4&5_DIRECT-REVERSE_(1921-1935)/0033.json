@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 33,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Bristow, P. M.",
+   "grantee": "Wm. P. Stephen",
+   "kind": "Power of attorney",
+   "inst_date": "Dec 19 28",
+   "file_date": "Dec 19 28",
+   "file_time": "4:00 Pm",
+   "book": "31",
+   "page": "356-357",
+   "remarks": "Cer Record -"
+  },
+  {
+   "grantor": "Blaisdell, H. M.",
+   "grantee": "J. C. Cook",
+   "kind": "WD",
+   "inst_date": "Dec 1 28",
+   "file_date": "Dec 29 28",
+   "file_time": "2:00 Pm",
+   "book": "31",
+   "page": "569",
+   "remarks": ""
+  },
+  {
+   "grantor": "Bristow, P. M.",
+   "grantee": "Wm. P. Stephens",
+   "kind": "Assig of O+G cert & copy",
+   "inst_date": "Jan 4 29",
+   "file_date": "Jan 5 29",
+   "file_time": "3:00 Pm",
+   "book": "31",
+   "page": "399-400",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burdine, Edd. et al",
+   "grantee": "E. M. Dorsey",
+   "kind": "Judgment",
+   "inst_date": "Jan 2 29",
+   "file_date": "Jan 5 29",
+   "file_time": "3:40 Pm",
+   "book": "31",
+   "page": "403-417",
+   "remarks": "Sec-15-36-2-N"
+  },
+  {
+   "grantor": "Burnam, J. H. Admr",
+   "grantee": "W. F. Colwell",
+   "kind": "Admr Deed",
+   "inst_date": "Jan 4 29",
+   "file_date": "Jan 7 29",
+   "file_time": "2:16 Pm",
+   "book": "31",
+   "page": "420-21",
+   "remarks": "W 1/3 Lots-7-8-9-B-63"
+  },
+  {
+   "grantor": "Bell, Mattie C.",
+   "grantee": "Jae Strand et ux",
+   "kind": "Rel V.L.",
+   "inst_date": "Dec 21 28",
+   "file_date": "Jan 8 29",
+   "file_time": "4:00 Pm",
+   "book": "31",
+   "page": "437-8",
+   "remarks": "Pt Sec-24-36-1-D"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds - Direct. Handwritten; several cells hard to read and the ditto/check marks in the description column mean blank for rows 2 and 3.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 738,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V3iCoZkuyLu7LfLv6NfQjN"
+ },
+ "read": "2026-10-15 06:42"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 115,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed index form with no handwritten or typed entries on any ruled line. It is headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW' (Citt Universal Index No. 1-4, Citt Index Company, Columbus, Ohio). The ruled area has four columns (Column 1 to Column 4), each with a PAGE column, and the printed column headings differ from the ones given in the task. At the right is a 'KEY TABLE for MIXED NAMES' listing the surname-letter groups E, F, G, Ha, He, Hi, Hy, Ho, Hu, I, J and K with page numbers. The marginal tab reads 'E to K' and 'Corporations, Firms and Special'. A letter 'A' appears at the upper left. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. No lines are crossed out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 325,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

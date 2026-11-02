@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 150,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jackson, J. P.",
+   "grantor": "R. D. Simpson",
+   "kind": "Rel V.L.",
+   "inst_date": "2 15 34",
+   "file_date": "3 8 48",
+   "file_time": "",
+   "book": "53",
+   "page": "621",
+   "remarks": "SE/4 Sec 25, Blk 35, T-3-N."
+  },
+  {
+   "grantee": "Jaxo, Opalinar",
+   "grantor": "Caldonia Daugherty",
+   "kind": "W.D.",
+   "inst_date": "12 8 41",
+   "file_date": "7 27 50",
+   "file_time": "",
+   "book": "57",
+   "page": "399",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jackson, W. A.",
+   "grantor": "Albert Grantham, etal",
+   "kind": "Min D.",
+   "inst_date": "5 2 50",
+   "file_date": "5 3 50",
+   "file_time": "",
+   "book": "59",
+   "page": "2",
+   "remarks": "S/2, Sec 7, B-36, T-1S; SW/4, Sec 8, B-36, T-1S"
+  },
+  {
+   "grantee": "Jacobs, Mylon C.",
+   "grantor": "Murphy B. Baxter",
+   "kind": "Bay D.",
+   "inst_date": "4 20 51",
+   "file_date": "5 11 51",
+   "file_time": "",
+   "book": "62",
+   "page": "283",
+   "remarks": "W/2, Sec 15, B-35, T-1S"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas, page 77. Only four entries; the rest of the page is blank. Some readings (e.g. 'Jaxo', 'Opalinar', kind abbreviations, 12 8 41 and 7 27 50) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 551,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

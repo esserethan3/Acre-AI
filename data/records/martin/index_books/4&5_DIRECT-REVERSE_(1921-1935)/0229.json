@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 229,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Inkman, W. W.",
+   "grantor": "W. F. Fahrenkamp",
+   "kind": "Tr & L",
+   "inst_date": "Dec 14 30",
+   "file_date": "Dec 15 30",
+   "file_time": "11 am",
+   "book": "34",
+   "page": "240-41",
+   "remarks": "NE/14 Sec 19 Blk 34 - 3-N"
+  },
+  {
+   "grantee": "Inkman, W. W.",
+   "grantor": "G. W. Bryson",
+   "kind": "Ext-Ag",
+   "inst_date": "Dec 14 30",
+   "file_date": "Dec 15 30",
+   "file_time": "11 01 am",
+   "book": "34",
+   "page": "241-2",
+   "remarks": "NE/4 Sec 19 Blk 34 T-3N"
+  },
+  {
+   "grantee": "Inkman, W. W.",
+   "grantor": "R. L. Cook",
+   "kind": "Trdeen",
+   "inst_date": "Oct 21 30",
+   "file_date": "Oct 23 30",
+   "file_time": "11 02 am",
+   "book": "34",
+   "page": "257",
+   "remarks": "S/2 of S.W. 1/4 Sec 13 B. 35 T.1-N"
+  },
+  {
+   "grantee": "Ingram, Owen",
+   "grantor": "J. N. Gooch",
+   "kind": "Part Rel",
+   "inst_date": "Sept 10 31",
+   "file_date": "Nov 11 31",
+   "file_time": "10 30 am",
+   "book": "35",
+   "page": "289-90",
+   "remarks": "Sec 36-13-36-2-N"
+  },
+  {
+   "grantee": "Iowa Investment Co",
+   "grantor": "Marie Gutmann",
+   "kind": "W D",
+   "inst_date": "May 10 32",
+   "file_date": "May 28 10",
+   "file_time": "am",
+   "book": "35",
+   "page": "636-7",
+   "remarks": "NE/4 Sec 30-35-27"
+  },
+  {
+   "grantee": "Ingram, D. F.",
+   "grantor": "R B Gilmore et al Ey Yoter",
+   "kind": "Sh Deed",
+   "inst_date": "June 7 1932",
+   "file_date": "June 7 32",
+   "file_time": "11 am",
+   "book": "36",
+   "page": "1-2",
+   "remarks": "W 3/4 of SW 1/4 Sec 31-3"
+  },
+  {
+   "grantee": "Ingram, Owen, et ux",
+   "grantor": "L. D. Harwell",
+   "kind": "Extension",
+   "inst_date": "Oct 20 1932",
+   "file_date": "Oct 27 32",
+   "file_time": "9 am",
+   "book": "36",
+   "page": "155-7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, G. W.",
+   "grantor": "Raymond F. Lyons",
+   "kind": "W D",
+   "inst_date": "Sept 10 26",
+   "file_date": "May 10 33",
+   "file_time": "10 am",
+   "book": "36",
+   "page": "444",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, Lottie",
+   "grantor": "Owen Ingram",
+   "kind": "W D",
+   "inst_date": "Feb 13 34",
+   "file_date": "Feb 16 34",
+   "file_time": "8 am",
+   "book": "37",
+   "page": "226-7",
+   "remarks": "E1/2 26-36-27"
+  },
+  {
+   "grantee": "Ingram, Owen",
+   "grantor": "L. D. Harwell",
+   "kind": "Rel & L",
+   "inst_date": "June 5 34",
+   "file_date": "Feb 26 35",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "416",
+   "remarks": "Sec 36-36-27"
+  }
+ ],
+ "notes": "Page headed 'General Index of Deeds\u2014Reverse'; columns are Grantee then Grantor as printed. Rest of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1170,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014S72b4o2khzMLRBP26Yxtm"
+ },
+ "read": "2026-10-15 07:53"
+}

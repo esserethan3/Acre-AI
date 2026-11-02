@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 4,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "M. D. Abel Co.",
+   "grantor": "Abel, M. D.",
+   "kind": "Mineral Deed",
+   "inst_date": "4 6 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "239",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Drilling Partnership 1983-I, et al",
+   "grantor": "Agar, et al, Frank M. Gen. Ptr.",
+   "kind": "Assgn.",
+   "inst_date": "4 11 84",
+   "file_date": "4 17 84",
+   "file_time": "",
+   "book": "239",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. R. Johnson, et ux",
+   "grantor": "Abbott, et al, Helen Ramsey",
+   "kind": "W.D.",
+   "inst_date": "5 14 84",
+   "file_date": "5 15 84",
+   "file_time": "",
+   "book": "240",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fragen Energy, Inc.",
+   "grantor": "Acuff, et ux, Loy",
+   "kind": "O,G&M Lse.",
+   "inst_date": "6 21 84",
+   "file_date": "7 20 84",
+   "file_time": "",
+   "book": "243",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "Adams, Harvey L.",
+   "kind": "O,G&M Lse.",
+   "inst_date": "4 11 84",
+   "file_date": "7 24 84",
+   "file_time": "",
+   "book": "243",
+   "page": "244",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, et al",
+   "grantor": "Adams, Harvey L.",
+   "kind": "Rental D/O",
+   "inst_date": "4 30 84",
+   "file_date": "7 24 84",
+   "file_time": "",
+   "book": "243",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, et al",
+   "grantor": "Adams, Teresa Jill",
+   "kind": "Rental D/O",
+   "inst_date": "4 30 84",
+   "file_date": "7 24 84",
+   "file_time": "",
+   "book": "243",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Drilling Partnership 1983-I, et al",
+   "grantor": "Agar, et al, Frank M. Gen. Ptr.",
+   "kind": "Assgn.",
+   "inst_date": "8 1 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Drilling Partnership 1983-II, et al",
+   "grantor": "Agar, et al, Frank M. Gen. Ptr.",
+   "kind": "Assgn.",
+   "inst_date": "7 25 84",
+   "file_date": "8 8 84",
+   "file_time": "",
+   "book": "244",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, a Corp.",
+   "grantor": "Adams, Harvey L.",
+   "kind": "O,G&M Lse.",
+   "inst_date": "4 26 84",
+   "file_date": "8 23 84",
+   "file_time": "",
+   "book": "244",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd",
+   "grantor": "Akridge, Lila",
+   "kind": "O,G&M Lse.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd, et al",
+   "grantor": "Akridge, Lila",
+   "kind": "Ratification & RDO.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Drilling Partnership 1983-I, et al",
+   "grantor": "Agar, et al, Frank M. Gen. Ptr.",
+   "kind": "Assgn.",
+   "inst_date": "8 29 84",
+   "file_date": "9 17 84",
+   "file_time": "",
+   "book": "245",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, a Corp.",
+   "grantor": "Adams, et al, Frank Preston",
+   "kind": "O,G&M Lse.",
+   "inst_date": "6 26 84",
+   "file_date": "10 10 84",
+   "file_time": "",
+   "book": "246",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, et al",
+   "grantor": "Adams, et al, Frank Preston",
+   "kind": "Rental Div. order",
+   "inst_date": "8 2 84",
+   "file_date": "10 10 84",
+   "file_time": "",
+   "book": "246",
+   "page": "414",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "Adams, et ux, Frank Preston",
+   "kind": "O,G&M Lse.",
+   "inst_date": "6 26 84",
+   "file_date": "10 10 84",
+   "file_time": "",
+   "book": "246",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, et al",
+   "grantor": "Adams, et al, Frank Preston",
+   "kind": "Rental D/O",
+   "inst_date": "8 2 84",
+   "file_date": "10 10 84",
+   "file_time": "",
+   "book": "246",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, et al",
+   "grantor": "Adams, et al, Billy Dean",
+   "kind": "Rental D/O",
+   "inst_date": "8 2 84",
+   "file_date": "10 10 84",
+   "file_time": "",
+   "book": "246",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Adams, et al, Harvey L.",
+   "kind": "Aff. of Possession & Non-Kinship",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Adams, et al, Teresa Jill",
+   "kind": "Aff. of Possession & Non-Kinship",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "487",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas. Grantors starting with A. No crossed-out lines. Handwriting is difficult, so some names and kinds are best readings. Filing time column is not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2133,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

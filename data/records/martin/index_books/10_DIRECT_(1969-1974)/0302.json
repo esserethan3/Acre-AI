@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 302,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jim Tom, Inc, a corp.",
+   "grantor": "Monty, et ux, Apalinas",
+   "kind": "A.D.",
+   "inst_date": "7 9 71",
+   "file_date": "12 14 72",
+   "file_time": "",
+   "book": "146",
+   "page": "87",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. G. McDaniel",
+   "grantor": "Monk, et al, J. C.",
+   "kind": "Assign",
+   "inst_date": "1 1 73",
+   "file_date": "2 27 73",
+   "file_time": "",
+   "book": "146",
+   "page": "936",
+   "remarks": ""
+  },
+  {
+   "grantee": "William V. Stephenson, et al",
+   "grantor": "Moore, et al, Eunice",
+   "kind": "Ac Deed & Bill of Sale",
+   "inst_date": "9 1 72",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "171",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Moore, H. Allan",
+   "kind": "Assign.",
+   "inst_date": "6 5 73",
+   "file_date": "6 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "589",
+   "remarks": ""
+  },
+  {
+   "grantee": "Connally Oil Company",
+   "grantor": "Monaghan, et al, Robert L.",
+   "kind": "Assign",
+   "inst_date": "7 6 73",
+   "file_date": "7 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "885",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Moore",
+   "grantor": "Monaghan, et al, Robert L.",
+   "kind": "Assign.",
+   "inst_date": "12 3 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "176",
+   "remarks": ""
+  },
+  {
+   "grantee": "Equitable Petroleum Corp.",
+   "grantor": "Moore, J. H.",
+   "kind": "Assign.",
+   "inst_date": "12 28 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "639",
+   "remarks": ""
+  },
+  {
+   "grantee": "Equitable Petroleum Corp.",
+   "grantor": "Moore, J. H.",
+   "kind": "Assign",
+   "inst_date": "12 28 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "641",
+   "remarks": ""
+  },
+  {
+   "grantee": "Equitable Petroleum Corp.",
+   "grantor": "Moore, J. H.",
+   "kind": "Assign",
+   "inst_date": "12 28 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "643",
+   "remarks": ""
+  },
+  {
+   "grantee": "M. L. Stipp, et al",
+   "grantor": "Moore, J. H.",
+   "kind": "O.R. Int Assign",
+   "inst_date": "12 28 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "179",
+   "remarks": ""
+  },
+  {
+   "grantee": "M. L. Stipp",
+   "grantor": "Moore, J. H.",
+   "kind": "Assign O.R. Int.",
+   "inst_date": "12 24 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "187",
+   "remarks": ""
+  },
+  {
+   "grantee": "D. O. Huddleston",
+   "grantor": "Moore, J. H.",
+   "kind": "Assign O.R. Int.",
+   "inst_date": "12 24 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "189",
+   "remarks": ""
+  },
+  {
+   "grantee": "D. O. Huddleston",
+   "grantor": "Moore, J. H.",
+   "kind": "Assign O.R. Int.",
+   "inst_date": "12 24 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "197",
+   "remarks": ""
+  },
+  {
+   "grantee": "M. L. Stipp",
+   "grantor": "Moore, J. H.",
+   "kind": "Assign O.R. Int.",
+   "inst_date": "12 24 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "199",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 45. Heading: Direct General Index to Deeds - Martin County, Texas. Description of land column reads 'See Record' on every line; acres column blank. No filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1348,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

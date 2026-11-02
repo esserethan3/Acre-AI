@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 223,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "R.W. Landenberger, Jr, et al",
+   "kind": "Farmout agree + assign",
+   "inst_date": "10 9 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "Harvard Exploration Ltd, Series #22#5, et al",
+   "kind": "Farmout agree + assign",
+   "inst_date": "10 12 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "66",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard Exploration Ltd Series #2 & #5, et al",
+   "grantor": "Harvard Explor, Ltd, Series #22#5, et al",
+   "kind": "Farmout agree + assign",
+   "inst_date": "10 12 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "66",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "James C. Henry, et al",
+   "kind": "Farmout agree + assign",
+   "inst_date": "10 10 -",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "Valley Industries, Inc, et al",
+   "kind": "Farmout agree + assign",
+   "inst_date": "10 25 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Drilling Partnership 1984-I, et al",
+   "grantor": "HCW Exploration Inc.",
+   "kind": "assign",
+   "inst_date": "11 29 84",
+   "file_date": "12 13 84",
+   "file_time": "",
+   "book": "249",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "W. N. Orson, et al",
+   "kind": "Correction of Lease Description",
+   "inst_date": "12 10 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "162",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "W. N. Orson, et al",
+   "kind": "Correction of Lease Description",
+   "inst_date": "12 11 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Carol Covington Allbritton",
+   "kind": "Ratify of Lease",
+   "inst_date": "12 10 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "168",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "W. N. Orson",
+   "kind": "Ratify of Lease",
+   "inst_date": "12 10 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard & LeMay Exploration Co, Gen Partner",
+   "grantor": "Harvard Exploration, Ltd. Series #2 & #5, et al",
+   "kind": "Farmout agree + assignment",
+   "inst_date": "10 12 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "66",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp, et al",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "assign & amendment of OGL",
+   "inst_date": "5 11 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Rosalie Orson Lam",
+   "kind": "Ratify of Lease",
+   "inst_date": "12 11 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Exploration Inc",
+   "grantor": "Love Oil Co. Inc",
+   "kind": "assign",
+   "inst_date": "11 1 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Exploration, Inc.",
+   "grantor": "C. Craig Johnson",
+   "kind": "assign lease",
+   "inst_date": "12 4 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "249",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Exploration Inc.",
+   "grantor": "C. Craig Johnson",
+   "kind": "assign lease",
+   "inst_date": "12 26 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "249",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Exploration Inc.",
+   "grantor": "C. Craig Johnson",
+   "kind": "assign lease",
+   "inst_date": "12 26 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "249",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Home Savings & Loan Assoc, Lufkin, et al",
+   "grantor": "Freddy Hernandez, Jr, et al",
+   "kind": "Mechanics lien contract, D.T. and assign of liens, Ratify of correction assign",
+   "inst_date": "12 21 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Parker & Parsley 83-A Ltd, et al",
+   "kind": "assign",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 105 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Description column reads 'See Record' on all lines; I put it in remarks. Rest of page blank. Some kind entries are partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2079,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

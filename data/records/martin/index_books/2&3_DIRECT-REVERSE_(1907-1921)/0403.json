@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 403,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young, A. G.",
+   "grantor": "S. E. J. Cart Co",
+   "kind": "Assignment",
+   "inst_date": "Jan 17 1921",
+   "file_date": "Feb 7 1921",
+   "file_time": "10:11 AM",
+   "book": "1",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ydren, chas",
+   "grantor": "S. E. J. Cart Co",
+   "kind": "Assignment",
+   "inst_date": "Feb 8 1921",
+   "file_date": "Feb 21 1921",
+   "file_time": "8:37 AM",
+   "book": "1",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yoder, J. T.",
+   "grantor": "S. E. J. Cart Co",
+   "kind": "Assignment",
+   "inst_date": "Mar 10 1921",
+   "file_date": "Apr 2 1921",
+   "file_time": "1:13 AM",
+   "book": "1",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yoder, Walter S.",
+   "grantor": "S. E. J. Cart Co",
+   "kind": "Assignment",
+   "inst_date": "May 12 1921",
+   "file_date": "July 30 1921",
+   "file_time": "1:34 PM",
+   "book": "2",
+   "page": "343",
+   "remarks": "Assign Record"
+  },
+  {
+   "grantee": "Young, L. G.",
+   "grantor": "S. E. J. Cart Co",
+   "kind": "Assignment",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:15 AM",
+   "book": "3",
+   "page": "7",
+   "remarks": "Assign Record"
+  },
+  {
+   "grantee": "Yates, E. R.",
+   "grantor": "W. H. Miles et vir",
+   "kind": "W.D.",
+   "inst_date": "Nov 22 1921",
+   "file_date": "Dec 6 1921",
+   "file_time": "8:15 AM",
+   "book": "19",
+   "page": "423-424",
+   "remarks": "S/2 Sec. No 47 Blk 36 Twp 4 N"
+  }
+ ],
+ "notes": "Heading reads GENERAL INDEX OF DEEDS\u2014Reverse; columns on this page are Grantee then Grantor. Only 6 lines are filled in. The kind of instrument on the last line is uncertain (read as W.D.). The last filing time is uncertain: the hour is 8 and the minutes and AM are ditto marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 768,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018WitV73p6oyByjT1DAxnUB"
+ },
+ "read": "2026-10-15 11:25"
+}

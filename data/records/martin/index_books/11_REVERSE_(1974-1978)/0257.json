@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 257,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McAllister, et al, E C d/b/a McAllister Construction Co.",
+   "grantor": "Susie Martin",
+   "kind": "M.&M. Lien",
+   "inst_date": "8 19 75",
+   "file_date": "10 21 75",
+   "file_time": "",
+   "book": "7",
+   "page": "325",
+   "remarks": "See Record; book is M.M. series"
+  },
+  {
+   "grantee": "McArthur, et ux, Floyd",
+   "grantor": "H. G. Counts & Co., Co. Sndip. Exec., et al",
+   "kind": "Rel. of Assessment",
+   "inst_date": "2 6 64",
+   "file_date": "12 3 75",
+   "file_time": "",
+   "book": "7",
+   "page": "339",
+   "remarks": "See Record; book is M.M. series"
+  },
+  {
+   "grantee": "McAnally, et ux, Billy",
+   "grantor": "Brick P. Edison, Indiv. &",
+   "kind": "W/Pierced with Title assign.",
+   "inst_date": "6 1 76",
+   "file_date": "6 3 76",
+   "file_time": "",
+   "book": "168",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBryde, et al, Marion Lee",
+   "grantor": "W. R. Davis",
+   "kind": "O+G L",
+   "inst_date": "12 1 76",
+   "file_date": "1 10 77",
+   "file_time": "",
+   "book": "171",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, decd, Garner, decd",
+   "grantor": "Probate of Est of",
+   "kind": "Ct. Probate Proceeding",
+   "inst_date": "4 29 77",
+   "file_date": "5 3 77",
+   "file_time": "",
+   "book": "123",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, Garner, decd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "6 16 77",
+   "file_date": "8 8 77",
+   "file_time": "",
+   "book": "175",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBride, etal, Peggy Lou Record",
+   "grantor": "Anna Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBride, etal, Peggy Lou Record",
+   "grantor": "Anna L Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAlpin, Ira M., Trustee",
+   "grantor": "McClure Oil Co. Trustee",
+   "kind": "Assign.",
+   "inst_date": "8 4 78",
+   "file_date": "10 12 78",
+   "file_time": "",
+   "book": "181",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McArthur, M. R.",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min. D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "609",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 27. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns. Handwritten; some entries hard to read. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1103,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 153,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fortuna Royalty Co.",
+   "grantor": "Stephen Robert Shannon",
+   "kind": "Mineral Deed",
+   "inst_date": "7 1 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "grantor": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "kind": "assign",
+   "inst_date": "1 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank Midland, et al",
+   "grantor": "Federal Deposit Insurance Corp, Liquidator, et al",
+   "kind": "assign",
+   "inst_date": "1 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Republic Bank, Trustee, et al",
+   "grantor": "Edith C. Brooker, Indiv & Ind Exec, et al",
+   "kind": "Conveyance & assign",
+   "inst_date": "10 1 87",
+   "file_date": "10 21 87",
+   "file_time": "",
+   "book": "289",
+   "page": "512",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank Stanton",
+   "grantor": "Mark S. Carder, Sub. Trustee (In Re: James Weaver Brown, Jr.)",
+   "kind": "Sub. Trustee's Deed",
+   "inst_date": "11 3 87",
+   "file_date": "11 3 87",
+   "file_time": "",
+   "book": "290",
+   "page": "72",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank of Texas",
+   "grantor": "Lowell D. Slaten, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 30 87",
+   "file_date": "11 4 87",
+   "file_time": "",
+   "book": "290",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Deposit Ins. Corp",
+   "grantor": "Russell J. Ramsbot, Sr.",
+   "kind": "assign Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "376",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Nat'l Mortgage assoc.",
+   "grantor": "Stanley Slaten, Sub. Trustee In Re: Woody Winifred Crow, et al",
+   "kind": "Sub. Trustee's Deed",
+   "inst_date": "12 1 87",
+   "file_date": "12 1 87",
+   "file_time": "",
+   "book": "290",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Franklin & Son, Inc, etal",
+   "grantor": "Raymond Strands, Inc, etal",
+   "kind": "a Ninety-Nine Year Lease",
+   "inst_date": "10 21 87",
+   "file_date": "12 4 87",
+   "file_time": "",
+   "book": "291",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Forest oil Corp",
+   "grantor": "Greg Maugy",
+   "kind": "assign O&G L",
+   "inst_date": "11 19 87",
+   "file_date": "12 9 87",
+   "file_time": "",
+   "book": "291",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First City Nat'l Bank of Houston, Trustee, etal",
+   "grantor": "Houston oil & Mineral Corp, etal",
+   "kind": "assign & Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First City Nat'l Bank of Houston, Trustee, etal",
+   "grantor": "Houston oil & Mineral Corp, etal",
+   "kind": "assign & Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "114",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 101 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column is split into surname and given name but names are written across. Description column reads 'See Record' on every line; no time of filing column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1427,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 296,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Puckett, Blake M.",
+   "grantor": "Anna Puckett",
+   "kind": "Min. D.",
+   "inst_date": "4 24 53",
+   "file_date": "12 9 53",
+   "file_time": "",
+   "book": "70",
+   "page": "121",
+   "remarks": "Sec. 10, B-\"HA\", Lanier Sur.; 20 acres"
+  },
+  {
+   "grantee": "Puckett, Orman L.",
+   "grantor": "Anna Puckett",
+   "kind": "Min. D.",
+   "inst_date": "4 24 53",
+   "file_date": "12 9 53",
+   "file_time": "",
+   "book": "70",
+   "page": "122",
+   "remarks": "Sec. 10, B-\"HA\", Lanier Sur.; 10 acres"
+  },
+  {
+   "grantee": "Puckett, R. Edward",
+   "grantor": "Anna Puckett",
+   "kind": "Min. D.",
+   "inst_date": "4 24 53",
+   "file_date": "12 9 53",
+   "file_time": "",
+   "book": "70",
+   "page": "123",
+   "remarks": "Sec. 10, B-\"HA\", Lanier Sur.; 20 acres"
+  },
+  {
+   "grantee": "Puckett, Jack O.",
+   "grantor": "Anna Puckett",
+   "kind": "Min. D.",
+   "inst_date": "4 24 53",
+   "file_date": "12 9 53",
+   "file_time": "",
+   "book": "70",
+   "page": "125",
+   "remarks": "Sec. 10, B-\"HA\", Lanier Sur.; 20 acres"
+  },
+  {
+   "grantee": "Pullen, L. B.",
+   "grantor": "J. Horace Adams",
+   "kind": "Roy. D.",
+   "inst_date": "3 2 54",
+   "file_date": "6 17 54",
+   "file_time": "",
+   "book": "71",
+   "page": "135",
+   "remarks": "SW1/4 Sec. 40 & E1/2 Sec. 44, B-36, T-1-N"
+  },
+  {
+   "grantee": "Puckett, Aleta",
+   "grantor": "E. M. Massey, et al",
+   "kind": "W D",
+   "inst_date": "11 14 56",
+   "file_date": "11 22 56",
+   "file_time": "",
+   "book": "74",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, Lena",
+   "grantor": "Orman L. Puckett",
+   "kind": "Min. D.",
+   "inst_date": "10 27 56",
+   "file_date": "8 26 57",
+   "file_time": "",
+   "book": "76",
+   "page": "6",
+   "remarks": "Sec. 10, B-\"HA\", S.R. Lanier Survey"
+  },
+  {
+   "grantee": "Pyle, et al, Ada",
+   "grantor": "J. E. Mabe, et al",
+   "kind": "Stipulation",
+   "inst_date": "2 5 58",
+   "file_date": "3 22 58",
+   "file_time": "",
+   "book": "76",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purcell, Suttle",
+   "grantor": "J. W. Blackstock",
+   "kind": "Trans. N.L.",
+   "inst_date": "4 30 58",
+   "file_date": "5 3 58",
+   "file_time": "",
+   "book": "77",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pyle, et al, Mrs. Ada",
+   "grantor": "Texas Pacific Coal & Oil Co.",
+   "kind": "Development Agreement",
+   "inst_date": "3 12 58",
+   "file_date": "9 11 58",
+   "file_time": "",
+   "book": "29",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pyle, et al, Mrs. Ada",
+   "grantor": "Permian Basin Pipeline Co.",
+   "kind": "Rel. of Easement",
+   "inst_date": "8 25 58",
+   "file_date": "9 13 58",
+   "file_time": "",
+   "book": "77",
+   "page": "608",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, et al, Anna",
+   "grantor": "Republic Natural Gas Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "7 1 59",
+   "file_date": "7 8 59",
+   "file_time": "",
+   "book": "31",
+   "page": "20",
+   "remarks": "Sec. 8, B-HA, J. N. O'Brien orig. quarter; 783 acres"
+  },
+  {
+   "grantee": "Pyle, et al, Mrs. Ada",
+   "grantor": "Hugh M. Foster, Jr.",
+   "kind": "Judgment",
+   "inst_date": "2 17 61",
+   "file_date": "2 18 61",
+   "file_time": "",
+   "book": "84",
+   "page": "181",
+   "remarks": "Sec. 13, B-38, T-1-S"
+  },
+  {
+   "grantee": "Puckett, Orman L.",
+   "grantor": "Lena Puckett",
+   "kind": "Min. D.",
+   "inst_date": "5 20 61",
+   "file_date": "5 23 61",
+   "file_time": "",
+   "book": "85",
+   "page": "90",
+   "remarks": "Sec. 10, B-HA, S.R. Lanier Survey"
+  },
+  {
+   "grantee": "Purcell, Dave Bowers",
+   "grantor": "Veterans' Land Board of Texas",
+   "kind": "Contract of Sale Purchase",
+   "inst_date": "9 14 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "256",
+   "remarks": "W1/2 of NW1/4 S1/2 Sec. 71, B-\"B\", B&C Survey"
+  },
+  {
+   "grantee": "Puckett, C. O.",
+   "grantor": "Thomas D. \"Tom\" Harrison",
+   "kind": "O&M L",
+   "inst_date": "5 19 61",
+   "file_date": "11 25 61",
+   "file_time": "",
+   "book": "36",
+   "page": "27",
+   "remarks": "S1/2 Sec. 3, B-35, T-2-N; 320 acres"
+  },
+  {
+   "grantee": "Puckett, C. O.",
+   "grantor": "Constance E. Byers",
+   "kind": "O&G L",
+   "inst_date": "6 13 61",
+   "file_date": "11 25 61",
+   "file_time": "",
+   "book": "36",
+   "page": "29",
+   "remarks": "Sec. 3, B-35, T-2-N; 320 acres"
+  }
+ ],
+ "notes": "Page 83 of Reverse General Index to Deeds, Martin County, Texas. One line (Puttis/Puckett 'Error', Ike, grantor Dilton M. Outlaw, et ux, Affidavit, 6 30 60, filed 7 5 60, book 82 page 451) is struck through and marked Error; omitted. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2066,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

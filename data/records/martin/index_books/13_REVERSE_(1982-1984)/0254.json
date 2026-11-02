@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 254,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kimbark Oil + Gas Co.",
+   "grantor": "Carson Echols",
+   "kind": "Tenant's Consent Opr.",
+   "inst_date": "8 28 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "245",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kimbark Oil + Gas etal",
+   "grantor": "Kimbark Oil + Gas etal",
+   "kind": "memorandum of operating agree.",
+   "inst_date": "8 27 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "Alpine Oil Co. etal",
+   "kind": "Rel of O+G L",
+   "inst_date": "3 16 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kimbark Oil + Gas Co. etal",
+   "grantor": "Kimbark Oil + Gas Co. etal",
+   "kind": "memorandum of operating agree.",
+   "inst_date": "8 27 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keystone Energy, Oil + Gas Inc.",
+   "grantor": "USENCO Inc.",
+   "kind": "Assign",
+   "inst_date": "10 29 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keystone Energy, Oil + Gas Inc.",
+   "grantor": "USENCO Inc.",
+   "kind": "Assign",
+   "inst_date": "10 29 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kina Energy Corp.",
+   "grantor": "Petroleum Reserve Corp.",
+   "kind": "Assign of O+G L",
+   "inst_date": "11 1 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kayco Inc etal",
+   "grantor": "Robert D. Owen etal",
+   "kind": "Contract for improvement with transfer of lien",
+   "inst_date": "11 7 84",
+   "file_date": "11 23 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kastman Oil Company",
+   "grantor": "Carl Runge, Jr.",
+   "kind": "OG&ML",
+   "inst_date": "10 3 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "694",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kastman Oil Company",
+   "grantor": "Lydia M Runge by A-I-F, etal",
+   "kind": "OG&ML",
+   "inst_date": "10 16 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "697",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 109. Grantee column not split into surname/given on this page; description column reads 'See Record'. Filing time not recorded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1091,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

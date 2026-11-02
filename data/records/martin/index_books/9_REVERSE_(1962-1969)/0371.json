@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 371,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Slaughter, Dorothy L., Est. of",
+   "grantor": "",
+   "kind": "Probate Proceedings",
+   "inst_date": "8 5 64",
+   "file_date": "11 10 64",
+   "file_time": "",
+   "book": "97",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "Forest oil Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 23 64",
+   "file_date": "12 2 64",
+   "file_time": "",
+   "book": "41",
+   "page": "178",
+   "remarks": "640 Acs of Sec. 82, B.B., Bauer+Cockrell Survey"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "Union Prod. co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 30 65",
+   "file_date": "8 12 65",
+   "file_time": "",
+   "book": "41",
+   "page": "483",
+   "remarks": "See Book 32, Page 450"
+  },
+  {
+   "grantee": "Shalicky, et ux, J. F.",
+   "grantor": "Texas Pacific oil company, et al",
+   "kind": "Rel. of O&G L",
+   "inst_date": "8 30 66",
+   "file_date": "9 8 66",
+   "file_time": "",
+   "book": "43",
+   "page": "443",
+   "remarks": "all of NE1/4 of Sec. 6, B35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Slaughter, Elma Letcher, Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/c Probate",
+   "inst_date": "4 19 67",
+   "file_date": "10 9 67",
+   "file_time": "",
+   "book": "106",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "David Fasken",
+   "kind": "Release O&G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "51",
+   "remarks": "E/2 Sec. 74, Blk. B, B+C Survey"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "David Fasken",
+   "kind": "Release O&G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "52",
+   "remarks": "Sec. 28, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "David Fasken",
+   "kind": "Release O&G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "53",
+   "remarks": "Sec. 29, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "David Fasken",
+   "kind": "Release O&G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "54",
+   "remarks": "Sec. 30, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "David Fasken",
+   "kind": "Release O&G L",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "55",
+   "remarks": "Sec. 31, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma Letcher",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "8 7 68",
+   "file_date": "9 11 68",
+   "file_time": "",
+   "book": "115",
+   "page": "249",
+   "remarks": "Sec. 5, Blk. 36, T-3N; 640.0 acres"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "Mobil Oil Corp.",
+   "kind": "Release",
+   "inst_date": "9 19 68",
+   "file_date": "9 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "Mobil Oil Corp.",
+   "kind": "Release",
+   "inst_date": "9 19 68",
+   "file_date": "9 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "Mobil Oil Corp.",
+   "kind": "Release",
+   "inst_date": "9 19 68",
+   "file_date": "9 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "334",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "Mobil Oil Corp.",
+   "kind": "Release",
+   "inst_date": "9 20 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "Mobil Oil Corp.",
+   "kind": "Release",
+   "inst_date": "9 20 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma Letcher",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "11 25 68",
+   "file_date": "12 10 68",
+   "file_time": "",
+   "book": "117",
+   "page": "264",
+   "remarks": "E/2 Sec. 17, Blk. 36, T-3N"
+  }
+ ],
+ "notes": "Page 13 of Reverse General Index to Deeds, Martin County, Texas (Cott Universal Index No. 14). Columns: Grantee surname/given name, Grantor, Description of land, No. of acres, Kind of instrument. No file time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1920,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

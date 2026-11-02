@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 28,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barnes, et al, J.C. Jr. Trustee",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign O&G",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Barger, Gloria Jane",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G Int.",
+   "inst_date": "12 11 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "733",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 13 at top right. Only two lines are filled in; the rest are blank. The kind of instrument and some digits (e.g. the year of the second instrument date, the page of the second entry) are hard to read. There is no hour/min column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 334,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

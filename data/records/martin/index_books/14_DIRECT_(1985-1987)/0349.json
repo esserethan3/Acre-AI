@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 349,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert B. Ross + Assoc., Inc.",
+   "grantor": "Runge Jr., Carl",
+   "kind": "O,G+M L.",
+   "inst_date": "7 8 87",
+   "file_date": "8 6 87",
+   "file_time": "",
+   "book": "287",
+   "page": "277",
+   "remarks": "See Records"
+  },
+  {
+   "grantee": "Robert B. Ross + Assoc., Inc.",
+   "grantor": "Runge, Dr. Thomas M.",
+   "kind": "O,G+M L.",
+   "inst_date": "7 14 87",
+   "file_date": "8 28 87",
+   "file_time": "",
+   "book": "287",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William R. Lee",
+   "grantor": "Russell, et al, Donna H., owner/Trustee",
+   "kind": "D+DL",
+   "inst_date": "9 8 87",
+   "file_date": "9 10 87",
+   "file_time": "",
+   "book": "287",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Virginia E. House, et al",
+   "grantor": "Rusk, et al, Brenda F.",
+   "kind": "Partnership Agreed",
+   "inst_date": "1 31 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "298",
+   "page": "370",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert R. Ross+Assoc., Inc.",
+   "grantor": "Runge, et al, Carl R., Co-Ind. Exec., aka Carl R. Runge, Jr.",
+   "kind": "Ratify of D+DL",
+   "inst_date": "9 15 87",
+   "file_date": "11 23 87",
+   "file_time": "",
+   "book": "290",
+   "page": "594",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert R. Ross+Assoc., Inc.",
+   "grantor": "Runge, et al, Est. of Lydia, Decd",
+   "kind": "Ratify of D+DL",
+   "inst_date": "9 15 87",
+   "file_date": "11 23 87",
+   "file_time": "",
+   "book": "290",
+   "page": "594",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 97. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Grantor surname/given name columns. Handwritten; some words uncertain. No struck lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 731,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

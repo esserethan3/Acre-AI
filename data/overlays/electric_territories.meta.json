@@ -1,0 +1,14 @@
+{
+ "source": "HIFLD Electric Retail Service Territories (EIA-861), NBAM-hosted mirror \u2014 public",
+ "layer": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0",
+ "simplified_m": 50,
+ "fields": {
+  "NAME": "the utility",
+  "TYPE": "cooperative / municipal / investor owned / political subdivision",
+  "HOLDING_CO": "parent",
+  "CUSTOMERS": "EIA-861 retail customers, absent for wires-only companies"
+ },
+ "note": "who serves the meter; territories overlap where Texas dual-certificates ground, and the pass keeps both. In ERCOT's competitive areas the wires company delivers and a retail provider sells.",
+ "retrieved": "2026-09-02",
+ "features": 141
+}

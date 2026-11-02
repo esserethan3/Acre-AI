@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 53,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ernest Mims, et wf",
+   "grantor": "Burns, et vir, Jerry",
+   "kind": "O.C. Deed",
+   "inst_date": "9 21 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "86",
+   "page": "574",
+   "remarks": "NE/4 sec 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Burns, Daffon",
+   "kind": "ROW Agreement",
+   "inst_date": "11 1 61",
+   "file_date": "12 13 61",
+   "file_time": "",
+   "book": "87",
+   "page": "78",
+   "remarks": "NE/4 sec 8, B-34, T-3N"
+  }
+ ],
+ "notes": "Page numbered 37 at top left. Heading: Direct General Index to Deeds - Martin County, Texas (Cottco Universal Index No. 1-4). Only two entries; the rest of the page is blank. The grantor column is split into surname and given name. There are no time columns. The description of land column is recorded under remarks. The first row's kind may read 'O.C. Deed'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 358,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

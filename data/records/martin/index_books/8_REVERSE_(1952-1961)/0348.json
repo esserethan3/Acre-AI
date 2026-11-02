@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 348,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Self, Clarence B.",
+   "grantor": "Eliza Ellen Self",
+   "kind": "N.D.",
+   "inst_date": "2 25 59",
+   "file_date": "3 27 59",
+   "file_time": "",
+   "book": "79",
+   "page": "476",
+   "remarks": "E1/2 Sec. 40, B-36, T-4N"
+  },
+  {
+   "grantee": "Simons, Mike",
+   "grantor": "M L Simons, et al",
+   "kind": "Deed",
+   "inst_date": "12 31 57",
+   "file_date": "4 7 59",
+   "file_time": "",
+   "book": "79",
+   "page": "496",
+   "remarks": "SW1/4 Sec. 34, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Sims, James F.",
+   "grantor": "Minnie E. Sims, et al",
+   "kind": "N.D.",
+   "inst_date": "12 27 56",
+   "file_date": "6 27 59",
+   "file_time": "",
+   "book": "80",
+   "page": "153",
+   "remarks": "Lot 9, B-4, Clarkgdden"
+  },
+  {
+   "grantee": "Sears, et al, C. F.",
+   "grantor": "Sunray Mid-Continent Oil",
+   "kind": "Rel. Oil&Gas",
+   "inst_date": "5 28 59",
+   "file_date": "7 20 59",
+   "file_time": "",
+   "book": "31",
+   "page": "43",
+   "remarks": "NE1/4 Sec. 23, B-36, T-2N; NE1/4 Sec. 39, SE1/4 Sec. 40, B-35, T-3N"
+  },
+  {
+   "grantee": "Siegmund, Carl E.",
+   "grantor": "Pansuck Exploration Corp.",
+   "kind": "Assgn.",
+   "inst_date": "6 20 59",
+   "file_date": "7 15 59",
+   "file_time": "",
+   "book": "80",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sims, et al, G. A.",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. Oil&Gas",
+   "inst_date": "8 6 59",
+   "file_date": "8 14 59",
+   "file_time": "",
+   "book": "31",
+   "page": "103",
+   "remarks": "Sec. 23, B-35, T-3N"
+  },
+  {
+   "grantee": "Sealy, et al, Tom",
+   "grantor": "R. A. Brennand, Jr.",
+   "kind": "Assign. Oil&Gas",
+   "inst_date": "1 22 60",
+   "file_date": "1 27 60",
+   "file_time": "",
+   "book": "31",
+   "page": "378",
+   "remarks": "Sec. 44, B-37, T-1N; 674.8 acres"
+  },
+  {
+   "grantee": "Simpson, et ux, Ozey",
+   "grantor": "E. P. White, et ux",
+   "kind": "N.D.",
+   "inst_date": "3 5 60",
+   "file_date": "3 19 60",
+   "file_time": "",
+   "book": "81",
+   "page": "512",
+   "remarks": "Lot 5, B-C, North Stanton"
+  },
+  {
+   "grantee": "Siegmund, Carl E",
+   "grantor": "Pansuck Exploration Co.",
+   "kind": "Assign.",
+   "inst_date": "3 17 60",
+   "file_date": "3 31 60",
+   "file_time": "",
+   "book": "81",
+   "page": "552",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sebesta, et ux, Wallace A.",
+   "grantor": "H. P. Morrison, et ux",
+   "kind": "N.D.",
+   "inst_date": "5 2 60",
+   "file_date": "5 6 60",
+   "file_time": "",
+   "book": "82",
+   "page": "180",
+   "remarks": "Lot 8, B-3, Belvue Addn"
+  },
+  {
+   "grantee": "Sebesta, et ux, Wallace",
+   "grantor": "H. P. Morrison",
+   "kind": "Rel V.D.",
+   "inst_date": "9 1 60",
+   "file_date": "9 2 60",
+   "file_time": "",
+   "book": "83",
+   "page": "5",
+   "remarks": "Lot 8, B-3, Belvue Addit"
+  },
+  {
+   "grantee": "Simmons, et al, Benjamin J.",
+   "grantor": "Hallie Barlow Dedd, et al",
+   "kind": "Clarification of Intent",
+   "inst_date": "1 20 61",
+   "file_date": "2 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sedgwick, et al, Elizabeth Lotte",
+   "grantor": "The Ohio Oil Co.",
+   "kind": "Blanket Rel.",
+   "inst_date": "4 25 61",
+   "file_date": "5 1 61",
+   "file_time": "",
+   "book": "33",
+   "page": "477",
+   "remarks": "Egt. League 253, Ward Co. School land; 708"
+  },
+  {
+   "grantee": "Self, Essie, Dec'd",
+   "grantor": "Estate of",
+   "kind": "c/c Probate",
+   "inst_date": "7 18 61",
+   "file_date": "8 4 61",
+   "file_time": "",
+   "book": "85",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Singleton, et ux, John A.",
+   "grantor": "Ed Anderson",
+   "kind": "Rd. McM L",
+   "inst_date": "11 3 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "339",
+   "remarks": "N1/2 Tract 25, League 262, Borden Co. land"
+  },
+  {
+   "grantee": "Sentie, et al, Kathryn Surest",
+   "grantor": "Ex parte",
+   "kind": "c/c Final Judgment",
+   "inst_date": "12 2 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "8",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 11. Reverse General Index to Deeds, Martin County, Texas. Handwriting is hard to read, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1835,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

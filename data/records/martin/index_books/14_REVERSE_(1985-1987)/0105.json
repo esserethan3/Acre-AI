@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 105,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Denny, etal Fay Sheree",
+   "grantor": "Veil Shaw",
+   "kind": "Gift Deed",
+   "inst_date": "5 1 81",
+   "file_date": "1 10 85",
+   "file_time": "",
+   "book": "250",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devine, C.R.",
+   "grantor": "Enercap Resources, Inc.",
+   "kind": "assign of O/R",
+   "inst_date": "1 8 85",
+   "file_date": "7 3 85",
+   "file_time": "",
+   "book": "259",
+   "page": "262",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devine, C.R.",
+   "grantor": "Enercap Resources, Inc.",
+   "kind": "assign of O/R",
+   "inst_date": "8 23 84",
+   "file_date": "7 3 85",
+   "file_time": "",
+   "book": "259",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devine, C.R.",
+   "grantor": "Enercap Resources, Inc.",
+   "kind": "assign of O/R",
+   "inst_date": "4 16 85",
+   "file_date": "8 13 85",
+   "file_time": "",
+   "book": "260",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deyoe, etal George",
+   "grantor": "Montgomery Production Co.",
+   "kind": "assign O&GL",
+   "inst_date": "8 1 85",
+   "file_date": "8 21 85",
+   "file_time": "",
+   "book": "221",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dings, etal Frank E.",
+   "grantor": "EM Nominee Partnership Co, etal",
+   "kind": "Notice of Revocation of Power Atty",
+   "inst_date": "9 20 85",
+   "file_date": "10 7 85",
+   "file_time": "",
+   "book": "263",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dixon, etal Lynn M.",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "10 1 85",
+   "file_date": "11 18 85",
+   "file_time": "",
+   "book": "265",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dixon, etal Lynn M.",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "10 1 85",
+   "file_date": "11 18 85",
+   "file_time": "",
+   "book": "265",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dixon, etal J. Myron",
+   "grantor": "RK Petroleum Corp, etal",
+   "kind": "agree to commingle Roa",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dewitt, Denton",
+   "grantor": "Kotlaco Operating Co, Inc",
+   "kind": "assign O&G ML",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "269",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dixon, etal Lynn M.",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "270",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dixon, etal Lynn M.",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "270",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Denison, etal Paul",
+   "grantor": "Atkins Petroleum Corp",
+   "kind": "Partial assign O&GML",
+   "inst_date": "3 10 86",
+   "file_date": "3 26 86",
+   "file_time": "",
+   "book": "271",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ditto, et ux Clarence E.",
+   "grantor": "J. J. Kemper, et ux",
+   "kind": "R. Lien",
+   "inst_date": "3 28 86",
+   "file_date": "3 27 86",
+   "file_time": "",
+   "book": "271",
+   "page": "440",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ditto, et ux Clarence E.",
+   "grantor": "J. J. Kemper, et ux",
+   "kind": "correction W.D.",
+   "inst_date": "1 23 68",
+   "file_date": "3 27 86",
+   "file_time": "",
+   "book": "271",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devine, C.R.",
+   "grantor": "Enercap Resources, Inc.",
+   "kind": "correction assign O/R",
+   "inst_date": "8 23 84",
+   "file_date": "4 11 86",
+   "file_time": "",
+   "book": "272",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devine, C.R.",
+   "grantor": "Enercap Resources, Inc.",
+   "kind": "correction assign of O/R",
+   "inst_date": "4 16 85",
+   "file_date": "4 11 86",
+   "file_time": "",
+   "book": "272",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ditto, etal Joyce",
+   "grantor": "J. J. Kemper, et ux",
+   "kind": "Gyp Deed",
+   "inst_date": "11 18 86",
+   "file_date": "11 20 86",
+   "file_time": "",
+   "book": "278",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DeVore, et ux Ronnie David",
+   "grantor": "Jay C. Morgan, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 12 87",
+   "file_date": "8 13 87",
+   "file_time": "",
+   "book": "287",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devine, etal C.R.",
+   "grantor": "Enercap Resources, Inc, etal",
+   "kind": "convey assign Bill of Sale",
+   "inst_date": "9 30 87",
+   "file_date": "10 19 87",
+   "file_time": "",
+   "book": "289",
+   "page": "417",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Heading: Reverse General Index to Deeds, Martin County, Texas. Description column 'See Record' on all lines; no acres entries. Grantee names are in surname/given columns; some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2102,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

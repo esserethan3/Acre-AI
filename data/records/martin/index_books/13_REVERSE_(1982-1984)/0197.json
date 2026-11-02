@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 197,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hart, etal Harold R.",
+   "grantor": "Betty Robb Indep Exec, etal",
+   "kind": "Ratif & R/Docker",
+   "inst_date": "10 15 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "243",
+   "remarks": "Betty Robb 'Indiv' written above the grantor; description: See Record"
+  },
+  {
+   "grantee": "Henson, etal Guy C.",
+   "grantor": "Guy C Henson, etal",
+   "kind": "Deed of Partition",
+   "inst_date": "10 18 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, etal Homer E.",
+   "grantor": "Guy C. Henson, etal",
+   "kind": "Deed of Partition",
+   "inst_date": "10 18 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, etal Zota Franklin",
+   "grantor": "Billy Eugene Coggin, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 14 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, etal Cleo Alma",
+   "grantor": "Billy Eugene Coggin, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 14 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, etal Cleo Alma",
+   "grantor": "Zota Franklin Henson, etal",
+   "kind": "Contract of Survivorship Between Tenants in Common",
+   "inst_date": "11 14 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, etal Zota Franklin",
+   "grantor": "Zota Franklin Henson, etal",
+   "kind": "Contract of Survivorship Between Tenants in Common",
+   "inst_date": "11 14 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, James C.",
+   "grantor": "Ken E. Moore",
+   "kind": "Assign of O&GL",
+   "inst_date": "9 1 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "140",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal James C.",
+   "grantor": "T.S.T. Paraffin Service",
+   "kind": "Assigning well equipment",
+   "inst_date": "11 13 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal James C.",
+   "grantor": "T.S.T. Paraffin Service Co.",
+   "kind": "General W.D.",
+   "inst_date": "11 16 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal James C.",
+   "grantor": "James C. Henry, etal",
+   "kind": "Fairmount agree assign.",
+   "inst_date": "9 27 84",
+   "file_date": "12 6 84",
+   "file_time": "",
+   "book": "248",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal James C.",
+   "grantor": "James C. Henry, etal",
+   "kind": "Fairmount agree & assign",
+   "inst_date": "10 10 -",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hemphill, etal Hilton + Carolyn C.",
+   "grantor": "Oxy Petroleum, Inc, etal",
+   "kind": "Rel of O&GL",
+   "inst_date": "4 2 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ninozosa, et ux Epifanio",
+   "grantor": "Mattie R. English",
+   "kind": "W.D.",
+   "inst_date": "12 14 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, James C.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "9 1 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "207",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 61 handwritten top right. Grantee surname and given name columns; no hour/min columns on page. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1602,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

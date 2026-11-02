@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 147,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Langford, et al, Al G.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Operating Agreement",
+   "inst_date": "6 1 84",
+   "file_date": "1 14 91",
+   "file_time": "",
+   "book": "1",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lanford, et ux, H.C.",
+   "grantor": "James V. Jurist Oil Corp",
+   "kind": "Assign of Prod. Payment",
+   "inst_date": "11 15 90",
+   "file_date": "1 22 91",
+   "file_time": "",
+   "book": "1",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford, et al, Lau Ann",
+   "grantor": "MaryAnn Glass Taylor, Indep Co-Exec, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "6 15 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford, et al, Robert Glass",
+   "grantor": "MaryAnn Glass Taylor, Indep Co-Exec, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "6 15 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford, et al, Jefferson Milner",
+   "grantor": "MaryAnn Glass Taylor, Indep Co-Exec, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "6 15 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford Trust, et al, Mary Louise Hunter",
+   "grantor": "Rust E. Reid, Trustee, et al",
+   "kind": "Assign, Convey and BOS",
+   "inst_date": "11 10 90",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langston, Deceased, O. M.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "7 1 91",
+   "file_date": "7 3 91",
+   "file_time": "",
+   "book": "7",
+   "page": "430",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lane, Deceased, Phil H.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "9 6 91",
+   "file_date": "10 2 91",
+   "file_time": "",
+   "book": "10",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lane, et al, Philip R.",
+   "grantor": "Margaret M. Lane",
+   "kind": "Gift Deed",
+   "inst_date": "9 5 91",
+   "file_date": "10 2 91",
+   "file_time": "",
+   "book": "10",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langlois, Joseph L. III",
+   "grantor": "Irma Ernestine Langlois",
+   "kind": "Mineral Deed",
+   "inst_date": "10 18 91",
+   "file_date": "10 25 91",
+   "file_time": "",
+   "book": "11",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lands, Sarah L.",
+   "grantor": "Lillian Standifer AKA Lillian G. Standifer Powell, AKA Lillian George Standifer",
+   "kind": "Power of atty",
+   "inst_date": "3 30 88",
+   "file_date": "12 9 91",
+   "file_time": "",
+   "book": "12",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lassiter, et al, Clydine",
+   "grantor": "Elizabeth Ann Steele, et al, n.a. Agent, etal",
+   "kind": "Aff. of Heirs, etc.",
+   "inst_date": "12 10 90",
+   "file_date": "12 20 91",
+   "file_time": "",
+   "book": "13",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lawrence, et al, Carl F.",
+   "grantor": "Texas Commerce Bank-Midland",
+   "kind": "Part. Rel. of Lien",
+   "inst_date": "12 17 91",
+   "file_date": "12 23 91",
+   "file_time": "",
+   "book": "13",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lancaster, Jane R.",
+   "grantor": "James I. Riddle, Jr, Ind Exec, et al",
+   "kind": "Mineral Royalty Transfer",
+   "inst_date": "8 19 92",
+   "file_date": "8 24 92",
+   "file_time": "",
+   "book": "21",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laughlin, et al, Estate of Boyd, Dec'd",
+   "grantor": "Marion Gardiner Laughlin",
+   "kind": "C/C Assign",
+   "inst_date": "11 6 92",
+   "file_date": "11 13 92",
+   "file_time": "",
+   "book": "23",
+   "page": "625",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 3 of Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No file times. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1714,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

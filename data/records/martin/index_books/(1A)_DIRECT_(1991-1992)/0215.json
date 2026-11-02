@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 215,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Petree, John, G.P., et al",
+   "surname": "Petree, et al",
+   "given": "John, G.P.",
+   "grantee": "JWK Minerals Management, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Memo. of Partnership Agr. - P.A.",
+   "inst_date": "5 8 92",
+   "file_date": "7 29 92",
+   "book": "20",
+   "page": "386"
+  },
+  {
+   "grantor": "Peterson (In Re: Vernon Holcomb, Dave, et al)",
+   "surname": "Peterson (In Re: Vernon Holcomb, et al)",
+   "given": "Dave",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. in Compliance",
+   "inst_date": "8 4 92",
+   "file_date": "8 4 92",
+   "book": "20",
+   "page": "482"
+  },
+  {
+   "grantor": "Peterson, Dave, A-I-F, et al",
+   "surname": "Peterson, et al",
+   "given": "Dave, A-I-F",
+   "grantee": "Gurtha May Holcomb, Indiv. + Trst., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Sub. Trst. Deed + Affid.",
+   "inst_date": "8 4 92",
+   "file_date": "8 4 92",
+   "book": "20",
+   "page": "483"
+  },
+  {
+   "grantor": "Peters, George M.",
+   "surname": "Peters",
+   "given": "George M.",
+   "grantee": "George M. Peters, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "11 9 92",
+   "file_date": "11 9 92",
+   "book": "23",
+   "page": "551"
+  },
+  {
+   "grantor": "Perry, Jimmy R., et al, d/b/a Perry Co.",
+   "surname": "Perry, et al, d/b/a Perry Co.",
+   "given": "Jimmy R.",
+   "grantee": "Jimmy R. Perry, et al, d/b/a Perry Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL + B.O.S.",
+   "inst_date": "11 1 92",
+   "file_date": "11 12 92",
+   "book": "23",
+   "page": "622"
+  },
+  {
+   "grantor": "Perry, Linda K., et al, d/b/a Perry Co.",
+   "surname": "Perry, et al, d/b/a Perry Co.",
+   "given": "Linda K.",
+   "grantee": "Jimmy R. Perry, et al, d/b/a Perry Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL + B.O.S.",
+   "inst_date": "11 1 92",
+   "file_date": "11 12 92",
+   "book": "23",
+   "page": "622"
+  },
+  {
+   "grantor": "Peterson, Dave, Agent + AIF, et al",
+   "surname": "Peterson, et al",
+   "given": "Dave, Agent + AIF",
+   "grantee": "Marshal Jo Tommerup, et vir",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Rel. of Lien",
+   "inst_date": "12 2 92",
+   "file_date": "12 9 92",
+   "book": "24",
+   "page": "157"
+  }
+ ],
+ "notes": "Per-Pet tab, second page"
+}

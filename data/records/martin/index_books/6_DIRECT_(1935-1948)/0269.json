@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 269,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a ledger of deed entries. It is a surname subdivision index (a table of contents for the S-T-U-V-W-X-Y-Z section) with a printed instruction: 'If the SURNAME for which you are searching DOES NOT APPEAR IN FULL under the appropriate section below, THEN LOOK on the PAGE INDICATED BY THE PROPER SUBDIVISION TABLE.' It has no Grantor/Grantee/Kind/Date/Book/Page columns, so no deed rows were transcribed. The handwritten cross-references are index pointers: Shortes, Vera, etux 4A (Sh, Si); Smiths 7+8 (Sm, Sn); State of Texas 45, Street Mrs. S.L. 14, Stinson, Morris J. 12 (Sta-Sto); Street, Mrs. S.L. 14 and St. Clair 13 (Str, Stu, Sty); Texas Co. 47 (Te, Th, Ti); Tunnell, J.S. et ux et al 24 (Tr-Ty). Firms and Corporations S&T (page 41): Simms Oil Co + Dunray Oil Co 41, Shell Oil Corp. 41, Tide Water Oil Co 47 (struck through), State National Bank Big Spring 41, Skelly Oil Co 41, Scharbauer Cattle Co Pg 1 - 41, Scharbauer Cattle Co. 42B. Firms U-V-W-X-Y-Z (page 43): Woodley Petroleum Co., Union Oil Co., Superior Oil Company 54. The page has a handwritten '4' near the Sk, Sl heading.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 583,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

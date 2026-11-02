@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 26,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brunton, et al, Mr. Paul E.",
+   "grantor": "Western State Limited Partnership 1970, et al",
+   "kind": "Gen anign Deed",
+   "inst_date": "1 1 84",
+   "file_date": "12 10 91",
+   "file_time": "",
+   "book": "12",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brunton, Ronnal E.",
+   "grantor": "United States of America by Farmers Home Admin, USDA (On Re: Alvin Harris et ux)",
+   "kind": "appt Sub. Trustee",
+   "inst_date": "4 9 92",
+   "file_date": "4 13 92",
+   "file_time": "",
+   "book": "17",
+   "page": "134",
+   "remarks": "\" \" \" \""
+  }
+ ],
+ "notes": "Page 35 of Reverse General Index to Official Public Records, Martin County, Texas. Only two lines are filled in; the rest are blank. The Grantee column is split into Surname and Given Name. The Kind of Instrument entry on line 2 is hard to read. The remarks value on line 2 reproduces the ditto marks in the Description column, and the Filing date has no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 376,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

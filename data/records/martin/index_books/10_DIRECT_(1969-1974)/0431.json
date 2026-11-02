@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 431,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Thomas, et al, Verna B.",
+   "kind": "Ratif.",
+   "inst_date": "10 21 70",
+   "file_date": "3 6 73",
+   "file_time": "",
+   "book": "147",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Thompson, et al, Charles C.; Ind. Co-Exc.",
+   "kind": "Easement",
+   "inst_date": "3 30 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bobby McCormick, et al",
+   "grantor": "Thornton, Alma",
+   "kind": "St. D.",
+   "inst_date": "6 1 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. P. Anderson, et ux",
+   "grantor": "Thomas, et ux, C. S.",
+   "kind": "W.D.",
+   "inst_date": "10 17 73",
+   "file_date": "10 31 73",
+   "file_time": "",
+   "book": "150",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lois Ophelia Dockit, et al",
+   "grantor": "Thompson, et vir, Pat Kingsfield",
+   "kind": "W.D.",
+   "inst_date": "12 21 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "253",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor names run Thomas/Thompson/Thornton. The columns for description and number of acres are blank except for 'See Record'. The last page number is partly overwritten, so 253 is a best reading.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 600,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

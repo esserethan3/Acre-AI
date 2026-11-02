@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 129,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Files, et al, Nathon",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 20 69",
+   "file_date": "12 11 69",
+   "file_time": "",
+   "book": "123",
+   "page": "66",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Feaster, et ux, Lawrence",
+   "kind": "O,G+M L.",
+   "inst_date": "1 2 70",
+   "file_date": "2 9 70",
+   "file_time": "",
+   "book": "124",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox, et al",
+   "grantor": "Feather, et ux, V. G.",
+   "kind": "Assign.",
+   "inst_date": "2 16 70",
+   "file_date": "2 23 70",
+   "file_time": "",
+   "book": "124",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wayne Dickenson, et ux",
+   "grantor": "Feather, V. G.",
+   "kind": "Release",
+   "inst_date": "6 2 70",
+   "file_date": "6 4 70",
+   "file_time": "",
+   "book": "127",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William L. Feather",
+   "grantor": "Feather, et ux, V. G.",
+   "kind": "Assign. of Real Prop.",
+   "inst_date": "11 18 70",
+   "file_date": "11 20 70",
+   "file_time": "",
+   "book": "131",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William L. Feather",
+   "grantor": "Feather, et ux, V. G.",
+   "kind": "Assign. of Ber. Roy. Int.",
+   "inst_date": "1 4 71",
+   "file_date": "1 7 71",
+   "file_time": "",
+   "book": "132",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co.",
+   "grantor": "Feaster, et ux, Lawrence R.",
+   "kind": "Easement",
+   "inst_date": "3 9 71",
+   "file_date": "3 31 71",
+   "file_time": "",
+   "book": "135",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, et al",
+   "grantor": "Feaster, et vir, Velma",
+   "kind": "Obj. Md.",
+   "inst_date": "7 8 71",
+   "file_date": "8 25 71",
+   "file_time": "",
+   "book": "138",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Goggale",
+   "grantor": "Fields, et al, E. Kirven",
+   "kind": "Obj. Md.",
+   "inst_date": "6 7 72",
+   "file_date": "6 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William R. Vlerk",
+   "grantor": "Fehrs, et ux, Edward J.",
+   "kind": "MD",
+   "inst_date": "7 27 73",
+   "file_date": "8 9 73",
+   "file_time": "",
+   "book": "149",
+   "page": "173",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17 of Direct General Index to Deeds, Martin County, Texas. Printed headings include Description of Land, No. of Acres, with no time columns; the description column reads 'See Record' on every line, placed in remarks. Handwriting is uncertain for several names and instrument kinds.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1068,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

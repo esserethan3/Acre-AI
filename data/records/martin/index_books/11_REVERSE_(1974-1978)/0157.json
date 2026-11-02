@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 157,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Grover, etal, Arden R.",
+   "grantor": "Wood + Cockburn, Inc.",
+   "kind": "Partial Assign",
+   "inst_date": "10 28 74",
+   "file_date": "1 13 74",
+   "file_time": "",
+   "book": "159",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover, et al, Arden R.",
+   "grantor": "Flag-Redfern Oil Co.",
+   "kind": "Partial Assign",
+   "inst_date": "10 15 75",
+   "file_date": "2 20 76",
+   "file_time": "",
+   "book": "166",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover, etal, Arden R.",
+   "grantor": "Flag-Redfern Oil Co.",
+   "kind": "Corrected Partial Assign",
+   "inst_date": "10 15 75",
+   "file_date": "3 8 76",
+   "file_time": "",
+   "book": "166",
+   "page": "603",
+   "remarks": "See Record; Rel"
+  },
+  {
+   "grantee": "Grover, et al, Gerald B.",
+   "grantor": "23 Huckaby, etal",
+   "kind": "W. D.",
+   "inst_date": "3 19 76",
+   "file_date": "3 22 76",
+   "file_time": "",
+   "book": "167",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover, etal, Arden R.",
+   "grantor": "Flag-Redfern Oil Co.",
+   "kind": "Partial Assign",
+   "inst_date": "3 11 76",
+   "file_date": "3 16 76",
+   "file_time": "",
+   "book": "167",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, J. W., decd",
+   "grantor": "In Re' Est. of",
+   "kind": "Probate Letters",
+   "inst_date": "1 3 78",
+   "file_date": "1 11 78",
+   "file_time": "",
+   "book": "177",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, J. W., decd",
+   "grantor": "In Re' Est. of",
+   "kind": "Letters Testamentary Assign",
+   "inst_date": "1 3 78",
+   "file_date": "1 11 78",
+   "file_time": "",
+   "book": "177",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, Martin D.",
+   "grantor": "Joseph S. Gruss, Trustee, etal)",
+   "kind": "O,G+M Assign",
+   "inst_date": "3 28 78",
+   "file_date": "3 6 78",
+   "file_time": "",
+   "book": "178",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, Martin D.",
+   "grantor": "Caroline Gruss, Trustee, etal)",
+   "kind": "O,G+M Assign",
+   "inst_date": "3 28 78",
+   "file_date": "3 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, Martin D.",
+   "grantor": "Caroline Gruss, Trustee, etal)",
+   "kind": "O,G+M Assign",
+   "inst_date": "3 28 78",
+   "file_date": "3 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "406",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, Martin D.",
+   "grantor": "Caroline Gruss, Trustee, etal)",
+   "kind": "O,G+M Assign",
+   "inst_date": "3 1 78",
+   "file_date": "3 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "409",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 47. Description of land column reads 'See Record' in each row (put in remarks). No acres column blank. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1192,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

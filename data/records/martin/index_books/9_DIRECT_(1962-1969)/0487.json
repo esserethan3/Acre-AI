@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 487,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Zant, etux Trustee, Harry Nathan",
+   "kind": "L/24",
+   "inst_date": "7 24 62",
+   "file_date": "1 15 63",
+   "file_time": "",
+   "book": "91",
+   "page": "292",
+   "remarks": "SE/4, Sec 9 (W/2 of SW/4) Sec 10, B34, T-3-N"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, Harry Nathan",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, Zona Forehand",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, Dale Gene",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, Dudley Dwain",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, Jal Don",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, Verren Nathan",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, May Harlan",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, Oral Cates",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry & Zona Zant Trust, etal.",
+   "grantor": "Zant, etal, Trustee, Rex Andrew",
+   "kind": "Amended Trust Agreement",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry Nathan Zant, etux Trustees",
+   "grantor": "Zant, etux, Harry Nathan",
+   "kind": "Contract & Trust Agreement",
+   "inst_date": "12 5 49",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "95",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. J. Lanham",
+   "grantor": "Zant, etal, Harry N. Trustee",
+   "kind": "OG+ML",
+   "inst_date": "2 26 65",
+   "file_date": "3 30 65",
+   "file_time": "",
+   "book": "41",
+   "page": "373",
+   "remarks": "SE/4 Sec 9, SW/4 Sec 10, BLK-34, T-3N; 240 acres"
+  },
+  {
+   "grantee": "W. J. Lanham",
+   "grantor": "Zant, etal, Harry and Zona, Trust",
+   "kind": "OG+ML",
+   "inst_date": "2 26 65",
+   "file_date": "3 30 65",
+   "file_time": "",
+   "book": "41",
+   "page": "373",
+   "remarks": "SE/4 Sec 9, SW/4 Sec 10, BLK-34, T-3N; 240 acres"
+  },
+  {
+   "grantee": "Connally Oil Co. Inc.",
+   "grantor": "Zachary, etal, J. M.",
+   "kind": "Assign.",
+   "inst_date": "1 4 67",
+   "file_date": "3 31 67",
+   "file_time": "",
+   "book": "106",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co. Inc.",
+   "grantor": "Zachary, etal, J. M.",
+   "kind": "Assign.",
+   "inst_date": "6 1 67",
+   "file_date": "8 24 67",
+   "file_time": "",
+   "book": "107",
+   "page": "489",
+   "remarks": "Part Sec 27, BLK-37, T-1S"
+  },
+  {
+   "grantee": "Richard S. Anderson Inc.",
+   "grantor": "Zachary, etal, J. M.",
+   "kind": "Assign.",
+   "inst_date": "6 1 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neville G. Penrose",
+   "grantor": "Zachary, etux, J. M.",
+   "kind": "Assign.",
+   "inst_date": "1 10 68",
+   "file_date": "1 13 68",
+   "file_time": "",
+   "book": "45",
+   "page": "362",
+   "remarks": "Sec 27, + N/2 of Sec 34, BLK-37, T-1S"
+  },
+  {
+   "grantee": "Connally Oil Co. Inc.",
+   "grantor": "Zachary, J. M.",
+   "kind": "Assign.",
+   "inst_date": "11 27 67",
+   "file_date": "1 26 68",
+   "file_time": "",
+   "book": "111",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph L. Zem, etal",
+   "grantor": "Zem, etal, Joseph L.",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "7 16 68",
+   "file_time": "",
+   "book": "114",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph L. Zem, etal",
+   "grantor": "Zem, etal, Betty Ann",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 69",
+   "file_date": "7 16 69",
+   "file_time": "",
+   "book": "114",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Zack, etux, Jim",
+   "kind": "OG+ML",
+   "inst_date": "11 21 68",
+   "file_date": "11 22 68",
+   "file_time": "",
+   "book": "117",
+   "page": "135",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 75, Direct General Index to Deeds, Martin County, Texas. Grantor surnames Zant/Zachary/Zem/Zack. Lower part of page blank. No file times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2412,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TSeyEhjNegY13Lvs2AQf5C"
+ },
+ "read": "2026-10-15 06:02"
+}

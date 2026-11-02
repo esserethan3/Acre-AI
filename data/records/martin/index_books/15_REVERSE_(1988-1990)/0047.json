@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 47,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley 88-A, LP & GP, et al",
+   "kind": "Part assign O&G L",
+   "inst_date": "12 18 89",
+   "file_date": "1 30 90",
+   "file_time": "",
+   "book": "316",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Dev. Part. LP et al",
+   "kind": "Part Assign O&G L",
+   "inst_date": "12 18 89",
+   "file_date": "2 15 90",
+   "file_time": "",
+   "book": "317",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Prod Prop 87-A Ltd, et al",
+   "kind": "Part Assign O&G L",
+   "inst_date": "12 18 89",
+   "file_date": "2 15 90",
+   "file_time": "",
+   "book": "317",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Pet. Co.",
+   "kind": "Part Assign O&G L",
+   "inst_date": "12 18 89",
+   "file_date": "2 15 90",
+   "file_time": "",
+   "book": "317",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Employees, et al",
+   "kind": "Corr. Assign O&G L",
+   "inst_date": "1 1 89",
+   "file_date": "12 22 90",
+   "file_time": "",
+   "book": "317",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign O&G L",
+   "inst_date": "12 18 89",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "317",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley 88A, LP & GP, et al",
+   "kind": "Part Assign O&G L",
+   "inst_date": "2 22 90",
+   "file_date": "2 27 90",
+   "file_time": "",
+   "book": "317",
+   "page": "420",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Dev Part, LP, & Ltd Part, et al",
+   "kind": "Part Assign O&G L",
+   "inst_date": "12 4 89",
+   "file_date": "2 28 90",
+   "file_time": "",
+   "book": "317",
+   "page": "478",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Pri. Inv. 88 GP, et al",
+   "kind": "Part Assign O&G L",
+   "inst_date": "12 14 89",
+   "file_date": "2 28 90",
+   "file_time": "",
+   "book": "317",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Pri. Inv. 88 GP, et al",
+   "kind": "Corr Part Assign O&G L",
+   "inst_date": "3 12 90",
+   "file_date": "3 15 90",
+   "file_time": "",
+   "book": "318",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cassini, et al, Charles Alexander",
+   "grantor": "The Chase Manhattan Bank, N.A.",
+   "kind": "Convey B.O.S.",
+   "inst_date": "3 6 90",
+   "file_date": "3 19 90",
+   "file_time": "",
+   "book": "318",
+   "page": "328",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley 87-B Ltd, et al",
+   "kind": "Part Assign O&G L",
+   "inst_date": "12 18 89",
+   "file_date": "3 27 90",
+   "file_time": "",
+   "book": "318",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cassidy, et al, John",
+   "grantor": "Shell Western E&P Inc., a Subsidiary of Shell Oil Co., et al",
+   "kind": "Assign of O&G L",
+   "inst_date": "12 14 89",
+   "file_date": "4 2 90",
+   "file_time": "",
+   "book": "318",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cassidy, et al, Mary",
+   "grantor": "Shell Western E&P Inc., a Subsidiary of Shell Oil Co., et al",
+   "kind": "Assign O&G L",
+   "inst_date": "12 14 89",
+   "file_date": "4 2 90",
+   "file_time": "",
+   "book": "318",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign O&G L",
+   "inst_date": "2 26 90",
+   "file_date": "4 2 90",
+   "file_time": "",
+   "book": "318",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caudle, J. Mike",
+   "grantor": "Teri Nail aka Terri Nail",
+   "kind": "Mineral Deed",
+   "inst_date": "3 14 90",
+   "file_date": "5 1 90",
+   "file_time": "",
+   "book": "319",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Developmental Partners L.P., et al",
+   "kind": "Assign",
+   "inst_date": "3 1 90",
+   "file_date": "5 12 90",
+   "file_time": "",
+   "book": "319",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Developmental Partners L.P., et al",
+   "kind": "Assign O&G L",
+   "inst_date": "3 1 90",
+   "file_date": "5 16 90",
+   "file_time": "",
+   "book": "319",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castor, et al, Robert J.",
+   "grantor": "Parker & Parsley Petroleum Co, et al",
+   "kind": "Corr Part Assign O&G L",
+   "inst_date": "3 30 87",
+   "file_date": "7 2 90",
+   "file_time": "",
+   "book": "321",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Casas, et al, Anacleto",
+   "grantor": "Anacleto Casas, et al",
+   "kind": "Mech. Lien Contract",
+   "inst_date": "7 3 90",
+   "file_date": "7 12 90",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Casas, et ux, Anacleto, Jr.",
+   "grantor": "J. B. Shockley, et ux",
+   "kind": "W.D. Convey",
+   "inst_date": "7 3 90",
+   "file_date": "7 12 90",
+   "file_time": "",
+   "book": "321",
+   "page": "322",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cassini, Charles Alexander, Trustee",
+   "grantor": "Charles Alexander Cassini",
+   "kind": "Convey B.O.S.",
+   "inst_date": "9 17 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "561",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43 handwritten top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index. Description, acres columns say 'See Record' in description column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5399,
+  "output_tokens": 2503,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

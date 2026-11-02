@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 155,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Laclare-Schwarzkopf, J. V., et al",
+   "grantor": "Walker Drilling Program 1983 C. Ltd, et al",
+   "kind": "Stip Int & Cross Convey assign overriding Roy Int",
+   "inst_date": "12 1 91",
+   "file_date": "10 21 92",
+   "file_time": "",
+   "book": "23",
+   "page": "118",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "L A J corp, et al",
+   "grantor": "Martin, Williams & Judson, a partnership, et al",
+   "kind": "",
+   "inst_date": "1 1 93",
+   "file_date": "10 24 92",
+   "file_time": "",
+   "book": "23",
+   "page": "357",
+   "remarks": "Description of land: See Record; kind of instrument appears to be the continuation of the previous line's entry (assign overriding Roy Int)"
+  }
+ ],
+ "notes": "Page number 99. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee has Surname and Given Name columns, but the names are written across both with no given name. The kind of instrument in the first row is cramped and spans both rows. The second row's instrument date (1 1 93) is later than its filing date (10 24 92), as written.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 403,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

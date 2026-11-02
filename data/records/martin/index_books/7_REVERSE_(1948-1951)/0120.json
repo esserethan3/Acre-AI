@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 120,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gulf oil corporation",
+   "grantor": "C. R. Craig",
+   "kind": "Assign Lease",
+   "inst_date": "2 5 51",
+   "file_date": "3 8 51",
+   "file_time": "",
+   "book": "20",
+   "page": "638",
+   "remarks": "SW/4, Sec 9, B-35, T-1N; Lots 9, 10, 11, 12 & 13"
+  },
+  {
+   "grantee": "Gulf oil corporation",
+   "grantor": "N. L. Shipp, Jr.",
+   "kind": "Opt. Agree.",
+   "inst_date": "6 25 51",
+   "file_date": "7 31 51",
+   "file_time": "",
+   "book": "2",
+   "page": "191",
+   "remarks": "B-38, Stanton"
+  },
+  {
+   "grantee": "Gulf oil corporation",
+   "grantor": "State of Texas",
+   "kind": "O&GL",
+   "inst_date": "6 8 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "22",
+   "page": "528",
+   "remarks": "NE/4, Sec 41, B-6, University"
+  },
+  {
+   "grantee": "Gulf oil corporation",
+   "grantor": "State of Texas",
+   "kind": "O&GL",
+   "inst_date": "6 8 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "22",
+   "page": "532",
+   "remarks": "SE/4, Sec 1, B-7, University"
+  },
+  {
+   "grantee": "Gulf oil corporation",
+   "grantor": "State of Texas",
+   "kind": "O&GL",
+   "inst_date": "6 8 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "22",
+   "page": "537",
+   "remarks": "SW/4, Sec 1, B-7, University"
+  },
+  {
+   "grantee": "Gulf oil corporation",
+   "grantor": "Ellis Conner",
+   "kind": "Assign of O&G Lse",
+   "inst_date": "8 13 51",
+   "file_date": "9 17 51",
+   "file_time": "",
+   "book": "22",
+   "page": "571",
+   "remarks": "Midland & Martin Co; Sec 43, B-40, T-1N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee is Gulf oil corporation, with ditto marks for the following lines. Grantee surname/given name columns are not split; the name is written across both. Remarks are the land description column. Index tabs on the right edge. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 761,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

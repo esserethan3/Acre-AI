@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 439,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "Page 69 of the Reverse General Index to Deeds, Martin County, Texas. The only entry on the page is struck through and marked \"Error\" in several places (at the surname, kind of instrument and page), so it is left out. It read: Grantee Purdy (?), Richard; Grantor Amoco Production Co.; Description Lse Record; Kind Pet. (?) Ex (?); Instrument date 2 1 99; Filing date 2 12 99; Book 185; Page 704 (?). All other lines on the page are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 191,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

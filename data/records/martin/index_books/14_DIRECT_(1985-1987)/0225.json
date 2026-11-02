@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 225,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "King, etal, Mark E. Joint Venturer",
+   "grantee": "Bertram E. King",
+   "kind": "Ratif. Note, Assign. O&G Mtg.",
+   "inst_date": "8 20 87",
+   "file_date": "10 21 87",
+   "file_time": "",
+   "book": "289",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "King, etal, Mark E. Joint Venturer",
+   "grantee": "Frank G. Firey",
+   "kind": "Ratif. Note, Assign. O&G Mtg.",
+   "inst_date": "8 20 87",
+   "file_date": "10 21 87",
+   "file_time": "",
+   "book": "289",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Kisor, etal, Margaret L.",
+   "grantee": "Parker + Parsley Petroleum Co., etal",
+   "kind": "Assign. of O&G + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Kennedy, etal, William D.",
+   "grantee": "M. M. Casey, et al",
+   "kind": "Rel. O&G Mtg.",
+   "inst_date": "11 18 87",
+   "file_date": "12 8 87",
+   "file_time": "",
+   "book": "291",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Key, etux, Bruce L.",
+   "grantee": "Enron Gas Processing Co",
+   "kind": "Pipeline Easement",
+   "inst_date": "11 5 87",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Kennemer, etal, Mark",
+   "grantee": "Stansell Clement, etal",
+   "kind": "Mtg. Trans.",
+   "inst_date": "12 21 87",
+   "file_date": "12 23 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Kendall, Kyle",
+   "grantee": "Nettie Millhollen Educational Trust Estate",
+   "kind": "Accep. of Trust",
+   "inst_date": "12 23 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "245",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 89, Direct General Index to Deeds, Martin County, Texas. Grantor names begin with K. The 'Description of Land' column holds 'See Record' on each line; it is recorded under remarks. The No. of Acres column is blank. Kind of instrument entries are small and hard to read, so they are best guesses. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 874,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

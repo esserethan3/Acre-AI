@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 269,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lehman, et ux, Donald",
+   "grantor": "J W Heidlberg Jr, et ux",
+   "kind": "W.D",
+   "inst_date": "4 27 82",
+   "file_date": "5 21 82",
+   "file_time": "",
+   "book": "217",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Michael E",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "9 29 82",
+   "file_date": "10 7 82",
+   "file_time": "",
+   "book": "221",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Michael E.",
+   "grantor": "Discovery Operating Inc",
+   "kind": "assign",
+   "inst_date": "12 8 82",
+   "file_date": "12 21 82",
+   "file_time": "",
+   "book": "223",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, George R",
+   "grantor": "Parker & Parsley 82-II, Ltd, et al",
+   "kind": "assign of overriding Royalty",
+   "inst_date": "3 9 83",
+   "file_date": "3 18 83",
+   "file_time": "",
+   "book": "226",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, M Elizabeth",
+   "grantor": "Parker & Parsley 82-II Ltd et al",
+   "kind": "assign of overriding Royalty",
+   "inst_date": "3 9 83",
+   "file_date": "3 18 83",
+   "file_time": "",
+   "book": "226",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, M Elizabeth",
+   "grantor": "George R. Locker et al",
+   "kind": "assign",
+   "inst_date": "8 1 79",
+   "file_date": "3 29 83",
+   "file_time": "",
+   "book": "226",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, George R",
+   "grantor": "George R. Locker et al",
+   "kind": "assign",
+   "inst_date": "8 1 79",
+   "file_date": "3 29 83",
+   "file_time": "",
+   "book": "226",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Michael E",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "6 8 83",
+   "file_date": "6 13 83",
+   "file_time": "",
+   "book": "228",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Michael E",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "6 15 83",
+   "file_date": "6 28 83",
+   "file_time": "",
+   "book": "229",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Michael E",
+   "grantor": "Discovery operating, Inc.",
+   "kind": "assign",
+   "inst_date": "5 10 83",
+   "file_date": "8 30 83",
+   "file_time": "",
+   "book": "231",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lopios, et al, Vincent D",
+   "grantor": "High Plain Expla, Inc",
+   "kind": "assign of ORRInt",
+   "inst_date": "11 4 83",
+   "file_date": "11 9 83",
+   "file_time": "",
+   "book": "233",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Michael E",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Michael E",
+   "grantor": "Discovery operating, Inc",
+   "kind": "assign",
+   "inst_date": "1 20 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "Buckeye Inc",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "4 1 84",
+   "file_date": "5 1 84",
+   "file_time": "",
+   "book": "240",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "Buckeye Inc",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "4 1 84",
+   "file_date": "5 1 84",
+   "file_time": "",
+   "book": "240",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "Buckeye Inc.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "4 1 84",
+   "file_date": "5 1 84",
+   "file_time": "",
+   "book": "240",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R",
+   "grantor": "Buckeye Inc",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "4 1 84",
+   "file_date": "5 1 84",
+   "file_time": "",
+   "book": "240",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R",
+   "grantor": "Buckeye Inc",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "4 1 84",
+   "file_date": "5 1 84",
+   "file_time": "",
+   "book": "240",
+   "page": "103",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page 11. Columns include Description of Land (all 'See Record', put in remarks) and No. of Acres (blank). No filing time column. One row (Feb 1984, book 237 p 719) is faint. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1814,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

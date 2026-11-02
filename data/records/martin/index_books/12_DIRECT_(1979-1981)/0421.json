@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 421,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Whitaker, et al dec'd, E. M. Deit",
+   "kind": "Affid. of Heirship",
+   "inst_date": "9 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "678",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Whitaker, et al dec'd, Elizabeth Estes Deit",
+   "kind": "Affid. of Heirship",
+   "inst_date": "9 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "678",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Whitaker, et al dec'd, E. H. Deit",
+   "kind": "Affid. of Heirship",
+   "inst_date": "9 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "678",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gary Reid, et ux",
+   "grantor": "White, Lynn",
+   "kind": "W.D.",
+   "inst_date": "2 2 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "25",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page numbered 61 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Description of land column reads 'See Record' on every entry. Handwriting is hard to read, so some names (e.g. 'Deit', 'Estes') are uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 494,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

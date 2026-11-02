@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 255,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Roy R. Barrett",
+   "grantor": "Kretschmeyer, et vir Grace J.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 5 58",
+   "file_date": "4 3 58",
+   "file_time": "",
+   "book": "29",
+   "page": "157",
+   "remarks": "NW/4 Sec. 18, B-34, T-3N; 161.76 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Kretschmeyer, et vir Grace J.",
+   "kind": "Ratification of Oil & Gas Lease",
+   "inst_date": "2 7 58",
+   "file_date": "5 13 58",
+   "file_time": "",
+   "book": "29",
+   "page": "293",
+   "remarks": "SE/4 Sec. 10, B-36, T-1N"
+  },
+  {
+   "grantee": "Jerry Covington",
+   "grantor": "Kramer, M C",
+   "kind": "O,G+M Lse.",
+   "inst_date": "4 17 58",
+   "file_date": "9 11 58",
+   "file_time": "",
+   "book": "29",
+   "page": "552",
+   "remarks": "SW/4 Sec. 40, B-37, T-1N; 168 acres"
+  },
+  {
+   "grantee": "Roy R. Barrett",
+   "grantor": "Kretschmer, et vir Grace J.",
+   "kind": "Change of Boundary",
+   "inst_date": "4 17 59",
+   "file_date": "5 9 59",
+   "file_time": "",
+   "book": "30",
+   "page": "483",
+   "remarks": "NW/4 Sec. 18, B-34, T-3N"
+  },
+  {
+   "grantee": "Avard Co.",
+   "grantor": "Kramer, M C",
+   "kind": "Min. D.",
+   "inst_date": "10 29 59",
+   "file_date": "11 3 59",
+   "file_time": "",
+   "book": "31",
+   "page": "24",
+   "remarks": "SW/4 Sec. 40, B-37, T-1N"
+  }
+ ],
+ "notes": "Page 95, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Page has Description of Land and No. of Acres columns, which are put in remarks. Handwriting is hard to read, so some names, kinds and numbers are uncertain. The filing time column is not on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 712,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

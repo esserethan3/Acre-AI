@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 23,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. Paul Ricker",
+   "grantor": "Barber, et vir, Johnnie Mae",
+   "kind": "OG&M L",
+   "inst_date": "8 5 61",
+   "file_date": "9 1 61",
+   "file_time": "",
+   "book": "36",
+   "page": "567",
+   "remarks": "NW/4 Sec 19, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Gulf Oil, Inc.",
+   "grantor": "Barker, R. H.",
+   "kind": "Assign O+G L",
+   "inst_date": "8 7 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "55",
+   "remarks": "E/2 + W/2 Sec 35, B-37, T-2N"
+  },
+  {
+   "grantee": "R. Paul Ricker",
+   "grantor": "Barker, J. Dell",
+   "kind": "Assign O+G L",
+   "inst_date": "7 31 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "60",
+   "remarks": "Sec 23, B-34, T-3N"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Barfield, et ux, J. K.",
+   "kind": "Roy Deed",
+   "inst_date": "10 25 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "407",
+   "remarks": "Sec 40,42,44, B-35, T-1N"
+  },
+  {
+   "grantee": "George F. White",
+   "grantor": "Barnes, et al, Myra, et vir",
+   "kind": "Ratification of Lease",
+   "inst_date": "9 18 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "491",
+   "remarks": "E/2 Sec 34, B-34, T-3N"
+  },
+  {
+   "grantee": "Lone Star Producing Co.",
+   "grantor": "Bartley, et ux, J. H.",
+   "kind": "Ratification of Lease",
+   "inst_date": "9 22 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "569",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Bartley, J. H.",
+   "kind": "O&G L",
+   "inst_date": "11 6 61",
+   "file_date": "12 20 61",
+   "file_time": "",
+   "book": "36",
+   "page": "170",
+   "remarks": "SE/4 of SE/4 of Sec 27, Blk 35, T-1N; 40 acres"
+  }
+ ],
+ "notes": "Page number 13. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Barber to Bartley. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 853,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

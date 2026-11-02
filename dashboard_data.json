@@ -1,0 +1,807 @@
+{
+ "counties": [
+  {
+   "name": "Travis",
+   "fips": "48453",
+   "pct": 82,
+   "ready": true,
+   "derived_ready": true,
+   "blockers": [
+    "bseacd_current_drought_stage (live feed, by design)",
+    "conjunctive-vs-disjunctive reading of 3ac/\u00f74 rule"
+   ],
+   "gcds": [
+    {
+     "name": "Barton Springs/Edwards Aquifer Conservation District",
+     "moratorium": false,
+     "stage": null
+    },
+    {
+     "name": "Southwestern Travis County Groundwater Conservation District",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.45,
+   "location": 94.2,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Austin CBD",
+    "min": 24
+   },
+   "lots": 8,
+   "cost_per_lot": 285177,
+   "hard": 1649243,
+   "soft": 252366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2281415,
+   "required": 428837,
+   "ev_lo": 325000,
+   "ev_hi": 600000,
+   "verdict": "PENCILS",
+   "fin_score": 66.0,
+   "fin_conf": 0.45,
+   "score": 71.1,
+   "band": [
+    58.3,
+    83.8
+   ],
+   "flags": [
+    "Austin ETJ release petition volume is very high (1,000+ properties applied as of late 2024). Mine the petition log as a motivated-seller / active-developer lead source.",
+    "City of Austin opposed SB 2038; Travis County's development rulebook is materially thinner than Austin's. Post-release parcels lose Austin water-quality protections \u2014 this is upside for yield and downside for reputational/ESG and future re-regulation risk."
+   ]
+  },
+  {
+   "name": "Hays",
+   "fips": "48209",
+   "pct": 74,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "OSSF minimum lot size (Appendix A / Ch. 715 \u2014 targeted retrieval identified)"
+   ],
+   "gcds": [
+    {
+     "name": "Hays Trinity Groundwater Conservation District",
+     "moratorium": true,
+     "stage": "EMERGENCY"
+    },
+    {
+     "name": "Barton Springs/Edwards Aquifer Conservation District",
+     "moratorium": false,
+     "stage": null
+    },
+    {
+     "name": "Edwards Aquifer Authority",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.5,
+   "location": 68.9,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "San Marcos",
+    "min": 25
+   },
+   "lots": 8,
+   "cost_per_lot": 285177,
+   "hard": 1649243,
+   "soft": 252366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2281415,
+   "required": 428837,
+   "ev_lo": 250000,
+   "ev_hi": 450000,
+   "verdict": "TOP OF MARKET REQUIRED",
+   "fin_score": 30.3,
+   "fin_conf": 0.4,
+   "score": 53.7,
+   "band": [
+    39.6,
+    67.7
+   ],
+   "flags": [
+    "HIGHEST-PRIORITY MONITOR. Expect a large majority of western Hays parcels to fail the water gate. That is correct behavior, not a defect.",
+    "Jacob's Well zone carries separate, tighter management. Treat as its own sub-jurisdiction.",
+    "HTGCD has adopted resolutions opposing effluent discharge into the Onion Creek watershed and into rivers/creeks in the Trinity recharge zone. Centralized-WWTP strategies face organized local opposition."
+   ]
+  },
+  {
+   "name": "Blanco",
+   "fips": "48031",
+   "pct": 61,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "subdivision regs lot-size table (document located; version ambiguity 2016 vs 2019)",
+    "OSSF lot minimum"
+   ],
+   "gcds": [
+    {
+     "name": "Blanco-Pedernales Groundwater Conservation District",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.62,
+   "location": 41.4,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Marble Falls",
+    "min": 55
+   },
+   "lots": 8,
+   "cost_per_lot": 287677,
+   "hard": 1649243,
+   "soft": 272366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2301415,
+   "required": 432597,
+   "ev_lo": 150000,
+   "ev_hi": 300000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.35,
+   "score": 55.7,
+   "band": [
+    32.9,
+    78.5
+   ],
+   "flags": [
+    "Small-county CAD; expect manual or PDF-only parcel data. Budget for a manual ingest adapter.",
+    "The 1-test-well-pair-per-100-acres rule may be the single most expensive pre-entitlement requirement in the 13-county set. It is a strong argument for buying SMALL in Blanco, or for securing a CCN connection instead of a new PWS.",
+    "Reported county-level price/acre in the $8.5k\u2013$14k range for view/water properties (secondary source, ADVISORY only \u2014 do not underwrite on it)."
+   ]
+  },
+  {
+   "name": "Burnet",
+   "fips": "48053",
+   "pct": 63,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "Burnet County OSSF Regulations (separate document)",
+    "LCRA Highland Lakes overlay standards"
+   ],
+   "gcds": [
+    {
+     "name": "Central Texas Groundwater Conservation District",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.55,
+   "location": 64.9,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Marble Falls",
+    "min": 0
+   },
+   "lots": 8,
+   "cost_per_lot": 279927,
+   "hard": 1649243,
+   "soft": 210366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2239415,
+   "required": 420943,
+   "ev_lo": 180000,
+   "ev_hi": 400000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.3,
+   "score": 64.8,
+   "band": [
+    44.1,
+    85.4
+   ],
+   "flags": [
+    "Lake frontage drives outsized value premium; model surface-water access as its own sub-score component."
+   ]
+  },
+  {
+   "name": "Gillespie",
+   "fips": "48171",
+   "pct": 34,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "subdivision regulations (not located)",
+    "OSSF lot minimum"
+   ],
+   "gcds": [
+    {
+     "name": "Hill Country Underground Water Conservation District",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.58,
+   "location": 60.0,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Fredericksburg",
+    "min": 0
+   },
+   "lots": 8,
+   "cost_per_lot": 279927,
+   "hard": 1649243,
+   "soft": 210366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2239415,
+   "required": 420943,
+   "ev_lo": 200000,
+   "ev_hi": 420000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.3,
+   "score": 62.4,
+   "band": [
+    42.9,
+    81.8
+   ],
+   "flags": [
+    "Tourism/wine-country demand distorts comps upward vs. surrounding counties. Do not pull comps across the Gillespie line without adjustment.",
+    "Hickory aquifer carries naturally occurring radionuclide issues in places \u2014 affects public water system treatment cost. Check TWDB well reports before assuming centralized supply."
+   ]
+  },
+  {
+   "name": "Kendall",
+   "fips": "48259",
+   "pct": 70,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "Table 5-1 lot size matrix (document blocked)",
+    "3-acre / 10-acre threshold context"
+   ],
+   "gcds": [
+    {
+     "name": "Cow Creek Groundwater Conservation District",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.6,
+   "location": 38.9,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Kerrville",
+    "min": 33
+   },
+   "lots": 8,
+   "cost_per_lot": 283427,
+   "hard": 1649243,
+   "soft": 238366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2267415,
+   "required": 426206,
+   "ev_lo": 230000,
+   "ev_hi": 425000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.35,
+   "score": 57.5,
+   "band": [
+    36.2,
+    78.7
+   ],
+   "flags": [
+    "Northern/western Kendall projected to remain single-lot OSSF at ~0.025 persons/acre through 2040. Centralized wastewater is not coming to that half of the county.",
+    "Boerne ETJ is a live SB 2038 opt-out zone; run the dual-score.",
+    "Kendall MUD No. 1 precedent (Cordillera Ranch, SB 1869, 83R) shows district financing is achievable here for large tracts wholly outside municipal ETJ. Model MUD/PID as a real financing path."
+   ]
+  },
+  {
+   "name": "Real",
+   "fips": "48385",
+   "pct": 28,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "whether county has adopted subdivision regulations at all",
+    "OSSF lot minimum"
+   ],
+   "gcds": [
+    {
+     "name": "Real-Edwards Conservation and Reclamation District",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.85,
+   "location": 0.0,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Kerrville",
+    "min": 109
+   },
+   "lots": 8,
+   "cost_per_lot": 279927,
+   "hard": 1649243,
+   "soft": 210366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2239415,
+   "required": 420943,
+   "ev_lo": 75000,
+   "ev_hi": 180000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.2,
+   "score": 48.5,
+   "band": [
+    21.5,
+    75.4
+   ],
+   "flags": [
+    "STRATEGY MISMATCH WARNING: Real County population is very small and remote from any job center. Frio/Nueces river frontage drives recreational value, but there is effectively no finished-lot subdivision market. Score this county under 'recreational_hold' strategy weights only; suppress 'develop_and_sell_lots' entirely.",
+    "Expect PDF-only CAD and no online deed search. Manual ingest."
+   ]
+  },
+  {
+   "name": "Bandera",
+   "fips": "48019",
+   "pct": 58,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "lot-size table (both documents located, not parsed)"
+   ],
+   "gcds": [
+    {
+     "name": "Bandera County River Authority and Groundwater District",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.75,
+   "location": 17.0,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Kerrville",
+    "min": 54
+   },
+   "lots": 8,
+   "cost_per_lot": 279927,
+   "hard": 1649243,
+   "soft": 210366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2239415,
+   "required": 420943,
+   "ev_lo": 120000,
+   "ev_hi": 260000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.3,
+   "score": 52.4,
+   "band": [
+    33.8,
+    71.0
+   ],
+   "flags": [
+    "BCRAGD is a combined river authority + groundwater district \u2014 it regulates BOTH surface and groundwater. Unusual dual authority; treat as a single point of failure for any water strategy.",
+    "Steep terrain across much of the county. Expect high cut/fill cost and low net-developable ratio; the lidar-derived slope deduction will do heavy lifting here."
+   ]
+  },
+  {
+   "name": "Medina",
+   "fips": "48325",
+   "pct": 66,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "lot-size table (document located, 2/10/2025)"
+   ],
+   "gcds": [
+    {
+     "name": "Medina County Groundwater Conservation District",
+     "moratorium": false,
+     "stage": null
+    },
+    {
+     "name": "Edwards Aquifer Authority",
+     "moratorium": false,
+     "stage": "Stage 3 CPM (San Antonio Pool)"
+    }
+   ],
+   "friction": 1.3,
+   "location": 26.0,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "San Antonio CBD",
+    "min": 70
+   },
+   "lots": 8,
+   "cost_per_lot": 279927,
+   "hard": 1649243,
+   "soft": 210366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2239415,
+   "required": 420943,
+   "ev_lo": 110000,
+   "ev_hi": 240000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.25,
+   "score": 48.6,
+   "band": [
+    31.3,
+    65.8
+   ],
+   "flags": [
+    "CRITICAL MODELING NOTE: Inside the EAA, Edwards groundwater is a PROPERTY RIGHT that must be purchased or leased, not merely permitted. Acquisition of EAA withdrawal rights is a separate line item in the cost stack and a separate diligence workstream. Build an EAA permit-price feed.",
+    "Two-district stack (Medina County GCD for non-Edwards + EAA for Edwards). Determine which aquifer the proposed well targets before applying rules."
+   ]
+  },
+  {
+   "name": "Atascosa",
+   "fips": "48013",
+   "pct": 60,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "lot-size table",
+    "confirmation that the 2011 regulations are the current adopted version"
+   ],
+   "gcds": [
+    {
+     "name": "Evergreen Underground Water Conservation District",
+     "moratorium": false,
+     "stage": null
+    },
+    {
+     "name": "Edwards Aquifer Authority",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.22,
+   "location": 31.5,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "San Antonio CBD",
+    "min": 53
+   },
+   "lots": 8,
+   "cost_per_lot": 280417,
+   "hard": 1649243,
+   "soft": 214286,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2243335,
+   "required": 421680,
+   "ev_lo": 85000,
+   "ev_hi": 190000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.25,
+   "score": 60.8,
+   "band": [
+    42.2,
+    79.4
+   ],
+   "flags": [
+    "OFF-THESIS: Atascosa is Eagle Ford country, not Hill Country. Carrizo-Wilcox water is generally more available than Trinity/Edwards \u2014 this county may score HIGH on water and LOW on location. Verify the scoring weights don't let water availability alone carry it.",
+    "MINERAL SEVERANCE IS THE DOMINANT DILIGENCE ISSUE HERE. Surface-only ownership with an active or dormant Eagle Ford lease can make a parcel undevelopable at any price. Run Texas RRC well/lease/permit data as a hard gate, not a scoring input.",
+    "Check for accommodation-doctrine exposure and existing surface use agreements before any bid."
+   ]
+  },
+  {
+   "name": "Comal",
+   "fips": "48091",
+   "pct": 91,
+   "ready": true,
+   "derived_ready": true,
+   "blockers": [
+    "Comal County On-Site Sewage Facility Order (separate document, www.cceo.org)"
+   ],
+   "gcds": [
+    {
+     "name": "Comal Trinity Groundwater Conservation District",
+     "moratorium": false,
+     "stage": null
+    },
+    {
+     "name": "Edwards Aquifer Authority",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.45,
+   "location": 80.2,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Boerne",
+    "min": 34
+   },
+   "lots": 7,
+   "cost_per_lot": 316353,
+   "hard": 1494920,
+   "soft": 259018,
+   "carry": 144093,
+   "land": 316440,
+   "allin": 2214471,
+   "required": 475719,
+   "ev_lo": 240000,
+   "ev_hi": 420000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.4,
+   "score": 60.9,
+   "band": [
+    48.9,
+    73.0
+   ],
+   "flags": [
+    "Scrape the Active Plats Dashboard (comalcounty.gov/268/Subdivision) \u2014 live competitor entitlement feed with status and location.",
+    "The 10-acre exemption (I.F.3) is the highest-value structural play in this county: no plat, no road standards, no water availability apparatus, no surety, no 12-month clock. Cost stack collapses. Constraint is the OSSF Order's lot minimums and marketability of 10ac+ lots.",
+    "5.01-acre minimum on well-served lots effectively forces either public water or very low density. Cross-reference CCN boundaries before assuming the 1.0-acre tier is reachable."
+   ]
+  },
+  {
+   "name": "Williamson",
+   "fips": "48491",
+   "pct": 52,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "subdivision regulations",
+    "OSSF lot minimum"
+   ],
+   "gcds": [
+    {
+     "name": null,
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.28,
+   "location": 92.0,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Cedar Park",
+    "min": 22
+   },
+   "lots": 8,
+   "cost_per_lot": 279927,
+   "hard": 1649243,
+   "soft": 210366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2239415,
+   "required": 420943,
+   "ev_lo": 260000,
+   "ev_hi": 480000,
+   "verdict": "TOP OF MARKET REQUIRED",
+   "fin_score": 38.4,
+   "fin_conf": 0.35,
+   "score": 65.6,
+   "band": [
+    42.8,
+    88.3
+   ],
+   "flags": [
+    "Highest municipal-ETJ density in the set. Most developable land sits inside someone's ETJ, so the SB 2038 dual-score is worth more here than anywhere else.",
+    "Large MUD/PID financing market. District-financed infrastructure changes IRR materially versus cash-funded horizontal development.",
+    "Samsung Taylor and the eastern corridor drive demand \u2014 NOT Hill Country amenity. East of I-35 is a different comp set AND a different aquifer picture (Carrizo-Wilcox / Edwards rather than Trinity). Split this county into east and west sub-markets in the model."
+   ]
+  },
+  {
+   "name": "Guadalupe",
+   "fips": "48187",
+   "pct": 64,
+   "ready": false,
+   "derived_ready": false,
+   "blockers": [
+    "lot-size / Lot Restrictions section",
+    "outcome of the 2/13/2025 redlined draft"
+   ],
+   "gcds": [
+    {
+     "name": "Guadalupe County Groundwater Conservation District",
+     "moratorium": false,
+     "stage": null
+    },
+    {
+     "name": "Edwards Aquifer Authority",
+     "moratorium": false,
+     "stage": null
+    }
+   ],
+   "friction": 1.25,
+   "location": 88.8,
+   "loc_conf": 0.62,
+   "nearest": {
+    "place": "Seguin",
+    "min": 5
+   },
+   "lots": 8,
+   "cost_per_lot": 279927,
+   "hard": 1649243,
+   "soft": 210366,
+   "carry": 63367,
+   "land": 316440,
+   "allin": 2239415,
+   "required": 420943,
+   "ev_lo": 170000,
+   "ev_hi": 320000,
+   "verdict": "DOES NOT PENCIL",
+   "fin_score": 5.0,
+   "fin_conf": 0.3,
+   "score": 69.0,
+   "band": [
+    44.6,
+    93.5
+   ],
+   "flags": [
+    "I-10 / I-35 triangle. Flatter terrain and better water than the Hill Country counties \u2014 the lidar slope deduction will barely bite here, so yield modeling is closer to conventional tract development.",
+    "Strongest candidate in this set for a near-term develop-and-sell play alongside Comal."
+   ]
+  }
+ ],
+ "meta": {
+  "provenance_total": 126,
+  "verified": 101,
+  "unverified": 21,
+  "in_flux": 3,
+  "scraper_targets": 16,
+  "generated": "2026-07-21"
+ },
+ "sensitivity": [
+  {
+   "k": "well_per_ft_trinity",
+   "swing": 46642
+  },
+  {
+   "k": "well_depth_ft_trinity",
+   "swing": 46642
+  },
+  {
+   "k": "cut_fill_per_cy",
+   "swing": 39109
+  },
+  {
+   "k": "ossf_aerobic",
+   "swing": 16402
+  },
+  {
+   "k": "well_equip_pump_storage",
+   "swing": 12643
+  },
+  {
+   "k": "engineering_pct_of_hard",
+   "swing": 10892
+  },
+  {
+   "k": "base_per_cy_inplace",
+   "swing": 9453
+  }
+ ],
+ "comal_lines": [
+  {
+   "cat": "road",
+   "item": "subgrade preparation",
+   "amt": 29049
+  },
+  {
+   "cat": "road",
+   "item": "flexible base 6 in",
+   "amt": 96829
+  },
+  {
+   "cat": "road",
+   "item": "two-course surface treatment",
+   "amt": 69209
+  },
+  {
+   "cat": "road",
+   "item": "cut and fill",
+   "amt": 400593
+  },
+  {
+   "cat": "road",
+   "item": "roadside ditch",
+   "amt": 22590
+  },
+  {
+   "cat": "road",
+   "item": "culverts and crossings allowance",
+   "amt": 12801
+  },
+  {
+   "cat": "road",
+   "item": "subdivision entrance",
+   "amt": 55000
+  },
+  {
+   "cat": "utility",
+   "item": "electric extension",
+   "amt": 33600
+  },
+  {
+   "cat": "utility",
+   "item": "individual wells",
+   "amt": 607250
+  },
+  {
+   "cat": "utility",
+   "item": "OSSF (aerobic)",
+   "amt": 168000
+  },
+  {
+   "cat": "soft",
+   "item": "boundary and subdivision survey",
+   "amt": 20750
+  },
+  {
+   "cat": "soft",
+   "item": "civil engineering",
+   "amt": 127068
+  },
+  {
+   "cat": "soft",
+   "item": "geotechnical",
+   "amt": 9500
+  },
+  {
+   "cat": "soft",
+   "item": "drainage studies (100-yr inundation + downstream impact)",
+   "amt": 18000
+  },
+  {
+   "cat": "soft",
+   "item": "Edwards WPAP",
+   "amt": 42000
+  },
+  {
+   "cat": "soft",
+   "item": "groundwater availability certification",
+   "amt": 16000
+  },
+  {
+   "cat": "soft",
+   "item": "plat fees",
+   "amt": 3700
+  },
+  {
+   "cat": "soft",
+   "item": "legal, entity, plat preparation",
+   "amt": 22000
+  },
+  {
+   "cat": "carry",
+   "item": "improvement surety premium",
+   "amt": 62787
+  },
+  {
+   "cat": "carry",
+   "item": "surety extension risk provision",
+   "amt": 17939
+  },
+  {
+   "cat": "carry",
+   "item": "capital cost on land basis",
+   "amt": 54586
+  },
+  {
+   "cat": "carry",
+   "item": "property tax during hold",
+   "amt": 8781
+  }
+ ],
+ "strategies": [
+  "develop_and_sell_lots",
+  "hold_and_entitle",
+  "recreational_hold",
+  "ag_exempt_split"
+ ]
+}

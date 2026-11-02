@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 15,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Roy Wright",
+   "grantor": "Baker, Calvin et ux",
+   "kind": "W.D.",
+   "inst_date": "1 5 46",
+   "file_date": "1 5 1946",
+   "file_time": "",
+   "book": "50",
+   "page": "631-32",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Carl & Monroe Day",
+   "grantor": "Barber, Joe",
+   "kind": "W.D.",
+   "inst_date": "1 5 46",
+   "file_date": "1 5 46",
+   "file_time": "",
+   "book": "50",
+   "page": "499-500",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "T. D. Watson",
+   "grantor": "Baker, Eva M.",
+   "kind": "W.D.",
+   "inst_date": "11 5 45",
+   "file_date": "1 9 46",
+   "file_time": "",
+   "book": "50",
+   "page": "505-506",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "United States of America",
+   "grantor": "Barnhill, W. S. et ux",
+   "kind": "Cert. of Dis.",
+   "inst_date": "3 3 42",
+   "file_date": "4 2 46",
+   "file_time": "",
+   "book": "11",
+   "page": "606-607",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. T. Blagrave",
+   "grantor": "Bass, T. L. and wife",
+   "kind": "W.D.",
+   "inst_date": "11 30 46",
+   "file_date": "12 2 46",
+   "file_time": "",
+   "book": "52",
+   "page": "425",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "C. L. Criswell et ux",
+   "grantor": "Barber, Harlen L. et ux",
+   "kind": "W.D.",
+   "inst_date": "12 26 46",
+   "file_date": "1 4 47",
+   "file_time": "",
+   "book": "54",
+   "page": "11-12",
+   "remarks": "E1/2 Sec 23, Blk 36, Tsp 2-N, T&P Ry Co Survey"
+  },
+  {
+   "grantee": "J. D. Connell et ux",
+   "grantor": "Baker, H. L. et ux",
+   "kind": "W.D.",
+   "inst_date": "1 28 47",
+   "file_date": "1 30 47",
+   "file_time": "",
+   "book": "52",
+   "page": "471",
+   "remarks": "Lots 12 & 13 in Blk 22"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Badgett, W. H. et ux",
+   "kind": "O.G.+M. Lse.",
+   "inst_date": "2 13 47",
+   "file_date": "4 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "557-561",
+   "remarks": "S1/2 Sec 1, Blk 38, T-1N"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Badgett, W. H. et ux",
+   "kind": "O.G.+M. Lse.",
+   "inst_date": "2 13 47",
+   "file_date": "4 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "554-557",
+   "remarks": "S1/2 Sec 3, Blk 38, T-1N"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Barber, W. C.",
+   "kind": "assignment",
+   "inst_date": "4 15 47",
+   "file_date": "5 6 47",
+   "file_time": "",
+   "book": "52",
+   "page": "597",
+   "remarks": ""
+  },
+  {
+   "grantee": "John Atchison",
+   "grantor": "Baker, L. A.",
+   "kind": "W.D.",
+   "inst_date": "5 26 47",
+   "file_date": "5 26 47",
+   "file_time": "",
+   "book": "52",
+   "page": "631",
+   "remarks": "Lots 10, 11 & 12, Blk A-23, E. Addn. Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bassett, Mrs. Minnie Bell",
+   "kind": "affi.",
+   "inst_date": "8 27 47",
+   "file_date": "8 29 47",
+   "file_time": "",
+   "book": "53",
+   "page": "322",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Pinkston",
+   "grantor": "Bassett, Mrs. Minnie Bell",
+   "kind": "W.D.",
+   "inst_date": "8 27 47",
+   "file_date": "10 1 47",
+   "file_time": "",
+   "book": "54",
+   "page": "119-20",
+   "remarks": "Lots 6, 7, 8 & 10 Blk 33, Stanton Sites"
+  },
+  {
+   "grantee": "H. M. McReynolds, Sr.",
+   "grantor": "Barker, C. E. et ux",
+   "kind": "W.D.",
+   "inst_date": "11 5 47",
+   "file_date": "11 5 47",
+   "file_time": "",
+   "book": "54",
+   "page": "1445",
+   "remarks": "W. 58 ft. Lots 15 & 16 & W1/2 lot 14, Blk 35, Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Baker, Louie",
+   "kind": "affi.",
+   "inst_date": "11 5 47",
+   "file_date": "11 6 47",
+   "file_time": "",
+   "book": "53",
+   "page": "423-4",
+   "remarks": ""
+  },
+  {
+   "grantee": "Roy Polk",
+   "grantor": "Baker, Louie et ux",
+   "kind": "W.D.",
+   "inst_date": "11 7 47",
+   "file_date": "11 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "425-6",
+   "remarks": "Field notes"
+  },
+  {
+   "grantee": "Magnolia Petroleum Co.",
+   "grantor": "Bankers Life Company",
+   "kind": "Subordination O.G.&M.L.",
+   "inst_date": "9 10 47",
+   "file_date": "11 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "259-60",
+   "remarks": "Parts of Sec 11, 14 & 23 in Blk 36, T-1N"
+  },
+  {
+   "grantee": "R. T. Kingsfield",
+   "grantor": "Barker, Glen et ux",
+   "kind": "W.D.",
+   "inst_date": "12 11 47",
+   "file_date": "12 12 47",
+   "file_time": "",
+   "book": "54",
+   "page": "214-15",
+   "remarks": "Lots 1 & 2 in Blk 13, Ackerly"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Handwritten; some readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1967,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

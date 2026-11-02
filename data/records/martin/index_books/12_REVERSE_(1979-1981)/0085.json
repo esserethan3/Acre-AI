@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 85,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Driggers, Shirley",
+   "grantor": "M. L. Yell",
+   "kind": "Power of atty.",
+   "inst_date": "2 29 80",
+   "file_date": "3 4 80",
+   "file_time": "",
+   "book": "193",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drum, et al, Gay Nell W.",
+   "grantor": "Gay Wade, et al",
+   "kind": "Gift Deed",
+   "inst_date": "8 1 80",
+   "file_date": "8 12 80",
+   "file_time": "",
+   "book": "199",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driggers, et al, Shirley",
+   "grantor": "M. L. Yell",
+   "kind": "Gift Deed",
+   "inst_date": "12 1 80",
+   "file_date": "12 2 80",
+   "file_time": "",
+   "book": "202",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driggers, et al, Shirley",
+   "grantor": "M. L. Yell",
+   "kind": "Gift Deed",
+   "inst_date": "12 1 81",
+   "file_date": "12 2 80",
+   "file_time": "",
+   "book": "202",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drum, et al, Gay Nell W.",
+   "grantor": "Della Wade, Indiv + Admin, et al",
+   "kind": "Gift Deed",
+   "inst_date": "3 10 81",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drum, et al, Gay Nell W.",
+   "grantor": "Della Wade, Indiv + Admin, et al",
+   "kind": "Gift Deed",
+   "inst_date": "3 10 81",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drum, et al, Gay Nell W.",
+   "grantor": "Della Wade, Indiv + Admin, et al",
+   "kind": "Gift Deed",
+   "inst_date": "3 10 81",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "701",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 73. Only the first 7 lines are filled; the rest is blank. The page has no time columns. Description of land column reads 'See Record' on each line; I put it in remarks. Acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 798,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

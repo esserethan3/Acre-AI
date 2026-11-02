@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 158,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Marketing Corp.",
+   "grantor": "Guerin, et al, Martha McCahon",
+   "kind": "D+Ez",
+   "inst_date": "4 2 84",
+   "file_date": "5 10 84",
+   "file_time": "",
+   "book": "240",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yorasio Ortiz Guerrero",
+   "grantor": "Guerrero, Ralph",
+   "kind": "H.D.",
+   "inst_date": "9 4 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Guinn, et al, Barbara A., T.O.A.",
+   "kind": "Dkl mz",
+   "inst_date": "10 22 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Guinn, et al, Barbara A., T.O.A.",
+   "kind": "Ratip. agree.",
+   "inst_date": "12 13 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "598",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 49. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Grantor surname and given name columns are partly merged in the handwriting. Handwriting is hard to read, so some names and kinds are uncertain. No filing time column is printed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 511,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

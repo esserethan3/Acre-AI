@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 126,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Frese, etal, A. D.",
+   "grantor": "Real Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "3 23 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frese, etal, A. D.",
+   "grantor": "Real Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "3 23 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "454",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fry, etal, Norman D.",
+   "grantor": "Parker + Parsley, etal",
+   "kind": "Assign.",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frese, etal, A. D.",
+   "grantor": "Real Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "4 12 78",
+   "file_date": "4 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fromanz, etux, Derrell",
+   "grantor": "Atilano Casarez, etal",
+   "kind": "W.D.",
+   "inst_date": "1 23 78",
+   "file_date": "4 19 78",
+   "file_time": "",
+   "book": "178",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frances, etal, James Kenneth (Guardian)",
+   "grantor": "Miller Oil Co.",
+   "kind": "Release O&G L",
+   "inst_date": "5 1 78",
+   "file_date": "5 9 78",
+   "file_time": "",
+   "book": "179",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francis, etal, John Younger",
+   "grantor": "Miller Oil Co.",
+   "kind": "Release O&G L",
+   "inst_date": "5 1 78",
+   "file_date": "5 9 78",
+   "file_time": "",
+   "book": "179",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francis, etal, Zina",
+   "grantor": "Miller Oil Co.",
+   "kind": "Release O&G L",
+   "inst_date": "5 1 78",
+   "file_date": "5 9 78",
+   "file_time": "",
+   "book": "179",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fryar, etux, Danny Neil",
+   "grantor": "J. D. House, etux",
+   "kind": "W.D.",
+   "inst_date": "5 11 78",
+   "file_date": "5 18 78",
+   "file_time": "",
+   "book": "179",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frese, et al, A. D.",
+   "grantor": "Real Oil Company",
+   "kind": "Assign.",
+   "inst_date": "6 16 78",
+   "file_date": "6 19 78",
+   "file_time": "",
+   "book": "179",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fryar, et ux, Danny Neal",
+   "grantor": "Granville Graves",
+   "kind": "W.D.",
+   "inst_date": "6 14 78",
+   "file_date": "6 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "816",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Franklin, etux, Randy P.",
+   "grantor": "Janice Franklin",
+   "kind": "W.D.",
+   "inst_date": "9 20 78",
+   "file_date": "9 20 78",
+   "file_time": "",
+   "book": "181",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Franklin, etal, Sam W.",
+   "grantor": "Cities Service Co.",
+   "kind": "P.O.A.",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Friedman, etal, Bayard H.",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign O/L",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank, etal, Gerald N.",
+   "grantor": "BTA Oil Producers, etal",
+   "kind": "O/L Int",
+   "inst_date": "10 3 78",
+   "file_date": "10 31 78",
+   "file_time": "",
+   "book": "181",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Franklin, etal, Randy P.",
+   "grantor": "Randy P. Franklin, etal",
+   "kind": "M&ML",
+   "inst_date": "9 11 78",
+   "file_date": "11 10 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fryar, et al, Danny Neil",
+   "grantor": "Danny Neil Fryar, et al",
+   "kind": "M&ML",
+   "inst_date": "11 2 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Friddell, etal, D. J.",
+   "grantor": "Hole Sprobery Ltd, etal",
+   "kind": "Assign",
+   "inst_date": "9 1 78",
+   "file_date": "12 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 27. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten, 1978 entries; the rest of the page is blank. Some words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1798,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

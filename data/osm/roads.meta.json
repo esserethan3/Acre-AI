@@ -1,0 +1,36 @@
+{
+ "source": "OpenStreetMap state extract texas-latest.osm.pbf (geo2day.com), drivable highway tags, county box padded 15 km",
+ "licence": "ODbL 1.0 \u2014 \u00a9 OpenStreetMap contributors; the sentence carries the attribution",
+ "retrieved": "2026-09-06",
+ "speeds_mph": {
+  "motorway": 70,
+  "motorway_link": 45,
+  "trunk": 65,
+  "trunk_link": 40,
+  "primary": 55,
+  "primary_link": 35,
+  "secondary": 50,
+  "secondary_link": 30,
+  "tertiary": 45,
+  "tertiary_link": 30,
+  "unclassified": 40,
+  "residential": 30,
+  "living_street": 15
+ },
+ "drivable": [
+  "motorway",
+  "motorway_link",
+  "trunk",
+  "trunk_link",
+  "primary",
+  "primary_link",
+  "secondary",
+  "secondary_link",
+  "tertiary",
+  "tertiary_link",
+  "unclassified",
+  "residential",
+  "living_street"
+ ],
+ "counties_on_disk": 254
+}

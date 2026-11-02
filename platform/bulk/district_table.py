@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""
+district_table — every groundwater authority in Texas, what its rules say
+here, and what is still to be read:
+
+    python3 platform/bulk/district_table.py     # writes platform/docs/groundwater-districts.md
+
+Joins TWDB's own district directory (data/water/gcd_directory.json, built by
+build_gcd_directory.py) to the rules this platform has actually read
+(data/water/district_rules.yaml). Every authority gets a row: the counties its
+mapped boundary covers, where its rules live, and which of the seven rule
+topics the water read wants are held versus still open.
+
+The seven topics are the ones a volume question turns on — a production
+limit, a spacing or tract-size requirement, the threshold above which a well
+needs a permit, a drought curtailment or moratorium, what moving water out of
+the district costs, whether the district's management zones differ, and when
+the rules were adopted or last amended.
+
+A blank topic means nobody here has read that rule. It does not mean the
+district has no such rule, and a district with no numeric production cap in
+its rules is recorded as NO_CAP — read as "the rules set no per-acre ceiling",
+never as "production is unlimited". Nothing in this table is a permit: a
+district's board decides every operating permit, and a rule ceiling is not an
+approved pumping entitlement.
+"""
+from __future__ import annotations
+import json
+import os
+import sys
+from collections import Counter
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+try:
+    import yaml
+except ImportError:
+    raise SystemExit("PyYAML missing — pip install PyYAML")
+
+DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
+RULES = os.path.join(ROOT, "data", "water", "district_rules.yaml")
+DOCS = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
+PASSAGES = os.path.join(ROOT, "data", "water", "district_rule_passages.json")
+DEST = os.path.join(ROOT, "platform", "docs", "groundwater-districts.md")
+
+# topic → the rule fields that would carry it.
+#
+# THE PRODUCTION-LIMIT LIST IS CURATED, NOT PATTERN-MATCHED, and it has to be.
+# Field names drifted as districts were encoded: an entry may hold its finding
+# under by_use (Uvalde), by_aquifer (Upper Trinity),
+# production_limit_by_aquifer_afy_per_acre (Central Texas, Medina) or
+# production_limit_by_use_afy_per_acre (Wintergarden) instead of the scalar.
+# Only three names were listed here, so the three PARTIAL districts — which hold
+# the most detailed per-use and per-aquifer allocations in the corpus — were
+# published as holding NO production-limit finding at all.
+#
+# why_no_scalar earns its place because it exists ONLY where a production-limit
+# reading was made and deliberately refused a single number.
+#
+# Matching on "production_limit" in the name instead would be worse than the
+# bug: two fields are named like limits and assert the absence of one.
+# Permian Basin's an_interference_standard_is_not_a_production_limit says the
+# 15% drawdown figure "is a test a spacing exception must pass, not a ceiling on
+# production", and Presidio's aquifer_based_production_limits_reserved describes
+# a power the district RESERVED rather than one it set. Either would credit a
+# limit precisely where the entry denies one, and Irion's spacing_by_aquifer is
+# a spacing rule wearing a similar name.
+PRODUCTION_LIMIT_FIELDS = ("production_limit_afy_per_acre", "by_aquifer_afy_per_acre",
+                           "production_limit_by_aquifer_afy_per_acre",
+                           "production_limit_by_use_afy_per_acre",
+                           "by_aquifer", "by_use", "formula", "why_no_scalar")
+TOPICS = (("production limit", PRODUCTION_LIMIT_FIELDS),
+          ("spacing / tract size", ("spacing", "min_tract_acres")),
+          ("permit threshold", ("exempt_gpd",)),
+          ("curtailment / moratorium", ("moratorium",)),
+          ("export", ("export",)),
+          ("management zones", ("management_zones",)),
+          ("adopted / amended", ("as_of",)))
+STATUS_ORDER = ("VERIFIED", "PARTIAL", "NO_CAP", "REPORTED", "SOURCE_INCOMPLETE", "NOT_RESEARCHED")
+# what has to happen next for a district in each state
+NEXT = {"VERIFIED": "read the remaining topics", "PARTIAL": "extract the figure from the rules table",
+        # overridden below where the entry says why no single figure is true
+        "PARTIAL_NO_SINGLE_FIGURE": ("read and held by use class or aquifer — no single per-acre figure is true "
+                                     "here; see why_no_scalar for what is missing or conditional"),
+        "NO_CAP": "read the remaining topics", "REPORTED": "read the district's own rule text",
+        "SOURCE_INCOMPLETE": "locate the remaining parts of the district's rules",
+        "NOT_RESEARCHED": "locate and read the district's rules"}
+
+
+def blocked_on(name: str, docs: dict, passages: dict) -> str:
+    """Why an unread district is unread, in the words of what actually happened.
+
+    Every NOT_RESEARCHED row used to say "locate and read the district's rules",
+    which is wrong for most of them and actively misleading for two. Red River
+    and Red Sands publish their rules as scans with no text layer: the document
+    is downloaded and sitting on disk, and telling someone to go and locate it
+    would send them after a file already in front of them. A district TWDB
+    lists no website for needs a different route entirely, and one whose server
+    refuses the request needs neither.
+
+    LOCATED IS NOT DOWNLOADED, and conflating them sends someone after the wrong
+    thing. Southern Trinity GCD's permits page links its adopted rules plainly,
+    and that URL answers HTTP 404 from the district's own server: the link is
+    dead at source. Saying "downloaded but unreadable — a scan" of it would be
+    false twice over, and "needs OCR" is advice about a file nobody has. The
+    fetcher records "downloaded" as the verdict alongside "download" as the note,
+    because the note reads the same shape either way ("already on disk", a byte
+    count, or an HTTP status) and so cannot be tested as one. This branch tests
+    the verdict, so a document that DID arrive and yielded no pages is never
+    described as a dead link.
+
+    The five states, in the order they are decided:
+      - the document is named but never arrived  (the link is dead at source)
+      - the document is held but cannot be read  (OCR, or ask the district)
+      - TWDB lists no website                    (TCEQ contact list)
+      - the site did not answer                  (blocked at source, with code)
+      - the site answered and linked no rules    (look by hand)
+    """
+    doc = docs.get(name) or {}
+    named = [d for d in (doc.get("documents") or []) if d.get("names_itself_rules")]
+    if named:
+        rec = passages.get(name) or {}
+        if not rec.get("pages"):
+            failed = (rec.get("download") or "").strip()
+            if rec.get("downloaded") is False and failed:
+                return ("the district links its rules and the link is dead at its own server — "
+                        f"{failed[:60]}; needs the current URL from the district")
+            why = (rec.get("about_groundwater_why") or rec.get("note") or "").strip()
+            if "no text layer" in why or not rec.get("text_chars"):
+                return "the rules are downloaded but unreadable — a scan with no text layer; needs OCR or the district"
+            return f"the document is held but was not usable: {why[:80]}"
+        return "read the document already located"
+    if not doc:
+        return NEXT["NOT_RESEARCHED"]
+    if not doc.get("website"):
+        return "TWDB lists no website — route is the TCEQ contact list"
+    if not doc.get("reachable"):
+        return f"blocked at source: {(doc.get('reason') or 'the site did not answer')[:70]}"
+    return "site answers but links no rules document — needs a look by hand"
+
+
+def _held(rule: dict, fields: tuple) -> bool:
+    return any(rule.get(f) not in (None, "", [], {}) for f in fields)
+
+
+def rows() -> tuple[list[dict], dict]:
+    with open(DIRECTORY, encoding="utf-8") as fh:
+        d = json.load(fh)
+    rules = (yaml.safe_load(open(RULES, encoding="utf-8")) or {}).get("districts") or {}
+    docs, passages = {}, {}
+    if os.path.exists(DOCS):
+        with open(DOCS, encoding="utf-8") as fh:
+            docs = json.load(fh).get("districts") or {}
+    if os.path.exists(PASSAGES):
+        with open(PASSAGES, encoding="utf-8") as fh:
+            passages = (json.load(fh).get("districts") or {})
+    out = []
+    for x in d["districts"]:
+        r = rules.get(x["rules_key"]) or {}
+        ov = x["overlay"] or {}
+        out.append({"name": x["name"], "kind": x["kind"], "short": ov.get("short_name") or x["name"],
+                    "counties": ov.get("counties") or [], "square_miles": ov.get("square_miles"),
+                    "website": x["website"], "contact_list": x["contact_list"],
+                    "enabling_act": ov.get("enabling_act") or "", "established": (ov.get("established") or "")[:10],
+                    "plans": x["management_plans"], "status": x["rules_status"], "rules_key": x["rules_key"],
+                    "source_url": r.get("source_url", ""), "source_title": r.get("source_title", ""),
+                    "as_of": r.get("as_of", ""),
+                    "topics": {t: _held(r, f) for t, f in TOPICS},
+                    # A generic next step can be a small untruth. "Extract the
+                    # figure from the rules table" is right for a district whose
+                    # cap sits in a table, and wrong for Guadalupe, whose Wilcox
+                    # figure has no stated denominator and whose Carrizo cap the
+                    # Board sets outside the rules. Where the encoded entry says
+                    # what is actually missing, the entry wins.
+                    # And where the entry states WHY no single figure is true,
+                    # "extract the figure from the rules table" is wrong in the
+                    # same way: there is no figure in a table to extract. Uvalde
+                    # caps by three denominators and Upper Trinity by a formula
+                    # on aquifer thickness.
+                    "next": (blocked_on(x["name"], docs, passages)
+                             if x["rules_status"] == "NOT_RESEARCHED"
+                             else (r.get("next_step")
+                                   or (NEXT["PARTIAL_NO_SINGLE_FIGURE"]
+                                       if x["rules_status"] == "PARTIAL" and r.get("why_no_scalar")
+                                       else NEXT.get(x["rules_status"], ""))))})
+    out.sort(key=lambda r: (STATUS_ORDER.index(r["status"]) if r["status"] in STATUS_ORDER else 9, r["name"]))
+    return out, d["meta"]
+
+
+def render(rs: list[dict], meta: dict) -> str:
+    by_status = Counter(r["status"] for r in rs)
+    by_topic = {t: sum(1 for r in rs if r["topics"][t]) for t, _ in TOPICS}
+    n = len(rs)
+    gcds = sum(1 for r in rs if r["kind"] == "groundwater conservation district")
+    counties_covered = len({c for r in rs for c in r["counties"]})
+    no_site = [r for r in rs if not r["website"]]
+    L = []
+    A = L.append
+    A("# Groundwater districts: what the rules say here, and what is still to be read")
+    A("")
+    A(f"Generated by `platform/bulk/district_table.py` on {date.today().isoformat()} from "
+      "`data/water/gcd_directory.json` (TWDB's own district pages) and `data/water/district_rules.yaml` "
+      "(the rules read here). Do not edit by hand.")
+    A("")
+    A("## The count, corrected")
+    A("")
+    A(f"Texas has **{n} groundwater authorities** with a mapped boundary in `data/overlays/gcd.geojson`: "
+      f"**{gcds} groundwater conservation districts** and **{n - gcds}** that are not — "
+      + ", ".join(f"the {r['name']}" for r in rs if r["kind"] != "groundwater conservation district") + ". "
+      "The overlay labels all of its features `SITETYPE=GCD`, which is why an earlier count of "
+      f"\"{n} groundwater conservation districts\" was wrong; TWDB's own pages separate the three under an "
+      "\"Other Districts\" heading and this table follows TWDB.")
+    A("")
+    A(f"Between them their mapped boundaries cover **{counties_covered} of the 254 counties**. The rest of Texas "
+      "has no groundwater district, and a parcel there is not governed by any of these rules — that is a real "
+      "answer, not missing data.")
+    A("")
+    A("## Where the reading stands")
+    A("")
+    # Three counts that are routinely confused, so all three are stated and
+    # the arithmetic tying them together is shown. ENCODED is how many
+    # authorities have an entry in district_rules.yaml at all; RULES HELD is
+    # how many of those entries actually answer the production question;
+    # VERIFIED is how many had their own rule text read. A SOURCE_INCOMPLETE
+    # entry is encoded but NOT held: part of its rule set was located and read,
+    # and that part cannot say what the district's production limit is.
+    _encoded = n - by_status.get("NOT_RESEARCHED", 0)
+    _incomplete = by_status.get("SOURCE_INCOMPLETE", 0)
+    _held = _encoded - _incomplete
+    A(f"**{_encoded} of {n} authorities are encoded** — they have an entry in "
+      f"`data/water/district_rules.yaml`. Of those, **{_held} count as rules held**: "
+      f"the entry answers whether the district sets a per-acre production limit. "
+      + (f"The remaining {_incomplete} "
+         + ("is" if _incomplete == 1 else "are")
+         + " SOURCE_INCOMPLETE — encoded, read, and still unable to "
+           "answer that question, which is not the same as having no limit. "
+         if _incomplete else
+         "No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose "
+         "rule set was partly located and read and whose located part still cannot say "
+         "whether a production limit exists; that status is not the same as having no limit, "
+         "and an entry can return to it. ")
+      + f"**{by_status.get('VERIFIED', 0)} are VERIFIED**, meaning the district's own rule text was "
+      f"read here and the value is quoted with its rule number; the others rest on a "
+      f"secondary source, a limit the rules state without one per-acre figure, or a reading "
+      f"that found no cap. "
+      f"{_held} held + {by_status.get('NOT_RESEARCHED', 0)} not researched + {_incomplete} "
+      f"incomplete = {n}.")
+    A("")
+    A("| Rules status | Authorities | What it means |")
+    A("|---|---|---|")
+    meanings = {"VERIFIED": "the district's own rule text was read and the value is quoted with its rule",
+                # Not "a figure in a table nobody extracted" — that was true of no
+                # district still in this status. Uvalde caps by use class on three
+                # different denominators, Upper Trinity by a formula on aquifer
+                # thickness, and Guadalupe quotes a half acre-foot whose denominator
+                # the rules never state. The finding is held; the single number is
+                # what does not exist, and each entry says why in why_no_scalar.
+                "PARTIAL": "the rules were read and a per-acre limit was found, but no single per-acre "
+                           "figure is true for the district — it varies by use class or aquifer, or the "
+                           "source states no denominator; each entry says which",
+                "NO_CAP": "the rules were read and set no per-acre production cap — **not** \"production is unlimited\"",
+                "REPORTED": "a secondary source or the district's summary states it; the rule text has not been read here",
+                "SOURCE_INCOMPLETE": "what was located is only part of the rule set — read, but it cannot "
+                                     "answer the production question, and that is not the same as no cap",
+                "NOT_RESEARCHED": "nobody here has read this district's rules"}
+    for s in STATUS_ORDER:
+        A(f"| {s} | {by_status.get(s, 0)} | {meanings[s]} |")
+    A("")
+    A("Topic coverage across all " + str(n) + " authorities — a blank is a rule nobody here has read, never a rule "
+      "the district does not have:")
+    A("")
+    A("| Rule topic | Held | Open |")
+    A("|---|---:|---:|")
+    for t, _ in TOPICS:
+        A(f"| {t} | {by_topic[t]} | {n - by_topic[t]} |")
+    A("")
+    A("## The backlog, by authority")
+    A("")
+    A("`Counties` is the set of counties the authority's own mapped boundary covers by polygon intersection — a "
+      "boundary fact, not a statement about where its rules apply. `Topics` lists the rule topics held.")
+    A("")
+    A("| Authority | Counties | Rules status | Topics held | Source read | Next step | Where to read |")
+    A("|---|---:|---|---|---|---|---|")
+    for r in rs:
+        held = ", ".join(t for t, _ in TOPICS if r["topics"][t]) or "—"
+        src = f"[{r['source_title'][:60]}]({r['source_url']})" if r["source_url"] else "—"
+        where = f"[district site]({r['website']})" if r["website"] else f"[TCEQ contact list]({r['contact_list']})"
+        A(f"| {r['name']} | {len(r['counties'])} | {r['status']} | {held} | {src} | "
+          f"{r['next']} | {where} |")
+    A("")
+    if no_site:
+        A("## Authorities with no website on TWDB's page")
+        A("")
+        A(f"{len(no_site)} of {n}. For these the rules cannot be reached from a district site, so the route is the "
+          "TCEQ groundwater-district contact list TWDB links, and failing that a written request to the district — "
+          "prepared for review, not sent.")
+        A("")
+        for r in no_site:
+            A(f"- **{r['name']}** — {', '.join(r['counties']) or 'no mapped counties'}; "
+              f"enabling act {r['enabling_act'] or 'unstated'}; [contact list]({r['contact_list']})")
+        A("")
+    A("## What a row does not say")
+    A("")
+    A("- A blank topic is unread, not absent. `NO_CAP` means the rules set no per-acre ceiling; production still "
+      "needs a permit and the board still sets the amount.")
+    A("- A rule ceiling is not an approved pumping entitlement. No number here has been granted to anyone.")
+    A("- A management plan is not a district's rules. TWDB's directory links plans; the rules live on the "
+      "district's own site and are what this table counts as read.")
+    A("- The counties column comes from mapped boundaries. Where two published boundaries disagree along a county "
+      "line, the sliver is excluded from the count rather than treated as coverage.")
+    A("")
+    return "\n".join(L) + "\n"
+
+
+def main() -> int:
+    rs, meta = rows()
+    text = render(rs, meta)
+    with open(DEST, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    by = Counter(r["status"] for r in rs)
+    print(f"→ {DEST}: {len(rs)} authorities, " + ", ".join(f"{by.get(s, 0)} {s}" for s in STATUS_ORDER))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

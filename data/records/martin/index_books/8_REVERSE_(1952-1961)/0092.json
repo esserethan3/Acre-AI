@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 92,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dirickson, R. E.",
+   "grantor": "J. Hugh Liedtke",
+   "kind": "Royd.",
+   "inst_date": "10 23 50",
+   "file_date": "1 22 52",
+   "file_time": "",
+   "book": "65",
+   "page": "126",
+   "remarks": "Sec 17, B-38, T-1N"
+  },
+  {
+   "grantee": "Dirickson, R. E.",
+   "grantor": "J. Hugh Liedtke",
+   "kind": "Royd.",
+   "inst_date": "10 23 50",
+   "file_date": "1 22 52",
+   "file_time": "",
+   "book": "65",
+   "page": "127",
+   "remarks": "Sec 16, B-38, T-1N"
+  },
+  {
+   "grantee": "Denton, Lillie L.",
+   "grantor": "Mattie Daisy Kelton",
+   "kind": "Min. D. Cov.",
+   "inst_date": "2 29 52",
+   "file_date": "3 4 52",
+   "file_time": "",
+   "book": "65",
+   "page": "351",
+   "remarks": "N/2, Sec 1, O. R. Bennett Sur; S/2, Sec 5, O. N. Bennett Sur"
+  },
+  {
+   "grantee": "De Noon, Insp, Nelson E.",
+   "grantor": "Martin County Court Co",
+   "kind": "W. D.",
+   "inst_date": "4 2 52",
+   "file_date": "4 10 52",
+   "file_time": "",
+   "book": "66",
+   "page": "40",
+   "remarks": "Lot 5, B-3, Clardy Addn"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "Gay Wade",
+   "kind": "D.G.L.",
+   "inst_date": "7 1 53",
+   "file_date": "7 7 53",
+   "file_time": "",
+   "book": "24",
+   "page": "267",
+   "remarks": "Labor 19, League 259, School Land, Borden County"
+  },
+  {
+   "grantee": "De Vries, Dec'd, Gertrude",
+   "grantor": "Estate of",
+   "kind": "Tax Receipt",
+   "inst_date": "6 3 54",
+   "file_date": "6 5 54",
+   "file_time": "",
+   "book": "71",
+   "page": "73",
+   "remarks": "cc Subscription"
+  },
+  {
+   "grantee": "De Vries, Dec'd, Gertrude",
+   "grantor": "Estate of",
+   "kind": "Tax Receipt",
+   "inst_date": "6 3 54",
+   "file_date": "6 5 54",
+   "file_time": "",
+   "book": "71",
+   "page": "74",
+   "remarks": ""
+  },
+  {
+   "grantee": "De Vries, Dec'd, Gertrude",
+   "grantor": "Estate of",
+   "kind": "Inheritance Tax Dec.",
+   "inst_date": "6 4 54",
+   "file_date": "6 5 54",
+   "file_time": "",
+   "book": "71",
+   "page": "75",
+   "remarks": "cc Statement of"
+  },
+  {
+   "grantee": "Dennison, C. H.",
+   "grantor": "M. C. Dennison, Insp",
+   "kind": "Correction W. D.",
+   "inst_date": "9 7 25",
+   "file_date": "9 13 55",
+   "file_time": "",
+   "book": "93",
+   "page": "109",
+   "remarks": "S4/4 Sec. 11, B-36, T-1-S, 2 sp.; 42.64 acres"
+  },
+  {
+   "grantee": "Derrick, et al, Ena Mae",
+   "grantor": "Humble Oil & Ref. Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "3 21 56",
+   "file_date": "4 7 56",
+   "file_time": "",
+   "book": "27",
+   "page": "297",
+   "remarks": "NW 1/4 Sec. 61, B-A, B&C Sur.; 160 acres"
+  },
+  {
+   "grantee": "Dennison, et al, J. W.",
+   "grantor": "Pan American Prod. Co., et al",
+   "kind": "Unitization Agree.",
+   "inst_date": "6 8 56",
+   "file_date": "8 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennison, et al, J. W.",
+   "grantor": "Pan American Prod. Co., et al",
+   "kind": "Unitization Agree.",
+   "inst_date": "6 8 56",
+   "file_date": "8 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis, Roy",
+   "grantor": "Ollie Robertson, et ux",
+   "kind": "M&ML",
+   "inst_date": "11 21 56",
+   "file_date": "11 27 56",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "655",
+   "remarks": "N. S/2 Sec. 20, B-27, T-2N"
+  },
+  {
+   "grantee": "De Noon, et ux, Nelson Erik",
+   "grantor": "First Bancredit Corp",
+   "kind": "Rel. Assign.",
+   "inst_date": "11 8 57",
+   "file_date": "11 15 57",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "43",
+   "remarks": ""
+  },
+  {
+   "grantee": "Devine, J. J.",
+   "grantor": "Zapata Petroleum Corp.",
+   "kind": "O&G L",
+   "inst_date": "1 23 58",
+   "file_date": "2 11 58",
+   "file_time": "",
+   "book": "76",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dingwall, et al, William M.",
+   "grantor": "Clara E. Haynie",
+   "kind": "W. D.",
+   "inst_date": "7 23 58",
+   "file_date": "8 1 58",
+   "file_time": "",
+   "book": "77",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derrick, William C.",
+   "grantor": "Corbay Investment Co. et al",
+   "kind": "W. D.",
+   "inst_date": "12 18 58",
+   "file_date": "2 12 59",
+   "file_time": "",
+   "book": "79",
+   "page": "381",
+   "remarks": "SE 1/4 Sec. 18, B-36, T-3N"
+  },
+  {
+   "grantee": "Derrick, et al, Ena Mae",
+   "grantor": "John H. Davis, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "3 30 59",
+   "file_date": "4 10 59",
+   "file_time": "",
+   "book": "30",
+   "page": "417",
+   "remarks": "NW 1/4 + SE 1/4 Sec. 61, B-A, B&C Survey"
+  },
+  {
+   "grantee": "Dennis, Frank L.",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "Contract of Sale & Purchase",
+   "inst_date": "1 23 60",
+   "file_date": "1 26 60",
+   "file_time": "",
+   "book": "81",
+   "page": "300",
+   "remarks": "NE 1/4 Sec. 12, B-36, T-3N; 160.75 acres"
+  },
+  {
+   "grantee": "Dexton, Harry N.",
+   "grantor": "Fred Douglas McMurry, et ux",
+   "kind": "O&G L & M X",
+   "inst_date": "6 9 60",
+   "file_date": "8 20 61",
+   "file_time": "",
+   "book": "32",
+   "page": "398",
+   "remarks": "NE 1/4 Sec. 45, B-35, T-1N; 160 acres; Separate Property"
+  },
+  {
+   "grantee": "Derkoff, Minnie Lee Williams",
+   "grantor": "The Public",
+   "kind": "Affidavit Separate Property",
+   "inst_date": "11 30 61",
+   "file_date": "12 1 61",
+   "file_time": "",
+   "book": "86",
+   "page": "582",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 67 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Handwritten entries; the rest of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2393,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

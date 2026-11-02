@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 491,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wishard, et al, Jan",
+   "grantor": "E. R. Marshall",
+   "kind": "W.D.",
+   "inst_date": "1 6 84",
+   "file_date": "1 16 84",
+   "file_time": "",
+   "book": "236",
+   "page": "322",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West, Lucile S., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Inheritance Tax Receipt",
+   "inst_date": "11 10 82",
+   "file_date": "3 29 84",
+   "file_time": "",
+   "book": "238",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West, Lucile S., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Closing letter, Est tax",
+   "inst_date": "8 30 82",
+   "file_date": "3 29 84",
+   "file_time": "",
+   "book": "238",
+   "page": "198",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wiseman, et al, Marjorie B. Co-Trustee",
+   "grantor": "First City Nat'l Bank of Midland, trustee, et al",
+   "kind": "Blanket O&G conveyance & assignment",
+   "inst_date": "3 1 84",
+   "file_date": "4 23 84",
+   "file_time": "",
+   "book": "239",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wiseman, et al, Marjorie B. Co-Trustee",
+   "grantor": "Marjorie B. Wiseman Co-Trustee, et al",
+   "kind": "Blanket O&G conveyance & assignment",
+   "inst_date": "3 1 84",
+   "file_date": "4 23 84",
+   "file_time": "",
+   "book": "239",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winton, et al, Noma Ruth",
+   "grantor": "Daisy Ruth Coffey",
+   "kind": "Gift W.D.",
+   "inst_date": "12 11 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winton, et al, Noma Ruth",
+   "grantor": "Daisy Ruth Coffey",
+   "kind": "Gift Roy. Deed",
+   "inst_date": "12 11 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "261",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surnames W (Wishard, West, Wiseman, Winton). Description of land column says 'See Record' for all entries. No filing time column filled. Faint smudges near the bottom are not entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 863,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

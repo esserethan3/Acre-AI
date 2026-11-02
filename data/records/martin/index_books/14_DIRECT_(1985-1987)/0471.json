@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 471,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kern Co.",
+   "grantor": "Zlotnick, Alice",
+   "kind": "D,G+M",
+   "inst_date": "11 16 84",
+   "file_date": "1 28 85",
+   "file_time": "",
+   "book": "251",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark Slate",
+   "grantor": "Zinn, Beatrice Dickman",
+   "kind": "O,G+M L",
+   "inst_date": "10 18 85",
+   "file_date": "12 9 85",
+   "file_time": "",
+   "book": "266",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Zwakl, Est. of Evelyn E. aka Evelyn Hirtand Zwakl",
+   "kind": "Probate (authenticated)",
+   "inst_date": "4 9 87",
+   "file_date": "5 7 87",
+   "file_time": "",
+   "book": "285",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zobell, Karl, Cont'd Edward H. Lee (Dec'd)",
+   "kind": "Supp. Affid. Heirship",
+   "inst_date": "7 16 87",
+   "file_date": "7 20 87",
+   "file_time": "",
+   "book": "286",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shell Western E+P, Inc.",
+   "grantor": "Zinn, Beatrice Dickman",
+   "kind": "O,G+M L",
+   "inst_date": "8 28 87",
+   "file_date": "9 21 87",
+   "file_time": "",
+   "book": "288",
+   "page": "524",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., et al",
+   "grantor": "Zihlman, et al, Dorothy Dove, Trustee",
+   "kind": "Assign. O&G Lse. Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., et al",
+   "grantor": "Zihlman, et al, Edward L., Jr., Trustee",
+   "kind": "Assign. O&G Lse. Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., et al",
+   "grantor": "Zihlman, et al, John L., Trustee",
+   "kind": "Assign. O&G Lse. Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., et al",
+   "grantor": "Zihlman Family Trust, et al, Edward L.",
+   "kind": "Assign. O&G Lse. Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "58",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas; page number 77. Handwritten entries, grantor surnames Z. Kind-of-instrument entries are hard to read and are approximate. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1104,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ba16CLna6FzA7bgpnN4iT"
+ },
+ "read": "2026-10-15 04:54"
+}

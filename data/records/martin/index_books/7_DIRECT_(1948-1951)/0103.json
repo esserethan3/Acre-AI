@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 103,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Garrett, J.C.",
+   "kind": "Transfer Assignment",
+   "inst_date": "12 29 47",
+   "file_date": "1 6 48",
+   "file_time": "",
+   "book": "53",
+   "page": "496",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gus Schmidt",
+   "grantor": "Gaultney, Emma Lee",
+   "kind": "Cem. & Assign of Trust",
+   "inst_date": "2 11 48",
+   "file_date": "2 13 48",
+   "file_time": "",
+   "book": "53",
+   "page": "561",
+   "remarks": "SW/4, Sec 25, Blk 35; 1/2 3/4"
+  },
+  {
+   "grantee": "R. L. Cook",
+   "grantor": "Gaskins, etux, J. H.",
+   "kind": "O&GL",
+   "inst_date": "5 6 48",
+   "file_date": "7 17 48",
+   "file_time": "",
+   "book": "14",
+   "page": "442",
+   "remarks": "NW/4 + W. 55 A. of SW/4, Sec 48, Blk R, B&C Surv"
+  },
+  {
+   "grantee": "J. M. White",
+   "grantor": "Gaultney, Emma Lee",
+   "kind": "\"",
+   "inst_date": "4 25 49",
+   "file_date": "5 31 49",
+   "file_time": "",
+   "book": "16",
+   "page": "300",
+   "remarks": "S/2 Sec 33, B-35, T-3N; 320"
+  },
+  {
+   "grantee": "Re: Estate of O. H. Shepard",
+   "grantor": "Garrard, County Judge, Tom",
+   "kind": "Certified Copy",
+   "inst_date": "4 26 49",
+   "file_date": "9 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "534",
+   "remarks": "Certificate of County Judge that there no Inheritance tax is due"
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Gaskins, etal, Ola Mae",
+   "kind": "O&G+ML",
+   "inst_date": "8 2 49",
+   "file_date": "9 27 49",
+   "file_time": "",
+   "book": "16",
+   "page": "600",
+   "remarks": "E/2 of SE/4 Sec 34, Blk 37, T1N; 83.95"
+  },
+  {
+   "grantee": "Shackelford Reeder",
+   "grantor": "Gethings, Julia D.",
+   "kind": "Roy D",
+   "inst_date": "7 18 50",
+   "file_date": "8 9 50",
+   "file_time": "",
+   "book": "58",
+   "page": "525",
+   "remarks": "N/2, Sec 44, B-36, T-2N"
+  },
+  {
+   "grantee": "Wayne Webb Foreman, etal",
+   "grantor": "Gaskins, etux, Charles T.",
+   "kind": "Rel V.L.",
+   "inst_date": "4 2 51",
+   "file_date": "5 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "620",
+   "remarks": "W/2 Sec 33, B-36, T-2N; W/2 of"
+  },
+  {
+   "grantee": "J. W. Meek",
+   "grantor": "Gaar, etvir, Flossie",
+   "kind": "Q.C.D.",
+   "inst_date": "10 12 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "64",
+   "page": "288",
+   "remarks": "NE/4, Sec 29, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 33, Direct General Index to Deeds, Martin County, Texas. Handwritten; several readings uncertain (grantor surnames Garrett/Gaar, kinds).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1101,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

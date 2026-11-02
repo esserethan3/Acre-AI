@@ -1,0 +1,22 @@
+{
+ "source": "Texas Commission on Environmental Quality \u2014 Source Water Assessment viewer, capture zones",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer",
+ "layers": {
+  "2-year time of travel": "https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/11",
+  "5-year time of travel": "https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/12",
+  "half-mile fixed radius": "https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/17"
+ },
+ "vintage": "TCEQ map service as read 2026-09-16",
+ "retrieved": "2026-09-16",
+ "features": 23450,
+ "by_zone": {
+  "2-year time of travel": 10915,
+  "5-year time of travel": 10914,
+  "half-mile fixed radius": 1621
+ },
+ "systems": 5728,
+ "sources": 12537,
+ "simplify_tolerance_m": 50,
+ "coordinate_decimals": 4,
+ "note": "ZONE names the delineation (2-year or 5-year time of travel to the well, or a half-mile fixed radius where no travel-time zone is delineated); PWS_ID is TCEQ's seven-digit system id (SDWIS TX + id); SOURCE_ID is the well's id in TCEQ's source list. The 10-year layer is published with no features. A zone is TCEQ's protection-planning delineation, not a restriction on a parcel, a finding about its water, or service. Boundaries are simplified to about 50 m, so a centroid within that of an edge may read either way. Read at render time by the source_water_protection line."
+}

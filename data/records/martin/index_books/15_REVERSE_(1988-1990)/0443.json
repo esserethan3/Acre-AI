@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 443,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "white, dec'd, etal, Myra Walker Trust",
+   "grantor": "Linda Waterman Sloan",
+   "kind": "Corr. Stips of Ind.",
+   "inst_date": "11 17 88",
+   "file_date": "9 13 89",
+   "file_time": "",
+   "book": "312",
+   "page": "62",
+   "remarks": "u/w/o"
+  },
+  {
+   "grantee": "White, etal, Michael",
+   "grantor": "Donnell L Crane, etal",
+   "kind": "Release of Lien",
+   "inst_date": "9 15 89",
+   "file_date": "9 26 89",
+   "file_time": "",
+   "book": "312",
+   "page": "373",
+   "remarks": ""
+  },
+  {
+   "grantee": "White, etal, Denise Ann",
+   "grantor": "Donnell L Crane, etal",
+   "kind": "Release of Lien",
+   "inst_date": "9 15 89",
+   "file_date": "9 26 89",
+   "file_time": "",
+   "book": "312",
+   "page": "373",
+   "remarks": ""
+  },
+  {
+   "grantee": "white, dec'd, etal, G. L., u.w.o.",
+   "grantor": "Texaco Producing, Inc, etal",
+   "kind": "Release",
+   "inst_date": "8 9 89",
+   "file_date": "10 2 89",
+   "file_time": "",
+   "book": "312",
+   "page": "508",
+   "remarks": ""
+  },
+  {
+   "grantee": "white, dec'd, etal, Myra Walker",
+   "grantor": "Texaco Producing, Inc, etal",
+   "kind": "Release",
+   "inst_date": "8 9 89",
+   "file_date": "10 2 89",
+   "file_time": "",
+   "book": "312",
+   "page": "508",
+   "remarks": "Estate of"
+  },
+  {
+   "grantee": "White, Lyndon",
+   "grantor": "OXY USA Inc, etal",
+   "kind": "Release of O&GL",
+   "inst_date": "11 16 88",
+   "file_date": "11 16 89",
+   "file_time": "",
+   "book": "314",
+   "page": "271",
+   "remarks": ""
+  },
+  {
+   "grantee": "White, et al, H. Dee",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assgn of Interest in O&GL",
+   "inst_date": "10 5 89",
+   "file_date": "12 20 89",
+   "file_time": "",
+   "book": "315",
+   "page": "165",
+   "remarks": ""
+  },
+  {
+   "grantee": "White, etal, Ralph H.",
+   "grantor": "Five B's Oil Co, a Gen. P., et al",
+   "kind": "Assgn of O&G and A.O.S.",
+   "inst_date": "4 2 90",
+   "file_date": "4 4 90",
+   "file_time": "",
+   "book": "318",
+   "page": "625",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wheeler, et ux, William A.",
+   "grantor": "First Bankers Trust; Savings Association",
+   "kind": "Release of Lien",
+   "inst_date": "3 3 89",
+   "file_date": "4 17 90",
+   "file_time": "",
+   "book": "319",
+   "page": "198",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wheeler, et ux, James E.",
+   "grantor": "John E. Epley aka John Edward Epley",
+   "kind": "Min, Roy. & O/P Con.",
+   "inst_date": "8 9 90",
+   "file_date": "8 17 90",
+   "file_time": "",
+   "book": "322",
+   "page": "134",
+   "remarks": ""
+  },
+  {
+   "grantee": "Whitfield, etal, See Trammell",
+   "grantor": "Texas Commerce Bank, N.A., Co-Indep. Executor, et al",
+   "kind": "Conveyance & B.O.S.",
+   "inst_date": "10 1 89",
+   "file_date": "9 18 90",
+   "file_time": "",
+   "book": "322",
+   "page": "611",
+   "remarks": "Co-Trustee & Co-Indep. Executor"
+  },
+  {
+   "grantee": "Whatley, et ux, L.C.",
+   "grantor": "Thomas E. Walfinger, et ux",
+   "kind": "Gen. W.D.",
+   "inst_date": "9 12 90",
+   "file_date": "10 5 90",
+   "file_time": "",
+   "book": "323",
+   "page": "357",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wheeler, James Gibson",
+   "grantor": "James E. Wheeler, Agent; A-I-F, etal",
+   "kind": "W.D.",
+   "inst_date": "10 22 90",
+   "file_date": "10 22 90",
+   "file_time": "",
+   "book": "323",
+   "page": "733",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wheeler, Donald M.",
+   "grantor": "Norma Geneva Wheeler",
+   "kind": "Correction Roy. Deed",
+   "inst_date": "10 9 90",
+   "file_date": "10 30 90",
+   "file_time": "",
+   "book": "324",
+   "page": "727",
+   "remarks": ""
+  },
+  {
+   "grantee": "White, Larry D.",
+   "grantor": "Veterans Land Board of the State of Texas",
+   "kind": "Fractional Severance Deed",
+   "inst_date": "11 12 90",
+   "file_date": "12 3 90",
+   "file_time": "",
+   "book": "325",
+   "page": "3",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 61 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Description of land column reads 'See Record' on every line. Handwritten, with some uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1608,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

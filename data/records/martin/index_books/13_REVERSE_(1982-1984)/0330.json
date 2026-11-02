@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 330,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ford Finance Co Inc, Successor by assign to Aetna Business Credit",
+   "grantor": "Barclays American/Business Credit",
+   "kind": "Transfer & Lien",
+   "inst_date": "10 1 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oil One Partnership, etal",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "Assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill Properties Ltd, etal",
+   "grantor": "Pitts Energy Co",
+   "kind": "Partial assign of OGBL",
+   "inst_date": "8 28 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brien, Kevin Rita & Lance",
+   "grantor": "George L. Mangy",
+   "kind": "Assign of OG&ML",
+   "inst_date": "11 7 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill Properties Ltd, Royalties Properties",
+   "grantor": "O'Neill Properties Ltd, et al",
+   "kind": "Assign of ? Royalties Easy",
+   "inst_date": "11 7 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill Royalty Properties, etal",
+   "grantor": "O'Neill Properties Ltd, etal",
+   "kind": "Assign",
+   "inst_date": "11 7 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "OJB Energy Development, Inc, etal",
+   "grantor": "William Moss Properties Inc",
+   "kind": "Partial assign of OJB Properties",
+   "inst_date": "5 26 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "209",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Page number 105 at top right. Handwritten entries are hard to read, so some names and kinds are approximate. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 822,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

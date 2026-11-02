@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 249,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ramsey, H. L.",
+   "grantor": "H. C. Ramsey",
+   "kind": "W.D.",
+   "inst_date": "7 16 48",
+   "file_date": "7 19 48",
+   "file_time": "",
+   "book": "54",
+   "page": "617",
+   "remarks": "E/2 Sec 6, Blk 35, T2N"
+  },
+  {
+   "grantee": "Ramsey, H. E.",
+   "grantor": "John Atchison et ux",
+   "kind": "W.D.",
+   "inst_date": "8 10 48",
+   "file_date": "9 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "161",
+   "remarks": "Lots 6+7, Blk 'H', N. Stanton"
+  },
+  {
+   "grantee": "Ramsey, W. E.",
+   "grantor": "Wilbert McReynolds",
+   "kind": "Rel. of Pow. of atty",
+   "inst_date": "4 26 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "56",
+   "page": "241",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ramos, Pablo",
+   "grantor": "Elizabeth Kindred",
+   "kind": "W.D.",
+   "inst_date": "4 8 46",
+   "file_date": "11 29 49",
+   "file_time": "",
+   "book": "57",
+   "page": "9",
+   "remarks": "Lot 2, Blk 97"
+  },
+  {
+   "grantee": "Radford, et al (Est), Bessie M.",
+   "grantor": "Estate of J M Radford, Dec'd",
+   "kind": "Cert Copy Prob Order",
+   "inst_date": "10 21 36",
+   "file_date": "1 10 50",
+   "file_time": "",
+   "book": "58",
+   "page": "7",
+   "remarks": ""
+  },
+  {
+   "grantee": "Rabinowitz, Myer a.",
+   "grantor": "Jas a. Dorsey",
+   "kind": "Assign of O R Roy",
+   "inst_date": "6 13 51",
+   "file_date": "7 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "507",
+   "remarks": "Sec 52, B-A, B+C"
+  },
+  {
+   "grantee": "Rabinowitz, Myer a.",
+   "grantor": "Jas a. Dorsey",
+   "kind": "Assign of O R Roy",
+   "inst_date": "6 13 51",
+   "file_date": "7 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "508",
+   "remarks": "SW/4, Sec 29, B-35, T-1N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 87. Columns include Description of Land and No. of Acres (blank). No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 822,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

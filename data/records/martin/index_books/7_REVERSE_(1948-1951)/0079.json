@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 79,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a general index of deeds. It is a Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.' (E to K), with the columns Column 2, PAGE, Enter Names First in Column 1, PAGE. It has no grantee, grantor, instrument, date, or book columns, so there are no deed entries to transcribe. The handwritten entries are name-to-page references: Equitable Life Assurance Soc. 99; El Paso Natural Gas Co 99; Federal Land Bank 102; First Natl Bank 111; Gulf Oil Corp. 104; Hunt Oil Company 105-106; Holland Oil Company 105; Humble Oil & Ref. Co. 106; Honolulu Oil Corp. 106; Houston Oil Co 105-106. The section letters and pages printed at right are E p.99, F p.101, G p.103, H p.105, I-J p.107, K p.109. The lower part of the page holds printed instructions from Geo. D. Barnard Stationery Co., Dallas, Texas.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 376,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

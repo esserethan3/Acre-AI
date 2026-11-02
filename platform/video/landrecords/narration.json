@@ -1,0 +1,406 @@
+{
+ "voice": "af_heart",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "intro",
+   "lines": [
+    {
+     "cap": "Acre AI finds land worth developing, anywhere in Texas.",
+     "say": "Acre AI finds land worth developing, anywhere in Texas."
+    },
+    {
+     "cap": "We screened every tract of 500 acres or more in all 254 Texas counties, over 92,000 of them, for developing and selling lots.",
+     "say": "We screened every tract of five hundred acres or more in all two hundred fifty-four Texas counties, over ninety-two thousand of them, for developing and selling lots."
+    },
+    {
+     "cap": "This walkthrough covers the whole desk: the statewide screen, then the land records behind a tract, its water, its instruments and its wells.",
+     "say": "This walkthrough covers the whole desk. The statewide screen, then the land records behind a tract, its water, its instruments, and its wells."
+    }
+   ]
+  },
+  {
+   "id": "statewide",
+   "lines": [
+    {
+     "cap": "Statewide first: 500 acres or more, with a develop-and-sell-lots score of at least 65.",
+     "say": "Statewide first. Five hundred acres or more, with a develop and sell lots score of at least sixty-five."
+    },
+    {
+     "cap": "Acre turns the request into filters, checks every tract against the strategy's eligibility gates, and ranks what's left.",
+     "say": "Acre turns the request into filters, checks every tract against the strategy's eligibility gates, and ranks what's left."
+    },
+    {
+     "cap": "56 tracts make the cut. Most are on the Dallas–Fort Worth growth edge, with more near Houston, San Antonio and Austin.",
+     "say": "Fifty-six tracts make the cut. Most are on the Dallas Fort Worth growth edge, with more near Houston, San Antonio and Austin."
+    }
+   ],
+   "section": [
+    "01",
+    "Statewide search",
+    "Every 500+ acre tract in Texas, ranked for developing and selling lots"
+   ]
+  },
+  {
+   "id": "hill",
+   "lines": [
+    {
+     "cap": "Now the Hill Country: sixteen counties, with a score of at least 60.",
+     "say": "Now the Hill Country. Sixteen counties, with a score of at least sixty."
+    },
+    {
+     "cap": "22 tracts qualify, each with its score, an uncertainty range and the model version.",
+     "say": "Twenty-two tracts qualify, each with its score, an uncertainty range, and the model version."
+    },
+    {
+     "cap": "The financial line holds a placeholder of 25 on each one until a market study tests the lot economics. It is not a finding.",
+     "say": "The financial line holds a placeholder of twenty-five on each one, until a market study tests the lot economics. It is not a finding."
+    },
+    {
+     "cap": "On the map, the leaders run from Austin's southern edge to the hills north of San Antonio.",
+     "say": "On the map, the leaders run from Austin's southern edge to the hills north of San Antonio."
+    }
+   ],
+   "section": [
+    "02",
+    "Hill Country",
+    "Sixteen counties · score at least 60"
+   ]
+  },
+  {
+   "id": "p1",
+   "lines": [
+    {
+     "cap": "First, the top-ranked tract: 1,012 acres on Austin's southern edge, scoring 66.7.",
+     "say": "First, the top-ranked tract. One thousand twelve acres on Austin's southern edge, scoring sixty-six point seven."
+    },
+    {
+     "cap": "It sits in both a water and a sewer service area, with about 1,263 feet of mapped frontage on State Highway 45.",
+     "say": "It sits in both a water and a sewer service area, with about one thousand two hundred sixty-three feet of mapped frontage on State Highway forty-five."
+    },
+    {
+     "cap": "Austin is roughly half an hour away by estimate, and about 920 acres are estimated developable after floodplain and steep ground.",
+     "say": "Austin is roughly half an hour away by estimate, and about nine hundred twenty acres are estimated developable after floodplain and steep ground."
+    }
+   ],
+   "section": [
+    "03",
+    "Three tracts",
+    "Scored, measured and explained"
+   ]
+  },
+  {
+   "id": "p2",
+   "lines": [
+    {
+     "cap": "Next, Hill Country ranch land north of San Antonio: 1,515 acres, scoring 66.6.",
+     "say": "Next, Hill Country ranch land north of San Antonio. One thousand five hundred fifteen acres, scoring sixty-six point six."
+    },
+    {
+     "cap": "A public water provider's service area covers the whole tract, with about 1,768 feet of mapped frontage on State Highway 46.",
+     "say": "A public water provider's service area covers the whole tract, with about one thousand seven hundred sixty-eight feet of mapped frontage on State Highway forty-six."
+    },
+    {
+     "cap": "About 1,394 acres are estimated developable, and the lot test stays indicative until absorption is confirmed.",
+     "say": "About one thousand three hundred ninety-four acres are estimated developable, and the lot test stays indicative until absorption is confirmed."
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "lines": [
+    {
+     "cap": "Third, 752 acres inside the City of Bulverde, scoring 64.4.",
+     "say": "Third, seven hundred fifty-two acres inside the City of Bulverde, scoring sixty-four point four."
+    },
+    {
+     "cap": "Public water covers the tract, the ground is gentle at about 6% average slope, and about 704 acres are estimated developable.",
+     "say": "Public water covers the tract, the ground is gentle at about six percent average slope, and about seven hundred four acres are estimated developable."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "lines": [
+    {
+     "cap": "Side by side, the three show what a developer looks for first.",
+     "say": "Side by side, the three show what a developer looks for first."
+    },
+    {
+     "cap": "All three are in a public water service area. Two front state highways, and the Austin tract adds a sewer service area.",
+     "say": "All three are in a public water service area. Two front state highways, and the Austin tract adds a sewer service area."
+    },
+    {
+     "cap": "Each comes with a short list of next steps: will-serve letters, a wastewater plan, title and survey, and a market study.",
+     "say": "Each comes with a short list of next steps. Will-serve letters, a wastewater plan, title and survey, and a market study."
+    }
+   ],
+   "section": [
+    "04",
+    "Compare and decide",
+    "Side by side, then the decision memo"
+   ]
+  },
+  {
+   "id": "memo",
+   "lines": [
+    {
+     "cap": "The decision memo packages the score, the evidence and the next steps for the acquisition team.",
+     "say": "The decision memo packages the score, the evidence, and the next steps for the acquisition team."
+    },
+    {
+     "cap": "It shows what is measured, what is estimated and what to confirm next, ready to share.",
+     "say": "It shows what is measured, what is estimated, and what to confirm next, ready to share."
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "section": [
+    "05",
+    "Land",
+    "Find the abstract. Know what is recorded against it."
+   ],
+   "lines": [
+    {
+     "cap": "Every Texas tract lies in an original land survey, and deeds, leases and drilling permits describe land that way. Acre now finds land by its abstract too.",
+     "say": "Every Texas tract lies in an original land survey, and deeds, leases, and drilling permits describe land that way. Acre now finds land by its abstract too."
+    },
+    {
+     "cap": "The desk covers all 254 counties: over 311,000 original surveys mapped, about 1.4 million wells located, and every parcel Acre has analysed.",
+     "say": "The desk covers all two hundred fifty-four counties. Over three hundred eleven thousand original surveys mapped, about one point four million wells located, and every parcel Acre has analysed."
+    },
+    {
+     "cap": "Search Travis County, Abstract 218. The H. M. Dowman survey comes back with its outline and the nine appraisal accounts drawn inside it.",
+     "say": "Search Travis County, abstract two eighteen. The H. M. Dowman survey comes back with its outline, and the nine appraisal accounts drawn inside it."
+    },
+    {
+     "cap": "One of them is our top Hill Country tract, 1,012 acres. The district's own legal description names Abstract 218, so the match is exact.",
+     "say": "One of them is our top Hill Country tract, one thousand twelve acres. The district's own legal description names abstract two eighteen, so the match is exact."
+    },
+    {
+     "cap": "As each county's clerk records are loaded, every deed, lease and easement that names this abstract will land on this page.",
+     "say": "As each county's clerk records are loaded, every deed, lease, and easement that names this abstract will land on this page."
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "section": [
+    "06",
+    "Water",
+    "Water wells and water availability"
+   ],
+   "lines": [
+    {
+     "cap": "Water decides what Hill Country land can become, so every tract gets a water desk: the wells drilled around it, and the water available to it.",
+     "say": "Water decides what Hill Country land can become, so every tract gets a water desk. The wells drilled around it, and the water available to it."
+    },
+    {
+     "cap": "Back on our Comal ranch tract, the state's drillers' reports hold 177 water supply wells within two miles, eight of them on the tract itself.",
+     "say": "Back on our Comal ranch tract, the state's drillers' reports hold one hundred seventy-seven water supply wells within two miles, eight of them on the tract itself."
+    },
+    {
+     "cap": "Drillers found water at a median 370 feet, in wells about 820 feet deep, reporting yields around 13 gallons a minute, mostly their own estimates. Where they name the water-bearing rock, it's the Trinity, the Glen Rose or the Cow Creek.",
+     "say": "Drillers found water at a median three hundred seventy feet, in wells about eight hundred twenty feet deep, reporting yields around thirteen gallons a minute, mostly their own estimates. Where they name the water-bearing rock, it's the Trinity, the Glen Rose, or the Cow Creek."
+    },
+    {
+     "cap": "Each report shows the depth to water, the yield test and the water-bearing strata, so you can see what a new well is likely to find before you drill.",
+     "say": "Each report shows the depth to water, the yield test, and the water-bearing strata, so you can see what a new well is likely to find before you drill."
+    },
+    {
+     "cap": "For availability, SJWTX's water service area covers the whole tract. Behind it sit the county's modeled available groundwater, about 43,000 acre-feet a year from the Trinity, the aquifer's trend, pumping and the latest drought map.",
+     "say": "For availability, S J W T X's water service area covers the whole tract. Behind it sit the county's modeled available groundwater, about forty-three thousand acre-feet a year from the Trinity, the aquifer's trend, pumping, and the latest drought map."
+    },
+    {
+     "cap": "And the state water plan sets Comal County's projected demand against its existing supply, so the team knows what to ask the utility and the groundwater district.",
+     "say": "And the state water plan sets Comal County's projected demand against its existing supply, so the team knows what to ask the utility and the groundwater district."
+    }
+   ]
+  },
+  {
+   "id": "adv",
+   "section": [
+    "07",
+    "Advanced search",
+    "Survey · parcel · parties · recording · oil and gas"
+   ],
+   "lines": [
+    {
+     "cap": "The same principles apply to any land acquisition, and they matter most where minerals are in play. So let's go to the Permian Basin.",
+     "say": "The same principles apply to any land acquisition, and they matter most where minerals are in play. So let's go to the Permian Basin."
+    },
+    {
+     "cap": "Advanced search takes the abstract, survey, block and section, the account, the parties, the recording details and the oil and gas fields. Each tag shows where the answer comes from.",
+     "say": "Advanced search takes the abstract, survey, block and section, the account, the parties, the recording details, and the oil and gas fields. Each tag shows where the answer comes from."
+    },
+    {
+     "cap": "Midland County, Block 41, Township 1 South, Section 13. One abstract matches, with its parcel, its documents and the wells on it.",
+     "say": "Midland County. Block forty-one, township one south, section thirteen. One abstract matches, with its parcel, its documents, and the wells on it."
+    },
+    {
+     "cap": "The search can be saved and run again whenever new records arrive.",
+     "say": "The search can be saved, and run again whenever new records arrive."
+    }
+   ]
+  },
+  {
+   "id": "tract",
+   "section": [
+    "08",
+    "Matched tract",
+    "Section 13, Block 41 T1S · A-334 · Midland County"
+   ],
+   "lines": [
+    {
+     "cap": "Section 13 is 641 acres in one account, scoring 60.5 for developing and selling lots, and Abstract 334 covers all of it.",
+     "say": "Section thirteen is six hundred forty-one acres in one account, scoring sixty point five for developing and selling lots, and abstract three thirty-four covers all of it."
+    },
+    {
+     "cap": "On the aerial, the Railroad Commission's well locations sit right on their pads: 32 wells on the tract, 30 of them active, and nearly 600 more within two miles.",
+     "say": "On the aerial, the Railroad Commission's well locations sit right on their pads. Thirty-two wells on the tract, thirty of them active, and nearly six hundred more within two miles."
+    },
+    {
+     "cap": "Pipelines and a horizontal lateral that cross the tract are drawn as well, because each one shapes how the surface can be used.",
+     "say": "Pipelines, and a horizontal lateral that cross the tract, are drawn as well, because each one shapes how the surface can be used."
+    }
+   ]
+  },
+  {
+   "id": "docs",
+   "section": [
+    "09",
+    "Parcel documents",
+    "Every instrument, labelled by how it matched"
+   ],
+   "sample": true,
+   "lines": [
+    {
+     "cap": "The documents tab lists every instrument recorded against the tract, oldest first: grantor to grantee, filing date, volume and page, and how it was matched.",
+     "say": "The documents tab lists every instrument recorded against the tract, oldest first. Grantor to grantee, filing date, volume and page, and how it was matched."
+    },
+    {
+     "cap": "Until Midland County's clerk records are loaded, these 14 are a labelled sample set with fictitious parties, so you can see how the desk works.",
+     "say": "Until Midland County's clerk records are loaded, these fourteen are a labelled sample set with fictitious parties, so you can see how the desk works."
+    },
+    {
+     "cap": "Exact means the legal description names this section. Abstract means it names only the survey. Name only means a party ties it to the chain, like a blanket lien, and a person should look.",
+     "say": "Exact means the legal description names this section. Abstract means it names only the survey. Name only means a party ties it to the chain, like a blanket lien, and a person should look."
+    },
+    {
+     "cap": "Tick the copies you need and Acre totals the pages at the clerk's rate. It's a draft request: nothing is ordered until you send it.",
+     "say": "Tick the copies you need, and Acre totals the pages at the clerk's rate. It's a draft request. Nothing is ordered until you send it."
+    }
+   ]
+  },
+  {
+   "id": "preview",
+   "section": [
+    "10",
+    "Preview and machine reading",
+    "Read by software, checked by a person"
+   ],
+   "sample": true,
+   "lines": [
+    {
+     "cap": "Open the 2010 oil and gas lease. Acre reads the page image the way it would read any scan.",
+     "say": "Open the twenty ten oil and gas lease. Acre reads the page image the way it would read any scan."
+    },
+    {
+     "cap": "It pulls the lessor and lessee, the date, a three-year primary term, a one-quarter royalty and the land, each with the confidence of the words it came from.",
+     "say": "It pulls the lessor and lessee, the date, a three-year primary term, a one-quarter royalty, and the land, each with the confidence of the words it came from."
+    },
+    {
+     "cap": "Anything it can't trust goes to a human: here, a handwritten margin note, and a reference to an earlier instrument that isn't in the set.",
+     "say": "Anything it can't trust goes to a human. Here, a handwritten margin note, and a reference to an earlier instrument that isn't in the set."
+    },
+    {
+     "cap": "The full text is one click away. It's read by software, not a person, and it isn't legal advice.",
+     "say": "The full text is one click away. It's read by software, not a person, and it isn't legal advice."
+    }
+   ]
+  },
+  {
+   "id": "analysis",
+   "section": [
+    "11",
+    "Analysis",
+    "Chain of title, leases and flags"
+   ],
+   "sample": true,
+   "lines": [
+    {
+     "cap": "Analysis puts the instruments in order, from 1974 to 2016. In the chain of title, each grantor is the grantee before it.",
+     "say": "Analysis puts the instruments in order, from nineteen seventy-four to twenty sixteen. In the chain of title, each grantor is the grantee before it."
+    },
+    {
+     "cap": "Twelve of the fourteen documents were read, three leases were found, and the Railroad Commission adds the 32 wells on the tract.",
+     "say": "Twelve of the fourteen documents were read, three leases were found, and the Railroad Commission adds the thirty-two wells on the tract."
+    },
+    {
+     "cap": "Then the flags: a 2014 lease with no release in the record, a pooled unit that covers only half the tract, and minerals reserved in the 1974 deed.",
+     "say": "Then the flags. A twenty fourteen lease with no release in the record, a pooled unit that covers only half the tract, and minerals reserved in the nineteen seventy-four deed."
+    },
+    {
+     "cap": "Each flag points to the rows behind it, so a landman knows exactly what to pull next.",
+     "say": "Each flag points to the rows behind it, so a landman knows exactly what to pull next."
+    }
+   ]
+  },
+  {
+   "id": "zones",
+   "section": [
+    "12",
+    "Pay zones and wells",
+    "What the wells on and around the tract were completed in"
+   ],
+   "live": true,
+   "lines": [
+    {
+     "cap": "Pay zones show what the wells on and around the tract were completed in, from the Railroad Commission's permits: each reservoir at its permitted depth, by completion year.",
+     "say": "Pay zones show what the wells on and around the tract were completed in, from the Railroad Commission's permits. Each reservoir at its permitted depth, by completion year."
+    },
+    {
+     "cap": "On this tract, every well with permit detail was completed in the Spraberry and the Strawn between 2011 and 2013. Around it, newer horizontal wells kept completing in the Spraberry into 2025.",
+     "say": "On this tract, every well with permit detail was completed in the Spraberry and the Strawn, between twenty eleven and twenty thirteen. Around it, newer horizontal wells kept completing in the Spraberry into twenty twenty-five."
+    },
+    {
+     "cap": "Below, every well on the tract with its operator, lease, status, completion date and reservoirs.",
+     "say": "Below, every well on the tract, with its operator, lease, status, completion date, and reservoirs."
+    },
+    {
+     "cap": "It's the Commission's record of completions, not a log pick, and it says nothing about who owns the minerals. That is what the instruments are for.",
+     "say": "It's the Commission's record of completions, not a log pick, and it says nothing about who owns the minerals. That is what the instruments are for."
+    }
+   ]
+  },
+  {
+   "id": "runsheet",
+   "section": [
+    "13",
+    "Runsheet",
+    "A working list for a landman or an attorney"
+   ],
+   "sample": true,
+   "lines": [
+    {
+     "cap": "Finally, the runsheet: every instrument with its effect on title in plain words, its match, and a column for your own notes.",
+     "say": "Finally, the runsheet. Every instrument, with its effect on title in plain words, its match, and a column for your own notes."
+    },
+    {
+     "cap": "Export it to Excel or PDF for a landman or an attorney. It's a working list, not a title opinion.",
+     "say": "Export it to Excel or PDF, for a landman or an attorney. It's a working list, not a title opinion."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "lines": [
+    {
+     "cap": "Acre AI: find the land, know its water, read the records, and know what you're buying, from the Hill Country to the Permian.",
+     "say": "Acre AI. Find the land, know its water, read the records, and know what you're buying, from the Hill Country to the Permian."
+    }
+   ]
+  }
+ ]
+}

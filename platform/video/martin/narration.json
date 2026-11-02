@@ -1,0 +1,371 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "title": "Acre AI: one Martin County section, from the map to the original pages",
+ "chapters": 9,
+ "order": {
+  "main": [
+   "open",
+   "property",
+   "package",
+   "index",
+   "deed",
+   "minerals",
+   "release",
+   "leases",
+   "wells",
+   "export",
+   "close"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "part": "main",
+   "tag": [
+    "LIVE · MARTIN COUNTY ARCHIVE · NAMES OF INDIVIDUALS BLURRED",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "An oil, gas and mineral lease recorded in Martin County, Texas, in 1966: Oil and Gas Lease Records, Volume 42, page 162.",
+     "say": "This is an oil, gas and mineral lease recorded in Martin County, Texas, in 1966. Oil and Gas Lease Records, Volume 42, page 162."
+    },
+    {
+     "cap": "It covers the north half and southwest quarter of Section 70, Block B, Bauer and Cockrell Survey; its royalty on oil is one-eighth of that produced and saved.",
+     "say": "It covers the north half and southwest quarter of Section 70, Block B, of the Bauer and Cockrell Survey, and its royalty on oil is one eighth of that produced and saved."
+    },
+    {
+     "cap": "This is how Acre AI ties that page to the land, and to the rest of what is recorded against it.",
+     "say": "This is how Acre AI ties that page to the land, and to the rest of what is recorded against it."
+    }
+   ],
+   "band": "Opening: a 1966 lease, as recorded"
+  },
+  {
+   "id": "property",
+   "part": "main",
+   "chapter": [
+    1,
+    "The property",
+    "Section 70, Block B, Bauer & Cockrell Survey · Abstract 346 · Martin County"
+   ],
+   "tag": [
+    "LIVE · MARTIN COUNTY · STRATMAP 2026 · RAILROAD COMMISSION",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The land records desk: Martin County, Abstract 346.",
+     "say": "We start in the land records desk, with Martin County, Abstract 346."
+    },
+    {
+     "cap": "Section 70, Block B, Bauer & Cockrell Survey. The abstract covers 97% of this tract.",
+     "say": "That is Section 70, Block B, of the Bauer and Cockrell Survey. The abstract covers ninety-seven percent of this tract."
+    },
+    {
+     "cap": "The appraisal roll lists four accounts on the section: one of 447.91 legal acres and three of 59.03.",
+     "say": "The appraisal roll lists four accounts on the section. One of 447.91 legal acres, and three of 59.03."
+    },
+    {
+     "cap": "Their 2026 market values, $67,140 and $7,800 for each of the other three, are surface values. Minerals are appraised separately and are not in this data.",
+     "say": "Their 2026 market values, sixty-seven thousand one hundred forty dollars, and seven thousand eight hundred for each of the other three, are surface values. Minerals are appraised separately, and are not in this data."
+    },
+    {
+     "cap": "The Railroad Commission locates 8 wells on the section; 20 horizontal laterals run under it.",
+     "say": "The Railroad Commission locates eight wells on the section, and twenty horizontal laterals run under it."
+    }
+   ]
+  },
+  {
+   "id": "package",
+   "part": "main",
+   "chapter": [
+    2,
+    "What has been obtained",
+    "Every index entry naming the section, and how far each instrument has got"
+   ],
+   "tag": [
+    "LIVE · MARTIN COUNTY ARCHIVE · RESEARCH REGISTER",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The research starts from the county's indexes, 1883 to August 2026: every entry whose legal description names Section 70 of Block B.",
+     "say": "The research package starts from the county's own indexes, from 1883 to August 2026. Every entry whose legal description names Section 70 of Block B."
+    },
+    {
+     "cap": "131 index entries point to 125 instruments.",
+     "say": "One hundred thirty-one index entries point to one hundred twenty-five instruments."
+    },
+    {
+     "cap": "For each, the register keeps the stages apart: indexed, pages located, read, checked against the scan, and tied to the land by its own description.",
+     "say": "For each one, the register keeps the stages apart. Indexed. Its pages located in the delivered volumes. Read. Checked against the scan. And tied to the land by its own description."
+    },
+    {
+     "cap": "Instruments are sorted by the interest they deal in, and by the part of the section they name.",
+     "say": "Each instrument is sorted by the kind of interest it deals in, and by the part of the section it names."
+    },
+    {
+     "cap": "What is not read yet stays listed, with the reason, under Gaps.",
+     "say": "Anything not located or read yet stays on the list, with the reason, under Gaps."
+    },
+    {
+     "cap": "The search states its limits. From 1969 to 1992 the county's index books mostly do not describe the land: the clerk wrote “See Record”.",
+     "say": "The search also states its own limits. From 1969 to 1992, the county's index books mostly do not describe the land. The clerk wrote, see record."
+    },
+    {
+     "cap": "Instruments of those years are found only by reading the volumes themselves; the section's oldest permitted wells were completed in them.",
+     "say": "So instruments of those years are found only by reading the volumes themselves. The section's oldest permitted wells were completed in those years."
+    }
+   ]
+  },
+  {
+   "id": "index",
+   "part": "main",
+   "chapter": [
+    3,
+    "From the index to the deed",
+    "Index Book 7, page 53 → Deed Records, Book 55, page 247"
+   ],
+   "tag": [
+    "LIVE · MARTIN COUNTY ARCHIVE · INDEX BOOK 7 (1948-1951)",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The county's grantor index for 1948, written by hand. Names are blurred in this recording.",
+     "say": "This is the county's grantor index for 1948, as the clerk wrote it. Names are blurred in this recording."
+    },
+    {
+     "cap": "This line describes the north half and southwest quarter of Sections 69 and 70, Block B, 960 acres, and points to Book 55, page 247.",
+     "say": "This line describes the north half and southwest quarter of Sections 69 and 70, in Block B, 960 acres, and points to Book 55, page 247."
+    },
+    {
+     "cap": "The reading of the handwriting is checked too: what the machine read from this line matches the page. On the next, ditto marks repeat the same land; the machine had misread them.",
+     "say": "The reading of the handwriting is checked too. What the machine read from this line matches the page. On the next line, ditto marks repeat the same land. The machine had misread them."
+    },
+    {
+     "cap": "The register now carries that land as the clerk wrote it, with the machine's reading kept beside it.",
+     "say": "The register now carries that land as the clerk wrote it, with the machine's reading kept beside it."
+    }
+   ]
+  },
+  {
+   "id": "deed",
+   "part": "main",
+   "tag": [
+    "LIVE · DEED RECORDS VOL. 55, PP. 247-248 · CHECKED AGAINST THE SCAN",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Book 55, page 247: a mineral deed, signed October 25, 1948.",
+     "say": "Book 55, page 247 is a mineral deed, signed on October 25, 1948."
+    },
+    {
+     "cap": "It conveys an undivided 190/960ths interest in the oil, gas and other minerals…",
+     "say": "It conveys an undivided one hundred ninety, nine hundred sixtieths interest in the oil, gas and other minerals…"
+    },
+    {
+     "cap": "…under the north half and southwest quarter of Sections 69 and 70, Block B: 960 acres, more or less.",
+     "say": "under the north half and southwest quarter of Sections 69 and 70, in Block B. Nine hundred sixty acres, more or less."
+    },
+    {
+     "cap": "Beside the scan, the machine transcription, line by line: it is what gets searched. Click a line and it is found on the page.",
+     "say": "Beside the scan is the machine transcription, line by line. It is what gets searched. Click a line, and it is found on the page."
+    },
+    {
+     "cap": "Each highlighted value was compared with the page image: the fraction in words and figures, the land, the acreage, the filing.",
+     "say": "Each highlighted value was compared with the page image. The fraction in words and in figures, the land, the acreage, and the filing."
+    },
+    {
+     "cap": "Filed October 30, 1948, as the index says. It is subject to any existing oil and gas lease, but it names none.",
+     "say": "It was filed on October 30, 1948, as the index says. It is made subject to any existing oil and gas lease, but it does not name one."
+    }
+   ]
+  },
+  {
+   "id": "minerals",
+   "part": "main",
+   "chapter": [
+    4,
+    "The minerals, divided",
+    "Mineral deeds of the same land, 1948-1950"
+   ],
+   "tag": [
+    "LIVE · MARTIN COUNTY ARCHIVE · RESEARCH REGISTER",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Filtered to minerals and royalty: deeds of the same land, or parts of it, to other grantees in 1948, 1949 and 1950.",
+     "say": "Filtered to minerals and royalty, the register shows deeds of the same land, or parts of it, to other grantees, in 1948, 1949 and 1950."
+    },
+    {
+     "cap": "Each opens on its own pages. Its own description, not the index alone, ties it to Section 70.",
+     "say": "Each one opens on its own pages, and its own description, not the index alone, ties it to Section 70."
+    },
+    {
+     "cap": "A name shared between two instruments is a lead, not a match. The register keeps it as one.",
+     "say": "A name shared between two instruments is a lead, not a match, and the register keeps it as one."
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "part": "main",
+   "chapter": [
+    5,
+    "A lease and its release",
+    "Oil and Gas Lease Records 15, p.154 (1948) and 30, p.23 (1958)"
+   ],
+   "tag": [
+    "LIVE · OIL AND GAS LEASE RECORDS VOL. 15 AND VOL. 30 · CHECKED AGAINST THE SCANS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "September 1948: the southwest quarter leased on its own. Oil and Gas Lease Records, Volume 15, page 154.",
+     "say": "In September 1948, the southwest quarter was leased on its own. Oil and Gas Lease Records, Volume 15, page 154."
+    },
+    {
+     "cap": "160 acres, for ten years and as long after as oil, gas or other mineral is produced; one-eighth royalty on oil.",
+     "say": "160 acres, for ten years, and as long after as oil, gas, or other mineral is produced, with a one eighth royalty on oil."
+    },
+    {
+     "cap": "The portal also shows what cites this lease: a release recorded in October 1958, Volume 30, page 23.",
+     "say": "The portal also shows what cites this lease. A release, recorded in October 1958, in Volume 30, page 23."
+    },
+    {
+     "cap": "The release names the lease by its date, September 13, 1948, and by volume 15, page 154, and describes the same quarter.",
+     "say": "The release names the lease by its date, September 13, 1948, and by volume 15, page 154, and it describes the same quarter."
+    },
+    {
+     "cap": "The record itself ties the two. It shows this lease released in 1958; it says nothing about leases made later.",
+     "say": "So the record itself ties the two together. It shows this lease released in 1958. It says nothing about leases made later."
+    }
+   ]
+  },
+  {
+   "id": "leases",
+   "part": "main",
+   "chapter": [
+    6,
+    "The 1966 leases",
+    "Oil and Gas Lease Records, Volume 42"
+   ],
+   "tag": [
+    "LIVE · OIL AND GAS LEASE RECORDS VOL. 42, PP. 162-163 · CHECKED AGAINST THE SCAN",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "In 1966 the index records leases of the same 480 acres from many lessors, all to Pan American Petroleum Corporation.",
+     "say": "In 1966, the index records leases of the same 480 acres from many different lessors, all to Pan American Petroleum Corporation."
+    },
+    {
+     "cap": "Volume 42, page 162: made January 27, 1966.",
+     "say": "This one, Volume 42, page 162, was made on January 27, 1966."
+    },
+    {
+     "cap": "The north half and southwest quarter of Section 70, estimated at 480 acres, for a primary term of five years, the five written in by hand.",
+     "say": "It names the north half and southwest quarter of Section 70, estimated at 480 acres, for a primary term of five years. The five is written in by hand."
+    },
+    {
+     "cap": "On oil, the lessor's royalty is one-eighth of that produced and saved.",
+     "say": "On oil, the lessor's royalty is one eighth of that produced and saved."
+    },
+    {
+     "cap": "The next page carries its filing stamp: February 25, 1966, Instrument No. 212.",
+     "say": "The next page carries its filing stamp. February 25, 1966, Instrument number 212."
+    },
+    {
+     "cap": "A recorded lease does not show whether it is in force today.",
+     "say": "A recorded lease does not show whether it is in force today."
+    }
+   ]
+  },
+  {
+   "id": "wells",
+   "part": "main",
+   "chapter": [
+    7,
+    "Oil and gas context",
+    "Railroad Commission of Texas, retrieved 16 October 2026"
+   ],
+   "tag": [
+    "LIVE · RAILROAD COMMISSION OF TEXAS · RETRIEVED 2026-10-16",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "On the section: Lucy #1 (1983), Grace #1 (1984) and Stone \"70\" #1 (2010), among the 8 wells the Commission locates.",
+     "say": "The Railroad Commission adds the wells. Lucy number one, completed in 1983, Grace number one in 1984, and Stone seventy number one in 2010, are among the eight it locates on the section."
+    },
+    {
+     "cap": "PetroLegacy Energy's 2021 Balcones horizontal allocation wells run laterals under it.",
+     "say": "In 2021, PetroLegacy Energy completed the Balcones horizontal allocation wells, whose laterals run under it."
+    },
+    {
+     "cap": "Their acreage designations, Form P-16, carry the acreage of the Lucy, Grace and Stone \"70\" wells.",
+     "say": "Their acreage designations, Form P sixteen, carry the acreage of the Lucy, Grace, and Stone seventy wells."
+    },
+    {
+     "cap": "That links the section to the horizontal wells at the Commission. It does not show whose interests are in them, and a unit's production is not one tract's.",
+     "say": "That links the section to the horizontal wells at the Commission. It does not show whose interests are in them, and a unit's production is not one tract's."
+    }
+   ]
+  },
+  {
+   "id": "export",
+   "part": "main",
+   "chapter": [
+    8,
+    "The hand-off",
+    "The research package, with every located instrument's original pages"
+   ],
+   "tag": [
+    "LIVE · RESEARCH PACKAGE EXPORT",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The research leaves as one package.",
+     "say": "The research leaves as one package."
+    },
+    {
+     "cap": "The register, the findings with their pages, the gaps, the Railroad Commission records…",
+     "say": "The register, the findings with their pages, the gaps, and the Railroad Commission records."
+    },
+    {
+     "cap": "…and each located instrument as the pages the county recorded, taken from the volume, not re-drawn.",
+     "say": "And each located instrument, as the pages the county recorded, taken from the volume and not redrawn."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "part": "main",
+   "chapter": [
+    9,
+    "What it is, and what it is not",
+    "A research register, not a title opinion"
+   ],
+   "tag": [
+    "LIVE · MARTIN COUNTY ARCHIVE",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Section 70, Block B: every index entry naming it in the supplied archive, each instrument's stage, and the page behind each finding.",
+     "say": "Section 70, Block B. Every index entry naming it in the supplied archive, each instrument's stage, and the page behind each finding."
+    },
+    {
+     "cap": "A research register, not a title opinion: it does not say who owns the minerals or the land today.",
+     "say": "It is a research register, not a title opinion. It does not say who owns the minerals or the land today."
+    }
+   ]
+  }
+ ]
+}

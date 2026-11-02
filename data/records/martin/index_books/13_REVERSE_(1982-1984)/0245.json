@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 245,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "King, Sally Rayna David",
+   "grantor": "Est. of",
+   "kind": "Probate Proceeding",
+   "inst_date": "8 4 83",
+   "file_date": "9 30 83",
+   "file_time": "",
+   "book": "232",
+   "page": "527",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kirkpatick, et al J. S.",
+   "grantor": "Gregorio Perez, et al",
+   "kind": "Builder & Mechanic Lien Contract",
+   "inst_date": "11 28 83",
+   "file_date": "12 2 83",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "241",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kingsfield, Patricia",
+   "grantor": "Donald L. Zollison, et al",
+   "kind": "W.D.",
+   "inst_date": "12 2 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "735",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kirkpatick, et al J. S.",
+   "grantor": "Valentine Florez, et al",
+   "kind": "Builder & Mechanic Lien Contract",
+   "inst_date": "1 19 84",
+   "file_date": "1 3 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "259",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kingsfield, Patricia",
+   "grantor": "John Smith et ux",
+   "kind": "W.D.",
+   "inst_date": "4 18 84",
+   "file_date": "5 24 84",
+   "file_time": "",
+   "book": "239",
+   "page": "561",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kennedy, et al William D.",
+   "grantor": "R+S Petroleum et al",
+   "kind": "Assign Int in OG&M Lse",
+   "inst_date": "4 2 84",
+   "file_date": "5 10 84",
+   "file_time": "",
+   "book": "240",
+   "page": "349",
+   "remarks": "Reservation of O.R.R.; description: See Record"
+  },
+  {
+   "grantee": "Kennedy, et al William D.",
+   "grantor": "R+S Petroleum et al",
+   "kind": "Bill of Sale",
+   "inst_date": "4 2 84",
+   "file_date": "5 10 84",
+   "file_time": "",
+   "book": "240",
+   "page": "353",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kennedy, et al William D.",
+   "grantor": "R+S Petroleum et al",
+   "kind": "Assign Int in OG&M Lse with Reservation of O.R.R.",
+   "inst_date": "4 2 84",
+   "file_date": "5 24 84",
+   "file_time": "",
+   "book": "241",
+   "page": "53",
+   "remarks": "Re; description: See Record"
+  },
+  {
+   "grantee": "Kirk, et al Mahlon",
+   "grantor": "James R. Sale",
+   "kind": "Partial assign OG&ML",
+   "inst_date": "3 14 84",
+   "file_date": "6 14 84",
+   "file_time": "",
+   "book": "241",
+   "page": "618",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kirk, et al Mahlon",
+   "grantor": "James B. Lewis",
+   "kind": "Partial assign OG&ML",
+   "inst_date": "3 14 84",
+   "file_date": "6 14 84",
+   "file_time": "",
+   "book": "241",
+   "page": "621",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kirk, et al Mahlon",
+   "grantor": "Richard D. Atkin",
+   "kind": "Partial assign OG&ML",
+   "inst_date": "3 14 84",
+   "file_date": "6 14 84",
+   "file_time": "",
+   "book": "241",
+   "page": "624",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kennedy, L. J., Jr.",
+   "grantor": "Barbara Kennedy",
+   "kind": "W.D.",
+   "inst_date": "8 7 84",
+   "file_date": "8 8 84",
+   "file_time": "",
+   "book": "244",
+   "page": "96",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "King, et al Allen C. Gen. Partner",
+   "grantor": "Holl King Properties Co., et al",
+   "kind": "Assign of Int in OGGL",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kennedy, et al William D.",
+   "grantor": "HCW Exploration Inc",
+   "kind": "assign",
+   "inst_date": "10 10 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "519",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kennedy, et al William D.",
+   "grantor": "HCW Exploration Inc.",
+   "kind": "assign",
+   "inst_date": "10 10 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "521",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Kennedy, et al William D.",
+   "grantor": "Ferguson & Bosworth et al",
+   "kind": "assign",
+   "inst_date": "4 2 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "619",
+   "remarks": "description: See Record; marginal note 'correct'"
+  },
+  {
+   "grantee": "Kennedy, et al William D.",
+   "grantor": "HCW Exploration Inc",
+   "kind": "assign",
+   "inst_date": "11 29 84",
+   "file_date": "12 13 84",
+   "file_time": "",
+   "book": "249",
+   "page": "95",
+   "remarks": "description: See Record"
+  }
+ ],
+ "notes": "Page number 89 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. First line (Knox, et al George W. / K.A. Freeman / Tahoe Oil & Cattle Co, 9 1 83, book 231 page 723) is struck through and marked Error, so omitted. The line for Nancy Cook (Hudgison, et al ... Betty Robb, Indep Exec & Indiv, R/Doctor, 10 15 84, filed 11 1 84, 247/243) is struck through and marked ERROR, so omitted. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1941,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 411,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ted Stewart",
+   "grantor": "Warren, et al, Delene",
+   "kind": "W.D.",
+   "inst_date": "7 31 74",
+   "file_date": "9 16 74",
+   "file_time": "",
+   "book": "157",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Warren, et al, Lovell Terrell",
+   "kind": "Rental DD",
+   "inst_date": "5 6 75",
+   "file_date": "7 25 75",
+   "file_time": "",
+   "book": "162",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Warren, et al, Lovell T.",
+   "kind": "Rental DD",
+   "inst_date": "5 6 75",
+   "file_date": "7 25 75",
+   "file_time": "",
+   "book": "162",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. T. Whitlow",
+   "grantor": "Warden, Josephine P.",
+   "kind": "O,G&M",
+   "inst_date": "12 4 74",
+   "file_date": "11 10 75",
+   "file_time": "",
+   "book": "164",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles C. Aldridge, Trustee",
+   "grantor": "Ware, et al, Herbert E., Jr.",
+   "kind": "Assign O,G&M,L",
+   "inst_date": "12 29 75",
+   "file_date": "1 14 76",
+   "file_time": "",
+   "book": "165",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. W. Gilmore, et ux",
+   "grantor": "Ward, et al, A. C.",
+   "kind": "WD",
+   "inst_date": "1 7 76",
+   "file_date": "1 15 76",
+   "file_time": "",
+   "book": "165",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. W. Gilmore, et ux",
+   "grantor": "Ward, et al, Elvin",
+   "kind": "WD",
+   "inst_date": "1 7 76",
+   "file_date": "1 15 76",
+   "file_time": "",
+   "book": "165",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William P. Hatchett, et ux",
+   "grantor": "Warren, et ux, Lowell T.",
+   "kind": "WD",
+   "inst_date": "1 21 76",
+   "file_date": "3 9 76",
+   "file_time": "",
+   "book": "166",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jimmy Brown, et ux",
+   "grantor": "Warren, et ux, Lowell T.",
+   "kind": "WD",
+   "inst_date": "1 21 76",
+   "file_date": "3 9 76",
+   "file_time": "",
+   "book": "166",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kent Reinewalt",
+   "grantor": "Warren, et ux, Lowell T.",
+   "kind": "WD",
+   "inst_date": "1 21 76",
+   "file_date": "3 9 76",
+   "file_time": "",
+   "book": "166",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyndell Reinewalt",
+   "grantor": "Warren, et ux, Lowell T.",
+   "kind": "WD",
+   "inst_date": "1 21 76",
+   "file_date": "3 9 76",
+   "file_time": "",
+   "book": "166",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaiy Brawer, et al",
+   "grantor": "Warren, et ux, Lowell T.",
+   "kind": "WD",
+   "inst_date": "1 21 76",
+   "file_date": "3 9 76",
+   "file_time": "",
+   "book": "166",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "Ward, W. H., Jr.",
+   "kind": "Ease & R/W",
+   "inst_date": "3 2 76",
+   "file_date": "6 8 76",
+   "file_time": "",
+   "book": "168",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood C. Blagrave, et ux",
+   "grantor": "Warren, et al, Cynthia Virginia",
+   "kind": "WD",
+   "inst_date": "2 1 77",
+   "file_date": "2 7 77",
+   "file_time": "",
+   "book": "172",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kerr-McGee Corp",
+   "grantor": "Warren, et ux, Lowell T.",
+   "kind": "Mining Lease",
+   "inst_date": "1 24 77",
+   "file_date": "3 8 77",
+   "file_time": "",
+   "book": "172",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Warren, et ux, J. E.",
+   "kind": "O&G&M L",
+   "inst_date": "8 30 77",
+   "file_date": "2 22 78",
+   "file_time": "",
+   "book": "178",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grady L. Grantham, et ux",
+   "grantor": "Ware, et ux, Gary",
+   "kind": "WD",
+   "inst_date": "4 25 78",
+   "file_date": "4 27 78",
+   "file_time": "",
+   "book": "179",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ware, et ux, Gary",
+   "kind": "Affid.",
+   "inst_date": "4 26 78",
+   "file_date": "4 27 78",
+   "file_time": "",
+   "book": "179",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Warren, et al, Cynthia Virginia",
+   "kind": "O&G&M L",
+   "inst_date": "6 29 78",
+   "file_date": "9 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "27",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Surnames Ward/Warden/Ware/Warren. Description column holds 'See Record'; I put it in remarks. No filing times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1931,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 213,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kuzmich, et al, Thomas M.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "assign Int of GL",
+   "inst_date": "9 15 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmich, et al, John Z.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "assign Int of GL",
+   "inst_date": "9 15 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kyzer, etal, Murray",
+   "grantor": "Conoco, Inc., etal",
+   "kind": "Rel+Q-C O+GX",
+   "inst_date": "10 1 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kyzer, etal, Melvin C.",
+   "grantor": "Conoco, Inc., etal",
+   "kind": "Rel+Q-C O+GX",
+   "inst_date": "10 1 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuhn, etal, Robert L.",
+   "grantor": "Crump Petroleum Corp",
+   "kind": "assign O&GL B.O.S.",
+   "inst_date": "11 1 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "568",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuhn, etal, William D.",
+   "grantor": "Crump Petroleum Corp",
+   "kind": "assign O&GL B.O.S.",
+   "inst_date": "11 1 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "568",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 97 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The Description of Land column reads 'See Record' on every row (put in remarks). The acreage column is blank. The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 718,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

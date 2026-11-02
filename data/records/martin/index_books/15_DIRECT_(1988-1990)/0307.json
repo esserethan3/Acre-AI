@@ -1,0 +1,64 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 307,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Richards, E. L., et ux",
+   "surname": "Richards, et ux",
+   "given": "E. L.",
+   "grantee": "Milton Richards",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "10 26 90",
+   "file_date": "12 20 90",
+   "book": "325",
+   "page": "513"
+  },
+  {
+   "grantor": "Richards, Milton, et al",
+   "surname": "Richards, et al",
+   "given": "Milton",
+   "grantee": "Stanton Nat'l Bank, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Extension of Lien",
+   "inst_date": "11 28 90",
+   "file_date": "12 20 90",
+   "book": "325",
+   "page": "515"
+  },
+  {
+   "grantor": "Richards, E. L., et al",
+   "surname": "Richards, et al",
+   "given": "E. L.",
+   "grantee": "Stanton Nat'l Bank, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Extension of Lien",
+   "inst_date": "11 28 90",
+   "file_date": "12 20 90",
+   "book": "325",
+   "page": "515"
+  },
+  {
+   "grantor": "Richard, Faye, et al",
+   "surname": "Richard, et al",
+   "given": "Faye",
+   "grantee": "Stanton Nat'l Bank, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Extension of Lien",
+   "inst_date": "11 28 90",
+   "file_date": "12 20 90",
+   "book": "325",
+   "page": "515"
+  }
+ ],
+ "notes": "R tab (Ri-), third page; rest of the page blank"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 2,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a standard grantor/grantee ledger page. It is a Cott Universal Index sheet titled 'FREQUENTLY OCCURRING CORPORATIONS, FIRMS, ETC.', a key table that points to mixed-group pages. It has no columns for grantee, kind of instrument, dates, book or page of record. Its columns are 'Column 2', 'PAGE', 'Enter Names First in Column 1', 'PAGE' and 'First Letter of First Principal Word'. Handwritten entries in Column 1: 'American Republic Corpn' (page 77A), 'Fidelity Life Ins. Co.' (page 78; the first word is hard to read and may be 'Amicable'), and 'Cities Service Oil Company' (page 89, in the C block). Section blocks printed: A Page 77, B Page 79, C Page 81, D Page 83. The side tab reads 'A to D Corporations, Firms and Special'. Printed instructions and 'Geo. D. Barnard Stationery Co., Dallas, Texas' appear at the bottom. Because these are index references and not deed entries, no rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 398,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

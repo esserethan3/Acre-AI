@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 305,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Teague, G. W.",
+   "grantor": "W. S. McNew",
+   "kind": "Rel. O/L.",
+   "inst_date": "12 31 45",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "54",
+   "page": "114",
+   "remarks": "on Labor 6, League 260 Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Thomas, E. L.",
+   "grantor": "C. F. Roberts et ux",
+   "kind": "W.D.",
+   "inst_date": "12 10 47",
+   "file_date": "12 10 47",
+   "file_time": "",
+   "book": "53",
+   "page": "461-2",
+   "remarks": "Lots 4+5 in Blk 64"
+  },
+  {
+   "grantee": "Thomas, E. L.",
+   "grantor": "Mrs. B. J. Walker",
+   "kind": "Q.C.D.",
+   "inst_date": "12 27 47",
+   "file_date": "12 27 47",
+   "file_time": "",
+   "book": "54",
+   "page": "234",
+   "remarks": "Lots 4+5 in Blk 64"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. The printed columns are Grantees (Surname, Given Names), Grantors, Kind of Instrument, Recorded (Book, Page), 1-Date of Instrument / 2-Date of Filing (Month, Day, Year), and Brief Description of Property (Lot, Block, Survey/City or Addition). Each entry has two date lines. The first line is the instrument date and the second is the filing date. The first row's two dates read 12 31 45 and 9 23 47. The second row's read 12 10 47 on both lines. The third row's read 12 10 47 and 12 27 47. I took the third row's instrument date as 12 10 47 and its filing date as 12 27 47, but the layout is ambiguous. No filing times are given. Most of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 615,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

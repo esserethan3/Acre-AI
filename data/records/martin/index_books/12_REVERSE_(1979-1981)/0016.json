@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 16,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Baker, et al, Albert H",
+   "grantor": "Rex Duke, et al",
+   "kind": "Builders mechanics Lien contract",
+   "inst_date": "9 20 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "633",
+   "remarks": ""
+  },
+  {
+   "grantee": "Baker, et al, Ima Jean",
+   "grantor": "Velma Speck Bartlett",
+   "kind": "M.D.",
+   "inst_date": "9 16 81",
+   "file_date": "9 22 81",
+   "file_time": "",
+   "book": "210",
+   "page": "593",
+   "remarks": ""
+  },
+  {
+   "grantee": "Baler, Bob L.",
+   "grantor": "Farmers Home Admin, etal",
+   "kind": "Subord of D.T.",
+   "inst_date": "8 20 81",
+   "file_date": "10 7 81",
+   "file_time": "",
+   "book": "211",
+   "page": "84",
+   "remarks": ""
+  },
+  {
+   "grantee": "Bailey, et ux, Kent D",
+   "grantor": "Howard W. Thomas Jr, et ux",
+   "kind": "General W.D.",
+   "inst_date": "9 16 81",
+   "file_date": "10 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "169",
+   "remarks": ""
+  },
+  {
+   "grantee": "Baldwin, David D",
+   "grantor": "LaRisa Baldwin, Exec, etal",
+   "kind": "Mineral Deed",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "79",
+   "remarks": ""
+  },
+  {
+   "grantee": "Baldwin, LaRisa",
+   "grantor": "LaRisa Baldwin, Exec, etal",
+   "kind": "Mineral Deed",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "81",
+   "remarks": ""
+  },
+  {
+   "grantee": "Baldwin, Charles R",
+   "grantor": "LaRisa Baldwin, Exec, etal",
+   "kind": "Mineral Deed",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "83",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ball, etux, Gene Richard",
+   "grantor": "Waynell Green, et al",
+   "kind": "W.D.",
+   "inst_date": "12 4 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "127",
+   "remarks": ""
+  },
+  {
+   "grantee": "Bailey, etux, Kent D",
+   "grantor": "Howard W. Thomas Jr, etux",
+   "kind": "General W.D.",
+   "inst_date": "9 16 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "184",
+   "remarks": "Re-"
+  }
+ ],
+ "notes": "Page number 11 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee column is split into Surname and Given Name. Page has no hour/min columns. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 953,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 264,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Newland, Dorothy",
+   "grantor": "Eula Eubanks",
+   "kind": "P.O.A.",
+   "inst_date": "3 12 79",
+   "file_date": "3 25 79",
+   "file_time": "",
+   "book": "184",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newman, et ux, Thomas R.",
+   "grantor": "Fred Bowlin, Aux",
+   "kind": "W.D.",
+   "inst_date": "4 19 79",
+   "file_date": "4 20 79",
+   "file_time": "",
+   "book": "185",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neill, etux, Terry",
+   "grantor": "Sears, Roebuck & Co.",
+   "kind": "Release of Lien",
+   "inst_date": "4 9 79",
+   "file_date": "4 16 79",
+   "file_time": "",
+   "book": "Misc 18",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newland, et ux, J. C.",
+   "grantor": "Continental Oil Co., by A-T-F",
+   "kind": "Ret. +QC Deed & L",
+   "inst_date": "6 2 79",
+   "file_date": "5 14 79",
+   "file_time": "",
+   "book": "185",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neill, et ux, Terry Brent",
+   "grantor": "George C. Hamilton, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 31 79",
+   "file_date": "8 29 79",
+   "file_time": "",
+   "book": "187",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newell, et al, Elizabeth Ann",
+   "grantor": "Robert Nichols, et ux",
+   "kind": "Gift Roy. D.",
+   "inst_date": "8 29 79",
+   "file_date": "8 30 79",
+   "file_time": "",
+   "book": "187",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nelson, LaVaughn June, Dec'd",
+   "grantor": "In Re:",
+   "kind": "C/C Death Cert.",
+   "inst_date": "4 11 79",
+   "file_date": "12 18 79",
+   "file_time": "",
+   "book": "190",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newland, Georgia Lee, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "?",
+   "inst_date": "1 24 80",
+   "file_date": "1 28 80",
+   "file_time": "",
+   "book": "191",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neary, et al, William D., trustee",
+   "grantor": "Doodlebug Corp",
+   "kind": "Conveyance",
+   "inst_date": "12 5 79",
+   "file_date": "2 4 80",
+   "file_time": "",
+   "book": "192",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newland, J. C., Jr.",
+   "grantor": "J. C. Newland",
+   "kind": "Power of Atty.",
+   "inst_date": "1 8 79",
+   "file_date": "2 13 80",
+   "file_time": "",
+   "book": "192",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neff, et al, Pamela McArthur",
+   "grantor": "M. R. McArthur",
+   "kind": "Min. D.",
+   "inst_date": "2 25 80",
+   "file_date": "2 28 80",
+   "file_time": "",
+   "book": "193",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newman, Charles M.",
+   "grantor": "Pendleville Oil & Gas Co.",
+   "kind": "Oil Lse.",
+   "inst_date": "4 2 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neff, et al, Pamela McArthur",
+   "grantor": "Zema B. McArthur",
+   "kind": "Min. D.",
+   "inst_date": "3 22 80",
+   "file_date": "4 10 80",
+   "file_time": "",
+   "book": "195",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newman, Kendall W., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Inheritance Tax Return",
+   "inst_date": "5 23 80",
+   "file_date": "5 29 80",
+   "file_time": "",
+   "book": "197",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newman, Janice",
+   "grantor": "Dehlia Critcher",
+   "kind": "W.D.",
+   "inst_date": "9 15 80",
+   "file_date": "11 20 80",
+   "file_time": "",
+   "book": "202",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newland, J. C., Jr.",
+   "grantor": "Tommy Ray Latham, et al",
+   "kind": "Power of Atty.",
+   "inst_date": "5 9 81",
+   "file_date": "6 8 81",
+   "file_time": "",
+   "book": "207",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Newell, et al, Ann Nichols",
+   "grantor": "Robert J. Cook",
+   "kind": "Royalty Deed",
+   "inst_date": "11 9 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nelson, Richard",
+   "grantor": "Jack Minn, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 14 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "343",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 55 of Reverse General Index to Deeds, Martin County, Texas (Grantee index, names Ne-). Handwritten; some entries hard to read. No Hour/Min filing columns on page. Description column reads 'See Record' on every line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1847,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

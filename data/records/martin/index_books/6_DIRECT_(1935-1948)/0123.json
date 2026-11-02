@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 123,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a ledger of deed entries. It is an alphabetical surname subdivision index for the letters H, I, J, K and L, with printed sections (Ha, He, Hi, Ho, Hu, Hy, I, Ja/Je/Ji, Jo, Ju, Ka, Ke/Ki, Kl/Kn/Ko, Kr, La, Le/Li, Ll/Lo, Lu/Ly, and Firms and Corporations H&I&J and K&L). Each section has a printed page number. The few handwritten lines are index references to a surname and page, with no grantee, kind, dates or book. Handwritten references: Hargrave Allen Adj / Harris-Anderson Pg 2-3 until Jan 31 38 (page 49); Herring, H.B. (4a); Heix(?) Wm (45); Hughes, V.R. et ux (10); James, Mrs. Cora (15); Jones (43); Kaderli, W.A. (21); Kingsfield R.I. et al (24c); Keisling, Jack, et al (24c); Konz, Florence, Adam (41); Lewis, A.E. (32D); Firms: Humble Oil & Refining Co (37); Harris-Anderson Pg 2 - Bunt(?) Jan 31 38 (49). Header text: 'If the SURNAME for which you are searching DOES NOT APPEAR IN FULL under the appropriate section below, THEN LOOK on the PAGE INDICATED BY THE PROPER SUBDIVISION TABLE.' The side tab reads H I J K L.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 546,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

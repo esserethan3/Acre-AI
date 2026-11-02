@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 161,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kennedy, J.C.",
+   "grantor": "Cities Service Oil Company",
+   "kind": "Power of Attorney",
+   "inst_date": "12 23 47",
+   "file_date": "3 12 48",
+   "file_time": "",
+   "book": "53",
+   "page": "630",
+   "remarks": "-"
+  },
+  {
+   "grantee": "Kennedy, et ux, Hall",
+   "grantor": "C. R. Millison",
+   "kind": "Rel. O&L",
+   "inst_date": "5 26 48",
+   "file_date": "6 25 48",
+   "file_time": "",
+   "book": "14",
+   "page": "337",
+   "remarks": "Pt. of Sec. 21, Blk 36, T-1S"
+  },
+  {
+   "grantee": "Kennedy, et ux, J. F.",
+   "grantor": "The Texas Company",
+   "kind": "Rel. O&L",
+   "inst_date": "8 23 48",
+   "file_date": "8 26 48",
+   "file_time": "",
+   "book": "14",
+   "page": "544",
+   "remarks": "SE/4 Sec. 5, Blk 38, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Kennedy, Hall",
+   "grantor": "J. D. Kelly et ux",
+   "kind": "W.D.",
+   "inst_date": "9 24 48",
+   "file_date": "10 1 48",
+   "file_time": "",
+   "book": "55",
+   "page": "198",
+   "remarks": "N. 190 A. of W/2 Sec 28, Blk 36, T1S"
+  },
+  {
+   "grantee": "Kincaid, A. R.",
+   "grantor": "R. M. Inglehart",
+   "kind": "Roy. D.",
+   "inst_date": "12 28 48",
+   "file_date": "1 14 49",
+   "file_time": "",
+   "book": "55",
+   "page": "625",
+   "remarks": "N/2 Sec. 65, Blk A, B&C Surv."
+  },
+  {
+   "grantee": "Kincaid, Jr., J. W.",
+   "grantor": "R. M. Inglehart",
+   "kind": "Roy. D.",
+   "inst_date": "12 28 48",
+   "file_date": "1 14 49",
+   "file_time": "",
+   "book": "55",
+   "page": "624",
+   "remarks": "\" \" \""
+  },
+  {
+   "grantee": "Kewanee Oil Company",
+   "grantor": "Carlos Combs",
+   "kind": "Assign. O&G",
+   "inst_date": "4 9 49",
+   "file_date": "4 11 49",
+   "file_time": "",
+   "book": "16",
+   "page": "85",
+   "remarks": "N/2 Sec 35, Blk 35, T3N"
+  },
+  {
+   "grantee": "Kentex Mineral Company",
+   "grantor": "Estate of Eckstein Norton, Deceased",
+   "kind": "Deed",
+   "inst_date": "3 20 48",
+   "file_date": "12 7 49",
+   "file_time": "",
+   "book": "57",
+   "page": "120",
+   "remarks": "Re: Rt. S/2 of Sec. 136, Blk A, Surf Holloway Survey"
+  },
+  {
+   "grantee": "Key, T. J. T. Gaye, E. L.",
+   "grantor": "The Public",
+   "kind": "Affidavit",
+   "inst_date": "1 4 50",
+   "file_date": "1 11 50",
+   "file_time": "",
+   "book": "57",
+   "page": "257",
+   "remarks": "Blk A Surf Holloway Sur"
+  },
+  {
+   "grantee": "Kendricks, W. H.",
+   "grantor": "W. L. Simmons",
+   "kind": "Roy. D.",
+   "inst_date": "4 15 50",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "620",
+   "remarks": "Sec 32, B-40, T-1N; 640 acres"
+  },
+  {
+   "grantee": "Kingfield, Raymond",
+   "grantor": "A. C. Woodward, et ux",
+   "kind": "W. D.",
+   "inst_date": "7 22 50",
+   "file_date": "8 12 50",
+   "file_time": "",
+   "book": "58",
+   "page": "541",
+   "remarks": "NE cor. Sec. 4-B-37, T-2N; Labors 4 & 16, League 262"
+  },
+  {
+   "grantee": "King, Sarah E.",
+   "grantor": "W. H. Sanford",
+   "kind": "Assign c/c of",
+   "inst_date": "8 24 50",
+   "file_date": "9 14 50",
+   "file_time": "",
+   "book": "19",
+   "page": "269",
+   "remarks": "Borden Co. Sch Land"
+  },
+  {
+   "grantee": "Key, Marian I.",
+   "grantor": "Olive I. Key",
+   "kind": "Power of Atty",
+   "inst_date": "6 16 50",
+   "file_date": "10 7 50",
+   "file_time": "",
+   "book": "59",
+   "page": "322",
+   "remarks": ""
+  },
+  {
+   "grantee": "King, F. A.",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O&L",
+   "inst_date": "10 13 50",
+   "file_date": "10 21 50",
+   "file_time": "",
+   "book": "19",
+   "page": "505",
+   "remarks": "NE/4, Sec 31, B-35, T-1S; 160 acres"
+  },
+  {
+   "grantee": "King, Claude",
+   "grantor": "W. A. Jackson, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "10 30 50",
+   "file_date": "10 30 50",
+   "file_time": "",
+   "book": "59",
+   "page": "481",
+   "remarks": "W/2, Sec 50, Blk-A, B&C"
+  },
+  {
+   "grantee": "Key, E. L.",
+   "grantor": "J. J. Dodge",
+   "kind": "Rel V.L.",
+   "inst_date": "1 8 51",
+   "file_date": "1 12 51",
+   "file_time": "",
+   "book": "61",
+   "page": "90",
+   "remarks": "N/2, Sec 9, B-37, T-2N, several sections"
+  },
+  {
+   "grantee": "Key, Marian I.",
+   "grantor": "L. E. Windham",
+   "kind": "Roy. D.",
+   "inst_date": "1 15 51",
+   "file_date": "1 25 51",
+   "file_time": "",
+   "book": "60",
+   "page": "444",
+   "remarks": "Blk 35, T-1S; SE/4, League 253"
+  },
+  {
+   "grantee": "Kingsfield, R. T.",
+   "grantor": "B. J. Ballow, et al",
+   "kind": "W. D.",
+   "inst_date": "3 31 51",
+   "file_date": "4 25 51",
+   "file_time": "",
+   "book": "62",
+   "page": "193",
+   "remarks": "Ward Co. Sch Land, Pts of Secs"
+  },
+  {
+   "grantee": "King, et al, Claud",
+   "grantor": "Federal Land Bank",
+   "kind": "Subord",
+   "inst_date": "4 9 51",
+   "file_date": "8 25 51",
+   "file_time": "",
+   "book": "23",
+   "page": "211",
+   "remarks": "41042, B-A, B&C"
+  }
+ ],
+ "notes": "Page 89, Reverse General Index to Deeds, Martin County, Texas (grantee index, K surnames: Kennedy\u2013King). Hand-written entries; several readings uncertain. Hour/min columns not present. Punch-hole marks in left margin.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2167,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

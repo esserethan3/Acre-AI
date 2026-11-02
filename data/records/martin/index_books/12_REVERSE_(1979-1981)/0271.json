@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 271,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nichols Hills Bank a/k/a City ?",
+   "grantor": "Ben Jr. Shaw",
+   "kind": "R.D. order",
+   "inst_date": "11 10 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "609",
+   "remarks": "No. of acres/lot column has an illegible handwritten entry; description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "William P. Hatchett",
+   "kind": "Pipeline easement",
+   "inst_date": "8 24 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "William P. Hatchett",
+   "kind": "Road use agmt",
+   "inst_date": "8 24 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Daniel Cave, et al",
+   "kind": "Pipeline easement",
+   "inst_date": "8 10 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Byron Hill",
+   "kind": "Pipeline easement",
+   "inst_date": "10 3 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Mrs. W. G. Lillard",
+   "kind": "Pipeline easement",
+   "inst_date": "9 30 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Eugene Mayes, et al",
+   "kind": "Pipeline easement",
+   "inst_date": "5 26 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "M. C. Vinson",
+   "kind": "Pipeline easement",
+   "inst_date": "5 20 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Henry F. Vogler, et ux",
+   "kind": "Pipeline easement",
+   "inst_date": "7 29 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Jerry Paul Vogler",
+   "kind": "Pipeline easement",
+   "inst_date": "8 11 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Fay Flynt, et al",
+   "kind": "Pipeline easement",
+   "inst_date": "7 22 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Jimmy G. Brown, et ux",
+   "kind": "Pipeline easement",
+   "inst_date": "7 27 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "National Co-op Refinery Assoc., et al",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of Int in O&G L.",
+   "inst_date": "7 1 80",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "735",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 103 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining lines are blank. Grantee column has surname/given name split but entries are written across; no given names separated.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1379,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 274,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Don Furman",
+   "grantor": "Mims, et al, Barney",
+   "kind": "O,G+M Lse.",
+   "inst_date": "1 21 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "94",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman",
+   "grantor": "Mims, et al, Douglas",
+   "kind": "O,G+M Lse.",
+   "inst_date": "1 21 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "94",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman",
+   "grantor": "Mims, et al, Clay",
+   "kind": "O,G+M Lse.",
+   "inst_date": "1 21 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "94",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman",
+   "grantor": "Mims, et al, Jack",
+   "kind": "O,G+M Lse.",
+   "inst_date": "1 21 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "94",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman, et al",
+   "grantor": "Mims, et al, Barney",
+   "kind": "Rental D/O",
+   "inst_date": "2 9 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman, et al",
+   "grantor": "Mims, et al, Clay",
+   "kind": "Rental D/O",
+   "inst_date": "2 9 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman, et al",
+   "grantor": "Mims, et al, Douglas",
+   "kind": "Rental D/O",
+   "inst_date": "2 9 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman, et al",
+   "grantor": "Mims, et al, Jack",
+   "kind": "Rental D/O",
+   "inst_date": "2 9 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank B. Haughton, Jr.",
+   "grantor": "Mims, et ux, J. T.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "5 25 82",
+   "file_date": "7 21 82",
+   "file_time": "",
+   "book": "218",
+   "page": "506",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp",
+   "grantor": "Mims, et ux, J. T.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "11 15 82",
+   "file_date": "1 13 83",
+   "file_time": "",
+   "book": "223",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp, et al",
+   "grantor": "Mims, et ux, J. T.",
+   "kind": "Rental D.O.",
+   "inst_date": "11 17 82",
+   "file_date": "1 13 83",
+   "file_time": "",
+   "book": "223",
+   "page": "727",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Elec. Coop, Inc.",
+   "grantor": "Mims, Jack R.",
+   "kind": "R.O.W. Easement",
+   "inst_date": "11 10 82",
+   "file_date": "4 19 83",
+   "file_time": "",
+   "book": "227",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blair Energy, Inc.",
+   "grantor": "Menzies, et al, John T., Trustee",
+   "kind": "Assignment",
+   "inst_date": "12 29 82",
+   "file_date": "6 21 83",
+   "file_time": "",
+   "book": "229",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. T. Mims, et al",
+   "grantor": "Mims, et al, J. T.",
+   "kind": "Agreement",
+   "inst_date": "9 23 83",
+   "file_date": "11 10 83",
+   "file_time": "",
+   "book": "234",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. T. Mims, et al",
+   "grantor": "Mims, et al, Lloyd",
+   "kind": "Agreement",
+   "inst_date": "9 23 83",
+   "file_date": "11 10 83",
+   "file_time": "",
+   "book": "234",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. T. Mims, et al",
+   "grantor": "Mims, et al, Ricky",
+   "kind": "Agreement",
+   "inst_date": "9 23 83",
+   "file_date": "11 10 83",
+   "file_time": "",
+   "book": "234",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Mims, to be B. G. aka Barney Mims",
+   "kind": "Affid.",
+   "inst_date": "11 7 83",
+   "file_date": "11 15 83",
+   "file_time": "",
+   "book": "234",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Mims, Loyd",
+   "kind": "Affid. & Notice Pool.",
+   "inst_date": "2 27 84",
+   "file_date": "3 2 84",
+   "file_time": "",
+   "book": "237",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Mims, Loyd",
+   "kind": "R/W Grant",
+   "inst_date": "3 19 84",
+   "file_date": "3 28 84",
+   "file_time": "",
+   "book": "238",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shannock Investment Co.",
+   "grantor": "Mindeman, et al, Paul H.",
+   "kind": "Conv. & Assign.",
+   "inst_date": "2 21 84",
+   "file_date": "5 14 84",
+   "file_time": "",
+   "book": "240",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Globe Oil & Gas Corp",
+   "grantor": "Mims, B. G.",
+   "kind": "Easement",
+   "inst_date": "5 29 84",
+   "file_date": "6 21 84",
+   "file_time": "",
+   "book": "241",
+   "page": "735",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41 of Direct General Index to Deeds, Marfin County, Texas. Columns include Description of Land and No. of Acres; the rest of the page is blank. Some handwriting is hard to read, so grantee and kind entries are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 2112,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

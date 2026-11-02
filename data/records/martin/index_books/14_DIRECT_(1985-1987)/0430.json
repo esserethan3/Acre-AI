@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 430,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Prospective Investment Trading Co., Ltd. et al",
+   "grantor": "Walton, Thomas E.",
+   "kind": "Power of Atty.",
+   "inst_date": "2 7 87",
+   "file_date": "3 2 87",
+   "file_time": "",
+   "book": "282",
+   "page": "556",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francis H. Thayer, Ancillary Trustee, et al",
+   "grantor": "Walker, et al, Betty, Trustee",
+   "kind": "Trustee's Deed",
+   "inst_date": "3 12 87",
+   "file_date": "3 16 87",
+   "file_time": "",
+   "book": "283",
+   "page": "242",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loretta Miller, et al.",
+   "grantor": "Walker, et al, Betty, Trust.",
+   "kind": "Trustee's Deed",
+   "inst_date": "3 12 87",
+   "file_date": "3 16 87",
+   "file_time": "",
+   "book": "283",
+   "page": "246",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter Exploration, Inc.",
+   "grantor": "Walter, John",
+   "kind": "Assign. & Bill of Sale",
+   "inst_date": "3 31 87",
+   "file_date": "3 31 87",
+   "file_time": "",
+   "book": "283",
+   "page": "702",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. O. Anderson et al Trustee, Nettie Millholland Educational Trust Est.",
+   "grantor": "Walton, et al, Raymond, Trustee",
+   "kind": "Amend. Trust Deed",
+   "inst_date": "4 3 87",
+   "file_date": "4 7 87",
+   "file_time": "",
+   "book": "284",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources Inc. et al",
+   "grantor": "Walker, Mable Clair",
+   "kind": "Ratif. of Rental D/O",
+   "inst_date": "3 23 87",
+   "file_date": "4 9 87",
+   "file_time": "",
+   "book": "284",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. O. Anderson Trustee, et al of Nettie Millholland Educational Trust Est.",
+   "grantor": "Walton, et al, Raymond, Trustee",
+   "kind": "Amend. Trust Deed",
+   "inst_date": "4 14 87",
+   "file_date": "4 20 87",
+   "file_time": "",
+   "book": "284",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Walker, William Sr.",
+   "kind": "Assign. O & G L",
+   "inst_date": "5 1 87",
+   "file_date": "5 18 87",
+   "file_time": "",
+   "book": "285",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wester Bank-Westheimer",
+   "grantor": "Wade, M. Burgess, Sub. Trustee",
+   "kind": "Substitute Tr. Deed",
+   "inst_date": "7 7 87",
+   "file_date": "7 9 87",
+   "file_time": "",
+   "book": "286",
+   "page": "464",
+   "remarks": "(In Re: Whitter Engineering Co. Inc.) See Record"
+  },
+  {
+   "grantee": "Robert B. Rose + assoc.",
+   "grantor": "Walton, et al, Raymond, Trustee",
+   "kind": "O G & M Lse",
+   "inst_date": "6 22 87",
+   "file_date": "7 28 87",
+   "file_time": "",
+   "book": "287",
+   "page": "65?",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Wadsworth, et al, Elizabeth",
+   "kind": "Affid.",
+   "inst_date": "8 14 87",
+   "file_date": "8 19 87",
+   "file_time": "",
+   "book": "287",
+   "page": "558",
+   "remarks": "(In Re: James Jackson Saunders et al) See Record"
+  },
+  {
+   "grantee": "Jay Bowden, et al.",
+   "grantor": "Walchers, et al, Jack",
+   "kind": "Unit Agreement",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "Managing Partner. See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Walter, et al, Wilma J. aka",
+   "kind": "Affid. of Identity",
+   "inst_date": "10 22 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "604",
+   "remarks": "Wilma J. Birdwell. See Record"
+  },
+  {
+   "grantee": "O. E. Bradley Trust of Dec. 1, 1973, et al",
+   "grantor": "Walker, et ux, William E.",
+   "kind": "Mineral Deed",
+   "inst_date": "10 1 87",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "290",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duer Wagner, Jr., et al",
+   "grantor": "Wagner, et al, Duer",
+   "kind": "Assign. Deed, Bill of Sale & Conveyance",
+   "inst_date": "7 1 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "666",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "ITAG Exploration Inc. et al",
+   "grantor": "Wagner, et ux, Duer, Jr.",
+   "kind": "Assign.",
+   "inst_date": "7 1 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "672",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Grothe, et ux",
+   "grantor": "Waite, Pearl A.",
+   "kind": "Rty. Deed",
+   "inst_date": "11 30 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harrison Leander Lee Jr. et al",
+   "grantor": "Walker, et ux, William A.",
+   "kind": "WD",
+   "inst_date": "12 29 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "261",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49 at top left. Printed heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land, No. of Acres. Handwritten, 1987 entries; margin tab letters at right. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2044,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

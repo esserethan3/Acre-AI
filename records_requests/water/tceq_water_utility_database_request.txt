@@ -1,0 +1,76 @@
+PUBLIC INFORMATION ACT REQUEST — WATER UTILITY DATABASE EXTRACT (CCN TO PUBLIC WATER SYSTEM)
+Agency: Texas Commission on Environmental Quality (TCEQ)
+Office: Public Information / Records Management (Office of the Chief Clerk)
+Contact page: https://www.tceq.texas.gov/agency/data/records-services/reqinfo
+Prepared: 2026-09-21
+Prepared by ACRE AI for submission by a person. NOT SENT.
+
+WITHDRAWN 2026-09-29 — DO NOT SEND. This letter assumed TCEQ's Water Utility
+Database still holds CCN numbers. TCEQ's own guidance says otherwise: when the
+utility programs transferred to the PUC on 1 September 2014, "Information
+concerning CCN and rates information has been removed and iWUD has been
+restructured and renamed the Water Districts Database" (viewplaninst.pdf,
+https://www.tceq.texas.gov/downloads/drinking-water/plan-technical-review/guidance/viewplaninst.pdf).
+The CCN record is the PUC's. The replacement letter is
+puct_ccn_pws_identifiers_request.txt; TCEQ's side of the pairing (a CCN field
+on the SDWIS/State system record, if held) is already asked for in
+tceq_sdwis_facility_capacity_request.txt. Kept for the record of what was
+assumed and why it was wrong.
+
+---
+
+To the Public Information Officer:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting an electronic copy of the Water Utility Database (WUD) the agency
+maintains for retail public water and sewer utilities, in its existing native
+electronic format — a database export, CSV, XLSX or delimited text, whatever
+the system already produces.
+
+I am requesting EXISTING RECORDS. I am not asking the agency to create a new
+report, perform analysis, or answer questions about the data. If the
+information exists in more than one table, a copy of each is sufficient, with
+the field list or data dictionary the agency already keeps.
+
+The purpose is to connect identifiers the State already publishes separately:
+the Certificate of Convenience and Necessity numbers the Public Utility
+Commission issues, and the public water system identification numbers the
+agency assigns. Where the database maintains them, please include for each
+utility record:
+
+  - the utility's WUD identifier and utility name
+  - each water CCN number and each sewer CCN number associated with the
+    utility, with the status and dates the record carries
+  - each public water system identification number associated with the
+    utility
+  - the utility's type (investor-owned, municipal, water supply corporation,
+    district, other) as the database classifies it
+  - the counties the record names
+  - any wholesale-supplier or purchased-water relationship the record carries,
+    by the counterparty's identifier
+  - dates of the record's last update
+
+I am not requesting the names, home addresses or contact details of
+individuals, and I am not requesting rate or tariff documents.
+
+Please treat this request as a request for the charge estimate FIRST, under
+Section 552.2615. I will confirm in writing before any production begins and
+before any charge is incurred. If the estimated charge would exceed $40, please
+provide the itemised estimate and do not proceed until I have accepted it.
+
+If any part of the request is withheld, please identify the exception relied
+upon and provide the remainder.
+
+Thank you.
+
+---
+Notes for the person sending this (not part of the letter):
+  - This is the crosswalk platform/etl/ccnprovider.py says is not published
+    anywhere this platform can reach: the PUC register carries no PWS id, the
+    TWDB service-area layer carries no CCN, and TCEQ's public map services
+    carry neither. The WUD is the one official record that carries both.
+  - The link will be made on the numbers only. A utility name never joins.
+  - When the response arrives, note the date and the agency's reference. The
+    importer will accept one-to-many (one utility, several CCNs, several PWS
+    ids), keep historical and conflicting rows with their dates, and refuse
+    any row that reaches a parcel by name alone.

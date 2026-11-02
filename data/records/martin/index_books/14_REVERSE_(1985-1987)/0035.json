@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 35,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bobo, etal Maude",
+   "grantor": "Blue Hudson",
+   "kind": "Stipulation of Int.",
+   "inst_date": "11 29 79",
+   "file_date": "2 27 85",
+   "file_time": "",
+   "book": "252",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beelte, etal Ariel A.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "3 1 85",
+   "file_date": "3 6 85",
+   "file_time": "",
+   "book": "252",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolger, etal Perry Indiv & Trustee",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign",
+   "inst_date": "5 17 85",
+   "file_date": "5 29 85",
+   "file_time": "",
+   "book": "257",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohl, et al Royl L.",
+   "grantor": "Laurcetta D. Bohl",
+   "kind": "Correction Mineral Deed",
+   "inst_date": "4 23 85",
+   "file_date": "5 30 85",
+   "file_time": "",
+   "book": "257",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohl, etal Salome A.",
+   "grantor": "Laurcetta D. Bohl",
+   "kind": "Correction Mineral Deed",
+   "inst_date": "4 23 85",
+   "file_date": "5 30 85",
+   "file_time": "",
+   "book": "257",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, etal Ranelle Rhodes, Indep",
+   "grantor": "Ranelle Rhodes Bolton, Indep Exec, etal",
+   "kind": "Dist. Deed",
+   "inst_date": "5 17 85",
+   "file_date": "8 14 85",
+   "file_time": "",
+   "book": "260",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolger, etal Perry, Trustee",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign",
+   "inst_date": "9 4 85",
+   "file_date": "9 9 85",
+   "file_time": "",
+   "book": "262",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolger, etal Perry, Trustee",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign",
+   "inst_date": "9 4 85",
+   "file_date": "9 9 85",
+   "file_time": "",
+   "book": "262",
+   "page": "414",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolling, etal Lloyd B.",
+   "grantor": "Walter Exploration, Inc., Successor, etal",
+   "kind": "Assign of O/R Int.",
+   "inst_date": "9 11 85",
+   "file_date": "9 19 85",
+   "file_time": "",
+   "book": "262",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, etal H. Ross Jr.",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Agree to commingle Prod.",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, etal Janet E. Trustee and Indiv",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Agree to commingle Prod.",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, etal Ranelle Rhodes, Trustee",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Agree to commingle Prod.",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, etal Ranelle Rhodes, Trustee",
+   "grantor": "Ranelle Rhodes Bolton, Ind. Exec, etal",
+   "kind": "Dist. Deed",
+   "inst_date": "1 1 87",
+   "file_date": "3 2 87",
+   "file_time": "",
+   "book": "282",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, etal George N.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of Int O&GL",
+   "inst_date": "3 24 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, etal N. Ross, Jr.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign of Int O&GL",
+   "inst_date": "3 24 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolger, etal Perry",
+   "grantor": "Brazos Petroleum Co., etal",
+   "kind": "Assign O/R",
+   "inst_date": "2 17 87",
+   "file_date": "4 29 87",
+   "file_time": "",
+   "book": "284",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, George N., Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "5 7 87",
+   "file_date": "5 12 87",
+   "file_time": "",
+   "book": "285",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohanon, Richard L.",
+   "grantor": "Luther Bohanon, et ux",
+   "kind": "Deed",
+   "inst_date": "8 11 87",
+   "file_date": "8 14 87",
+   "file_time": "",
+   "book": "287",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolstad, etal Deanne, Sub. Trustee",
+   "grantor": "Briarcrest Savings Assoc.",
+   "kind": "Appoint Sub Trustee",
+   "inst_date": "12 2 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "127",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23 of Reverse General Index to Deeds, Martin County, Texas. Remarks column holds 'See Record' (description of land). Some kind entries are partly illegible; one line has 'dated 2-17-76' note under Bolton etal J.N. & J.E. Family Trusts.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2100,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

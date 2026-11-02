@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 373,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Myrtle Faye Rhodes",
+   "grantor": "Rhodes, et al, Hubert L.",
+   "kind": "Deed",
+   "inst_date": "8 16 68",
+   "file_date": "11 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "450",
+   "remarks": "Lot 14, Blk #1, O. T. Stanton, Super"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Rogers, Ben J.",
+   "kind": "Lease Amend.",
+   "inst_date": "11 23 68",
+   "file_date": "11 25 68",
+   "file_time": "",
+   "book": "117",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United, Inc.",
+   "grantor": "Robinson, et al, Martha McAshan by atty-in-fact & agent",
+   "kind": "O & G L",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Rhodes, et al, Finley (Est. H. L. Rhodes, Dec'd)",
+   "kind": "Affid.",
+   "inst_date": "12 10 68",
+   "file_date": "12 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Rhodes, et al, Estate of H. L., Dec'd",
+   "kind": "Affid.",
+   "inst_date": "12 10 68",
+   "file_date": "12 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louise Corn Clemens",
+   "grantor": "Robinson, et al, Martha McAshan",
+   "kind": "Power of attorney",
+   "inst_date": "10 2 68",
+   "file_date": "12 17 68",
+   "file_time": "",
+   "book": "117",
+   "page": "321",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 95 at top right. Handwritten entries; the remainder of the page is blank. Filing time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 700,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

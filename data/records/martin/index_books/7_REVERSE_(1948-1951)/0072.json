@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 72,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dasier, W. M.",
+   "grantor": "W. E. Smith",
+   "kind": "Bldg L",
+   "inst_date": "11 19 47",
+   "file_date": "1 3 48",
+   "file_time": "",
+   "book": "54",
+   "page": "243",
+   "remarks": "N/2 Sec 13-T-3-N, Blk 34"
+  },
+  {
+   "grantee": "Downs, Ward D.",
+   "grantor": "C. L. Dickerson",
+   "kind": "Assign O&GL",
+   "inst_date": "8 1 48",
+   "file_date": "8 17 48",
+   "file_time": "",
+   "book": "14",
+   "page": "516",
+   "remarks": "SW/4 Sec 63, Blk A B+C Sur., 160 acres"
+  },
+  {
+   "grantee": "Dorsey, Jas A.",
+   "grantor": "Robt E. Mitchell",
+   "kind": "Assign OR Roy",
+   "inst_date": "12 11 50",
+   "file_date": "6 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "462",
+   "remarks": "Sec 52, B-A, B+C"
+  },
+  {
+   "grantee": "Dorsey, Jas A.",
+   "grantor": "Robert E. Mitchell",
+   "kind": "Assign OR Roy",
+   "inst_date": "12 11 50",
+   "file_date": "6 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "463",
+   "remarks": "SW/4, Sec 29, B-35, T-1-N"
+  },
+  {
+   "grantee": "Darbandt, et al, Arnett",
+   "grantor": "S. W. Wheeler",
+   "kind": "W.D.",
+   "inst_date": "7 20 51",
+   "file_date": "8 22 51",
+   "file_time": "",
+   "book": "64",
+   "page": "28",
+   "remarks": "B-3, Belvue, Addy Stanam, SE/4 of"
+  },
+  {
+   "grantee": "Darbandt, et al, Arnett",
+   "grantor": "Mrs Pearl Ory",
+   "kind": "W.D.",
+   "inst_date": "8 1 51",
+   "file_date": "9 14 51",
+   "file_time": "",
+   "book": "63",
+   "page": "427",
+   "remarks": "SE/4, Sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Darbandt, Arnett",
+   "grantor": "J. D. McCreless",
+   "kind": "Roy D.",
+   "inst_date": "9 12 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "239",
+   "remarks": "Sec 15, B-37, T-1S"
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Columns include description of land and number of acres/lot/block; no time columns. Handwritten entries; some readings uncertain (surnames Dasier/Dorsey/Darbandt).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 885,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

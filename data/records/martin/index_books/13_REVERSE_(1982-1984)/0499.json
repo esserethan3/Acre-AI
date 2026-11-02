@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 499,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wrightril, et al, Charles",
+   "grantor": "Vernell (Nell) Walka, et al",
+   "kind": "Cp Family Settlement agree",
+   "inst_date": "4 13 82",
+   "file_date": "4 15 82",
+   "file_time": "",
+   "book": "216",
+   "page": "5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, Margaret Lorene",
+   "grantor": "Baytech, Inc.",
+   "kind": "assign",
+   "inst_date": "5 15 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "689",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, Margaret L",
+   "grantor": "Baytech, Inc.",
+   "kind": "assign",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "724",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wren, et al, Giynelle",
+   "grantor": "Odie L Harris",
+   "kind": "Convey",
+   "inst_date": "9 8 82",
+   "file_date": "9 17 82",
+   "file_time": "",
+   "book": "220",
+   "page": "288",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, Paul R",
+   "grantor": "Dan O'Neil",
+   "kind": "assn of overriding Royalty c/c",
+   "inst_date": "12 27 82",
+   "file_date": "12 30 82",
+   "file_time": "",
+   "book": "223",
+   "page": "261",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, Anna M, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Judgment Suit",
+   "inst_date": "4 4 83",
+   "file_date": "4 7 83",
+   "file_time": "",
+   "book": "226",
+   "page": "735",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wren, et al, Sylvia",
+   "grantor": "Odie L Harris",
+   "kind": "Gain Deed",
+   "inst_date": "6 17 83",
+   "file_date": "7 13 83",
+   "file_time": "",
+   "book": "229",
+   "page": "674",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, Jewell S",
+   "grantor": "John L Cox",
+   "kind": "Partial Release O&G Lse",
+   "inst_date": "11 15 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "715",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, Stuart L",
+   "grantor": "John L Cox",
+   "kind": "Partial Release O&G Lse",
+   "inst_date": "11 15 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "715",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, III, et al, Dillut D., Int. & Tr.",
+   "grantor": "John L Cox",
+   "kind": "Partial Release O&G Lse",
+   "inst_date": "11 15 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "715",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, Bruce C",
+   "grantor": "Lewis Atkins Oil & Gas, Inc",
+   "kind": "Partial assign O&G Lse",
+   "inst_date": "12 26 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "613",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wren, Ruby Mae",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Rel of OGGL",
+   "inst_date": "2 23 84",
+   "file_date": "3 23 84",
+   "file_time": "",
+   "book": "238",
+   "page": "534",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, Anna Morrow, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Ck Probate Proceedings",
+   "inst_date": "3 21 84",
+   "file_date": "3 26 84",
+   "file_time": "",
+   "book": "238",
+   "page": "566",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, John D, Exec. Indep.",
+   "grantor": "Carolyn Thornton, et al",
+   "kind": "assign & convey of Interest in Oil & Gas & Other Minerals",
+   "inst_date": "10 1 82",
+   "file_date": "4 2 84",
+   "file_time": "",
+   "book": "239",
+   "page": "4",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, Stuart P.",
+   "grantor": "Carolyn Thornton, et al",
+   "kind": "assign and convey of interest in oil & gas and other minerals Royalty",
+   "inst_date": "10 1 82",
+   "file_date": "4 2 84",
+   "file_time": "",
+   "book": "239",
+   "page": "4",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, et al, Ola",
+   "grantor": "Maple Mitchell",
+   "kind": "Deed",
+   "inst_date": "4 16 84",
+   "file_date": "4 19 84",
+   "file_time": "",
+   "book": "239",
+   "page": "437",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wren, Ruby Mae",
+   "grantor": "Lois Leona Wells",
+   "kind": "P.O.A.",
+   "inst_date": "7 16 81",
+   "file_date": "6 8 84",
+   "file_time": "",
+   "book": "241",
+   "page": "442",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, Helen I, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Ck Probate Proceedings",
+   "inst_date": "6 19 84",
+   "file_date": "6 27 84",
+   "file_time": "",
+   "book": "242",
+   "page": "190",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 65. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surnames Wright/Wren. Description column 'See Record' on every line. No filing times. Handwritten, some entries hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1824,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

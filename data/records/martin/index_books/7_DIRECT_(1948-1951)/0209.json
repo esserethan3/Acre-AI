@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 209,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Claude Edwards",
+   "grantor": "Moore, N. A.",
+   "kind": "M.D.",
+   "inst_date": "4 23 48",
+   "file_date": "4 27 48",
+   "file_time": "",
+   "book": "54",
+   "page": "457",
+   "remarks": "SW/4 Sec 10, Blk 36, T1N; 161.7 acres"
+  },
+  {
+   "grantee": "J. I. McMahan",
+   "grantor": "Molinar, et ux, Manuel",
+   "kind": "O&G Lse",
+   "inst_date": "5 3 49",
+   "file_date": "5 5 49",
+   "file_time": "",
+   "book": "16",
+   "page": "179",
+   "remarks": "Tract 2, NW cor of E/2 of SE/4 Sec 10, Blk 34, T3N; 2.09 acres"
+  },
+  {
+   "grantee": "Lamesa Cotton Oil Co",
+   "grantor": "Moody, J. E.",
+   "kind": "Trustee Deed",
+   "inst_date": "10 4 50",
+   "file_date": "3 31 50",
+   "file_time": "",
+   "book": "57",
+   "page": "532",
+   "remarks": "Blk 18, 1st add. to town of Ackerly, Martin Co"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Moody, J. E.",
+   "kind": "Affid",
+   "inst_date": "4 3 50",
+   "file_date": "4 10 50",
+   "file_time": "",
+   "book": "57",
+   "page": "574",
+   "remarks": "Blk 18, 1st add. to town of Ackerly"
+  },
+  {
+   "grantee": "Emmitt Boyd",
+   "grantor": "Moore, et ux, J. C.",
+   "kind": "O&G Lse",
+   "inst_date": "7 14 49",
+   "file_date": "4 21 50",
+   "file_time": "",
+   "book": "18",
+   "page": "132",
+   "remarks": "Lots 1&2, B-9, Ackerly"
+  },
+  {
+   "grantee": "Francisco Escobedo",
+   "grantor": "Montesjo, et ux, Jesus",
+   "kind": "W.D.",
+   "inst_date": "10 7 50",
+   "file_date": "10 21 50",
+   "file_time": "",
+   "book": "59",
+   "page": "432",
+   "remarks": "W/2 Lots 1&2, B-95, Stanton"
+  },
+  {
+   "grantee": "Jno. J. Reynolds, Inc.",
+   "grantor": "Montgomery Jr., W. J.",
+   "kind": "Roy D.",
+   "inst_date": "10 11 50",
+   "file_date": "11 10 50",
+   "file_time": "",
+   "book": "59",
+   "page": "510",
+   "remarks": "Several Sections, Powell Land, See Record T-1S, T-2S"
+  },
+  {
+   "grantee": "G. T. Schiff",
+   "grantor": "Montgomery Jr., W. J.",
+   "kind": "Roy D.",
+   "inst_date": "10 4 50",
+   "file_date": "11 17 50",
+   "file_time": "",
+   "book": "59",
+   "page": "560",
+   "remarks": "Sec 23, 39, 40, 41, 45; 46, B-36, T-1S"
+  },
+  {
+   "grantee": "John N. Pae, et al",
+   "grantor": "Montgomery Jr., W. J.",
+   "kind": "Roy D.",
+   "inst_date": "12 12 50",
+   "file_date": "12 16 50",
+   "file_time": "",
+   "book": "60",
+   "page": "215",
+   "remarks": "Several tracts, See Record (Powell Land), several sections in Earl"
+  },
+  {
+   "grantee": "G. A. Eiland",
+   "grantor": "Montgomery Jr., W. J.",
+   "kind": "Roy D.",
+   "inst_date": "2 8 51",
+   "file_date": "2 13 51",
+   "file_time": "",
+   "book": "61",
+   "page": "221",
+   "remarks": "Bl. 36, T-1-S"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Montgomery, et al, W. J.",
+   "kind": "Assign",
+   "inst_date": "2 16 51",
+   "file_date": "3 6 51",
+   "file_time": "",
+   "book": "20",
+   "page": "622",
+   "remarks": "W/2 of NW/4, Sec 3, B-36, T-1S"
+  },
+  {
+   "grantee": "Opal Barton",
+   "grantor": "Moore, J. Hiram",
+   "kind": "Roy D.",
+   "inst_date": "5 15 51",
+   "file_date": "5 18 51",
+   "file_time": "",
+   "book": "63",
+   "page": "79",
+   "remarks": "SW/4, Sec 9, B-36, T-1S"
+  },
+  {
+   "grantee": "Ray G. Barton",
+   "grantor": "Moore, J. Hiram",
+   "kind": "Roy D.",
+   "inst_date": "5 15 51",
+   "file_date": "5 18 51",
+   "file_time": "",
+   "book": "63",
+   "page": "81",
+   "remarks": "SW/4, Sec 9, B-36, T-1S"
+  },
+  {
+   "grantee": "Western Cotton Oil Co",
+   "grantor": "Moore, J. Hiram",
+   "kind": "Agree",
+   "inst_date": "5 15 51",
+   "file_date": "5 21 51",
+   "file_time": "",
+   "book": "63",
+   "page": "91",
+   "remarks": "Acres of SE/4, Sec 24, B-37, T-1S"
+  },
+  {
+   "grantee": "Maria S. Villa",
+   "grantor": "Montez, D. E.",
+   "kind": "W.D.",
+   "inst_date": "12 18 50",
+   "file_date": "12 10 51",
+   "file_time": "",
+   "book": "64",
+   "page": "340",
+   "remarks": "Lot 5, B-94, Stanton"
+  },
+  {
+   "grantee": "Lupe M. Villa",
+   "grantor": "Montez, D. E.",
+   "kind": "W.D.",
+   "inst_date": "12 18 50",
+   "file_date": "12 10 51",
+   "file_time": "",
+   "book": "64",
+   "page": "341",
+   "remarks": "Lots 3&4, B-94, Stanton"
+  }
+ ],
+ "notes": "Page 45, Direct General Index to Deeds, Martin County, Texas. Grantor surnames Moo-Mon. Filing time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1866,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

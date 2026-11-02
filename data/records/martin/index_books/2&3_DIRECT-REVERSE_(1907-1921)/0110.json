@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 110,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mrs. A. E. Dunn",
+   "grantor": "Dunn, L. O. Est",
+   "kind": "cert copy court order",
+   "inst_date": "Dec 28 1918",
+   "file_date": "",
+   "file_time": "",
+   "book": "16",
+   "page": "611-612",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mrs. A. E. Dunn",
+   "grantor": "Dunn, Wm Est",
+   "kind": "cert copy court order",
+   "inst_date": "Dec 28 1918",
+   "file_date": "",
+   "file_time": "",
+   "book": "16",
+   "page": "612-61?",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. L. Hart",
+   "grantor": "Donelson, B. A.",
+   "kind": "Tr. S.L.N",
+   "inst_date": "Jan 16 1920",
+   "file_date": "Jan 5 1921",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "119-120",
+   "remarks": "Sec. no. 14, Blk 35, Twp. 3-N"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS---DIRECT. Only three entries on the page; the rest is blank. The kind for the first line reads 'cert copy court order', and the second line uses ditto marks for the grantee, kind and the day. The page numbers on the first two lines are cut off at the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 433,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NGuXmPAbHjGSgBzBBhEw7o"
+ },
+ "read": "2026-10-15 10:04"
+}

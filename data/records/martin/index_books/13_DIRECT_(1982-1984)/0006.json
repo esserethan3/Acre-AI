@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 6,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zhw Sullie",
+   "grantor": "Allen, et al, William H.",
+   "kind": "Affd of Heirship",
+   "inst_date": "4 17 84",
+   "file_date": "5 22 84",
+   "file_time": "",
+   "book": "240",
+   "page": "223",
+   "remarks": "In Re: Est. Yone Lee Sneed. By Indp. Exec."
+  },
+  {
+   "grantee": "Harold R. Hart, et al",
+   "grantor": "Alvis, et al, Est of Carrie",
+   "kind": "Declaration of Deposit & Ratif. R.R.D.",
+   "inst_date": "4 17 84",
+   "file_date": "6 4 84",
+   "file_time": "",
+   "book": "241",
+   "page": "318",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fragin Energy, Inc.",
+   "grantor": "Allmond, Geraldine L.",
+   "kind": "O,G&MX",
+   "inst_date": "7 3 84",
+   "file_date": "7 20 84",
+   "file_time": "",
+   "book": "243",
+   "page": "113",
+   "remarks": ""
+  },
+  {
+   "grantee": "Veterans Land Board of the State of Texas See Record",
+   "grantor": "Alexander, et al, Clayton R.",
+   "kind": "W.D.",
+   "inst_date": "7 26 84",
+   "file_date": "8 3 84",
+   "file_time": "",
+   "book": "243",
+   "page": "658",
+   "remarks": ""
+  },
+  {
+   "grantee": "Veterans Land Board of the State of Texas See Record",
+   "grantor": "Alexander, et al, Joe R.",
+   "kind": "W.D.",
+   "inst_date": "7 26 84",
+   "file_date": "8 3 84",
+   "file_time": "",
+   "book": "243",
+   "page": "658",
+   "remarks": ""
+  },
+  {
+   "grantee": "Conquest Exploration Co.",
+   "grantor": "Allred, Clara E.",
+   "kind": "O,G&MX",
+   "inst_date": "7 15 84",
+   "file_date": "8 23 84",
+   "file_time": "",
+   "book": "244",
+   "page": "447",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp.",
+   "grantor": "Alexander, et al, Clayton R.",
+   "kind": "W.D.",
+   "inst_date": "9 6 84",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "87",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp.",
+   "grantor": "Alexander, et al, Joe R.",
+   "kind": "W.D.",
+   "inst_date": "9 6 84",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "87",
+   "remarks": ""
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Allbritton, Carl Covington",
+   "kind": "Ratif. of Lease",
+   "inst_date": "12 10 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "168",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Description of land column reads 'See Record' on each line. The page has no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 977,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 35,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brahany, F. J.",
+   "grantor": "Kenneth P Graham",
+   "kind": "Ratification of Lease",
+   "inst_date": "3 1 61",
+   "file_date": "3 6 61",
+   "file_time": "",
+   "book": "33",
+   "page": "369",
+   "remarks": "542 Sec. 26, B-34, T-3N; 163.3 acres"
+  },
+  {
+   "grantee": "Brashers, Cora Estelle",
+   "grantor": "F. G. Brashers",
+   "kind": "Roy. D.",
+   "inst_date": "10 24 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "397",
+   "remarks": "E-1/2 of SE1/4 Sec. 20, B-35, T-2N"
+  },
+  {
+   "grantee": "Brashers, F. G.",
+   "grantor": "Cora Estelle Brashers",
+   "kind": "W.D.",
+   "inst_date": "10 28 61",
+   "file_date": "10 29 61",
+   "file_time": "",
+   "book": "86",
+   "page": "419",
+   "remarks": "SE1/4 Sec. 20, B-35, T-2N; 160 acres"
+  }
+ ],
+ "notes": "Page number 29. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. Only three lines are filled; the rest of the page is blank. Handwriting is hard to read, so some readings (e.g. the first surname, the dates, the book and page numbers) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 474,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

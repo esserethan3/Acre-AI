@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 10,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ash, Dr. Henry",
+   "grantor": "Sherman H. Cox",
+   "kind": "Assignment",
+   "inst_date": "4 7 67",
+   "file_date": "10 7 67",
+   "file_time": "",
+   "book": "108",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, et al, Lloyd, Attorney-in-fact + agent",
+   "grantor": "Getty Oil Company",
+   "kind": "Copy of Power of Attorney",
+   "inst_date": "10 4 67",
+   "file_date": "11 15 67",
+   "file_time": "",
+   "book": "110",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, et al, Harry B.",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "2 5 68",
+   "file_date": "3 7 68",
+   "file_time": "",
+   "book": "111",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, et al, Viola J.",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "2 5 68",
+   "file_date": "3 7 68",
+   "file_time": "",
+   "book": "111",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashlock, Clay",
+   "grantor": "Buster Haggard, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 17 68",
+   "file_date": "4 25 68",
+   "file_time": "",
+   "book": "112",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arden, et al, Stanley E. Arden, Exec. Ed. Richard N. Bartholows Jr.",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "6 21 68",
+   "file_time": "",
+   "book": "114",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arnstein, Alexander M., Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceed.",
+   "inst_date": "12 16 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "408",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 7 at top left. Grantee in separate surname/given name columns. The 'Description of Land' column holds 'See Record' for every entry; the acres column is blank. No filing time column. The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 863,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

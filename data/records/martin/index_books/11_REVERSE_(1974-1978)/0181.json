@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 181,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry, etal, James C.",
+   "grantor": "Gwendolyn Oil Properties, by (wines) atty-in-fact, etal",
+   "kind": "Assign.",
+   "inst_date": "2 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henderson, etal, Joe",
+   "grantor": "Gwendolyn Oil Properties, by (wines) atty-in-fact, etal",
+   "kind": "Assign",
+   "inst_date": "2 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal, James C.",
+   "grantor": "Gwendolyn Oil Properties, by atty-in-fact, etal",
+   "kind": "Assign",
+   "inst_date": "2 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "179",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hempel, etal, Karl H.",
+   "grantor": "Parker & Parsley, etal",
+   "kind": "Assign.",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, etal, Sherry",
+   "grantor": "Sherry Henson, etal",
+   "kind": "Memo",
+   "inst_date": "4 28 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "805",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, James C.",
+   "grantor": "Riverway Co., etal",
+   "kind": "Assign",
+   "inst_date": "10 1 77",
+   "file_date": "4 27 78",
+   "file_time": "",
+   "book": "179",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, Sherry",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Release of Lien",
+   "inst_date": "5 9 78",
+   "file_date": "5 9 78",
+   "file_time": "",
+   "book": "mm 18",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hines, Ralph Witt",
+   "grantor": "Dowe: Est. of",
+   "kind": "Probate",
+   "inst_date": "6 12 78",
+   "file_date": "6 14 78",
+   "file_time": "",
+   "book": "179",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henderson, etal, Charles F.",
+   "grantor": "Walter C. Hubbard, etux",
+   "kind": "Declar. of Int.",
+   "inst_date": "6 30 78",
+   "file_date": "7 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henderson, etal, Charles F.",
+   "grantor": "Walter C. Hubbard, etux",
+   "kind": "Declar. of Int.",
+   "inst_date": "6 30 78",
+   "file_date": "7 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal, James C.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "7 14 78",
+   "file_date": "8 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henderson, etal, Joe",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "7 14 78",
+   "file_date": "8 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal, James C.",
+   "grantor": "Henry Petroleum Corp., etal",
+   "kind": "Assign.",
+   "inst_date": "8 24 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal, James C.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "4 19 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal, James C.",
+   "grantor": "Henry Petroleum Corp., etal",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 15 78",
+   "file_date": "9 11 78",
+   "file_time": "",
+   "book": "181",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal, James C.",
+   "grantor": "Henry Petroleum Corp., etal",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 15 78",
+   "file_date": "9 11 78",
+   "file_time": "",
+   "book": "181",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, Hamer",
+   "grantor": "Mae Henson",
+   "kind": "W.D.",
+   "inst_date": "6 12 78",
+   "file_date": "9 11 78",
+   "file_time": "",
+   "book": "181",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huntschel, etal, David A.",
+   "grantor": "Cities Service Co.",
+   "kind": "P.O.A.",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henderson, etal, Joe R.",
+   "grantor": "CRW Corp., etal",
+   "kind": "Partial Assign",
+   "inst_date": "9 1 78",
+   "file_date": "10 9 78",
+   "file_time": "",
+   "book": "181",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, etal, James C.",
+   "grantor": "H + L Consultants, et al",
+   "kind": "Assign",
+   "inst_date": "11 29 78",
+   "file_date": "11 30 78",
+   "file_time": "",
+   "book": "182",
+   "page": "439",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 61. Cotto Universal Index form. Lower part of page is blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2050,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

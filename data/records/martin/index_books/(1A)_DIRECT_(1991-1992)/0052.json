@@ -1,0 +1,77 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 52,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Curtis, Thelma Gore, aka Thelma Gore",
+   "surname": "Curtis, aka Thelma Gore",
+   "given": "Thelma Gore",
+   "grantee": "The American State Bank",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Change of Depository",
+   "inst_date": "7 2 91",
+   "file_date": "7 11 91",
+   "book": "7",
+   "page": "615"
+  },
+  {
+   "grantor": "Cunningham, Media",
+   "surname": "Cunningham",
+   "given": "Media",
+   "grantee": "Charles M. Francis",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "5 14 91",
+   "file_date": "7 12 91",
+   "book": "7",
+   "page": "747"
+  },
+  {
+   "grantor": "Cunningham, Thomas D.",
+   "surname": "Cunningham",
+   "given": "Thomas D.",
+   "grantee": "Stephen C. Cole",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral + Roy. Deed",
+   "inst_date": "8 14 91",
+   "file_date": "8 27 91",
+   "book": "9",
+   "page": "36"
+  },
+  {
+   "grantor": "Cunningham, Thomas D.",
+   "surname": "Cunningham",
+   "given": "Thomas D.",
+   "grantee": "Stephen C. Cole",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral + Royalty Deed",
+   "inst_date": "9 26 91",
+   "file_date": "10 2 91",
+   "book": "10",
+   "page": "506"
+  },
+  {
+   "grantor": "Cummings, David K., A-I-F, et al",
+   "surname": "Cummings, et al",
+   "given": "David K., A-I-F",
+   "grantee": "Cummings Royalty Acquisition Co., Inc., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral + Royalty Transfer + Assign. O/R",
+   "inst_date": "11 1 90",
+   "file_date": "2 20 92",
+   "book": "14",
+   "page": "776"
+  }
+ ],
+ "notes": "Cu tab"
+}

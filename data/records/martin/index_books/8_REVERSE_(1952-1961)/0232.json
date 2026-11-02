@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 232,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lowe, et ux, J. F.",
+   "grantor": "Jackson Hawkins, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 22 59",
+   "file_date": "12 23 59",
+   "file_time": "",
+   "book": "31",
+   "page": "306",
+   "remarks": "NE-1/4 Sec. 22 B-35, T-2N"
+  },
+  {
+   "grantee": "Lovelady, J. W.",
+   "grantor": "J. Holt Jowell",
+   "kind": "O&G L assgn.",
+   "inst_date": "4 24 57",
+   "file_date": "2 9 60",
+   "file_time": "",
+   "book": "31",
+   "page": "391",
+   "remarks": "NE-1/4 Sec. 5, B-38, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Lovelady, J. W.",
+   "grantor": "J. Holt Jowell",
+   "kind": "O&G L assgn.",
+   "inst_date": "4 24 59",
+   "file_date": "2 9 60",
+   "file_time": "",
+   "book": "31",
+   "page": "392",
+   "remarks": "NW 1/4 Sec. 5, B-38, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Lovelady, J. W.",
+   "grantor": "J. Holt Jowell",
+   "kind": "O&G L assgn.",
+   "inst_date": "4 24 59",
+   "file_date": "2 9 60",
+   "file_time": "",
+   "book": "31",
+   "page": "393",
+   "remarks": "NW 1/4 Sec. 18, B-37, T-1N; 168.13 acres"
+  },
+  {
+   "grantee": "Louder, Henry",
+   "grantor": "Byers Pertolasm, Inc.",
+   "kind": "W.D.",
+   "inst_date": "6 1 60",
+   "file_date": "8 19 60",
+   "file_time": "",
+   "book": "82",
+   "page": "581",
+   "remarks": "Sec 15, B-36, T-1S; 2.8036"
+  },
+  {
+   "grantee": "Louder, A. Z.",
+   "grantor": "Sarah Louder, et al",
+   "kind": "Rel. V/L",
+   "inst_date": "8 15 50",
+   "file_date": "8 30 60",
+   "file_time": "",
+   "book": "82",
+   "page": "599",
+   "remarks": "NE-1/4 Sec 35, B-36, T-1S"
+  },
+  {
+   "grantee": "Longcope, C. S.",
+   "grantor": "Humble Oil & Rf. Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "10 29 59",
+   "file_date": "12 29 60",
+   "file_time": "",
+   "book": "33",
+   "page": "187",
+   "remarks": "S1/2 Sec. 3, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Louder, et ux, Marshall C.",
+   "grantor": "Ollie O. Sprawls",
+   "kind": "W.D.",
+   "inst_date": "3 20 61",
+   "file_date": "3 23 61",
+   "file_time": "",
+   "book": "84",
+   "page": "339",
+   "remarks": "SW 1/4 Sec. 18, B-36, T-2N; 161.93 acres"
+  },
+  {
+   "grantee": "Lloyd, et ux, Carl",
+   "grantor": "N. C. Houston, adm. of Est. of S. C. Houston, Dec'd",
+   "kind": "Deed",
+   "inst_date": "4 4 61",
+   "file_date": "5 1 61",
+   "file_time": "",
+   "book": "84",
+   "page": "564",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louder, et al, Bill Ray",
+   "grantor": "J. H. Pinkston, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 13 61",
+   "file_date": "8 22 61",
+   "file_time": "",
+   "book": "86",
+   "page": "58",
+   "remarks": "Lot 16, B-41, Stanton"
+  },
+  {
+   "grantee": "Long, et al, Bertie Bow",
+   "grantor": "John L. Cox, et al",
+   "kind": "Declaration of Pooling",
+   "inst_date": "9 22 61",
+   "file_date": "10 3 61",
+   "file_time": "",
+   "book": "35",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Long, et al, Bertie Bow",
+   "grantor": "Bertie Bow Long, et al",
+   "kind": "Modification O&G L",
+   "inst_date": "12 16 60",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lopez, et al, Barbara Ann Gibson",
+   "grantor": "Leonard D. Gibson, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 19 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "87",
+   "page": "105",
+   "remarks": "S1/2 Sec. 9, B-36, T-1N"
+  }
+ ],
+ "notes": "Page 13, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surnames L (Lowe through Lopez). Description of land and acres columns put in remarks. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1588,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

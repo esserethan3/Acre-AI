@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 259,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "McIntosh, et al, Jack",
+   "kind": "Partial Rel Oil & Gas",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; handwritten page number 35 at top right. Only one line is filled in; all other ruled lines are blank. The kind of instrument is hard to read; the first word is 'Partial', and the rest may be 'Rel Oil & Gas' (uncertain). The surname 'McIntosh' is also a best reading. The description column reads 'See Record'; the acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 266,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 259,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McLarty, et al, Marvin C., Jr.",
+   "grantor": "McPherson Properties, Inc., et al",
+   "kind": "W.D.",
+   "inst_date": "1 31 67",
+   "file_date": "6 30 67",
+   "file_time": "",
+   "book": "107",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, John",
+   "grantor": "F.D. Breedlove, et al",
+   "kind": "Partial Release",
+   "inst_date": "2 3 67",
+   "file_date": "7 19 67",
+   "file_time": "",
+   "book": "107",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, Marvin G., Jr.",
+   "grantor": "F.D. Breedlove, et al",
+   "kind": "Partial Release",
+   "inst_date": "2 3 67",
+   "file_date": "7 19 67",
+   "file_time": "",
+   "book": "107",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, John",
+   "grantor": "James Masten, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, Marvin G., Jr.",
+   "grantor": "James Masten, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, John",
+   "grantor": "James Masten, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, Marvin G., Jr.",
+   "grantor": "James Masten, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, John",
+   "grantor": "James Masten, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, Marvin G., Jr.",
+   "grantor": "James Masten, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, John",
+   "grantor": "James Masten, et al",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, Marvin G., Jr.",
+   "grantor": "James Masten, et al",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, John",
+   "grantor": "Pat Robinson",
+   "kind": "W.D.",
+   "inst_date": "4 26 67",
+   "file_date": "12 14 67",
+   "file_time": "",
+   "book": "110",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, Marvin G., Jr.",
+   "grantor": "Pat Robinson",
+   "kind": "W.D.",
+   "inst_date": "4 26 67",
+   "file_date": "12 14 67",
+   "file_time": "",
+   "book": "110",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, John",
+   "grantor": "F.D. Breedlove, et al",
+   "kind": "Partial Release",
+   "inst_date": "2 6 68",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "111",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, Marvin G., Jr.",
+   "grantor": "F.D. Breedlove, et al",
+   "kind": "Partial Release",
+   "inst_date": "2 6 68",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "111",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKaskle, Billie",
+   "grantor": "Hattie Everett",
+   "kind": "W.D.",
+   "inst_date": "11 21 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "210",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKinney, Montgomery N.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "378",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name split columns. Description column 'See Record' recorded in remarks. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1715,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

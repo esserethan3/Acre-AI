@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 86,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Foster, et ux, Bennie Lee",
+   "grantor": "The Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "1 17 91",
+   "file_date": "1 18 91",
+   "file_time": "",
+   "book": "1",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foster, et ux, Bennie Lee",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Release of Lien",
+   "inst_date": "1 31 91",
+   "file_date": "2 19 91",
+   "file_time": "",
+   "book": "2",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fowler, et al, C.",
+   "grantor": "Amoco Production Co.",
+   "kind": "P/A",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fox, et al, Dawn Black-",
+   "grantor": "Marian Jeanne Black, Individually & Executrix, et al",
+   "kind": "C/C Convey.",
+   "inst_date": "6 14 85",
+   "file_date": "9 10 91",
+   "file_time": "",
+   "book": "9",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foster, et al, Randall R.",
+   "grantor": "Greg Mauzy",
+   "kind": "Assign O&GL",
+   "inst_date": "9 16 91",
+   "file_date": "10 7 91",
+   "file_time": "",
+   "book": "10",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foster, et al, Randall R.",
+   "grantor": "Greg Mauzy",
+   "kind": "Assign O&GL",
+   "inst_date": "9 16 91",
+   "file_date": "10 7 91",
+   "file_time": "",
+   "book": "10",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foster, et al, Randall R.",
+   "grantor": "Greg Mauzy, dba MGM Oil & Gas Co.",
+   "kind": "Assign O&GL",
+   "inst_date": "9 16 91",
+   "file_date": "10 7 91",
+   "file_time": "",
+   "book": "10",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foster, Randall R.",
+   "grantor": "F & M Oil and Gas Company",
+   "kind": "Assign O/R Int",
+   "inst_date": "1 21 92",
+   "file_date": "1 29 92",
+   "file_time": "",
+   "book": "14",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fowlkes, Steven H., Sub. Trst.",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Appt. of Sub. Trst.",
+   "inst_date": "6 26 92",
+   "file_date": "7 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "72",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fowlkes, Steven H., Sub. Trustee",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Appt. of Sub. Trst.",
+   "inst_date": "7 14 92",
+   "file_date": "8 4 92",
+   "file_time": "",
+   "book": "20",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foster, et al, Billie Fern",
+   "grantor": "Augustus Cook",
+   "kind": "Gift Deed",
+   "inst_date": "12 30 92",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Foster, et al, Bennie L.",
+   "grantor": "Augustus Cook",
+   "kind": "Gift Deed",
+   "inst_date": "12 30 92",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "699",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records, Martin County, Texas; page number 25. Grantee column split into surname and given name. Description of land column reads 'See Record' on every entry (placed in remarks). Rest of page blank. Filing time columns not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1329,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

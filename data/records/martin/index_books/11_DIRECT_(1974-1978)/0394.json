@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 394,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sam J. Soddy",
+   "grantor": "Traughber, Carol Ulmer",
+   "kind": "O&G Lse.",
+   "inst_date": "1 14 74",
+   "file_date": "3 4 74",
+   "file_time": "",
+   "book": "153",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coquina Oil Corp",
+   "grantor": "Trantham, Fay L.",
+   "kind": "O&G Lse.",
+   "inst_date": "1 14 74",
+   "file_date": "3 11 74",
+   "file_time": "",
+   "book": "153",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Co.",
+   "grantor": "Trice, G. L.",
+   "kind": "Pur Grant",
+   "inst_date": "2 22 74",
+   "file_date": "3 21 74",
+   "file_time": "",
+   "book": "153",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Trantham, Fay L.",
+   "kind": "O&G Lse.",
+   "inst_date": "1 16 76",
+   "file_date": "2 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Victoria Barraza",
+   "grantor": "Trevino, et al, Reynaldo B.",
+   "kind": "W D",
+   "inst_date": "2 11 76",
+   "file_date": "3 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "674",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Victoria Barraza",
+   "grantor": "Trevino, et al, Albina B.",
+   "kind": "W D",
+   "inst_date": "2 11 76",
+   "file_date": "3 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "674",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kerr-McGee Corp",
+   "grantor": "Trice, et ux, Garland L.",
+   "kind": "Mining Lease",
+   "inst_date": "2 20 76",
+   "file_date": "7 29 76",
+   "file_time": "",
+   "book": "168",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timothy C. Boren, et ux",
+   "grantor": "Treadway, et al, Rosealla",
+   "kind": "W D",
+   "inst_date": "12 - 75",
+   "file_date": "10 25 76",
+   "file_time": "",
+   "book": "170",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber Oil Exploration Inc.",
+   "grantor": "Trenerry, et al, Walter N., Trustee",
+   "kind": "Convey.",
+   "inst_date": "7 1 76",
+   "file_date": "11 15 76",
+   "file_time": "",
+   "book": "170",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. J. Adams",
+   "grantor": "Trammell, et vir, Jodie Adams",
+   "kind": "Mc Deed",
+   "inst_date": "5 - 77",
+   "file_date": "6 9 77",
+   "file_time": "",
+   "book": "174",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Trice, G. L., dec'd",
+   "kind": "Probate",
+   "inst_date": "8 30 78",
+   "file_date": "9 1 78",
+   "file_time": "",
+   "book": "180",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Trevizo, Luzelva, Decl. In Re: Devisee",
+   "kind": "Affid",
+   "inst_date": "12 5 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "825",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37, Martin County, Texas. One line (Turnbow, et ux Clifford M. to Tom Brown, 1 12 76, filed 3 25 76, Book 167) is struck through and marked 'Error', so it was omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1240,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

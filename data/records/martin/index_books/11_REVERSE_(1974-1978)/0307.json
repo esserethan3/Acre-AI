@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 307,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pierce, et al, Billy",
+   "grantor": "J. Woodford Sale, Indiv, (Exp. del) See Record",
+   "kind": "Contract",
+   "inst_date": "2 21 74",
+   "file_date": "3 4 74",
+   "file_time": "",
+   "book": "153",
+   "page": "5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Pidan, et ux, Willern",
+   "grantor": "S. M. Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 20 74",
+   "file_date": "3 25 74",
+   "file_time": "",
+   "book": "153",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilon, et al, Jack",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pedes, et ux, Wilbern",
+   "grantor": "S M Wilkinson, et al",
+   "kind": "W.D.",
+   "inst_date": "9 27 74",
+   "file_date": "10 4 74",
+   "file_time": "",
+   "book": "157",
+   "page": "831",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pierce, et al, Charles, d/b/a Pierce Construction Co.",
+   "grantor": "Granville Graves, d/b/a Graves Plumbing Co., et al",
+   "kind": "MML",
+   "inst_date": "11 26 74",
+   "file_date": "12 2 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearson, Bruce J. (Trustee)",
+   "grantor": "Gladys Terrill, Indep. Exec., etc",
+   "kind": "Conv. & Assign",
+   "inst_date": "4 14 76",
+   "file_date": "5 3 76",
+   "file_time": "",
+   "book": "167",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilch, et al, Charles",
+   "grantor": "Parker & Parsley, Partnership, et al",
+   "kind": "Assign",
+   "inst_date": "6 1 76",
+   "file_date": "7 8 76",
+   "file_time": "",
+   "book": "168",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pierce, et ux, Charles R.",
+   "grantor": "Troy C. Pierce, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 18 77",
+   "file_date": "2 14 77",
+   "file_time": "",
+   "book": "172",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peavy, et al, Fletcher M.",
+   "grantor": "J. M. Yater, et al",
+   "kind": "W.D.",
+   "inst_date": "3 9 77",
+   "file_date": "3 16 77",
+   "file_time": "",
+   "book": "172",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peavy, et al, Gypsy Butler",
+   "grantor": "J. M. Yater, et al",
+   "kind": "W.D.",
+   "inst_date": "3 9 77",
+   "file_date": "3 16 77",
+   "file_time": "",
+   "book": "172",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pierce, et al, Charles R.",
+   "grantor": "Wayne Dickenson, atty-in-fact, et al, by agent +",
+   "kind": "MM+L",
+   "inst_date": "4 28 77",
+   "file_date": "5 6 77",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilch, et al, Charles",
+   "grantor": "Parker & Parsley, a partnership, et al",
+   "kind": "Assign",
+   "inst_date": "7 12 77",
+   "file_date": "7 14 77",
+   "file_time": "",
+   "book": "174",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilch, et al, Charles",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign",
+   "inst_date": "8 31 77",
+   "file_date": "9 2 77",
+   "file_time": "",
+   "book": "175",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilch, et al, Charles",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Correction Partial Assign",
+   "inst_date": "9 15 77",
+   "file_date": "9 19 77",
+   "file_time": "",
+   "book": "175",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickett, Lucia",
+   "grantor": "Gary D Henson, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 4 77",
+   "file_date": "11 4 77",
+   "file_time": "",
+   "book": "176",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilch, et al, Charles",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign",
+   "inst_date": "11 29 77",
+   "file_date": "12 5 77",
+   "file_time": "",
+   "book": "176",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilch, et al, Charles",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign",
+   "inst_date": "3 1 77",
+   "file_date": "12 21 77",
+   "file_time": "",
+   "book": "176",
+   "page": "600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilch, et al, Charles",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign",
+   "inst_date": "4 5 78",
+   "file_date": "4 11 78",
+   "file_time": "",
+   "book": "178",
+   "page": "580",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilch, et al, Charles",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign",
+   "inst_date": "6 20 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "154",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickett, et al, Roy",
+   "grantor": "Roy Pickett, et al",
+   "kind": "MM&L",
+   "inst_date": "9 21 78",
+   "file_date": "8 17 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "65",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index (P names). Handwriting is hard to read, so some names and dates are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2073,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

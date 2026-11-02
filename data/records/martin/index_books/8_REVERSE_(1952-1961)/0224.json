@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 224,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lanford, et al, H. C.",
+   "grantor": "Shirley Frazier",
+   "kind": "O,G+M Lse",
+   "inst_date": "8 4 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "36",
+   "remarks": "S/2 sec 24, B-35, T-1N, 324.7 acres"
+  },
+  {
+   "grantee": "Lanford, et al, H. C.",
+   "grantor": "C. B. Jones, et ux",
+   "kind": "O,G+M Lse",
+   "inst_date": "5 25 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "38",
+   "remarks": "S/2 sec 24, B-35, T-1N, 324.7 acres"
+  },
+  {
+   "grantee": "Landreth, et al, Geo. H. + Edward H.",
+   "grantor": "John M. Clark",
+   "kind": "Assign.",
+   "inst_date": "9 19 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landreth, et al, Harry H., Jr. + Mary Jane",
+   "grantor": "John M. Clark",
+   "kind": "Assign.",
+   "inst_date": "9 19 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langdon, Jacqueline H.",
+   "grantor": "Myron A. Smith",
+   "kind": "Min. D.",
+   "inst_date": "2 17 61",
+   "file_date": "10 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "361",
+   "remarks": "N/2 sec 65, B-A, B&C Sur., 300 acres"
+  },
+  {
+   "grantee": "Landreth, et al, Mary Jane + Harry H.",
+   "grantor": "John M. Clark",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 15 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "518",
+   "remarks": "NW/4 sec 30, B-36, T-1S"
+  },
+  {
+   "grantee": "Landreth, et al, Edward H.",
+   "grantor": "John M. Clark",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 15 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "518",
+   "remarks": "NW/4 sec 30, B-36, T-1S"
+  },
+  {
+   "grantee": "Landreath, et al, Edward H, Harry H Jr, Mary Jane & George H.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "see record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres, put in remarks. Handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 974,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

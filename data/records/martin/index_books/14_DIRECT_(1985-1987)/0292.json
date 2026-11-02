@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 292,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Guy Menzy",
+   "grantor": "Nuvlsok, etal, Dorothy Lee",
+   "kind": "OG+M L",
+   "inst_date": "10 23 87",
+   "file_date": "12 9 87",
+   "file_time": "",
+   "book": "291",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy Menzy, etal",
+   "grantor": "Nuvlsok, etal, Dorothy Lee",
+   "kind": "Lease Rates D/D ?",
+   "inst_date": "10 23 87",
+   "file_date": "12 9 87",
+   "file_time": "",
+   "book": "291",
+   "page": "294",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Only two lines are filled in. The grantor surname is hard to read (appears as Nuvlsok/Nuvlook, etal). The kind of instrument on line 2 is a small, cramped, partly illegible handwritten note (appears to include 'Lease'). The Description column reads 'See Record' on both lines. The No. of Acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 371,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

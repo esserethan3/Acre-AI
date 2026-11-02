@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 126,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Feather, V.G.",
+   "grantor": "Wayne Dickson, et ux",
+   "kind": "OG&ML",
+   "inst_date": "2 2 70",
+   "file_date": "2 23 70",
+   "file_time": "",
+   "book": "124",
+   "page": "262",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feather, et al, V.G.",
+   "grantor": "D.O. Huddleston, et ux",
+   "kind": "Assign. Overriding Roy. etc",
+   "inst_date": "6 9 70",
+   "file_date": "7 6 70",
+   "file_time": "",
+   "book": "127",
+   "page": "470",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feather, V.G.",
+   "grantor": "John L. Cox",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "7 21 70",
+   "file_date": "7 38 70",
+   "file_time": "",
+   "book": "128",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feather, William L.",
+   "grantor": "V.G. Feather, et ux",
+   "kind": "Assign. Bad Pay",
+   "inst_date": "11 18 70",
+   "file_date": "11 20 70",
+   "file_time": "",
+   "book": "131",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feather, William L.",
+   "grantor": "V.G. Feather, et ux",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "1 4 71",
+   "file_date": "1 7 71",
+   "file_time": "",
+   "book": "132",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Field, A.H.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "5 3 73",
+   "file_date": "5 24 73",
+   "file_time": "",
+   "book": "148",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feather, et al, V.G.",
+   "grantor": "D.O. Huddleston",
+   "kind": "Assign. O.R.",
+   "inst_date": "9 10 73",
+   "file_date": "9 14 73",
+   "file_time": "",
+   "book": "149",
+   "page": "646",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17. Heading: Reverse General Index to Deeds - Martin County, Texas. The description of land column reads 'See Record' on every line, which is placed in remarks. No time column is filled in. Kind-of-instrument entries are small and hard to read, so those are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 782,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

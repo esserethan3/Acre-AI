@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 248,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manson, Hugh",
+   "grantor": "J.E. Connelly d/b/a Connelly Oil Co",
+   "kind": "Assign.",
+   "inst_date": "5 8 63",
+   "file_date": "5 27 63",
+   "file_time": "",
+   "book": "92",
+   "page": "439",
+   "remarks": "1/32 int. in Sec. 16, Blk 34, T-1-N"
+  },
+  {
+   "grantee": "Manning, et ux, James S., Jr.",
+   "grantor": "Federal Housing Commission",
+   "kind": "Rel. M&M",
+   "inst_date": "2 6 63",
+   "file_date": "6 27 63",
+   "file_time": "",
+   "book": "MML 5",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, et al, J. S.",
+   "grantor": "O.E. Hamlin",
+   "kind": "Rel. Lien",
+   "inst_date": "7 3 63",
+   "file_date": "7 12 63",
+   "file_time": "",
+   "book": "93",
+   "page": "156",
+   "remarks": "10 acs. out of W\u00bd, Sec. 23, Blk 36, T-1-S"
+  },
+  {
+   "grantee": "Manning, et ux, J. S.",
+   "grantor": "Marathon Oil Co, et al",
+   "kind": "Release",
+   "inst_date": "2 11 64",
+   "file_date": "3 16 64",
+   "file_time": "",
+   "book": "40",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, et al, J. S.",
+   "grantor": "Atlantic Ref. Co.",
+   "kind": "Rel. R&GL",
+   "inst_date": "6 8 64",
+   "file_date": "7 8 64",
+   "file_time": "",
+   "book": "40",
+   "page": "362",
+   "remarks": "See (Vol. 30, Page 601)"
+  },
+  {
+   "grantee": "Manning, a Widow, Corene",
+   "grantor": "Joe Alex Haggard, et al",
+   "kind": "W.D.",
+   "inst_date": "7 14 64",
+   "file_date": "7 17 64",
+   "file_time": "",
+   "book": "96",
+   "page": "176",
+   "remarks": "Lot 5, in NW\u00bd of B\"E\" in N. Stanton from Marienfield, 24"
+  },
+  {
+   "grantee": "Manning, et ux, J. S., Jr.",
+   "grantor": "Allied Concord Finance",
+   "kind": "Release",
+   "inst_date": "1 25 65",
+   "file_date": "2 2 65",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, Corene",
+   "grantor": "Pioneer Builders, Inc.",
+   "kind": "W.D.",
+   "inst_date": "3 31 65",
+   "file_date": "4 1 65",
+   "file_time": "",
+   "book": "98",
+   "page": "174",
+   "remarks": "S\u00bd of E\u00bd of B\"E\", N. Stanton addn. to City of Stanton, Martin Co."
+  },
+  {
+   "grantee": "Mancill, et al, Jerry Eugene",
+   "grantor": "M.M. Mancill, et ux",
+   "kind": "Min. + Roy. Deed",
+   "inst_date": "5 25 65",
+   "file_date": "5 27 65",
+   "file_time": "",
+   "book": "98",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mancill, et al, James Thornton",
+   "grantor": "M.M. Mancill, et ux",
+   "kind": "Min. + Roy. Deed",
+   "inst_date": "5 25 65",
+   "file_date": "5 27 65",
+   "file_time": "",
+   "book": "98",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mancill, et al, Billy Kirk",
+   "grantor": "M.M. Mancill, et ux",
+   "kind": "Min. + Roy. Deed",
+   "inst_date": "5 25 65",
+   "file_date": "5 27 65",
+   "file_time": "",
+   "book": "98",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, et al, Ina Corene",
+   "grantor": "Paul K. Jones, et ux",
+   "kind": "Royalty Deed",
+   "inst_date": "9 28 65",
+   "file_date": "10 1 65",
+   "file_time": "",
+   "book": "99",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mancill, et al, M.M.",
+   "grantor": "Continental Oil Co.",
+   "kind": "Release",
+   "inst_date": "12 29 67",
+   "file_date": "1 11 68",
+   "file_time": "",
+   "book": "45",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mancill, et al, Jerry E.",
+   "grantor": "Estate of Russell Maguire, et al",
+   "kind": "Release",
+   "inst_date": "1 29 68",
+   "file_date": "3 7 68",
+   "file_time": "",
+   "book": "45",
+   "page": "449",
+   "remarks": "NE/4 Sec. 41, Blk 34, T-3N; 160 acres"
+  }
+ ],
+ "notes": "Page 19, Reverse General Index to Deeds, Martin County, Texas. Grantee index (Man-/Manc- entries). Handwritten; no filing times. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1611,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

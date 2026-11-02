@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 343,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Connally Oil Co., Inc.",
+   "grantor": "Penrose, etal, Neville G.",
+   "kind": "assign.",
+   "inst_date": "6 1 67",
+   "file_date": "8 24 67",
+   "file_time": "",
+   "book": "107",
+   "page": "489",
+   "remarks": "Part sec 27, Blk-37, T-1S"
+  },
+  {
+   "grantee": "Richard S. Anderson, Inc.",
+   "grantor": "Penrose, etal, Neville G.",
+   "kind": "assign.",
+   "inst_date": "6 1 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Stanton, Texas",
+   "grantor": "Pinkerton, etux, O.K. Henry",
+   "kind": "R/W Easement",
+   "inst_date": "7 18 67",
+   "file_date": "9 11 67",
+   "file_time": "",
+   "book": "108",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes Morgan",
+   "grantor": "Pinkerton, et ux, Henry",
+   "kind": "W.D.",
+   "inst_date": "10 31 67",
+   "file_date": "10 31 67",
+   "file_time": "",
+   "book": "109",
+   "page": "327",
+   "remarks": "Lots 1, 2, 3+4, Blk 63, O.T. Stanton"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, Tex.",
+   "grantor": "Pinkerton, etal, Charlie",
+   "kind": "assign. M+M X",
+   "inst_date": "10 20 67",
+   "file_date": "11 1 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, Tex.",
+   "grantor": "Pinkerton, etal, Henry",
+   "kind": "assign. M+M X",
+   "inst_date": "10 20 67",
+   "file_date": "11 1 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. E. Dashiell, etux",
+   "grantor": "Pinkerton, H.P.",
+   "kind": "Release",
+   "inst_date": "11 14 67",
+   "file_date": "11 15 67",
+   "file_time": "",
+   "book": "110",
+   "page": "25",
+   "remarks": "Lot 14, + S/2 Lot 15, Blk-49, O.T. Stanton"
+  },
+  {
+   "grantee": "Connally Oil Company, Inc.",
+   "grantor": "Penrose, etal, Neville G.",
+   "kind": "assign.",
+   "inst_date": "11 27 67",
+   "file_date": "1 13 68",
+   "file_time": "",
+   "book": "110",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, Tex. etal",
+   "grantor": "Pinkerton, etal, O.K. Henry",
+   "kind": "M+M L",
+   "inst_date": "2 19 67",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urban Renewal Agency of the City of Stanton, Texas",
+   "grantor": "Pinkerton, etal, J. H.",
+   "kind": "W.D.",
+   "inst_date": "4 15 68",
+   "file_date": "4 22 68",
+   "file_time": "",
+   "book": "112",
+   "page": "197",
+   "remarks": "Lot 1, Blk-1, Billington Addit, Stanton"
+  },
+  {
+   "grantee": "J. P. Strand",
+   "grantor": "Pinkerton, etal, Rachel",
+   "kind": "W.D.",
+   "inst_date": "12 5 68",
+   "file_date": "12 12 68",
+   "file_time": "",
+   "book": "117",
+   "page": "287",
+   "remarks": "N/2 sec 7, Blk-36, T-1S"
+  }
+ ],
+ "notes": "Page 73, Direct General Index to Deeds, Martin County, Texas. First line (Pinkerton, Henry to Midland Savings Association, assign. M+M, 8 15 67, filed 8 16 67, MM 6 449) is struck through and omitted. Handwritten 'Unor QS' notation near it.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1338,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

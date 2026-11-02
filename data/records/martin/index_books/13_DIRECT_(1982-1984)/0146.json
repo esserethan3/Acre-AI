@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 146,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Conquest Exploration Co.",
+   "grantor": "Dill, H. Wayne",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "8 13 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conquest Exploration Co.",
+   "grantor": "Dill, H. Wayne",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "7 30 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Binzel, et al, Frank",
+   "kind": "Ratif. Agree.",
+   "inst_date": "8 8 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Binzel, et al, Carol",
+   "kind": "Ratif. Agree.",
+   "inst_date": "8 8 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Binzel, et al, Marsha Elaine",
+   "kind": "Ratif. Agree.",
+   "inst_date": "8 8 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clark S. Hamilton, et ux",
+   "grantor": "Gibson, Ruth",
+   "kind": "Corr. M.D.",
+   "inst_date": "3 18 81",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "Gibson, et al, George",
+   "kind": "Release O&G Lse.",
+   "inst_date": "3 16 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "Gibson, et al, Randall",
+   "kind": "Release O&G Lse.",
+   "inst_date": "3 16 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "Gibson, et al, Richard C.",
+   "kind": "Release O&G Lse.",
+   "inst_date": "3 16 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Corp., et al",
+   "grantor": "Gipset, et al, Joe N., Partner",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Binzel, et al, Frank",
+   "kind": "Ratif. Agree.",
+   "inst_date": "8 8 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Binzel, et al, Franklin Carl",
+   "kind": "Ratif. Agree.",
+   "inst_date": "8 8 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Dillum, Brenda Hazlewood, et vir & Co.",
+   "kind": "Affid.",
+   "inst_date": "11 7 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holly Energy, Inc.",
+   "grantor": "Gibson, et ux, Francis L.",
+   "kind": "O&G M Lse.",
+   "inst_date": "8 24 83",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Elrod, et al",
+   "grantor": "Gibson, et al, George R.",
+   "kind": "Partial Rel. O&G Lse.",
+   "inst_date": "11 9 84",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradley S. Schlachter",
+   "grantor": "Gibbs, et al, Cora Lee",
+   "kind": "O&G M Lse.",
+   "inst_date": "9 25 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "523",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 35. Grantor surname/given name columns. Remaining lines blank. Handwriting is difficult, so some names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1696,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

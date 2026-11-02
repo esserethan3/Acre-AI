@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 251,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McGregor, et al, Dan R.",
+   "grantor": "Enercap Resources, Inc.",
+   "kind": "Partial assign. O/R",
+   "inst_date": "1 13 88",
+   "file_date": "1 19 88",
+   "file_time": "",
+   "book": "293",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGregor, Anne M., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Last Will + Testament",
+   "inst_date": "4 26 88",
+   "file_date": "6 6 88",
+   "file_time": "",
+   "book": "298",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGregor, etal, Dan R.",
+   "grantor": "Rosewood Resources Inc, etal",
+   "kind": "Assign O&G",
+   "inst_date": "5 28 87",
+   "file_date": "9 1 88",
+   "file_time": "",
+   "book": "301",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGregor, et al, Dan R.",
+   "grantor": "Rosewood Resources Inc, etal",
+   "kind": "Assign O&GL",
+   "inst_date": "5 23 88",
+   "file_date": "2 9 89",
+   "file_time": "",
+   "book": "305",
+   "page": "815",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGarity, Mike",
+   "grantor": "M-T Petroleum, Inc.",
+   "kind": "Assign",
+   "inst_date": "2 1 89",
+   "file_date": "4 12 89",
+   "file_time": "",
+   "book": "307",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGann, C.M.",
+   "grantor": "Union Oil Co. of Calif, etal",
+   "kind": "Surrender O&GL",
+   "inst_date": "11 19 89",
+   "file_date": "5 23 89",
+   "file_time": "",
+   "book": "309",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mc-Gann, G.M.",
+   "grantor": "Union oil Co. of Calif, etal",
+   "kind": "Surrender O&GL",
+   "inst_date": "4 19 89",
+   "file_date": "5 23 89",
+   "file_time": "",
+   "book": "309",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, James L., et al",
+   "grantor": "Mamie J. McGilvray, et al",
+   "kind": "Agreement to Partition Com Prop",
+   "inst_date": "6 1 89",
+   "file_date": "6 2 89",
+   "file_time": "",
+   "book": "309",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, Mamie J., et al",
+   "grantor": "Mamie J. McGilvray, et al",
+   "kind": "Agreement to Partition Comm. Prop.",
+   "inst_date": "6 1 89",
+   "file_date": "6 2 89",
+   "file_time": "",
+   "book": "309",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, etal, James L.",
+   "grantor": "Mamie J. McGilvray, etal",
+   "kind": "Agreement to Partition Comm. Property",
+   "inst_date": "7 28 89",
+   "file_date": "7 31 89",
+   "file_time": "",
+   "book": "310",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, etal, Mamie J.",
+   "grantor": "Mamie J. McGilvray, etal",
+   "kind": "Agreement to Partition Comm. Property",
+   "inst_date": "7 28 89",
+   "file_date": "7 31 89",
+   "file_time": "",
+   "book": "310",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, etal, Mamie J.",
+   "grantor": "James L. McGilvray, etal",
+   "kind": "Partition Deed",
+   "inst_date": "7 28 89",
+   "file_date": "7 31 89",
+   "file_time": "",
+   "book": "310",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, etal, James L.",
+   "grantor": "James L. McGilvray, etal",
+   "kind": "Partition Deed",
+   "inst_date": "7 28 89",
+   "file_date": "7 31 89",
+   "file_time": "",
+   "book": "310",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGraw, Kyle A.",
+   "grantor": "Greg McCabe",
+   "kind": "C/C Partial Assign.",
+   "inst_date": "8 1 89",
+   "file_date": "8 3 89",
+   "file_time": "",
+   "book": "311",
+   "page": "6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGee, etal, James M., Trustee",
+   "grantor": "JMW Resources, Inc.",
+   "kind": "Removal of Trust, Eappt of Sub. Trustee",
+   "inst_date": "9 12 89",
+   "file_date": "9 12 89",
+   "file_time": "",
+   "book": "312",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, etal, M.J.",
+   "grantor": "Edward M. Ivre, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 6 89",
+   "file_date": "12 13 89",
+   "file_time": "",
+   "book": "315",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGraw, Kyle A.",
+   "grantor": "Greg McCabe",
+   "kind": "Partial Assignment cash",
+   "inst_date": "1 1 90",
+   "file_date": "2 19 90",
+   "file_time": "",
+   "book": "317",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGregor, et ux, Johnny W.",
+   "grantor": "James E. Wheeler, et ux",
+   "kind": "Cash Warranty Deed",
+   "inst_date": "2 26 90",
+   "file_date": "3 5 90",
+   "file_time": "",
+   "book": "317",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mc Gilvray, M.J.",
+   "grantor": "Maude Hewitt",
+   "kind": "W.D.",
+   "inst_date": "3 22 90",
+   "file_date": "3 22 90",
+   "file_time": "",
+   "book": "318",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGregor, et al, Dan R.",
+   "grantor": "Rosewood Resources Inc, etal",
+   "kind": "Assign O&G",
+   "inst_date": "9 2 89",
+   "file_date": "6 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGibbon, et al, K.H.",
+   "grantor": "K.H. McGibbon, et al",
+   "kind": "Amendment to OG&ML",
+   "inst_date": "11 19 90",
+   "file_date": "11 28 90",
+   "file_time": "",
+   "book": "324",
+   "page": "675",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Mc-G. The 'Description of Land' column holds 'See Record'; it is placed in remarks. The 19th line (McGilvray / Maude Hewitt) is faint and partly illegible, so its values are best guesses. No lines are struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2271,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

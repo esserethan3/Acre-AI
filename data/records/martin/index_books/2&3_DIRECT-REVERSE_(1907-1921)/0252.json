@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 252,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. A. Harris",
+   "grantor": "Mashburn, J. C. et ux",
+   "kind": "W. D.",
+   "inst_date": "March 4 1921",
+   "file_date": "May 17 1921",
+   "file_time": "8 a.m.",
+   "book": "19",
+   "page": "228",
+   "remarks": "W/2 sec no 5, Blk 36 Twp 1-S, 300 acres out of sec"
+  },
+  {
+   "grantee": "Earl Bryant",
+   "grantor": "Matthews, R. D.",
+   "kind": "W. D.",
+   "inst_date": "July 26 1920",
+   "file_date": "June 27 1921",
+   "file_time": "10 a.m.",
+   "book": "19",
+   "page": "244",
+   "remarks": "No 6 - B & C Sur"
+  },
+  {
+   "grantee": "A. L. Tarrant",
+   "grantor": "Miller, Lillian",
+   "kind": "R.V.L.",
+   "inst_date": "Oct 12 1920",
+   "file_date": "Aug 6 1921",
+   "file_time": "1:05 P.M.",
+   "book": "19",
+   "page": "333-4",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "R. W. Crayton",
+   "grantor": "Marshall, S. C. et ux",
+   "kind": "W. D.",
+   "inst_date": "July 30 1921",
+   "file_date": "Aug 20 1921",
+   "file_time": "4:15 P.M.",
+   "book": "19",
+   "page": "348-9",
+   "remarks": "Part of Sec No 22, Blk 36, Twp 1-S"
+  },
+  {
+   "grantee": "Hadie Montgomery",
+   "grantor": "Montgomery, W. B. et ux",
+   "kind": "W. D.",
+   "inst_date": "Oct 28 1921",
+   "file_date": "Nov 21 1921",
+   "file_time": "9 a.m.",
+   "book": "15",
+   "page": "620",
+   "remarks": "Blk No 5 1st addition Stanton"
+  },
+  {
+   "grantee": "Hadie Montgomery",
+   "grantor": "Montgomery, W. B. et ux",
+   "kind": "W. D.",
+   "inst_date": "Oct 28 1921",
+   "file_date": "Nov 21 1921",
+   "file_time": "9:05 a.m.",
+   "book": "15",
+   "page": "621",
+   "remarks": "Blk No 4 1st addition Stanton"
+  },
+  {
+   "grantee": "W. C. McClaire",
+   "grantor": "Martin County",
+   "kind": "W. D.",
+   "inst_date": "Nov 11 1921",
+   "file_date": "Nov 25 1921",
+   "file_time": "3 P.M.",
+   "book": "15",
+   "page": "622",
+   "remarks": "See Deed Record, S/2 of Sec 47"
+  },
+  {
+   "grantee": "E. R. Gates",
+   "grantor": "Miles, W. H. et vir",
+   "kind": "Tr. & L.",
+   "inst_date": "Nov 22 1921",
+   "file_date": "Dec 6 1921",
+   "file_time": "8 a.m.",
+   "book": "19",
+   "page": "423",
+   "remarks": "Blk 36 Twp 4-N"
+  }
+ ],
+ "notes": "Page headed GENERAL INDEX OF DEEDS\u2014Direct. Remaining lines blank. Some readings of descriptions and Book numbers are uncertain (e.g., 15 vs 19).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1016,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

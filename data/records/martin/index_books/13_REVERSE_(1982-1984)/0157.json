@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 157,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First Nat'l Bank Big Spring, Tex.",
+   "grantor": "Florence Marie Hall",
+   "kind": "R/Order",
+   "inst_date": "6 12 84",
+   "file_date": "10 9 84",
+   "file_time": "",
+   "book": "246",
+   "page": "399",
+   "remarks": "See Record; Ratification"
+  },
+  {
+   "grantee": "First Nat'l Bank Lubbock, et al (TX, Trustee, etc.)",
+   "grantor": "First Nat'l Bank, Lubbock, et al (TX, Trustee)",
+   "kind": "R/Order Cancel.",
+   "inst_date": "10 3 84",
+   "file_date": "10 11 84",
+   "file_time": "",
+   "book": "242",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ferguson & Bosworth, et al",
+   "grantor": "Ferguson & Bosworth, et al",
+   "kind": "Cancel assign.",
+   "inst_date": "4 2 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B Energy Inc. De Partners",
+   "grantor": "Ferguson & Bosworth",
+   "kind": "Cancel assign.",
+   "inst_date": "4 2 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Big Spring, Tex.",
+   "grantor": "James F. Pope",
+   "kind": "Transfer of Lien",
+   "inst_date": "10 22 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank Big Spring, et al",
+   "grantor": "Louise McAdams Lewis",
+   "kind": "R/Order",
+   "inst_date": "5 31 84",
+   "file_date": "10 26 84",
+   "file_time": "",
+   "book": "247",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Deposit Insurance Corporation et al",
+   "grantor": "Brazos 1983-A Joint Venture et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Deposit Ins. Corporation et al",
+   "grantor": "Brazos 1983-A Joint Venture et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Deposit Insurance Corporation et al",
+   "grantor": "Brazos 1983-A Joint Venture et al",
+   "kind": "Assign of O+GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank Stanton, Tex.",
+   "grantor": "R.W. Haislip",
+   "kind": "Transfer Lien",
+   "inst_date": "11 20 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank Midland, Trustee, et al",
+   "grantor": "Saxon Oil Co, et al",
+   "kind": "Rel of O&G+ML",
+   "inst_date": "10 24 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "134",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank Stanton, Tex, et al",
+   "grantor": "Gordon Stone, et al",
+   "kind": "Designation of Depositary & Ratification & Rental R/Order",
+   "inst_date": "10 12 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Bankers Trust, et al",
+   "grantor": "Robert D. Owen et al",
+   "kind": "Contract for Improvement (with taxing Lien)",
+   "inst_date": "11 7 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fields-Newton International, Inc.",
+   "grantor": "T.S. Fields, et al",
+   "kind": "W.D.",
+   "inst_date": "11 15 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Baptist Church, Stanton, Tex.",
+   "grantor": "City of Stanton, Tex.",
+   "kind": "Deed",
+   "inst_date": "11 12 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank Midland, Trustee Sub-Co-",
+   "grantor": "Robert B Holt et al",
+   "kind": "Commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 101 handwritten at top left. Grantee given as one combined column on this page (surname and given name columns not separated). Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1804,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

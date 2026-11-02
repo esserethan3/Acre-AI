@@ -1,0 +1,57 @@
+[
+ {
+  "title": "1948: a fractional mineral interest in the N/2 and SW/4 of Sections 69 and 70",
+  "quote": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals",
+  "page_id": "Sd0bc7721521a#p247",
+  "why": "The minerals under the north half and southwest quarter of Section 70 were divided into undivided fractional interests in 1948, sold with the same lands of Section 69. It is what the deed conveyed in 1948, not who owns the minerals today.",
+  "doc_id": "Sd0bc7721521a:d0162",
+  "lines": [
+   9
+  ],
+  "check": "Assistant visual check (Claude) against the page image; not human review, 2026-10-16"
+ },
+ {
+  "title": "1966: the N/2 and SW/4 of Section 70 leased to Pan American Petroleum Corporation",
+  "quote": "N/2 and SW/4 Section 70, Block B, Bauer & Cockrell Survey",
+  "page_id": "S34be2e87f4b1#p162",
+  "why": "One of the 1966 leases the index names on the same 480 acres, each from a different lessor, all to Pan American. A recorded lease does not show that the lease is in force today.",
+  "doc_id": "S34be2e87f4b1:d0098",
+  "lines": [
+   39
+  ],
+  "check": "Assistant visual check (Claude) against the page image; not human review, 2026-10-16"
+ },
+ {
+  "title": "The lease's royalty on oil: one-eighth",
+  "quote": "on oil, one-eighth of that produced and saved from said land",
+  "page_id": "S34be2e87f4b1#p162",
+  "why": "The royalty this lease reserved to its lessor, as the form states it; it says nothing about the share any lessor held or what was produced.",
+  "doc_id": "S34be2e87f4b1:d0098",
+  "lines": [
+   49
+  ],
+  "check": "Assistant visual check (Claude) against the page image; not human review, 2026-10-16"
+ },
+ {
+  "title": "1948: the SW/4 of Section 70 leased for a primary term of ten years",
+  "quote": "South West Quarter (SW1/4) of Section Seventy (70), Block B, of the Bauer & Cockrell Survey",
+  "page_id": "S2b5bd41d2f0e#p154",
+  "why": "A lease of the southwest quarter alone, made in September 1948, a month before the mineral deeds of the same quarter; its term ran ten years and as long after as oil, gas or other mineral was produced. It is what was recorded in 1948, not the lease's status today.",
+  "doc_id": "S2b5bd41d2f0e:d0084",
+  "lines": [
+   43
+  ],
+  "check": "Assistant visual check (Claude) against the page image; not human review, 2026-10-16"
+ },
+ {
+  "title": "1958: the 1948 lease of the SW/4 released",
+  "quote": "a certain oil and gas lease, dated September 13, 1948 ... recorded in volume 15 at page 154 of the Oil & Gas records",
+  "page_id": "Sccf9f3b76fea#p23",
+  "why": "The release names the lease it releases by date and by volume and page, and describes the same quarter section, so the citation ties the two instruments together. It shows that lease released as of October 1958; it says nothing about leases made later.",
+  "doc_id": "Sccf9f3b76fea:d0019",
+  "lines": [
+   10
+  ],
+  "check": "Assistant visual check (Claude) against the page image; not human review, 2026-10-16"
+ }
+]

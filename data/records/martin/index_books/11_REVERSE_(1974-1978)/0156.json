@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 156,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Graves, Roger D.",
+   "grantor": "R.C. West, Jr.",
+   "kind": "Release of Lien",
+   "inst_date": "6 28 78",
+   "file_date": "8 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Granatelli, etal, Anthony",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign.",
+   "inst_date": "3 24 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Granatelli, etal, Joseph",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign.",
+   "inst_date": "3 24 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Granatelli, etal, Anthony",
+   "grantor": "Henry Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "4 19 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Granatelli, etal, Joseph",
+   "grantor": "Henry Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "4 19 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, Granville",
+   "grantor": "A. D. Blackwell",
+   "kind": "W.D.",
+   "inst_date": "9 21 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, Granville",
+   "grantor": "Dan Blackwell",
+   "kind": "W.D.",
+   "inst_date": "9 21 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Griffith, etal, H.E.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Partial Assign.",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Griffith, etal, Rose Jean",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Partial Assign.",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, etux, Granville",
+   "grantor": "First Nat'l Bank, Stanton, Tex.",
+   "kind": "Rel. of Lien",
+   "inst_date": "10 24 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, etal, Walter",
+   "grantor": "Granville Graves, etal",
+   "kind": "M&M",
+   "inst_date": "9 25 78",
+   "file_date": "11 8 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, etal, Granville",
+   "grantor": "Granville Graves, etal",
+   "kind": "M&M",
+   "inst_date": "9 25 78",
+   "file_date": "11 8 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grunbaw, etal, David C.",
+   "grantor": "David C. Grunbaw, etal",
+   "kind": "M&M",
+   "inst_date": "11 1 78",
+   "file_date": "11 10 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, etux, Granville",
+   "grantor": "First Nat'l Bank, Stanton, TX",
+   "kind": "Release",
+   "inst_date": "11 14 78",
+   "file_date": "11 14 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Granville",
+   "grantor": "Danny Neil Fryar, et al",
+   "kind": "Builders M&L Con.",
+   "inst_date": "11 2 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gravel, Marion Davidson",
+   "grantor": "James E. DeLoach, et al Trustee",
+   "kind": "Deed",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gregg, et al Saunders, and Co-exec.",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min. D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Granville",
+   "grantor": "Rodger E. Burch, et al",
+   "kind": "M&M",
+   "inst_date": "11 28 78",
+   "file_date": "12 14 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "131",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 45 handwritten at top left. Remaining lines blank. Handwriting is hard to read in places, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1851,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 238,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mitchell, et ux, Myrl D.",
+   "grantor": "S. J. Foreman",
+   "kind": "Warranty Deed",
+   "inst_date": "3 11 81",
+   "file_date": "8 6 81",
+   "file_time": "",
+   "book": "209",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, James",
+   "grantor": "Eulane Scott",
+   "kind": "Ratif. & Lease O&G",
+   "inst_date": "6 29 81",
+   "file_date": "8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mazyck, et al, Walter H.",
+   "grantor": "D&H Production, Inc.",
+   "kind": "Assignment O&G Working Interest",
+   "inst_date": "7 31 81",
+   "file_date": "8 20 81",
+   "file_time": "",
+   "book": "209",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, James H.",
+   "grantor": "James H. Mitchell, et al",
+   "kind": "O&G L",
+   "inst_date": "6 13 81",
+   "file_date": "8 27 81",
+   "file_time": "",
+   "book": "210",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, James",
+   "grantor": "Beth Ann DuBose Sprayberry, dec'd",
+   "kind": "Amend of O&G L",
+   "inst_date": "8 6 81",
+   "file_date": "9 3 81",
+   "file_time": "",
+   "book": "210",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, James",
+   "grantor": "John A. Singleton, et ux",
+   "kind": "Amend of O&G L",
+   "inst_date": "8 6 81",
+   "file_date": "9 3 81",
+   "file_time": "",
+   "book": "210",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mazyck, Roland P.",
+   "grantor": "Myrtle Mazyck Slement, their",
+   "kind": "W.D.",
+   "inst_date": "9 3 81",
+   "file_date": "9 9 81",
+   "file_time": "",
+   "book": "210",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, etal, J. T.",
+   "grantor": "Jack O. McCall Trustee",
+   "kind": "Assignment O G M L",
+   "inst_date": "9 16 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, etal, James",
+   "grantor": "C. B. Singleton, et ux",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 1 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, James",
+   "grantor": "Beth Ann DuBose Sprayberry, et al",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 8 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, James",
+   "grantor": "John A. Singleton, et ux",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 10 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "642",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, James",
+   "grantor": "Clara Onetta Hightower, Trustee, et al",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 8 81",
+   "file_date": "10 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, etal, Myrl D.",
+   "grantor": "Myrl D. Mitchell, et al",
+   "kind": "Contract Sale & Purchase",
+   "inst_date": "7 1 81",
+   "file_date": "10 13 81",
+   "file_time": "",
+   "book": "211",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, Albert K., and 4",
+   "grantor": "Cimarron Petroleum Co., Inc., et al",
+   "kind": "Amend Agr.",
+   "inst_date": "8 27 81",
+   "file_date": "10 15 81",
+   "file_time": "",
+   "book": "211",
+   "page": "220",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Handwritten, hard to read in places; grantee surnames of rows 3, 7 and 14 uncertain (Mazyck/Mitchell/Mitcalfe). No file times column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1545,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

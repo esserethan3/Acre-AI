@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 238,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Lone Pilgrim Primitive Baptist Church",
+   "grantee": "The Public",
+   "kind": "Resolution",
+   "inst_date": "8 16 77",
+   "file_date": "8 19 77",
+   "file_time": "",
+   "book": "175",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee",
+   "grantee": "The Permian Corp",
+   "kind": "Ease.",
+   "inst_date": "8 1 77",
+   "file_date": "9 6 77",
+   "file_time": "",
+   "book": "175",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee",
+   "grantee": "The Permian Corp",
+   "kind": "Ease.",
+   "inst_date": "8 1 77",
+   "file_date": "9 6 77",
+   "file_time": "",
+   "book": "175",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "grantee": "The Permian Corp",
+   "kind": "Ease.",
+   "inst_date": "8 1 77",
+   "file_date": "9 6 77",
+   "file_time": "",
+   "book": "175",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lenorah Hot Oil Service Inc.",
+   "grantee": "Myrl D. Mitchell",
+   "kind": "WD",
+   "inst_date": "9 6 77",
+   "file_date": "9 9 77",
+   "file_time": "",
+   "book": "175",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Love Oil Co. Inc.",
+   "grantee": "James Bellomy",
+   "kind": "OC",
+   "inst_date": "9 14 77",
+   "file_date": "9 27 77",
+   "file_time": "",
+   "book": "175",
+   "page": "534",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Lamesa, Tx",
+   "grantee": "Lamesa Fed Savings & Loan Assoc.",
+   "kind": "Transfer Mechanics Lien Assign",
+   "inst_date": "1 12 78",
+   "file_date": "1 23 78",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank",
+   "grantee": "Lamesa Nat'l Bank, Trustee",
+   "kind": "Assign of Lien",
+   "inst_date": "2 20 78",
+   "file_date": "3 14 78",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "L&M Builders, Inc.",
+   "grantee": "Federal Land Bank of Houston",
+   "kind": "Transfer Assign",
+   "inst_date": "4 24 78",
+   "file_date": "4 25 78",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee",
+   "grantee": "The Permian Corp",
+   "kind": "Easement",
+   "inst_date": "5 10 78",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "grantee": "The Permian Corp",
+   "kind": "Easement",
+   "inst_date": "5 10 78",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lone Star Building Centers (Southwestern, Inc) et al",
+   "grantee": "Lone Star Building Centers (Southwestern, Inc) et al",
+   "kind": "M&M",
+   "inst_date": "7 26 78",
+   "file_date": "7 26 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "grantee": "The Permian Corp",
+   "kind": "Easement",
+   "inst_date": "5 10 78",
+   "file_date": "8 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "403",
+   "remarks": "See Record; RE"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee",
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "kind": "R/W Ease",
+   "inst_date": "3 1 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee",
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "kind": "R/W Ease",
+   "inst_date": "3 1 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "kind": "R/W Ease",
+   "inst_date": "3 1 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "kind": "R/W Ease",
+   "inst_date": "3 1 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "615",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 99 of Direct General Index to Deeds, Martin County, Texas. Grantor not split into surname/given columns. Remaining lines blank. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1849,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 186,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. E. Floyd",
+   "grantor": "Hanson, etal, B.E.",
+   "kind": "Deed",
+   "inst_date": "12 27 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "860",
+   "remarks": "Description of land: Su Reed (uncertain reading)"
+  }
+ ],
+ "notes": "Page headed 'DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas', page number 53 at top right. Only one line is filled in; the rest are blank. The kind of instrument is hard to read and is probably 'Deed'. The page has no filing time column, so file_time is empty. The No. of Acres or Lot or Blk column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 243,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

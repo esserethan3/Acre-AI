@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 172,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Hyatt, Robert A.",
+   "kind": "Oil Lease",
+   "inst_date": "1 16 78",
+   "file_date": "2 1 78",
+   "file_time": "",
+   "book": "177",
+   "page": "364",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gwendolyn Weiner Oil Properties, et al",
+   "grantor": "Hightower, et al, Jack D.",
+   "kind": "Assign",
+   "inst_date": "2 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gwendolyn Weiner Oil Properties, et al",
+   "grantor": "Hightower, et al, Jack D.",
+   "kind": "Assign",
+   "inst_date": "2 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John A. Hill, et al",
+   "grantor": "Hill, et al, John A.",
+   "kind": "Assign O&G L",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "178",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John A. Hill, et al",
+   "grantor": "Hill, et al, John A.",
+   "kind": "Assign O&G L",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "178",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John A. Hill, et al",
+   "grantor": "Hill, et al, John A.",
+   "kind": "Assign O&G L",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "178",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Perry R. Bass, et al",
+   "grantor": "Hightower, et al, Jack D.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 25 77",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scharbauer Cattle Co.",
+   "grantor": "Hill, et al, Wiley C., atty-in-fact",
+   "kind": "Partial Release",
+   "inst_date": "5 25 78",
+   "file_date": "6 19 78",
+   "file_time": "",
+   "book": "179",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Heidelberg, Velma Ruth, decd",
+   "kind": "Inherit Tax Rect.",
+   "inst_date": "6 14 78",
+   "file_date": "7 13 78",
+   "file_time": "",
+   "book": "180",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruth Edward Kisir",
+   "grantor": "Helleck, et al, Rita Haddock",
+   "kind": "W.D.",
+   "inst_date": "4 24 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C & J Ditching & Electric, et al",
+   "grantor": "High, et al, Charley, partner",
+   "kind": "Lease Agree.",
+   "inst_date": "9 5 78",
+   "file_date": "9 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "750",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 59, Direct General Index to Deeds, Martin County, Texas. Grantor surname column and given name column combined. Handwriting is hard to read in places, so some names are uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1180,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

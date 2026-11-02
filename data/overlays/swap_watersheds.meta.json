@@ -1,0 +1,1226 @@
+{
+ "source": "Texas Commission on Environmental Quality \u2014 Source Water Assessment viewer, surface-water watersheds",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer",
+ "layers": {
+  "truncated watershed": "https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/18",
+  "area of primary influence": "https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/3"
+ },
+ "reservoir_names_from": "https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/2",
+ "vintage": "TCEQ map service as read 2026-09-16",
+ "retrieved": "2026-09-16",
+ "features": 744,
+ "by_kind": {
+  "truncated watershed": 374,
+  "area of primary influence": 370
+ },
+ "watersheds_named": 216,
+ "reservoir_names": {
+  "5": [
+   "Bachman Lake"
+  ],
+  "6": [
+   "Bardwell Lake"
+  ],
+  "7": [
+   "Belton Lake"
+  ],
+  "8": [
+   "Benbrook Lake"
+  ],
+  "9": [
+   "Big Creek Reservoir"
+  ],
+  "15": [
+   "Boerne City Lake"
+  ],
+  "16": [
+   "Lake Amon G Carter"
+  ],
+  "17": [
+   "Brandy Branch Cooling Pond"
+  ],
+  "26": [
+   "Bronte City Park Lake"
+  ],
+  "28": [
+   "Presedimentation Basin"
+  ],
+  "29": [
+   "Terminal Reservoir"
+  ],
+  "30": [
+   "Canyon Lake"
+  ],
+  "32": [
+   "Cedar Creek Reservoir"
+  ],
+  "36": [
+   "Champion Creek Reservoir"
+  ],
+  "37": [
+   "Chihuahua North Reservoir"
+  ],
+  "38": [
+   "Choke Canyon Reservoir"
+  ],
+  "39": [
+   "City Of Brownsville Terminal Res"
+  ],
+  "40": [
+   "Clifton Terminal Reservoir"
+  ],
+  "46": [
+   "Weslaco Reservoir"
+  ],
+  "50": [
+   "Cottonwood Shores Reservoir"
+  ],
+  "53": [
+   "Elsa Reservoir"
+  ],
+  "56": [
+   "Eagle Mountain Lake"
+  ],
+  "59": [
+   "Edgewood City Lake"
+  ],
+  "60": [
+   "Edinburg East Reservoir"
+  ],
+  "62": [
+   "Edinburg Reservoir"
+  ],
+  "63": [
+   "Laguna Madre Reservoir #3"
+  ],
+  "64": [
+   "Elliott Creek Reservoir"
+  ],
+  "65": [
+   "Elm Creek Lake"
+  ],
+  "68": [
+   "International Falcon Reservoir"
+  ],
+  "70": [
+   "Mcallen North Terminal Reservoir"
+  ],
+  "71": [
+   "Gibbons Creek Reservoir"
+  ],
+  "72": [
+   "Goldthwaite Reservoir North"
+  ],
+  "73": [
+   "Goldthwaite Reservoir South"
+  ],
+  "74": [
+   "Gordon City Reservoir"
+  ],
+  "75": [
+   "Granger Lake"
+  ],
+  "76": [
+   "Green Lake Reservoir"
+  ],
+  "77": [
+   "Greenbelt Reservoir"
+  ],
+  "78": [
+   "Lake Pflugerville"
+  ],
+  "80": [
+   "New Lake Mart"
+  ],
+  "84": [
+   "Terminal Reservoir"
+  ],
+  "91": [
+   "H.E.W. Reservoir"
+  ],
+  "92": [
+   "Hamilton City Lake"
+  ],
+  "93": [
+   "Harlingen Reservoir"
+  ],
+  "94": [
+   "Henrietta Lake"
+  ],
+  "96": [
+   "Hords Creek Reservoir"
+  ],
+  "97": [
+   "Houston County Lake"
+  ],
+  "98": [
+   "Hubbard Creek Lake"
+  ],
+  "100": [
+   "Inks Lake"
+  ],
+  "104": [
+   "Joe Pool Lake"
+  ],
+  "108": [
+   "La Feria Reservoir"
+  ],
+  "109": [
+   "La Grulla Terminal Reservoir"
+  ],
+  "110": [
+   "La Joya Lake"
+  ],
+  "111": [
+   "La Villa Terminal Reservoir"
+  ],
+  "112": [
+   "Lake Abilene"
+  ],
+  "113": [
+   "Lake Alice"
+  ],
+  "114": [
+   "Lake Amon G Carter"
+  ],
+  "115": [
+   "Lake Anahuac"
+  ],
+  "116": [
+   "Aquilla Lake"
+  ],
+  "117": [
+   "Lake Arlington"
+  ],
+  "118": [
+   "Lake Arrowhead"
+  ],
+  "119": [
+   "Athens Lake"
+  ],
+  "120": [
+   "Lake Austin"
+  ],
+  "121": [
+   "Baird Lake"
+  ],
+  "122": [
+   "Ballinger City Lake"
+  ],
+  "123": [
+   "Lake Bob Sandlin"
+  ],
+  "124": [
+   "Lake Bonham"
+  ],
+  "125": [
+   "Lake Bridgeport"
+  ],
+  "126": [
+   "Lake Brownwood"
+  ],
+  "127": [
+   "Lake Bryson"
+  ],
+  "128": [
+   "Buchanan Lake"
+  ],
+  "129": [
+   "Lake C B Long"
+  ],
+  "130": [
+   "Lake Cherokee"
+  ],
+  "131": [
+   "Lake Cisco"
+  ],
+  "132": [
+   "Lake Clyde"
+  ],
+  "133": [
+   "Lake Coleman"
+  ],
+  "134": [
+   "Lake Colorado City"
+  ],
+  "135": [
+   "Lake Cooper"
+  ],
+  "136": [
+   "Cooper Lake"
+  ],
+  "137": [
+   "Lake Corpus Christi"
+  ],
+  "138": [
+   "Lake Crook"
+  ],
+  "139": [
+   "Cypress Springs Tr"
+  ],
+  "140": [
+   "Lake Cypress Springs"
+  ],
+  "141": [
+   "Lake Daniel"
+  ],
+  "142": [
+   "Lake Dunlap"
+  ],
+  "143": [
+   "E V Spence Reservoir"
+  ],
+  "145": [
+   "Lake Electra"
+  ],
+  "146": [
+   "Lake Fayette"
+  ],
+  "147": [
+   "Lake Fork Reservoir"
+  ],
+  "148": [
+   "Lake Fort Phantom Hill"
+  ],
+  "149": [
+   "Lake Georgetown"
+  ],
+  "150": [
+   "Lake Gladewater"
+  ],
+  "151": [
+   "Lake Granbury"
+  ],
+  "152": [
+   "Grapevine Lake"
+  ],
+  "153": [
+   "Lake Halbert"
+  ],
+  "154": [
+   "Lake Harlingen"
+  ],
+  "155": [
+   "Lake Houston"
+  ],
+  "156": [
+   "Lake Iowa Park"
+  ],
+  "157": [
+   "Lake J B Thomas"
+  ],
+  "158": [
+   "Lake Jacksboro"
+  ],
+  "159": [
+   "Lake Jacksonville"
+  ],
+  "160": [
+   "Lake Kickapoo"
+  ],
+  "161": [
+   "Langford Creek Lake"
+  ],
+  "162": [
+   "Lake Leon"
+  ],
+  "163": [
+   "Lake Lewisville"
+  ],
+  "164": [
+   "Lake Limestone"
+  ],
+  "165": [
+   "Livingston Reservoir"
+  ],
+  "166": [
+   "Lake Loma"
+  ],
+  "167": [
+   "Lake Lyndon B Johnson"
+  ],
+  "168": [
+   "Lake Marble Falls"
+  ],
+  "169": [
+   "Mc Carty Lake"
+  ],
+  "170": [
+   "Lake Meredith"
+  ],
+  "171": [
+   "Lake Mexia"
+  ],
+  "172": [
+   "Lake Mineral Wells"
+  ],
+  "173": [
+   "Lake Murvaul"
+  ],
+  "174": [
+   "Lake Nacogdoches"
+  ],
+  "175": [
+   "Lake Nasworthy"
+  ],
+  "176": [
+   "Lake Nocona"
+  ],
+  "177": [
+   "Lake O' The Pines"
+  ],
+  "178": [
+   "Lake Olden"
+  ],
+  "179": [
+   "Lake Palestine"
+  ],
+  "180": [
+   "Palo Pinto Creek Reservoir"
+  ],
+  "181": [
+   "Lake Pat Cleburne"
+  ],
+  "182": [
+   "Lake Placid"
+  ],
+  "183": [
+   "Lake Ray Hubbard"
+  ],
+  "184": [
+   "Lake Sealy"
+  ],
+  "185": [
+   "Lake San Tana"
+  ],
+  "186": [
+   "Lake Stamford"
+  ],
+  "187": [
+   "Lake Sweetwater"
+  ],
+  "188": [
+   "Lake Tawakoni"
+  ],
+  "189": [
+   "Lake Texoma"
+  ],
+  "190": [
+   "Lake Theo"
+  ],
+  "191": [
+   "Lake Throckmorton"
+  ],
+  "192": [
+   "Lake Trammell"
+  ],
+  "193": [
+   "Lake Travis"
+  ],
+  "194": [
+   "Lake Tyler"
+  ],
+  "195": [
+   "Lake Waco"
+  ],
+  "196": [
+   "Lake Waxahachie"
+  ],
+  "197": [
+   "Weatherford Lake"
+  ],
+  "198": [
+   "Windhorst Lake"
+  ],
+  "199": [
+   "Lake Woodson"
+  ],
+  "200": [
+   "Lake Worth"
+  ],
+  "201": [
+   "Laredo Columbia Wtp Tr"
+  ],
+  "202": [
+   "Las Milpas Reservoir"
+  ],
+  "203": [
+   "Lavon Lake"
+  ],
+  "207": [
+   "Proctor Lake"
+  ],
+  "208": [
+   "Limestone Quarry Lake"
+  ],
+  "210": [
+   "Llano City Lake"
+  ],
+  "211": [
+   "Llano Grande Lake"
+  ],
+  "213": [
+   "Lopezville Reservoir"
+  ],
+  "215": [
+   "Los Fresnos Reservoir"
+  ],
+  "216": [
+   "Lost Creek Reservoir"
+  ],
+  "218": [
+   "Lyford Reservoir"
+  ],
+  "220": [
+   "Mackenzie Lake"
+  ],
+  "222": [
+   "City Of Santa Rosa Reservoir"
+  ],
+  "223": [
+   "New Marlin City Lake"
+  ],
+  "226": [
+   "Boeye Reservoir"
+  ],
+  "227": [
+   "Medina Lake"
+  ],
+  "229": [
+   "Mill Creek Lake"
+  ],
+  "230": [
+   "Millers Creek Reservoir"
+  ],
+  "232": [
+   "Mission Air Base Reservoir"
+  ],
+  "233": [
+   "Mission City Reservoir"
+  ],
+  "236": [
+   "Moss Creek Reservoir"
+  ],
+  "237": [
+   "Mount Vernon City Lake"
+  ],
+  "238": [
+   "Mountain Creek Reservoir"
+  ],
+  "239": [
+   "Navarro Mills Lake"
+  ],
+  "251": [
+   "Lake Eddleman"
+  ],
+  "252": [
+   "Lake Scarborough"
+  ],
+  "253": [
+   "Terminal Reservoir"
+  ],
+  "255": [
+   "New City Lake"
+  ],
+  "256": [
+   "New Horizons Ranch Lake"
+  ],
+  "259": [
+   "New Terrell City Lake"
+  ],
+  "261": [
+   "North Fork Buffalo Creek Reservo"
+  ],
+  "265": [
+   "O C Fisher Lake"
+  ],
+  "266": [
+   "O H Ivie Reservoir"
+  ],
+  "267": [
+   "Oak Creek Reservoir"
+  ],
+  "268": [
+   "Oak Island Reservoir"
+  ],
+  "274": [
+   "Onyx Reservoir"
+  ],
+  "278": [
+   "Palmview Reservoir"
+  ],
+  "280": [
+   "Pat Mayse Lake"
+  ],
+  "284": [
+   "Petrolia Reservoirs"
+  ],
+  "285": [
+   "Lake Center"
+  ],
+  "286": [
+   "Pinkston Reservoir"
+  ],
+  "290": [
+   "Port Arthur Reservoir"
+  ],
+  "291": [
+   "Port Isabel Reservoir"
+  ],
+  "292": [
+   "Port Lavaca West Reservoir"
+  ],
+  "293": [
+   "Possum Kingdom Lake"
+  ],
+  "295": [
+   "Randell Lake"
+  ],
+  "297": [
+   "Resaca De La Palma"
+  ],
+  "300": [
+   "Richland Chambers Reservoir"
+  ],
+  "301": [
+   "Rio Bravo Reservoir"
+  ],
+  "347": [
+   "Rio Hondo Reservoir"
+  ],
+  "348": [
+   "Robinson Reservoir"
+  ],
+  "349": [
+   "Robstown Reservoir"
+  ],
+  "369": [
+   "Sebastian Reservoir"
+  ],
+  "370": [
+   "Sharyland Wsc Terminal Reservoir"
+  ],
+  "371": [
+   "Sharyland Wsc Tr 2"
+  ],
+  "373": [
+   "Somerville Lake"
+  ],
+  "384": [
+   "Stillhouse Hollow Lake"
+  ],
+  "385": [
+   "T And P Lake"
+  ],
+  "386": [
+   "Tankersley Lake"
+  ],
+  "387": [
+   "Terminal Reservoir"
+  ],
+  "389": [
+   "Toledo Bend Reservoir"
+  ],
+  "390": [
+   "Town Lake"
+  ],
+  "391": [
+   "Trinidad City Lake"
+  ],
+  "399": [
+   "Lake Tucker"
+  ],
+  "402": [
+   "Unnamed Terminal Reservoir"
+  ],
+  "405": [
+   "Wolfe City Reservoir Number One"
+  ],
+  "406": [
+   "White River Reservoir"
+  ],
+  "408": [
+   "Wills Point Reservoir"
+  ],
+  "409": [
+   "Lake Wood"
+  ],
+  "410": [
+   "Wortham City Reservoir"
+  ],
+  "411": [
+   "Wortham Lake"
+  ],
+  "412": [
+   "Wright Patman Lake"
+  ],
+  "417": [
+   "San Augustine City Lake"
+  ],
+  "418": [
+   "Palo Duro Reservoir"
+  ],
+  "419": [
+   "Rita Blanca Lake"
+  ],
+  "420": [
+   "Espantosa Lake"
+  ],
+  "421": [
+   "Big Tank"
+  ],
+  "422": [
+   "Upper Nueces Lake"
+  ],
+  "423": [
+   "Burns Reservoir"
+  ],
+  "424": [
+   "Farias Lake"
+  ],
+  "425": [
+   "Marmion Lake"
+  ],
+  "426": [
+   "Burro Lake"
+  ],
+  "427": [
+   "Piedra Parada Tank"
+  ],
+  "428": [
+   "Tranquitas Lake"
+  ],
+  "429": [
+   "Escondido Lake"
+  ],
+  "430": [
+   "Lake Edinburg"
+  ],
+  "432": [
+   "Delta Lake No. 2"
+  ],
+  "434": [
+   "Laguna Atascosa"
+  ],
+  "435": [
+   "Cross Lake"
+  ],
+  "436": [
+   "City Of Port Isabel Reservoir"
+  ],
+  "437": [
+   "Braunig Lake"
+  ],
+  "438": [
+   "Rock Cliff Reservoir"
+  ],
+  "439": [
+   "Diversion Lake"
+  ],
+  "440": [
+   "Calaveras Lake"
+  ],
+  "443": [
+   "Meadow Lake"
+  ],
+  "446": [
+   "Lake Mc Queeney"
+  ],
+  "447": [
+   "Coleto Creek Reservoir"
+  ],
+  "448": [
+   "Lake Texana"
+  ],
+  "460": [
+   "Fontenot Reservoir"
+  ],
+  "462": [
+   "Lake Stephenson"
+  ],
+  "463": [
+   "Lake Quitman"
+  ],
+  "464": [
+   "Gunstream Lakes"
+  ],
+  "465": [
+   "Lake Greenbriar"
+  ],
+  "466": [
+   "Brumley-Overton Lake"
+  ],
+  "467": [
+   "Van Lake"
+  ],
+  "468": [
+   "Hide-A-Way Lake No. 1"
+  ],
+  "469": [
+   "Tyler State Park Lake"
+  ],
+  "471": [
+   "Tanyard Lake"
+  ],
+  "472": [
+   "Mason Lake"
+  ],
+  "474": [
+   "Lake Kiowa"
+  ],
+  "475": [
+   "Lake Point Reservoirs"
+  ],
+  "476": [
+   "North Lake"
+  ],
+  "477": [
+   "Lake Carolyn"
+  ],
+  "478": [
+   "Tawakoni Balancing Reservoir"
+  ],
+  "479": [
+   "White Rock Lake"
+  ],
+  "480": [
+   "Marine Creek Lake"
+  ],
+  "482": [
+   "Lake Moncrief"
+  ],
+  "483": [
+   "Lake Montex"
+  ],
+  "484": [
+   "Kaufman Lake"
+  ],
+  "485": [
+   "Murphy Lake"
+  ],
+  "487": [
+   "Purtis Creek Lake"
+  ],
+  "489": [
+   "Lake Clark"
+  ],
+  "490": [
+   "Thomas Lake"
+  ],
+  "491": [
+   "Lake Alvarado"
+  ],
+  "492": [
+   "Forest Grove Reservoir"
+  ],
+  "493": [
+   "Trinidad Lake"
+  ],
+  "494": [
+   "Coon Creek Lake"
+  ],
+  "495": [
+   "Fisherman Paradise Lake"
+  ],
+  "496": [
+   "Lake Francis"
+  ],
+  "497": [
+   "Indian Creek Lake"
+  ],
+  "500": [
+   "Ray Roberts Reservoir"
+  ],
+  "501": [
+   "White Rock Creek"
+  ],
+  "502": [
+   "Caney Creek Reservoir"
+  ],
+  "503": [
+   "River Crest Lake"
+  ],
+  "506": [
+   "Ferndale Lake"
+  ],
+  "508": [
+   "Simpson Lake"
+  ],
+  "510": [
+   "Ellison Creek Reservoir"
+  ],
+  "512": [
+   "Johnson Creek Reservoir"
+  ],
+  "513": [
+   "Holmes Lake"
+  ],
+  "514": [
+   "Lake Shadowood"
+  ],
+  "515": [
+   "Lake Gilmer"
+  ],
+  "516": [
+   "Welsh Reservoir"
+  ],
+  "517": [
+   "New City Lake"
+  ],
+  "518": [
+   "Santa Rosa Lake"
+  ],
+  "519": [
+   "Lake Wichita"
+  ],
+  "520": [
+   "Lake Diversion"
+  ],
+  "521": [
+   "Lake Kemp"
+  ],
+  "522": [
+   "Hubert H Moss Lake"
+  ],
+  "523": [
+   "Lake Crockett"
+  ],
+  "524": [
+   "Coffee Mill Lake"
+  ],
+  "525": [
+   "Truscott Brine Lake"
+  ],
+  "526": [
+   "Lake Gibbons"
+  ],
+  "527": [
+   "Valley Lake"
+  ],
+  "528": [
+   "Bowie Lake"
+  ],
+  "529": [
+   "Bringle Lake"
+  ],
+  "530": [
+   "Lake Grahams"
+  ],
+  "531": [
+   "Lake Mc Clellan"
+  ],
+  "532": [
+   "Bivins Lake"
+  ],
+  "533": [
+   "Lakeview Scs Site 5"
+  ],
+  "534": [
+   "Lakeview Scs Site 14"
+  ],
+  "535": [
+   "Lake Childress"
+  ],
+  "536": [
+   "Baylor Lake"
+  ],
+  "537": [
+   "Horner Lake"
+  ],
+  "538": [
+   "Lake Pauline"
+  ],
+  "539": [
+   "Lake Tanglewood"
+  ],
+  "540": [
+   "Natural Dam Lake"
+  ],
+  "541": [
+   "Barber Reservoir"
+  ],
+  "542": [
+   "Sulphur Springs Draw Storage Res"
+  ],
+  "543": [
+   "Mitchell County Reservoir"
+  ],
+  "544": [
+   "Red Draw Lake"
+  ],
+  "545": [
+   "Powell Lake"
+  ],
+  "547": [
+   "Cedar Creek Tank"
+  ],
+  "548": [
+   "Brady Reservoir"
+  ],
+  "549": [
+   "Owl Hollow Lake"
+  ],
+  "550": [
+   "Walter E Long Lake"
+  ],
+  "551": [
+   "Lake Bastrop"
+  ],
+  "552": [
+   "Cavett Lake"
+  ],
+  "553": [
+   "Alamo Reservoir Number Three"
+  ],
+  "555": [
+   "Big Charlie Tank"
+  ],
+  "556": [
+   "Balmorhea Lake"
+  ],
+  "557": [
+   "Lake Leon"
+  ],
+  "558": [
+   "Dry Devils And Lowrey Scs Site 5"
+  ],
+  "559": [
+   "San Esteban Lake"
+  ],
+  "560": [
+   "Sanderson Canyon Scs Site 2"
+  ],
+  "561": [
+   "International Amistad Reservoir"
+  ],
+  "562": [
+   "Winn Exploration Company Tank Nu"
+  ],
+  "563": [
+   "Spohn Ranch Lake"
+  ],
+  "564": [
+   "Casa Blanca Lake"
+  ],
+  "565": [
+   "O'Keefe Lake"
+  ],
+  "566": [
+   "Zachary Lake"
+  ],
+  "567": [
+   "Anzaldua Park Lake"
+  ],
+  "568": [
+   "Red Bluff Reservoir"
+  ],
+  "569": [
+   "Plainview Scs Site 3"
+  ],
+  "570": [
+   "Barrow Lake"
+  ],
+  "571": [
+   "Lake Catharine"
+  ],
+  "572": [
+   "Buffalo Springs Lake"
+  ],
+  "573": [
+   "Lake Davis"
+  ],
+  "574": [
+   "Aspermont Lake"
+  ],
+  "575": [
+   "Lake Alan Henry"
+  ],
+  "576": [
+   "Anson North Lake"
+  ],
+  "577": [
+   "South Lake"
+  ],
+  "578": [
+   "Hagaman Lake"
+  ],
+  "579": [
+   "Starr Hollow Lake"
+  ],
+  "580": [
+   "Lytle Lake"
+  ],
+  "581": [
+   "Lake Brelsford"
+  ],
+  "582": [
+   "Kirby Lake"
+  ],
+  "583": [
+   "Squaw Creek Reservoir"
+  ],
+  "584": [
+   "La Reata Lake"
+  ],
+  "585": [
+   "Cleburne State Park Lake"
+  ],
+  "586": [
+   "Lake Whitney"
+  ],
+  "587": [
+   "Big Lake"
+  ],
+  "588": [
+   "Scs Site 1"
+  ],
+  "589": [
+   "Scs Site 27"
+  ],
+  "590": [
+   "Lake Eanes"
+  ],
+  "591": [
+   "Lake Comanche"
+  ],
+  "592": [
+   "Teague City Lake"
+  ],
+  "593": [
+   "Fort Parker State Park Lake"
+  ],
+  "594": [
+   "Lake Brazos"
+  ],
+  "595": [
+   "Lake Creek Lake"
+  ],
+  "596": [
+   "Old Marlin City Lake"
+  ],
+  "598": [
+   "Camp Cooley Ranch Lake"
+  ],
+  "599": [
+   "Twin Oak Reservoir"
+  ],
+  "600": [
+   "Camp Creek Lake"
+  ],
+  "601": [
+   "Bryan Utilities Lake"
+  ],
+  "602": [
+   "Alcoa Lake"
+  ],
+  "603": [
+   "Smithers Lake"
+  ],
+  "604": [
+   "Bar X Ranch Lake"
+  ],
+  "605": [
+   "E Area End Lake"
+  ],
+  "606": [
+   "Cox Creek Reservoir"
+  ],
+  "607": [
+   "Rhine Lake"
+  ],
+  "608": [
+   "Callender Lake"
+  ],
+  "609": [
+   "Bellwood Lake"
+  ],
+  "610": [
+   "Scott Marsh"
+  ],
+  "611": [
+   "Echo Lake"
+  ],
+  "612": [
+   "Lake Tyler East"
+  ],
+  "613": [
+   "Caddo Creek Lake"
+  ],
+  "614": [
+   "Lake Striker"
+  ],
+  "615": [
+   "Lake Frankston"
+  ],
+  "616": [
+   "Attoyne Bayou",
+   "Lake Gonzales"
+  ],
+  "617": [
+   "Lake Timpson"
+  ],
+  "618": [
+   "Sam Rayburn Reservoir"
+  ],
+  "619": [
+   "Fiberboard Lake"
+  ],
+  "620": [
+   "B A Steinhagen Lake"
+  ],
+  "621": [
+   "Lake Kurth"
+  ],
+  "622": [
+   "Lake Raven"
+  ],
+  "623": [
+   "Lewis Creek Reservoir"
+  ],
+  "624": [
+   "Lake Conroe"
+  ],
+  "628": [
+   "Lake Woodlands"
+  ],
+  "629": [
+   "Addicks Reservoir"
+  ],
+  "630": [
+   "Barker Reservoir"
+  ],
+  "633": [
+   "Oyster Creek"
+  ],
+  "634": [
+   "Brooks Lake"
+  ],
+  "635": [
+   "Harlem Prison Farm Lake"
+  ],
+  "636": [
+   "Kitty Hollow Lake"
+  ],
+  "637": [
+   "Imperial Reservoir"
+  ],
+  "638": [
+   "Greenville Club Lake"
+  ],
+  "639": [
+   "Lake Winnsboro"
+  ],
+  "640": [
+   "Lake Hawkins"
+  ],
+  "641": [
+   "Martin Lake"
+  ],
+  "643": [
+   "Josie Lake"
+  ]
+ },
+ "simplify_tolerance_m": 100,
+ "coordinate_decimals": 4,
+ "note": "KIND is 'truncated watershed' (the drainage area upstream of a public water system's surface-water source, cut to the reach TCEQ assesses) or 'area of primary influence' (the part of it TCEQ treats as most sensitive); WSHD_ID is TCEQ's watershed id, shared with the PWS Reservoir layer whose names are kept here by id. Drainage-area and storage figures the service publishes without units are left out. A watershed is TCEQ's protection-planning geography, not a restriction on a parcel, a finding about its runoff, service, or a statement about a reservoir's supply. Boundaries are simplified to about 100 m. Reservoirs the service files under watershed id 0 (none) are left out. Read at render time by the source_water_protection line."
+}

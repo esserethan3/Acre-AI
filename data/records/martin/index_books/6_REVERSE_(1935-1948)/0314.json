@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 314,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Superior Oil Co",
+   "grantor": "Superior Oil Co",
+   "kind": "Conveyance",
+   "inst_date": "Oct 31 1936",
+   "file_date": "Nov 27 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co",
+   "grantor": "Superior Oil Co",
+   "kind": "Conveyance",
+   "inst_date": "Oct 27 1936",
+   "file_date": "Nov 27 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "P N Wiggins etal",
+   "kind": "Assign",
+   "inst_date": "5 24 41",
+   "file_date": "9 20 41",
+   "file_time": "",
+   "book": "6",
+   "page": "243-244",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "P N Wiggins, etal",
+   "kind": "Assign",
+   "inst_date": "5 24 41",
+   "file_date": "9 20 41",
+   "file_time": "",
+   "book": "6",
+   "page": "244-245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "P N Wiggins, etal",
+   "kind": "Assign",
+   "inst_date": "5 26 41",
+   "file_date": "9 20 41",
+   "file_time": "",
+   "book": "6",
+   "page": "245-246",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "P N Wiggins, etal",
+   "kind": "Assign",
+   "inst_date": "5 24 41",
+   "file_date": "9 20 41",
+   "file_time": "",
+   "book": "6",
+   "page": "247-248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Bruce C. McKague",
+   "kind": "Assign",
+   "inst_date": "7 8 45",
+   "file_date": "2 9 46",
+   "file_time": "",
+   "book": "11",
+   "page": "571-572",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Bruce C. McKague",
+   "kind": "Assign",
+   "inst_date": "7 14 45",
+   "file_date": "2 22 46",
+   "file_time": "",
+   "book": "11",
+   "page": "572-573",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Bruce C. McKague",
+   "kind": "Assign",
+   "inst_date": "7 20 45",
+   "file_date": "2 28 46",
+   "file_time": "",
+   "book": "11",
+   "page": "581-582",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Bruce C. McKague",
+   "kind": "Assn",
+   "inst_date": "7 20 45",
+   "file_date": "2 23 46",
+   "file_time": "",
+   "book": "12",
+   "page": "393-394",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Bruce C. McKague",
+   "kind": "Assn",
+   "inst_date": "2 25 46",
+   "file_date": "4 3 46",
+   "file_time": "",
+   "book": "11",
+   "page": "608-609",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Bruce C. McKague",
+   "kind": "Assn",
+   "inst_date": "10 20 45",
+   "file_date": "4 17 46",
+   "file_time": "",
+   "book": "11",
+   "page": "621",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Bruce C. McKague",
+   "kind": "Assn",
+   "inst_date": "11 1 45",
+   "file_date": "4 17 46",
+   "file_time": "",
+   "book": "11",
+   "page": "622",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Bruce C. McKague",
+   "kind": "Assn",
+   "inst_date": "12 14 45",
+   "file_date": "4 17 46",
+   "file_time": "",
+   "book": "11",
+   "page": "623",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Superior Oil Co.",
+   "grantor": "Earl B. Powell, etal",
+   "kind": "Ratif.",
+   "inst_date": "4 30 46",
+   "file_date": "5 28 46",
+   "file_time": "",
+   "book": "11",
+   "page": "638-639",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 49, General Index to Deeds - GRANTEES - Martin County, Texas. Page numbers in the page column appear as a pair (instrument page above, filing page below) and are given as ranges; instrument and filing dates are on alternating lines in the ledger.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1494,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

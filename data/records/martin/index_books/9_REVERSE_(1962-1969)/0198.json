@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 198,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Humble Oil + Refining Co., et al",
+   "grantor": "Humble Oil + Refining Co., et al",
+   "kind": "Assign.",
+   "inst_date": "5 10 68",
+   "file_date": "5 22 68",
+   "file_time": "",
+   "book": "113",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. G. Counts + Company",
+   "grantor": "W. J. Carr, et al",
+   "kind": "Special W. D.",
+   "inst_date": "2 9 68",
+   "file_date": "5 24 68",
+   "file_time": "",
+   "book": "113",
+   "page": "423",
+   "remarks": "Lot 5, Blk 23, O.T. Stanton"
+  },
+  {
+   "grantee": "H+S Joint Venture, et al",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "6 29 68",
+   "file_time": "",
+   "book": "114",
+   "page": "254",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Humble Oil + Refining Co.",
+   "grantor": "D. D. Huddleston, et ux",
+   "kind": "Assign.",
+   "inst_date": "3 19 68",
+   "file_date": "7 30 68",
+   "file_time": "",
+   "book": "114",
+   "page": "476",
+   "remarks": "S/2 Sec. 18, Blk. 35, T-3 N"
+  },
+  {
+   "grantee": "Harmon Foundation Inc., Pearl M. + Julia J., et al",
+   "grantor": "Julia J. Harmon, Trustee, et al",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harmon Foundation Inc., Julia J. + Pearl M., et al",
+   "grantor": "Julia J. Harmon, Trustee, et al",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Home Security Corp.",
+   "grantor": "Housing Services Corp.",
+   "kind": "Special W. D.",
+   "inst_date": "6 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "354",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 105 at top right. Columns include Description of Land or Addition and No. of Acres or Lot or Blk; the remarks field holds the description. No time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 861,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

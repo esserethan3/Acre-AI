@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 454,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oliver Whitener, et al",
+   "grantor": "Wynn Trust, et al, Howell Smith",
+   "kind": "Revocation & Liquidation",
+   "inst_date": "12 18 84",
+   "file_date": "1 7 85",
+   "file_time": "",
+   "book": "250",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alpine Oil Co.",
+   "grantor": "Wyant, et al, J.A., Managing General Partner",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "3 1 85",
+   "file_date": "3 28 85",
+   "file_time": "",
+   "book": "253",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. J. Ramsland, et al",
+   "grantor": "Wynn, et al, Shirley B., Trustee",
+   "kind": "Distribution Deed",
+   "inst_date": "4 16 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth Ann Ramsland, et al",
+   "grantor": "Wynn, et al, Sleepy",
+   "kind": "Gift Conv.",
+   "inst_date": "7 22 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth Ann Ramsland, et al",
+   "grantor": "Wynn, et al, C.T.",
+   "kind": "Gift Conv.",
+   "inst_date": "7 22 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth Ann Ramsland, et al",
+   "grantor": "Wynn, et al, Shirley Ann",
+   "kind": "Gift Conv.",
+   "inst_date": "7 22 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. J. Ramsland, et al",
+   "grantor": "Wynn, et al, Shirley B., Trustee",
+   "kind": "Dist. Deed",
+   "inst_date": "6 16 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "689",
+   "remarks": "See Record; Re-"
+  },
+  {
+   "grantee": "Shirley Barnes Wynn, Trustee, et al",
+   "grantor": "Wynn, Adrienne Suzanne",
+   "kind": "Convey.",
+   "inst_date": "7 16 86",
+   "file_date": "9 22 86",
+   "file_time": "",
+   "book": "277",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Exploration, Inc.",
+   "grantor": "Wyland, Robert B.",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "1 1 87",
+   "file_date": "1 9 87",
+   "file_time": "",
+   "book": "280",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John T. Campbell, et al",
+   "grantor": "Wynn, et al, Howell Smith, Trustee of Trust",
+   "kind": "Ratification O&G Lse",
+   "inst_date": "10 6 86",
+   "file_date": "1 16 87",
+   "file_time": "",
+   "book": "281",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Wyche, et al, Joyce",
+   "kind": "O&G L",
+   "inst_date": "7 22 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Wyche, et al, Joyce",
+   "kind": "O&G L",
+   "inst_date": "7 22 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "610",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Wyche, et al, Joyce",
+   "kind": "O&G L",
+   "inst_date": "7 22 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "617",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Direct General Index to Deeds, Martin County, Texas. Third line (Wulff, Frederick Bartlett to Conquest Exploration Co., et al, book 269 page 704) is struck through and marked 'Error', so omitted. No time column is filled in.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1451,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

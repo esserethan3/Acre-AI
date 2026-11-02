@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 140,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kremers, II, et al, A.F.",
+   "grantor": "Amoco Production Co.",
+   "kind": "P/A",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger, et al, William J., Trustee",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "396",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "396",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "412",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger Family Trust dated 9-10-75, et al",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign of Int.",
+   "inst_date": "5 1 92",
+   "file_date": "6 3 92",
+   "file_time": "",
+   "book": "18",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krug, Walter W.",
+   "grantor": "Everett Coon",
+   "kind": "Royalty Deed",
+   "inst_date": "7 1 92",
+   "file_date": "7 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krug, Walter W.",
+   "grantor": "Everett Coon",
+   "kind": "Royalty Deed",
+   "inst_date": "7 1 92",
+   "file_date": "7 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "81",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 95 of Reverse General Index to Official Public Records, Martin County, Texas. Printed headings: Description of Land or Addition, No. of Acres or Lot or Blk (blank); no filing time column. Ditto marks in description column expanded to 'See Record'. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1451,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

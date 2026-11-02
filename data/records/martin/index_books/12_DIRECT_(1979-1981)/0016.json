@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 16,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stringer Joint Venture 2/4/b, Stringer Oil & Gas, et al",
+   "grantor": "Baker, Bob L.",
+   "kind": "Assign. O&G M&L",
+   "inst_date": "5 29 81",
+   "file_date": "7 15 81",
+   "file_time": "",
+   "book": "208",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "High Plains Exploration, et al",
+   "grantor": "Baker, Bob L.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "6 24 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "No. 1 W. S. Gibbs Oil Unit",
+   "grantor": "Baker, et al, Bob L.",
+   "kind": "Ratif.",
+   "inst_date": "6 18 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert H. Baker, et al",
+   "grantor": "Baker, et al, Albert H.",
+   "kind": "M&M",
+   "inst_date": "9 20 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, Tex.",
+   "grantor": "Baker, Albert H.",
+   "kind": "Trans. Lien",
+   "inst_date": "9 20 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Assn, et al",
+   "grantor": "Baker, et al, Bob L.",
+   "kind": "Assign. of Income",
+   "inst_date": "8 17 81",
+   "file_date": "10 7 81",
+   "file_time": "",
+   "book": "211",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David D. Baldwin",
+   "grantor": "Baldwin, et al, LaRissa, Exev.",
+   "kind": "Min. D.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David D. Baldwin",
+   "grantor": "Baldwin, et al, Est. of Maurine B., Dec'd",
+   "kind": "Min. D.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaRissa Baldwin",
+   "grantor": "Baldwin, et al, LaRissa, Exev.",
+   "kind": "Min. D.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaRissa Baldwin",
+   "grantor": "Baldwin, et al, Est. of Maurine B., Dec'd",
+   "kind": "Min. D.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marilyn Baldwin Hopkins the Marilyn Mae Hopkins",
+   "grantor": "Baldwin, et al, LaRissa, Exev.",
+   "kind": "Min. D.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marilyn Baldwin Hopkins aka Marilyn Mae Hopkins",
+   "grantor": "Baldwin, et al, Est. of Maurine B., Dec'd",
+   "kind": "Min. D.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles B. Baldwin",
+   "grantor": "Baldwin, et al, LaRissa, Exev.",
+   "kind": "Min. D.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles B. Baldwin",
+   "grantor": "Baldwin, et al, Est. of Maurine B., Dec'd",
+   "kind": "Min. D.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "83",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 11. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Baker/Baldwin. Handwriting is hard to read, so some readings of the grantee and kind columns are uncertain. Filing time column is absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1597,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

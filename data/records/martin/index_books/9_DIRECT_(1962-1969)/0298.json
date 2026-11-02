@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 298,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gwyn A. Mobuly",
+   "grantor": "McIntosh, etal, Dora",
+   "kind": "O,G+M Lse",
+   "inst_date": "5 8 68",
+   "file_date": "6 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "209",
+   "remarks": "SE/4 Sec 8, Blk 37, T-1S, 167.6 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McKeakle, Monerus (Est. Maurice Hatton Drummond, Dec'd)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 16 68",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McKeakle, Monerus (Est. J. O. Drummond, Dec'd)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 16 68",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Petroleum Corp.",
+   "grantor": "McLarty, etal, John",
+   "kind": "Easement",
+   "inst_date": "10 21 68",
+   "file_date": "11 2 68",
+   "file_time": "",
+   "book": "116",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Petroleum Corp.",
+   "grantor": "McLarty, etal, Marvin G., Jr.",
+   "kind": "Easement",
+   "inst_date": "10 21 68",
+   "file_date": "11 2 68",
+   "file_time": "",
+   "book": "116",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "McKenney, Susie A.",
+   "kind": "R/W Grant",
+   "inst_date": "11 19 68",
+   "file_date": "12 5 68",
+   "file_time": "",
+   "book": "117",
+   "page": "196",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Surnames beginning Mc. Handwritten names in parentheses are uncertain readings. No filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 727,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

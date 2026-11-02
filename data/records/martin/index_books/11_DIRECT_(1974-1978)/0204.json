@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 204,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Willeam H. Martin, Indiv, et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Oil&Gas Lse",
+   "inst_date": "4 27 76",
+   "file_date": "4 30 76",
+   "file_time": "",
+   "book": "167",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "4 26 76",
+   "file_date": "7 1 76",
+   "file_time": "",
+   "book": "168",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "10 11 76",
+   "file_date": "12 19 76",
+   "file_time": "",
+   "book": "171",
+   "page": "133",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Assign",
+   "inst_date": "3 1 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83, Direct General Index to Deeds, Martin County, Texas. Three lines (Johnson, et al: Dan Ray, Ben Ray, Tom Larry, to Andres Vattes, et ux, W.D. 12 1 76, filed 1 28 77, Book 171 Page 933) are struck through and marked 'Error', so they are omitted. The Kind of instrument for the first row is hard to read (possibly O&G Lse). The 'See Record' text is in the description column and is recorded in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 600,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

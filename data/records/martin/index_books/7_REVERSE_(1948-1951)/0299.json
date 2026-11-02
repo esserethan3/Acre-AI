@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 299,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Trevino, Vidal C.",
+   "grantor": "A. D. Brown",
+   "kind": "W.D.",
+   "inst_date": "1 10 48",
+   "file_date": "5 3 48",
+   "file_time": "",
+   "book": "55",
+   "page": "83",
+   "remarks": "See Record: Pt. Parmley Addn."
+  },
+  {
+   "grantee": "Trevino, et al, Viviano",
+   "grantor": "Juan Barraza",
+   "kind": "W.D.",
+   "inst_date": "5 18 48",
+   "file_date": "5 29 48",
+   "file_time": "",
+   "book": "54",
+   "page": "505",
+   "remarks": "Pt. a 2 1/2 ac. tract out of the S.Pt. of 1/4 of S 1/4 of Sec. 10, Blk 34, T-3N"
+  },
+  {
+   "grantee": "Trewitt-Mattis Banking Co.",
+   "grantor": "Eva Wainwright, et vir",
+   "kind": "Change Dep. Bk.",
+   "inst_date": "",
+   "file_date": "3 28 49",
+   "file_time": "",
+   "book": "16",
+   "page": "56",
+   "remarks": "Sec 43, Blk 37, T1N."
+  },
+  {
+   "grantee": "True, Jr., Frank L.",
+   "grantor": "Carl Clardy + H. G. Keaton",
+   "kind": "W.D.",
+   "inst_date": "10 15 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "63",
+   "page": "545",
+   "remarks": "Lots 1 to 12 inclusive B-2, Clardy Addn"
+  },
+  {
+   "grantee": "True, Jr., Frank L.",
+   "grantor": "Carl Clardy + H. G. Keaton",
+   "kind": "W.D.",
+   "inst_date": "11 5 51",
+   "file_date": "11 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "301",
+   "remarks": "Lots 1,2,3,4,5,6,7,8,9,10, 11, 12 in Block 1 Clardy add."
+  }
+ ],
+ "notes": "Page heading: Reverse General Index to Deeds, Martin County, Texas, page 37. Grantee and given name are in separate columns. Handwriting is hard to read in places, so some surnames (Trevino, Trewitt-Mattis) and the descriptions are best guesses. The filing day on row 2 could be 29. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 747,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 162,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stokes, J. B.",
+   "grantor": "F. O. Aiken",
+   "kind": "W. Deed",
+   "inst_date": "June 9 1905",
+   "file_date": "June 9 1905",
+   "file_time": "6 30 P.M.",
+   "book": "4",
+   "page": "625",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shumake + Hartzog",
+   "grantor": "O. H. Bennett et ux",
+   "kind": "S. W.D.",
+   "inst_date": "Apr 17 1906",
+   "file_date": "June 14 1906",
+   "file_time": "1 P.M.",
+   "book": "5",
+   "page": "489",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Emma & H. A.",
+   "grantor": "Gannaway, J. R. et ux",
+   "kind": "W.D.",
+   "inst_date": "Nov 12 1906",
+   "file_date": "Jan 2 1907",
+   "file_time": "9 A.M.",
+   "book": "6",
+   "page": "299",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Hiram",
+   "grantor": "C. W. Glascock",
+   "kind": "Release",
+   "inst_date": "Feby 21 1907",
+   "file_date": "Feby 23 1907",
+   "file_time": "11 10",
+   "book": "6",
+   "page": "440",
+   "remarks": ""
+  },
+  {
+   "grantee": "Suggiger, E. O.",
+   "grantor": "Geo E. Layne",
+   "kind": "W.D.",
+   "inst_date": "Mar 18 1907",
+   "file_date": "Mar 18 1907",
+   "file_time": "6 P.M.",
+   "book": "7",
+   "page": "182",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, J. F.",
+   "grantor": "W. M. Merrell",
+   "kind": "Release",
+   "inst_date": "Mar 14 1907",
+   "file_date": "Apr 6 1907",
+   "file_time": "2 P.M.",
+   "book": "6",
+   "page": "525",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, R. F.",
+   "grantor": "W. E. Tyson",
+   "kind": "Release",
+   "inst_date": "Mar 15 1907",
+   "file_date": "Apr 6 1907",
+   "file_time": "2 P.M.",
+   "book": "6",
+   "page": "520",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stanton",
+   "grantor": "L. C. Kilpatrick",
+   "kind": "Plat",
+   "inst_date": "Apr 20 1907",
+   "file_date": "Apr 30 1907",
+   "file_time": "10 20",
+   "book": "6",
+   "page": "595",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stanton",
+   "grantor": "F. O. Aiken et al",
+   "kind": "W. Deed",
+   "inst_date": "Mar 8 1907",
+   "file_date": "Mar 8 1907",
+   "file_time": "11 A.M.",
+   "book": "7",
+   "page": "156",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slaughter, R. L.",
+   "grantor": "Canda, Drake & Menstadt",
+   "kind": "Deed",
+   "inst_date": "Aug 18 1906",
+   "file_date": "Aug 29 1907",
+   "file_time": "1 P.M.",
+   "book": "8",
+   "page": "321",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stanton",
+   "grantor": "? W. Addition",
+   "kind": "Plat",
+   "inst_date": "Sep 1 1907",
+   "file_date": "Sep 1 1907",
+   "file_time": "10 A.M.",
+   "book": "8",
+   "page": "341",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stallings, Kellie",
+   "grantor": "R. N. Graham",
+   "kind": "W.D.",
+   "inst_date": "Aug 23 1907",
+   "file_date": "Sep 17 1907",
+   "file_time": "? A.M.",
+   "book": "7",
+   "page": "623",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slaughter, R. L.",
+   "grantor": "Canda, Drake & Menstadt",
+   "kind": "Plat",
+   "inst_date": "Sep 27 1907",
+   "file_date": "Oct 3 1907",
+   "file_time": "1",
+   "book": "7",
+   "page": "424",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slaughter, R. L.",
+   "grantor": "Canda, Drake & Menstadt",
+   "kind": "Plat",
+   "inst_date": "Sep 12 1907",
+   "file_date": "Oct 3 1907",
+   "file_time": "1",
+   "book": "7",
+   "page": "425",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slaughter, R. L.",
+   "grantor": "Canda, Drake & Menstadt",
+   "kind": "Plat",
+   "inst_date": "Sep 28 1907",
+   "file_date": "Oct 3 1907",
+   "file_time": "1",
+   "book": "7",
+   "page": "427",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse' (grantee column first, then grantor). Last three rows are faint with ditto marks; transcription uncertain. Scan has ink blots and left-margin fragments.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 1537,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 269,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Edwin Reinault",
+   "grantor": "Mey, et al, Suzanne DeLauw",
+   "kind": "Special W.D.",
+   "inst_date": "4 27 77",
+   "file_date": "5 16 77",
+   "file_time": "",
+   "book": "173",
+   "page": "567",
+   "remarks": "Inter Vivos Trust by Trustee; See Record"
+  },
+  {
+   "grantee": "Earl V. Hightower, etux",
+   "grantor": "Mey, et al, Suzanne DeLauw",
+   "kind": "Special W.D.",
+   "inst_date": "4 27 77",
+   "file_date": "5 16 77",
+   "file_time": "",
+   "book": "173",
+   "page": "592",
+   "remarks": "Inter Vivos Trust by Trustee; See Record"
+  },
+  {
+   "grantee": "Marvin G. McCarty, Jr.",
+   "grantor": "Mey, et al, Suzanne DeLauw",
+   "kind": "W.D.",
+   "inst_date": "3 18 77",
+   "file_date": "5 18 77",
+   "file_time": "",
+   "book": "173",
+   "page": "611",
+   "remarks": "Inter Vivos Trust by Trustee; See Record"
+  },
+  {
+   "grantee": "Derrell Thomas",
+   "grantor": "Mey, et al, Suzanne DeLauw",
+   "kind": "Deed",
+   "inst_date": "4 27 77",
+   "file_date": "6 15 77",
+   "file_time": "",
+   "book": "174",
+   "page": "283",
+   "remarks": "Inter Vivos Trust by Trustee; See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr., et al",
+   "grantor": "Meyer, et al, Eula",
+   "kind": "Assgn",
+   "inst_date": "6 15 77",
+   "file_date": "8 16 77",
+   "file_time": "",
+   "book": "175",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W.J.W.S. Corp.",
+   "grantor": "Mitchell, Myrl D.",
+   "kind": "Release",
+   "inst_date": "10 21 77",
+   "file_date": "11 4 77",
+   "file_time": "",
+   "book": "176",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruby Campbell",
+   "grantor": "Meyer, et al, Anna Lee Welder",
+   "kind": "W.D.",
+   "inst_date": "10 31 77",
+   "file_date": "12 1 77",
+   "file_time": "",
+   "book": "176",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bright & Company",
+   "grantor": "Meyers, et al, John A. Indir",
+   "kind": "Gen Assign & Convey",
+   "inst_date": "12 1 77",
+   "file_date": "1 12 78",
+   "file_time": "",
+   "book": "177",
+   "page": "192",
+   "remarks": "Partnership; See Record"
+  },
+  {
+   "grantee": "Richard H. Parker, et al",
+   "grantor": "Meyer, et al, Maurice, Jr.",
+   "kind": "Special W.D.",
+   "inst_date": "2 1 78",
+   "file_date": "2 1 78",
+   "file_time": "",
+   "book": "177",
+   "page": "369",
+   "remarks": "Trustee; See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Myers, et al, Gladys Willis (decd)",
+   "kind": "Affid.",
+   "inst_date": "2 24 78",
+   "file_date": "2 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "217",
+   "remarks": "Ind. Exec.; See Record"
+  },
+  {
+   "grantee": "Joe Myers Rockford, et al",
+   "grantor": "Myers, et al, Gladys Willis (decd)",
+   "kind": "Distribution Deed",
+   "inst_date": "2 24 78",
+   "file_date": "2 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorothy Campbell",
+   "grantor": "Mitchell, L B",
+   "kind": "Assign.",
+   "inst_date": "3 1 78",
+   "file_date": "4 5 78",
+   "file_time": "",
+   "book": "178",
+   "page": "544",
+   "remarks": "Trustee; See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Merrick, et al, Ward S., Jr.",
+   "kind": "Deed",
+   "inst_date": "8 29 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "219",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43; heading 'Direct General Index to Deeds - Martin County, Texas'. Handwritten, partly hard to read; surnames of first rows possibly 'Mey'/'Meij'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1449,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

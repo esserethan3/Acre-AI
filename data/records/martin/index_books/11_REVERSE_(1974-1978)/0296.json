@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 296,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Northpark Nat'l Bank, Dallas, Inc., et al",
+   "grantor": "Charles D. Blandford",
+   "kind": "Ratif. + Cont. D/T",
+   "inst_date": "10 26 78",
+   "file_date": "10 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "22",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 103 at top right. Only one line is filled in; the rest are blank. The kind of instrument is hard to read, and 'Cont. D/T' is a best guess. 'et al' is written above the grantee name. The page has hole punch marks and scanning noise.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 247,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

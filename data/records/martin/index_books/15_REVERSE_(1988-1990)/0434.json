@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 434,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Webb, Mavis",
+   "grantor": "Louise Sutphen",
+   "kind": "W.D.",
+   "inst_date": "8 1 90",
+   "file_date": "8 14 90",
+   "file_time": "",
+   "book": "322",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, Mavis",
+   "grantor": "K.C. Langham",
+   "kind": "W.D.",
+   "inst_date": "7 30 90",
+   "file_date": "8 14 90",
+   "file_time": "",
+   "book": "322",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, Mavis",
+   "grantor": "Laveda Nalen",
+   "kind": "W.D.",
+   "inst_date": "8 1 90",
+   "file_date": "8 14 90",
+   "file_time": "",
+   "book": "322",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, Mavis",
+   "grantor": "Wanda Lynn Johnson",
+   "kind": "W.D.",
+   "inst_date": "8 7 90",
+   "file_date": "8 14 90",
+   "file_time": "",
+   "book": "322",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, Mavis",
+   "grantor": "Jackie D. Reese",
+   "kind": "W.D.",
+   "inst_date": "7 30 90",
+   "file_date": "8 14 90",
+   "file_time": "",
+   "book": "322",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, et al, Mavis",
+   "grantor": "Ray Webb, Ind. Exec, et al",
+   "kind": "Deed of Partial Distribution Surface",
+   "inst_date": "7 3 90",
+   "file_date": "8 21 90",
+   "file_time": "",
+   "book": "322",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wickitt, et al, Raymond L, A-I-F",
+   "grantor": "Ether Allis Hallack, et al",
+   "kind": "W.D.",
+   "inst_date": "7 1 90",
+   "file_date": "8 28 90",
+   "file_time": "",
+   "book": "322",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiss, et al, Janis",
+   "grantor": "Adobe Drilling Prog. 1971, Ltd., et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, et al, James D",
+   "grantor": "Adobe Drilling Prog. 1972, Ltd., et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiss, et al, Janis",
+   "grantor": "Adobe Drilling Prog. 1972, Ltd., et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiss, et al, Janis",
+   "grantor": "Adobe Drilling Prog. 1973, Ltd., et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, Marcellous",
+   "grantor": "Jennie Vee Wallace, et al",
+   "kind": "Release of Lien",
+   "inst_date": "7 25 90",
+   "file_date": "11 26 90",
+   "file_time": "",
+   "book": "324",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, et al, Mary Don",
+   "grantor": "J. David Armistead, et al",
+   "kind": "Assign.",
+   "inst_date": "6 20 90",
+   "file_date": "12 6 90",
+   "file_time": "",
+   "book": "325",
+   "page": "134",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wigington, Sr., James Robert",
+   "grantor": "Lou Burnell Wigington",
+   "kind": "General P/A",
+   "inst_date": "12 3 90",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wigington, Lou Burnell",
+   "grantor": "James Robert Wigington, Sr.",
+   "kind": "General P/A",
+   "inst_date": "12 3 90",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, et al, Mary Don",
+   "grantor": "J. David Armistead, et al",
+   "kind": "Assign.",
+   "inst_date": "6 20 90",
+   "file_date": "12 17 90",
+   "file_time": "",
+   "book": "325",
+   "page": "392",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 55. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1671,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

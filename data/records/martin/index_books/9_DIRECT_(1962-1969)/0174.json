@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 174,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texas New Mexico Pipe Line Co.",
+   "grantor": "Glass, et al, George Holt",
+   "kind": "R/W Grant",
+   "inst_date": "3 7 68",
+   "file_date": "3 14 68",
+   "file_time": "",
+   "book": "111",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claude N. Hamlin, et ux",
+   "grantor": "Glynn, et ux, George J.",
+   "kind": "W.D.",
+   "inst_date": "4 11 68",
+   "file_date": "4 19 68",
+   "file_time": "",
+   "book": "112",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George A. Moberly",
+   "grantor": "Glascock, et ux, Raymond",
+   "kind": "O G & M L",
+   "inst_date": "4 9 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "113",
+   "page": "333",
+   "remarks": "E/2 Sec 5, Blk-37, T-1S; 320 acres"
+  },
+  {
+   "grantee": "James J. Glynn, et ux",
+   "grantor": "Glynn, et ux, George J.",
+   "kind": "W.D.",
+   "inst_date": "2 1 68",
+   "file_date": "5 28 68",
+   "file_time": "",
+   "book": "114",
+   "page": "19",
+   "remarks": "N/2 of SE/4 Sec 46, Blk-36, T-2N; 80.62 acres"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "Glynn, George J.",
+   "kind": "Transfer + assign.",
+   "inst_date": "5 28 68",
+   "file_date": "5 29 68",
+   "file_time": "",
+   "book": "114",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mrs. E. R. Perry, et al",
+   "grantor": "Glendening, et ux, Noel E.",
+   "kind": "Q.C. Deed",
+   "inst_date": "9 12 68",
+   "file_date": "10 10 68",
+   "file_time": "",
+   "book": "116",
+   "page": "20",
+   "remarks": "Sec 1, Blk-38, T-2N"
+  },
+  {
+   "grantee": "Joseph G. Kluthe",
+   "grantor": "Glaser, et al, Alfred C.",
+   "kind": "amend. assign. O&G L",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefferson Davis, et al",
+   "grantor": "Glaser, et al, Alfred C.",
+   "kind": "assign.",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "360",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 39 at top right. Rest of page blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 924,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

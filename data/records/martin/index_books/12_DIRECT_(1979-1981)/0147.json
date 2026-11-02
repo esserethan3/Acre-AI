@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 147,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Income Fund-Series 1978-1, et al Dawson 1979-78 Natural Gas",
+   "grantor": "Gruss, et al, Martin D",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "12 31 78",
+   "file_date": "4 19 79",
+   "file_time": "",
+   "book": "185",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph S Gruss, et al",
+   "grantor": "Gruss, et al, Joseph S.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 1 78",
+   "file_date": "4 24 78",
+   "file_time": "",
+   "book": "185",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Victor R. Fluse, et ux",
+   "grantor": "Grothe, et ux, A.F.",
+   "kind": "W.D.",
+   "inst_date": "9 11 79",
+   "file_date": "9 17 79",
+   "file_time": "",
+   "book": "189",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oscar F Grothe",
+   "grantor": "Grothe, et ux, A.F.",
+   "kind": "WD",
+   "inst_date": "3 3 80",
+   "file_date": "3 4 80",
+   "file_time": "",
+   "book": "193",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "the Public",
+   "grantor": "Gross, Reba (In Re: L.C. Stovall dec'd)",
+   "kind": "Affid of Heirship",
+   "inst_date": "5 17 80",
+   "file_date": "7 10 80",
+   "file_time": "",
+   "book": "198",
+   "page": "616",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hortense Dasher",
+   "grantor": "Gross, et al, Reba",
+   "kind": "WD",
+   "inst_date": "7 9 80",
+   "file_date": "7 10 80",
+   "file_time": "",
+   "book": "198",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Grogan, Norma Clevenger (Deed)",
+   "kind": "Probate",
+   "inst_date": "8 26 80",
+   "file_date": "9 2 80",
+   "file_time": "",
+   "book": "200",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Grogan, Jesse Lazper(?)",
+   "kind": "Probate",
+   "inst_date": "6 16 80",
+   "file_date": "3 4 80",
+   "file_time": "",
+   "book": "204",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss oil Corp",
+   "grantor": "Gruss, et al, Martin D, a-t-F",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "8 12 81",
+   "file_date": "8 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss oil Corp",
+   "grantor": "Gruss, et al, Joseph S, Agt-a-F",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "8 12 81",
+   "file_date": "8 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stanley Mines",
+   "grantor": "Grothe, et ux, A.F.",
+   "kind": "W.D.",
+   "inst_date": "9 4 81",
+   "file_date": "9 9 81",
+   "file_time": "",
+   "book": "210",
+   "page": "311",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds \u2014 Martin County, Texas; page number 47. Columns: Grantor (surname, given name), Grantee, Description of Land, No. of Acres, Kind of Instrument, dates. Remainder of page blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1224,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

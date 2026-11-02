@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 47,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Bruce, et al, S P jr.",
+   "kind": "O&G ML",
+   "inst_date": "5 12 69",
+   "file_date": "6 26 69",
+   "file_time": "",
+   "book": "120",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Bruce, et al, E. S.",
+   "kind": "O&G ML",
+   "inst_date": "5 12 69",
+   "file_date": "6 26 69",
+   "file_time": "",
+   "book": "120",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Bruce, et al, M.C., by agents & atty in fact",
+   "kind": "O&G ML",
+   "inst_date": "5 12 69",
+   "file_date": "6 26 69",
+   "file_time": "",
+   "book": "120",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown Drilling Co., Inc.",
+   "grantor": "Bruner, et al, Shirley",
+   "kind": "O&G ML",
+   "inst_date": "5 4 71",
+   "file_date": "5 11 71",
+   "file_time": "",
+   "book": "136",
+   "page": "150",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bruner, et al, Shirley, by J. H. Parmer",
+   "kind": "Affid. of Non-Lost",
+   "inst_date": "6 10 71",
+   "file_date": "6 15 71",
+   "file_time": "",
+   "book": "137",
+   "page": "222",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown Drilling Co., Inc., et al",
+   "grantor": "Bruner, et al, Shirley",
+   "kind": "Agree.",
+   "inst_date": "11 3 71",
+   "file_date": "11 5 71",
+   "file_time": "",
+   "book": "139",
+   "page": "941",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bruce, et al, Est. of M.C. decd",
+   "kind": "Affidavit",
+   "inst_date": "8 14 73",
+   "file_date": "8 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxine Phillips, et al",
+   "grantor": "Bruce, et al, Est. of Mark C. decd",
+   "kind": "Copy of Will to Probate",
+   "inst_date": "7 16 73",
+   "file_date": "8 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bruce, et al, Est. of M.C. decd",
+   "kind": "Affidavit",
+   "inst_date": "8 14 73",
+   "file_date": "8 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. Clyde Hamblin",
+   "grantor": "Brannon, et al, Earl L.",
+   "kind": "Partial Assign.",
+   "inst_date": "1 8 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "681",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 35, Direct General Index to Deeds, Martin County, Texas. One line (Brown, et al, Amoco Production Company, Re-Assign., 5 9 72) is struck through and marked Error; omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1081,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

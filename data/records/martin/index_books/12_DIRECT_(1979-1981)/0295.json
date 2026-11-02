@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 295,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tamarack Petroleum Co., Inc.",
+   "grantor": "Peters, et al, Est of Ignatius G. Guthrie Jr. By Ind. Exec.",
+   "kind": "O&G L",
+   "inst_date": "5 29 81",
+   "file_date": "6 9 81",
+   "file_time": "",
+   "book": "207",
+   "page": "654",
+   "remarks": "See Leases"
+  },
+  {
+   "grantee": "R X Petroleum Corp.",
+   "grantor": "Perry, et al, Mary Lynne, 1974 Trust",
+   "kind": "O+G L",
+   "inst_date": "6 30 81",
+   "file_date": "8 5 81",
+   "file_time": "",
+   "book": "209",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R X Petroleum Corp.",
+   "grantor": "Perry, et al, Brian Howard, 1974 Trust",
+   "kind": "O+G L",
+   "inst_date": "6 30 81",
+   "file_date": "8 5 81",
+   "file_time": "",
+   "book": "209",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gary W. Whitlow",
+   "grantor": "Peters, Lora Hunter",
+   "kind": "O&G L",
+   "inst_date": "7 15 81",
+   "file_date": "8 18 81",
+   "file_time": "",
+   "book": "209",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Pewhouse, et al, Clayton Trust #2",
+   "kind": "O&G M L",
+   "inst_date": "8 12 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Pewhouse, Melissa Ann",
+   "kind": "O&G M L",
+   "inst_date": "8 12 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Perkins, et al, Annie M. By Adele Perkins Ball",
+   "kind": "Ratif. + Rental D/10",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Perkins, et al, John, III",
+   "kind": "Ratif. + Rental D/10",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Perkins, et al, Annie M. By Adele Perkins Ball",
+   "kind": "Ratif. + Rental D/10",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Perkins, et al, John, III",
+   "kind": "Ratif. + Rental D/10",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Petree, W. L.",
+   "kind": "R/W Grant",
+   "inst_date": "10 29 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "9",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten; several names and kinds uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1241,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

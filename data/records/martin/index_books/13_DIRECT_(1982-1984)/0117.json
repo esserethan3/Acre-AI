@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 117,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Citation Oil + Gas Corp.",
+   "grantor": "Estes, et ux, Tom B.",
+   "kind": "O,G+M Lse",
+   "inst_date": "8 16 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D R: Est. Z",
+   "grantor": "Evertz, Dec'd, Lillian E.",
+   "kind": "C/c Probate Proceeding",
+   "inst_date": "6 18 84",
+   "file_date": "11 7 84",
+   "file_time": "",
+   "book": "247",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Evertz, Max",
+   "kind": "R/W E",
+   "inst_date": "9 24 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. M. Huber Corp.",
+   "grantor": "Estes, et al, Johnnie C., Indiv. + 2nd Exer.",
+   "kind": "O,G+M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. M. Huber Corp.",
+   "grantor": "Estes, et al Est. of M. L., Dec'd",
+   "kind": "O,G+M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. M. Huber Corp.",
+   "grantor": "Estes, et ux, Tom B.",
+   "kind": "O,G+M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "591",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 11 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor column is split into Surname and Given Name. Rest of page blank. Several handwritten entries are hard to read, so some names are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 721,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

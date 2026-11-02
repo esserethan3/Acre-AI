@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 96,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Embrey, et al, Mark C.",
+   "grantor": "J N Purvis",
+   "kind": "Overriding Royalty Conveyance",
+   "inst_date": "8 1 81",
+   "file_date": "10 15 81",
+   "file_time": "",
+   "book": "211",
+   "page": "222",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 7 at top left. Only the first ruled line has an entry; the rest are blank. The description column reads 'See Record' (put in remarks). The grantee surname is hard to read and may be 'Embrey'. The grantor surname is probably 'Purvis'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 227,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

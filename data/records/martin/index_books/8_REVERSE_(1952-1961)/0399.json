@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 399,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Varnn, et ux Martin E.",
+   "grantor": "Martin County Court. co",
+   "kind": "W.D.",
+   "inst_date": "4 3 52",
+   "file_date": "4 10 52",
+   "file_time": "",
+   "book": "66",
+   "page": "35",
+   "remarks": "Lot 7, B-3, Clardy Addn"
+  },
+  {
+   "grantee": "Varner, Jay",
+   "grantor": "Crumley, et ux B.A.",
+   "kind": "Division ownership",
+   "inst_date": "4 24 52",
+   "file_date": "5 22 52",
+   "file_time": "",
+   "book": "23",
+   "page": "610",
+   "remarks": "Labors 12,13 League 264, Kent County School Lands"
+  },
+  {
+   "grantee": "Van Note, et al Doris E.",
+   "grantor": "Sara B. Emmons",
+   "kind": "Q.C.D.",
+   "inst_date": "7 16 54",
+   "file_date": "7 24 54",
+   "file_time": "",
+   "book": "71",
+   "page": "194",
+   "remarks": "NW 1/4 Sec 17, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Van Watyne, C.M.",
+   "grantor": "R. R. Rhodes",
+   "kind": "Roy. D.",
+   "inst_date": "5 26 48",
+   "file_date": "8 4 54",
+   "file_time": "",
+   "book": "71",
+   "page": "203",
+   "remarks": "Sec. 34, B-35, T-3N; 643 acres"
+  },
+  {
+   "grantee": "Valdez, Juan",
+   "grantor": "Lusis Villa, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 5 55",
+   "file_date": "2 5 55",
+   "file_time": "",
+   "book": "72",
+   "page": "204",
+   "remarks": "Lot 2, B-93, Stanton"
+  },
+  {
+   "grantee": "Vaughn, Thomas C.",
+   "grantor": "Garner McAdams",
+   "kind": "Postal Div. Change of Depositary",
+   "inst_date": "5 18 55",
+   "file_date": "5 26 55",
+   "file_time": "",
+   "book": "26",
+   "page": "207",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vaughn, L.B.",
+   "grantor": "J. R. Singleton, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "11 1 55",
+   "file_date": "12 23 55",
+   "file_time": "",
+   "book": "73",
+   "page": "349",
+   "remarks": "Labor 15, Leg 262, Borden Co School; acres \u2014"
+  },
+  {
+   "grantee": "Vance, Estelle",
+   "grantor": "Hettie Montgomery",
+   "kind": "Deed",
+   "inst_date": "6 6 55",
+   "file_date": "10 19 56",
+   "file_time": "",
+   "book": "74",
+   "page": "429",
+   "remarks": "Blocks 4+5, First addn"
+  },
+  {
+   "grantee": "Vaughn, et ux Oliver P.",
+   "grantor": "John M. Murdock, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 19 57",
+   "file_date": "3 19 57",
+   "file_time": "",
+   "book": "75",
+   "page": "261",
+   "remarks": "Lot 1, B-4 Clardy addn"
+  },
+  {
+   "grantee": "Van Meter, Baylor, Jr.",
+   "grantor": "John K. Overby",
+   "kind": "Roy. D.",
+   "inst_date": "10 3 57",
+   "file_date": "10 4 57",
+   "file_time": "",
+   "book": "76",
+   "page": "118",
+   "remarks": "Labor 3, League 251, Borden C. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Vance, et ux John Turner, Jr.",
+   "grantor": "Honolulu Oil Corp.",
+   "kind": "Rel. Oil &Gas",
+   "inst_date": "12 3 57",
+   "file_date": "1 8 58",
+   "file_time": "",
+   "book": "28",
+   "page": "521",
+   "remarks": "N1/2 & E1/2 of SE1/4 Sec 15, B-36, T-1S; 390 acres"
+  },
+  {
+   "grantee": "Vasquez, et ux Raul",
+   "grantor": "Harry Billington, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 8 58",
+   "file_date": "4 8 58",
+   "file_time": "",
+   "book": "77",
+   "page": "455",
+   "remarks": "Lot 8, B-2, 2nd addn of Billington addn"
+  },
+  {
+   "grantee": "Vance, et al Gertrude White, Ind. + Trustee for Wm. M. Vance + Robt. R. Vance",
+   "grantor": "The Ohio Oil Co.",
+   "kind": "Blanket Rel.",
+   "inst_date": "9 25 58",
+   "file_date": "10 1 58",
+   "file_time": "",
+   "book": "30",
+   "page": "1",
+   "remarks": "SE1/4 Sec. 16, B-36, T-1S, 640 acres; Sec. 10, B-36, T-1S, 160 acres"
+  },
+  {
+   "grantee": "Valdez, et ux Juan Nuncio",
+   "grantor": "John L. Markovsky Catholic Bishop",
+   "kind": "W.D.",
+   "inst_date": "2 26 59",
+   "file_date": "4 7 59",
+   "file_time": "",
+   "book": "79",
+   "page": "498",
+   "remarks": "Lot 10, B-80 Stanton"
+  },
+  {
+   "grantee": "Vance, J. O.",
+   "grantor": "S. L. Parham",
+   "kind": "Roy. D.",
+   "inst_date": "9 16 59",
+   "file_date": "9 18 59",
+   "file_time": "",
+   "book": "80",
+   "page": "395",
+   "remarks": "W1/2 Sec. 45, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Vance, J. O.",
+   "grantor": "S. L. Parham",
+   "kind": "Min. D.",
+   "inst_date": "9 16 59",
+   "file_date": "9 18 59",
+   "file_time": "",
+   "book": "80",
+   "page": "396",
+   "remarks": "E1/2 Sec. 41, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Valdez, et ux Juan Nuncio",
+   "grantor": "Catholic Diocese of Amarillo",
+   "kind": "W.D.",
+   "inst_date": "11 11 59",
+   "file_date": "11 16 59",
+   "file_time": "",
+   "book": "81",
+   "page": "67",
+   "remarks": "Lot 10, B-82 Stanton"
+  },
+  {
+   "grantee": "Vance, Gertrude White",
+   "grantor": "S. A. Wyant",
+   "kind": "Rel. Oil &Gas",
+   "inst_date": "12 9 59",
+   "file_date": "12 11 59",
+   "file_time": "",
+   "book": "31",
+   "page": "277",
+   "remarks": "See Vol. 23, Page 528"
+  },
+  {
+   "grantee": "Vance, Gertrude White, Ind. & Exec.",
+   "grantor": "S. A. Wyant",
+   "kind": "Rel. Oil &Gas",
+   "inst_date": "4 30 59",
+   "file_date": "5 12 60",
+   "file_time": "",
+   "book": "32",
+   "page": "111",
+   "remarks": "See Vol. 24, Page 3-9"
+  },
+  {
+   "grantee": "Vasquez, Joe",
+   "grantor": "Juan Nunsio Valdez",
+   "kind": "W.D.",
+   "inst_date": "6 6 60",
+   "file_date": "6 7 60",
+   "file_time": "",
+   "book": "82",
+   "page": "393",
+   "remarks": "Lot 10, B-82 orig. town"
+  },
+  {
+   "grantee": "Vance, et al Alene + J.M.",
+   "grantor": "Sun Oil Co",
+   "kind": "Rel.",
+   "inst_date": "6 2 60",
+   "file_date": "6 10 60",
+   "file_time": "",
+   "book": "32",
+   "page": "187",
+   "remarks": "See Vol. 13, Page 134"
+  },
+  {
+   "grantee": "Vance, J. Turner, Dec'd",
+   "grantor": "Estate",
+   "kind": "Affid.",
+   "inst_date": "3 6 61",
+   "file_date": "7 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "398",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 43 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surnames Va... Many entries handwritten; some readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2597,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

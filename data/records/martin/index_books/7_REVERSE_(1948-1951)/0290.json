@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 290,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "A W Keisling, et al",
+   "kind": "R/W E.",
+   "inst_date": "8 24 49",
+   "file_date": "8 31 49",
+   "file_time": "",
+   "book": "56",
+   "page": "482",
+   "remarks": "Blk. 13, Graham Add."
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "T O Wallis, Surveyor",
+   "kind": "Replat",
+   "inst_date": "8 31 50",
+   "file_date": "9 1 50",
+   "file_time": "",
+   "book": "59",
+   "page": "159",
+   "remarks": "Blk C, N Addn, Stanton"
+  },
+  {
+   "grantee": "Stanton, City council of",
+   "grantor": "J A Wilson, et al",
+   "kind": "Petition",
+   "inst_date": "9 12 50",
+   "file_date": "9 20 50",
+   "file_time": "",
+   "book": "59",
+   "page": "230",
+   "remarks": "Re: B-C, N/Stanton"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "J A Wilson, et al",
+   "kind": "Dedication",
+   "inst_date": "9 12 50",
+   "file_date": "9 20 50",
+   "file_time": "",
+   "book": "59",
+   "page": "236",
+   "remarks": "Re B-C-N/Stanton"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "James N Riggs, et ux",
+   "kind": "R/W E",
+   "inst_date": "9 26 50",
+   "file_date": "9 28 50",
+   "file_time": "",
+   "book": "59",
+   "page": "271",
+   "remarks": "Pt of Sec 14, B-36, T-1S; 5 ft"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "Mrs Elizabeth Lewis",
+   "kind": "R/W E",
+   "inst_date": "9 27 50",
+   "file_date": "9 28 50",
+   "file_time": "",
+   "book": "59",
+   "page": "272",
+   "remarks": "Pt of Sec 14, B-36, T-1S; 5 ft"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "James McMorries, et ux",
+   "kind": "R/W E",
+   "inst_date": "9 27 50",
+   "file_date": "9 28 50",
+   "file_time": "",
+   "book": "59",
+   "page": "273",
+   "remarks": "Pt of Sec 14, B-36, T-1S; pt of NE/cor of; 5 ft"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "E I DuPont DeNemours & Co",
+   "kind": "Easement",
+   "inst_date": "8 8 50",
+   "file_date": "1 17 51",
+   "file_time": "",
+   "book": "60",
+   "page": "386",
+   "remarks": "Blk 1, First Addn, Stanton; pt of"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "Sam H Stamps",
+   "kind": "Q.C.D.",
+   "inst_date": "1 - 51",
+   "file_date": "1 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "424",
+   "remarks": "Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "J O Rhodes, et al",
+   "kind": "Easement",
+   "inst_date": "9 23 51",
+   "file_date": "3 10 51",
+   "file_time": "",
+   "book": "61",
+   "page": "357",
+   "remarks": "B-13, Graham Addn"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "J L Hall, et ux",
+   "kind": "Easement",
+   "inst_date": "8 24 49",
+   "file_date": "3 10 51",
+   "file_time": "",
+   "book": "61",
+   "page": "358",
+   "remarks": "B-4, Link Addn"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "T J Holloway, et al",
+   "kind": "Easement",
+   "inst_date": "3 5 51",
+   "file_date": "3 10 51",
+   "file_time": "",
+   "book": "61",
+   "page": "359",
+   "remarks": "B-7, Link Addn"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "Clement Ray Standefer, et al",
+   "kind": "Easement",
+   "inst_date": "3 5 51",
+   "file_date": "3 10 51",
+   "file_time": "",
+   "book": "61",
+   "page": "360",
+   "remarks": "B-7, Link Addn; pt of"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "Bernice Reed",
+   "kind": "W.D.",
+   "inst_date": "4 13 51",
+   "file_date": "4 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "134",
+   "remarks": "Sec 14, B-36, T-1S; 20 ft strip through"
+  },
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "R D & J M Burleson",
+   "kind": "R W E",
+   "inst_date": "11 19 51",
+   "file_date": "11 19 51",
+   "file_time": "",
+   "book": "63",
+   "page": "606",
+   "remarks": "B-A, Belle Addn"
+  }
+ ],
+ "notes": "Page 91, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee is the City of Stanton throughout; columns for acres and time not used for time. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1617,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

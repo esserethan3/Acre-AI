@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 130,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Giangobby, et al, James T.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "assign O&G L",
+   "inst_date": "11 12 80",
+   "file_date": "11 14 80",
+   "file_time": "",
+   "book": "202",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Giangobby, et al, Patricia A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "assign O&G L",
+   "inst_date": "11 12 80",
+   "file_date": "11 14 80",
+   "file_time": "",
+   "book": "202",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, J. J.",
+   "grantor": "Gertie Marie Atkinson",
+   "kind": "assign O&G L",
+   "inst_date": "1 21 81",
+   "file_date": "1 26 81",
+   "file_time": "",
+   "book": "203",
+   "page": "464",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ginsburg, Arthur L.",
+   "grantor": "Hatter D. Adams, trustee",
+   "kind": "assign O&G L",
+   "inst_date": "3 4 81",
+   "file_date": "3 6 81",
+   "file_time": "",
+   "book": "206",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibbs, W. S., Oil Unit No. 1",
+   "grantor": "Stringer Joint Venture d/b/a Stringer Oil & Gas, et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "6 18 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, Randall",
+   "grantor": "Clem E. George",
+   "kind": "assign O&G L",
+   "inst_date": "6 1 81",
+   "file_date": "6 30 81",
+   "file_time": "",
+   "book": "208",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibbons, et al, Sara G.",
+   "grantor": "MGF 80 Ltd., et al",
+   "kind": "Pooling agreem.",
+   "inst_date": "7 2 81",
+   "file_date": "7 9 81",
+   "file_time": "",
+   "book": "208",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibbs, W. S. Oil Unit No. 1",
+   "grantor": "Drio Oil & Gas 80, 2+D, et al",
+   "kind": "Raty",
+   "inst_date": "6 18 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibbs, W. S. Oil Unit No. 1",
+   "grantor": "PED Oil Corp., et al",
+   "kind": "Raty",
+   "inst_date": "6 18 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibbs, W. S. Oil Unit No. 1",
+   "grantor": "Bob L. Baker, et al",
+   "kind": "Raty",
+   "inst_date": "6 18 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibbs, et al, Barbara June Sowell",
+   "grantor": "Barbara June Savell Gibbs, et al",
+   "kind": "Correction W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Randall, Trustee",
+   "grantor": "George R. Gibson",
+   "kind": "assign of O&GL",
+   "inst_date": "10 30 81",
+   "file_date": "11 5 81",
+   "file_time": "",
+   "book": "211",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Richard, Trustee",
+   "grantor": "George R. Gibson",
+   "kind": "assign of O&GL",
+   "inst_date": "10 30 81",
+   "file_date": "11 5 81",
+   "file_time": "",
+   "book": "211",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Sally K. 1974 Trust, By trustee",
+   "grantor": "George R. Gibson",
+   "kind": "assign of O&GL",
+   "inst_date": "10 30 81",
+   "file_date": "11 5 81",
+   "file_time": "",
+   "book": "211",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Marisa E. 1974, By trustee",
+   "grantor": "George R. Gibson",
+   "kind": "assign of O&GL",
+   "inst_date": "10 30 81",
+   "file_date": "11 5 81",
+   "file_time": "",
+   "book": "211",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "John L. Cox",
+   "kind": "assign of O&GL",
+   "inst_date": "11 5 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George, Clem E.",
+   "grantor": "W. W. LaForce, Jr.",
+   "kind": "assign of overriding Roy. Int.",
+   "inst_date": "7 28 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George, Clem E.",
+   "grantor": "W. W. LaForce, Jr.",
+   "kind": "assign of overriding Roy. Int.",
+   "inst_date": "7 28 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "133",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35. Heading: Reverse General Index to Deeds - Martin County, Texas. Handwritten entries; the Description column reads 'See Record' (put in remarks). No filing time column is filled. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1923,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

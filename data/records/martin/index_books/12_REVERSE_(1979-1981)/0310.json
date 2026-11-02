@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 310,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Parker + Parsley, Petro Co.",
+   "grantor": "Carl Runge Jr Indiv + attorney In fact, et al",
+   "kind": "O&G L",
+   "inst_date": "11 10 81",
+   "file_date": "12 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Publia, The",
+   "grantor": "Dayle Davis",
+   "kind": "Affd of non-development",
+   "inst_date": "12 1 81",
+   "file_date": "12 11 81",
+   "file_time": "",
+   "book": "212",
+   "page": "718",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley, Petro Co.",
+   "grantor": "Villa Wilkinson, et al",
+   "kind": "O&G L",
+   "inst_date": "10 5 81",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "728",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petro, Company",
+   "grantor": "L D Snell",
+   "kind": "Right of Way grant",
+   "inst_date": "11 4 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "W H Rollow Jr, exec, et al",
+   "kind": "Right of way grant",
+   "inst_date": "11 20 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petro, Company",
+   "grantor": "A J Smith",
+   "kind": "Right of way grant",
+   "inst_date": "11 27 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "794",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petro, Company",
+   "grantor": "Robert H Hyatt",
+   "kind": "Right of way grant",
+   "inst_date": "12 1 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "796",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Publia, The",
+   "grantor": "Iris Jones",
+   "kind": "Desig of Homestead",
+   "inst_date": "12 - 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "817",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Publia, The",
+   "grantor": "Glenn D Madison, et ux",
+   "kind": "Designation of Homestead",
+   "inst_date": "12 15 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Publia, The",
+   "grantor": "Barbara Faye Camden In Re: R B Camden decd",
+   "kind": "Resig of trustee",
+   "inst_date": "1 1 75",
+   "file_date": "12 23 81",
+   "file_time": "",
+   "book": "213",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prudential Energy, Co.",
+   "grantor": "Carol A Miller, asst sec The Prudential Energy Co.",
+   "kind": "certificate of change of name",
+   "inst_date": "12 3 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prudential Group, Inc.",
+   "grantor": "Carol A Miller, asst sec The Prudential Group, Inc.",
+   "kind": "certificate of change of name",
+   "inst_date": "12 3 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quantum Resources Corp.",
+   "grantor": "The Prudential Energy Co., etal",
+   "kind": "assign",
+   "inst_date": "1 1 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Penn Square Bank, etal (Okla City, Okla)",
+   "grantor": "Henke Petro Corp",
+   "kind": "Rental Div Order",
+   "inst_date": "11 10 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petro Co, et al",
+   "grantor": "Cotton Petro Corp, etal",
+   "kind": "Casing-head Gas contract",
+   "inst_date": "10 21 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "187",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 107 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land, No. of Acres; all 'See Record'. Kind entries are partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1562,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

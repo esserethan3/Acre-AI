@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 21,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dee Smith",
+   "grantor": "Badget, et al, John & Mary",
+   "kind": "Q-C D",
+   "inst_date": "12 2 59",
+   "file_date": "1 9 60",
+   "file_time": "",
+   "book": "81",
+   "page": "248",
+   "remarks": "Sec. 1, B-38, T-2N"
+  },
+  {
+   "grantee": "Mike Davidson, et al",
+   "grantor": "Bailey, et al, Vera mae & John",
+   "kind": "Lease Contract",
+   "inst_date": "1 1 60",
+   "file_date": "3 5 60",
+   "file_time": "",
+   "book": "81",
+   "page": "452",
+   "remarks": "S1/2 Sec. 3, B-35, T-2N"
+  },
+  {
+   "grantee": "Mike Davidson, et al",
+   "grantor": "Bailey, et al, Vera mae & John",
+   "kind": "Corr. Lease Contract",
+   "inst_date": "1 1 60",
+   "file_date": "3 26 60",
+   "file_time": "",
+   "book": "81",
+   "page": "534",
+   "remarks": "S1/2 Sec. 3, B-35, T-2N"
+  },
+  {
+   "grantee": "Lucy Lankford",
+   "grantor": "Baldwin, J. A.",
+   "kind": "C/C W.D.",
+   "inst_date": "6 20 59",
+   "file_date": "4 16 60",
+   "file_time": "",
+   "book": "82",
+   "page": "40",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Harrison, Jr.",
+   "grantor": "Ballard, et al, Mildred May dine",
+   "kind": "O&M L",
+   "inst_date": "6 19 60",
+   "file_date": "6 18 60",
+   "file_time": "",
+   "book": "32",
+   "page": "217",
+   "remarks": "NW1/4 Sec. 16, B-36, T-1S; 161.25 acres"
+  },
+  {
+   "grantee": "R. C. Hunt",
+   "grantor": "Baker, et al, Hinnie",
+   "kind": "Power of Attorney",
+   "inst_date": "6 16 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "495",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walter H. Carr, et al",
+   "grantor": "Baker, et ux, L. A.",
+   "kind": "Q.C.D.",
+   "inst_date": "7 28 61",
+   "file_date": "7 31 61",
+   "file_time": "",
+   "book": "85",
+   "page": "535",
+   "remarks": "79/100 of acre tract, Sec. 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Socony Mobil oil Co., Inc.",
+   "grantor": "Bailey, et ux, Walker",
+   "kind": "O&M L",
+   "inst_date": "6 1 61",
+   "file_date": "8 1 61",
+   "file_time": "",
+   "book": "34",
+   "page": "280",
+   "remarks": "SW1/4 & N1/2 of SE1/4 Sec. 35, B-35, T-2N; 240 acres"
+  },
+  {
+   "grantee": "Tom Coleman",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "O&G M L",
+   "inst_date": "7 12 61",
+   "file_date": "8 4 61",
+   "file_time": "",
+   "book": "34",
+   "page": "330",
+   "remarks": "NE/4 sec 15, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Baker, Mrs. Hazel Flynt",
+   "kind": "Affidavit",
+   "inst_date": "8 10 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "125",
+   "remarks": ""
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Baker, et al, Mrs. Hazel Flynt",
+   "kind": "Rental Division order",
+   "inst_date": "8 11 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Baker, et al, Robert E. Lee",
+   "kind": "Rental Division order",
+   "inst_date": "8 11 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Baker, et al, Hinnie",
+   "kind": "O&G M L",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "124",
+   "remarks": "S/2 Sec 33, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "C. R. Miller",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "W.D.",
+   "inst_date": "12 19 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "87",
+   "page": "106",
+   "remarks": "1 acre - NE/4 sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Elvin Nichols",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "W.D.",
+   "inst_date": "12 19 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "87",
+   "page": "107",
+   "remarks": "1 acre - NE/4 sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Algie Nichols",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "W.D.",
+   "inst_date": "12 19 61",
+   "file_date": "12 22 61",
+   "file_time": "",
+   "book": "87",
+   "page": "117",
+   "remarks": "1 ac. out of NE/4 sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Bill Stone",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "W.D.",
+   "inst_date": "12 20 61",
+   "file_date": "12 27 61",
+   "file_time": "",
+   "book": "87",
+   "page": "139",
+   "remarks": "Tract No. 6 in NE/4 sec 15, B-34, T-3N"
+  }
+ ],
+ "notes": "Page 11, Direct General Index to Deeds, Martin County, Texas. Cotton Universal Index. Columns include Description of Land and No. of Acres; put in remarks. No filing time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1981,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 378,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mike Anderson",
+   "grantor": "Scott, F.A.",
+   "kind": "Farm Lease",
+   "inst_date": "12 20 51",
+   "file_date": "1 24 52",
+   "file_time": "",
+   "book": "65",
+   "page": "142",
+   "remarks": "N/2 SNE/4, Sec 36, B-35, T-1N"
+  },
+  {
+   "grantee": "Colo. River Mun. Water Dist.",
+   "grantor": "Scott, et ux, F.A.",
+   "kind": "R.W.E.",
+   "inst_date": "7 24 52",
+   "file_date": "7 29 52",
+   "file_time": "",
+   "book": "67",
+   "page": "41",
+   "remarks": "E/2, Sec 36, B-35, T-1N"
+  },
+  {
+   "grantee": "Anchor Petroleum Co.",
+   "grantor": "Scott, Emily Elizabeth",
+   "kind": "Consent of owner of O&M",
+   "inst_date": "5 8 53",
+   "file_date": "5 23 53",
+   "file_time": "",
+   "book": "69",
+   "page": "84",
+   "remarks": "pt. Sec 24, B-37, T-1S"
+  },
+  {
+   "grantee": "Clarenz Fryar, et ux",
+   "grantor": "Scott, et ux, H.D.",
+   "kind": "W.D.",
+   "inst_date": "8 19 54",
+   "file_date": "10 8 54",
+   "file_time": "",
+   "book": "71",
+   "page": "399",
+   "remarks": "NW 1/4 Sec 23, B-35, T-2N"
+  },
+  {
+   "grantee": "Robert M. Pfister",
+   "grantor": "Scott, Floyd H.",
+   "kind": "Roy. D.",
+   "inst_date": "12 15 54",
+   "file_date": "10 1 55",
+   "file_time": "",
+   "book": "73",
+   "page": "129",
+   "remarks": "N1/2 of NE 1/4 Sec. 36, B-35, T-1N; 80 acres"
+  },
+  {
+   "grantee": "Emily Elizabeth Scott",
+   "grantor": "Scott, etal, J.P.",
+   "kind": "QCD",
+   "inst_date": "9 16 55",
+   "file_date": "1 20 56",
+   "file_time": "",
+   "book": "73",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Borden County, Texas",
+   "grantor": "Scott, J.A.",
+   "kind": "Extension of V.L.",
+   "inst_date": "9 13 54",
+   "file_date": "7 9 56",
+   "file_time": "",
+   "book": "74",
+   "page": "232",
+   "remarks": "Labor 4, League 263, Borden Co. Sch land; 177.12"
+  },
+  {
+   "grantee": "Tom L. Jordan, et ux",
+   "grantor": "Scott, Emily Elizabeth, Ind. + Exec.",
+   "kind": "W.D.",
+   "inst_date": "8 15 55",
+   "file_date": "9 4 56",
+   "file_time": "",
+   "book": "74",
+   "page": "365",
+   "remarks": "S1/2 lot 7, all lot 8 & N1/2 lot 9, B-C, North Stanton"
+  },
+  {
+   "grantee": "Tom L. Jordan, et ux",
+   "grantor": "Scott, etal, J.P. and Ben",
+   "kind": "Quitclaim Deed",
+   "inst_date": "9 16 55",
+   "file_date": "9 4 56",
+   "file_time": "",
+   "book": "74",
+   "page": "366",
+   "remarks": "S1/2 lot 7, all lot 8 & N1/2 lot 9, B-C, North Stanton"
+  },
+  {
+   "grantee": "Tom L. Jordan, et ux",
+   "grantor": "Scott, Emily Elizabeth, Ind. + as Ex. etc.",
+   "kind": "Rel. Lien",
+   "inst_date": "9 10 56",
+   "file_date": "9 12 56",
+   "file_time": "",
+   "book": "74",
+   "page": "381",
+   "remarks": "S1/2 lot 7, all lot 8, N1/2 lot 9, B-C, North Stanton"
+  },
+  {
+   "grantee": "John I. Owen, et ux",
+   "grantor": "Scott, Emily Elizabeth, Ind. + as Ex. etc.",
+   "kind": "W.D.",
+   "inst_date": "2 3 59",
+   "file_date": "2 3 59",
+   "file_time": "",
+   "book": "79",
+   "page": "332",
+   "remarks": "W1/2 Lots 9 & 10, B-D, North Stanton"
+  },
+  {
+   "grantee": "Mike Amons",
+   "grantor": "Scott, etal, Helen E. & J.L.",
+   "kind": "Deed",
+   "inst_date": "12 31 58",
+   "file_date": "4 7 59",
+   "file_time": "",
+   "book": "79",
+   "page": "496",
+   "remarks": "SW 1/4 Sec. 36, B-35, T-1N; 160"
+  },
+  {
+   "grantee": "Tom McCombs, et ux",
+   "grantor": "Scott, et ux, Travis L.",
+   "kind": "W.D.",
+   "inst_date": "3 27 59",
+   "file_date": "4 25 59",
+   "file_time": "",
+   "book": "79",
+   "page": "566",
+   "remarks": "Lot 11, B-1, Burleson add."
+  },
+  {
+   "grantee": "Texas-New Mexico Lye Line Co.",
+   "grantor": "Scott, J.A.",
+   "kind": "R/W Grant",
+   "inst_date": "6 22 59",
+   "file_date": "7 18 59",
+   "file_time": "",
+   "book": "80",
+   "page": "240",
+   "remarks": "Labor 5, League 263, Borden Co. Sch land"
+  },
+  {
+   "grantee": "Estate of:",
+   "grantor": "Scott, John I., Dec'd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "3 18 60",
+   "file_date": "3 25 60",
+   "file_time": "",
+   "book": "81",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Scott, Katie + J.D.",
+   "kind": "Affid. of Heirship",
+   "inst_date": "3 18 60",
+   "file_date": "3 25 60",
+   "file_time": "",
+   "book": "81",
+   "page": "526",
+   "remarks": "Labors 4 + 5, League 263, Borden Co. School land; 367.54"
+  },
+  {
+   "grantee": "J.D. Scott",
+   "grantor": "Scott, etal, Katye E., Alton + D.E.",
+   "kind": "Power of attorney",
+   "inst_date": "6 6 60",
+   "file_date": "6 7 60",
+   "file_time": "",
+   "book": "82",
+   "page": "388",
+   "remarks": ""
+  },
+  {
+   "grantee": "J.D. Scott",
+   "grantor": "Scott, etal, Rayburn William W.",
+   "kind": "Power of attorney",
+   "inst_date": "6 6 60",
+   "file_date": "6 7 60",
+   "file_time": "",
+   "book": "82",
+   "page": "387",
+   "remarks": ""
+  },
+  {
+   "grantee": "BJK Oil Producers",
+   "grantor": "Scroggie, etal, Frances Ann",
+   "kind": "O&GL",
+   "inst_date": "3 15 61",
+   "file_date": "4 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "447",
+   "remarks": "S/2 + NW/4 Sec 25 + N/2 Sec 36, T-1S; Sec 36, T-1N; 1,090"
+  },
+  {
+   "grantee": "Institute for Essential Housing",
+   "grantor": "Scurlock, J.C.",
+   "kind": "M+M.X",
+   "inst_date": "7 26 61",
+   "file_date": "7 26 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "304",
+   "remarks": "Lot 3, B-90, town of Stanton"
+  },
+  {
+   "grantee": "Institute for Essential Housing, Inc",
+   "grantor": "Scoggins, et ux, Calvin L.",
+   "kind": "M+M.X",
+   "inst_date": "8 22 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "323",
+   "remarks": "N1/2, B-1, second addition town of Stanton"
+  },
+  {
+   "grantee": "Lone Star Producing Co.",
+   "grantor": "Scott, Emily Elizabeth",
+   "kind": "Ratification of Lease",
+   "inst_date": "9 25 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "571",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 5 of Direct General Index to Deeds, Martin County, Texas (Scott/Scroggie/Scurlock). Handwritten; some readings uncertain. No struck-out lines. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2663,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

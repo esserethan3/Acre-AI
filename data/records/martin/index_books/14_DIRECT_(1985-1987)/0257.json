@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 257,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. Wayne Dill",
+   "grantor": "Mann, Grace M.",
+   "kind": "O&G Lse",
+   "inst_date": "1 14 85",
+   "file_date": "3 12 85",
+   "file_time": "",
+   "book": "253",
+   "page": "72",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Dill, et al",
+   "grantor": "Mann, Grace M.",
+   "kind": "Ratif. & ROO.",
+   "inst_date": "1 14 85",
+   "file_date": "3 12 85",
+   "file_time": "",
+   "book": "253",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Manaugh, Jacque H.",
+   "kind": "Affid.",
+   "inst_date": "5 14 85",
+   "file_date": "5 20 85",
+   "file_time": "",
+   "book": "256",
+   "page": "752",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Manaugh, J. Wallace, In Re: Mabee Petroleum Corp.",
+   "kind": "Affid. Non Development & Non Pilot",
+   "inst_date": "11 13 85",
+   "file_date": "12 17 85",
+   "file_time": "",
+   "book": "266",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Manaugh, J. Wallace, In Re: Mabee Petroleum Corp.",
+   "kind": "Affid. Non Development & Non Pilot",
+   "inst_date": "11 13 85",
+   "file_date": "12 17 85",
+   "file_time": "",
+   "book": "266",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Manaugh, J. Wallace, In Re: Mabee Petroleum Corp.",
+   "kind": "Affid. Non Development & Non Pilot",
+   "inst_date": "11 13 85",
+   "file_date": "12 17 85",
+   "file_time": "",
+   "book": "266",
+   "page": "556",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign.",
+   "inst_date": "7 1 86",
+   "file_date": "7 23 86",
+   "file_time": "",
+   "book": "274",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stringer Oil & Gas Co., Inc.",
+   "grantor": "Mann, Robert",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "9 10 86",
+   "file_date": "9 22 86",
+   "file_time": "",
+   "book": "277",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Corr. Assign.",
+   "inst_date": "7 1 86",
+   "file_date": "12 31 86",
+   "file_time": "",
+   "book": "280",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Mann, Helen Files, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "4 2 86",
+   "file_date": "2 13 87",
+   "file_time": "",
+   "book": "282",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sylvia Palmer Wellborn",
+   "grantor": "Mann, et al, Helen Files",
+   "kind": "Min. Deed",
+   "inst_date": "2 17 87",
+   "file_date": "2 25 87",
+   "file_time": "",
+   "book": "282",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Corr. Assign.",
+   "inst_date": "7 1 86",
+   "file_date": "3 23 87",
+   "file_time": "",
+   "book": "283",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Mapp, W. E., Sr., Dec'd",
+   "kind": "C/C Probate & C/C Death",
+   "inst_date": "5 20 87",
+   "file_date": "5 27 87",
+   "file_time": "",
+   "book": "285",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Trading & Production Corp, et al",
+   "grantor": "Mann, et al, Grace M.",
+   "kind": "Amend of O&G L",
+   "inst_date": "3 27 87",
+   "file_date": "9 9 87",
+   "file_time": "",
+   "book": "288",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Corrine Luna",
+   "grantor": "Manning, Corene",
+   "kind": "Mineral & Roy. Deed",
+   "inst_date": "11 12 87",
+   "file_date": "11 18 87",
+   "file_time": "",
+   "book": "290",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Albert Wilson, Jr., et ux",
+   "grantor": "Manning, Corene",
+   "kind": "Mineral & Roy. Deed",
+   "inst_date": "11 12 87",
+   "file_date": "11 18 87",
+   "file_time": "",
+   "book": "290",
+   "page": "436",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19, Direct General Index to Deeds, Martin County, Texas. Last line (Mann, et al, Grace M. to American Trading & Prod. Corp., 1988, book 294 p 501) is struck through and marked Error; omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1717,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

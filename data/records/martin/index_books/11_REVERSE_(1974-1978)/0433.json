@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 433,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Whitehead, Heir Thelma K.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Release O+G L",
+   "inst_date": "3 6 78",
+   "file_date": "3 7 78",
+   "file_time": "",
+   "book": "178",
+   "page": "289",
+   "remarks": ""
+  },
+  {
+   "grantee": "White, etal Dela Wright, Ind. & Trustee",
+   "grantor": "John L. Cox, etal",
+   "kind": "Partial Release",
+   "inst_date": "7 12 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "641",
+   "remarks": ""
+  },
+  {
+   "grantee": "White, etal Delaite Wright, Ind. & Trustee",
+   "grantor": "John L. Cox",
+   "kind": "Release",
+   "inst_date": "7 12 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "643",
+   "remarks": ""
+  },
+  {
+   "grantee": "White, Lula Lavelle",
+   "grantor": "Richard Kenneth White, etal",
+   "kind": "OC Deed",
+   "inst_date": "6 14 78",
+   "file_date": "6 14 78",
+   "file_time": "",
+   "book": "179",
+   "page": "205",
+   "remarks": ""
+  },
+  {
+   "grantee": "White, David Milton Oliver",
+   "grantor": "In re: Est. of",
+   "kind": "Cert. of no Tax Due",
+   "inst_date": "8 24 78",
+   "file_date": "9 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "249",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wheeler, William A.",
+   "grantor": "Juan J. Valles, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 4 78",
+   "file_date": "9 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "242",
+   "remarks": ""
+  },
+  {
+   "grantee": "Whisnand, Earl",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "9 13 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "303",
+   "remarks": ""
+  },
+  {
+   "grantee": "Whisnand, Earl",
+   "grantor": "First Nat'l Bank, Midland, Tx.",
+   "kind": "O+G L",
+   "inst_date": "10 26 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "681",
+   "remarks": ""
+  },
+  {
+   "grantee": "Whisnand, Earl",
+   "grantor": "F. D. Bradlove, Jr.",
+   "kind": "O+G L",
+   "inst_date": "10 26 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "683",
+   "remarks": ""
+  },
+  {
+   "grantee": "Whisnand, Earl",
+   "grantor": "Evelyn V. Bradlove",
+   "kind": "O+G L",
+   "inst_date": "10 26 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "685",
+   "remarks": ""
+  },
+  {
+   "grantee": "Whisnand, Earl",
+   "grantor": "Mary Ann Bradlove Holbrey",
+   "kind": "O+G L",
+   "inst_date": "10 26 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "687",
+   "remarks": ""
+  },
+  {
+   "grantee": "Whisnand, Earl",
+   "grantor": "Nancy Bradlove Connell",
+   "kind": "O+G L",
+   "inst_date": "10 26 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "689",
+   "remarks": ""
+  },
+  {
+   "grantee": "Whisnand, Earl",
+   "grantor": "Virginia Bradlove Daniels",
+   "kind": "O+G L",
+   "inst_date": "10 26 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "691",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 61, Reverse General Index to Deeds, Martin County, Texas. The first line (White Bros. Motor Co. / City of Stanton, 2 3 78) is marked 'Error' and left out. The description column reads 'See Record' for all rows, and the No. of acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1304,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

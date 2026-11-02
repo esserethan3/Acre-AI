@@ -1,0 +1,185 @@
+_about: 'Production-scale golden fixtures. Each figure was verified once against something outside this
+  pipeline and is now pinned: a change that moves one is a change to what ACRE tells a buyer, and has
+  to be a decision rather than a side effect. Regenerate ONLY with regress.py --update, and only when
+  you can say in the commit message why each number moved.'
+counties:
+  Cameron:
+    expected:
+      input_lines: 336882
+      bad_length_lines: 1
+      parsed_records: 1799518
+      rejected: 0
+      excluded_not_real_property: 249350
+      attached: 1346952
+      match_rate: 0.7485
+      parcels: 11272
+      delinquent_records: 513356
+      deferred_records: 71421
+      paid_records: 1125477
+      current_balance_records: 89264
+      unknown_records: 0
+      min_tax_year: 1988
+      max_tax_year: 2025
+      sum_base_tax: '17724776.34'
+      sum_total_due: '37908812.69'
+    snapshot: TXTRWT-WEEKLY-TXT-9-4-2026.zip
+  Dallas:
+    expected:
+      input_lines: 5247132
+      bad_length_lines: 0
+      parsed_records: 5245709
+      rejected: 1423
+      excluded_not_real_property: 0
+      attached: 3752212
+      match_rate: 0.7153
+      parcels: 30221
+      delinquent_records: 1291502
+      deferred_records: 94745
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 3859462
+      min_tax_year: 1974
+      max_tax_year: 2025
+      sum_base_tax: '307584507.88'
+      sum_total_due: '538514097.74'
+    snapshot: trwfile.752039.zip
+  Tarrant:
+    expected:
+      input_lines: 13812647
+      bad_length_lines: 0
+      parsed_records: 4366728
+      rejected: 0
+      excluded_not_real_property: 9445919
+      attached: 4286896
+      match_rate: 0.9817
+      parcels: 22427
+      delinquent_records: 343388
+      deferred_records: 0
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 4023340
+      min_tax_year: 1939
+      max_tax_year: 2025
+      sum_base_tax: '90150895.33'
+      sum_total_due: '0'
+    snapshot: TaxRoll20260903.zip
+  Taylor:
+    expected:
+      input_lines: 37221
+      bad_length_lines: 0
+      parsed_records: 13047
+      rejected: 0
+      excluded_not_real_property: 24174
+      attached: 11746
+      match_rate: 0.9003
+      parcels: 1402
+      delinquent_records: 9152
+      deferred_records: 3801
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 94
+      min_tax_year: 1997
+      max_tax_year: 2024
+      sum_base_tax: '1150324.09'
+      sum_total_due: '0'
+    snapshot: TaylorCAD_CollData_Delinquent_11Sep26.zip
+  Sabine:
+    expected:
+      input_lines: 58813
+      bad_length_lines: 0
+      parsed_records: 52417
+      rejected: 0
+      excluded_not_real_property: 6396
+      attached: 41482
+      match_rate: 0.7914
+      parcels: 2470
+      delinquent_records: 52082
+      deferred_records: 335
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 0
+      min_tax_year: 1999
+      max_tax_year: 2025
+      sum_base_tax: '2334939.06'
+      sum_total_due: '0'
+    snapshot: DELINQUENT%20ROLL%2007-27-2026.xlsx
+  Midland:
+    expected:
+      input_lines: 493384
+      bad_length_lines: 0
+      parsed_records: 36059
+      rejected: 0
+      excluded_not_real_property: 457325
+      attached: 33241
+      match_rate: 0.9219
+      parcels: 2934
+      delinquent_records: 31380
+      deferred_records: 4679
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 0
+      min_tax_year: 2004
+      max_tax_year: 2024
+      sum_base_tax: '6520783.90'
+      sum_total_due: '0'
+    snapshot: 2024-and-Prior-Years-Delinquent-Attorney-File-2.zip
+  Ector:
+    expected:
+      input_lines: 1426193
+      bad_length_lines: 0
+      parsed_records: 622278
+      rejected: 0
+      excluded_not_real_property: 803915
+      attached: 595520
+      match_rate: 0.957
+      parcels: 10000
+      delinquent_records: 231168
+      deferred_records: 9887
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 381223
+      min_tax_year: 1987
+      max_tax_year: 2025
+      sum_base_tax: '31040582.68'
+      sum_total_due: '56676361.75'
+    snapshot: UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP
+  Bell:
+    expected:
+      input_lines: 18867
+      bad_length_lines: 0
+      parsed_records: 8307
+      rejected: 0
+      excluded_not_real_property: 10560
+      attached: 6886
+      match_rate: 0.8289
+      parcels: 6886
+      delinquent_records: 8307
+      deferred_records: 0
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 0
+      min_tax_year: 2004
+      max_tax_year: 2025
+      sum_base_tax: '19647664.17'
+      sum_total_due: '0'
+    snapshot: BellCAD_Delinquent_Roll_Condensed_20260717.xlsx
+  Denton:
+    expected:
+      input_lines: 223564
+      bad_length_lines: 0
+      parsed_records: 29616
+      rejected: 0
+      excluded_not_real_property: 193948
+      attached: 22124
+      match_rate: 0.747
+      parcels: 3995
+      delinquent_records: 29600
+      deferred_records: 0
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 16
+      min_tax_year: 1993
+      max_tax_year: 2025
+      sum_base_tax: '22322733.10'
+      sum_total_due: '0'
+    snapshot: TaxRoll_V1_20260908_085155.zip

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 387,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. S. Anderson",
+   "grantor": "Sanders, et al, H. W.",
+   "kind": "Ob&Ml",
+   "inst_date": "4 17 72",
+   "file_date": "6 13 72",
+   "file_time": "",
+   "book": "144",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. S. Anderson",
+   "grantor": "Sanders, et al, Fred J., Jr.",
+   "kind": "Ob&Ml",
+   "inst_date": "4 17 72",
+   "file_date": "6 13 72",
+   "file_time": "",
+   "book": "144",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzalo Reyna, et ux",
+   "grantor": "Sanchez, et ux, Nickolas",
+   "kind": "N.D.",
+   "inst_date": "2 5 73",
+   "file_date": "2 20 73",
+   "file_time": "",
+   "book": "146",
+   "page": "845",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ronnie C. Christian, et ux",
+   "grantor": "Sandoval, et ux, Eliandra A., Jr.",
+   "kind": "N.D.",
+   "inst_date": "6 4 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Saunders, Dan",
+   "kind": "Affd.",
+   "inst_date": "1 10 74",
+   "file_date": "1 10 74",
+   "file_time": "",
+   "book": "151",
+   "page": "291",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading: Direct General Index to Deeds - Martin County, Texas (Cottco Universal Index). Description of land column reads 'See Record' on every line; No. of acres column blank. Remaining lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 582,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

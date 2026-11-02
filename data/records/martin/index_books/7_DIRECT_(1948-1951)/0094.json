@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 94,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "P. C. Lamb",
+   "grantor": "Featherston, Aux. W. M.",
+   "kind": "W.D.",
+   "inst_date": "1 30 17",
+   "file_date": "3 8 48",
+   "file_time": "",
+   "book": "53",
+   "page": "618",
+   "remarks": "Part of Sec ?, Blk 36, 150 acres"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Sub. of Lien",
+   "inst_date": "4 16 48",
+   "file_date": "5 19 48",
+   "file_time": "",
+   "book": "14",
+   "page": "118",
+   "remarks": "W/2 of SW/4 Sec. 17 & NE/4 of Sec. 19 all in Blk 36, T-1S; 240 acres"
+  },
+  {
+   "grantee": "W. B. Collins",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord/L",
+   "inst_date": "11 3 47",
+   "file_date": "5 26 48",
+   "file_time": "",
+   "book": "14",
+   "page": "172",
+   "remarks": "S/4 Sec. 6, Blk 34, T-2N; 320 acres"
+  },
+  {
+   "grantee": "W. B. Collins",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord/L",
+   "inst_date": "10 21 47",
+   "file_date": "5 26 48",
+   "file_time": "",
+   "book": "14",
+   "page": "173",
+   "remarks": "NE/4 Sec. 55, Blk A, B&C Sur.; 160 acres"
+  },
+  {
+   "grantee": "W. B. Collins",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord/L",
+   "inst_date": "10 21 47",
+   "file_date": "5 26 48",
+   "file_time": "",
+   "book": "14",
+   "page": "175",
+   "remarks": "N/4 Sec. 6, Blk 34, T-2N; 333 acres"
+  },
+  {
+   "grantee": "Seaboard Oil Co.",
+   "grantor": "Foster, et al - Orin",
+   "kind": "Chg. of Dep",
+   "inst_date": "5 - 49",
+   "file_date": "6 2 49",
+   "file_time": "",
+   "book": "16",
+   "page": "321",
+   "remarks": "Part of S/2 of Sec. 2, B-36, T-1N; 280 acres"
+  },
+  {
+   "grantee": "Jay Hooks",
+   "grantor": "Foster, et al - Orin",
+   "kind": "W.D.",
+   "inst_date": "1 17 50",
+   "file_date": "1 18 50",
+   "file_time": "",
+   "book": "57",
+   "page": "273",
+   "remarks": "Rt. S/2 of Sec. 2, B-36, T-1N; 280 acres"
+  },
+  {
+   "grantee": "The Texas Company",
+   "grantor": "Federal Life Ins. Co",
+   "kind": "O,G&M L",
+   "inst_date": "12 21 49",
+   "file_date": "3 23 50",
+   "file_time": "",
+   "book": "17",
+   "page": "617",
+   "remarks": "W/200ac Sec. 66, B&C Sur."
+  },
+  {
+   "grantee": "Frances E. Harris",
+   "grantor": "Fielder, O B",
+   "kind": "Roy D",
+   "inst_date": "12 19 49",
+   "file_date": "4 4 50",
+   "file_time": "",
+   "book": "57",
+   "page": "550",
+   "remarks": "Sec. 34, B-35, T-3N; 643 acres"
+  },
+  {
+   "grantee": "Jack Petosky",
+   "grantor": "Fielder, O B",
+   "kind": "Assign",
+   "inst_date": "6 26 50",
+   "file_date": "10 19 50",
+   "file_time": "",
+   "book": "19",
+   "page": "477",
+   "remarks": "W/2 of NE/4, Sec. 32, B-36, T-1S"
+  },
+  {
+   "grantee": "Fred M. Allison Prod Co",
+   "grantor": "Fielder, O B",
+   "kind": "Assign",
+   "inst_date": "1 8 51",
+   "file_date": "4 5 51",
+   "file_time": "",
+   "book": "21",
+   "page": "391",
+   "remarks": "SW/4, Sec. 29, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 17, Direct General Index to Deeds, Martin County, Texas. Marginal handwritten note at left, illegible. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1333,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

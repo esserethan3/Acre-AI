@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 137,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Humble Oil & Refining Co.",
+   "grantor": "Gibson, et al, George L.",
+   "kind": "Release O&G L",
+   "inst_date": "3 6 78",
+   "file_date": "3 31 78",
+   "file_time": "",
+   "book": "178",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Humble Oil & Refining Co.",
+   "grantor": "Gibson, et al, Randall",
+   "kind": "Release O&G L",
+   "inst_date": "3 6 78",
+   "file_date": "3 31 78",
+   "file_time": "",
+   "book": "178",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "George, et al, Dawson, Co-Ind. Exec.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 29 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Gibson, et al, George L.",
+   "kind": "Assign",
+   "inst_date": "3 1 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Gilmore, et ux, Frederick H.",
+   "kind": "O Hand",
+   "inst_date": "3 27 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et ux",
+   "grantor": "Gibbs, et al, Barbara June (Sawell)",
+   "kind": "W D",
+   "inst_date": "8 21 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "181",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Gillespie, Joe Edd",
+   "kind": "Elw Esmt",
+   "inst_date": "9 1 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "323",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 35 of Direct General Index to Deeds, Martin County, Texas (Cotco Universal Index). Grantor column split into surname and given name. Description column reads 'See Record'; no filing time column. Rest of page blank. Some handwriting readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 807,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

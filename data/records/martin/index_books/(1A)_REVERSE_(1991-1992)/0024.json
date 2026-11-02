@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 24,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bristow, et ux, Irin K.",
+   "grantor": "Carral D. Yater",
+   "kind": "Mineral & Roy. Deed",
+   "inst_date": "1 1 91",
+   "file_date": "1 30 91",
+   "file_time": "",
+   "book": "2",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bressler, et al, Alfred W., as Executor",
+   "grantor": "Alfred W. Bressler, as Exec. et al",
+   "kind": "Executor's Deed",
+   "inst_date": "2 26 91",
+   "file_date": "5 1 91",
+   "file_time": "",
+   "book": "5",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryant, et al, Scott A.",
+   "grantor": "James C. Henry",
+   "kind": "Assign & BOS",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bridgman, et al, W.",
+   "grantor": "Amoco Production Co.",
+   "kind": "PIA",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryant, et al, Scott A.",
+   "grantor": "Henry Petroleum Corp., et al",
+   "kind": "Memo. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "12 5 91",
+   "file_time": "",
+   "book": "12",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryant, Joe",
+   "grantor": "Pablo Bryand",
+   "kind": "Affd. W.D.",
+   "inst_date": "12 12 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briggs, et ux, Gregory Mara",
+   "grantor": "Reginald G. Franklin, et ux",
+   "kind": "DT to secure Assumption",
+   "inst_date": "2 22 92",
+   "file_date": "2 24 92",
+   "file_time": "",
+   "book": "15",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bristow, Prentice M.",
+   "grantor": "Veteran's Land Board of the State of Texas, et al",
+   "kind": "Deed",
+   "inst_date": "4 9 92",
+   "file_date": "4 13 92",
+   "file_time": "",
+   "book": "17",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bridges, et al, Angie Lou",
+   "grantor": "Delton Chesser, Trustee",
+   "kind": "Spec W.D.",
+   "inst_date": "4 9 92",
+   "file_date": "4 16 92",
+   "file_time": "",
+   "book": "17",
+   "page": "200",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bridges, et al, Sadler",
+   "grantor": "Mitchell Energy Corp, et al",
+   "kind": "Release OG&ML",
+   "inst_date": "4 3 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bridges, et al, Steven Ton",
+   "grantor": "Mitchell Energy Corp, et al",
+   "kind": "Release O.G&ML",
+   "inst_date": "4 3 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brigham, et al, Boyd Trust Highten",
+   "grantor": "North Central Casing Pullers, Inc.",
+   "kind": "Assign & BOS Bk. Superior #1",
+   "inst_date": "8 1 89",
+   "file_date": "7 17 92",
+   "file_time": "",
+   "book": "20",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Breining, et al, Berry",
+   "grantor": "J. Cleo Thompson and James C. Thompson Jr. & Petrohp, et al",
+   "kind": "Assign",
+   "inst_date": "6 1 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briero, et al, Neal A., Indep. Trustee",
+   "grantor": "Doris Pike Guthrie, et al",
+   "kind": "Appt. Succ. Trst & Accep.",
+   "inst_date": "8 1 91",
+   "file_date": "8 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bristow II, P. M.",
+   "grantor": "F. E. Kennedy",
+   "kind": "W.D.",
+   "inst_date": "8 31 92",
+   "file_date": "8 31 92",
+   "file_time": "",
+   "book": "21",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Breedlove Educational Trust, et al",
+   "grantor": "Kerr-McGee Corp, et al",
+   "kind": "Release O & GL",
+   "inst_date": "9 3 92",
+   "file_date": "9 18 92",
+   "file_time": "",
+   "book": "22",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Breining, et al, Berry",
+   "grantor": "J. Cleo Thompson & James C. Thompson Jr. & Petrohp, et al",
+   "kind": "Stipulation",
+   "inst_date": "6 1 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Breedlove, et al, David",
+   "grantor": "National Bank of Texas NA, Trustee, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "11 25 92",
+   "file_date": "12 8 92",
+   "file_time": "",
+   "book": "24",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Breedlove, et al, Darla",
+   "grantor": "National Bank of Texas NA, Trustee, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "11 25 92",
+   "file_date": "12 8 92",
+   "file_time": "",
+   "book": "24",
+   "page": "144",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31 of Reverse General Index to Official Public Records, Martin County, Texas (grantee index, Br- surnames). Columns are Description of Land, No. of Acres or Lot or Blk, Kind of Instrument, dates, Book, Page; no filing time column. Description column reads 'See Record' on every line and is placed in remarks. Handwritten, partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2115,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

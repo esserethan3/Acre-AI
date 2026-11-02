@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 193,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "Hunt, et al, Lynn S.",
+   "kind": "Assign.",
+   "inst_date": "2 1 85",
+   "file_date": "3 28 85",
+   "file_time": "",
+   "book": "253",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Huntley, Dorothy Dill",
+   "kind": "Affidavit Heirship",
+   "inst_date": "4 9 85",
+   "file_date": "5 6 85",
+   "file_time": "",
+   "book": "255",
+   "page": "619",
+   "remarks": "See Record; In Re: Est. of Irvin Lloyd Gonda (?)"
+  },
+  {
+   "grantee": "Discovery Operating, Inc., et al",
+   "grantor": "Hunt, et al, Lynn S.",
+   "kind": "Assign.",
+   "inst_date": "2 1 85",
+   "file_date": "8 26 85",
+   "file_time": "",
+   "book": "261",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orion Natural Resources Corp.",
+   "grantor": "Hunter, Ida",
+   "kind": "O&G Lse.",
+   "inst_date": "9 14 84",
+   "file_date": "9 27 85",
+   "file_time": "",
+   "book": "263",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wanda Juanita Phillips",
+   "grantor": "Huss, Rosa Van",
+   "kind": "C/C P.O.A.",
+   "inst_date": "3 31 86",
+   "file_date": "4 8 86",
+   "file_time": "",
+   "book": "271",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert R. Hunt Farms, Inc., et al",
+   "grantor": "Hunt, et al, Robert R.",
+   "kind": "Partial Rel. O&G Mx",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert R. Hunt Farms, Inc., et al",
+   "grantor": "Hunt, et al, Robert R.",
+   "kind": "Partial Rel. O&G Mx",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert R. Hunt Farms, Inc., et al",
+   "grantor": "Hunt, et al, Robert R.",
+   "kind": "Partial Rel. O&G Mx",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Telephone Coop, Inc.",
+   "grantor": "Hunt, Dorthea",
+   "kind": "Telephone R/W E.",
+   "inst_date": "9 17 86",
+   "file_date": "9 25 86",
+   "file_time": "",
+   "book": "277",
+   "page": "334",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack Hopper, et ux",
+   "grantor": "Hunt, et al, Dorthea",
+   "kind": "Deed",
+   "inst_date": "10 13 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billie G. Hopper, et al",
+   "grantor": "Hunt, et al, Dorthea",
+   "kind": "Stip. of Int.",
+   "inst_date": "10 13 86",
+   "file_date": "11 14 86",
+   "file_time": "",
+   "book": "278",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Giles W. Dalby",
+   "grantor": "Hunt, Charlie Dalby",
+   "kind": "Gen. Power of Atty.",
+   "inst_date": "5 3 87",
+   "file_date": "5 20 87",
+   "file_time": "",
+   "book": "285",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis Schneider, et al",
+   "grantor": "Huse, et al, R.A.",
+   "kind": "Lease Contract",
+   "inst_date": "2 24 87",
+   "file_date": "7 15 87",
+   "file_time": "",
+   "book": "286",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp.",
+   "grantor": "Hunt, A.D.S., Gary C.",
+   "kind": "Assign. of Interest in Oil & Gas Lse.",
+   "inst_date": "7 1 87",
+   "file_date": "8 3 87",
+   "file_time": "",
+   "book": "287",
+   "page": "218",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71, Direct General Index to Deeds, Martin County, Texas. Handwriting is hard to read; several kinds and names are best guesses. Hour/min filing columns not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1537,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017VXVmaj6pb2gcCaUGXDtoJ"
+ },
+ "read": "2026-10-15 04:54"
+}

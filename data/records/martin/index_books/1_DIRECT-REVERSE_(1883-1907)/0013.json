@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 13,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Burkhead, M.L.",
+   "grantee": "E.A. Goodson",
+   "kind": "W.D.",
+   "inst_date": "June 18 1907",
+   "file_date": "June 18 1907",
+   "file_time": "11 a.m.",
+   "book": "7",
+   "page": "437",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burkhead & King, M.L.",
+   "grantee": "J.A. Duncan",
+   "kind": "W.D.",
+   "inst_date": "May 18 1907",
+   "file_date": "May 15 1907",
+   "file_time": "9 a.m.",
+   "book": "7",
+   "page": "421",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burkhead, M.L.",
+   "grantee": "R.E. McCord",
+   "kind": "W.D.",
+   "inst_date": "June 24 1907",
+   "file_date": "June 24 1907",
+   "file_time": "2 p.m.",
+   "book": "7",
+   "page": "449",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burkhead, M.L.",
+   "grantee": "R.E. McCord",
+   "kind": "W.D.",
+   "inst_date": "June 22 1907",
+   "file_date": "June 22 1907",
+   "file_time": "5:30",
+   "book": "7",
+   "page": "448",
+   "remarks": ""
+  },
+  {
+   "grantor": "Berry, L.A.",
+   "grantee": "E.O. Suppiger",
+   "kind": "W.D.",
+   "inst_date": "July 1 1907",
+   "file_date": "July 6 1907",
+   "file_time": "1",
+   "book": "7",
+   "page": "467",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burkhead & King",
+   "grantee": "R.E. McCord",
+   "kind": "W.D.",
+   "inst_date": "July 17 1907",
+   "file_date": "July 17 1907",
+   "file_time": "5",
+   "book": "7",
+   "page": "493",
+   "remarks": ""
+  },
+  {
+   "grantor": "Blackburn, S.C.",
+   "grantee": "J.L. Green",
+   "kind": "W.D.",
+   "inst_date": "June 24 1907",
+   "file_date": "July 17 1907",
+   "file_time": "10 a.m.",
+   "book": "8",
+   "page": "273",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burkhead, M.L.",
+   "grantee": "Silas King",
+   "kind": "W.D.",
+   "inst_date": "July 22 1907",
+   "file_date": "July 29 1907",
+   "file_time": "3 p.m.",
+   "book": "7",
+   "page": "517",
+   "remarks": ""
+  },
+  {
+   "grantor": "Butler, Isw. et ux",
+   "grantee": "Henry Reinert",
+   "kind": "W.D.",
+   "inst_date": "Aug 13 1907",
+   "file_date": "Aug 13 1907",
+   "file_time": "4",
+   "book": "7",
+   "page": "550",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burkhead, M.L.",
+   "grantee": "J.R. Williams",
+   "kind": "W.D.",
+   "inst_date": "Aug 28 1907",
+   "file_date": "Sep 2 1907",
+   "file_time": "11:20 a.m.",
+   "book": "7",
+   "page": "598",
+   "remarks": ""
+  },
+  {
+   "grantor": "Bell, Jos",
+   "grantee": "Stanton Pollard add",
+   "kind": "Plat",
+   "inst_date": "Sep 9 1907",
+   "file_date": "Sep 11 1907",
+   "file_time": "10",
+   "book": "8",
+   "page": "341",
+   "remarks": ""
+  },
+  {
+   "grantor": "Blackburn, S.C.",
+   "grantee": "J.M. Caldwell et al",
+   "kind": "Deed",
+   "inst_date": "May 15 1907",
+   "file_date": "Sep 14 1907",
+   "file_time": "6:30 p.m.",
+   "book": "8",
+   "page": "343",
+   "remarks": ""
+  },
+  {
+   "grantor": "Brown, William, Frank P., Henry C., Erwin J., John and James and Sarah Primrose and Eliza Coulie",
+   "grantee": "J.M. Caldwell et al",
+   "kind": "Deed",
+   "inst_date": "1907",
+   "file_date": "Sep 14 1907",
+   "file_time": "6:30",
+   "book": "8",
+   "page": "352",
+   "remarks": ""
+  },
+  {
+   "grantor": "Barure, George W.",
+   "grantee": "J.M. Caldwell et al",
+   "kind": "Deed",
+   "inst_date": "May 28 1907",
+   "file_date": "Sep 14 1907",
+   "file_time": "6:30 p.m.",
+   "book": "8",
+   "page": "371",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burley, Wm. J.",
+   "grantee": "J.M. Caldwell et al",
+   "kind": "Deed",
+   "inst_date": "May 10 1907",
+   "file_date": "Sep 14 1907",
+   "file_time": "6:30",
+   "book": "8",
+   "page": "375",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burkhead, M.L.",
+   "grantee": "George E. Payne",
+   "kind": "W.D.",
+   "inst_date": "Sep 5 1907",
+   "file_date": "Sep 5 1907",
+   "file_time": "1",
+   "book": "7",
+   "page": "602",
+   "remarks": ""
+  },
+  {
+   "grantor": "Bell, ?",
+   "grantee": "Mary J. Taylor",
+   "kind": "W.D.",
+   "inst_date": "Sep 12 1907",
+   "file_date": "Sep 16 1907",
+   "file_time": "1",
+   "book": "7",
+   "page": "618",
+   "remarks": ""
+  },
+  {
+   "grantor": "Burkhead, M.L.",
+   "grantee": "T.F. Grisham",
+   "kind": "W.D.",
+   "inst_date": "Sep 18 1907",
+   "file_date": "Sep 18 1907",
+   "file_time": "5:30",
+   "book": "7",
+   "page": "611",
+   "remarks": ""
+  },
+  {
+   "grantor": "Bell, Joseph",
+   "grantee": "C. Vanderschaves",
+   "kind": "W.D.",
+   "inst_date": "Sep 17 1907",
+   "file_date": "Sep 18 1907",
+   "file_time": "3:35",
+   "book": "7",
+   "page": "624",
+   "remarks": ""
+  },
+  {
+   "grantor": "Bell, Joseph",
+   "grantee": "B. Deod",
+   "kind": "W.D.",
+   "inst_date": "Sep 24 1907",
+   "file_date": "Sep 28 1907",
+   "file_time": "9 a.m.",
+   "book": "7",
+   "page": "639",
+   "remarks": ""
+  },
+  {
+   "grantor": "Bustin, J.T. et al",
+   "grantee": "G.B. Smedley",
+   "kind": "Release of D.T.",
+   "inst_date": "Nov 28 1908",
+   "file_date": "Dec 14 1908",
+   "file_time": "8:30 a.m.",
+   "book": "1",
+   "page": "212/3/4",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Bracketed entry of Brown et al. spans several handwritten lines. Poor scan; several names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 2075,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017YmBchHUAPdQYHHaXhqywc"
+ },
+ "read": "2026-10-15 11:45"
+}

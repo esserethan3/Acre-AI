@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 177,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hill, et al, R. E.",
+   "grantor": "Wayne E. Davis, et al",
+   "kind": "Pooling Agreement",
+   "inst_date": "9 26 67",
+   "file_date": "10 10 67",
+   "file_time": "",
+   "book": "108",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, R. E.",
+   "grantor": "R. E. Hill, et al",
+   "kind": "Change of Depositary",
+   "inst_date": "9 26 67",
+   "file_date": "10 13 67",
+   "file_time": "",
+   "book": "45",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hightower, et ux, Prentiss",
+   "grantor": "W. A. Kaderli, et ux",
+   "kind": "W. D.",
+   "inst_date": "1 31 68",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "37",
+   "remarks": "Lot 1, Blk. 28, OT-Stanton"
+  },
+  {
+   "grantee": "Hillard, et al, H. J.",
+   "grantor": "Pomeroy Smith, Trustee",
+   "kind": "Assign.",
+   "inst_date": "3 1 68",
+   "file_date": "3 9 68",
+   "file_time": "",
+   "book": "111",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hedrick, Ralph",
+   "grantor": "Naomi L. Hedrick",
+   "kind": "W. D.",
+   "inst_date": "3 15 68",
+   "file_date": "3 19 68",
+   "file_time": "",
+   "book": "111",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heath, Frank A., decd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "3 22 67",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "410",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heath, Frank A., decd.",
+   "grantor": "Estate of",
+   "kind": "C/C Affidavit",
+   "inst_date": "2 16 68",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heath, George A.",
+   "grantor": "Benjamin F. Jackson, et al",
+   "kind": "Power of Attorney",
+   "inst_date": "10 18 66",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "430",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heath, Herman F.",
+   "grantor": "George A. Heath, et al",
+   "kind": "Min. Deed",
+   "inst_date": "11 17 67",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hufnes, et al, Brenda Kay",
+   "grantor": "C. B. Beckham, et al",
+   "kind": "Contract of Sale of land",
+   "inst_date": "9 4 68",
+   "file_date": "11 12 68",
+   "file_time": "",
+   "book": "116",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hedrick, Ralph D.",
+   "grantor": "Texas Electric Service Co.",
+   "kind": "Special W. D.",
+   "inst_date": "10 25 68",
+   "file_date": "11 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heald, et al, Earl",
+   "grantor": "Sinclair Oil Corp.",
+   "kind": "Release",
+   "inst_date": "11 6 68",
+   "file_date": "11 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "96",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 59. Columns are Grantee (surname, given name), Grantor, Description of Land, No. of Acres, Kind of Instrument, dates, Book, Page. No time columns. Description column 'See Record' placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1288,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

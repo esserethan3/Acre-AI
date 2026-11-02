@@ -1,0 +1,72 @@
+[
+ {
+  "county": "Denton",
+  "bytes": 217071829,
+  "sha16": "2ebc54d190c2ac5c",
+  "recorded": "2ebc54d190c2ac5c",
+  "match": true
+ },
+ {
+  "county": "Travis",
+  "bytes": 219203395,
+  "sha16": "d7620968cbe30e8d",
+  "recorded": "d7620968cbe30e8d",
+  "match": true
+ },
+ {
+  "county": "Fort Bend",
+  "bytes": 219354860,
+  "sha16": "91e6f29ce8c5515f",
+  "recorded": "91e6f29ce8c5515f",
+  "match": true
+ },
+ {
+  "county": "Harris",
+  "bytes": 224770930,
+  "sha16": "ac232ac904928e54",
+  "recorded": "ac232ac904928e54",
+  "match": true
+ },
+ {
+  "county": "Montgomery",
+  "bytes": 278786473,
+  "sha16": "bdf362fdebd46fc8",
+  "recorded": "bdf362fdebd46fc8",
+  "match": true
+ },
+ {
+  "county": "Williamson",
+  "bytes": 337142854,
+  "sha16": "eae610897b0da445",
+  "recorded": "eae610897b0da445",
+  "match": true
+ },
+ {
+  "county": "Tarrant",
+  "bytes": 340719504,
+  "sha16": "b5de0b85023ec8fe",
+  "recorded": "b5de0b85023ec8fe",
+  "match": true
+ },
+ {
+  "county": "Bexar",
+  "bytes": 370361428,
+  "sha16": "2e2a9dd3e6509cfa",
+  "recorded": "2e2a9dd3e6509cfa",
+  "match": true
+ },
+ {
+  "county": "Collin",
+  "bytes": 383212411,
+  "sha16": "ce716aaf738ddf73",
+  "recorded": "ce716aaf738ddf73",
+  "match": true
+ },
+ {
+  "county": "Dallas",
+  "bytes": 411345901,
+  "sha16": "ea254e1e82d3c403",
+  "recorded": "ea254e1e82d3c403",
+  "match": true
+ }
+]

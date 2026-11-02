@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 78,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a grantor/grantee deed index page. It is a Cott Universal Index No. 1-4 'First Search Frequently Occurring Names Below' sheet with a Key Table for Mixed Names (E to K). It has no deed entries (no grantee, kind, dates, book or page). The handwritten lines are name-to-page index references, not deed records: Ebbersol 2, Epley 10, First Natl Bk 111, Hall 52, Jones 82, Kaderli 85, Kany 94. The printer's note reads 'To the Indexer: Assign the first set out name of this unit to page 111'. The side tab reads 'E to K, Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 242,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 232,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S. D. Steed, et al",
+   "grantor": "Loftis, et al, J. Stewart, gen part)",
+   "kind": "Assign",
+   "inst_date": "12 1 73",
+   "file_date": "7 2 74",
+   "file_time": "",
+   "book": "155",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spraberry-70, Ltd.",
+   "grantor": "Locker, et al, Walter A., Jr., gen part)",
+   "kind": "Assign",
+   "inst_date": "6 13 74",
+   "file_date": "7 8 74",
+   "file_time": "",
+   "book": "155",
+   "page": "640",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. L. Cockburn",
+   "grantor": "Locker, et al, Walter A. Jr.",
+   "kind": "Assign",
+   "inst_date": "6 1 74",
+   "file_date": "10 17 74",
+   "file_time": "",
+   "book": "158",
+   "page": "154",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. L. Cockburn",
+   "grantor": "Locker, et al, Walter A. Jr.",
+   "kind": "Assign",
+   "inst_date": "6 21 74",
+   "file_date": "10 28 74",
+   "file_time": "",
+   "book": "158",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Apco Oil Corp",
+   "grantor": "Locker, et al, Walter A. Jr.",
+   "kind": "? of Oil ? ?",
+   "inst_date": "10 10 74",
+   "file_date": "10 31 74",
+   "file_time": "",
+   "book": "158",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter A. Locker, Jr., et al",
+   "grantor": "Locker, et al, Walter A. Jr.",
+   "kind": "1st Amend to Convey",
+   "inst_date": "9 10 74",
+   "file_date": "11 5 75",
+   "file_time": "",
+   "book": "164",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shell Oil Co., et al",
+   "grantor": "Loggie, et al, Ruby Alta",
+   "kind": "C/C Judg",
+   "inst_date": "12 17 75",
+   "file_date": "1 16 76",
+   "file_time": "",
+   "book": "165",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shell Oil Co., et al",
+   "grantor": "Loggie, et al, John R. Jr.",
+   "kind": "C/C Judg",
+   "inst_date": "12 17 75",
+   "file_date": "1 16 76",
+   "file_time": "",
+   "book": "165",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shell Oil Co., et al",
+   "grantor": "Loggie, et al, William D.",
+   "kind": "C/C Judg",
+   "inst_date": "12 17 75",
+   "file_date": "1 16 76",
+   "file_time": "",
+   "book": "165",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shell Oil Co., et al",
+   "grantor": "Loggie, et al, Robert G.",
+   "kind": "C/C Judg",
+   "inst_date": "12 17 75",
+   "file_date": "1 16 76",
+   "file_time": "",
+   "book": "165",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Locker, George L.",
+   "kind": "Assign O&G L",
+   "inst_date": "5 12 75",
+   "file_date": "2 19 76",
+   "file_time": "",
+   "book": "166",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Durwood C. Blagrave, et ux",
+   "grantor": "Locke, et al, Lois Marie",
+   "kind": "WD",
+   "inst_date": "2 1 77",
+   "file_date": "2 7 77",
+   "file_time": "",
+   "book": "172",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jot Oil Co.",
+   "grantor": "Locke, et al, Lois Marie",
+   "kind": "Oil & Gas L",
+   "inst_date": "6 22 78",
+   "file_date": "9 13 78",
+   "file_time": "",
+   "book": "184",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minor In the Matter of the Estate of the Guardianship",
+   "grantor": "Lokken, et al, Sara Elizabeth",
+   "kind": "Discharge Order",
+   "inst_date": "10 16 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Est. of the Guardianship",
+   "grantor": "Lokken, et al, Carolyn Bates, Minor)",
+   "kind": "Discharge Order",
+   "inst_date": "10 16 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "503",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 11, Direct General Index to Deeds, Martin County, Texas. Grantor surnames Loftis/Locker/Loggie/Locke/Lokken. Handwritten; some readings uncertain. No file times column used. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1614,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

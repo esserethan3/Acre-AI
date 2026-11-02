@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 27,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martha Eileen Byrne",
+   "grantor": "Byrne, George John, Jr., Trustee",
+   "kind": "M D",
+   "inst_date": "11 10 77",
+   "file_date": "11 15 77",
+   "file_time": "",
+   "book": "176",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francis S. Berg, Trustee, et al",
+   "grantor": "Berg, et al, Francis S.",
+   "kind": "Assign O&G L",
+   "inst_date": "2 1 78",
+   "file_date": "2 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francis S. Berg, Trustee, et al",
+   "grantor": "Berg, et al, Helmi M., Trustee by Trustee",
+   "kind": "Assign O&G L",
+   "inst_date": "2 1 78",
+   "file_date": "2 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francis S. Berg, Trustee, et al",
+   "grantor": "Berg, et al, Family Trust",
+   "kind": "Assign O&G L",
+   "inst_date": "2 1 78",
+   "file_date": "2 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlton Beal, et al",
+   "grantor": "Binnett, et al, H.A.",
+   "kind": "Assign",
+   "inst_date": "6 17 77",
+   "file_date": "3 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Betterton, Martha",
+   "kind": "Road Easement",
+   "inst_date": "3 27 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leslie C. Hull, et ux",
+   "grantor": "Byrd, et ux, Willie Eugene",
+   "kind": "W D",
+   "inst_date": "4 13 78",
+   "file_date": "4 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Anderson Bishop",
+   "grantor": "Bishop, William, Trustee",
+   "kind": "M D",
+   "inst_date": "4 11 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J-West Inc., et al",
+   "grantor": "Bevers, et al, Lillian F.",
+   "kind": "Mom & Builders & Mechanics Lien",
+   "inst_date": "4 18 78",
+   "file_date": "4 26 78",
+   "file_time": "",
+   "book": "MML 7",
+   "page": "803",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry Byrd d/b/a Big Spring Home Service, et al",
+   "grantor": "Byrd, et al, Jerry d/b/a Big Spring Home Service",
+   "kind": "Builders & Mechanics Lien Contract",
+   "inst_date": "7 21 78",
+   "file_date": "8 17 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, et al",
+   "grantor": "Byrd, et al, Jerry d/b/a Big Spring Home Service Indiv. and Ind. Exec.",
+   "kind": "Transfer of Lien",
+   "inst_date": "7 21 78",
+   "file_date": "8 17 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover Liddle",
+   "grantor": "Bentley, et al, Marjorie E.",
+   "kind": "W D",
+   "inst_date": "9 14 78",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover Liddle",
+   "grantor": "Bentley, et al, J. J.",
+   "kind": "W D",
+   "inst_date": "9 14 78",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary Amelia Bishop",
+   "grantor": "Bishop, William, Trustee",
+   "kind": "M D",
+   "inst_date": "10 3 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp, et al",
+   "grantor": "Bethea, et al, Mrs. W. D.",
+   "kind": "O/W Easts",
+   "inst_date": "9 20 78",
+   "file_date": "10 26 78",
+   "file_time": "",
+   "book": "181",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Betterton, A. J.",
+   "kind": "R/W Easm",
+   "inst_date": "11 16 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "309",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Columns include Description of Land, No. of Acres (blank); no hour/min columns. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1752,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

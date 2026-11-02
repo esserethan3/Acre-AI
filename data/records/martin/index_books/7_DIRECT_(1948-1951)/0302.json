@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 302,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Charlie Martin etux",
+   "grantor": "Vance, Gertrude White",
+   "kind": "W.D.",
+   "inst_date": "1 12 48",
+   "file_date": "2 5 48",
+   "file_time": "",
+   "book": "53",
+   "page": "549",
+   "remarks": "Lots 7-8, Blk 11 Stanton"
+  },
+  {
+   "grantee": "Curtis A. Hancock etux",
+   "grantor": "Vance, Gertrude White",
+   "kind": "W.D.",
+   "inst_date": "12 4 47",
+   "file_date": "4 13 48",
+   "file_time": "",
+   "book": "54",
+   "page": "440",
+   "remarks": "Lots 10, 11, 12, +13, Blk 13"
+  },
+  {
+   "grantee": "Gertrude White Vance, et al",
+   "grantor": "Vance, et al, Gertrude White",
+   "kind": "Mutual Release",
+   "inst_date": "5 17 48",
+   "file_date": "9 30 48",
+   "file_time": "",
+   "book": "55",
+   "page": "194",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Vance, Roy c",
+   "kind": "Affid",
+   "inst_date": "6 24 50",
+   "file_date": "6 26 50",
+   "file_time": "",
+   "book": "1",
+   "page": "224",
+   "remarks": "Sun. Record"
+  },
+  {
+   "grantee": "Edwin Garland",
+   "grantor": "Vance, Gertrude White",
+   "kind": "WD",
+   "inst_date": "8 15 50",
+   "file_date": "9 9 50",
+   "file_time": "",
+   "book": "59",
+   "page": "182",
+   "remarks": "Lots 8, 9&10, Blk K, N/Addn, Stanton, See out of"
+  },
+  {
+   "grantee": "Jessica Vance",
+   "grantor": "Vance, Gertrude White",
+   "kind": "WD",
+   "inst_date": "10 23 48",
+   "file_date": "10 30 50",
+   "file_time": "",
+   "book": "59",
+   "page": "471",
+   "remarks": "NW/4, Sec 23, B-36, T-1S"
+  },
+  {
+   "grantee": "Thomas C. Vaughn",
+   "grantor": "Vance, Gertrude White",
+   "kind": "O G&M",
+   "inst_date": "11 9 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "4",
+   "remarks": "Several tracts, See Record"
+  },
+  {
+   "grantee": "Honolulu Oil Corp",
+   "grantor": "Vance, Jr, Lay John Turner",
+   "kind": "O G&M",
+   "inst_date": "7 16 51",
+   "file_date": "8 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "175",
+   "remarks": "Sec 15, B-36, T-1S"
+  }
+ ],
+ "notes": "Page number 42 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of page blank. Grantor on last row uncertain (Vance, Jr, Lay / John Turner).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 910,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

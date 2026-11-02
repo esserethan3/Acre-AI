@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 127,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Fippa, E. Z., Dec'd",
+   "kind": "C/C Probate Letters of",
+   "inst_date": "10 16 83",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Guardianship of",
+   "grantor": "Fippa, Sylvia Smith, Incompetent",
+   "kind": "Letters of Guardianship",
+   "inst_date": "11 15 83",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Guardianship of",
+   "grantor": "Fippa, Sylvia Smith, n.c.m.",
+   "kind": "Letters of Guardianship",
+   "inst_date": "11 28 83",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Finkbeiner, et al, Kay",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 26 68",
+   "file_date": "6 15 84",
+   "file_time": "",
+   "book": "241",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark Woodside",
+   "grantor": "Ferrell, Rosemary",
+   "kind": "O&G L",
+   "inst_date": "6 11 84",
+   "file_date": "7 6 84",
+   "file_time": "",
+   "book": "242",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feagan Energy, Inc.",
+   "grantor": "Ferrell, Rosemary",
+   "kind": "OG&MZ",
+   "inst_date": "6 20 84",
+   "file_date": "7 20 84",
+   "file_time": "",
+   "book": "243",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ferrell, et al, Lois Lynn, Dec'd",
+   "kind": "Affid. of Identity",
+   "inst_date": "7 18 84",
+   "file_date": "7 26 84",
+   "file_time": "",
+   "book": "243",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of:",
+   "grantor": "Ferrell, J. A., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "6 19 84",
+   "file_date": "8 21 84",
+   "file_time": "",
+   "book": "244",
+   "page": "392",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of:",
+   "grantor": "Ferrell, Lois Lynn, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "5 19 84",
+   "file_date": "8 21 84",
+   "file_time": "",
+   "book": "244",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Fisherman, Henry",
+   "kind": "Ratif. O&G L",
+   "inst_date": "8 29 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Fisherman, et ux, Frank",
+   "kind": "Ratif. O&G L",
+   "inst_date": "9 18 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Fitz-Gerald, et al, Gerald, Jr.",
+   "kind": "OG&MZ",
+   "inst_date": "8 6 84",
+   "file_date": "10 11 84",
+   "file_time": "",
+   "book": "246",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Fitz-Gerald, et al, Est of Gerald",
+   "kind": "OG&MZ",
+   "inst_date": "8 6 84",
+   "file_date": "10 11 84",
+   "file_time": "",
+   "book": "246",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Fitz-Gerald, et al, Est of Elizabeth E.",
+   "kind": "OG&MZ",
+   "inst_date": "8 6 84",
+   "file_date": "10 11 84",
+   "file_time": "",
+   "book": "246",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William D. Kennedy, et al",
+   "grantor": "Ferguson, et al, Glenn C.",
+   "kind": "Correction Assign.",
+   "inst_date": "4 2 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costex Resources, Inc.",
+   "grantor": "Finkbeiner, et al, Kay",
+   "kind": "Partial Assign. OG&MZ",
+   "inst_date": "10 12 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "775",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costex Resources, Inc.",
+   "grantor": "Finkbeiner, et al, Kay",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "10 24 84",
+   "file_date": "11 6 84",
+   "file_time": "",
+   "book": "247",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costex Resources, Inc.",
+   "grantor": "Finkbeiner, et al, Kay",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "12 10 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "527",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor entries F (Fippa through Finkbeiner). Remaining lines blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1906,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

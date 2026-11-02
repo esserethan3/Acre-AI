@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 247,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Madison, et al, L.C.",
+   "grantor": "L.D. Chrane, et al",
+   "kind": "Correction Deed",
+   "inst_date": "9 16 68",
+   "file_date": "10 5 68",
+   "file_time": "",
+   "book": "115",
+   "page": "469",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header reads 'Reverse General Index to Deeds - Martin County, Texas'. Handwritten number 171 at top left. Only one entry on the page; the rest of the ruled lines are blank. The Description of Land column reads 'See Record' and the No. of Acres column is blank. The grantor surname could also be read as 'Chrane' or 'Cheane'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 232,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

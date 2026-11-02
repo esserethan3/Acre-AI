@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 22,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bauer, et al, Anella Slaughter",
+   "grantor": "David Gasken",
+   "kind": "Release Debt",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "54",
+   "remarks": "Sec. 30, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "Bauer, et al, Anella Slaughter",
+   "grantor": "David Gasken",
+   "kind": "Release Debt",
+   "inst_date": "8 6 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "55",
+   "remarks": "Sec. 31, Blk. 35, T-3N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Page number 15 at top right. The page has no hour/min columns for filing. The No. of Acres column is blank. The kind of instrument is hard to read and looks like 'Release Debt' or 'Release D&T'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 329,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 105,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "George, Dawson, Co-Trustee, et al",
+   "surname": "George, Co-Trustee, et al",
+   "given": "Dawson",
+   "grantee": "John L. Cox",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + B.O.S.",
+   "inst_date": "9 1 92",
+   "file_date": "8 27 92",
+   "book": "21",
+   "page": "270"
+  },
+  {
+   "grantor": "George, Allison B., et al",
+   "surname": "George, et al",
+   "given": "Allison B.",
+   "grantee": "John L. Cox",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + B.O.S.",
+   "inst_date": "9 1 92",
+   "file_date": "8 27 92",
+   "book": "21",
+   "page": "270"
+  },
+  {
+   "grantor": "Gibson, Francis A. + Eleanor H., et al (Revocable Living Trust Dated May 27, 1986)",
+   "surname": "Gibson, et al (Revocable Living Trust Dated May 27, 1986)",
+   "given": "Francis A. + Eleanor H.",
+   "grantee": "John L. Cox",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "10 6 92",
+   "file_date": "11 24 92",
+   "book": "24",
+   "page": "4"
+  }
+ ],
+ "notes": "Ge-Gi tab, second sheet"
+}

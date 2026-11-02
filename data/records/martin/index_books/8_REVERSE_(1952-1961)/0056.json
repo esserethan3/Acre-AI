@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 56,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chandler, William E.",
+   "grantor": "William A. Childress",
+   "kind": "Cd VL",
+   "inst_date": "12 9 61",
+   "file_date": "12 13 61",
+   "file_time": "",
+   "book": "87",
+   "page": "81",
+   "remarks": "SW1/4 Sec. 9 B-36, T-3N"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', handwritten page number 45 at top left. Only one entry; the rest of the page is blank. The description column is read as 'SW1/4 Sec. 9 B-36, T-3N', and the No. of Acres column is blank. The kind of instrument is uncertain and may be 'Cd VL' (Deed, Vendor's Lien).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 258,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

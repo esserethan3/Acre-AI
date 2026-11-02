@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 356,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stephens, et al, Luther",
+   "grantor": "Miller Exploration Co",
+   "kind": "Rel of O&GL",
+   "inst_date": "8 17 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stark, et al, Juanita Stephens",
+   "grantor": "Miller Exploration Co",
+   "kind": "Rel of O&GL",
+   "inst_date": "8 17 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephens, et al, Luther",
+   "grantor": "Bobby John Foster",
+   "kind": "Rel of O&GL",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stark, et al, Juanita Stephens",
+   "grantor": "Bobby John Foster",
+   "kind": "Rel of O&GL",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephens, et al, Autrey C.",
+   "grantor": "Helen Lemon",
+   "kind": "D.E.D. Assign.",
+   "inst_date": "2 1 81",
+   "file_date": "9 23 81",
+   "file_time": "",
+   "book": "210",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stanley, et ux, Dudley, Jr.",
+   "grantor": "First Federal Savings & Loan Assoc. of Lubbock",
+   "kind": "Rel of Cont. for Deed Met. 32 D",
+   "inst_date": "10 1 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "MM2 8",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "104",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "106",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stasey, et al, Beth",
+   "grantor": "Butha McKinnis Roberts",
+   "kind": "W.D.",
+   "inst_date": "10 19 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "424",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "11 10 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "11 10 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steward, et al, Richard, Jr.",
+   "grantor": "Laurance H. Arman Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "10 11 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "217",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land (all 'See Record'), No. of Acres blank. No time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2062,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XsKjstERsL2aCfBMtmqonL"
+ },
+ "read": "2026-10-15 14:21"
+}

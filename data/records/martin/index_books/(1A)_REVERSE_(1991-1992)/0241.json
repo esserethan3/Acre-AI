@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 241,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sanson, et al, Myrtle Turnbow, aka Ellen M. Sanson",
+   "grantor": "Turnbow, Jr., etal, Charley",
+   "kind": "Correction Min. Deed",
+   "inst_date": "1 29 91",
+   "file_date": "2 1 91",
+   "file_time": "",
+   "book": "2",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxe, et al, Richard B., Trustee of the Deborah Denise Dyer Trust",
+   "grantor": "Saxe, etal Richard B., Indep. Exec. etal",
+   "kind": "Distribution Deed",
+   "inst_date": "5 1 91",
+   "file_date": "4 11 91",
+   "file_time": "",
+   "book": "5",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saunders, Dan",
+   "grantor": "Dan Saunders, Ind. Exec., et al",
+   "kind": "W.D.",
+   "inst_date": "5 8 91",
+   "file_date": "5 8 91",
+   "file_time": "",
+   "book": "5",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saunders, et al, Alison Claire Currey",
+   "grantor": "Mary Ann Glass Sawyer, Indep Co-Exec, etal",
+   "kind": "Distribution Deed",
+   "inst_date": "6 15 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saunders, et al, Dan, Trustee",
+   "grantor": "Rodger D. Burcler, Trustee, etal",
+   "kind": "Amend. Designation Trustee, etc",
+   "inst_date": "9 12 91",
+   "file_date": "9 13 91",
+   "file_time": "",
+   "book": "9",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon, et al, Bill D.",
+   "grantor": "Saxon Exploration Company",
+   "kind": "Assign O&G Prop.",
+   "inst_date": "1 1 92",
+   "file_date": "1 2 92",
+   "file_time": "",
+   "book": "13",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon, et al, Steven D.",
+   "grantor": "Saxon Exploration Company",
+   "kind": "Assign O&G Prop.",
+   "inst_date": "1 1 92",
+   "file_date": "1 2 92",
+   "file_time": "",
+   "book": "13",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanderson, Dusty",
+   "grantor": "Snyder Oil Corp, Succ. in Interest, etal",
+   "kind": "Assign O&GL, BOS",
+   "inst_date": "1 1 92",
+   "file_date": "1 2 92",
+   "file_time": "",
+   "book": "13",
+   "page": "354",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, Lavenda",
+   "grantor": "Tony Sawyer",
+   "kind": "P/A",
+   "inst_date": "2 6 92",
+   "file_date": "2 13 92",
+   "file_time": "",
+   "book": "14",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, Tony",
+   "grantor": "Lavenda Sawyer",
+   "kind": "P/A",
+   "inst_date": "2 6 92",
+   "file_date": "2 13 92",
+   "file_time": "",
+   "book": "14",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, LaQuen",
+   "grantor": "George D. Sawyer",
+   "kind": "P/A",
+   "inst_date": "2 20 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, George D.",
+   "grantor": "LaQuen Sawyer",
+   "kind": "P/A",
+   "inst_date": "2 20 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "274",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, et al, James D.",
+   "grantor": "Donna Jean Sawyer",
+   "kind": "Gen. P/A",
+   "inst_date": "4 7 92",
+   "file_date": "4 13 92",
+   "file_time": "",
+   "book": "17",
+   "page": "80",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, et al, Tony Melvin",
+   "grantor": "Donna Jean Sawyer",
+   "kind": "Gen P/A",
+   "inst_date": "4 7 92",
+   "file_date": "4 13 92",
+   "file_time": "",
+   "book": "17",
+   "page": "80",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, et al, Donna Jean",
+   "grantor": "James D. Sawyer",
+   "kind": "Gen P/A",
+   "inst_date": "4 7 92",
+   "file_date": "4 13 92",
+   "file_time": "",
+   "book": "17",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, et al, Tony Melvin",
+   "grantor": "James D. Sawyer",
+   "kind": "Gen P/A",
+   "inst_date": "4 7 92",
+   "file_date": "4 13 92",
+   "file_time": "",
+   "book": "17",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, C. Trbes",
+   "grantor": "First Interstate Bank of Nevada, N.A. Co-Trustee, et al",
+   "kind": "Min. Deed",
+   "inst_date": "1 31 92",
+   "file_date": "6 11 92",
+   "file_time": "",
+   "book": "19",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saunders, etal Doris M., et al",
+   "grantor": "Collet Oil Ventures, Inc, etal",
+   "kind": "Stip. Int. Trust Convey.",
+   "inst_date": "10 1 88",
+   "file_date": "6 17 92",
+   "file_time": "",
+   "book": "19",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sarafan, et al, Robert",
+   "grantor": "Thomas M. Newsom, etal",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 92",
+   "file_date": "7 14 92",
+   "file_time": "",
+   "book": "20",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanders, et al, Marcia, Trustee",
+   "grantor": "Marcia H. Sanders Ind Exec, etal",
+   "kind": "Executor's Deed",
+   "inst_date": "7 1 92",
+   "file_date": "8 24 92",
+   "file_time": "",
+   "book": "21",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanders, Decd, Fred T., Estate of",
+   "grantor": "Marcia H. Sanders Ind Exec, etal",
+   "kind": "Executor's Deed",
+   "inst_date": "7 1 92",
+   "file_date": "8 24 92",
+   "file_time": "",
+   "book": "21",
+   "page": "189",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas; page number 3. Columns include Description of Land (all 'See Record'), No. of Acres blank. No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2294,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

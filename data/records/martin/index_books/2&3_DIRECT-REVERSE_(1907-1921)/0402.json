@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 402,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. W. Couch",
+   "grantor": "Young, W. H.",
+   "kind": "W. D.",
+   "inst_date": "Apr 11 1921",
+   "file_date": "July 27 1921",
+   "file_time": "10 AM",
+   "book": "15",
+   "page": "575",
+   "remarks": "W\u00bd Sec 2, Blk 35, Cert-2484."
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Direct'. Only one line has an entry; all other ruled lines are blank. The description of property is placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 187,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018WitV73p6oyByjT1DAxnUB"
+ },
+ "read": "2026-10-15 11:25"
+}

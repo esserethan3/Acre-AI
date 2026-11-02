@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas minerals &amp; parcels</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="vendor/maplibre-gl.css" rel="stylesheet">
+<script src="vendor/maplibre-gl.js"></script>
+<style>
+  /* Red on black, per spec. The palette is deliberately narrow: the basemap is
+     near-black, parcels are bone, and every mineral theme is a red. Themes are
+     told apart by value and saturation because there is no second hue to spend. */
+  :root{
+    --bg:#08080a; --panel:#131316; --panel2:#1b1b1f; --line:#2e1c1f;
+    --ink:#F0E6E6; --muted:#8E7E80; --red:#FF2D2D; --red-dim:#7A1418;
+    --bone:#E8DCDC;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg)}
+  body{font-family:'Source Sans 3',system-ui,sans-serif;color:var(--ink)}
+  #map{position:absolute;inset:0;background:var(--bg)}
+
+  .panel{position:absolute;z-index:2;background:rgba(19,19,22,.94);
+         border:1px solid var(--line);border-radius:7px;
+         box-shadow:0 6px 24px rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+  #controls{top:12px;left:12px;width:288px;padding:13px 14px 14px;max-height:calc(100% - 24px);
+            overflow:auto}
+  h1{margin:0;font-size:16px;font-weight:700;letter-spacing:.01em}
+  h1 em{font-style:normal;color:var(--red)}
+  #sub{font-size:11.5px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+
+  .sec{margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+  .sec:first-of-type{border-top:0}
+  label.hd{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+           color:var(--muted);font-weight:700;margin-bottom:7px}
+
+  .lyr{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer;font-size:13px}
+  .lyr input{accent-color:var(--red);cursor:pointer;margin:0;flex:none}
+  .sw{width:11px;height:11px;border-radius:2px;flex:none;border:1px solid rgba(255,255,255,.22)}
+  .lyr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lyr .ct{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+  .lyr.off .nm,.lyr.off .ct{color:var(--muted)}
+
+  select,input[type=search]{width:100%;padding:6px 8px;font:inherit;font-size:13px;
+        border:1px solid var(--line);border-radius:4px;background:var(--panel2);color:var(--ink)}
+  input[type=range]{width:100%;accent-color:var(--red);cursor:pointer}
+  .row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+  .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+  #status{margin-top:11px;padding:8px 9px;border-radius:5px;background:var(--panel2);
+          border:1px solid var(--line);font-size:11.5px;line-height:1.45;color:var(--muted)}
+  #status b{color:var(--ink)}
+  #status.warn{border-color:#5a2226;color:#F0C9C9}
+  #status code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;
+        color:var(--red);word-break:break-all}
+
+  #legend{right:12px;bottom:26px;padding:10px 12px;font-size:11.5px;max-width:210px}
+  #legend b{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+            color:var(--muted);margin-bottom:6px}
+  #legend .li{display:flex;align-items:center;gap:7px;padding:2px 0}
+
+  .maplibregl-popup-content{font-family:inherit;background:var(--panel);color:var(--ink);
+        border:1px solid var(--line);border-radius:6px;padding:11px 13px;
+        box-shadow:0 6px 24px rgba(0,0,0,.7)}
+  .maplibregl-popup-tip{border-top-color:var(--panel)!important;
+        border-bottom-color:var(--panel)!important}
+  .maplibregl-popup-close-button{color:var(--muted);font-size:17px;padding:2px 6px}
+  .maplibregl-popup-close-button:hover{background:transparent;color:var(--red)}
+  .pop .ttl{font-size:14px;font-weight:700;line-height:1.25;padding-right:14px}
+  .pop .kind{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+        color:var(--red);font-weight:700;margin-bottom:3px}
+  .pop table{border-collapse:collapse;margin-top:8px;font-size:12px;width:100%}
+  .pop td{padding:2px 0;vertical-align:top}
+  .pop td:first-child{color:var(--muted);padding-right:12px;white-space:nowrap;width:1%}
+  .pop td:last-child{word-break:break-word}
+  .pop .src{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);
+        font-size:10px;color:var(--muted)}
+  .maplibregl-ctrl-attrib{background:rgba(8,8,10,.8)!important;font-size:10px}
+  .maplibregl-ctrl-attrib a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="controls" class="panel">
+  <h1>Texas <em>minerals</em> &amp; parcels</h1>
+  <p id="sub">GLO leases over StratMap ownership.</p>
+
+  <div class="sec">
+    <label class="hd">Mineral &amp; energy layers</label>
+    <div id="themes"></div>
+  </div>
+
+  <div class="sec">
+    <label class="hd">Ownership</label>
+    <div class="lyr"><input type="checkbox" id="ck-parcels" checked>
+      <span class="sw" style="background:#E8DCDC"></span>
+      <span class="nm">Parcels</span><span class="ct" id="pc">—</span></div>
+    <div class="lyr"><input type="checkbox" id="ck-counties" checked>
+      <span class="sw" style="background:#8A2A2A"></span>
+      <span class="nm">County boundaries</span><span class="ct" id="cc">—</span></div>
+    <div style="margin-top:9px">
+      <input type="search" id="find" placeholder="Jump to county…" list="countylist" autocomplete="off">
+      <datalist id="countylist"></datalist>
+    </div>
+  </div>
+
+  <div class="sec" id="acresec">
+    <label class="hd">Minimum parcel acres</label>
+    <input type="range" id="minac" min="0" max="1000" step="10" value="0">
+    <div class="row"><span>&ge; <b id="minacv">0</b> ac</span><span><b id="shown">0</b> shown</span></div>
+  </div>
+
+  <div id="status">Loading…</div>
+</div>
+
+<div id="legend" class="panel">
+  <b>Legend</b>
+  <div id="legenditems"></div>
+</div>
+
+<script>
+const el = id => document.getElementById(id);
+const PARCEL_ZOOM = 11;        // below this, parcels are noise and megabytes
+const MAX_COUNTIES_LOADED = 8; // LRU cap; ~8 counties of parcels is comfortable
+
+let INDEX = null, loaded = new Map(), popup = null, boundsCache = new Map();
+
+const fmt = n => Number(n).toLocaleString();
+const money = n => '$' + Number(n).toLocaleString(undefined, {maximumFractionDigits: 0});
+
+/* Inline style, not a remote style.json — same reasoning as index.html. A remote
+   style is a single point of failure that costs you the entire map; inline raster
+   tiles mean a CDN outage costs you the backdrop and nothing else. The data
+   layers below are local files and render regardless. */
+const BASEMAP = {
+  version: 8,
+  /* Glyphs are vendored, not fetched. Two reasons, and the second is the one
+     that was measured: a symbol layer whose glyph fetch fails drops its whole
+     tile, so labels must never depend on the network — and the cartocdn
+     template this file used to name is dead anyway (the fonts moved to
+     tiles.basemaps.cartocdn.com/fonts/), so the labels were failing even
+     online. The braces are appended AFTER the URL constructor because the
+     WHATWG parser percent-encodes { and } in paths, which would break the
+     template before MapLibre ever saw it. */
+  glyphs: new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
+  sources: {
+    carto: {
+      type: 'raster', tileSize: 256, maxzoom: 19,
+      tiles: ['https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+              'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+              'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'],
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a> · Parcels: TxGIO StratMap · Minerals: Texas GLO · Boundaries: US Census'
+    }
+  },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': '#08080a' } },
+    { id: 'carto', type: 'raster', source: 'carto', paint: { 'raster-opacity': 0.62 } }
+  ]
+};
+
+const map = new maplibregl.Map({
+  container: 'map', style: BASEMAP,
+  center: [-99.3, 31.3], zoom: 5.4, maxZoom: 18, minZoom: 3
+});
+map.addControl(new maplibregl.NavigationControl({visualizePitch: false}), 'top-right');
+map.addControl(new maplibregl.ScaleControl({unit: 'imperial'}), 'bottom-right');
+map.addControl(new maplibregl.FullscreenControl(), 'top-right');
+
+function setStatus(html, warn) {
+  el('status').innerHTML = html;
+  el('status').className = warn ? 'warn' : '';
+}
+
+/* ---------------------------------------------------------------- boot ---- */
+/* Deliberately NOT gated on map.on('load'). That event waits for "the first
+   visually complete rendering", which includes the basemap raster tiles — so
+   when the CDN is blocked or the machine is offline, the tile requests retry,
+   'load' never fires, and the local data never loads either. The map sits on
+   "Loading…" forever with every file it needs sitting on disk. Measured, not
+   theorised: this map did exactly that behind a proxy that reset cartocdn.
+
+   map.isStyleLoaded() is NOT the test either, for the same underlying reason: it
+   reports false while any source still has tiles in flight, so a dead raster CDN
+   pins it false forever. The probe used instead is "has the style been parsed
+   into layers yet", answered by looking for a layer this file itself declared —
+   which depends on nothing over the network. The triggers below are belt and
+   braces; the first one to find the style parsed wins and the rest are no-ops. */
+let booted = false;
+
+function styleReady() {
+  try { return !!map.getLayer('bg'); } catch (e) { return false; }
+}
+
+function whenReady(fn) {
+  const go = () => {
+    if (booted || !styleReady()) return;
+    booted = true;
+    fn();
+  };
+  map.on('load', go);
+  map.on('styledata', go);
+  setTimeout(go, 1500);
+  go();
+}
+
+whenReady(async () => {
+  let idx;
+  try {
+    const r = await fetch('tx/index.json', {cache: 'no-cache'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    idx = await r.json();
+  } catch (e) {
+    /* The overwhelmingly likely cause is opening this file directly off disk:
+       file:// blocks fetch, so every layer silently fails to load and the map
+       looks broken rather than unbuilt. Say which of the two it is. */
+    const isFile = location.protocol === 'file:';
+    setStatus(isFile
+      ? `<b>Opened from disk.</b> Browsers block <code>fetch</code> on
+         <code>file://</code>, so no layers can load. Serve the folder instead:<br>
+         <code>python3 -m http.server -d platform/app 8080</code><br>
+         then open <code>localhost:8080/minerals.html</code>.`
+      : `<b>No map data yet.</b> Build it first:<br>
+         <code>python3 platform/bulk/build_tx_map.py --minerals &lt;agol_v2&gt; --parcels &lt;map_data/parcels&gt;</code>`,
+      true);
+    return;
+  }
+  INDEX = idx;
+  await addCounties();
+  addMinerals();
+  addParcelInteractions();
+  map.on('click', onMapClick);
+  buildLegend();
+  refreshStatus();
+  map.on('moveend', syncParcels);
+  syncParcels();
+});
+
+/* ------------------------------------------------------------ counties ---- */
+async function addCounties() {
+  if (!INDEX.county_boundaries) { el('cc').textContent = 'none'; return; }
+  let data;
+  try {
+    data = await (await fetch('tx/' + INDEX.county_boundaries.file)).json();
+  } catch (e) { el('cc').textContent = 'failed'; return; }
+
+  for (const f of data.features) {
+    const b = f.geometry && bboxOf(f.geometry);
+    if (b) boundsCache.set(f.properties.fips, b);
+  }
+  map.addSource('counties', {type: 'geojson', data});
+  map.addLayer({id: 'counties-line', type: 'line', source: 'counties',
+    paint: {'line-color': '#8A2A2A',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.6, 9, 1.4],
+            'line-opacity': 0.9}});
+
+  /* The name labels get their OWN source holding the same features, which looks
+     redundant and is not. A tile is parsed for every layer that uses its source,
+     so when the symbol layer's glyphs cannot be fetched, the parse fails and
+     the tile is dropped for ALL layers on that source. Put
+     the labels on the shared source and a blocked glyph request silently takes
+     the county BOUNDARIES down with it: measured here as 254 features loaded,
+     zero rendered. On a separate source the failure is contained, and you lose
+     the names while keeping the lines. The data is 0.4 MB; holding it twice is
+     cheaper than the failure mode. The glyphs are vendored now, which makes the
+     failure unlikely — not impossible, so the split stays. */
+  map.addSource('county-labels', {type: 'geojson', data});
+  map.addLayer({id: 'counties-label', type: 'symbol', source: 'county-labels',
+    layout: {'text-field': ['get', 'name'], 'text-size': 11,
+             'text-font': ['Open Sans Semibold'], 'text-allow-overlap': false},
+    paint: {'text-color': '#C9A9A9', 'text-halo-color': '#08080a', 'text-halo-width': 1.4,
+            'text-opacity': ['interpolate', ['linear'], ['zoom'], 5.5, 0, 6.5, 0.85, 12, 0]}});
+
+  el('cc').textContent = fmt(data.features.length);
+  const dl = el('countylist');
+  data.features.map(f => f.properties.name).sort().forEach(n => {
+    const o = document.createElement('option'); o.value = n; dl.appendChild(o);
+  });
+  el('ck-counties').onchange = e => {
+    const v = e.target.checked ? 'visible' : 'none';
+    ['counties-line', 'counties-label'].forEach(l => map.setLayoutProperty(l, 'visibility', v));
+  };
+}
+
+function bboxOf(g) {
+  let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
+  (function walk(c) {
+    if (typeof c[0] === 'number') {
+      if (c[0] < x0) x0 = c[0]; if (c[0] > x1) x1 = c[0];
+      if (c[1] < y0) y0 = c[1]; if (c[1] > y1) y1 = c[1];
+    } else for (const k of c) walk(k);
+  })(g.coordinates);
+  return [x0, y0, x1, y1];
+}
+
+/* ------------------------------------------------------------- minerals --- */
+function addMinerals() {
+  const host = el('themes');
+  if (!INDEX.minerals || !INDEX.minerals.length) {
+    host.innerHTML = '<div style="font-size:12px;color:var(--muted)">' +
+      'No mineral layers built — rerun the build with <code>--minerals</code>.</div>';
+    return;
+  }
+  for (const t of INDEX.minerals) {
+    const src = 'm-' + t.key;
+    map.addSource(src, {type: 'geojson', data: 'tx/' + t.file});
+
+    if (t.geometry === 'Point') {
+      map.addLayer({id: src + '-pt', type: 'circle', source: src,
+        paint: {'circle-color': t.color,
+                'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 1.6, 12, 5],
+                'circle-opacity': 0.85,
+                'circle-stroke-color': '#08080a', 'circle-stroke-width': 0.5}});
+      t._layers = [src + '-pt'];
+    } else {
+      map.addLayer({id: src + '-fill', type: 'fill', source: src,
+        paint: {'fill-color': t.color, 'fill-opacity': 0.26}});
+      map.addLayer({id: src + '-line', type: 'line', source: src,
+        paint: {'line-color': t.color, 'line-width': 0.8, 'line-opacity': 0.85}});
+      t._layers = [src + '-fill', src + '-line'];
+    }
+    t._layers.forEach(id => {
+      map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer');
+      map.on('mouseleave', id, () => map.getCanvas().style.cursor = '');
+    });
+
+    const div = document.createElement('div');
+    div.className = 'lyr';
+    div.innerHTML = `<input type="checkbox" checked>
+      <span class="sw" style="background:${t.color}"></span>
+      <span class="nm" title="${esc(t.sources.join(', '))}">${esc(t.label)}</span>
+      <span class="ct">${fmt(t.count)}</span>`;
+    div.querySelector('input').onchange = e => {
+      div.classList.toggle('off', !e.target.checked);
+      const v = e.target.checked ? 'visible' : 'none';
+      t._layers.forEach(id => map.setLayoutProperty(id, 'visibility', v));
+    };
+    host.appendChild(div);
+  }
+}
+
+/* -------------------------------------------------------------- parcels --- */
+/* One source per county rather than one merged source. Merging would mean
+   re-serialising every loaded county each time a new one scrolls into view,
+   which is the expensive operation here — the counties themselves are already
+   thinned. Per-county sources also make eviction a two-line operation. */
+function countyLayers(fips) { return ['p-' + fips + '-fill', 'p-' + fips + '-line']; }
+
+async function loadCounty(c) {
+  if (loaded.has(c.fips)) { loaded.get(c.fips).t = Date.now(); return; }
+  loaded.set(c.fips, {t: Date.now(), pending: true});
+  let data;
+  try {
+    data = await (await fetch('tx/' + c.file)).json();
+  } catch (e) { loaded.delete(c.fips); return; }
+  if (!map.getSource('p-' + c.fips)) {
+    map.addSource('p-' + c.fips, {type: 'geojson', data});
+    map.addLayer({id: 'p-' + c.fips + '-fill', type: 'fill', source: 'p-' + c.fips,
+      filter: acreFilter(c.fips),
+      paint: {'fill-color': '#E8DCDC', 'fill-opacity': 0.07}}, firstMineralLayer());
+    map.addLayer({id: 'p-' + c.fips + '-line', type: 'line', source: 'p-' + c.fips,
+      filter: acreFilter(c.fips),
+      paint: {'line-color': '#E8DCDC',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.3, 16, 1],
+              'line-opacity': 0.55}}, firstMineralLayer());
+    countyLayers(c.fips).forEach(id => {
+      map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer');
+      map.on('mouseleave', id, () => map.getCanvas().style.cursor = '');
+    });
+  }
+  loaded.set(c.fips, {t: Date.now(), count: data.features.length});
+  applyVisibility();
+  refreshStatus();
+}
+
+/* Parcels go UNDER the mineral layers. A lease is the thing being read here; a
+   parcel is the substrate it is being read against, and drawing ownership on top
+   hides the exact overlap the map exists to show. */
+function firstMineralLayer() {
+  for (const t of (INDEX.minerals || [])) {
+    const id = 'm-' + t.key + (t.geometry === 'Point' ? '-pt' : '-fill');
+    if (map.getLayer(id)) return id;
+  }
+  return undefined;
+}
+
+function evict() {
+  if (loaded.size <= MAX_COUNTIES_LOADED) return;
+  const view = map.getBounds();
+  const stale = [...loaded.entries()]
+    .filter(([fips]) => {
+      const b = boundsCache.get(fips);
+      return !b || !intersects(view, b);
+    })
+    .sort((a, b) => a[1].t - b[1].t);
+  while (loaded.size > MAX_COUNTIES_LOADED && stale.length) {
+    const [fips] = stale.shift();
+    countyLayers(fips).forEach(id => { if (map.getLayer(id)) map.removeLayer(id); });
+    if (map.getSource('p-' + fips)) map.removeSource('p-' + fips);
+    loaded.delete(fips);
+  }
+}
+
+function intersects(view, b) {
+  return !(b[2] < view.getWest() || b[0] > view.getEast() ||
+           b[3] < view.getSouth() || b[1] > view.getNorth());
+}
+
+function syncParcels() {
+  if (!INDEX.counties || !INDEX.counties.length) { el('pc').textContent = 'none'; return; }
+  if (map.getZoom() < PARCEL_ZOOM) { refreshStatus(); return; }
+  const view = map.getBounds();
+  for (const c of INDEX.counties) {
+    const b = c.bbox || boundsCache.get(c.fips);
+    if (b && intersects(view, b)) loadCounty(c);
+  }
+  evict();
+  refreshStatus();
+}
+
+/* Acreage does not have one name. A county carved straight out of the StratMap
+   GeoPackage calls it GIS_AREA; one that came through the earlier six-column
+   export calls it "acres". Naming only GIS_AREA does not degrade gracefully —
+   ['has','GIS_AREA'] is false for every feature in the second kind, so dragging
+   the slider off zero empties the map instead of filtering it, with no error
+   anywhere to say why. The build records the name it found per county; this is
+   the fallback for manifests written before it did. */
+const ACRE_ALIASES = ['GIS_AREA', 'acres', 'LEGAL_AREA', 'ACRES', 'gis_area'];
+const OWNER_ALIASES = ['OWNER_NAME', 'owner', 'OWNER', 'owner_name'];
+
+function acreFields(fips) {
+  const c = (INDEX.counties || []).find(x => x.fips === fips);
+  return c && c.acre_field ? [c.acre_field] : ACRE_ALIASES;
+}
+
+function acreFilter(fips) {
+  const v = +el('minac').value;
+  if (!v) return ['all'];
+  // A parcel with no acreage recorded is shown at the zero setting and hidden
+  // once a floor is set — an unknown acreage cannot be asserted to clear a
+  // threshold. That is why this is a match on the field, not a default value.
+  return ['any', ...acreFields(fips).map(k =>
+    ['all', ['has', k], ['>=', ['to-number', ['get', k], -1], v]])];
+}
+
+function applyVisibility() {
+  const on = el('ck-parcels').checked;
+  for (const fips of loaded.keys()) {
+    const f = acreFilter(fips);
+    countyLayers(fips).forEach(id => {
+      if (!map.getLayer(id)) return;
+      map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+      map.setFilter(id, f);
+    });
+  }
+}
+
+function addParcelInteractions() {
+  el('ck-parcels').onchange = applyVisibility;
+  el('minac').oninput = () => {
+    el('minacv').textContent = fmt(+el('minac').value);
+    applyVisibility();
+    refreshStatus();
+  };
+  el('find').onchange = e => {
+    const name = e.target.value.trim().toLowerCase();
+    const c = (INDEX.counties || []).find(x => x.name.toLowerCase() === name);
+    const b = (c && c.bbox) || [...boundsCache.entries()]
+      .find(([f]) => (INDEX.county_boundaries && nameOf(f) === name))?.[1];
+    if (b) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: 40, duration: 900});
+  };
+}
+
+function nameOf(fips) {
+  const c = (INDEX.counties || []).find(x => x.fips === fips);
+  return c ? c.name.toLowerCase() : null;
+}
+
+/* --------------------------------------------------------------- popup ---- */
+const PRETTY = {
+  OWNER_NAME: 'Owner', owner: 'Owner', SITUS_ADDR: 'Situs', address: 'Situs',
+  GIS_AREA: 'Acres', acres: 'Acres', LEGAL_AREA: 'Legal acres', id: 'Prop ID',
+  MKT_VALUE: 'Market value', LAND_VALUE: 'Land value', IMP_VALUE: 'Improvements',
+  LEGAL_DESC: 'Legal', MAIL_STAT: 'Mail state', DATE_ACQ: 'Acquired', COUNTY: 'County',
+  Prop_ID: 'Prop ID', GEO_ID: 'Geo ID', LEASE_NO: 'Lease no.', LEASE_STATUS: 'Status',
+  LESSEE: 'Lessee', LESSOR: 'Lessor', OPERATOR: 'Operator', ACRES: 'Acres',
+  EFFECTIVE_DATE: 'Effective', EXPIRE_DATE: 'Expires', PRIMARY_TERM: 'Primary term',
+  GROSS_ACRES: 'Gross acres', NET_ACRES: 'Net acres', MINERAL: 'Mineral',
+  SURVEY: 'Survey', DEPTH: 'Depth', STATUS: 'Status', COMPANY: 'Company'
+};
+
+/* The 26 GLO services do not share a schema and this file cannot enumerate
+   them, so anything not named above is title-cased rather than shown raw.
+   "EFFECTIVE_DATE" reading as "Effective date" is worth six lines. */
+function titleize(k) {
+  const s = String(k).replace(/[_\-]+/g, ' ').trim();
+  if (s === s.toUpperCase() || s === s.toLowerCase())
+    return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+  return s.charAt(0).toUpperCase() + s.slice(1);   // already mixed case: leave it
+}
+const MONEY_FIELDS = new Set(['MKT_VALUE', 'LAND_VALUE', 'IMP_VALUE']);
+const ACRE_FIELDS = new Set(['GIS_AREA', 'gis_area', 'acres', 'LEGAL_AREA', 'ACRES',
+                             'GROSS_ACRES', 'NET_ACRES']);
+/* Identifiers that happen to be numeric. A thousands separator turns Prop ID
+   702556 into "702,556", which is not the number the appraisal district will
+   accept when you go looking for the parcel. */
+const ID_FIELDS = new Set(['Prop_ID', 'PROP_ID', 'id', 'GEO_ID', 'FIPS', 'fips',
+                           'LEASE_NO', 'LEASE_NUMBER', 'TRACT', 'OBJECTID']);
+
+/* StratMap ships DATE_ACQ as YYYYMMDD (occasionally YYYYMM) — the same format
+   txgio_pull.tenure_years parses. Rendered raw it reads as a serial number. */
+function prettyDate(v) {
+  const s = String(v).trim();
+  if (/^\d{8}$/.test(s)) return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;
+  if (/^\d{6}$/.test(s)) return `${s.slice(0, 4)}-${s.slice(4, 6)}`;
+  return s;
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c =>
+  ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+/* ONE click handler for the whole map, resolved in an explicit priority order,
+   rather than map.on('click', layerId, ...) per layer.
+
+   Per-layer handlers all fire for the same click and each one replaces the
+   previous popup, so the winner is whichever layer registered LAST — and parcel
+   layers register lazily as counties scroll into view, long after the mineral
+   layers did at boot. The observed result was that clicking a groundwater well
+   sitting on a parcel returned the parcel. Registration order is not a sensible
+   way to decide what the user meant to click.
+
+   The order below is the drawing order read back to front: a point sits on top
+   of a lease block, which sits on top of the parcel it burdens, so that is the
+   order the click resolves in. Hidden layers are skipped — a theme toggled off
+   must not keep swallowing clicks. */
+function hitLayers() {
+  const pts = [], polys = [], parcels = [];
+  const visible = id => map.getLayer(id) &&
+        map.getLayoutProperty(id, 'visibility') !== 'none';
+  for (const t of (INDEX.minerals || []))
+    for (const id of (t._layers || [])) {
+      if (!visible(id)) continue;
+      if (id.endsWith('-pt')) pts.push([id, t.label]);
+      else if (id.endsWith('-fill')) polys.push([id, t.label]);
+    }
+  for (const fips of loaded.keys()) {
+    const id = 'p-' + fips + '-fill';
+    if (!visible(id)) continue;
+    const c = (INDEX.counties || []).find(x => x.fips === fips);
+    parcels.push([id, (c ? c.name : '') + ' County']);
+  }
+  return [...pts, ...polys, ...parcels];
+}
+
+function onMapClick(e) {
+  // A few pixels of slop, so a 2px well marker is clickable at statewide zoom.
+  const pad = 5;
+  const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
+  for (const [id, label] of hitLayers()) {
+    const isPt = id.endsWith('-pt');
+    const f = map.queryRenderedFeatures(isPt ? box : e.point, {layers: [id]});
+    if (f.length) {
+      showPopup(f[0], e.lngLat, label, id.startsWith('p-') ? 'parcel' : 'mineral');
+      return;
+    }
+  }
+  if (popup) { popup.remove(); popup = null; }
+}
+
+function showPopup(f, lngLat, title, kind) {
+  if (!f) return;
+  const p = {...f.properties};
+  const src = p._src; delete p._src;
+
+  let head = title;
+  if (kind === 'parcel') {
+    const o = OWNER_ALIASES.find(k => p[k] !== undefined && String(p[k]).trim() !== '');
+    if (o) head = p[o];
+  }
+
+  const rows = Object.entries(p).map(([k, v]) => {
+    let val = v;
+    if (ID_FIELDS.has(k)) val = String(v);
+    else if (MONEY_FIELDS.has(k) && v !== '' && !isNaN(+v)) val = money(v);
+    else if (ACRE_FIELDS.has(k) && v !== '' && !isNaN(+v))
+      val = Number(v).toLocaleString(undefined, {maximumFractionDigits: 1}) + ' ac';
+    else if (/DATE|_ACQ$/i.test(k)) val = prettyDate(v);
+    else if (typeof v === 'number') val = fmt(v);
+    return `<tr><td>${esc(PRETTY[k] || titleize(k))}</td><td>${esc(val)}</td></tr>`;
+  }).join('');
+
+  if (popup) popup.remove();
+  popup = new maplibregl.Popup({maxWidth: '330px', closeButton: true})
+    .setLngLat(lngLat)
+    .setHTML(`<div class="pop">
+        <div class="kind">${kind === 'parcel' ? 'Parcel' : 'Lease / mineral'}</div>
+        <div class="ttl">${esc(head)}</div>
+        <table>${rows}</table>
+        ${src ? `<div class="src">${esc(src)}</div>`
+              : (kind === 'parcel' ? `<div class="src">${esc(title)} · TxGIO StratMap</div>` : '')}
+      </div>`)
+    .addTo(map);
+}
+
+/* -------------------------------------------------------------- chrome ---- */
+function buildLegend() {
+  const host = el('legenditems');
+  const items = [['#E8DCDC', 'Parcel'], ['#8A2A2A', 'County line']];
+  for (const t of (INDEX.minerals || [])) items.push([t.color, t.label]);
+  host.innerHTML = items.map(([c, l]) =>
+    `<div class="li"><span class="sw" style="background:${c}"></span>${l}</div>`).join('');
+}
+
+function refreshStatus() {
+  const z = map.getZoom();
+  const nParcels = [...loaded.values()].reduce((a, v) => a + (v.count || 0), 0);
+  el('pc').textContent = loaded.size ? fmt(nParcels) : '—';
+  el('shown').textContent = fmt(nParcels);
+
+  if (!INDEX.counties || !INDEX.counties.length) {
+    setStatus('<b>No parcels built.</b> Rerun the build with <code>--parcels</code>. ' +
+              'Mineral and county layers are unaffected.');
+  } else if (z < PARCEL_ZOOM) {
+    setStatus(`<b>Zoom in to load parcels.</b> ${fmt(INDEX.counties.length)} counties are
+      built; each one loads only when it scrolls into view, which is why this map
+      opens at all.`);
+  } else {
+    const names = [...loaded.keys()].map(f => (INDEX.counties.find(c => c.fips === f) || {}).name)
+      .filter(Boolean).sort();
+    setStatus(`<b>${fmt(nParcels)} parcels</b> loaded — ${names.join(', ') || '—'}.` +
+      (INDEX.generated ? `<br>Built ${INDEX.generated}.` : ''));
+  }
+}
+</script>
+</body>
+</html>

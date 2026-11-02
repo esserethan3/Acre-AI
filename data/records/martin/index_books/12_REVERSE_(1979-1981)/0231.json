@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 231,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McKittrick, etal, J.L., b.d.?",
+   "grantor": "Conoco, Inc, etal",
+   "kind": "In Lieu Assign O&G",
+   "inst_date": "4 6 78",
+   "file_date": "1 12 81",
+   "file_time": "",
+   "book": "203",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G L",
+   "inst_date": "10 2 80",
+   "file_date": "1 16 81",
+   "file_time": "",
+   "book": "203",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G Int",
+   "inst_date": "10 1 80",
+   "file_date": "1 16 81",
+   "file_time": "",
+   "book": "203",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G Int",
+   "inst_date": "10 1 80",
+   "file_date": "2 5 81",
+   "file_time": "",
+   "book": "203",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G Int",
+   "inst_date": "10 1 80",
+   "file_date": "2 5 81",
+   "file_time": "",
+   "book": "203",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Corr. assign. O&G L",
+   "inst_date": "10 2 80",
+   "file_date": "2 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "71",
+   "remarks": "See Record; re-filed"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G L",
+   "inst_date": "10 23 80",
+   "file_date": "3 25 81",
+   "file_time": "",
+   "book": "205",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G Int",
+   "inst_date": "10 22 80",
+   "file_date": "3 25 81",
+   "file_time": "",
+   "book": "205",
+   "page": "238",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKenney, Jerred Leroy, Dec'd",
+   "grantor": "In re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "12 20 79",
+   "file_date": "6 23 81",
+   "file_time": "",
+   "book": "208",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKenney, Susie Little, Dec'd",
+   "grantor": "In re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "9 17 80",
+   "file_date": "6 23 81",
+   "file_time": "",
+   "book": "208",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 2 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G Int",
+   "inst_date": "6 1 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign O&G Int",
+   "inst_date": "6 1 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKaskle, etal, Virgie",
+   "grantor": "MGF 80, Ltd., etal",
+   "kind": "Pooling agree.",
+   "inst_date": "10 23 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKinley, Mrs. Maxine",
+   "grantor": "James H. Martin",
+   "kind": "Royalty Deed",
+   "inst_date": "3 17 77",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McIntosh, etal, Jack W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign & Int in O&G L",
+   "inst_date": "7 1 80",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "732",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and Acres/Lot columns (the description reads 'See Record'). No filing time column. Handwriting is hard to read in places; the kinds of instrument are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1734,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

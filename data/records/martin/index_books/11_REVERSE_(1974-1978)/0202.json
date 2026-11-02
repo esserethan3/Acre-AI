@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 202,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ireton, Jack Bailey",
+   "grantor": "Veterans Land Board of Texas, Indian Tax Trustee",
+   "kind": "Contract of Sale & Purchase",
+   "inst_date": "5 25 74",
+   "file_date": "5 20 74",
+   "file_time": "",
+   "book": "154",
+   "page": "743",
+   "remarks": ""
+  },
+  {
+   "grantee": "Intelmann, etal, E. G.",
+   "grantor": "Weldon A. Lindsay",
+   "kind": "C/C Plaintiff's Original Petition",
+   "inst_date": "6 20 75",
+   "file_date": "6 20 75",
+   "file_time": "",
+   "book": "162",
+   "page": "181",
+   "remarks": ""
+  },
+  {
+   "grantee": "Isham, et ux, J. W.",
+   "grantor": "Eddy L. Herm, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 1 75",
+   "file_date": "11 6 75",
+   "file_time": "",
+   "book": "164",
+   "page": "253",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ingrassia, etal, J. S.",
+   "grantor": "Chaparral 1973-2 Ltd, etal",
+   "kind": "Assign",
+   "inst_date": "11 14 75",
+   "file_date": "2 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "173",
+   "remarks": ""
+  },
+  {
+   "grantee": "Irvin, Malcolm",
+   "grantor": "Norman R. Wright, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 9 75",
+   "file_date": "2 27 76",
+   "file_time": "",
+   "book": "166",
+   "page": "459",
+   "remarks": ""
+  },
+  {
+   "grantee": "Irvin, et ux, Malcolm E.",
+   "grantor": "Carol L. Long",
+   "kind": "Bal. of Vendor's Lien Note",
+   "inst_date": "5 10 76",
+   "file_date": "7 1 76",
+   "file_time": "",
+   "book": "168",
+   "page": "331",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ingram, J. C.",
+   "grantor": "Ysrael Franco, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 16 76",
+   "file_date": "7 19 76",
+   "file_time": "",
+   "book": "168",
+   "page": "526",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ingram, Alan",
+   "grantor": "S. J. Foreman, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 25 76",
+   "file_date": "11 19 76",
+   "file_time": "",
+   "book": "170",
+   "page": "625",
+   "remarks": ""
+  },
+  {
+   "grantee": "Innerarity, etal, Lloyd E.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Assignment of Oil & Gas Lease",
+   "inst_date": "10 8 76",
+   "file_date": "11 24 76",
+   "file_time": "",
+   "book": "170",
+   "page": "716",
+   "remarks": ""
+  },
+  {
+   "grantee": "Innerarity, etal, Lloyd E.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Assignment of Oil & Gas Lease",
+   "inst_date": "10 8 76",
+   "file_date": "11 24 76",
+   "file_time": "",
+   "book": "170",
+   "page": "719",
+   "remarks": ""
+  },
+  {
+   "grantee": "Innerarity, etal, Lloyd E.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Assignment of Oil & Gas Lease",
+   "inst_date": "10 8 76",
+   "file_date": "11 24 76",
+   "file_time": "",
+   "book": "170",
+   "page": "725",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ireton, etal, Margie",
+   "grantor": "Mildred Adams",
+   "kind": "W.D.",
+   "inst_date": "11 20 76",
+   "file_date": "12 15 76",
+   "file_time": "",
+   "book": "171",
+   "page": "181",
+   "remarks": ""
+  },
+  {
+   "grantee": "Isham, et ux, J. W.",
+   "grantor": "Eddy L. Herm",
+   "kind": "Partial Rel of Lien",
+   "inst_date": "1 24 77",
+   "file_date": "2 10 77",
+   "file_time": "",
+   "book": "172",
+   "page": "135",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ingram, Jean Rhodes, Guardian",
+   "grantor": "In Re: Est of Darla Jean Rhodes, minor, etal",
+   "kind": "C/C Probate",
+   "inst_date": "2 24 77",
+   "file_date": "2 25 77",
+   "file_time": "",
+   "book": "172",
+   "page": "356",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ingram, Alan",
+   "grantor": "S. J. Freeman, et ux",
+   "kind": "Release of Lien",
+   "inst_date": "4 27 77",
+   "file_date": "4 27 77",
+   "file_time": "",
+   "book": "173",
+   "page": "253",
+   "remarks": ""
+  },
+  {
+   "grantee": "Innerarity, Lloyd E.",
+   "grantor": "Robert E. Stripling, etal",
+   "kind": "Assignment of O/R Int.",
+   "inst_date": "5 12 77",
+   "file_date": "5 16 77",
+   "file_time": "",
+   "book": "173",
+   "page": "583",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ireton, etal, Margie",
+   "grantor": "Mildred Adams",
+   "kind": "Corrected W.D.",
+   "inst_date": "5 6 77",
+   "file_date": "7 11 77",
+   "file_time": "",
+   "book": "174",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Intelmann, Elmer G., Decd",
+   "grantor": "In Re: Est of",
+   "kind": "C/C Probate",
+   "inst_date": "12 15 77",
+   "file_date": "12 19 77",
+   "file_time": "",
+   "book": "176",
+   "page": "562",
+   "remarks": ""
+  },
+  {
+   "grantee": "Intelmann, Elmer G., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "C/C Order",
+   "inst_date": "1 4 78",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "130",
+   "remarks": ""
+  },
+  {
+   "grantee": "Intelmann, Elmer G., Decd",
+   "grantor": "In Re: Est. of",
+   "kind": "C/C Last Will & Testament",
+   "inst_date": "12 16 77",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "133",
+   "remarks": ""
+  },
+  {
+   "grantee": "Isaacs, etal, Truman L. (Ike)",
+   "grantor": "Surety Insurance Co. of Calif",
+   "kind": "General P.O.A.",
+   "inst_date": "4 20 78",
+   "file_date": "4 24 78",
+   "file_time": "",
+   "book": "179",
+   "page": "10",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 75 of Reverse General Index to Deeds, Martin County, Texas. Grantee surnames I (Ing\u2013Isa). Description column 'See Record' on every line. Remaining lines blank. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2142,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

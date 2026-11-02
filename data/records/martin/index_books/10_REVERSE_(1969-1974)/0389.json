@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 389,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tidwell, Beryl",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "8 19 68",
+   "file_date": "8 22 69",
+   "file_time": "",
+   "book": "121",
+   "page": "233",
+   "remarks": "E/2 Lot 163 Sec. 4 Blk. 79, Evergreen Cem."
+  },
+  {
+   "grantee": "Tess, et al, Livingstone Prison Trustee, et al",
+   "grantor": "Livingstone Prison Tess",
+   "kind": "C/C Deed",
+   "inst_date": "12 5 68",
+   "file_date": "3 24 71",
+   "file_time": "",
+   "book": "134",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tess, et al, L.P. Revocable Trust",
+   "grantor": "Livingstone Prison Tess",
+   "kind": "C/C Deed",
+   "inst_date": "12 5 68",
+   "file_date": "3 24 71",
+   "file_time": "",
+   "book": "134",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidwell, etux, Lee Roy",
+   "grantor": "Anser Production Co.",
+   "kind": "Sat. of D/L",
+   "inst_date": "11 3 71",
+   "file_date": "11 8 71",
+   "file_time": "",
+   "book": "139",
+   "page": "1002",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidwell, Lee Roy",
+   "grantor": "Veterans' Land Board of The State of Texas",
+   "kind": "Deed",
+   "inst_date": "12 30 71",
+   "file_date": "1 14 72",
+   "file_time": "",
+   "book": "141",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tecmourian, Dr. Sahman",
+   "grantor": "J. H. Pursic, et al",
+   "kind": "Part. Linion",
+   "inst_date": "5 19 72",
+   "file_date": "7 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "399",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. Handwriting is hard to read, so some names and kinds are uncertain. No filing times are given. The 'See Record' text is in the description column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 739,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

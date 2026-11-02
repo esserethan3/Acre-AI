@@ -1,0 +1,4818 @@
+{
+ "00900": {
+  "description": "HARDNESS, TOTAL, CALCULATED (MG/L AS CACO3)",
+  "units": {
+   "MG/L AS CACO3": 110483
+  },
+  "rows": 110483
+ },
+ "00410": {
+  "description": "ALKALINITY, TOTAL (MG/L AS CACO3)",
+  "units": {
+   "MG/L AS CACO3": 109095
+  },
+  "rows": 109095
+ },
+ "00440": {
+  "description": "BICARBONATE ION, CALCULATED (MG/L AS HCO3)",
+  "units": {
+   "mg/L": 108568
+  },
+  "rows": 108568
+ },
+ "00445": {
+  "description": "CARBONATE ION, CALCULATED (MG/L AS CO3)",
+  "units": {
+   "mg/L": 108413
+  },
+  "rows": 108413
+ },
+ "00415": {
+  "description": "ALKALINITY, PHENOLPHTHALEIN (MG/L)",
+  "units": {
+   "mg/L": 106672
+  },
+  "rows": 106672
+ },
+ "70301": {
+  "description": "TOTAL DISSOLVED SOLIDS , SUM OF CONSTITUENTS (MG/L)",
+  "units": {
+   "mg/L": 103572
+  },
+  "rows": 103572
+ },
+ "00400": {
+  "description": "PH (STANDARD UNITS), FIELD",
+  "units": {
+   "SU": 100885
+  },
+  "rows": 100885
+ },
+ "00931": {
+  "description": "SODIUM ADSORPTION RATIO, CALCULATED (SAR)",
+  "units": {
+   "": 98988
+  },
+  "rows": 98988
+ },
+ "71860": {
+  "description": "RESIDUAL SODIUM CARBONATE, CALCULATED",
+  "units": {
+   "": 98959
+  },
+  "rows": 98959
+ },
+ "00932": {
+  "description": "SODIUM, CALCULATED, PERCENT",
+  "units": {
+   "PCT": 98878
+  },
+  "rows": 98878
+ },
+ "00094": {
+  "description": "SPECIFIC CONDUCTANCE, FIELD (UMHOS/CM AT 25C)",
+  "units": {
+   "MICR": 98223
+  },
+  "rows": 98223
+ },
+ "71851": {
+  "description": "NITRATE NITROGEN, DISSOLVED, CALCULATED (MG/L AS NO3)",
+  "units": {
+   "MG/L AS NO3": 96073
+  },
+  "rows": 96073
+ },
+ "00950": {
+  "description": "FLUORIDE, DISSOLVED (MG/L AS F)",
+  "units": {
+   "mg/L": 93305
+  },
+  "rows": 93305
+ },
+ "00940": {
+  "description": "CHLORIDE, TOTAL (MG/L AS CL)",
+  "units": {
+   "mg/L": 89321
+  },
+  "rows": 89321
+ },
+ "00945": {
+  "description": "SULFATE, TOTAL  (MG/L AS SO4)",
+  "units": {
+   "MG/L AS SO4": 83623
+  },
+  "rows": 83623
+ },
+ "00955": {
+  "description": "SILICA, DISSOLVED (MG/L AS SI02)",
+  "units": {
+   "MG/L AS SIO2": 81688
+  },
+  "rows": 81688
+ },
+ "00910": {
+  "description": "CALCIUM (MG/L)",
+  "units": {
+   "mg/L": 74831
+  },
+  "rows": 74831
+ },
+ "00920": {
+  "description": "MAGNESIUM (MG/L)",
+  "units": {
+   "mg/L": 74796
+  },
+  "rows": 74796
+ },
+ "00929": {
+  "description": "SODIUM, TOTAL (MG/L AS NA)",
+  "units": {
+   "mg/L": 74221
+  },
+  "rows": 74221
+ },
+ "00010": {
+  "description": "TEMPERATURE, WATER (CELSIUS)",
+  "units": {
+   "C": 59585
+  },
+  "rows": 59585
+ },
+ "00915": {
+  "description": "CALCIUM, DISSOLVED (MG/L AS CA)",
+  "units": {
+   "mg/L": 27939
+  },
+  "rows": 27939
+ },
+ "00925": {
+  "description": "MAGNESIUM, DISSOLVED (MG/L AS MG)",
+  "units": {
+   "mg/L": 27937
+  },
+  "rows": 27937
+ },
+ "00941": {
+  "description": "CHLORIDE, DISSOLVED (MG/L AS CL)",
+  "units": {
+   "mg/L": 27934
+  },
+  "rows": 27934
+ },
+ "01046": {
+  "description": "IRON, DISSOLVED (UG/L AS FE)",
+  "units": {
+   "ug/L": 27916
+  },
+  "rows": 27916
+ },
+ "00930": {
+  "description": "SODIUM, DISSOLVED (MG/L AS NA)",
+  "units": {
+   "mg/L": 27760
+  },
+  "rows": 27760
+ },
+ "00935": {
+  "description": "POTASSIUM, DISSOLVED (MG/L AS K)",
+  "units": {
+   "mg/L": 27728
+  },
+  "rows": 27728
+ },
+ "00946": {
+  "description": "SULFATE, DISSOLVED (MG/L AS SO4)",
+  "units": {
+   "MG/L AS SO4": 27685
+  },
+  "rows": 27685
+ },
+ "01000": {
+  "description": "ARSENIC, DISSOLVED (UG/L AS AS)",
+  "units": {
+   "ug/L": 27289
+  },
+  "rows": 27289
+ },
+ "01020": {
+  "description": "BORON, DISSOLVED (UG/L AS B)",
+  "units": {
+   "ug/L": 26891
+  },
+  "rows": 26891
+ },
+ "01005": {
+  "description": "BARIUM, DISSOLVED (UG/L AS BA)",
+  "units": {
+   "ug/L": 26263
+  },
+  "rows": 26263
+ },
+ "01056": {
+  "description": "MANGANESE, DISSOLVED (UG/L AS MN)",
+  "units": {
+   "ug/L": 25833
+  },
+  "rows": 25833
+ },
+ "01090": {
+  "description": "ZINC, DISSOLVED (UG/L AS ZN)",
+  "units": {
+   "ug/L": 25761
+  },
+  "rows": 25761
+ },
+ "01145": {
+  "description": "SELENIUM, DISSOLVED (UG/L AS SE)",
+  "units": {
+   "ug/L": 25607
+  },
+  "rows": 25607
+ },
+ "01040": {
+  "description": "COPPER, DISSOLVED (UG/L AS CU)",
+  "units": {
+   "ug/L": 25486
+  },
+  "rows": 25486
+ },
+ "01049": {
+  "description": "LEAD, DISSOLVED (UG/L AS PB)",
+  "units": {
+   "ug/L": 25403
+  },
+  "rows": 25403
+ },
+ "71870": {
+  "description": "BROMIDE, DISSOLVED, (MG/L AS BR)",
+  "units": {
+   "mg/L": 24113
+  },
+  "rows": 24113
+ },
+ "01080": {
+  "description": "STRONTIUM, DISSOLVED (UG/L AS SR)",
+  "units": {
+   "ug/L": 23708
+  },
+  "rows": 23708
+ },
+ "01030": {
+  "description": "CHROMIUM, DISSOLVED (UG/L AS CR)",
+  "units": {
+   "ug/L": 23377
+  },
+  "rows": 23377
+ },
+ "01130": {
+  "description": "LITHIUM, DISSOLVED (UG/L AS LI)",
+  "units": {
+   "ug/L": 22012
+  },
+  "rows": 22012
+ },
+ "01025": {
+  "description": "CADMIUM, DISSOLVED (UG/L AS CD)",
+  "units": {
+   "ug/L": 21988
+  },
+  "rows": 21988
+ },
+ "00937": {
+  "description": "POTASSIUM, TOTAL (MG/L AS K)",
+  "units": {
+   "mg/L": 21852
+  },
+  "rows": 21852
+ },
+ "01106": {
+  "description": "ALUMINUM, DISSOLVED (UG/L AS AL)",
+  "units": {
+   "ug/L": 21637
+  },
+  "rows": 21637
+ },
+ "01060": {
+  "description": "MOLYBDENUM, DISSOLVED (UG/L AS MO)",
+  "units": {
+   "ug/L": 21279
+  },
+  "rows": 21279
+ },
+ "01085": {
+  "description": "VANADIUM, DISSOLVED (UG/L AS V)",
+  "units": {
+   "ug/L": 21207
+  },
+  "rows": 21207
+ },
+ "39086": {
+  "description": "ALKALINITY FIELD DISSOLVED AS CACO3",
+  "units": {
+   "MG/L AS CACO3": 20960
+  },
+  "rows": 20960
+ },
+ "01045": {
+  "description": "IRON, TOTAL (UG/L AS FE)",
+  "units": {
+   "ug/L": 20012
+  },
+  "rows": 20012
+ },
+ "01035": {
+  "description": "COBALT, DISSOLVED (UG/L AS CO)",
+  "units": {
+   "ug/L": 19874
+  },
+  "rows": 19874
+ },
+ "01010": {
+  "description": "BERYLLIUM, DISSOLVED (UG/L AS BE)",
+  "units": {
+   "ug/L": 19865
+  },
+  "rows": 19865
+ },
+ "01095": {
+  "description": "ANTIMONY, DISSOLVED (UG/L AS SB)",
+  "units": {
+   "ug/L": 19741
+  },
+  "rows": 19741
+ },
+ "01057": {
+  "description": "THALLIUM, DISSOLVED (UG/L AS TL)",
+  "units": {
+   "ug/L": 19552
+  },
+  "rows": 19552
+ },
+ "00631": {
+  "description": "NITRITE PLUS NITRATE, DISSOLVED (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 19370
+  },
+  "rows": 19370
+ },
+ "71890": {
+  "description": "MERCURY, DISSOLVED (UG/L AS HG)",
+  "units": {
+   "ug/L": 13983
+  },
+  "rows": 13983
+ },
+ "01075": {
+  "description": "SILVER, DISSOLVED (UG/L AS AG)",
+  "units": {
+   "ug/L": 11870
+  },
+  "rows": 11870
+ },
+ "01055": {
+  "description": "MANGANESE, TOTAL (UG/L AS MN)",
+  "units": {
+   "ug/L": 11167
+  },
+  "rows": 11167
+ },
+ "01065": {
+  "description": "NICKEL, DISSOLVED (UG/L AS NI)",
+  "units": {
+   "ug/L": 9986
+  },
+  "rows": 9986
+ },
+ "00608": {
+  "description": "NITROGEN, AMMONIA, DISSOLVED (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 9624
+  },
+  "rows": 9624
+ },
+ "00666": {
+  "description": "PHOSPHORUS, DISSOLVED (MG/L AS P)",
+  "units": {
+   "MG/L AS P": 9371
+  },
+  "rows": 9371
+ },
+ "01503": {
+  "description": "ALPHA, DISSOLVED (PC/L)",
+  "units": {
+   "PC/L": 8912
+  },
+  "rows": 8912
+ },
+ "22703": {
+  "description": "URANIUM, NATURAL, DISSOLVED (UG/L AS U)",
+  "units": {
+   "ug/L": 8695
+  },
+  "rows": 8695
+ },
+ "00623": {
+  "description": "NITROGEN, KJELDAHL, DISSOLVED (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 7585
+  },
+  "rows": 7585
+ },
+ "50938": {
+  "description": "ANION/CATION CHG BAL, PERCENT",
+  "units": {
+   "PCT": 7323
+  },
+  "rows": 7323
+ },
+ "00090": {
+  "description": "OXIDATION REDUCTION POTENTIAL (ORP), MILLIVOLTS",
+  "units": {
+   "MV": 6811
+  },
+  "rows": 6811
+ },
+ "03503": {
+  "description": "BETA, DISSOLVED (PC/L)",
+  "units": {
+   "PC/L": 4876
+  },
+  "rows": 4876
+ },
+ "00618": {
+  "description": "NITRATE NITROGEN, DISSOLVED (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 4457
+  },
+  "rows": 4457
+ },
+ "00613": {
+  "description": "NITRITE NITROGEN, DISSOLVED (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 4326
+  },
+  "rows": 4326
+ },
+ "81366": {
+  "description": "RADIUM 228, DISSOLVED (PC/L AS RA-228)",
+  "units": {
+   "PC/L": 4045
+  },
+  "rows": 4045
+ },
+ "00425": {
+  "description": "ALKALINITY, BICARBONATE DISSOLVED (MG/L), LAB",
+  "units": {
+   "mg/L": 3757
+  },
+  "rows": 3757
+ },
+ "00430": {
+  "description": "ALKALINITY, CARBONATE DISSOLVED (MG/L), LAB",
+  "units": {
+   "mg/L": 3749
+  },
+  "rows": 3749
+ },
+ "00420": {
+  "description": "ALKALINITY, HYDROXIDE DISSOLVED (MG/L), LAB",
+  "units": {
+   "mg/L": 3746
+  },
+  "rows": 3746
+ },
+ "01077": {
+  "description": "SILVER, TOTAL (UG/L AS AG)",
+  "units": {
+   "ug/L": 3630
+  },
+  "rows": 3630
+ },
+ "01027": {
+  "description": "CADMIUM, TOTAL (UG/L)",
+  "units": {
+   "ug/L": 3617
+  },
+  "rows": 3617
+ },
+ "39033": {
+  "description": "ATRAZINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 3434
+  },
+  "rows": 3434
+ },
+ "00660": {
+  "description": "PHOSPHATE, ORTHO (MG/L AS PO4)",
+  "units": {
+   "MG/L AS PO4": 2544
+  },
+  "rows": 2544
+ },
+ "82612": {
+  "description": "METOLACHLOR, WHOLE WATER, TOTAL RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 2440
+  },
+  "rows": 2440
+ },
+ "00095": {
+  "description": "SPECIFIC CONDUCTANCE (UMHOS/CM @25C)",
+  "units": {
+   "MICR": 2437
+  },
+  "rows": 2437
+ },
+ "01092": {
+  "description": "ZINC, TOTAL (UG/L AS ZN)",
+  "units": {
+   "ug/L": 2276
+  },
+  "rows": 2276
+ },
+ "01002": {
+  "description": "ARSENIC, TOTAL (UG/L AS AS)",
+  "units": {
+   "ug/L": 2246
+  },
+  "rows": 2246
+ },
+ "00671": {
+  "description": "PHOSPHORUS, DISSOLVED ORTHOPHOSPHATE (MG/L AS P)",
+  "units": {
+   "MG/L AS P": 2204
+  },
+  "rows": 2204
+ },
+ "01042": {
+  "description": "COPPER, TOTAL (UG/L AS CU)",
+  "units": {
+   "ug/L": 2124
+  },
+  "rows": 2124
+ },
+ "09511": {
+  "description": "RADIUM 226, DISSOLVED, RADON METHOD, PC/L",
+  "units": {
+   "PC/L": 2067
+  },
+  "rows": 2067
+ },
+ "09503": {
+  "description": "RADIUM 226, DISSOLVED, PC/L",
+  "units": {
+   "PC/L": 2025
+  },
+  "rows": 2025
+ },
+ "01051": {
+  "description": "LEAD, TOTAL (UG/L AS PB)",
+  "units": {
+   "ug/L": 1978
+  },
+  "rows": 1978
+ },
+ "01034": {
+  "description": "CHROMIUM, TOTAL (UG/L AS CR)",
+  "units": {
+   "ug/L": 1974
+  },
+  "rows": 1974
+ },
+ "71900": {
+  "description": "MERCURY, TOTAL (UG/L AS HG)",
+  "units": {
+   "ug/L": 1891
+  },
+  "rows": 1891
+ },
+ "82244": {
+  "description": "ALKALINITY PHENOLPHTHALEIN FIELD DATA (MG/L)",
+  "units": {
+   "mg/L": 1860
+  },
+  "rows": 1860
+ },
+ "71865": {
+  "description": "IODIDE (MG/L AS I)",
+  "units": {
+   "mg/L": 1825
+  },
+  "rows": 1825
+ },
+ "04242": {
+  "description": "GROSS BETA RADIATION, TOTAL, PRODUCED WATER(pCi/L)",
+  "units": {
+   "pCi/L": 1625
+  },
+  "rows": 1625
+ },
+ "00300": {
+  "description": "OXYGEN, DISSOLVED (MG/L)",
+  "units": {
+   "mg/L": 1617
+  },
+  "rows": 1617
+ },
+ "00620": {
+  "description": "NITRATE NITROGEN, TOTAL (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 1616
+  },
+  "rows": 1616
+ },
+ "04241": {
+  "description": "GROSS ALPHA RADIATION,TOTAL, PRODUCED WATER(pCi/L)",
+  "units": {
+   "pCi/L": 1609
+  },
+  "rows": 1609
+ },
+ "01147": {
+  "description": "SELENIUM, TOTAL (UG/L)",
+  "units": {
+   "ug/L": 1581
+  },
+  "rows": 1581
+ },
+ "01007": {
+  "description": "BARIUM, TOTAL (UG/L AS BA)",
+  "units": {
+   "ug/L": 1569
+  },
+  "rows": 1569
+ },
+ "50790": {
+  "description": "OXYGEN-18, EXPRESSED AS PERMIL VSMOW",
+  "units": {
+   "0/00": 1493
+  },
+  "rows": 1493
+ },
+ "00610": {
+  "description": "NITROGEN, AMMONIA, TOTAL (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 1422
+  },
+  "rows": 1422
+ },
+ "82081": {
+  "description": "DELTA CARBON 13 C13/C12 PER MIL",
+  "units": {
+   "0/00": 1341
+  },
+  "rows": 1341
+ },
+ "07012": {
+  "description": "TRITIUM IN WATER (TRITIUM UNITS)",
+  "units": {
+   "TU": 1313
+  },
+  "rows": 1313
+ },
+ "82172": {
+  "description": "CARBON-14 FRACTION MODERN",
+  "units": {
+   "": 1311
+  },
+  "rows": 1311
+ },
+ "50791": {
+  "description": "DEUTERIUM, EXPRESSED AS PERMIL VSMOW",
+  "units": {
+   "0/00": 1304
+  },
+  "rows": 1304
+ },
+ "00615": {
+  "description": "NITRITE NITROGEN, TOTAL (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 1292
+  },
+  "rows": 1292
+ },
+ "28004": {
+  "description": "CARBON-14 DISS APPARENT AGE (YEARS BP)",
+  "units": {
+   "Y-BP": 1171
+  },
+  "rows": 1171
+ },
+ "00665": {
+  "description": "PHOSPHORUS, TOTAL (MG/L AS P)",
+  "units": {
+   "MG/L AS P": 1025
+  },
+  "rows": 1025
+ },
+ "00680": {
+  "description": "CARBON, TOTAL ORGANIC (MG/L AS C)",
+  "units": {
+   "mg/L": 957
+  },
+  "rows": 957
+ },
+ "32106": {
+  "description": "CHLOROFORM, TOTAL, UG/L",
+  "units": {
+   "ug/L": 926
+  },
+  "rows": 926
+ },
+ "32104": {
+  "description": "BROMOFORM, TOTAL, UG/L",
+  "units": {
+   "ug/L": 925
+  },
+  "rows": 925
+ },
+ "01105": {
+  "description": "ALUMINUM, TOTAL (UG/L AS AL)",
+  "units": {
+   "ug/L": 851
+  },
+  "rows": 851
+ },
+ "39390": {
+  "description": "ENDRIN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 843
+  },
+  "rows": 843
+ },
+ "48297": {
+  "description": "STRONTIUM, ISOTOPE OF MASS 86 AND 87 RATIO",
+  "units": {
+   "N/A": 822
+  },
+  "rows": 822
+ },
+ "39330": {
+  "description": "ALDRIN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 815
+  },
+  "rows": 815
+ },
+ "00902": {
+  "description": "HARDNESS, NON-CARBONATE (MG/L AS CACO3)",
+  "units": {
+   "MG/L AS CACO3": 760
+  },
+  "rows": 760
+ },
+ "34571": {
+  "description": "1,4-DICHLOROBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 758
+  },
+  "rows": 758
+ },
+ "34536": {
+  "description": "1,2-DICHLOROBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 757
+  },
+  "rows": 757
+ },
+ "34566": {
+  "description": "1,3-DICHLOROBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 754
+  },
+  "rows": 754
+ },
+ "00625": {
+  "description": "NITROGEN, KJELDAHL, TOTAL (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 752
+  },
+  "rows": 752
+ },
+ "01067": {
+  "description": "NICKEL, TOTAL (UG/L AS NI)",
+  "units": {
+   "ug/L": 745
+  },
+  "rows": 745
+ },
+ "00630": {
+  "description": "NITRITE PLUS NITRATE, TOTAL (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 744
+  },
+  "rows": 744
+ },
+ "78113": {
+  "description": "ETHYLBENZENE  IN WATER, UG/L",
+  "units": {
+   "ug/L": 741
+  },
+  "rows": 741
+ },
+ "01012": {
+  "description": "BERYLLIUM, TOTAL (UG/L AS BE)",
+  "units": {
+   "ug/L": 729
+  },
+  "rows": 729
+ },
+ "32101": {
+  "description": "BROMODICHLOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 715
+  },
+  "rows": 715
+ },
+ "34501": {
+  "description": "1,1-DICHLOROETHYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 710
+  },
+  "rows": 710
+ },
+ "34301": {
+  "description": "CHLOROBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 710
+  },
+  "rows": 710
+ },
+ "32103": {
+  "description": "1,2-DICHLOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 709
+  },
+  "rows": 709
+ },
+ "34496": {
+  "description": "1,1-DICHLOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 708
+  },
+  "rows": 708
+ },
+ "34516": {
+  "description": "1,1,2,2-TETRACHLOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 707
+  },
+  "rows": 707
+ },
+ "34506": {
+  "description": "1,1,1-TRICHLOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 704
+  },
+  "rows": 704
+ },
+ "34541": {
+  "description": "1,2-DICHLOROPROPANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 704
+  },
+  "rows": 704
+ },
+ "70299": {
+  "description": "SOLIDS, SUSPENDED, RESIDUE ON EVAP AT 180C, MG/L",
+  "units": {
+   "mg/L": 704
+  },
+  "rows": 704
+ },
+ "34511": {
+  "description": "1,1,2-TRICHLOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 703
+  },
+  "rows": 703
+ },
+ "34311": {
+  "description": "CHLOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 698
+  },
+  "rows": 698
+ },
+ "39180": {
+  "description": "TRICHLOROETHYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 689
+  },
+  "rows": 689
+ },
+ "39175": {
+  "description": "VINYL CHLORIDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 684
+  },
+  "rows": 684
+ },
+ "39400": {
+  "description": "TOXAPHENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 678
+  },
+  "rows": 678
+ },
+ "00600": {
+  "description": "NITROGEN, TOTAL (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 671
+  },
+  "rows": 671
+ },
+ "39730": {
+  "description": "2,4-D, TOTAL, UG/L",
+  "units": {
+   "ug/L": 667
+  },
+  "rows": 667
+ },
+ "32102": {
+  "description": "CARBON TETRACHLORIDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 663
+  },
+  "rows": 663
+ },
+ "34488": {
+  "description": "TRICHLOROFLUOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 657
+  },
+  "rows": 657
+ },
+ "82079": {
+  "description": "TURBIDITY, LAB, NEPHELOMETRIC TURBIDITY UNITS, NTU",
+  "units": {
+   "NTU": 655
+  },
+  "rows": 655
+ },
+ "01097": {
+  "description": "ANTIMONY, TOTAL (UG/L AS SB)",
+  "units": {
+   "ug/L": 651
+  },
+  "rows": 651
+ },
+ "78124": {
+  "description": "BENZENE, VOLATILE ANALYSIS, TOTAL, UG/L",
+  "units": {
+   "ug/L": 647
+  },
+  "rows": 647
+ },
+ "00403": {
+  "description": "PH (STANDARD UNITS) LAB",
+  "units": {
+   "SU": 646
+  },
+  "rows": 646
+ },
+ "34423": {
+  "description": "METHYLENE CHLORIDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 646
+  },
+  "rows": 646
+ },
+ "01059": {
+  "description": "THALLIUM, TOTAL (UG/L AS TL)",
+  "units": {
+   "ug/L": 643
+  },
+  "rows": 643
+ },
+ "78131": {
+  "description": "TOLUENE, VOLATILE ANALYSIS, TOTAL, UG/L",
+  "units": {
+   "ug/L": 637
+  },
+  "rows": 637
+ },
+ "71885": {
+  "description": "IRON (UG/L AS FE)",
+  "units": {
+   "ug/L": 622
+  },
+  "rows": 622
+ },
+ "39782": {
+  "description": "LINDANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 604
+  },
+  "rows": 604
+ },
+ "34253": {
+  "description": "A-BHC-ALPHA, TOTAL, UG/L",
+  "units": {
+   "ug/L": 583
+  },
+  "rows": 583
+ },
+ "00927": {
+  "description": "MAGNESIUM, TOTAL (MG/L AS MG)",
+  "units": {
+   "mg/L": 575
+  },
+  "rows": 575
+ },
+ "00916": {
+  "description": "CALCIUM, TOTAL (MG/L AS CA)",
+  "units": {
+   "mg/L": 572
+  },
+  "rows": 572
+ },
+ "39380": {
+  "description": "DIELDRIN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 570
+  },
+  "rows": 570
+ },
+ "39410": {
+  "description": "HEPTACHLOR, TOTAL, UG/L",
+  "units": {
+   "ug/L": 570
+  },
+  "rows": 570
+ },
+ "34668": {
+  "description": "DICHLORODIFLUOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 551
+  },
+  "rows": 551
+ },
+ "39420": {
+  "description": "HEPTACHLOR EPOXIDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 550
+  },
+  "rows": 550
+ },
+ "70300": {
+  "description": "RESIDUE, TOTAL FILTERABLE (DRIED AT 180C), MG/L",
+  "units": {
+   "mg/L": 549
+  },
+  "rows": 549
+ },
+ "39480": {
+  "description": "METHOXYCHLOR, TOTAL, UG/L",
+  "units": {
+   "ug/L": 545
+  },
+  "rows": 545
+ },
+ "39045": {
+  "description": "2,4,5-TP INCLUDES ACIDS & SALTS IN WATER, UG/L",
+  "units": {
+   "ug/L": 543
+  },
+  "rows": 543
+ },
+ "34699": {
+  "description": "TRANS-1,3-DICHLOROPROPENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 541
+  },
+  "rows": 541
+ },
+ "34704": {
+  "description": "CIS-1,3-DICHLOROPROPENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 529
+  },
+  "rows": 529
+ },
+ "00951": {
+  "description": "FLUORIDE, TOTAL (MG/L AS F)",
+  "units": {
+   "mg/L": 527
+  },
+  "rows": 527
+ },
+ "00681": {
+  "description": "CARBON, DISSOLVED ORGANIC (MG/L AS C)",
+  "units": {
+   "mg/L": 522
+  },
+  "rows": 522
+ },
+ "81551": {
+  "description": "XYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 519
+  },
+  "rows": 519
+ },
+ "34476": {
+  "description": "TETRACHLOROETHYLENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 508
+  },
+  "rows": 508
+ },
+ "00605": {
+  "description": "NITROGEN, ORGANIC, TOTAL (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 501
+  },
+  "rows": 501
+ },
+ "34307": {
+  "description": "CHLORODIBROMOMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 499
+  },
+  "rows": 499
+ },
+ "39350": {
+  "description": "CHLORDANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 485
+  },
+  "rows": 485
+ },
+ "39032": {
+  "description": "PENTACHLOROPHENOL (PCP), TOTAL, UG/L",
+  "units": {
+   "ug/L": 473
+  },
+  "rows": 473
+ },
+ "34351": {
+  "description": "ENDOSULFAN SULFATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 463
+  },
+  "rows": 463
+ },
+ "39700": {
+  "description": "HEXACHLOROBENZENE (HCB), TOTAL, UG/L",
+  "units": {
+   "ug/L": 463
+  },
+  "rows": 463
+ },
+ "32105": {
+  "description": "DIBROMOCHLOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 459
+  },
+  "rows": 459
+ },
+ "34696": {
+  "description": "NAPHTHALENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 453
+  },
+  "rows": 453
+ },
+ "34255": {
+  "description": "B-BHC-BETA, TOTAL, UG/L",
+  "units": {
+   "ug/L": 449
+  },
+  "rows": 449
+ },
+ "34551": {
+  "description": "1,2,4-TRICHLOROBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 431
+  },
+  "rows": 431
+ },
+ "46323": {
+  "description": "DELTA-BHC, TOTAL, UG/L",
+  "units": {
+   "ug/L": 416
+  },
+  "rows": 416
+ },
+ "39702": {
+  "description": "HEXACHLOROBUTADIENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 412
+  },
+  "rows": 412
+ },
+ "39370": {
+  "description": "DDT, TOTAL, UG/L",
+  "units": {
+   "ug/L": 407
+  },
+  "rows": 407
+ },
+ "39360": {
+  "description": "DDD, TOTAL, UG/L",
+  "units": {
+   "ug/L": 400
+  },
+  "rows": 400
+ },
+ "39365": {
+  "description": "DDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 400
+  },
+  "rows": 400
+ },
+ "39740": {
+  "description": "2,4,5-T, TOTAL, UG/L",
+  "units": {
+   "ug/L": 379
+  },
+  "rows": 379
+ },
+ "39530": {
+  "description": "MALATHION, TOTAL, UG/L",
+  "units": {
+   "ug/L": 378
+  },
+  "rows": 378
+ },
+ "00299": {
+  "description": "OXYGEN, DISSOLVED, ANALYSIS BY PROBE (MG/L)",
+  "units": {
+   "mg/L": 373
+  },
+  "rows": 373
+ },
+ "39388": {
+  "description": "ENDOSULFAN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 373
+  },
+  "rows": 373
+ },
+ "39600": {
+  "description": "METHYL PARATHION, TOTAL, UG/L",
+  "units": {
+   "ug/L": 373
+  },
+  "rows": 373
+ },
+ "77135": {
+  "description": "O-XYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 366
+  },
+  "rows": 366
+ },
+ "49932": {
+  "description": "SULFUR-34/32 OF SULFATE, DISSOLVED, PER MIL",
+  "units": {
+   "0/00": 364
+  },
+  "rows": 364
+ },
+ "11501": {
+  "description": "RADIUM 228, TOTAL, PC/L",
+  "units": {
+   "PC/L": 341
+  },
+  "rows": 341
+ },
+ "34414": {
+  "description": "METHYL BROMIDE, DISSOLVED UG/L",
+  "units": {
+   "ug/L": 340
+  },
+  "rows": 340
+ },
+ "39570": {
+  "description": "DIAZINON, TOTAL, UG/L",
+  "units": {
+   "ug/L": 329
+  },
+  "rows": 329
+ },
+ "34396": {
+  "description": "HEXACHLOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 327
+  },
+  "rows": 327
+ },
+ "81708": {
+  "description": "STYRENE, TOTAL, MG/L",
+  "units": {
+   "mg/L": 324
+  },
+  "rows": 324
+ },
+ "50982": {
+  "description": "OXYGEN-18/OXYGEN-16 OF SULFATE (RATIO PER MIL)",
+  "units": {
+   "0/00": 319
+  },
+  "rows": 319
+ },
+ "34010": {
+  "description": "TOLUENE IN WTR SMPL GC-MS, HEXADONE EXTR. (UGL/)",
+  "units": {
+   "ug/L": 315
+  },
+  "rows": 315
+ },
+ "34030": {
+  "description": "BENZENE IN WTR SMPL GC-MS, HEXADECONE EXTR.(UG/L)",
+  "units": {
+   "ug/L": 314
+  },
+  "rows": 314
+ },
+ "34546": {
+  "description": "TRANS-1,2-DICHLOROETHENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 312
+  },
+  "rows": 312
+ },
+ "77651": {
+  "description": "1,2-DIBROMOETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 307
+  },
+  "rows": 307
+ },
+ "00933": {
+  "description": "SODIUM PLUS POTASSIUM (MG/L)",
+  "units": {
+   "mg/L": 302
+  },
+  "rows": 302
+ },
+ "34601": {
+  "description": "2,4-DICHLOROPHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 301
+  },
+  "rows": 301
+ },
+ "39516": {
+  "description": "PCBs, TOTAL, UG/L",
+  "units": {
+   "ug/L": 298
+  },
+  "rows": 298
+ },
+ "39340": {
+  "description": "GAMMA-BHC (LINDANE), TOTAL, UG/L",
+  "units": {
+   "ug/L": 296
+  },
+  "rows": 296
+ },
+ "07017": {
+  "description": "TRITIUM, TOTAL (TRITIUM UNITS)",
+  "units": {
+   "TU": 294
+  },
+  "rows": 294
+ },
+ "34418": {
+  "description": "METHYL CHLORIDE, TOTAL (UG/L)",
+  "units": {
+   "ug/L": 292
+  },
+  "rows": 292
+ },
+ "46570": {
+  "description": "HARDNESS, CA MG CALCULATED (MG/L AS CACO3)",
+  "units": {
+   "MG/L AS CACO3": 284
+  },
+  "rows": 284
+ },
+ "39300": {
+  "description": "P,P' DDT IN WHOLE WATER SAMPLE (UG/L)",
+  "units": {
+   "ug/L": 283
+  },
+  "rows": 283
+ },
+ "82052": {
+  "description": "BANVEL (DICAMBA), TOTAL, UG/L",
+  "units": {
+   "ug/L": 281
+  },
+  "rows": 281
+ },
+ "39720": {
+  "description": "PICLORAM, TOTAL, UG/L",
+  "units": {
+   "ug/L": 281
+  },
+  "rows": 281
+ },
+ "82082": {
+  "description": "H-2 / H-1 STABLE ISOTOPE RATIO (DEUTERIUM/PROTIUM)",
+  "units": {
+   "0/00": 281
+  },
+  "rows": 281
+ },
+ "46315": {
+  "description": "ETHYL PARATHION, TOTAL, UG/L",
+  "units": {
+   "ug/L": 280
+  },
+  "rows": 280
+ },
+ "34576": {
+  "description": "2-CHLOROETHYL VINYL ETHER, TOTAL, UG/L",
+  "units": {
+   "ug/L": 276
+  },
+  "rows": 276
+ },
+ "00453": {
+  "description": "BICARBONATE, DISSOLVED AS HCO3, FIELD (MG/L)",
+  "units": {
+   "mg/L": 274
+  },
+  "rows": 274
+ },
+ "01132": {
+  "description": "LITHIUM, TOTAL (UG/L AS LI)",
+  "units": {
+   "ug/L": 272
+  },
+  "rows": 272
+ },
+ "34341": {
+  "description": "DIMETHYL PTHALATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 269
+  },
+  "rows": 269
+ },
+ "78132": {
+  "description": "P-XYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 261
+  },
+  "rows": 261
+ },
+ "81710": {
+  "description": "M-XYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 259
+  },
+  "rows": 259
+ },
+ "39770": {
+  "description": "DACTHAL (DCPA), TOTAL, UG/L",
+  "units": {
+   "ug/L": 259
+  },
+  "rows": 259
+ },
+ "81403": {
+  "description": "DURSBAN (CHLOROPYRIFOS), TOTAL, UG/L",
+  "units": {
+   "ug/L": 259
+  },
+  "rows": 259
+ },
+ "61209": {
+  "description": "PERCHLORATE, TOTAL",
+  "units": {
+   "mg/L": 256
+  },
+  "rows": 256
+ },
+ "34336": {
+  "description": "DIETHYL PTHALATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 254
+  },
+  "rows": 254
+ },
+ "71886": {
+  "description": "PHOSPHORUS, TOTAL AS PO4 (MG/L)",
+  "units": {
+   "MG/L AS PO4": 253
+  },
+  "rows": 253
+ },
+ "82080": {
+  "description": "TRIHALOMETHANE TOTAL BY SUMMATION, UG/L",
+  "units": {
+   "ug/L": 249
+  },
+  "rows": 249
+ },
+ "82298": {
+  "description": "BROMIDE, DISSOLVED, (UG/L AS BR)",
+  "units": {
+   "ug/L": 248
+  },
+  "rows": 248
+ },
+ "39488": {
+  "description": "PCB - 1221, TOTAL, UG/L",
+  "units": {
+   "ug/L": 248
+  },
+  "rows": 248
+ },
+ "39492": {
+  "description": "PCB - 1232, TOTAL, UG/L",
+  "units": {
+   "ug/L": 248
+  },
+  "rows": 248
+ },
+ "39496": {
+  "description": "PCB - 1242, TOTAL, UG/L",
+  "units": {
+   "ug/L": 248
+  },
+  "rows": 248
+ },
+ "39500": {
+  "description": "PCB - 1248, TOTAL, UG/L",
+  "units": {
+   "ug/L": 248
+  },
+  "rows": 248
+ },
+ "39504": {
+  "description": "PCB - 1254, TOTAL, UG/L",
+  "units": {
+   "ug/L": 248
+  },
+  "rows": 248
+ },
+ "39508": {
+  "description": "PCB - 1260, TOTAL, UG/L",
+  "units": {
+   "ug/L": 248
+  },
+  "rows": 248
+ },
+ "34671": {
+  "description": "PCB- 1016, TOTAL, UG/L",
+  "units": {
+   "ug/L": 247
+  },
+  "rows": 247
+ },
+ "34386": {
+  "description": "HEXACHLOROCYCLOPENTADIENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 244
+  },
+  "rows": 244
+ },
+ "77825": {
+  "description": "ALACHLOR, TOTAL, UG/L",
+  "units": {
+   "ug/L": 238
+  },
+  "rows": 238
+ },
+ "00746": {
+  "description": "SULFIDE, DISSOLVED (MG/L AS S)",
+  "units": {
+   "MG/L AS S": 237
+  },
+  "rows": 237
+ },
+ "81649": {
+  "description": "PCB - 1262 (ARACLOR), TOTAL, UG/L",
+  "units": {
+   "ug/L": 233
+  },
+  "rows": 233
+ },
+ "34408": {
+  "description": "ISOPHORONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 227
+  },
+  "rows": 227
+ },
+ "34447": {
+  "description": "NITROBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 227
+  },
+  "rows": 227
+ },
+ "00650": {
+  "description": "PHOSPHATE, TOTAL (MG/L AS PO4)",
+  "units": {
+   "mg/L": 224
+  },
+  "rows": 224
+ },
+ "34220": {
+  "description": "ANTHRACENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 224
+  },
+  "rows": 224
+ },
+ "34606": {
+  "description": "2,4-DIMETHYLPHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34616": {
+  "description": "2,4-DINITROPHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34611": {
+  "description": "2,4-DINITROTOLUENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34626": {
+  "description": "2,6-DINITROTOLUENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34591": {
+  "description": "2-NITROPHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34646": {
+  "description": "4-NITROPHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34200": {
+  "description": "ACENAPHTHYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34527": {
+  "description": "BENZO(A) ANTHRACENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34247": {
+  "description": "BENZO-(A)-PYRENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34381": {
+  "description": "FLUORENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34461": {
+  "description": "PHENANTHRENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34469": {
+  "description": "PYRENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 223
+  },
+  "rows": 223
+ },
+ "34621": {
+  "description": "2,4,6-TRICHLOROPHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "34581": {
+  "description": "2-CHLORONAPHTHALENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "34636": {
+  "description": "4-BROMOPHENYL PHENYL ETHER, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "34641": {
+  "description": "4-CHLOROPHENYL PHENYL ETHER, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "34205": {
+  "description": "ACENAPHTHENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "39120": {
+  "description": "BENZIDINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "34230": {
+  "description": "BENZO(B)FLUORANTHENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "39100": {
+  "description": "BIS(2-ETHYLHEXYL) PHTHALATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "77966": {
+  "description": "CHLOROPHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "34320": {
+  "description": "CHRYSENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "39110": {
+  "description": "DI-N-BUTYL PHTHALATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "34403": {
+  "description": "INDENO (1,2,3-CD) PYRENE",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "34428": {
+  "description": "N-NITROSO-DI-N-PROPYLAMINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 222
+  },
+  "rows": 222
+ },
+ "77562": {
+  "description": "1,1,1,2-TETRACHLOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34346": {
+  "description": "1,2-DIPHENYLHYDRAZINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34521": {
+  "description": "BENZO(GHI)PERYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34242": {
+  "description": "BENZO(K)FLUORANTHENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34278": {
+  "description": "BIS (2-CHLOROETHOXY) METHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34273": {
+  "description": "BIS (2-CHLOROETHYL) ETHER, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34283": {
+  "description": "BIS (2-CHLOROISOPROPYL) ETHER, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34596": {
+  "description": "DI-N-OCTYL PHTHALATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34366": {
+  "description": "ENDRIN ALDEHYDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34376": {
+  "description": "FLUORANTHENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "34694": {
+  "description": "PHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 221
+  },
+  "rows": 221
+ },
+ "77163": {
+  "description": "1,3-DICHLOROPROPENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 217
+  },
+  "rows": 217
+ },
+ "77443": {
+  "description": "1,2,3-TRICHLOROPROPANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 213
+  },
+  "rows": 213
+ },
+ "07013": {
+  "description": "TRITIUM COUNTING ERROR",
+  "units": {
+   "TU": 212
+  },
+  "rows": 212
+ },
+ "34433": {
+  "description": "N-NITROSODIPHENYLAMINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 211
+  },
+  "rows": 211
+ },
+ "34371": {
+  "description": "ETHYLBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 210
+  },
+  "rows": 210
+ },
+ "34438": {
+  "description": "N-NITROSODIMETHLAMINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 210
+  },
+  "rows": 210
+ },
+ "50002": {
+  "description": "TRANS-1,3-DICHLOROPROPYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 210
+  },
+  "rows": 210
+ },
+ "77168": {
+  "description": "1,1-DICHLOROPROPENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 210
+  },
+  "rows": 210
+ },
+ "77173": {
+  "description": "1,3-DICHLOROPROPANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 210
+  },
+  "rows": 210
+ },
+ "77170": {
+  "description": "2,2-DICHLOROPROPANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 210
+  },
+  "rows": 210
+ },
+ "34577": {
+  "description": "2-CHLOROETHYL VINYL ETHER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 210
+  },
+  "rows": 210
+ },
+ "34631": {
+  "description": "3,3'-DICHLOROBENZIDINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 208
+  },
+  "rows": 208
+ },
+ "51004": {
+  "description": "DIBENZO (A,H) ANTHRACENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 208
+  },
+  "rows": 208
+ },
+ "81555": {
+  "description": "BROMOBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 208
+  },
+  "rows": 208
+ },
+ "77224": {
+  "description": "N-PROPYLBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 207
+  },
+  "rows": 207
+ },
+ "77128": {
+  "description": "STYRENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 207
+  },
+  "rows": 207
+ },
+ "34475": {
+  "description": "TETRACHLOROETHYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 207
+  },
+  "rows": 207
+ },
+ "51002": {
+  "description": "2,6-DINITRO-2-CRESOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 207
+  },
+  "rows": 207
+ },
+ "51003": {
+  "description": "BUTYLBENZYL PHTHALATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 207
+  },
+  "rows": 207
+ },
+ "34361": {
+  "description": "ENDOSULFAN - ALPHA, TOTAL, UG/L",
+  "units": {
+   "ug/L": 207
+  },
+  "rows": 207
+ },
+ "34356": {
+  "description": "ENDOSULFAN - BETA,  TOTAL, UG/L",
+  "units": {
+   "ug/L": 207
+  },
+  "rows": 207
+ },
+ "77297": {
+  "description": "BROMOCHLOROMETHANE, IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 206
+  },
+  "rows": 206
+ },
+ "77350": {
+  "description": "SEC BUTYLBENZENE, WATER, TOTAL RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 206
+  },
+  "rows": 206
+ },
+ "77223": {
+  "description": "ISOPROPYLBENZENE IN WHOLE WATER, TOTAL, UG/L",
+  "units": {
+   "ug/L": 203
+  },
+  "rows": 203
+ },
+ "77226": {
+  "description": "MESITYLENE (1,3,5-TRIMETHYLBENZENE), TOTAL, UG/L",
+  "units": {
+   "ug/L": 203
+  },
+  "rows": 203
+ },
+ "77613": {
+  "description": "1,2,3-TRICHLOROBENZENE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 202
+  },
+  "rows": 202
+ },
+ "77342": {
+  "description": "N-BUTYLBENZENE, WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 202
+  },
+  "rows": 202
+ },
+ "77353": {
+  "description": "TERT-BUTYLBENZENE, WATER, TOTAL RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 202
+  },
+  "rows": 202
+ },
+ "01501": {
+  "description": "ALPHA, TOTAL (PC/L)",
+  "units": {
+   "PC/L": 199
+  },
+  "rows": 199
+ },
+ "00452": {
+  "description": "CARBONATE, INCR TITRATION, DISSOLVED, FIELD (MG/L)",
+  "units": {
+   "mg/L": 197
+  },
+  "rows": 197
+ },
+ "09501": {
+  "description": "RADIUM 226, TOTAL, PC/L",
+  "units": {
+   "PC/L": 196
+  },
+  "rows": 196
+ },
+ "79132": {
+  "description": "CHLOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 193
+  },
+  "rows": 193
+ },
+ "77093": {
+  "description": "CIS-1,2-DICHLOROETHYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 187
+  },
+  "rows": 187
+ },
+ "30217": {
+  "description": "DIBROMOMETHANE, WATER, WHOLE RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 187
+  },
+  "rows": 187
+ },
+ "71852": {
+  "description": "NITRATE, DISSOLVED AS NO3, MG/L",
+  "units": {
+   "MG/L AS NO3": 186
+  },
+  "rows": 186
+ },
+ "39632": {
+  "description": "ATRAZINE, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 186
+  },
+  "rows": 186
+ },
+ "00405": {
+  "description": "CARBON DIOXIDE (MG/L AS CO2)",
+  "units": {
+   "mg/L": 185
+  },
+  "rows": 185
+ },
+ "34413": {
+  "description": "METHYL BROMIDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 185
+  },
+  "rows": 185
+ },
+ "82660": {
+  "description": "2, 6-DIETHYLANILINE, WATER, FILTERED, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "46342": {
+  "description": "ALACHLOR (LASSO), DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82673": {
+  "description": "BENFLURALIN, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82687": {
+  "description": "CIS-PERMETHRIN, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "04041": {
+  "description": "CYANAZINE,DISSOLVED,WATER,TOTAL RECOVERABLE (UG/L)",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82682": {
+  "description": "DCPA, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "39572": {
+  "description": "DIAZINON, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "39381": {
+  "description": "DIELDRIN, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82677": {
+  "description": "DISULFOTON, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "38933": {
+  "description": "DURSBAN (CHLOROPYRIFOS) DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82672": {
+  "description": "ETHOPROP, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "04095": {
+  "description": "FONOFOS,DISSOLVED,WATER,TOTAL RECOVERABLE (UG/L)",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "39532": {
+  "description": "MALATHION, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82686": {
+  "description": "METHYLAZINPHOS, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82667": {
+  "description": "METHYLPARATHION, 0.7 UM FILT, TOT RECV, WATER,UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "39415": {
+  "description": "METOLACHLOR, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82630": {
+  "description": "METRIBUZIN (SENCOR), WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82671": {
+  "description": "MOLINATE, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82683": {
+  "description": "PENDIMETHALIN, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82664": {
+  "description": "PHORATE, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "04037": {
+  "description": "PROMETON,DISSOLVED,WATER,TOTAL RECOVERABLE (UG/L)",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82676": {
+  "description": "PRONAMIDE, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82679": {
+  "description": "PROPANIL, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "04035": {
+  "description": "SIMAZINE,DISSOLVED,WATER,TOTAL RECOVERABLE (UG/L)",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82670": {
+  "description": "TEBUTHIURON, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82675": {
+  "description": "TERBUFOS, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82681": {
+  "description": "THIOBENCARB, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "82661": {
+  "description": "TRIFLURALIN (TREFLAN), 0.7U FILT,TOT REC,WTR,UG/L",
+  "units": {
+   "ug/L": 184
+  },
+  "rows": 184
+ },
+ "78032": {
+  "description": "TERT-BUTYLMETHYLETHER, TOTAL RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 183
+  },
+  "rows": 183
+ },
+ "82680": {
+  "description": "CARBARYL, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 183
+  },
+  "rows": 183
+ },
+ "82674": {
+  "description": "CARBOFURAN,  0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 183
+  },
+  "rows": 183
+ },
+ "82668": {
+  "description": "EPTC, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 183
+  },
+  "rows": 183
+ },
+ "82685": {
+  "description": "PROPARGITE, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 183
+  },
+  "rows": 183
+ },
+ "77222": {
+  "description": "PSEUDOCOMENE (1,2,4-TRIMETHYLBENZENE), TOTAL, UG/L",
+  "units": {
+   "ug/L": 180
+  },
+  "rows": 180
+ },
+ "78383": {
+  "description": "BROMOMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 179
+  },
+  "rows": 179
+ },
+ "77356": {
+  "description": "P-ISOPROPYLTOLUENE, WATER, TOTAL RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 175
+  },
+  "rows": 175
+ },
+ "51006": {
+  "description": "4,4'-DDD, TOTAL, UG/L",
+  "units": {
+   "ug/L": 171
+  },
+  "rows": 171
+ },
+ "51005": {
+  "description": "4,4'-DDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 171
+  },
+  "rows": 171
+ },
+ "51007": {
+  "description": "4,4'-DDT, TOTAL, UG/L",
+  "units": {
+   "ug/L": 171
+  },
+  "rows": 171
+ },
+ "77421": {
+  "description": "4-CHLORO-3-CRESOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 171
+  },
+  "rows": 171
+ },
+ "77579": {
+  "description": "DIPHENYLAMINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 171
+  },
+  "rows": 171
+ },
+ "50001": {
+  "description": "TRANS-1,2-DICHLOROETHYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 159
+  },
+  "rows": 159
+ },
+ "04028": {
+  "description": "BUTYLATE,DISSOLVED,WATER,TOTAL RECOVERABLE (UG/L)",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "04040": {
+  "description": "DEETHYLATRAZINE,DISSOLVED,WATER,TOTAL RECOV.(UG/L)",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "39341": {
+  "description": "LINDANE, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "82666": {
+  "description": "LINURON, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "82684": {
+  "description": "NAPROPAMIDE, 0.7 UM FILTER, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "82669": {
+  "description": "PEBULATE, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "04024": {
+  "description": "PROPACHLOR,DISSOLVED,WATER,TOTAL RECOVERABLE(UG/L)",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "82665": {
+  "description": "TERBACIL, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "82678": {
+  "description": "TRIALLATE, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 157
+  },
+  "rows": 157
+ },
+ "82663": {
+  "description": "ETHALFLURALIN, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 156
+  },
+  "rows": 156
+ },
+ "34653": {
+  "description": "P,P' DDE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 156
+  },
+  "rows": 156
+ },
+ "39542": {
+  "description": "PARATHION, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 156
+  },
+  "rows": 156
+ },
+ "77275": {
+  "description": "O-CHLOROTOLUENE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 153
+  },
+  "rows": 153
+ },
+ "77652": {
+  "description": "FREON 113, WATER, TOTAL RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 152
+  },
+  "rows": 152
+ },
+ "77277": {
+  "description": "P-CHLOROTOLUENE, WATER, TOTAL RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 152
+  },
+  "rows": 152
+ },
+ "04029": {
+  "description": "BROMACIL,DISSOLVED,WATER,TOTAL RECOVERABLE (UG/L)",
+  "units": {
+   "ug/L": 150
+  },
+  "rows": 150
+ },
+ "00191": {
+  "description": "HYDROGEN ION CONCENTRATION, TOTAL (MG/L)",
+  "units": {
+   "mg/L": 147
+  },
+  "rows": 147
+ },
+ "39356": {
+  "description": "METOLACHLOR (DUAL), TOTAL, UG/L",
+  "units": {
+   "ug/L": 147
+  },
+  "rows": 147
+ },
+ "82625": {
+  "description": "DIBROMOCHLOROPROPANE,WATER,TOTAL RECOVERABLE,UG/L",
+  "units": {
+   "ug/L": 142
+  },
+  "rows": 142
+ },
+ "07018": {
+  "description": "TRITIUM, DISSOLVED (TRITIUM UNITS)",
+  "units": {
+   "TU": 142
+  },
+  "rows": 142
+ },
+ "50003": {
+  "description": "CIS-1,3-DICHLOROPROPYLENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 133
+  },
+  "rows": 133
+ },
+ "00904": {
+  "description": "HARDNESS NONCARBONATE, DISSOLVED, FIELD AS CaCO3",
+  "units": {
+   "MG/L AS CACO3": 129
+  },
+  "rows": 129
+ },
+ "82068": {
+  "description": "POTASSIUM 40 (K-40), DISSOLVED, PC/L",
+  "units": {
+   "PC/L": 128
+  },
+  "rows": 128
+ },
+ "39760": {
+  "description": "SILVEX, TOTAL, UG/L",
+  "units": {
+   "ug/L": 126
+  },
+  "rows": 126
+ },
+ "49295": {
+  "description": "1-NAPHTHOL, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 125
+  },
+  "rows": 125
+ },
+ "00607": {
+  "description": "NITROGEN, ORGANIC, DISSOLVED (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 124
+  },
+  "rows": 124
+ },
+ "49236": {
+  "description": "PROPHAM, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 124
+  },
+  "rows": 124
+ },
+ "71875": {
+  "description": "HYDROGEN SULFIDE, MG/L",
+  "units": {
+   "mg/L": 122
+  },
+  "rows": 122
+ },
+ "49235": {
+  "description": "TRICLOPYR, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 122
+  },
+  "rows": 122
+ },
+ "82303": {
+  "description": "RADON 222, TOTAL, PC/L",
+  "units": {
+   "PC/L": 122
+  },
+  "rows": 122
+ },
+ "71850": {
+  "description": "NITRATE NITROGEN, TOTAL (MG/L AS NO3)",
+  "units": {
+   "MG/L AS NO3": 118
+  },
+  "rows": 118
+ },
+ "78115": {
+  "description": "HALOGEN, TOTAL ORGANIC, UG/L",
+  "units": {
+   "ug/L": 118
+  },
+  "rows": 118
+ },
+ "82383": {
+  "description": "AGGRESSIVE INDEX = PH + LOG(AH)",
+  "units": {
+   "LOGA": 116
+  },
+  "rows": 116
+ },
+ "71814": {
+  "description": "LANGELIER INDEX OF WATER CORROSIVITY",
+  "units": {
+   "CODE": 114
+  },
+  "rows": 114
+ },
+ "01047": {
+  "description": "IRON, FERROUS (UG/L AS FE)",
+  "units": {
+   "ug/L": 112
+  },
+  "rows": 112
+ },
+ "38260": {
+  "description": "METHYLENE BLUE ACTIVE SUBSTANCE, MG/L",
+  "units": {
+   "mg/L": 112
+  },
+  "rows": 112
+ },
+ "39250": {
+  "description": "NAPHTHALENES, POLYCHLORINATED, TOTAL, UG/L",
+  "units": {
+   "ug/L": 111
+  },
+  "rows": 111
+ },
+ "01082": {
+  "description": "STRONTIUM, TOTAL (UG/L AS SR)",
+  "units": {
+   "ug/L": 108
+  },
+  "rows": 108
+ },
+ "81552": {
+  "description": "ACETONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 108
+  },
+  "rows": 108
+ },
+ "81595": {
+  "description": "METHYL ETHYL KETONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 107
+  },
+  "rows": 107
+ },
+ "81597": {
+  "description": "METHYL METHACRYLATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 107
+  },
+  "rows": 107
+ },
+ "81607": {
+  "description": "TETRAHYDROFURAN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 107
+  },
+  "rows": 107
+ },
+ "77041": {
+  "description": "CARBON DISULFIDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 105
+  },
+  "rows": 105
+ },
+ "82085": {
+  "description": "DELTA CARBON 13 CORRECTED, PER MIL",
+  "units": {
+   "0/00": 102
+  },
+  "rows": 102
+ },
+ "32730": {
+  "description": "PHENOLS, TOTAL (UG/L)",
+  "units": {
+   "ug/L": 101
+  },
+  "rows": 101
+ },
+ "39742": {
+  "description": "2, 4, 5-T, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 101
+  },
+  "rows": 101
+ },
+ "39732": {
+  "description": "2, 4-D, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 101
+  },
+  "rows": 101
+ },
+ "77424": {
+  "description": "IODOMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 101
+  },
+  "rows": 101
+ },
+ "38746": {
+  "description": "2,4-DB, WATER, DISSOLVED,  UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49308": {
+  "description": "3-HYDROXY CARBOFURAN, WATER, .7U FILT,TOT REC UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49315": {
+  "description": "ACIFLUORFEN, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49313": {
+  "description": "ALDICARB SULFONE, .7 U FILT, TOT RECV, WATER,UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49314": {
+  "description": "ALDICARB SULFOXIDE, WATER, .7U FILT, TOT REC,UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49312": {
+  "description": "ALDICARB, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49307": {
+  "description": "AMIBEN, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "38442": {
+  "description": "DICAMBA (BANVEL) WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49303": {
+  "description": "DICHLOBENIL, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49300": {
+  "description": "DIURON, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49298": {
+  "description": "ESFENVALERATE, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "38811": {
+  "description": "FLUOMETURON, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "38501": {
+  "description": "METHIOCARB, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49299": {
+  "description": "OCRESOL 4, 6-DINITRO,.7U FILT,WATER,TOT RECV,UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "49292": {
+  "description": "ORYZALIN (SURFLAN), WATER, .7 U FILT, TOT REC,UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "38866": {
+  "description": "OXAMYL, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "38538": {
+  "description": "PROPOXUR, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "39762": {
+  "description": "SILVEX, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 99
+  },
+  "rows": 99
+ },
+ "82086": {
+  "description": "S-34/ S-32 STABLE ISOTOPE RATIO, IN WATER, PER MIL",
+  "units": {
+   "0/00": 98
+  },
+  "rows": 98
+ },
+ "38711": {
+  "description": "BENTAZON, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "49305": {
+  "description": "CLOPYRALID, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "49304": {
+  "description": "DACTHAL MONOACID, WATER, 0.7 UM FILT, TOT REC,UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "49302": {
+  "description": "DICHLORPROP, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "49301": {
+  "description": "DINOSEB, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "49297": {
+  "description": "FENURON, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "38482": {
+  "description": "MCPA, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "49294": {
+  "description": "NEBURON, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "49293": {
+  "description": "NORFLURAZON, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "49291": {
+  "description": "PICLORAM, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 98
+  },
+  "rows": 98
+ },
+ "39755": {
+  "description": "MIREX, TOTAL, UG/L",
+  "units": {
+   "ug/L": 97
+  },
+  "rows": 97
+ },
+ "38487": {
+  "description": "MCPB, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 97
+  },
+  "rows": 97
+ },
+ "49306": {
+  "description": "CHLOROTHALONIL, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 96
+  },
+  "rows": 96
+ },
+ "82183": {
+  "description": "2,4-DP, TOTAL, UG/L",
+  "units": {
+   "ug/L": 92
+  },
+  "rows": 92
+ },
+ "39034": {
+  "description": "PERTHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 92
+  },
+  "rows": 92
+ },
+ "39398": {
+  "description": "ETHION, TOTAL, UG/L",
+  "units": {
+   "ug/L": 91
+  },
+  "rows": 91
+ },
+ "82662": {
+  "description": "DIMETHOATE, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 89
+  },
+  "rows": 89
+ },
+ "70304": {
+  "description": "SOLIDS, TOTAL DISSOLVED-CONDUCTIVITY METER (MG/L)",
+  "units": {
+   "mg/L": 88
+  },
+  "rows": 88
+ },
+ "34561": {
+  "description": "1,3-DICHLOROPROPENE IN WHOLE WATER SAMPLE, UG/L",
+  "units": {
+   "ug/L": 88
+  },
+  "rows": 88
+ },
+ "49482": {
+  "description": "CHLORINE-36 ISOTOPIC RATIO, WATER, UNFILTERED",
+  "units": {
+   "": 88
+  },
+  "rows": 88
+ },
+ "01022": {
+  "description": "BORON, TOTAL (UG/L AS B)",
+  "units": {
+   "ug/L": 85
+  },
+  "rows": 85
+ },
+ "31699": {
+  "description": "E-Coli By IDEXX (MPN/100mL)",
+  "units": {
+   "MPN": 84
+  },
+  "rows": 84
+ },
+ "00685": {
+  "description": "CARBON, TOTAL INORGANIC (MG/L AS C)",
+  "units": {
+   "mg/L": 75
+  },
+  "rows": 75
+ },
+ "00690": {
+  "description": "CARBON, TOTAL (MG/L AS C)",
+  "units": {
+   "mg/L": 73
+  },
+  "rows": 73
+ },
+ "82305": {
+  "description": "RADON 222, DISSOLVED, PC/L",
+  "units": {
+   "PC/L": 71
+  },
+  "rows": 71
+ },
+ "39786": {
+  "description": "TOTAL TRITHION, UG/L",
+  "units": {
+   "ug/L": 71
+  },
+  "rows": 71
+ },
+ "03501": {
+  "description": "BETA, TOTAL (PC/L)",
+  "units": {
+   "PC/L": 70
+  },
+  "rows": 70
+ },
+ "07000": {
+  "description": "TRITIUM, TOTAL (PCI/L)",
+  "units": {
+   "pCi/L": 70
+  },
+  "rows": 70
+ },
+ "38932": {
+  "description": "CHLORPYRIFOS, WATER, WHOLE, RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 64
+  },
+  "rows": 64
+ },
+ "46560": {
+  "description": "CHROMIUM, FIELD ACIDIFIED W/HNO3, FILTERED, UG/L",
+  "units": {
+   "ug/L": 63
+  },
+  "rows": 63
+ },
+ "46564": {
+  "description": "LEAD, FIELD FILTERED, ACIDIFIED W/HNO3, UG/L",
+  "units": {
+   "ug/L": 63
+  },
+  "rows": 63
+ },
+ "46566": {
+  "description": "SILVER, FIELD FILTERED, ACIDIFIED W/HNO3, UG/L",
+  "units": {
+   "ug/L": 63
+  },
+  "rows": 63
+ },
+ "28012": {
+  "description": "URANIUM, NATURAL, TOTAL (PC/L AS U)",
+  "units": {
+   "PC/L": 61
+  },
+  "rows": 61
+ },
+ "49311": {
+  "description": "BROMOXYNIL, 0.7 UM FILT, TOT RECV, WATER, UG/L",
+  "units": {
+   "ug/L": 61
+  },
+  "rows": 61
+ },
+ "49310": {
+  "description": "CARBARYL, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 61
+  },
+  "rows": 61
+ },
+ "38478": {
+  "description": "LINURON, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 61
+  },
+  "rows": 61
+ },
+ "49309": {
+  "description": "CARBOFURAN, WATER, 0.7 UM FILT, TOT RECV, UG/L",
+  "units": {
+   "ug/L": 60
+  },
+  "rows": 60
+ },
+ "71834": {
+  "description": "HYDROXIDE DISSOLVED IN WATER AS OH, FIELD (MG/L)",
+  "units": {
+   "mg/L": 59
+  },
+  "rows": 59
+ },
+ "46565": {
+  "description": "MANGANESE, FIELD FILTERED, ACIDIFIED W/HNO3, UG/L",
+  "units": {
+   "ug/L": 58
+  },
+  "rows": 58
+ },
+ "01062": {
+  "description": "MOLYBDENUM, TOTAL (UG/L AS MO)",
+  "units": {
+   "ug/L": 54
+  },
+  "rows": 54
+ },
+ "34410": {
+  "description": "METHANE, DISSOLVED (UG/L)",
+  "units": {
+   "ug/L": 54
+  },
+  "rows": 54
+ },
+ "74056": {
+  "description": "COLIFORM, TOTAL, (cfu/100mL)",
+  "units": {
+   "cfu/100mL": 53
+  },
+  "rows": 53
+ },
+ "99200": {
+  "description": "INSECTICIDES, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 49
+  },
+  "rows": 49
+ },
+ "00691": {
+  "description": "CARBON, DISSOLVED INORGANIC (MG/L AS C)",
+  "units": {
+   "mg/L": 49
+  },
+  "rows": 49
+ },
+ "82624": {
+  "description": "ENDOSULFAN II, TOTAL, UG/L",
+  "units": {
+   "ug/L": 48
+  },
+  "rows": 48
+ },
+ "99100": {
+  "description": "HERBICIDES, CHLOR. ACID PHENOXY, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 48
+  },
+  "rows": 48
+ },
+ "81284": {
+  "description": "TRIFLURALIN (TREFLAN), TOTAL, UG/L",
+  "units": {
+   "ug/L": 48
+  },
+  "rows": 48
+ },
+ "26403": {
+  "description": "THORIUM, NATURAL, DISSOLVED  PC/L",
+  "units": {
+   "PC/L": 48
+  },
+  "rows": 48
+ },
+ "39062": {
+  "description": "CHLORDANE-CIS, TOTAL, UG/L",
+  "units": {
+   "ug/L": 47
+  },
+  "rows": 47
+ },
+ "39065": {
+  "description": "CHLORDANE-TRANS, TOTAL, UG/L",
+  "units": {
+   "ug/L": 47
+  },
+  "rows": 47
+ },
+ "39112": {
+  "description": "DIBUTYL PHTHALATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 47
+  },
+  "rows": 47
+ },
+ "46312": {
+  "description": "DIETHYL HEXYL PHTHALATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 47
+  },
+  "rows": 47
+ },
+ "81277": {
+  "description": "PURGEABLE ORGANIC CARBON, UG/L",
+  "units": {
+   "ug/L": 47
+  },
+  "rows": 47
+ },
+ "80002": {
+  "description": "ALPHA AND BETA ACTIVITY, TOTAL, PC/L",
+  "units": {
+   "PC/L": 46
+  },
+  "rows": 46
+ },
+ "11503": {
+  "description": "RADIUM 226 + RADIUM 228, TOTAL, PC/L",
+  "units": {
+   "PC/L": 42
+  },
+  "rows": 42
+ },
+ "71855": {
+  "description": "NITRITE NITROGEN, TOTAL (MG/L AS NO2)",
+  "units": {
+   "MG/L AS NO2": 41
+  },
+  "rows": 41
+ },
+ "78200": {
+  "description": "N-NITROSODIETHYLAMINE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 40
+  },
+  "rows": 40
+ },
+ "22706": {
+  "description": "URANIUM,TOTAL  UG/L AS U3O8",
+  "units": {
+   "UG/L AS U3O8": 40
+  },
+  "rows": 40
+ },
+ "75038": {
+  "description": "POTASSIUM 40, TOTAL, PC/L",
+  "units": {
+   "PC/L": 38
+  },
+  "rows": 38
+ },
+ "77687": {
+  "description": "2,4,5-TRICHLOROPHENOL IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 38
+  },
+  "rows": 38
+ },
+ "77416": {
+  "description": "2-METHYLNAPHTHALENE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 38
+  },
+  "rows": 38
+ },
+ "60043": {
+  "description": "ALPHA HCH, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 38
+  },
+  "rows": 38
+ },
+ "49229": {
+  "description": "METHOMYL, WATER, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 38
+  },
+  "rows": 38
+ },
+ "01037": {
+  "description": "COBALT, TOTAL (UG/L AS CO)",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "01115": {
+  "description": "CESIUM, DISSOLVED (UG/L AS CS)",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "39310": {
+  "description": "P,P' DDD IN WHOLE WATER SAMPLE (UG/L)",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "77734": {
+  "description": "1,2,4,5-TETRACHLOROBENZENE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "77903": {
+  "description": "BIS(2-ETHYLHEXYL) ADIPATE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "79778": {
+  "description": "CRESOL, M- & P-, TOTAL (UG/L)",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "78207": {
+  "description": "N-NITROSODIBUTYLAMINE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "77045": {
+  "description": "PYRIDINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "04413": {
+  "description": "1,2-DIBROMO-3-CHLOROPROPANE, TOTAL (UG/L)",
+  "units": {
+   "ug/L": 37
+  },
+  "rows": 37
+ },
+ "22606": {
+  "description": "URANIUM AS U-234, TOTAL",
+  "units": {
+   "PC/L": 36
+  },
+  "rows": 36
+ },
+ "22622": {
+  "description": "URANIUM AS U-235, TOTAL",
+  "units": {
+   "PC/L": 36
+  },
+  "rows": 36
+ },
+ "22601": {
+  "description": "URANIUM AS U-238, TOTAL",
+  "units": {
+   "PC/L": 36
+  },
+  "rows": 36
+ },
+ "60036": {
+  "description": "3-METHYL-4-CHLOROPHENOL IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "51008": {
+  "description": "4,6-DINITRO-2-CRESOL IN WHOLE WATER, (UG/L)",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "60037": {
+  "description": "4-CHLOROANILINE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "77089": {
+  "description": "ANILINE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "77247": {
+  "description": "BENZOIC ACID IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "77147": {
+  "description": "BENZYL ALCOHOL IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "81302": {
+  "description": "DIBENZOFURAN IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "77152": {
+  "description": "O-CRESOL IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "39320": {
+  "description": "P,P' DDE IN WHOLE WATER SAMPLE (UG/L)",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "60038": {
+  "description": "TOTAL NITROANALINES IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 36
+  },
+  "rows": 36
+ },
+ "39055": {
+  "description": "SIMAZINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 35
+  },
+  "rows": 35
+ },
+ "34466": {
+  "description": "PHENOL, DISSOLVED  UG/L",
+  "units": {
+   "ug/L": 35
+  },
+  "rows": 35
+ },
+ "01150": {
+  "description": "TITANIUM, DISSOLVED (UG/L AS TI)",
+  "units": {
+   "ug/L": 33
+  },
+  "rows": 33
+ },
+ "39540": {
+  "description": "PARATHION, TOTAL, UG/L",
+  "units": {
+   "ug/L": 32
+  },
+  "rows": 32
+ },
+ "78750": {
+  "description": "DICHLOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 32
+  },
+  "rows": 32
+ },
+ "82362": {
+  "description": "RADON 222, DISSOLVED GAS IN WATER, PC/L",
+  "units": {
+   "PC/L": 31
+  },
+  "rows": 31
+ },
+ "71887": {
+  "description": "NITROGEN, TOTAL (MG/L AS NO3)",
+  "units": {
+   "MG/L AS NO3": 31
+  },
+  "rows": 31
+ },
+ "00011": {
+  "description": "TEMPERATURE, WATER (FAHRENHEIT)",
+  "units": {
+   "FAHN": 29
+  },
+  "rows": 29
+ },
+ "71845": {
+  "description": "NITROGEN, AMMONIA, TOTAL (MG/L AS NH4)",
+  "units": {
+   "MG/L AS NH4": 29
+  },
+  "rows": 29
+ },
+ "00431": {
+  "description": "ALKALINITY TOTAL FIELD (MG/L AS CACO3)",
+  "units": {
+   "MG/L AS CACO3": 28
+  },
+  "rows": 28
+ },
+ "70507": {
+  "description": "PHOSPHORUS, IN TOTAL ORTHOPHOSPHATE (MG/L AS P)",
+  "units": {
+   "MG/L AS P": 26
+  },
+  "rows": 26
+ },
+ "39011": {
+  "description": "DISYSTON, WHOLE WATER SAMPLE, UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "39023": {
+  "description": "PHORATE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "34221": {
+  "description": "ANTHRACENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "34248": {
+  "description": "BENZO(A) PYRENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "34377": {
+  "description": "FLOURANTHENE, DISSOLVED UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "34409": {
+  "description": "ISOPHORONE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "34443": {
+  "description": "NAPHTHALENE, DISSOLVED  UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "34462": {
+  "description": "PHENANTHRENE, DISSOLVED  UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "34470": {
+  "description": "PYRENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "38432": {
+  "description": "DALAPON, TOTAL, UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "30191": {
+  "description": "DINOSEB, TOTAL, UG/L",
+  "units": {
+   "ug/L": 26
+  },
+  "rows": 26
+ },
+ "32017": {
+  "description": "SODIUM CHLORIDE (NACL), MG/L",
+  "units": {
+   "mg/L": 25
+  },
+  "rows": 25
+ },
+ "80045": {
+  "description": "ALPHA GROSS PARTICLE ACTIVITY, TOTAL, PC/L",
+  "units": {
+   "PC/L": 24
+  },
+  "rows": 24
+ },
+ "60041": {
+  "description": "MTBE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 24
+  },
+  "rows": 24
+ },
+ "60042": {
+  "description": "TETRACHLOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 24
+  },
+  "rows": 24
+ },
+ "81611": {
+  "description": "TRICHLOROTRIFLUOROETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 24
+  },
+  "rows": 24
+ },
+ "78942": {
+  "description": "1-CHLORO-2-METHYLBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 23
+  },
+  "rows": 23
+ },
+ "82637": {
+  "description": "1-CHLORO-4-METHYLBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 23
+  },
+  "rows": 23
+ },
+ "39087": {
+  "description": "ALKALINITY FIELD DISSOLVED COLORIMETRIC AS CACO3",
+  "units": {
+   "MG/L AS CACO3": 21
+  },
+  "rows": 21
+ },
+ "82084": {
+  "description": "NITROGEN-15/NITROGEN-14 STABLE ISOTOPE  RATIO/MIL",
+  "units": {
+   "0/00": 20
+  },
+  "rows": 20
+ },
+ "34705": {
+  "description": "CIS-1,3-DICHLOROPROPENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 20
+  },
+  "rows": 20
+ },
+ "22610": {
+  "description": "URANIUM 234, DISSSOLVED, PC/L",
+  "units": {
+   "PC/L": 19
+  },
+  "rows": 19
+ },
+ "22620": {
+  "description": "URANIUM 235, DISSOLVED, PC/L",
+  "units": {
+   "PC/L": 19
+  },
+  "rows": 19
+ },
+ "22603": {
+  "description": "URANIUM 238, DISSOLVED, PC/L",
+  "units": {
+   "PC/L": 19
+  },
+  "rows": 19
+ },
+ "99300": {
+  "description": "OXYGEN, DISSOLVED (MG/L) PHOTOMETER",
+  "units": {
+   "mg/L": 18
+  },
+  "rows": 18
+ },
+ "76002": {
+  "description": "RN-222 2 SIGMA IN WHOLE WATER, TOTAL, PCI/L",
+  "units": {
+   "pCi/L": 18
+  },
+  "rows": 18
+ },
+ "77860": {
+  "description": "BUTACHLOR, TOTAL, UG/L",
+  "units": {
+   "ug/L": 18
+  },
+  "rows": 18
+ },
+ "81408": {
+  "description": "METRIBUZIN (SENCOR, LEXONE), TOTAL, UG/L",
+  "units": {
+   "ug/L": 18
+  },
+  "rows": 18
+ },
+ "30295": {
+  "description": "PROPACHLOR, WATER, WHOLE, RECOVERABLE, UG/L",
+  "units": {
+   "ug/L": 18
+  },
+  "rows": 18
+ },
+ "39056": {
+  "description": "PROMETON, TOTAL, UG/L",
+  "units": {
+   "ug/L": 17
+  },
+  "rows": 17
+ },
+ "82184": {
+  "description": "AMETRYN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "46373": {
+  "description": "DEETHYLATRAZINE (G-30033), WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "17794": {
+  "description": "DEETHYLHYDROXYATRAZINE (G-17794), TOTAL, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "46374": {
+  "description": "DEISOPROPYLATRAZINE (G-28279), WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "17792": {
+  "description": "DEISOPROPYLHYDROXYATRAZINE (G-17792), TOTAL, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "28273": {
+  "description": "DIAMINOCHLOROATRAZINE (G-28273), WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "04442": {
+  "description": "DIAMINOHYDROXYATRAZINE (GS-17791), TOTAL (UG/L)",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "34761": {
+  "description": "HYDROXYATRAZINE (G34048), WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "04254": {
+  "description": "METALAXYL, WHOLE WATER (UG/L)",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "39057": {
+  "description": "PROMETRYNE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "34211": {
+  "description": "ACROLEIN, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "34216": {
+  "description": "ACRYLONITRILE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 16
+  },
+  "rows": 16
+ },
+ "01102": {
+  "description": "TIN, TOTAL (UG/L AS SN)",
+  "units": {
+   "ug/L": 15
+  },
+  "rows": 15
+ },
+ "01516": {
+  "description": "ALPHA, SUSPENDED GROSS, AS URANIUM NATURAL (PC/L)",
+  "units": {
+   "PC/L": 15
+  },
+  "rows": 15
+ },
+ "00723": {
+  "description": "CYANIDE, DISSOLVED, STD METHOD (UG/L)",
+  "units": {
+   "ug/L": 15
+  },
+  "rows": 15
+ },
+ "11500": {
+  "description": "RADIUM 226 + RADIUM 228, DISSOLVED, PC/L",
+  "units": {
+   "PC/L": 13
+  },
+  "rows": 13
+ },
+ "00956": {
+  "description": "SILICA, TOTAL (MG/L AS SIO2)",
+  "units": {
+   "MG/L AS SIO2": 11
+  },
+  "rows": 11
+ },
+ "71830": {
+  "description": "HYDROXIDE ION (MG/L AS OH)",
+  "units": {
+   "MG/L AS OH": 11
+  },
+  "rows": 11
+ },
+ "00447": {
+  "description": "CARBONATE,INCREMENTAL TITRATION,FIELD, TOT.(MG/L)",
+  "units": {
+   "mg/L": 11
+  },
+  "rows": 11
+ },
+ "82205": {
+  "description": "SPECIFIC GRAVITY (GM/L)",
+  "units": {
+   "GM/L": 11
+  },
+  "rows": 11
+ },
+ "03515": {
+  "description": "GROSS BETA, DISSOLVED (PC/L AS CS-137)",
+  "units": {
+   "PC/L": 11
+  },
+  "rows": 11
+ },
+ "80050": {
+  "description": "GROSS BETA, DISSOLVED (PCI/L AS SR/Y-90)",
+  "units": {
+   "pCi/L": 11
+  },
+  "rows": 11
+ },
+ "77097": {
+  "description": "CYCLOHEXANONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 10
+  },
+  "rows": 10
+ },
+ "00435": {
+  "description": "ACIDITY TOTAL (MG/L AS CACO3)",
+  "units": {
+   "MG/L AS CACO3": 10
+  },
+  "rows": 10
+ },
+ "71820": {
+  "description": "DENSITY (GM/ML AT 20C)",
+  "units": {
+   "G/ML": 10
+  },
+  "rows": 10
+ },
+ "75986": {
+  "description": "GROSS ALPHA, DISSOLVED (UG/L AS U-NAT)",
+  "units": {
+   "ug/L": 10
+  },
+  "rows": 10
+ },
+ "79136": {
+  "description": "FLUOROTRICHLOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 9
+  },
+  "rows": 9
+ },
+ "99301": {
+  "description": "NITROGEN, AMMONIA, DISSOLVED (MG/L) PHOTOMETER",
+  "units": {
+   "mg/L": 9
+  },
+  "rows": 9
+ },
+ "00619": {
+  "description": "AMMONIA, UNIONIZED (CALC FR TEMP-PH-NH4) (MG/L)",
+  "units": {
+   "mg/L": 8
+  },
+  "rows": 8
+ },
+ "46556": {
+  "description": "SODIUM, FIELD FILTERED, ACIDIFIED W/HNO3, MG/L",
+  "units": {
+   "mg/L": 8
+  },
+  "rows": 8
+ },
+ "99302": {
+  "description": "IRON, DISSOLVED (UG/L) PHOTOMETER",
+  "units": {
+   "ug/L": 8
+  },
+  "rows": 8
+ },
+ "81336": {
+  "description": "HYDROCARBON, TOTAL, UG/L",
+  "units": {
+   "ug/L": 8
+  },
+  "rows": 8
+ },
+ "22505": {
+  "description": "THORIUM 228, TOTAL, PCI/L",
+  "units": {
+   "pCi/L": 8
+  },
+  "rows": 8
+ },
+ "26501": {
+  "description": "THORIUM 230, TOTAL, PCI/L",
+  "units": {
+   "pCi/L": 8
+  },
+  "rows": 8
+ },
+ "22501": {
+  "description": "THORIUM 232, TOTAL, PCI/L",
+  "units": {
+   "pCi/L": 8
+  },
+  "rows": 8
+ },
+ "85795": {
+  "description": "META/PARAXYLENE, WATER, UNFLTRD, REC",
+  "units": {
+   "ug/L": 7
+  },
+  "rows": 7
+ },
+ "78756": {
+  "description": "DIBROMOMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 7
+  },
+  "rows": 7
+ },
+ "82045": {
+  "description": "ETHANE, DISSOLVED IN WATER (UG/L)",
+  "units": {
+   "ug/L": 7
+  },
+  "rows": 7
+ },
+ "00148": {
+  "description": "HERBICIDES, TOTAL (UG/L)",
+  "units": {
+   "ug/L": 6
+  },
+  "rows": 6
+ },
+ "82512": {
+  "description": "M-DICHLOROBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 6
+  },
+  "rows": 6
+ },
+ "76141": {
+  "description": "METHYL ISOBUTYL KETONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 6
+  },
+  "rows": 6
+ },
+ "60016": {
+  "description": "METHYLBENZENE, (TOLUENE) TOTAL, UG/L",
+  "units": {
+   "ug/L": 6
+  },
+  "rows": 6
+ },
+ "39391": {
+  "description": "ENDRIN, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 6
+  },
+  "rows": 6
+ },
+ "46563": {
+  "description": "IRON, FIELD FILTERED, ACIDIFIED W/HNO3, UG/L",
+  "units": {
+   "ug/L": 5
+  },
+  "rows": 5
+ },
+ "77970": {
+  "description": "CHLOROTOLUENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 5
+  },
+  "rows": 5
+ },
+ "01140": {
+  "description": "SILICON, DISSOLVED (UG/L AS SI)",
+  "units": {
+   "ug/L": 5
+  },
+  "rows": 5
+ },
+ "00450": {
+  "description": "BICARBONATE,INCREMENT TITRATION,(HCO3)FIELD (MG/L)",
+  "units": {
+   "mg/L": 5
+  },
+  "rows": 5
+ },
+ "99304": {
+  "description": "PHOSPHATE, DISS. (MG/L) COLOR COMPARISION",
+  "units": {
+   "mg/L": 4
+  },
+  "rows": 4
+ },
+ "77100": {
+  "description": "METHYLCYCLOHEXANE IN WATER, UG/L",
+  "units": {
+   "ug/L": 4
+  },
+  "rows": 4
+ },
+ "00154": {
+  "description": "SULFATE,  TOTAL (MG/L AS S)",
+  "units": {
+   "MG/L AS S": 4
+  },
+  "rows": 4
+ },
+ "00612": {
+  "description": "AMMONIA, UNIONIZED (MG/L AS N)",
+  "units": {
+   "MG/L AS N": 3
+  },
+  "rows": 3
+ },
+ "77103": {
+  "description": "2-HEXANONE, WATER WHOLE, TOTAL",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "77221": {
+  "description": "BENZENE 123-TRI METHYL, WATER, UNTLTRD, REC",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "73570": {
+  "description": "METHACRYLATE ETHYL, WATER, UNFILTERED, REC",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "77220": {
+  "description": "TOLUENE O-METHYL, WATER, UNFILTERED, REC",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "34215": {
+  "description": "ACRYLONITRILE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "50004": {
+  "description": "ETHER TERTBUTYL ETHYL, UNFILTERED, REC",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "50005": {
+  "description": "ETHER TERTPENTYL METHYL, UNFILTERED, REC",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "50000": {
+  "description": "ISODURENE, WATER, UNFILTERED, RECOVER",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "49991": {
+  "description": "METHYL ACRYLATE, WATER UNFILTERED, REC",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "49999": {
+  "description": "PREHNITENE, WATER, UNFILTERED, REC",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "39580": {
+  "description": "GUTHION, TOTAL, UG/L",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "38872": {
+  "description": "PROFLURALIN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 3
+  },
+  "rows": 3
+ },
+ "45184": {
+  "description": "HEXANOL IN WATER, UG/L",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "39080": {
+  "description": "PRONAMIDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "60022": {
+  "description": "O-CHLOROTOLUENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "60023": {
+  "description": "P-CHLOROTOLUENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "81577": {
+  "description": "DI-ISOPROPYLETHER, WATER, UNFLTRD, REC",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "81576": {
+  "description": "ETHER ETHYL, WATER UNFLTRD, RECOVER",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "81593": {
+  "description": "METHACRYLONITRATE, WATER, UNFLTRD, REC",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "78133": {
+  "description": "METHYL-ISOBUTYL KETONE, WHOLE WATER, TOTAL",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "78109": {
+  "description": "PROPENE 3-CHLORO, WATER, UNFLTRD, REC",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "99303": {
+  "description": "IRON, FERROUS, DISSOLVED (UG/L)  PHOTOMETER",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "60012": {
+  "description": "2-METHYL PROPANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "80060": {
+  "description": "BETA, SUSPENDED GROSS, AS SR-Y-90, PC/L",
+  "units": {
+   "PC/L": 2
+  },
+  "rows": 2
+ },
+ "60015": {
+  "description": "HEPTACOSONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "45106": {
+  "description": "METHYL CYCLOPENTANONE IN WATER, UG/L",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "60019": {
+  "description": "DIMETHYL PENTENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 2
+  },
+  "rows": 2
+ },
+ "04720": {
+  "description": "TOTAL PETROLEUM HYDROCARNON mg/L",
+  "units": {
+   "mg/L": 2
+  },
+  "rows": 2
+ },
+ "00720": {
+  "description": "CYANIDE, TOTAL (MG/L AS CN)",
+  "units": {
+   "mg/L": 2
+  },
+  "rows": 2
+ },
+ "01015": {
+  "description": "BISMUTH, DISSOLVED (UG/L AS BI)",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "81757": {
+  "description": "CYANAZINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "81575": {
+  "description": "DICHLOROIODOMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60028": {
+  "description": "DIIODOCHLOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60027": {
+  "description": "IODOCHLOROMETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60025": {
+  "description": "TRIIODO METHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "45430": {
+  "description": "METHYL BUTENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "82198": {
+  "description": "BROMACIL (HYVAR), TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60021": {
+  "description": "CHLOROETHYLVINYL ETHER, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "38760": {
+  "description": "DIBROMOCHLOROPROPANE (DBCP), TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "38446": {
+  "description": "DICLORAN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60034": {
+  "description": "ETHYLENEDIBROMIDE (EDB), TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60035": {
+  "description": "HEXACHLOROPENTADIENE, TROTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "81316": {
+  "description": "PENTACHLORONITROBENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "78170": {
+  "description": "TRICHLOROBENZENES, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "01087": {
+  "description": "VANADIUM, TOTAL (UG/L AS V)",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "34231": {
+  "description": "BENZO(B)FLUORANTHENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "34522": {
+  "description": "BENZO(GHI) PERYLENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "34243": {
+  "description": "BENZO(K)FLUORANTHENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "34397": {
+  "description": "HEXACHLOROETHANE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "34439": {
+  "description": "N - NITROSODIMETHYLAMINE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "34489": {
+  "description": "TRICHLOROFLUOROMETHANE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60017": {
+  "description": "BUTYL PIPERIDINE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60006": {
+  "description": "CYCLOHEPTATRIENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60004": {
+  "description": "HYDROXY-DIMETHYL-BENZOPYRANONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60007": {
+  "description": "ETHENYL BENZENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60010": {
+  "description": "DIMETHYL HEXENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "45292": {
+  "description": "METHYL FURANONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60008": {
+  "description": "BI-CYCLO-OCTA-TRIENE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60020": {
+  "description": "DIHYDRO-DIMETHYLFURAN, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60009": {
+  "description": "DICHLORO-METHYL-BUTANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60018": {
+  "description": "ETHYL CYCLOBUTANONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60029": {
+  "description": "CYCLOHEPTANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60030": {
+  "description": "DODECAMETHYL CYCLOHEXASILIOXANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60031": {
+  "description": "HEXADECANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60032": {
+  "description": "METHYL EICASANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "45169": {
+  "description": "METHYL PENTANOL IN WATER, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60033": {
+  "description": "METHYL PROPYLESTER OCTADECANOIC ACID, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60026": {
+  "description": "N-PROPYL BENZAMIDE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60013": {
+  "description": "2-METHYL BUTANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "81570": {
+  "description": "CYCLOHEXANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "77052": {
+  "description": "METHYLCYCLOPENTANE IN WATER, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60001": {
+  "description": "PENTANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "82359": {
+  "description": "PROPANE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "34316": {
+  "description": "CHLOROFORM, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "81522": {
+  "description": "DIBROMOETHANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "34372": {
+  "description": "ETHYLBENZENE, DISSOLVED, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60014": {
+  "description": "(HYDROXYPHENOL) METHYLETHYL PHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60005": {
+  "description": "DIMETHYL-BENZO-DIPYRAN-2-ONE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "78013": {
+  "description": "ETHYL HEXANOL IN WATER, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "78015": {
+  "description": "ETHYL METHYL PHENOL IN WATER, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60003": {
+  "description": "METHYLETHYL PHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "81674": {
+  "description": "OCTANOIC ACID IN WATER, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60002": {
+  "description": "PENTYL CYCLOPROPANE, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "78076": {
+  "description": "PHENYL ETHANONE IN WATER, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "77182": {
+  "description": "2-HEPTANONE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "78721": {
+  "description": "PHTHALATES, TOTAL, MG/L",
+  "units": {
+   "mg/L": 1
+  },
+  "rows": 1
+ },
+ "60039": {
+  "description": "2,3- DICHLORO-2-METHYL-BUTANE IN WHOLE WATER, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "60040": {
+  "description": "3-CHLORO-2-BUTANOL IN WHOLE WATER SAMPLE, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "81651": {
+  "description": "BISPHENOL, TOTAL, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "00684": {
+  "description": "CARBON, DISSOLVED, ORGANIC, WHATMAN GF/F (MG/L)",
+  "units": {
+   "mg/L": 1
+  },
+  "rows": 1
+ },
+ "00653": {
+  "description": "PHOSPHATE, TOTAL SOLUABLE (MG/L)",
+  "units": {
+   "mg/L": 1
+  },
+  "rows": 1
+ },
+ "01515": {
+  "description": "ALPHA, DISSOLVED GROSS, AS URANIUM NATURAL (PC/L)",
+  "units": {
+   "PC/L": 1
+  },
+  "rows": 1
+ },
+ "03516": {
+  "description": "BETA, SUSPENDED GROSS, AS CS-137 (PC/L)",
+  "units": {
+   "PC/L": 1
+  },
+  "rows": 1
+ },
+ "80020": {
+  "description": "URANIUM, DISSOLVED BY EXTRACTION, UG/L",
+  "units": {
+   "ug/L": 1
+  },
+  "rows": 1
+ },
+ "00335": {
+  "description": "CHEMICAL OXYGEN DEMAND, .025N K2CR207 (MG/L)",
+  "units": {
+   "mg/L": 1
+  },
+  "rows": 1
+ },
+ "00673": {
+  "description": "PHOSPHORUS, DISSOLVED, ORGANIC (MG/L AS P)",
+  "units": {
+   "MG/L AS P": 1
+  },
+  "rows": 1
+ }
+}

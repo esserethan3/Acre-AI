@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 297,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zachry, et al, Anna Beth",
+   "grantor": "Roy Howard Graham, Dgt + Dcl-7, et al",
+   "kind": "Gift Deed",
+   "inst_date": "12 28 90",
+   "file_date": "1 2 91",
+   "file_time": "",
+   "book": "1",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zachry, et al, Anna Beth",
+   "grantor": "Roy Howard Graham, agent & A.I.F., et al",
+   "kind": "Gift Deed",
+   "inst_date": "1 8 91",
+   "file_date": "1 16 91",
+   "file_time": "",
+   "book": "1",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et ux, Scott, aka Gerald Scott Zant",
+   "grantor": "Mary Davis Stafford, aka Mary Josephine Stafford, et vir",
+   "kind": "W.D.",
+   "inst_date": "12 10 90",
+   "file_date": "1 28 91",
+   "file_time": "",
+   "book": "2",
+   "page": "2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dale Gene, Trustee",
+   "grantor": "Warren N. Zant, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 9 91",
+   "file_date": "8 9 91",
+   "file_time": "",
+   "book": "8",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dudley D., Trustee",
+   "grantor": "Warren N. Zant, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 9 91",
+   "file_date": "8 9 91",
+   "file_time": "",
+   "book": "8",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant Family Revocable Trust, et al, The",
+   "grantor": "Warren N. Zant, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 9 91",
+   "file_date": "8 9 91",
+   "file_time": "",
+   "book": "8",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et ux, David L.",
+   "grantor": "Vestal Marshall, et al",
+   "kind": "W.D.",
+   "inst_date": "7 1 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "487",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas; page number 75. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 828,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

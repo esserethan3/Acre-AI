@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 296,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Owens, et al, Ethel Kaderli",
+   "kind": "Ease & R/W",
+   "inst_date": "5 12 76",
+   "file_date": "7 28 76",
+   "file_time": "",
+   "book": "168",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minor Glen Corp",
+   "grantor": "Owens, et al, Francis Paulise",
+   "kind": "P.O.A",
+   "inst_date": "8 5 76",
+   "file_date": "8 24 76",
+   "file_time": "",
+   "book": "169",
+   "page": "162",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Orson, et al, H. G. Indivd & Indep. Exec.",
+   "kind": "Qt Cont",
+   "inst_date": "10 13 76",
+   "file_date": "10 20 76",
+   "file_time": "",
+   "book": "170",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Orson, et al, Est. of Isaak, decd (For Indep Exec)",
+   "kind": "Qt Cont",
+   "inst_date": "10 13 76",
+   "file_date": "10 20 76",
+   "file_time": "",
+   "book": "170",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert Garza, et al",
+   "grantor": "Overby, Kenneth",
+   "kind": "W.D.",
+   "inst_date": "9 4 74",
+   "file_date": "12 20 76",
+   "file_time": "",
+   "book": "171",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Orsak, et al, John E. Jr. (Raymond M. Pribyla, decd)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "4 25 78",
+   "file_date": "5 9 78",
+   "file_time": "",
+   "book": "179",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Orsak, et al, Martha, Inc. (Raymond M. Pribyla, decd)",
+   "kind": "Affid of Heirship",
+   "inst_date": "4 25 78",
+   "file_date": "5 9 78",
+   "file_time": "",
+   "book": "179",
+   "page": "378",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ray E. Bray",
+   "grantor": "Orson, Henry G.",
+   "kind": "O,G+M L",
+   "inst_date": "2 22 78",
+   "file_date": "5 10 78",
+   "file_time": "",
+   "book": "179",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ray E. Bray",
+   "grantor": "Orson, et ux, D. W.",
+   "kind": "O,G+M L",
+   "inst_date": "2 22 78",
+   "file_date": "5 10 78",
+   "file_time": "",
+   "book": "179",
+   "page": "380",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.L. Burns Corp",
+   "grantor": "Orson, Henry G.",
+   "kind": "O,G+M L",
+   "inst_date": "4 28 78",
+   "file_date": "7 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.L. Burns Corp",
+   "grantor": "Orson, et ux, D. W.",
+   "kind": "O,G+M L",
+   "inst_date": "4 4 78",
+   "file_date": "7 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "182",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.L. Burns Corp",
+   "grantor": "Orson, et ux, D. W.",
+   "kind": "O,G+M L",
+   "inst_date": "4 4 78",
+   "file_date": "7 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.L. Burns Corp",
+   "grantor": "Orson, et ux, D. W.",
+   "kind": "O,G+M L",
+   "inst_date": "4 4 78",
+   "file_date": "7 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Owens, et al, Francis Paulise (Agent A-I-F)",
+   "kind": "O,G+M L",
+   "inst_date": "10 17 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "544",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. The 'Description of Land' column reads 'See Record' on every line. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1503,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

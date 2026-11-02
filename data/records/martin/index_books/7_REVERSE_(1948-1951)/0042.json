@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 42,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lane, J.P. & George",
+   "grantor": "Gilbert Halladay, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 3 48",
+   "file_date": "2 21 48",
+   "file_time": "",
+   "book": "53",
+   "page": "580",
+   "remarks": "E.160A Sec.66, B&C Sur., ? acres"
+  },
+  {
+   "grantee": "Castle, et ux, Earl",
+   "grantor": "Paul L. Davis",
+   "kind": "Ref-Or.GL",
+   "inst_date": "9 30 48",
+   "file_date": "10 1 48",
+   "file_time": "",
+   "book": "15",
+   "page": "79",
+   "remarks": "N/4 Sec. 13, Blk 35, T-2N"
+  },
+  {
+   "grantee": "Castleberry, et vir, Daisy",
+   "grantor": "Paul L. Davis",
+   "kind": "Ref-Or.GL",
+   "inst_date": "8 18 48",
+   "file_date": "10 2 48",
+   "file_time": "",
+   "book": "15",
+   "page": "105",
+   "remarks": "N/2 of N/2 of Sec. 21, Blk 35, T-2N"
+  },
+  {
+   "grantee": "Castle, L.E.",
+   "grantor": "Watkins Russell, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 2 50",
+   "file_date": "1 6 50",
+   "file_time": "",
+   "book": "57",
+   "page": "235",
+   "remarks": "NE/4 Sec.17, B-37, T-2N"
+  },
+  {
+   "grantee": "Castleberry, et ux, C.A.",
+   "grantor": "M. H. Nance, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 28 50",
+   "file_date": "1 30 50",
+   "file_time": "",
+   "book": "57",
+   "page": "324",
+   "remarks": "Lot 13 & W/2 Lot 12, Blk. 34; Stanton"
+  },
+  {
+   "grantee": "Cave, et ux, J.P.",
+   "grantor": "Geo. E. Cave, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 21 50",
+   "file_date": "2 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "374",
+   "remarks": "S/220 ac. of E/440 ac. of Sec. 66, B&C Sur.; 220"
+  },
+  {
+   "grantee": "Cave, et ux, Geo. E.",
+   "grantor": "J. P. Cave, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 21 50",
+   "file_date": "2 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "375",
+   "remarks": "N/220 ac. of E/440 ac. of Sec. 66, B&C Sur.; 220"
+  },
+  {
+   "grantee": "Cathey, George",
+   "grantor": "W. C. Grenhaw, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 25 49",
+   "file_date": "8 5 50",
+   "file_time": "",
+   "book": "59",
+   "page": "116",
+   "remarks": "see Record"
+  },
+  {
+   "grantee": "Castle, J. W.",
+   "grantor": "Mrs Miriam Pate, et vir",
+   "kind": "c/c W.D.",
+   "inst_date": "11 9 50",
+   "file_date": "11 10 50",
+   "file_time": "",
+   "book": "59",
+   "page": "522",
+   "remarks": "E/3, Sec 57, B-A, B&C"
+  },
+  {
+   "grantee": "Casey, John H.",
+   "grantor": "W. O. Robinson, et ux",
+   "kind": "Ray D.",
+   "inst_date": "1 17 51",
+   "file_date": "3 7 51",
+   "file_time": "",
+   "book": "61",
+   "page": "339",
+   "remarks": "N/2, Sec 37, B-36, T-2N"
+  },
+  {
+   "grantee": "Cassidy, et al, Fred M.",
+   "grantor": "B. R. Greathouse",
+   "kind": "Min D.",
+   "inst_date": "4 26 51",
+   "file_date": "5 8 51",
+   "file_time": "",
+   "book": "62",
+   "page": "253",
+   "remarks": "N/2 of NE/4, Sec 13, B-37, T-1S"
+  },
+  {
+   "grantee": "Cassidy, F. M.",
+   "grantor": "W. A. Hoves",
+   "kind": "Roy D.",
+   "inst_date": "10 24 50",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "564",
+   "remarks": "Sec 43, B-37, T-1N; E/2, Sec 44"
+  },
+  {
+   "grantee": "Cassidy, Fred M.",
+   "grantor": "George R. Gibson",
+   "kind": "Roy D.",
+   "inst_date": "8 28 51",
+   "file_date": "8 31 51",
+   "file_time": "",
+   "book": "64",
+   "page": "59",
+   "remarks": "SW/4, Sec 40, B-36, T-1N"
+  },
+  {
+   "grantee": "Cascade Petroleum, Company",
+   "grantor": "M. W. McConnell, et ux",
+   "kind": "Change of Depository",
+   "inst_date": "10 19 51",
+   "file_date": "10 22 51",
+   "file_time": "",
+   "book": "23",
+   "page": "294",
+   "remarks": "NE/4, Survey #7, B56, T3N; 160"
+  },
+  {
+   "grantee": "Castleman, Ruth S.",
+   "grantor": "J. F. Faber",
+   "kind": "Min D.",
+   "inst_date": "9 10 51",
+   "file_date": "11 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "325",
+   "remarks": "W/2, Sec 5, B-36, T-2N"
+  },
+  {
+   "grantee": "Case-Pomeroy, Oil Corporation",
+   "grantor": "Oren Crocker",
+   "kind": "Min D.",
+   "inst_date": "11 26 51",
+   "file_date": "12 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "634",
+   "remarks": "Labor 4, League 259; Gordon Co. School land"
+  }
+ ],
+ "notes": "Page 43, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Ca-; remainder of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1885,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

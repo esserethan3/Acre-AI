@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 34,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Blevins, etal David C. Co-Trustee",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Rel 0&G",
+   "inst_date": "10 20 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blinn, et al Robert",
+   "grantor": "Robert Blinn, et al",
+   "kind": "assign O&G + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blackburn, etal E. A.",
+   "grantor": "E. A. Blackburn, et al",
+   "kind": "assign O&G + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, etal Michael E.",
+   "grantor": "Marcum Drilling Co., etal",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, etal Cindy",
+   "grantor": "Marcum Drilling Co., etal",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, etal Edward Howard, Ind. Exec",
+   "grantor": "Martha Nobles Black, Ind. Exec., etal",
+   "kind": "C/C Convey",
+   "inst_date": "11 5 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, etal Marion Jeanne, Indep Exec",
+   "grantor": "Martha Nobles Black, Ind. Exec., etal",
+   "kind": "C/C Convey",
+   "inst_date": "11 5 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, etal Joseph Jefferson, Est of",
+   "grantor": "Martha Nobles Black, Ind. Exec., etal",
+   "kind": "C/C Convey",
+   "inst_date": "11 5 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, etal Martha Nobles",
+   "grantor": "Martha Nobles Black, Ind. Exec., etal",
+   "kind": "C/C Convey",
+   "inst_date": "11 5 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, etal Glenn A., under the will of",
+   "grantor": "Martha Nobles Black, Ind. Exec., etal",
+   "kind": "C/C Convey",
+   "inst_date": "11 5 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, etal Est of Dorothy",
+   "grantor": "Martha Nobles Black, Ind. Exec., etal",
+   "kind": "C/C Convey",
+   "inst_date": "11 5 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, Mary Nobles",
+   "grantor": "Mary Isabelle Nobles",
+   "kind": "C/C Convey",
+   "inst_date": "12 2 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Black, Michael E.",
+   "grantor": "Crump Petroleum Corp.",
+   "kind": "Assign & Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blocker, N.S.",
+   "grantor": "Ed Lawson, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 14 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blocker, N.S.",
+   "grantor": "Spencer Blocker",
+   "kind": "W.D.",
+   "inst_date": "12 22 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blocker, etal Spencer",
+   "grantor": "Charles S. Blocker, (agent for N-S-?, etal)",
+   "kind": "Bill Deed",
+   "inst_date": "12 30 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blocker, etal Norman K.",
+   "grantor": "Charles S. Blocker, (agent for N-S-?, etal)",
+   "kind": "Bill Deed",
+   "inst_date": "12 30 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blocker, etal Charles S.",
+   "grantor": "Charles S. Blocker, (agent for N-S-?, etal)",
+   "kind": "Bill Deed",
+   "inst_date": "12 30 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "293",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns are partly merged in handwriting. Description column reads 'See Record' on every line. No time columns. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1972,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

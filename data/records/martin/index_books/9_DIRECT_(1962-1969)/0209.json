@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 209,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. E. Hill, et al",
+   "grantor": "Hill, et al, R. E.",
+   "kind": "Pooling agree.",
+   "inst_date": "9 26 67",
+   "file_date": "10 10 67",
+   "file_time": "",
+   "book": "108",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Pet. Corp. et al",
+   "grantor": "Hill, et al, R. E.",
+   "kind": "Change of Depositary",
+   "inst_date": "9 26 67",
+   "file_date": "10 13 67",
+   "file_time": "",
+   "book": "45",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. Richard Adkins, et ux",
+   "grantor": "Hill, et al, Belton J.",
+   "kind": "W.D.",
+   "inst_date": "12 15 67",
+   "file_date": "12 15 67",
+   "file_time": "",
+   "book": "110",
+   "page": "225",
+   "remarks": "Lots 1, 2, 3 & 4, Blk 3, North addn, Stanton"
+  },
+  {
+   "grantee": "Colorado River Municipal Water District",
+   "grantor": "Heidelberg, et ux, Nathan",
+   "kind": "Easement for R/W",
+   "inst_date": "11 17 67",
+   "file_date": "1 11 68",
+   "file_time": "",
+   "book": "110",
+   "page": "432",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Hecht, et al, Jay Williams",
+   "kind": "R/W Easement",
+   "inst_date": "10 15 67",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Hecht, et al, Jay Williams",
+   "kind": "OG+M L",
+   "inst_date": "2 15 68",
+   "file_date": "2 29 68",
+   "file_time": "",
+   "book": "45",
+   "page": "428",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ralph Hedrick",
+   "grantor": "Hedrick, Naomi L.",
+   "kind": "W.D.",
+   "inst_date": "3 15 68",
+   "file_date": "3 19 68",
+   "file_time": "",
+   "book": "111",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cecil K. Haddock",
+   "grantor": "Hicks, Harriett V.",
+   "kind": "Q.C. Deed",
+   "inst_date": "8 13 68",
+   "file_date": "8 27 68",
+   "file_time": "",
+   "book": "115",
+   "page": "193",
+   "remarks": "NE/4 of SW/8 sec 34, Blk 35, T-1N"
+  },
+  {
+   "grantee": "Pennzoil United, Inc.",
+   "grantor": "Heath, et al, George A.",
+   "kind": "OG+M L",
+   "inst_date": "10 22 68",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "408",
+   "remarks": "W/2 sec 20.4, Blk 37, T-1S; 336.4 acres"
+  },
+  {
+   "grantee": "Pennzoil United, Inc.",
+   "grantor": "Heath, et al, Herman F.",
+   "kind": "OG+M L",
+   "inst_date": "10 22 68",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "408",
+   "remarks": "W1/2 sec 4, Blk 37, T-1S; 336.4 acres"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Heath, Frank A. Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "3 22 67",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "410",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Heath, Frank A. Dec'd",
+   "kind": "C/C affidavit",
+   "inst_date": "2 16 68",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George A. Heath",
+   "grantor": "Heath, et al, W. F.",
+   "kind": "Power of Attorney",
+   "inst_date": "10 18 68",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "430",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herman F. Heath",
+   "grantor": "Heath, et al, George A. Indiv. Exec & atty-in-fact",
+   "kind": "Mineral Deed",
+   "inst_date": "11 17 67",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "436",
+   "remarks": "sec 4, Blk-37, T-1S"
+  },
+  {
+   "grantee": "Herman F. Heath",
+   "grantor": "Heath, et al, Mary By atty-in-fact",
+   "kind": "Mineral Deed",
+   "inst_date": "11 17 67",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "436",
+   "remarks": "sec 4, Blk-37, T-1S"
+  },
+  {
+   "grantee": "Herman F. Heath",
+   "grantor": "Heath, et al, Estate of Frank A. Dec'd",
+   "kind": "Mineral Deed",
+   "inst_date": "11 17 67",
+   "file_date": "11 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "436",
+   "remarks": "sec 4, Blk-37, T-1S"
+  },
+  {
+   "grantee": "Homer Lee Hull, et al",
+   "grantor": "Heifner, et al, Brenda Kay",
+   "kind": "Contract of Sale of Land",
+   "inst_date": "9 4 68",
+   "file_date": "11 12 68",
+   "file_time": "",
+   "book": "116",
+   "page": "453",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 handwritten at top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1882,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

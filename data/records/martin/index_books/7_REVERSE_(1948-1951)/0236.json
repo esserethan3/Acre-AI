@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 236,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Placid Oil Co.",
+   "grantor": "U. S. Smelting Ref + Min Co.",
+   "kind": "Rental Div Order + Deposit of Drip",
+   "inst_date": "7 15 49",
+   "file_date": "8 8 49",
+   "file_time": "",
+   "book": "16",
+   "page": "537",
+   "remarks": ""
+  },
+  {
+   "grantee": "Placid Oil Co.",
+   "grantor": "Coffield + Suttens, Inc",
+   "kind": "Rental Div order + Assign of Drip",
+   "inst_date": "3 31 50",
+   "file_date": "4 7 50",
+   "file_time": "",
+   "book": "18",
+   "page": "45",
+   "remarks": ""
+  },
+  {
+   "grantee": "Pilot oil + Gas co",
+   "grantor": "Leland Davison",
+   "kind": "Min D.",
+   "inst_date": "10 26 50",
+   "file_date": "11 2 50",
+   "file_time": "",
+   "book": "60",
+   "page": "48",
+   "remarks": "NW/4, Sec 9, B-37, T-1S"
+  },
+  {
+   "grantee": "Placid Oil company",
+   "grantor": "Thos. F. Hopper, Etal",
+   "kind": "Deposit of Deposit",
+   "inst_date": "2 21 51",
+   "file_date": "2 27 51",
+   "file_time": "",
+   "book": "20",
+   "page": "568",
+   "remarks": ""
+  },
+  {
+   "grantee": "Pilot Oil + Gas Co.",
+   "grantor": "F. F. Anderson",
+   "kind": "Ray D.",
+   "inst_date": "3 16 51",
+   "file_date": "4 5 51",
+   "file_time": "",
+   "book": "61",
+   "page": "495",
+   "remarks": "Sec 23,40+41, B-36, T-1S; W/2 of NW/4, Sec 9, + W/2 of"
+  },
+  {
+   "grantee": "Penntex Oil Corporation",
+   "grantor": "Carl B. King, Etal",
+   "kind": "Assign",
+   "inst_date": "4 27 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "11",
+   "remarks": "SE/4, Sec 16, B-35, T-1S; 160 acres; 1/2 of"
+  },
+  {
+   "grantee": "Penntex Oil Corporation",
+   "grantor": "Carl B. King, Etal",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "14",
+   "remarks": "SW/4, Sec 47, B-35, T-1N"
+  },
+  {
+   "grantee": "Penntex Oil Corporation",
+   "grantor": "Carl B. King, Etal",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "16",
+   "remarks": "N/2 of NW/4, Sec 11, B-35, T-1S"
+  },
+  {
+   "grantee": "Penntex Oil Corporation",
+   "grantor": "Carl B. King, Etal",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "19",
+   "remarks": "S/2 of NW/4, Sec 3, B-35, T-1S; 8+7"
+  },
+  {
+   "grantee": "Penntex Oil Corporation",
+   "grantor": "Carl B. King, Etal",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "21",
+   "remarks": "Sec 14, B-35, T-1S"
+  },
+  {
+   "grantee": "Penntex Oil Corporation",
+   "grantor": "Carl B. King, Etal",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "24",
+   "remarks": "N/2 of NE/4, Sec 14, B-35, T-1S"
+  },
+  {
+   "grantee": "Penntex Oil Corporation",
+   "grantor": "Carl B. King, Etal",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "26",
+   "remarks": "S/2 of NW/4, Sec 2, B-35, T-1S"
+  },
+  {
+   "grantee": "Permian Basin Pet. co",
+   "grantor": "Jim Tom, et ux",
+   "kind": "W D",
+   "inst_date": "7 27 51",
+   "file_date": "7 31 51",
+   "file_time": "",
+   "book": "62",
+   "page": "589",
+   "remarks": "Lot 4, B-27, Stanton"
+  },
+  {
+   "grantee": "Permian Basin Pet. Co",
+   "grantor": "F. W. Alsup, Aux",
+   "kind": "W D.",
+   "inst_date": "7 27 51",
+   "file_date": "7 31 51",
+   "file_time": "",
+   "book": "62",
+   "page": "590",
+   "remarks": "Lot 5, B-27, Stanton; 8+7"
+  },
+  {
+   "grantee": "Placid Oil Company",
+   "grantor": "W. C. Stovall, Aux",
+   "kind": "O G + M L",
+   "inst_date": "10 13 50",
+   "file_date": "9 29 51",
+   "file_time": "",
+   "book": "23",
+   "page": "598",
+   "remarks": "S/2, Sec 48, B-A, B+C; 8+7; book corrected from 22 to 23"
+  },
+  {
+   "grantee": "Placid Oil Company",
+   "grantor": "Federal Land Bank",
+   "kind": "Subord",
+   "inst_date": "11 28 50",
+   "file_date": "9 29 51",
+   "file_time": "",
+   "book": "23",
+   "page": "603",
+   "remarks": "S/2, Sec 48, B-A, B+C"
+  }
+ ],
+ "notes": "Page number 107, Reverse General Index to Deeds, Martin County, Texas. Rows after the last entry are blank. Handwriting is difficult in places; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1841,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

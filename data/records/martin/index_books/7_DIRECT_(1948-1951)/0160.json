@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 160,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "D. L. Rasberry",
+   "grantor": "Killingsworth, H. W.",
+   "kind": "",
+   "inst_date": "6 30 47",
+   "file_date": "12 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "394",
+   "remarks": "Lot 7?8, B-19, 1st add. ?; the kind of instrument cell is blank, and the word 'Subdv'/'Colony' that appears after the description is unclear"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds \u2014 Martin County, Texas'. Only one entry is on the page; the rest is blank. The grantor surname is hard to read ('Killingsworth' is likely). The year of the instrument is overwritten and may be 47. There is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 254,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

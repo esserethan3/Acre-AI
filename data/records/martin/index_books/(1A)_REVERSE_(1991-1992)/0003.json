@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 3,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adams, Ray B.",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Release of Lien",
+   "inst_date": "12 28 90",
+   "file_date": "1 8 91",
+   "file_time": "",
+   "book": "1",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adams, deceased, Ray B.",
+   "grantor": "In Re: Estate of",
+   "kind": "Letters Ad. Probates, etc.",
+   "inst_date": "1 15 91",
+   "file_date": "1 24 91",
+   "file_time": "",
+   "book": "1",
+   "page": "775",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Acuff, et al Est of Helen, David",
+   "grantor": "Loy Acuff, Individual Exec, et al",
+   "kind": "Clarification Retrocession agmt",
+   "inst_date": "1 1 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Acuff, et al Loy Individual Exec",
+   "grantor": "Barbara Fasken, et al",
+   "kind": "Rel. O&GL",
+   "inst_date": "3 1 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Acuff, et al Est of Helen, David",
+   "grantor": "Barbara Fasken, et al",
+   "kind": "Rel. O&GL",
+   "inst_date": "3 1 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Acuff, et al Loy Individual Exec",
+   "grantor": "Loy Acuff, Individual Exec, et al",
+   "kind": "Clarification Retrocession agmt",
+   "inst_date": "1 1 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aguirre, Guadalupe C.",
+   "grantor": "Fred E. Cantrell",
+   "kind": "Release of Lien",
+   "inst_date": "1 7 87",
+   "file_date": "3 28 91",
+   "file_time": "",
+   "book": "4",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aguirre, Guadalupe C.",
+   "grantor": "Dan Saunders, Indep. Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "4 2 91",
+   "file_date": "4 4 91",
+   "file_time": "",
+   "book": "4",
+   "page": "811",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aguirre, et al, Manuel",
+   "grantor": "First National Bank of Stanton, Tx.",
+   "kind": "W.D.",
+   "inst_date": "7 8 91",
+   "file_date": "7 12 91",
+   "file_time": "",
+   "book": "7",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aguirre, et al, Elvie",
+   "grantor": "First National Bank of Stanton, Tx.",
+   "kind": "W.D.",
+   "inst_date": "7 8 91",
+   "file_date": "7 12 91",
+   "file_time": "",
+   "book": "7",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aguirre, et ux, Manuel",
+   "grantor": "First National Bank of Stanton, Tx., et al",
+   "kind": "Correction W.D.",
+   "inst_date": "7 8 91",
+   "file_date": "8 20 91",
+   "file_time": "",
+   "book": "8",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adams, Carolyn",
+   "grantor": "R.C. Stewart",
+   "kind": "General Durable P.O.A.",
+   "inst_date": "10 31 91",
+   "file_date": "10 31 91",
+   "file_time": "",
+   "book": "11",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Akins, E.W.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Corr. Assgn O&GL",
+   "inst_date": "6 1 80",
+   "file_date": "1 22 92",
+   "file_time": "",
+   "book": "14",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aguirre, Andrea",
+   "grantor": "Cruz Arguello",
+   "kind": "Quit Deed",
+   "inst_date": "3 6 92",
+   "file_date": "3 6 92",
+   "file_time": "",
+   "book": "15",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aguirre, et al, Manuel",
+   "grantor": "First National Bank of Stanton",
+   "kind": "Release of Lien",
+   "inst_date": "4 6 92",
+   "file_date": "4 7 92",
+   "file_time": "",
+   "book": "16",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aguirre, et al, Elvie",
+   "grantor": "First National Bank of Stanton",
+   "kind": "Release of Lien",
+   "inst_date": "4 6 92",
+   "file_date": "4 7 92",
+   "file_time": "",
+   "book": "16",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Acker, Leslie C., Sub. Trustee",
+   "grantor": "Adolph Garza, et al (In Re: Robert DeLaRosa, etux)",
+   "kind": "Appt. Sub. Trustee",
+   "inst_date": "1 28 92",
+   "file_date": "4 7 92",
+   "file_time": "",
+   "book": "16",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adams, et ux, Larry",
+   "grantor": "R.C. Stewart",
+   "kind": "Release of Lien",
+   "inst_date": "5 15 92",
+   "file_date": "8 12 92",
+   "file_time": "",
+   "book": "20",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Acuff, Grady",
+   "grantor": "Southern Cottonoil Co, a Division of Archer Daniels Midland Co, et al",
+   "kind": "Release of Warranty",
+   "inst_date": "9 17 92",
+   "file_date": "9 29 92",
+   "file_time": "",
+   "book": "22",
+   "page": "423",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Official Public Records, Martin County, Texas (grantee index, A section). Handwritten; some cells hard to read. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2029,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

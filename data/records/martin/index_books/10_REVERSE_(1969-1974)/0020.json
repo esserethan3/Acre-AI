@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 20,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bellows, et al, Frank H., Trust",
+   "grantor": "Warren S. Bellows, Jr., Co-Trustee, et al, Exec. +",
+   "kind": "Deed",
+   "inst_date": "1 1 73",
+   "file_date": "4 27 73",
+   "file_time": "",
+   "book": "147",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bellows, et al, George S., Trust",
+   "grantor": "Warren S. Bellows, Jr., Co-Trustee, et al, Exec. +",
+   "kind": "Deed",
+   "inst_date": "1 1 73",
+   "file_date": "4 27 73",
+   "file_time": "",
+   "book": "147",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bellows, et al, Warren S., Trust",
+   "grantor": "Warren S. Bellows, Jr., Co-Trustee, et al, Exec. +",
+   "kind": "Deed",
+   "inst_date": "1 1 73",
+   "file_date": "4 27 73",
+   "file_time": "",
+   "book": "147",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bellows, et al, Anna Williams, Trust",
+   "grantor": "Warren S. Bellows, Jr., Co-Trustee, et al, Exec. +",
+   "kind": "Deed",
+   "inst_date": "1 1 73",
+   "file_date": "4 27 73",
+   "file_time": "",
+   "book": "147",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bell, et al, Kelly",
+   "grantor": "Kelly Bell '69 LTD, et al",
+   "kind": "Deed",
+   "inst_date": "1 1 73",
+   "file_date": "4 27 73",
+   "file_time": "",
+   "book": "147",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beam, et ux, Ernest H.",
+   "grantor": "W. E. Beam, et ux",
+   "kind": "Assign.",
+   "inst_date": "12 16 72",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beam, Ernest H.",
+   "grantor": "John DePauw, et al",
+   "kind": "W. D.",
+   "inst_date": "10 1 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beam, et ux, W. E.",
+   "grantor": "John McLarty, et al",
+   "kind": "Easement",
+   "inst_date": "9 26 73",
+   "file_date": "10 26 73",
+   "file_time": "",
+   "book": "150",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billings, D. E.",
+   "grantor": "Eugene Mays, et ux",
+   "kind": "Release",
+   "inst_date": "10 23 73",
+   "file_date": "11 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beach, William N.",
+   "grantor": "Dola Rene Hulsey",
+   "kind": "Amend.",
+   "inst_date": "1 10 74",
+   "file_date": "1 14 74",
+   "file_time": "",
+   "book": "151",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck, H. V., Jr.",
+   "grantor": "Jesus Briseno, et ux",
+   "kind": "O,G&M L",
+   "inst_date": "12 17 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck, H. V., Jr.",
+   "grantor": "Jesus Briseno, et ux",
+   "kind": "O,G&M L",
+   "inst_date": "1 7 74",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "875",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames begin with Be-. No Hour/Min columns on page. Remainder of page is blank. The last 'Beck' row's grantee given name and grantor are read from handwriting and may be uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1340,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 160,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henderson, Ruth",
+   "grantor": "Jack E. Blake, et ux",
+   "kind": "Ob+M Lse",
+   "inst_date": "6 16 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign of Lse",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henderson, et vir, Doris (Smiley)",
+   "grantor": "Frank Crownover",
+   "kind": "Royalty Deed",
+   "inst_date": "8 10 81",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hines, Denton",
+   "grantor": "Dan Saunders, Sheriff Martin Co., Tx",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 23 81",
+   "file_date": "9 24 81",
+   "file_time": "",
+   "book": "210",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henneman, Arlen Boyd",
+   "grantor": "Greenwood Resources, Inc., etal",
+   "kind": "Corrective assign & Overriding Royalty Contract for Lse",
+   "inst_date": "9 24 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hinojosa, etal, Josefa",
+   "grantor": "Epifanio Hinojosa, etal",
+   "kind": "Cont for Sale & D.O.T. & assign",
+   "inst_date": "7 11 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hinojosa, etal, Epifanio",
+   "grantor": "Epifanio Hinojosa, etal",
+   "kind": "Cont for Sale & D.O.T. & assign",
+   "inst_date": "7 11 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 61 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of Land' column holds 'See Record' and is placed in remarks. Kind of instrument entries are partly illegible and approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 852,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

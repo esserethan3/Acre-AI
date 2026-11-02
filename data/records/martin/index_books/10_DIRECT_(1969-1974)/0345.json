@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 345,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Powell, W. T.",
+   "kind": "Easement",
+   "inst_date": "12 18 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "687",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index No. 1-4). Page number 79 at top right. Only one line is filled in; the rest are blank. The description of land column reads 'See Record', which is placed in remarks. The acres/lot column is blank. There is no filing time column. The grantor surname 'Powell' and given name 'W. T.' are my best reading of the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 245,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 388,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Torrison, Gloria Dian",
+   "kind": "Grant of Easement",
+   "inst_date": "1 23 81",
+   "file_date": "2 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Tom, Rosalie",
+   "kind": "Ease.",
+   "inst_date": "5 3 72",
+   "file_date": "4 6 81",
+   "file_time": "",
+   "book": "205",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Tom, et al Mona Lee",
+   "kind": "Ease.",
+   "inst_date": "7 24 72",
+   "file_date": "4 6 81",
+   "file_time": "",
+   "book": "205",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Townzen, et al Dixie",
+   "kind": "Ease.",
+   "inst_date": "3 5 81",
+   "file_date": "4 14 81",
+   "file_time": "",
+   "book": "206",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop. Inc.",
+   "grantor": "Todd, Hugklyn",
+   "kind": "R/W Ease.",
+   "inst_date": "4 22 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Townzen, et al Dixie",
+   "kind": "R/W Grant",
+   "inst_date": "4 16 81",
+   "file_date": "5 14 81",
+   "file_time": "",
+   "book": "207",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Tom, Rufus Charles",
+   "kind": "R/W Grant",
+   "inst_date": "5 22 81",
+   "file_date": "6 4 81",
+   "file_time": "",
+   "book": "207",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Tom, et vir Mattie",
+   "kind": "O,G&M L.",
+   "inst_date": "5 21 81",
+   "file_date": "6 5 81",
+   "file_time": "",
+   "book": "207",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Hooky",
+   "grantor": "Tom, et al Est. of Erline L., Dec'd",
+   "kind": "W.D.",
+   "inst_date": "7 21 81",
+   "file_date": "7 24 81",
+   "file_time": "",
+   "book": "209",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Tom, Rufus",
+   "kind": "R.W.E.",
+   "inst_date": "4 14 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Townzen, Dixie",
+   "kind": "R.W.E.",
+   "inst_date": "7 20 81",
+   "file_date": "10 20 81",
+   "file_time": "",
+   "book": "211",
+   "page": "383",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Rest of page blank. Handwritten readings of some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1132,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

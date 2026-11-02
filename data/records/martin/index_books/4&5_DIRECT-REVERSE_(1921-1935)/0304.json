@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 304,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McElwin, Chas.",
+   "grantor": "Chas Martin Extrx",
+   "kind": "W.D.",
+   "inst_date": "Dec 23 1928",
+   "file_date": "Jan 26 1929",
+   "file_time": "10 00 AM",
+   "book": "30",
+   "page": "290",
+   "remarks": "S\u00bd of S.E. \u00bc Sec ? Blk 36 Twp 1-N"
+  },
+  {
+   "grantee": "McClave, W.C.",
+   "grantor": "G. W. Marshall Etal",
+   "kind": "Rel. V.L.",
+   "inst_date": "Nov 21 27",
+   "file_date": "Mch 13 28",
+   "file_time": "6 00 Pm",
+   "book": "30",
+   "page": "370-371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElwin, Chas.",
+   "grantor": "Morning Dry Goods Co.",
+   "kind": "Ref. D.T.",
+   "inst_date": "Mch 27 28",
+   "file_date": "Mch 29 28",
+   "file_time": "2 00 Pm",
+   "book": "30",
+   "page": "425-426",
+   "remarks": ""
+  },
+  {
+   "grantee": "McFarland, C.B.",
+   "grantor": "Humble Oil Ref. Co.",
+   "kind": "Rel. oil & gas Lease",
+   "inst_date": "Apr 4 28",
+   "file_date": "Apr 10 28",
+   "file_time": "8 00 Am",
+   "book": "30",
+   "page": "463",
+   "remarks": "S\u00bd Sec. 9 Blk 36 Twp 3-N."
+  },
+  {
+   "grantee": "McClave, W.C.",
+   "grantor": "J. C. Brothers",
+   "kind": "W.D.",
+   "inst_date": "Feb 16 28",
+   "file_date": "Apr 12 28",
+   "file_time": "2 00 Pm",
+   "book": "30",
+   "page": "489-490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McWhorter",
+   "grantor": "Eva Paschall",
+   "kind": "Sub. Agreement",
+   "inst_date": "July 20 27",
+   "file_date": "Apr 30 28",
+   "file_time": "1 00 Pm",
+   "book": "30",
+   "page": "508",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McClave, W.C.",
+   "grantor": "Florence Konz Etal",
+   "kind": "Rel. V.L.",
+   "inst_date": "Apr 21 28",
+   "file_date": "Jun 28 28",
+   "file_time": "9 00 Am",
+   "book": "30",
+   "page": "615-616",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCullough, B.F.",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "July 3 28",
+   "file_date": "July 3 28",
+   "file_time": "4 00 Pm",
+   "book": "30",
+   "page": "623-624",
+   "remarks": ""
+  },
+  {
+   "grantee": "McReynolds, J.B.",
+   "grantor": "H. W. McReynolds",
+   "kind": "W.D.",
+   "inst_date": "Jan 28 28",
+   "file_date": "July 18 28",
+   "file_time": "8 00 Am",
+   "book": "31",
+   "page": "4-5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMurray, Jim",
+   "grantor": "Mrs Florence Konz",
+   "kind": "Rel. Li.",
+   "inst_date": "July 7 28",
+   "file_date": "July 17 28",
+   "file_time": "8 00 Am",
+   "book": "31",
+   "page": "32-33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, W.J.",
+   "grantor": "Raymond F. Lyon",
+   "kind": "W.D.",
+   "inst_date": "Aug 31 28",
+   "file_date": "Sept 10 28",
+   "file_time": "8 00 Am",
+   "book": "31",
+   "page": "86",
+   "remarks": ""
+  },
+  {
+   "grantee": "McAdams, W.J.",
+   "grantor": "Raymond F. Lyon",
+   "kind": "W.D.",
+   "inst_date": "Aug 31 28",
+   "file_date": "Sept 10 28",
+   "file_time": "8 00 Am",
+   "book": "31",
+   "page": "87",
+   "remarks": ""
+  },
+  {
+   "grantee": "McNeff, John",
+   "grantor": "J. W. Horn",
+   "kind": "Rel V.L.",
+   "inst_date": "Oct 2 28",
+   "file_date": "Oct 5 28",
+   "file_time": "1 00 Pm",
+   "book": "31",
+   "page": "139",
+   "remarks": ""
+  },
+  {
+   "grantee": "McCright, W.H.",
+   "grantor": "E. E. Whitney",
+   "kind": "Rel.",
+   "inst_date": "Oct 15 28",
+   "file_date": "Oct 19 28",
+   "file_time": "8 00 Am",
+   "book": "31",
+   "page": "165",
+   "remarks": ""
+  },
+  {
+   "grantee": "McMinn, B.H.",
+   "grantor": "Fidelity-Columbia Trust Co.",
+   "kind": "Release",
+   "inst_date": "Oct 15 28",
+   "file_date": "Nov 9 28",
+   "file_time": "3 00 Pm",
+   "book": "31",
+   "page": "209-210",
+   "remarks": "N.E. \u00bd and S.E. \u00bd Sec. 39 Twp 2-N."
+  },
+  {
+   "grantee": "McCreless, James D.",
+   "grantor": "F. A. King",
+   "kind": "Release",
+   "inst_date": "Nov 16 28",
+   "file_date": "Nov 23 28",
+   "file_time": "5 30 Pm",
+   "book": "31",
+   "page": "255-256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McNew, Mrs Ida",
+   "grantor": "N. R. Ebberzol",
+   "kind": "W.D.",
+   "inst_date": "Dec 10 28",
+   "file_date": "Dec 10 28",
+   "file_time": "2 00 Pm",
+   "book": "31",
+   "page": "314-315",
+   "remarks": "Lots 7-8 Blk 30 Stanton"
+  },
+  {
+   "grantee": "McKinnon, J.D.",
+   "grantor": "Fannie V. Ward",
+   "kind": "Rel. V.L.",
+   "inst_date": "Dec 17 28",
+   "file_date": "Dec 18 28",
+   "file_time": "9 00 Am",
+   "book": "31",
+   "page": "339-340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEntyre, W.W.",
+   "grantor": "H. L. Green",
+   "kind": "Sale Contract",
+   "inst_date": "Dec 21 28",
+   "file_date": "Dec 24 28",
+   "file_time": "8 00 Am",
+   "book": "31",
+   "page": "364-366",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Printed columns put Grantee before Grantor. All entries are Mc- surnames. Several handwritten words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2105,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D44bTB2ZN3AHRauFjzP7AE"
+ },
+ "read": "2026-10-15 08:03"
+}

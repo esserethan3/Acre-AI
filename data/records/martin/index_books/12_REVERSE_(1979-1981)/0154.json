@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 154,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harris, et al Exec, Hattie Emma Riley)",
+   "grantor": "Mollie J. Yates",
+   "kind": "Deed & Gift",
+   "inst_date": "2 25 81",
+   "file_date": "2 26 81",
+   "file_time": "",
+   "book": "204",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harland, et al, Delbert",
+   "grantor": "Gary Romine, et al",
+   "kind": "MMX",
+   "inst_date": "3 4 81",
+   "file_date": "3 6 81",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harding, Dec'd, William Knox",
+   "grantor": "In Re: Estate of",
+   "kind": "Auth. copy Probate",
+   "inst_date": "3 4 81",
+   "file_date": "3 18 81",
+   "file_time": "",
+   "book": "205",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard, et al, Lillie B.",
+   "grantor": "MBF 80 Ltd, a limited Partnership, et al",
+   "kind": "Designation of Unit",
+   "inst_date": "2 10 81",
+   "file_date": "4 9 81",
+   "file_time": "",
+   "book": "205",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, et al, B. J.",
+   "grantor": "Stinger Oil & Gas, et al, Stinger Joint Venture DBA",
+   "kind": "Assign. 2.46 M% Acre",
+   "inst_date": "5 4 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hart, et al, Harold R.",
+   "grantor": "Stinger Oil & Gas, et al, Stinger Joint Venture DBA",
+   "kind": "Assign. 2.46 M% Acre",
+   "inst_date": "5 4 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hart, et al, James D., Jr.",
+   "grantor": "Stinger Oil & Gas, et al, Stinger Joint Venture DBA",
+   "kind": "Assign. 2.46 M% Acre",
+   "inst_date": "5 4 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, et al, Penelope Butchee",
+   "grantor": "J. C. Butchee",
+   "kind": "Gift Deed",
+   "inst_date": "5 13 81",
+   "file_date": "5 29 81",
+   "file_time": "",
+   "book": "207",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, et al, Penelope Butchee",
+   "grantor": "Binnie Mae Butchee",
+   "kind": "Gift Deed",
+   "inst_date": "5 13 81",
+   "file_date": "5 29 81",
+   "file_time": "",
+   "book": "207",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, et al, B. J.",
+   "grantor": "Stinger Joint Venture d/b/a Stinger Oil & Gas, et al",
+   "kind": "C/H Gas Cont",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hart, et al, Harold R.",
+   "grantor": "Stinger Joint Venture d/b/a Stinger Oil & Gas, et al",
+   "kind": "C/H Gas Cont",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hart, et al, James D., Jr.",
+   "grantor": "Stinger Joint Venture d/b/a Stinger Oil & Gas, et al",
+   "kind": "C/H Gas Cont",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hart, et al, Harold R.",
+   "grantor": "Bob L. Bales",
+   "kind": "Assign.",
+   "inst_date": "5 29 81",
+   "file_date": "7 15 81",
+   "file_time": "",
+   "book": "208",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hart, et al, Harold R.",
+   "grantor": "Bob L. Bales",
+   "kind": "Assign. D.T.",
+   "inst_date": "6 24 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, Clyde R.",
+   "grantor": "Sabine Production Co., et al",
+   "kind": "Assign. OR Int",
+   "inst_date": "6 8 81",
+   "file_date": "7 29 81",
+   "file_time": "",
+   "book": "209",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harrell, J. E.",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "Cov. W.D.",
+   "inst_date": "7 15 81",
+   "file_date": "8 13 81",
+   "file_time": "",
+   "book": "209",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harrell Jr., et al, G. R., Jr.",
+   "grantor": "Deborah Harrell, et al",
+   "kind": "Deed",
+   "inst_date": "9 2 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harrell, et al, Deborah",
+   "grantor": "Deborah Harrell, et al",
+   "kind": "Deed",
+   "inst_date": "9 2 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harding, Dec'd, Ruth Bray",
+   "grantor": "In Re: Estate of",
+   "kind": "Authenticated Cert",
+   "inst_date": "8 6 81",
+   "file_date": "9 14 81",
+   "file_time": "",
+   "book": "210",
+   "page": "351",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Remarks column is the 'Description of Land' column, all 'See Record'. Handwriting is hard to read; some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2102,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

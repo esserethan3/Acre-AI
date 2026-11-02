@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 444,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sinclair Oil & Gas Co.",
+   "grantor": "Usry, etux, W. H.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 22 63",
+   "file_date": "12 3 63",
+   "file_time": "",
+   "book": "39",
+   "page": "534",
+   "remarks": "SE/8 sec. 7, Blk 36, T-3N; 160 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Uhlman, et al, Rev. W.H., Trustee",
+   "kind": "Articles of Incorporation",
+   "inst_date": "3 30 64",
+   "file_date": "7 27 66",
+   "file_time": "",
+   "book": "102",
+   "page": "444",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Ulmer, M. H.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 10 66",
+   "file_date": "8 18 66",
+   "file_time": "",
+   "book": "42",
+   "page": "336",
+   "remarks": "SW/4 sec. 9, Blk 35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Permian Basin Baptist Encampment",
+   "grantor": "Uhlman, et al, W. H., Agent & Trustee",
+   "kind": "W.D.",
+   "inst_date": "9 26 66",
+   "file_date": "9 27 66",
+   "file_time": "",
+   "book": "103",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nettie K. Underwood, et al",
+   "grantor": "Underwood, et al, Nettie K.",
+   "kind": "Partial assn. O&G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 19 67",
+   "file_time": "",
+   "book": "108",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corporation",
+   "grantor": "Ubina, et al, Joy Lina White",
+   "kind": "R/W",
+   "inst_date": "5 31 68",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "159",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas, page 41. Handwritten entries; some readings uncertain (surnames Usry/Uhlman/Ulmer/Ubina, kind of instrument abbreviations, section numbers).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 759,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

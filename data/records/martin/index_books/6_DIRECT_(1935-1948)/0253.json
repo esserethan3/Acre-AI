@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 253,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Josephine R. Graham et al",
+   "grantor": "Phillips Petro Corp.",
+   "kind": "Rel",
+   "inst_date": "7 28 38",
+   "file_date": "8 6 38",
+   "file_time": "",
+   "book": "5",
+   "page": "60",
+   "remarks": "SE1/4 Sec 28-36-1N"
+  },
+  {
+   "grantee": "Josephine R. Graham et al",
+   "grantor": "Phillips Petro Corp.",
+   "kind": "Rel",
+   "inst_date": "7 28 38",
+   "file_date": "8 6 38",
+   "file_time": "",
+   "book": "5",
+   "page": "60",
+   "remarks": "SE1/4 Sec 33-36-1N"
+  },
+  {
+   "grantee": "Mary Pearl Morgan et vir",
+   "grantor": "Phillips Petro Corp.",
+   "kind": "Rel",
+   "inst_date": "7 28 38",
+   "file_date": "8 6 38",
+   "file_time": "",
+   "book": "5",
+   "page": "61",
+   "remarks": "NE1/4 Sec 42-36-1N"
+  },
+  {
+   "grantee": "T. B. McGinnis et ux",
+   "grantor": "Phillips Petro Corp.",
+   "kind": "Rel",
+   "inst_date": "7 28 38",
+   "file_date": "8 6 38",
+   "file_time": "",
+   "book": "5",
+   "page": "62",
+   "remarks": "NE1/4 Sec 36-37-1N"
+  },
+  {
+   "grantee": "O. B. Holt",
+   "grantor": "Phillips Petro Corp.",
+   "kind": "Rel",
+   "inst_date": "12 28 38",
+   "file_date": "1 19 39",
+   "file_time": "",
+   "book": "5",
+   "page": "298",
+   "remarks": "Labors 8-17, Twp 313, League ? See Rec"
+  },
+  {
+   "grantee": "J. Chasbauer Cattle ?",
+   "grantor": "Phillips Petro Corp.",
+   "kind": "Rel",
+   "inst_date": "1 28 39",
+   "file_date": "3 3 39",
+   "file_time": "",
+   "book": "5",
+   "page": "328",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "M. Koettig",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O.L.",
+   "inst_date": "1 28 29",
+   "file_date": "5 26 41",
+   "file_time": "",
+   "book": "6",
+   "page": "184",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Josephine R. Graham",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O.L.",
+   "inst_date": "7 28 41",
+   "file_date": "8 29 41",
+   "file_time": "",
+   "book": "6",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Josephine R. Graham",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O.L.",
+   "inst_date": "7 29 41",
+   "file_date": "8 29 41",
+   "file_time": "",
+   "book": "6",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Josephine R. Graham",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O.L.",
+   "inst_date": "7 29 41",
+   "file_date": "8 29 41",
+   "file_time": "",
+   "book": "6",
+   "page": "229-30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Vance, et al",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O.L.",
+   "inst_date": "8 28 41",
+   "file_date": "? 1 41",
+   "file_time": "",
+   "book": "6",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. E. Everts",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O.L.",
+   "inst_date": "1 28 31",
+   "file_date": "4 24 42",
+   "file_time": "",
+   "book": "6",
+   "page": "291-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. B. McReynolds",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Rel O.L.",
+   "inst_date": "6 28 45",
+   "file_date": "6 30 45",
+   "file_time": "",
+   "book": "12",
+   "page": "197",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "D. L. Langhorne et ux",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Rel O&G L",
+   "inst_date": "5 28 47",
+   "file_date": "6 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "598",
+   "remarks": "NE1/4 Sec 24, Blk 35-3N-T&P"
+  },
+  {
+   "grantee": "T. S. Currie et ux",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Rel O&G L",
+   "inst_date": "5 28 47",
+   "file_date": "6 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "599",
+   "remarks": "N.320 ac Sec 32, Blk 34-3N-T&P"
+  },
+  {
+   "grantee": "Fred H. Adams et ux",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Rel O&G L",
+   "inst_date": "5 28 47",
+   "file_date": "6 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "599-600",
+   "remarks": "NW/4 Sec 39, Blk 34-3N-T&P"
+  },
+  {
+   "grantee": "Guitar Trust Est.",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Rel O&G L",
+   "inst_date": "6 19 47",
+   "file_date": "6 30 47",
+   "file_time": "",
+   "book": "12",
+   "page": "609-10",
+   "remarks": "NW/4 Sec 7, Blk 35, Twp 1-N"
+  },
+  {
+   "grantee": "Norton Properties",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Rel O&G L",
+   "inst_date": "6 18 47",
+   "file_date": "6 30 47",
+   "file_time": "",
+   "book": "12",
+   "page": "610",
+   "remarks": "SE/4 Sec 3, Blk 35, Twp 1S"
+  },
+  {
+   "grantee": "A. B. Brown et al",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Rel O&G L",
+   "inst_date": "10 22 47",
+   "file_date": "11 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "222",
+   "remarks": "NW/4 Sec 5 Blk 34 Twp. 2N"
+  },
+  {
+   "grantee": "C. H. Williams et ux",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Rel O&G L",
+   "inst_date": "10 23 47",
+   "file_date": "11 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "223",
+   "remarks": "N/2 Sec 1 Blk 38 Twp. 1N"
+  },
+  {
+   "grantee": "King Hamon & Dye",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Assign O&G L",
+   "inst_date": "6 23 47",
+   "file_date": "11 14 47",
+   "file_time": "",
+   "book": "13",
+   "page": "228-238",
+   "remarks": "See Records"
+  },
+  {
+   "grantee": "King Hamon & Dye",
+   "grantor": "Phillips Petroleum Corporation",
+   "kind": "Assign O&G L",
+   "inst_date": "11 20 47",
+   "file_date": "11 14 47",
+   "file_time": "",
+   "book": "13",
+   "page": "239-42",
+   "remarks": "See Records"
+  }
+ ],
+ "notes": "Page 47, General Index to Deeds Grantors, Martin County, Texas. A line 'Phillips Petroleum Company Error' is marked Error and omitted. Some handwriting is faint and uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2414,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

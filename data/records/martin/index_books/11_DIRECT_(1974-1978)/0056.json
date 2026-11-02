@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 56,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. J. Allred, et ux",
+   "grantor": "Chastain, et al, James G.",
+   "kind": "W D",
+   "inst_date": "9 23 76",
+   "file_date": "9 28 76",
+   "file_time": "",
+   "book": "169",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amex Energy Corp",
+   "grantor": "Chamberlin, W. R. Jr.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kitta Belle Knod, et al",
+   "grantor": "Christiansen, et al, John J.",
+   "kind": "Surrender O&G L",
+   "inst_date": "9 21 76",
+   "file_date": "10 28 76",
+   "file_time": "",
+   "book": "170",
+   "page": "424",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "F. Ronald Riley, et ux",
+   "grantor": "Challis, et ux, Roy C.",
+   "kind": "W D",
+   "inst_date": "12 7 76",
+   "file_date": "12 9 76",
+   "file_time": "",
+   "book": "171",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Christensen, et al, Max H.",
+   "kind": "Assign. & Bill of Sale",
+   "inst_date": "1 1 77",
+   "file_date": "1 4 77",
+   "file_time": "",
+   "book": "171",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Choate, et ux, Carroll",
+   "kind": "Gr Grant",
+   "inst_date": "2 2 77",
+   "file_date": "2 17 77",
+   "file_time": "",
+   "book": "172",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eloise Nealy Christon",
+   "grantor": "Christon, John F.",
+   "kind": "TC Deed",
+   "inst_date": "3 3 77",
+   "file_date": "3 10 77",
+   "file_time": "",
+   "book": "172",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ranger Operating Co.",
+   "grantor": "Chase, Hallie Barlow",
+   "kind": "Assign",
+   "inst_date": "3 1 77",
+   "file_date": "4 11 77",
+   "file_time": "",
+   "book": "173",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Larry Taylor, et ux",
+   "grantor": "Chander, et al, W. D. Jr. Surtie",
+   "kind": "W D",
+   "inst_date": "4 29 77",
+   "file_date": "5 11 77",
+   "file_time": "",
+   "book": "173",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Allar Co.",
+   "grantor": "Christensen, Max H.",
+   "kind": "Release O&G L",
+   "inst_date": "12 7 77",
+   "file_date": "12 14 77",
+   "file_time": "",
+   "book": "176",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Allar Co.",
+   "grantor": "Christensen, Max H.",
+   "kind": "Release O&G L",
+   "inst_date": "12 7 77",
+   "file_date": "12 14 77",
+   "file_time": "",
+   "book": "176",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Crow, Virginia (Nickolas E. Dietrich, Succ.)",
+   "kind": "Affid.",
+   "inst_date": "12 23 77",
+   "file_date": "12 29 77",
+   "file_time": "",
+   "book": "176",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bright & Company",
+   "grantor": "Chaney, et al, Ellis, Jr. Indiv. & partner",
+   "kind": "Assign & Conveyance",
+   "inst_date": "12 1 77",
+   "file_date": "1 12 78",
+   "file_time": "",
+   "book": "177",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Humble Oil & Refining Co.",
+   "grantor": "Christensen, et al, Max H.",
+   "kind": "Release O&G L",
+   "inst_date": "3 6 78",
+   "file_date": "3 31 78",
+   "file_time": "",
+   "book": "178",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. D. Adams, et ux",
+   "grantor": "Church, et ux, Douglas T.",
+   "kind": "W D",
+   "inst_date": "5 17 78",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "179",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dalton Chesser",
+   "grantor": "Chesser, Ivy",
+   "kind": "W D",
+   "inst_date": "6 9 78",
+   "file_date": "7 27 78",
+   "file_time": "",
+   "book": "180",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John Thomas Christon",
+   "grantor": "Christon, Eloise S.",
+   "kind": "W D",
+   "inst_date": "12 1 78",
+   "file_date": "12 1 78",
+   "file_time": "",
+   "book": "182",
+   "page": "447",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Grantor index, Ch- surnames. The 'Description of Land' column says 'See Record' on each line. No filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1745,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

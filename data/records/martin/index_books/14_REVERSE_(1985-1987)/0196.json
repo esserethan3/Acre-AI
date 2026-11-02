@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 196,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hernandez, Gracie Ann",
+   "grantor": "Homer P. Lopez",
+   "kind": "W.D.",
+   "inst_date": "12 11 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "561",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only one line has an entry; the rest of the page is blank. The description column reads 'See Record' and the acres/lot column is blank. The grantee surname is hard to read and is transcribed as Hernandez.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 211,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

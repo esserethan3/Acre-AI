@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 128,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Forrest Lumber Co.",
+   "grantor": "Evans, et ux, Hayes",
+   "kind": "MD+MX",
+   "inst_date": "6 10 61",
+   "file_date": "7 18 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "297",
+   "remarks": "Lots 4, 5, 6, B-96, T/S Stanton"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Evans, et al, Mystie Lee, et vir",
+   "kind": "OG+M L",
+   "inst_date": "6 17 61",
+   "file_date": "7 20 61",
+   "file_time": "",
+   "book": "34",
+   "page": "211",
+   "remarks": "see Second; 202 acres"
+  },
+  {
+   "grantee": "R. C. Hunt",
+   "grantor": "Eudy, et al, Bertha, et vir",
+   "kind": "Power of Attorney",
+   "inst_date": "6 16 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "495",
+   "remarks": ""
+  },
+  {
+   "grantee": "Avery Mobil Oil Co., Inc.",
+   "grantor": "Everett, et al, Hattie",
+   "kind": "OG+M L",
+   "inst_date": "5 31 61",
+   "file_date": "8 1 61",
+   "file_time": "",
+   "book": "34",
+   "page": "286",
+   "remarks": "W1/2 Sec 29, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Eudy, et al, Oscar",
+   "kind": "OG+M L",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "124",
+   "remarks": "S/2 Sec 33, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Everett, et al, Hattie",
+   "kind": "OG+M L",
+   "inst_date": "8 15 61",
+   "file_date": "10 30 61",
+   "file_time": "",
+   "book": "35",
+   "page": "433",
+   "remarks": "Sut/4 Sec 27, B-35, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page number 11. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the first six lines only are filled. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 752,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

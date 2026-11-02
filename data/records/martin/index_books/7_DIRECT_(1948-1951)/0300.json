@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 300,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "F. W. Grothe, et ux",
+   "grantor": "Urschel & Tom B. Slick, C. F.",
+   "kind": "Rel of Lien",
+   "inst_date": "12 30 48",
+   "file_date": "1 20 49",
+   "file_time": "",
+   "book": "23",
+   "page": "616",
+   "remarks": "D/T"
+  },
+  {
+   "grantee": "J. R. Murphree",
+   "grantor": "Ulmer, et ux, M. H.",
+   "kind": "Correction Deed",
+   "inst_date": "2 25 50",
+   "file_date": "3 8 50",
+   "file_time": "",
+   "book": "57",
+   "page": "441",
+   "remarks": "SW/4 of Sec 9, B-35, T-1N"
+  },
+  {
+   "grantee": "American Trading & Prod Corp",
+   "grantor": "Usry, et ux, H. B.",
+   "kind": "O G & M L",
+   "inst_date": "6 30 50",
+   "file_date": "7 20 50",
+   "file_time": "",
+   "book": "18",
+   "page": "530",
+   "remarks": "SE/4, Sec 7, B-36, T-3N; 160 acres"
+  },
+  {
+   "grantee": "J. A. Simon",
+   "grantor": "Ulmer, et ux, M. H.",
+   "kind": "O G & M L",
+   "inst_date": "11 6 50",
+   "file_date": "11 20 50",
+   "file_time": "",
+   "book": "20",
+   "page": "48",
+   "remarks": "SW/4, Sec 9, B-35, T-1N, PX"
+  },
+  {
+   "grantee": "J. Hiram Moore",
+   "grantor": "Upschuch, Jr., A. A.",
+   "kind": "O G & M L",
+   "inst_date": "2 7 51",
+   "file_date": "3 21 51",
+   "file_time": "",
+   "book": "22",
+   "page": "41",
+   "remarks": "Sec 23, B-37, T-1S"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only five entries; the rest of the page is blank. Handwriting is hard to read, so surnames and the kind-of-instrument abbreviations are best guesses. The first row is marked D/T in the margin. The Description and No. of Acres columns are placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 699,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

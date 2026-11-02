@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 32,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bone, R.M.",
+   "grantor": "Federal Natl Mtge Assn.",
+   "kind": "Power of Attorney",
+   "inst_date": "5 4 51",
+   "file_date": "4 12 52",
+   "file_time": "",
+   "book": "66",
+   "page": "62",
+   "remarks": "Description of land: \u2014"
+  },
+  {
+   "grantee": "Boone, Mrs. Ruth",
+   "grantor": "Jettie Stewart",
+   "kind": "General W.D.",
+   "inst_date": "9 8 52",
+   "file_date": "9 17 52",
+   "file_time": "",
+   "book": "67",
+   "page": "284",
+   "remarks": "Lot 10, Blk-A, North Stanton"
+  },
+  {
+   "grantee": "Bond, et al, D.L.",
+   "grantor": "Skelly Oil Co.",
+   "kind": "Cl. O+G L.",
+   "inst_date": "7 26 53",
+   "file_date": "9 11 53",
+   "file_time": "",
+   "book": "24",
+   "page": "322",
+   "remarks": "All S\u00bd Sec. 23, B-35, T-3N; Conveyance of Mineral Interest"
+  },
+  {
+   "grantee": "Bomar, et al, Jewel Ruth, trustee",
+   "grantor": "Chloe L. Nail",
+   "kind": "Conveyance of Mineral Interest",
+   "inst_date": "11 27 57",
+   "file_date": "12 17 57",
+   "file_time": "",
+   "book": "76",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bomar, Dox O.",
+   "grantor": "Y. D. McMurry, et ux",
+   "kind": "O+G L",
+   "inst_date": "4 24 59",
+   "file_date": "6 13 59",
+   "file_time": "",
+   "book": "30",
+   "page": "566",
+   "remarks": "Sec. 44, B-35, T-1N; 640 acres"
+  },
+  {
+   "grantee": "Bomar, Dox O.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord.",
+   "inst_date": "5 5 59",
+   "file_date": "6 13 59",
+   "file_time": "",
+   "book": "30",
+   "page": "569",
+   "remarks": "Description: \u2014"
+  },
+  {
+   "grantee": "Bone, R.M.",
+   "grantor": "Federal National Mortgage Assn.",
+   "kind": "Revocation of Power of Atty.",
+   "inst_date": "11 4 51",
+   "file_date": "5 28 60",
+   "file_time": "",
+   "book": "82",
+   "page": "316",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 25 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Grantee surname and given name in separate columns. Remainder of page blank. Handwritten entries; some words uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 853,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

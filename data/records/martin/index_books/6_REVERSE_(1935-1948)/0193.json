@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 193,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mc New, J. B.",
+   "grantor": "J. W. Parham etux",
+   "kind": "W.D.",
+   "inst_date": "3 31 47",
+   "file_date": "4 3 47",
+   "file_time": "",
+   "book": "52",
+   "page": "550-551",
+   "remarks": "S/2 Sec 10, Blk 35, 1-N."
+  },
+  {
+   "grantee": "Mc Adams, Garner",
+   "grantor": "H. E. Gerrin et al",
+   "kind": "W.D.",
+   "inst_date": "8 2 47",
+   "file_date": "9 13 47",
+   "file_time": "",
+   "book": "53",
+   "page": "355",
+   "remarks": "Parts 2 SW/4 of Sec 11, Blk 36, Twp 1-So."
+  },
+  {
+   "grantee": "McReynolds, Jr., H. M.",
+   "grantor": "W M Hittson etux",
+   "kind": "Rel V.L.",
+   "inst_date": "10 18 47",
+   "file_date": "10 25 47",
+   "file_time": "",
+   "book": "53",
+   "page": "393",
+   "remarks": "W 58 ft lots 15 & 16 & W 1/2 lot 14 Blk 35 Stanton"
+  },
+  {
+   "grantee": "McReynolds, Sr., H. M.",
+   "grantor": "C. E. Barker et ux",
+   "kind": "W.D.",
+   "inst_date": "11 5 47",
+   "file_date": "11 5 47",
+   "file_time": "",
+   "book": "54",
+   "page": "1445",
+   "remarks": "W 58 ft lots 15 & 16 & W 1/2 lot 14 Blk 35 Stanton"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTEES - Martin County, Texas. Entries are slightly misaligned between name lines and date lines; the date and description fields were matched by best reading. Handwriting is partly illegible in the property descriptions (rows 3-4). Page has a section tab on the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 609,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

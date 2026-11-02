@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 221,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lamey, et ux, J S",
+   "grantor": "The Ohio Oil Co",
+   "kind": "Rel O&L",
+   "inst_date": "10 27 52",
+   "file_date": "11 28 52",
+   "file_time": "",
+   "book": "24",
+   "page": "109",
+   "remarks": "NW/4, Sec 11, B-37, T-1S"
+  },
+  {
+   "grantee": "LaBeff, A.C.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "12 22 52",
+   "file_date": "12 29 52",
+   "file_time": "",
+   "book": "68",
+   "page": "38",
+   "remarks": "SW/4, Sec 48, B-36, T-2N"
+  },
+  {
+   "grantee": "Lamm, A. D.",
+   "grantor": "Jake L Hanson",
+   "kind": "Assign",
+   "inst_date": "3 7 53",
+   "file_date": "5 18 53",
+   "file_time": "",
+   "book": "24",
+   "page": "237",
+   "remarks": "University Lands SE4, Sec 12, B-7; 160 acres"
+  },
+  {
+   "grantee": "Lamb, et ux, J. B.",
+   "grantor": "R. M. Henderson, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 14 56",
+   "file_date": "3 20 56",
+   "file_time": "",
+   "book": "73",
+   "page": "561",
+   "remarks": "Lot 4, B-3, Park Place Addn."
+  },
+  {
+   "grantee": "Laird, et ux, William V.",
+   "grantor": "Edgar Stanleyfor, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 10 56",
+   "file_date": "4 12 56",
+   "file_time": "",
+   "book": "74",
+   "page": "41",
+   "remarks": "Sec 39 & 46, B-36, T-2N"
+  },
+  {
+   "grantee": "Latty, Billy Joe",
+   "grantor": "Marshall A. Yates, et ux",
+   "kind": "Con. of Sale & Purchase",
+   "inst_date": "9 3 58",
+   "file_date": "10 30 58",
+   "file_time": "",
+   "book": "78",
+   "page": "478",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langston, O.E.",
+   "grantor": "Wayne Chandler, Jr.",
+   "kind": "W.D.",
+   "inst_date": "1 15 60",
+   "file_date": "2 1 60",
+   "file_time": "",
+   "book": "81",
+   "page": "315",
+   "remarks": "NE1/4 Sec 3, B-36, T-3N"
+  },
+  {
+   "grantee": "LaFore, W. Watson",
+   "grantor": "Bruce C. McKargue",
+   "kind": "Roy D.",
+   "inst_date": "4 5 61",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "450",
+   "remarks": "Sec 34, B-36, T-3N; 643 acres"
+  },
+  {
+   "grantee": "Lake, Louise",
+   "grantor": "Great Western Drilling Co., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "4 13 61",
+   "file_date": "5 26 61",
+   "file_time": "",
+   "book": "33",
+   "page": "576",
+   "remarks": "NW1/4 Sec 40, B-37, T-1N; 168 acres"
+  },
+  {
+   "grantee": "Lake, Louise",
+   "grantor": "Great Western Drilling Co., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "4 13 61",
+   "file_date": "5 26 61",
+   "file_time": "",
+   "book": "33",
+   "page": "578",
+   "remarks": "NE1/4 Sec 40, B-37, T-1N; 168 acres"
+  },
+  {
+   "grantee": "Lake, Louise",
+   "grantor": "Great Western Drilling Co., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "4 13 61",
+   "file_date": "5 26 61",
+   "file_time": "",
+   "book": "33",
+   "page": "580",
+   "remarks": "SE1/4 Sec 40, B-37, T-1N; 168 acres"
+  },
+  {
+   "grantee": "Lake, Charles L, Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "8 20 56",
+   "file_date": "7 12 61",
+   "file_time": "",
+   "book": "85",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laird, et ux, William V.",
+   "grantor": "J. E. Jones, administrator",
+   "kind": "W.D.",
+   "inst_date": "8 16 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "86",
+   "page": "16",
+   "remarks": "Lots 3-4, B-5, Belvue Addn."
+  },
+  {
+   "grantee": "Laird, et al, W. V.",
+   "grantor": "J. H. Pinkston, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 10 61",
+   "file_date": "8 22 61",
+   "file_time": "",
+   "book": "86",
+   "page": "58",
+   "remarks": "Lot 19, B-41, Stanton"
+  },
+  {
+   "grantee": "Lamb, et al, O. R.",
+   "grantor": "Harve W. Mayfield",
+   "kind": "Partial assign O&G L",
+   "inst_date": "10 24 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "413",
+   "remarks": "NW1/4 Sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Lamb, et al, O. R.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign O&G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "see record"
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). No file time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1817,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

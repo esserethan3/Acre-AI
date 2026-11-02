@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 196,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mcmillan, J. E.",
+   "grantor": "Daisy O'Connor",
+   "kind": "W D",
+   "inst_date": "Jan 6 1936",
+   "file_date": "Jan 13 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "451",
+   "remarks": "Lots 7-8-9-10-11 Blk 89 Stanton"
+  },
+  {
+   "grantee": "Miller, Nicholas",
+   "grantor": "Belton T. Hill",
+   "kind": "Ex Deed",
+   "inst_date": "Apr 11 1936",
+   "file_date": "June 29 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "186",
+   "remarks": "W\u00bd Lots 6-7-8-9-10 Blk 1 North Stanton"
+  },
+  {
+   "grantee": "Milligan, W. H.",
+   "grantor": "Nicholas Miller",
+   "kind": "W D",
+   "inst_date": "Oct 19 1936",
+   "file_date": "Apr 24 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "293",
+   "remarks": "Lots 9-10 Blk 28 Stanton"
+  },
+  {
+   "grantee": "Missionary Society of Oblate Fathers",
+   "grantor": "Robert E. Lucey",
+   "kind": "W D",
+   "inst_date": "Aug 7 1936",
+   "file_date": "Dec 10 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "372",
+   "remarks": ""
+  },
+  {
+   "grantee": "Miller, Mrs. Mamie",
+   "grantor": "Woodley Petro Co",
+   "kind": "Rel",
+   "inst_date": "Nov 10 1936",
+   "file_date": "Jan 1 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, Nicholas",
+   "grantor": "J W Wells",
+   "kind": "W D",
+   "inst_date": "Jan 6 1937",
+   "file_date": "Jan 6 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "417",
+   "remarks": "Lots 4-5-6 Stokes Addn"
+  },
+  {
+   "grantee": "Miller, Mrs Mamie et al",
+   "grantor": "J E B Boone et al",
+   "kind": "Rel",
+   "inst_date": "Dec 31 1936",
+   "file_date": "Jan 29 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "476",
+   "remarks": "SW\u00bc of SW\u00bc Sec 22 Blk 36-1S"
+  },
+  {
+   "grantee": "Mills, Mrs Meddie",
+   "grantor": "Mit Yater et ux",
+   "kind": "W D",
+   "inst_date": "Dec 3 1936",
+   "file_date": "Apr 13 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "85",
+   "remarks": "Pt Sec 14-36"
+  },
+  {
+   "grantee": "Missionary Baptist Church",
+   "grantor": "W C Mattingly",
+   "kind": "W D",
+   "inst_date": "Feb 13 1937",
+   "file_date": "Apr 14 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "90",
+   "remarks": "Pt W\u00bd Sec 14-39-2-N"
+  },
+  {
+   "grantee": "Miller, H.",
+   "grantor": "Joe Pandexter",
+   "kind": "Tr Lien",
+   "inst_date": "Jan 12 1937",
+   "file_date": "May 11 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "224",
+   "remarks": "E\u00bd Sec 18 35-1N"
+  },
+  {
+   "grantee": "Mitchell, L. M.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "May 12 1937",
+   "file_date": "May 17 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "264",
+   "remarks": "W\u00bd Sec 6-35-1N"
+  },
+  {
+   "grantee": "Miller, Nicholas",
+   "grantor": "F W Herrington",
+   "kind": "W D",
+   "inst_date": "Jan 30 1937",
+   "file_date": "May 31 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "288",
+   "remarks": "N\u00bd NW\u00bc Sec 10-36-1N"
+  },
+  {
+   "grantee": "Miller, J. D.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "6 23 37",
+   "file_date": "6 29 37",
+   "file_time": "",
+   "book": "42",
+   "page": "133",
+   "remarks": "Sec 22 Blk 35-3N"
+  },
+  {
+   "grantee": "Miller, J. D.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "6 20 37",
+   "file_date": "6 29 37",
+   "file_time": "",
+   "book": "42",
+   "page": "132",
+   "remarks": "SE\u00bc Sec 13 Blk 37-3N"
+  },
+  {
+   "grantee": "Miller, W. N.",
+   "grantor": "Tidewater Asso Oil Co",
+   "kind": "Rel",
+   "inst_date": "9 2 37",
+   "file_date": "9 9 37",
+   "file_time": "",
+   "book": "42",
+   "page": "334",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, W. M.",
+   "grantor": "A. R. Johnston Ex",
+   "kind": "Ex",
+   "inst_date": "9 19 37",
+   "file_date": "11 16 37",
+   "file_time": "",
+   "book": "42",
+   "page": "358",
+   "remarks": "NE\u00bc of SE\u00bc Sec 20 Blk 36-1N"
+  },
+  {
+   "grantee": "Milliken, Chester H. et al",
+   "grantor": "Harris Anderson Corp Assn",
+   "kind": "Assn",
+   "inst_date": "12 21 37",
+   "file_date": "11 10 37",
+   "file_time": "",
+   "book": "42",
+   "page": "577",
+   "remarks": "SE\u00bc of SE\u00bc Sec 2 Blk 36 Twp 1S"
+  },
+  {
+   "grantee": "Milliken, Chester H. et al",
+   "grantor": "Harris Anderson Corp Assn",
+   "kind": "Assn",
+   "inst_date": "12 21 37",
+   "file_date": "",
+   "file_time": "",
+   "book": "42",
+   "page": "576",
+   "remarks": "E\u00bd of SW\u00bc Sec 10 Blk 35 Twp 1S"
+  },
+  {
+   "grantee": "Miller, O. L.",
+   "grantor": "G. R. Johnson",
+   "kind": "R.O.W.",
+   "inst_date": "2 9 38",
+   "file_date": "2 16 38",
+   "file_time": "",
+   "book": "44",
+   "page": "19-20",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 7 of General Index to Deeds Grantees, Martin County, Texas. Handwriting is difficult. Transcription is partial: only the first part of the page is given and the later rows were not transcribed. Some lines may be struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2096,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 138,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R.C. McCarter",
+   "grantor": "Falls, C.G. Trustee",
+   "kind": "Special W.D.",
+   "inst_date": "5 27 29",
+   "file_date": "11 15 63",
+   "file_time": "",
+   "book": "94",
+   "page": "15",
+   "remarks": "W/2 of NW/4 + SE/4 sec 2, B-37, T-1S"
+  },
+  {
+   "grantee": "Mrs. Clarie M. McCarter",
+   "grantor": "Falls, C.G. Trustee",
+   "kind": "Special W.D.",
+   "inst_date": "5 7 29",
+   "file_date": "11 15 63",
+   "file_time": "",
+   "book": "94",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Esther Sweat, etal",
+   "grantor": "Fagan, etal, Opal",
+   "kind": "Division of Partnership Property",
+   "inst_date": "12 8 64",
+   "file_date": "2 13 65",
+   "file_time": "",
+   "book": "97",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urban Renewal Agency of the City of Stanton, Texas",
+   "grantor": "Fahrlender, etal, Guyrene",
+   "kind": "W.D.",
+   "inst_date": "9 29 66",
+   "file_date": "11 28 66",
+   "file_time": "",
+   "book": "104",
+   "page": "106",
+   "remarks": "Lot 12, Blk 81, O.T. Stanton"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas, page number 13. Cottco Universal Index form. The rest of the page is blank. The grantor surname for row 2 is a ditto of Falls and given name ditto of C.G. Trustee.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 547,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 105,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe oil co.",
+   "grantor": "Driver, Est. of W.C. decd",
+   "kind": "Subord. agree.",
+   "inst_date": "12 2 69",
+   "file_date": "1 14 70",
+   "file_time": "",
+   "book": "123",
+   "page": "36K",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H.C. Montgomery",
+   "grantor": "Driver, Est. of H.C., decd, by Exec.",
+   "kind": "Subord. Agree.",
+   "inst_date": "4 1 70",
+   "file_date": "4 16 70",
+   "file_time": "",
+   "book": "125",
+   "page": "434",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynn E. Foster",
+   "grantor": "Driver, Est. of H.C., dec'd, by Exec.",
+   "kind": "Sub. Agre.",
+   "inst_date": "5 29 70",
+   "file_date": "6 29 70",
+   "file_time": "",
+   "book": "127",
+   "page": "396",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynn E. Foster",
+   "grantor": "Driver, et al, Est. of H.C., decd, by Indep. Exec.",
+   "kind": "Sub. Agre.",
+   "inst_date": "5 29 70",
+   "file_date": "7 20 70",
+   "file_time": "",
+   "book": "128",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale Investment Co.",
+   "grantor": "Drisco, et al, Phillip B.",
+   "kind": "OG+M L",
+   "inst_date": "5 1 70",
+   "file_date": "8 7 70",
+   "file_time": "",
+   "book": "128",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Natl Bank, et al",
+   "grantor": "Drennon, et al, Ruth",
+   "kind": "Rental Div. Order",
+   "inst_date": "5 - 70",
+   "file_date": "9 16 70",
+   "file_time": "",
+   "book": "129",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western States Producing Co.",
+   "grantor": "Drassoc, et al, Angelo",
+   "kind": "Assign.",
+   "inst_date": "11 - 70",
+   "file_date": "12 17 70",
+   "file_time": "",
+   "book": "131",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western States Producing Co.",
+   "grantor": "Drassoc, et al, Angelo",
+   "kind": "Assign.",
+   "inst_date": "11 30 70",
+   "file_date": "3 16 71",
+   "file_time": "",
+   "book": "134",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western States Producing Co.",
+   "grantor": "Drassoc, et al, Angelo",
+   "kind": "Assign.",
+   "inst_date": "10 23 70",
+   "file_date": "3 23 71",
+   "file_time": "",
+   "book": "136",
+   "page": "389",
+   "remarks": "See Record; small mark 'As:' near filing date"
+  },
+  {
+   "grantee": "H.C. Kimball",
+   "grantor": "Driver, et al, Est. of H.C., by Ind. Exec.",
+   "kind": "Subord. Agree.",
+   "inst_date": "1 29 71",
+   "file_date": "5 21 71",
+   "file_time": "",
+   "book": "136",
+   "page": "338",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale Investment Co.",
+   "grantor": "Driscoll, Edward J.",
+   "kind": "OG&M L",
+   "inst_date": "8 17 70",
+   "file_date": "8 17 71",
+   "file_time": "",
+   "book": "138",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western States Producing Co.",
+   "grantor": "Drassoc, Angelo",
+   "kind": "Partial Assign.",
+   "inst_date": "8 13 71",
+   "file_date": "8 17 71",
+   "file_time": "",
+   "book": "138",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wayne Cook, et ux",
+   "grantor": "Driscoll, et al, Stephen Edward Trust No. 718, by Trustee",
+   "kind": "M.D.",
+   "inst_date": "5 11 72",
+   "file_date": "5 11 72",
+   "file_time": "",
+   "book": "143",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wayne Cook, et ux",
+   "grantor": "Driscoll, et al, David Michael Trust No. 719, by Trustee",
+   "kind": "M.D.",
+   "inst_date": "5 11 72",
+   "file_date": "5 11 72",
+   "file_time": "",
+   "book": "143",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E.B. Holcomb, et al",
+   "grantor": "Drassoc, Angelo",
+   "kind": "Release",
+   "inst_date": "8 24 72",
+   "file_date": "9 19 72",
+   "file_time": "",
+   "book": "145",
+   "page": "146",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73 of Direct General Index to Deeds, Martin County, Texas. Grantor names Dri-/Dra-. Description column says 'See Record' on all lines. Several surnames (Drassoc/Drasson) and kinds are hard to read. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1628,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

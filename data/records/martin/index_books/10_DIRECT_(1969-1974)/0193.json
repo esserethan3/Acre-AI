@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 193,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Hotchett, Louida, Dec'd",
+   "kind": "Est. Tax Closing Ltr",
+   "inst_date": "3 8 73",
+   "file_date": "4 18 73",
+   "file_time": "",
+   "book": "147",
+   "page": "805",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company, a Delaware corporation",
+   "grantor": "Haynes, Philip V.",
+   "kind": "Easement",
+   "inst_date": "5 12 73",
+   "file_date": "5 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Venture",
+   "grantor": "Hazlewood, et al, L.C.",
+   "kind": "Rel. of Prod. Pay.",
+   "inst_date": "11 30 72",
+   "file_date": "6 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Venture",
+   "grantor": "Hazlewood, et al, Roscoe",
+   "kind": "Rel. of Prod. Pay.",
+   "inst_date": "11 30 72",
+   "file_date": "6 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Venture",
+   "grantor": "Hazlewood, et al, O.C.",
+   "kind": "Rel. of Prod. Pay.",
+   "inst_date": "11 30 72",
+   "file_date": "6 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Venture",
+   "grantor": "Hazlewood, et al, L.B.",
+   "kind": "Rel. of Prod. Pay.",
+   "inst_date": "11 30 72",
+   "file_date": "6 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Hazlewood, et al, Robert",
+   "kind": "Easement",
+   "inst_date": "7 26 73",
+   "file_date": "7 30 73",
+   "file_time": "",
+   "book": "149",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. E. Hanson, et al",
+   "grantor": "Haynes, et ux, Philip V.",
+   "kind": "M.D.",
+   "inst_date": "7 31 73",
+   "file_date": "8 3 73",
+   "file_time": "",
+   "book": "149",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bob Deavenport",
+   "grantor": "Hayden, et ux, Dale Howard",
+   "kind": "W D",
+   "inst_date": "8 30 73",
+   "file_date": "10 8 73",
+   "file_time": "",
+   "book": "150",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Company",
+   "grantor": "Haynes, C. Phillip",
+   "kind": "Assign.",
+   "inst_date": "9 24 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "71",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Columns also include Description of Land (all 'See Record') and No. of Acres (blank). No filing time column on page. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1082,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

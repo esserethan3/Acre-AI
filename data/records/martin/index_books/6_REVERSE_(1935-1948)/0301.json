@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 301,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Talbot, A. G.",
+   "grantor": "Harris-Anderson",
+   "kind": "Assn",
+   "inst_date": "7 7 38",
+   "file_date": "7 8 38",
+   "file_time": "",
+   "book": "5",
+   "page": "39",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Talbot, A. G.",
+   "grantor": "Harris-Anderson",
+   "kind": "Assn",
+   "inst_date": "7 7 38",
+   "file_date": "7 8 38",
+   "file_time": "",
+   "book": "5",
+   "page": "40",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Talbot, A. G.",
+   "grantor": "W. D. Anderson",
+   "kind": "Assn",
+   "inst_date": "7 7 38",
+   "file_date": "7 8 38",
+   "file_time": "",
+   "book": "5",
+   "page": "41",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Taylor, H. F.",
+   "grantor": "A. R. Johnston et ux",
+   "kind": "Rel. V.L.",
+   "inst_date": "1 11 39",
+   "file_date": "1 17 39",
+   "file_time": "",
+   "book": "43",
+   "page": "579",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Taylor, H. F.",
+   "grantor": "A. R. Johnston",
+   "kind": "Rel.",
+   "inst_date": "10 11 41",
+   "file_date": "10 23 41",
+   "file_time": "",
+   "book": "46",
+   "page": "378-79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, W. J.",
+   "grantor": "J. N. Thomas",
+   "kind": "W.D.",
+   "inst_date": "8 10 43",
+   "file_date": "8 13 43",
+   "file_time": "",
+   "book": "49",
+   "page": "193-4",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Taylor, C. M.",
+   "grantor": "K. M. Regan",
+   "kind": "Min D",
+   "inst_date": "7 13 43",
+   "file_date": "8 16 43",
+   "file_time": "",
+   "book": "49",
+   "page": "423",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Taylor, Mrs. Nora",
+   "grantor": "Fannie Graves Exter",
+   "kind": "J.C.D.",
+   "inst_date": "10 25 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "50",
+   "page": "436",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Taylor, Mrs. Nora",
+   "grantor": "H. E. Munn",
+   "kind": "J.C.D.",
+   "inst_date": "7 25 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "50",
+   "page": "487",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Taylor, Mrs. Nora",
+   "grantor": "Lula Bougan",
+   "kind": "J.C.D.",
+   "inst_date": "10 16 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "50",
+   "page": "489",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Tate, J. V.",
+   "grantor": "Mrs. Lela T. Egell-widow",
+   "kind": "Trans. V.L.",
+   "inst_date": "9 14 46",
+   "file_date": "9 53 46",
+   "file_time": "",
+   "book": "52",
+   "page": "323-324",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 17, General Index to Deeds \u2013 Grantees, Martin County, Texas. Surnames Talbot/Taylor/Tate. Some handwriting and dates are uncertain (e.g. the W. J. Taylor line also has a marginal 'James W. J.' entry; file dates on the last rows are hard to read).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1148,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

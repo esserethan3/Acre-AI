@@ -1,0 +1,20 @@
+# The versions the statewide intake and the suites ran on (Python 3.11.15).
+# Pinned so a re-run reproduces the same geometry answers: shapely's tree
+# predicates, pyproj's datum grids and rasterio's GDAL all move between minors.
+numpy==2.4.6
+shapely==2.1.2
+pyproj==3.7.2
+pyogrio==0.13.0
+rasterio==1.4.4
+openpyxl==3.1.5
+PyYAML==6.0.1
+scipy==1.17.1
+pyshp==3.1.6            # StratMap shapefile converter (platform/etl/stratmap_convert.py); pure Python, no GDAL
+pillow==12.3.0            # the aerial: the parcel-sized circle, the outline and the caption drawn on the NAIP window
+requests==2.34.2          # TWDB's SSRS viewer (build_gw_pumpage.py, build_water_use_sources.py): the twdb refresh job failed without it
+access-parser==0.0.6      # BRACS's Access database (build_bracs.py): the bracs refresh job failed without it. An sdist only;
+                          # pip's isolated build (the runners, any venv) builds it. Debian's patched system setuptools does not
+construct==2.10.70        # access-parser's two needs, pinned here so the runners' stack is the one the store was built on
+tabulate==0.10.0
+pyarrow==25.0.1           # the GWDB tables (build_gwdb.py, the county coverage, BRACS's GWDB marks, the recorder wells'
+                          # GWDB count): the levels refresh wrote "not read: No module named 'pyarrow'" without it (round 8, step 75)

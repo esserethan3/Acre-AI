@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 163,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "George Wolcott Knox",
+   "grantor": "Knox, et vir, Kitta Belle Wolcott",
+   "kind": "Assignment",
+   "inst_date": "5 4 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "54",
+   "page": "487",
+   "remarks": "N/2 Sec 5, Blk 38, T-1N"
+  },
+  {
+   "grantee": "E. W. Anquish",
+   "grantor": "Klapproth, etal, Chas. L.",
+   "kind": "Assigns O&GL",
+   "inst_date": "5 26 48",
+   "file_date": "6 5 48",
+   "file_time": "",
+   "book": "14",
+   "page": "220",
+   "remarks": "N/2 Sec 26, Blk 36, T-1S less a 5 A. tract of NE cor of; NE/4"
+  },
+  {
+   "grantee": "Placid Oil Co.",
+   "grantor": "Knight, et al, Sam H.",
+   "kind": "O,G+ML",
+   "inst_date": "7 2 48",
+   "file_date": "9 1 48",
+   "file_time": "",
+   "book": "14",
+   "page": "573",
+   "remarks": "Sec 10, Blk 36, T-3-N.; 640"
+  },
+  {
+   "grantee": "Juan Rodriguez",
+   "grantor": "Knightstep, et ux, D. L.",
+   "kind": "W.D.",
+   "inst_date": "11 28 49",
+   "file_date": "11 29 49",
+   "file_time": "",
+   "book": "57",
+   "page": "12",
+   "remarks": "NW/4 Sec 34, Blk A, B+C Sur."
+  },
+  {
+   "grantee": "Warren Oil Corp",
+   "grantor": "Knox, George Wolcott",
+   "kind": "O,G+ML",
+   "inst_date": "9 5 50",
+   "file_date": "9 22 50",
+   "file_time": "",
+   "book": "19",
+   "page": "320",
+   "remarks": "N/2, Sec 5, B-38, T-1N; 320"
+  },
+  {
+   "grantee": "Wm. C. Lidtke Jr.",
+   "grantor": "Klucker, etal, Frank C.",
+   "kind": "O,G+ML",
+   "inst_date": "9 6 50",
+   "file_date": "10 9 50",
+   "file_time": "",
+   "book": "19",
+   "page": "411",
+   "remarks": "Sec 43, B-37, T-1N"
+  },
+  {
+   "grantee": "Frank C. Klucker, etal",
+   "grantor": "Klucker, Eva",
+   "kind": "Copy of Probate Proceedings",
+   "inst_date": "9 21 50",
+   "file_date": "10 9 50",
+   "file_time": "",
+   "book": "59",
+   "page": "325",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wm. C. Lidtke, Jr.",
+   "grantor": "Klucker, etal, Frank C.",
+   "kind": "O,G+ML",
+   "inst_date": "11 3 50",
+   "file_date": "11 15 50",
+   "file_time": "",
+   "book": "19",
+   "page": "631",
+   "remarks": "26 2/3 ac of Sec 43, Blk 37, T-1N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Klucker, Frank C.",
+   "kind": "Affid",
+   "inst_date": "11 3 50",
+   "file_date": "11 15 50",
+   "file_time": "",
+   "book": "59",
+   "page": "547",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Knox, George W.",
+   "kind": "RWE",
+   "inst_date": "3 14 51",
+   "file_date": "3 16 51",
+   "file_time": "",
+   "book": "60",
+   "page": "596",
+   "remarks": "Sec 5, B-38, T-1N; 0+4"
+  },
+  {
+   "grantee": "Jess Bohon",
+   "grantor": "Klein, et al, Marian Williams",
+   "kind": "O+GL",
+   "inst_date": "5 7 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "480",
+   "remarks": "NE/4, Sec 28, B-35, T-1N; 1/6 cut in"
+  },
+  {
+   "grantee": "W. D. Stallings",
+   "grantor": "Klein, Mrs Marian W.",
+   "kind": "O,G+ML",
+   "inst_date": "7 2 51",
+   "file_date": "7 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "153",
+   "remarks": "SE/4, Sec 28, B-35, T-1N"
+  },
+  {
+   "grantee": "The Texas Company",
+   "grantor": "Knox, et ux, Richard H.",
+   "kind": "O,G+ML",
+   "inst_date": "11 1 51",
+   "file_date": "12 5 51",
+   "file_time": "",
+   "book": "23",
+   "page": "340",
+   "remarks": "Several tracts, See records"
+  }
+ ],
+ "notes": "Page 91, Direct General Index to Deeds, Martin County, Texas. Handwritten; some entries are hard to read. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1496,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

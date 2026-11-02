@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 274,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mobil Oil Corporation",
+   "grantor": "Love, etal, Ina",
+   "kind": "O,G+M L",
+   "inst_date": "3 29 68",
+   "file_date": "5 18 68",
+   "file_time": "",
+   "book": "113",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corporation",
+   "grantor": "Lowill, Elwanda",
+   "kind": "Subord.",
+   "inst_date": "4 23 68",
+   "file_date": "5 18 68",
+   "file_time": "",
+   "book": "113",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Long, etal, Irene (Est. William Vigil brothers, Dec'd)",
+   "kind": "Affid.",
+   "inst_date": "11 14 68",
+   "file_date": "11 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "45",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13 at top left. Heading: Direct General Index to Deeds, Martin County, Texas (Cotco Universal Index). Columns include Description of Land or Addition and No. of Acres or Lot & Blk, which are blank except for 'See Record' in the description column. Only three entries; the rest of the page is blank. Handwriting is hard to read, so some surnames (Love/Lowill) and the kind of the first entry are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 452,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

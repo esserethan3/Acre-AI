@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 109,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hankins, et ux, Jack W.",
+   "grantor": "Charles Sebastian, Jr. et ux",
+   "kind": "W.D.",
+   "inst_date": "3 5 91",
+   "file_date": "3 22 91",
+   "file_time": "",
+   "book": "4",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haney, et al, Jolene, Trustee",
+   "grantor": "Robert B Snell, Exec; Trustee, et al",
+   "kind": "Deed of Distribution",
+   "inst_date": "3 28 91",
+   "file_date": "4 22 91",
+   "file_time": "",
+   "book": "5",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamblen, Jr., Decd, W. P.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "8 27 90",
+   "file_date": "5 7 91",
+   "file_time": "",
+   "book": "5",
+   "page": "610",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanson, et al, B.E.",
+   "grantor": "Dennis Sledge, A-I-F, et al",
+   "kind": "Release of O&GL",
+   "inst_date": "5 22 91",
+   "file_date": "5 23 91",
+   "file_time": "",
+   "book": "6",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harrell, Carroll",
+   "grantor": "Frank's Steam Clean Carpet Care, Inc.",
+   "kind": "Release of Judgment Lien",
+   "inst_date": "6 15 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamblen, Deceased, Wylma B.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "8 28 90",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanway, et al, Ray, Sub. Trustee",
+   "grantor": "Small Business Administration (In Re: Danny Neil Fryar, et ux)",
+   "kind": "Removal of Trustee Appt Sub. Trt.",
+   "inst_date": "8 1 91",
+   "file_date": "8 8 91",
+   "file_time": "",
+   "book": "8",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, et al, Mildred L., Trustee",
+   "grantor": "Mildred L. Hamilton",
+   "kind": "Trust Transfer Deed",
+   "inst_date": "9 5 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton Family Trust of 8-1-85, et al (a voluntary express Trust dated 6-8-89)",
+   "grantor": "Mildred L. Hamilton",
+   "kind": "Trust Transfer Deed",
+   "inst_date": "9 5 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley, Deceased, William L.",
+   "grantor": "In Re: Estate of",
+   "kind": "Ex. Copy of Prob. Proceed.",
+   "inst_date": "9 17 91",
+   "file_date": "9 26 91",
+   "file_time": "",
+   "book": "10",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamby, Lanny",
+   "grantor": "Sharp Image Energy, Inc.",
+   "kind": "Assign O/R Int.",
+   "inst_date": "1 29 92",
+   "file_date": "2 3 92",
+   "file_time": "",
+   "book": "14",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanson, Gerald",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "5 12 92",
+   "file_date": "8 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanson, et al, Betty Jo",
+   "grantor": "Southland Royalty Co., et al",
+   "kind": "Cars Rel O&GL",
+   "inst_date": "9 29 92",
+   "file_date": "9 30 92",
+   "file_time": "",
+   "book": "22",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanson, et al, B.E.",
+   "grantor": "Southland Royalty Co., et al",
+   "kind": "Cars. Rel O&GL",
+   "inst_date": "9 29 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, Alleve Long, Indiv & Ind Exec",
+   "grantor": "Robert Dickson, AIF, et al",
+   "kind": "Release OG&ML",
+   "inst_date": "10 19 92",
+   "file_date": "11 17 92",
+   "file_time": "",
+   "book": "23",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, et al, Cecil L.",
+   "grantor": "Cecil L. Hamilton, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "11 10 92",
+   "file_date": "11 23 92",
+   "file_time": "",
+   "book": "24",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, et al, Robert Allen",
+   "grantor": "Cecil L. Hamilton, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "11 10 92",
+   "file_date": "11 23 92",
+   "file_time": "",
+   "book": "24",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, Cecil L.",
+   "grantor": "Dorothy Hamilton Davis, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "11 14 92",
+   "file_date": "12 3 92",
+   "file_time": "",
+   "book": "24",
+   "page": "88",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 53, Reverse General Index to Official Public Records, Martin County, Texas. Columns: Description of Land (all 'See Record'), No. of Acres blank. No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2024,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

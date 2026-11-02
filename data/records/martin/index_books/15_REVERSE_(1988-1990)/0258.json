@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 258,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Meyer Trust Agreement, dated 7-23-68, Eula, et al",
+   "grantor": "First Nat'l Bank of Colorado Springs, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "11 21 89",
+   "file_date": "3 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Merchant, et al, Richard C.",
+   "grantor": "C.S. Adkins, Jr., et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 89",
+   "file_date": "4 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Merritt, et al, Carolyn Perkins Shriner, Trustee",
+   "grantor": "Beth Brandeberry, Executor, et al",
+   "kind": "Deed in Dist of Real Prop.",
+   "inst_date": "4 10 89",
+   "file_date": "4 20 90",
+   "file_time": "",
+   "book": "319",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Messenbaugh, Joseph F., III, M.D.",
+   "grantor": "Pentex Resources, Inc.",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "1 1 90",
+   "file_date": "7 9 90",
+   "file_time": "",
+   "book": "321",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Messenbaugh, et al, Joseph F., III",
+   "grantor": "Pentex Resources, Inc., et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "1 1 90",
+   "file_date": "7 25 90",
+   "file_time": "",
+   "book": "321",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Merrill, Deceased, Pauline R.",
+   "grantor": "In Re: Estate Of",
+   "kind": "Ck Probate Proceeding",
+   "inst_date": "7 23 90",
+   "file_date": "7 30 90",
+   "file_time": "",
+   "book": "321",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Messenbaugh, III, M.D., Joseph F.",
+   "grantor": "Pentex Land Co.",
+   "kind": "Mineral Deed",
+   "inst_date": "8 10 90",
+   "file_date": "8 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, R.B. (Dorothy Campbell)",
+   "grantor": "In Re: Blair Energy Inc., Edgar Blair",
+   "kind": "Affid of Non-Compliance etc",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Messer, et al, D.N., A.I.F.",
+   "grantor": "Chevron U.S.A., Inc., et al",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "10 1 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, R.B.",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign O&GL",
+   "inst_date": "11 29 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Messer, et al, D.N., A.I.F.",
+   "grantor": "Chevron U.S.A., Inc., et al",
+   "kind": "Corr. Assign & BOS",
+   "inst_date": "11 1 90",
+   "file_date": "11 16 90",
+   "file_time": "",
+   "book": "324",
+   "page": "467",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee index; the 'See Record' entries sit in the Description of Land column. The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1312,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 469,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "TCW Management Co, a Nevada Corp, et al",
+   "grantor": "Costex Resources Inc, et al",
+   "kind": "Conv of O/R Roy",
+   "inst_date": "10 13 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "TCW Commingled Debt Roy Fund I, et al",
+   "grantor": "Costex Resources Inc, et al",
+   "kind": "Conv of O/R Roy",
+   "inst_date": "10 25 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "TCW Management Co, a Nevada Corp, et al",
+   "grantor": "Costex Resources Inc, et al",
+   "kind": "Conv of O/R Roy",
+   "inst_date": "10 25 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co",
+   "grantor": "Love Oil Co Inc",
+   "kind": "Assign",
+   "inst_date": "11 1 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "TCW Commingled Debt Roy Fund I, et al",
+   "grantor": "Costex Resources Inc, et al",
+   "kind": "Conv of O/R",
+   "inst_date": "12 11 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "TCW Management Co, et al",
+   "grantor": "Costex Resources Inc, et al",
+   "kind": "Conv of O/R",
+   "inst_date": "12 11 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "575",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surname/given columns are run together; the 'Description of Land' column says 'See Record' and is placed in remarks. No file time column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 727,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

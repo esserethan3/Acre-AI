@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 383,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Takamure, etal, Robert K.",
+   "grantor": "B J A Oil Producers, etal",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbot, et al, A.G.",
+   "grantor": "Adobe Oil Company",
+   "kind": "Assign. O.R.",
+   "inst_date": "2 17 75",
+   "file_date": "2 27 75",
+   "file_time": "",
+   "book": "160",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, etal, Bobbye C.",
+   "grantor": "Patricia Jo Beckham Puckett",
+   "kind": "Rel. V.L.",
+   "inst_date": "1 28 76",
+   "file_date": "2 2 76",
+   "file_time": "",
+   "book": "166",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, et al, Betty Ann",
+   "grantor": "Patricia Jo Beckham Puckett",
+   "kind": "Rel. V.L.",
+   "inst_date": "1 21 76",
+   "file_date": "2 2 76",
+   "file_time": "",
+   "book": "166",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tarango, Felix",
+   "grantor": "R. W. Shislip",
+   "kind": "W.D.",
+   "inst_date": "4 7 76",
+   "file_date": "4 8 76",
+   "file_time": "",
+   "book": "167",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbot, etal, A.G.",
+   "grantor": "Adobe Oil + Gas Corp.",
+   "kind": "Assgn. OR",
+   "inst_date": "11 15 76",
+   "file_date": "12 14 76",
+   "file_time": "",
+   "book": "171",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, Larry",
+   "grantor": "Alvis V. Glaze, etal",
+   "kind": "W.D.",
+   "inst_date": "12 6 76",
+   "file_date": "12 28 76",
+   "file_time": "",
+   "book": "171",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, Larry",
+   "grantor": "Alvis V. Glaze, etal",
+   "kind": "W.D.",
+   "inst_date": "12 6 76",
+   "file_date": "12 28 76",
+   "file_time": "",
+   "book": "171",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbot, Jean",
+   "grantor": "A. G. Talbot",
+   "kind": "Assigns. OR inter.",
+   "inst_date": "3 17 77",
+   "file_date": "2 21 77",
+   "file_time": "",
+   "book": "129",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, etux, Larry",
+   "grantor": "First Baptist Church of Taylor, Texas, by Trustees, etal",
+   "kind": "W.D.",
+   "inst_date": "4 29 77",
+   "file_date": "5 11 77",
+   "file_time": "",
+   "book": "173",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tarango, etux, Manuel",
+   "grantor": "Mrs. Lewis Moore",
+   "kind": "QC Deed",
+   "inst_date": "9 13 77",
+   "file_date": "10 11 77",
+   "file_time": "",
+   "book": "175",
+   "page": "622",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, Larry K.",
+   "grantor": "Linda Gayle Taylor",
+   "kind": "QC Deed",
+   "inst_date": "11 30 77",
+   "file_date": "12 20 77",
+   "file_time": "",
+   "book": "176",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tate, etux, Newell W.",
+   "grantor": "A. H. Tate, etux",
+   "kind": "W.D.",
+   "inst_date": "8 28 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "276",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tatum, etal, Barbara Lyle",
+   "grantor": "Cal-Man Oil Co.",
+   "kind": "Partial Assign. O/R",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 27, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames beginning with T. Columns: description of land ('See Record'), acres blank. No file time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1468,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

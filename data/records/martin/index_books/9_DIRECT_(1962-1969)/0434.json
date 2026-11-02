@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 434,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tri-Service Drilling Co",
+   "grantor": "Trabaugh, et al, Allen K.",
+   "kind": "Assign. Oil Payment No. 82",
+   "inst_date": "10 22 61",
+   "file_date": "2 7 62",
+   "file_time": "",
+   "book": "87",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen K. Trabaugh, et al",
+   "grantor": "Trabaugh, et al, Allen K.",
+   "kind": "Assign. O+G L",
+   "inst_date": "10 23 61",
+   "file_date": "2 7 62",
+   "file_time": "",
+   "book": "87",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlton Beal",
+   "grantor": "Trabaugh, et al, Allen K.",
+   "kind": "Partial Assign.",
+   "inst_date": "2 1 62",
+   "file_date": "2 13 62",
+   "file_time": "",
+   "book": "87",
+   "page": "484",
+   "remarks": "S/2 NW/4 sec 25, N/2 sec 30, Blk 37 T 1S, N/2 sec 30, B-36 T 1S; 1080"
+  },
+  {
+   "grantee": "Myron Anderson",
+   "grantor": "Trabaugh, et al, Allen K.",
+   "kind": "Assign. Oil Payment #89",
+   "inst_date": "12 29 ?",
+   "file_date": "2 16 62",
+   "file_time": "",
+   "book": "87",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Domingo Guerra",
+   "grantor": "Trevino, et ux, Bill",
+   "kind": "W.D.",
+   "inst_date": "5 15 62",
+   "file_date": "5 19 62",
+   "file_time": "",
+   "book": "89",
+   "page": "112",
+   "remarks": "Port & Kerly Sevus; sec 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Curtis Harman, et al",
+   "grantor": "Trail, et al, R. J. Mrs.",
+   "kind": "Co Partnership Agreement",
+   "inst_date": "12 11 62",
+   "file_date": "12 21 62",
+   "file_time": "",
+   "book": "91",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Trail, et al, R. J. Mrs.",
+   "kind": "Ratification",
+   "inst_date": "3 5 63",
+   "file_date": "3 14 63",
+   "file_time": "",
+   "book": "92",
+   "page": "100",
+   "remarks": "SE/4 + W/2 of NE/4 sec 46, B-36, T-1N"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Trail, et al, R. J. Mrs.",
+   "kind": "Ratification + Stipulation",
+   "inst_date": "7 15 63",
+   "file_date": "8 15 63",
+   "file_time": "",
+   "book": "93",
+   "page": "242",
+   "remarks": ""
+  },
+  {
+   "grantee": "Caswel Minerals, Ltd.",
+   "grantor": "Trabaugh, et ux, Allen K.",
+   "kind": "Assign. Oil Payment No. 118",
+   "inst_date": "11 27 63",
+   "file_date": "12 12 63",
+   "file_time": "",
+   "book": "94",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caswel Minerals, Ltd.",
+   "grantor": "Trabaugh, et ux, Allen K.",
+   "kind": "Assign. Oil Payment No. 118-A",
+   "inst_date": "12 23 63",
+   "file_date": "1 3 64",
+   "file_time": "",
+   "book": "94",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caswel Minerals, Ltd.",
+   "grantor": "Trabaugh, et ux, Allen K.",
+   "kind": "Assign. Oil Payment No. 118-B",
+   "inst_date": "2 17 64",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "95",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. L. Turnbow, et ux",
+   "grantor": "Trabaugh, et al, Allen K.",
+   "kind": "Release",
+   "inst_date": "3 11 64",
+   "file_date": "3 27 64",
+   "file_time": "",
+   "book": "40",
+   "page": "241",
+   "remarks": "Labor 17, League 262, Borden C S Land"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Treadway, et al, A. C. (Est of Lee Emma Hull)",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "11 6 64",
+   "file_date": "11 12 64",
+   "file_time": "",
+   "book": "97",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myron Anderson",
+   "grantor": "Trabaugh, et ux, Allen K.",
+   "kind": "Assign. Oil Payment No. 137",
+   "inst_date": "12 24 64",
+   "file_date": "2 22 65",
+   "file_time": "",
+   "book": "98",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myron Anderson",
+   "grantor": "Trabaugh, et ux, Allen K.",
+   "kind": "Convey. Oil Payment No. 137-A",
+   "inst_date": "12 1 65",
+   "file_date": "12 27 65",
+   "file_time": "",
+   "book": "100",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlton Beal, et al",
+   "grantor": "Trabaugh, et al, Allen K.",
+   "kind": "Assign.",
+   "inst_date": "5 11 66",
+   "file_date": "6 23 66",
+   "file_time": "",
+   "book": "102",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hill, Jim (Est. of B.T. Hill, Heir and Est of Ada Lea Hill, deceased)",
+   "kind": "Proof of Heirships",
+   "inst_date": "7 26 66",
+   "file_date": "7 26 66",
+   "file_time": "",
+   "book": "102",
+   "page": "430",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co, Inc",
+   "grantor": "Tom, et al, Trustees, et al",
+   "kind": "O+G L",
+   "inst_date": "8 11 66",
+   "file_date": "10 25 66",
+   "file_time": "",
+   "book": "44",
+   "page": "57",
+   "remarks": "sec 22, Blk 37, T-1S; 640"
+  },
+  {
+   "grantee": "Petroleum Investors, Ltd.",
+   "grantor": "Trabaugh, et ux, Allen K.",
+   "kind": "Conveyance Prod. Payment No. 202",
+   "inst_date": "12 22 66",
+   "file_date": "12 29 66",
+   "file_time": "",
+   "book": "104",
+   "page": "335",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 37, Direct General Index to Deeds, Martin County, Texas. Lines marked 'Error' and struck through (See Page 35: Tom et al/Mattie, Irene; Urban Renewal Agency/City of Stanton 8 6 66, 102/587; Tom, Rufus/Leonard Brown 2 7 67 105/159 and 105/241) were omitted. The 'Error' line for Tom et al/Jim at 7 26 66 may be partly mixed; I included the Proof of Heirships line, which is not clearly struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2315,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

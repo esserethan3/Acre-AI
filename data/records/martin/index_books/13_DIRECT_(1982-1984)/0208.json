@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 208,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tamarack Petroleum Co. (Inc)",
+   "grantor": "Jackson, W.A.",
+   "kind": "O,G+M",
+   "inst_date": "2 4 82",
+   "file_date": "2 12 82",
+   "file_time": "",
+   "book": "214",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Jalonick, George W., III, Decd",
+   "kind": "C/C Probate",
+   "inst_date": "2 10 82",
+   "file_date": "3 5 82",
+   "file_time": "",
+   "book": "244",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Jackson, Georgia, Decd",
+   "kind": "C/C Probate",
+   "inst_date": "5 28 82",
+   "file_date": "6 2 82",
+   "file_time": "",
+   "book": "217",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Davis, et ux",
+   "grantor": "Jackson, et al Est of Georgia",
+   "kind": "W.D.",
+   "inst_date": "6 1 82",
+   "file_date": "6 9 82",
+   "file_time": "",
+   "book": "217",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David Vest",
+   "grantor": "James, et ux, Newlin C",
+   "kind": "W.D.",
+   "inst_date": "6 11 82",
+   "file_date": "6 15 82",
+   "file_time": "",
+   "book": "217",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Jackson, et al Est of Georgia, Decd",
+   "kind": "Affid.",
+   "inst_date": "6 3 82",
+   "file_date": "6 22 82",
+   "file_time": "",
+   "book": "218",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Virgie Novella Wade et al",
+   "grantor": "James, et vir, Lola L.",
+   "kind": "W.D.",
+   "inst_date": "9 21 82",
+   "file_date": "11 2 82",
+   "file_time": "",
+   "book": "221",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxward Exploration, Ltd., Series 2 et al",
+   "grantor": "James, et al, A. D., A-I-F",
+   "kind": "Partial Assgn O&G L.",
+   "inst_date": "12 - 82",
+   "file_date": "3 7 83",
+   "file_time": "",
+   "book": "225",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MTS Limited Partnership",
+   "grantor": "Jaudon, Carrie Mae",
+   "kind": "O&G M L",
+   "inst_date": "2 2 83",
+   "file_date": "5 13 83",
+   "file_time": "",
+   "book": "227",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MTS Limited Partnership",
+   "grantor": "Jaudon, Carrie Mae",
+   "kind": "Ratif + Rental Division Order",
+   "inst_date": "2 17 83",
+   "file_date": "5 13 83",
+   "file_time": "",
+   "book": "227",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southland Royalty Co., et al",
+   "grantor": "James, et al, A. D., A-I-F",
+   "kind": "O&G L",
+   "inst_date": "8 1 83",
+   "file_date": "9 22 83",
+   "file_time": "",
+   "book": "232",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George L. Manzy",
+   "grantor": "Jackson, Kathy Leather",
+   "kind": "O&G M L",
+   "inst_date": "12 6 83",
+   "file_date": "1 23 84",
+   "file_time": "",
+   "book": "236",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alene Jarvis, et al",
+   "grantor": "Jarvis, et al, Steve",
+   "kind": "Corr. Min. Deed",
+   "inst_date": "6 29 84",
+   "file_date": "7 18 84",
+   "file_time": "",
+   "book": "242",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "USENCO, Inc",
+   "grantor": "James, et al, A. D., A-I-F",
+   "kind": "Assgn O&G Pursuant to Farmout Agt",
+   "inst_date": "11 5 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "87",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77 at top right. Heading: Direct General Index to Deeds - Martin County, Texas. Handwritten, with some uncertain readings, especially in the kind column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1448,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

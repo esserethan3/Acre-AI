@@ -1,0 +1,26 @@
+{
+ "source": "Texas Water Development Board \u2014 Major Groundwater Availability Model boundaries",
+ "source_url": "https://services.twdb.texas.gov/arcgis/rest/services/GAMs/MajorGAMSBoundaries/MapServer/0",
+ "vintage": "TWDB map service as read 2026-09-16",
+ "retrieved": "2026-09-16",
+ "features": 15,
+ "simplify_tolerance_m": 100,
+ "models": [
+  "Barton Springs Segment Edwards (Balcones Fault Zone) Aquifer",
+  "Northern Segment Edwards (Balcones Fault Zone) Aquifer",
+  "Southern Segment Edwards (Balcones Fault Zone) Aquifer",
+  "Edwards-Trinity (Plateau)",
+  "Central Portion of the Gulf Coast Aquifer System",
+  "Northern Portion of the Gulf Coast Aquifer System",
+  "Southern Portion of the Gulf Coast Aquifer System",
+  "High Plains Aquifer System",
+  "Pecos Valley",
+  "Central Portion of the Carrizo-Wilcox Aquifer",
+  "Northern Portion of the Carrizo-Wilcox Aquifer",
+  "Southern Portion of the Carrizo-Wilcox Aquifer",
+  "Seymour",
+  "Hill Country portion of the Trinity Aquifer",
+  "Northern portion of Trinity Aquifer System"
+ ],
+ "note": "GAM_NAME and GAM_CODE name the model; GAM_URL and TWDB_URL are its report and download pages. Inside a polygon a TWDB model of that aquifer exists; nothing parcel-scale is read from it. Read at render time by the groundwater planning line."
+}

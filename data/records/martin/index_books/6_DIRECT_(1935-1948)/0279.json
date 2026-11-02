@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 279,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. A. Yager & J. M. Armstrong",
+   "grantor": "Shoemaker, L. R. et ux",
+   "kind": "Change of Depository",
+   "inst_date": "12 31 46",
+   "file_date": "1 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "463-4",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "R. H. Rodgers",
+   "grantor": "Shipp, Robert et ux",
+   "kind": "W.D.",
+   "inst_date": "12 28 46",
+   "file_date": "1 30 47",
+   "file_time": "",
+   "book": "52",
+   "page": "470",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Singleton, J. R.",
+   "kind": "Designation Homestead",
+   "inst_date": "2 4 47",
+   "file_date": "2 5 47",
+   "file_time": "",
+   "book": "54",
+   "page": "64",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Barnsdall Oil Co",
+   "grantor": "Shick, H. B. et ux",
+   "kind": "Assn.",
+   "inst_date": "7 1 46",
+   "file_date": "2 10 47",
+   "file_time": "",
+   "book": "12",
+   "page": "48",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W. A. Yager et al",
+   "grantor": "Shoemaker, L. R. et ux",
+   "kind": "Change of Depository Bond",
+   "inst_date": "1 7 47",
+   "file_date": "2 10 47",
+   "file_time": "",
+   "book": "54",
+   "page": "77-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "G. I. Madison",
+   "grantor": "Slack, Dail",
+   "kind": "Quit Claim D.",
+   "inst_date": "2 18 47",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "99",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Ben Keele",
+   "grantor": "Sherman, Johnie et ux",
+   "kind": "W.D.",
+   "inst_date": "2 26 47",
+   "file_date": "3 20 47",
+   "file_time": "",
+   "book": "52",
+   "page": "522-523",
+   "remarks": "Part Sec 14, Blk 36, Sec 1-30 T&P Ry Co. Sur. Stanton"
+  },
+  {
+   "grantee": "D. L. Rosberry",
+   "grantor": "Shipp, Robert et ux",
+   "kind": "W.D.",
+   "inst_date": "4 7 47",
+   "file_date": "4 10 47",
+   "file_time": "",
+   "book": "52",
+   "page": "558-559",
+   "remarks": "1/2 Int. in Lots 7&8, Blk 19 in Ackerly, Tex."
+  },
+  {
+   "grantee": "Mid-Continent Pet. Corp.",
+   "grantor": "Shortes, Ethel",
+   "kind": "O.G.+M. Lse.",
+   "inst_date": "1 30 47",
+   "file_date": "5 16 47",
+   "file_time": "",
+   "book": "12",
+   "page": "568-72",
+   "remarks": "SE 1/4 Sec 64, SW 1/4 Sec 45, Blk 34 Twp 3-N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sheppard, Executrix, Willie Mae",
+   "kind": "affi.",
+   "inst_date": "5 28 47",
+   "file_date": "5 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "148-9",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Shipp, (a minor), Jerry Dan",
+   "kind": "Let. Copy Guardian & Remaining",
+   "inst_date": "6 27 47",
+   "file_date": "6 27 47",
+   "file_time": "",
+   "book": "53",
+   "page": "226",
+   "remarks": "Undiv 1/4 Int. Lots 7&8, Blk 19, 1st Add. to Ackerly"
+  },
+  {
+   "grantee": "Otto Deats",
+   "grantor": "Shook, Homer L. et ux",
+   "kind": "O.G.+M.L.",
+   "inst_date": "6 25 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "631",
+   "remarks": "Labors 8&9, League 259"
+  },
+  {
+   "grantee": "Otto Deats",
+   "grantor": "Shook, Homer L. et ux",
+   "kind": "M.D.",
+   "inst_date": "6 25 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "630",
+   "remarks": "Labors 8&9, League 259"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Sherman, et ux, Johnie",
+   "kind": "OG&M.L.",
+   "inst_date": "6 4 47",
+   "file_date": "7 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "21-5",
+   "remarks": "E/2 of SE/4 Sec. 10, Blk 35, Tsp. 1-S T&P Ry Co."
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Simpson, R. D.",
+   "kind": "O.G.+M.L.",
+   "inst_date": "9 12 47",
+   "file_date": "10 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "156-9",
+   "remarks": "1/2 int. in SE/4 Sec 25, Blk 35 Twp 3N"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Shortes, L. O. trustee",
+   "kind": "O.G.+M.L.",
+   "inst_date": "8 20 47",
+   "file_date": "10 11 47",
+   "file_time": "",
+   "book": "13",
+   "page": "179-85",
+   "remarks": "S/2 of Sec 44, Blk 34 Twp 3-N, 334.66 Acres"
+  },
+  {
+   "grantee": "F. Leon Hutchins",
+   "grantor": "Shortes, L. O. trustee",
+   "kind": "O.G.&M.L.",
+   "inst_date": "9 23 47",
+   "file_date": "11 10 47",
+   "file_time": "",
+   "book": "13",
+   "page": "223-6",
+   "remarks": "W/2 of NW/4 of Sec 44, Blk 34 Twp 3-N"
+  },
+  {
+   "grantee": "Finley Martin",
+   "grantor": "Sherman, Johnie et ux",
+   "kind": "W.D.",
+   "inst_date": "10 22 47",
+   "file_date": "11 13 47",
+   "file_time": "",
+   "book": "54",
+   "page": "157-8",
+   "remarks": "Part Sec 14, Blk 36 T 1S, metes & bounds"
+  },
+  {
+   "grantee": "W. B. Bailey",
+   "grantor": "Sherman, et ux Johnie",
+   "kind": "W.D.",
+   "inst_date": "12 1 47",
+   "file_date": "12 2 47",
+   "file_time": "",
+   "book": "54",
+   "page": "205-4",
+   "remarks": "Lots 12&13, Blk 30"
+  },
+  {
+   "grantee": "M. A. Petree",
+   "grantor": "Shanks, et ux, John J.",
+   "kind": "W.D.",
+   "inst_date": "11 24 47",
+   "file_date": "12 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "444-5",
+   "remarks": "Blk 1 in Stanton Heights"
+  },
+  {
+   "grantee": "Jno Atchison",
+   "grantor": "Shipp, H. L. et ux",
+   "kind": "W.D.",
+   "inst_date": "12 10 47",
+   "file_date": "12 26 47",
+   "file_time": "",
+   "book": "53",
+   "page": "480-1",
+   "remarks": "W/2 of Lots 6-7-8-9-10, Blk \"J\" North Stanton"
+  },
+  {
+   "grantee": "M. L. Graves",
+   "grantor": "Sisters of Mercy",
+   "kind": "W.D.",
+   "inst_date": "8 18 44",
+   "file_date": "10 9 44",
+   "file_time": "",
+   "book": "49",
+   "page": "506",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 4 in the top left. Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Some entries are hard to read, and the 'Sherman, et ux' lines have given names written in odd columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2558,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

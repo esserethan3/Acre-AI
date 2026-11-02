@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 291,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Doyle R. Thomas",
+   "grantor": "Thomas, Mrs. M. A.",
+   "kind": "Ray D.",
+   "inst_date": "5 22 51",
+   "file_date": "5 25 51",
+   "file_time": "",
+   "book": "62",
+   "page": "370",
+   "remarks": "SE/4, Sec 4, B-35, T-2N"
+  },
+  {
+   "grantee": "M. N. Bennett",
+   "grantor": "Thomas, Jr, et ux, Clyde E.",
+   "kind": "Ray D.",
+   "inst_date": "5 24 51",
+   "file_date": "6 4 51",
+   "file_time": "",
+   "book": "62",
+   "page": "402",
+   "remarks": "Sec 16, B-37, T-1N"
+  },
+  {
+   "grantee": "T. J. Hall",
+   "grantor": "Thomas, Jr, Clyde E.",
+   "kind": "Ray D.",
+   "inst_date": "6 8 51",
+   "file_date": "6 12 51",
+   "file_time": "",
+   "book": "62",
+   "page": "443",
+   "remarks": "N/2 NW/4, Sec 10, B-35, T-1S; W/2 of NE/4, Sec 10, B-35, T-1S"
+  },
+  {
+   "grantee": "Annie E. Thomason",
+   "grantor": "Thomason, et al, Windell Ames",
+   "kind": "q.c.D.",
+   "inst_date": "- - 51",
+   "file_date": "6 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "135",
+   "remarks": "W/2 of NE/4, Sec 25, B-36, T-1S"
+  },
+  {
+   "grantee": "S. M. Wilkinson",
+   "grantor": "Thompson, ux, Louis V.",
+   "kind": "W.D.",
+   "inst_date": "6 14 51",
+   "file_date": "6 21 51",
+   "file_time": "",
+   "book": "63",
+   "page": "162",
+   "remarks": "Several lots in Park Place Addn."
+  },
+  {
+   "grantee": "Ezell McKackle, ux",
+   "grantor": "Thompson, Louis V.",
+   "kind": "W.D.",
+   "inst_date": "6 20 51",
+   "file_date": "6 25 51",
+   "file_time": "",
+   "book": "63",
+   "page": "172",
+   "remarks": "Lot 5, B-6, Park Place Addn"
+  },
+  {
+   "grantee": "Imett Holder, ux",
+   "grantor": "Thompson, Louis V.",
+   "kind": "W.D.",
+   "inst_date": "6 20 51",
+   "file_date": "6 25 51",
+   "file_time": "",
+   "book": "63",
+   "page": "174",
+   "remarks": "Lot 4, B-6, Park Place Addn"
+  },
+  {
+   "grantee": "A. L. Frazier, ux",
+   "grantor": "Thomas, ux, E. J.",
+   "kind": "Ray D.",
+   "inst_date": "6 28 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "231",
+   "remarks": "W/2 NE/4, Sec 33, B-36, T-1S; S/2 SW/4, Sec 29, B-36, T-1S; N/4 NW/4, Sec 32, B-36, T-1S"
+  },
+  {
+   "grantee": "Marion M. Gilison et ux",
+   "grantor": "Thompson, Louie V.",
+   "kind": "W.D.",
+   "inst_date": "6 20 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "243",
+   "remarks": "Lot 3, Bl 6, Park Place"
+  },
+  {
+   "grantee": "Marguerite Brothers Hauber",
+   "grantor": "Thompson et al, Louis V.",
+   "kind": "MM-L",
+   "inst_date": "6 14 51",
+   "file_date": "7 7 51",
+   "file_time": "",
+   "book": "3",
+   "page": "138",
+   "remarks": "Lots 2&3, Blk A-N Stanton"
+  },
+  {
+   "grantee": "Lewis D. Henson, et ux",
+   "grantor": "Thompson, Louis V.",
+   "kind": "W.D.",
+   "inst_date": "7 12 51",
+   "file_date": "7 24 51",
+   "file_time": "",
+   "book": "62",
+   "page": "570",
+   "remarks": "Lot 8, Bl 3, Park Place"
+  },
+  {
+   "grantee": "Lloyd E. Burnstedt, ux",
+   "grantor": "Thompson, Louis V.",
+   "kind": "W.D.",
+   "inst_date": "6 16 51",
+   "file_date": "7 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "586",
+   "remarks": "Lot 2, B-6, Park Place Addn"
+  },
+  {
+   "grantee": "Mike Davidson",
+   "grantor": "Thames, et ux, J. N.",
+   "kind": "W.D.",
+   "inst_date": "10 12 51",
+   "file_date": "10 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "251",
+   "remarks": "SW/4, Sec 1, B-35, T-2N"
+  },
+  {
+   "grantee": "Forest Oil Corp.",
+   "grantor": "Thomas, etal, C. E. Jr.",
+   "kind": "Ratification Del. Rental",
+   "inst_date": "12 27 50",
+   "file_date": "12 29 50",
+   "file_time": "",
+   "book": "21",
+   "page": "55",
+   "remarks": "See record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres (put in remarks). Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1693,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

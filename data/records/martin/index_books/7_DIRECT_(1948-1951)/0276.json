@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 276,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Edmund Tom + Jim Tom",
+   "grantor": "Sweetwater Cotton Oil Co.",
+   "kind": "W.D.",
+   "inst_date": "6 11 48",
+   "file_date": "6 25 48",
+   "file_time": "",
+   "book": "54",
+   "page": "573",
+   "remarks": "2 tracts: Pt SW/4 Sec. 19, Blk 57, T-1 & Pt \" \" \" \" (3 ac) (1 ac)"
+  },
+  {
+   "grantee": "The Ohio Oil Co.",
+   "grantor": "Sweetwater Production Credit As.",
+   "kind": "Subord. Agr",
+   "inst_date": "7 6 48",
+   "file_date": "8 25 48",
+   "file_time": "",
+   "book": "14",
+   "page": "538",
+   "remarks": "Sec 3/T-; Vol 21, Pages 548-553; S/2 of; 3209"
+  },
+  {
+   "grantee": "Graham Natl Bank",
+   "grantor": "Sutphen, et al, Maryanna",
+   "kind": "Chg. Dys.",
+   "inst_date": "9 28 50",
+   "file_date": "2 8 51",
+   "file_time": "",
+   "book": "20",
+   "page": "498",
+   "remarks": "NE/4, Sec 38, B-35, T-1N; &*4"
+  },
+  {
+   "grantee": "Charlie Sullivan",
+   "grantor": "Sullivan, Pearl",
+   "kind": "Mn. D.",
+   "inst_date": "3 20 51",
+   "file_date": "4 12 51",
+   "file_time": "",
+   "book": "62",
+   "page": "117",
+   "remarks": "Sec 24, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 25, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Handwritten; only four entries; the rest of the page is blank. Some readings of the kind of instrument and the remarks are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 600,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

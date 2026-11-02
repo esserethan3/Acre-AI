@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 442,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "X-Pert Energy Corp. et al",
+   "grantor": "Trinity Production Co. et al",
+   "kind": "Partial Assign O,G+M Lse",
+   "inst_date": "2 23 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "93",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "X-Pert Energy Corp. et al",
+   "grantor": "Trinity Production Co. et al",
+   "kind": "Partial Assign O,G+M Lse",
+   "inst_date": "2 18 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "96",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "X-Pert Energy Corp. et al",
+   "grantor": "Trinity Production Co. et al",
+   "kind": "Partial Assign O,G+M Lse",
+   "inst_date": "2 26 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "99",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "X-Pert Energy Corp. et al",
+   "grantor": "Trinity Production Co. et al",
+   "kind": "Partial Assign O,G+M Lse",
+   "inst_date": "2 26 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "102",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Yoakum Co. State Bank",
+   "grantor": "C. S. Thomas, et ux",
+   "kind": "Ratif. + Rental O,G+M",
+   "inst_date": "6 23 81",
+   "file_date": "7 9 81",
+   "file_time": "",
+   "book": "208",
+   "page": "543",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 87 of Reverse General Index to Deeds, Martin County, Texas (Cott index). Only five lines are filled; the rest are blank. Kind of instrument entries are cramped and partly illegible. The last grantee reads approximately 'Yoakum Co. State Bank'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 659,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

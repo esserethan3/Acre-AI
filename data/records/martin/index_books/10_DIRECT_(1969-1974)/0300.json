@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 300,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Amoco Production Co., etal",
+   "grantor": "Mitchell, et ux, Forest R.",
+   "kind": "Ratif. & Rent. Lse.",
+   "inst_date": "4 18 72",
+   "file_date": "6 26 72",
+   "file_time": "",
+   "book": "144",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loma Calloway, et al",
+   "grantor": "Merren, et al, Kem",
+   "kind": "Amend. Ratif. & Mtg.",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Merreck, Lula",
+   "kind": "Affid.",
+   "inst_date": "7 31 72",
+   "file_date": "10 13 72",
+   "file_time": "",
+   "book": "145",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Meyer, et al, Eula, by Agent & atty-in-fact",
+   "kind": "OG&ML",
+   "inst_date": "9 20 72",
+   "file_date": "11 15 72",
+   "file_time": "",
+   "book": "145",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp., etal",
+   "grantor": "Myrick, Ervin",
+   "kind": "Easement",
+   "inst_date": "12 28 71",
+   "file_date": "1 11 73",
+   "file_time": "",
+   "book": "146",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp., etal",
+   "grantor": "Myrick, R. P.",
+   "kind": "Easement",
+   "inst_date": "12 28 71",
+   "file_date": "1 11 73",
+   "file_time": "",
+   "book": "146",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp., etal",
+   "grantor": "Mitchell, Merle",
+   "kind": "Easement",
+   "inst_date": "9 20 71",
+   "file_date": "1 11 73",
+   "file_time": "",
+   "book": "146",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Meyer, Eula, by agent & atty-in-fact",
+   "kind": "OG&ML",
+   "inst_date": "4 18 73",
+   "file_date": "5 21 73",
+   "file_time": "",
+   "book": "148",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K C M Company",
+   "grantor": "Meyer, et al, Eula by Agent & atty-in-fact",
+   "kind": "OG&ML",
+   "inst_date": "5 15 73",
+   "file_date": "6 5 73",
+   "file_time": "",
+   "book": "148",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KCM Company",
+   "grantor": "Meyer, et al, Eula by agent & atty-in-fact",
+   "kind": "OG&ML",
+   "inst_date": "5 15 73",
+   "file_date": "6 18 73",
+   "file_time": "",
+   "book": "148",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myrtle D. Mitchell, et al",
+   "grantor": "Mitchell, et al, Myrtle D.",
+   "kind": "Assign. of Cont.",
+   "inst_date": "5 31 73",
+   "file_date": "7 9 73",
+   "file_time": "",
+   "book": "148",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Company",
+   "grantor": "Mitchell, et al, Bassom L.",
+   "kind": "Assign.",
+   "inst_date": "7 6 73",
+   "file_date": "7 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "885",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard A. Parker, et al",
+   "grantor": "Meyers, et al, Eula by atty-in-fact",
+   "kind": "Ratif. agree",
+   "inst_date": "6 29 73",
+   "file_date": "8 3 73",
+   "file_time": "",
+   "book": "149",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Meyer, et al, Eula by agent & atty-in-fact",
+   "kind": "OG&ML",
+   "inst_date": "7 20 73",
+   "file_date": "8 17 73",
+   "file_time": "",
+   "book": "149",
+   "page": "242",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Meyer, et al, Eula by agent & atty-in-fact",
+   "kind": "OG&ML",
+   "inst_date": "10 12 72",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Company",
+   "grantor": "Metcalfe, et al, Thomas R.",
+   "kind": "Assign. OR Int.",
+   "inst_date": "9 12 73",
+   "file_date": "9 19 73",
+   "file_time": "",
+   "book": "149",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Company",
+   "grantor": "Metcalfe, et al, Albert G.",
+   "kind": "Assign. OR Int.",
+   "inst_date": "9 12 73",
+   "file_date": "9 19 73",
+   "file_time": "",
+   "book": "149",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Meyer, Eula",
+   "kind": "OG&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Colorado Springs, etal",
+   "grantor": "Meyers, Eula",
+   "kind": "M.D.",
+   "inst_date": "6 18 73",
+   "file_date": "11 30 73",
+   "file_time": "",
+   "book": "150",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dolores M. Nostrand, etal",
+   "grantor": "Meyers, Eula",
+   "kind": "MD",
+   "inst_date": "6 18 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "869",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 43, Direct General Index to Deeds, Martin County, Texas. Grantor entries Mit\u2013Mey. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2078,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 343,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Woodgetin, Inez E.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 2 47",
+   "file_date": "10 1 47",
+   "file_time": "",
+   "book": "13",
+   "page": "137-41",
+   "remarks": "W/2 Sec 32, Blk 37, Twp 2-N, T+P Ry Survey"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Woodard, Mrs. Evelyn & Lenorah B. Epley",
+   "kind": "Affid.",
+   "inst_date": "9 17 47",
+   "file_date": "9 17 47",
+   "file_time": "",
+   "book": "53",
+   "page": "371-2",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. B. Morrison",
+   "grantor": "Woodward, A.C.",
+   "kind": "Q.C.D.",
+   "inst_date": "11 2 47",
+   "file_date": "12 5 47",
+   "file_time": "",
+   "book": "54",
+   "page": "209",
+   "remarks": "S/2 Sec 21, Blk 35, T-3-N"
+  },
+  {
+   "grantee": "C. B. Hogg",
+   "grantor": "Woodward, etux A.C.",
+   "kind": "W.D.",
+   "inst_date": "3 11 46",
+   "file_date": "3 11 46",
+   "file_time": "",
+   "book": "52",
+   "page": "243",
+   "remarks": "SE/4 Sec 41, Blk 36, T1N"
+  }
+ ],
+ "notes": "Header: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Handwriting is difficult to read; the first row's grantor, kind and some details are uncertain. The kind in row 3 appears to be overwritten (Q.C.D. over Affid.). No lines are struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 556,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016kDw7nM9Ce6MGum5oXXNKR"
+ },
+ "read": "2026-10-15 06:32"
+}

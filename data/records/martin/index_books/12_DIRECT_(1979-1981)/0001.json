@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 1,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described deed index layout. It is a Cotto Universal Index No. 1-4 'First Search Frequently Occurring Names Below' sheet with a 'Key Table for Mixed Names' (A to D). Printed columns are Column 4, Column 3, Column 2, and 'Enter Names First in Column 1', each with a PAGE column. It has no grantor, grantee, instrument, date, book or page columns. Only two handwritten entries appear, both surnames with page numbers and no other deed data: \"D'Amato\" with page 61 (in the Da section) and \"Dionne\" (at the bottom, in the Do-Dy section, no page number legible). Because these are index name entries and not deed lines, no rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 261,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

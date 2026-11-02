@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 347,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rosalie Toon, et vir",
+   "grantor": "Robinson, et al, M. E., agent",
+   "kind": "Rel. O+G Z",
+   "inst_date": "7 16 84",
+   "file_date": "9 4 84",
+   "file_time": "",
+   "book": "245",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Rhodes, Roy L., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "8 13 84",
+   "file_date": "9 5 84",
+   "file_time": "",
+   "book": "245",
+   "page": "154",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Danny C. Hughes, et ux",
+   "grantor": "Rowe, David Robertson",
+   "kind": "W. D.",
+   "inst_date": "9 14 84",
+   "file_date": "9 17 84",
+   "file_time": "",
+   "book": "245",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Home Savings Assn.",
+   "grantor": "Rouse, et al, Randall L., Trustee Sub-",
+   "kind": "Trustee's Deed",
+   "inst_date": "10 2 84",
+   "file_date": "10 10 84",
+   "file_time": "",
+   "book": "246",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Rouse, et al, Randall L.",
+   "kind": "Affid.",
+   "inst_date": "10 2 84",
+   "file_date": "10 10 84",
+   "file_time": "",
+   "book": "246",
+   "page": "406",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William D. Kennedy, et al",
+   "grantor": "Renning, et al, Gary L., Exer.",
+   "kind": "Correction assign.",
+   "inst_date": "4 2 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry Don Adams, et al",
+   "grantor": "Robinson, et al, W. O., Indiv. + Ind.",
+   "kind": "Min. D.",
+   "inst_date": "10 24 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry Don Adams, et al",
+   "grantor": "Robinson, et al, W. H. Millers, Dec'd",
+   "kind": "Min. D.",
+   "inst_date": "10 24 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold R. Hart, et al",
+   "grantor": "Robb, Betty, Indiv. + Ind. Exer., et al",
+   "kind": "Ratip + Rental D/10",
+   "inst_date": "10 15 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold R. Hart, et al",
+   "grantor": "Robb, et al, Est. of J. Z., Jr., Dec'd",
+   "kind": "Ratip + Rental D/10",
+   "inst_date": "10 15 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold R. Hart, et al",
+   "grantor": "Robb, et al, H. B., Jr.",
+   "kind": "Ratip + Rental D/10",
+   "inst_date": "10 15 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold R. Hart, et al",
+   "grantor": "Robb, et al, Harold B., III",
+   "kind": "Ratip + Rental D/10",
+   "inst_date": "10 15 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winnie Beatrice Copp, et al",
+   "grantor": "Robinson, et al, Myra B., Partner",
+   "kind": "Rl. O&G Lse",
+   "inst_date": "10 8 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazel Rogers",
+   "grantor": "Rogers, Hazel, Indp. Exec., et al",
+   "kind": "Min. Deed",
+   "inst_date": "10 22 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazel Rogers",
+   "grantor": "Rogers, Ben T., Dec'd, In Re: Estate",
+   "kind": "Mineral Deed",
+   "inst_date": "10 22 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Record Owner",
+   "grantor": "Robinson, et al, Richard L., Indiv. + as Partner",
+   "kind": "Quit Claim Deed",
+   "inst_date": "10 24 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mod E. Combs",
+   "grantor": "Robnett, et al, Doralene",
+   "kind": "O&G Lse",
+   "inst_date": "10 1 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources (POC), Inc., et al",
+   "grantor": "Royde, Cynthia Ann Burdine",
+   "kind": "Rental D/O",
+   "inst_date": "10 30 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources (POC), Inc., et al",
+   "grantor": "Roppenecker, Margaret Louise Burdine",
+   "kind": "Rental D/O",
+   "inst_date": "5 24 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "745",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co., et al",
+   "grantor": "Rogers, et al, Robert W.",
+   "kind": "Assgn.",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "750",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co., et al",
+   "grantor": "Rogers, et al, Margery C.",
+   "kind": "Assgn.",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "750",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil + Gas Corp.",
+   "grantor": "Ross, Naomi",
+   "kind": "O&G Lse",
+   "inst_date": "10 15 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "41",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 95 at top right. Grantor surnames R (Rh\u2013Ro). Handwritten; some readings uncertain. Description of land column says 'See Record'; acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2389,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

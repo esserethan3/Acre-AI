@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 10,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ashley, L.A.",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "9 21 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "527",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only one line has an entry, and the rest of the page is blank. The Description of Land column reads 'See Record' and the Acres/Lot column is blank. There are no filing time columns on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 208,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

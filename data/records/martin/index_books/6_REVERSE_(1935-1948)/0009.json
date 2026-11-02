@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 9,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Assembly of God (Trustees)",
+   "grantor": "A. B. Brown, et ux",
+   "kind": "Corr. G.C.D.",
+   "inst_date": "6 17 47",
+   "file_date": "9 2 47",
+   "file_time": "",
+   "book": "53",
+   "page": "326",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Only one entry on the page; the rest of the ruled lines are blank. The kind of instrument is written over two lines as 'Corr.' and 'G.C.D.' (probably Correction General Chancery Deed or similar). The grantor reads 'A. Brown' or 'A. B. Brown', et ux. The page number could be 326 with a stray mark. No brief property description is given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 265,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

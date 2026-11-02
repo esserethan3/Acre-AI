@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 9,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S. Phil Hopkins",
+   "grantor": "Allen, Ben",
+   "kind": "Mineral Lease",
+   "inst_date": "Dec 5 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "3:10 P.M.",
+   "book": "19",
+   "page": "424",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Direct'. Only one line is filled in; the rest are blank. The kind of instrument is hard to read and may be 'Mineral Lease'. The grantee may carry a suffix such as 'Jr.' or '&'. The description column reads 'See Record'. A stray mark appears near the bottom right.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 250,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017c9jUAtDfS1qxhTKBNKP85"
+ },
+ "read": "2026-10-15 09:54"
+}

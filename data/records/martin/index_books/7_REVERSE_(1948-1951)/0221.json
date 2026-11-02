@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 221,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Painter, C. G.",
+   "grantor": "Borden County",
+   "kind": "Rel V. L.",
+   "inst_date": "6 14 48",
+   "file_date": "6 16 48",
+   "file_time": "",
+   "book": "54",
+   "page": "541",
+   "remarks": "Labor 20, League 260"
+  },
+  {
+   "grantee": "Padgett, Mrs. H. H.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "8 31 48",
+   "file_date": "9 7 48",
+   "file_time": "",
+   "book": "14",
+   "page": "598",
+   "remarks": "E/2 SE/4 Sec 10, Blk 35, T 1S."
+  },
+  {
+   "grantee": "Pacific Western Oil Corporation",
+   "grantor": "R. B. Lambert",
+   "kind": "Assign O+G L",
+   "inst_date": "10 11 48",
+   "file_date": "11 8 48",
+   "file_time": "",
+   "book": "15",
+   "page": "230",
+   "remarks": "SW/4 Sec 70, Blk B, B+C Sur."
+  },
+  {
+   "grantee": "Painter, et ux, C. G.",
+   "grantor": "Magnolia Petroleum Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "12 17 48",
+   "file_date": "12 21 48",
+   "file_time": "",
+   "book": "15",
+   "page": "359",
+   "remarks": "Labor 20, League 260, Borden Co. Sch. Land; 190.42 acres"
+  },
+  {
+   "grantee": "Painter, et ux, B. F.",
+   "grantor": "Magnolia Petroleum Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "12 17 48",
+   "file_date": "12 21 48",
+   "file_time": "",
+   "book": "15",
+   "page": "358",
+   "remarks": "Labor 21, League 260, Borden Co. Sch. Land; 190.42 acres"
+  },
+  {
+   "grantee": "Painter, C. G.",
+   "grantor": "Borden County",
+   "kind": "Rel of L.",
+   "inst_date": "2 14 49",
+   "file_date": "3 11 49",
+   "file_time": "",
+   "book": "56",
+   "page": "135",
+   "remarks": "Labors 20, 21 League 260, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Pan American Production Co.",
+   "grantor": "Paul L. Davis",
+   "kind": "Assign O+G L",
+   "inst_date": "3 2 49",
+   "file_date": "4 9 49",
+   "file_time": "",
+   "book": "16",
+   "page": "80",
+   "remarks": "NW/4 Sec 35, Blk 36, T2N"
+  },
+  {
+   "grantee": "Pacific-Western Oil Corporation et al",
+   "grantor": "J. D. Hunter",
+   "kind": "Assign",
+   "inst_date": "12 7 50",
+   "file_date": "1 2 51",
+   "file_time": "",
+   "book": "21",
+   "page": "60",
+   "remarks": "SE/4, Sec. 16, Bl. 34, T-2-N"
+  },
+  {
+   "grantee": "Paige, Henry",
+   "grantor": "Asbury Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "1 4 51",
+   "file_date": "1 11 51",
+   "file_time": "",
+   "book": "60",
+   "page": "342",
+   "remarks": "Blk 119, Asbury Cemetery"
+  },
+  {
+   "grantee": "Padilla, et ux, Demesio",
+   "grantor": "Tomasa M. Equinoney et Vir",
+   "kind": "W.D.",
+   "inst_date": "1 30 47",
+   "file_date": "1 25 51",
+   "file_time": "",
+   "book": "60",
+   "page": "446",
+   "remarks": "Lot 5, B-79, Stanton"
+  },
+  {
+   "grantee": "Painter, L. J.",
+   "grantor": "W. L. Cook",
+   "kind": "Min D.",
+   "inst_date": "11 3 51",
+   "file_date": "11 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "582",
+   "remarks": "Sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "Painter, L. J.",
+   "grantor": "W. L. Cook",
+   "kind": "Min D.",
+   "inst_date": "11 3 51",
+   "file_date": "11 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "583",
+   "remarks": "Sec 46, B-35, T-1N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 67. Cott Index form. Columns include Description of Land, No. of Acres; no filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1414,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

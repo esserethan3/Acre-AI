@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 249,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Holding Corp.",
+   "grantor": "Lowe, Clarence A.",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "8 25 86",
+   "file_date": "9 26 86",
+   "file_time": "",
+   "book": "277",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy R. Wilson",
+   "grantor": "Lowrey, et al, Harold S., Chapter 11 Trustee",
+   "kind": "Assign.",
+   "inst_date": "11 4 86",
+   "file_date": "11 14 86",
+   "file_time": "",
+   "book": "278",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Estate of",
+   "grantor": "Long, Decd, Lloyd Amos",
+   "kind": "Authentication of Affidavit of Publication",
+   "inst_date": "11 10 86",
+   "file_date": "11 17 86",
+   "file_time": "",
+   "book": "278",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steve Deffenbaugh",
+   "grantor": "Longcope, Louise S.",
+   "kind": "OG&MZ",
+   "inst_date": "10 25 86",
+   "file_date": "12 11 86",
+   "file_time": "",
+   "book": "279",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steve Deffenbaugh",
+   "grantor": "Longcope, Louise S.",
+   "kind": "Ratification R/Dod",
+   "inst_date": "10 27 86",
+   "file_date": "1 7 87",
+   "file_time": "",
+   "book": "280",
+   "page": "380",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Brian Martin, et al",
+   "grantor": "Lloyd, et al, Mark",
+   "kind": "Resignation of Trustee & Appointment of Successor Trustee",
+   "inst_date": "4 28 87",
+   "file_date": "6 2 87",
+   "file_time": "",
+   "book": "285",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Brian Martin, et al",
+   "grantor": "Lloyd, et al, Carol",
+   "kind": "Resignation of Trustee & Appointment of Successor Trustee",
+   "inst_date": "4 28 87",
+   "file_date": "6 2 87",
+   "file_time": "",
+   "book": "285",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Brian Martin, et al",
+   "grantor": "Lloyd, et al, Russell",
+   "kind": "Resignation of Trustee & Appointment of Successor Trustee",
+   "inst_date": "4 28 87",
+   "file_date": "6 2 87",
+   "file_time": "",
+   "book": "285",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allar Co.",
+   "grantor": "Lowe, et al, R. E. A-I-F.",
+   "kind": "Release & Quitclaim of O&G Lse.",
+   "inst_date": "5 19 87",
+   "file_date": "6 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth A. Maney",
+   "grantor": "Long, et al, David Fred.",
+   "kind": "W.D.",
+   "inst_date": "6 2 87",
+   "file_date": "6 15 87",
+   "file_time": "",
+   "book": "285",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth A. Maney",
+   "grantor": "Long, et al, Cindy Ann",
+   "kind": "W.D.",
+   "inst_date": "6 2 87",
+   "file_date": "6 15 87",
+   "file_time": "",
+   "book": "285",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nippon Central U.S. Oil Co.",
+   "grantor": "Loughry, et al, D.P. A-I-F.",
+   "kind": "Assign. of Interest in O&G Lse.",
+   "inst_date": "8 28 87",
+   "file_date": "9 24 87",
+   "file_time": "",
+   "book": "285",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jessica Garza",
+   "grantor": "Lloyd, et al, Janie Houston",
+   "kind": "Deed",
+   "inst_date": "4 3 87",
+   "file_date": "11 5 87",
+   "file_time": "",
+   "book": "290",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Trading & Production Corp.",
+   "grantor": "Loveless, Lowry C.",
+   "kind": "OG&MZ",
+   "inst_date": "10 6 87",
+   "file_date": "11 24 87",
+   "file_time": "",
+   "book": "290",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Trading & Production Corp.",
+   "grantor": "Loveless, R. H.",
+   "kind": "OG&MZ",
+   "inst_date": "10 6 87",
+   "file_date": "11 25 87",
+   "file_time": "",
+   "book": "290",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gracie Ann Hernandez",
+   "grantor": "Lopez, Homer P.",
+   "kind": "W.D.",
+   "inst_date": "12 11 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "501",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor names L-surnames (Lowe to Lopez). Kind-of-instrument entries are small and hard to read, so they are approximate. Remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1742,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

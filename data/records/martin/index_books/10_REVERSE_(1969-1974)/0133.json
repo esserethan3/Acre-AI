@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 133,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Freeman, et ux Walter G.",
+   "grantor": "L. A. Peterson, et al",
+   "kind": "W.D.",
+   "inst_date": "2 12 73",
+   "file_date": "3 1 73",
+   "file_time": "",
+   "book": "146",
+   "page": "953",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freeman, et ux Darrell H.",
+   "grantor": "John De Lauro, etal",
+   "kind": "W.D.",
+   "inst_date": "4 13 73",
+   "file_date": "4 19 73",
+   "file_time": "",
+   "book": "147",
+   "page": "893",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Franklin, Mae Ellen",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Release",
+   "inst_date": "7 6 73",
+   "file_date": "7 9 73",
+   "file_time": "",
+   "book": "148",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freeman, M. J.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "5 3 73",
+   "file_date": "7 16 73",
+   "file_time": "",
+   "book": "148",
+   "page": "811",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Freeman, M. J.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 9 73",
+   "file_date": "7 23 73",
+   "file_time": "",
+   "book": "149",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fricke, John, Dec'd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "5 24 73",
+   "file_date": "8 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fritz, John R.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 9 73",
+   "file_date": "10 22 73",
+   "file_time": "",
+   "book": "150",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fryar, Clarence",
+   "grantor": "First Natl. Bank in Dallas, Co-Trustee, etal",
+   "kind": "W.D.",
+   "inst_date": "10 31 73",
+   "file_date": "11 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Franklin, Mary Anita",
+   "grantor": "James Ernest Franklin, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 20 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Franklin, Arthur H.",
+   "grantor": "Mae Ellen Franklin, Indiv. + Exec., etal",
+   "kind": "M.D.",
+   "inst_date": "1 22 74",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "810",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 27 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee index with Surname and Given Name columns. Rest of page blank. 'See Record' appears in the Description of Land column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1056,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

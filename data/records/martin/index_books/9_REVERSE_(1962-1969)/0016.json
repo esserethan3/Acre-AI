@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 16,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bakker, et al, W. E., Jr.",
+   "grantor": "A. G. Weaver",
+   "kind": "Assign. of Overriding Roy.",
+   "inst_date": "6 23 62",
+   "file_date": "9 13 62",
+   "file_time": "",
+   "book": "90",
+   "page": "183",
+   "remarks": "Saleus? League 261, Borden Co. School Land"
+  },
+  {
+   "grantee": "Bailey, et al, J. B.",
+   "grantor": "Forestail corp.",
+   "kind": "Rel. of Elvm L.",
+   "inst_date": "1 8 63",
+   "file_date": "1 16 63",
+   "file_time": "",
+   "book": "39",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baldwin, Alice Thompson",
+   "grantor": "A. D. Thompson",
+   "kind": "Roy. Deed",
+   "inst_date": "3 6 63",
+   "file_date": "3 18 63",
+   "file_time": "",
+   "book": "92",
+   "page": "109",
+   "remarks": "SW1/4, Sec. 7, B36-3-N"
+  },
+  {
+   "grantee": "Baird, David G.",
+   "grantor": "J. E. Connally d/b/a Connally oil",
+   "kind": "Assign",
+   "inst_date": "5 8 63",
+   "file_date": "5 27 63",
+   "file_time": "",
+   "book": "92",
+   "page": "435",
+   "remarks": "1/16 int. of Sec. 16, B34, T-1-N"
+  },
+  {
+   "grantee": "Baker, Buck",
+   "grantor": "T. J. Godwin, et ux",
+   "kind": "WD",
+   "inst_date": "2 18 64",
+   "file_date": "2 18 64",
+   "file_time": "",
+   "book": "95",
+   "page": "2",
+   "remarks": "NE1/4 of Sec. 15, B34, Cert. 2189, T-3-N"
+  },
+  {
+   "grantee": "Baker, Buck",
+   "grantor": "T. J. Godwin, et ux",
+   "kind": "WD",
+   "inst_date": "2 18 64",
+   "file_date": "2 18 64",
+   "file_time": "",
+   "book": "95",
+   "page": "4",
+   "remarks": "NE1/4 of Sec. 15, B34, T-3-N"
+  },
+  {
+   "grantee": "Babb, et al, L. P., Jr., Trustee",
+   "grantor": "Alma Cowden Madden, et al",
+   "kind": "Quit-claim Deed",
+   "inst_date": "2 1 64",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "95",
+   "page": "11",
+   "remarks": "Sec. 23, B.38, T-1-N"
+  },
+  {
+   "grantee": "Babb, et al, L. P., Jr., Trustee",
+   "grantor": "Alma Cowden Madden, et al",
+   "kind": "Quit-claim Deed",
+   "inst_date": "2 1 64",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "95",
+   "page": "13",
+   "remarks": "Sec. 23, B.38, T-1-N"
+  },
+  {
+   "grantee": "Baldwin, Elizabeth P. Dec'd Est. of",
+   "grantor": "",
+   "kind": "Ex Probate Proceedings",
+   "inst_date": "2 11 64",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "95",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Balch, et al, Don",
+   "grantor": "Winfred H. Tucker, et ux",
+   "kind": "Rel. of Vendor's Lien",
+   "inst_date": "6 1 65",
+   "file_date": "6 8 65",
+   "file_time": "",
+   "book": "98",
+   "page": "444",
+   "remarks": "Sec. 28, B.36, T-2-N; 306.3 acres"
+  },
+  {
+   "grantee": "Balch, et al, Bill",
+   "grantor": "Winfred H. Tucker, et ux",
+   "kind": "Rel. of Vendor's Lien",
+   "inst_date": "6 1 65",
+   "file_date": "6 8 65",
+   "file_time": "",
+   "book": "98",
+   "page": "444",
+   "remarks": "306.3 acres"
+  },
+  {
+   "grantee": "Bedwell, et al, Arnold",
+   "grantor": "R. T. Bedwell, et ux",
+   "kind": "WD",
+   "inst_date": "7 30 64",
+   "file_date": "6 29 65",
+   "file_time": "",
+   "book": "99",
+   "page": "2",
+   "remarks": "S1/2 of Sec. 7, B35, T-3-N"
+  },
+  {
+   "grantee": "Bedwell, et al, B. T., Jr.",
+   "grantor": "R. T. Bedwell, et ux",
+   "kind": "WD",
+   "inst_date": "7 30 64",
+   "file_date": "6 29 65",
+   "file_time": "",
+   "book": "99",
+   "page": "2",
+   "remarks": ""
+  },
+  {
+   "grantee": "Bedwell, et al, Billy Joe",
+   "grantor": "R. T. Bedwell, et ux",
+   "kind": "WD",
+   "inst_date": "7 30 64",
+   "file_date": "6 29 65",
+   "file_time": "",
+   "book": "99",
+   "page": "2",
+   "remarks": ""
+  },
+  {
+   "grantee": "Baldwin, Kathyrine N.",
+   "grantor": "A. D. Thompson",
+   "kind": "WD",
+   "inst_date": "1 4 66",
+   "file_date": "1 22 66",
+   "file_time": "",
+   "book": "100",
+   "page": "532",
+   "remarks": "SW1/4 of Sec. 7, B36, T-3-N"
+  },
+  {
+   "grantee": "Baldwin, Donald H.",
+   "grantor": "A. D. Thompson",
+   "kind": "WD",
+   "inst_date": "1 4 66",
+   "file_date": "1 22 66",
+   "file_time": "",
+   "book": "100",
+   "page": "533",
+   "remarks": "SW1/4 of Sec. 7, B36, T-3-N"
+  },
+  {
+   "grantee": "Baldwin, Alice Thompson",
+   "grantor": "A. D. Thompson",
+   "kind": "WD",
+   "inst_date": "1 4 66",
+   "file_date": "1 22 66",
+   "file_time": "",
+   "book": "100",
+   "page": "534",
+   "remarks": "SW1/4 Sec. 7, B36, T-3-N"
+  },
+  {
+   "grantee": "Baldwin, et al, Fannie",
+   "grantor": "Continental Oil Co.",
+   "kind": "Release O+G L",
+   "inst_date": "6 23 67",
+   "file_date": "7 8 67",
+   "file_time": "",
+   "book": "45",
+   "page": "43",
+   "remarks": "E/Pt. R. E. Montgomery Surv. #129, Blk. A; 320 acres"
+  },
+  {
+   "grantee": "Baker, et al, Buck",
+   "grantor": "Continental Oil Co.",
+   "kind": "Release O+G L",
+   "inst_date": "9 11 67",
+   "file_date": "10 4 67",
+   "file_time": "",
+   "book": "45",
+   "page": "237",
+   "remarks": "NE/4 Sec. 15, Blk. 34, T-3-N; 160 acres"
+  },
+  {
+   "grantee": "Baldwin, et al, Thelma H., Trustee",
+   "grantor": "Lucy Lankford, et al",
+   "kind": "Conveyance in Trust",
+   "inst_date": "3 5 68",
+   "file_date": "3 22 68",
+   "file_time": "",
+   "book": "112",
+   "page": "5",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 11. A handwritten marginal note beside the Bedwell entries reads something like 'error on page 17'. Entries are not struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2339,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

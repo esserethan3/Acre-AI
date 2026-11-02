@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 267,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Minardo, et al, Josephine, Exc",
+   "grantor": "Minardo Investment Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "10 31 73",
+   "file_date": "1 13 75",
+   "file_time": "",
+   "book": "159",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minardo, et al, Michael, Dec'd (Est of)",
+   "grantor": "Minardo Investment Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "10 31 73",
+   "file_date": "1 13 75",
+   "file_time": "",
+   "book": "159",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minardo, et al, w/w of Michael, dec'd",
+   "grantor": "Josephine Minardo, Exc, et al (as agent & atty-in-fact)",
+   "kind": "Assign",
+   "inst_date": "1 10 75",
+   "file_date": "2 3 75",
+   "file_time": "",
+   "book": "159",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mendenhall, et ux, C. L.",
+   "grantor": "Lula Jean Blaylock, et al",
+   "kind": "Rel V.L.",
+   "inst_date": "6 12 75",
+   "file_date": "7 22 75",
+   "file_time": "",
+   "book": "162",
+   "page": "590",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, Charlie Frances",
+   "grantor": "Crentell Simmons, et al",
+   "kind": "N.D.",
+   "inst_date": "9 16 75",
+   "file_date": "11 24 75",
+   "file_time": "",
+   "book": "164",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, Charlie Frances",
+   "grantor": "Crentell Simmons",
+   "kind": "N.D.",
+   "inst_date": "3 18 76",
+   "file_date": "4 8 76",
+   "file_time": "",
+   "book": "167",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minardo, Michael, Dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "C/C Will",
+   "inst_date": "7 9 76",
+   "file_date": "7 15 76",
+   "file_time": "",
+   "book": "168",
+   "page": "486",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minardo, Michael, Dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "C/C Order",
+   "inst_date": "7 9 76",
+   "file_date": "7 15 76",
+   "file_time": "",
+   "book": "168",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minahan, James L., Jr.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign O.R. Int.",
+   "inst_date": "7 30 76",
+   "file_date": "8 19 76",
+   "file_time": "",
+   "book": "169",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mendez, et al, Raul",
+   "grantor": "Raul Mendez, et al",
+   "kind": "M M & L Contract",
+   "inst_date": "4 19 77",
+   "file_date": "4 22 77",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Loyd",
+   "grantor": "G. C. Broughton, Jr., et al",
+   "kind": "Contract of Sale",
+   "inst_date": "7 24 74",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Rickey",
+   "grantor": "G. C. Broughton, Jr., et al",
+   "kind": "Contract of Sale",
+   "inst_date": "1 24 74",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menninger, et al, C. N., atty-in-fact",
+   "grantor": "Amoco Prod. Co., by atty-in-fact, et al",
+   "kind": "Assign",
+   "inst_date": "8 28 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mentzer, William C., dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "4 28 78",
+   "file_date": "5 30 78",
+   "file_time": "",
+   "book": "179",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mentzer, Mary E., dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "4 28 78",
+   "file_date": "5 30 78",
+   "file_time": "",
+   "book": "179",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menninger, et al, C. N. atty-in-fact",
+   "grantor": "Amoco Prod. Co., by atty-in-fact, et al",
+   "kind": "Assign",
+   "inst_date": "4 8 78",
+   "file_date": "5 30 78",
+   "file_time": "",
+   "book": "179",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menif, et al, Stanley, Trustee",
+   "grantor": "Robert B. Koger, et al",
+   "kind": "Deed",
+   "inst_date": "6 15 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "757",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41 of Reverse General Index to Deeds, Martin County, Texas (Cotco Universal Index). Description of land column reads 'See Record' on all rows; no. of acres blank. No filing times. Several readings (book/page, some names) are uncertain due to handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1841,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

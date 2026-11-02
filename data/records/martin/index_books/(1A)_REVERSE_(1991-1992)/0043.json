@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 43,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Crain, et al, M. D.",
+   "grantor": "Hellwood Energy Partners, L.P. etal",
+   "kind": "Assign. Conv. and Bos",
+   "inst_date": "12 1 90",
+   "file_date": "1 31 91",
+   "file_time": "",
+   "book": "2",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crabb, et al, Estate of Edith M.",
+   "grantor": "Billy L. Easley Ind. Exec. et al",
+   "kind": "Distribution Deed",
+   "inst_date": "1 1 91",
+   "file_date": "3 25 91",
+   "file_time": "",
+   "book": "4",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craven, et al, Randolph K. Co-Trustee",
+   "grantor": "NCNB Texas Nat'l Bank, Indep Exec, et al",
+   "kind": "Executor's Deed",
+   "inst_date": "5 17 91",
+   "file_date": "6 17 91",
+   "file_time": "",
+   "book": "6",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craven, et al, Joseph H. Co-Trustee",
+   "grantor": "NCNB Texas Nat'l Bank, Indep Exec, et al",
+   "kind": "Executor's Deed",
+   "inst_date": "5 17 91",
+   "file_date": "6 17 91",
+   "file_time": "",
+   "book": "6",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craven, et al, FBO Ruth L.",
+   "grantor": "NCNB Texas Nat'l Bank, Indep Exec, et al",
+   "kind": "Executor's Deed",
+   "inst_date": "5 17 91",
+   "file_date": "6 17 91",
+   "file_time": "",
+   "book": "6",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, et al, Robert Scott",
+   "grantor": "Robert Scott Craig, Ind. Exec. et al",
+   "kind": "Assign of O&G Int.",
+   "inst_date": "1 1 91",
+   "file_date": "7 8 91",
+   "file_time": "",
+   "book": "7",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, Deceased, Estate of Carl Robert, trust established UWO, et al",
+   "grantor": "Robert Scott Craig, Ind Exec, et al",
+   "kind": "Assign of O&G Int.",
+   "inst_date": "1 1 91",
+   "file_date": "7 8 91",
+   "file_time": "",
+   "book": "7",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, Anna Mae, Trust established UWO Carl Robert Craig, et al",
+   "grantor": "Robert Scott Craig, Ind Exec, et al",
+   "kind": "Assign of O&G Int.",
+   "inst_date": "1 1 91",
+   "file_date": "7 8 91",
+   "file_time": "",
+   "book": "7",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crespo, et al, D. F.",
+   "grantor": "Amoco Production Co.",
+   "kind": "PIA",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crabtree, Randy Lee & minor children",
+   "grantor": "In the Matter of the Marriage of Carrie Lynne Crabtree and",
+   "kind": "C/C Decree of Divorce",
+   "inst_date": "1 6 92",
+   "file_date": "1 23 92",
+   "file_time": "",
+   "book": "14",
+   "page": "69",
+   "remarks": "See Record; 'in the Interest of' written above grantee"
+  },
+  {
+   "grantee": "Crabtree, Carrie",
+   "grantor": "Randy Lee Crabtree",
+   "kind": "Quit Claim Deed",
+   "inst_date": "11 1 91",
+   "file_date": "1 23 92",
+   "file_time": "",
+   "book": "14",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, Deceased, Anna Mae",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "1 29 92",
+   "file_date": "4 10 92",
+   "file_time": "",
+   "book": "16",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, et al, Robert Scott, Co-Trst.",
+   "grantor": "Robert Scott Craig, Ind. Exec. et al",
+   "kind": "Assign O&G Int.",
+   "inst_date": "7 1 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, et al, Kristi P. Co-Trst.",
+   "grantor": "Robert Scott Craig, Ind Exec, et al",
+   "kind": "Assign O&G Int.",
+   "inst_date": "7 1 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, et al, Robin K. Co-Trst. fka",
+   "grantor": "Robert Scott Craig, Ind Exec, et al",
+   "kind": "Assign O&G Int.",
+   "inst_date": "7 1 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig Family Trust, et al, Anna Mae",
+   "grantor": "Robert Scott Craig, Ind Exec, et al",
+   "kind": "Assign O&G Int.",
+   "inst_date": "7 1 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Creamer, Donald R.",
+   "grantor": "United Bank, N.A.",
+   "kind": "Release of Lien",
+   "inst_date": "4 23 87",
+   "file_date": "7 20 92",
+   "file_time": "",
+   "book": "20",
+   "page": "243",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 55, Martin County, Texas Reverse General Index (grantee). Description column reads 'See Record' on all rows (placed in remarks). Some stray pen marks near the Kristi P. row's page number, but entry is still valid. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2021,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

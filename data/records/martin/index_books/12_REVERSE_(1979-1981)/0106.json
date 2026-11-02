@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 106,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Teltman, Rose P. aka Rose, dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate",
+   "inst_date": "12 27 78",
+   "file_date": "3 7 79",
+   "file_time": "",
+   "book": "184",
+   "page": "223",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Teltman, et al, Roy Stephen, Co-Trustee",
+   "grantor": "Irving L. Teltman",
+   "kind": "Convey.",
+   "inst_date": "2 13 79",
+   "file_date": "4 27 79",
+   "file_time": "",
+   "book": "185",
+   "page": "241",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Teltman, et al, Irving L., Co-Trustee, by",
+   "grantor": "Irving L. Teltman",
+   "kind": "Convey.",
+   "inst_date": "2 15 79",
+   "file_date": "4 27 79",
+   "file_time": "",
+   "book": "185",
+   "page": "241",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Teltman, et al, Roy Stephen, Co-Trustee, by",
+   "grantor": "Irving L. Teltman",
+   "kind": "Convey.",
+   "inst_date": "2 15 79",
+   "file_date": "4 27 79",
+   "file_time": "",
+   "book": "185",
+   "page": "241",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Forster, Josephine Hale",
+   "grantor": "Joe Worth Hale",
+   "kind": "QC Deed",
+   "inst_date": "4 25 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "156",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Forster, Josephine Hale",
+   "grantor": "Dorothy Hale Davis",
+   "kind": "QC Deed",
+   "inst_date": "4 26 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "158",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Forster, Josephine Hale",
+   "grantor": "S. B. Hale",
+   "kind": "QC Deed",
+   "inst_date": "4 25 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "160",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Forster, Josephine Hale",
+   "grantor": "Juanita Whitmore Young",
+   "kind": "QC Deed",
+   "inst_date": "4 26 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "162",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Forster, Josephine Hale",
+   "grantor": "A. D. Barry",
+   "kind": "QC Deed",
+   "inst_date": "4 26 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "164",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Forster, Josephine Hale",
+   "grantor": "Maxine Wilson",
+   "kind": "QC Deed",
+   "inst_date": "4 26 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "166",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fisher, Carolyn Wilkinson",
+   "grantor": "Bruce Wilkinson",
+   "kind": "W.D.",
+   "inst_date": "5 21 79",
+   "file_date": "6 29 79",
+   "file_time": "",
+   "book": "186",
+   "page": "281",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fearheiley, Robert",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign of Set in Oil & Gas",
+   "inst_date": "5 1 79",
+   "file_date": "7 3 79",
+   "file_time": "",
+   "book": "186",
+   "page": "368",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Feather, et al, V. E.",
+   "grantor": "Laguna Petroleum Co, et al",
+   "kind": "Assign. O&G",
+   "inst_date": "2 8 80",
+   "file_date": "3 7 80",
+   "file_time": "",
+   "book": "193",
+   "page": "573",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Feather, et al, Virgil G.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Assign. O&G",
+   "inst_date": "4 1 80",
+   "file_date": "4 3 80",
+   "file_time": "",
+   "book": "195",
+   "page": "65",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fearheiley, et al, Robert",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign. O&G",
+   "inst_date": "4 30 80",
+   "file_date": "5 5 80",
+   "file_time": "",
+   "book": "196",
+   "page": "243",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Feather, et al, Virgil G.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Assign. O&G",
+   "inst_date": "6 9 80",
+   "file_date": "6 16 80",
+   "file_time": "",
+   "book": "197",
+   "page": "747",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fee, S. J.",
+   "grantor": "Maguire Oil Co.",
+   "kind": "Assign. O&G",
+   "inst_date": "6 27 80",
+   "file_date": "7 21 80",
+   "file_time": "",
+   "book": "199",
+   "page": "100",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fields, et al, Bert, Jr.",
+   "grantor": "Great Plains Oil Co.",
+   "kind": "Deed Warranty",
+   "inst_date": "1 20 76",
+   "file_date": "9 18 80",
+   "file_time": "",
+   "book": "200",
+   "page": "573",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fields, et al, Bert, Jr.",
+   "grantor": "Great Plains Oil Co.",
+   "kind": "Deed Warranty Assign. O&G",
+   "inst_date": "10 6 80",
+   "file_date": "10 8 80",
+   "file_time": "",
+   "book": "201",
+   "page": "177",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Feather, et al, Virgil G.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Assign. O&G",
+   "inst_date": "1 16 81",
+   "file_date": "1 23 81",
+   "file_time": "",
+   "book": "203",
+   "page": "409",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fee, S. J.",
+   "grantor": "Maguire Oil Co.",
+   "kind": "Assign. Overriding Roy Int",
+   "inst_date": "2 18 81",
+   "file_date": "8 6 81",
+   "file_time": "",
+   "book": "209",
+   "page": "384",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fee, et al, S. J.",
+   "grantor": "Cary M. Maguire, et al",
+   "kind": "O&G Lse.",
+   "inst_date": "7 2 81",
+   "file_date": "8 6 81",
+   "file_time": "",
+   "book": "209",
+   "page": "381",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 17 of Reverse General Index to Deeds, Martin County, Texas. Grantee column split into surname and given name. Remainder of page is blank. Some surnames (Teltman/Forster/Fisher) and kind-of-instrument entries are hard to read; best guesses given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5297,
+  "output_tokens": 2333,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

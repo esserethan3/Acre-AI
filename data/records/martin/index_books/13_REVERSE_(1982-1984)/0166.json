@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 166,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glick, Delbert M.",
+   "grantor": "Security Bank & Trust Co.",
+   "kind": "Rel of Lien",
+   "inst_date": "11 5 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal George W., Trustee U/W/O",
+   "grantor": "George Holt Glan etal",
+   "kind": "Ratif & commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal Mable Holt David, Substitute co-trustee",
+   "grantor": "George Holt Glan etal",
+   "kind": "Ratif & commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal George Holt, Indiv, Trustee &",
+   "grantor": "George Holt Glan etal",
+   "kind": "Ratif & commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal George Holt, Trust no 2",
+   "grantor": "George Holt Glan etal",
+   "kind": "Ratif & commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal George Holt, Trust no 3",
+   "grantor": "George Holt Glan etal",
+   "kind": "Ratif & commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal Montago, Trust no 2",
+   "grantor": "George Holt Glan etal",
+   "kind": "Ratif & commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal Montago, Trust no 3",
+   "grantor": "George Holt Glan etal",
+   "kind": "Ratif & commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal George W., Trustee, U/W/O",
+   "grantor": "Robert B. Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glass, etal Mable Holt David, & Indiv",
+   "grantor": "Robert B Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal George Holt, Sub. Co-Trustee",
+   "grantor": "Robert B Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glass, etal George Holt, Trust no. 2",
+   "grantor": "Robert B. Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glass, etal George Holt, Trust no 3",
+   "grantor": "Robert B Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glan, etal Montago, Trust no 2",
+   "grantor": "Robert B. Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glass, et al Montago, Trust no 3",
+   "grantor": "Robert B. Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres or Lot (blank). No filing time column on the page. Handwritten entries; some names are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

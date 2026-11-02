@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 402,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Watson, Robert N.",
+   "grantor": "Dalton H. Cobb",
+   "kind": "Assign",
+   "inst_date": "10 21 70",
+   "file_date": "10 27 70",
+   "file_time": "",
+   "book": "130",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walker, et al, Mildred Katherine",
+   "grantor": "Ruby Ragland",
+   "kind": "W.D.",
+   "inst_date": "3 29 71",
+   "file_date": "7 16 71",
+   "file_time": "",
+   "book": "137",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, R. N.",
+   "grantor": "J. M. Meek, et al",
+   "kind": "OG+M L",
+   "inst_date": "11 24 71",
+   "file_date": "12 21 71",
+   "file_time": "",
+   "book": "140",
+   "page": "939",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, R. N.",
+   "grantor": "D. A. Eiland, et ux",
+   "kind": "OG+M L",
+   "inst_date": "11 24 71",
+   "file_date": "12 21 71",
+   "file_time": "",
+   "book": "140",
+   "page": "941",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Robert N.",
+   "grantor": "Dalton H. Cobb",
+   "kind": "Assign",
+   "inst_date": "1 5 72",
+   "file_date": "2 22 72",
+   "file_time": "",
+   "book": "142",
+   "page": "124",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Page number 53. Description of land column reads 'See Record' on each line; No. of Acres column is blank. No filing time column present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 550,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

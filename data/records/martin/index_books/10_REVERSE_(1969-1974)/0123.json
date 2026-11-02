@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 123,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Everts, et al, Ellis",
+   "grantor": "David Gasken",
+   "kind": "Release",
+   "inst_date": "2 13 69",
+   "file_date": "3 4 69",
+   "file_time": "",
+   "book": "119",
+   "page": "58",
+   "remarks": ""
+  },
+  {
+   "grantee": "Everts, et al, Mary Jane",
+   "grantor": "David Gasken",
+   "kind": "Release",
+   "inst_date": "2 13 69",
+   "file_date": "3 4 69",
+   "file_time": "",
+   "book": "119",
+   "page": "58",
+   "remarks": ""
+  },
+  {
+   "grantee": "Estes, William Neal",
+   "grantor": "Sr. Inh. Estate of",
+   "kind": "Inheritance Tax Due",
+   "inst_date": "2 12 71",
+   "file_date": "2 16 71",
+   "file_time": "",
+   "book": "133",
+   "page": "420",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ewing, Alexander",
+   "grantor": "Moniter Resources, Corp",
+   "kind": "Assign",
+   "inst_date": "3 31 71",
+   "file_date": "4 28 71",
+   "file_time": "",
+   "book": "135",
+   "page": "528",
+   "remarks": ""
+  },
+  {
+   "grantee": "Everts, et al, E.E.",
+   "grantor": "Mobil Oil Corp",
+   "kind": "Sol. ext?",
+   "inst_date": "3 17 71",
+   "file_date": "5 21 71",
+   "file_time": "",
+   "book": "136",
+   "page": "336",
+   "remarks": ""
+  },
+  {
+   "grantee": "Evans, Lickert Harry",
+   "grantor": "Nell M. Evans",
+   "kind": "Mineral & Royalty D",
+   "inst_date": "7 1 71",
+   "file_date": "6 9 71",
+   "file_time": "",
+   "book": "137",
+   "page": "100",
+   "remarks": ""
+  },
+  {
+   "grantee": "Estes, et al, John Peeler",
+   "grantor": "Elizabeth Williams Estes",
+   "kind": "Deed",
+   "inst_date": "10 6 71",
+   "file_date": "10 20 71",
+   "file_time": "",
+   "book": "139",
+   "page": "743",
+   "remarks": ""
+  },
+  {
+   "grantee": "Everts, Myrtle",
+   "grantor": "Ellis Everts",
+   "kind": "Power of Atty.",
+   "inst_date": "10 25 71",
+   "file_date": "10 26 71",
+   "file_time": "",
+   "book": "139",
+   "page": "844",
+   "remarks": ""
+  },
+  {
+   "grantee": "Essman, James H.",
+   "grantor": "J. H. Purvis, et al",
+   "kind": "Assign",
+   "inst_date": "11 1 71",
+   "file_date": "12 10 71",
+   "file_time": "",
+   "book": "140",
+   "page": "776",
+   "remarks": ""
+  },
+  {
+   "grantee": "Essman, James H.",
+   "grantor": "J. H. Purvis, et al",
+   "kind": "Assign.",
+   "inst_date": "11 1 71",
+   "file_date": "12 10 71",
+   "file_time": "",
+   "book": "140",
+   "page": "778",
+   "remarks": ""
+  },
+  {
+   "grantee": "Essman, et al, James H.",
+   "grantor": "Jessie Ray Burgess Franks",
+   "kind": "Mineral Deed",
+   "inst_date": "3 28 72",
+   "file_date": "5 22 73",
+   "file_time": "",
+   "book": "143",
+   "page": "638",
+   "remarks": ""
+  },
+  {
+   "grantee": "Everts, et al, May Thomas",
+   "grantor": "Amoco Production Co.",
+   "kind": "Release",
+   "inst_date": "6 13 72",
+   "file_date": "6 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "108",
+   "remarks": ""
+  },
+  {
+   "grantee": "Essman, James H.",
+   "grantor": "Pauline Burgess Whiteley",
+   "kind": "M. D.",
+   "inst_date": "3 20 72",
+   "file_date": "8 1 72",
+   "file_time": "",
+   "book": "144",
+   "page": "618",
+   "remarks": ""
+  },
+  {
+   "grantee": "Essman, et al, James H.",
+   "grantor": "Jessie Ray Burgess Franks",
+   "kind": "Release Road Lien",
+   "inst_date": "7 18 72",
+   "file_date": "8 9 72",
+   "file_time": "",
+   "book": "144",
+   "page": "709",
+   "remarks": ""
+  },
+  {
+   "grantee": "Everts, J. H., decd.",
+   "grantor": "Estate of",
+   "kind": "c/c Probate",
+   "inst_date": "11 17 72",
+   "file_date": "11 27 72",
+   "file_time": "",
+   "book": "145",
+   "page": "958",
+   "remarks": ""
+  },
+  {
+   "grantee": "Estes, et al, Hattie Mae",
+   "grantor": "J. M. Huber Corp.",
+   "kind": "Release",
+   "inst_date": "10 22 73",
+   "file_date": "10 30 73",
+   "file_time": "",
+   "book": "150",
+   "page": "203",
+   "remarks": "Indiv. + Indep. Exe."
+  },
+  {
+   "grantee": "Estes, et al, L. M., Dec'd.",
+   "grantor": "J. M. Huber Corp.",
+   "kind": "Release",
+   "inst_date": "10 22 73",
+   "file_date": "10 30 73",
+   "file_time": "",
+   "book": "150",
+   "page": "203",
+   "remarks": "Estate of"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 11. Grantee surnames Eve-/Es- section. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1606,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

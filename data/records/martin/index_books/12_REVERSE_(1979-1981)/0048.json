@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 48,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chalfant, William A.",
+   "grantor": "Mark Weston",
+   "kind": "O&G+ML",
+   "inst_date": "2 16 81",
+   "file_date": "3 30 81",
+   "file_time": "",
+   "book": "205",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, William A.",
+   "grantor": "William C. Weston, etux",
+   "kind": "O,G+M L",
+   "inst_date": "2 16 81",
+   "file_date": "4 9 81",
+   "file_time": "",
+   "book": "205",
+   "page": "800",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Max H.",
+   "grantor": "Alan M. Oldfather",
+   "kind": "Assign",
+   "inst_date": "3 1 81",
+   "file_date": "4 10 81",
+   "file_time": "",
+   "book": "206",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, William A.",
+   "grantor": "G. F. Kay, Jr., Indiv. & Trustee, etal",
+   "kind": "O,G+M L",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, William A.",
+   "grantor": "G. F. Kay, Jr., Indiv. & Trustee, etal",
+   "kind": "O,G+M L",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chambers, etal, R. E.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign. O&G L",
+   "inst_date": "4 28 81",
+   "file_date": "4 29 81",
+   "file_time": "",
+   "book": "206",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chambers, etal, R. E.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign. O&G L",
+   "inst_date": "4 28 81",
+   "file_date": "4 29 81",
+   "file_time": "",
+   "book": "206",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chesser, etal, Delton",
+   "grantor": "Delton Chesser, etal",
+   "kind": "R/W + Easement",
+   "inst_date": "1 28 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "772",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chesser, etal, Delton",
+   "grantor": "Delton Chesser, etal",
+   "kind": "R/W + Easement",
+   "inst_date": "1 28 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "776",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chandler, et al, W. D.",
+   "grantor": "Gonzalo M. Carrillo, et al",
+   "kind": "M+M L",
+   "inst_date": "4 28 81",
+   "file_date": "5 11 81",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, W. A.",
+   "grantor": "First Nat'l Bank of Midland, etc., Trustee",
+   "kind": "D+G L",
+   "inst_date": "5 6 81",
+   "file_date": "6 16 81",
+   "file_time": "",
+   "book": "207",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, W. A.",
+   "grantor": "First Nat'l Bank of Midland, etc., Trustee",
+   "kind": "D+G L",
+   "inst_date": "5 6 81",
+   "file_date": "6 16 81",
+   "file_time": "",
+   "book": "207",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, W. A.",
+   "grantor": "First Nat'l Bank of Midland, etc., Trustee",
+   "kind": "D+G L",
+   "inst_date": "5 6 81",
+   "file_date": "6 16 81",
+   "file_time": "",
+   "book": "207",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, William A.",
+   "grantor": "First Nat'l Bank of Midland, etc., Trustee",
+   "kind": "D+G L",
+   "inst_date": "5 6 81",
+   "file_date": "6 16 81",
+   "file_time": "",
+   "book": "207",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, William A.",
+   "grantor": "First Nat'l Bank of Midland, etc., Trustee",
+   "kind": "D+G L",
+   "inst_date": "5 6 81",
+   "file_date": "6 16 81",
+   "file_time": "",
+   "book": "207",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chase, et al, Paula Buckner",
+   "grantor": "Vivian Middleton Buckner",
+   "kind": "Cey. Deed",
+   "inst_date": "7 15 81",
+   "file_date": "7 17 81",
+   "file_time": "",
+   "book": "208",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chambers, et al, R. E.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "O&G L",
+   "inst_date": "8 6 81",
+   "file_date": "8 7 81",
+   "file_time": "",
+   "book": "209",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Alan M. Oldfather",
+   "kind": "assign",
+   "inst_date": "9 1 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Alan M. Oldfather",
+   "kind": "assign",
+   "inst_date": "9 1 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "324",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Alan M. Oldfather",
+   "kind": "assign",
+   "inst_date": "9 1 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christiansen, Erik",
+   "grantor": "Male operating Co, Inc",
+   "kind": "assigning overriding royalty",
+   "inst_date": "8 13 80",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christiansen, etal, Erik",
+   "grantor": "Male operating Co, Inc",
+   "kind": "assign O&G L",
+   "inst_date": "8 13 80",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "378",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; no time column filled. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2228,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

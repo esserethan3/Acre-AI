@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 355,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Republic Bank First Nat'l, Midland, trustee, et al",
+   "kind": "Ratg. of Lease",
+   "inst_date": "10 18 84",
+   "file_date": "10 26 84",
+   "file_time": "",
+   "book": "247",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jean B. Watkins, trustee, et al",
+   "grantor": "Republic Bank First Nat'l, Midland, et al",
+   "kind": "Amend.",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis Dest. oil Co.",
+   "grantor": "Republic Bank First Nat'l, Midland, trustee, et al",
+   "kind": "Rel. O&G",
+   "inst_date": "10 15 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tucker Exploration, Inc., et al",
+   "grantor": "Rosewood Resources (POC), Inc., et al",
+   "kind": "Assign. ORR",
+   "inst_date": "9 6 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winnie Beatrice Cogg, et al",
+   "grantor": "Robinson Investments, et al",
+   "kind": "Rel. O&G Mtg",
+   "inst_date": "10 8 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enercorp Resources, Inc.",
+   "grantor": "Rosewood Resources (POC), Inc.",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "9 17 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enercorp Resources, Inc.",
+   "grantor": "Rosewood Resources (POC), Inc.",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "10 11 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enercorp Resources, Inc.",
+   "grantor": "Rosewood Resources (POC), Inc.",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "10 11 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanover Planning Co., Inc., et al",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign. & Int in O&G Ls",
+   "inst_date": "11 1 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "1984 Rosewood Drilling Partnership, Ltd.",
+   "grantor": "Rosewood Resources (POC), Inc.",
+   "kind": "Assign. & O&G La",
+   "inst_date": "10 31 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin D. Gruss, Ind. & Trustee, et al",
+   "grantor": "Rebemar Oil Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 1 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack W. McIntosh, et al",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 14 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clinton J. Kuzmick, et al",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. Int. O&G L",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. S. Berger, et al",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. Int. O&G L",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "National Corporate Refinery Inc.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 8 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm. R. Bergman, et al",
+   "grantor": "Republic Bank Dallas, NA. Indep., Exec., et al",
+   "kind": "Ratification & ROO",
+   "inst_date": "4 5 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm. R. Bergman, et al",
+   "grantor": "Republic Bank Dallas, NA. Indep., Exec., et al",
+   "kind": "O,G&M Lse",
+   "inst_date": "3 29 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al",
+   "grantor": "Republic Bank First Nat'l Midland, Substitute Co-Trustee, et al",
+   "kind": "Communitizing Agreement",
+   "inst_date": "4 25 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrea Holt Catania, et al",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign. & Int in O&G Ls",
+   "inst_date": "12 26 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "571",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 109 handwritten top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor not split into surname/given columns. Handwriting is hard to read; some entries approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2148,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

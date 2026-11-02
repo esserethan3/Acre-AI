@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 31,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Crestmont Oil Co",
+   "grantor": "Black Arrow Oil Co",
+   "kind": "M.D.",
+   "inst_date": "6 6 38",
+   "file_date": "6 30 38",
+   "file_time": "",
+   "book": "43",
+   "page": "322",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crestmont Oil Co",
+   "grantor": "Black Arrow Oil Co",
+   "kind": "R.L.D.",
+   "inst_date": "6 6 38",
+   "file_date": "6 30 38",
+   "file_time": "",
+   "book": "43",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crestmont Oil Co",
+   "grantor": "Black Arrow Oil Co",
+   "kind": "M.D.",
+   "inst_date": "6 6 38",
+   "file_date": "8 1 38",
+   "file_time": "",
+   "book": "43",
+   "page": "376",
+   "remarks": "Sec 26-35-13"
+  },
+  {
+   "grantee": "Henry T. Wolcott",
+   "grantor": "Bankers Life Co",
+   "kind": "Potd C.C.D.",
+   "inst_date": "9 14 39",
+   "file_date": "9 16 39",
+   "file_time": "",
+   "book": "44",
+   "page": "441",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Henry T. Wolcott",
+   "grantor": "Bankers Life Co",
+   "kind": "Weso C.C.D.",
+   "inst_date": "9 14 39",
+   "file_date": "9 16 39",
+   "file_time": "",
+   "book": "44",
+   "page": "449",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Henry T. Wolcott",
+   "grantor": "Bankers Life Co",
+   "kind": "Order C.C.D.",
+   "inst_date": "5 24 39",
+   "file_date": "9 16 39",
+   "file_time": "",
+   "book": "44",
+   "page": "449-50",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Roscoe Walker",
+   "grantor": "Bankers Life Co",
+   "kind": "W.D.",
+   "inst_date": "9 5 39",
+   "file_date": "10 7 39",
+   "file_time": "",
+   "book": "44",
+   "page": "498",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Brown Ginning Co. Inc.",
+   "grantor": "Brown Gin Company",
+   "kind": "Deed",
+   "inst_date": "10 16 40",
+   "file_date": "11 27 40",
+   "file_time": "",
+   "book": "45",
+   "page": "453",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W. L. Burns et al",
+   "grantor": "Brown & Wheeler Inc",
+   "kind": "Convey",
+   "inst_date": "6 20 44",
+   "file_date": "6 29 44",
+   "file_time": "",
+   "book": "49",
+   "page": "65",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 41, General Index to Deeds\u2014Grantors, Martin County, Texas. Handwritten and hard to read in places; the Bankers Life rows have overlapping entries in the kind column. Some page numbers and dates are uncertain, and the Brown Gin row has a stray '364' beneath the page. The instrument-date column mixes with the filing dates, so the instrument dates are my best reading.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 997,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

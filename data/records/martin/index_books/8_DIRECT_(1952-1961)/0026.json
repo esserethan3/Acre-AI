@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 26,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A person of unsound mind, Guardianship of",
+   "grantor": "Bayes, Mamie",
+   "kind": "Gc of Guardianship",
+   "inst_date": "9 12 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "199",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jesse A. Sanders, III",
+   "grantor": "Baxter, Murphy H.",
+   "kind": "Assgn.",
+   "inst_date": "4 24 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "35",
+   "page": "193",
+   "remarks": "SE/4 Sec. 27, B-36, T-1S; 130 acres"
+  },
+  {
+   "grantee": "Red Beasley",
+   "grantor": "Baxter, Murphy H.",
+   "kind": "Assgn.",
+   "inst_date": "4 24 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "35",
+   "page": "193",
+   "remarks": "SE/4 Sec. 27, B-36, T-1S; 120 acres"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Batte, et al, Jessie Meade, Tur",
+   "kind": "O,G+M Lse",
+   "inst_date": "8 15 61",
+   "file_date": "10 30 61",
+   "file_time": "",
+   "book": "35",
+   "page": "433",
+   "remarks": "SW/4 Sec 27, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Bates, et ux, Roy",
+   "kind": "O,G+M Lse",
+   "inst_date": "6 26 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "36",
+   "page": "413",
+   "remarks": "NE/4 of SE/4 Sec 27, B-35, T-1N; 40 acres"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 15 at top right. Handwritten entries are hard to read, so some readings are uncertain (e.g. the Batte line's given name and the kind abbreviations). The remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 690,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

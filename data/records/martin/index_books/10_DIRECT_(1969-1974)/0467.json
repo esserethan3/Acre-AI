@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 467,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "K K A Corporation",
+   "grantor": "Wilson, Plata",
+   "kind": "Assign. of O&G L",
+   "inst_date": "2 1 73",
+   "file_date": "4 23 73",
+   "file_time": "",
+   "book": "147",
+   "page": "833",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corporation",
+   "grantor": "Williams, et al, Peeler, Jr.",
+   "kind": "Easement",
+   "inst_date": "3 28 73",
+   "file_date": "4 25 73",
+   "file_time": "",
+   "book": "147",
+   "page": "849",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert A. Dickenson, et ux",
+   "grantor": "Wilson, et ux, Cullen E.",
+   "kind": "A.D.",
+   "inst_date": "4 25 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James A. Clary, et ux",
+   "grantor": "Wells, W. J.",
+   "kind": "Rel. of V. L.",
+   "inst_date": "5 18 73",
+   "file_date": "5 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K C M Company",
+   "grantor": "Willmon, etal, James A.",
+   "kind": "O&G L",
+   "inst_date": "5 15 73",
+   "file_date": "6 1 73",
+   "file_time": "",
+   "book": "148",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trustee of Texas Pacific Land Trust",
+   "grantor": "Wilson, George A.",
+   "kind": "Cert. of Election",
+   "inst_date": "5 11 73",
+   "file_date": "6 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lawson Petroleum Company",
+   "grantor": "Willard, et al, Alice Hitler",
+   "kind": "M.D.",
+   "inst_date": "1 1 73",
+   "file_date": "6 8 73",
+   "file_time": "",
+   "book": "148",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John V. Addison",
+   "grantor": "Willess, Beatrice B.",
+   "kind": "Ray. D.",
+   "inst_date": "6 6 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "532",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tri-Service Drilling Co-a Corp",
+   "grantor": "Willmon, et al, James A.",
+   "kind": "O&G L",
+   "inst_date": "2 15 73",
+   "file_date": "8 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Helen A. Rose",
+   "grantor": "Wilson, Cullen E.",
+   "kind": "St D",
+   "inst_date": "8 1 73",
+   "file_date": "8 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lipstegar Electric Coop Inc",
+   "grantor": "Williams, Covie",
+   "kind": "Ease & R/W",
+   "inst_date": "8 31 73",
+   "file_date": "10 1 73",
+   "file_time": "",
+   "book": "149",
+   "page": "823",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jewell Williams",
+   "grantor": "Williams, Roy B.",
+   "kind": "W D",
+   "inst_date": "10 - 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy B. Williams",
+   "grantor": "Williams, Jewell",
+   "kind": "W D",
+   "inst_date": "10 10 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eddy Herm",
+   "grantor": "Williams, etal, Covie",
+   "kind": "W D",
+   "inst_date": "8 27 73",
+   "file_date": "11 9 73",
+   "file_time": "",
+   "book": "150",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Williams, etal, Peeler Jr.",
+   "kind": "R/W Contract",
+   "inst_date": "8 6 73",
+   "file_date": "11 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claudie L. Haspin, et ux",
+   "grantor": "Welch, et ux, Cora E.",
+   "kind": "W.D.",
+   "inst_date": "11 16 73",
+   "file_date": "11 16 73",
+   "file_time": "",
+   "book": "150",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Wild, etal, James",
+   "kind": "Assign of Lease",
+   "inst_date": "11 1 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Wild, et al, James",
+   "kind": "Assign",
+   "inst_date": "11 1 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Wild, et al, James",
+   "kind": "Assign",
+   "inst_date": "11 15 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp.",
+   "grantor": "Williams, etal, Peeler, Jr.",
+   "kind": "O&G L",
+   "inst_date": "11 26 73",
+   "file_date": "1 2 74",
+   "file_time": "",
+   "book": "151",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Reserve Corp. etal",
+   "grantor": "Wilson, etal, J. Earl",
+   "kind": "Assign & Declar. of Int.",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter B. Holton",
+   "grantor": "Wilson, etal, G.C.",
+   "kind": "O&G+MR",
+   "inst_date": "1 15 74",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "865",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 57 handwritten top left. Grantor names Wil- section. The 'See Record' text is in the Description of Land column, placed in remarks. Handwriting is hard to read for some entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2175,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 152,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gonzales, Jesus B.",
+   "grantor": "J. T. Young, et al",
+   "kind": "W.D.",
+   "inst_date": "1 13 62",
+   "file_date": "1 20 62",
+   "file_time": "",
+   "book": "87",
+   "page": "338",
+   "remarks": "Lots 1+2, Blk 68, town of Stanton"
+  },
+  {
+   "grantee": "Gonzalz, Rafael",
+   "grantor": "Willie Sefcin, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 6 61",
+   "file_date": "1 26 62",
+   "file_time": "",
+   "book": "87",
+   "page": "361",
+   "remarks": "W 80 ft of Lot 8, B-78, Stanton"
+  },
+  {
+   "grantee": "Gonzales, Martin, Jr.",
+   "grantor": "Inez Elizabeth Hoody, et al",
+   "kind": "W.D.",
+   "inst_date": "5 4 62",
+   "file_date": "5 8 62",
+   "file_time": "",
+   "book": "89",
+   "page": "28",
+   "remarks": "SW 1/4 Sec. 13, B-36, T-1S; 0.33 acres"
+  },
+  {
+   "grantee": "Godwin, et ux, T. J.",
+   "grantor": "Buck Baker, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 30 64",
+   "file_date": "1 31 64",
+   "file_time": "",
+   "book": "94",
+   "page": "455",
+   "remarks": "1/2 ac. out of NE1/4 Sec. 15, B-34, T-3N; 1/2 ac."
+  },
+  {
+   "grantee": "Godwin, et ux, T. J.",
+   "grantor": "Buck Baker, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 30 64",
+   "file_date": "2 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "475",
+   "remarks": "Tract of land out of NE1/4 Sec. 15, B34, T-3-N"
+  },
+  {
+   "grantee": "Godwin, et ux, T. J.",
+   "grantor": "Buck Baker, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 18 64",
+   "file_date": "2 18 64",
+   "file_time": "",
+   "book": "95",
+   "page": "5",
+   "remarks": "NE1/4 of Sec. 15, B34, Cert. 2189, T-3-N"
+  },
+  {
+   "grantee": "Godwin, et ux, T. J.",
+   "grantor": "Buck Baker, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 30 64",
+   "file_date": "2 18 64",
+   "file_time": "",
+   "book": "95",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Galdman, et al, Babette S.",
+   "grantor": "Tri-Service Drlg. Co.",
+   "kind": "Assign. of oil Payment No. 82",
+   "inst_date": "2 18 64",
+   "file_date": "2 22 64",
+   "file_time": "",
+   "book": "95",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gomillion, Jessie D.",
+   "grantor": "Harry Lee Harrison",
+   "kind": "Min. Deed",
+   "inst_date": "9 14 64",
+   "file_date": "9 16 64",
+   "file_time": "",
+   "book": "96",
+   "page": "395",
+   "remarks": "Lot 10, 10 ac. out of SW1/4, Sec. 2, T-1-S, B.36"
+  },
+  {
+   "grantee": "Gomillion, Jessie D.",
+   "grantor": "Harry Lee Harrison",
+   "kind": "Assign. of Overriding Roy.",
+   "inst_date": "9 14 64",
+   "file_date": "9 16 64",
+   "file_time": "",
+   "book": "96",
+   "page": "396",
+   "remarks": "all of S. 150 ac of SW1/4 of Sec. 2, B.36, T-1-S"
+  },
+  {
+   "grantee": "Galdin, Grace",
+   "grantor": "Alfred E. Aaronson, et ux",
+   "kind": "Min. Deed",
+   "inst_date": "7 7 64",
+   "file_date": "11 25 64",
+   "file_time": "",
+   "book": "97",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, Juan",
+   "grantor": "Ann Davis, et al",
+   "kind": "W.D.",
+   "inst_date": "6 1 65",
+   "file_date": "9 29 65",
+   "file_time": "",
+   "book": "99",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, Juan",
+   "grantor": "Mattie Tom, et al",
+   "kind": "W.D.",
+   "inst_date": "6 10 65",
+   "file_date": "9 29 65",
+   "file_time": "",
+   "book": "99",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goldman, et al, Leonard, M.D.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Mutual Assign. O+G L.",
+   "inst_date": "9 6 67",
+   "file_date": "9 24 67",
+   "file_time": "",
+   "book": "108",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, et ux, Eloy",
+   "grantor": "Antonio Hernandez, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 21 67",
+   "file_date": "2 7 68",
+   "file_time": "",
+   "book": "111",
+   "page": "108",
+   "remarks": "Lots 5+6, Blk. A, Bell Addn, Stanton"
+  },
+  {
+   "grantee": "Gonzales, Firmin",
+   "grantor": "Thomas Equinones, et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "3 1 68",
+   "file_date": "3 15 68",
+   "file_time": "",
+   "book": "111",
+   "page": "464",
+   "remarks": "Lot 2, Blk. 97, OT-Stanton"
+  },
+  {
+   "grantee": "Godwin, et ux, T. J.",
+   "grantor": "Buck Baker, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 19 65",
+   "file_date": "6 28 68",
+   "file_time": "",
+   "book": "114",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Godwin, et ux, T. J.",
+   "grantor": "Buck Baker",
+   "kind": "Release",
+   "inst_date": "10 19 65",
+   "file_date": "6 28 68",
+   "file_time": "",
+   "book": "114",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, et ux, Leandro",
+   "grantor": "J. M. + R. D. Barleson",
+   "kind": "W.D.",
+   "inst_date": "10 1 66",
+   "file_date": "11 26 68",
+   "file_time": "",
+   "book": "117",
+   "page": "158",
+   "remarks": "Lot 11, Blk. 64, OT Stanton"
+  }
+ ],
+ "notes": "Page 41, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee names beginning Go-/Ga-. Separate acres column; no filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2230,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

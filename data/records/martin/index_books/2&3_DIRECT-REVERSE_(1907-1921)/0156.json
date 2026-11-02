@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 156,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glynn, John",
+   "grantor": "F. G. Schell",
+   "kind": "Transfer V.L.N.",
+   "inst_date": "Sept 6 1920",
+   "file_date": "Sept 6 1920",
+   "file_time": "5 P.M.",
+   "book": "19",
+   "page": "9-10",
+   "remarks": "Lots 5-6 Blk 85"
+  },
+  {
+   "grantee": "Gulley, E. W. et al",
+   "grantor": "A. C. Butler",
+   "kind": "Assignment",
+   "inst_date": "Sept 29 1920",
+   "file_date": "Oct 2 1920",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "39-40",
+   "remarks": "Sec 31, Blk 35, Tap RR"
+  },
+  {
+   "grantee": "Gove, S. H.",
+   "grantor": "Cox Realization Co.",
+   "kind": "Assignment",
+   "inst_date": "July 1 1920",
+   "file_date": "Dec 11 1920",
+   "file_time": "11 am",
+   "book": "19",
+   "page": "89-90",
+   "remarks": "Lot 381-382, League 245, Dickens Co."
+  },
+  {
+   "grantee": "Gilbert, H. Thomas",
+   "grantor": "Cox Realization Co.",
+   "kind": "Assignment",
+   "inst_date": "July 1 1920",
+   "file_date": "Dec 10 1920",
+   "file_time": "2:30 PM",
+   "book": "19",
+   "page": "88-89",
+   "remarks": "Lot 467, 468, League 245, Dickens Co."
+  },
+  {
+   "grantee": "Golden, J. R.",
+   "grantor": "Cox S. E. J. Co",
+   "kind": "Assignment",
+   "inst_date": "July 1 1920",
+   "file_date": "Jan 3 1921",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "123-4",
+   "remarks": "Lot 350, League 248, La Salle Co."
+  },
+  {
+   "grantee": "Goodner, W. B.",
+   "grantor": "D. H. McCleskey et al",
+   "kind": "Rel V.L.",
+   "inst_date": "Jan 23 1917",
+   "file_date": "Jan 29 1921",
+   "file_time": "8 am",
+   "book": "19",
+   "page": "145-146",
+   "remarks": "Sec 22, Blk 35"
+  },
+  {
+   "grantee": "Garnett, T. F.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Nov 13 1921",
+   "file_date": "Nov 19 1921",
+   "file_time": "1 P.M.",
+   "book": "1",
+   "page": "1",
+   "remarks": "see unit record"
+  },
+  {
+   "grantee": "Goodall, T. T.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Nov 13 1921",
+   "file_date": "Nov 19 1921",
+   "file_time": "1:01 P.M.",
+   "book": "1",
+   "page": "2",
+   "remarks": "see unit record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS---REVERSE. The page is in grantee-first column order (Grantee, Grantor), and the entries are the G surnames. The rest of the page is blank. Some readings are uncertain, such as the property descriptions and 'Goodall'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1013,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

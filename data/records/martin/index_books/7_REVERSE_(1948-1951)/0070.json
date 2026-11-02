@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 70,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "L. G. Byerley",
+   "kind": "Royalty D.",
+   "inst_date": "1 26 48",
+   "file_date": "2 10 48",
+   "file_time": "",
+   "book": "54",
+   "page": "326",
+   "remarks": "Sec 34, Blk 35, T-3-N"
+  },
+  {
+   "grantee": "Dennison, J. Wade",
+   "grantor": "John M. Fitzgerald",
+   "kind": "Min D.",
+   "inst_date": "1 19 49",
+   "file_date": "1 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "23",
+   "remarks": "SW/4 Sec 9, Blk 37, T1S; 160 acres"
+  },
+  {
+   "grantee": "Dennison, J. Wade",
+   "grantor": "John M. Fitzgerald",
+   "kind": "Min D.",
+   "inst_date": "1 19 49",
+   "file_date": "1 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "26",
+   "remarks": "SE/4 Sec 9, Blk 37, T1S; 160 acres"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "John M. Fitzgerald",
+   "kind": "Min D.",
+   "inst_date": "4 25 49",
+   "file_date": "5 2 49",
+   "file_time": "",
+   "book": "56",
+   "page": "247",
+   "remarks": "SE/4 Sec 9, Blk 37, T1S; 160 acres"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "M. G. Riggan, et al",
+   "kind": "Roy D.",
+   "inst_date": "11 21 49",
+   "file_date": "12 2 49",
+   "file_time": "",
+   "book": "57",
+   "page": "17",
+   "remarks": "Sec 9, Blk \"HA\""
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "A. J. Folkner, et ux",
+   "kind": "O&G+M Lse.",
+   "inst_date": "11 23 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "17",
+   "page": "174",
+   "remarks": "Labor 6, League 262, Borden Co. Sch. Land; 190.12 acres"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "A. J. Nolen, et ux",
+   "kind": "O&G+M Lse.",
+   "inst_date": "11 25 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "17",
+   "page": "178",
+   "remarks": "Labor 1, League 259, Borden Co. Sch. Land; 90.42 acres"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "E. L. Turnbow et al",
+   "kind": "O&G+M Lse.",
+   "inst_date": "11 19 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "17",
+   "page": "183",
+   "remarks": "Labor 10, League 259, Borden Co. Sch. Ld.; 190.42 acres"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "Gay Wade, et ux",
+   "kind": "O&G+M Lse.",
+   "inst_date": "11 18 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "17",
+   "page": "188",
+   "remarks": "Labor 12, League 259, Borden Co. Sch. Land; 177.5 acres"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "Stanton Brunson",
+   "kind": "Assignt",
+   "inst_date": "12 8 49",
+   "file_date": "12 10 49",
+   "file_time": "",
+   "book": "17",
+   "page": "204",
+   "remarks": "? acres of Labor 1, League 259, Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "A. J. Nolen, et ux",
+   "kind": "M. D.",
+   "inst_date": "11 25 49",
+   "file_date": "12 22 49",
+   "file_time": "",
+   "book": "57",
+   "page": "159",
+   "remarks": "Labor 1, League 259, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "Earl Benson, et ux",
+   "kind": "O&G+M Lse.",
+   "inst_date": "12 8 49",
+   "file_date": "12 22 49",
+   "file_time": "",
+   "book": "17",
+   "page": "106",
+   "remarks": "Labor 11, League 262, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "O. B. Price, et ux",
+   "kind": "O&G+M Lse.",
+   "inst_date": "12 6 49",
+   "file_date": "1 12 50",
+   "file_time": "",
+   "book": "17",
+   "page": "251",
+   "remarks": "Labor 9, Leag. 262, Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "G. W. Price, et ux",
+   "kind": "O&G+M Lse.",
+   "inst_date": "12 6 49",
+   "file_date": "1 12 50",
+   "file_time": "",
+   "book": "17",
+   "page": "256",
+   "remarks": "Labor 2, Leag. 262, Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "J. R. Bailey, et ux",
+   "kind": "O&G+M Lse.",
+   "inst_date": "12 7 49",
+   "file_date": "4 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "56",
+   "remarks": "Tract 24, Leag. 262, Dawson Borden Co. Sch. Ld. Martin"
+  },
+  {
+   "grantee": "Dennison, J. W.",
+   "grantor": "A. J. Adams, et ux",
+   "kind": "O&G+M Lse.",
+   "inst_date": "12 6 49",
+   "file_date": "4 12 50",
+   "file_time": "",
+   "book": "18",
+   "page": "61",
+   "remarks": "Labor 7, League 262, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Depew, et al, J. P.",
+   "grantor": "George W. Glass",
+   "kind": "Declaration of Intent",
+   "inst_date": "4 29 50",
+   "file_date": "7 14 50",
+   "file_time": "",
+   "book": "58",
+   "page": "418",
+   "remarks": "Sec 10, B-38, T-1N"
+  },
+  {
+   "grantee": "Denton, Lillie L.",
+   "grantor": "Mattie Daisy Kilton",
+   "kind": "Roy D.",
+   "inst_date": "9 24 51",
+   "file_date": "10 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "485",
+   "remarks": "N/2 Sec 1, O.W. Bennett Sur."
+  },
+  {
+   "grantee": "Dennison, et al, A. H.",
+   "grantor": "Elma Nichols, et vir",
+   "kind": "W. D.",
+   "inst_date": "11 6 51",
+   "file_date": "11 20 51",
+   "file_time": "",
+   "book": "63",
+   "page": "607",
+   "remarks": "SW/4 Sec 11, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 67, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). No filing time column is filled in. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2298,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

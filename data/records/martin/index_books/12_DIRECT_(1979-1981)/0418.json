@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 418,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Temple, et al W/H/O Frank, Dec'd",
+   "kind": "O,G+M",
+   "inst_date": "10 9 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Temple, et al Edith, Independent Executrix",
+   "kind": "Ratif + Ex O,G+M",
+   "inst_date": "10 9 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Temple, et al W/H/O Frank, Dec'd",
+   "kind": "Ratif + Ex O,G+M",
+   "inst_date": "10 9 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "571",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only three entries; the rest of the page is blank. Handwriting is hard to read, so the grantor given names, the kind of instrument and the 'Independent Executrix' reading are uncertain. The description column reads 'See Record' on each line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 453,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

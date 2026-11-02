@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 256,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Smith, W. Brett",
+   "surname": "Smith",
+   "given": "W. Brett",
+   "grantee": "CSL Partners, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign., B.O.S., Convey.",
+   "inst_date": "10 1 92",
+   "file_date": "10 9 92",
+   "book": "22",
+   "page": "689"
+  },
+  {
+   "grantor": "Smith, Minnie Ruth, Dec'd",
+   "surname": "Smith, Dec'd",
+   "given": "Minnie Ruth",
+   "grantee": "In Re: Est. of",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "10 9 92",
+   "file_date": "10 23 92",
+   "book": "23",
+   "page": "166"
+  },
+  {
+   "grantor": "Smith, Lester N.",
+   "surname": "Smith",
+   "given": "Lester N.",
+   "grantee": "FM 2754, Ltd., a Tx L.P.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "7 22 91",
+   "file_date": "12 16 92",
+   "book": "24",
+   "page": "392"
+  }
+ ],
+ "notes": "Sm-Sn tab, second page"
+}

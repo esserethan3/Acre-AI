@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 418,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Votaw, et al, Katheryn, atty-in-fact (the)",
+   "grantor": "Ted Weiner Indus, by atty-in-fact, et al",
+   "kind": "Corr. Assign.",
+   "inst_date": "7 1 78",
+   "file_date": "4 6 79",
+   "file_time": "",
+   "book": "184",
+   "page": "938",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Voss, D. V., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C.P. Probate",
+   "inst_date": "9 15 78",
+   "file_date": "9 19 79",
+   "file_time": "",
+   "book": "187",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "William B. Kottinger",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "Alexander C. McGilroy, dec'd",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "Irvine Robbins, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "Wilfred R. Little, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "678",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "Arthur A. Hellman, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 26 79",
+   "file_time": "",
+   "book": "187",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "Clifford V. Corna, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "Hunter S. Marston, Jr., et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "Gordon L. Costa, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "706",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Votaw, et al, Katheryn",
+   "grantor": "Joseph F. Arroyo, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, Ed A.",
+   "grantor": "P. L. Childress, Jr., et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "720",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Jon A., Jr.",
+   "grantor": "Ed A. Vogler",
+   "kind": "Assign O.R.",
+   "inst_date": "10 2 79",
+   "file_date": "11 28 79",
+   "file_time": "",
+   "book": "189",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Don Trust, Ey. Jr.",
+   "grantor": "Ed A. Vogler",
+   "kind": "Assign O.R.",
+   "inst_date": "4 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Jon Trust, Ey. Jr.",
+   "grantor": "Ed A. Vogler",
+   "kind": "Assign O.R.",
+   "inst_date": "4 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Dan Trust",
+   "grantor": "Ed A. Vogler",
+   "kind": "Assign O.R.",
+   "inst_date": "4 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "237",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Reverse General Index to Deeds, Martin County, Texas (Cotto form). The 'Description of Land' column holds 'See Record', recorded in remarks. Some kind entries are hard to read. The first row's grantee has an inserted 'in fact' annotation.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1754,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

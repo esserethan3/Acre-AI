@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 416,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jim Tom",
+   "grantor": "Tom, et ux, Edmond",
+   "kind": "Deed",
+   "inst_date": "2 24 61",
+   "file_date": "3 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edmond Tom",
+   "grantor": "Tom, et ux, Jim",
+   "kind": "Deed",
+   "inst_date": "2 24 61",
+   "file_date": "3 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tom, et al, Jim",
+   "kind": "Affidavit Judgment",
+   "inst_date": "5 15 61",
+   "file_date": "5 23 61",
+   "file_time": "",
+   "book": "85",
+   "page": "81",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Tom, et al, Minnie Connell",
+   "kind": "ROW",
+   "inst_date": "5 15 61",
+   "file_date": "6 10 61",
+   "file_time": "",
+   "book": "85",
+   "page": "225",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tom, Jim",
+   "kind": "Affidavit",
+   "inst_date": "7 10 61",
+   "file_date": "7 20 61",
+   "file_time": "",
+   "book": "85",
+   "page": "460",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Tomlin, et al, Rose E.",
+   "kind": "O&G ML",
+   "inst_date": "6 14 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "34",
+   "page": "300",
+   "remarks": "S/2 Sec. 44, B-36, T-2N; 322.5 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tom, Jim",
+   "kind": "Affidavit",
+   "inst_date": "6 3 58",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "137",
+   "remarks": "Sec 37, B-36, T-1S"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Toombs, et al, H. H.",
+   "kind": "O&G ML",
+   "inst_date": "7 25 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "139",
+   "remarks": "SW/4 Sec. 39, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Toombs, Devert, attorney-in-fact",
+   "kind": "O&G ML",
+   "inst_date": "7 25 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "139",
+   "remarks": "SW/4 Sec. 39, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Tom, Rosalie Orson",
+   "kind": "O&G ML",
+   "inst_date": "8 1 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "573",
+   "remarks": "S part Sec 34, B-37, T-2N; 349 acres"
+  },
+  {
+   "grantee": "Humble Oil & Ref. Co.",
+   "grantor": "Tom, Jim",
+   "kind": "Road & Pipe Line ROW",
+   "inst_date": "11 7 61",
+   "file_date": "11 18 61",
+   "file_time": "",
+   "book": "86",
+   "page": "551",
+   "remarks": "Sec. 135, B-A, R. E. Montgomery Surv., N/2 of NE/4"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Tom, et al, Jim",
+   "kind": "Ratification of Lease",
+   "inst_date": "11 7 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "36",
+   "page": "40",
+   "remarks": "Sec 34, B-36, T-1S"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds \u2014 Martin County, Texas', page number 35 at top right. Grantor split into surname and given name columns. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1314,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

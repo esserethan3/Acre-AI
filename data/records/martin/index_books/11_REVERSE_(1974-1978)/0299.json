@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 299,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Osborne, W.C.",
+   "grantor": "Harry L. Graham",
+   "kind": "Assign. Ovr. Royalty",
+   "inst_date": "1 3 74",
+   "file_date": "2 12 74",
+   "file_time": "",
+   "book": "152",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, et ux, Frank",
+   "grantor": "Getty Oil Company",
+   "kind": "Release O+G L",
+   "inst_date": "4 16 74",
+   "file_date": "5 3 74",
+   "file_time": "",
+   "book": "154",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ostheimer, et al, Alfred J., III",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osborne, et al, W.C.",
+   "grantor": "Apco Oil Corp",
+   "kind": "Assign. Ovr. Royalty",
+   "inst_date": "7 8 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osborne, et al, W.C.",
+   "grantor": "Apco Oil Corp",
+   "kind": "Assign. Ovr. Royalty",
+   "inst_date": "7 16 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osborne, et al, W.C.",
+   "grantor": "Apco Oil Corp",
+   "kind": "Assign. Ovr. Royalty",
+   "inst_date": "7 16 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Owens, et ux, Robert",
+   "grantor": "Bobby Wayne Martin",
+   "kind": "Release",
+   "inst_date": "1 14 74",
+   "file_date": "10 2 74",
+   "file_time": "",
+   "book": "157",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill, et al, Joseph I., III",
+   "grantor": "Joseph I. O'Neill, Jr.",
+   "kind": "Convey.",
+   "inst_date": "1 1 75",
+   "file_date": "1 10 75",
+   "file_time": "",
+   "book": "159",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill, et al, Kevin P.",
+   "grantor": "Joseph I. O'Neill, Jr.",
+   "kind": "Convey.",
+   "inst_date": "1 1 75",
+   "file_date": "1 10 75",
+   "file_time": "",
+   "book": "159",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill, et al, Michael J.",
+   "grantor": "Joseph I. O'Neill, Jr.",
+   "kind": "Convey.",
+   "inst_date": "1 1 75",
+   "file_date": "1 10 75",
+   "file_time": "",
+   "book": "159",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill, et al, Joseph I., III",
+   "grantor": "Joseph I. O'Neill, Jr.",
+   "kind": "Correction Convey.",
+   "inst_date": "1 1 75",
+   "file_date": "2 17 75",
+   "file_time": "",
+   "book": "160",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill, et al, Kevin P.",
+   "grantor": "Joseph I. O'Neill, Jr.",
+   "kind": "Correction Convey.",
+   "inst_date": "1 1 75",
+   "file_date": "2 17 75",
+   "file_time": "",
+   "book": "160",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill, et al, Michael J.",
+   "grantor": "Joseph I. O'Neill, Jr.",
+   "kind": "Correction Convey.",
+   "inst_date": "1 1 75",
+   "file_date": "2 17 75",
+   "file_time": "",
+   "book": "160",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, et al, D. W.",
+   "grantor": "Henry E. Landenburger, Inc.",
+   "kind": "Partial Rel. O+G L.",
+   "inst_date": "7 18 75",
+   "file_date": "7 29 75",
+   "file_time": "",
+   "book": "162",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, et al, H. G.",
+   "grantor": "Henry E. Landenburger, Inc.",
+   "kind": "Partial Rel. O+G Lease",
+   "inst_date": "7 18 75",
+   "file_date": "7 29 75",
+   "file_time": "",
+   "book": "162",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, et al, W. N.",
+   "grantor": "Henry E. Landenburger, Inc.",
+   "kind": "Partial Rel. O+G L.",
+   "inst_date": "7 18 75",
+   "file_date": "7 29 75",
+   "file_time": "",
+   "book": "162",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Overby, Vera Lee",
+   "grantor": "Laverm Lang, et al",
+   "kind": "W.D.",
+   "inst_date": "2 21 77",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ormand, et al, Dan R.",
+   "grantor": "M. J. Kirwan, Trustee",
+   "kind": "Assign. O.R. Interest",
+   "inst_date": "3 2 77",
+   "file_date": "3 22 77",
+   "file_time": "",
+   "book": "172",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neil, Stephen E.",
+   "grantor": "Ted Weiner Oil Properties, et al",
+   "kind": "Partial Assign. Convey.",
+   "inst_date": "1 1 77",
+   "file_date": "7 21 77",
+   "file_time": "",
+   "book": "174",
+   "page": "602",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orr, et al, Oscar B.",
+   "grantor": "Parker+Parsley, et al",
+   "kind": "O+G L",
+   "inst_date": "12 15 77",
+   "file_date": "3 1 78",
+   "file_time": "",
+   "book": "178",
+   "page": "245",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 65 of Reverse General Index to Deeds, Martin County, Texas. Lower part of page is blank. Kind-of-instrument entries are hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2130,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

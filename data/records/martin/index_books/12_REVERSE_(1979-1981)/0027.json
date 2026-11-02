@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 27,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bonner, et al, Bobby",
+   "grantor": "Santa Fe Minerals, Inc.",
+   "kind": "Partial Assign",
+   "inst_date": "5 22 79",
+   "file_date": "6 1 79",
+   "file_time": "",
+   "book": "185",
+   "page": "738",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonner, et al, Bobby",
+   "grantor": "Santa Fe Minerals, Inc.",
+   "kind": "Partial assign. O&G",
+   "inst_date": "7 23 79",
+   "file_date": "7 26 79",
+   "file_time": "",
+   "book": "186",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonner, et al, Bobby",
+   "grantor": "Santa Fe Minerals, Inc.",
+   "kind": "Partial assign. O&G",
+   "inst_date": "9 21 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bornman, et al, John L., Jr., atty-in-fact",
+   "grantor": "Sun Oil Co, et al",
+   "kind": "Assign. O&G",
+   "inst_date": "10 1 79",
+   "file_date": "1 10 80",
+   "file_time": "",
+   "book": "191",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonner, et al, Bobby",
+   "grantor": "Dorchester Exploration, Inc.",
+   "kind": "Assign. O&G",
+   "inst_date": "3 31 80",
+   "file_date": "4 1 80",
+   "file_time": "",
+   "book": "195",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boney, et al, B. H.",
+   "grantor": "B. H. Boney, et al",
+   "kind": "Relinq. O&G Lse",
+   "inst_date": "3 1 80",
+   "file_date": "4 10 80",
+   "file_time": "",
+   "book": "195",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boney, et al, B. H.",
+   "grantor": "B. H. Boney, et al",
+   "kind": "Assign. & Agreem.",
+   "inst_date": "3 1 80",
+   "file_date": "8 20 80",
+   "file_time": "",
+   "book": "200",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, J. E. B.",
+   "grantor": "J. E. B. Boone, trustee, et al",
+   "kind": "Deed",
+   "inst_date": "8 5 80",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "338",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Dan E.",
+   "grantor": "J. E. B. Boone, trustee, et al",
+   "kind": "Deed",
+   "inst_date": "8 5 80",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "338",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Dan E.",
+   "grantor": "J. E. B. Boone, et al",
+   "kind": "Deed",
+   "inst_date": "1 11 73",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Dorothy Walker",
+   "grantor": "J. E. B. Boone, et al",
+   "kind": "Deed",
+   "inst_date": "1 11 73",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, J. E. B.",
+   "grantor": "J. E. B. Boone, et al",
+   "kind": "Deed",
+   "inst_date": "1 11 73",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Dan E.",
+   "grantor": "J. E. B. Boone, et al",
+   "kind": "Deed",
+   "inst_date": "1 11 73",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Dorothy Walker",
+   "grantor": "J. E. B. Boone, et al",
+   "kind": "Deed",
+   "inst_date": "1 11 73",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, J. E. B.",
+   "grantor": "J. E. B. Boone, et al",
+   "kind": "Deed",
+   "inst_date": "1 11 73",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, et ux, J. C.",
+   "grantor": "Willard H. Lawson",
+   "kind": "W.D.",
+   "inst_date": "11 21 80",
+   "file_date": "11 21 80",
+   "file_time": "",
+   "book": "202",
+   "page": "163",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 25 of Reverse General Index to Deeds, Martin County, Texas (Cotton Universal Index). Grantee split into surname and given name columns. Description of land column reads 'See Record' throughout (put in remarks). Acres column blank. No filing times column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1690,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

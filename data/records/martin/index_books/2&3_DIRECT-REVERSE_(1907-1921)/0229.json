@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 229,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. J. Brown",
+   "grantor": "Lipscomb C. Jr.",
+   "kind": "Contract",
+   "inst_date": "Mar 3 1921",
+   "file_date": "Mar 21 1921",
+   "file_time": "9 A.M.",
+   "book": "19",
+   "page": "164",
+   "remarks": "See Deed Record"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Direct'. Only the first ruled line has an entry; all other lines are blank. The page number is hard to read because of an overwritten digit (possibly 164). The grantor reads 'Lipscomb C. Jr.' (the first word may be 'Lipscomb').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 230,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 235,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Linney, et al, Richard Leroy",
+   "grantor": "Iva Lorena Linney",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "8 22 68",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Linney, Lorena",
+   "grantor": "Richard Leroy Linney, et al",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "8 22 68",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "147",
+   "remarks": "Lots 1, 2, 3, Blk. 3, Stokes Add'n, Stanton"
+  },
+  {
+   "grantee": "Lindsay, et al, Jant",
+   "grantor": "The State of Texas",
+   "kind": "Ct. Judgment",
+   "inst_date": "9 17 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindsay, et al, Est. of William Lee, dec'd",
+   "grantor": "The State of Texas",
+   "kind": "Ct. Judgment",
+   "inst_date": "9 17 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindsay, et ux, Jant",
+   "grantor": "The State of Texas",
+   "kind": "Ct. Judgment",
+   "inst_date": "9 17 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Linney, et ux, Richard L.",
+   "grantor": "S. M. Wilkinson",
+   "kind": "W. D.",
+   "inst_date": "8 26 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "347",
+   "remarks": "S/80 of the W/2 Sec. 5, Blk. 35, T-1S; 80 acres"
+  },
+  {
+   "grantee": "Linney, et al, Richard Leroy",
+   "grantor": "Richard Leroy Linney, et al",
+   "kind": "Partition Deed",
+   "inst_date": "10 9 68",
+   "file_date": "11 5 68",
+   "file_time": "",
+   "book": "116",
+   "page": "369",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Linney/Lindsay. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 827,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

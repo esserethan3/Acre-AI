@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 202,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Myrick, Irvin",
+   "grantor": "Maude S. Egbert, et vir",
+   "kind": "Rel. O.L.",
+   "inst_date": "8 3 39",
+   "file_date": "3 18 40",
+   "file_time": "",
+   "book": "5",
+   "page": "486",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Myrick, Irvin",
+   "grantor": "Maude S. Egbert, et vir",
+   "kind": "Rel. O.L.",
+   "inst_date": "",
+   "file_date": "5 27 40",
+   "file_time": "",
+   "book": "5",
+   "page": "87",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Myrick, Clinton, Jr.",
+   "grantor": "Milkyater Acy",
+   "kind": "W.D.",
+   "inst_date": "",
+   "file_date": "12 16 40",
+   "file_time": "",
+   "book": "45",
+   "page": "481-2",
+   "remarks": ""
+  },
+  {
+   "grantee": "Myrick, S. P.",
+   "grantor": "The Pure Oil Co",
+   "kind": "Rel. O.L.",
+   "inst_date": "9 4 43",
+   "file_date": "11 13 43",
+   "file_time": "",
+   "book": "7",
+   "page": "438",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Myles, R. B.",
+   "grantor": "Odessa Davenport",
+   "kind": "W.D.",
+   "inst_date": "5 31 39",
+   "file_date": "4 24 46",
+   "file_time": "",
+   "book": "51",
+   "page": "535",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Myles, R. B.",
+   "grantor": "W. S. Morrow, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 21 36",
+   "file_date": "4 24 46",
+   "file_time": "",
+   "book": "51",
+   "page": "535-536",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas, page 13. Handwritten and hard to read; the first entry's dates and book/page are ambiguous, since the first two lines' date cells are interleaved (8 3 39 / 3 18 40 / 5 27 40). Grantee Myrick, Irvin is probably two entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 694,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

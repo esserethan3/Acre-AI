@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 241,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. A. Lumpkin",
+   "grantor": "Quattlebaum, Olga",
+   "kind": "R.D.",
+   "inst_date": "6 26 48",
+   "file_date": "6 30 48",
+   "file_time": "",
+   "book": "54",
+   "page": "586",
+   "remarks": "NW/4 + SW/4 Sec 43, Blk 36, T2N."
+  },
+  {
+   "grantee": "W. A. Lumpkin",
+   "grantor": "Quattlebaum, Olga",
+   "kind": "R.D.",
+   "inst_date": "1 4 49",
+   "file_date": "1 7 49",
+   "file_time": "",
+   "book": "55",
+   "page": "611",
+   "remarks": "NW/4 & SW/4 Sec. 43, Blk. 36, T-2-N, 320 acres"
+  },
+  {
+   "grantee": "W. A. Lumpkin",
+   "grantor": "Quattlebaum, Olga",
+   "kind": "R.D.",
+   "inst_date": "1 4 49",
+   "file_date": "1 7 49",
+   "file_time": "",
+   "book": "55",
+   "page": "613",
+   "remarks": "NW/4 & SW/4 Sec. 43, Blk. 36, T-2-N, 320 acres"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Quattlebaum, Olga",
+   "kind": "RWE",
+   "inst_date": "1 29 51",
+   "file_date": "1 29 51",
+   "file_time": "",
+   "book": "60",
+   "page": "463",
+   "remarks": "8 ac? Sec 43, B-36, T-2N"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas, page 85. Cotto Universal Index form. Only four entries; the rest of the page is blank. Acreage column shows 320 on rows 2 and 3.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 561,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

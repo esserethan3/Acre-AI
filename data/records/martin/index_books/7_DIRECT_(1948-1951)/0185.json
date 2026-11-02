@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 185,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Seaboard Oil Co. of Delaware (H.L. Collins)",
+   "grantor": "Land Bank Commissioners",
+   "kind": "Sub. Oil & Gas Lease",
+   "inst_date": "11 10 47",
+   "file_date": "1 22 48",
+   "file_time": "",
+   "book": "13",
+   "page": "349-51",
+   "remarks": "NW/4 Sec 1, Blk 35, T-2N TAP; 160 acres"
+  },
+  {
+   "grantee": "Murray Cook",
+   "grantor": "Land Bank Com'rs, et al",
+   "kind": "Release",
+   "inst_date": "11 17 47",
+   "file_date": "5 6 48",
+   "file_time": "",
+   "book": "23",
+   "page": "442",
+   "remarks": "marginal notation D/T beside page"
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Land Bank Com'rs, et al",
+   "kind": "Subord/L",
+   "inst_date": "1 28 48",
+   "file_date": "5 26 48",
+   "file_time": "",
+   "book": "14",
+   "page": "180",
+   "remarks": "Sec. 42, Blk 35, T-1N; 648 acres"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Land Bank Com'rs, et al",
+   "kind": "Subord/L",
+   "inst_date": "2 4 49",
+   "file_date": "7 7 49",
+   "file_time": "",
+   "book": "23",
+   "page": "629",
+   "remarks": "D/T in left margin; D/T written above book number"
+  },
+  {
+   "grantee": "I. Weiner",
+   "grantor": "Land Bank Com'rs, et al",
+   "kind": "Subord/L",
+   "inst_date": "5 2 50",
+   "file_date": "5 20 50",
+   "file_time": "",
+   "book": "18",
+   "page": "317",
+   "remarks": "NW/4, Sec 2, B-35, T-1N; 162 1/2 acres"
+  },
+  {
+   "grantee": "T. T. Hall",
+   "grantor": "Land Bank Com'rs, et al",
+   "kind": "Subord/L",
+   "inst_date": "6 9 50",
+   "file_date": "6 26 50",
+   "file_time": "",
+   "book": "18",
+   "page": "440",
+   "remarks": "E/2 of SE/4, W/2 of SW/4, Sec 37, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 113, Direct General Index to Deeds, Martin County, Texas. Grantor column has a single surname field with given name blank. Rows after the last entry are empty (one ditto-only line with no grantee).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 789,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

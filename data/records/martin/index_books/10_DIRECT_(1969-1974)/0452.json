@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 452,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Vogler, et al",
+   "grantor": "Vogler, et al, Henry",
+   "kind": "Cont. of Sale",
+   "inst_date": "11 21 69",
+   "file_date": "12 5 69",
+   "file_time": "",
+   "book": "122",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. C. Montgomery",
+   "grantor": "Vutich, et ux, Robert W.",
+   "kind": "O&G M L",
+   "inst_date": "1 23 70",
+   "file_date": "4 16 70",
+   "file_time": "",
+   "book": "125",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Company",
+   "grantor": "Vogler, Henry",
+   "kind": "Easm. & R/W",
+   "inst_date": "5 25 72",
+   "file_date": "6 27 72",
+   "file_time": "",
+   "book": "144",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed A. Vogler, et al",
+   "grantor": "Vogler, et al, Ed A.",
+   "kind": "Assign.",
+   "inst_date": "7 28 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp.",
+   "grantor": "Vogler, Ed A.",
+   "kind": "Assign.",
+   "inst_date": "10 26 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry Vogler",
+   "grantor": "Vogler, et ux, Henry",
+   "kind": "W.D.",
+   "inst_date": "11 26 73",
+   "file_date": "12 7 73",
+   "file_time": "",
+   "book": "150",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Virgil L. Cloer",
+   "grantor": "Vogler, Ed A.",
+   "kind": "Assign.",
+   "inst_date": "12 14 73",
+   "file_date": "1 11 74",
+   "file_time": "",
+   "book": "151",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Virgil L. Cloer",
+   "grantor": "Vogler, Ed A.",
+   "kind": "Assign.",
+   "inst_date": "12 15 73",
+   "file_date": "1 11 74",
+   "file_time": "",
+   "book": "151",
+   "page": "321",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47, Direct General Index to Deeds, Martin County, Texas (Cott Universal Index). The first line (Walker, Fred F. David, Estate of, marked 'error', Probate, 7 19 65, filed 2 21 69, Book 118 Page 541) is struck through and omitted. No filing times are given. Columns for acres/lot/block are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 896,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

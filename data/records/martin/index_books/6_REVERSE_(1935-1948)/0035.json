@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 35,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Busk, G.C.",
+   "grantor": "Allan Hargrave",
+   "kind": "Rel O.L.",
+   "inst_date": "12 19 44",
+   "file_date": "1 16 45",
+   "file_time": "",
+   "book": "11",
+   "page": "201-202",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burr, Geo. L. + David D. McAlpine",
+   "grantor": "George C. Fraser",
+   "kind": "Pof A.",
+   "inst_date": "11 23 42",
+   "file_date": "5 20 45",
+   "file_time": "",
+   "book": "50",
+   "page": "367-369",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Bush, Vilma Glee",
+   "grantor": "J. V. Bush, Admin",
+   "kind": "Adm. D.",
+   "inst_date": "3 30 45",
+   "file_date": "4 30 45",
+   "file_time": "",
+   "book": "50",
+   "page": "357-358",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Butterfield, Anola",
+   "grantor": "Fred E. Butterfield",
+   "kind": "W.D.",
+   "inst_date": "2 5 45",
+   "file_date": "10 22 45",
+   "file_time": "",
+   "book": "51",
+   "page": "396-397",
+   "remarks": "DE 74 Div. 8-Blk 34 Sup 1-D"
+  },
+  {
+   "grantee": "Bunch, Jim",
+   "grantor": "O. K. Morris, et al",
+   "kind": "Rel D.D.",
+   "inst_date": "1 23 46",
+   "file_date": "1 26 46",
+   "file_time": "",
+   "book": "50",
+   "page": "563-64",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Bunch, Jim",
+   "grantor": "J. C. Peoples, et ux",
+   "kind": "D.C.A.",
+   "inst_date": "1 25 46",
+   "file_date": "1 26 46",
+   "file_time": "",
+   "book": "50",
+   "page": "564-65",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burns, Earl",
+   "grantor": "Mrs. Irene Tom",
+   "kind": "W.D.",
+   "inst_date": "9 7 44",
+   "file_date": "1 29 46",
+   "file_time": "",
+   "book": "50",
+   "page": "572-73",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burns, L.D.",
+   "grantor": "Union Oil Co.",
+   "kind": "Rel O.L.",
+   "inst_date": "12 8 45",
+   "file_date": "2 9 46",
+   "file_time": "",
+   "book": "11",
+   "page": "570-571",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burns, J. B.",
+   "grantor": "Carl Albert, et ux",
+   "kind": "Royalty Deed",
+   "inst_date": "4 5 46",
+   "file_date": "4 11 46",
+   "file_time": "",
+   "book": "51",
+   "page": "526-527",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burns, James Barton",
+   "grantor": "Union Oil Co.",
+   "kind": "Rel O.L.",
+   "inst_date": "4 12 46",
+   "file_date": "4 17 46",
+   "file_time": "",
+   "book": "11",
+   "page": "624",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Butcher, Wallace R., Jux",
+   "grantor": "H. G. Keaton, et al",
+   "kind": "W.D.",
+   "inst_date": "6 6 46",
+   "file_date": "6 27 46",
+   "file_time": "",
+   "book": "51",
+   "page": "605-607",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burnham, Nora L.",
+   "grantor": "Wilma Parham",
+   "kind": "Pof A",
+   "inst_date": "9 18 46",
+   "file_date": "9 20 46",
+   "file_time": "",
+   "book": "52",
+   "page": "322",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burns, Robert Henry",
+   "grantor": "Union Oil Co.",
+   "kind": "Rel O.L.",
+   "inst_date": "10 9 46",
+   "file_date": "10 17 46",
+   "file_time": "",
+   "book": "12",
+   "page": "442",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burleson, John M.",
+   "grantor": "R. H. Kelly, Jux",
+   "kind": "W.D.",
+   "inst_date": "1 1 46",
+   "file_date": "10 17 46",
+   "file_time": "",
+   "book": "52",
+   "page": "351-352",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Burlison, John M. + R. D.",
+   "grantor": "C. M. Wood et al",
+   "kind": "W.D.",
+   "inst_date": "1 25 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "54",
+   "page": "468",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Butler Brothers",
+   "grantor": "C. M. Houston et ux",
+   "kind": "Lease",
+   "inst_date": "2 29 47",
+   "file_date": "4 2 47",
+   "file_time": "",
+   "book": "52",
+   "page": "544-549",
+   "remarks": ""
+  },
+  {
+   "grantee": "Bullard, James (American Legion Club)",
+   "grantor": "J. B. Abbott Jux",
+   "kind": "W.D.",
+   "inst_date": "10 18 47",
+   "file_date": "11 20 47",
+   "file_time": "",
+   "book": "53",
+   "page": "383-4",
+   "remarks": "all of Sec 4 2nd Addition Stanton"
+  },
+  {
+   "grantee": "Burleson, John M.",
+   "grantor": "R. H. Kelly",
+   "kind": "Rel V.L.",
+   "inst_date": "10 25 47",
+   "file_date": "10 27 47",
+   "file_time": "",
+   "book": "53",
+   "page": "3956",
+   "remarks": "All of Blks. #11, 12, +13 Stanton Heights"
+  },
+  {
+   "grantee": "Burns, Jesse B.",
+   "grantor": "C. A. Wilson",
+   "kind": "Rel VL",
+   "inst_date": "9 13 47",
+   "file_date": "12 16 47",
+   "file_time": "",
+   "book": "53",
+   "page": "468-9",
+   "remarks": "Hi-School Addn."
+  }
+ ],
+ "notes": "Page 22, General Index to Deeds\u2014Grantees, Martin County, Texas. One faint line (Burnham, H. C., grantor Lawyer's Surety Co?, 12 12 46 / 12 23 46, book 5?) is struck out/illegible and omitted. Handwriting is difficult; several names and pages are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2002,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

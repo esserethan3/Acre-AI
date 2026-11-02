@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 286,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Williams, et al, Richard A.",
+   "grantor": "Richard K. White, et ux",
+   "kind": "DT",
+   "inst_date": "5 26 92",
+   "file_date": "12 1 92",
+   "file_time": "",
+   "book": "24",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Williams, et al, Neal M.",
+   "grantor": "Richard K. White, et ux",
+   "kind": "DT",
+   "inst_date": "5 26 92",
+   "file_date": "12 1 92",
+   "file_time": "",
+   "book": "24",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Williams, et al, Arnold",
+   "grantor": "Richard K. White, et ux",
+   "kind": "DT",
+   "inst_date": "5 26 92",
+   "file_date": "12 1 92",
+   "file_time": "",
+   "book": "24",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Williams, et al, Hannah S.",
+   "grantor": "Richard K. White, et ux",
+   "kind": "DT",
+   "inst_date": "5 26 92",
+   "file_date": "12 1 92",
+   "file_time": "",
+   "book": "24",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson, Sr., James C.",
+   "grantor": "Mary L. Wilson",
+   "kind": "General Durable P/A",
+   "inst_date": "7 27 92",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "687",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee index with Surname and Given Name columns, plus Description of Land, No. of Acres or Lot or Blk columns (blank). The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 572,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

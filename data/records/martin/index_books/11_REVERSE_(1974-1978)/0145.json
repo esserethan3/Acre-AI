@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 145,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "M&F Oil Corp",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "8 9 74",
+   "file_date": "8 26 74",
+   "file_time": "",
+   "book": "157",
+   "page": "199",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "M&F Oil Corp",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "8 9 74",
+   "file_date": "8 26 74",
+   "file_time": "",
+   "book": "157",
+   "page": "204",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gerkey, et al, G. Edward, III",
+   "grantor": "Estelle Blevins",
+   "kind": "M.D.",
+   "inst_date": "9 26 74",
+   "file_date": "10 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "299",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "Equina Oil Corp",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "4 24 75",
+   "file_date": "5 16 75",
+   "file_time": "",
+   "book": "161",
+   "page": "403",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "MG2 Oil Corp",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "5 16 75",
+   "file_date": "5 20 75",
+   "file_time": "",
+   "book": "161",
+   "page": "463",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "MG2 Oil Corp",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "5 16 75",
+   "file_date": "5 20 75",
+   "file_time": "",
+   "book": "161",
+   "page": "465",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "Monty J. Gist",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "1 5 76",
+   "file_date": "1 16 76",
+   "file_time": "",
+   "book": "165",
+   "page": "579",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, S. Rhett",
+   "grantor": "Monty J. Gist",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "1 5 76",
+   "file_date": "1 16 76",
+   "file_time": "",
+   "book": "165",
+   "page": "579",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Marc A.",
+   "grantor": "Monty J. Gist",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "1 5 76",
+   "file_date": "1 16 76",
+   "file_time": "",
+   "book": "165",
+   "page": "579",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "G. T. Whitlow",
+   "kind": "Assign",
+   "inst_date": "4 - 76",
+   "file_date": "5 26 76",
+   "file_time": "",
+   "book": "167",
+   "page": "790",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "M&F Oil Corp",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "8 20 76",
+   "file_date": "9 14 76",
+   "file_time": "",
+   "book": "169",
+   "page": "394",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Rhett S.",
+   "grantor": "M&F Oil Corp",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "8 20 76",
+   "file_date": "9 14 76",
+   "file_time": "",
+   "book": "169",
+   "page": "394",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Marc A.",
+   "grantor": "M&F Oil Corp",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "8 20 76",
+   "file_date": "9 14 76",
+   "file_time": "",
+   "book": "169",
+   "page": "394",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gewin, et al, Perry Clyde",
+   "grantor": "Edna Mae Gewin",
+   "kind": "Q.Cl. Deed",
+   "inst_date": "11 17 76",
+   "file_date": "1 21 77",
+   "file_time": "",
+   "book": "171",
+   "page": "231",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gewin, et al, Perry Clyde",
+   "grantor": "Etta Ruth Steward",
+   "kind": "W.D.",
+   "inst_date": "1 21 77",
+   "file_date": "1 21 77",
+   "file_time": "",
+   "book": "171",
+   "page": "233",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gewin, et al, Perry Clyde",
+   "grantor": "Etta Ruth Steward",
+   "kind": "Release of Lien",
+   "inst_date": "1 21 77",
+   "file_date": "1 21 77",
+   "file_time": "",
+   "book": "171",
+   "page": "235",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Monty J.",
+   "grantor": "MG3 76-B, Ltd, et al",
+   "kind": "Assign O&G correction",
+   "inst_date": "8 20 77",
+   "file_date": "2 28 77",
+   "file_time": "",
+   "book": "172",
+   "page": "381",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Rhett S.",
+   "grantor": "MG3 76-B, Ltd, et al",
+   "kind": "Assign O&G correction",
+   "inst_date": "8 20 77",
+   "file_date": "2 28 77",
+   "file_time": "",
+   "book": "172",
+   "page": "381",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gist, et al, Marc A.",
+   "grantor": "MG3 76-B, Ltd, et al",
+   "kind": "Assign O&G correction",
+   "inst_date": "8 20 77",
+   "file_date": "2 28 77",
+   "file_time": "",
+   "book": "172",
+   "page": "381",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 37, Reverse General Index to Deeds, Martin County, Texas. Last line (Gewin, Clyde H., grantor LusLene Gewin Lawson, P.O.A., 9 6 77, book 125 page 317) is marked 'Error' and omitted. Description column 'See Record' on every line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1932,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 240,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S. L. Hill, et ux",
+   "grantor": "Phillips Petroleum Corpn",
+   "kind": "Rel O+GL",
+   "inst_date": "2 5 48",
+   "file_date": "2 13 48",
+   "file_time": "",
+   "book": "13",
+   "page": "404",
+   "remarks": "W/2 Sec 61, SE/4 Sec 63; SW/4 Sec 59 B&C Surv."
+  },
+  {
+   "grantee": "W. S. Shaw et al",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "3 11 48",
+   "file_date": "3 19 48",
+   "file_time": "",
+   "book": "13",
+   "page": "498",
+   "remarks": "NW/4 Sec 64, Blk 'A', Bauer + Cockrell's"
+  },
+  {
+   "grantee": "Doyle Davis",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "4 5 48",
+   "file_date": "4 9 48",
+   "file_time": "",
+   "book": "13",
+   "page": "524",
+   "remarks": "SW/4 Sec 46, Blk 34, T3N"
+  },
+  {
+   "grantee": "Mattie Viola Larsen et vir",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "6 28 48",
+   "file_date": "7 12 48",
+   "file_time": "",
+   "book": "14",
+   "page": "396",
+   "remarks": "E/2 NE/4 Sec 10, Blk 35, T1S"
+  },
+  {
+   "grantee": "Bonnie Eugenia Liberty et vir",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "8 11 48",
+   "file_date": "8 16 48",
+   "file_time": "",
+   "book": "14",
+   "page": "515",
+   "remarks": "NW/4 Sec 2, Blk 35, T2N; SE/4 Sec 34 + SE/4 Sec 38, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Mrs. H. H. Padgett",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "8 31 48",
+   "file_date": "9 7 48",
+   "file_time": "",
+   "book": "14",
+   "page": "598",
+   "remarks": "E/2 SE/4 Sec 10, Blk 35, T1S"
+  },
+  {
+   "grantee": "The Norton Properties",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "11 30 48",
+   "file_date": "12 4 48",
+   "file_time": "",
+   "book": "15",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ollie Belle McReynolds",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "3 14 49",
+   "file_date": "3 21 49",
+   "file_time": "",
+   "book": "15",
+   "page": "638",
+   "remarks": "E/145 ac of Sur. 5, R. Grisham"
+  },
+  {
+   "grantee": "(1) Florence Thompson (2) B. T. Hill, et ux",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+G Leases",
+   "inst_date": "3 28 49",
+   "file_date": "4 23 49",
+   "file_time": "",
+   "book": "16",
+   "page": "116",
+   "remarks": "NE/4 Sec 10, Blk 35, T2N; SW/4 Sec 6, Blk 35, T2N"
+  },
+  {
+   "grantee": "Nick Shaw, et ux",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "6 28 49",
+   "file_date": "7 11 49",
+   "file_time": "",
+   "book": "16",
+   "page": "423",
+   "remarks": "SE/4 of Sec 13, B-35, T-2N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Waiver of Min Rts",
+   "inst_date": "7 7 49",
+   "file_date": "7 15 49",
+   "file_time": "",
+   "book": "56",
+   "page": "399",
+   "remarks": "Sec 5, R. N. Grisham Surv."
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Waiver of Min Rts",
+   "inst_date": "7 7 49",
+   "file_date": "7 15 49",
+   "file_time": "",
+   "book": "56",
+   "page": "400",
+   "remarks": "S/2 Leag. 324, La Salle Co Sch Ld"
+  },
+  {
+   "grantee": "V. A. Merriss, et ux",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "8 28 51",
+   "file_date": "9 13 51",
+   "file_time": "",
+   "book": "22",
+   "page": "562",
+   "remarks": "SE/4, Sec 45, B-35, T-1N"
+  },
+  {
+   "grantee": "Mike Anderson, et al",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "12 26 51",
+   "file_date": "12 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "391",
+   "remarks": "Several tracts, See Record, Blanket"
+  },
+  {
+   "grantee": "Wilmer Jones, et al",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Rel O+GL",
+   "inst_date": "12 26 51",
+   "file_date": "12 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "392",
+   "remarks": "Several tracts, See Record, Blanket"
+  }
+ ],
+ "notes": "Page 115, Direct General Index to Deeds, Martin County, Texas. All grantor entries are Phillips Petroleum Company/Corpn, with ditto marks expanded. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1871,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

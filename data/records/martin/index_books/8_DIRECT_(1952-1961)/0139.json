@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 139,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Edwin W. Pauley",
+   "grantor": "Fogelson, E. E.",
+   "kind": "Assign",
+   "inst_date": "4 1 52",
+   "file_date": "5 26 52",
+   "file_time": "",
+   "book": "23",
+   "page": "615",
+   "remarks": "E/2, south 130 acres of SW/4 Sec 28, B-36, T-1-S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Folkner, et ux, Alice F.",
+   "kind": "Affidavit",
+   "inst_date": "3 5 53",
+   "file_date": "3 7 53",
+   "file_time": "",
+   "book": "64",
+   "page": "573",
+   "remarks": "Labor 6, League 262, Borden Co. Sch land"
+  },
+  {
+   "grantee": "R. W. Holman",
+   "grantor": "Folkner, et vir, A. F.",
+   "kind": "Ray. D.",
+   "inst_date": "6 4 56",
+   "file_date": "6 14 56",
+   "file_time": "",
+   "book": "74",
+   "page": "175",
+   "remarks": "Labor 6, League 262, Borden Co. Sch land"
+  },
+  {
+   "grantee": "Forest Bryson Corp.",
+   "grantor": "Folkner, et vir, A. F.",
+   "kind": "O&G Mtg",
+   "inst_date": "3 20 59",
+   "file_date": "4 21 59",
+   "file_time": "",
+   "book": "30",
+   "page": "437",
+   "remarks": "Labor 6, League 262, Borden Co. Sch land; 190.42 acres"
+  },
+  {
+   "grantee": "Zebra-New Mexico Pipe Line Co.",
+   "grantor": "Folkner, et vir, A. F.",
+   "kind": "R/W Grant",
+   "inst_date": "6 25 59",
+   "file_date": "7 18 59",
+   "file_time": "",
+   "book": "80",
+   "page": "239",
+   "remarks": "Labor 6, League 262, Borden Co. Sch land"
+  },
+  {
+   "grantee": "H. P. Morrison, et ux",
+   "grantor": "Fogelson, E. E.",
+   "kind": "Cal. O&L",
+   "inst_date": "7 19 60",
+   "file_date": "8 5 60",
+   "file_time": "",
+   "book": "32",
+   "page": "355",
+   "remarks": "W 1/2 of S 130 ac of SW/4 Sec. 28, B-36, T-1-S"
+  }
+ ],
+ "notes": "Page number 23. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries are hard to read, so some readings are uncertain, especially grantor names, kinds of instrument and grantee names. The remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 812,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

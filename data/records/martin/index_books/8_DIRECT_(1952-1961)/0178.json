@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 178,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Guitar, Jr, et al, John",
+   "kind": "O&G Lse",
+   "inst_date": "5 20 52",
+   "file_date": "6 12 52",
+   "file_time": "",
+   "book": "23",
+   "page": "634",
+   "remarks": "NW/4, Sec 7, B-35, T-1N"
+  },
+  {
+   "grantee": "Pan American Prod. Co.",
+   "grantor": "Guthrie, et al, C. W.",
+   "kind": "Rental Div. order",
+   "inst_date": "1 23 54",
+   "file_date": "5 1 56",
+   "file_time": "",
+   "book": "25",
+   "page": "188",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Guest, Austin",
+   "kind": "Affid.",
+   "inst_date": "1 14 56",
+   "file_date": "2 6 56",
+   "file_time": "",
+   "book": "73",
+   "page": "466",
+   "remarks": "Est. of Guy B. McClain, Dec'd"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Guitar, John Jr.",
+   "kind": "Affid.",
+   "inst_date": "11 17 56",
+   "file_date": "11 23 56",
+   "file_time": "",
+   "book": "74",
+   "page": "529",
+   "remarks": "Sec. 11, B-35, T-3N; 4 acres/lots"
+  },
+  {
+   "grantee": "A. D. Brown, et al",
+   "grantor": "Guthrie, et al, C. W.",
+   "kind": "Stipulation of interest",
+   "inst_date": "12 14 56",
+   "file_date": "1 25 57",
+   "file_time": "",
+   "book": "28",
+   "page": "132",
+   "remarks": "SW/4 Sec. 15, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Tidewater Oil Co.",
+   "grantor": "Guny, et vir, Elsa Marie",
+   "kind": "O&G Lse",
+   "inst_date": "9 26 57",
+   "file_date": "1 8 60",
+   "file_time": "",
+   "book": "31",
+   "page": "331",
+   "remarks": "Sec. 43, B-37, T-1N; 640 acres"
+  },
+  {
+   "grantee": "Tidewater Oil Co.",
+   "grantor": "Guny, et al, Elsa Marie",
+   "kind": "Rental Div. order, Change of Depository",
+   "inst_date": "12 26 59",
+   "file_date": "2 17 60",
+   "file_time": "",
+   "book": "31",
+   "page": "411",
+   "remarks": "Sec. 43, B-37, T-1N"
+  },
+  {
+   "grantee": "Allen J. Watts",
+   "grantor": "Guthrie, C. W.",
+   "kind": "O&G Lse",
+   "inst_date": "3 22 60",
+   "file_date": "4 9 60",
+   "file_time": "",
+   "book": "32",
+   "page": "34",
+   "remarks": "N/2 Sec. 9, B-37, T-2N; 320 acres"
+  },
+  {
+   "grantee": "John Davis",
+   "grantor": "Guerin, et ux, Perry C.",
+   "kind": "O&G Lse",
+   "inst_date": "12 8 60",
+   "file_date": "2 6 61",
+   "file_time": "",
+   "book": "33",
+   "page": "188",
+   "remarks": "NW/4 Sec 15, Blk 35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Guitar Mill & Cotton Co.",
+   "grantor": "Guitar, et al, John Jr. & Earl B., trustee",
+   "kind": "W.D.",
+   "inst_date": "3 30 61",
+   "file_date": "4 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "543",
+   "remarks": "Lots 1 to 10, lots 12 to 16, B-46, orig. town"
+  },
+  {
+   "grantee": "Guitar Mill & Cotton Co.",
+   "grantor": "Guitar, et al, Lepps B., trustee",
+   "kind": "W.D.",
+   "inst_date": "3 30 61",
+   "file_date": "4 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "543",
+   "remarks": "Lots 1 to 10, lots 12 to 16, B-46, orig. town"
+  },
+  {
+   "grantee": "A. L. Houston",
+   "grantor": "Guerin, Emma",
+   "kind": "Deed",
+   "inst_date": "6 7 61",
+   "file_date": "6 7 61",
+   "file_time": "",
+   "book": "85",
+   "page": "185",
+   "remarks": "E/2 of NW/4 Sec 2, Blk 36, T-1S"
+  },
+  {
+   "grantee": "Tom Coleman",
+   "grantor": "Guthrie, C. W.",
+   "kind": "Rental Division Order",
+   "inst_date": "8 26 61",
+   "file_date": "9 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "70",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 49, Martin County, Texas Direct General Index to Deeds. Rest of page blank. Handwriting hard to read; some names approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1521,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

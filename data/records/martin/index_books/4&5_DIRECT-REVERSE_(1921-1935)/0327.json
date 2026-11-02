@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 327,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Norton, George W. Est",
+   "grantor": "State of Texas",
+   "kind": "Cert Copy Sales Oil + Gas Lease",
+   "inst_date": "Aug 30 26",
+   "file_date": "Oct 6 26",
+   "file_time": "8 30 AM",
+   "book": "20",
+   "page": "282-3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "W E Threlkeld",
+   "kind": "Oil + Gas Lease",
+   "inst_date": "Jan 21 27",
+   "file_date": "Feb 3 27",
+   "file_time": "11:00 am",
+   "book": "29",
+   "page": "125-127",
+   "remarks": "S\u00bd Sec 7 Blk 37 Sup 1-N"
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "Jno F Epley",
+   "kind": "Oil + Gas Lease",
+   "inst_date": "Jan 27 27",
+   "file_date": "Feb 21 27",
+   "file_time": "2 00 Pm",
+   "book": "29",
+   "page": "5-6-7",
+   "remarks": "Sec 2 Blk 37 Sup 1-N"
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "W H Padgitt",
+   "kind": "Oil + Gas Lease",
+   "inst_date": "Jan 27 27",
+   "file_date": "Feb 21 27",
+   "file_time": "2 00 Pm",
+   "book": "29",
+   "page": "9-10-11",
+   "remarks": "\u00bd Sec 1 Blk 38 Sup 1-N"
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "W H Padgitt",
+   "kind": "Oil + Gas Lease",
+   "inst_date": "Jan 26 27",
+   "file_date": "Feb 21 27",
+   "file_time": "2 00 Pm",
+   "book": "29",
+   "page": "2-3-4",
+   "remarks": "Sec 3 Sur 1264 Blk 38 Sup 1-N"
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "Scharbauer Cattle Co.",
+   "kind": "Lease",
+   "inst_date": "Feb 14 27",
+   "file_date": "Mar 26 27",
+   "file_time": "2 00 Pm",
+   "book": "28",
+   "page": "291-298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "Gonzana Pet. Corp.",
+   "kind": "Assignment of Lease",
+   "inst_date": "Feb 15 27",
+   "file_date": "Mar 26 27",
+   "file_time": "2 00 Pm",
+   "book": "28",
+   "page": "293-295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "Scharbauer Cattle Co",
+   "kind": "Lease",
+   "inst_date": "Feb 14 27",
+   "file_date": "Apr 16 27",
+   "file_time": "1 00 Pm",
+   "book": "28",
+   "page": "336-8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, R. J.",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel. Oil + Gas Lease",
+   "inst_date": "2 15 27",
+   "file_date": "5 11 27",
+   "file_time": "8:00 Am",
+   "book": "29",
+   "page": "200-201",
+   "remarks": ""
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "Scharbauer Cattle Co.",
+   "kind": "Oil + Gas Lease",
+   "inst_date": "Feb 14 27",
+   "file_date": "5 10 27",
+   "file_time": "1:00 Pm",
+   "book": "29",
+   "page": "205-207",
+   "remarks": ""
+  },
+  {
+   "grantee": "Nichols, J. O.",
+   "grantor": "The Alliance Trust Co.",
+   "kind": "Rel. D.T. Oil + Gas",
+   "inst_date": "May 11 27",
+   "file_date": "May 16 27",
+   "file_time": "9:00 Am",
+   "book": "29",
+   "page": "245",
+   "remarks": ""
+  },
+  {
+   "grantee": "Northup, O. G.",
+   "grantor": "Scharbauer Cattle Co",
+   "kind": "Lease",
+   "inst_date": "Feb 14 27",
+   "file_date": "May 17 27",
+   "file_time": "1 00 Pm",
+   "book": "29",
+   "page": "254-257",
+   "remarks": ""
+  },
+  {
+   "grantee": "Nichols, R. J.",
+   "grantor": "Charles McFarland",
+   "kind": "Rel. V. L. Assignment",
+   "inst_date": "May 26 27",
+   "file_date": "Jun 6 27",
+   "file_time": "9:00 Am",
+   "book": "29",
+   "page": "390-391",
+   "remarks": "S.W. \u00bc Sec 19 Blk 34 Sup 3-N D+P Ry Co"
+  },
+  {
+   "grantee": "Nolen, Tom",
+   "grantor": "J L Taylor",
+   "kind": "Oil + Gas Lease",
+   "inst_date": "Apr 11 27",
+   "file_date": "Jun 3 27",
+   "file_time": "1:00 Pm",
+   "book": "29",
+   "page": "369-370",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, Geo W Est",
+   "grantor": "Charles C Leonard",
+   "kind": "Mineral assg.",
+   "inst_date": "May 2 27",
+   "file_date": "Jun 10 27",
+   "file_time": "1:00 Pm",
+   "book": "29",
+   "page": "410-413",
+   "remarks": ""
+  },
+  {
+   "grantee": "Norton, Geo W. Est",
+   "grantor": "Charles C Leonard",
+   "kind": "Deed",
+   "inst_date": "May 2 27",
+   "file_date": "July 10 27",
+   "file_time": "1:00 Pm",
+   "book": "29",
+   "page": "500-504",
+   "remarks": ""
+  },
+  {
+   "grantee": "Norton, Geo W Est",
+   "grantor": "Charles C Leonard",
+   "kind": "Deed transfer + assignment",
+   "inst_date": "May 2 27",
+   "file_date": "July 14 27",
+   "file_time": "9:00 Am",
+   "book": "29",
+   "page": "505-506",
+   "remarks": ""
+  },
+  {
+   "grantee": "Nichols, J. O.",
+   "grantor": "Chas W McFarland",
+   "kind": "Rel. V. L.",
+   "inst_date": "July 2 27",
+   "file_date": "Aug 4 28",
+   "file_time": "8:00 Pm",
+   "book": "3",
+   "page": "20-21",
+   "remarks": ""
+  },
+  {
+   "grantee": "Nolan, R. E.",
+   "grantor": "R J Davis, et ux",
+   "kind": "Deed",
+   "inst_date": "Feb 21 27",
+   "file_date": "May 7 27",
+   "file_time": "8 am",
+   "book": "29",
+   "page": "196",
+   "remarks": "Lots 4-5 Blk 57"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Reverse (grantee column first). Ditto/tick marks in grantee column stand for Northup, O. G. Many entries are uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2168,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

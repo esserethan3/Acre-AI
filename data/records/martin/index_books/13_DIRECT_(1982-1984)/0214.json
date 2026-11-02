@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 214,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mertie, Williams & Judson, Etal, etl",
+   "grantor": "Judson, Etal, Edward H, Etx",
+   "kind": "Operating Agmt.",
+   "inst_date": "7 23 69",
+   "file_date": "10 24 83",
+   "file_time": "",
+   "book": "233",
+   "page": "327",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 83, headed 'Direct General Index to Deeds - Martin County, Texas'. Only the first ruled line has an entry; the rest are blank. The handwriting is hard to read, so the grantor, grantee, and kind readings are uncertain. The description column appears to read 'Etal, etl' with 'See Record' following.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 237,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

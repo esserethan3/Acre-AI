@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 36,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Booth, Johnny Don",
+   "grantor": "Donald Lohmar, et ux",
+   "kind": "W.D. with Vendors Lien",
+   "inst_date": "12 6 84",
+   "file_date": "1 8 85",
+   "file_time": "",
+   "book": "250",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, etal J.E.B.",
+   "grantor": "J.E.B. Boone, Trustee et al",
+   "kind": "Deed",
+   "inst_date": "1 10 85",
+   "file_date": "1 22 85",
+   "file_time": "",
+   "book": "250",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, etal Dan",
+   "grantor": "J.E.B. Boone Trustee etal",
+   "kind": "Deed",
+   "inst_date": "1 10 85",
+   "file_date": "1 22 85",
+   "file_time": "",
+   "book": "250",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonner, etal Kenny G.",
+   "grantor": "Syn Terra Oil & Gas Co, Inc",
+   "kind": "Assign of O/R Int.",
+   "inst_date": "9 22 84",
+   "file_date": "2 13 85",
+   "file_time": "",
+   "book": "251",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boring, M.D. Jr.",
+   "grantor": "Mary F Boring etal",
+   "kind": "Power of atty",
+   "inst_date": "4 5 80",
+   "file_date": "3 25 85",
+   "file_time": "",
+   "book": "253",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, etal J.E.B.",
+   "grantor": "J.E.B. Boone Trustee etal",
+   "kind": "Deed",
+   "inst_date": "6 24 85",
+   "file_date": "7 11 85",
+   "file_time": "",
+   "book": "259",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, etal Dan E.",
+   "grantor": "J.E.B. Boone Trustee etal",
+   "kind": "Deed",
+   "inst_date": "6 24 85",
+   "file_date": "7 11 85",
+   "file_time": "",
+   "book": "259",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bond, Ruby, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "7 15 85",
+   "file_date": "7 22 85",
+   "file_time": "",
+   "book": "260",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonner, etal Kenny G.",
+   "grantor": "L & Bail Co. Inc.",
+   "kind": "Assign O/R Int",
+   "inst_date": "7 11 85",
+   "file_date": "8 6 85",
+   "file_time": "",
+   "book": "260",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Booth, etal Clint",
+   "grantor": "Seicur Exploration Inc.",
+   "kind": "Assign of Back-In Int O&GL",
+   "inst_date": "10 1 85",
+   "file_date": "12 2 85",
+   "file_time": "",
+   "book": "265",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Booth, etal Clint",
+   "grantor": "Alta Energy Corp, etal",
+   "kind": "Partial assign O&GL",
+   "inst_date": "10 1 85",
+   "file_date": "12 2 85",
+   "file_time": "",
+   "book": "265",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, William, John, David",
+   "grantor": "In Re: Est of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "8 11 75",
+   "file_date": "7 14 86",
+   "file_time": "",
+   "book": "274",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Booth, Johnny Don",
+   "grantor": "Donald Lohmar",
+   "kind": "Rel. Lien",
+   "inst_date": "5 31 86",
+   "file_date": "11 6 86",
+   "file_time": "",
+   "book": "278",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonham, etal Guy, Est of, Dec'd",
+   "grantor": "Trans-Tex Royalty Corp.",
+   "kind": "Assign",
+   "inst_date": "9 1 86",
+   "file_date": "11 10 86",
+   "file_time": "",
+   "book": "278",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, etal Mary Louise",
+   "grantor": "Citation Oil & Gas Investors L.P. etal",
+   "kind": "Partial Rel OG&ML",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, etal Deborah Louise",
+   "grantor": "Citation Oil & Gas Investors L.P. etal",
+   "kind": "Partial Rel OG&ML",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, etal Robert Dale",
+   "grantor": "Citation Oil & Gas Investors L.P. etal",
+   "kind": "Partial Rel OG&ML",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, etal Connie Michell",
+   "grantor": "Citation Oil & Gas Investors L.P. etal",
+   "kind": "Partial Rel OG&ML",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, etal Robert Dawen",
+   "grantor": "Citation Oil & Gas Investors L.P. etal",
+   "kind": "Partial Rel OG&ML",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 25 of Reverse General Index to Deeds, Martin County, Texas. Columns: Grantee (surname, given), Grantor, Description of Land (all 'See Record'), No. of Acres, Kind, dates, Book, Page. No file time column. Remainder of page blank. The 'Booth, etal Clint' row on the 10 1 85 line has a 'Back-In' remark in the acres column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5399,
+  "output_tokens": 2090,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

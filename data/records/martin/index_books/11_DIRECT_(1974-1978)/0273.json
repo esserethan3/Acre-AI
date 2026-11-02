@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 273,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "CRW Corporation",
+   "grantor": "Motz, et al, David E.",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "2 1 77",
+   "file_date": "3 2 77",
+   "file_time": "",
+   "book": "172",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "CRW Corporation",
+   "grantor": "Motz, et al, Janet E.",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "2 1 77",
+   "file_date": "3 2 77",
+   "file_time": "",
+   "book": "172",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. C. Kimball",
+   "grantor": "Morrow, et al, Hyda W.",
+   "kind": "O&G Ls",
+   "inst_date": "1 27 77",
+   "file_date": "3 15 77",
+   "file_time": "",
+   "book": "172",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. L. Moore",
+   "grantor": "Morris, Ila Myrtle",
+   "kind": "P.O.A.",
+   "inst_date": "5 3 77",
+   "file_date": "5 3 77",
+   "file_time": "",
+   "book": "173",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William G. Wright",
+   "grantor": "Morrow, et al, Alice Mae Pegues",
+   "kind": "O&G Ls",
+   "inst_date": "3 7 77",
+   "file_date": "5 10 77",
+   "file_time": "",
+   "book": "173",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp.",
+   "grantor": "Morse, Clyda M.",
+   "kind": "Royalty Deed",
+   "inst_date": "8 4 77",
+   "file_date": "8 11 77",
+   "file_time": "",
+   "book": "175",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Morris, Etta Cox Waldrep (deceased)",
+   "kind": "Affid",
+   "inst_date": "11 2 77",
+   "file_date": "12 1 77",
+   "file_time": "",
+   "book": "176",
+   "page": "392",
+   "remarks": "In Re: See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Morgan, William D. (decd)",
+   "kind": "C/C Probate",
+   "inst_date": "3 31 78",
+   "file_date": "4 6 78",
+   "file_time": "",
+   "book": "178",
+   "page": "550",
+   "remarks": "Indiv. & Comm. Admin. See Record"
+  },
+  {
+   "grantee": "Floyd Z. Huckaby, et ux",
+   "grantor": "Morrell, et al, Iva Jane",
+   "kind": "W.D.",
+   "inst_date": "3 17 78",
+   "file_date": "4 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roberta Wright Reeves, et al",
+   "grantor": "Morrison, et al, L. L.",
+   "kind": "Partial Release O&G L",
+   "inst_date": "7 12 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Archie Glen Morrison, et ux",
+   "grantor": "Morrison, et ux, J. S.",
+   "kind": "Deed",
+   "inst_date": "6 19 78",
+   "file_date": "6 29 78",
+   "file_time": "",
+   "book": "180",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Archie Glen Morrison",
+   "grantor": "Morrison, Lela",
+   "kind": "P.O.A.",
+   "inst_date": "6 19 78",
+   "file_date": "6 29 78",
+   "file_time": "",
+   "book": "180",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Est. of",
+   "grantor": "Mosqueda, Christene Bernice, a minor (Guardianship of)",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "12 19 77",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guardianship Est. of Christine Bernice Mosqueda, a Minor",
+   "grantor": "Mosqueda, Peggy Vivian Laura Haddock, Guardian",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "12 19 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Est. of",
+   "grantor": "Mosqueda, Christine Bernice, a Minor (Guardianship of)",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "3 8 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Est. of Guardianship of Christine Bernice Mosqueda",
+   "grantor": "Mosqueda, Peggy H., guardian",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "3 8 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruth Edward Keier",
+   "grantor": "Mosqueda, et al, Peggy Vivian Elmore Haddock",
+   "kind": "W.D.",
+   "inst_date": "4 24 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruth Edward Keier",
+   "grantor": "Mosqueda, et al, Peggy H., Guardian",
+   "kind": "W.D.",
+   "inst_date": "3 13 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruth Edward Keier",
+   "grantor": "Mosqueda, et al, Christine Bernice (Est. of, by Guardian)",
+   "kind": "W.D.",
+   "inst_date": "3 13 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Mosbacher",
+   "grantor": "Mosbacher, Emil, Jr.",
+   "kind": "Conver. & Assign.",
+   "inst_date": "12 31 77",
+   "file_date": "8 29 78",
+   "file_time": "",
+   "book": "180",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Morgan, Roy L., Sr.",
+   "kind": "C/C Probate Case",
+   "inst_date": "6 21 78",
+   "file_date": "9 18 78",
+   "file_time": "",
+   "book": "181",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Morrison, et al, H. P. Elder",
+   "kind": "R/W Esmt",
+   "inst_date": "9 28 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "343",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47, Direct General Index to Deeds, Martin County, Texas. Handwritten; Mo- surnames. Several entries are hard to read, and the kind of instrument for the last row is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2379,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

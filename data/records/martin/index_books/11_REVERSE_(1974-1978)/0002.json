@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 2,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form, not a filled-in index page. Its heading is 'Frequently Occurring Corporations, Firms, Etc.' (Cott Universal Index No. 1-4). It has two ruled columns, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. The right-hand margin lists mixed-group page references: A Page 77, B Page 79, C Page 81, D Page 83. The side tab reads 'A to D Corporations, Firms and Special'. The lower part of the page is printed instructions. No ruled line carries a handwritten or typed entry, so there are no rows to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 226,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

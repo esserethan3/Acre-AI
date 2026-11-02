@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 240,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R.R. Copeland",
+   "grantor": "Pendergrass, W A et ux",
+   "kind": "Correction W.D.",
+   "inst_date": "3 13 47",
+   "file_date": "3 21 47",
+   "file_time": "",
+   "book": "52",
+   "page": "526",
+   "remarks": "Lot No. 1, S-1/2 lot no 1 Blk 13, Town of Ackerly (\"N-1/2 lot\" written over the lot description)"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Peoples, et al, Opal Maritha",
+   "kind": "affi.",
+   "inst_date": "5 28 47",
+   "file_date": "5 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "149-50",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Page number (24D) is written at upper left. Printed columns: Surname, Given Names (ABCDEFGH / IJKLMNO / PQRSTUVWXYZ), Grantees, Kind of Instrument, Recorded (Book, Page), Date of Instrument and Date of Filing (Month Day Year), Brief Description of Property. Only two entries; the rest of the page is blank. In the Peoples row the given names 'Opal Maritha' are in the middle given-names column. The two dates on each row are read as instrument date first and filing date second.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 459,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 179,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lenorah Gin Co.",
+   "grantor": "The Murray Company",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "444",
+   "remarks": "Gin property"
+  },
+  {
+   "grantee": "Lenorah Gin Co.",
+   "grantor": "The Murray Company",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "445",
+   "remarks": "Gin property"
+  },
+  {
+   "grantee": "Lenorah Gin Co.",
+   "grantor": "The Murray Company",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "446",
+   "remarks": "Gin property"
+  },
+  {
+   "grantee": "Lenorah Gin Co.",
+   "grantor": "The Murray Company",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "447",
+   "remarks": "Gin property"
+  },
+  {
+   "grantee": "Lenorah Gin Co.",
+   "grantor": "The Murray Company",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "448",
+   "remarks": "Gin property"
+  },
+  {
+   "grantee": "Lenorah Farmers Gin",
+   "grantor": "Hammond H. Padgett",
+   "kind": "W.D.",
+   "inst_date": "7 14 49",
+   "file_date": "7 20 49",
+   "file_time": "",
+   "book": "56",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lenorah Farmers Gin",
+   "grantor": "S. E. Boyce",
+   "kind": "W.D.",
+   "inst_date": "7 25 49",
+   "file_date": "7 29 49",
+   "file_time": "",
+   "book": "56",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lenorah Gin Company",
+   "grantor": "Hardwicke-Etter Co",
+   "kind": "Release",
+   "inst_date": "12 21 50",
+   "file_date": "12 29 50",
+   "file_time": "",
+   "book": "60",
+   "page": "292",
+   "remarks": "Gin Property"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 100. Grantee column is a single field (no separate given name entries). Handwritten; some readings uncertain (Padgett, Hardwicke-Etter).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 814,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

@@ -1,0 +1,321 @@
+{
+ "_about": "stamp vs committed full-precision layer, point membership at the roll centroid; source geometry not re-read (committed layer used as the source)",
+ "_run": "2026-09-23T21:02:03Z",
+ "ccn_water": {
+  "layer": "ccn_water",
+  "stamp_field": "parcel.water_ccn",
+  "stamp_mode": "all",
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12459997,
+   "same": 12459998,
+   "stamp_differs_from_committed": 1
+  },
+  "counties_affected": 0,
+  "seconds": 123,
+  "stamp_differs_by_county": {
+   "Harris": 1
+  },
+  "stamp_examples": [
+   {
+    "county": "Harris",
+    "apn": "0923330000029",
+    "stamp": "NONE",
+    "committed": [
+     "TEXAS WATER UTILITIES LP"
+    ]
+   }
+  ]
+ },
+ "ccn_sewer": {
+  "layer": "ccn_sewer",
+  "stamp_field": "parcel.sewer_ccn",
+  "stamp_mode": "all",
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12459991,
+   "same": 12459998,
+   "stamp_differs_from_committed": 7
+  },
+  "counties_affected": 0,
+  "seconds": 80,
+  "stamp_differs_by_county": {
+   "Tarrant": 3,
+   "Harris": 2,
+   "Hutchinson": 1,
+   "Smith": 1
+  },
+  "stamp_examples": [
+   {
+    "county": "Harris",
+    "apn": "0923330000029",
+    "stamp": "NONE",
+    "committed": [
+     "TEXAS WATER UTILITIES LP"
+    ]
+   },
+   {
+    "county": "Harris",
+    "apn": "0750010020029",
+    "stamp": "NONE",
+    "committed": [
+     "UNDINE TEXAS ENVIRONMENTAL LLC"
+    ]
+   },
+   {
+    "county": "Hutchinson",
+    "apn": "10775",
+    "stamp": "NONE",
+    "committed": [
+     "CITY OF FRITCH"
+    ]
+   },
+   {
+    "county": "Smith",
+    "apn": "R007381~1",
+    "stamp": "EMERALD BAY MUD",
+    "committed": [
+     "EMERALD BAY MUD",
+     "FAN REED INC"
+    ]
+   },
+   {
+    "county": "Tarrant",
+    "apn": "42438-1-4-70",
+    "stamp": "NONE",
+    "committed": [
+     "CITY OF NORTH RICHLAND HILLS"
+    ]
+   },
+   {
+    "county": "Tarrant",
+    "apn": "34985-22R-4",
+    "stamp": "NONE",
+    "committed": [
+     "CITY OF KENNEDALE"
+    ]
+   },
+   {
+    "county": "Tarrant",
+    "apn": "34985-22R-9",
+    "stamp": "NONE",
+    "committed": [
+     "CITY OF KENNEDALE"
+    ]
+   }
+  ]
+ },
+ "edwards_zones": {
+  "layer": "edwards_zones",
+  "stamp_field": "parcel.edwards_zone",
+  "stamp_mode": "first",
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12459998,
+   "same": 12459998
+  },
+  "counties_affected": 0,
+  "seconds": 55,
+  "stamp_differs_by_county": {},
+  "stamp_examples": []
+ },
+ "pgma": {
+  "layer": "pgma",
+  "stamp_field": "parcel.pgma",
+  "stamp_mode": "first",
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12459995,
+   "same": 12459998,
+   "stamp_differs_from_committed": 3
+  },
+  "counties_affected": 0,
+  "seconds": 57,
+  "stamp_differs_by_county": {
+   "Hartley": 3
+  },
+  "stamp_examples": [
+   {
+    "county": "Hartley",
+    "apn": "131301810115",
+    "stamp": null,
+    "committed": [
+     "Dallam County PGMA"
+    ]
+   },
+   {
+    "county": "Hartley",
+    "apn": "131301810128",
+    "stamp": null,
+    "committed": [
+     "Dallam County PGMA"
+    ]
+   },
+   {
+    "county": "Hartley",
+    "apn": "1313019409048312",
+    "stamp": null,
+    "committed": [
+     "Dallam County PGMA"
+    ]
+   }
+  ]
+ },
+ "aquifers": {
+  "layer": "aquifers",
+  "stamp_field": "parcel.major_aquifer",
+  "stamp_mode": "all_slash",
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12459997,
+   "same": 12459998,
+   "stamp_differs_from_committed": 1
+  },
+  "counties_affected": 0,
+  "seconds": 127,
+  "stamp_differs_by_county": {
+   "Kerr": 1
+  },
+  "stamp_examples": [
+   {
+    "county": "Kerr",
+    "apn": "3979-0000-010000",
+    "stamp": "NONE",
+    "committed": [
+     "Edwards-Trinity",
+     "Trinity"
+    ]
+   }
+  ]
+ },
+ "cities": {
+  "layer": "cities",
+  "stamp_field": "parcel.in_city",
+  "stamp_mode": "all",
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12457096,
+   "same": 12459998,
+   "stamp_differs_from_committed": 2902
+  },
+  "counties_affected": 0,
+  "seconds": 88,
+  "stamp_differs_by_county": {
+   "Brazoria": 2898,
+   "Cass": 1,
+   "Henderson": 1,
+   "McLennan": 1,
+   "Tarrant": 1
+  },
+  "stamp_examples": [
+   {
+    "county": "Brazoria",
+    "apn": "0539-0001-110",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0304-0010-140",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0309-0029-003",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0309-0029-004",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0304-0010-110",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0304-0046-999",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0300-0019-000",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0539-0001-120",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0309-0029-010",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0309-0029-007",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0309-0029-008",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   },
+   {
+    "county": "Brazoria",
+    "apn": "0300-0040-000",
+    "stamp": "NONE",
+    "committed": [
+     "Pearland"
+    ]
+   }
+  ]
+ }
+}

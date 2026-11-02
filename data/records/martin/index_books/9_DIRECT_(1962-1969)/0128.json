@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 128,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "English, Mrs. Ellen Catherine",
+   "kind": "O,G+M L",
+   "inst_date": "6 21 62",
+   "file_date": "7 27 62",
+   "file_time": "",
+   "book": "38",
+   "page": "133",
+   "remarks": "N/2 Sec. 11, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "English, et al, H.E. & O.B. Jr.",
+   "kind": "O,G+M L",
+   "inst_date": "6 30 62",
+   "file_date": "7 27 62",
+   "file_time": "",
+   "book": "38",
+   "page": "134",
+   "remarks": "N/2 Sec. 11, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "English, Est. of J. M., Dec'd",
+   "kind": "O,G+M L",
+   "inst_date": "6 30 62",
+   "file_date": "7 27 62",
+   "file_time": "",
+   "book": "38",
+   "page": "134",
+   "remarks": "N/2 Sec. 11, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Co.",
+   "grantor": "English, et al, Mildred Jeter",
+   "kind": "O,G+M L",
+   "inst_date": "10 11 63",
+   "file_date": "12 14 63",
+   "file_time": "",
+   "book": "40",
+   "page": "43",
+   "remarks": "E/2 of N 2/3ds of NE/4 Leag. 253, H.C.S.L.; 376.89 acres"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Co.",
+   "grantor": "English, et al, Mildred Jeter",
+   "kind": "O,G+M L",
+   "inst_date": "10 11 63",
+   "file_date": "12 14 63",
+   "file_time": "",
+   "book": "40",
+   "page": "47",
+   "remarks": "E/2 of S/3 of NNE/4 Leag. 253, H.C.S.L.; 187.45 acres"
+  },
+  {
+   "grantee": "Jones + Lyons, a corp.",
+   "grantor": "English, et vir, Mildred J.",
+   "kind": "O,G+M L",
+   "inst_date": "12 22 65",
+   "file_date": "12 30 65",
+   "file_time": "",
+   "book": "42",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public (Ellen Catherine English)",
+   "grantor": "English, Ellen Catherine",
+   "kind": "Schedule of Separate Property",
+   "inst_date": "12 30 65",
+   "file_date": "2 9 66",
+   "file_time": "",
+   "book": "101",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Eoff, et ux, Erwin",
+   "kind": "Homestead Designation",
+   "inst_date": "2 21 66",
+   "file_date": "2 23 66",
+   "file_time": "",
+   "book": "101",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones + Lyons, a corp.",
+   "grantor": "English, et vir, Mildred",
+   "kind": "O,G+M L",
+   "inst_date": "8 3 66",
+   "file_date": "8 25 66",
+   "file_time": "",
+   "book": "43",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "English, et al, N.E. Trustee",
+   "kind": "O,G+M L",
+   "inst_date": "3 25 68",
+   "file_date": "4 17 68",
+   "file_time": "",
+   "book": "112",
+   "page": "185",
+   "remarks": "N/2 Sec. 11, Blk. 35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "English, et al, O.B. Trustee",
+   "kind": "O,G+M L",
+   "inst_date": "3 25 68",
+   "file_date": "4 17 68",
+   "file_time": "",
+   "book": "112",
+   "page": "185",
+   "remarks": "N/2 Sec. 11, Blk. 35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "English, et al, Estate of J. M. Dec'd",
+   "kind": "O,G+M L",
+   "inst_date": "3 25 68",
+   "file_date": "4 17 68",
+   "file_time": "",
+   "book": "112",
+   "page": "185",
+   "remarks": "N/2 Sec. 11, Blk. 35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Sybil Parham, et al",
+   "grantor": "Eoff, et vir, Genevieve",
+   "kind": "Mineral Deed",
+   "inst_date": "5 31 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "409",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7 of Direct General Index to Deeds, Martin County, Texas (Cotton Universal Index). Rest of page blank. Filing time columns absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1557,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

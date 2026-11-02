@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 331,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wuetz, Michael E.",
+   "grantor": "Estate of Charlotte H. W. Wuetz",
+   "kind": "",
+   "inst_date": "6 30 49",
+   "file_date": "8 8 49",
+   "file_time": "",
+   "book": "56",
+   "page": "438",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wyatt, R. L.",
+   "grantor": "Mabel Stoeper, et al",
+   "kind": "W.D.",
+   "inst_date": "1 18 50",
+   "file_date": "1 27 50",
+   "file_time": "",
+   "book": "57",
+   "page": "309",
+   "remarks": "Res Blk 7 - 2nd Addn Stanton"
+  },
+  {
+   "grantee": "Wyatt, D. B.",
+   "grantor": "H. S. Blocker, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 12 51",
+   "file_date": "1 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "146",
+   "remarks": "Lot 7, B-4, Ridglea Addn"
+  },
+  {
+   "grantee": "Wyatt, A. W.",
+   "grantor": "Calvin B. Jones, et ux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "2 20 51",
+   "file_date": "4 6 51",
+   "file_time": "",
+   "book": "22",
+   "page": "125",
+   "remarks": "SW/4, Sec 40, B-36, T-2N"
+  },
+  {
+   "grantee": "Wyatt, A. W.",
+   "grantor": "George Delman Hamm",
+   "kind": "O,G+M Lse.",
+   "inst_date": "2 20 51",
+   "file_date": "4 11 51",
+   "file_time": "",
+   "book": "21",
+   "page": "429",
+   "remarks": "NE/4, Sec 33, B-36, T-2N"
+  },
+  {
+   "grantee": "Wyatt, D. B.",
+   "grantor": "G. L. Madison, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 18 51",
+   "file_date": "6 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "114",
+   "remarks": "Lot 6, B-4, Ridglea Addn"
+  },
+  {
+   "grantee": "Wyman, Max A.",
+   "grantor": "Paul S. Oles",
+   "kind": "Roy D.",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "314",
+   "remarks": "Sec 9, B-38, T-1N"
+  },
+  {
+   "grantee": "Wyman, Max A.",
+   "grantor": "Paul S. Oles",
+   "kind": "Roy D.",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "322",
+   "remarks": "Sec 9, B-38, T-1N"
+  },
+  {
+   "grantee": "Wyman, David E.",
+   "grantor": "Paul S. Oles",
+   "kind": "Roy D.",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "322",
+   "remarks": "Sec 9, B-38, T-1N"
+  },
+  {
+   "grantee": "Wyatt, D. B.",
+   "grantor": "John Atchison",
+   "kind": "Rel VL",
+   "inst_date": "11 10 51",
+   "file_date": "11 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "590",
+   "remarks": "Lot 6, B-4, Ridglea Addn"
+  }
+ ],
+ "notes": "Page 67, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Wuetz to Wyman. Description column filled in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1123,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

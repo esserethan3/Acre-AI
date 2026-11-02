@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 388,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Menidot Rabir, Jr., et al",
+   "grantor": "Straut, R.L.",
+   "kind": "W.D.",
+   "inst_date": "8 17 84",
+   "file_date": "8 24 84",
+   "file_time": "",
+   "book": "244",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Stokes, Johnnie",
+   "kind": "Ratif. + Rental D/R",
+   "inst_date": "8 20 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "48",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon Campbell Stone, et al",
+   "grantor": "Stone, et ux, Frank Gordon, aka Gordon Stone",
+   "kind": "Gift min. D/R",
+   "inst_date": "9 26 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Express Energy, Inc., et al",
+   "grantor": "Stuckert, et al, James Lomax, Jr.",
+   "kind": "Partial Assignment R+B&L",
+   "inst_date": "8 28 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc., et al",
+   "grantor": "Strain, et al, Wabbell",
+   "kind": "Option to Acquire R+B&L",
+   "inst_date": "6 19 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc., et al",
+   "grantor": "Strain, et al, Edd Homon",
+   "kind": "Option to Acquire R+B&L",
+   "inst_date": "6 19 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc., et al",
+   "grantor": "Strain, et al, Larry Wabbell",
+   "kind": "Option to Acquire O+G&L",
+   "inst_date": "6 19 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. L. Straut, et al",
+   "grantor": "Straut, et al, R.L.",
+   "kind": "M+M",
+   "inst_date": "8 15 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, & Cory, et al",
+   "grantor": "Stone, et al, Gordon",
+   "kind": "Designation Depn Ratif + Rental D/R",
+   "inst_date": "10 12 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, & Cory, et al",
+   "grantor": "Stone, et al, Gordon Campbell",
+   "kind": "Designation Depn Ratif + Rental D/R",
+   "inst_date": "10 12 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, & Cory, et al",
+   "grantor": "Stone, et al, Carolyn",
+   "kind": "Designation Ratif + Rental D/R",
+   "inst_date": "10 12 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.)",
+   "grantor": "Strain, et al, Wabbell",
+   "kind": "O&M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.)",
+   "grantor": "Strain, et al, Edd Homon",
+   "kind": "O&M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.)",
+   "grantor": "Strain, et al, Larry Wabbell",
+   "kind": "O&M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.)",
+   "grantor": "Strain, et al, Wabbell",
+   "kind": "O&M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.)",
+   "grantor": "Strain, et al, Edd Homon",
+   "kind": "O&M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.)",
+   "grantor": "Strain, et al, Larry Wabbell",
+   "kind": "O&M Lse",
+   "inst_date": "11 7 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23 of Direct General Index to Deeds, Martin County, Texas. Columns: Grantor (surname, given name), Grantee, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument, Date of Instrument, Date of Filing (no time column), Book, Page. The description column reads 'See Record' on every line and is placed in remarks. Handwriting is hard to read, so some names and instrument kinds are best guesses. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1981,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

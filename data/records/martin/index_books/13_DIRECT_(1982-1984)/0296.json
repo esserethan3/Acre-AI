@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 296,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Buster Haggard, et ux",
+   "grantor": "Nichols, Margaret G.",
+   "kind": "Del. T.L., D.S.",
+   "inst_date": "7 16 84",
+   "file_date": "7 23 84",
+   "file_time": "",
+   "book": "243",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William M. Brown",
+   "grantor": "Nichols, Elvin",
+   "kind": "Rdty, O,G+M Lse.",
+   "inst_date": "6 26 84",
+   "file_date": "8 9 84",
+   "file_time": "",
+   "book": "244",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vikers Producing Co.",
+   "grantor": "Nichols, et al, Barney",
+   "kind": "O&G L",
+   "inst_date": "5 18 84",
+   "file_date": "8 13 84",
+   "file_time": "",
+   "book": "244",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vikers Producing Co.",
+   "grantor": "Nichols, et ux, Robert",
+   "kind": "O,G+M Lse.",
+   "inst_date": "5 18 84",
+   "file_date": "8 13 84",
+   "file_time": "",
+   "book": "244",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCH Drilling Partnership",
+   "grantor": "Nichols, Myrtle",
+   "kind": "Ratif. of Lease",
+   "inst_date": "9 4 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "213",
+   "remarks": "1983-I, et al, See Record"
+  },
+  {
+   "grantee": "John McMillan Perkins, et al",
+   "grantor": "Nichols, John William, et al",
+   "kind": "Ex. Restrict. Surviv. Deed",
+   "inst_date": "10 8 84",
+   "file_date": "11 5 84",
+   "file_time": "",
+   "book": "247",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John McMillan Perkins, et al",
+   "grantor": "Nichols, Christopher Perkins, et al",
+   "kind": "Ex. Distribute. Assign. Deed",
+   "inst_date": "11 8 84",
+   "file_date": "11 5 84",
+   "file_time": "",
+   "book": "247",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp",
+   "grantor": "Nichols, et ux, Barney L.",
+   "kind": "O&G L",
+   "inst_date": "11 12 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Nickelson, Patricia Carol Howard",
+   "kind": "O,G+M Lse.",
+   "inst_date": "11 13 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradley S. Schlachter",
+   "grantor": "Nichols, et al, Margaret G.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 25 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "523",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 57 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries, rest of page blank. Some kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1094,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 21,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Beal, Henry C. dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "Inheritance Tax Waiver",
+   "inst_date": "- - -",
+   "file_date": "5 15 81",
+   "file_time": "",
+   "book": "207",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck, et al, Stanley A.+Lila S.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assignment",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck, et al, Mortimer+Jack Louden",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assignment",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billingsley, et al, Kathryn",
+   "grantor": "Kathryn Billingsley, executrix, etal",
+   "kind": "Royalty Deed",
+   "inst_date": "7 17 81",
+   "file_date": "7 29 81",
+   "file_time": "",
+   "book": "209",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bearden, David Lillie Cruce",
+   "grantor": "In Re: Estate of",
+   "kind": "CC Probate Proceeding",
+   "inst_date": "10 24 80",
+   "file_date": "9 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beasley, et al, W.D.",
+   "grantor": "Jack O. McCall Trustee",
+   "kind": "Assignment O,G+ML",
+   "inst_date": "9 16 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billingsley, et al, Kathryn Exec",
+   "grantor": "R.A. Brown Jr., et al",
+   "kind": "Release",
+   "inst_date": "10 16 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Becker, Steve",
+   "grantor": "Triax oil & Gas Inc",
+   "kind": "Assignment overriding Royalty",
+   "inst_date": "11 11 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Becker, Steve",
+   "grantor": "Triax oil & Gas Inc",
+   "kind": "Assignment overriding Royalty",
+   "inst_date": "11 11 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bickers, etux, Henry B. Jr.",
+   "grantor": "J. W. Heidelberg Jr., etux",
+   "kind": "W.D.",
+   "inst_date": "10 22 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "409",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name columns combined. Description of land column reads 'See Record'; placed in remarks. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5297,
+  "output_tokens": 1100,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

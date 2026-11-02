@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 486,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Union Central Life Ins. Co.",
+   "grantor": "W. H. Cox, Aug",
+   "kind": "Assignment",
+   "inst_date": "Aug 31 29",
+   "file_date": "Sept 3 29",
+   "file_time": "4:36 PM",
+   "book": "32",
+   "page": "550",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Union Central Life Ins. Co.",
+   "grantor": "G. W. Ewing",
+   "kind": "Trans. Lien",
+   "inst_date": "Sept 5 29",
+   "file_date": "Sept 29 29",
+   "file_time": "5:20 PM",
+   "book": "32",
+   "page": "593",
+   "remarks": "N W 1/4 Sec. 11, B 36 T 3 N"
+  },
+  {
+   "grantee": "Union Central Life Ins. Co.",
+   "grantor": "W. A. Hall",
+   "kind": "Release & Trans. Lien",
+   "inst_date": "Sept 26 29",
+   "file_date": "Sept 27 29",
+   "file_time": "5:21 PM",
+   "book": "32",
+   "page": "594",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "United Investment Co.",
+   "grantor": "J. H. Zimmerman",
+   "kind": "Sheriff's Deed",
+   "inst_date": "Jan 9 30",
+   "file_date": "Jan 9 30",
+   "file_time": "2:40 PM",
+   "book": "33",
+   "page": "272-74",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Upshaw, D. D.",
+   "grantor": "Lellene Rogers",
+   "kind": "Will",
+   "inst_date": "Jan 1 30",
+   "file_date": "Jan 25 30",
+   "file_time": "10 AM",
+   "book": "26",
+   "page": "605",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "United States Trust Co.",
+   "grantor": "Continental Oil Co.",
+   "kind": "Rel Oil Lse",
+   "inst_date": "Jan 19 31",
+   "file_date": "Mar 24 31",
+   "file_time": "2 PM",
+   "book": "35",
+   "page": "31-32",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Upshaw, D. D.",
+   "grantor": "Gilmore W. C. Corp.",
+   "kind": "Rel Judg",
+   "inst_date": "Apr 6 1931",
+   "file_date": "Apr 24 31",
+   "file_time": "10 AM",
+   "book": "35",
+   "page": "89",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "United States Trust Co.",
+   "grantor": "Continental Oil Co.",
+   "kind": "Rel Oil Lse",
+   "inst_date": "Jan 16 1932",
+   "file_date": "Mar 24 32",
+   "file_time": "10 AM",
+   "book": "35",
+   "page": "544",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "United Investment Co.",
+   "grantor": "Ben F. Read",
+   "kind": "Decree",
+   "inst_date": "Nov 5 30",
+   "file_date": "Nov 23 32",
+   "file_time": "10 AM",
+   "book": "36",
+   "page": "182",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "United States of America",
+   "grantor": "I. G. Peters",
+   "kind": "Lease",
+   "inst_date": "Sept 9 32",
+   "file_date": "Dec 15 32",
+   "file_time": "10 AM",
+   "book": "36",
+   "page": "203-5",
+   "remarks": "Pt Sec 3-36-1 D."
+  },
+  {
+   "grantee": "United States Trust Co. et al",
+   "grantor": "State Nat'l Bk Big Sp",
+   "kind": "J C D",
+   "inst_date": "",
+   "file_date": "Apr 12 35",
+   "file_time": "10 AM",
+   "book": "38",
+   "page": "460-61",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014REVERSE. Columns are Grantee then Grantor (reverse index). Some entries in the first rows are hard to read (first kind perhaps 'Assignment'). Rows 6 and 9 have 'United' partly struck through in the grantee name, but the lines themselves are not struck. Ditto marks were expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1283,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

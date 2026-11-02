@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 57,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hughey Warner",
+   "grantor": "Cross, D.B.",
+   "kind": "W.D.",
+   "inst_date": "5 26 47",
+   "file_date": "5 29 47",
+   "file_time": "",
+   "book": "53",
+   "page": "143-4",
+   "remarks": "Lot 9, Blk 69, Stanton"
+  },
+  {
+   "grantee": "C.S. Longcope",
+   "grantor": "Cross, S.E. etal",
+   "kind": "Ratifi O+G L.",
+   "inst_date": "7 4 47",
+   "file_date": "7 9 47",
+   "file_time": "",
+   "book": "12",
+   "page": "614-5",
+   "remarks": "N/4 + W/2 of SW/4 Sec 11, Blk 37, T-1-S."
+  }
+ ],
+ "notes": "Page number 34. Heading: General Index to Deeds - GRANTORS - Martin County, Texas. Only two entries; the rest of the page is blank. The second row's surname is a ditto mark (Cross). The given-name 'S.E. etal' is written in the third given-names column. The kind of instrument on row 2 is 'Ratifi' with 'O+G L.' below it (likely a ratification of an oil and gas lease). Columns include Lot/Block/Survey description instead of filing hour/minute.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 411,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

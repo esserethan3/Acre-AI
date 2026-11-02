@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 418,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "I. H. Sutphen, et al",
+   "grantor": "Sutphen, et al, I. H.",
+   "kind": "Royalty Comm.",
+   "inst_date": "11 23 68",
+   "file_date": "1 17 69",
+   "file_time": "",
+   "book": "118",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. H. Sutphen, et al",
+   "grantor": "Sutphen, et al, H. A.",
+   "kind": "Royalty Comm.",
+   "inst_date": "11 23 68",
+   "file_date": "1 17 69",
+   "file_time": "",
+   "book": "118",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. H. Sutphen, et al",
+   "grantor": "Sutphen, et al, C. L.",
+   "kind": "Royalty Comm.",
+   "inst_date": "11 23 68",
+   "file_date": "1 17 69",
+   "file_time": "",
+   "book": "118",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. H. Sutphen, et al",
+   "grantor": "Sutphen, et al, C. E.",
+   "kind": "Royalty Comm.",
+   "inst_date": "11 23 68",
+   "file_date": "1 17 69",
+   "file_time": "",
+   "book": "118",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. H. Sutphen, et al",
+   "grantor": "Sutphen, et al, R. L.",
+   "kind": "Royalty Comm.",
+   "inst_date": "11 23 68",
+   "file_date": "1 17 69",
+   "file_time": "",
+   "book": "118",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. H. Sutphen, et al",
+   "grantor": "Sutphen, et al, C. H.",
+   "kind": "Royalty Comm.",
+   "inst_date": "11 23 68",
+   "file_date": "1 17 69",
+   "file_time": "",
+   "book": "118",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. H. Sutphen, et al",
+   "grantor": "Sweatt, et al, Mrs. Eva",
+   "kind": "Royalty Comm.",
+   "inst_date": "11 23 68",
+   "file_date": "1 17 69",
+   "file_time": "",
+   "book": "118",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. H. Sutphen, et al",
+   "grantor": "Sullivan, et al, Mrs. Margie Ray",
+   "kind": "Royalty Comm.",
+   "inst_date": "11 23 68",
+   "file_date": "1 17 69",
+   "file_time": "",
+   "book": "118",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. D. McClung, et al",
+   "grantor": "Sutphen, et ux, W. A.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 26 69",
+   "file_date": "11 13 69",
+   "file_time": "",
+   "book": "122",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western States Producing Co.",
+   "grantor": "Sugar, Dr. Benjamin",
+   "kind": "Assign.",
+   "inst_date": "11 1 68",
+   "file_date": "2 18 70",
+   "file_time": "",
+   "book": "124",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard H. Parker, et al",
+   "grantor": "Sweatt, et al, John W.",
+   "kind": "OG&M L",
+   "inst_date": "10 19 70",
+   "file_date": "2 4 71",
+   "file_time": "",
+   "book": "133",
+   "page": "116",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerald H. Bartley, et al",
+   "grantor": "Sweeney, et al, Lorraine J. Std. Ret.",
+   "kind": "Assign.",
+   "inst_date": "12 1 70",
+   "file_date": "7 6 71",
+   "file_time": "",
+   "book": "137",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George",
+   "grantor": "Swearingin, et ux, Carine",
+   "kind": "OG&M L",
+   "inst_date": "4 16 71",
+   "file_date": "8 10 71",
+   "file_time": "",
+   "book": "138",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George",
+   "grantor": "Swearingin, et ux, Carine",
+   "kind": "Corrected OG&M L",
+   "inst_date": "4 16 71",
+   "file_date": "10 1 71",
+   "file_time": "",
+   "book": "139",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale Investment Company",
+   "grantor": "Sweatt, et al, John W.",
+   "kind": "OG&M L",
+   "inst_date": "5 26 71",
+   "file_date": "11 5 71",
+   "file_time": "",
+   "book": "139",
+   "page": "997",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. R. Hoger, et al",
+   "grantor": "Swanson, et al, Lawrence E., Succ. Trustee",
+   "kind": "OG&M L",
+   "inst_date": "12 17 71",
+   "file_date": "1 5 72",
+   "file_time": "",
+   "book": "141",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company",
+   "grantor": "Sweatt, et al, John W.",
+   "kind": "R/W",
+   "inst_date": "10 30 71",
+   "file_date": "1 7 72",
+   "file_time": "",
+   "book": "141",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Sweatt, John W.",
+   "kind": "OG&M L",
+   "inst_date": "12 7 71",
+   "file_date": "1 14 72",
+   "file_time": "",
+   "book": "141",
+   "page": "396",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. G. Roberts",
+   "grantor": "Sweatt, et al, John W.",
+   "kind": "OG&M L",
+   "inst_date": "10 28 71",
+   "file_date": "1 27 72",
+   "file_time": "",
+   "book": "141",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. G. Roberts",
+   "grantor": "Sweatt, et al, John W.",
+   "kind": "OG&M L",
+   "inst_date": "10 28 71",
+   "file_date": "1 27 72",
+   "file_time": "",
+   "book": "141",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Gonzales, Jr.",
+   "grantor": "Swinney, et al, Eva Wilma",
+   "kind": "M. D.",
+   "inst_date": "9 22 72",
+   "file_date": "10 23 72",
+   "file_time": "",
+   "book": "145",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard H. Parker, et al",
+   "grantor": "Sweatt, et al, John W.",
+   "kind": "Ratif. Agree.",
+   "inst_date": "6 25 73",
+   "file_date": "8 3 73",
+   "file_time": "",
+   "book": "149",
+   "page": "121",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25. Heading: Direct General Index to Deeds, Martin County, Texas. Columns printed include Description of Land, No. of Acres, and no time columns. 'Sutphen' spellings are best readings. Some grantor/grantee readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2305,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

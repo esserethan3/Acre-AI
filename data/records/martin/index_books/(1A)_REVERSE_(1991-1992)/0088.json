@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 88,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fullenwider, et al, J. M.",
+   "grantor": "J. M. Fullenwider, et al",
+   "kind": "Supl. DT & Assign",
+   "inst_date": "11 28 90",
+   "file_date": "1 8 91",
+   "file_time": "",
+   "book": "1",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fullerton, et al, F. J.",
+   "grantor": "Amoco Production Co.",
+   "kind": "PIA",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, W. M.",
+   "grantor": "Leonard Steel Co-Successor Mcillroy Int. Elev, et al",
+   "kind": "Assign. & Bill of Sale",
+   "inst_date": "6 1 91",
+   "file_date": "7 25 91",
+   "file_time": "",
+   "book": "8",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, et al, J. R.",
+   "grantor": "O'Neill Properties, Ltd, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "1 16 92",
+   "file_date": "1 20 92",
+   "file_time": "",
+   "book": "13",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller Management Trust, W. M.",
+   "grantor": "R. L. Bowen, AIF, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "1 1 92",
+   "file_date": "2 3 92",
+   "file_time": "",
+   "book": "14",
+   "page": "334",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, et al, J. R.",
+   "grantor": "O'Neill Properties, Ltd, et al",
+   "kind": "Corr. Assign O&GL",
+   "inst_date": "2 24 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "275",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records \u2014 Martin County, Texas; page number 29. Columns include Description of Land and No. of Acres (the Description column reads 'See Record'). No file time column. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 722,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

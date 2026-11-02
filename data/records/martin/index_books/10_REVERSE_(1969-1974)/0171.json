@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 171,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hill, et al, John H.",
+   "grantor": "Seventy Nine Funds Ltd, etd",
+   "kind": "Assign",
+   "inst_date": "8 31 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, John H.",
+   "grantor": "Travis Funds Ltd., etal",
+   "kind": "Assign",
+   "inst_date": "8 33 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, John H., Trustee",
+   "grantor": "John H. Hill",
+   "kind": "Assign",
+   "inst_date": "9 1 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, John H.",
+   "grantor": "Travis Funds Ltd., etal",
+   "kind": "Assign",
+   "inst_date": "8 31 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, John H., Trustee",
+   "grantor": "John H. Hill",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, John H.",
+   "grantor": "J. D. Humphrey",
+   "kind": "Assign.",
+   "inst_date": "12 1 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, John H., Trustee",
+   "grantor": "John H. Hill",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "39",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Page number 59 handwritten at top right. The description column holds 'See Record'; the first row's grantor also reads 'etd' before the description. No Hour/Min columns on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 745,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

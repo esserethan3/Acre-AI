@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 121,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Norton, Lucy Moore",
+   "grantee": "Eckstein Norton Will",
+   "kind": "Acceptance of terms of",
+   "inst_date": "Apl 12 1907",
+   "file_date": "Apl 25 1907",
+   "file_time": "11 am",
+   "book": "6",
+   "page": "577",
+   "remarks": "Grantee line reads 'Acception of terms of' with 'Eckstein Norton Will' written above"
+  },
+  {
+   "grantor": "Eckstein Est.",
+   "grantee": "Frank Standich",
+   "kind": "Deed",
+   "inst_date": "Feby 20 1907",
+   "file_date": "Apl 22 1907",
+   "file_time": "8:00 am",
+   "book": "6",
+   "page": "571",
+   "remarks": ""
+  },
+  {
+   "grantor": "Eckstein Est.",
+   "grantee": "R. L. Hanson",
+   "kind": "Deed",
+   "inst_date": "Mar 13 1907",
+   "file_date": "Apl 27 1907",
+   "file_time": "8 am",
+   "book": "6",
+   "page": "582",
+   "remarks": ""
+  },
+  {
+   "grantor": "Eckstein Est.",
+   "grantee": "Lucy Moore Norton Exct Will",
+   "kind": "Will",
+   "inst_date": "Apl 22 1907",
+   "file_date": "Apl 30 1907",
+   "file_time": "8 am",
+   "book": "8",
+   "page": "111",
+   "remarks": ""
+  },
+  {
+   "grantor": "Eckstein Est.",
+   "grantee": "Hamilton & Davis",
+   "kind": "Deed",
+   "inst_date": "Mar 13 1907",
+   "file_date": "May 22 1907",
+   "file_time": "11 am",
+   "book": "8",
+   "page": "147",
+   "remarks": ""
+  },
+  {
+   "grantor": "Mora M. Est.",
+   "grantee": "Hamilton & Davis",
+   "kind": "Deed",
+   "inst_date": "Mar 20 1907",
+   "file_date": "May 22 1907",
+   "file_time": "11 am",
+   "book": "8",
+   "page": "147",
+   "remarks": ""
+  },
+  {
+   "grantor": "Eckstein Est.",
+   "grantee": "Edward Hart",
+   "kind": "Release",
+   "inst_date": "May 21 1907",
+   "file_date": "May 24 1907",
+   "file_time": "11:00 am",
+   "book": "8",
+   "page": "106",
+   "remarks": ""
+  },
+  {
+   "grantor": "Eckstein",
+   "grantee": "Cox & Young",
+   "kind": "Deed",
+   "inst_date": "Mar 13 1907",
+   "file_date": "May 30 1907",
+   "file_time": "2 pm",
+   "book": "8",
+   "page": "164",
+   "remarks": ""
+  },
+  {
+   "grantor": "Eckstein",
+   "grantee": "Crane & Merriam",
+   "kind": "Deed",
+   "inst_date": "Apl 13 1907",
+   "file_date": "May 30 1907",
+   "file_time": "2 pm",
+   "book": "8",
+   "page": "160",
+   "remarks": ""
+  },
+  {
+   "grantor": "G. W.",
+   "grantee": "I. G. Brown",
+   "kind": "Deed",
+   "inst_date": "Mar 22 1907",
+   "file_date": "June 15 1907",
+   "file_time": "9 am",
+   "book": "8",
+   "page": "219",
+   "remarks": ""
+  },
+  {
+   "grantor": "Norton C. Het ux",
+   "grantee": "J. W. Richards",
+   "kind": "N.D.",
+   "inst_date": "May 25 1907",
+   "file_date": "July 11 1907",
+   "file_time": "1 pm",
+   "book": "7",
+   "page": "477",
+   "remarks": ""
+  },
+  {
+   "grantor": "Norton G. W. Estate",
+   "grantee": "W. A. Templeton",
+   "kind": "Deed",
+   "inst_date": "July 17 1907",
+   "file_date": "July 13 1907",
+   "file_time": "1 pm",
+   "book": "8",
+   "page": "267",
+   "remarks": ""
+  },
+  {
+   "grantor": "Norton G. W. Estate",
+   "grantee": "M. L. Adrian",
+   "kind": "Deed",
+   "inst_date": "Aug 21 1906",
+   "file_date": "Aug 24 1907",
+   "file_time": "11 am",
+   "book": "8",
+   "page": "304",
+   "remarks": ""
+  },
+  {
+   "grantor": "Norton G. W. Estate",
+   "grantee": "W. W. Templeton",
+   "kind": "Deed",
+   "inst_date": "July 13 1907",
+   "file_date": "Aug 26 1907",
+   "file_time": "11:30 am",
+   "book": "8",
+   "page": "311",
+   "remarks": ""
+  },
+  {
+   "grantor": "Nunn H. et ux",
+   "grantee": "J. F. Wood Sr.",
+   "kind": "2 C D.",
+   "inst_date": "Aug 12 1907",
+   "file_date": "Sep 13 1907",
+   "file_time": "9:05",
+   "book": "8",
+   "page": "336",
+   "remarks": ""
+  },
+  {
+   "grantor": "Norton G. W. Est",
+   "grantee": "J. B. Robertson",
+   "kind": "Deed",
+   "inst_date": "June 6 1907",
+   "file_date": "June 30 1907",
+   "file_time": "1 pm",
+   "book": "8",
+   "page": "407",
+   "remarks": ""
+  },
+  {
+   "grantor": "Norton G. W. Est",
+   "grantee": "W. C. Wear",
+   "kind": "Deed",
+   "inst_date": "Dec 20 1906",
+   "file_date": "Feb 1 1907",
+   "file_time": "9 am",
+   "book": "6",
+   "page": "359",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS.\u2014Direct.' Handwritten, 1907 entries, mostly Norton/Eckstein estate grantors. An ink blot covers part of the filing dates on the 3rd and 4th rows. Handwriting is difficult, so some names and numbers are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5380,
+  "output_tokens": 1721,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 63,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jarrell W. Hedrick, et al",
+   "grantor": "Cathey, et al, Wesley, Byb-2-7",
+   "kind": "W.D.",
+   "inst_date": "5 1 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarrell W. Hedrick, et al",
+   "grantor": "Cathey, et al, Frieu, Byb-2-7",
+   "kind": "W.D.",
+   "inst_date": "5 1 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarrell W. Hedrick, et al",
+   "grantor": "Casey, et al, Linda Clementa, by 2-2-7",
+   "kind": "W.D.",
+   "inst_date": "5 1 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. W. Caton, et al",
+   "grantor": "Caton, et al, R. W., b-2-7",
+   "kind": "Min. D.",
+   "inst_date": "8 2 84",
+   "file_date": "8 3 84",
+   "file_time": "",
+   "book": "243",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. W. Caton, et al",
+   "grantor": "Caton, et al, Katherine M., Byb-2-7",
+   "kind": "Min. D.",
+   "inst_date": "8 2 84",
+   "file_date": "8 3 84",
+   "file_time": "",
+   "book": "243",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jesse Cazares, Jr., et ux",
+   "grantor": "Cazares, et ux, Jesse, Jr.",
+   "kind": "W.D.",
+   "inst_date": "8 15 84",
+   "file_date": "8 16 84",
+   "file_time": "",
+   "book": "244",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum Corp, et al",
+   "grantor": "Cave, Fred D.",
+   "kind": "Rental D/O",
+   "inst_date": "9 21 84",
+   "file_date": "9 28 84",
+   "file_time": "",
+   "book": "246",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Cayton, Karl, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "7 20 84",
+   "file_date": "10 26 84",
+   "file_time": "",
+   "book": "247",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William M. Brown",
+   "grantor": "Cave, et ux, D. E.",
+   "kind": "O,G&M Lse",
+   "inst_date": "9 20 84",
+   "file_date": "11 7 84",
+   "file_time": "",
+   "book": "247",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp",
+   "grantor": "Cavett, Deborah Ann Smith",
+   "kind": "O&G Lse",
+   "inst_date": "10 22 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "44",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roger O. Hanks",
+   "grantor": "Catonia, et al, Andrew Hall",
+   "kind": "Assgn",
+   "inst_date": "12 20 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "573",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 43. Grantor section Ca-. Description column reads 'See Record' on every line; no acreage entries. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1203,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

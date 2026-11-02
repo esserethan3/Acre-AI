@@ -1,0 +1,90 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 177,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "McDonald, G. K., et al",
+   "surname": "McDonald, et al",
+   "given": "G. K.",
+   "grantee": "G. K. McDonald",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + B.O.S.",
+   "inst_date": "7 1 91",
+   "file_date": "9 12 91",
+   "book": "9",
+   "page": "601"
+  },
+  {
+   "grantor": "McDowell, Neil, et al",
+   "surname": "McDowell, et al",
+   "given": "Neil",
+   "grantee": "Henry Holding Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Memo. of Operating Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "12 5 91",
+   "book": "12",
+   "page": "520"
+  },
+  {
+   "grantor": "McDowell, Sue, et al",
+   "surname": "McDowell, et al",
+   "given": "Sue",
+   "grantee": "Henry Holding Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Memo. of Operating Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "12 5 91",
+   "book": "12",
+   "page": "520"
+  },
+  {
+   "grantor": "McFarlane, John, et al",
+   "surname": "McFarlane, et al",
+   "given": "John",
+   "grantee": "Dinero Operating Co., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "5 8 92",
+   "file_date": "5 28 92",
+   "book": "18",
+   "page": "457"
+  },
+  {
+   "grantor": "McElvain, T. H., Jr., Indiv. + A-I-F, et al",
+   "surname": "McElvain, et al",
+   "given": "T. H., Jr., Indiv. + A-I-F",
+   "grantee": "T. H. McElvain Oil and Gas Limited Partnership",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Quitclaim Deed",
+   "inst_date": "8 1 92",
+   "file_date": "12 31 92",
+   "book": "24",
+   "page": "650"
+  },
+  {
+   "grantor": "McElvain, Catherine B., et al",
+   "surname": "McElvain, et al",
+   "given": "Catherine B.",
+   "grantee": "T. H. McElvain Oil and Gas Limited Partnership",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Quitclaim Deed",
+   "inst_date": "8 1 92",
+   "file_date": "12 31 92",
+   "book": "24",
+   "page": "650"
+  }
+ ],
+ "notes": "McD-McF tab"
+}

@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 10,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hilario R. Urbina, et ux",
+   "grantor": "Avalos, et al, Juanita",
+   "kind": "W D",
+   "inst_date": "10 5 73",
+   "file_date": "2 12 74",
+   "file_time": "",
+   "book": "152",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, C. F.",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, Leo Dail",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, John Tella",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, Weiland Wight",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, Mabel L.",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record; Indiv & Indep Exec."
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, Franklin Eugene (Jr.)",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, Cleland Dwight",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, Charles Junot",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record; Indep. Exec."
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Atchison, et al, Est. of John T. (decd)",
+   "kind": "O&G M L",
+   "inst_date": "3 28 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "607",
+   "remarks": "See Record; Indep. Exec."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Axline, et al, Guy",
+   "kind": "Cert. of Gen. Part.",
+   "inst_date": "7 9 74",
+   "file_date": "10 21 74",
+   "file_time": "",
+   "book": "158",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Axline, et al, Thelma",
+   "kind": "Cert. of Gen. Part.",
+   "inst_date": "7 9 74",
+   "file_date": "10 21 74",
+   "file_time": "",
+   "book": "158",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Axline Investments",
+   "grantor": "Axline, et ux, Guy",
+   "kind": "Deed of Conv.",
+   "inst_date": "9 6 74",
+   "file_date": "10 21 74",
+   "file_time": "",
+   "book": "158",
+   "page": "210",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Axline Investments",
+   "grantor": "Axline, et ux, Guy",
+   "kind": "Deed of Conv.",
+   "inst_date": "9 6 74",
+   "file_date": "10 21 74",
+   "file_time": "",
+   "book": "158",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Axline Investments",
+   "grantor": "Axline, et ux, Guy",
+   "kind": "Deed of Conv.",
+   "inst_date": "9 6 74",
+   "file_date": "10 21 74",
+   "file_time": "",
+   "book": "158",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Axline Investments",
+   "grantor": "Axline, et ux, Guy",
+   "kind": "Deed of Conv.",
+   "inst_date": "9 6 74",
+   "file_date": "10 21 74",
+   "file_time": "",
+   "book": "158",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. F. Whitlow",
+   "grantor": "Attwell, et al, J. Evans, Indiv",
+   "kind": "O&G M L",
+   "inst_date": "3 8 75",
+   "file_date": "11 10 75",
+   "file_time": "",
+   "book": "164",
+   "page": "374",
+   "remarks": "See Record; & Indep Exec."
+  },
+  {
+   "grantee": "Cathryn Hickman",
+   "grantor": "Avery, Lottie B.",
+   "kind": "P.O.A.",
+   "inst_date": "12 13 76",
+   "file_date": "12 13 76",
+   "file_time": "",
+   "book": "171",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Antonio D'Amato, et al",
+   "grantor": "Atkins, et al, J. W.",
+   "kind": "Contract of Sale & Purchase",
+   "inst_date": "1 15 66",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "174",
+   "page": "206",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Atchison, et ux, Weiland W.",
+   "kind": "Lse & R/W",
+   "inst_date": "10 18 77",
+   "file_date": "11 12 77",
+   "file_time": "",
+   "book": "176",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald E. Nagle",
+   "grantor": "Atchison, Jerry M.",
+   "kind": "W D",
+   "inst_date": "7 21 78",
+   "file_date": "8 2 78",
+   "file_time": "",
+   "book": "180",
+   "page": "310",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 9 of Direct General Index to Deeds, Martin County, Texas. Grantors Avalos through Atchison/Axline/Avery. Time columns not present. Handwritten readings uncertain in places (e.g. Axline spelled 'Axline'/'Asline').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2158,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

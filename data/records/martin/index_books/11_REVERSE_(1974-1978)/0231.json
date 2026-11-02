@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 231,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not the grantee/grantor ledger described. It is a printed Cott Universal Index sheet, 'Frequently Occurring Corporations, Firms, etc.', with a key table and instructions. It has no deed entries (grantee, grantor, kind, dates, book, page). Two handwritten index references appear in the 'Enter Names First in Column 1' area: 'Original Lessors - 105' and 'Record Owners - 109'. The right-hand mixed-group page references are printed: L p. 99, M p. 101, N p. 103, O p. 105, P/Q p. 107, R p. 109. A tab at the lower right reads 'L to R Corporations, Firms and Special'. No ruled line carries a deed entry, so rows is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 263,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

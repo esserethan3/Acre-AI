@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 76,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Conroy, et al, William J.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "4 25 68",
+   "file_date": "7 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "332",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Conray, et al, William J.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "7 11 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearl M. & Julia J. Harmon Foundation, Inc, et al",
+   "grantor": "Conroy, et al, Hugh, Trustee",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 handwritten at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor surname readings (Conroy/Conray/Conine) are uncertain because of the handwriting. The page has no hour/minute columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 424,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

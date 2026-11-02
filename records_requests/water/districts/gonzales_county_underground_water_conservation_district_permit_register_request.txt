@@ -1,0 +1,76 @@
+PUBLIC INFORMATION ACT REQUEST — GROUNDWATER PERMIT REGISTER AND REPORTED PRODUCTION
+Authority: Gonzales County Underground Water Conservation District (a groundwater conservation district under Chapter 36, Water Code)
+Office: the District's Public Information Officer / General Manager
+Contact: the District's website (http://www.gcuwcd.org/), its TWDB directory entry (https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp) and TCEQ's GCD contact list
+          (https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5) — a person confirms the officer and address from those before sending;
+          this project stores no officer's name or address
+Prepared: 2026-09-22
+Prepared by ACRE AI for submission by a person. NOT SENT. A TEMPLATE: one copy
+per district, filled from data/water/district_permit_registers.json, and only
+for a district whose finding there is REACHED_NO_PERMIT_RECORD, SITE_REFUSED,
+SITE_UNREACHABLE or NO_WEBSITE — a district that publishes its list is read,
+not asked.
+
+
+--- PREPARED FOR THIS DISTRICT (not part of the letter) ---
+Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
+Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Caldwell, Gonzales, Guadalupe, Karnes, Wilson
+Website on record: http://www.gcuwcd.org/
+Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.gcuwcd.org/
+Already held, NOT asked for: the District's well register (5,960 wells, 4 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page gcuwcd.halff.com/Map/Public (its 'Wells For Search' layer, 5,964 rows), which the District's own website (gcuwcd.org) links — the link was found on a re-probe on 2026-09-22; the service's 'Wells with Water Levels' (16,438) and 'Wells with Water Quality' (3,590) layers carry positions and ids only, no readings, and are not read)
+The ask, narrowed: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer
+Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
+Periods asked: the current register; the most recent five reporting years of production
+Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published
+Reason stated in the letter: to state, for land in the District, how much is already permitted and how much was produced, kept apart; holders are not the object
+Retention on receipt: platform/bulk/import_district_permit_register.py keeps counts, sums and a size distribution by use, county and aquifer; holder name, permit number and per-permit volume are dropped at the row
+Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; nothing has been sent
+-----------------------------------------------------------
+
+---
+
+To the Public Information Officer:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting electronic copies of two existing records the District keeps in
+the course of administering Chapter 36 of the Water Code, in their existing
+native electronic format — a database export, CSV, XLSX or delimited text,
+whatever the District's system already produces:
+
+  1. THE PERMIT REGISTER: the District's current list of operating, production,
+     historic-use and transport permits, with, for each permit, the use class,
+     the county, the aquifer or formation, the permitted annual volume and its
+     unit, the permit status, and the term or expiration date, where the
+     District maintains those fields.
+
+  2. REPORTED PRODUCTION: the annual production the District's permittees have
+     reported under its metering and reporting rules, for the most recent five
+     reporting years, at whatever level the District already summarises it —
+     by permit, by use class, by aquifer or for the District as a whole — with
+     the unit and the reporting year.
+
+WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: the District's well register (5,960 wells, 4 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page gcuwcd.halff.com/Map/Public (its 'Wells For Search' layer, 5,964 rows), which the District's own website (gcuwcd.org) links — the link was found on a re-probe on 2026-09-22; the service's 'Wells with Water Levels' (16,438) and 'Wells with Water Quality' (3,590) layers carry positions and ids only, no readings, and are not read). This request is for the remainder: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer.
+
+I am requesting EXISTING RECORDS. I am not asking the District to create a new
+report, perform analysis, or answer questions about the data. If either record
+is kept only on paper, a scan is sufficient. If the District already publishes
+either record on its website, a link is a complete response and no copy is
+needed.
+
+The purpose is to state, for land in the District, how much groundwater is
+already permitted from the aquifer under it and how much was actually
+produced — two different figures, kept apart. Individual permit holders are
+not the object of the request: the records will be reduced to counts, sums
+and a size distribution by use, county and aquifer, and no holder's name,
+permit number or individual volume will be published.
+
+Before any work is done, please provide an ITEMISED ESTIMATE OF CHARGES under
+§ 552.2615 if the charge will exceed $40, and confirm the format the District
+can supply. I would prefer to receive the records by e-mail or a download link.
+If any portion is withheld, please identify the portion and the exception
+relied on, as § 552.301 requires.
+
+Thank you for your time.
+
+{REQUESTER NAME}
+{REQUESTER E-MAIL OR ADDRESS}

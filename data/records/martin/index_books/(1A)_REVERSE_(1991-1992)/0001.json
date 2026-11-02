@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries on any ruled line, so there is nothing to transcribe. The printed headings are 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW' and 'KEY TABLE FOR MIXED NAMES'. The form is a Cott Universal Index No. 1-4, made by the Cott Index Company, Columbus, Ohio. The columns are Column 4, Page, Column 3, Page, Column 2, Page, 'Enter Names First in Column 1' and Page. The right-hand key table lists alphabet divisions with page numbers, running from Aa through Dy. The section letter 'A' is printed at the upper left. The side tab reads 'A to D, Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The page does not carry the Grantee, Grantor, Kind of Instrument or date columns described in the task.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 346,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 454,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Western Homes, a partnership",
+   "grantor": "Southwestern Nat. Gas Inc, et al",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 18 67",
+   "file_time": "",
+   "book": "108",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Waggoner & Zilber Oil Co.",
+   "grantor": "Dan Henry Ford",
+   "kind": "Assign. & Lease",
+   "inst_date": "9 20 66",
+   "file_date": "10 4 67",
+   "file_time": "",
+   "book": "108",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitney Museum of American Art",
+   "grantor": "David Workman",
+   "kind": "Assign.",
+   "inst_date": "12 1 67",
+   "file_date": "1 17 68",
+   "file_time": "",
+   "book": "110",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western Homes, a partnership, et al",
+   "grantor": "Southwestern Natural Gas, Inc. et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "2 29 68",
+   "file_time": "",
+   "book": "111",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. R. Grace & Company, et al",
+   "grantor": "W. R. Grace & Company, et al",
+   "kind": "Release",
+   "inst_date": "3 7 68",
+   "file_date": "4 2 68",
+   "file_time": "",
+   "book": "112",
+   "page": "52",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. R. Grace & Company, et al",
+   "grantor": "W. R. Grace & Company, et al",
+   "kind": "Release",
+   "inst_date": "3 7 68",
+   "file_date": "4 2 68",
+   "file_time": "",
+   "book": "112",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western Production Credit Association",
+   "grantor": "Coahoma State Bank, et al",
+   "kind": "Transfer of Lien",
+   "inst_date": "3 28 68",
+   "file_date": "4 11 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "517",
+   "remarks": "Lots 4, 5 + 6 Blk. 26, 1st Add., Ackerly"
+  },
+  {
+   "grantee": "Wyant Ventures, Ltd.",
+   "grantor": "I. A. Wyant, et ux",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 5 68",
+   "file_date": "7 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyant Ventures, Ltd., et al",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 18 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "162",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodlock Unit by John L. Cox",
+   "grantor": "John L. Cox",
+   "kind": "Declaration of Pooling",
+   "inst_date": "9 10 68",
+   "file_date": "9 12 68",
+   "file_time": "",
+   "book": "115",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "48",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "9 27 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "9 27 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "52",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Co.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign.",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "106",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas (GENERAL and INDEX struck through in the printed heading). Columns include Description of Land, No. of Acres; no filing time column. Lower half of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2075,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01H2mTMnKg4KA1deD9J1KWYt"
+ },
+ "read": "2026-10-15 15:12"
+}

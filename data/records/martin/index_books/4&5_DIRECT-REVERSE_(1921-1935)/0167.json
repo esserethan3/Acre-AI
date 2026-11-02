@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 167,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goode M H",
+   "grantor": "Wm B Currie",
+   "kind": "assg oil Lease",
+   "inst_date": "July 20 28",
+   "file_date": "Aug 29 28",
+   "file_time": "8 03 AM",
+   "book": "31",
+   "page": "47-48",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goode M H",
+   "grantor": "Wm B Currie",
+   "kind": "assg oil Lease",
+   "inst_date": "Jun 21 28",
+   "file_date": "Aug 29 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "50-51",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gunn J F",
+   "grantor": "J E Moffitt",
+   "kind": "W.D.",
+   "inst_date": "Aug 31 28",
+   "file_date": "Sept 1 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "51",
+   "remarks": "Lot 6 Blk 10"
+  },
+  {
+   "grantee": "Goode M H",
+   "grantor": "W C Chapman",
+   "kind": "assignt oil Lease",
+   "inst_date": "July 21 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goode M H",
+   "grantor": "Wm B Currie",
+   "kind": "assg oil Lease",
+   "inst_date": "Jun 8 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "56",
+   "remarks": ""
+  },
+  {
+   "grantee": "Goode M H",
+   "grantor": "Wm B Currie",
+   "kind": "assg oil Lease",
+   "inst_date": "Jun 8 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "57",
+   "remarks": ""
+  },
+  {
+   "grantee": "Goode M H",
+   "grantor": "Wm B Currie",
+   "kind": "assg oil Lease",
+   "inst_date": "Jun 8 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "60",
+   "remarks": ""
+  },
+  {
+   "grantee": "Goode M H",
+   "grantor": "Sweetwater Cotton oil Co",
+   "kind": "Sub-agree",
+   "inst_date": "July 14 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "63",
+   "remarks": ""
+  },
+  {
+   "grantee": "Goode M H",
+   "grantor": "Wm B Currie",
+   "kind": "assg oil & gas Lease",
+   "inst_date": "Jun 8 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "65",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gherken Rudolph A Rt",
+   "grantor": "Rev Esther Droscate",
+   "kind": "See Record",
+   "inst_date": "Jan 30 28",
+   "file_date": "Oct 2 28",
+   "file_time": "5 00 PM",
+   "book": "31",
+   "page": "122-123",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gooch J N",
+   "grantor": "J S Whisenant",
+   "kind": "W.D.",
+   "inst_date": "Sept 19 28",
+   "file_date": "Oct 9 28",
+   "file_time": "9 00 AM",
+   "book": "31",
+   "page": "143-144",
+   "remarks": ""
+  },
+  {
+   "grantee": "Grimm Esther A",
+   "grantor": "Nettie L Baker",
+   "kind": "W. D.",
+   "inst_date": "Oct 29 28",
+   "file_date": "Nov 5 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "202-205",
+   "remarks": "S.M 1/2 Sec 29, Blk 35, Twp 1-N"
+  },
+  {
+   "grantee": "Gooch J N",
+   "grantor": "D G Durst",
+   "kind": "W. D.",
+   "inst_date": "Nov 20 28",
+   "file_date": "Nov 28 28",
+   "file_time": "2 00 PM",
+   "book": "31",
+   "page": "262-263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glaser G A",
+   "grantor": "W H Clements",
+   "kind": "Tr V L",
+   "inst_date": "Apr 4 25",
+   "file_date": "Jan 3 29",
+   "file_time": "5 PM",
+   "book": "31",
+   "page": "390-1",
+   "remarks": "N 1/2 Sec 2-35-1-N"
+  },
+  {
+   "grantee": "Gallager V B",
+   "grantor": "A T Cole Trustee",
+   "kind": "Tr Deed",
+   "inst_date": "June 6 28",
+   "file_date": "Jan 8 29",
+   "file_time": "10 02 AM",
+   "book": "31",
+   "page": "432-4",
+   "remarks": "Sec 17-38-1-N"
+  },
+  {
+   "grantee": "Gathings P S & J B",
+   "grantor": "Willie L Park",
+   "kind": "Rel V L",
+   "inst_date": "Dec 31 28",
+   "file_date": "Jan 9 29",
+   "file_time": "10 AM",
+   "book": "31",
+   "page": "440",
+   "remarks": "N 1/2 & SE 1/4 9-35-1-N"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse (grantee column first). Several handwritten entries are hard to read; ditto marks expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1675,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M8JyWbbmy7hWFZeasgMMtx"
+ },
+ "read": "2026-10-15 07:23"
+}

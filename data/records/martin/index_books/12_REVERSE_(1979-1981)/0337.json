@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 337,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no entries. It is a blank Cott Universal Index form titled 'Frequently Occurring Corporations, Firms, Etc.', with the columns 'Column 2', 'PAGE', 'Enter Names First in Column 1' and 'PAGE'. The right side holds a key table to the mixed group pages: S p. 79, T p. 81, U V p. 83, W p. 85, X Y Z p. 87. A section letter 'B' appears at the left margin. The bottom of the page carries printed instructions and 'S to Corporations, Firms and Special' along the right edge. None of the ruled lines carry a handwritten or typed entry, so the table is not the grantee/grantor deed index layout described.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 249,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XsKjstERsL2aCfBMtmqonL"
+ },
+ "read": "2026-10-15 14:21"
+}

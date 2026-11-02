@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 295,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Terrill, J. V.",
+   "grantor": "W. G. Hoyer",
+   "kind": "Royalty Deed",
+   "inst_date": "1 12 48",
+   "file_date": "1 17 48",
+   "file_time": "",
+   "book": "53",
+   "page": "535",
+   "remarks": "Parts of Sec 55, 56, 43 & 35, Sec 42, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "Texas Land and Mortgage Co. Ltd.",
+   "grantor": "Frank Pool",
+   "kind": "Rel. & D.T.",
+   "inst_date": "12 21 39",
+   "file_date": "3 27 48",
+   "file_time": "",
+   "book": "54",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrell, H. H.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "10 2 48",
+   "file_date": "10 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "208",
+   "remarks": "Sur 22, Blk 39, T1N; 651.7 acres"
+  },
+  {
+   "grantee": "Terrell, H. H.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "10 2 48",
+   "file_date": "10 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "208",
+   "remarks": "Sur 14, Blk 39, T1N; 651.5 acres"
+  },
+  {
+   "grantee": "Terrell, H. H.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "10 2 48",
+   "file_date": "10 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "209",
+   "remarks": "Sur 28, Blk 39, T1N; 652 acres"
+  },
+  {
+   "grantee": "Terrell, H. H.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "10 2 48",
+   "file_date": "10 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "210",
+   "remarks": "Sur 26, Blk 39, T1N; 651.3 acres"
+  },
+  {
+   "grantee": "Texas & Eastern Investment Corp",
+   "grantor": "John M. Fitzgerald",
+   "kind": "Min. D.",
+   "inst_date": "1 19 49",
+   "file_date": "1 21 49",
+   "file_time": "",
+   "book": "56",
+   "page": "12",
+   "remarks": "SE/4 Sec 9, Blk 37, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Texas Gulf Producing Co.",
+   "grantor": "Geo H. League, et ux",
+   "kind": "177.12",
+   "inst_date": "12 17 48",
+   "file_date": "3 4 49",
+   "file_time": "",
+   "book": "15",
+   "page": "603",
+   "remarks": "Labor 24, League 260 Borden Co. Sch Ld."
+  },
+  {
+   "grantee": "Terrill, J. V.",
+   "grantor": "J. Wade Dennison",
+   "kind": "Min. D.",
+   "inst_date": "1 19 49",
+   "file_date": "4 5 49",
+   "file_time": "",
+   "book": "56",
+   "page": "190",
+   "remarks": "SW/4 Sec 9, Blk 37, T1S; 160 acres"
+  },
+  {
+   "grantee": "Terrill, J. V.",
+   "grantor": "J. Wade Dennison",
+   "kind": "Min. D.",
+   "inst_date": "1 19 49",
+   "file_date": "4 5 49",
+   "file_time": "",
+   "book": "56",
+   "page": "192",
+   "remarks": "SE/4 Sec 9, Blk 37, T1S; 160 acres"
+  },
+  {
+   "grantee": "Texas Pacific Coal + Oil Company",
+   "grantor": "Bonnie Eugenia Dyer, et vir",
+   "kind": "O,G+M Lse",
+   "inst_date": "1 17 49",
+   "file_date": "4 23 49",
+   "file_time": "",
+   "book": "16",
+   "page": "117",
+   "remarks": "NE/4 Sec 38, Blk 35, T3N 161.6; SE/4 Sec 2, Blk 35, T3N 168.9"
+  },
+  {
+   "grantee": "Terrill, J. V.",
+   "grantor": "Earl Powell",
+   "kind": "Roy D.",
+   "inst_date": "9 3 49",
+   "file_date": "9 30 49",
+   "file_time": "",
+   "book": "56",
+   "page": "539",
+   "remarks": "See Record; 6960"
+  },
+  {
+   "grantee": "Terrill, J. V.",
+   "grantor": "J. W. Dennison",
+   "kind": "Roy D.",
+   "inst_date": "11 30 49",
+   "file_date": "12 2 49",
+   "file_time": "",
+   "book": "57",
+   "page": "19",
+   "remarks": "Sec 9, Blk HA; 819"
+  },
+  {
+   "grantee": "Terrill, J. V.",
+   "grantor": "J. H. Nail Jr., Trustee",
+   "kind": "D.T.&M.L.",
+   "inst_date": "1 2 51",
+   "file_date": "2 27 51",
+   "file_time": "",
+   "book": "20",
+   "page": "570",
+   "remarks": "E/2, Sec 33, B-38, T-1N"
+  }
+ ],
+ "notes": "Page 31 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Rest of page blank. Several handwritten entries are hard to read, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1663,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

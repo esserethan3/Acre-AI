@@ -1,0 +1,10 @@
+{
+ "source": "Texas Commission on Environmental Quality \u2014 Watershed Protection Plans (Clean Water Act \u00a7319 nonpoint source program)",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/WatershedPP/MapServer/0",
+ "vintage": "TCEQ map service as read 2026-09-17",
+ "retrieved": "2026-09-17",
+ "features": 55,
+ "simplify_tolerance_m": 20,
+ "coordinate_decimals": 4,
+ "note": "The project area of each Clean Water Act \u00a7319 watershed protection plan, with TCEQ's VISION_ID, the watershed name, the sponsor and the EPA acceptance date where one is published (blank means the plan is in development or its acceptance is not published). A plan is voluntary and nonregulatory: inside one means a plan exists over the land, not that the land is restricted or that its water is impaired. Attributes and per-county overlaps are in data/water/watershed_plans.json."
+}

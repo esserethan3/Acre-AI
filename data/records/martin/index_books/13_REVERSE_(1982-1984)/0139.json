@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 139,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Floyd, et al, J. E.",
+   "grantor": "Charles I Blacker aka C. T. Blacker",
+   "kind": "Ratif + Rental Disorder",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, J. E.",
+   "grantor": "G. S. Blacker",
+   "kind": "OG&ML",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, et al, J. E.",
+   "grantor": "G. S. Blacker",
+   "kind": "Ratif + Rental Disorder",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flanagan, Leon Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "11 8 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fleckstein, et ux, Roger",
+   "grantor": "First Fed. Savings Bank of West Tex.",
+   "kind": "Rel of contract for Deed, Lien Note + Trust",
+   "inst_date": "11 29 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flynt, et al, Fay Holt",
+   "grantor": "Fay Holt Flynt, et al",
+   "kind": "Correction Deed",
+   "inst_date": "2 20 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "664",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21. Heading: Reverse General Index to Deeds, Martin County, Texas. The kind column is hard to read where several handwritten words overlap. The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 698,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

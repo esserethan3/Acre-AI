@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 44,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Borden County",
+   "grantor": "J R Singleton",
+   "kind": "Assn Rental",
+   "inst_date": "Mar 4 1937",
+   "file_date": "June 5 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "527",
+   "remarks": "Lot or 15 League 262"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "D E Fulcher",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 4 1937",
+   "file_date": "June 5 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "531",
+   "remarks": "Lot or 16 League 262"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "R C Greaves",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 1 1937",
+   "file_date": "June 5 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "539",
+   "remarks": "Lot or 25 League 262"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "G W Teague",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 1 1937",
+   "file_date": "June 5 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "546",
+   "remarks": "Lot or 18 League 262"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "G W Teague",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 1 1937",
+   "file_date": "June 5 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "552",
+   "remarks": "Lot or 13 League 260"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "A J Adams",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 3 1937",
+   "file_date": "June 8 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "11",
+   "remarks": "Lot or 7 League 262"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "W N Freeman",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 1 1937",
+   "file_date": "June 12 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "42",
+   "remarks": "Lot or 23 League 259"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "John W Marlin",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 4 1937",
+   "file_date": "June 17 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "77",
+   "remarks": "Lot or 12 League 260"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "F C Collins",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 1 1937",
+   "file_date": "June 18 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "86",
+   "remarks": "Lot or 9 League 259"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "G W Teague",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 1 1937",
+   "file_date": "June 15 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "92",
+   "remarks": "Lot or 10 League 260"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "J R Singleton",
+   "kind": "Assn Rental",
+   "inst_date": "Feb 4 1937",
+   "file_date": "June 26 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "113",
+   "remarks": "Lot or 11 League 259"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "Loretta Lawson Freeman",
+   "kind": "Assn Rental",
+   "inst_date": "Mar 8 1937",
+   "file_date": "Jn 26 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "123",
+   "remarks": "Lot or 12 League 259"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "E E Rodgers",
+   "kind": "Assn Rental",
+   "inst_date": "2 3 37",
+   "file_date": "6 29 37",
+   "file_time": "",
+   "book": "41",
+   "page": "560",
+   "remarks": "Lot or 5 League 261"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "Mrs D M Williams",
+   "kind": "Assn Rental",
+   "inst_date": "2 1 37",
+   "file_date": "7 15 37",
+   "file_time": "",
+   "book": "42",
+   "page": "156",
+   "remarks": "Lot or 18 League 259"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "Mrs E M Rose",
+   "kind": "QCD",
+   "inst_date": "7 15 38",
+   "file_date": "7 20 38",
+   "file_time": "",
+   "book": "43",
+   "page": "359",
+   "remarks": "Lots 4-5 League 259"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "Allan Hargrave",
+   "kind": "Rel Off",
+   "inst_date": "7 15 38",
+   "file_date": "7 20 38",
+   "file_time": "",
+   "book": "43",
+   "page": "359",
+   "remarks": "Lots 4-5 Lea 259, 8 in Lea 260 See Rec"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "J S Scott",
+   "kind": "Assn",
+   "inst_date": "12 12 39",
+   "file_date": "6 7 40",
+   "file_time": "",
+   "book": "6",
+   "page": "41",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "C L Turnbow",
+   "kind": "Assn Rental",
+   "inst_date": "2 4 37",
+   "file_date": "11 6 40",
+   "file_time": "",
+   "book": "6",
+   "page": "122",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "Joe Adams",
+   "kind": "Assn Rental",
+   "inst_date": "2 1 37",
+   "file_date": "11 8 40",
+   "file_time": "",
+   "book": "6",
+   "page": "123",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "Slater H Johnson",
+   "kind": "Assn of Rent",
+   "inst_date": "1 20 41",
+   "file_date": "3 22 41",
+   "file_time": "",
+   "book": "5",
+   "page": "572",
+   "remarks": ""
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "W L Parham",
+   "kind": "Assn of Rent",
+   "inst_date": "2 4 37",
+   "file_date": "4 5 41",
+   "file_time": "",
+   "book": "5",
+   "page": "514",
+   "remarks": ""
+  },
+  {
+   "grantee": "Borden County",
+   "grantor": "Big Spring Oil & Royalty Co.",
+   "kind": "Ratification",
+   "inst_date": "5 31 41",
+   "file_date": "6 14 41",
+   "file_time": "",
+   "book": "6",
+   "page": "203",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 46, General Index to Deeds\u2014GRANTEES, Martin County, Texas. First 'Borden County' line has a diagonal strike-through as a header, not an entry; a handwritten 'Borden County' appears again below the last entry. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2138,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

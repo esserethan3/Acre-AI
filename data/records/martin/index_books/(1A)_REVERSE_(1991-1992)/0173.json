@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 173,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Murchison, Dec'd, et al, John W., Wlw/o",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Operating Agreement",
+   "inst_date": "10 15 83",
+   "file_date": "1 21 91",
+   "file_time": "",
+   "book": "1",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murray, Deceased, Sylvia Ruth Slatton",
+   "grantor": "Estate of",
+   "kind": "CIC Probate Proceedings",
+   "inst_date": "1 18 91",
+   "file_date": "1 30 91",
+   "file_time": "",
+   "book": "2",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murray, John Thomas",
+   "grantor": "Andrea Murray",
+   "kind": "Special W.D.",
+   "inst_date": "12 4 90",
+   "file_date": "1 30 91",
+   "file_time": "",
+   "book": "2",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murray, John Thomas",
+   "grantor": "Blake Lamar Murray",
+   "kind": "Special W.D.",
+   "inst_date": "12 4 90",
+   "file_date": "1 30 91",
+   "file_time": "",
+   "book": "2",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murray, John Thomas",
+   "grantor": "Lee Morgan Murray",
+   "kind": "Special W.D.",
+   "inst_date": "12 4 90",
+   "file_date": "1 30 91",
+   "file_time": "",
+   "book": "2",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mullins, Laurie",
+   "grantor": "M. J. McGilvray, et vir",
+   "kind": "Special W.D.",
+   "inst_date": "4 29 91",
+   "file_date": "4 29 91",
+   "file_time": "",
+   "book": "5",
+   "page": "452",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mulkey, et ux, Frank",
+   "grantor": "First National Bank of Stanton, Texas",
+   "kind": "Release",
+   "inst_date": "7 15 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "823",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mullins, et al, Bobby Gene",
+   "grantor": "Martha Theo Mullins",
+   "kind": "POA",
+   "inst_date": "7 24 92",
+   "file_date": "7 24 92",
+   "file_time": "",
+   "book": "20",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mullins, et al, Donald Ray",
+   "grantor": "Martha Theo Mullins",
+   "kind": "POA",
+   "inst_date": "7 24 92",
+   "file_date": "7 24 92",
+   "file_time": "",
+   "book": "20",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murov, et al, Erica, FBO",
+   "grantor": "Patricia Ann Schaen, Trst, et al",
+   "kind": "Assign",
+   "inst_date": "7 1 92",
+   "file_date": "8 21 92",
+   "file_time": "",
+   "book": "21",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murov, et al, Zachary, FBO",
+   "grantor": "Patricia Ann Schaen, Trst, et al",
+   "kind": "Assign",
+   "inst_date": "7 1 92",
+   "file_date": "8 21 92",
+   "file_time": "",
+   "book": "21",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mullins, Joe A.",
+   "grantor": "Bertha D. Mullins",
+   "kind": "P.A.",
+   "inst_date": "9 14 92",
+   "file_date": "10 13 92",
+   "file_time": "",
+   "book": "22",
+   "page": "766",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 49 of Reverse General Index to Official Public Records, Martin County, Texas. Headings: Grantee (surname, given name), Grantor, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument. No hour/min columns. The remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1291,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 324,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. C. Lanford, et al",
+   "grantor": "Norton Properties, The",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 6 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "379",
+   "remarks": "NW/4 Sec 13, B-36, T-1N, 160 acres"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Norton Properties, The",
+   "kind": "O,G+M Lse.",
+   "inst_date": "7 13 61",
+   "file_date": "9 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "72",
+   "remarks": "NE/4 Sec 47, B-36, T-2N, 160 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Norton Properties, The",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 17 61",
+   "file_date": "9 20 61",
+   "file_time": "",
+   "book": "35",
+   "page": "169",
+   "remarks": "N/2 of NW/4 Sec 17, B-36, T-1N, 80 acres"
+  },
+  {
+   "grantee": "Robinson Bros. Oil Prod.",
+   "grantor": "North Central Oil Corp.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 27 61",
+   "file_date": "11 28 61",
+   "file_time": "",
+   "book": "36",
+   "page": "47",
+   "remarks": "SE/4 of SE/4 Sec 2, B-35, T-1N, 40 acres"
+  }
+ ],
+ "notes": "Page number 113. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor given in a single column (surname and given name not split). The grantor on rows 2 and 3 is shown by ditto marks. The columns include Description of Land, and No. of Acres, which are put in remarks. The Hour and Min columns for filing are absent. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 624,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 435,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. W. Sherrell",
+   "grantor": "Slaton, G. B.",
+   "kind": "W. D.",
+   "inst_date": "Nov 23 28",
+   "file_date": "Nov 30 28",
+   "file_time": "8 00 AM",
+   "book": "31",
+   "page": "264-265",
+   "remarks": "N E 1/4, Sec. 35, Blk. 36, Tsp. 2 N."
+  },
+  {
+   "grantee": "O. A. Smith",
+   "grantor": "Smith, W. D.",
+   "kind": "W. D.",
+   "inst_date": "May 1 28",
+   "file_date": "Dec 1 28",
+   "file_time": "1 00 PM",
+   "book": "31",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claude Blalock",
+   "grantor": "Smith, R. B.",
+   "kind": "W. D.",
+   "inst_date": "Nov 5 28",
+   "file_date": "Dec 1 28",
+   "file_time": "4 00 PM",
+   "book": "31",
+   "page": "278",
+   "remarks": "Lot 11, Blk. 30"
+  },
+  {
+   "grantee": "Chas Ebhend",
+   "grantor": "Sadler, V. Y., Sheriff",
+   "kind": "S. D.",
+   "inst_date": "Dec 10 28",
+   "file_date": "Dec 14 28",
+   "file_time": "4 00 PM",
+   "book": "31",
+   "page": "320-321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. C. Hinson",
+   "grantor": "Stroud, Edward F.",
+   "kind": "Rel. L.",
+   "inst_date": "Dec 14 28",
+   "file_date": "Dec 19 28",
+   "file_time": "2 00 PM",
+   "book": "31",
+   "page": "347-348",
+   "remarks": ""
+  },
+  {
+   "grantee": "B. J. Stroud",
+   "grantor": "Slaughter, E. Dick",
+   "kind": "Rel. Lien",
+   "inst_date": "Nov 28 28",
+   "file_date": "Dec 19 28",
+   "file_time": "3 00 PM",
+   "book": "31",
+   "page": "348-349",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. A. Kobeli",
+   "grantor": "Schmitz, John",
+   "kind": "D. C. D.",
+   "inst_date": "Dec 10 28",
+   "file_date": "Dec 21 28",
+   "file_time": "9 00 AM",
+   "book": "31",
+   "page": "352-353",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. W. Hayworth",
+   "grantor": "Steadman, O. E.",
+   "kind": "W. D.",
+   "inst_date": "Dec 15 28",
+   "file_date": "Dec 21 28",
+   "file_time": "9 00 AM",
+   "book": "31",
+   "page": "359-360",
+   "remarks": ""
+  },
+  {
+   "grantee": "Emma Veda Read",
+   "grantor": "Sadler, V. Y.",
+   "kind": "W. D.",
+   "inst_date": "Dec 20 28",
+   "file_date": "Dec 20 28",
+   "file_time": "11 00 AM",
+   "book": "31",
+   "page": "366-367",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. V. Thompson",
+   "grantor": "Sadler, V. Y.",
+   "kind": "S. D.",
+   "inst_date": "Dec 20 28",
+   "file_date": "Dec 20 28",
+   "file_time": "11 00 AM",
+   "book": "31",
+   "page": "367-368",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. V. Thompson",
+   "grantor": "Sadler, V. Y.",
+   "kind": "S. D.",
+   "inst_date": "Dec 20 28",
+   "file_date": "Dec 20 28",
+   "file_time": "11 00 AM",
+   "book": "31",
+   "page": "368-369",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. V. Thompson",
+   "grantor": "Sadler, V. Y.",
+   "kind": "S. D.",
+   "inst_date": "Dec 20 28",
+   "file_date": "Dec 20 28",
+   "file_time": "11 00 AM",
+   "book": "31",
+   "page": "370-371",
+   "remarks": ""
+  },
+  {
+   "grantee": "A. Wallace",
+   "grantor": "Stephens, William P.",
+   "kind": "Assignment Oil & Gas L.",
+   "inst_date": "Jan 4 29",
+   "file_date": "Jan 5 29",
+   "file_time": "3 02 PM",
+   "book": "31",
+   "page": "401-2",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. M. Dooley",
+   "grantor": "Sadler, V. Y., Sheriff",
+   "kind": "Sheriff Deed",
+   "inst_date": "Jan 1 29",
+   "file_date": "Jan 5 29",
+   "file_time": "4 02 PM",
+   "book": "31",
+   "page": "413-14",
+   "remarks": "Sec. 15, 36, 2 N"
+  },
+  {
+   "grantee": "A. W. Wallace",
+   "grantor": "Stephens, William P.",
+   "kind": "Royalty agree",
+   "inst_date": "1 4 29",
+   "file_date": "Jan 5 29",
+   "file_time": "3 03 PM",
+   "book": "Misc 2",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. P. Soash",
+   "grantor": "Slaughter, C. C.",
+   "kind": "Deed",
+   "inst_date": "Jan 5 29",
+   "file_date": "Jan 8 29",
+   "file_time": "8 AM",
+   "book": "31",
+   "page": "423-4",
+   "remarks": "S.W. 1/4 Sec 13 B-34-3-N"
+  },
+  {
+   "grantee": "J. F. Mellinger",
+   "grantor": "Soash, W. P.",
+   "kind": "Cert copy Deed",
+   "inst_date": "Jan 5 29",
+   "file_date": "Jan 8 29",
+   "file_time": "8 01 AM",
+   "book": "31",
+   "page": "424-5",
+   "remarks": "S.W. 1/4 Sec 13 B-34-3-N"
+  },
+  {
+   "grantee": "J. B. Platts",
+   "grantor": "Schoonover, R. B., Exty",
+   "kind": "W.D.",
+   "inst_date": "Sept 10 28",
+   "file_date": "Jan 9 29",
+   "file_time": "2 01 PM",
+   "book": "31",
+   "page": "443-5",
+   "remarks": "Lot 9 Blk 15 Ackerly"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Printed by Hargreaves Printing Co., Dallas. Ditto check marks in description column on several lines were treated as blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2007,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Pcf2kGsQEJhVn15kawRvrc"
+ },
+ "read": "2026-10-15 08:43"
+}

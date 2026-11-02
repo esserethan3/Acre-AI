@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 21,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Becker, Carol Lynette Cross?",
+   "surname": "Becker",
+   "given": "Carol Lynette Cross?",
+   "grantee": "Stephen C. Cole",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "10 22 90",
+   "file_date": "11 20 90",
+   "book": "324",
+   "page": "553"
+  },
+  {
+   "grantor": "Bedford, Edwin L., A-I-F, et al",
+   "surname": "Bedford, et al",
+   "given": "Edwin L., A-I-F",
+   "grantee": "Helen Learmont Bedford",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 27 90",
+   "book": "324",
+   "page": "649"
+  },
+  {
+   "grantor": "Bedford, Helen Learmont, et al",
+   "surname": "Bedford, et al",
+   "given": "Helen Learmont",
+   "grantee": "Helen Learmont Bedford",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 27 90",
+   "book": "324",
+   "page": "649"
+  },
+  {
+   "grantor": "Bedford, Helen Learmont",
+   "surname": "Bedford",
+   "given": "Helen Learmont",
+   "grantee": "Edwin L. Bedford",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Durable P.A. for Assets?",
+   "inst_date": "6 15 90",
+   "file_date": "11 27 90",
+   "book": "324",
+   "page": "651"
+  },
+  {
+   "grantor": "Biggs, Frances Morrow, et al",
+   "surname": "Biggs, et al",
+   "given": "Frances Morrow",
+   "grantee": "Mary L. Wilson",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "12 3 90",
+   "file_date": "12 3 90",
+   "book": "325",
+   "page": "31"
+  },
+  {
+   "grantor": "Beasley, Sandra Louise",
+   "surname": "Beasley",
+   "given": "Sandra Louise",
+   "grantee": "Roy Lee Beasley",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "P.A.",
+   "inst_date": "12 8 90",
+   "file_date": "12 10 90",
+   "book": "325",
+   "page": "279"
+  },
+  {
+   "grantor": "Beasley, Roy Lee",
+   "surname": "Beasley",
+   "given": "Roy Lee",
+   "grantee": "Sandra Louise Beasley",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "P.A.",
+   "inst_date": "12 8 90",
+   "file_date": "12 10 90",
+   "book": "325",
+   "page": "281"
+  }
+ ],
+ "notes": "Be-Bi tab, second page"
+}

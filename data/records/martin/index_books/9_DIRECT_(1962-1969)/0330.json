@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 330,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The State of Texas",
+   "grantor": "National Advertising Company",
+   "kind": "D.C. Deed",
+   "inst_date": "3 25 66",
+   "file_date": "5 9 66",
+   "file_time": "",
+   "book": "101",
+   "page": "534",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orbie Nabb",
+   "grantor": "New Hampshire Savings Bank",
+   "kind": "Appt. Sub. Trustee",
+   "inst_date": "8 12 66",
+   "file_date": "9 16 66",
+   "file_time": "",
+   "book": "103",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allied Concord Financial Corp.",
+   "grantor": "National Building Centers, Inc.",
+   "kind": "Assign. M+M L",
+   "inst_date": "10 28 66",
+   "file_date": "11 1 66",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "357",
+   "remarks": "Lots 8+9, Blk 77, D. J. Stanton"
+  },
+  {
+   "grantee": "Secretary of Housing and Urban Development",
+   "grantor": "New Hampshire Savings Bank",
+   "kind": "Special W.D.",
+   "inst_date": "9 21 66",
+   "file_date": "12 28 66",
+   "file_time": "",
+   "book": "104",
+   "page": "328",
+   "remarks": "Lot 1, Blk 1, Clardy Addit. Stanton"
+  },
+  {
+   "grantee": "Sunray DX Oil Company",
+   "grantor": "National Bank of Tulsa, etal",
+   "kind": "Release of Production Payment",
+   "inst_date": "6 5 67",
+   "file_date": "8 2 67",
+   "file_time": "",
+   "book": "107",
+   "page": "311",
+   "remarks": "Labor 5, League 259 Borden C S L"
+  },
+  {
+   "grantee": "Elmer Young",
+   "grantor": "North American Acceptance Corp.",
+   "kind": "Release M+M L",
+   "inst_date": "11 16 67",
+   "file_date": "11 27 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "North Central Oil Corporation",
+   "kind": "O,G+M L",
+   "inst_date": "5 13 68",
+   "file_date": "6 1 68",
+   "file_time": "",
+   "book": "114",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Savings + Loan Assn.",
+   "grantor": "National Building Centers, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 28 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "559",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 103 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Cottco Universal Index No. 1-A. Remaining lines blank. Description of land column used for remarks; no acres entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 918,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

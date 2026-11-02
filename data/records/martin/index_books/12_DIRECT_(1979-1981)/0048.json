@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 48,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Boyd + Mc Williams, et al",
+   "grantor": "Campbell, et al, Elsie H.",
+   "kind": "Amend. & O&G Lse",
+   "inst_date": "6 24 81",
+   "file_date": "7 27 81",
+   "file_time": "",
+   "book": "209",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd + Mc Williams, et al",
+   "grantor": "Campbell, Elsie H.",
+   "kind": "Ratif. Rental 3/8",
+   "inst_date": "6 4 81",
+   "file_date": "7 27 81",
+   "file_time": "",
+   "book": "209",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Campbell, et al, John F.",
+   "kind": "R.W.E.",
+   "inst_date": "10 24 80",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Campbell, Elsie H. + K.F. Trust",
+   "kind": "R.W.E.",
+   "inst_date": "10 24 80",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Cain, et ux, Herman",
+   "kind": "Change of Lessee",
+   "inst_date": "7 31 81",
+   "file_date": "8 24 81",
+   "file_time": "",
+   "book": "210",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Cain, et ux, Herman Wayne",
+   "kind": "O&G+MX C/C",
+   "inst_date": "8 3 81",
+   "file_date": "9 24 81",
+   "file_time": "",
+   "book": "210",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Campbell, Ruby Lucille Dec'd",
+   "kind": "Probate C/C",
+   "inst_date": "3 22 79",
+   "file_date": "10 9 81",
+   "file_time": "",
+   "book": "211",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Campbell, G.C., Dec'd",
+   "kind": "Probate C/C",
+   "inst_date": "12 30 80",
+   "file_date": "10 9 81",
+   "file_time": "",
+   "book": "211",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Cain, et ux, Herman",
+   "kind": "O&G+MX",
+   "inst_date": "8 18 81",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Cain, Herman",
+   "kind": "R/W Easmt",
+   "inst_date": "10 29 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Caldwell, Elnora",
+   "kind": "O&G+MX",
+   "inst_date": "10 9 81",
+   "file_date": "11 19 81",
+   "file_time": "",
+   "book": "212",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herman Cain, et ux",
+   "grantor": "Cain, et al, Herman Wayne",
+   "kind": "Gift Deed",
+   "inst_date": "4 28 80",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herman Cain, et ux",
+   "grantor": "Cain, et al, Harold",
+   "kind": "Gift Deed",
+   "inst_date": "4 28 80",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "105",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. No filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1383,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

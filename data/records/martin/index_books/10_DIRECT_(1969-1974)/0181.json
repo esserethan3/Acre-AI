@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 181,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bert Murphy, et al",
+   "grantor": "Hall, et al, Will of D. I., Dec'd",
+   "kind": "Amend.",
+   "inst_date": "8 8 72",
+   "file_date": "8 25 72",
+   "file_time": "",
+   "book": "144",
+   "page": "865",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert S. Pickens",
+   "grantor": "Hale, John Morgen",
+   "kind": "Tenant's Consent Agree.",
+   "inst_date": "8 - 72",
+   "file_date": "12 19 72",
+   "file_time": "",
+   "book": "146",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert S. Pickens",
+   "grantor": "Hale, John Morgen",
+   "kind": "Tenant's Cons. Agree.",
+   "inst_date": "8 - 72",
+   "file_date": "12 19 72",
+   "file_time": "",
+   "book": "146",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp, et al",
+   "grantor": "Haggard, B. R.",
+   "kind": "Easement",
+   "inst_date": "12 28 71",
+   "file_date": "1 11 73",
+   "file_time": "",
+   "book": "146",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp, et al",
+   "grantor": "Haggard, J. Alex",
+   "kind": "Easement",
+   "inst_date": "12 28 71",
+   "file_date": "1 11 73",
+   "file_time": "",
+   "book": "146",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Haggard, et al, Buster",
+   "kind": "Lease",
+   "inst_date": "1 23 73",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "594",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. D. Hall",
+   "grantor": "Hall, Nina",
+   "kind": "Deed",
+   "inst_date": "1 17 73",
+   "file_date": "2 7 73",
+   "file_time": "",
+   "book": "146",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Belco Petroleum Corporation",
+   "grantor": "Halff, Mayer H.",
+   "kind": "Amend.",
+   "inst_date": "2 5 73",
+   "file_date": "2 13 73",
+   "file_time": "",
+   "book": "146",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cleo Imogene Ledbetter",
+   "grantor": "Hale, et al, Edna May",
+   "kind": "M. D.",
+   "inst_date": "3 23 73",
+   "file_date": "3 28 73",
+   "file_time": "",
+   "book": "147",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cleo Imogene Ledbetter",
+   "grantor": "Hale, et al, S. B.",
+   "kind": "M. D.",
+   "inst_date": "3 23 73",
+   "file_date": "3 28 73",
+   "file_time": "",
+   "book": "147",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cleo Imogene Ledbetter",
+   "grantor": "Hale, et al, Alvin Charter",
+   "kind": "M. D.",
+   "inst_date": "3 23 73",
+   "file_date": "3 28 73",
+   "file_time": "",
+   "book": "147",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hale, et al, A. C. (In Re: Stephen F. Hale, Dec'd)",
+   "kind": "Affid.",
+   "inst_date": "3 23 73",
+   "file_date": "3 29 73",
+   "file_time": "",
+   "book": "147",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hale, et al, Stephen F., Dec'd (In Re:)",
+   "kind": "Affid.",
+   "inst_date": "3 23 73",
+   "file_date": "3 29 73",
+   "file_time": "",
+   "book": "147",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Belco Petroleum Corp.",
+   "grantor": "Halff, Mayer H.",
+   "kind": "Amend.",
+   "inst_date": "4 30 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Hale, S. B.",
+   "kind": "Easement",
+   "inst_date": "3 30 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Hale, et al, Est. of Bina, deceased",
+   "kind": "Easement",
+   "inst_date": "3 30 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lora Lou Springer",
+   "grantor": "Hall, et ux, Ed. M.",
+   "kind": "M. D.",
+   "inst_date": "4 10 73",
+   "file_date": "5 23 73",
+   "file_time": "",
+   "book": "148",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edna M. Neley",
+   "grantor": "Hall, Jena C.",
+   "kind": "M. D.",
+   "inst_date": "6 19 73",
+   "file_date": "6 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Haggard, et al, Buster",
+   "kind": "Lease Agree.",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pioneer Natural Gas Co",
+   "grantor": "Hale, Nettie",
+   "kind": "R/W Ease.",
+   "inst_date": "11 15 73",
+   "file_date": "12 3 73",
+   "file_time": "",
+   "book": "150",
+   "page": "619",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 handwritten top left. Heading: Direct General Index to Deeds, Martin County, Texas. No filing time column. Handwriting partly uncertain (e.g. 'M. D.' kind, 'Jena C.', 'Bina').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2025,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

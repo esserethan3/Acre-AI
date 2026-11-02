@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 427,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Westbrook, Jessie Lee",
+   "grantor": "Minnie L. Derhoff",
+   "kind": "Gift Deed",
+   "inst_date": "3 19 79",
+   "file_date": "8 22 79",
+   "file_time": "",
+   "book": "184",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weston, Janice",
+   "grantor": "Roy M. Koonce",
+   "kind": "W.D.",
+   "inst_date": "4 3 79",
+   "file_date": "4 17 79",
+   "file_time": "",
+   "book": "85",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West, et al, N. F.",
+   "grantor": "Hanover Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "1 1 80",
+   "file_date": "6 16 80",
+   "file_time": "",
+   "book": "197",
+   "page": "728",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbo, et al, Maxine E., Trustee",
+   "grantor": "C. W. Sanders",
+   "kind": "Roy. Assign.",
+   "inst_date": "12 1 79",
+   "file_date": "6 23 80",
+   "file_time": "",
+   "book": "198",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbo, et al, Maxine E., Trustee",
+   "grantor": "Clarence W. Sanders",
+   "kind": "Roy. Assign.",
+   "inst_date": "6 1 79",
+   "file_date": "6 23 80",
+   "file_time": "",
+   "book": "198",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbo, et al, Maxine E., Trustee",
+   "grantor": "C. W. Sanders",
+   "kind": "Roy. Assign.",
+   "inst_date": "12 1 79",
+   "file_date": "6 23 80",
+   "file_time": "",
+   "book": "198",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbo, et al, Maxine E., Trustee",
+   "grantor": "C. W. Sanders",
+   "kind": "Roy. Assign.",
+   "inst_date": "12 1 79",
+   "file_date": "6 23 80",
+   "file_time": "",
+   "book": "198",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbo, et al, Maxine E., Trustee",
+   "grantor": "C. W. Sanders",
+   "kind": "Roy. Assign.",
+   "inst_date": "12 1 79",
+   "file_date": "6 23 80",
+   "file_time": "",
+   "book": "198",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Werts, L. L.",
+   "grantor": "Kerr-McGee Corp",
+   "kind": "Revocation of Lse.",
+   "inst_date": "6 13 80",
+   "file_date": "7 29 80",
+   "file_time": "",
+   "book": "199",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Windecker, et al, Drs Leo & Fairfax",
+   "grantor": "Pro-Bro, Inc. Defined Benefit Pension Plan",
+   "kind": "Partial Assign. B+RX",
+   "inst_date": "5 1 80",
+   "file_date": "8 12 80",
+   "file_time": "",
+   "book": "199",
+   "page": "630",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbo, et al, Maxine E., Trustee",
+   "grantor": "C. W. Sanders, aka Clarence W. Sanders",
+   "kind": "Roy. Assign.",
+   "inst_date": "9 4 80",
+   "file_date": "9 10 80",
+   "file_time": "",
+   "book": "200",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weston, John J., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "10 1 80",
+   "file_date": "11 6 80",
+   "file_time": "",
+   "book": "201",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weston, et al, William Clause",
+   "grantor": "Lela E. Patterson",
+   "kind": "Min. D.",
+   "inst_date": "6 3 80",
+   "file_date": "11 6 80",
+   "file_time": "",
+   "book": "201",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weston, et al, Robert Earl",
+   "grantor": "Lela E. Patterson",
+   "kind": "Min. D.",
+   "inst_date": "6 3 80",
+   "file_date": "11 6 80",
+   "file_time": "",
+   "book": "201",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weston, et al, Mark",
+   "grantor": "Lela E. Patterson",
+   "kind": "Min. D.",
+   "inst_date": "6 3 80",
+   "file_date": "11 6 80",
+   "file_time": "",
+   "book": "201",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wintersowd, et al, Mary Read",
+   "grantor": "Shelby G. Readwerd",
+   "kind": "Min. D.",
+   "inst_date": "2 24 81",
+   "file_date": "2 25 81",
+   "file_time": "",
+   "book": "204",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wiesner, et al, Gary D., Trustee",
+   "grantor": "Harry Petroleum Corp",
+   "kind": "Assign. B+RX",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Windecker, et al, Drs Leo & Fairfax",
+   "grantor": "Britton Management Corp",
+   "kind": "Strip & Int",
+   "inst_date": "8 1 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wise, et al, Mary Lou",
+   "grantor": "Mary Lou Wise, et al",
+   "kind": "Agree",
+   "inst_date": "9 4 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winchester, et ux, H. J.",
+   "grantor": "R. P. Odom, et al",
+   "kind": "W.D.",
+   "inst_date": "8 6 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbo, et al, Maxine E., Jr.",
+   "grantor": "Clarence W. Sanders aka C. W. Sanders",
+   "kind": "Royalty Assign.",
+   "inst_date": "12 12 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "75",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 59 of Reverse General Index to Deeds, Martin County, Texas (Cotco form). Grantee column split into surname/given name. Handwriting is hard to read in places, so some names are approximate. Date of filing has no time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2228,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

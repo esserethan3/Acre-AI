@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 281,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nail, James H., Jr., Trustee",
+   "grantor": "Marathon Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "2 12 63",
+   "file_date": "3 25 63",
+   "file_time": "",
+   "book": "39",
+   "page": "147",
+   "remarks": "N1/2 SW1/4, N1/2 of SE1/4, Sec 42, B37, T-1-N"
+  },
+  {
+   "grantee": "Nance, et ux, M. H.",
+   "grantor": "Husky Oil Company",
+   "kind": "Release O&GL",
+   "inst_date": "4 17 64",
+   "file_date": "5 21 64",
+   "file_time": "",
+   "book": "40",
+   "page": "321",
+   "remarks": "E/2 sec 30, B-36, T-3N"
+  },
+  {
+   "grantee": "Nance, et ux, M. H.",
+   "grantor": "Union Producing Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "5 21 64",
+   "file_date": "7 17 64",
+   "file_time": "",
+   "book": "40",
+   "page": "385",
+   "remarks": "E1/2 of Sec. 30, B.36, T-3-N"
+  },
+  {
+   "grantee": "Nalley, C. O.",
+   "grantor": "Earl T. Hays",
+   "kind": "Roy. Deed",
+   "inst_date": "12 2 64",
+   "file_date": "12 4 64",
+   "file_time": "",
+   "book": "97",
+   "page": "255",
+   "remarks": "NW1/4 of Sec. 34, B35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Narbaiz, et ux, Gilbert",
+   "grantor": "A. D. Brown",
+   "kind": "W D",
+   "inst_date": "3 31 65",
+   "file_date": "6 8 65",
+   "file_time": "",
+   "book": "98",
+   "page": "460",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nance, M. H.",
+   "grantor": "Union Prod. co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "6 30 65",
+   "file_date": "8 12 65",
+   "file_time": "",
+   "book": "41",
+   "page": "483",
+   "remarks": "See Book 32, Page 473"
+  },
+  {
+   "grantee": "Navarry, Jesse",
+   "grantor": "Jack D. Thornton, et ux",
+   "kind": "W D",
+   "inst_date": "8 1 65",
+   "file_date": "9 2 65",
+   "file_time": "",
+   "book": "99",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nabb, Orbie",
+   "grantor": "New Hampshire Savings Bank",
+   "kind": "Appt. Sub. Trustee",
+   "inst_date": "8 12 66",
+   "file_date": "9 16 66",
+   "file_time": "",
+   "book": "103",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nabb, Orbie",
+   "grantor": "Portland Savings Bank",
+   "kind": "Appt. Sub. Trustee",
+   "inst_date": "7 21 66",
+   "file_date": "9 20 66",
+   "file_time": "",
+   "book": "103",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nalley, etal, C. O.",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "8 31 66",
+   "file_date": "9 21 66",
+   "file_time": "",
+   "book": "43",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nail, James H., Jr., Trustee",
+   "grantor": "Gulf oil corporation",
+   "kind": "Release",
+   "inst_date": "7 1 65",
+   "file_date": "11 9 66",
+   "file_time": "",
+   "book": "44",
+   "page": "76",
+   "remarks": "See (Vol. 32, Page 270)"
+  },
+  {
+   "grantee": "Nadler, et ux, Leonard",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assignment",
+   "inst_date": "8 7 67",
+   "file_date": "8 24 67",
+   "file_time": "",
+   "book": "107",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nadler, et al, Leonard",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nadler, et al, Sylvia",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nalley, C. O.",
+   "grantor": "Albert Posey, et ux",
+   "kind": "Quit Claim Deed",
+   "inst_date": "3 20 68",
+   "file_date": "4 2 68",
+   "file_time": "",
+   "book": "112",
+   "page": "75",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Nail, James H., Jr., Trustee",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Partial Release",
+   "inst_date": "6 21 68",
+   "file_date": "6 28 68",
+   "file_time": "",
+   "book": "114",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nail, James H., Jr., Trustee",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release",
+   "inst_date": "7 26 68",
+   "file_date": "7 31 68",
+   "file_time": "",
+   "book": "114",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nail, James H., Jr., Trustee",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Partial Release",
+   "inst_date": "9 12 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "319",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 53 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns. Land description column and acres column present; no hour/min columns. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1941,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

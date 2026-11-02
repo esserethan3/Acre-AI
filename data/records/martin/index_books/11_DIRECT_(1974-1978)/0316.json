@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 316,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Elizabeth S. Daugherty, et al",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign O&G M L",
+   "inst_date": "2 15 78",
+   "file_date": "3 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "2 3 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Phillips Petroleum Co, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "2 3 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryan Bradbury",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign O&G M L",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seneca Oil & Gas Co, et al",
+   "grantor": "Prudential Group, Inc, et al",
+   "kind": "Assign & Conveyance O&G M L",
+   "inst_date": "3 1 78",
+   "file_date": "4 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "636",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. C. Bowden, et al",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Design of Unit",
+   "inst_date": "2 2 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl P. Burke, Jr., et al",
+   "grantor": "Belmont International, Inc, et al",
+   "kind": "Conveyance Distribution",
+   "inst_date": "4 1 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Phillips Petroleum Co, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 28 78",
+   "file_date": "5 5 78",
+   "file_time": "",
+   "book": "179",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "4 3 78",
+   "file_date": "5 5 78",
+   "file_time": "",
+   "book": "179",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Phillips Petroleum Co, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "4 3 78",
+   "file_date": "5 5 78",
+   "file_time": "",
+   "book": "179",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley, et al",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign.",
+   "inst_date": "2 28 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michael J. Kearney, et al",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign",
+   "inst_date": "5 8 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "4 6 78",
+   "file_date": "5 15 78",
+   "file_time": "",
+   "book": "179",
+   "page": "434",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Phillips Petroleum Co, et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "4 6 78",
+   "file_date": "5 15 78",
+   "file_time": "",
+   "book": "179",
+   "page": "434",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "The Prudential Group, Inc, et al",
+   "kind": "Acknowledgment First Notary Proceeding",
+   "inst_date": "4 20 78",
+   "file_date": "5 17 78",
+   "file_time": "",
+   "book": "179",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Phillips Petroleum Co, et al",
+   "kind": "Easement",
+   "inst_date": "1 31 78",
+   "file_date": "6 13 78",
+   "file_time": "",
+   "book": "179",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Phillips Petroleum Co, et al",
+   "kind": "Esse of Lease O&G Water Pipeline",
+   "inst_date": "1 12 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp, et al",
+   "grantor": "Permian Corp, The, et al",
+   "kind": "Lease Water Pipeline",
+   "inst_date": "3 8 78",
+   "file_date": "7 25 78",
+   "file_time": "",
+   "book": "180",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Phillips Petroleum Co, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 15 78",
+   "file_date": "9 11 78",
+   "file_time": "",
+   "book": "181",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Phillips Petroleum Co, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 15 78",
+   "file_date": "9 11 78",
+   "file_time": "",
+   "book": "181",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenneth E. Biggs, et al",
+   "grantor": "Parker & Parsley, Inc.",
+   "kind": "Assign O&G M L",
+   "inst_date": "10 30 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Willis Oil Co.",
+   "grantor": "Prudential Group, Inc, The",
+   "kind": "Assign O&G L",
+   "inst_date": "7 1 78",
+   "file_date": "12 20 78",
+   "file_time": "",
+   "book": "182",
+   "page": "835",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 107, Direct General Index to Deeds, Martin County, Texas. Grantor not split into surname/given columns. Description column reads 'See Record' on every line, placed in remarks. Handwriting is hard to read; some kinds of instrument are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2394,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

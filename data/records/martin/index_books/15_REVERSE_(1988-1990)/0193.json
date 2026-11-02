@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 193,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Johnson, et al, Burline Clayton",
+   "grantor": "Clagr Blair, In Re: Blair Energy Inc.",
+   "kind": "Affid of non-completion etc.",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Johnson, et al, J. M.",
+   "grantor": "Clagr Blair, In Re: Blair Energy Inc.",
+   "kind": "Affid of non-completion etc.",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Johnson, Dec'd, Shirley Nell",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "9 12 90",
+   "file_date": "10 5 90",
+   "file_time": "",
+   "book": "323",
+   "page": "385",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Johnson, Burdine Clayton",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Release & Reassign O&G L",
+   "inst_date": "12 29 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "603",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Johnson, J. M.",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign O&GL",
+   "inst_date": "12 27 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "633",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Johnson, et ux, Slater H.",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Release of Lien",
+   "inst_date": "11 9 90",
+   "file_date": "11 26 90",
+   "file_time": "",
+   "book": "324",
+   "page": "641",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 81 at top right. Rest of page is blank. Handwritten entries; some kind-of-instrument text is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 739,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

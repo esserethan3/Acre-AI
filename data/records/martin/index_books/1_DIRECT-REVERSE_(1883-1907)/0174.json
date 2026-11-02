@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 174,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stewart, W. J.",
+   "grantor": "S. W. Pratt et ux",
+   "kind": "W.D.",
+   "inst_date": "May 21 1907",
+   "file_date": "May 22 1907",
+   "file_time": "11 a m",
+   "book": "7",
+   "page": "366",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Fredrick",
+   "grantor": "D. J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "? 2? 190?",
+   "file_date": "June 5 190?",
+   "file_time": "? a m",
+   "book": "7",
+   "page": "410",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sabin, E. A.",
+   "grantor": "F. M. Sabin",
+   "kind": "Affidavit",
+   "inst_date": "June 3 1907",
+   "file_date": "June 17 1907",
+   "file_time": "1 P m",
+   "book": "8",
+   "page": "225",
+   "remarks": ""
+  },
+  {
+   "grantee": "Suggiger, E. O.",
+   "grantor": "C. Tom",
+   "kind": "W.D.",
+   "inst_date": "June 18 1907",
+   "file_date": "June 27 1907",
+   "file_time": "4 P m",
+   "book": "7",
+   "page": "460",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slaughter, R. L.",
+   "grantor": "J. C. Smoot",
+   "kind": "S.L.D.",
+   "inst_date": "July 6 1907",
+   "file_date": "July 8 1907",
+   "file_time": "8 a m",
+   "book": "8",
+   "page": "259",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slagle, E. & L. C.",
+   "grantor": "S. W. Pratt et ux",
+   "kind": "W.D.",
+   "inst_date": "July 12 1907",
+   "file_date": "Aug 3 1907",
+   "file_time": "4 P m",
+   "book": "7",
+   "page": "532",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slagle, E. & L. C.",
+   "grantor": "N. Kadelli",
+   "kind": "W.D.",
+   "inst_date": "July 15 1907",
+   "file_date": "Aug 3 1907",
+   "file_time": "4 P m",
+   "book": "7",
+   "page": "531",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slagle, E. & L. C.",
+   "grantor": "Jacob Knudson",
+   "kind": "W.D.",
+   "inst_date": "July 24 1907",
+   "file_date": "Aug 3 1907",
+   "file_time": "4 P m",
+   "book": "7",
+   "page": "530",
+   "remarks": ""
+  },
+  {
+   "grantee": "Strickland, W. S.",
+   "grantor": "Jno B. Littler",
+   "kind": "W.D.",
+   "inst_date": "Aug 16 1902",
+   "file_date": "Aug 16 1907",
+   "file_time": "1 P m",
+   "book": "7",
+   "page": "563",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stokes, B. F.",
+   "grantor": "Cox & Young",
+   "kind": "W.D.",
+   "inst_date": "June 1 1907",
+   "file_date": "Aug 15 1907",
+   "file_time": "1 P m",
+   "book": "7",
+   "page": "552",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stanton Fruit Growers Association",
+   "grantor": "J. A. Lantz",
+   "kind": "Plat",
+   "inst_date": "",
+   "file_date": "Aug 19 1907",
+   "file_time": "10 a m",
+   "book": "8",
+   "page": "300",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stoeger, Jos.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "July 26 1907",
+   "file_date": "Aug 19 1907",
+   "file_time": "11:30 a m",
+   "book": "8",
+   "page": "303",
+   "remarks": ""
+  },
+  {
+   "grantee": "Suggiger, E. O.",
+   "grantor": "R. N. Grisham",
+   "kind": "W.D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a m",
+   "book": "7",
+   "page": "571",
+   "remarks": ""
+  },
+  {
+   "grantee": "Schmitt, John",
+   "grantor": "T. J. Pierce et al",
+   "kind": "W.D.",
+   "inst_date": "Mar 23 1908",
+   "file_date": "Dec 15 1908",
+   "file_time": "8:30 a m",
+   "book": "7",
+   "page": "596-8",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smedley, G. B.",
+   "grantor": "J. H. Bustin et al",
+   "kind": "R. to D.T.",
+   "inst_date": "Nov 28 1908",
+   "file_date": "Dec 14 1908",
+   "file_time": "",
+   "book": "1",
+   "page": "212-13-14",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse (grantee column first). One line (Schmitt, John / T. J. Pierce, Lease, Sep 5? 1907, Oct 1 1907, book 8 page 410) is struck through and omitted. Stanton Fruit Growers Association is bracketed with Stokes B. F. line. Some dates in the second row are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 1563,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

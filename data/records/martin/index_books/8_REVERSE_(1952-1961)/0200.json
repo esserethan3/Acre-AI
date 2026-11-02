@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 200,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jones, et al, Calvin B.",
+   "grantor": "Phillips Pet Co",
+   "kind": "Rel. Oil & L",
+   "inst_date": "4 28 60",
+   "file_date": "5 18 60",
+   "file_time": "",
+   "book": "32",
+   "page": "132",
+   "remarks": "NE/4 Sec. 45, B-36, T-2N"
+  },
+  {
+   "grantee": "Jones, Paul K.",
+   "grantor": "James K. Wigglesworth, et ux",
+   "kind": "M/M L",
+   "inst_date": "6 8 60",
+   "file_date": "6 27 60",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "194",
+   "remarks": "Sec. 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Jones, et ux, Calvin B.",
+   "grantor": "B. H. Blankenship",
+   "kind": "Rel. Lien",
+   "inst_date": "6 15 60",
+   "file_date": "6 30 60",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "197",
+   "remarks": "Lot 3 + W 30 ft. Lot 4, B-5, Park Place Addn."
+  },
+  {
+   "grantee": "Jones, Iris",
+   "grantor": "Gay Wade, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 28 60",
+   "file_date": "7 30 60",
+   "file_time": "",
+   "book": "82",
+   "page": "539",
+   "remarks": "Lots 16, League 259, Borden Co. Sch. land"
+  },
+  {
+   "grantee": "Jones, et al, Iris",
+   "grantor": "Gay Wade, et ux",
+   "kind": "Roy D.",
+   "inst_date": "7 29 60",
+   "file_date": "7 30 60",
+   "file_time": "",
+   "book": "82",
+   "page": "543",
+   "remarks": "Lots 12, 16, 18, 17, 23, League 259, Borden Co. Sch. land"
+  },
+  {
+   "grantee": "Jones, Buna C.",
+   "grantor": "Jack (Barry S.) Jones",
+   "kind": "Deed",
+   "inst_date": "8 13 60",
+   "file_date": "8 16 60",
+   "file_time": "",
+   "book": "82",
+   "page": "578",
+   "remarks": "N/2 Blk 2, High School Addition, Town of Stanton"
+  },
+  {
+   "grantee": "Jones, Barry S.",
+   "grantor": "Buna C. Jones",
+   "kind": "Deed",
+   "inst_date": "8 13 60",
+   "file_date": "8 20 60",
+   "file_time": "",
+   "book": "82",
+   "page": "588",
+   "remarks": "564 ft. lot 12, 13, B-41, orig. town"
+  },
+  {
+   "grantee": "Johnson, et al, Stella F.",
+   "grantor": "W. A. Moncrief, Jr.",
+   "kind": "Partial assign. O&G L",
+   "inst_date": "8 29 60",
+   "file_date": "9 21 60",
+   "file_time": "",
+   "book": "83",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones, Cecil S.",
+   "grantor": "Floyd D. Martin, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 2 60",
+   "file_date": "11 26 60",
+   "file_time": "",
+   "book": "83",
+   "page": "223",
+   "remarks": "NE/4 Sec. 17, B-36, T-2N"
+  },
+  {
+   "grantee": "Johnson, H.S.",
+   "grantor": "S. H. Johnson, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 21 60",
+   "file_date": "12 9 60",
+   "file_time": "",
+   "book": "83",
+   "page": "302",
+   "remarks": "E/2 Sec. 76, B-\"B\", B&C Survey; 40 acres"
+  },
+  {
+   "grantee": "Jones, Paul K.",
+   "grantor": "Lula Albetta Liles, Ind. + Exec.",
+   "kind": "W.D.",
+   "inst_date": "1 10 61",
+   "file_date": "1 13 61",
+   "file_time": "",
+   "book": "83",
+   "page": "464",
+   "remarks": "Lot 8, B-8, orig. town"
+  },
+  {
+   "grantee": "Johnson, H.S.",
+   "grantor": "William E. Chandler",
+   "kind": "W.D.",
+   "inst_date": "12 7 60",
+   "file_date": "2 15 61",
+   "file_time": "",
+   "book": "84",
+   "page": "163",
+   "remarks": "NE/4 Sec. 76, B-\"B\", B&C Survey"
+  },
+  {
+   "grantee": "Johnson, H.S.",
+   "grantor": "William E. Chandler",
+   "kind": "W.D.",
+   "inst_date": "12 7 60",
+   "file_date": "2 15 61",
+   "file_time": "",
+   "book": "84",
+   "page": "164",
+   "remarks": "NW/4 Sec. 76, B \"B\", B&C Survey"
+  },
+  {
+   "grantee": "Jones, et al, J.D.",
+   "grantor": "Hugh M. Foster, Jr.",
+   "kind": "C/C Judgment Shares",
+   "inst_date": "2 17 61",
+   "file_date": "2 18 61",
+   "file_time": "",
+   "book": "84",
+   "page": "181",
+   "remarks": "Sec. 13, B-38, T-1S"
+  },
+  {
+   "grantee": "Jones, et al, C.B.",
+   "grantor": "J. F. + Lenerah B. Epley",
+   "kind": "V.L.",
+   "inst_date": "4 3 61",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "439",
+   "remarks": "Lots 11, 12, 13, 14, B-17, Stanton"
+  },
+  {
+   "grantee": "Johnson, J.D.",
+   "grantor": "Mrs. I. P. Johnson",
+   "kind": "Power of Atty.",
+   "inst_date": "4 29 61",
+   "file_date": "5 1 61",
+   "file_time": "",
+   "book": "84",
+   "page": "563",
+   "remarks": "Sec. 4, B-36, T-1N"
+  },
+  {
+   "grantee": "Johnson, Tom L.",
+   "grantor": "M. V. Little, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 17 61",
+   "file_date": "6 19 61",
+   "file_time": "",
+   "book": "85",
+   "page": "272",
+   "remarks": "Lot 9, B-4, Clardy Addit."
+  },
+  {
+   "grantee": "Jones, et ux, Paul K.",
+   "grantor": "Union Sulphur Natural Gas Corp",
+   "kind": "Rel. Oil & Gas assign. comprising Royalty",
+   "inst_date": "6 19 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "47",
+   "remarks": "E/2 Sec. 41, B-36, T-2N"
+  },
+  {
+   "grantee": "Jones, et ux, Paul K.",
+   "grantor": "J. H. Crouch, Jr.",
+   "kind": "Royalty",
+   "inst_date": "11 2 61",
+   "file_date": "11 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "446",
+   "remarks": "NW/10 Sec. 13, NW/10 + N/2 ?; NE/4 Sec. 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Jones, W. M.",
+   "grantor": "Leona Smith",
+   "kind": "W.D.",
+   "inst_date": "11 7 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "466",
+   "remarks": "Lot 3, B-1, Bellevue addn."
+  },
+  {
+   "grantee": "Jones, Robert",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "11 7 61",
+   "file_date": "11 13 61",
+   "file_time": "",
+   "book": "86",
+   "page": "502",
+   "remarks": "2 spaces out of SE corner lot 0, B-46, Evergreen Cemetery"
+  },
+  {
+   "grantee": "Jones, et al, Cecil S.",
+   "grantor": "Floyd D. Martin, et al",
+   "kind": "Deed",
+   "inst_date": "11 7 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "87",
+   "page": "90",
+   "remarks": "NE/4 Sec. 17, B-36, T-2N; 160 acres"
+  }
+ ],
+ "notes": "Page number 81 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name in separate columns; Description and No. of Acres columns present. Section letter tabs at right. Handwriting hard to read; some descriptions uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2646,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 309,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Watts, G.J.",
+   "kind": "Affi.",
+   "inst_date": "3 27 46",
+   "file_date": "9 1 48",
+   "file_time": "",
+   "book": "55",
+   "page": "155",
+   "remarks": "Lots 10, 11, +12, Blk 4"
+  },
+  {
+   "grantee": "S.E. Bevills",
+   "grantor": "Watts, et ux, E.J.",
+   "kind": "W.D.",
+   "inst_date": "10 22 48",
+   "file_date": "10 22 48",
+   "file_time": "",
+   "book": "55",
+   "page": "234",
+   "remarks": "Blk 9+10, Stanton Heights"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Watson, C.M.",
+   "kind": "Affi.",
+   "inst_date": "8 27 49",
+   "file_date": "9 16 49",
+   "file_time": "",
+   "book": "56",
+   "page": "510",
+   "remarks": "W12 Sec 6, Blk 35, T1N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Watson, C.M.",
+   "kind": "Affid",
+   "inst_date": "3 7 50",
+   "file_date": "3 31 50",
+   "file_time": "",
+   "book": "57",
+   "page": "532",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ruse Cleveland",
+   "grantor": "Watson, Willie Dean",
+   "kind": "O&G L",
+   "inst_date": "4 20 50",
+   "file_date": "5 24 50",
+   "file_time": "",
+   "book": "18",
+   "page": "331",
+   "remarks": "SW/4, Sec 28, B-24, T-3N"
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Washington, Jur, W.O.",
+   "kind": "O&G ML",
+   "inst_date": "7 19 50",
+   "file_date": "8 12 50",
+   "file_time": "",
+   "book": "18",
+   "page": "594",
+   "remarks": "SE/4, Sec 34, B-35, T-1N"
+  },
+  {
+   "grantee": "W. L. Broaddeu",
+   "grantor": "Washington, Jur, W.O.",
+   "kind": "Min. D.",
+   "inst_date": "12 16 50",
+   "file_date": "12 22 50",
+   "file_time": "",
+   "book": "60",
+   "page": "266",
+   "remarks": "SE/4, Sec 34, B-35, T-1N"
+  },
+  {
+   "grantee": "Mary Usry, et al",
+   "grantor": "Watkins, Mrs Katie",
+   "kind": "Power of attorney",
+   "inst_date": "6 13 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "62",
+   "page": "461",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 53. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor entries Watts through Watkins. Some grantor suffixes (Jur/ux) and the grantee 'Broadden' are uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 894,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

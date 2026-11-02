@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 270,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harry Adams & L. H. Lipan",
+   "grantor": "Springer, et al, J.",
+   "kind": "O,G+M L.",
+   "inst_date": "2 24 48",
+   "file_date": "3 4 48",
+   "file_time": "",
+   "book": "13",
+   "page": "469",
+   "remarks": "SW/4 Sec 8 Blk 37, T-2N"
+  },
+  {
+   "grantee": "Harry Adams & L. H. Lipon",
+   "grantor": "Springer, et ux, J.",
+   "kind": "O,G+M L.",
+   "inst_date": "2 24 48",
+   "file_date": "3 20 48",
+   "file_time": "",
+   "book": "13",
+   "page": "507",
+   "remarks": "80 A. off E. End S1/2 Sec 18, Blk 31, T 2N."
+  },
+  {
+   "grantee": "Magnolia Petroleum Co.",
+   "grantor": "Sprawls, et vir, Jean",
+   "kind": "O,G+M L.",
+   "inst_date": "3 13 48",
+   "file_date": "5 13 48",
+   "file_time": "",
+   "book": "14",
+   "page": "92",
+   "remarks": "S. 126 A. Sec 5, Blk 36, T-1N"
+  },
+  {
+   "grantee": "Jack H. Alexander",
+   "grantor": "Speck, Cecil",
+   "kind": "M.D.",
+   "inst_date": "7 1 48",
+   "file_date": "7 12 48",
+   "file_time": "",
+   "book": "54",
+   "page": "607",
+   "remarks": "Labor 25, League 262"
+  },
+  {
+   "grantee": "Texas Gulf Producing Co.",
+   "grantor": "Spraberry, et al, Virgie",
+   "kind": "O,G+M L.",
+   "inst_date": "12 1 48",
+   "file_date": "1 25 49",
+   "file_time": "",
+   "book": "15",
+   "page": "544",
+   "remarks": "SW/4 Sec 31, Blk 35, T-4N"
+  },
+  {
+   "grantee": "Clyde E. Thomas, Jr.",
+   "grantor": "Sparks, et al, Lou Ella",
+   "kind": "W.D.",
+   "inst_date": "3 31 49",
+   "file_date": "4 19 49",
+   "file_time": "",
+   "book": "56",
+   "page": "221",
+   "remarks": "Sec 46, Blk 37, T-1N"
+  },
+  {
+   "grantee": "Texas Gulf Producing Co.",
+   "grantor": "Spraberry, et al, Virgie",
+   "kind": "O,G+M L.",
+   "inst_date": "12 1 48",
+   "file_date": "10 13 49",
+   "file_time": "",
+   "book": "16",
+   "page": "618",
+   "remarks": "SW/4 Sec 31, Blk 36, T-4N"
+  },
+  {
+   "grantee": "P W & J E Du Bose",
+   "grantor": "Speck, Cecil O.",
+   "kind": "Min D.",
+   "inst_date": "1 11 50",
+   "file_date": "3 10 50",
+   "file_time": "",
+   "book": "57",
+   "page": "453",
+   "remarks": "Tract 25 League 262 Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Denver Springer",
+   "grantor": "Springer, et ux, Grover",
+   "kind": "W.D.",
+   "inst_date": "4 23 49",
+   "file_date": "8 4 50",
+   "file_time": "",
+   "book": "58",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "P W & J. E. Du Bose",
+   "grantor": "Speck, Cecil",
+   "kind": "Min D.",
+   "inst_date": "5 27 50",
+   "file_date": "8 7 50",
+   "file_time": "",
+   "book": "58",
+   "page": "513",
+   "remarks": "Labor 25, League 262 Borden Co Sch Ld"
+  },
+  {
+   "grantee": "M. L. McCain",
+   "grantor": "Speck, et al, Cecil",
+   "kind": "O,G+M L.",
+   "inst_date": "5 12 50",
+   "file_date": "8 7 50",
+   "file_time": "",
+   "book": "18",
+   "page": "580",
+   "remarks": "Labor 25 Leag 262 Borden Co Sch. Land"
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "Spencer, et ux, Floyd",
+   "kind": "O,G+M L.",
+   "inst_date": "6 23 50",
+   "file_date": "9 5 50",
+   "file_time": "",
+   "book": "19",
+   "page": "212",
+   "remarks": "N/2, Sec 48, B-36, T-4N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Spraberry, Jr., et al, Richmond",
+   "kind": "R/W E.",
+   "inst_date": "9 18 50",
+   "file_date": "10 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "404",
+   "remarks": "SW/4, Sec 31, B-36, T-4N"
+  },
+  {
+   "grantee": "E. W. Winters",
+   "grantor": "Springer, et ux, Grover",
+   "kind": "W.D.",
+   "inst_date": "10 10 50",
+   "file_date": "11 3 50",
+   "file_time": "",
+   "book": "59",
+   "page": "497",
+   "remarks": "Lot 422.4 X 52.6"
+  },
+  {
+   "grantee": "A. G. Tydings",
+   "grantor": "Speck, W. C.",
+   "kind": "O,G+M L.",
+   "inst_date": "10 27 50",
+   "file_date": "1 30 51",
+   "file_time": "",
+   "book": "20",
+   "page": "435",
+   "remarks": "SE/4, Sec 31, B-36, T-4N Pt of"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Sprawls, et ux, J. G.",
+   "kind": "R.W.E.",
+   "inst_date": "2 1 51",
+   "file_date": "2 1 51",
+   "file_time": "",
+   "book": "60",
+   "page": "464",
+   "remarks": "Sec 18, B-36, T-2N"
+  },
+  {
+   "grantee": "R. E. Williams",
+   "grantor": "Sprawls, et ux, J. G.",
+   "kind": "O,G+M L.",
+   "inst_date": "1 19 51",
+   "file_date": "2 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "467",
+   "remarks": "SW/4, Sec 18, B-36, T-2N"
+  },
+  {
+   "grantee": "Mayes N. Wolff",
+   "grantor": "Springer, et ux, J.",
+   "kind": "O,G+M L.",
+   "inst_date": "2 21 51",
+   "file_date": "3 19 51",
+   "file_time": "",
+   "book": "21",
+   "page": "238",
+   "remarks": "NE/4, Sec 27, B-37, T-2N Pt of"
+  },
+  {
+   "grantee": "J. Hiram Moore",
+   "grantor": "Sprawll, et ux, Charles Esker",
+   "kind": "O,G+M L.",
+   "inst_date": "2 7 51",
+   "file_date": "4 13 51",
+   "file_time": "",
+   "book": "21",
+   "page": "463",
+   "remarks": "Sec 23, B-37, T-1-S"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Sprawels, et ux, J. G.",
+   "kind": "R/W E.",
+   "inst_date": "12 1 51",
+   "file_date": "12 3 51",
+   "file_time": "",
+   "book": "64",
+   "page": "326",
+   "remarks": "Pt of Sec. 18, B-36, T-2-N T&P Survey"
+  }
+ ],
+ "notes": "Page 19 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Surnames S (Spr-). No hour/min columns. Lower part of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2306,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

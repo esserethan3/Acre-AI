@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 470,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H.H. Wilkinson",
+   "grantor": "Tunstill O.E.",
+   "kind": "assign oil-gas lease",
+   "inst_date": "Aug 27 27",
+   "file_date": "July 18 28",
+   "file_time": "8:00 AM",
+   "book": "31",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Equinones",
+   "grantor": "Thompson J. E.",
+   "kind": "Q.C.D.",
+   "inst_date": "Nov 6 28",
+   "file_date": "Nov 6 28",
+   "file_time": "3:00 PM",
+   "book": "31",
+   "page": "284",
+   "remarks": "Lot #5, Blk. 78"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Tom Jim",
+   "kind": "Aff",
+   "inst_date": "Nov 8 28",
+   "file_date": "Nov 8 28",
+   "file_time": "9:30 AM",
+   "book": "31",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West Tex. Gas Co.",
+   "grantor": "Tom Jim",
+   "kind": "Right of Way",
+   "inst_date": "Oct 25 28",
+   "file_date": "Dec 1 28",
+   "file_time": "1:00 PM",
+   "book": "31",
+   "page": "293",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "F.U. King",
+   "grantor": "Tom G.W. etal",
+   "kind": "Drain. V.J.",
+   "inst_date": "Dec 21 27",
+   "file_date": "Dec 6 28",
+   "file_time": "3:30 PM",
+   "book": "31",
+   "page": "305-306",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "E.L. Phillips",
+   "grantor": "Thomas L.H.",
+   "kind": "W.D.",
+   "inst_date": "Nov 17 28",
+   "file_date": "Dec 18 28",
+   "file_time": "9:00 AM",
+   "book": "31",
+   "page": "341-342",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "American Tel. & Teleg. Co.",
+   "grantor": "Tom G.W. et al",
+   "kind": "Right of Way Deed",
+   "inst_date": "Dec 21 28",
+   "file_date": "Jan 3 29",
+   "file_time": "11:00 AM",
+   "book": "31",
+   "page": "386",
+   "remarks": "Sec 27-28 & E 1/2 29-B35-T1S"
+  },
+  {
+   "grantee": "Mrs. M.R. Taylor",
+   "grantor": "Taylor E.K. et ux",
+   "kind": "W.D.",
+   "inst_date": "Jan 5 29",
+   "file_date": "Jan 7 29",
+   "file_time": "2:14 PM",
+   "book": "31",
+   "page": "418-19",
+   "remarks": "Lots 11-12-13-14-15 & 16, Block C Bell add"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Rows 7 and 8 descriptions are interleaved in the source and uncertain; ditto marks in the description column were left as written.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 937,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

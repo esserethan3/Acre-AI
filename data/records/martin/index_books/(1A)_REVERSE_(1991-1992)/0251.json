@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 251,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stewart Living Trust, et al, Ray C. (dated 5-15-92)",
+   "grantor": "Ray C. Stewart aka R.C. Stewart",
+   "kind": "W.D.",
+   "inst_date": "5 21 92",
+   "file_date": "8 12 92",
+   "file_time": "",
+   "book": "20",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart, et al, Ray C., Trustee",
+   "grantor": "Ray C. Stewart aka R.C. Stewart",
+   "kind": "W.D.",
+   "inst_date": "5 21 92",
+   "file_date": "8 12 92",
+   "file_time": "",
+   "book": "20",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart Living Trust, et al, Ray C. (dated 5-15-92)",
+   "grantor": "Ray C. Stewart aka R.C. Stewart",
+   "kind": "W.D.",
+   "inst_date": "5 21 92",
+   "file_date": "8 12 92",
+   "file_time": "",
+   "book": "20",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephens, Autry C.",
+   "grantor": "Richard G. Lemon",
+   "kind": "Assign O&GL",
+   "inst_date": "10 1 90",
+   "file_date": "9 25 92",
+   "file_time": "",
+   "book": "22",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephens, et ux, Jesse E.",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Rel of Lien",
+   "inst_date": "10 8 92",
+   "file_date": "10 23 92",
+   "file_time": "",
+   "book": "23",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephens, Autry C.",
+   "grantor": "Parker & Parsley Development Co et al",
+   "kind": "Assign Int & BOS",
+   "inst_date": "8 1 92",
+   "file_date": "11 20 92",
+   "file_time": "",
+   "book": "23",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stainer, Richard",
+   "grantor": "FBS Properties Inc",
+   "kind": "Assign B.O.S Convey",
+   "inst_date": "11 1 92",
+   "file_date": "12 7 92",
+   "file_time": "",
+   "book": "24",
+   "page": "104",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Grantee surname/given name columns; entries appear to be in the S section. Description of land column contains 'See Record' with ditto marks. No time columns. Remaining lines blank. Some handwriting is uncertain (surnames such as Stainer, Autry).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 873,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

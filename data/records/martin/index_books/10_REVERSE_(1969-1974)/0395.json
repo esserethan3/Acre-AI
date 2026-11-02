@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 395,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Unger, et al, E E",
+   "grantor": "D O Huddleston, et ux",
+   "kind": "Assignment Overriding Royalty",
+   "inst_date": "6 9 70",
+   "file_date": "7 6 70",
+   "file_time": "",
+   "book": "127",
+   "page": "476",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ulmer, Marshall Henry, dec'd. In Re: Estate of",
+   "grantor": "",
+   "kind": "Probate Proceeding",
+   "inst_date": "3 9 71",
+   "file_date": "3 17 71",
+   "file_time": "",
+   "book": "134",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ulmer, Marshall Henry, dec'd. In Re: Estate of",
+   "grantor": "",
+   "kind": "Probate",
+   "inst_date": "3 12 71",
+   "file_date": "3 17 71",
+   "file_time": "",
+   "book": "134",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilklein, Joseph E., Jr",
+   "grantor": "Tamarack Petroleum Co., Inc.",
+   "kind": "Assign. ORRoy.",
+   "inst_date": "8 6 71",
+   "file_date": "8 19 71",
+   "file_time": "",
+   "book": "138",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ulmer, et ux, Jerry Glenn",
+   "grantor": "S. M. Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 21 72",
+   "file_date": "1 25 72",
+   "file_time": "",
+   "book": "141",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ulmer, et ux, Jacob Grady",
+   "grantor": "S. M. Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 21 72",
+   "file_date": "1 25 72",
+   "file_time": "",
+   "book": "141",
+   "page": "528",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Upias, Joe",
+   "grantor": "Laurence J. Fitzsimons, Bishop of the Catholic Diocese of Amarillo",
+   "kind": "W.D.",
+   "inst_date": "9 19 57",
+   "file_date": "1 19 73",
+   "file_time": "",
+   "book": "146",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilklein, Joseph Jr. Trust",
+   "grantor": "Tamarack Petroleum Co., Inc.",
+   "kind": "Assign. O.R.",
+   "inst_date": "8 23 71",
+   "file_date": "7 3 73",
+   "file_time": "",
+   "book": "148",
+   "page": "698",
+   "remarks": "See Record; set November 1, 1970"
+  },
+  {
+   "grantee": "Wilklein, Joseph Jr. Trust",
+   "grantor": "Joseph Wilklein, Jr., Trustee",
+   "kind": "Corrective Assign.",
+   "inst_date": "7 13 73",
+   "file_date": "7 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "867",
+   "remarks": "See Record; Nov. 1, 1970"
+  }
+ ],
+ "notes": "Page 41 of Reverse General Index to Deeds, Martin County, Texas. Grantee surnames U\u2013W. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1035,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

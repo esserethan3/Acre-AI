@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 380,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Quinn, Mrs Nora D",
+   "grantor": "J. F. Quinn",
+   "kind": "W D",
+   "inst_date": "July 1 32",
+   "file_date": "July 21 32",
+   "file_time": "9 am",
+   "book": "36",
+   "page": "42",
+   "remarks": "Pt-Lot-14-Blk 34"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014REVERSE'. The printed column order is Grantee, then Grantor (the reverse of the order given in the prompt), and I followed the page. Only one line is filled in; the rest of the page is blank. The description of property (Pt Lot 14 Blk 34) is placed in remarks because there is no separate key for it.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 245,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

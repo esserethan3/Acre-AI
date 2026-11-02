@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 62,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "",
+   "grantor": "Epley, Jno 4 et al",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "37",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "Federal Land Bank",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "41",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "Flanagan, Mary Grace",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "22",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "Glass, George W.",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "30",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "General Crude Oil Co",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "39",
+   "remarks": "Firms and Corporations D & E"
+  },
+  {
+   "grantee": "",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "33 +15",
+   "remarks": "Firms and Corporations D & E"
+  },
+  {
+   "grantee": "",
+   "grantor": "Fidelity Columbia Trust Co",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "35",
+   "remarks": "Firms and Corporations F & G"
+  },
+  {
+   "grantee": "",
+   "grantor": "Federal Land Bank",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "35 +41",
+   "remarks": "Firms and Corporations F & G"
+  },
+  {
+   "grantee": "",
+   "grantor": "First National Bank",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "35 +36",
+   "remarks": "Firms and Corporations F & G"
+  }
+ ],
+ "notes": "This is an index-tab page (surname subdivision table, sections D E F G), not a regular ledger page. Handwritten entries show a name and a page number only. Three struck-through lines in Firms and Corporations D & E were omitted: First National Bank, Big Spring (34); First National Bank, Stanton (37); M. J. Delaney Co. (64?). Some entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 775,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

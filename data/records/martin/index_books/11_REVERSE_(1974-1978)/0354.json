@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 354,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R K Petroleum Corp, et al",
+   "grantor": "Exchange Oil + Gas Corp, oil + Gas Record",
+   "kind": "O&G",
+   "inst_date": "10 10 78",
+   "file_date": "11 20 78",
+   "file_time": "",
+   "book": "182",
+   "page": "299",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds \u2014 Martin County, Texas'. Only one line is filled in. The grantee is written in a single entry across the surname and given name columns, so the whole name is placed in the surname position. The grantor text is partly unclear and its last words may be 'Lien Record'. The kind of instrument is hard to read, and 'O&G' is a best reading. The page number could also be read as 298. No file time column is printed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 262,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

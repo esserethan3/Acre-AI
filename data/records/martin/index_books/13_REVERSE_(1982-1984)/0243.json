@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 243,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Keim, et al Larry",
+   "grantor": "James T. Hollin",
+   "kind": "Declaration and Stipulation gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Keim, et al Larry",
+   "grantor": "Axel Johnson Expl & Prod Corp",
+   "kind": "Declaration and Stipulation gdt",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Keim, et al Larry",
+   "grantor": "Warren F. Johnston",
+   "kind": "Declaration and Stipulation gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kinsey, et al Dorthy Holt",
+   "grantor": "George Holt Glen et al",
+   "kind": "Ratif of Commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kinsey, et al Dorthy Holt",
+   "grantor": "Robert B. Holt et al",
+   "kind": "Commingling agreement",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Keim, et al Larry",
+   "grantor": "Roberta Holmer",
+   "kind": "Declar and Stipulat gdt",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kinsey, et al Dorthy Holt",
+   "grantor": "Fay Holt Flynt, et al",
+   "kind": "Gift Deed correction",
+   "inst_date": "2 20 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "264",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Page number 87. Handwritten entries; the rest of the page is blank. Names and kinds are partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 811,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

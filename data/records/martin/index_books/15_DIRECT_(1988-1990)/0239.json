@@ -1,0 +1,90 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 239,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Montgomery, Dorothy N., et al",
+   "surname": "Montgomery, et al",
+   "given": "Dorothy N.",
+   "grantee": "Dorothy N. Montgomery, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Convey.",
+   "inst_date": "7 1 90",
+   "file_date": "10 8 90",
+   "book": "323",
+   "page": "404"
+  },
+  {
+   "grantor": "Moore, Edna McClain",
+   "surname": "Moore",
+   "given": "Edna McClain",
+   "grantee": "Durham, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "6 16 90",
+   "file_date": "10 22 90",
+   "book": "323",
+   "page": "715"
+  },
+  {
+   "grantor": "Montgomery, Ben (In Re: Montgomery Production, Inc.)",
+   "surname": "Montgomery",
+   "given": "Ben (In Re: Montgomery Production, Inc.)",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid.",
+   "inst_date": "10 29 90",
+   "file_date": "10 30 90",
+   "book": "324",
+   "page": "91"
+  },
+  {
+   "grantor": "Moore, W. C., Jr.",
+   "surname": "Moore",
+   "given": "W. C., Jr.",
+   "grantee": "Midland Oil + Gas, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "10 17 90",
+   "file_date": "10 31 90",
+   "book": "324",
+   "page": "105"
+  },
+  {
+   "grantor": "Montgomery, W. C., et ux",
+   "surname": "Montgomery, et ux",
+   "given": "W. C.",
+   "grantee": "Penelope Cowan?, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O/R",
+   "inst_date": "1 1 91",
+   "file_date": "12 3 90",
+   "book": "325",
+   "page": "29"
+  },
+  {
+   "grantor": "Montgomery, Robert E.",
+   "surname": "Montgomery",
+   "given": "Robert E.",
+   "grantee": "MTM Production, a Partnership, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Partial Assign. + B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "book": "325",
+   "page": "357"
+  }
+ ],
+ "notes": "M tab (Mo-), second page; the Montgomery O/R assignment reads instrument 1 1 91 against a 12 3 90 filing (kept as written); rest blank"
+}

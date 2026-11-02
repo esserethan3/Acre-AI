@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 240,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tri-Service Drilling Co, et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Partial assign O&G Lease",
+   "inst_date": "1 28 62",
+   "file_date": "1 27 62",
+   "file_time": "",
+   "book": "87",
+   "page": "365",
+   "remarks": "SE/4 sec 6, B-36, T-1S"
+  },
+  {
+   "grantee": "Joseph S. Gruss, et al, Trustee",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "1 24 62",
+   "file_date": "2 15 62",
+   "file_time": "",
+   "book": "87",
+   "page": "492",
+   "remarks": "SE/4 sec 6, B-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Consolidated Gas Contract",
+   "inst_date": "2 14 62",
+   "file_date": "4 9 62",
+   "file_time": "",
+   "book": "88",
+   "page": "329",
+   "remarks": "SE/4 sec 8, B-36, T-1S"
+  },
+  {
+   "grantee": "Sharp Drilling Co. et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Partial assign O&G+M L",
+   "inst_date": "8 7 62",
+   "file_date": "8 9 62",
+   "file_time": "",
+   "book": "90",
+   "page": "63",
+   "remarks": "Sec 45, SW1/4 sec 46 blk 36, T-1N; 480 acres"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Judson, et vir, Carrie M.",
+   "kind": "O&G+M L",
+   "inst_date": "9 12 62",
+   "file_date": "10 5 62",
+   "file_time": "",
+   "book": "38",
+   "page": "306",
+   "remarks": "sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "Sharp Drlg. Co., et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Partial assign O&G+M L",
+   "inst_date": "12 1 62",
+   "file_date": "12 8 62",
+   "file_time": "",
+   "book": "91",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Partial assign O&G+M L",
+   "inst_date": "11 29 62",
+   "file_date": "12 14 62",
+   "file_time": "",
+   "book": "91",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. J. Strain, et al",
+   "grantor": "Juedeman, etal, R. F.",
+   "kind": "Release O&G L",
+   "inst_date": "9 17 65",
+   "file_date": "10 14 65",
+   "file_time": "",
+   "book": "41",
+   "page": "539",
+   "remarks": "N/2 sec 24, Blk-36, T-1N"
+  },
+  {
+   "grantee": "George G. Lewis, et ux",
+   "grantor": "Judson, etal, Edward H.",
+   "kind": "Release O&G L",
+   "inst_date": "9 30 65",
+   "file_date": "10 22 65",
+   "file_time": "",
+   "book": "41",
+   "page": "545",
+   "remarks": "sec 36, Blk-36, T-1S"
+  },
+  {
+   "grantee": "Wendell A. Thomason, etal",
+   "grantor": "Judson, etal, Edward H.",
+   "kind": "Release O&G L",
+   "inst_date": "10 28 65",
+   "file_date": "1 11 66",
+   "file_time": "",
+   "book": "42",
+   "page": "111",
+   "remarks": "E/2 sec 25, Blk-36, T-1S"
+  },
+  {
+   "grantee": "Eddye Butler",
+   "grantor": "Judson, etal, Edward H. dba Martin, Williams & Judson",
+   "kind": "Release O&G L",
+   "inst_date": "7 27 66",
+   "file_date": "9 14 66",
+   "file_time": "",
+   "book": "43",
+   "page": "458",
+   "remarks": "N/2 sec 11, Blk-36, T-1N"
+  },
+  {
+   "grantee": "Roberta M. Regan",
+   "grantor": "Judson, etal, Edward H. dba Martin, Williams & Judson",
+   "kind": "Release O&G L",
+   "inst_date": "7 27 66",
+   "file_date": "9 14 66",
+   "file_time": "",
+   "book": "43",
+   "page": "459",
+   "remarks": "N/2 sec 11, Blk-36, T-1N"
+  },
+  {
+   "grantee": "Robert A. Dean, etal",
+   "grantor": "Juedeman, etal, R. F.",
+   "kind": "assign O&G+M L",
+   "inst_date": "6 19 67",
+   "file_date": "6 21 67",
+   "file_time": "",
+   "book": "107",
+   "page": "146",
+   "remarks": "S/2 sec 18, Blk-35, T-1N"
+  },
+  {
+   "grantee": "W. L. Clements, et ux",
+   "grantor": "Judson, etal, Edward H.",
+   "kind": "Rel O&G L",
+   "inst_date": "11 19 68",
+   "file_date": "11 20 68",
+   "file_time": "",
+   "book": "117",
+   "page": "95",
+   "remarks": "NE/4 sec 10, Blk-36, T-1N"
+  }
+ ],
+ "notes": "Page 83, Direct General Index to Deeds, Martin County, Texas. Grantor columns Surname/Given name. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1689,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

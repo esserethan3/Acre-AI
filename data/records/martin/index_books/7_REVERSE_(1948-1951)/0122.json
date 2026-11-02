@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 122,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Halff, Mayer N.",
+   "grantor": "Lucas Whitehead, et ux",
+   "kind": "Min D",
+   "inst_date": "9 5 51",
+   "file_date": "10 2 51",
+   "file_time": "",
+   "book": "64",
+   "page": "167",
+   "remarks": "Sec 25+26, B-36, T-3N"
+  },
+  {
+   "grantee": "Halff, Mayer N.",
+   "grantor": "Lucas Whitehead, et ux",
+   "kind": "Min D.",
+   "inst_date": "9 5 51",
+   "file_date": "10 2 51",
+   "file_time": "",
+   "book": "64",
+   "page": "168",
+   "remarks": "Sec 4, B-36, T-2N"
+  },
+  {
+   "grantee": "Hale, et ux, L C",
+   "grantor": "M L Koonce, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 14 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "246",
+   "remarks": "S/2 of Tract 15 out of E/2 SE/4, Sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Halff, M. N.",
+   "grantor": "D. O. Huddleston",
+   "kind": "Assign",
+   "inst_date": "6 23 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "23",
+   "page": "320",
+   "remarks": "N/2, Sec 9, B-37, T-2N"
+  },
+  {
+   "grantee": "Haislip, Harry",
+   "grantor": "First Bancredit Corp",
+   "kind": "Release MML",
+   "inst_date": "11 20 51",
+   "file_date": "12 10 51",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "171",
+   "remarks": ""
+  },
+  {
+   "grantee": "Haggard, et ux, J. A.",
+   "grantor": "R D & J M Burleson",
+   "kind": "W.D.",
+   "inst_date": "12 18 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "421",
+   "remarks": "Lot 3, B-1, Burleson Addn"
+  }
+ ],
+ "notes": "Page number 51. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres. Grantee split into Surname and Given Name. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 724,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

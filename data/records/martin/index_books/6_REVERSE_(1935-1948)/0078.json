@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 78,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Donelson, Nova J.",
+   "grantor": "Donelson, Henry",
+   "kind": "Affi.",
+   "inst_date": "9 25 43",
+   "file_date": "1 1 44",
+   "file_time": "",
+   "book": "49",
+   "page": "233-34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Downey, J. J.",
+   "grantor": "W. L. Stewart, et ux",
+   "kind": "Oil Lse.",
+   "inst_date": "11 2 43",
+   "file_date": "1 12 44",
+   "file_time": "",
+   "book": "10",
+   "page": "269-72",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Downey, J. J.",
+   "grantor": "Sam W. Cay",
+   "kind": "O.L.",
+   "inst_date": "11 3 43",
+   "file_date": "2 11 44",
+   "file_time": "",
+   "book": "10",
+   "page": "454",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Donnelly, W. J.",
+   "grantor": "L. R. Parker",
+   "kind": "Min. D.",
+   "inst_date": "2 24 44",
+   "file_date": "2 25 44",
+   "file_time": "",
+   "book": "49",
+   "page": "246-47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donnelly, W. J.",
+   "grantor": "C. W. Guthrie",
+   "kind": "Min. D.",
+   "inst_date": "2 16 44",
+   "file_date": "2 24 44",
+   "file_time": "",
+   "book": "49",
+   "page": "244-5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Downey, Frank",
+   "grantor": "W. C. Westfall",
+   "kind": "Assn",
+   "inst_date": "11 30 43",
+   "file_date": "2 19 44",
+   "file_time": "",
+   "book": "11",
+   "page": "42-5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doss, John W.",
+   "grantor": "J. O. McCrary et ux",
+   "kind": "O.L.",
+   "inst_date": "2 8 44",
+   "file_date": "4 1 44",
+   "file_time": "",
+   "book": "8",
+   "page": "143-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Droppleman",
+   "grantor": "C. R. Mallison",
+   "kind": "Assn",
+   "inst_date": "5 12 44",
+   "file_date": "6 6 44",
+   "file_time": "",
+   "book": "8",
+   "page": "377-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Droppleman, Pete",
+   "grantor": "C. R. Mallison",
+   "kind": "Assn",
+   "inst_date": "5 12 44",
+   "file_date": "6 16 44",
+   "file_time": "",
+   "book": "8",
+   "page": "387-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Droppleman, Pete",
+   "grantor": "J. W. Meek",
+   "kind": "O.L.",
+   "inst_date": "8 10 44",
+   "file_date": "8 12 44",
+   "file_time": "",
+   "book": "9",
+   "page": "365-68",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Donnelly, J. W.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "1 5 45",
+   "file_date": "1 10 45",
+   "file_time": "",
+   "book": "52",
+   "page": "112-13",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Doss, J. W.",
+   "grantor": "Wilford Cussie",
+   "kind": "Min. D.",
+   "inst_date": "12 20 44",
+   "file_date": "1 19 45",
+   "file_time": "",
+   "book": "52",
+   "page": "115-117",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dosier, W. M.",
+   "grantor": "Ray Chilton",
+   "kind": "W.D.",
+   "inst_date": "2 12 45",
+   "file_date": "2 9 45",
+   "file_time": "",
+   "book": "51",
+   "page": "303-305",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Droppleman, Pete",
+   "grantor": "R. L. Brown",
+   "kind": "O.L.",
+   "inst_date": "2 2 45",
+   "file_date": "3 12 45",
+   "file_time": "",
+   "book": "12",
+   "page": "46",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "Reckfield Oil Co",
+   "kind": "Rel O.L.",
+   "inst_date": "7 16 45",
+   "file_date": "7 19 45",
+   "file_time": "",
+   "book": "12",
+   "page": "221",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Davenport, H. W.",
+   "grantor": "Grover Springer, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 21 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "50",
+   "page": "492-93",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Davenport, H. W.",
+   "grantor": "J. H. Shoalkill",
+   "kind": "W.D.",
+   "inst_date": "11 9 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "52",
+   "page": "210-217",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Davenport, H. W.",
+   "grantor": "J. H. Shoalkill",
+   "kind": "W.D.",
+   "inst_date": "11 12 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "52",
+   "page": "211-12",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Day, Carl + Monroe",
+   "grantor": "Joe Barber, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 5 46",
+   "file_date": "1 5 46",
+   "file_time": "",
+   "book": "50",
+   "page": "499-500",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Donelson, J. D.",
+   "grantor": "J. H. Thames, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 5 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "54",
+   "page": "5-6",
+   "remarks": ""
+  },
+  {
+   "grantee": "Douglas, Lillie",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel or G.L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "62",
+   "remarks": ""
+  },
+  {
+   "grantee": "Donelson, J. D.",
+   "grantor": "J. H. Thames",
+   "kind": "B.L.V.L.",
+   "inst_date": "10 27 47",
+   "file_date": "11 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "1?",
+   "remarks": "N/2 Sec 11, Blk 35, T-2-N"
+  }
+ ],
+ "notes": "Page 6 of General Index to Deeds - Grantees, Martin County, Texas. Names are around Do-/Da-/Dr-. The 'Pete' in the first Droppleman line is struck through, and the line itself is kept. Handwritten dates are hard to read; some entries are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2153,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

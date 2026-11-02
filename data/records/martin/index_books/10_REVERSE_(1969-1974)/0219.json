@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 219,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harvard Exploration Ltd, Series 2, et al",
+   "grantor": "Henry + Landenberger, Inc.",
+   "kind": "Assign",
+   "inst_date": "12 1 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "877",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H + L Consultants, et al",
+   "grantor": "Henry + Landenberger, Inc.",
+   "kind": "Assign",
+   "inst_date": "12 1 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "877",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', handwritten page number 105 at top left. Grantee column is a single column on the first row (the surname and given name columns are not separated). Description of land column says 'See Record'. Only two lines are filled in; the rest of the page is blank. Filing time columns are not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 326,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

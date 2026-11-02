@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 469,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. E. Boyle",
+   "grantor": "West, M. E.",
+   "kind": "Abst ML",
+   "inst_date": "11 15 72",
+   "file_date": "12 22 72",
+   "file_time": "",
+   "book": "146",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stanton Independent School District",
+   "grantor": "Winslow, et al, Zora Lou",
+   "kind": "Deed",
+   "inst_date": "10 19 72",
+   "file_date": "12 29 72",
+   "file_time": "",
+   "book": "146",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard A. Parker, et al",
+   "grantor": "Windle, et al, Jo Ann",
+   "kind": "Devis. of Will",
+   "inst_date": "8 - 72",
+   "file_date": "5 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Administration",
+   "grantor": "Witsel, et ux, Joe L., Jr.",
+   "kind": "Assign. of Income",
+   "inst_date": "4 12 73",
+   "file_date": "7 12 73",
+   "file_time": "",
+   "book": "148",
+   "page": "807",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Witsel, et ux, Joe L.",
+   "kind": "Surf Grant",
+   "inst_date": "9 5 73",
+   "file_date": "11 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "426",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 59 of Direct General Index to Deeds, Martin County, Texas (Cott index). Handwritten entries; surnames and kind of instrument partly uncertain (e.g. West/Winslow/Windle/Witsel spellings). No time-of-filing columns on this page. The description column reads 'See Record' on each line; acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 610,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

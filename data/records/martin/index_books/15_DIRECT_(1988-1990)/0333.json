@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 333,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Sears, C. F., et al (In Re:)",
+   "surname": "Sears, et al (In Re:)",
+   "given": "C. F.",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Non-Prod.",
+   "inst_date": "11 13 90",
+   "file_date": "12 6 90",
+   "book": "325",
+   "page": "136"
+  },
+  {
+   "grantor": "Singleton, Nancy Breedlove",
+   "surname": "Singleton",
+   "given": "Nancy Breedlove",
+   "grantee": "David H. Arrington",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "O+GL",
+   "inst_date": "9 11 90",
+   "file_date": "12 7 90",
+   "book": "325",
+   "page": "192"
+  }
+ ],
+ "notes": "S tab (Se-/Si-), third page; two rows, rest of the page blank"
+}

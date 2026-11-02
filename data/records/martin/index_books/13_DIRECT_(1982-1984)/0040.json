@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 40,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Est of",
+   "grantor": "Bowman, Est of Dovie, Dec'd",
+   "kind": "C/C Probate Recs. Appl. Prob. Will & C/Test",
+   "inst_date": "3 2 83",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est of",
+   "grantor": "Bowman, Dovie Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "8 3 84",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "44",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est of",
+   "grantor": "Bowman, Dovie aka Dot Bowman, Dec'd",
+   "kind": "Letters Testamentary",
+   "inst_date": "3 2 83",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Iris Jackson Thomas, etal",
+   "grantor": "Bowman, et al Dovie, Dec'd",
+   "kind": "Executrix Deed",
+   "inst_date": "8 3 84",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "59",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 27 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only four entries; rest of page blank. Kind of instrument cells are partly hard to read (first row especially). Description column reads 'See Record' on each line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 526,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

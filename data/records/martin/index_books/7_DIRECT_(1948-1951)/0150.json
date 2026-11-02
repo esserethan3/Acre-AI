@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 150,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fred Parker",
+   "grantor": "Jackson, shur W.A.",
+   "kind": "W D",
+   "inst_date": "1 6 48",
+   "file_date": "1 7 48",
+   "file_time": "",
+   "book": "53",
+   "page": "502-3",
+   "remarks": "W/2 Sec 47, Blk A, Howard Co Sch Land"
+  },
+  {
+   "grantee": "Standard Oil Co. of Texas",
+   "grantor": "James, et al, Mrs. Cora",
+   "kind": "O&G+ML",
+   "inst_date": "11 18 48",
+   "file_date": "12 27 48",
+   "file_time": "",
+   "book": "15",
+   "page": "394",
+   "remarks": "SE/4 Sec 45, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "L. Carroll",
+   "grantor": "Jackson, et al, Ruth",
+   "kind": "Power of Atty",
+   "inst_date": "11 25 49",
+   "file_date": "12 22 49",
+   "file_time": "",
+   "book": "57",
+   "page": "154",
+   "remarks": "Blk 24, League 264 Kent Co Sch Land"
+  },
+  {
+   "grantee": "Fay Wade",
+   "grantor": "Jackson, et al, Ruth Carroll",
+   "kind": "Ratif",
+   "inst_date": "12 23 49",
+   "file_date": "1 21 50",
+   "file_time": "",
+   "book": "57",
+   "page": "289",
+   "remarks": "Labor 24, Leag. 264 Kent Co. Sch Ld"
+  },
+  {
+   "grantee": "R. S. Brennand, Jr.",
+   "grantor": "Jackson, et ux, W. A.",
+   "kind": "O&G+M L.",
+   "inst_date": "1 7 50",
+   "file_date": "2 8 50",
+   "file_time": "",
+   "book": "17",
+   "page": "340",
+   "remarks": "W/2 Sec 50, Blk A, B&C Sur.; 320 acres"
+  },
+  {
+   "grantee": "Evag. Wainwright",
+   "grantor": "Jamison, et ux, John W.",
+   "kind": "W. Deed",
+   "inst_date": "7 7 50",
+   "file_date": "7 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "88",
+   "remarks": "Sec 43, B-37, T-1N"
+  },
+  {
+   "grantee": "Edell McCalister",
+   "grantor": "Jasso, et ux, Opalinar",
+   "kind": "W. D.",
+   "inst_date": "8 26 50",
+   "file_date": "8 29 50",
+   "file_time": "",
+   "book": "59",
+   "page": "136",
+   "remarks": "Lot 3, B-76, Stanton"
+  },
+  {
+   "grantee": "Claude King",
+   "grantor": "Jackson, et ux, W. A.",
+   "kind": "Roy D.",
+   "inst_date": "10 30 50",
+   "file_date": "10 30 50",
+   "file_time": "",
+   "book": "59",
+   "page": "481",
+   "remarks": "W/2 Sec 50, B-A, B&C"
+  },
+  {
+   "grantee": "Reese Cleveland",
+   "grantor": "James, et vir, Cora Lu",
+   "kind": "Min D",
+   "inst_date": "1 2 51",
+   "file_date": "5 12 51",
+   "file_time": "",
+   "book": "62",
+   "page": "294",
+   "remarks": "SE/4, Sec 45, B-34, T-3N"
+  },
+  {
+   "grantee": "Standard Oil Co.",
+   "grantor": "James, et al, Mrs Cora",
+   "kind": "Ratif Order",
+   "inst_date": "7 20 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "23",
+   "page": "264",
+   "remarks": "Rental Div; SE/4, Sec 45, B-34, T-3N"
+  },
+  {
+   "grantee": "Sherman Spillar, et ux",
+   "grantor": "Jasso, Rachel B",
+   "kind": "W. D.",
+   "inst_date": "6 27 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "64",
+   "page": "334",
+   "remarks": "Lots 10, 11, 12, B-76 Stanton"
+  }
+ ],
+ "notes": "Page 77, Direct General Index to Deeds, Martin County, Texas. Surnames Jackson/James/Jamison/Jasso. Handwritten; some words uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1307,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

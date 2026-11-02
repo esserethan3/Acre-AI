@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 55,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cole, Stephen C.",
+   "grantor": "Kristina Lea Cross",
+   "kind": "OG&ML",
+   "inst_date": "11 13 90",
+   "file_date": "11 19 90",
+   "file_time": "",
+   "book": "324",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, Stephen C.",
+   "grantor": "Kristina Lea Cross",
+   "kind": "OG&ML",
+   "inst_date": "11 13 90",
+   "file_date": "11 19 90",
+   "file_time": "",
+   "book": "324",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, Stephen C.",
+   "grantor": "Greg Reagan Cross",
+   "kind": "OG&ML",
+   "inst_date": "10 22 90",
+   "file_date": "11 19 90",
+   "file_time": "",
+   "book": "324",
+   "page": "500",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, Stephen C.",
+   "grantor": "Carol Lynette Cross Becker",
+   "kind": "OG&ML",
+   "inst_date": "10 22 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coleman, Deceased, Marvin H.",
+   "grantor": "Atlas Energy Corp.",
+   "kind": "Assignment",
+   "inst_date": "8 26 85",
+   "file_date": "11 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, Stephen C.",
+   "grantor": "Taylor Cross Jr., et al",
+   "kind": "OG&ML",
+   "inst_date": "10 22 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, Stephen C.",
+   "grantor": "Alice Ruth Graham",
+   "kind": "OG&ML",
+   "inst_date": "10 25 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, Stephen C.",
+   "grantor": "Alice Ruth Graham",
+   "kind": "OG&ML",
+   "inst_date": "10 25 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, Stephen C.",
+   "grantor": "Alice Ruth Graham",
+   "kind": "OG&ML",
+   "inst_date": "10 25 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coleman, Philip M.",
+   "grantor": "Continental Bank, N.A., Hunter, et al",
+   "kind": "Assignment",
+   "inst_date": "12 19 90",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "325",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, et al, Stephen C.",
+   "grantor": "Stephen C. Cole, et al",
+   "kind": "Assignment OG&ML",
+   "inst_date": "12 13 90",
+   "file_date": "12 23 90",
+   "file_time": "",
+   "book": "325",
+   "page": "667",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Remaining lines blank. Description column reads 'See Record' on each row; no acres column entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1133,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 255,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Minister, et al, Phyllis N.",
+   "grantor": "Teal Oil Co.",
+   "kind": "Conveyance",
+   "inst_date": "12 30 56",
+   "file_date": "1 31 55",
+   "file_time": "",
+   "book": "56",
+   "page": "26",
+   "remarks": "NW 1/4 Sec 9, B-37, T-1S"
+  },
+  {
+   "grantee": "Mims, et ux, Loyd",
+   "grantor": "C. A. Nichols, et ux",
+   "kind": "W. D.",
+   "inst_date": "12 7 55",
+   "file_date": "12 7 56",
+   "file_time": "",
+   "book": "73",
+   "page": "310",
+   "remarks": "N1/2 of N1/2 Sec. 31, B-35, T-2N"
+  },
+  {
+   "grantee": "Minden, W. F.",
+   "grantor": "Bell Investments, Inc.",
+   "kind": "Roy. D.",
+   "inst_date": "2 13 52",
+   "file_date": "1 13 56",
+   "file_time": "",
+   "book": "73",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et ux, Ernest",
+   "grantor": "Wanda Mell Coomer, et vir",
+   "kind": "W. D.",
+   "inst_date": "2 18 58",
+   "file_date": "4 25 58",
+   "file_time": "",
+   "book": "77",
+   "page": "95",
+   "remarks": "NE 1/4 Sec. 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Mims, et ux, Ernest",
+   "grantor": "Minnie Mae Tillyjohn, et vir",
+   "kind": "W. D.",
+   "inst_date": "4 17 58",
+   "file_date": "4 25 58",
+   "file_time": "",
+   "book": "77",
+   "page": "96",
+   "remarks": "NE 1/4 Sec. 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Mims, et ux, Ernest",
+   "grantor": "Lennie Pollard",
+   "kind": "W. D.",
+   "inst_date": "2 28 58",
+   "file_date": "4 25 58",
+   "file_time": "",
+   "book": "77",
+   "page": "97",
+   "remarks": "NE 1/4 Sec. 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Mims, et ux, Ernest",
+   "grantor": "Cecil Ray Rumfield, et ux",
+   "kind": "W. D.",
+   "inst_date": "2 17 58",
+   "file_date": "4 25 58",
+   "file_time": "",
+   "book": "77",
+   "page": "98",
+   "remarks": "NE 1/4 Sec. 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Mims, et ux, Ernest",
+   "grantor": "Claude A. Rumfield, et ux",
+   "kind": "W. D.",
+   "inst_date": "3 18 58",
+   "file_date": "4 25 58",
+   "file_time": "",
+   "book": "77",
+   "page": "99",
+   "remarks": "NE 1/4 Sec. 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Mims, et ux, Ernest",
+   "grantor": "K. D. Rumfield, et ux",
+   "kind": "W. D.",
+   "inst_date": "2 12 58",
+   "file_date": "4 25 58",
+   "file_time": "",
+   "book": "77",
+   "page": "101",
+   "remarks": "NE 1/4 Sec. 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Mims, et ux, Ernest",
+   "grantor": "Turner L. Rumfield",
+   "kind": "W. D.",
+   "inst_date": "2 18 58",
+   "file_date": "4 25 58",
+   "file_time": "",
+   "book": "77",
+   "page": "102",
+   "remarks": "NE 1/4 Sec. 44, B-36, T-1N"
+  },
+  {
+   "grantee": "Minton, George",
+   "grantor": "Dennis Ethridge, et al",
+   "kind": "W. D.",
+   "inst_date": "4 15 58",
+   "file_date": "5 26 58",
+   "file_time": "",
+   "book": "77",
+   "page": "187",
+   "remarks": "Lots 3 & 4 Blk 8, north addn; 2 Lts"
+  },
+  {
+   "grantee": "Mims, et ux, J. S.",
+   "grantor": "Jack M. Hawkins, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 22 59",
+   "file_date": "12 23 59",
+   "file_time": "",
+   "book": "31",
+   "page": "307",
+   "remarks": "E1/3 Sec. 32, B-35, T-2N; SE 1/4 Sec. 18, B-35, T-2N"
+  },
+  {
+   "grantee": "Mims, et ux, Loyd",
+   "grantor": "Arthur S. Whitney",
+   "kind": "Rel. V. L.",
+   "inst_date": "10 25 60",
+   "file_date": "11 12 60",
+   "file_time": "",
+   "book": "83",
+   "page": "206",
+   "remarks": "N1/2 of N1/2 Sec. 21, B-35, T-2N; 16 acres"
+  },
+  {
+   "grantee": "Mims, et ux, Loyd",
+   "grantor": "Harry Hurley, et ux",
+   "kind": "W. D.",
+   "inst_date": "10 10 61",
+   "file_date": "10 10 61",
+   "file_time": "",
+   "book": "86",
+   "page": "334",
+   "remarks": "Lot. in S1/2 of N1/2 Sec. 21, B-35, T-2N"
+  },
+  {
+   "grantee": "Mims, et ux, Ernest",
+   "grantor": "Jerry Burns, et vir",
+   "kind": "Q C Deed",
+   "inst_date": "9 21 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "86",
+   "page": "574",
+   "remarks": "NE 1/4 Sec. 44, B-36, T-1N"
+  }
+ ],
+ "notes": "Page 41, Reverse General Index to Deeds, Martin County, Texas. Handwritten; description column holds the land description. Several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1826,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

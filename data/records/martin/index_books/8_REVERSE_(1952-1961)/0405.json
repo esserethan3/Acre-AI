@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 405,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "Jones & Lyons",
+   "kind": "Assign.",
+   "inst_date": "7 10 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "34",
+   "page": "501",
+   "remarks": "S1/2 Sec. 47, B-36, T-2N; 210 acres"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord.",
+   "inst_date": "7 12 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "34",
+   "page": "502",
+   "remarks": ""
+  },
+  {
+   "grantee": "United States Smelting Refining & Mining Co.",
+   "grantor": "Great Western Drilling Co., et al",
+   "kind": "Cl. O&G L",
+   "inst_date": "8 8 61",
+   "file_date": "8 26 61",
+   "file_time": "",
+   "book": "34",
+   "page": "504",
+   "remarks": "NW1/4 Sec. 39, B-37, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "Jones & Lyons",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 12 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "51",
+   "remarks": "NW1/4 Sec. 47, B-36, T-2N"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "Jones & Lyons",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 17 61",
+   "file_date": "9 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "74",
+   "remarks": "NE1/4 Sec. 47, B-36, T-2N"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "Jones & Lyons",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 19 61",
+   "file_date": "9 13 61",
+   "file_time": "",
+   "book": "35",
+   "page": "82",
+   "remarks": "N1/2 Sec. 11, B-35, T-2N"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "Jones & Lyons",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 8 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "110",
+   "remarks": "NE1/4 Sec. 7, B-35, T-2N"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "Jones & Lyons",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 12 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "35",
+   "page": "179",
+   "remarks": "NW1/4 Sec. 48, B-36, T-2N"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "R. K. Patterson, et al",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 26 61",
+   "file_date": "9 22 61",
+   "file_time": "",
+   "book": "35",
+   "page": "187",
+   "remarks": "NW1/4 Sec. 8, B-35, T-2N; 165.7 acres"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "R. K. Patterson, et al",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 14 61",
+   "file_date": "9 22 61",
+   "file_time": "",
+   "book": "35",
+   "page": "189",
+   "remarks": "S1/2 Sec. 11, B-36, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Veterans' Land Board of Texas",
+   "grantor": "Charles F. King, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 20 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "255",
+   "remarks": "W1/2 of NW1/4 Sec. 71, B-\"B\" B&C Survey"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "R. K. Patterson, et al",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 21 61",
+   "file_date": "10 14 61",
+   "file_time": "",
+   "book": "35",
+   "page": "365",
+   "remarks": "W1/2 Sec. 22, B-35, T-2N; 323.9 acres"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "R. K. Patterson, et al",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 21 61",
+   "file_date": "10 19 61",
+   "file_time": "",
+   "book": "35",
+   "page": "383",
+   "remarks": "SE1/4 Sec. 22, B-35, T-2N; 156.9 acres"
+  },
+  {
+   "grantee": "Union Producing Co.",
+   "grantor": "R. K. Patterson, et al",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 15 61",
+   "file_date": "12 1 61",
+   "file_time": "",
+   "book": "36",
+   "page": "67",
+   "remarks": "W1/2 Sec. 6, B-35, T-2N; 331.35 acres"
+  },
+  {
+   "grantee": "Veterans' Land Board of Texas",
+   "grantor": "Carson Echols, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 29 61",
+   "file_date": "12 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "587",
+   "remarks": "SW1/4 Sec. 78, B-\"B\" D&C Survey; 160 acres"
+  },
+  {
+   "grantee": "Veterans' Land Board of Texas",
+   "grantor": "William E. Chandler, et ux",
+   "kind": "R/W Deed",
+   "inst_date": "12 9 61",
+   "file_date": "12 13 61",
+   "file_time": "",
+   "book": "87",
+   "page": "82",
+   "remarks": "N1/2 of SW1/4 Sec. 9, B-36, T-3N"
+  },
+  {
+   "grantee": "Veterans' Land Board of Texas",
+   "grantor": "William E. Chandler, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 9 61",
+   "file_date": "12 13 61",
+   "file_time": "",
+   "book": "87",
+   "page": "83",
+   "remarks": "N1/2 of SW1/4 Sec. 9, B-36, T-3N; 79.5 acres"
+  },
+  {
+   "grantee": "Veterans' Land Board of Texas",
+   "grantor": "Odie L. Harris",
+   "kind": "Agreement",
+   "inst_date": "7 24 61",
+   "file_date": "12 16 61",
+   "file_time": "",
+   "book": "36",
+   "page": "165",
+   "remarks": "Sec. 8, B-36, T-3N"
+  }
+ ],
+ "notes": "Page number 83 at top left. One struck-through line marked 'Error' (United States Smelting... / Union Texas Natural Gas Corp, Paul K. Jones et ux, Cl. O&G L, filed 9 8 61, 35/69) omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5297,
+  "output_tokens": 2181,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

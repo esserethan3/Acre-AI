@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 365,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Scott, et al, Floyd H.",
+   "grantor": "John L. Cox",
+   "kind": "Deed of Trust",
+   "inst_date": "7 8 69",
+   "file_date": "9 3 69",
+   "file_time": "",
+   "book": "121",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et ux, Thornton A.",
+   "grantor": "William H. Terry, Jr, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 23 69",
+   "file_date": "9 24 69",
+   "file_time": "",
+   "book": "121",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et ux, Thornton A.",
+   "grantor": "William H. Terry, Jr, et ux",
+   "kind": "Release",
+   "inst_date": "10 10 69",
+   "file_date": "10 15 69",
+   "file_time": "",
+   "book": "122",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scoggins, Calvin",
+   "grantor": "Dellie Scoggins",
+   "kind": "Power of Atty.",
+   "inst_date": "6 3 71",
+   "file_date": "6 4 71",
+   "file_time": "",
+   "book": "137",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, J. A.",
+   "grantor": "Paisano Petroleum Corp, et al",
+   "kind": "Assign.",
+   "inst_date": "6 26 72",
+   "file_date": "8 10 72",
+   "file_time": "",
+   "book": "144",
+   "page": "712",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, David C.",
+   "grantor": "Olympic Petroleum, Corp.",
+   "kind": "Assign.",
+   "inst_date": "5 3 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scobey, et al, Ellis H.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "9 18 73",
+   "file_date": "9 19 73",
+   "file_time": "",
+   "book": "149",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, David C.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 14 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "883",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scoggins, et ux, Calvin S.",
+   "grantor": "First Rediscount Corp.",
+   "kind": "Release",
+   "inst_date": "12 6 73",
+   "file_date": "12 26 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "123",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas, page 5. Grantee split into Surname and Given Name columns. Columns for acres/lot and filing time are blank. The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 946,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018mL86DKBzSvAegG6Yyoj57"
+ },
+ "read": "2026-10-15 14:52"
+}

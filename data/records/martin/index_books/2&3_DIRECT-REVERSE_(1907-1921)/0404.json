@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 404,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S C Evans et al",
+   "grantor": "Zimmerman, G H",
+   "kind": "W.D.",
+   "inst_date": "Jan 20 1915",
+   "file_date": "Jan 25 1915",
+   "file_time": "6 P.M.",
+   "book": "15",
+   "page": "204",
+   "remarks": "Lots 11, 12, 13 Blk 25, Stanton"
+  }
+ ],
+ "notes": "Page headed 'General Index of Deeds---Direct'. Only one entry on the page; the rest of the ruled lines are blank. A faint, illegible smudge or erased line sits under the entry and is not transcribed. The grantee is partly uncertain: 'S C Evans et al' was read from the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 236,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018WitV73p6oyByjT1DAxnUB"
+ },
+ "read": "2026-10-15 11:25"
+}

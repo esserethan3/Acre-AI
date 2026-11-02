@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 78,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Island City Savings Bank",
+   "grantor": "State of Texas",
+   "kind": "Cert. Copy of Amendment to Charter",
+   "inst_date": "Mar 26 1905",
+   "file_date": "Oct 4 1905",
+   "file_time": "9 A. 24",
+   "book": "5",
+   "page": "82",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS.\u2014Reverse.' The printed columns are Grantee then Grantor, which is the reverse of the order given in the prompt. I followed the page. Only one entry is on the page and the rest is blank. The filing hour and minute are hard to read; I read them as '9 A. 24'. The book number is also uncertain and may be 5. The right edge shows an alphabetical thumb index (J, K, L, M...).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5355,
+  "output_tokens": 275,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

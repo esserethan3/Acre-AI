@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 341,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Peckl, et al, Tennessee",
+   "kind": "Assign",
+   "inst_date": "11 15 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. K. Guthrie",
+   "grantor": "Perry, et al, Mary Lynne",
+   "kind": "S/c Power of Atty",
+   "inst_date": "12 3 73",
+   "file_date": "12 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "778",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Moore",
+   "grantor": "Pitts, et al, Gerald S., General Partner",
+   "kind": "Assign",
+   "inst_date": "12 3 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. O. Huddleston",
+   "grantor": "Peterson, et al, Mary Lane",
+   "kind": "O&G ML",
+   "inst_date": "12 5 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "181",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds \u2014 Martin County, Texas', page number 75 at top right. Only four entries; the rest of the page is blank. The grantor surnames and kind of instrument on some lines are uncertain (Peckl may be Peschel/Peckel; the last kind reads like 'O&G ML'). The 'Description of Land' column says 'See Record' and the acres column is blank. No filing time column is present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 542,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

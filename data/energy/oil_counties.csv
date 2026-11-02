@@ -1,0 +1,255 @@
+county,fips,group,active_oil_wells,plugged_oil_wells,gas_wells,active_oil_points_located,plays_share_of_active_oil,basin_share_of_active_oil
+Karnes,48255,Eagle Ford,4869,542,1376,4869,Eagle Ford 98%,Western Gulf 100%
+La Salle,48283,Eagle Ford,3937,542,1454,3937,Eagle Ford 100%,Western Gulf 100%
+Dimmit,48127,Eagle Ford,3443,1364,1889,3443,Eagle Ford 100%,Western Gulf 100%
+Atascosa,48013,Eagle Ford,3398,2429,91,3398,Eagle Ford 69%,Western Gulf 100%
+McMullen,48311,Eagle Ford,3120,801,1303,3120,Eagle Ford 97%,Western Gulf 100%
+Gonzales,48177,Eagle Ford,2497,997,37,2497,Eagle Ford 100%,Western Gulf 100%
+DeWitt,48123,Eagle Ford,1852,405,1468,1852,Eagle Ford 94%,Western Gulf 100%
+Frio,48163,Eagle Ford,1512,2647,99,1512,Eagle Ford 98%,Western Gulf 100%
+Live Oak,48297,Eagle Ford,1271,796,1050,1271,Eagle Ford 69%,Western Gulf 100%
+Fayette,48149,Eagle Ford,1199,1531,383,1199,Eagle Ford 96%,Western Gulf 100%
+Wilson,48493,Eagle Ford,1075,1304,12,1075,Eagle Ford 79%,Western Gulf 100%
+Maverick,48323,Eagle Ford,1047,1185,166,1047,Eagle Ford 98%,Western Gulf 100%
+Zavala,48507,Eagle Ford,997,629,151,997,Eagle Ford 97%,Western Gulf 100%
+Lavaca,48285,Eagle Ford,587,171,706,587,Eagle Ford 88%,Western Gulf 100%
+Gregg,48183,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",3464,11499,975,3464,Haynesville-Bossier 94%,Tx-La-Ms Salt 100%
+Rusk,48401,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",2545,10167,2550,2545,Haynesville-Bossier 89%,Tx-La-Ms Salt 100%
+Navarro,48349,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",2121,3655,60,2121,,Tx-La-Ms Salt 86%
+Wood,48499,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",1384,1573,58,1384,,Tx-La-Ms Salt 100%
+Anderson,48001,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",1157,1412,145,1157,,Tx-La-Ms Salt 100%
+Cass,48067,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",698,418,77,698,,Tx-La-Ms Salt 100%
+Harrison,48203,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",655,1358,3077,655,Haynesville-Bossier 100%,Tx-La-Ms Salt 100%
+Panola,48365,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",609,762,6095,609,Haynesville-Bossier 100%,Tx-La-Ms Salt 100%
+Marion,48315,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",602,574,108,602,Haynesville-Bossier 51%,Tx-La-Ms Salt 100%
+Smith,48423,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",600,2225,602,600,,Tx-La-Ms Salt 100%
+Van Zandt,48467,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",473,794,49,473,,Tx-La-Ms Salt 100%
+Titus,48449,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",419,799,2,419,,Tx-La-Ms Salt 100%
+Franklin,48159,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",320,439,40,320,,Tx-La-Ms Salt 100%
+Henderson,48213,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",287,282,347,287,,Tx-La-Ms Salt 100%
+Freestone,48161,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",280,206,3190,280,,Tx-La-Ms Salt 100%
+Limestone,48293,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",273,446,1274,273,,Tx-La-Ms Salt 98%
+Nacogdoches,48347,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",199,449,1640,199,Haynesville-Bossier 97%,Tx-La-Ms Salt 100%
+Cherokee,48073,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",191,344,537,191,Haynesville-Bossier 19%,Tx-La-Ms Salt 100%
+Upshur,48459,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",165,2355,783,165,Haynesville-Bossier 84%,Tx-La-Ms Salt 100%
+Camp,48063,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",134,87,3,134,,Tx-La-Ms Salt 100%
+Shelby,48419,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",120,115,944,120,Haynesville-Bossier 100%,Tx-La-Ms Salt 100%
+Hopkins,48223,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",109,299,8,109,,Tx-La-Ms Salt 99%
+Kaufman,48257,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",40,120,1,40,,Tx-La-Ms Salt 100%
+Bowie,48037,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",24,29,5,24,,Tx-La-Ms Salt 21%
+San Augustine,48405,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",23,42,547,23,Haynesville-Bossier 87%,Tx-La-Ms Salt 74%; Western Gulf 26%
+Morris,48343,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",22,0,0,22,,Tx-La-Ms Salt 100%
+Hunt,48231,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",5,26,0,5,,Tx-La-Ms Salt 100%
+Delta,48119,"East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",1,2,0,1,,Tx-La-Ms Salt 100%
+Bexar,48029,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",3948,4165,60,3948,,Western Gulf 100%
+Caldwell,48055,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",3735,3336,12,3735,,Western Gulf 100%
+Hardin,48199,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",2935,3032,105,2935,,Western Gulf 100%
+Milam,48331,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",2570,1423,13,2570,,Western Gulf 100%
+Harris,48201,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",2512,5099,240,2512,,Western Gulf 100%
+Duval,48131,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",2354,5752,899,2354,,Western Gulf 100%
+Guadalupe,48187,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",2209,2481,3,2209,,Western Gulf 100%
+Burleson,48051,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",2208,1846,99,2208,,Western Gulf 100%
+Medina,48325,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",2068,1241,44,2068,,Western Gulf 100%
+Liberty,48291,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1964,2891,193,1964,,Western Gulf 100%
+Refugio,48391,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1703,2008,323,1703,,Western Gulf 100%
+Lee,48287,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1526,1051,92,1526,Eagle Ford 37%,Western Gulf 100%
+Nueces,48355,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1376,3255,919,1376,,Western Gulf 100%
+Brazoria,48039,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1348,2284,271,1348,,Western Gulf 100%
+Brazos,48041,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1193,1081,223,1193,,Western Gulf 100%
+Webb,48479,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1163,1754,8365,1163,Eagle Ford 21%,Western Gulf 100%
+Fort Bend,48157,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1060,1621,158,1060,,Western Gulf 100%
+Jackson,48239,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1039,1659,384,1039,,Western Gulf 100%
+Jefferson,48245,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",931,1485,192,931,,Western Gulf 100%
+Chambers,48071,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",901,1840,160,901,,Western Gulf 100%
+San Patricio,48409,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",888,2025,405,888,,Western Gulf 100%
+Wharton,48481,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",879,1580,635,879,,Western Gulf 100%
+Jim Wells,48249,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",876,1460,472,876,,Western Gulf 100%
+Starr,48427,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",798,2088,1797,798,,Western Gulf 100%
+Victoria,48469,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",792,1446,656,792,,Western Gulf 100%
+Robertson,48395,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",696,177,982,696,,Western Gulf 95%; Tx-La-Ms Salt 5%
+Bee,48025,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",695,915,729,695,Eagle Ford 1%,Western Gulf 100%
+Madison,48313,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",567,338,129,567,,Western Gulf 100%
+Matagorda,48321,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",561,904,319,561,,Western Gulf 100%
+Zapata,48505,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",536,1328,3753,536,,Western Gulf 100%
+Galveston,48167,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",524,1249,97,524,,Western Gulf 100%
+Montgomery,48339,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",510,915,135,510,,Western Gulf 100%
+Houston,48225,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",441,406,167,441,,Western Gulf 84%; Tx-La-Ms Salt 16%
+Leon,48289,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",424,389,650,424,,Western Gulf 70%; Tx-La-Ms Salt 30%
+Orange,48361,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",415,731,85,415,,Western Gulf 100%
+Bastrop,48021,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",377,413,36,377,Eagle Ford 50%,Western Gulf 100%
+Jim Hogg,48247,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",354,1240,355,354,,Western Gulf 100%
+Washington,48477,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",338,294,525,338,,Western Gulf 100%
+Brooks,48047,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",298,918,588,298,,Western Gulf 100%
+Austin,48015,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",285,537,144,285,,Western Gulf 100%
+Hidalgo,48215,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",278,554,1928,278,,Western Gulf 100%
+Goliad,48175,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",276,696,694,276,,Western Gulf 100%
+Polk,48373,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",272,462,329,272,,Western Gulf 100%
+Waller,48473,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",272,257,115,272,,Western Gulf 100%
+Kleberg,48273,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",266,1721,248,266,,Western Gulf 100%
+Newton,48351,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",256,329,104,256,Tuscaloosa 3%,Western Gulf 100%
+Aransas,48007,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",238,426,119,238,,Western Gulf 100%
+Calhoun,48057,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",238,416,170,238,,Western Gulf 100%
+Willacy,48489,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",215,387,117,215,,Western Gulf 100%
+Tyler,48457,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",196,241,331,196,,Western Gulf 100%
+Colorado,48089,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",170,334,350,170,Eagle Ford 2%,Western Gulf 100%
+Williamson,48491,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",154,216,1,154,,Western Gulf 100%
+Grimes,48185,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",145,116,338,145,,Western Gulf 100%
+Jasper,48241,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",140,226,242,140,Haynesville-Bossier 6%,Western Gulf 100%
+Falls,48145,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",90,257,3,90,,Western Gulf 2%; Tx-La-Ms Salt 1%
+Kenedy,48261,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",64,249,238,64,,Western Gulf 100%
+San Jacinto,48407,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",64,93,117,64,,Western Gulf 100%
+Travis,48453,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",44,42,0,44,,Western Gulf 100%
+Walker,48471,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",40,28,35,40,,Western Gulf 100%
+Trinity,48455,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",31,18,12,31,,Western Gulf 100%
+Angelina,48005,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",20,48,190,20,Haynesville-Bossier 85%,Western Gulf 55%; Tx-La-Ms Salt 45%
+Sabine,48403,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",18,86,17,18,Haynesville-Bossier 6%,Western Gulf 94%; Tx-La-Ms Salt 6%
+Bell,48027,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1,2,0,1,,Western Gulf 100%
+Cameron,48061,"Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",1,3,21,1,,Western Gulf 100%
+Cooke,48097,North Texas (Marietta and Ardmore basins),3247,3565,88,3247,Barnett 5%,Marietta 15%; Fort Worth 7%
+Grayson,48181,North Texas (Marietta and Ardmore basins),899,954,30,899,,Ardmore 27%
+Wichita,48485,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",15670,13934,10,15670,Barnett 12%,Fort Worth 83%
+Archer,48009,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",7482,12425,6,7482,Barnett 99%,Fort Worth 100%
+Young,48503,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",5776,8376,191,5776,Barnett 100%,Fort Worth 100%
+Shackelford,48417,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",4787,6860,212,4787,Barnett 84%,Fort Worth 100%
+Brown,48049,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",3769,2240,456,3769,Barnett 100%,Fort Worth 100%
+Jack,48237,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",3514,5276,854,3514,Barnett 100%,Fort Worth 100%
+Stephens,48429,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",3503,4206,891,3503,Barnett 100%,Fort Worth 100%
+Montague,48337,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",3410,3196,485,3410,Barnett 36%,Fort Worth 41%
+Callahan,48059,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",2916,4015,174,2916,Barnett 100%,Fort Worth 100%
+Eastland,48133,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",2801,3698,636,2801,Barnett 100%,Fort Worth 100%
+Wilbarger,48487,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",2608,4677,7,2608,,Fort Worth 92%
+Clay,48077,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",2569,4036,84,2569,Barnett 39%,Fort Worth 100%
+Jones,48253,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",2235,4029,10,2235,,Fort Worth 100%
+Coleman,48083,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",2015,3333,405,2015,Barnett 99%,Fort Worth 100%
+Throckmorton,48447,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",1795,3510,74,1795,Barnett 100%,Fort Worth 100%
+Taylor,48441,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",1384,2881,24,1384,Barnett 29%,Fort Worth 100%
+Fisher,48151,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",1066,1942,14,1066,,Fort Worth 68%; Permian 14%
+Wise,48497,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",1055,1601,4242,1055,Barnett 100%,Fort Worth 100%
+Palo Pinto,48363,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",1041,1099,1385,1041,Barnett 100%,Fort Worth 100%
+Nolan,48353,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",1017,1951,17,1017,,Fort Worth 36%; Permian 16%
+Runnels,48399,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",985,3961,35,985,Barnett 21%,Fort Worth 98%
+Stonewall,48433,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",957,1950,3,957,,Fort Worth 95%
+Haskell,48207,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",652,1403,7,652,Barnett 11%,Fort Worth 100%
+Baylor,48023,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",600,1501,1,600,Barnett 80%,Fort Worth 100%
+Knox,48275,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",525,1173,2,525,,Fort Worth 98%
+King,48269,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",520,737,28,520,,Fort Worth 65%
+Comanche,48093,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",394,660,165,394,Barnett 100%,Fort Worth 100%
+Concho,48095,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",276,508,47,276,,
+Foard,48155,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",148,197,122,148,,Fort Worth 4%
+Denton,48121,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",145,189,2859,145,Barnett 26%,Fort Worth 26%
+Parker,48367,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",96,154,1948,96,Barnett 100%,Fort Worth 100%
+McCulloch,48307,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",89,127,27,89,Barnett 33%,Fort Worth 37%
+Erath,48143,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",53,85,364,53,Barnett 100%,Fort Worth 100%
+Tarrant,48439,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",6,1,4316,6,Barnett 100%,Fort Worth 100%
+Hood,48221,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",4,5,799,4,Barnett 100%,Fort Worth 100%
+Hamilton,48193,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",2,23,12,2,Barnett 100%,Fort Worth 100%
+Johnson,48251,"North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",2,1,3146,2,Barnett 100%,Fort Worth 100%
+Carson,48065,Outside the EIA-drawn basin outlines,1619,1701,710,1619,,
+Potter,48375,Outside the EIA-drawn basin outlines,688,191,957,688,,
+Hardeman,48197,Outside the EIA-drawn basin outlines,274,454,1,274,,
+Lamb,48279,Outside the EIA-drawn basin outlines,181,124,0,181,,
+Menard,48327,Outside the EIA-drawn basin outlines,173,213,16,173,,
+Oldham,48359,Outside the EIA-drawn basin outlines,89,69,14,89,,
+Hartley,48205,Outside the EIA-drawn basin outlines,77,48,106,77,,
+McLennan,48309,Outside the EIA-drawn basin outlines,76,115,0,76,,
+Red River,48387,Outside the EIA-drawn basin outlines,66,108,0,66,,
+Cottle,48101,Outside the EIA-drawn basin outlines,65,68,86,65,,
+Collingsworth,48087,Outside the EIA-drawn basin outlines,48,26,339,48,,
+Ellis,48139,Outside the EIA-drawn basin outlines,36,450,45,36,,
+Hudspeth,48229,Outside the EIA-drawn basin outlines,19,0,0,19,,
+Kimble,48267,Outside the EIA-drawn basin outlines,5,16,26,5,,
+Childress,48075,Outside the EIA-drawn basin outlines,4,12,0,4,,
+Hill,48217,Outside the EIA-drawn basin outlines,3,22,237,3,,
+Presidio,48377,Outside the EIA-drawn basin outlines,3,2,1,3,,
+Rockwall,48397,Outside the EIA-drawn basin outlines,3,0,0,3,,
+Bandera,48019,Outside the EIA-drawn basin outlines,2,1,1,2,,
+Real,48385,Outside the EIA-drawn basin outlines,2,0,3,2,,
+Armstrong,48011,Outside the EIA-drawn basin outlines,1,0,0,1,,
+Collin,48085,Outside the EIA-drawn basin outlines,1,1,0,1,,
+Donley,48129,Outside the EIA-drawn basin outlines,1,0,9,1,,
+Fannin,48147,Outside the EIA-drawn basin outlines,1,1,0,1,,
+Kerr,48265,Outside the EIA-drawn basin outlines,1,1,1,1,,
+Hale,48189,Palo Duro Basin,237,82,0,237,,
+Motley,48345,Palo Duro Basin,40,35,9,40,Bend 15%,Palo Duro 40%
+Floyd,48153,Palo Duro Basin,7,9,1,7,Bend 71%,Palo Duro 57%
+Deaf Smith,48117,Palo Duro Basin,2,0,0,2,,Palo Duro 100%
+Swisher,48437,Palo Duro Basin,1,0,0,1,,Palo Duro 100%
+Hutchinson,48233,Panhandle (Anadarko Basin),5381,4887,711,5381,,Anadarko 49%
+Gray,48179,Panhandle (Anadarko Basin),3507,2838,1029,3507,,
+Ochiltree,48357,Panhandle (Anadarko Basin),1491,1276,712,1491,,Anadarko 100%
+Moore,48341,Panhandle (Anadarko Basin),1050,702,1944,1050,,Anadarko 30%
+Wheeler,48483,Panhandle (Anadarko Basin),858,873,2207,858,,Anadarko 49%
+Lipscomb,48295,Panhandle (Anadarko Basin),771,801,1604,771,,Anadarko 100%
+Roberts,48393,Panhandle (Anadarko Basin),639,342,962,639,,Anadarko 100%
+Hemphill,48211,Panhandle (Anadarko Basin),376,323,2860,376,,Anadarko 100%
+Hansford,48195,Panhandle (Anadarko Basin),211,339,705,211,,Anadarko 100%
+Sherman,48421,Panhandle (Anadarko Basin),65,46,951,65,,Anadarko 100%
+Ward,48475,Permian Basin: Delaware Basin (Wolfcamp / Bone Spring),5209,5235,330,5209,Delaware 51%; Bone Spring 50%; Wolfcamp 48%,Permian 100%
+Reeves,48389,Permian Basin: Delaware Basin (Wolfcamp / Bone Spring),4630,1225,2871,4630,Delaware 100%; Wolfcamp 100%; Bone Spring 94%,Permian 100%
+Loving,48301,Permian Basin: Delaware Basin (Wolfcamp / Bone Spring),3442,1206,1446,3442,Delaware 100%; Wolfcamp 100%; Bone Spring 96%,Permian 100%
+Culberson,48109,Permian Basin: Delaware Basin (Wolfcamp / Bone Spring),316,318,1417,316,Wolfcamp 99%; Delaware 79%; Bone Spring 73%,Permian 100%
+Midland,48329,Permian Basin: Midland Basin (Spraberry / Wolfcamp),10639,6015,133,10639,Spraberry 100%; Wolfcamp - Midland 100%,Permian 100%
+Martin,48317,Permian Basin: Midland Basin (Spraberry / Wolfcamp),10205,4411,5,10205,Spraberry 100%; Wolfcamp - Midland 100%,Permian 100%
+Howard,48227,Permian Basin: Midland Basin (Spraberry / Wolfcamp),8595,4480,21,8595,Spraberry 93%; Wolfcamp - Midland 66%,Permian 100%
+Upton,48461,Permian Basin: Midland Basin (Spraberry / Wolfcamp),8116,6314,250,8116,Wolfcamp - Midland 85%; Spraberry 83%,Permian 100%
+Reagan,48383,Permian Basin: Midland Basin (Spraberry / Wolfcamp),7062,5555,32,7062,Wolfcamp - Midland 100%; Spraberry 91%,Permian 100%
+Glasscock,48173,Permian Basin: Midland Basin (Spraberry / Wolfcamp),5671,2385,12,5671,Wolfcamp - Midland 92%; Spraberry 91%,Permian 100%
+Crockett,48105,Permian Basin: Midland Basin (Spraberry / Wolfcamp),3482,2319,5454,3482,Wolfcamp - Midland 81%; Spraberry 6%,Permian 100%
+Irion,48235,Permian Basin: Midland Basin (Spraberry / Wolfcamp),2947,2033,117,2947,Wolfcamp - Midland 94%,Permian 100%
+Sterling,48431,Permian Basin: Midland Basin (Spraberry / Wolfcamp),1979,780,254,1979,Wolfcamp - Midland 73%,Permian 100%
+Dawson,48115,Permian Basin: Midland Basin (Spraberry / Wolfcamp),1644,1548,1,1644,Wolfcamp - Midland 56%; Spraberry 25%,Permian 100%
+Borden,48033,Permian Basin: Midland Basin (Spraberry / Wolfcamp),1203,1044,4,1203,Wolfcamp - Midland 76%; Spraberry 20%,Permian 100%
+Andrews,48003,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",13167,7671,163,13167,Wolfcamp - Midland 25%; Spraberry 16%; Abo-Yeso 1%,Permian 100%
+Ector,48135,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",10131,7646,72,10131,Wolfcamp - Midland 23%; Spraberry 11%,Permian 100%
+Pecos,48371,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",6750,4419,1387,6750,Wolfcamp 14%; Delaware 12%; Bone Spring 7%,Permian 100%
+Crane,48103,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",6148,4861,196,6148,Wolfcamp - Midland 2%,Permian 100%
+Gaines,48165,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",5077,2225,105,5077,Wolfcamp - Midland 23%; Abo-Yeso 12%,Permian 100%
+Yoakum,48501,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",4354,2531,47,4354,,Permian 100%
+Hockley,48219,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",4194,2800,15,4194,,Permian 99%
+Scurry,48415,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",3679,3691,3,3679,,Permian 100%
+Winkler,48495,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",3514,5290,192,3514,Delaware 17%; Wolfcamp 15%; Bone Spring 14%,Permian 100%
+Mitchell,48335,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",3096,2066,4,3096,,Permian 100%
+Garza,48169,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",2370,1546,0,2370,,Permian 100%
+Cochran,48079,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",2265,1904,29,2265,,Permian 100%
+Terry,48445,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",1120,734,9,1120,,Permian 100%
+Crosby,48107,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",837,289,0,837,,Permian 100%
+Tom Green,48451,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",829,1172,35,829,Wolfcamp - Midland 29%,Permian 90%
+Kent,48263,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",689,766,2,689,,Permian 100%
+Coke,48081,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",642,1478,12,642,,Permian 57%; Fort Worth 8%
+Lubbock,48303,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",517,308,2,517,,Permian 91%
+Schleicher,48413,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",492,794,775,492,Wolfcamp - Midland 32%,Permian 68%
+Dickens,48125,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",188,205,1,188,,Permian 98%
+Edwards,48137,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",183,156,558,183,,Permian 100%
+Lynn,48305,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",108,132,1,108,,Permian 100%
+Sutton,48435,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",107,62,6377,107,,Permian 35%
+Val Verde,48465,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",45,37,270,45,,Permian 100%
+Terrell,48443,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",44,24,676,44,,Permian 98%
+Jeff Davis,48243,"Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",1,0,1,1,,Permian 100%
+Bosque,48035,Plugged oil wells only (no active oil well on record),0,1,10,0,,
+Briscoe,48045,Plugged oil wells only (no active oil well on record),0,1,1,0,,
+Castro,48069,Plugged oil wells only (no active oil well on record),0,1,0,0,,
+Coryell,48099,Plugged oil wells only (no active oil well on record),0,4,2,0,,
+Dallam,48111,Plugged oil wells only (no active oil well on record),0,2,4,0,,
+Hays,48209,Plugged oil wells only (no active oil well on record),0,2,0,0,,
+Kinney,48271,Plugged oil wells only (no active oil well on record),0,1,0,0,,
+Lampasas,48281,Plugged oil wells only (no active oil well on record),0,1,0,0,,
+Mills,48333,Plugged oil wells only (no active oil well on record),0,1,4,0,,
+San Saba,48411,Plugged oil wells only (no active oil well on record),0,1,0,0,,
+Uvalde,48463,Plugged oil wells only (no active oil well on record),0,2,3,0,,
+Bailey,48017,,0,0,0,0,,
+Blanco,48031,,0,0,0,0,,
+Brewster,48043,,0,0,0,0,,
+Burnet,48053,,0,0,0,0,,
+Comal,48091,,0,0,0,0,,
+Dallas,48113,,0,0,65,0,,
+El Paso,48141,,0,0,0,0,,
+Gillespie,48171,,0,0,0,0,,
+Hall,48191,,0,0,0,0,,
+Kendall,48259,,0,0,0,0,,
+Lamar,48277,,0,0,0,0,,
+Llano,48299,,0,0,0,0,,
+Mason,48319,,0,0,0,0,,
+Parmer,48369,,0,0,0,0,,
+Rains,48379,,0,0,14,0,,
+Randall,48381,,0,0,0,0,,
+Somervell,48425,,0,0,113,0,,

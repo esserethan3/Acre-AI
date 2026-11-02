@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 31,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Britton, Hoyt",
+   "grantor": "S. J. Weathers",
+   "kind": "Rel V L",
+   "inst_date": "11 30 51",
+   "file_date": "12 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "372",
+   "remarks": "S/2, Sec 23, B-35, T-2S"
+  },
+  {
+   "grantee": "Bryant, et ux, O.B.",
+   "grantor": "Frank L. Tune, Jr, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 12 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "417",
+   "remarks": "Lot 3, B-2, Clardy Addn"
+  }
+ ],
+ "notes": "Page numbered 31, headed 'Reverse General Index to Deeds - Martin County, Texas'. Only two entries; the rest of the page is blank. The page has no filing time columns. Handwriting is hard to read in places, so some readings are uncertain (e.g. 'Weathers', 'Tune', 'Clardy Addn').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 347,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

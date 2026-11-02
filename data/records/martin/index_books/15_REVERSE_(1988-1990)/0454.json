@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 454,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young, et al, Thomas W.",
+   "grantor": "GUC Management Inc. fka Alico Management Co.",
+   "kind": "Mineral Deed",
+   "inst_date": "6 1 88",
+   "file_date": "6 15 88",
+   "file_time": "",
+   "book": "298",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.C.",
+   "grantor": "J.C. Young, et al",
+   "kind": "Consent assign O&G M?",
+   "inst_date": "3 1 88",
+   "file_date": "7 14 88",
+   "file_time": "",
+   "book": "299",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Thomas W.",
+   "grantor": "GUC Management, Inc.",
+   "kind": "Mineral Deed",
+   "inst_date": "6 1 88",
+   "file_date": "7 15 88",
+   "file_time": "",
+   "book": "306",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, George",
+   "grantor": "Vera Young",
+   "kind": "Deed",
+   "inst_date": "11 1 88",
+   "file_date": "11 14 88",
+   "file_time": "",
+   "book": "303",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Richard",
+   "grantor": "Vera Young",
+   "kind": "Deed",
+   "inst_date": "11 1 88",
+   "file_date": "11 14 88",
+   "file_time": "",
+   "book": "303",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Lore",
+   "grantor": "Vera Young",
+   "kind": "Deed",
+   "inst_date": "11 1 88",
+   "file_date": "11 14 88",
+   "file_time": "",
+   "book": "303",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Frank",
+   "grantor": "Vera Young",
+   "kind": "Deed",
+   "inst_date": "11 1 88",
+   "file_date": "11 14 88",
+   "file_time": "",
+   "book": "303",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Vera F.",
+   "grantor": "Vera F. Young, et al",
+   "kind": "Step of Int + cross Convey",
+   "inst_date": "9 12 88",
+   "file_date": "12 22 88",
+   "file_time": "",
+   "book": "304",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, George W.",
+   "grantor": "Vera F. Young, et al",
+   "kind": "Step of Int + cross Convey",
+   "inst_date": "9 12 88",
+   "file_date": "12 22 88",
+   "file_time": "",
+   "book": "304",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Richard K.",
+   "grantor": "Vera F. Young, et al",
+   "kind": "Step of Int + cross Convey",
+   "inst_date": "9 12 88",
+   "file_date": "12 22 88",
+   "file_time": "",
+   "book": "304",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Frank V.",
+   "grantor": "Vera F. Young, et al",
+   "kind": "Step of Int + cross Convey assign",
+   "inst_date": "9 12 88",
+   "file_date": "12 22 88",
+   "file_time": "",
+   "book": "304",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Susan B.",
+   "grantor": "Robert W. Landenburger, III, Trustee",
+   "kind": "assign O/R Int",
+   "inst_date": "10 6 89",
+   "file_date": "10 27 89",
+   "file_time": "",
+   "book": "313",
+   "page": "452",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Patricia Boyle",
+   "grantor": "First City Texas-Midland, N.A., Trustee, et al",
+   "kind": "Convey",
+   "inst_date": "7 1 89",
+   "file_date": "3 27 90",
+   "file_time": "",
+   "book": "318",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign Int in O&GL",
+   "inst_date": "2 25 90",
+   "file_date": "4 25 90",
+   "file_time": "",
+   "book": "319",
+   "page": "336",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "assign Int O&GL",
+   "inst_date": "4 24 90",
+   "file_date": "5 4 90",
+   "file_time": "",
+   "book": "319",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yost, et al, Clayton Lowe",
+   "grantor": "Torch Oil & Gas Co.",
+   "kind": "Assign & BOS Convey",
+   "inst_date": "5 1 90",
+   "file_date": "8 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yost, et al, Carson R.",
+   "grantor": "Torch Oil & Gas Co.",
+   "kind": "Assign, BOS & Convey",
+   "inst_date": "5 1 90",
+   "file_date": "8 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yost, et al, Samantha Adelaide",
+   "grantor": "Torch Oil & Gas Co.",
+   "kind": "Assign, BOS & Convey",
+   "inst_date": "5 1 90",
+   "file_date": "8 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign Int & BOS",
+   "inst_date": "7 24 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign of Int O&GL",
+   "inst_date": "10 10 90",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of Int. in O&GL",
+   "inst_date": "9 15 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "216",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73 of Reverse General Index to Deeds, Martin County, Texas (Cott Universal Index). Grantee surnames Young/Yost. No time column filled. Several 'kind' entries are hard to read and are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2155,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NCHKy3dvug8p5ztj1N5sm8"
+ },
+ "read": "2026-10-15 13:50"
+}

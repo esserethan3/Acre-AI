@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 117,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harry H. Coleman, et ux",
+   "grantor": "Dricks, et ux, Phillip B.",
+   "kind": "W.D.",
+   "inst_date": "4 6 62",
+   "file_date": "5 4 62",
+   "file_time": "",
+   "book": "89",
+   "page": "2",
+   "remarks": "Part N/2 Sec 41, B-36, T-1-N; 66.3 acres"
+  },
+  {
+   "grantee": "Harry H. Coleman, et ux",
+   "grantor": "Dricks, et ux, Phillip B.",
+   "kind": "Release of V.L.",
+   "inst_date": "3 14 63",
+   "file_date": "3 19 63",
+   "file_time": "",
+   "book": "92",
+   "page": "140",
+   "remarks": "67 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Dricks, et al, Phillip B.",
+   "kind": "OG+ML",
+   "inst_date": "3 21 63",
+   "file_date": "5 24 63",
+   "file_time": "",
+   "book": "39",
+   "page": "208",
+   "remarks": "N1/2 Sec 41, B36, T-1-N"
+  },
+  {
+   "grantee": "Urban Renewal Agency of City of Stanton, Texas",
+   "grantor": "Dreyer, et al, Joyce Collaugh",
+   "kind": "Award of Commr.",
+   "inst_date": "6 22 63",
+   "file_date": "6 21 63",
+   "file_time": "",
+   "book": "93",
+   "page": "115",
+   "remarks": "Lot 1, N1/2 of Lot 2, B12, Orig. Town Martin Co."
+  },
+  {
+   "grantee": "Urban Renewal Agency of City of Stanton, Texas",
+   "grantor": "Dreyer, et al, Joyce Collaugh",
+   "kind": "Judgment",
+   "inst_date": "6 22 63",
+   "file_date": "6 22 63",
+   "file_time": "",
+   "book": "93",
+   "page": "118",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul F. Barnhart, et al",
+   "grantor": "Drum, et al, Guy Nell, et vir",
+   "kind": "Ratification & Royalty Stipulation",
+   "inst_date": "See Record",
+   "file_date": "3 19 64",
+   "file_time": "",
+   "book": "95",
+   "page": "270",
+   "remarks": "Labor 12 + 19, League 257, Borden CSL"
+  },
+  {
+   "grantee": "Frank Caudell",
+   "grantor": "Driggers, et ux, Harold D.",
+   "kind": "W.D.",
+   "inst_date": "9 7 64",
+   "file_date": "10 8 64",
+   "file_time": "",
+   "book": "97",
+   "page": "2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Housing Authority of the City of Stanton, Texas",
+   "grantor": "Drury, et al, Bishop Thomas J.",
+   "kind": "W.D.",
+   "inst_date": "1 11 65",
+   "file_date": "2 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "488",
+   "remarks": "Lot 9, Blk 22, O.T. Stanton"
+  },
+  {
+   "grantee": "Urban Renewal Agency of the City of Stanton, Texas",
+   "grantor": "Driver, et al, Mirdell, et vir",
+   "kind": "W.D.",
+   "inst_date": "6 9 65",
+   "file_date": "6 23 65",
+   "file_time": "",
+   "book": "98",
+   "page": "534",
+   "remarks": "Lots 8, 9 + 10, Blk 24, O.T. Stanton"
+  },
+  {
+   "grantee": "Wes Morgan",
+   "grantor": "Driggers, et ux, Harold D.",
+   "kind": "W.D.",
+   "inst_date": "11 30 65",
+   "file_date": "12 10 65",
+   "file_time": "",
+   "book": "100",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City + County Savings Bank",
+   "grantor": "Droppleman, et al, James D., Sub. Trustee",
+   "kind": "Trustee's W.D.",
+   "inst_date": "7 5 66",
+   "file_date": "7 5 66",
+   "file_time": "",
+   "book": "102",
+   "page": "290",
+   "remarks": "Lot 5, Blk 3, Clardy addit, Stanton"
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland, Trustee, et al",
+   "grantor": "Driscoll, et al, Edward J.",
+   "kind": "Partition Deed",
+   "inst_date": "9 28 66",
+   "file_date": "10 6 66",
+   "file_time": "",
+   "book": "103",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland, Trustee, et al",
+   "grantor": "Driscoll, et al, Estate of Hulda M. Trust",
+   "kind": "Partition Deed",
+   "inst_date": "9 28 66",
+   "file_date": "10 6 66",
+   "file_time": "",
+   "book": "103",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland, Trustee",
+   "grantor": "Driscoll, Edward J.",
+   "kind": "Deed",
+   "inst_date": "12 14 67",
+   "file_date": "12 29 67",
+   "file_time": "",
+   "book": "110",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland, Trustee",
+   "grantor": "Driscoll, Edward J.",
+   "kind": "Deed",
+   "inst_date": "12 14 67",
+   "file_date": "12 29 67",
+   "file_time": "",
+   "book": "110",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland, Trustee",
+   "grantor": "Driscoll, Edward J.",
+   "kind": "Deed",
+   "inst_date": "1 1 68",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "336",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland, Trustee",
+   "grantor": "Driscoll, Edward J.",
+   "kind": "Deed",
+   "inst_date": "1 1 68",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "338",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73, Direct General Index to Deeds, Martin County, Texas. Surnames Dri-Dru. No file time column. Some readings are uncertain (e.g. book 100 vs 180 on the Driggers line).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2009,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

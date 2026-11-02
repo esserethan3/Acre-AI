@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 161,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Walker Energy Group, etal",
+   "grantor": "Great Western Drilling Co, etal",
+   "kind": "Operating Agree.",
+   "inst_date": "8 3 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Gardner Valley Ltd.",
+   "kind": "Ratif. Assg. O&G",
+   "inst_date": "10 24 84",
+   "file_date": "11 5 84",
+   "file_time": "",
+   "book": "247",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evmar oil Corp., etal",
+   "grantor": "Gruss Petroleum Corp, etal",
+   "kind": "C/C art. of merger",
+   "inst_date": "11 2 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Gruss Bay Tabogung, Inc, etal",
+   "kind": "Ratif. Corr. Assgn.",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 103 handwritten at top right. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Handwriting is difficult; the grantor surnames and kinds of instrument are uncertain readings. The Description column holds 'See Record'. There is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 527,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

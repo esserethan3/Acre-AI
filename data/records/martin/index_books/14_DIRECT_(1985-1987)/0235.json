@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 235,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed index form with no handwritten or typed entries, so there are no rows to transcribe. The heading reads 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW' (Cotto Universal Index No. 1-4). The column headings are Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. At the right is a 'KEY TABLE for MIXED NAMES' listing surname-prefix groups with page numbers: L (Laa to Lu-Ly), Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q and R. A side tab reads 'L to R' and 'Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The ledger columns the task describes (grantee, kind, dates, book, page) do not appear on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 337,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 396,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Calvin Dayle McKenzie, et ux",
+   "grantor": "Tucker, et ux, Ronnie",
+   "kind": "W.D.",
+   "inst_date": "6 8 78",
+   "file_date": "7 7 78",
+   "file_time": "",
+   "book": "188",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Continental Oil Company",
+   "grantor": "Turner, et al, Est. of Fred T. Jr.",
+   "kind": "Assign",
+   "inst_date": "3 1 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 39. Heading: Direct General Index to Deeds, Martin County, Texas. Only two entries; the rest of the page is blank. The description of land column reads 'See Record' for both rows and the acres column is blank. The given name of the second grantor is uncertain (reads 'Est. of Fred T. Jr.').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 326,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

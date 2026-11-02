@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 209,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lemon, et al, Hulen",
+   "grantor": "Clara Onetta Nightower, Trustee, et al",
+   "kind": "Ratif. E.R.Da",
+   "inst_date": "9 8 81",
+   "file_date": "10 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Linney, et al, Richard Leroy",
+   "grantor": "MGF oil Corp, et al",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "10 9 81",
+   "file_time": "",
+   "book": "211",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lemon, et al, Hulen",
+   "grantor": "Hulen Lemon, et al",
+   "kind": "assigns O.G&M.L",
+   "inst_date": "10 23 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lemon, et al, Hulen",
+   "grantor": "Hulen Lemon, et al",
+   "kind": "assign O.G&M.L",
+   "inst_date": "10 23 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lemon, et al, Hulen",
+   "grantor": "Jessie Lee Estep",
+   "kind": "Ratif. R.D.Ex",
+   "inst_date": "11 12 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Linney, et al, Richard Leroy",
+   "grantor": "MGF oil Corp",
+   "kind": "amend to Pooling agree",
+   "inst_date": "11 23 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lemon, et al, Hulen",
+   "grantor": "Hulen Lemon, et al",
+   "kind": "amend to assign O.G&M.L",
+   "inst_date": "12 2 81",
+   "file_date": "12 22 81",
+   "file_time": "",
+   "book": "213",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lemon, et al, Hulen",
+   "grantor": "Hulen Lemon, et al",
+   "kind": "assign O.G&M.L",
+   "inst_date": "12 2 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Linney, et al, Richard Leroy",
+   "grantor": "MGF oil Corp, et al",
+   "kind": "amend to Pooling agree",
+   "inst_date": "12 22 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "119",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Description of land column reads 'See Record' on every entry; acres column blank. Handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5297,
+  "output_tokens": 1005,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

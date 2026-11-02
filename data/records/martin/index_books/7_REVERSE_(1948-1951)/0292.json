@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 292,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Jack M. Hawkins",
+   "kind": "assign of entire O.G.+M.L.",
+   "inst_date": "2 10 48",
+   "file_date": "2 20 48",
+   "file_time": "",
+   "book": "13",
+   "page": "424",
+   "remarks": "W/2 Sec 40, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Jack M. Hawkins",
+   "kind": "assign of Entire OG+ML",
+   "inst_date": "2 10 48",
+   "file_date": "2 20 48",
+   "file_time": "",
+   "book": "13",
+   "page": "428",
+   "remarks": "S/2 of SE/4, Sec 30, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Jack M. Hawkins",
+   "kind": "assignmt Entire O&G M L",
+   "inst_date": "9 15 47",
+   "file_date": "2 26 48",
+   "file_time": "",
+   "book": "13",
+   "page": "442-3",
+   "remarks": "Labor 4-7-25 League 5 Hageman, Kent Co; 265; Sch. L."
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Waring Bros Ply",
+   "kind": "Oil Gas & Mineral Lse",
+   "inst_date": "7 26 48",
+   "file_date": "8 3 48",
+   "file_time": "",
+   "book": "14",
+   "page": "480",
+   "remarks": "Sec. 43, Blk. 34, T-3N"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "W. W. West",
+   "kind": "\"",
+   "inst_date": "7 26 48",
+   "file_date": "8 3 48",
+   "file_time": "",
+   "book": "14",
+   "page": "481",
+   "remarks": "Sec. 43, Blk. 34, T-3N"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Federal Land Bank, Houston",
+   "kind": "Indust S/L of O&G+M L",
+   "inst_date": "11 4 47",
+   "file_date": "8 7 48",
+   "file_time": "",
+   "book": "14",
+   "page": "494",
+   "remarks": "SE/4 of Sec. 25, Blk. 35, T-3N; 160"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Harlan Ray, et al",
+   "kind": "Chg Dy 7/1 Rlns & Rat Ratif Agrmt",
+   "inst_date": "8 24 48",
+   "file_date": "8 26 48",
+   "file_time": "",
+   "book": "14",
+   "page": "543",
+   "remarks": "Sec 43, Blk. 34, T-3N; 637"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Anne Beal Arnett, et al",
+   "kind": "Release & Ratification agreement",
+   "inst_date": "6 7 50",
+   "file_date": "6 26 50",
+   "file_time": "",
+   "book": "18",
+   "page": "446",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 95, Reverse General Index to Deeds, Martin County, Texas. All entries are grantee Sun Oil Company. Handwritten kind entries are partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1007,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 25,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. H. Creach, Jr.",
+   "grantor": "Barnes, et al, J.C. Jr. Trustee",
+   "kind": "O,G+M Lse.",
+   "inst_date": "7 20 73",
+   "file_date": "8 17 73",
+   "file_time": "",
+   "book": "149",
+   "page": "242",
+   "remarks": "See Record; acres/lot column has faint illegible entry"
+  },
+  {
+   "grantee": "J. H. Creach, Jr.",
+   "grantor": "Barnes, et al, J.C. Jr. Trustee",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 12 72",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Co.",
+   "grantor": "Barnett, et al, Bernard",
+   "kind": "Assign of Lease",
+   "inst_date": "11 1 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Co.",
+   "grantor": "Barnett, et al, Bernard",
+   "kind": "Assign",
+   "inst_date": "11 1 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Co.",
+   "grantor": "Barnett, et al, Bernard",
+   "kind": "Assign",
+   "inst_date": "11 15 73",
+   "file_date": "12 5 72",
+   "file_time": "",
+   "book": "150",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gary K. Barron",
+   "grantor": "Barron, et ux, Virgil S.",
+   "kind": "W.D.",
+   "inst_date": "12 28 73",
+   "file_date": "12 28 72",
+   "file_time": "",
+   "book": "151",
+   "page": "45",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres or Lot or Blk; no hour/min columns. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 702,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 236,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Roper, etal, Joe D.",
+   "grantor": "J. Cleo Thompson and James C. Thompson, Jr. a Partnership, et al",
+   "kind": "Assign",
+   "inst_date": "6 1 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rogers, Mary Louise",
+   "grantor": "Claude Denton, Jr.",
+   "kind": "QC Deed",
+   "inst_date": "8 12 92",
+   "file_date": "8 18 92",
+   "file_time": "",
+   "book": "21",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rollwitz, etal, Carolyn Kay, Sub. Trst",
+   "grantor": "Lorene Nichols Rasco, etal",
+   "kind": "Trust Agreement",
+   "inst_date": "9 2 92",
+   "file_date": "9 18 92",
+   "file_time": "",
+   "book": "22",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roper, et al, Joe D.",
+   "grantor": "J. Cleo Thompson and James C. Thompson Jr. A Prtshp, etal",
+   "kind": "Stipulation",
+   "inst_date": "6 1 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodriguez, etal, Mary Lou",
+   "grantor": "Hartense Dashier",
+   "kind": "W.D.",
+   "inst_date": "10 6 92",
+   "file_date": "10 12 92",
+   "file_time": "",
+   "book": "22",
+   "page": "760",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robinson, Dec'd, Allene",
+   "grantor": "In Re: Estate of",
+   "kind": "CIC Prob. Proced.",
+   "inst_date": "9 28 92",
+   "file_date": "10 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "52",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rocchio, Wilbur E.",
+   "grantor": "Joe Rocchio, et ux",
+   "kind": "Full Release of DT Lien",
+   "inst_date": "6 17 91",
+   "file_date": "11 3 92",
+   "file_time": "",
+   "book": "23",
+   "page": "440",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodriguez, Mary Lou",
+   "grantor": "Benny Moreno",
+   "kind": "QC Deed",
+   "inst_date": "11 4 92",
+   "file_date": "11 5 92",
+   "file_time": "",
+   "book": "23",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robbins, L. D.",
+   "grantor": "Hanley Petroleum Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 1 92",
+   "file_date": "12 16 92",
+   "file_time": "",
+   "book": "24",
+   "page": "390",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robbins, L. D.",
+   "grantor": "Hanley Petroleum Inc.",
+   "kind": "O/R Convey.",
+   "inst_date": "10 1 92",
+   "file_date": "12 16 92",
+   "file_time": "",
+   "book": "24",
+   "page": "391",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 95. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Grantee index (R surnames). Description column holds 'See Record' with ditto marks below. No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1118,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

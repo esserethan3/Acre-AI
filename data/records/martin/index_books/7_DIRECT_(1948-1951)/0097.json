@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 97,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. H. Dennison",
+   "grantor": "Folkner, et ux, A. J.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "11 23 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "17",
+   "page": "174",
+   "remarks": "Labor 6, League 262, Borden Co. Sch. Land, 190.12 acres"
+  }
+ ],
+ "notes": "Page 23 of Direct General Index to Deeds, Martin County, Texas. Only one entry on the page; the rest of the lines are blank. The grantor surname is written 'Folkner, et ux' and the given name is 'A. J.'. The filing date has no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 228,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

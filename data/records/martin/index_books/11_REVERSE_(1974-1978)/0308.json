@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 308,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pinkerton, et al, Charlie",
+   "grantor": "Robert Paul Crosthwait, et ux",
+   "kind": "M+ML",
+   "inst_date": "3 12 74",
+   "file_date": "3 15 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Charlie",
+   "grantor": "First Natl. Bank, Stanton",
+   "kind": "Release M+M&X",
+   "inst_date": "4 17 74",
+   "file_date": "7 1 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, Charles",
+   "grantor": "Dennis Walling, et ux",
+   "kind": "M&M Lien Cont.",
+   "inst_date": "4 30 74",
+   "file_date": "8 15 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, Edna",
+   "grantor": "E. H. Forester, et al",
+   "kind": "Correction Deed",
+   "inst_date": "7 22 74",
+   "file_date": "10 29 74",
+   "file_time": "",
+   "book": "158",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pendergraft, et al, Mrs. C. E.",
+   "grantor": "Ernest Angelo, Jr.",
+   "kind": "Assign.",
+   "inst_date": "12 31 74",
+   "file_date": "2 19 75",
+   "file_time": "",
+   "book": "160",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, Sandra Estelle",
+   "grantor": "David Pinkerton",
+   "kind": "W. D.",
+   "inst_date": "2 18 75",
+   "file_date": "3 31 75",
+   "file_time": "",
+   "book": "160",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, Charlie",
+   "grantor": "Albert Jackson Smith, et ux",
+   "kind": "M&ML",
+   "inst_date": "7 21 75",
+   "file_date": "7 30 75",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, et ux, O. K. Henry",
+   "grantor": "Shelia Keller, Indep. Exec. et al",
+   "kind": "W.D.",
+   "inst_date": "4 28 76",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinones, Fortino",
+   "grantor": "Cecil W. Hay, et al",
+   "kind": "W.D.",
+   "inst_date": "2 9 77",
+   "file_date": "2 10 77",
+   "file_time": "",
+   "book": "122",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, Charlie",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "2 4 77",
+   "file_date": "6 24 77",
+   "file_time": "",
+   "book": "124",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkston, Bill N.",
+   "grantor": "Evergreen Cementary Assoc.",
+   "kind": "W.D.",
+   "inst_date": "2 4 77",
+   "file_date": "6 24 77",
+   "file_time": "",
+   "book": "124",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Charlie",
+   "grantor": "Adolph Garza, et al",
+   "kind": "M+M&X",
+   "inst_date": "8 18 77",
+   "file_date": "8 22 77",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkston, et al, Jerrell",
+   "grantor": "Jerrell Pinkston, et al",
+   "kind": "M&M Lien Cont.",
+   "inst_date": "5 12 78",
+   "file_date": "5 23 78",
+   "file_time": "",
+   "book": "8",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pendergrass, et ux, Jon",
+   "grantor": "Dan Saunders",
+   "kind": "Sheriff's Deed",
+   "inst_date": "7 20 78",
+   "file_date": "10 3 78",
+   "file_time": "",
+   "book": "181",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pendergraft, et al, C. E. (Mrs.)",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign. O/L",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Charlie",
+   "grantor": "Valentino Sotelo, et al",
+   "kind": "M+M&L",
+   "inst_date": "10 4 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "77",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 73. Heading: Reverse General Index to Deeds, Martin County, Texas. Description column reads 'See Record' on every line; no acres entries except a faint mark on line 1. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1723,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

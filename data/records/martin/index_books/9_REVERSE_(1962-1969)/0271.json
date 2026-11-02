@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 271,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mullins, et al, James Roland",
+   "grantor": "R.A. Mullins, et ux",
+   "kind": "Roy. Deed",
+   "inst_date": "12 6 63",
+   "file_date": "12 10 63",
+   "file_time": "",
+   "book": "94",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mullins, et al, Joe A.",
+   "grantor": "R.A. Mullins, et ux",
+   "kind": "Roy. Deed",
+   "inst_date": "12 6 63",
+   "file_date": "12 10 63",
+   "file_time": "",
+   "book": "94",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murphy, Altha A.",
+   "grantor": "Odessa Davenport",
+   "kind": "W.D.",
+   "inst_date": "2 1 66",
+   "file_date": "2 3 66",
+   "file_time": "",
+   "book": "100",
+   "page": "597",
+   "remarks": "Lots 3+4, B19, in First add. of Ackerly in Martin Co."
+  },
+  {
+   "grantee": "Mullins, et vir, Bertha D.",
+   "grantor": "Shell oil company",
+   "kind": "Rel. O+G L",
+   "inst_date": "2 17 66",
+   "file_date": "2 25 66",
+   "file_time": "",
+   "book": "42",
+   "page": "164",
+   "remarks": "W1/2 E N/1000Ac of E/2 Sec. 12, B35, T-3-N"
+  },
+  {
+   "grantee": "Murphy, et al, J. A.",
+   "grantor": "Cities Service oil co.",
+   "kind": "Rel. of O+G Lease",
+   "inst_date": "6 30 66",
+   "file_date": "8 10 66",
+   "file_time": "",
+   "book": "43",
+   "page": "282",
+   "remarks": "N1/2 Sec. 33, B.35, T-1-N"
+  },
+  {
+   "grantee": "Murphree, et al, A. D.",
+   "grantor": "Cities Service oil co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 23 66",
+   "file_date": "9 10 66",
+   "file_time": "",
+   "book": "43",
+   "page": "451",
+   "remarks": "SW1/4; Sec. 9, B.35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Munn, et al, Troy Lula, et vir",
+   "grantor": "Horace S. Blacker, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "7 14 66",
+   "file_date": "9 22 66",
+   "file_time": "",
+   "book": "103",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Munn, et al, Troy Lula",
+   "grantor": "Madene Blacker",
+   "kind": "Deed",
+   "inst_date": "9 29 66",
+   "file_date": "9 30 66",
+   "file_time": "",
+   "book": "103",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mulhaupt, et ux, Richard N.",
+   "grantor": "Connally oil co., Inc.",
+   "kind": "Assign. O+G Leases",
+   "inst_date": "10 4 66",
+   "file_date": "11 3 66",
+   "file_time": "",
+   "book": "103",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mulkey, George F.",
+   "grantor": "O. O. Dickenson",
+   "kind": "Oil + M L",
+   "inst_date": "9 29 66",
+   "file_date": "12 17 66",
+   "file_time": "",
+   "book": "44",
+   "page": "145",
+   "remarks": "Sec. 7, N W/4; Sec. 18, Blk 37, T-1-S; 804.7 acres"
+  },
+  {
+   "grantee": "Mullins, et ux, Robert L.",
+   "grantor": "R. D. Burleson + John M. Burleson",
+   "kind": "M.D.",
+   "inst_date": "5 29 67",
+   "file_date": "6 2 67",
+   "file_time": "",
+   "book": "107",
+   "page": "59",
+   "remarks": "Tract D+J, E/2 of SE/4, Sec. 46, Blk 36, T-1-N; 10 acres"
+  },
+  {
+   "grantee": "Murphree, et al, A. D.",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release O+G L",
+   "inst_date": "4 28 67",
+   "file_date": "6 15 67",
+   "file_time": "",
+   "book": "45",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Munn, et al, Mark S.",
+   "grantor": "Land + Lease Co.",
+   "kind": "Assign.",
+   "inst_date": "6 21 67",
+   "file_date": "6 26 67",
+   "file_time": "",
+   "book": "107",
+   "page": "165",
+   "remarks": "SE/4, Sec. 37, Blk 35, T-3-N"
+  },
+  {
+   "grantee": "Murphy, C. Gordon",
+   "grantor": "Southwestern Natural Gas, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "2 19 68",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "111",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mull, et al, Edward",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "2 22 68",
+   "file_time": "",
+   "book": "111",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murray, Sid",
+   "grantor": "Continental Casualty Company",
+   "kind": "Power of Attorney",
+   "inst_date": "4 17 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "113",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moseley, et al, Joan Lois McCarty",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "6 26 68",
+   "file_time": "",
+   "book": "114",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murdock, James R.",
+   "grantor": "The First Natl. Bank in Big Spring",
+   "kind": "Release",
+   "inst_date": "7 16 68",
+   "file_date": "7 29 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "539",
+   "remarks": "Lot 7, Blk 2, Clardy Addn., Stanton"
+  }
+ ],
+ "notes": "Page 49, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee index, surnames Mu-. Lower half of page is blank. No crossed-out lines. Description of land and acres columns included in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2101,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

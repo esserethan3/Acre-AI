@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 14,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atahualpa Investments N.V. dd",
+   "grantor": "Mele operating Co, Inc",
+   "kind": "assignment overriding Royalty assigng",
+   "inst_date": "8 13 80",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atahualpa Investments N.V. dd",
+   "grantor": "Mele operating Co, Inc",
+   "kind": "O+G L assignment",
+   "inst_date": "8 13 80",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "378",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atlantic oil Corp",
+   "grantor": "Gulf Energy+Mineral Co.",
+   "kind": "assignment O+G L",
+   "inst_date": "11 9 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alobe oil + Gas Corp",
+   "grantor": "G D Sawyer",
+   "kind": "easement",
+   "inst_date": "11 13 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "807",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alobe oil + Gas Corp",
+   "grantor": "Dik Madison, etal",
+   "kind": "easement",
+   "inst_date": "10 14 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "809",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77 handwritten top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Description of land column holds 'See Record'; I placed it in remarks. Handwriting in kind column is hard to read. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5305,
+  "output_tokens": 590,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

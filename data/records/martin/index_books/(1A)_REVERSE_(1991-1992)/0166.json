@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 166,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McLaughlin, et ux, Billy",
+   "grantor": "Danny Kellum, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 9 91",
+   "file_date": "1 24 91",
+   "file_time": "",
+   "book": "1",
+   "page": "816",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMurry, Fred",
+   "grantor": "Mary Ann Shelton",
+   "kind": "W.D.",
+   "inst_date": "3 19 91",
+   "file_date": "4 1 91",
+   "file_time": "",
+   "book": "4",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMurry, Fred",
+   "grantor": "Eugenia Benson",
+   "kind": "W.D.",
+   "inst_date": "3 19 91",
+   "file_date": "4 1 91",
+   "file_time": "",
+   "book": "4",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKashle, Deceased, Vergie",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "1 10 91",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "530",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLeod, V.E.",
+   "grantor": "RKJ Investments, Inc.",
+   "kind": "Corrected Assignmt O,G&M Lse.",
+   "inst_date": "1 1 91",
+   "file_date": "10 8 91",
+   "file_time": "",
+   "book": "10",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mc Kelvie, Linda Sue",
+   "grantor": "Ray W. Polk",
+   "kind": "Grant Deed",
+   "inst_date": "11 19 91",
+   "file_date": "12 5 91",
+   "file_time": "",
+   "book": "12",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMeans, et ux, Russell",
+   "grantor": "Mike Cooke, et ux",
+   "kind": "DT",
+   "inst_date": "5 31 92",
+   "file_date": "6 9 92",
+   "file_time": "",
+   "book": "19",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKelvey, etal, Courtney",
+   "grantor": "Ameritrust Texas N.A., Trustee, etal",
+   "kind": "Assign & Convey Ovr O&G Prop.",
+   "inst_date": "10 25 88",
+   "file_date": "6 22 92",
+   "file_time": "",
+   "book": "19",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKenney, Wilma Jean",
+   "grantor": "Wilma Jean McKenney, Ind. Exec., et al",
+   "kind": "Executrix Deed",
+   "inst_date": "8 6 92",
+   "file_date": "9 8 92",
+   "file_time": "",
+   "book": "21",
+   "page": "522",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKnight, etal, Ish, Trustee",
+   "grantor": "Ish McKnight",
+   "kind": "Mineral Deed",
+   "inst_date": "9 30 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKnight, etal, Carol, Trustee",
+   "grantor": "Ish McKnight",
+   "kind": "Mineral Deed",
+   "inst_date": "9 30 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKnight Revocable Trust dated 9-29-92, etal, the Ish McKnights & Carol",
+   "grantor": "Ish McKnight",
+   "kind": "Mineral Deed",
+   "inst_date": "9 30 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLane, Monty D.",
+   "grantor": "John Nelson",
+   "kind": "Roy. Deed",
+   "inst_date": "10 1 92",
+   "file_date": "10 9 92",
+   "file_time": "",
+   "book": "22",
+   "page": "739",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 35 of Reverse General Index to Official Public Records, Martin County, Texas (grantee index, Mc- names). Filing time columns are absent; 'See Record' appears in the land description column and is recorded under remarks. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1400,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

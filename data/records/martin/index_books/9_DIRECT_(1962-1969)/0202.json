@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 202,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lloyd Cline, etal",
+   "grantor": "Harris, et al, Melvin",
+   "kind": "M&M L",
+   "inst_date": "3 29 68",
+   "file_date": "4 3 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "567",
+   "remarks": "E 100 ac. of N/2 Sec 1, Blk 36, T-3N"
+  },
+  {
+   "grantee": "Odie L. Harris",
+   "grantor": "Harris, et al, Frank",
+   "kind": "W.D.",
+   "inst_date": "4 11 68",
+   "file_date": "4 27 68",
+   "file_time": "",
+   "book": "112",
+   "page": "257",
+   "remarks": "NE/4 Sec 5, Blk 36, T-3N"
+  },
+  {
+   "grantee": "The Permian Corporation",
+   "grantor": "Harrell, G.P.",
+   "kind": "Easement",
+   "inst_date": "4 12 68",
+   "file_date": "5 13 68",
+   "file_time": "",
+   "book": "113",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Harrell, et ux, G.P.",
+   "kind": "R/W Grant",
+   "inst_date": "5 8 68",
+   "file_date": "5 16 68",
+   "file_time": "",
+   "book": "113",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearl M. + Julia J. Harmon, Inc, etal",
+   "grantor": "Harmon, et al, Julia J. Trustee",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record; Foundation"
+  },
+  {
+   "grantee": "Farmers Home Admin.",
+   "grantor": "Harris, et ux, Alvin",
+   "kind": "Assgn. of Income",
+   "inst_date": "9 11 68",
+   "file_date": "10 2 68",
+   "file_time": "",
+   "book": "115",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "T. A. Fraser",
+   "grantor": "Harris, et ux, Alvin",
+   "kind": "O,G&M L",
+   "inst_date": "8 21 68",
+   "file_date": "10 2 68",
+   "file_time": "",
+   "book": "115",
+   "page": "428",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George Darrell Jensen",
+   "grantor": "Harris, et ux, Odie L.",
+   "kind": "W.D.",
+   "inst_date": "8 2 68",
+   "file_date": "11 6 68",
+   "file_time": "",
+   "book": "116",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company",
+   "grantor": "Harward, Lillie H.",
+   "kind": "R/W",
+   "inst_date": "10 21 68",
+   "file_date": "11 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alvin Harris",
+   "grantor": "Harris, et ux, Frank",
+   "kind": "W.D.",
+   "inst_date": "12 2 68",
+   "file_date": "12 4 68",
+   "file_time": "",
+   "book": "117",
+   "page": "179",
+   "remarks": "NE/4 Sec 3, Blk 36, T-3N"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 55 at top right. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1081,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

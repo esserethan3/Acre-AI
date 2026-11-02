@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 304,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Tant Lindsay",
+   "kind": "RWE",
+   "inst_date": "8 13 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "64",
+   "page": "176",
+   "remarks": "NW/4 of NE/4, Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "J. W. Meek",
+   "kind": "RWE",
+   "inst_date": "7 9 51",
+   "file_date": "10 6 51",
+   "file_time": "",
+   "book": "64",
+   "page": "189",
+   "remarks": "W/2, Sec 1, B-35, T-1N"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Milt Yates, et ux",
+   "kind": "RWE",
+   "inst_date": "10 1 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "63",
+   "page": "549",
+   "remarks": "SW/4 + W/2 of SE/4, Sec 19, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Dewey I. Reed, et al",
+   "kind": "RWE",
+   "inst_date": "8 9 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "63",
+   "page": "551",
+   "remarks": "SW/4, Sec 12, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Paul K. Jones, et ux",
+   "kind": "RWE",
+   "inst_date": "10 19 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "291",
+   "remarks": "pt of NW/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Wan White, et ux",
+   "kind": "RWE",
+   "inst_date": "10 20 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "293",
+   "remarks": "pt of SW/4, Sec 20, 19, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Louise White, et ux",
+   "kind": "RWE",
+   "inst_date": "10 20 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "295",
+   "remarks": "Sec 20, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "W. R. Morris, et ux",
+   "kind": "RWE",
+   "inst_date": "10 20 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "297",
+   "remarks": "SW/4, Sec 7, B-35, T-1S"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Hall Kennedy, et ux",
+   "kind": "RWE",
+   "inst_date": "10 19 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "299",
+   "remarks": "N/2 of NW/4, Sec 21, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Re: 378 - A. Davenport",
+   "kind": "c/o Judgment",
+   "inst_date": "12 13 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "346",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Re: 379 - Mrs. J. E. Hillhollon",
+   "kind": "c/o Judgment",
+   "inst_date": "12 13 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "346",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Texas Electric, Service Co",
+   "grantor": "Mrs. S. P. Reed, et al",
+   "kind": "E + R/W",
+   "inst_date": "9 8 51",
+   "file_date": "12 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "400",
+   "remarks": "SW/4, Sec 12, B-36, T-1-S"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee Texas Electric Service Co carried by ditto marks. Remainder of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1398,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

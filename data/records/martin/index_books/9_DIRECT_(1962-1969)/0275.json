@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 275,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Richard J. Lyons, Trustee, et al",
+   "grantor": "Lyons, et ux, Richard J.",
+   "kind": "Conveyance",
+   "inst_date": "8 23 63",
+   "file_date": "9 13 63",
+   "file_time": "",
+   "book": "93",
+   "page": "326",
+   "remarks": "(Vol 33, page 81)"
+  },
+  {
+   "grantee": "D. B. Cross, et ux",
+   "grantor": "Lynch, et al, Lerena",
+   "kind": "W.D.",
+   "inst_date": "2 12 47",
+   "file_date": "9 19 63",
+   "file_time": "",
+   "book": "93",
+   "page": "342",
+   "remarks": "Lots 1,2,3,4+5, B-31, Town of Stanton"
+  },
+  {
+   "grantee": "S. J. Foreman, et ux",
+   "grantor": "Luce, Inez H.",
+   "kind": "Release of Lien",
+   "inst_date": "8 6 63",
+   "file_date": "9 26 63",
+   "file_time": "",
+   "book": "93",
+   "page": "371",
+   "remarks": "N/2 Sec 32, B-36, T-2N; 309.88 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Luce, et al, Estate of Inez",
+   "kind": "Affidavit",
+   "inst_date": "11 25 64",
+   "file_date": "12 9 64",
+   "file_time": "",
+   "book": "97",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Santa Fe, New Mexico, Trustee",
+   "grantor": "Lunt, et ux, Lemar",
+   "kind": "Mineral Deed",
+   "inst_date": "1 6 65",
+   "file_date": "1 21 65",
+   "file_time": "",
+   "book": "97",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Santa Fe, New Mexico, Trustee",
+   "grantor": "Lunt, et ux, Lemar",
+   "kind": "Royalty Deed",
+   "inst_date": "1 6 65",
+   "file_date": "1 21 65",
+   "file_time": "",
+   "book": "97",
+   "page": "448",
+   "remarks": "S/2 Sec 35, Blk 37, T-1N"
+  },
+  {
+   "grantee": "Emogene Lynch",
+   "grantor": "Lynch, Jess",
+   "kind": "Assign.",
+   "inst_date": "1 15 68",
+   "file_date": "7 26 68",
+   "file_time": "",
+   "book": "114",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon Knox Oil & Exploration Co.",
+   "grantor": "Lyman, et al, C. V.",
+   "kind": "Amend.",
+   "inst_date": "6 19 68",
+   "file_date": "8 14 68",
+   "file_time": "",
+   "book": "115",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon Knox Oil & Exploration Co.",
+   "grantor": "Lyman, et al, Rachel",
+   "kind": "Amend.",
+   "inst_date": "6 19 68",
+   "file_date": "8 14 68",
+   "file_time": "",
+   "book": "115",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "LeMonda, et al, Grace McWhorter",
+   "kind": "OG+M L",
+   "inst_date": "8 29 61",
+   "file_date": "9 10 68",
+   "file_time": "",
+   "book": "115",
+   "page": "238",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 15 of Direct General Index to Deeds, Martin County, Texas. Surnames L (Lyons\u2013LeMonda). Handwritten; some readings uncertain (e.g. grantee town name, 'Lyman' vs 'Lyman').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1172,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

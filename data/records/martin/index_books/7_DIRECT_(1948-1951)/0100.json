@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 100,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lewis Carlile",
+   "grantor": "Frei, et ux, L. O.",
+   "kind": "W.D.",
+   "inst_date": "1 29 51",
+   "file_date": "1 29 51",
+   "file_time": "",
+   "book": "61",
+   "page": "132",
+   "remarks": "N/2, Sec 35, B-36, T-1N; cor"
+  },
+  {
+   "grantee": "The Ohio Oil Co",
+   "grantor": "Freiichs, Bertha",
+   "kind": "O G+M Lse",
+   "inst_date": "11 28 50",
+   "file_date": "2 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "462",
+   "remarks": "E/2, Sec 31, B-35, T-2N"
+  },
+  {
+   "grantee": "Bertha Freiichs",
+   "grantor": "Freiichs, et ux, John M.",
+   "kind": "Deed",
+   "inst_date": "1 24 51",
+   "file_date": "2 5 51",
+   "file_time": "",
+   "book": "61",
+   "page": "182",
+   "remarks": "E/2, Sec 31, B-35, T-2N"
+  },
+  {
+   "grantee": "Bertha Freiichs",
+   "grantor": "Freiichs, et ux, John M.",
+   "kind": "Rel O&L",
+   "inst_date": "12 26 50",
+   "file_date": "2 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "466",
+   "remarks": "Sec 31, B-35, T-2N"
+  },
+  {
+   "grantee": "Murphy Corporation",
+   "grantor": "Fraser, et al, George C.",
+   "kind": "O&G L",
+   "inst_date": "1 25 51",
+   "file_date": "2 22 51",
+   "file_time": "",
+   "book": "20",
+   "page": "534",
+   "remarks": "NE/4, Sec 41, B-35, T-1N"
+  },
+  {
+   "grantee": "Andy O'Neal",
+   "grantor": "Freeman, et ux, G. W.",
+   "kind": "W.D.",
+   "inst_date": "4 14 51",
+   "file_date": "4 18 51",
+   "file_time": "",
+   "book": "62",
+   "page": "158",
+   "remarks": "N/140 acres of Lots 25, Leag 259, Borden County School Land"
+  },
+  {
+   "grantee": "Re: Estate of Norm J. Freiichs",
+   "grantor": "Freiichs, John M.",
+   "kind": "c/c of Petition",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "173",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "John A. Freiichs",
+   "grantor": "Freiichs, John",
+   "kind": "c/c of Will",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "179",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "John Freiichs",
+   "grantor": "Freiichs, Folka",
+   "kind": "c/c of Will",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "181",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Freiichs, Sr., John",
+   "kind": "Affid",
+   "inst_date": "8 14 48",
+   "file_date": "4 25 51",
+   "file_time": "",
+   "book": "61",
+   "page": "582",
+   "remarks": "Sec 31, B-35, T-2N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Freiichs, Sr., John",
+   "kind": "Affid",
+   "inst_date": "3 10 49",
+   "file_date": "4 25 51",
+   "file_time": "",
+   "book": "61",
+   "page": "585",
+   "remarks": "Sec 31, B-35, T-2N; W/2 of"
+  },
+  {
+   "grantee": "J. W. Meek",
+   "grantor": "Franks, et vir, Jessie Raye",
+   "kind": "Q C D",
+   "inst_date": "4 23 51",
+   "file_date": "5 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "252",
+   "remarks": "NE/4, Sec 29, B-35, T-1N"
+  },
+  {
+   "grantee": "Seaboard Oil Co.",
+   "grantor": "Franklin, et ux, Jim",
+   "kind": "Chg of Dep.",
+   "inst_date": "5 24 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "29",
+   "remarks": "N/2, Sec 24, B-36, T-2N"
+  },
+  {
+   "grantee": "James H. Snowden",
+   "grantor": "Freedman, Louis H.",
+   "kind": "Assign",
+   "inst_date": "5 31 51",
+   "file_date": "10 12 51",
+   "file_time": "",
+   "book": "22",
+   "page": "633",
+   "remarks": "Earl Powell Land"
+  },
+  {
+   "grantee": "L. E. Windham",
+   "grantor": "Frazier, et ux, Bruce",
+   "kind": "Roy. D.",
+   "inst_date": "10 18 51",
+   "file_date": "10 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "554",
+   "remarks": "N/4, Sec 9, B-37, T-1-S"
+  },
+  {
+   "grantee": "L. E. Windham",
+   "grantor": "Frazier, et ux, Bruce",
+   "kind": "Roy. D.",
+   "inst_date": "10 18 51",
+   "file_date": "10 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "556",
+   "remarks": "Sec 4, B-37, T-1-S"
+  },
+  {
+   "grantee": "L. E. Windham",
+   "grantor": "Frazier, et ux, Bruce",
+   "kind": "Roy. D.",
+   "inst_date": "11 14 51",
+   "file_date": "11 17 51",
+   "file_time": "",
+   "book": "63",
+   "page": "602",
+   "remarks": "NE/4, Sec 9, B-37, T-1-S"
+  }
+ ],
+ "notes": "Page 27, Direct General Index to Deeds, Martin County, Texas. Grantor entries Frei\u2013Frazier. No file time column; handwriting uncertain in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1845,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

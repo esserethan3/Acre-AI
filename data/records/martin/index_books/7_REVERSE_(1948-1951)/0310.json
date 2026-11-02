@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 310,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vance, Estate of, J. Turner",
+   "grantor": "George H. Sheppard",
+   "kind": "C.C. Inheritance 1st Receipt",
+   "inst_date": "5 10 48",
+   "file_date": "8 11 48",
+   "file_time": "",
+   "book": "55",
+   "page": "110",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, et al, Gertrude White",
+   "grantor": "Same",
+   "kind": "Mutual Receipts",
+   "inst_date": "5 17 48",
+   "file_date": "9 30 48",
+   "file_time": "",
+   "book": "55",
+   "page": "194",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, Gertrude White",
+   "grantor": "W. A. Kadelic, Atty",
+   "kind": "Q.C.D.",
+   "inst_date": "9 22 50",
+   "file_date": "10 7 50",
+   "file_time": "",
+   "book": "59",
+   "page": "318",
+   "remarks": "Sec 10, B-36, T-1S"
+  },
+  {
+   "grantee": "Vance, Jessica",
+   "grantor": "Gertrude White Vance",
+   "kind": "W.D.",
+   "inst_date": "10 23 48",
+   "file_date": "10 30 50",
+   "file_time": "",
+   "book": "59",
+   "page": "471",
+   "remarks": "NW/4, Sec 22, B-36, T-1S"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Page number 44 written at top right. Cottco Universal Index form. Only four entries; the rest of the page is blank. The description column has a small note '0+4' under the third entry that is not clearly legible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 508,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

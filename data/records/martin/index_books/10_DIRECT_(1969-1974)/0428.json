@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 428,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Teague, et al, N. B.",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "4 28 69",
+   "file_date": "5 1 69",
+   "file_time": "",
+   "book": "119",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Teague, et al, Est. G. W., Dec'd",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "4 28 69",
+   "file_date": "5 1 69",
+   "file_time": "",
+   "book": "119",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Teague, et al, Est. Cole B., Dec'd",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "4 28 69",
+   "file_date": "5 1 69",
+   "file_time": "",
+   "book": "119",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil-Germania Spraberry Royalty Unit",
+   "grantor": "Teas, L. P.",
+   "kind": "Joinder to Unit Agmt",
+   "inst_date": "2 17 70",
+   "file_date": "5 7 70",
+   "file_time": "",
+   "book": "126",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Teague, In Re: Est. of George W., Dec'd",
+   "kind": "Affid",
+   "inst_date": "8 17 70",
+   "file_date": "8 21 70",
+   "file_time": "",
+   "book": "129",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Teague, In Re: Est. of Cole B., Dec'd",
+   "kind": "Affid",
+   "inst_date": "8 17 70",
+   "file_date": "8 21 70",
+   "file_time": "",
+   "book": "129",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Livingston Pierson Teas, Trustee, et al",
+   "grantor": "Teas, Livingston Pierson",
+   "kind": "Deed",
+   "inst_date": "12 5 68",
+   "file_date": "3 24 71",
+   "file_time": "",
+   "book": "134",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Teas, et al, L. P. Roosevelt Trust by Trustee",
+   "kind": "Ratif.",
+   "inst_date": "3 23 71",
+   "file_date": "3 26 71",
+   "file_time": "",
+   "book": "134",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "Tidwell, et al, Lee Roy",
+   "kind": "Affid.",
+   "inst_date": "12 7 71",
+   "file_date": "12 16 71",
+   "file_time": "",
+   "book": "140",
+   "page": "860",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc.",
+   "grantor": "Timberlake, et al, Fred",
+   "kind": "Ratif.",
+   "inst_date": "1 28 72",
+   "file_date": "2 8 72",
+   "file_time": "",
+   "book": "141",
+   "page": "880",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenburger, Inc., et al",
+   "grantor": "Tidwell, et al, Lee Roy",
+   "kind": "Ratif. of Rent. Ag.",
+   "inst_date": "2 2 72",
+   "file_date": "2 23 72",
+   "file_time": "",
+   "book": "142",
+   "page": "147",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 29 of Direct General Index to Deeds, Martin County, Texas (Cotton Universal Index). Grantor section T (Teague/Teas/Tidwell/Timberlake). Remaining lines blank. Some handwritten kind entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1214,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

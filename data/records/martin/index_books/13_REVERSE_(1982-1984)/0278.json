@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 278,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manaugh, etal, Jacque W.",
+   "grantor": "H.C.W. Explor, Inc, etal",
+   "kind": "Desig. of pooled Unit",
+   "inst_date": "2 10 82",
+   "file_date": "2 11 83",
+   "file_time": "",
+   "book": "225",
+   "page": "26",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, Corene",
+   "grantor": "Arthur Wilson",
+   "kind": "Power of atty",
+   "inst_date": "2 10 83",
+   "file_date": "2 16 83",
+   "file_time": "",
+   "book": "225",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manulik, etal, A. J.",
+   "grantor": "Cal-Mon oil Co etal",
+   "kind": "assign overriding Royalty",
+   "inst_date": "1 11 82",
+   "file_date": "2 21 83",
+   "file_time": "",
+   "book": "225",
+   "page": "324",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, etal, Ina Corene Cook",
+   "grantor": "Michaelson Producing Co. (etal)",
+   "kind": "Rel.",
+   "inst_date": "2 15 84",
+   "file_date": "2 28 84",
+   "file_time": "",
+   "book": "237",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, Corene",
+   "grantor": "Ina Joy Alexander, Ind. + A-I-F etal",
+   "kind": "W.D.",
+   "inst_date": "3 26 84",
+   "file_date": "3 26 84",
+   "file_time": "",
+   "book": "238",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, etal, Ina Corene Cook",
+   "grantor": "Michaelson Producing Co, etal",
+   "kind": "Release",
+   "inst_date": "5 9 84",
+   "file_date": "7 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manzil, Nolan E.",
+   "grantor": "Mineral Development, Inc.",
+   "kind": "assign of O&GL",
+   "inst_date": "8 3 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "770",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manzil, Dorthy N.",
+   "grantor": "Mineral Development, Inc.",
+   "kind": "assign of O&GL",
+   "inst_date": "8 3 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "771",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manzil, N.P.",
+   "grantor": "Mineral Development, Inc.",
+   "kind": "assign of O&GL",
+   "inst_date": "8 3 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "772",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19, Reverse General Index to Deeds, Martin County, Texas. Columns: Grantee surname/given name, Grantor, Description of land (all 'See Record'), No. of acres, Kind, dates, Book, Page. No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1001,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

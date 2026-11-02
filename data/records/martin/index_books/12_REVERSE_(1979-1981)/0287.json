@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 287,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips, Nara",
+   "grantor": "Della Wade, Indiv + Admin, et al",
+   "kind": "Gift Deed",
+   "inst_date": "3 10 81",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Nara",
+   "grantor": "Della Wade, Indiv + Admin, et al",
+   "kind": "Gift Deed",
+   "inst_date": "3 10 81",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Nara",
+   "grantor": "Della Wade, Indiv + Admin, et al",
+   "kind": "Gift Deed",
+   "inst_date": "3 10 81",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Charles",
+   "grantor": "Gerry Davidson, som, etc)",
+   "kind": "W.D.",
+   "inst_date": "2 26 81",
+   "file_date": "3 20 81",
+   "file_time": "",
+   "book": "205",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Arab",
+   "grantor": "Arab Phillips, et al",
+   "kind": "Term Royalty W.D.",
+   "inst_date": "5 29 81",
+   "file_date": "6 1 81",
+   "file_time": "",
+   "book": "207",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelps, Orida E.",
+   "grantor": "Grady Cunningham d/b/a Cunningham Oil Co.",
+   "kind": "O&G L",
+   "inst_date": "5 21 81",
+   "file_date": "6 17 81",
+   "file_time": "",
+   "book": "208",
+   "page": "5",
+   "remarks": "See Lease"
+  }
+ ],
+ "notes": "Page number 77 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwriting is hard to read in places; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 671,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

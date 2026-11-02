@@ -1,0 +1,8 @@
+{
+ "source": "Census TIGERweb, Unified School Districts (current vintage), Texas",
+ "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/School/MapServer/0",
+ "note": "District boundaries, not attendance zones. KEY is the normalised name used to join TEA ratings; 995 of 1003 boundary names matched a rated district. Where two districts share a name the parcel's county decides at stamp time.",
+ "retrieved": "2026-09-02",
+ "features": 1016,
+ "simplify_tolerance_m": 50.0
+}

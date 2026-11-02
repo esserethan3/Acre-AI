@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 429,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ottis O'Brien",
+   "grantor": "Vinson, et vir Audie",
+   "kind": "M+ML",
+   "inst_date": "11 2 51",
+   "file_date": "11 17 52",
+   "file_time": "",
+   "book": "M+ML 3",
+   "page": "330",
+   "remarks": "S/2, Sec 43, B-\"A\", B+C"
+  },
+  {
+   "grantee": "Audress V. Callen",
+   "grantor": "Virdell, et al W. M.",
+   "kind": "W.D.",
+   "inst_date": "9 15 53",
+   "file_date": "9 21 53",
+   "file_time": "",
+   "book": "69",
+   "page": "335",
+   "remarks": "Pt of NE/4 Sec 14, Blk 31, T-5-S"
+  },
+  {
+   "grantee": "V. J. Coleman",
+   "grantor": "Veal, et al Minnie Slaughter",
+   "kind": "W.D.",
+   "inst_date": "7 20 45",
+   "file_date": "2 15 54",
+   "file_time": "",
+   "book": "70",
+   "page": "337",
+   "remarks": "Lot 3, B-13, whole"
+  },
+  {
+   "grantee": "Arlice Lee Vinson",
+   "grantor": "Vinson, Audie",
+   "kind": "C.C. Divorce",
+   "inst_date": "1 27 55",
+   "file_date": "1 28 55",
+   "file_time": "",
+   "book": "72",
+   "page": "165",
+   "remarks": ""
+  },
+  {
+   "grantee": "Juan Valdez",
+   "grantor": "Villa, et ux Lucio",
+   "kind": "W.D.",
+   "inst_date": "2 5 55",
+   "file_date": "2 5 55",
+   "file_time": "",
+   "book": "72",
+   "page": "204",
+   "remarks": "Lot 2, B-93, Stanton"
+  },
+  {
+   "grantee": "N. O. Rehmeyer",
+   "grantor": "Vest, Earl",
+   "kind": "Min. D.",
+   "inst_date": "4 20 55",
+   "file_date": "5 12 56",
+   "file_time": "",
+   "book": "72",
+   "page": "466",
+   "remarks": "NW1/4 + SE1/4 Sec 10, B-37, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Gulf Oil Corp.",
+   "grantor": "Vittrup, N. F. S.",
+   "kind": "Rental Stipulation Notification Agreement",
+   "inst_date": "1 10 58",
+   "file_date": "1 15 58",
+   "file_time": "",
+   "book": "76",
+   "page": "368",
+   "remarks": "SE1/4 Sec 41, B-36, T-1N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Virdell, et al Mrs. Bertie",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 26 58",
+   "file_date": "8 28 58",
+   "file_time": "",
+   "book": "77",
+   "page": "548",
+   "remarks": "Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co.",
+   "grantor": "Vinson, et al Martha McLyndes",
+   "kind": "R.W.E.",
+   "inst_date": "9 29 59",
+   "file_date": "11 7 59",
+   "file_time": "",
+   "book": "81",
+   "page": "33",
+   "remarks": "Sec 5, B-38, T-1N"
+  },
+  {
+   "grantee": "Midland Nat'l Bank, Midland",
+   "grantor": "Vest, d/b/a Stanton Supply Co., R. C. Jr.",
+   "kind": "Assign. M.L.",
+   "inst_date": "6 22 60",
+   "file_date": "9 7 60",
+   "file_time": "",
+   "book": "4",
+   "page": "217",
+   "remarks": ""
+  },
+  {
+   "grantee": "Midland Nat'l Bank, Midland",
+   "grantor": "Vest, R. C., Jr.",
+   "kind": "Assign. M.L.",
+   "inst_date": "6 22 60",
+   "file_date": "9 7 60",
+   "file_time": "",
+   "book": "4",
+   "page": "221",
+   "remarks": ""
+  },
+  {
+   "grantee": "Commercial Bank + Trust Co.",
+   "grantor": "Vess, Sam",
+   "kind": "Assign. of Lien",
+   "inst_date": "6 6 61",
+   "file_date": "6 6 61",
+   "file_time": "",
+   "book": "ML 4",
+   "page": "285",
+   "remarks": "Lots 8 + 9 Blk 19, town of Stanton"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Vernon, et ux E. M.",
+   "kind": "OG+ML",
+   "inst_date": "4 21 61",
+   "file_date": "6 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "31",
+   "remarks": "NW1/4 Sec 7, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Vest, et ux, R. C. Jr.",
+   "kind": "Homestead Designation",
+   "inst_date": "8 14 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "1",
+   "remarks": "Lot 12, B-3, Park Place Addit."
+  }
+ ],
+ "notes": "Page number 45, Martin County, Texas, Direct General Index to Deeds, grantor surnames beginning V (Vi-Ve). No crossed-out lines. Filing time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1622,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

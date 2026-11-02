@@ -1,0 +1,928 @@
+_about: 'Texas property-tax collection software families. A vendor entry says WHERE TO LOOK and WHAT SHAPE
+  TO EXPECT. It never authorises parsing another county''s file with a sibling county''s offsets: `verified_on`
+  means real bytes were parsed and passed QA, `assumed_for` means only the fingerprint matched and no
+  file has been read.'
+_confidences:
+  CONFIRMED: a county's own document or file names the product
+  PROBABLE: the product's own URLs or file signatures appear, but it is not named
+  SUSPECTED: the page pattern matches and nothing more
+  UNKNOWN: not established
+vendors:
+  ez_tax:
+    key: ez_tax
+    name: EZ-TAX
+    product: EZ-TAX property tax collection system
+    versions:
+    - '3.6'
+    confidence: CONFIRMED
+    what_it_is: A collection system whose extract is one fixed-width record per ACCOUNT AND TAX YEAR with
+      twenty repeating taxing-unit blocks inside it. The county publishes the layout as a workbook whose
+      single sheet is named for the product and version, which is how the family was identified at all.
+    is_a_delinquency_source: true
+    verified_on:
+    - Cameron
+    document_confirmed_for: []
+    assumed_for: []
+    ruled_out_for: []
+    url_patterns:
+    - /property-taxes-reports-data/
+    - /tac/property-taxes-reports-data/
+    download_patterns:
+    - TXTRWT-WEEKLY-TXT-<M-D-YYYY>.zip
+    - TXTRWT-MONTHLY-TXT-<M-D-YYYY>.zip
+    - TXTRWT-WEEKLY-XLSX-<M-D-YYYY>.zip
+    - TXTRWT_<version>_Layout_<YYYYMMDD>.xls
+    - Txtrwt5000_<YYYYMMDD>.zip (the account-level DELDUE/CURDUE summary)
+    - member name 'WKLDEL*.TXT'
+    file_formats:
+    - fixed_width_ascii_in_zip
+    - xlsx_in_zip
+    - xls_layout_workbook
+    schema:
+      record_length: 3082
+      encoding: latin-1
+      one_row_per: account + tax year
+      repeat_block:
+        start: 722
+        stride: 118
+        count: 20
+        fields: ENTITY, BASETAX DUE, BASETAX PAID, PENALTY/INTEREST BALANCE, ATTFEE BALANCE, ADAMT 1-5
+          BALANCE
+      money: zero-padded integers, 2 implied decimals (the layout declares a Decimals column)
+      no_account_total_column: true
+      base_is_levy_and_payment_not_balance: true
+      distinguishes:
+        delinquent_balance: prior years
+        current_year_balance: current year, separately
+        deferred_balance: DEFFERAL START/ENDING DATE
+        tax_suit: CAUSE NUMBER only
+        judgment: JUDGEMENT DATE field exists but was empty on all 336,881 Cameron rows
+      caveat: RECORD LENGTH AND OFFSETS ARE PER COUNTY AND PER VERSION. 3,082 is Cameron's 3.6 layout.
+        Another EZ-TAX county's layout workbook must be read before any offset is reused — this is the
+        exact mistake that would publish a neighbour's debt.
+    adapter_template:
+      adapter: fixed_width
+      stream: true
+      encoding: latin-1
+      implied_decimals: 2
+      total_from_parts: true
+      delinquent_rule: prior_year_with_balance
+      suit_evidence: possible
+      property_type_filter:
+      - R
+      flag_nonempty:
+      - deferred_flag
+      - suit_flag
+      repeat_block: required — start/stride/count from THIS county's layout
+      verified_by: 'Cameron: 1,799,518 records, 0 rejects, QA PASS, reconciled to the county''s own DELDUE
+        on 99.0% of accounts'
+    bulk_route_known: true
+    evidence:
+    - url: https://cameroncountytx.gov/wp-content/uploads/2021/08/TXTRWT_36_Layout_20130225.xls
+      checked: '2026-09-11'
+      saw: the layout workbook's only sheet is named 'EZ-TAX 3.6' — the product naming itself, which is
+        why this family is CONFIRMED rather than inferred from a file shape
+    - url: https://www.cameroncountytx.gov/property-taxes-reports-data/
+      checked: '2026-09-11'
+      saw: 'the product''s public shape: Weekly and Monthly ''Tax Current Year and Prior Year Delinquent''
+        as TXT and XLSX in zip, a Summary workbook, and the layout document'
+    notes: 'THE OPEN LEAD. Travis County''s own reports page says ''On May 13, 2024 we changed our file
+      layout for Current and Prior Year Delinquent Tax Reports'' — the same product name Cameron uses
+      — and search results describe a 198.8 MB zipped ''Tax Current Year and Prior Year Delinquent'' file
+      there. ACRE currently ingests Travis from an 8,258-row account-level CSV. If that larger file is
+      EZ-TAX, Travis gains per-taxing-unit and per-year detail it does not have today. Verify before believing:
+      the layout document, then the bytes.'
+    file_signatures:
+    - a zip member named WKLDEL*.TXT or MTHDEL*.TXT
+    - a layout workbook whose sheet is named 'EZ-TAX <version>'
+    - a fixed-width record carrying twenty repeating ENTITY blocks
+    - a companion Txtrwt5000_<date> summary workbook with DELDUE and CURDUE columns
+  ar_receivable:
+    key: ar_receivable
+    name: AM/AR receivable family (vendor not named by any county)
+    product: null
+    versions:
+    - V1 widths inside a V2 master
+    confidence: PROBABLE
+    what_it_is: 'A four-member zip — Master, Receivable, Statistic, TaxUnit — shipped by Tarrant, Collin
+      and Denton in byte-identical shape. The receivable record is 224 bytes, one row per account per
+      year per taxing unit. Denton is the only one that names the members: AM/AR is the ATTORNEY (delinquent)
+      set, MM/MR the mortgage/full-roll set. No county names the software, so this family is keyed on
+      its file signature rather than on a vendor name nobody has published.'
+    is_a_delinquency_source: true
+    verified_on:
+    - Collin
+    document_confirmed_for:
+    - Tarrant
+    - Denton
+    assumed_for:
+    - Bell
+    ruled_out_for: []
+    url_patterns: []
+    download_patterns:
+    - AR<MMDDYY>.DAT
+    - AM<MMDDYY>.DAT
+    - MR*.DAT
+    - MM*.DAT
+    - TU*.DAT (the taxing-unit code list, shipped inside the zip)
+    file_formats:
+    - fixed_width_ascii_in_zip
+    schema:
+      record_length: 224
+      one_row_per: account + tax year + taxing unit
+      null_date: 01/01/9999
+      date_format: MMDDYYYY
+      deferral: a deferral start date set with an end date of 01/01/9999
+      account_prefix: R real, P personal, M mineral (Collin; verify per county)
+      distinguishes:
+        delinquent_balance: yes (dedicated delinquent roll)
+        current_year_balance: n/a — the AM/AR set is delinquent-only
+        deferred_balance: 'yes'
+        tax_suit: per county
+        judgment: per county
+    adapter_template:
+      adapter: fixed_width
+      stream: true
+      record_length: 224
+      date_format: MMDDYYYY
+      delinquent_rule: past_due_date_with_balance
+      account_prefix_filter:
+      - R
+      unit_code_map: true
+      verified_by: 'Collin: 240,712 receivables reconciling to the cent against the county''s own AS year-summary
+        member, every year 1989-2025'
+    bulk_route_known: true
+    evidence:
+    - url: https://www.collincountytx.gov/tax-assessor/property-taxes
+      checked: '2026-09-11'
+      saw: the four-member delinquent zip (AM master, AR receivable, AS year summary, TU unit codes),
+        fixed-width ASCII, described by the county as 'all property accounts with delinquent taxes for
+        the past 20 years'
+    - url: https://www.tarrantcountytx.gov/en/tax/property-tax/tarrant-county-tax-roll.html
+      checked: '2026-09-10'
+      saw: the same Master/Receivable/Statistic/TaxUnit member set and the same 224-byte receivable record
+        in Tarrant's published layout
+    notes: 'BELL IS ASSUMED ONLY — the family was inferred from its published file set and no layout document
+      has been read for it. Tarrant and Denton are blocked on an identifier crosswalk, not on parsing:
+      ~1.2M ACRE parcels sit behind that one unsolved join, which makes it the highest-value unblock in
+      the whole programme.'
+    file_signatures:
+    - a zip whose members are AM/AR/AS/TU or MM/MR (Master, Receivable, [year] Summary, TaxUnit)
+    - a 224-byte fixed-width receivable record
+    - the null date 01/01/9999
+    - dates written MMDDYYYY
+  act:
+    key: act
+    name: ACT (acttax.com)
+    product: ACT public tax portal
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: A hosted ACCOUNT-SEARCH portal, not a data product. Counties contract it as their public
+      property-tax lookup. Nothing seen on any of these counties' pages offers a bulk route through it,
+      and walking a portal account by account is not a collection method.
+    is_a_delinquency_source: false
+    verified_on: []
+    document_confirmed_for: []
+    assumed_for:
+    - Aransas
+    - Bexar
+    - Cass
+    - Duval
+    - Ector
+    - Ellis
+    - Fort Bend
+    - Galveston
+    - Goliad
+    - Gregg
+    - Jefferson
+    - Kaufman
+    - Kleberg
+    - McLennan
+    - McMullen
+    - Navarro
+    - Refugio
+    - San Patricio
+    - Starr
+    - Upshur
+    - Val Verde
+    - Victoria
+    - Waller
+    - Wise
+    ruled_out_for: []
+    url_patterns:
+    - actweb.acttax.com/<county>/<county>/index.jsp
+    - actweb.acttax.com/act_webdev/<county>/index.jsp
+    download_patterns: []
+    file_formats:
+    - html
+    schema: {}
+    adapter_template: {}
+    bulk_route_known: false
+    evidence:
+    - url: https://actweb.acttax.com/mclennan/mclennan/index.jsp
+      checked: '2026-09-11'
+      saw: McLennan's 'Search Property' destination is an actweb host; the county's own Tax Office page
+        offers no bulk file beside it
+    - url: https://www.jeffcotax.com
+      checked: '2026-09-11'
+      saw: Jefferson County's tax office site fingerprints as ACT across seven pages read by the discovery
+        probe, with no downloadable delinquency file found
+    - url: https://ellistaxoffice.com/
+      checked: '2026-09-11'
+      saw: Ellis routes 'Search and Pay Taxes' to actweb.acttax.com/ellis/ellis/index.jsp; Kaufman routes
+        'Pay Taxes Online' to actweb.acttax.com/kaufman. Seven ACT counties are now known and none of
+        them publishes a bulk delinquency file
+    notes: 'AN ACT PORTAL HIT IS NOT PROOF OF NO BULK — that was this project''s mistake for two rounds.
+      The portal (actweb.acttax.com) and the trwfile export are two different ACT products, and a county
+      can run the portal while also publishing the file. See act_trw. The portal itself still offers no
+      bulk route and the open question about it is unchanged: does an account view label PRIOR-YEAR delinquency?
+      That is one question to a vendor, not seven to counties.
+
+      SEVEN BECAME TWENTY-FOUR. The repaired discovery probe — which now follows "Tax Assessor-Collector"
+      and reads a county''s appraisal-district menu as well as its collector''s — fingerprinted ACT on
+      SEVENTEEN further counties that the old probe never reached: Aransas, Cass, Duval, Ector, Goliad,
+      Gregg, Kleberg, McMullen, Navarro, Refugio, San Patricio, Starr, Upshur, Val Verde, Victoria, Waller
+      and Wise. None of them was in the original seven, and none has been searched for a trwfile. Every
+      one is a candidate for the act_trw lead, and the single vendor question now covers twenty-four counties
+      rather than seven.
+
+      ALL TWENTY-FOUR ARE FINGERPRINT-ONLY. assumed_for means a URL matched. No county here has had its
+      bytes read, and none may be promoted on this entry alone.'
+  truth_in_taxation:
+    key: truth_in_taxation
+    name: Truth-in-Taxation sites (truthintaxes.com and kin)
+    product: statutory tax-rate transparency site
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: Texas Tax Code 26.17 rate-transparency publishing. It carries proposed and adopted RATES
+      and hearing notices. It has nothing to do with who owes what.
+    is_a_delinquency_source: false
+    verified_on: []
+    document_confirmed_for: []
+    assumed_for:
+    - Smith
+    - Nueces
+    ruled_out_for: []
+    url_patterns:
+    - <county>.truthintaxes.com
+    - truth-in-tax
+    download_patterns: []
+    file_formats:
+    - html
+    schema: {}
+    adapter_template: {}
+    bulk_route_known: false
+    evidence:
+    - url: https://www.smith-county.com/356/Property-Taxes
+      checked: '2026-09-11'
+      saw: '''Truth in Taxes'' links to smith.truthintaxes.com alongside the tax office portal; the page
+        offers no delinquency data of any kind'
+    notes: RECORDED SO IT IS NOT CHASED AGAIN. A truth-in-taxation fingerprint should lower, not raise,
+      a county's discovery rank.
+  govease:
+    key: govease
+    name: GovEase
+    product: online tax-sale auction platform
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: The auction platform several Texas counties use for tax SALES. A sale list is the far
+      tail of delinquency — a parcel can be delinquent for years without ever reaching one — so this is
+      explicitly not countywide coverage.
+    is_a_delinquency_source: false
+    verified_on: []
+    document_confirmed_for: []
+    assumed_for:
+    - McLennan
+    ruled_out_for: []
+    url_patterns:
+    - govease.com
+    download_patterns: []
+    file_formats:
+    - html
+    schema: {}
+    adapter_template: {}
+    bulk_route_known: false
+    evidence:
+    - url: https://www.mclennan.gov/218/Tax-Office
+      checked: '2026-09-11'
+      saw: '''GovEase Registration Page'' listed for the county''s tax sales'
+    notes: 'Same warning as truth_in_taxation: a hit lowers a county''s rank rather than raising it.'
+  travis_opendata:
+    key: travis_opendata
+    name: Travis delinquent open-data CSV (county-built)
+    product: TaxDelqOpenData.csv
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: 'An account-level CSV, one row per account, 8,258 rows — small because it is a summary,
+      not a detail file. Amounts carry explicit decimal points. Its own layout warns that the Cause #
+      ''does not guarantee suit has been or will be filed'', which is the sentence that now governs how
+      every county''s cause number is read.'
+    is_a_delinquency_source: true
+    verified_on:
+    - Travis
+    document_confirmed_for: []
+    assumed_for: []
+    ruled_out_for: []
+    url_patterns:
+    - tax-office.traviscountytx.gov
+    download_patterns:
+    - voterdata/TaxDelqOpenData.csv
+    file_formats:
+    - csv
+    schema:
+      one_row_per: account
+      money: explicit decimals
+      distinguishes:
+        delinquent_balance: '''Delinquent Total'' column, the county''s own assertion'
+        current_year_balance: '''Current Year Total'', separately'
+        deferred_balance: 'no'
+        tax_suit: 'Judgement Date, not Cause #'
+        judgment: 'yes'
+    adapter_template:
+      adapter: csv
+      delinquent_rule: positive_delinquent_total
+      account_slice: 9-digit property id inside the 14-char account
+      verified_by: 'Travis: dedupe on the source account, not the sliced key — the lossy key would have
+        deleted $407,215.58'
+    bulk_route_known: true
+    evidence:
+    - url: https://tax-office.traviscountytx.gov/pages/DelinquentFileLayout.php
+      checked: '2026-09-11'
+      saw: 'the official field-by-field layout, including the Cause # warning'
+    notes: 'SEE ez_tax''s note: Travis''s reports page also advertises ''Current and Prior Year Delinquent
+      Tax Reports'' with a changed layout as of 2024-05-13, which is the EZ-TAX product name. If that
+      file exists and is EZ-TAX, this CSV is the lesser of Travis''s two sources.'
+  propertytaxpayments:
+    key: propertytaxpayments
+    name: propertytaxpayments.net tax-office platform
+    product: 'a hosted county tax-office site: account search, payment, tax estimator, truth-in-taxation
+      summary'
+    versions: []
+    confidence: PROBABLE
+    what_it_is: 'A white-labelled tax-office web product. Counties run it either on a <county>.propertytaxpayments.net
+      subdomain or behind their own domain, and the give-away is the URL shape: ''-en-us'' suffixes on
+      content pages (/landing-page-en-us, /links-en-us, /truth-in-taxation-summary-en-us) and a /TaxEstimator
+      route. Payments appear on statements as ''Certified Payments'', which is the processor and not necessarily
+      the platform.'
+    is_a_delinquency_source: null
+    verified_on: []
+    document_confirmed_for: []
+    assumed_for:
+    - Smith
+    - Johnson
+    - Grayson
+    - Comal
+    - Bastrop
+    ruled_out_for: []
+    url_patterns:
+    - <county>.propertytaxpayments.net
+    - '*/landing-page-en-us'
+    - '*/links-en-us'
+    - '*/truth-in-taxation-summary-en-us'
+    - '*/TaxEstimator'
+    download_patterns: []
+    file_signatures: []
+    file_formats:
+    - html
+    schema: {}
+    adapter_template: {}
+    bulk_route_known: false
+    evidence:
+    - url: https://www.johnsoncountytaxoffice.org/
+      checked: '2026-09-11'
+      saw: 'the readable instance. Menu: /search, /links-en-us, /TaxEstimator, /faq, /Locations-Hours,
+        /contact-us-en, /about-us-en, /Login. No data file, no reports page, no records wording'
+    - url: https://www.co.grayson.tx.us/
+      checked: '2026-09-11'
+      saw: Grayson's county home page routes 'Tax Assessor-Collector' and 'General Information / Paying
+        My Taxes' to grayson.propertytaxpayments.net/landing-page-en-us
+    - url: https://www.smith-county.com/356/Property-Taxes
+      checked: '2026-09-11'
+      saw: Smith's tax office is publictax.smith-county.com with the same -en-us content routes
+    notes: 'THE MOST OPERATIONALLY IMPORTANT FINDING OF THIS ROUND, and it is about US, not the counties:
+      every *.propertytaxpayments.net host answers 403 to this environment, while the same product behind
+      a county''s own domain (Johnson) reads fine. So an unknown number of Texas counties will classify
+      as BLOCKED from here for one shared reason. Whoever runs the next sweep from a normal network should
+      do this family FIRST — it is one access problem, not N county problems.
+
+      Whether the product exposes any delinquency beyond a per-account view is UNVERIFIED; is_a_delinquency_source
+      is deliberately left null rather than guessed. Comal is the county to test it on: Comal''s tax office
+      publishes a page literally named DelinquentTaxRoll.html, which 503''d on an earlier attempt and
+      has never been read.'
+  go2gov:
+    key: go2gov
+    name: go2gov.net
+    product: hosted county tax search, payment and e-notification
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: An account-search and payment portal. No bulk route seen.
+    is_a_delinquency_source: false
+    verified_on: []
+    document_confirmed_for: []
+    assumed_for:
+    - Webb
+    ruled_out_for: []
+    url_patterns:
+    - <county>.go2gov.net/faces/search.jsp
+    - enotification.go2gov.net
+    download_patterns: []
+    file_signatures: []
+    file_formats:
+    - html
+    schema: {}
+    adapter_template: {}
+    bulk_route_known: false
+    evidence:
+    - url: https://www.webbcountytx.gov/319/Tax-Assessor-Collector
+      checked: '2026-09-11'
+      saw: '''Pay Your Taxes Online'' resolves to https://webb.go2gov.net/faces/search.jsp and ''E-Notification
+        Paperless Billing'' to enotification.go2gov.net'
+    notes: First sighting. One county so far, so nothing is generalised from it yet.
+  act_trw:
+    key: act_trw
+    name: ACT 'trwfile' delinquent export
+    product: ACT (acttax.com) tax-roll extract, shipped as trwfile.<date>.zip
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: 'The file this project spent two rounds calling ''Dallas''s own weekly ASCII extract''.
+      It is not: Angelina publishes the same thing, its zip members sit under usr2/spool/act/, and the
+      layout document shipped INSIDE the zip (trwfile_layout.txt) is the Dallas TRW layout field for field.
+      534-byte records, one row per account per tax year per jurisdiction, SUIT valued ''A,J,L'', DEFERRAL
+      ''D'', DUE-DATE YYYYMMDD, LEVY and LEVY-BALANCE with assumed decimals, TAX-UNIT-ACCT carrying the
+      appraisal district number that joins a parcel.'
+    is_a_delinquency_source: true
+    verified_on:
+    - Dallas
+    - Angelina
+    document_confirmed_for: []
+    assumed_for: []
+    ruled_out_for: []
+    url_patterns:
+    - '*/trwfile.<date or serial>.zip'
+    - dallascounty.org/Assets/uploads/docs/tax/trw/
+    - angelinacounty.net/files/pdf/tax/Delinquent/
+    download_patterns:
+    - trwfile.<MMDDYY>.zip
+    - trwfile.<serial>.zip
+    - member flat404.<COUNTY>.<YYYYMMDD>
+    - member trwfile_layout.txt — THE LAYOUT IS IN THE ZIP
+    - member Important_Read_Me stating the as-of date
+    file_formats:
+    - fixed_width_ascii_in_zip
+    schema:
+      one_row_per: account + tax year + taxing unit
+      money: zero-padded integers, 2 implied decimals (LEVY 00000002003 is $20.03)
+      suit: explicit SUIT column, values A / J / L
+      deferral: DEFERRAL column, value D
+      historical_years: live receivables back to 1974
+      distinguishes:
+        delinquent_balance: via DUE-DATE in the past plus a balance, which the county documents
+        current_year_balance: same file, not separated
+        deferred_balance: 'yes'
+        tax_suit: yes, confirmed
+        judgment: J in SUIT
+    adapter_template:
+      adapter: fixed_width
+      stream: true
+      implied_decimals: 2
+      delinquent_rule: past_due_date_with_balance
+      flag_values:
+        suit:
+        - A
+        - J
+        - L
+      verified_by: 'Dallas: 5,245,709 records, 3,752,212 matched, $538,514,097.74. Angelina: 93,174 records,
+        0 rejects, 68.69% matched, 4,592 parcels — on Dallas''s config UNCHANGED, which is the proof that
+        this is a product and not a county''s habit.'
+    bulk_route_known: true
+    evidence:
+    - url: https://www.dallascounty.org/departments/tax/tax-roll.php
+      checked: '2026-09-10'
+      saw: '''information related to current and delinquent accounts collected by the Dallas County Tax
+        Office'', weekly on Fridays, with the file layout, FAQ, entities list and a sample file'
+    - url: https://www.angelinacounty.net/files/pdf/tax/Delinquent/trwfile.110125.zip
+      checked: '2026-09-11'
+      saw: zip members under usr2/spool/act/ — the vendor's own spool path — plus trwfile_layout.txt describing
+        41 fields identical to Dallas's TRW layout, and a Read_Me giving the as-of date
+    - url: https://www.bexar.org/tax
+      checked: '2026-09-11'
+      saw: 'Targeted trwfile hunt across all seven ACT portal counties, 202 pages read in total: Bexar
+        20, Kaufman 45, Fort Bend 45, Galveston 45, Ellis 28, McLennan 14, Jefferson 5. Zero hits on trwfile,
+        trw, wkldel, txtrwt or any delinquent/tax-roll archive. The only downloadable files found were
+        tax-rate spreadsheets (Ellis), motor-vehicle dealer templates (Fort Bend) and Comptroller documents
+        linked from county pages. Four counties hit the page budget, so absence is bounded, not proven'
+    notes: 'Dallas and Angelina publish this from completely different directories, so the signal is the
+      FILENAME, not the directory. That is what made the hunt below possible at all.
+
+      THE HUNT HAS NOW BEEN RUN on the seven counties that were classified ''ACT portal, no bulk route''
+      — Bexar, Fort Bend, Galveston, McLennan, Jefferson, Ellis, Kaufman — with a deep crawl of each tax
+      office''s own estate (45 pages, depth 2, every href and every file-shaped string in the page source,
+      matching trwfile / trw / wkldel / txtrwt / taxroll.zip / delinq*.zip). NOT ONE of the seven links
+      a trwfile or any bulk delinquency file. Four counties exhausted the page budget (Kaufman, Fort Bend,
+      Galveston at 45; Ellis at 28), so their estates were not read to the end.
+
+      THIS IS A NEGATIVE FINDING AND IT IS NOT THE SAME AS ''NO SUCH FILE EXISTS''. Angelina''s trwfile
+      was linked, which is why a crawl could find it; a county that produces the export and does not link
+      it is invisible to this method by construction. The seven stay RECORDS_REQUEST_REQUIRED.
+
+      WHAT THE HUNT CHANGED IS THE QUESTION. The records request for an ACT county is no longer a generic
+      ''do you publish bulk delinquent data''. It is: ''Does your office produce the ACT tax-roll extract
+      distributed as trwfile.<date>.zip, and on what terms is it available?'' — naming a product the vendor
+      already ships to at least two Texas counties. That is one precise question, and it is the same question
+      for all seven.'
+    file_signatures:
+    - zip members under usr2/spool/act/
+    - 534-byte fixed-width records
+    - a SUIT column valued A, J or L
+    - a DEFERRAL column valued D
+  collector_roll_csv_dpi:
+    key: collector_roll_csv_dpi
+    name: Collector tax roll CSV (Dpi / monthly-PI schema)
+    product: A single flat CSV, one row per ACCOUNT AND TAXING UNIT, named "<COUNTY> CAD <YEAR> Tax Roll.csv"
+      and published beside the appraisal rolls on the district's Data Records page
+    versions: []
+    confidence: PROBABLE
+    what_it_is: 'The collections system''s own roll, and the first machine-readable one found on this
+      web platform. It is the collector''s product, not the appraisal district''s: one row per account
+      per taxing unit, carrying Tax_Rate and Jurisdiction per unit, Tax_Amount (levied) and Tax_Due (outstanding),
+      Penalty, Additional_Penalty, Discount and a month-by-month penalty-and-interest schedule (Oct_PI
+      ... Jun_PI).
+
+      Its schema is DELINQUENCY-CAPABLE and that is why it is recorded. It carries Delinquent_Start_Date,
+      Delinquent_Work_Month_Adj and Delinquent_Work_Year_Adj (plus _Additional variants); Has_Suit, Suit_Code
+      and Suit_Number; Has_Bankruptcy, Has_Judgement, Has_Other; Is_Tax_Deferred with Tax_Deferral_Beginning_Date
+      and Tax_Deferral_Ending_Date — which is exactly the deferral marking Tax Code 33.03(b) requires
+      on a delinquent roll; and Is_Ag_Rollback and ARB_Penalty_Amount.
+
+      IN THE ONE SNAPSHOT MEASURED IT CARRIES NO DELINQUENCY. Morris 2025: 58,655 taxing-unit rows, 16
+      units, Dpi_Year 2025 and Dpi_Month 10. Delinquent_Start_Date is EMPTY on all 58,655 rows; Has_Suit
+      is False and Suit_Code empty on all 58,655; Is_Tax_Deferred is True on 7. Tax_Amount is positive
+      on 49,167 rows totalling $16,949,212.20 and Tax_Due is positive on 45,988 totalling $16,268,963.62
+      — 96.0% of the levy still outstanding. A roll with 96% of the levy unpaid and the delinquency date
+      unset everywhere is a capture taken AT BILLING, in October, before the February 1 delinquency date.
+      Every unpaid line in it is a current bill.
+
+      So the file is not a delinquency source, and reading Tax_Due as debt would be the exact error of
+      inferring delinquency from an unpaid bill. What it establishes is better than a negative: the electronic
+      roll exists, the vendor''s export already has the delinquency columns, and the district publishes
+      it openly. The action a county in this family deserves is a request for the SAME export refreshed
+      after February 1 — not a records request built from nothing.'
+    is_a_delinquency_source: false
+    verified_on:
+    - Morris
+    document_confirmed_for: []
+    assumed_for: []
+    ruled_out_for: []
+    url_patterns:
+    - /home/DataRecords
+    - /Forms/ExcelDownload?subPath=Data Records&fileName=<epoch>_<COUNTY> CAD <YEAR> Tax Roll.csv
+    download_patterns:
+    - <COUNTY> CAD <YEAR> Tax Roll.csv
+    file_formats:
+    - csv
+    file_signatures:
+    - a header carrying Tax_Amount and Tax_Due beside Delinquent_Start_Date
+    - Has_Suit / Suit_Code / Suit_Number columns
+    - Is_Tax_Deferred with Tax_Deferral_Beginning_Date and Tax_Deferral_Ending_Date
+    - a monthly penalty-and-interest schedule Oct_PI through Jun_PI
+    - Dpi_Year / Dpi_Month naming the month the roll was captured
+    notes: Found by reading the Data Records listing of all 45 counties on this CAD web platform — 5,440
+      files, against the 200 the link crawl had reached. Morris is the ONLY one of the 45 publishing a
+      machine-readable collector roll. Lynn's "2021 Tax Roll" and Morris' own 2024 are PDF taxroll books,
+      and Jones publishes a "Tax Levy" PDF; those belong to printed_taxroll_pdf. No county may be given
+      this family on the platform alone — the platform is a website vendor and the roll is a collections-system
+      export, and forty-four counties on it publish no roll at all.
+  protax_cama_export:
+    key: protax_cama_export
+    name: ProTax CAMA export (appraisal, despite the name)
+    product: A single large zip named Protax_<MMDDYYYY>.zip holding 26 pipe-delimited ProTax_*.txt members
+      plus the vendor's own layout documents
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: 'A NEGATIVE finding recorded because the NAME is the trap. "ProTax" reads like a tax collection
+      product and is the appraisal district''s CAMA and ARB export. Brazoria publishes 271,567,371 bytes
+      of it. Its 26 members are ApprNoticeExport, ARBExport, ARBInquiryExport, ARBInquiryLetterHistoryExport,
+      ARBLetterHistory, ARBOnlineOfferExport, BPPExport, BPPRealLinkExport, BuildingPermitExport, BuildingPermitPropertyExport,
+      CommentsExport, EventsExport, ImprovementExport, ImprovementFeaturesExport, IncomeExport, LandExport,
+      ProfileExport, PropDataExport, ProtesterExport, four SalesExport variants, SalesImprovementExport,
+      SalesLandExport and SharedPropExport.
+
+      There is no collections member: no tax roll, no levy, no balance, no payment, no penalty, no suit,
+      no delinquency. That is not inferred from the filenames. The zip ships the vendor''s own "ProTax
+      Export File Layouts.pdf", which was extracted by HTTP range request rather than downloading 271
+      MB, and read: the word delinquent does not appear in it, nor balance due, amount due, penalty, suit,
+      levy or collect — not once in the whole document. The layouts are improvement class codes, depreciation
+      percentages, detail areas and unit prices.
+
+      A county publishing this has published its appraisal database, which is worth having and is not
+      what this registry is for.'
+    is_a_delinquency_source: false
+    verified_on:
+    - Brazoria
+    document_confirmed_for:
+    - Brazoria
+    assumed_for: []
+    ruled_out_for: []
+    url_patterns:
+    - /public-gis-and-property-data-downloads/
+    download_patterns:
+    - Protax_<MMDDYYYY>.zip
+    file_formats:
+    - pipe_delimited_txt_in_zip
+    file_signatures:
+    - members named ProTax_*Export.txt
+    - an ARBExport member, which is protest data and belongs to the appraisal side
+    - the zip carries 'ProTax Export File Layouts.pdf' next to the data
+    notes: The layout PDF is 50,935 compressed bytes at a known offset inside the archive, so the whole
+      finding cost three range requests and no bulk download. Anyone re-checking this should do the same
+      rather than pulling the archive.
+  printed_taxroll_pdf:
+    key: printed_taxroll_pdf
+    name: Printed certified tax roll (A0x report set)
+    product: A zip of PDFs named <YEAR> <COUNTY> TAXROLL_TAXROLL_A0n_nnnn.pdf plus one TAXROLL SUMMARY_A0n_0001.pdf
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: 'A NEGATIVE finding, recorded so nobody spends a second day on it. This product looks
+      like the prize and is not. It is the collector''s roll rather than an appraisal roll — the per-account
+      pages carry ACCOUNT IDENTIFICATION, OWNERSHIP, LEGAL DESCRIPTION and a DLQ DATE per taxing unit
+      — and it is still not a delinquency source, for two reasons that hold in both counties measured.
+
+      First it is PDF: 32 MB of it in Callahan, 62.9 MB in Montague, with no CSV, no fixed-width member
+      and no layout document anywhere in the archive.
+
+      Second, and decisive, its own SUMMARY report shows PAID 0.00 and BALANCE equal to TAX for every
+      taxing unit. Callahan: 11 units, 70,925 property-units, $33,211,951.38 levied and $33,211,951.38
+      outstanding, printed 2026-03-10. Montague: 7 units, 109,565 property-units, $21,174,070.86 levied
+      and $21,174,070.86 outstanding, printed 2025-10-13. That is the roll AS CERTIFIED, not a collections
+      position, and treating those balances as delinquency would infer debt from an unpaid bill.
+
+      What it does establish is that the electronic roll EXISTS: the A0n codes in the filenames are the
+      collections system''s own report numbers. A county publishing this is a strong records-request candidate,
+      never a download candidate.'
+    fingerprints:
+    - TAXROLL_TAXROLL_A0
+    - TAXROLL SUMMARY_A0
+    verified_on:
+    - Callahan
+    - Montague
+    document_confirmed_for: []
+    assumed_for: []
+    notes: Both counties run Southwest Data Solutions for account lookup, which is a lead about who prints
+      this and not proof — the report codes were read from filenames and the summaries from the PDFs themselves,
+      not from any vendor document. No county may be given this family on the strength of its collector
+      portal alone.
+  true_automation_collections:
+    key: true_automation_collections
+    name: True Automation Collection Transfer File
+    product: 'The collections-system transfer file: coll_dat.txt (one record per BILL) plus coll_tot.txt
+      (totals per entity and tax year)'
+    versions:
+    - 8.0.50.x
+    - 8_1_0_x
+    confidence: CONFIRMED
+    what_it_is: 'A VENDOR PRODUCT, NOT A COUNTY FORMAT: the layout PDF is titled for True Automation,
+      not for the county publishing it, so any True Automation collections county can be expected to publish
+      the same shape. One 1,457-byte record per BILL — a bill being one taxing unit''s tax on one account
+      for one tax year — with prop_id(1-12), prop_type_cd(13-17), geo_id(18-67), entity_cd(785-789), entity_tax_yr(790-793),
+      effective_due_dt(836-860), suit_num(935-984) and the Over-65 deferral window at 1188-1237.
+
+
+      THE SHAPE THAT MATTERS is the money: base_mno/base_ins are the bill as LEVIED and base_mno_due/base_ins_due
+      are what is still OWED, each split M&O from I&S. A parser that reads one of the four under-reports
+      every balance in the county by whatever share is debt service, and one that reads the levy columns
+      reports a paid-down bill as outstanding in full. So a config in this family maps base_tax to [base_mno_due,
+      base_ins_due] and original_levy to [base_mno, base_ins], and the levy never enters a total.
+
+
+      The published record ends at 1450 while the file is 1457 bytes wide; the seven extra bytes are blank
+      on every record read and the documented positions all verify, so the file is a later version of
+      the layout with fields the PDF does not cover. That is recorded as an ambiguity, not resolved by
+      guessing.
+
+
+      IT SHIPS ITS OWN ANSWER KEY. coll_tot.txt is 98 bytes per line — entity_id(12) entity_cd(5) entity_tax_yr(5)
+      bill_count(12) base_mno(16) base_ins(16) mno_due(16) ins_due(16) — and every one of Taylor''s 447
+      entity/year groups reconciles against the data file on all five figures. Because a field offset
+      one byte out breaks the comparison, that is a proof of the layout rather than a plausibility check,
+      and reconcile.py runs it on every fetch.'
+    is_a_delinquency_source: true
+    verified_on:
+    - Taylor
+    document_confirmed_for:
+    - Taylor
+    assumed_for:
+    - Kimble
+    ruled_out_for: []
+    fingerprints:
+    - coll_dat.txt
+    - coll_tot.txt
+    - col_dat.txt
+    - col_tot.txt
+    - CollectionTransferFileLayout
+    url_patterns:
+    - '*/data-downloads/'
+    - '*/CollectionTransferFileLayout_*.pdf'
+    download_patterns:
+    - <CAD>_CollData_Delinquent_<DDMonYY>.zip
+    - <CAD>_CollData_<DDMonYY>.zip (the whole roll — NOT a delinquency source)
+    - <CAD>_CollData_PaidBills_<DDMonYY>.zip (current year with paid bills)
+    file_formats:
+    - fixed_width_ascii_in_zip
+    schema:
+      record_length: 1457
+      documented_to: 1450
+      encoding: latin-1
+      one_row_per: bill (account x taxing unit x tax year)
+      totals_member_record_length: 98
+      property_type_field: 'prop_type_cd 13-17: R real, P personal, MN mineral, MH mobile home'
+    notes: 'THE COUNTY MAKES THE CURRENT/DELINQUENT SPLIT ITSELF, publishing three named products of which
+      one is ''Collections Data Export: Delinquent Taxes''. Do not read the undifferentiated ''Collections
+      Data Export'' as delinquency — it is the whole tax roll. Kimble''s downloads page carries col_dat.txt
+      and col_tot.txt, the same member names, and is the first sibling; no file of its has been read,
+      so it is assumed_for and not verified_on.'
+  true_automation_fixed_export:
+    key: true_automation_fixed_export
+    name: True Automation / ATC fixed-width data export
+    product: 'A single fixed-width member with four record types: 1 header, 2 data, 3 entity totals, 4
+      record counts'
+    versions:
+    - 2019.2 (Situs added)
+    confidence: CONFIRMED
+    what_it_is: 'A sibling of true_automation_collections with the same semantic model and a different
+      physical layout. 1,038-byte records; record type is the byte at position 888 on a data row. Entity
+      Code(1-5), Property ID(16-25, the PACS QuickRef — R real, P personal, M mobile home, N), XRef ID(26-50,
+      the geographical account), Tax M&O(547-556) and Tax I&S(557-566) as the LEVY, Tax Due M&O(642-651)
+      and Tax Due I&S(652-661) as the BALANCE, Tax Year(567-570), Defer Start/End (672-687), Legal Action
+      Code(808-887) as comma-separated event codes.
+
+
+      The layout distinguishes ATC-only and Orion-only fields, so a county''s file may leave some blank:
+      Williamson''s Effective Due Date (949-956, marked ''ATC Only'') is empty on all 105,532 records,
+      which means the past-due-date rule is not available in this family without checking first.
+
+
+      IN-FILE CONTROL TOTALS, TWICE OVER. A record-type-3 line begins ''TOTALS'' and then repeats 50-byte
+      blocks of entity(5), total M&O(15), total I&S(15), total M&O+I&S(15). The published layout does
+      not say whether those are levied or due; reconciling against both answers it — on Williamson''s
+      file 129 of 129 entities agree with the LEVY columns and only 29 with the due columns, which is
+      how the config knows to map them to original_levy. A record-type-4 line states the count of type-2
+      rows and is checked against the rows actually read.'
+    is_a_delinquency_source: null
+    verified_on: []
+    document_confirmed_for:
+    - Williamson
+    assumed_for: []
+    ruled_out_for: []
+    fingerprints:
+    - Fixed-Width Data Export layout
+    - DataExport<serial>.txt
+    - WTAXSaaS
+    url_patterns:
+    - '*/DocumentCenter/View/<id>/Tax-File-Layout*'
+    download_patterns:
+    - Current-Year-and-Prior-Taxes-Due-zip-<M-D-YYYY>
+    - Current-Year-Tax-Roll-zip-<M-D-YYYY>
+    file_formats:
+    - fixed_width_ascii_in_zip
+    - xlsx
+    schema:
+      record_length: 1038
+      encoding: latin-1
+      record_type_at: 888
+      one_row_per: bill (account x taxing unit x tax year)
+      totals_record_type: 3
+      count_record_type: 4
+    notes: is_a_delinquency_source is deliberately NULL, not true. Williamson publishes this as 'Current
+      Year and Prior Taxes Due' under a heading reading 'Current & Prior Year Tax Information', and neither
+      the file, the link text nor the page uses the word delinquent. The FILE is machine-readable, parses
+      cleanly and reconciles; what is missing is the county's own statement that the prior-year part of
+      it is delinquent. Until a county in this family supplies that, a file of this shape is a receivables
+      extract and the rows stay UNKNOWN.
+  export_dlqatty:
+    key: export_dlqatty
+    name: Collection-system delinquent attorney export (export_dlqatty)
+    product: A 57-column delimited export named for the routine that builds it, shipped as CSV and XLSX
+      with a machine-generated column dictionary
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: 'Identified by the vendor''s own token: Midland''s zip contains a summary report reading
+      ''The file and Matrix were built based on export_dlqatty'', followed by every column with its data
+      type and length. Sabine publishes the identical schema as a workbook with one extra trailing column
+      (isomitted), which is what makes this a family rather than two counties.
+
+
+      Columns: yr, id, code, geoid, ownerid, owner/address block, legal, stmtnum, payplan, examt, txbl,
+      morate, israte, rate, tax, paid, then explicit booleans for every legal status a delinquency layer
+      needs — isnsf, iswarrant, isinstall, isquarter, issplit, isbankrupt (+number and dates), isdefer
+      (+window), issuit (+number, filing date, judgment date), ispersonal, isinterestonly — and latecd/latefee/latepaid.
+
+
+      THE PROPERTY CLASS IS THE FIRST CHARACTER OF `id`, not the ispersonal column. Midland is the proof:
+      ispersonal marks 400,632 of 493,384 rows as real, but the id prefixes are R real 36,260, N mineral
+      364,076, P personal 57,246, M mobile home 28,981, I business personal 6,821 — and only the R rows
+      carry a geoid that is an ACRE parcel (92.1%, against 0% for every other class). Filtering on ispersonal
+      would attach a county''s worth of oil-and-gas interests to land.
+
+
+      `geoid` is the parcel join and `id` is the identity: keep both, because two collector accounts can
+      sit on one parcel and the dedupe key must be the county''s account.
+
+
+      RECONCILIATION WITHOUT A TOTALS FILE: the export carries txbl, rate and tax, and tax recomputes
+      from the other two. Midland agrees on 96.6% of checkable real-property rows; the rest carry a taxable
+      value of zero on an old account, which is the county''s retention policy and not a parsing failure.
+
+
+      COST-ONLY ROWS CARRY TAX YEAR 9999 — ABSTFEE, PUBL COST, COURT — and are excluded. Those are the
+      costs of collection, not a tax levied for a year, and a delinquent TAX claim must not be made out
+      of them.'
+    is_a_delinquency_source: true
+    verified_on:
+    - Midland
+    - Sabine
+    document_confirmed_for:
+    - Midland
+    assumed_for: []
+    ruled_out_for: []
+    fingerprints:
+    - export_dlqatty
+    - _matrix.txt
+    - isinterestonly
+    - latecd
+    - bankruptdtstart
+    url_patterns:
+    - '*/wp-content/uploads/*Delinquent*'
+    - '*/upload/page/*DELINQUENT*'
+    download_patterns:
+    - <YEAR> DELINQUENT ATTORNEY FILE.csv
+    - <YEAR> DELINQUENT ATTORNEY FILE.xlsx
+    - <YEAR> DELINQUENT ATTORNEY FILE_matrix.txt — THE COLUMN DICTIONARY
+    - DELINQUENT ROLL <MM-DD-YYYY>.xlsx
+    file_formats:
+    - csv_in_zip
+    - xlsx_in_zip
+    - xlsx
+    schema:
+      columns: 57
+      one_row_per: account x taxing unit x tax year
+      property_class_field: 'first character of `id`: R real, P personal, M mobile home, N mineral, I
+        business personal'
+      parcel_join_field: geoid
+    notes: latefee is NOT mapped to any money field in either county. Its definition is not published
+      — latecd 'LPR' and a value of 10% of the tax fit more than one statute — and putting an unnamed
+      charge into a debt total is exactly the guess this layer refuses. The raw column survives in the
+      snapshot for whoever establishes what it is.
+  pacs_condensed_delinquent:
+    key: pacs_condensed_delinquent
+    name: PACS condensed delinquent roll (workbook)
+    product: 'A single-sheet workbook: one row per ACCOUNT with a combined balance and a years_owed range'
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: 'The shape a PACS county publishes when it wants to show who owes rather than what is
+      owed. One row per account: prop_id, prop_type, a single Base_Tax_Due (Kendall also gives Tot_Due)
+      and years_owed as a RANGE STRING — ''2016-2021''.
+
+
+      WHAT IT CANNOT SUPPORT, STATED SO NOBODY INVENTS IT: there is no per-taxing-unit breakdown in this
+      file, and there is no per-year breakdown either. The range''s endpoints are the only years the county
+      states, and whether the years between them are all owed is not published — so expanding the range
+      would invent debt for years the file does not name. A config in this family takes the OLDEST year,
+      which makes oldest_delinquent_year exact and makes delinquent_year_count 1 by construction. That
+      is a property of the SOURCE, not of the parser, and it belongs in every answer built on it.
+
+
+      THE IDENTIFIER IS THE PROBLEM IN THIS FAMILY. prop_id is the PACS account; ACRE''s parcel key in
+      both counties measured is the appraisal district''s geo id, and no transformation of one produces
+      the other. Bell''s bridge is its own certified PACS export: externallegal.tab gives each prop_id
+      its legal description, and a legal text naming exactly one account and exactly one parcel joins
+      them (148,132 one-to-one, 89.46% of ACRE''s Bell parcels). A county in this family with no published
+      PACS export has no bridge and stays honestly unmatched.'
+    is_a_delinquency_source: true
+    verified_on:
+    - Bell
+    document_confirmed_for: []
+    assumed_for:
+    - Kendall
+    ruled_out_for: []
+    fingerprints:
+    - years_owed
+    - Base_Tax_Due
+    - prop_type_cd
+    - pacs_user_name
+    - collections_only
+    url_patterns:
+    - '*/data-portal/'
+    - '*/wp-content/uploads/*'
+    download_patterns:
+    - <CAD>_Delinquent_Roll_Condensed_<YYYYMMDD>.xlsx
+    - <COUNTY>-COUNTY-AS-OF-<M-D-YY>.xlsx
+    file_formats:
+    - xlsx
+    schema:
+      one_row_per: account
+      year_field: years_owed, a range string
+      property_type_field: prop_type / prop_type_cd
+    notes: 'Kendall''s workbook carries a pacs_user_name column and the same prop_id/prop_type_cd/Base_Tax_Due/years_owed
+      shape, which is why it is assumed_for. It is NOT verified_on: Kendall publishes no PACS appraisal
+      export this layer has found, so its prop_id reaches 2 of 890 ACRE parcels and the county cannot
+      be ingested until a bridge exists.'

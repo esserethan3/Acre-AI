@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 446,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zinn, Horton Jackson, Dec'd",
+   "grantor": "Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "2 13 79",
+   "file_date": "2 15 99",
+   "file_time": "",
+   "book": "183",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ziklman, et ux, Dorothy Dow, et al",
+   "grantor": "Edward Lewis Ziklman, dec'd",
+   "kind": "Assign. Roy. Int.",
+   "inst_date": "10 1 79",
+   "file_date": "3 29 80",
+   "file_time": "",
+   "book": "194",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ziklman Family Trust, et al",
+   "grantor": "Edward Lewis Ziklman, et ux",
+   "kind": "Assign. Roy. Int.",
+   "inst_date": "10 1 79",
+   "file_date": "3 27 80",
+   "file_time": "",
+   "book": "194",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zimmerman, et al, Johnnie Inkir 2nd Exr.",
+   "grantor": "Adobe Oil + Gas Corp, et al",
+   "kind": "Rel. O&G M&Z",
+   "inst_date": "6 7 79",
+   "file_date": "4 21 80",
+   "file_time": "",
+   "book": "195",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zimmerman, et al, Est. of H.M., Dec'd",
+   "grantor": "Adobe Oil + Gas Corp, et al",
+   "kind": "Rel. O&G M&Z",
+   "inst_date": "6 7 79",
+   "file_date": "4 21 80",
+   "file_time": "",
+   "book": "195",
+   "page": "623",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77 of Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; only five lines filled, rest blank. Several words are uncertain (given names, 'Inkir', kind of instrument abbreviations, 'Zinn' file year may be 79). The grantee column mixes surname and given name; the description column reads 'See Record'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 700,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

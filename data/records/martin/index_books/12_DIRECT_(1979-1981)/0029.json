@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 29,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Derwood Blagrave, et al",
+   "grantor": "Blagrave, et al, Derwood",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et al",
+   "grantor": "Blagrave, et al, Derwood",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et al",
+   "grantor": "Blagrave, et al, Derwood",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et al",
+   "grantor": "Blagrave, et al, Derwood",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et al",
+   "grantor": "Blagrave, et al, Derwood",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et al",
+   "grantor": "Blagrave, et al, Derwood",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernon Cain, et ux",
+   "grantor": "Blaylock, Lula Jean",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 18 81",
+   "file_date": "8 24 81",
+   "file_time": "",
+   "book": "210",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et al",
+   "grantor": "Blagrave, et al, Derwood",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 27 81",
+   "file_time": "",
+   "book": "210",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Blocker, H. S.",
+   "kind": "O&G M?",
+   "inst_date": "7 21 81",
+   "file_date": "9 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzalo Reyna",
+   "grantor": "Blaylock, Lula Jean",
+   "kind": "W.D.",
+   "inst_date": "7 13 81",
+   "file_date": "9 8 81",
+   "file_time": "",
+   "book": "210",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Hale Choate Corp.",
+   "grantor": "Blagrave, et al, Derwood",
+   "kind": "O&G",
+   "inst_date": "9 8 81",
+   "file_date": "9 29 81",
+   "file_time": "",
+   "book": "210",
+   "page": "668",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed Lawson, et al",
+   "grantor": "Blocker, et al, Spencer",
+   "kind": "Contract of Sale Purchase",
+   "inst_date": "7 1 81",
+   "file_date": "10 13 81",
+   "file_time": "",
+   "book": "211",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alpha Twenty-one Corp.",
+   "grantor": "Blakemore, William, II",
+   "kind": "Assign. Notes + Rental D/O",
+   "inst_date": "1 1 79",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil & Minerals Corp.",
+   "grantor": "Blox, et al, Robert C., co-trustee",
+   "kind": "Rental D/O",
+   "inst_date": "10 15 81",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl W. Smith, et al",
+   "grantor": "Blocker, et al, Charles S.",
+   "kind": "Pooling Agr.",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl W. Smith, et al",
+   "grantor": "Blocker, et al, Grady S.",
+   "kind": "Pooling Agr.",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., (use)",
+   "grantor": "Blackmore, et al, James R.",
+   "kind": "Amend. agreem.",
+   "inst_date": "10 7 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "442",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten; several readings are uncertain. Columns for acres and description are mostly blank, with 'See Record' in the description column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1813,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

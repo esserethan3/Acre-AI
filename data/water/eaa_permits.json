@@ -1,0 +1,316 @@
+{
+ "meta": {
+  "version": "eaa-permits-1",
+  "built": "2026-09-18",
+  "authority": "Edwards Aquifer Authority",
+  "source": "Permit Holders List",
+  "source_page": "https://www.edwardsaquifer.org/groundwater-users/transfer-sell-lease-water-rights/permit-holders-list/",
+  "source_export": "https://www.edwardsaquifer.org/wp-content/themes/planeteriaweb/export-permit_csv.php",
+  "other_exports": {
+   "excel": "https://www.edwardsaquifer.org/wp-content/themes/planeteriaweb/export-permit_excel.php",
+   "pdf": "https://www.edwardsaquifer.org/wp-content/themes/planeteriaweb/export-permit_pdf.php"
+  },
+  "csv_sha256": "d6da71416209db3fb9652e9ff075c2892665ce1987c8dad848ece546782ca209",
+  "counties_in_the_register": [
+   "Atascosa",
+   "Bexar",
+   "Comal",
+   "Guadalupe",
+   "Hays",
+   "Medina",
+   "Uvalde"
+  ],
+  "counties_in_the_authority_with_no_permits_listed": [
+   "Caldwell"
+  ],
+  "names_are_not_retained": "The register is published with a holder name, permit number and entity number on every row. None of the four identifying columns is carried out of the parser: this store holds counts, sums and a size distribution only. Owner names, mailing addresses, situs and legal descriptions do not appear in this project's artifacts.",
+  "checks": {
+   "rows": 1988,
+   "base_only_on_irrigation": true,
+   "auth_use_is_base_plus_unrestricted": true
+  }
+ },
+ "totals": {
+  "permits": 1988,
+  "authorized_acre_feet_per_year": 571599.5,
+  "base_irrigation_acre_feet_per_year": 102238.241,
+  "unrestricted_acre_feet_per_year": 469361.259
+ },
+ "against_the_statutory_cap": {
+  "cap_acre_feet_per_year": 572000,
+  "cap_rule": "\u00a7 711.164, initial regular permits, from January 1, 2008",
+  "register_total_acre_feet_per_year": 571599.5,
+  "difference_acre_feet_per_year": 400.5,
+  "share_of_the_cap_issued": 0.9993,
+  "what_the_comparison_establishes": "that the pool is, to within a few hundred acre-feet, fully issued. It does not establish that the remainder is available: the rule fixes the total in both directions and the Authority's own processes govern what happens to any shortfall.",
+  "what_the_register_does_not_say": "which permit categories it lists. \u00a7 711.164's total applies to INITIAL REGULAR permits alone, and \u00a7 711.166 and \u00a7 711.168 put term and emergency permits outside it. The register's columns are initial-regular-permit concepts -- base and unrestricted irrigation groundwater are defined only for initial regular permits -- and the total lands just under that cap, which is consistent with a list of initial regular permits. The page itself does not say so, and this store does not claim it."
+ },
+ "by_county": {
+  "Atascosa": {
+   "permits": 8,
+   "authorized_acre_feet_per_year": 1416.843,
+   "base_irrigation_acre_feet_per_year": 790.52,
+   "unrestricted_acre_feet_per_year": 626.323,
+   "by_use": {
+    "Irrigation": {
+     "permits": 7,
+     "authorized_acre_feet_per_year": 1415.843,
+     "base_irrigation_acre_feet_per_year": 790.52,
+     "unrestricted_acre_feet_per_year": 625.323
+    },
+    "Industrial": {
+     "permits": 1,
+     "authorized_acre_feet_per_year": 1.0,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 1.0
+    }
+   }
+  },
+  "Bexar": {
+   "permits": 779,
+   "authorized_acre_feet_per_year": 379596.957,
+   "base_irrigation_acre_feet_per_year": 34026.271,
+   "unrestricted_acre_feet_per_year": 345570.686,
+   "by_use": {
+    "Irrigation": {
+     "permits": 252,
+     "authorized_acre_feet_per_year": 55862.5,
+     "base_irrigation_acre_feet_per_year": 34026.271,
+     "unrestricted_acre_feet_per_year": 21836.229
+    },
+    "Municipal": {
+     "permits": 326,
+     "authorized_acre_feet_per_year": 299623.128,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 299623.128
+    },
+    "Industrial": {
+     "permits": 201,
+     "authorized_acre_feet_per_year": 24111.329,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 24111.329
+    }
+   }
+  },
+  "Comal": {
+   "permits": 125,
+   "authorized_acre_feet_per_year": 24290.608,
+   "base_irrigation_acre_feet_per_year": 226.643,
+   "unrestricted_acre_feet_per_year": 24063.965,
+   "by_use": {
+    "Irrigation": {
+     "permits": 32,
+     "authorized_acre_feet_per_year": 1342.024,
+     "base_irrigation_acre_feet_per_year": 226.643,
+     "unrestricted_acre_feet_per_year": 1115.381
+    },
+    "Municipal": {
+     "permits": 42,
+     "authorized_acre_feet_per_year": 14763.866,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 14763.866
+    },
+    "Industrial": {
+     "permits": 51,
+     "authorized_acre_feet_per_year": 8184.718,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 8184.718
+    }
+   }
+  },
+  "Guadalupe": {
+   "permits": 4,
+   "authorized_acre_feet_per_year": 488.248,
+   "base_irrigation_acre_feet_per_year": 0.0,
+   "unrestricted_acre_feet_per_year": 488.248,
+   "by_use": {
+    "Irrigation": {
+     "permits": 1,
+     "authorized_acre_feet_per_year": 34.558,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 34.558
+    },
+    "Municipal": {
+     "permits": 1,
+     "authorized_acre_feet_per_year": 136.436,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 136.436
+    },
+    "Industrial": {
+     "permits": 2,
+     "authorized_acre_feet_per_year": 317.254,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 317.254
+    }
+   }
+  },
+  "Hays": {
+   "permits": 68,
+   "authorized_acre_feet_per_year": 11170.144,
+   "base_irrigation_acre_feet_per_year": 412.52,
+   "unrestricted_acre_feet_per_year": 10757.624,
+   "by_use": {
+    "Irrigation": {
+     "permits": 28,
+     "authorized_acre_feet_per_year": 625.526,
+     "base_irrigation_acre_feet_per_year": 412.52,
+     "unrestricted_acre_feet_per_year": 213.006
+    },
+    "Municipal": {
+     "permits": 18,
+     "authorized_acre_feet_per_year": 8471.933,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 8471.933
+    },
+    "Industrial": {
+     "permits": 22,
+     "authorized_acre_feet_per_year": 2072.685,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 2072.685
+    }
+   }
+  },
+  "Medina": {
+   "permits": 641,
+   "authorized_acre_feet_per_year": 75332.756,
+   "base_irrigation_acre_feet_per_year": 28488.902,
+   "unrestricted_acre_feet_per_year": 46843.854,
+   "by_use": {
+    "Irrigation": {
+     "permits": 477,
+     "authorized_acre_feet_per_year": 58902.745,
+     "base_irrigation_acre_feet_per_year": 28488.902,
+     "unrestricted_acre_feet_per_year": 30413.843
+    },
+    "Municipal": {
+     "permits": 114,
+     "authorized_acre_feet_per_year": 9661.356,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 9661.356
+    },
+    "Industrial": {
+     "permits": 50,
+     "authorized_acre_feet_per_year": 6768.655,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 6768.655
+    }
+   }
+  },
+  "Uvalde": {
+   "permits": 363,
+   "authorized_acre_feet_per_year": 79303.944,
+   "base_irrigation_acre_feet_per_year": 38293.385,
+   "unrestricted_acre_feet_per_year": 41010.559,
+   "by_use": {
+    "Irrigation": {
+     "permits": 316,
+     "authorized_acre_feet_per_year": 75246.895,
+     "base_irrigation_acre_feet_per_year": 38293.385,
+     "unrestricted_acre_feet_per_year": 36953.51
+    },
+    "Municipal": {
+     "permits": 22,
+     "authorized_acre_feet_per_year": 3231.898,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 3231.898
+    },
+    "Industrial": {
+     "permits": 25,
+     "authorized_acre_feet_per_year": 825.151,
+     "base_irrigation_acre_feet_per_year": 0.0,
+     "unrestricted_acre_feet_per_year": 825.151
+    }
+   }
+  }
+ },
+ "by_use": {
+  "Irrigation": {
+   "permits": 1113,
+   "authorized_acre_feet_per_year": 193430.091,
+   "base_irrigation_acre_feet_per_year": 102238.241,
+   "unrestricted_acre_feet_per_year": 91191.85
+  },
+  "Municipal": {
+   "permits": 523,
+   "authorized_acre_feet_per_year": 335888.617,
+   "base_irrigation_acre_feet_per_year": 0.0,
+   "unrestricted_acre_feet_per_year": 335888.617
+  },
+  "Industrial": {
+   "permits": 352,
+   "authorized_acre_feet_per_year": 42280.792,
+   "base_irrigation_acre_feet_per_year": 0.0,
+   "unrestricted_acre_feet_per_year": 42280.792
+  }
+ },
+ "the_irrigation_split": {
+  "base_irrigation_groundwater": "rule 711.10(25): the portion which \"must, under \u00a7 1.34(d) of the Act, be used in accordance with the original initial regular permit and must pass with transfer of the ownership of the historically irrigated lands identified in the place of use of the permit\". It travels with the land.",
+  "unrestricted_irrigation_groundwater": "rule 711.10(197): \"the groundwater withdrawal amount for an initial regular permit for irrigation purposes which is not base irrigation groundwater\". Under \u00a7 711.95(a) it may be made appurtenant to land other than the historically irrigated land if the Authority approves the amendment -- so it can be sold away from the ground it came from.",
+  "allocation": "\u00a7 711.95(b) and (c): each is allocated to the historically irrigated land pro rata at not more than 1.0 acre-feet per acre per year, with stated exceptions that allow more.",
+  "why_a_buyer_needs_the_distinction": "a tract with a history of irrigation may carry water that stays with it, or may have had the severable share sold off years ago. This store gives the shape of the split across the register; only the Authority's own record answers it for one tract.",
+  "share_of_the_register_that_is_base": 0.1789
+ },
+ "size_distribution": [
+  {
+   "acre_feet_per_year_from": 0,
+   "acre_feet_per_year_under": 1,
+   "permits": 112,
+   "authorized_acre_feet_per_year": 50.575
+  },
+  {
+   "acre_feet_per_year_from": 1,
+   "acre_feet_per_year_under": 10,
+   "permits": 499,
+   "authorized_acre_feet_per_year": 1725.481
+  },
+  {
+   "acre_feet_per_year_from": 10,
+   "acre_feet_per_year_under": 50,
+   "permits": 544,
+   "authorized_acre_feet_per_year": 13445.603
+  },
+  {
+   "acre_feet_per_year_from": 50,
+   "acre_feet_per_year_under": 100,
+   "permits": 225,
+   "authorized_acre_feet_per_year": 15641.145
+  },
+  {
+   "acre_feet_per_year_from": 100,
+   "acre_feet_per_year_under": 500,
+   "permits": 477,
+   "authorized_acre_feet_per_year": 105617.308
+  },
+  {
+   "acre_feet_per_year_from": 500,
+   "acre_feet_per_year_under": 1000,
+   "permits": 77,
+   "authorized_acre_feet_per_year": 52004.448
+  },
+  {
+   "acre_feet_per_year_from": 1000,
+   "acre_feet_per_year_under": 10000,
+   "permits": 50,
+   "authorized_acre_feet_per_year": 125824.039
+  },
+  {
+   "acre_feet_per_year_from": 10000,
+   "acre_feet_per_year_under": null,
+   "permits": 4,
+   "authorized_acre_feet_per_year": 257290.901
+  }
+ ],
+ "concentration": {
+  "largest_permit_acre_feet_per_year": 184775.309,
+  "median_permit_acre_feet_per_year": 30.0,
+  "share_held_by_the_largest_10_permits": 0.5306,
+  "share_held_by_the_largest_1_percent": 0.5833,
+  "what_this_is_not": "a statement about any holder. The volumes are sorted and summed; no identity is read out of this file."
+ },
+ "limitations": [
+  "Authorised volumes, not production. A critical-period stage cuts an authorised volume by a stated percentage while it is in force; that rule is in data/water/eaa_program.json.",
+  "No place of use. The register's place of use is not read here and would be a legal description if it were, so nothing in this store attaches a permit to a tract.",
+  "No market. What rights trade for, how often, and to whom is not in this file.",
+  "A county total is not an amount a new user could obtain. The pool is closed and issued; acquiring from it is a transaction, not an application."
+ ]
+}

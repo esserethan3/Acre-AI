@@ -1,0 +1,987 @@
+gma,gam_run,aquifer,aquifer_group,subunit,county,note,rwpa,basin,y2020,y2030,y2040,y2050,y2060,y2070,y2080,source
+1,21-007,Dockum,Dockum,,Armstrong,,A,Red,,7937,8343,8822,9070,9125,9135,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Armstrong,,A,Red,,56439,48764,42118,36270,31653,27923,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Carson,,A,Canadian,,0,0,0,0,0,0,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Carson,,A,Red,,6,6,6,6,6,6,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Carson,,A,Canadian,,68193,66220,62132,57975,54708,49565,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Carson,,A,Red,,97831,93536,87636,83276,79657,72209,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Dallam,,A,Canadian,,15522,14700,14019,13513,12895,12415,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Dallam,*,A,Canadian,,269575,228726,194888,165787,144360,128259,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Donley,,A,Red,,78267,77157,72601,67032,60915,53337,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Gray,,A,Canadian,,46240,43480,39643,36480,33394,30628,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Gray,,A,Red,,135408,130122,120739,110565,100408,91308,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Hansford,,A,Canadian,,295700,281612,264290,247744,229800,211464,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Hartley,,A,Canadian,,64591,64147,60766,56662,52208,48142,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Hartley,*,A,Canadian,,286610,223388,184199,157553,136012,118786,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Hemphill,,A,Canadian,,24975,29168,32388,34729,36110,37074,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Hemphill,,A,Red,,20841,23040,23233,23310,23147,23103,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Hutchinson,,A,Canadian,,123745,118005,110304,103014,96847,90893,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Lipscomb,,A,Canadian,,270819,263478,249968,235561,218975,201984,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Moore,,A,Canadian,,5959,6003,5680,5425,5119,4838,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Moore,,A,Canadian,,149426,142152,129861,113256,94363,78645,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Ochiltree,,A,Canadian,,259973,247274,231502,215617,199324,181295,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Oldham,,A,Canadian,,153694,145814,135269,124727,114427,105188,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Oldham,,A,Red,,93,111,124,134,142,153,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Oldham,,A,Canadian,,34871,32845,28578,23948,19789,16869,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Oldham,,A,Red,,4196,3347,2641,2096,1604,1172,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Potter,,A,Canadian,,38004,38158,37268,36186,34990,33815,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Potter,,A,Red,,2352,2101,2010,1976,1943,1928,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Potter,,A,Canadian,,14672,13137,11036,9214,7648,6337,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Potter,,A,Red,,10111,8815,7490,6027,4417,3286,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Randall,,A,Red,,37967,41760,39930,36248,28759,25176,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Randall,,A,Red,,70551,60509,50310,41377,34191,28047,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Roberts,,A,Canadian,,386950,372064,346908,322461,297068,267425,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Roberts,,A,Red,,22350,22866,22427,21648,20461,19169,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Dockum,Dockum,,Sherman,,A,Canadian,,416,310,288,293,288,291,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Sherman,,A,Canadian,,287657,261521,226142,198338,166675,145399,GMA1_MAGsbyCounty_2021.pdf
+1,21-007,Ogallala,Ogallala,,Wheeler,,A,Red,,132615,132787,128472,121852,114269,106929,GMA1_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Andrews,,F,Colorado,,1503,1503,1503,1503,1503,1503,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Andrews,,F,Rio Grande,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Andrews,,F,Colorado,,19391,17897,16937,16260,15764,15378,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Andrews,,F,Rio Grande,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Bailey,,O,Brazos,,949,949,949,949,949,949,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Bailey,,O,Brazos,,65138,50725,42532,37743,34724,32675,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Borden,,F,Brazos,,323,323,323,323,323,323,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Borden,,F,Colorado,,703,703,703,703,703,703,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Borden,,F,Brazos,,673,615,581,559,543,532,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Borden,,F,Colorado,,3759,3278,3010,2834,2684,2540,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Briscoe,,O,Red,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Briscoe,,O,Red,,17859,12598,9600,7844,6743,6016,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Castro,,O,Brazos,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Castro,,O,Red,,484,484,484,484,484,484,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Castro,,O,Brazos,,106971,71565,40493,24591,17282,13530,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Castro,,O,Red,,72957,47509,29706,19740,14409,11423,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Cochran,,O,Brazos,,118,118,118,118,118,118,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Cochran,,O,Colorado,,988,988,988,988,988,988,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Cochran,,O,Brazos,,20220,18297,17034,16204,15655,15283,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Cochran,,O,Colorado,,53771,43798,37231,32357,27977,24753,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Crosby,,O,Brazos,,4393,4393,4393,4393,4393,4393,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Crosby,,O,Red,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Crosby,,O,Brazos,,105148,72526,50976,38890,31952,27655,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Crosby,,O,Red,,2917,2776,2549,2149,1779,1504,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Dawson,,O,Brazos,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Dawson,,O,Colorado,,640,640,640,640,640,640,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Dawson,,O,Brazos,,1390,1294,1230,1187,1156,1134,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Dawson,,O,Colorado,,119946,97296,82962,74261,69106,65811,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Deaf Smith,,O,Canadian,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Deaf Smith,,O,Red,,5013,5013,5013,5013,5013,5013,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Deaf Smith,,O,Canadian,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Deaf Smith,,O,Red,,135383,95875,70425,55841,47249,41961,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Floyd,,O,Brazos,,3389,3389,3389,3389,3389,3389,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Floyd,,O,Red,,285,285,285,285,285,285,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Floyd,,O,Brazos,,73465,45024,32571,24708,20244,17492,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Floyd,,O,Red,,20488,20063,19734,19447,18988,18495,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Gaines,,O,Colorado,,880,880,880,880,880,880,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Gaines,,O,Colorado,,205486,177777,159523,147028,138157,131974,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Garza,,O,Brazos,,1038,1038,1038,1038,1038,1038,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Garza,,O,Colorado,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Garza,,O,Brazos,,13508,12402,11717,11263,10948,10721,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Garza,,O,Colorado,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Hale,,O,Brazos,,1244,1244,1244,1244,1244,1244,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Hale,,O,Red,,33,33,33,33,33,33,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Hale,,O,Brazos,,116240,74782,53039,40940,34150,30172,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Hale,,O,Red,,375,326,259,202,158,126,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Hockley,,O,Brazos,,1013,1013,1013,1013,1013,1013,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Hockley,,O,Colorado,,191,191,191,191,191,191,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Hockley,,O,Brazos,,84987,67316,58259,53255,50258,48358,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Hockley,,O,Colorado,,26800,14469,8147,5726,4624,4042,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Howard,,F,Colorado,,6770,6770,6770,6770,6770,6770,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Howard,,F,Colorado,,15631,14818,14365,14090,13915,13800,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Lamb,,O,Brazos,,1051,1051,1051,1051,1051,1051,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Lamb,,O,Brazos,,120172,77677,60088,52063,47868,45425,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Lubbock,,O,Brazos,,1236,1236,1236,1236,1236,1236,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Lubbock,,O,Brazos,,110472,100950,95478,91655,88877,86735,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Lynn,,O,Brazos,,901,901,901,901,901,901,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Lynn,,O,Colorado,,138,138,138,138,138,138,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Lynn,,O,Brazos,,82425,76194,71817,68689,66499,64962,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Lynn,,O,Colorado,,6343,5870,5216,4635,4208,3924,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Martin,,F,Colorado,,11449,11449,11449,11449,11449,11449,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Martin,,F,Colorado,,48293,43032,39019,36358,34521,33171,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Parmer,,O,Brazos,,3590,3590,3590,2585,2571,2565,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Parmer,,O,Red,,2617,2617,2617,2617,2617,2617,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Parmer,,O,Brazos,,51129,37132,28030,22549,19129,16878,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Parmer,,O,Red,,40896,26436,18805,15194,13161,11879,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Swisher,,O,Brazos,,29,29,29,29,29,29,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Swisher,,O,Red,,1767,1767,1767,1767,1767,1767,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Swisher,,O,Brazos,,11508,6845,4598,3421,2759,2360,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Swisher,,O,Red,,61899,41909,31289,25120,21213,18575,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Terry,,O,Brazos,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Terry,,O,Colorado,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Terry,,O,Brazos,,6825,6322,5998,5776,5612,5487,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Terry,,O,Colorado,,128053,101860,90192,84201,80731,78556,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Dockum,Dockum,,Yoakum,,O,Colorado,,0,0,0,0,0,0,GMA2_MAGsbyCounty_2021.pdf
+2,21-008,Ogallala and Edwards-Trinity (High Plains),Ogallala and Edwards-Trinity (High Plains),,Yoakum,,O,Colorado,,90983,70810,59346,53002,49187,46687,GMA2_MAGsbyCounty_2021.pdf
+3,21-009,Dockum,Dockum,,Crane,,F,Rio Grande,94,94,94,94,94,94,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Edwards-Trinity (Plateau) and Pecos Valley,Edwards-Trinity (Plateau) and Pecos Valley,,Crane,,F,Rio Grande,4991,4991,4991,4991,4991,4991,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Dockum,Dockum,,Loving,,F,Rio Grande,453,453,453,453,453,453,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Edwards-Trinity (Plateau) and Pecos Valley,Edwards-Trinity (Plateau) and Pecos Valley,,Loving,,F,Rio Grande,2982,2982,2982,2982,2982,2982,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Rustler,Rustler,,Loving,,F,Rio Grande,200,200,200,200,200,200,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Capitan Reef Complex,Capitan Reef Complex,,Pecos,,F,Rio Grande,4,4,4,4,4,4,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Dockum,Dockum,,Pecos,,F,Rio Grande,6142,6142,6142,6142,6142,6142,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Edwards-Trinity (Plateau) and Pecos Valley,Edwards-Trinity (Plateau) and Pecos Valley,,Pecos,,F,Rio Grande,122899,122899,122899,122899,122899,122899,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Rustler,Rustler,,Pecos,,F,Rio Grande,3,3,3,3,3,3,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Dockum,Dockum,,Reeves,,F,Rio Grande,2539,2539,2539,2539,2539,2539,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Edwards-Trinity (Plateau) and Pecos Valley,Edwards-Trinity (Plateau) and Pecos Valley,,Reeves,,F,Rio Grande,189744,189744,189744,189744,189744,189744,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Rustler,Rustler,,Reeves,,F,Rio Grande,2387,2387,2387,2387,2387,2387,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Capitan Reef Complex,Capitan Reef Complex,,Ward,,F,Rio Grande,103,103,103,103,103,103,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Dockum,Dockum,,Ward,,F,Rio Grande,2150,2150,2150,2150,2150,2150,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Edwards-Trinity (Plateau) and Pecos Valley,Edwards-Trinity (Plateau) and Pecos Valley,,Ward,,F,Rio Grande,49976,49976,49976,49976,49976,49976,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Rustler,Rustler,,Ward,,F,Rio Grande,0,0,0,0,0,0,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Capitan Reef Complex,Capitan Reef Complex,,Winkler,,F,Rio Grande,274,274,274,274,274,274,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Dockum,Dockum,,Winkler,,F,Colorado,13,13,13,13,13,13,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Dockum,Dockum,,Winkler,,F,Rio Grande,5987,5987,5987,5987,5987,5987,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Edwards-Trinity (Plateau) and Pecos Valley,Edwards-Trinity (Plateau) and Pecos Valley,,Winkler,,F,Rio Grande,49949,49949,49949,49949,49949,49949,,GMA3_MAGsbyCounty_2021.pdf
+3,21-009,Rustler,Rustler,,Winkler,,F,Rio Grande,0,0,0,0,0,0,,GMA3_MAGsbyCounty_2021.pdf
+4,21-010,Capitan Reef Complex,Capitan Reef Complex,,Brewster,,E,Rio Grande,583,583,583,583,583,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,Edwards-Trinity (Plateau),Edwards-Trinity (Plateau),,Brewster,,E,Rio Grande,1394,1394,1394,1394,1394,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,Igneous,Igneous,,Brewster,,E,Rio Grande,2587,2586,2583,2582,2582,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,Marathon,Marathon,,Brewster,,E,Rio Grande,7327,7327,7327,7327,7327,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,Capitan Reef Complex,Capitan Reef Complex,,Culberson,,E,Rio Grande,7580,7580,7580,7580,7580,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,Igneous,Igneous,,Culberson,,E,Rio Grande,99,99,99,99,99,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,West Texas Bolsons (Wild Horse and Lobo Flats),West Texas Bolsons,Wild Horse and Lobo Flats,Culberson,,E,Rio Grande,35750,35678,35601,35551,35509,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,Bone Spring-Victorio Peak,Bone Spring-Victorio Peak,,Hudspeth,,E,Rio Grande,101400,101400,101400,101400,101400,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,Igneous,Igneous,,Jeff Davis,,E,Rio Grande,4585,4585,4585,4585,4585,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,West Texas Bolsons (Ryan Flat),West Texas Bolsons,Ryan Flat,Jeff Davis,,E,Rio Grande,6056,6056,5989,5961,5942,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,Igneous,Igneous,,Presidio,,E,Rio Grande,4065,4065,4065,4065,4065,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,West Texas Bolsons (Presidio and Redford Bolsons),West Texas Bolsons,Presidio and Redford Bolsons,Presidio,,E,Rio Grande,7661,7661,7661,7661,7661,,,GMA4_MAGsbyCounty_2021.pdf
+4,21-010,West Texas Bolsons (Ryan Flat),West Texas Bolsons,Ryan Flat,Presidio,,E,Rio Grande,9113,8983,8835,8711,8642,,,GMA4_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 7),Seymour,Pod 7,Baylor,,B,Brazos,,1133,1136,1133,1136,1133,1136,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 7),Seymour,Pod 7,Baylor,,B,Red,,294,294,294,294,294,294,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 8),Seymour,Pod 8,Baylor,,B,Brazos,,5903,5532,5304,5163,5503,4292,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,Childress,,A,Red,,23510,23510,23510,23510,23510,23510,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 1),Seymour,Pod 1,Childress,,A,Red,,72,72,72,72,61,61,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 4),Seymour,Pod 4,Childress,,A,Red,,3173,3235,3235,3235,3235,3235,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,Collingsworth,,A,Red,,2054,2054,2054,2054,2054,2054,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 1),Seymour,Pod 1,Collingsworth,,A,Red,,31492,28579,27165,22334,22769,29639,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,Cottle,,B,Red,,11621,11621,11621,11621,11621,11621,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,Fisher,,G,Brazos,,12820,12820,12820,12820,12820,12820,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Dockum,Dockum,,Fisher,,G,Brazos,,79,79,79,79,79,79,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 11),Seymour,Pod 11,Fisher,,G,Brazos,,6132,6132,6472,6473,6131,5900,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,Foard,,B,Red,,6565,6565,6565,6565,6565,6565,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 4),Seymour,Pod 4,Foard,,B,Red,,3779,4209,6900,6628,2777,4049,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,Hall,,A,Red,,5840,5840,5840,5840,5840,5840,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 2),Seymour,Pod 2,Hall,,A,Red,,12307,14886,18417,20437,18417,15391,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 3),Seymour,Pod 3,Hall,,A,Red,,4444,4726,4444,5353,6178,4726,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,Hardeman,,B,Red,,8465,8465,8465,8465,8465,8465,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 4),Seymour,Pod 4,Hardeman,,B,Red,,14209,20002,18689,21116,34037,26577,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 7),Seymour,Pod 7,Haskell,,G,Brazos,,41638,41752,41638,41752,41638,41752,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,King,,B,Brazos,,0,0,0,0,0,0,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Blaine,Blaine,,King,,B,Red,,49,49,49,49,49,49,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 6),Seymour,Pod 6,Knox,,G,Red,,998,510,888,3445,1331,1095,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 7),Seymour,Pod 7,Knox,,G,Brazos,,25629,25699,25629,25699,25629,25699,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 7),Seymour,Pod 7,Knox,,G,Red,,13,13,13,13,13,13,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Dockum,Dockum,,Motley,,O,Red,,93,92,92,92,92,92,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Ogallala,Ogallala,,Motley,,O,Red,,409,409,409,409,409,409,GMA6_MAGsbyCounty_2021.pdf
+6,21-011,Seymour (Pod 3),Seymour,Pod 3,Motley,,O,Red,,6679,4830,4830,3961,3961,4830,GMA6_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Coke,,F,Colorado,,997,997,997,997,997,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Hickory,Hickory,,Concho,,F,Colorado,,27,27,27,27,27,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Crockett,,F,Colorado,,20,20,20,20,20,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Crockett,,F,Rio Grande,,5427,5427,5427,5427,5427,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Ector,,F,Colorado,,4925,4925,4925,4925,4925,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Ector,,F,Rio Grande,,617,617,617,617,617,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Edwards,,J,Colorado,,2305,2305,2305,2305,2305,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Edwards,,J,Nueces,,1631,1631,1631,1631,1631,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Edwards,,J,Rio Grande,,1740,1740,1740,1740,1740,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Gillespie,,K,Colorado,,4843,4843,4843,4843,4843,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Gillespie,,K,Guadalupe,,136,136,136,136,136,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Ellenburger-San Saba,Ellenburger-San Saba,,Gillespie,,K,Colorado,,6294,6294,6294,6294,6294,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Hickory,Hickory,,Gillespie,,K,Colorado,,1751,1751,1751,1751,1751,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Glasscock,,F,Colorado,,65186,65186,65186,65186,65186,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Ogallala,Ogallala,,Glasscock,,F,Colorado,,7673,7372,7058,6803,6570,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Irion,,F,Colorado,,3289,3289,3289,3289,3289,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Kimble,,F,Colorado,,1386,1386,1386,1386,1386,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Ellenburger-San Saba,Ellenburger-San Saba,,Kimble,,F,Colorado,,521,521,521,521,521,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Hickory,Hickory,,Kimble,,F,Colorado,,165,165,165,165,165,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Kinney,,J,Nueces,,12,12,12,12,12,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Kinney,,J,Rio Grande,,70329,70329,70329,70329,70329,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Ellenburger-San Saba,Ellenburger-San Saba,,Mason,,F,Colorado,,3237,3237,3237,3237,3237,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Hickory,Hickory,,Mason,,F,Colorado,,13212,13212,13212,13212,13212,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Ellenburger-San Saba,Ellenburger-San Saba,,McCulloch,,F,Colorado,,4364,4364,4364,4364,4364,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Hickory,Hickory,,McCulloch,,F,Colorado,,24377,24377,24377,24377,24377,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Menard,,F,Colorado,,2597,2597,2597,2597,2597,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Ellenburger-San Saba,Ellenburger-San Saba,,Menard,,F,Colorado,,309,309,309,309,309,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Hickory,Hickory,,Menard,,F,Colorado,,2725,2725,2725,2725,2725,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Midland,,F,Colorado,,23233,23233,23233,23233,23233,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Capitan Reef Complex,Capitan Reef Complex,,Pecos,,F,Rio Grande,,26164,26164,26164,26164,26164,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Dockum,Dockum,,Pecos,,F,Rio Grande,,2022,2022,2022,2022,2022,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Pecos,,F,Rio Grande,,117309,117309,117309,117309,117309,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Rustler,Rustler,,Pecos,,F,Rio Grande,,7040,7040,7040,7040,7040,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Dockum,Dockum,,Reagan,,F,Colorado,,302,302,302,302,302,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Dockum,Dockum,,Reagan,,F,Rio Grande,,0,0,0,0,0,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Reagan,,F,Colorado,,68205,68205,68205,68205,68205,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Reagan,,F,Rio Grande,,28,28,28,28,28,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Real,,J,Colorado,,277,277,277,277,277,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Real,,J,Guadalupe,,3,3,3,3,3,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Real,,J,Nueces,,7243,7243,7243,7243,7243,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Ellenburger-San Saba,Ellenburger-San Saba,,San Saba,,K,Colorado,,7890,7890,7890,7890,7890,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,Hickory,Hickory,,San Saba,,K,Colorado,,7680,7680,7680,7680,7680,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Schleicher,,F,Colorado,,6403,6403,6403,6403,6403,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Schleicher,,F,Rio Grande,,1631,1631,1631,1631,1631,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Sterling,,F,Colorado,,2495,2495,2495,2495,2495,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Sutton,,F,Colorado,,388,388,388,388,388,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Sutton,,F,Rio Grande,,6022,6022,6022,6022,6022,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Taylor,,G,Brazos,,331,331,331,331,331,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Taylor,,G,Colorado,,158,158,158,158,158,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Terrell,,E,Rio Grande,,1420,1420,1420,1420,1420,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Upton,,F,Colorado,,21243,21243,21243,21243,21243,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Upton,,F,Rio Grande,,1126,1126,1126,1126,1126,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Uvalde,,L,Nueces,,1993,1993,1993,1993,1993,,GMA7_MAGsbyCounty_2021.pdf
+7,21-012,"Edwards-Trinity (Plateau), Pecos Valley, and Trinity","Edwards-Trinity (Plateau), Pecos Valley, and Trinity",,Val Verde,,J,Rio Grande,,50000,50000,50000,50000,50000,,GMA7_MAGsbyCounty_2021.pdf
+8,21-013,Edwards (Balcones Fault Zone),Edwards (Balcones Fault Zone),,Bell,,G,Brazos,,6469,6469,6469,6469,6469,6469,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Bell,,G,Brazos,,275,275,275,275,275,275,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Bell,,G,Brazos,,1100,1100,1100,1100,1100,1100,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Bell,,G,Brazos,,7900,7900,7900,7900,7900,7900,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Bell,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Bell,,G,Brazos,,9000,9000,9000,9000,9000,9000,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Bosque,,G,Brazos,,729,729,729,729,729,729,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Bosque,,G,Brazos,,3837,3837,3837,3837,3837,3837,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Bosque,,G,Brazos,,3765,3765,3765,3765,3765,3765,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Bosque,,G,Brazos,,357,357,357,357,357,357,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Bosque,,G,Brazos,,7683,7683,7683,7683,7683,7683,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Ellenburger-San Saba,Ellenburger-San Saba,,Brown,,F,Colorado,,131,131,131,131,131,131,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Hickory,Hickory,,Brown,,F,Colorado,,12,12,12,12,12,12,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Marble Falls,Marble Falls,,Brown,,F,Colorado,,25,25,25,25,25,25,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Brown,,F,Brazos,,48,48,48,48,48,48,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Brown,,F,Colorado,,995,995,995,995,995,995,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Brown,,F,Colorado,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Brown,,F,Colorado,,4,4,4,4,4,4,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Brown,,F,Brazos,,3,3,3,3,3,3,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Brown,,F,Colorado,,343,343,343,343,343,343,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Brown,,F,Brazos,,3,3,3,3,3,3,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Brown,,F,Colorado,,381,381,381,381,381,381,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Ellenburger-San Saba,Ellenburger-San Saba,,Burnet,,K,Brazos,,3825,3825,3825,3825,3825,3825,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Ellenburger-San Saba,Ellenburger-San Saba,,Burnet,,K,Colorado,,7010,7010,7010,7010,7010,7010,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Hickory,Hickory,,Burnet,,K,Brazos,,1237,1237,1237,1237,1237,1237,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Hickory,Hickory,,Burnet,,K,Colorado,,2178,2178,2178,2178,2178,2178,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Marble Falls,Marble Falls,,Burnet,,K,Brazos,,1384,1384,1384,1384,1384,1384,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Marble Falls,Marble Falls,,Burnet,,K,Colorado,,1354,1354,1354,1354,1354,1354,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Burnet,,K,Brazos,,66,66,66,66,66,66,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Burnet,,K,Colorado,,82,82,82,82,82,82,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Burnet,,K,Brazos,,2477,2477,2477,2477,2477,2477,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Burnet,,K,Colorado,,186,186,186,186,186,186,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Burnet,,K,Brazos,,659,659,659,659,659,659,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Burnet,,K,Colorado,,224,224,224,224,224,224,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Burnet,,K,Brazos,,3297,3297,3297,3297,3297,3297,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Burnet,,K,Colorado,,445,445,445,445,445,445,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Callahan,,G,Brazos,,443,443,443,443,443,443,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Callahan,,G,Colorado,,1283,1283,1283,1283,1283,1283,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Collin,,C,Trinity,,1962,1962,1962,1962,1962,1962,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Collin,,C,Sabine,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Collin,,C,Trinity,,83,83,83,83,83,83,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Collin,,C,Sabine,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Collin,,C,Trinity,,1548,1548,1548,1548,1548,1548,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Collin,,C,Sabine,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Collin,,C,Trinity,,2202,2202,2202,2202,2202,2202,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Collin,,C,Sabine,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Collin,,C,Trinity,,4254,4254,4254,4254,4254,4254,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Comanche,,G,Brazos,,5843,5843,5843,5843,5843,5843,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Comanche,,G,Brazos,,22,22,22,22,22,22,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Comanche,,G,Colorado,,18,18,18,18,18,18,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Comanche,,G,Brazos,,180,180,180,180,180,180,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Comanche,,G,Colorado,,24,24,24,24,24,24,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Comanche,,G,Brazos,,5863,5863,5863,5863,5863,5863,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Comanche,,G,Colorado,,6,6,6,6,6,6,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Comanche,,G,Brazos,,6115,6115,6115,6115,6115,6115,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Comanche,,G,Colorado,,49,49,49,49,49,49,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Cooke,,C,Red,,2186,2186,2186,2186,2186,2186,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Cooke,,C,Trinity,,8335,8335,8335,8335,8335,8335,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Cooke,,C,Red,,262,262,262,262,262,262,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Cooke,,C,Trinity,,539,539,539,539,539,539,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Coryell,,G,Brazos,,120,120,120,120,120,120,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Coryell,,G,Brazos,,2197,2197,2197,2197,2197,2197,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Coryell,,G,Brazos,,2163,2163,2163,2163,2163,2163,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Coryell,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Coryell,,G,Brazos,,4374,4374,4374,4374,4374,4374,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Dallas,,C,Trinity,,131,131,131,131,131,131,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Dallas,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Dallas,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Dallas,,C,Trinity,,359,359,359,359,359,359,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Dallas,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Dallas,,C,Trinity,,3201,3201,3201,3201,3201,3201,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Dallas,,C,Trinity,,2798,2798,2798,2798,2798,2798,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Delta,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Delta,,D,Sulphur,,56,56,56,56,56,56,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Delta,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Denton,,C,Trinity,,16557,16557,16557,16557,16557,16557,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Denton,,C,Trinity,,339,339,339,339,339,339,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Denton,,C,Trinity,,4823,4823,4823,4823,4823,4823,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Denton,,C,Trinity,,8372,8372,8372,8372,8372,8372,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Denton,,C,Trinity,,3609,3609,3609,3609,3609,3609,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Eastland,,G,Brazos,,5184,5184,5184,5184,5184,5184,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Eastland,,G,Colorado,,552,552,552,552,552,552,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Ellis,,C,Trinity,,50,50,50,50,50,50,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Ellis,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Ellis,,C,Trinity,,5545,5545,5545,5545,5545,5545,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Ellis,,C,Trinity,,442,442,442,442,442,442,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Ellis,,C,Trinity,,5676,5676,5676,5676,5676,5676,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Ellis,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Ellis,,C,Trinity,,2074,2074,2074,2074,2074,2074,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Erath,,G,Brazos,,2627,2627,2627,2627,2627,2627,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Erath,,G,Brazos,,1078,1078,1078,1078,1078,1078,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Erath,,G,Brazos,,5141,5141,5141,5141,5141,5141,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Erath,,G,Brazos,,6387,6387,6387,6387,6387,6387,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Erath,,G,Brazos,,61,61,61,61,61,61,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Erath,,G,Brazos,,11824,11824,11824,11824,11824,11824,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Erath,,G,Brazos,,5017,5017,5017,5017,5017,5017,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Falls,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Falls,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Falls,,G,Brazos,,1435,1435,1435,1435,1435,1435,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Falls,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Falls,,G,Brazos,,1435,1435,1435,1435,1435,1435,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Fannin,,C,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Fannin,,C,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Fannin,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Fannin,,C,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Fannin,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Fannin,,C,Sulphur,,2088,2088,2088,2088,2088,2088,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Fannin,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Fannin,,C,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Fannin,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Fannin,,C,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Fannin,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Fannin,,C,Red,,3547,3547,3547,3547,3547,3547,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Fannin,,C,Sulphur,,550,550,550,550,550,550,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Fannin,,C,Trinity,,827,827,827,827,827,827,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Grayson,,C,Red,,6665,6665,6665,6665,6665,6665,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Grayson,,C,Trinity,,4051,4051,4051,4051,4051,4051,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Grayson,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Grayson,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Grayson,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Grayson,,C,Red,,5603,5603,5603,5603,5603,5603,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Grayson,,C,Trinity,,1923,1923,1923,1923,1923,1923,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Hamilton,,G,Brazos,,218,218,218,218,218,218,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Hamilton,,G,Brazos,,1672,1672,1672,1672,1672,1672,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Hamilton,,G,Brazos,,385,385,385,385,385,385,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Hamilton,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Hamilton,,G,Brazos,,2209,2209,2209,2209,2209,2209,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Hill,,G,Brazos,,114,114,114,114,114,114,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Hill,,G,Trinity,,1,1,1,1,1,1,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Hill,,G,Brazos,,25,25,25,25,25,25,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Hill,,G,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Hill,,G,Brazos,,3330,3330,3330,3330,3330,3330,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Hill,,G,Trinity,,280,280,280,280,280,280,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Hill,,G,Brazos,,347,347,347,347,347,347,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Hill,,G,Trinity,,5,5,5,5,5,5,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Hill,,G,Brazos,,4404,4404,4404,4404,4404,4404,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Hill,,G,Trinity,,281,281,281,281,281,281,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Hill,,G,Brazos,,284,284,284,284,284,284,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Hill,,G,Trinity,,302,302,302,302,302,302,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose - downdip),Trinity,Glen Rose - downdip,Hood,,G,Brazos,,100,100,100,100,100,100,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose - downdip),Trinity,Glen Rose - downdip,Hood,,G,Trinity,,24,24,24,24,24,24,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose - outcrop),Trinity,Glen Rose - outcrop,Hood,,G,Brazos,,790,790,790,790,790,790,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Hood,,G,Brazos,,50,50,50,50,50,50,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Hood,,G,Brazos,,72,72,72,72,72,72,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy - outcrop),Trinity,Paluxy - outcrop,Hood,,G,Brazos,,159,159,159,159,159,159,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy - outcrop),Trinity,Paluxy - outcrop,Hood,,G,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Hood,,G,Brazos,,122,122,122,122,122,122,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains - downdip),Trinity,Twin Mountains - downdip,Hood,,G,Brazos,,10594,10594,10594,10594,10594,10594,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains - downdip),Trinity,Twin Mountains - downdip,Hood,,G,Trinity,,26,26,26,26,26,26,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains - outcrop),Trinity,Twin Mountains - outcrop,Hood,,G,Brazos,,5024,5024,5024,5024,5024,5024,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Hunt,,D,Sabine,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Hunt,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Hunt,,D,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Hunt,,D,Sabine,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Hunt,,D,Sulphur,,3,3,3,3,3,3,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Hunt,,D,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Hunt,,D,Sabine,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Hunt,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Hunt,,D,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Hunt,,D,Sabine,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Hunt,,D,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Hunt,,D,Sabine,,268,268,268,268,268,268,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Hunt,,D,Sulphur,,165,165,165,165,165,165,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Hunt,,D,Trinity,,330,330,330,330,330,330,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Johnson,,G,Brazos,,951,951,951,951,951,951,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Johnson,,G,Trinity,,682,682,682,682,682,682,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Johnson,,G,Brazos,,68,68,68,68,68,68,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Johnson,,G,Trinity,,51,51,51,51,51,51,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Johnson,,G,Brazos,,1442,1442,1442,1442,1442,1442,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Johnson,,G,Trinity,,2809,2809,2809,2809,2809,2809,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Johnson,,G,Brazos,,878,878,878,878,878,878,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Johnson,,G,Trinity,,1563,1563,1563,1563,1563,1563,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Johnson,,G,Brazos,,1581,1581,1581,1581,1581,1581,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Johnson,,G,Trinity,,2891,2891,2891,2891,2891,2891,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Johnson,,G,Brazos,,127,127,127,127,127,127,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Johnson,,G,Trinity,,152,152,152,152,152,152,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Johnson,,G,Brazos,,24,24,24,24,24,24,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Johnson,,G,Trinity,,1957,1957,1957,1957,1957,1957,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Kaufman,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Kaufman,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Kaufman,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Kaufman,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Kaufman,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Kaufman,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Kaufman,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Lamar,,D,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Lamar,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Lamar,,D,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Lamar,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Lamar,,D,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Lamar,,D,Sulphur,,8,8,8,8,8,8,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Lamar,,D,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Lamar,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Lamar,,D,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Lamar,,D,Sulphur,,49,49,49,49,49,49,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Ellenburger-San Saba,Ellenburger-San Saba,,Lampasas,,G,Brazos,,1681,1681,1681,1681,1681,1681,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Ellenburger-San Saba,Ellenburger-San Saba,,Lampasas,,G,Colorado,,914,914,914,914,914,914,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Hickory,Hickory,,Lampasas,,G,Brazos,,79,79,79,79,79,79,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Hickory,Hickory,,Lampasas,,G,Colorado,,34,34,34,34,34,34,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Marble Falls,Marble Falls,,Lampasas,,G,Brazos,,1954,1954,1954,1954,1954,1954,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Marble Falls,Marble Falls,,Lampasas,,G,Colorado,,885,885,885,885,885,885,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Lampasas,,G,Brazos,,68,68,68,68,68,68,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Lampasas,,G,Brazos,,712,712,712,712,712,712,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Lampasas,,G,Colorado,,1,1,1,1,1,1,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Lampasas,,G,Brazos,,785,785,785,785,785,785,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Lampasas,,G,Colorado,,65,65,65,65,65,65,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Lampasas,,G,Brazos,,1525,1525,1525,1525,1525,1525,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Lampasas,,G,Colorado,,68,68,68,68,68,68,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Limestone,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Limestone,,G,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Limestone,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Limestone,,G,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Limestone,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Limestone,,G,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Limestone,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Limestone,,G,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Limestone,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Limestone,,G,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,McLennan,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,McLennan,,G,Brazos,,4701,4701,4701,4701,4701,4701,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,McLennan,,G,Brazos,,15948,15948,15948,15948,15948,15948,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,McLennan,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,McLennan,,G,Brazos,,20649,20649,20649,20649,20649,20649,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,McLennan,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Milam,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Milam,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Milam,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Milam,,G,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Ellenburger-San Saba,Ellenburger-San Saba,,Mills,,K,Brazos,,93,93,93,93,93,93,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Ellenburger-San Saba,Ellenburger-San Saba,,Mills,,K,Colorado,,406,406,406,406,406,406,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Hickory,Hickory,,Mills,,K,Brazos,,7,7,7,7,7,7,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Hickory,Hickory,,Mills,,K,Colorado,,29,29,29,29,29,29,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Marble Falls,Marble Falls,,Mills,,K,Brazos,,1,1,1,1,1,1,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Marble Falls,Marble Falls,,Mills,,K,Colorado,,24,24,24,24,24,24,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Mills,,K,Brazos,,96,96,96,96,96,96,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Mills,,K,Colorado,,93,93,93,93,93,93,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Mills,,K,Brazos,,172,172,172,172,172,172,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Mills,,K,Colorado,,435,435,435,435,435,435,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Mills,,K,Brazos,,375,375,375,375,375,375,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Mills,,K,Colorado,,1081,1081,1081,1081,1081,1081,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Mills,,K,Brazos,,6,6,6,6,6,6,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Mills,,K,Colorado,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Mills,,K,Brazos,,704,704,704,704,704,704,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Mills,,K,Colorado,,1560,1560,1560,1560,1560,1560,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers - outcrop),Trinity,Antlers - outcrop,Montague,,B,Red,,238,238,238,238,238,238,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers - outcrop),Trinity,Antlers - outcrop,Montague,,B,Trinity,,5866,5866,5866,5866,5866,5866,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Navarro,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Navarro,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Navarro,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Navarro,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Navarro,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Navarro,,C,Trinity,,68,68,68,68,68,68,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers - outcrop),Trinity,Antlers - outcrop,Parker,,C,Brazos,,247,247,247,247,247,247,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers - outcrop),Trinity,Antlers - outcrop,Parker,,C,Trinity,,2642,2642,2642,2642,2642,2642,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose - downdip),Trinity,Glen Rose - downdip,Parker,,C,Brazos,,11,11,11,11,11,11,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose - downdip),Trinity,Glen Rose - downdip,Parker,,C,Trinity,,1395,1395,1395,1395,1395,1395,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose - outcrop),Trinity,Glen Rose - outcrop,Parker,,C,Brazos,,140,140,140,140,140,140,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose - outcrop),Trinity,Glen Rose - outcrop,Parker,,C,Trinity,,3545,3545,3545,3545,3545,3545,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy - downdip),Trinity,Paluxy - downdip,Parker,,C,Trinity,,50,50,50,50,50,50,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy - outcrop),Trinity,Paluxy - outcrop,Parker,,C,Brazos,,34,34,34,34,34,34,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy - outcrop),Trinity,Paluxy - outcrop,Parker,,C,Trinity,,2575,2575,2575,2575,2575,2575,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains - downdip),Trinity,Twin Mountains - downdip,Parker,,C,Brazos,,942,942,942,942,942,942,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains - downdip),Trinity,Twin Mountains - downdip,Parker,,C,Trinity,,1586,1586,1586,1586,1586,1586,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains - outcrop),Trinity,Twin Mountains - outcrop,Parker,,C,Brazos,,1282,1282,1282,1282,1282,1282,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Red River,,D,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Red River,,D,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Red River,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Red River,,D,Red,,52,52,52,52,52,52,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Red River,,D,Sulphur,,125,125,125,125,125,125,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Red River,,D,Red,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Red River,,D,Sulphur,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Red River,,D,Red,,2,2,2,2,2,2,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Rockwall,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Rockwall,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Rockwall,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Rockwall,,C,Trinity,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Somervell,,G,Brazos,,146,146,146,146,146,146,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Somervell,,G,Brazos,,217,217,217,217,217,217,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Somervell,,G,Brazos,,930,930,930,930,930,930,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Somervell,,G,Brazos,,14,14,14,14,14,14,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Somervell,,G,Brazos,,1763,1763,1763,1763,1763,1763,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Somervell,,G,Brazos,,65,65,65,65,65,65,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Tarrant,,C,Trinity,,1248,1248,1248,1248,1248,1248,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Tarrant,,C,Trinity,,793,793,793,793,793,793,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Paluxy),Trinity,Paluxy,Tarrant,,C,Trinity,,8963,8963,8963,8963,8963,8963,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Twin Mountains),Trinity,Twin Mountains,Tarrant,,C,Trinity,,6922,6922,6922,6922,6922,6922,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Woodbine,Woodbine,,Tarrant,,C,Trinity,,1139,1139,1139,1139,1139,1139,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Taylor,,G,Brazos,,5,5,5,5,5,5,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers),Trinity,Antlers,Taylor,,G,Colorado,,9,9,9,9,9,9,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Edwards (Balcones Fault Zone),Edwards (Balcones Fault Zone),,Travis,,K,Brazos,,275,275,275,275,275,275,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Edwards (Balcones Fault Zone),Edwards (Balcones Fault Zone),,Travis,,K,Colorado,,4962,4962,4962,4962,4962,4962,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Travis,,K,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Travis,,K,Colorado,,100,100,100,100,100,100,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Travis,,K,Brazos,,1,1,1,1,1,1,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Travis,,K,Colorado,,2268,2268,2268,2268,2268,2268,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Travis,,K,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Travis,,K,Colorado,,4185,4185,4185,4185,4185,4185,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Travis,,K,Brazos,,1,1,1,1,1,1,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Travis,,K,Colorado,,6642,6642,6642,6642,6642,6642,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Edwards (Balcones Fault Zone),Edwards (Balcones Fault Zone),,Williamson,,G,Brazos,,3351,3351,3351,3351,3351,3351,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Edwards (Balcones Fault Zone),Edwards (Balcones Fault Zone),,Williamson,,G,Colorado,,101,101,101,101,101,101,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Edwards (Balcones Fault Zone),Edwards (Balcones Fault Zone),,Williamson,,K,Brazos,,6,6,6,6,6,6,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Edwards (Balcones Fault Zone),Edwards (Balcones Fault Zone),,Williamson,,K,Colorado,,4,4,4,4,4,4,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Williamson,,G,Brazos,,135,135,135,135,135,135,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Williamson,,G,Colorado,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Williamson,,K,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Glen Rose),Trinity,Glen Rose,Williamson,,K,Colorado,,15,15,15,15,15,15,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Williamson,,G,Brazos,,1599,1599,1599,1599,1599,1599,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Williamson,,G,Colorado,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Williamson,,K,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hensell),Trinity,Hensell,Williamson,,K,Colorado,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Williamson,,G,Brazos,,1746,1746,1746,1746,1746,1746,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Williamson,,G,Colorado,,5,5,5,5,5,5,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Williamson,,K,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Hosston),Trinity,Hosston,Williamson,,K,Colorado,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Williamson,,G,Brazos,,3543,3543,3543,3543,3543,3543,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Williamson,,G,Colorado,,5,5,5,5,5,5,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Williamson,,K,Brazos,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Travis Peak),Trinity,Travis Peak,Williamson,,K,Colorado,,0,0,0,0,0,0,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers - downdip),Trinity,Antlers - downdip,Wise,,C,Trinity,,2439,2439,2439,2439,2439,2439,GMA8_MAGsbyCounty_2021.pdf
+8,21-013,Trinity (Antlers - outcrop),Trinity,Antlers - outcrop,Wise,,C,Trinity,,9013,9013,9013,9013,9013,9013,GMA8_MAGsbyCounty_2021.pdf
+9,21-014,Edwards Group of the Edwards-Trinity (Plateau),Edwards-Trinity (Plateau),Edwards Group,Bandera,,J,Guadalupe,,81,81,81,81,81,81,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Edwards Group of the Edwards-Trinity (Plateau),Edwards-Trinity (Plateau),Edwards Group,Bandera,,J,Nueces,,38,38,38,38,38,38,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Edwards Group of the Edwards-Trinity (Plateau),Edwards-Trinity (Plateau),Edwards Group,Bandera,,J,San Antonio,,1890,1890,1890,1890,1890,1890,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Bandera,,J,Guadalupe,,76,76,76,76,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Bandera,,J,Nueces,,903,903,903,903,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Bandera,,J,San Antonio,,6305,6305,6305,6305,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Bexar,,L,San Antonio,,24856,24856,24856,24856,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Blanco,,K,Colorado,,1322,1322,1322,1322,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Blanco,,K,Guadalupe,,1251,1251,1251,1251,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Comal,,L,Guadalupe,,6252,6252,6252,6252,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Comal,,L,San Antonio,,3269,3269,3269,3269,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Hays,,K,Colorado,,4707,4706,4706,4706,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Hays,,L,Guadalupe,,4364,4364,4364,4364,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Edwards Group of the Edwards-Trinity (Plateau),Edwards-Trinity (Plateau),Edwards Group,Kendall,,L,Colorado,,69,69,69,69,69,69,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Edwards Group of the Edwards-Trinity (Plateau),Edwards-Trinity (Plateau),Edwards Group,Kendall,,L,Guadalupe,,130,130,130,130,130,130,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Ellenberger-San Saba,Ellenburger-San Saba,,Kendall,,L,Colorado,,9,9,9,9,9,9,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Ellenberger-San Saba,Ellenburger-San Saba,,Kendall,,L,Guadalupe,,53,54,53,54,53,54,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Hickory,Hickory,,Kendall,,L,Colorado,,12,12,12,12,12,12,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Hickory,Hickory,,Kendall,,L,Guadalupe,,128,128,128,128,128,128,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Kendall,,L,Colorado,,135,135,135,135,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Kendall,,L,Guadalupe,,6028,6028,6028,6028,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Kendall,,L,San Antonio,,4976,4976,4976,4976,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Kerr,,J,Colorado,,318,318,318,318,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Kerr,,J,Guadalupe,,14056,13767,13450,13434,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Kerr,,J,Nueces,,0,0,0,0,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Kerr,,J,San Antonio,,471,471,471,471,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Medina,,L,Nueces,,1575,1575,1575,1575,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Medina,,L,San Antonio,,765,765,765,765,,,GMA9_MAGsbyCounty_2021.pdf
+9,21-014,Trinity,Trinity,,Travis,,K,Colorado,,8542,8530,8515,8485,,,GMA9_MAGsbyCounty_2021.pdf
+10,21-015,Saline Edwards (BFZ),Saline Edwards (Balcones Fault Zone),,Caldwell,,L,Colorado,,455,455,455,455,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Saline Edwards (BFZ),Saline Edwards (Balcones Fault Zone),,Caldwell,,L,Guadalupe,,955,955,955,955,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Caldwell,,L,Guadalupe,,10,10,10,10,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Comal,,L,Guadalupe,,31178,31178,31178,31178,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Comal,,L,San Antonio,,2389,2389,2389,2389,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Guadalupe,,L,Guadalupe,,75,75,75,75,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Guadalupe,,L,San Antonio,,585,585,585,585,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Edwards (BFZ),Edwards (Balcones Fault Zone),,Hays,,K,Colorado,,7037,7037,7037,7037,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Edwards (BFZ),Edwards (Balcones Fault Zone),,Hays,,K,Colorado,,2292,2292,2292,2292,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Edwards (BFZ),Edwards (Balcones Fault Zone),,Hays,,L,Guadalupe,,942,942,942,942,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Edwards (BFZ),Edwards (Balcones Fault Zone),,Hays,,L,Guadalupe,,307,307,307,307,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Saline Edwards (BFZ),Saline Edwards (Balcones Fault Zone),,Hays,,K,Colorado,,66,66,66,66,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Saline Edwards (BFZ),Saline Edwards (Balcones Fault Zone),,Hays,,L,Guadalupe,,1707,1707,1707,1707,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Hays,,K,Colorado,,1181,1181,1181,1181,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Hays,,L,Guadalupe,,2747,2747,2747,2747,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Edwards (BFZ),Edwards (Balcones Fault Zone),,Kinney,,J,Nueces,,6319,6319,6319,6319,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Edwards (BFZ),Edwards (Balcones Fault Zone),,Kinney,,J,Rio Grande,,2,2,2,2,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Medina,,L,Nueces,,5433,5433,5433,5433,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Medina,,L,San Antonio,,1229,1229,1229,1229,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Edwards (BFZ),Edwards (Balcones Fault Zone),,Travis,,K,Colorado,,3578,3578,3578,3578,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Edwards (BFZ),Edwards (Balcones Fault Zone),,Travis,,K,Colorado,,1166,1166,1166,1166,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Saline Edwards (BFZ),Saline Edwards (Balcones Fault Zone),,Travis,,K,Colorado,,5199,5199,5199,5199,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Saline Edwards (BFZ),Saline Edwards (Balcones Fault Zone),,Travis,,K,Guadalupe,,290,290,290,290,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Travis,,K,Colorado,,777,777,777,777,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Travis,,K,Guadalupe,,8,8,8,8,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Austin Chalk,Austin Chalk,,Uvalde,,L,Nueces,,2935,2935,2935,2935,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Buda Limestone,Buda Limestone,,Uvalde,,L,Nueces,,758,758,758,758,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Leona Gravel,Leona Gravel,,Uvalde,,L,Nueces,,9385,9385,9385,9385,,,GMA10_MAGsbyCounty_2021.pdf
+10,21-015,Trinity,Trinity,,Uvalde,,L,Nueces,,791,791,791,791,,,GMA10_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Anderson,,I,Neches,21958,21958,21958,21958,21958,21958,21958,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Anderson,,I,Trinity,5066,5066,5066,5066,5066,5066,5066,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Anderson,,I,Neches,11489,11489,11489,11488,11488,11488,11488,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Anderson,,I,Trinity,5102,5102,5102,5102,5102,5102,5102,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Anderson,,I,Neches,109,109,109,109,109,109,109,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Anderson,,I,Trinity,198,198,198,198,198,198,198,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Angelina,,I,Neches,27611,27611,27611,27611,27611,27611,27611,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Angelina,,I,Neches,1095,1095,1095,1095,1095,1095,1095,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Angelina,,I,Neches,390,390,390,390,390,390,390,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Bowie,,D,Sulphur,9645,9645,9645,9645,9645,9645,9645,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Camp,,D,Cypress,3862,3862,3862,3862,3862,3862,3862,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Camp,,D,Cypress,1594,1594,1594,1594,1594,1594,1594,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Cass,,D,Cypress,12865,12865,12865,12865,12865,12865,12865,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Cass,,D,Sulphur,777,777,777,777,777,777,777,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Cass,,D,Cypress,15855,15855,15855,15855,15855,15855,15855,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Cass,,D,Sulphur,624,624,624,624,624,624,624,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Cass,,D,Cypress,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Cherokee,,I,Neches,15241,15241,15241,15241,15241,15241,15241,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Cherokee,,I,Neches,8812,8812,8812,8812,8812,8812,8812,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Cherokee,,I,Neches,352,352,352,352,352,352,352,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Franklin,,D,Cypress,5334,5334,5334,5334,5334,5334,5334,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Franklin,,D,Sulphur,398,398,398,398,398,398,398,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Gregg,,D,Cypress,726,726,726,726,726,726,726,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Gregg,,D,Sabine,5346,5346,5346,5346,5346,5346,5346,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Gregg,,D,Cypress,456,456,456,456,456,456,456,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Gregg,,D,Sabine,2056,2056,2056,2056,2056,2056,2056,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Harrison,,D,Cypress,4636,4636,4636,4636,4636,4636,4636,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Harrison,,D,Sabine,4460,4460,4460,4460,4460,4460,4460,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Harrison,,D,Cypress,2976,2976,2976,2976,2976,2976,2976,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Harrison,,D,Sabine,561,561,561,561,561,561,561,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Henderson,,C,Trinity,3226,3226,3226,3226,3226,3226,3226,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Henderson,,I,Neches,3996,3996,3996,3996,3996,3996,3996,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Henderson,,C,Trinity,154,154,154,154,154,154,154,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Henderson,,I,Neches,10516,10516,10516,10516,10516,10516,10516,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Hopkins,,D,Cypress,309,309,309,309,309,309,309,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Hopkins,,D,Sabine,2426,2426,2426,2426,2426,2426,2426,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Hopkins,,D,Sulphur,2017,2017,2017,2017,2017,2017,2017,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Houston,,I,Neches,1721,1721,1721,1721,1721,1721,1721,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Houston,,I,Trinity,634,634,634,634,634,634,634,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Houston,,I,Neches,2080,2080,2080,2080,2080,2080,2080,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Houston,,I,Trinity,216,216,216,216,216,216,216,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Houston,,I,Neches,505,505,505,505,505,505,505,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Houston,,I,Trinity,977,977,977,977,977,977,977,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Marion,,D,Cypress,1966,1966,1966,1966,1966,1966,1966,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Marion,,D,Cypress,7389,7389,7389,7389,7389,7389,7389,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Marion,,D,Cypress,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Morris,,D,Cypress,2156,2156,2156,2156,2156,2156,2156,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Morris,,D,Sulphur,415,415,415,415,415,415,415,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Morris,,D,Cypress,3278,3278,3278,3278,3278,3278,3278,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Nacogdoches,,I,Neches,20859,20859,20859,20859,20859,20859,20859,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Nacogdoches,,I,Neches,2946,2946,2946,2946,2946,2946,2946,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Nacogdoches,,I,Neches,362,362,362,362,362,362,362,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Panola,,I,Cypress,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Panola,,I,Sabine,4999,4999,4999,4999,4999,4999,4999,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Rains,,D,Sabine,1411,1411,1411,1411,1411,1411,1411,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Rusk,,I,Neches,7111,7111,7111,7111,7111,7111,7111,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Rusk,,I,Sabine,6907,6907,6907,6907,6907,6907,6907,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Rusk,,I,Neches,39,39,39,39,39,39,39,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Rusk,,I,Sabine,20,20,20,20,20,20,20,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Rusk,,I,Neches,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Sabine,,I,Neches,356,356,356,356,356,356,356,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Sabine,,I,Sabine,1032,1032,1032,1032,1032,1032,1032,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Sabine,,I,Neches,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Sabine,,I,Sabine,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Sabine,,I,Neches,36,36,36,36,36,36,36,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Sabine,,I,Sabine,13,13,13,13,13,13,13,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,San Augustine,,I,Neches,303,303,303,303,303,303,303,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,San Augustine,,I,Sabine,284,284,284,284,284,284,284,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,San Augustine,,I,Neches,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,San Augustine,,I,Neches,163,163,163,163,163,163,163,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,San Augustine,,I,Sabine,3,3,3,3,3,3,3,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Shelby,,I,Neches,2621,2621,2621,2621,2621,2621,2621,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Shelby,,I,Sabine,3698,3698,3698,3698,3698,3698,3698,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Shelby,,I,Sabine,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Shelby,,I,Sabine,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Smith,,D,Sabine,7939,7939,7939,7939,7939,7939,7939,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Smith,,I,Neches,17607,17607,17607,17607,17607,17607,17607,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Smith,,D,Sabine,12457,12457,12457,12457,12457,12457,12457,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Smith,,I,Neches,20121,20121,20121,20121,20121,20121,20121,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Smith,,D,Sabine,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Smith,,I,Neches,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Titus,,D,Cypress,5594,5594,5594,5594,5594,5594,5594,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Titus,,D,Sulphur,1942,1942,1942,1942,1942,1942,1942,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Titus,,D,Cypress,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Trinity,,H,Trinity,1,1,1,1,1,1,1,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Trinity,,I,Neches,266,266,266,266,266,266,266,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Trinity,,H,Trinity,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Trinity,,I,Neches,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Trinity,,H,Trinity,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Trinity,,I,Neches,152,152,152,152,152,152,152,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Upshur,,D,Cypress,5107,5107,5107,5107,5107,5107,5107,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Upshur,,D,Sabine,1550,1550,1550,1550,1550,1550,1550,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Upshur,,D,Cypress,6216,6215,6215,6215,6215,6215,6215,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Upshur,,D,Sabine,5949,5949,5949,5949,5949,5949,5949,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Upshur,,D,Sabine,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Van Zandt,,D,Neches,2616,2616,2616,2616,2616,2616,2616,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Van Zandt,,D,Sabine,3286,3286,3286,3286,3286,3286,3286,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Van Zandt,,D,Trinity,1030,1030,1030,1030,1030,1030,1030,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Van Zandt,,D,Neches,2343,2343,2343,2343,2343,2343,2343,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Wood,,D,Cypress,925,925,925,925,925,925,925,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Carrizo-Wilcox,Carrizo-Wilcox,,Wood,,D,Sabine,16977,16977,16977,16977,16977,16977,16977,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Wood,,D,Cypress,779,779,779,779,779,779,779,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Queen City,Queen City,,Wood,,D,Sabine,5731,5731,5731,5731,5731,5731,5731,GMA11_MAGsbyCounty_2021.pdf
+11,21-016,Sparta,Sparta,,Wood,,D,Sabine,0,0,0,0,0,0,0,GMA11_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Burleson,,G,Brazos,,39656,48662,52267,52273,52278,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Burleson,,G,Brazos,,3090,3467,3883,4344,4863,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Burleson,,G,Brazos,,2840,3131,3437,3760,4105,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Yegua-Jackson,Yegua-Jackson,,Burleson,,G,Brazos,,5315,7004,7004,7000,6058,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Falls,,G,Brazos,,35,38,42,47,52,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Falls,,G,Brazos,,11,12,14,15,17,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Fayette,*,K,Colorado,,4875,4875,4875,4875,4875,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Fayette,*,K,Guadalupe,,280,280,280,280,280,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Fayette,*,K,Lavaca,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Fayette,*,K,Colorado,,1879,1891,1905,1919,1935,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Fayette,*,K,Guadalupe,,836,846,856,867,878,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Fayette,*,K,Lavaca,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Fayette,*,K,Colorado,,1618,1617,1617,1640,1657,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Fayette,*,K,Guadalupe,,1161,1166,1179,1188,1196,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Fayette,*,K,Lavaca,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Yegua-Jackson,Yegua-Jackson,,Fayette,,K,Colorado,,7644,7644,7643,7643,7643,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Yegua-Jackson,Yegua-Jackson,,Fayette,*,K,Guadalupe,,727,727,727,727,727,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Yegua-Jackson,Yegua-Jackson,,Fayette,*,K,Lavaca,,1613,1613,1613,1613,1613,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Freestone,,C,Brazos,,100,101,103,104,105,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Freestone,,C,Trinity,,513,536,558,581,601,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Freestone,,C,Trinity,,79,79,79,79,79,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Freestone,,C,Brazos,,696,806,917,1027,1126,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Freestone,,C,Trinity,,2444,2833,3221,3610,3959,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Freestone,,C,Brazos,,461,525,589,653,710,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Freestone,,C,Trinity,,2910,3375,3840,4305,4724,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Freestone,,C,Trinity,,77,77,77,77,77,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Lee,,G,Brazos,,395,475,557,642,729,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Lee,,G,Colorado,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Lee,,G,Brazos,,1680,1942,2269,2690,3246,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Lee,,G,Colorado,,772,879,986,1093,1200,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Lee,,G,Brazos,,18,19,21,24,26,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Lee,,G,Colorado,,12,13,14,16,18,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Lee,,G,Brazos,,26405,27619,28835,30051,30967,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Lee,,G,Colorado,,1,1,1,1,1,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Lee,,G,Brazos,,601,656,717,783,854,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Lee,,G,Colorado,,99,111,122,134,146,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Lee,,G,Brazos,,694,833,1003,1212,1472,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Lee,,G,Colorado,,115,142,178,222,279,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Leon,,H,Brazos,,806,925,1044,1163,1270,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Leon,,H,Trinity,,1370,1594,1819,2043,2245,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Leon,,H,Brazos,,1258,1457,1656,1855,2035,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Leon,,H,Trinity,,5138,5978,6818,7659,8415,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Leon,,H,Brazos,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Leon,,H,Trinity,,102,118,135,152,167,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Leon,,H,Brazos,,519,604,689,774,850,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Leon,,H,Trinity,,357,416,474,533,586,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Leon,,H,Brazos,,408,451,493,536,575,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Leon,,H,Trinity,,511,516,521,527,531,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Leon,,H,Brazos,,97,97,97,97,97,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Leon,,H,Trinity,,151,152,154,156,157,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Yegua-Jackson,Yegua-Jackson,,Leon,,H,Trinity,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Limestone,,G,Brazos,,153,168,184,202,222,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Limestone,,G,Brazos,,190,210,232,256,283,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Limestone,,G,Trinity,,5,5,6,6,7,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Limestone,,G,Brazos,,612,676,746,824,910,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Madison,,H,Brazos,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Madison,,H,Trinity,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Madison,,H,Brazos,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Madison,,H,Trinity,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Madison,,H,Brazos,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Madison,,H,Trinity,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Madison,,H,Brazos,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Madison,,H,Trinity,,0,0,0,0,0,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Madison,,H,Brazos,,132,154,175,197,216,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Madison,,H,Trinity,,132,154,176,197,217,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Madison,,H,Brazos,,238,277,316,355,390,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Madison,,H,Trinity,,1662,1934,2207,2479,2725,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Yegua-Jackson,Yegua-Jackson,,Madison,,H,Brazos,,11,11,11,11,11,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Yegua-Jackson,Yegua-Jackson,,Madison,,H,Trinity,,1111,1111,1111,1111,1111,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Brazos River Alluvium,Brazos River Alluvium,,Milam,,G,Brazos,,31375,31366,31362,31359,31358,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Milam,,G,Brazos,,2811,3162,3558,4012,4532,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Milam,,G,Brazos,,607,680,759,847,945,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Milam,,G,Brazos,,1999,2234,2491,2774,3089,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Milam,,G,Brazos,,25883,26170,26475,26798,27144,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Milam,,G,Brazos,,1348,1643,2003,2441,2976,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Navarro,,C,Trinity,,7,7,8,8,9,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Navarro,,C,Trinity,,86,94,103,113,124,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Navarro,,C,Trinity,,12,13,14,15,16,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Brazos River Alluvium,Brazos River Alluvium,,Robertson,,G,Brazos,,55424,55157,54839,54723,54618,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Calvert Bluff),Carrizo-Wilcox,Calvert Bluff,Robertson,,G,Brazos,,546,841,1136,1430,1725,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Carrizo),Carrizo-Wilcox,Carrizo,Robertson,,G,Brazos,,412,743,1074,1405,1736,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Robertson,,G,Brazos,,1066,1334,1603,1871,2139,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Robertson,,G,Brazos,,47140,56061,64982,73903,82824,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Queen City,Queen City,,Robertson,,G,Brazos,,144,252,359,467,575,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Sparta,Sparta,,Robertson,,G,Brazos,,338,509,680,851,1022,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Williamson,,G,Brazos,,118,130,144,159,175,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Hooper),Carrizo-Wilcox,Hooper,Williamson,,G,Colorado,,1,2,2,2,2,,GMA12_MAGsbyCounty_2021.pdf
+12,21-017,Carrizo-Wilcox (Simsboro),Carrizo-Wilcox,Simsboro,Williamson,,G,Brazos,,21,23,25,28,31,,GMA12_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Atascosa,,L,Nueces,51839,54310,55241,56739,58316,59890,59890,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Atascosa,,L,San Antonio,85,87,88,89,90,92,92,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,Atascosa,,L,Nueces,4070,4525,4537,4495,4390,4285,4285,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Sparta,Sparta,,Atascosa,,L,Nueces,1218,1187,1043,998,961,932,932,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Bexar,,L,Nueces,38869,38762,38993,39134,39134,39287,39287,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Bexar,,L,San Antonio,30858,29689,29935,29605,28519,28562,28562,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Caldwell,,L,Colorado,0,0,0,0,0,0,0,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Caldwell,,L,Guadalupe,18180,24877,32775,42514,45688,49635,49594,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,Caldwell,,L,Guadalupe,4842,4829,4557,4545,4545,3977,3977,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Dimmit,,L,Nueces,3775,3765,3775,3765,3765,3765,3765,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Dimmit,,L,Rio Grande,120,120,120,120,120,120,120,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Frio,,L,Nueces,114827,86995,85143,82950,81018,79131,79131,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,Frio,,L,Nueces,6702,4533,4380,4231,4066,3927,3927,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Sparta,Sparta,,Frio,,L,Nueces,897,623,603,576,557,534,534,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Gonzales,,L,Guadalupe,60431,76265,90788,102373,102747,103707,96161,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Gonzales,,L,Lavaca,0,0,0,0,0,0,0,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,Gonzales,,L,Guadalupe,4973,4960,4973,4960,4960,4500,4500,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Sparta,Sparta,,Gonzales,,L,Guadalupe,3524,2451,2457,2451,2451,2451,2451,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Yegua-Jackson,Yegua-Jackson,,Gonzales,,L,Guadalupe,4709,4709,4709,4709,4709,4709,4709,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Yegua-Jackson,Yegua-Jackson,,Gonzales,,L,Lavaca,19,19,19,19,19,19,19,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Guadalupe,,L,Guadalupe,47526,32400,34200,35631,34655,34736,34345,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Guadalupe,,L,San Antonio,8111,7163,7468,7684,7463,7463,7314,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,Guadalupe,,L,Guadalupe,0,0,0,0,0,0,0,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Karnes,,L,Guadalupe,0,0,0,0,0,0,0,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Karnes,,L,Nueces,0,0,0,0,0,0,0,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Karnes,,L,San Antonio,693,758,843,931,1001,1043,1043,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Yegua-Jackson,Yegua-Jackson,,Karnes,,L,Guadalupe,292,292,292,292,292,292,292,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Yegua-Jackson,Yegua-Jackson,,Karnes,,L,Nueces,91,91,91,91,91,91,91,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Yegua-Jackson,Yegua-Jackson,,Karnes,,L,San Antonio,1630,1630,1630,1630,1630,1630,1630,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,La Salle,,L,Nueces,6554,6536,6554,6536,6536,6536,6536,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,La Salle,,L,Nueces,1,1,1,1,1,1,1,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Sparta,Sparta,,La Salle,,L,Nueces,0,0,0,0,0,0,0,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Maverick,,M,Nueces,544,542,544,542,542,273,273,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Maverick,,M,Rio Grande,3,3,3,3,3,3,3,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,McMullen,,N,Nueces,7789,7768,4867,4854,4854,4854,4854,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,McMullen,,N,Nueces,3,3,3,3,3,3,3,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Sparta,Sparta,,McMullen,,N,Nueces,0,0,0,0,0,0,0,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Medina,,L,Nueces,2630,2623,2630,2623,2623,2623,2623,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Medina,,L,San Antonio,5,5,5,5,5,5,5,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Uvalde,,L,Nueces,0,0,0,0,0,0,0,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Webb,,M,Nueces,892,890,892,890,890,890,890,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Webb,,M,Rio Grande,20,20,20,20,20,20,20,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Wilson,,L,Guadalupe,270,443,653,762,3870,3982,3982,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Wilson,,L,Nueces,11930,10774,11171,11578,12027,12546,12546,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Wilson,,L,San Antonio,26029,27067,31780,56269,90050,109142,109142,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,Wilson,,L,Guadalupe,197,106,95,84,75,67,67,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,Wilson,,L,Nueces,335,181,161,143,127,114,114,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Queen City,Queen City,,Wilson,,L,San Antonio,2099,1136,1011,896,798,711,711,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Sparta,Sparta,,Wilson,,L,Guadalupe,22,12,11,10,9,8,8,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Sparta,Sparta,,Wilson,,L,Nueces,35,19,17,15,13,12,12,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Sparta,Sparta,,Wilson,,L,San Antonio,278,151,135,119,106,94,94,GMA13_MAGsbyCounty_2021.pdf
+13,21-018,Carrizo-Wilcox,Carrizo-Wilcox,,Zavala,,L,Nueces,38303,36675,35399,35204,35006,34831,34540,GMA13_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Austin,,H,Brazos,,25243,25243,25243,25243,25243,25243,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Austin,,H,Brazos-Colorado,,20652,20652,20652,20652,20652,20652,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Austin,,H,Colorado,,665,665,665,665,665,665,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Brazoria,,H,Brazos,,3641,3578,3510,3454,3407,3407,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Brazoria,,H,Brazos-Colorado,,10049,9846,9582,9324,9072,9072,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Brazoria,,H,San Jacinto-Brazos,,41240,41483,41803,42110,42408,42408,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Chambers,,H,Neches-Trinity,,9968,9968,9968,9968,9968,9968,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Chambers,,H,Trinity,,10222,10222,10222,10222,10222,10222,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Chambers,,H,Trinity-San Jacinto,,2142,2152,2161,2163,2164,2164,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Fort Bend,,H,Brazos,,37845,46525,55134,64011,73732,73732,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Fort Bend,,H,Brazos-Colorado,,7891,9586,12056,15660,20927,20927,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Fort Bend,,H,San Jacinto,,17362,17532,17497,17445,17430,17430,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Fort Bend,,H,San Jacinto-Brazos,,40844,45913,50471,54218,57258,57258,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Galveston,,H,Neches-Trinity,,0,0,0,0,0,0,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Galveston,,H,San Jacinto-Brazos,,6788,7435,8060,8646,9181,9181,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Grimes,,G,Brazos,,31117,31117,31117,31117,31117,31117,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Grimes,,G,San Jacinto,,19087,19087,19087,19087,19087,19087,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Grimes,,G,Trinity,,1283,1283,1283,1283,1283,1283,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Hardin,,I,Neches,,37571,37571,37571,37571,37571,37571,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Hardin,,I,Trinity,,150,150,150,150,150,150,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Harris,,H,San Jacinto,,280676,187992,199990,208033,216067,216067,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Harris,,H,San Jacinto-Brazos,,6956,7617,8282,8819,9463,9463,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Harris,,H,Trinity-San Jacinto,,2952,2909,3097,3198,3297,3297,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Jasper,,I,Neches,,40821,40821,40821,40821,40821,40821,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Jasper,,I,Sabine,,32544,32544,32544,32544,32544,32544,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Jefferson,,I,Neches,,1853,1853,1853,1853,1853,1853,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Jefferson,,I,Neches-Trinity,,13571,13571,13571,13571,13571,13571,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Liberty,,H,Neches,,8732,8732,8732,8732,8732,8732,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Liberty,,H,Neches-Trinity,,2053,2053,2053,2053,2053,2053,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Liberty,,H,San Jacinto,,11299,11299,11299,11299,11299,11299,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Liberty,,H,Trinity,,39032,39031,39032,39032,39032,39032,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Liberty,,H,Trinity-San Jacinto,,10544,10543,10543,10544,10544,10544,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Montgomery,,H,San Jacinto,,96954,96945,96930,96916,96873,96873,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Newton,,I,Neches,,199,199,199,199,199,199,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Newton,,I,Sabine,,37309,37309,37309,37309,37309,37309,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Orange,,I,Neches,,6266,6266,6266,6266,6266,6266,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Orange,,I,Neches-Trinity,,280,280,280,280,280,280,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Orange,,I,Sabine,,18659,18659,18659,18659,18659,18659,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Polk,,H,Trinity,,23981,23981,23981,23981,23981,23981,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Polk,,I,Neches,,16765,16765,16765,16765,16765,16765,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,San Jacinto,,H,San Jacinto,,18443,18452,18467,18482,18524,18524,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,San Jacinto,,H,Trinity,,16604,16604,16604,16604,16604,16604,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Tyler,,I,Neches,,34390,34390,34390,34390,34390,34390,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Walker,,H,San Jacinto,,26622,26622,26622,26622,26622,26622,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Walker,,H,Trinity,,15881,15881,15881,15881,15881,15881,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Waller,,H,Brazos,,23397,23397,23397,23397,23397,23397,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Waller,,H,San Jacinto,,32136,32136,32136,32136,32136,32136,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Washington,,G,Brazos,,40164,40164,40164,40164,40164,40164,GMA14_MAGsbyCounty_2021.pdf
+14,21-019,Gulf Coast Aquifer System,Gulf Coast,,Washington,,G,Colorado,,233,233,233,233,233,233,GMA14_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Aransas,,N,San Antonio-Nueces,,1547,1547,1547,1547,1547,1547,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Bee,,N,Nueces,,26,26,26,26,26,26,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Bee,,N,San Antonio-Nueces,,8001,8003,7983,7985,7986,7972,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Calhoun,,L,Colorado-Lavaca,,5221,5221,5221,5221,5221,5221,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Calhoun,,L,Guadalupe,,18,18,18,18,18,18,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Calhoun,,L,Lavaca-Guadalupe,,2365,2365,2365,2365,2365,2365,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Calhoun,,L,San Antonio-Nueces,,7,7,7,7,7,7,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Colorado,,K,Brazos-Colorado,,15352,15352,15352,15352,15352,15352,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Colorado,,K,Colorado,,20079,20079,20079,20079,20079,20079,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Colorado,,K,Lavaca,,36234,36234,36234,36234,36234,36234,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Jasper),Gulf Coast,Jasper,Colorado,,K,Brazos-Colorado,,49,49,49,49,49,49,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Jasper),Gulf Coast,Jasper,Colorado,,K,Colorado,,273,273,273,273,273,273,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Jasper),Gulf Coast,Jasper,Colorado,,K,Lavaca,,596,596,596,596,596,596,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,De Witt,,L,Guadalupe,,14055,14042,13966,13946,13927,13917,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,De Witt,,L,Lavaca,,2638,2626,2620,2620,2620,2620,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,De Witt,,L,Lavaca-Guadalupe,,298,298,298,298,298,298,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,De Witt,,L,San Antonio,,967,946,943,942,939,937,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Fayette,,K,Brazos,,19,21,22,24,26,26,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Fayette,,K,Colorado,,4894,5041,5196,5370,5406,5392,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Fayette,,K,Lavaca,,2481,2621,2793,2993,3228,3172,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Burkeville),Gulf Coast,Burkeville,Goliad,,L,Guadalupe,,0,0,0,0,0,0,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Burkeville),Gulf Coast,Burkeville,Goliad,,L,San Antonio,,451,478,505,532,559,559,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Burkeville),Gulf Coast,Burkeville,Goliad,,L,San Antonio-Nueces,,0,0,0,0,0,0,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot),Gulf Coast,Chicot,Goliad,,L,Guadalupe,,10,11,11,11,11,11,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot),Gulf Coast,Chicot,Goliad,,L,San Antonio,,136,137,139,140,141,141,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot),Gulf Coast,Chicot,Goliad,,L,San Antonio-Nueces,,275,278,280,281,284,284,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Evangeline),Gulf Coast,Evangeline,Goliad,,L,Guadalupe,,2056,2081,2105,2129,2155,2155,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Evangeline),Gulf Coast,Evangeline,Goliad,,L,San Antonio,,2660,2692,2724,2755,2788,2788,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Evangeline),Gulf Coast,Evangeline,Goliad,,L,San Antonio-Nueces,,328,332,336,341,344,344,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Jasper),Gulf Coast,Jasper,Goliad,,L,Guadalupe,,0,1,1,1,1,1,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Jasper),Gulf Coast,Jasper,Goliad,,L,San Antonio,,338,426,514,601,689,689,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Jasper),Gulf Coast,Jasper,Goliad,,L,San Antonio-Nueces,,0,0,0,0,0,0,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Jackson,,P,Colorado-Lavaca,,28157,28157,28157,28157,28157,28157,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Jackson,,P,Lavaca,,49484,49484,49484,49484,49484,49484,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Jackson,,P,Lavaca-Guadalupe,,12930,12930,12930,12930,12930,12930,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Karnes,,L,Guadalupe,,18,18,18,18,18,18,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Karnes,,L,Nueces,,1059,79,79,79,79,79,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Karnes,,L,San Antonio,,9362,3221,3217,3050,2781,2780,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Karnes,,L,San Antonio-Nueces,,86,86,85,80,74,72,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Lavaca,,P,Guadalupe,,41,41,41,41,41,41,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Lavaca,,P,Lavaca,,19942,19937,19937,19930,19926,19908,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Lavaca,,P,Lavaca-Guadalupe,,401,401,401,401,401,401,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Matagorda,,K,Brazos-Colorado,,15321,15321,15321,15321,15321,15321,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Matagorda,,K,Colorado,,3219,3219,3219,3219,3219,3219,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Matagorda,,K,Colorado-Lavaca,,20352,20352,20352,20352,20352,20352,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Refugio,,L,San Antonio,,329,329,329,329,329,329,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Refugio,,L,San Antonio-Nueces,,5537,5537,5537,5537,5537,5537,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Victoria,,L,Guadalupe,,27611,27611,27611,27611,27611,27611,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Victoria,,L,Lavaca,,234,234,234,234,234,234,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Victoria,,L,Lavaca-Guadalupe,,30421,30421,30421,30421,30421,30421,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Victoria,,L,San Antonio,,1682,1682,1682,1682,1682,1682,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Wharton,,K,Brazos-Colorado,,50560,50560,50560,50560,50560,50560,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System,Gulf Coast,,Wharton,,K,Colorado,,35934,35934,35934,35934,35934,35934,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Wharton,,K,Colorado-Lavaca,,16207,16207,16207,16207,16207,16207,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Wharton,,K,Lavaca,,579,579,579,579,579,579,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Wharton,,P,Colorado,,874,874,874,874,874,874,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Wharton,,P,Colorado-Lavaca,,14100,14100,14100,14100,14100,14100,GMA15_MAGsbyCounty_2021.pdf
+15,21-020,Gulf Coast Aquifer System (Chicot and Evangeline),Gulf Coast,Chicot and Evangeline,Wharton,,P,Lavaca,,63193,63193,63193,63193,63193,63193,GMA15_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Bee,,N,Nueces,,981,1043,1072,1089,1089,1089,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Bee,,N,San Antonio-Nueces,,10868,11550,11872,12057,12057,12057,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Brooks,,N,Nueces-Rio Grande,,5123,5353,5507,5738,6437,6437,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Cameron,,M,Nueces-Rio Grande,,7536,8771,10005,11241,11241,11241,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Cameron,,M,Rio Grande,,463,540,615,691,691,691,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Duval,,N,Nueces,,351,376,401,428,428,428,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Duval,,N,Nueces-Rio Grande,,21818,23388,24962,26535,26535,26535,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Hidalgo,,M,Nueces-Rio Grande,,91421,96658,101867,107103,107171,107171,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Hidalgo,,M,Rio Grande,,2041,2447,2854,3260,3260,3260,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Jim Hogg,,M,Nueces-Rio Grande,,5230,5230,5230,5230,6008,6008,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Jim Hogg,,M,Rio Grande,,937,937,937,937,1076,1076,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Jim Wells,,N,Nueces,,593,593,593,593,681,681,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Jim Wells,,N,Nueces-Rio Grande,,8802,9183,9582,9926,11368,11368,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Kenedy,,N,Nueces-Rio Grande,,10104,11698,12762,14358,15421,15421,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Kleberg,,N,Nueces-Rio Grande,,9039,9989,10687,11637,12142,12142,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Live Oak,,N,Nueces,,11326,10382,10233,10233,10233,10233,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Live Oak,,N,San Antonio-Nueces,,68,62,61,61,61,61,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,McMullen,,N,Nueces,,510,510,510,510,510,510,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Nueces,,N,Nueces,,756,787,816,845,845,845,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Nueces,,N,Nueces-Rio Grande,,6031,6291,6540,6798,6818,6818,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,San Patricio,,N,Nueces,,4502,4874,5247,5619,5619,5619,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,San Patricio,,N,San Antonio-Nueces,,40514,41548,42581,43615,43615,43615,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Starr,,M,Nueces-Rio Grande,,1958,2366,2772,3180,3180,3180,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Starr,,M,Rio Grande,,2839,3431,4022,4615,4615,4615,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Webb,,M,Nueces,,22,27,32,37,37,37,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Webb,,M,Nueces-Rio Grande,,642,780,918,1056,1056,1056,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Webb,,M,Rio Grande,,125,152,179,206,206,206,GMA16_MAGsbyCounty_2021.pdf
+16,21-021,Gulf Coast Aquifer System,Gulf Coast,,Willacy,,M,Nueces-Rio Grande,,1150,1329,1486,1665,1703,1703,GMA16_MAGsbyCounty_2021.pdf

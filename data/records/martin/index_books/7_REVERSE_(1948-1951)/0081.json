@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 81,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ebbersol, A. R.",
+   "grantor": "H. M. Zimmerman",
+   "kind": "Ten. L.",
+   "inst_date": "9 18 45",
+   "file_date": "1 12 48",
+   "file_time": "",
+   "book": "54",
+   "page": "267",
+   "remarks": "Lot 13, Blk 85; No. of acres or lot: Young L."
+  },
+  {
+   "grantee": "Ebbersol, Chas.",
+   "grantor": "Charles Elkin Ebbersol, et al",
+   "kind": "W.D.",
+   "inst_date": "1 1 48",
+   "file_date": "2 2 48",
+   "file_time": "",
+   "book": "54",
+   "page": "313",
+   "remarks": "Part of lots 1, 2+3, Blk 27"
+  },
+  {
+   "grantee": "Ebbersol, Bertha",
+   "grantor": "Chas. E. Ebbersol",
+   "kind": "Power of attorney",
+   "inst_date": "11 1 49",
+   "file_date": "11 26 49",
+   "file_time": "",
+   "book": "57",
+   "page": "1",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ebbersol, Estate Chas",
+   "grantor": "Bertha Ebbersol, et al",
+   "kind": "Decd of Int",
+   "inst_date": "4 20 51",
+   "file_date": "5 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "328",
+   "remarks": "Description: -"
+  },
+  {
+   "grantee": "Ebbersol, Estate Chas",
+   "grantor": "U. S. Treasury Dept",
+   "kind": "Statement of Tax Due",
+   "inst_date": "2 27 51",
+   "file_date": "5 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "329",
+   "remarks": "Description: -"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 2. Handwritten entries are hard to read; kind of instrument for rows 1, 4 and 5 is uncertain. No filing time column is present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 620,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

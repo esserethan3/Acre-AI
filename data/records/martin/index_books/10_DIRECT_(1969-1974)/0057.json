@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 57,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John E. Cassidy",
+   "grantor": "Cassidy, et ux, Fred M.",
+   "kind": "Assign. of Ovrg. Roy.",
+   "inst_date": "8 1 71",
+   "file_date": "7 29 71",
+   "file_time": "",
+   "book": "137",
+   "page": "1011",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. G. Roberts",
+   "grantor": "Cayton, et al, Karl, Trustee",
+   "kind": "O&G ML",
+   "inst_date": "6 1 71",
+   "file_date": "8 16 71",
+   "file_time": "",
+   "book": "138",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale Investment Co.",
+   "grantor": "Cassidy, et ux, Fred M.",
+   "kind": "O&G L",
+   "inst_date": "8 17 70",
+   "file_date": "8 17 71",
+   "file_time": "",
+   "book": "138",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale & Baucom",
+   "grantor": "Castleberry, C. A.",
+   "kind": "Ratif.",
+   "inst_date": "9 28 71",
+   "file_date": "10 27 71",
+   "file_time": "",
+   "book": "139",
+   "page": "874",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. D. Crawford",
+   "grantor": "Cayton, et al, Karl, Trustee",
+   "kind": "W. D.",
+   "inst_date": "3 27 72",
+   "file_date": "5 10 72",
+   "file_time": "",
+   "book": "143",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Cave, G. E.",
+   "kind": "R/W Grant",
+   "inst_date": "5 1 72",
+   "file_date": "5 25 72",
+   "file_time": "",
+   "book": "143",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Catto, et al, Ed Dela Anight",
+   "kind": "O&G L",
+   "inst_date": "5 11 72",
+   "file_date": "6 9 72",
+   "file_time": "",
+   "book": "143",
+   "page": "948",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Catto, et al, Ed Dela Anight",
+   "kind": "R/W Agree.",
+   "inst_date": "6 9 72",
+   "file_date": "7 13 72",
+   "file_time": "",
+   "book": "144",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Cave, et al, Fred D.",
+   "kind": "R/W Grant",
+   "inst_date": "8 14 72",
+   "file_date": "8 25 72",
+   "file_time": "",
+   "book": "144",
+   "page": "859",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Cave, et al, Martha",
+   "kind": "R/W Grant",
+   "inst_date": "8 14 72",
+   "file_date": "8 25 72",
+   "file_time": "",
+   "book": "144",
+   "page": "859",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "deceased The Est. of",
+   "grantor": "Castles, Mack Stafford",
+   "kind": "C/C Probate",
+   "inst_date": "8 17 72",
+   "file_date": "9 1 72",
+   "file_time": "",
+   "book": "144",
+   "page": "935",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Castles, Mack S.",
+   "kind": "Cert. No. Inherit. Tax Due",
+   "inst_date": "2 16 73",
+   "file_date": "3 1 73",
+   "file_time": "",
+   "book": "146",
+   "page": "945",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc., a corp.",
+   "grantor": "Caton, et vir, Katherine McWhorter",
+   "kind": "O&G ML",
+   "inst_date": "1 30 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc., a corp.",
+   "grantor": "Caton, et vir, Katherine McWhorter",
+   "kind": "O&G ML",
+   "inst_date": "1 30 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc., et al",
+   "grantor": "Caton, et al, Katherine McWhorter",
+   "kind": "Option Agree.",
+   "inst_date": "1 30 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc., et al",
+   "grantor": "Caton, et al, Katherine McWhorter",
+   "kind": "Option Agree.",
+   "inst_date": "1 30 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Castles, Norris J., Decd",
+   "kind": "Photo Copy of Probate",
+   "inst_date": "3 26 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Castles, Norris J., Decd",
+   "kind": "Cert. of No Inherit. Tax Due",
+   "inst_date": "4 5 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "130",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arthur James Stallings, Jr. et al",
+   "grantor": "Caton, et ux, R. H.",
+   "kind": "W. D.",
+   "inst_date": "5 12 70",
+   "file_date": "5 31 73",
+   "file_time": "",
+   "book": "148",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Co-op. Inc.",
+   "grantor": "Cave, G. E.",
+   "kind": "Ease & R/W",
+   "inst_date": "11 6 73",
+   "file_date": "11 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Co-op. Inc.",
+   "grantor": "Cave, Fred",
+   "kind": "Ease & R/W",
+   "inst_date": "11 26 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Cave, G. E.",
+   "kind": "R/W Grant",
+   "inst_date": "11 8 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "845",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43 at top left. Heading: Direct General Index to Deeds - Martin County, Texas (Cotteo Universal Index form). Entries are Ca- surnames; remainder of page blank. Some handwriting uncertain (kind abbreviations).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2293,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 112,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a grantor/grantee deed index page. It is a Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.', with the columns Column 2, Page, Enter Names First in Column 1, Page, and a 'Mixed Group Pages' key (E p.99, F p.101, G p.103, H p.105, I-J p.107, K p.109). It has none of the deed index columns (grantor, grantee, kind, dates, book). Two handwritten entries appear in the name column: 'VV, Ltd., a Ltd. Partnership' with page 101, and '681 Joint Venture' with page 107. These are index references, not deed entries, so I left them out of rows. The printed instructions at the bottom were not transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 269,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

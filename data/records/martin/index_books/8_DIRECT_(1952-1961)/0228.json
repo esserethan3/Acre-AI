@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 228,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Irwin, et al, Juanita",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 7 61",
+   "file_date": "7 20 61",
+   "file_time": "",
+   "book": "34",
+   "page": "208",
+   "remarks": "S/2 Sec 47, BA, B+C Except W/2 of SW/4; 240 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Irwin, et al, Bettie",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 7 61",
+   "file_date": "7 20 61",
+   "file_time": "",
+   "book": "34",
+   "page": "208",
+   "remarks": "S/2 Sec 47, BA, B+C Except W/2 of SW/4; 240 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Irwin, et al, Lemoine",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 7 61",
+   "file_date": "7 20 61",
+   "file_time": "",
+   "book": "34",
+   "page": "208",
+   "remarks": "S/2 Sec 47, BA, B+C Except W/2 of SW/4; 240 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Irwin, et al, Jimmie Jr.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 7 61",
+   "file_date": "7 20 61",
+   "file_time": "",
+   "book": "34",
+   "page": "208",
+   "remarks": "S/2 Sec 47, BA, B+C Except W/2 of SW/4; 240 acres"
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Irwin, etux, Carl B. Ind + Exect",
+   "kind": "Roy. D.",
+   "inst_date": "6 27 61",
+   "file_date": "7 26 61",
+   "file_time": "",
+   "book": "85",
+   "page": "515",
+   "remarks": "Sec 22, B-35, T-1N; 640 acres"
+  },
+  {
+   "grantee": "Guy Mabee, et al",
+   "grantor": "Intelman, et al, E. G.",
+   "kind": "Division of Property",
+   "inst_date": "7 11 61",
+   "file_date": "12 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "593",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75. Heading: Direct General Index to Deeds, Martin County, Texas. Remaining lines blank. Marginal tab marks at right.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 793,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

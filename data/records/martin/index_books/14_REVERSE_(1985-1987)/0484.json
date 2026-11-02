@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 484,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Gary S.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "470",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Gary S.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "470",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "476",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Gary S.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Gary S.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Gary S.",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 3 87",
+   "file_date": "9 16 87",
+   "file_time": "",
+   "book": "288",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Gary S.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Kent a.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&G Lse",
+   "inst_date": "9 4 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, Gary S.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&G Lse",
+   "inst_date": "9 4 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weit, et al, J. Don",
+   "grantor": "Trinity Production Co. et al",
+   "kind": "assign O&GL",
+   "inst_date": "9 1 87",
+   "file_date": "10 1 87",
+   "file_time": "",
+   "book": "289",
+   "page": "96",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 55 at top right. Columns for description of land and acres are present; 'See Record' is in the description column, put in remarks. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1736,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

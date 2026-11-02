@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 141,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First Nat'l Bank, Midland",
+   "grantor": "Fowler, Tom D.",
+   "kind": "R.D.",
+   "inst_date": "10 23 50",
+   "file_date": "1 21 61",
+   "file_time": "",
+   "book": "83",
+   "page": "482",
+   "remarks": "Sec 14, Blk 38, T-8-N; 640 acres"
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland",
+   "grantor": "Fowler, Tom D.",
+   "kind": "R.D.",
+   "inst_date": "8 28 50",
+   "file_date": "1 21 61",
+   "file_time": "",
+   "book": "83",
+   "page": "483",
+   "remarks": "N/2 sec 41, Blk 37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Essie Lorene Martin, et al",
+   "grantor": "Foster, Jr., Hugh M.",
+   "kind": "C/C of Judgment",
+   "inst_date": "2 17 61",
+   "file_date": "2 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "181",
+   "remarks": ""
+  },
+  {
+   "grantee": "Citizens Nat'l Bank, Lubbock",
+   "grantor": "Farrish Lumber Co.",
+   "kind": "Transfer of Lien",
+   "inst_date": "8 18 59",
+   "file_date": "3 11 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "253",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Nat'l Bank, Los Angeles",
+   "grantor": "Foster, Hugh M. Jr.",
+   "kind": "Change of Depositary",
+   "inst_date": "2 24 61",
+   "file_date": "3 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "369",
+   "remarks": "sec 13, Blk 38, T-1S"
+  },
+  {
+   "grantee": "Arlie Holman",
+   "grantor": "Fowler, etux, H. D.",
+   "kind": "Mechanic's Lien",
+   "inst_date": "3 28 61",
+   "file_date": "3 29 61",
+   "file_time": "",
+   "book": "MM 4",
+   "page": "265",
+   "remarks": "Lots 4, 5, 6, Blk 11, Town of Ackerly"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Farrish, F. A.",
+   "kind": "Row",
+   "inst_date": "5 10 61",
+   "file_date": "6 10 61",
+   "file_time": "",
+   "book": "85",
+   "page": "218",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Fowler, et al, H. D.",
+   "kind": "Affd. of Heirs",
+   "inst_date": "6 6 61",
+   "file_date": "6 15 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "290",
+   "remarks": "Lots 4, 5, 6, B-11, Ackerly"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Fartson, etux, Joe Elmer",
+   "kind": "O&G L",
+   "inst_date": "6 16 61",
+   "file_date": "8 7 61",
+   "file_time": "",
+   "book": "34",
+   "page": "342",
+   "remarks": "SW/4 sec 9, B-34, T-2N; 100 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Fowler, etal, Sadie Cox, et vir",
+   "kind": "Rental Division Order",
+   "inst_date": "8 8 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Fowler, etal, Una Cox, et vir",
+   "kind": "Rental Division Order",
+   "inst_date": "8 8 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Forester, et al, E. H.",
+   "kind": "Affid.",
+   "inst_date": "9 26 61",
+   "file_date": "10 6 61",
+   "file_time": "",
+   "book": "86",
+   "page": "322",
+   "remarks": ""
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Forester, et al, E. H.",
+   "kind": "O&G L",
+   "inst_date": "6 16 61",
+   "file_date": "10 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "366",
+   "remarks": "N/2 sec 6, B-34, T-2N, tract; 333 acres"
+  },
+  {
+   "grantee": "Kenneth Gilmore",
+   "grantor": "Farrest, etux, F. A.",
+   "kind": "R D",
+   "inst_date": "10 10 61",
+   "file_date": "10 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "345",
+   "remarks": "SE/4 sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Ford, et ux, James P.",
+   "kind": "O&G L",
+   "inst_date": "8 28 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "36",
+   "page": "216",
+   "remarks": "E/2 of SE/4 sec 34, Blk 35, T-1N"
+  }
+ ],
+ "notes": "Page number 25. Direct General Index to Deeds, Martin County, Texas. Some names are partly obscured by black marks. Remaining lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 1677,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

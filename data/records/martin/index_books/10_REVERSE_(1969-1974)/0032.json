@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 32,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brown, et al, Alma",
+   "grantor": "Tamarack Petroleum Co., Inc.",
+   "kind": "Release",
+   "inst_date": "3 14 73",
+   "file_date": "3 19 73",
+   "file_time": "",
+   "book": "147",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, et al, Joe S.",
+   "grantor": "Maviance Kidd, et al",
+   "kind": "Overriding Royalty Deed",
+   "inst_date": "4 30 73",
+   "file_date": "5 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, et ux, Glenn L.",
+   "grantor": "John Leslie Davenport, Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "7 20 73",
+   "file_date": "8 7 73",
+   "file_time": "",
+   "book": "149",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, Tom",
+   "grantor": "Glyn I. Snell, et ux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "5 16 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, Tom",
+   "grantor": "Alice A. Snell, et al",
+   "kind": "O,G+M Lse.",
+   "inst_date": "5 16 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "730",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 33. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of Land or Addition' column reads 'See Record' on every row; its text is placed in remarks. The Date of Filing columns have no hour/minute, so file_time is blank. The 'Kind' on the 2nd row is 'Overriding Royalty Deed', which is uncertain because the handwriting is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 651,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

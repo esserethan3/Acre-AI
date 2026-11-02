@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 117,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Permian Cep.",
+   "grantor": "Eff, Genevieve",
+   "kind": "Easement",
+   "inst_date": "12 11 68",
+   "file_date": "1 6 69",
+   "file_time": "",
+   "book": "118",
+   "page": "66",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. H. Ballow, et al",
+   "grantor": "English, et ux, Graham F.",
+   "kind": "M.D.",
+   "inst_date": "5 26 70",
+   "file_date": "6 4 70",
+   "file_time": "",
+   "book": "127",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sara Jane English Stanton, et al",
+   "grantor": "English, et al, H.E. Co-Trustee",
+   "kind": "Conveyance Terminating Trust",
+   "inst_date": "5 28 71",
+   "file_date": "11 8 71",
+   "file_time": "",
+   "book": "139",
+   "page": "1003",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sara Jane English Stanton, et al",
+   "grantor": "English, et al, O.B. Co-Trustee",
+   "kind": "Convey. Terminating Trust",
+   "inst_date": "5 28 71",
+   "file_date": "11 8 71",
+   "file_time": "",
+   "book": "139",
+   "page": "1003",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sara Jane English Stanton, et al",
+   "grantor": "English, et al, Will of J. M., dec'd, by Co-Trustee",
+   "kind": "Convey. Terminating Trust",
+   "inst_date": "5 28 71",
+   "file_date": "11 8 71",
+   "file_time": "",
+   "book": "139",
+   "page": "1003",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "Eoff, et al, Genevieve",
+   "kind": "Oil & Mineral",
+   "inst_date": "12 7 71",
+   "file_date": "12 16 71",
+   "file_time": "",
+   "book": "140",
+   "page": "854",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "Eoff, et al, Genevieve",
+   "kind": "Oil & Mineral",
+   "inst_date": "12 7 71",
+   "file_date": "12 16 71",
+   "file_time": "",
+   "book": "140",
+   "page": "857",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chlaice Shafner, et ux",
+   "grantor": "Eoff, et al, Genevieve",
+   "kind": "Mineral Deed",
+   "inst_date": "1 20 72",
+   "file_date": "2 7 72",
+   "file_time": "",
+   "book": "141",
+   "page": "773",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monroe Davis",
+   "grantor": "Emmons, et al, Burton",
+   "kind": "M.D.",
+   "inst_date": "11 16 71",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monroe Davis",
+   "grantor": "Emmons, et al, Mildred M.",
+   "kind": "M.D.",
+   "inst_date": "11 16 71",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monroe Davis",
+   "grantor": "Emmons, et al, Wallace M., Indiv. & Trustee",
+   "kind": "M.D.",
+   "inst_date": "11 16 71",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monroe Davis",
+   "grantor": "Emmons, et al, Harold J., by Trustee (Last Will & Testament of)",
+   "kind": "M.D.",
+   "inst_date": "11 16 71",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monroe Davis",
+   "grantor": "Emmons, et al, Bess C.",
+   "kind": "M.D.",
+   "inst_date": "11 16 71",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bess C. Emmons, et al",
+   "grantor": "Emmons, Dean E.",
+   "kind": "Convey.",
+   "inst_date": "5 17 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bess C. Emmons, et al",
+   "grantor": "Emmons, Ellis C.",
+   "kind": "Convey.",
+   "inst_date": "5 9 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bess C. Emmons, et al",
+   "grantor": "Emmons, Dianne",
+   "kind": "Convey.",
+   "inst_date": "5 5 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bess C. Emmons, et al",
+   "grantor": "Emmons, Gordon A.",
+   "kind": "Convey.",
+   "inst_date": "5 1 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Emmons, Harold J. Decd",
+   "kind": "C/C Probate",
+   "inst_date": "3 22 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Eoff, et al, Ervin",
+   "kind": "R/W Grant",
+   "inst_date": "8 16 72",
+   "file_date": "8 25 72",
+   "file_time": "",
+   "book": "144",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Eoff, et al, Mrs. Ervin",
+   "kind": "R/W Grant",
+   "inst_date": "8 16 72",
+   "file_date": "8 25 72",
+   "file_time": "",
+   "book": "144",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "Eoff, et al, Genevieve",
+   "kind": "Ratif. & Rent. D.D.",
+   "inst_date": "8 17 72",
+   "file_date": "10 5 72",
+   "file_time": "",
+   "book": "145",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "Eoff, et al, Genevieve",
+   "kind": "Ratif. & Rent. D.D.",
+   "inst_date": "8 17 72",
+   "file_date": "10 5 72",
+   "file_time": "",
+   "book": "145",
+   "page": "299",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7 of Direct General Index to Deeds, Martin County, Texas. Grantor entries E (Eoff, English, Emmons). No hour/min columns used. Handwritten; some readings (kinds, Ballow, Shafner) uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2311,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

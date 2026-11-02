@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 195,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Exchange Oil + Gas Corp",
+   "grantor": "Imperial Bowling Co., Inc. A.T.F. Co. of Rockford, Ill. Co. Trustee, et al",
+   "kind": "Release O&G L",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "173",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L K Petroleum Corp",
+   "grantor": "Illinois National Bank & Trust",
+   "kind": "Assign O&G L",
+   "inst_date": "1 1 77",
+   "file_date": "7 25 77",
+   "file_time": "",
+   "book": "174",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Equitable Savings Assoc., et al",
+   "grantor": "Imperial Savings Assoc of Amarillo, et al",
+   "kind": "Cert. of Sec. Merger",
+   "inst_date": "12 31 77",
+   "file_date": "2 2 78",
+   "file_time": "",
+   "book": "177",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Inter-Lake Fund Inc., et al",
+   "grantor": "Inter-Lake Fund, Inc., et al",
+   "kind": "Inst. of Conv. Red. Pay.",
+   "inst_date": "12 29 77",
+   "file_date": "2 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Helen A Lemon",
+   "grantor": "Imperial Bowling Co.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 1 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald Combs",
+   "grantor": "Jim Tom, Inc.",
+   "kind": "Abstr. L",
+   "inst_date": "2 7 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Jones - Lyons",
+   "kind": "Assign O&G L",
+   "inst_date": "4 7 78",
+   "file_date": "7 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Continental Oil Company",
+   "grantor": "John H. Hendrix Corp, et al",
+   "kind": "Assign",
+   "inst_date": "3 1 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co.",
+   "grantor": "Ingenio Oil Co, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "9 5 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co.",
+   "grantor": "Ingenio Oil Co, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "9 5 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "378",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil - Gas Corp",
+   "grantor": "Imperial Bowling Co., et al",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 107, Direct General Index to Deeds, Martin County, Texas. The sixth line (Imperial Bowling Co. to Helen A. Lemon, 3 1 78, book 178 page 613) is marked 'Error' and struck through, so it is omitted. No time column is filled in.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1244,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

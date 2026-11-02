@@ -1,0 +1,58 @@
+{
+ "ambiguous": 0,
+ "attached": 22124,
+ "by_match_confidence": {
+  "EXACT": 5442,
+  "HIGH": 16682,
+  "UNMATCHED": 7492
+ },
+ "checked_at": "2026-09-14",
+ "county": "Denton",
+ "county_fips": "48121",
+ "current_balance_records": 0,
+ "deferred_records": 0,
+ "delinquent_records": 29600,
+ "duplicate_count": 0,
+ "excluded_not_real_by_master": 193948,
+ "excluded_not_real_property": 193948,
+ "findings": [],
+ "invalid_record_count": 0,
+ "match_rate": 0.747,
+ "max_tax_year": 2025,
+ "min_tax_year": 1993,
+ "paid_records": 0,
+ "parcels_with_delinquency_or_deferral": 3995,
+ "parsed_record_count": 29616,
+ "parser": "tx_denton_fixed_width_v1",
+ "publishable": true,
+ "reconciliation": {
+  "available": true,
+  "control_total": "41256863.00",
+  "data_total": "41256863.00",
+  "detail": [],
+  "final_totals": {
+   "control": [
+    223564,
+    "41256863.00"
+   ],
+   "data": [
+    223564,
+    "41256863.00"
+   ]
+  },
+  "keys": 33,
+  "kind": "collin_as_summary",
+  "mismatched": 0,
+  "note": "every one of 33 tax years agrees on count and amount due, and the ALL line does too: 223,564 rows, 41,256,863.00",
+  "ok": true
+ },
+ "reject_reasons": [],
+ "sha256": "5c2f34876e7417eadf77b7d33fd8fcf0f2d600c0224783a67a24b05aba7ae13b",
+ "source_date": "2026-09-08",
+ "source_record_count": 223564,
+ "source_url": "https://apps.dentoncounty.gov/website/taxfiles/Download.ashx?file=TaxRoll_V1_20260908_085155.zip",
+ "sum_base_tax": "22322733.10",
+ "sum_total_due": "0",
+ "unknown_status_records": 16,
+ "unmatched": 7492
+}

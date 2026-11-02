@@ -1,0 +1,15 @@
+{
+ "source": "TxDOT Annual AADT stations (Public View), ArcGIS Online feature service \u2014 public",
+ "layer": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_AADT_Annuals_(Public_View)/FeatureServer/0",
+ "fields": {
+  "ROAD": "route sign",
+  "YEAR": "year of the latest count",
+  "AADT": "annual average daily traffic",
+  "AADT5": "the count five years earlier, where the station has one",
+  "AADT10": "the count ten years earlier",
+  "AADT19": "the count nineteen years earlier \u2014 the oldest the service carries"
+ },
+ "note": "a count on the road at the station, not on the parcel's frontage; no truck share; and no projection, because TxDOT publishes none and fitting one here would be ACRE's model wearing TxDOT's name",
+ "retrieved": "2026-09-10",
+ "features": 41922
+}

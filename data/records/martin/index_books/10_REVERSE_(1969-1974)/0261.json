@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 261,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mendenhall, et ux, C. L.",
+   "grantor": "Lula Jean Blaylock, et vir",
+   "kind": "W. D.",
+   "inst_date": "9 5 69",
+   "file_date": "9 19 69",
+   "file_time": "",
+   "book": "121",
+   "page": "466",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Maurine, Indiv. + Indep. Exec.",
+   "grantor": "David Gasken, et al",
+   "kind": "Release",
+   "inst_date": "8 20 69",
+   "file_date": "10 10 69",
+   "file_time": "",
+   "book": "122",
+   "page": "84",
+   "remarks": "Labor 14, League 259, Borden Co. S. L."
+  },
+  {
+   "grantee": "Mims, et al, P. J., Resid. by Indep. Exec.",
+   "grantor": "David Gasken, et al",
+   "kind": "Release",
+   "inst_date": "8 20 69",
+   "file_date": "10 10 69",
+   "file_time": "",
+   "book": "122",
+   "page": "84",
+   "remarks": "Labor 14, League 259, Borden Co. S. L."
+  },
+  {
+   "grantee": "Minton, George",
+   "grantor": "James R. Daggett, et ux",
+   "kind": "W. D.",
+   "inst_date": "7 14 70",
+   "file_date": "7 17 70",
+   "file_time": "",
+   "book": "128",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J. T.",
+   "grantor": "Atlantic Richfield Co.",
+   "kind": "Release",
+   "inst_date": "11 9 70",
+   "file_date": "11 23 70",
+   "file_time": "",
+   "book": "131",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et ux, Billey",
+   "grantor": "George C. Minton",
+   "kind": "Release of Lien",
+   "inst_date": "2 9 71",
+   "file_date": "3 5 71",
+   "file_time": "",
+   "book": "134",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J. T.",
+   "grantor": "J. T. Mims, et al",
+   "kind": "M+M L",
+   "inst_date": "5 6 71",
+   "file_date": "5 6 71",
+   "file_time": "",
+   "book": "MM 16",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, J. T.",
+   "grantor": "City of Stanton",
+   "kind": "Deed",
+   "inst_date": "5 19 71",
+   "file_date": "5 24 71",
+   "file_time": "",
+   "book": "136",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et ux, J. T.",
+   "grantor": "Natl. Building Centers, Inc.",
+   "kind": "Release",
+   "inst_date": "6 25 71",
+   "file_date": "8 9 71",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Lloyd",
+   "grantor": "Action Capital Development Fund, et al",
+   "kind": "Pooling Agreement",
+   "inst_date": "2 2 72",
+   "file_date": "2 7 72",
+   "file_time": "",
+   "book": "141",
+   "page": "776",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J. T.",
+   "grantor": "Action Capital Development Fund, et al",
+   "kind": "Pooling Agreement",
+   "inst_date": "2 2 72",
+   "file_date": "2 7 72",
+   "file_time": "",
+   "book": "141",
+   "page": "776",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Lloyd",
+   "grantor": "Action Capital Development Fund, et al",
+   "kind": "Pooling Agreement",
+   "inst_date": "2 2 72",
+   "file_date": "2 7 72",
+   "file_time": "",
+   "book": "141",
+   "page": "780",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J. T.",
+   "grantor": "Action Capital Development Fund, et al",
+   "kind": "Pooling Agreement",
+   "inst_date": "2 2 72",
+   "file_date": "2 7 72",
+   "file_time": "",
+   "book": "141",
+   "page": "780",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mentzer, William C., Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Certificate of Inheritance",
+   "inst_date": "5 10 72",
+   "file_date": "5 19 72",
+   "file_time": "",
+   "book": "143",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mentzer, William C.",
+   "grantor": "Estate of",
+   "kind": "Tax Receipt",
+   "inst_date": "12 4 72",
+   "file_date": "12 6 72",
+   "file_time": "",
+   "book": "146",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et ux, Jack R.",
+   "grantor": "J. Z. Linebarger, et al",
+   "kind": "Ratification",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "548",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Mims, et ux, Jack R.",
+   "grantor": "Crystal McClane Webb, et al",
+   "kind": "W.D.",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minahan, James L., Jr.",
+   "grantor": "Joseph D. Kennedy",
+   "kind": "Assign.",
+   "inst_date": "6 25 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "805",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 41. Columns include Description of Land and No. Acres; remarks column holds description. Handwriting in some kind-of-instrument cells is overwritten and hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1866,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

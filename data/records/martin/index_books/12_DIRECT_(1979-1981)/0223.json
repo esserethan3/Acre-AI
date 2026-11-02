@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 223,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "M. Elizabeth Locker",
+   "grantor": "Locker, George L.",
+   "kind": "Assign",
+   "inst_date": "8 1 79",
+   "file_date": "12 6 79",
+   "file_time": "",
+   "book": "190",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. Elizabeth Locker, et al",
+   "grantor": "Locker, et al, George L.",
+   "kind": "Assign",
+   "inst_date": "8 1 79",
+   "file_date": "12 6 79",
+   "file_time": "",
+   "book": "190",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. Elizabeth Locker, et al",
+   "grantor": "Locker, et al, M. Elizabeth",
+   "kind": "Assign",
+   "inst_date": "8 1 79",
+   "file_date": "12 6 79",
+   "file_time": "",
+   "book": "190",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George L. Locker",
+   "grantor": "Locker, M. Elizabeth",
+   "kind": "Assign",
+   "inst_date": "8 1 79",
+   "file_date": "12 6 79",
+   "file_time": "",
+   "book": "190",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George L. Locker, et al",
+   "grantor": "Locker, et al, George L.",
+   "kind": "Assign",
+   "inst_date": "8 1 79",
+   "file_date": "8 6 80",
+   "file_time": "",
+   "book": "199",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George L. Locker, et al",
+   "grantor": "Locker, et al, M. Elizabeth",
+   "kind": "Assign",
+   "inst_date": "8 1 79",
+   "file_date": "8 6 80",
+   "file_time": "",
+   "book": "199",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Locker, George L.",
+   "kind": "Offid. to Any Last",
+   "inst_date": "8 20 80",
+   "file_date": "9 3 80",
+   "file_time": "",
+   "book": "200",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State Gas Co., Inc.",
+   "grantor": "Lokken, Carolyn Bates, Minor) In the Matter of the Gdnship of the Est. of)",
+   "kind": "Ctc Order etc.",
+   "inst_date": "3 27 81",
+   "file_date": "4 13 81",
+   "file_time": "",
+   "book": "206",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Lomeli, Angela Villa",
+   "kind": "O,G&M Lse. CK",
+   "inst_date": "4 17 81",
+   "file_date": "9 8 81",
+   "file_time": "",
+   "book": "210",
+   "page": "286",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Loggie, Ruby Alta, Dec'd",
+   "kind": "Probate",
+   "inst_date": "10 26 81",
+   "file_date": "10 30 81",
+   "file_time": "",
+   "book": "211",
+   "page": "643",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 11 of Direct General Index to Deeds, Martin County, Texas. Two lines (Lynder/Lender, In Re: Jill Kay, et al, to The Public, Affid. of Non Prod., filed 12 15 80, book 202 page 609) are struck through and marked 'Error (Wrong Page)', so they were omitted. The grantee of the Lokken row is partly unclear; the row 'Lokken' grantee may be 'In the Matter of the Gdnship of the Est. of' with the grantee as written in the next column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1176,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

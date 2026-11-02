@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 481,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Walton, James W.",
+   "grantor": "Cecil Fielder",
+   "kind": "Deed",
+   "inst_date": "1 15 50",
+   "file_date": "9 4 84",
+   "file_time": "",
+   "book": "245",
+   "page": "113",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walton, James W.",
+   "grantor": "Jimmy Lewis Fielder",
+   "kind": "Deed",
+   "inst_date": "1 15 50",
+   "file_date": "9 4 84",
+   "file_time": "",
+   "book": "245",
+   "page": "115",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walton, James W.",
+   "grantor": "May Beth Walton",
+   "kind": "Convey",
+   "inst_date": "1 16 50",
+   "file_date": "9 4 84",
+   "file_time": "",
+   "book": "245",
+   "page": "127",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walton, et ux, Steven Ray",
+   "grantor": "Lomesa Fed. Savings & Loan assoc",
+   "kind": "W.D.",
+   "inst_date": "10 2 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "613",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wallace, et al, Carolyn",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of O+G L",
+   "inst_date": "8 28 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "707",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walton, et ux, Steven Ray",
+   "grantor": "Ed Lawson, et al",
+   "kind": "W.D.",
+   "inst_date": "10 15 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "731",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wade, et al, Della",
+   "grantor": "Davis Oil Co, et al",
+   "kind": "Rel. O&G M?",
+   "inst_date": "5 11 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "119",
+   "remarks": "community Est. Ext. managing"
+  },
+  {
+   "grantee": "Wade, et al, Gay",
+   "grantor": "Davis Oil Co, et al",
+   "kind": "Rel. O&G M?",
+   "inst_date": "5 11 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "119",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walton, et al, John V.",
+   "grantor": "Collier Diamond C Oil, Inc.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "512",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walton, et al, John V.",
+   "grantor": "Collier Diamond C Oil, Inc.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "522",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wade, et ux, Howard",
+   "grantor": "Al G. Langford",
+   "kind": "Partial assign of O+G L",
+   "inst_date": "12 21 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "610",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Page number 49 at top right. Description of land column reads 'See Record' on all rows. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1109,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

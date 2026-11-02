@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 122,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index. It is a blank Cott Universal Index form titled 'Frequently Occurring Corporations, Firms, Etc.' (Cottco Universal Index No. 1-4, The Cott Index Company, Columbus, Ohio). The ruled lines have no entries. The right-hand block lists mixed group page references: E Page 99, F Page 101, G Page 103, H Page 105, I-J Page 107, K Page 109. A handwritten note beside G/H reads 'For University Land, check \"State of Texas\" Index also'. The bottom has printed instructions. The edge tab reads 'E to K Corporations, Firms and Special'. There are scan artifacts along the left edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 253,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

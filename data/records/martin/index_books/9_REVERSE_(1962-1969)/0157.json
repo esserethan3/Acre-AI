@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 157,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Graves, et ux, M. L.",
+   "grantor": "H. H. Kadulin, et al",
+   "kind": "W.D.",
+   "inst_date": "3 26 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "121",
+   "remarks": "S 130 acres of the SE/4 Sec. 27, Blk. 36, T-1S; 130 acres"
+  },
+  {
+   "grantee": "Graves, et al, Mrs. Leena",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Luken Hurman",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Melvin Lee",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Harold Weldon",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Lester Ray",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, I. I., Jr.",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, J. L.",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Gordon Ray",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Est. of Hillie Arthur, dec'd by Admin",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graves, et al, Billy F., Admin.",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grisham, M. A.",
+   "grantor": "Lenorah B. Epley",
+   "kind": "O.C. Deed",
+   "inst_date": "5 8 68",
+   "file_date": "5 10 68",
+   "file_time": "",
+   "book": "112",
+   "page": "413",
+   "remarks": "Lots 12 + 13, Blk 16, O.J. Stanton"
+  },
+  {
+   "grantee": "Griffin, Cathleen C., Dec'd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "7 6 67",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Griffin, Estate of Cathleen C., Dec'd.",
+   "grantor": "State of Texas",
+   "kind": "Inheritance Tax Receipt",
+   "inst_date": "4 5 68",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Green, et al, Earl Ray",
+   "grantor": "Rufus J. Green, et al",
+   "kind": "Nom. + Appoint. Successor Trustee",
+   "inst_date": "7 15 68",
+   "file_date": "7 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Green, et al, Rufus J.",
+   "grantor": "Rufus J. Green, et al",
+   "kind": "Nom. + Appoint. Successor Trustee",
+   "inst_date": "7 15 68",
+   "file_date": "7 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Greenberg, et al, Richard M., M.D.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "9 10 68",
+   "file_time": "",
+   "book": "115",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Greenberg, et al, Hannah S.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "9 10 68",
+   "file_time": "",
+   "book": "115",
+   "page": "235",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column split into surname and given name. Description column and No. of Acres column present; no filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1966,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

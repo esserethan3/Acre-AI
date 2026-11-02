@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 62,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Daniel, B.J.",
+   "kind": "O&G+ML",
+   "inst_date": "9 8 49",
+   "file_date": "1 4 50",
+   "file_time": "",
+   "book": "17",
+   "page": "228",
+   "remarks": "See Record; 317 acres"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Daniel, Maggie",
+   "kind": "\"",
+   "inst_date": "9 8 49",
+   "file_date": "2 16 50",
+   "file_time": "",
+   "book": "17",
+   "page": "374",
+   "remarks": "NW/4 of Sec 23, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "H. S. Moss",
+   "grantor": "Daniel, B.J.",
+   "kind": "O&G+ML",
+   "inst_date": "8 8 50",
+   "file_date": "8 21 50",
+   "file_time": "",
+   "book": "19",
+   "page": "127",
+   "remarks": "E/2, Sec 29, B-35, T-1N"
+  },
+  {
+   "grantee": "H. S. Moss",
+   "grantor": "Daniel, B.J.",
+   "kind": "O&G+ML",
+   "inst_date": "8 8 50",
+   "file_date": "8 21 50",
+   "file_time": "",
+   "book": "19",
+   "page": "124",
+   "remarks": "W/2, SE/4, Sec 27, B-35, T-1N"
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Dailey, et ux, Paul",
+   "kind": "O&G+ML",
+   "inst_date": "10 19 50",
+   "file_date": "11 1 50",
+   "file_time": "",
+   "book": "20",
+   "page": "25",
+   "remarks": "N/2, Sec 33, Blk 35, T-1N"
+  },
+  {
+   "grantee": "Clarence W. Fryar, Auy",
+   "grantor": "Daniel, B.J.",
+   "kind": "W.D.",
+   "inst_date": "1 9 50",
+   "file_date": "11 10 50",
+   "file_time": "",
+   "book": "59",
+   "page": "516",
+   "remarks": "NE/4, Sec 23, B-35, T-2N"
+  },
+  {
+   "grantee": "Equitable Life Assur. Soc. of U.S.",
+   "grantor": "Daniel, B.J.",
+   "kind": "Tr of V.L.",
+   "inst_date": "12 19 50",
+   "file_date": "12 29 50",
+   "file_time": "",
+   "book": "61",
+   "page": "58",
+   "remarks": "NE/4, Sec 23, B-35, T-2N; several later in"
+  },
+  {
+   "grantee": "Big Basin Lease & Roy Co, Inc",
+   "grantor": "Dalton, et vir, Mrs Pearl",
+   "kind": "O&G+ML",
+   "inst_date": "1 30 51",
+   "file_date": "2 16 51",
+   "file_time": "",
+   "book": "20",
+   "page": "504",
+   "remarks": "Blk 36, 1-S, Stanton"
+  },
+  {
+   "grantee": "Lamar Lunt",
+   "grantor": "Daly, Mary Maxine",
+   "kind": "Min D.",
+   "inst_date": "3 28 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "46",
+   "remarks": "NW/4, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Dailey, Paul",
+   "kind": "O&G+ML",
+   "inst_date": "4 3 51",
+   "file_date": "4 11 51",
+   "file_time": "",
+   "book": "21",
+   "page": "426",
+   "remarks": "S/2, Sec 11, B-35, T-2N"
+  },
+  {
+   "grantee": "Lamar Lunt",
+   "grantor": "Daly, et vir, Mary Maxine",
+   "kind": "Min D.",
+   "inst_date": "5 14 51",
+   "file_date": "5 18 51",
+   "file_time": "",
+   "book": "63",
+   "page": "85",
+   "remarks": "NW/4, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Ellis Conner",
+   "grantor": "Damron, Aux, M. F.",
+   "kind": "O&G+ML",
+   "inst_date": "6 20 51",
+   "file_date": "9 17 51",
+   "file_time": "",
+   "book": "22",
+   "page": "567",
+   "remarks": "Martin & Midland Co., Sec 42, B-40, T-1N"
+  },
+  {
+   "grantee": "Harriet Adams",
+   "grantor": "Daniel, Oliver A.",
+   "kind": "Roy D.",
+   "inst_date": "12 1 51",
+   "file_date": "12 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "627",
+   "remarks": "Several Tracts, See Record"
+  }
+ ],
+ "notes": "Page 61, Direct General Index to Deeds, Martin County, Texas. Surnames Dai-Dan. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1488,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

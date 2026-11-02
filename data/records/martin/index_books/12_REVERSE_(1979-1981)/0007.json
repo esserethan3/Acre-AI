@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 7,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Anderson, Richard S.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Rel. O&G L?",
+   "inst_date": "2 5 81",
+   "file_date": "2 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, et al, L. G.",
+   "grantor": "Sabine Production Co.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "4 26 80",
+   "file_date": "2 13 81",
+   "file_time": "",
+   "book": "204",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, L.O.",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "2 4 81",
+   "file_date": "2 12 81",
+   "file_time": "",
+   "book": "204",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, et ux, Milton",
+   "grantor": "Shirley Swinney",
+   "kind": "W.D.",
+   "inst_date": "4 15 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, et ux, Milton",
+   "grantor": "Shirley Swinney",
+   "kind": "W.D.",
+   "inst_date": "4 20 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, Alice, Dec'd.",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate",
+   "inst_date": "10 21 81",
+   "file_date": "6 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anders, et al, Odell",
+   "grantor": "J. H. Chastain Jr., Exr.",
+   "kind": "W.D",
+   "inst_date": "8 21 81",
+   "file_date": "8 22 81",
+   "file_time": "",
+   "book": "210",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anthony, W. S.",
+   "grantor": "Amon G. Carter Foundation",
+   "kind": "O&G M L",
+   "inst_date": "8 6 81",
+   "file_date": "10 2 81",
+   "file_time": "",
+   "book": "210",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, et al, Dee",
+   "grantor": "M. C. Vinson",
+   "kind": "W.D",
+   "inst_date": "8 1 81",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "572",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Reverse General Index to Deeds, Martin County, Texas; page number 5 at top right. Columns include Description of Land and Acres, which are mostly 'See Record' or blank. Heading has no hour/min columns, so file_time is blank. Entries are all Anderson/Anthony grantees.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 966,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

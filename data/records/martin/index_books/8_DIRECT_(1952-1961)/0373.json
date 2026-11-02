@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 373,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ralph Lea",
+   "grantor": "Robinson Bros. Oil Producers",
+   "kind": "Assignment Overriding Royalty",
+   "inst_date": "8 16 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Investors, Ltd.",
+   "grantor": "Robinson Bros. Oil Producers",
+   "kind": "Assignment Production Payment",
+   "inst_date": "8 4 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "86",
+   "page": "440",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ralph Lea",
+   "grantor": "Robinson Bros. Oil Producers",
+   "kind": "Assignment Overriding Royalty Interest",
+   "inst_date": "12 5 61",
+   "file_date": "12 27 61",
+   "file_time": "",
+   "book": "87",
+   "page": "135",
+   "remarks": "NW/4 Sec 32, B-35, T-1-N"
+  }
+ ],
+ "notes": "Page numbered 109, Direct General Index to Deeds, Martin County, Texas. The kind-of-instrument entries are written over each other and are hard to read, so the kind values are best guesses. No file times are given. The columns are Grantor (Surname, Given), Grantee, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book and Page. The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 486,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

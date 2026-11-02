@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 437,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert K. Belcher",
+   "grantor": "Zant, et al, Harry N., Trustee",
+   "kind": "Ob&ml",
+   "inst_date": "12 13 76",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "561",
+   "remarks": ""
+  },
+  {
+   "grantee": "Robert K. Belcher",
+   "grantor": "Zant, et al, Zona Gourhand, Trustee",
+   "kind": "Ob&ml",
+   "inst_date": "12 13 76",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "561",
+   "remarks": ""
+  },
+  {
+   "grantee": "Robert K. Belcher",
+   "grantor": "Zant, et al, Harry & Zona (by Trustees, Trust)",
+   "kind": "Ob&ml",
+   "inst_date": "12 13 76",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "561",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gilbert Diaz, et ux",
+   "grantor": "Zant, Derwood",
+   "kind": "W D",
+   "inst_date": "4 11 77",
+   "file_date": "4 11 77",
+   "file_time": "",
+   "book": "173",
+   "page": "94",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Zant, et al, John, Trustee",
+   "kind": "Gas Contract",
+   "inst_date": "9 19 77",
+   "file_date": "10 6 77",
+   "file_time": "",
+   "book": "175",
+   "page": "583",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Zant, et al, John, Trustee",
+   "kind": "Gas Contract",
+   "inst_date": "6 13 78",
+   "file_date": "6 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "13",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Harry, Trustee",
+   "kind": "Distribution",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Zona, Trustee",
+   "kind": "Distribution",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Harry & Zona (by Trustees, Trust)",
+   "kind": "Distribution",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Dale Gene",
+   "kind": "Distribution",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Mad Harlan",
+   "kind": "Distribution",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Dudley Durwin",
+   "kind": "Dist",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Oral Cates",
+   "kind": "Dist",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Joe Don",
+   "kind": "Dist",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Red Andrew",
+   "kind": "Dist",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "Dale Gene Zant, et al",
+   "grantor": "Zant, et al, Warren Nathan",
+   "kind": "Dist",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "Term. of Trust"
+  },
+  {
+   "grantee": "B. H. Boney, et al",
+   "grantor": "Getzman, et al, Milton",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "11 3 78",
+   "file_time": "",
+   "book": "181",
+   "page": "625",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Zant, W N.",
+   "kind": "Esmt",
+   "inst_date": "8 31 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "307",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Zant, Red",
+   "kind": "Esmt",
+   "inst_date": "9 11 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "308",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 75. Description column 'See Record' on all lines. Kind abbreviations uncertain (Ob&ml, Gas Contract, Esmt).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1964,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

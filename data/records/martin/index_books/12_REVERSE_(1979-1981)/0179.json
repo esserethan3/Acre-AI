@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 179,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jamison, J. H.",
+   "grantor": "Donna Belle Wheeler",
+   "kind": "Correction W.D.",
+   "inst_date": "7 20 78",
+   "file_date": "4 23 79",
+   "file_time": "",
+   "book": "185",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jastrow, K. M.",
+   "grantor": "Emerald Exploration, Inc, et al",
+   "kind": "Assign. OG Int.",
+   "inst_date": "5 30 79",
+   "file_date": "8 20 79",
+   "file_time": "",
+   "book": "187",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, W. A.",
+   "grantor": "Amoco Production Co, etal",
+   "kind": "Rel. OG&MX",
+   "inst_date": "8 27 79",
+   "file_date": "8 25 79",
+   "file_time": "",
+   "book": "187",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, etal, Cora",
+   "grantor": "Amoco Production Co, etal",
+   "kind": "Rel. OG&MX",
+   "inst_date": "8 29 79",
+   "file_date": "8 31 79",
+   "file_time": "",
+   "book": "187",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, Georgia",
+   "grantor": "Amoco Production Co, etal",
+   "kind": "Rel. OG&MX",
+   "inst_date": "11 16 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, Irene (Bohannon)",
+   "grantor": "Irene (Bohannon) Jackson, etal",
+   "kind": "C/C Corr. Judgment",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, Irene",
+   "grantor": "Irene (Bohannon) Jackson, etal",
+   "kind": "C/C Corr. Judgment",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, Newlin C.",
+   "grantor": "D-8 Corporation",
+   "kind": "W.D.",
+   "inst_date": "7 15 80",
+   "file_date": "7 23 80",
+   "file_time": "",
+   "book": "199",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarrett, et al, J. B.",
+   "grantor": "Clyde R. Harris, et al",
+   "kind": "Cont. Assign. etal",
+   "inst_date": "4 1 80",
+   "file_date": "8 21 80",
+   "file_time": "",
+   "book": "200",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, C. E.",
+   "grantor": "John P. Walker, Indiv. & Exec, etal",
+   "kind": "OG&MX",
+   "inst_date": "7 2 80",
+   "file_date": "9 15 80",
+   "file_time": "",
+   "book": "200",
+   "page": "522",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, C. E.",
+   "grantor": "Jack G. Wilkinson, etal",
+   "kind": "OG&MX",
+   "inst_date": "8 21 80",
+   "file_date": "10 17 80",
+   "file_time": "",
+   "book": "201",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, C. E.",
+   "grantor": "Ralph F. Cook, et ux",
+   "kind": "OG&MX",
+   "inst_date": "8 21 80",
+   "file_date": "10 17 80",
+   "file_time": "",
+   "book": "201",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, C. E.",
+   "grantor": "Ralph F. Cook, et ux",
+   "kind": "Rental D/O",
+   "inst_date": "9 22 80",
+   "file_date": "12 12 80",
+   "file_time": "",
+   "book": "202",
+   "page": "578",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, C. E.",
+   "grantor": "Jack G. Wilkinson, etal",
+   "kind": "Ratif. & Rental D/O",
+   "inst_date": "10 2 80",
+   "file_date": "12 12 80",
+   "file_time": "",
+   "book": "202",
+   "page": "580",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, C. E.",
+   "grantor": "Jack G. Wilkinson, etal",
+   "kind": "Rental D/O",
+   "inst_date": "2 12 81",
+   "file_date": "4 13 81",
+   "file_time": "",
+   "book": "206",
+   "page": "41",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77, Reverse General Index to Deeds, Martin County, Texas. One line (Jessen, et ux Vernon / Glenn L. Brown, et ux, W.D., 7 29 77, filed 4 23 80, book 195) is marked 'Error' and omitted. Marginal scribble 'Bro' next to it.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1628,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 1,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no entries. It is a Cott Index Company 'Cottco Universal Index No. 1-4' sheet headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW', with ruled blocks for Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. On the right is a 'KEY TABLE FOR MIXED NAMES' alphabet directory running from A (Aa-Ab...) through D (Dx-Dy-Dz, and names beginning D not classified), with page numbers 1 to 75. A side tab reads 'A to D Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The page does not have the GRANTOR/GRANTEE/Kind/Date/Book/Page columns described in the task, and no ruled line carries a handwritten or typed entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 344,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

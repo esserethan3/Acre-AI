@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 211,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "National Bank of Detroit, Co-Tr, et al",
+   "grantor": "Krafve, et al, Richard E., dec'd, Exy Exec",
+   "kind": "Corp. Deed",
+   "inst_date": "7 16 80",
+   "file_date": "11 26 80",
+   "file_time": "",
+   "book": "202",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard N. Krafve",
+   "grantor": "Krafve, et al, Richard E., dec'd, Exy Exec",
+   "kind": "Corp. Deed",
+   "inst_date": "7 16 80",
+   "file_date": "11 26 80",
+   "file_time": "",
+   "book": "202",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen H. Krafve",
+   "grantor": "Krafve, et al, Richard E., dec'd, Exy Exec",
+   "kind": "Corp. Deed",
+   "inst_date": "7 16 80",
+   "file_date": "11 26 80",
+   "file_time": "",
+   "book": "202",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen H. Krafve",
+   "grantor": "Krafve, et al, Richard E., dec'd, Exy Exec",
+   "kind": "Corp. Deed",
+   "inst_date": "7 16 80",
+   "file_date": "11 26 80",
+   "file_time": "",
+   "book": "202",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard N. Krafve",
+   "grantor": "Krafve, et al, Est. of Richard E., dec'd, Exy Exec",
+   "kind": "Corp. Deed",
+   "inst_date": "12 22 80",
+   "file_date": "1 2 81",
+   "file_time": "",
+   "book": "203",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen H. Krafve",
+   "grantor": "Krafve, et al, Est. of Richard E., dec'd, Exy Exec",
+   "kind": "Corp. Deed",
+   "inst_date": "12 22 80",
+   "file_date": "1 2 81",
+   "file_time": "",
+   "book": "203",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "National Bank of Detroit, Co-Tr, et al",
+   "grantor": "Krafve, et al, Richard E., dec'd",
+   "kind": "Corp. Deed",
+   "inst_date": "12 22 80",
+   "file_date": "1 2 81",
+   "file_time": "",
+   "book": "203",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gene Stack",
+   "grantor": "Kretschmer, Grace Ann",
+   "kind": "Ok & ML",
+   "inst_date": "3 23 81",
+   "file_date": "5 5 81",
+   "file_time": "",
+   "book": "206",
+   "page": "636",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Kramer, Arnold a/k/a Arnold A. Kramer, Sr., Decd.",
+   "kind": "C/E Copy Order",
+   "inst_date": "4 3 81",
+   "file_date": "5 19 81",
+   "file_time": "",
+   "book": "207",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Kramer, Arnold a/k/a Arnold A. Kramer, Sr., Decd.",
+   "kind": "C/E Copy Probate",
+   "inst_date": "4 3 81",
+   "file_date": "5 19 81",
+   "file_time": "",
+   "book": "207",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams",
+   "grantor": "Kreps, Wm. E. + Edna D. mem., Trust, by Trustee",
+   "kind": "O&G L",
+   "inst_date": "6 29 81",
+   "file_date": "9 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "186",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sabon Oil Co.",
+   "grantor": "Kreps, et al, Wm. E. + Edna D. memorial, By Tr. trust",
+   "kind": "O&G L",
+   "inst_date": "8 19 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "722",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earnest Noel Rodgers, et al",
+   "grantor": "Kruse, et al, Shirley Ann, Indiv. + Ind. Exec.",
+   "kind": "Settlement Agree.",
+   "inst_date": "2 17 81",
+   "file_date": "10 14 81",
+   "file_time": "",
+   "book": "211",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zona Margaret Russell, et al",
+   "grantor": "Kruse, et al, Shirley Ann, Ind. Exec.",
+   "kind": "Min + Roy D.",
+   "inst_date": "8 1 81",
+   "file_date": "10 14 81",
+   "file_time": "",
+   "book": "211",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter J. Groman, et ux",
+   "grantor": "Krueger, et al, William",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams, et al",
+   "grantor": "Krepa, et al, William E. + Edna D. mem., Trust",
+   "kind": "Ratif. + Rental D/O",
+   "inst_date": "10 30 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "421",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 95 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Two lines (Kugmick, et al, Clinton J. and John, to RK Petroleum Corp, et al, Rel. O&G L, 9 14 81, filed 10 27 81, 211/510) are struck through and omitted. No filing time column used.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1927,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

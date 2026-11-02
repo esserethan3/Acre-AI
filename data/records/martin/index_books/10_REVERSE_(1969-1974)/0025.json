@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 25,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bomar, Jewel Nail, dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceed.",
+   "inst_date": "2 7 69",
+   "file_date": "5 15 69",
+   "file_time": "",
+   "book": "120",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boon, et ux, W.C.",
+   "grantor": "Omer Ray Long, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 1 69",
+   "file_date": "2 4 70",
+   "file_time": "",
+   "book": "123",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, et ux, William J.",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "6 22 70",
+   "file_date": "9 21 70",
+   "file_time": "",
+   "book": "129",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Borman, et al, Burton, Lth Parties",
+   "grantor": "Burton Borman, et al",
+   "kind": "Assign.",
+   "inst_date": "12 1 70",
+   "file_date": "7 6 71",
+   "file_time": "",
+   "book": "137",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Dan E., Indiv & Trustee",
+   "grantor": "J E B Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "1 17 73",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Dorothy Walker",
+   "grantor": "J E B Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "1 17 73",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, J.E.B., Indiv & Trustee",
+   "grantor": "J E B Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "1 17 73",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, et al, Otha, by Trustee",
+   "grantor": "J E B Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "1 17 73",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "596",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 25. Columns for description of land, and number of acres or lot/block, are mostly blank except 'See Record'. Grantee names are in Surname and Given Name columns. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 902,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

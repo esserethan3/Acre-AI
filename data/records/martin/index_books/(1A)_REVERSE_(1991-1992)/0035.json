@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 35,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cash, et al, Denise",
+   "grantor": "Jill E. Reid",
+   "kind": "Release of Lien",
+   "inst_date": "8 6 91",
+   "file_date": "8 6 91",
+   "file_time": "",
+   "book": "8",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cazares, Felix",
+   "grantor": "The County of Martin, Tx, et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "7 30 91",
+   "file_date": "8 16 91",
+   "file_time": "",
+   "book": "8",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Catania, et al, Andrea Hall",
+   "grantor": "Max Maynord",
+   "kind": "Part. Assign. of O G & ML",
+   "inst_date": "8 21 91",
+   "file_date": "9 13 91",
+   "file_time": "",
+   "book": "9",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caudle, J. Mike",
+   "grantor": "Boyd Nall, Indiv. & Trustee, etal",
+   "kind": "c/c Mineral Deed",
+   "inst_date": "8 27 91",
+   "file_date": "9 17 91",
+   "file_time": "",
+   "book": "10",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cruzafox, etal, Patricia A., M.D.",
+   "grantor": "Western States Limited Partnership 1970, et al",
+   "kind": "Gen Assign & Deed",
+   "inst_date": "1 1 84",
+   "file_date": "12 10 91",
+   "file_time": "",
+   "book": "12",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Catania, et al, Andrea Hall",
+   "grantor": "Nationsbank of Tx, NA Trst, etal",
+   "kind": "Assign O/R Int.",
+   "inst_date": "1 1 92",
+   "file_date": "3 12 92",
+   "file_time": "",
+   "book": "15",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castillo, Ignacio, Jr.",
+   "grantor": "Roy Keele, et al",
+   "kind": "QC Deed",
+   "inst_date": "3 12 92",
+   "file_date": "3 12 92",
+   "file_time": "",
+   "book": "15",
+   "page": "754",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caudle, James P.",
+   "grantor": "Marla Nall",
+   "kind": "c/c Mineral Deed",
+   "inst_date": "4 1 92",
+   "file_date": "4 16 92",
+   "file_time": "",
+   "book": "17",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carr, Frank W.",
+   "grantor": "Patricia Love Stephens, Indiv & as trustee, etal",
+   "kind": "Rel of abst of Judgment",
+   "inst_date": "4 30 92",
+   "file_date": "5 1 92",
+   "file_time": "",
+   "book": "17",
+   "page": "602",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carr, Michael L.",
+   "grantor": "Patricia Love Stephens, Indiv & as trustee, etal",
+   "kind": "Rel of abst of Judgment",
+   "inst_date": "4 30 92",
+   "file_date": "5 1 92",
+   "file_time": "",
+   "book": "17",
+   "page": "602",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carr, William Gregory",
+   "grantor": "Patricia Love Stephens, Indiv & as trustee, etal",
+   "kind": "Rel of abst of Judgment",
+   "inst_date": "4 30 92",
+   "file_date": "5 1 92",
+   "file_time": "",
+   "book": "17",
+   "page": "602",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Catania, Andrea Hall",
+   "grantor": "Amoco Production, etal",
+   "kind": "Assign.",
+   "inst_date": "6 1 92",
+   "file_date": "6 26 92",
+   "file_time": "",
+   "book": "19",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Catania, et al, Andrea Hall",
+   "grantor": "Andrea Hall Catania, etal",
+   "kind": "Exd. Assign & Convey.",
+   "inst_date": "9 1 91",
+   "file_date": "7 29 92",
+   "file_time": "",
+   "book": "20",
+   "page": "383",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas, page 43. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No hour/min columns printed. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1438,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

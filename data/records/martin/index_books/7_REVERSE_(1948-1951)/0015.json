@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 15,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "R. L. Cook",
+   "kind": "Assign-O&G L",
+   "inst_date": "5 22 48",
+   "file_date": "6 23 48",
+   "file_time": "",
+   "book": "14",
+   "page": "313",
+   "remarks": "W/2 Sec. 4 & E/2 Sec 16, Blk 34, T-2N; 640 acres"
+  },
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "R. L. Cook",
+   "kind": "Assign O&G L",
+   "inst_date": "5 29 48",
+   "file_date": "7 17 48",
+   "file_time": "",
+   "book": "14",
+   "page": "415",
+   "remarks": "NW/4 & N. 55 A. of SW/4 Sec 48, Blk A, B&C Surv"
+  },
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "C. M. Newtons, et ux",
+   "kind": "Oil & M L",
+   "inst_date": "4 18 49",
+   "file_date": "5 12 49",
+   "file_time": "",
+   "book": "16",
+   "page": "187",
+   "remarks": "S/2 Sec. 37 & W/2 Sec. 38, Blk B-37, T-1N; Tracts 12 & 13, Leag 264; 1961.45"
+  },
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "F. M. McLendon",
+   "kind": "Assign",
+   "inst_date": "7 26 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "23",
+   "page": "165",
+   "remarks": "Kent Co. Sch. Land"
+  },
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "Kent County Comis",
+   "kind": "O G & M L",
+   "inst_date": "7 9 51",
+   "file_date": "8 17 51",
+   "file_time": "",
+   "book": "22",
+   "page": "542",
+   "remarks": "Labor 4, 14, 15 & 16, Leag 264; Kent Co. Sch. Land"
+  },
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "Kent County Comis",
+   "kind": "O G & M L",
+   "inst_date": "7 9 51",
+   "file_date": "8 17 51",
+   "file_time": "",
+   "book": "22",
+   "page": "546",
+   "remarks": "Labor 4, Leag 264, Lot 17, 19, 24, Leag 265; Kent Co. Sch. Ld."
+  },
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "F. M. McLendon",
+   "kind": "Assign",
+   "inst_date": "8 14 51",
+   "file_date": "8 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "246",
+   "remarks": "W/2, Leag 256; Ward Co. Sch. Land"
+  },
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "Federal Land Bank, et al",
+   "kind": "Subord",
+   "inst_date": "8 20 51",
+   "file_date": "9 6 51",
+   "file_time": "",
+   "book": "23",
+   "page": "248",
+   "remarks": "N/2 W/2, Leag 252; Ward Co. Sch Land"
+  },
+  {
+   "grantee": "Atlantic Refining Co, The",
+   "grantor": "The State of Texas",
+   "kind": "O G L",
+   "inst_date": "11 23 51",
+   "file_date": "12 29 51",
+   "file_time": "",
+   "book": "23",
+   "page": "386",
+   "remarks": "Tract 48; NE/4, Sec. 40, B-7 University; 161"
+  }
+ ],
+ "notes": "Page 89, Reverse General Index to Deeds, Martin County, Texas. Grantee is split into surname/given name columns but only the surname column is filled. Handwritten and hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1181,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries on any ruled line. It is a Cutco Universal Index No. 1-4 sheet headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW'. The printed column headings are Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. The right side carries a 'KEY TABLE for MIXED NAMES' listing alphabet divisions A through Dy with page numbers. The edge tab reads 'A to D, Corporations, Firms and Special'. The footer reads 'Assign additional set out Names to succeeding ODD numbered pages'. The page does not have the Grantee/Grantor/Kind/Date/Book/Page columns described in the task.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 286,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

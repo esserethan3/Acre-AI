@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 24,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bath, et al, Harriet",
+   "grantor": "MGE 76-A, Ltd, et al",
+   "kind": "Rel of O&G M L",
+   "inst_date": "11 20 81",
+   "file_date": "1 4 82",
+   "file_time": "",
+   "book": "213",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, et al, Thomas V.",
+   "grantor": "Tahoe Oil & Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "10 18 82",
+   "file_date": "12 2 82",
+   "file_time": "",
+   "book": "222",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Banger, et al, Tre Andrew",
+   "grantor": "Tre Andrew Banger et al",
+   "kind": "Builder & Mechanic Lien contract",
+   "inst_date": "4 14 83",
+   "file_date": "5 6 83",
+   "file_time": "",
+   "book": "9",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, et al, Thomas",
+   "grantor": "Tahoe Oil & Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "4 20 83",
+   "file_date": "5 16 83",
+   "file_time": "",
+   "book": "228",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bassett, et al, James F.",
+   "grantor": "Discovery Operating Inc",
+   "kind": "Assign",
+   "inst_date": "6 8 83",
+   "file_date": "6 13 83",
+   "file_time": "",
+   "book": "228",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bassett, et al, James F.",
+   "grantor": "Discovery Operating Inc",
+   "kind": "Assign",
+   "inst_date": "6 15 83",
+   "file_date": "6 28 83",
+   "file_time": "",
+   "book": "229",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, Kelly H.",
+   "grantor": "Carl Runge, Jr.",
+   "kind": "Roy. D.",
+   "inst_date": "9 1 83",
+   "file_date": "10 6 83",
+   "file_time": "",
+   "book": "232",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bassett, et al, James F.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "9 29 83",
+   "file_date": "11 22 83",
+   "file_time": "",
+   "book": "234",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Basse, et al, Anne Bridget Indiv",
+   "grantor": "John L. Cox",
+   "kind": "Partial Release of Lien",
+   "inst_date": "11 15 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bausmann, Carl, Decd",
+   "grantor": "Ins Ro. Est.",
+   "kind": "Ofc Probate Pending",
+   "inst_date": "7 14 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bassett, et al, James F.",
+   "grantor": "Pitts Energy Co",
+   "kind": "Partial assign O&G Lse",
+   "inst_date": "12 15 83",
+   "file_date": "1 10 83",
+   "file_time": "",
+   "book": "235",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bassett, et al, James F.",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "Assign",
+   "inst_date": "1 20 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, et al, Murphy H",
+   "grantor": "Ann E. Arich et al",
+   "kind": "Lease Amendment",
+   "inst_date": "11 27 83",
+   "file_date": "4 24 84",
+   "file_time": "",
+   "book": "239",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, et al, R. W. & Sallie Lent",
+   "grantor": "Ann E. Arich et al",
+   "kind": "Lease Amendment",
+   "inst_date": "11 27 73",
+   "file_date": "4 24 84",
+   "file_time": "",
+   "book": "239",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Basil, et al, Bill",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign of Ind O&G",
+   "inst_date": "4 26 84",
+   "file_date": "4 30 84",
+   "file_time": "",
+   "book": "246",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bassett, et al, James F.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "In Lieu of Partial Assign of O&GL",
+   "inst_date": "7 16 84",
+   "file_date": "7 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baum, et al, John I.",
+   "grantor": "Ora Lee Baum",
+   "kind": "General POA",
+   "inst_date": "11 14 83",
+   "file_date": "7 19 84",
+   "file_time": "",
+   "book": "243",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, Kelly H.",
+   "grantor": "Carl Runge, Jr.",
+   "kind": "Royalty Deed",
+   "inst_date": "8 1 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, Kelly H.",
+   "grantor": "Carl Runge, Jr.",
+   "kind": "Royalty Deed",
+   "inst_date": "8 1 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "728",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bassett, et al, James F",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial Assign of O&GL",
+   "inst_date": "8 22 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Batzer, et al, Robert D.",
+   "grantor": "Lee Haynes Batzer",
+   "kind": "Mineral Deed",
+   "inst_date": "12 13 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "320",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 15 of Reverse General Index to Deeds, Martin County, Texas. Handwritten; some entries hard to read. Description column reads 'See Record' on every line; No. of Acres blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2154,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

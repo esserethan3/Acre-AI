@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 234,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lindsay, et al, Under Will of Fant",
+   "grantor": "Billie Evelyn Herzog, etal",
+   "kind": "Agree.",
+   "inst_date": "9 27 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindsay, et al, William Lee, Trust",
+   "grantor": "Billie Evelyn Herzog, etal",
+   "kind": "Agree.",
+   "inst_date": "9 27 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lindsay, et al, Viola",
+   "grantor": "Billie Evelyn Herzog, etal",
+   "kind": "Agree.",
+   "inst_date": "9 27 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lemon, et al, Helen",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "1 21 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "763",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. One line (grantee Lemon, Joseph C.; grantor Jerry Wayne Stagg, etal) is marked 'Error' and struck through, so it is omitted. The first row's given name reads 'Under Will of Fant' (handwriting uncertain).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 534,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

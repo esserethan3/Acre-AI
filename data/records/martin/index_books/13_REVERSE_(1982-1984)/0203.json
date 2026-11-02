@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 203,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Holmes, et al Roberta",
+   "grantor": "Walter Brady",
+   "kind": "Declaration & Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 19 84",
+   "file_time": "",
+   "book": "249",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hollis, et al James T.",
+   "grantor": "Walter Brady",
+   "kind": "Declaration & Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 19 84",
+   "file_time": "",
+   "book": "249",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holmes, et al Roberta",
+   "grantor": "Gerald Pinkerton",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hollis, et al James T.",
+   "grantor": "Gerald Pinkerton",
+   "kind": "Declaration & Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holmes, et al Roberta",
+   "grantor": "Robert E Beals",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hollis, et al James T.",
+   "grantor": "Robert E Beals",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holmes, et al Roberta",
+   "grantor": "Harold Parker",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hollis, et al James T.",
+   "grantor": "Harold Parker",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holmes, et al Roberta",
+   "grantor": "James T Hollis",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hollis, et al James T",
+   "grantor": "James T Hollis",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holmes, et al Roberta",
+   "grantor": "Axel Johnson Expl & Prod Corp",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hollis, et al James T.",
+   "grantor": "Axel Johnson Expl & Prod Corp",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holmes, et al Roberta",
+   "grantor": "Warren F. Johnston",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hollis, et al James T.",
+   "grantor": "Warren F. Johnston",
+   "kind": "Declaration and Stipulation gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holt, et al Robert B",
+   "grantor": "George Holt Glean et al",
+   "kind": "Ratif of commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holt, et al Robert B",
+   "grantor": "Robert B. Holt et al",
+   "kind": "Commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holmes, et al Roberta",
+   "grantor": "Roberta Holmes, et al",
+   "kind": "Declaration & Stip gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hollis, et al James T.",
+   "grantor": "Roberta Holmes",
+   "kind": "Declaration & Stip gdnt",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holt, et al Robert B",
+   "grantor": "Fay Holt Flynt, et al",
+   "kind": "Correction Gift Deed",
+   "inst_date": "2 20 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "664",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 65 handwritten at top left. Grantee column is split into surname and given name. Description column reads 'See Record' on every line. Tab marks along right edge. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2010,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

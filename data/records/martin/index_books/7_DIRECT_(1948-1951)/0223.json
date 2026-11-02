@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 223,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Texas Company",
+   "grantor": "Orson, et ux, Frank",
+   "kind": "O,G&M L",
+   "inst_date": "12 13 47",
+   "file_date": "1 16 48",
+   "file_time": "",
+   "book": "13",
+   "page": "352",
+   "remarks": "S/2 Sec 6, Blk 38, T-2-N"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "O'Neal, et ux, G. E.",
+   "kind": "O,G+M L",
+   "inst_date": "6 14 48",
+   "file_date": "7 7 48",
+   "file_time": "",
+   "book": "14",
+   "page": "375",
+   "remarks": "NE/4 of Sec. 15, Blk. 36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "John Freichs, Sr.",
+   "grantor": "Ontjes, Ed",
+   "kind": "J&D",
+   "inst_date": "5 48",
+   "file_date": "8 4 48",
+   "file_time": "",
+   "book": "55",
+   "page": "105",
+   "remarks": "W/2 of Sec. 31, Blk 35, T-2N"
+  },
+  {
+   "grantee": "Jefferson",
+   "grantor": "Ory, etal, Mrs. Pearl",
+   "kind": "O,G+M L",
+   "inst_date": "4 26 48",
+   "file_date": "8 13 48",
+   "file_time": "",
+   "book": "14",
+   "page": "508",
+   "remarks": "SE/4 Sec 8, Blk 36, T1S; 160 acres"
+  },
+  {
+   "grantee": "C. C. Shorts",
+   "grantor": "Overby, O. B.",
+   "kind": "Rel of L",
+   "inst_date": "12 23 48",
+   "file_date": "2 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "90",
+   "remarks": "S/2 Sec 28, Blk 35, T2N"
+  },
+  {
+   "grantee": "C. C. Shorts",
+   "grantor": "Overby, et ux, O. B.",
+   "kind": "W.D.",
+   "inst_date": "5 12 48",
+   "file_date": "4 19 49",
+   "file_time": "",
+   "book": "56",
+   "page": "223",
+   "remarks": "S/2 Sec 28, Blk 35, T2N; 320 acres"
+  },
+  {
+   "grantee": "H. S. Moss",
+   "grantor": "Ooley, et al, M. E.",
+   "kind": "Assignmt",
+   "inst_date": "3 11 50",
+   "file_date": "4 11 50",
+   "file_time": "",
+   "book": "17",
+   "page": "639",
+   "remarks": "SE/4, Sec 23, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Thomas B. Adams, et ux",
+   "grantor": "Orren, et ux, Pat",
+   "kind": "W.D.",
+   "inst_date": "4 21 50",
+   "file_date": "4 27 50",
+   "file_time": "",
+   "book": "58",
+   "page": "73",
+   "remarks": "S/2, B-5, Sec. 2, add'n of Stanton"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co",
+   "grantor": "Orson, et ux, Frank",
+   "kind": "R/W E.",
+   "inst_date": "4 21 50",
+   "file_date": "5 18 50",
+   "file_time": "",
+   "book": "58",
+   "page": "182",
+   "remarks": "Several tracts; See Record"
+  },
+  {
+   "grantee": "W. F. Bateman",
+   "grantor": "Osborne, et vir, Gernadine A.",
+   "kind": "Ray D.",
+   "inst_date": "10 7 50",
+   "file_date": "10 14 50",
+   "file_time": "",
+   "book": "60",
+   "page": "3",
+   "remarks": "Sec. 12, Blk 39, T-1N"
+  },
+  {
+   "grantee": "Colorado River Mun. Water Dist.",
+   "grantor": "Orson, et ux, Frank",
+   "kind": "Agree",
+   "inst_date": "2 16 51",
+   "file_date": "2 24 51",
+   "file_time": "",
+   "book": "60",
+   "page": "523",
+   "remarks": "E/2 & SW/4, Sec 6, B-38, T-2N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Orson, Frank",
+   "kind": "R W E.",
+   "inst_date": "2 23 51",
+   "file_date": "2 24 51",
+   "file_time": "",
+   "book": "60",
+   "page": "543",
+   "remarks": "Sec 4, B-38, T-2N; Pt of"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Orson, Frank",
+   "kind": "R W E.",
+   "inst_date": "2 23 51",
+   "file_date": "2 24 51",
+   "file_time": "",
+   "book": "60",
+   "page": "549",
+   "remarks": "NE/4, Sec 5, B-38, T-2N"
+  },
+  {
+   "grantee": "John Freichs",
+   "grantor": "Ontjes, Sophia",
+   "kind": "c/c of Will",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "176",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sophia Ontjes",
+   "grantor": "Ontjes, O. A.",
+   "kind": "c/c of Will",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "178",
+   "remarks": ""
+  },
+  {
+   "grantee": "Reese Cleveland",
+   "grantor": "Owens, et vir, Shirley",
+   "kind": "Min. D.",
+   "inst_date": "1 2 51",
+   "file_date": "5 12 51",
+   "file_time": "",
+   "book": "62",
+   "page": "290",
+   "remarks": "SE/4, Sec 45, B-34, T-3N"
+  },
+  {
+   "grantee": "Los Nietos Co",
+   "grantor": "O'Neal, Andy",
+   "kind": "Chg of Dep",
+   "inst_date": "5 11 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "241",
+   "remarks": "N/140 ac of Labor 25, Lug 259; Borden Co. Sch Land"
+  },
+  {
+   "grantee": "Anett Darbandt, et al",
+   "grantor": "Ory, Mrs Pearl",
+   "kind": "W.D.",
+   "inst_date": "8 1 51",
+   "file_date": "9 14 51",
+   "file_time": "",
+   "book": "63",
+   "page": "437",
+   "remarks": "SE/4 of SE/4, Sec 15, B-36, T-1S; Pt of"
+  },
+  {
+   "grantee": "Evel Ferguson, et ux",
+   "grantor": "Ory, et ux, Dwayne E.",
+   "kind": "W.D.",
+   "inst_date": "9 28 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "64",
+   "page": "160",
+   "remarks": "Sec 15, B-36, T-1S; Pt of"
+  },
+  {
+   "grantee": "J. C. Webb, et ux",
+   "grantor": "Ory, et ux, Dwayne E.",
+   "kind": "W.D.",
+   "inst_date": "9 28 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "64",
+   "page": "161",
+   "remarks": "Sec 15, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 65, Direct General Index to Deeds, Martin County, Texas (Cottco). Grantor surname/given name columns; no filing time column. Handwritten; some readings uncertain. Entry at book 62 page 290 appears to have a pen mark through it but is included.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2287,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

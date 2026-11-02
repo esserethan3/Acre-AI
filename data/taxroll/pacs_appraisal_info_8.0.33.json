@@ -1,0 +1,3354 @@
+{
+ "version": "8.0.33",
+ "source": "PACS Appraisal Export Layout 8.0.33 (Harris Govern / True Automation), as posted by Angelina CAD 2026-01-28",
+ "file": "APPRAISAL_INFO.TXT",
+ "record_length": 9659,
+ "fields": [
+  {
+   "name": "prop_id",
+   "start": 1,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Property ID"
+  },
+  {
+   "name": "prop_type_cd",
+   "start": 13,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Property Type Code: R = Real P = Business Personal Property M = Mobile Home MN ="
+  },
+  {
+   "name": "prop_val_yr",
+   "start": 18,
+   "len": 5,
+   "type": "numeric(5)",
+   "desc": "Appraisal or Tax Year"
+  },
+  {
+   "name": "sup_num",
+   "start": 23,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Supplement Version Number - 0 = represents certified data, supplemental data oth"
+  },
+  {
+   "name": "sup_action",
+   "start": 35,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Supplemental Action - If sup_num > 0, indicates the action to be taken on the pr"
+  },
+  {
+   "name": "sup_cd",
+   "start": 37,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "Supplement Change Code - User defined"
+  },
+  {
+   "name": "sup_desc",
+   "start": 47,
+   "len": 500,
+   "type": "char(500)",
+   "desc": "Supplement Change Description"
+  },
+  {
+   "name": "geo_id",
+   "start": 547,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Geographic ID"
+  },
+  {
+   "name": "py_owner_id",
+   "start": 597,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Property Year Owner ID \u2013 PACS Internal ID"
+  },
+  {
+   "name": "py_owner_name",
+   "start": 609,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Property Year Owner Name"
+  },
+  {
+   "name": "partial_owner",
+   "start": 679,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Partial Owner ('T' or 'F') This indicates if there are other owners for this pro"
+  },
+  {
+   "name": "udi_group",
+   "start": 680,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "This field indicates the UDI group that a partial owner is part of.  This is use"
+  },
+  {
+   "name": "filler",
+   "start": 692,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "py_addr_line1",
+   "start": 694,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Property Year Owner Address Line 1"
+  },
+  {
+   "name": "py_addr_line2",
+   "start": 754,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Property Year Owner Address Line 2"
+  },
+  {
+   "name": "py_addr_line3",
+   "start": 814,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Property Year Owner Address Line 3"
+  },
+  {
+   "name": "py_addr_city",
+   "start": 874,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Property Year Owner Address City"
+  },
+  {
+   "name": "py_addr_state",
+   "start": 924,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Property Year Owner Address State"
+  },
+  {
+   "name": "py_addr_country",
+   "start": 974,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Property Year Owner Address Country"
+  },
+  {
+   "name": "py_addr_zip",
+   "start": 979,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Property Year Owner Address Zip (Zip Only)"
+  },
+  {
+   "name": "py_addr_zip_cass",
+   "start": 984,
+   "len": 4,
+   "type": "char(4)",
+   "desc": "Property Year Owner Address Zip Cass (Cass Only)"
+  },
+  {
+   "name": "py_addr_zip_rt",
+   "start": 988,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Property Year Owner Address Zip Route (Route Only)"
+  },
+  {
+   "name": "py_confidential_flag",
+   "start": 990,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Property Year Owner Confidential Flag ('T' or 'F')"
+  },
+  {
+   "name": "py_address_suppress_flag",
+   "start": 991,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Property Year Owner  Address Suppression Flag ('T' or 'F')"
+  },
+  {
+   "name": "filler",
+   "start": 992,
+   "len": 20,
+   "type": "char(20)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "py_addr_ml_deliverable",
+   "start": 1012,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Property Year Owner Address Y = deliverable address N = undeliverable address"
+  },
+  {
+   "name": "filler",
+   "start": 1013,
+   "len": 27,
+   "type": "char(27)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "situs_street_prefx",
+   "start": 1040,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "Situs/Location Street Prefix"
+  },
+  {
+   "name": "situs_street",
+   "start": 1050,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Situs/Location Street"
+  },
+  {
+   "name": "situs_street_suffix",
+   "start": 1100,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "Situs/Location Street Suffix"
+  },
+  {
+   "name": "situs_city",
+   "start": 1110,
+   "len": 30,
+   "type": "char(30)",
+   "desc": "Situs/Location City"
+  },
+  {
+   "name": "situs_zip",
+   "start": 1140,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "Situs/Location Zip"
+  },
+  {
+   "name": "legal_desc",
+   "start": 1150,
+   "len": 255,
+   "type": "char(255)",
+   "desc": "Legal Description"
+  },
+  {
+   "name": "legal_desc2",
+   "start": 1405,
+   "len": 255,
+   "type": "char(255)",
+   "desc": "Additional Legal Description"
+  },
+  {
+   "name": "legal_acreage",
+   "start": 1660,
+   "len": 16,
+   "type": "numeric(16)",
+   "desc": "Legal Acreage (4 Decimals)"
+  },
+  {
+   "name": "abs_subdv_cd",
+   "start": 1676,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "Abstract/Subdivision code"
+  },
+  {
+   "name": "hood_cd",
+   "start": 1686,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "Neighborhood code"
+  },
+  {
+   "name": "block",
+   "start": 1696,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Block"
+  },
+  {
+   "name": "tract_or_lot",
+   "start": 1746,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Tract/lot"
+  },
+  {
+   "name": "land_hstd_val",
+   "start": 1796,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Land Homestead Value"
+  },
+  {
+   "name": "land_non_hstd_val",
+   "start": 1811,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Land Non-Homestead Value"
+  },
+  {
+   "name": "imprv_hstd_val",
+   "start": 1826,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Improvement Homestead Value"
+  },
+  {
+   "name": "imprv_non_hstd_val",
+   "start": 1841,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Improvement Non-Homestead value"
+  },
+  {
+   "name": "ag_use_val",
+   "start": 1856,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Agriculture Use Value"
+  },
+  {
+   "name": "ag_market",
+   "start": 1871,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Agriculture Market Value"
+  },
+  {
+   "name": "timber_use",
+   "start": 1886,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Timber Use Value"
+  },
+  {
+   "name": "timber_market",
+   "start": 1901,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Timber Market Value"
+  },
+  {
+   "name": "appraised_val",
+   "start": 1916,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Appraised Value"
+  },
+  {
+   "name": "ten_percent_cap",
+   "start": 1931,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Ten Percent Homestead Cap Adjustment"
+  },
+  {
+   "name": "assessed_val",
+   "start": 1946,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Assessed Value (Appraised - Cap)"
+  },
+  {
+   "name": "filler",
+   "start": 1961,
+   "len": 20,
+   "type": "char(20)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "arb_protest_flag",
+   "start": 1981,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "ARB Protest Flag; indicates if a protest has been filed on behalf of this proper"
+  },
+  {
+   "name": "filler",
+   "start": 1982,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "deed_book_id",
+   "start": 1994,
+   "len": 20,
+   "type": "char(20)",
+   "desc": "Deed Book ID"
+  },
+  {
+   "name": "deed_book_page",
+   "start": 2014,
+   "len": 20,
+   "type": "char(20)",
+   "desc": "Deed Book Page"
+  },
+  {
+   "name": "deed_dt",
+   "start": 2034,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Deed Date"
+  },
+  {
+   "name": "mortgage_co_id",
+   "start": 2059,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Mortgage Company ID"
+  },
+  {
+   "name": "mortage_co_name",
+   "start": 2071,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Name of Mortgage Company"
+  },
+  {
+   "name": "mortgage_acct_id",
+   "start": 2141,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Mortgage Loan Number"
+  },
+  {
+   "name": "jan1_owner_id",
+   "start": 2191,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "January 1 Owner ID"
+  },
+  {
+   "name": "jan1_owner_name",
+   "start": 2203,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "January 1 Owner Name"
+  },
+  {
+   "name": "jan1_addr_line1",
+   "start": 2273,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "January 1 Address Line 1"
+  },
+  {
+   "name": "jan1_addr_line2",
+   "start": 2333,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "January 1 Address Line 2"
+  },
+  {
+   "name": "jan1_addr_line3",
+   "start": 2393,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "January 1 Address Line 3"
+  },
+  {
+   "name": "jan1_addr_city",
+   "start": 2453,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "January 1 Address City"
+  },
+  {
+   "name": "jan1_addr_state",
+   "start": 2503,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "January 1 Address State"
+  },
+  {
+   "name": "jan1_addr_country",
+   "start": 2553,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "January 1 Address Country"
+  },
+  {
+   "name": "jan1_addr_zip",
+   "start": 2558,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "January 1 Address Zip  (Zip Only)"
+  },
+  {
+   "name": "jan1_addr_zip_cass",
+   "start": 2563,
+   "len": 4,
+   "type": "char(4)",
+   "desc": "January 1 Address Zip Cass (Cass Only)"
+  },
+  {
+   "name": "jan1_addr_zip_rt",
+   "start": 2567,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "January 1 Address Zip  Route (Route Only)"
+  },
+  {
+   "name": "jan1_confidential_flag",
+   "start": 2569,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "January 1 Owner Confidential Flag ('T' or 'F')"
+  },
+  {
+   "name": "jan1_address_suppress_flag",
+   "start": 2570,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "January 1 Owner  Address Suppression Flag ('T' or 'F')"
+  },
+  {
+   "name": "filler",
+   "start": 2571,
+   "len": 37,
+   "type": "char(37)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "jan1_ml_deliverable",
+   "start": 2608,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "January 1 Owner Address Y = deliverable address N = undeliverable address"
+  },
+  {
+   "name": "hs_exempt",
+   "start": 2609,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Homestead Exemption    (\u2018T\u2019 or \u2018F\u2019) \u2018T\u2019 indicates that the property has the exem"
+  },
+  {
+   "name": "ov65_exempt",
+   "start": 2610,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Over 65 Exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ov65_prorate_begin",
+   "start": 2611,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began \u2013 used for proration"
+  },
+  {
+   "name": "ov65_prorate_end",
+   "start": 2636,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended \u2013 used for proration"
+  },
+  {
+   "name": "ov65s_exempt",
+   "start": 2661,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Over 65 Surviving Spouse (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "dp_exempt",
+   "start": 2662,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Person (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "dv1_exempt",
+   "start": 2663,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran - 10% to 30%  (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "dv1s_exempt",
+   "start": 2664,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran - 10% to 30%  Surviving Spouse"
+  },
+  {
+   "name": "dv2_exempt",
+   "start": 2665,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran - 31% to 50%  (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "dv2s_exempt",
+   "start": 2666,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran - 31% to 50% Surviving Spouse"
+  },
+  {
+   "name": "dv3_exempt",
+   "start": 2667,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran - 51% to 70% ('T' or 'F')"
+  },
+  {
+   "name": "dv3s_exempt",
+   "start": 2668,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran - 51% to 70% Surviving Spouse"
+  },
+  {
+   "name": "dv4_exempt",
+   "start": 2669,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran - 71% to 100%  (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "dv4s_exempt",
+   "start": 2670,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran - 71% to 100% Surviving Spouse"
+  },
+  {
+   "name": "ex_exempt",
+   "start": 2671,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX (Total Exemption) (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_prorate_begin",
+   "start": 2672,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Date the exemption began \u2013 used for proration"
+  },
+  {
+   "name": "ex_prorate_end",
+   "start": 2697,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Date the exemption ended \u2013 used for proration"
+  },
+  {
+   "name": "lve_exempt",
+   "start": 2722,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Leased vehicle exemption"
+  },
+  {
+   "name": "ab_exempt",
+   "start": 2723,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Abatement (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "en_exempt",
+   "start": 2724,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Energy  Exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "fr_exempt",
+   "start": 2725,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Freeport Exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ht_exempt",
+   "start": 2726,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Historical Exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "pro_exempt",
+   "start": 2727,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Prorated Exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "pc_exempt",
+   "start": 2728,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Pollution Control Exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "so_exempt",
+   "start": 2729,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Solar Exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex366_exempt",
+   "start": 2730,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Exemption for properties under $500 ('T' or 'F')"
+  },
+  {
+   "name": "ch_exempt",
+   "start": 2731,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Charitable Exemption ('T' or 'F')"
+  },
+  {
+   "name": "imprv_state_cd",
+   "start": 2732,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "State Code that is on the improvements"
+  },
+  {
+   "name": "land_state_cd",
+   "start": 2742,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "State Code that is on the land"
+  },
+  {
+   "name": "personal_state_cd",
+   "start": 2752,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "State Code that is on the personal property"
+  },
+  {
+   "name": "mineral_state_cd",
+   "start": 2762,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "State Code that is on the mineral"
+  },
+  {
+   "name": "land_acres",
+   "start": 2772,
+   "len": 20,
+   "type": "numeric(20)",
+   "desc": "Sum of the acres based on land segments"
+  },
+  {
+   "name": "entity_agent_id",
+   "start": 2792,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Agent for Entity Documents (I.E. Statements) If id <> 0, then will contain infor"
+  },
+  {
+   "name": "entity_agent_name",
+   "start": 2804,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Entity Agent Name"
+  },
+  {
+   "name": "entity_agent_addr_line1",
+   "start": 2874,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Entity Agent Address Line 1"
+  },
+  {
+   "name": "entity_agent_addr_line2",
+   "start": 2934,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Entity Agent Address Line 2"
+  },
+  {
+   "name": "entity_agent_addr_line3",
+   "start": 2994,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Entity Agent Address Line 3"
+  },
+  {
+   "name": "entity_agent_city",
+   "start": 3054,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Entity Agent Address City"
+  },
+  {
+   "name": "entity_agent_state",
+   "start": 3104,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Entity Agent Address State"
+  },
+  {
+   "name": "entity_agent_country",
+   "start": 3154,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Entity Agent Address Country"
+  },
+  {
+   "name": "entity_agent_zip",
+   "start": 3159,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Entity Agent Address Zip (Zip Only)"
+  },
+  {
+   "name": "entity_agent_cass",
+   "start": 3164,
+   "len": 4,
+   "type": "char(4)",
+   "desc": "Entity Agent Address Zip Cass (Cass Only)"
+  },
+  {
+   "name": "entity_agent_rt",
+   "start": 3168,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Entity Agent Address Zip Route (Route Only)"
+  },
+  {
+   "name": "filler",
+   "start": 3170,
+   "len": 34,
+   "type": "char(34)",
+   "desc": "Filler"
+  },
+  {
+   "name": "ca_agent_id",
+   "start": 3204,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Agent for Chief Appraiser Documents (I.E. Appraisal Notice) If id <> 0, then wil"
+  },
+  {
+   "name": "ca_agent_name",
+   "start": 3216,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Chief Appraiser Agent Name"
+  },
+  {
+   "name": "ca_agent_addr_line1",
+   "start": 3286,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Chief Appraiser Address Line 1"
+  },
+  {
+   "name": "ca_agent_addr_line2",
+   "start": 3346,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Chief Appraiser Address Line 2"
+  },
+  {
+   "name": "ca_agent_addr_line3",
+   "start": 3406,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Chief Appraiser Address Line 3"
+  },
+  {
+   "name": "ca_agent_city",
+   "start": 3466,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Chief Appraiser Address City"
+  },
+  {
+   "name": "ca_agent_state",
+   "start": 3516,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Chief Appraiser Address State"
+  },
+  {
+   "name": "ca_agent_country",
+   "start": 3566,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Chief Appraiser Address Country"
+  },
+  {
+   "name": "ca_agent_zip",
+   "start": 3571,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Chief Appraiser Address Zip (Zip Only)"
+  },
+  {
+   "name": "ca_agent_zip_cass",
+   "start": 3576,
+   "len": 4,
+   "type": "char(4)",
+   "desc": "Chief Appraiser Address Zip Cass (Cass Only)"
+  },
+  {
+   "name": "ca_agent_zip_rt",
+   "start": 3580,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Chief Appraiser Address Zip Route (Route Only)"
+  },
+  {
+   "name": "filler",
+   "start": 3582,
+   "len": 34,
+   "type": "filler",
+   "desc": "Filler"
+  },
+  {
+   "name": "arb_agent_id",
+   "start": 3616,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Agent for ARB Documents (I.E. ARB Notice) If id <> 0, then will contain informat"
+  },
+  {
+   "name": "arb_agent_name",
+   "start": 3628,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "ARB Agent Name"
+  },
+  {
+   "name": "arb_agent_addr_line1",
+   "start": 3698,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "ARB Agent Line 1"
+  },
+  {
+   "name": "arb_agent_addr_line2",
+   "start": 3758,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "ARB Agent Line 2"
+  },
+  {
+   "name": "arb_agent_addr_line3",
+   "start": 3818,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "ARB Agent Line 3"
+  },
+  {
+   "name": "arb_agent_city",
+   "start": 3878,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "ARB Agent City"
+  },
+  {
+   "name": "arb_agent_state",
+   "start": 3928,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "ARB Agent State"
+  },
+  {
+   "name": "arb_agent_country",
+   "start": 3978,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "ARB Agent County"
+  },
+  {
+   "name": "arb_agent_zip",
+   "start": 3983,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "ARB Agent Zip (Zip Only)"
+  },
+  {
+   "name": "arb_agent_zip_cass",
+   "start": 3988,
+   "len": 4,
+   "type": "char(4)",
+   "desc": "ARB Agent Zip Cass (Cass Only)"
+  },
+  {
+   "name": "arb_agent_zip_rt",
+   "start": 3992,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "ARB Agent Zip Route (Route Only)"
+  },
+  {
+   "name": "filler",
+   "start": 3994,
+   "len": 34,
+   "type": "char(34)",
+   "desc": "filler"
+  },
+  {
+   "name": "mineral_type_of_int",
+   "start": 4028,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Mineral Interest Type"
+  },
+  {
+   "name": "mineral_int_pct",
+   "start": 4033,
+   "len": 15,
+   "type": "char(15)",
+   "desc": "Mineral Interest Percent (10 Decimals)"
+  },
+  {
+   "name": "productivity_use_code",
+   "start": 4048,
+   "len": 3,
+   "type": "char(3)",
+   "desc": "Productivity Use Code"
+  },
+  {
+   "name": "filler",
+   "start": 4051,
+   "len": 40,
+   "type": "char(40)",
+   "desc": "filler"
+  },
+  {
+   "name": "timber_78_market",
+   "start": 4091,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "1978 timber market value"
+  },
+  {
+   "name": "ag_late_loss",
+   "start": 4103,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Late ag loss"
+  },
+  {
+   "name": "late_freeport_penalty",
+   "start": 4115,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Late freeport penalty"
+  },
+  {
+   "name": "filler",
+   "start": 4127,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "filler",
+   "start": 4129,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "filler",
+   "start": 4134,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "dba",
+   "start": 4136,
+   "len": 40,
+   "type": "char(40)",
+   "desc": "Doing business as"
+  },
+  {
+   "name": "filler",
+   "start": 4176,
+   "len": 38,
+   "type": "char(38)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "market_value",
+   "start": 4214,
+   "len": 14,
+   "type": "numeric(14)",
+   "desc": "Property market value"
+  },
+  {
+   "name": "filler",
+   "start": 4228,
+   "len": 20,
+   "type": "char(20)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "filler",
+   "start": 4248,
+   "len": 20,
+   "type": "char(20)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "filler",
+   "start": 4268,
+   "len": 20,
+   "type": "char(20)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "filler",
+   "start": 4288,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "filler",
+   "start": 4289,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "filler",
+   "start": 4290,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "filler",
+   "start": 4360,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use (OV65 Deferral Date in previous version)"
+  },
+  {
+   "name": "filler",
+   "start": 4385,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use (DP Deferral Date in previous version)"
+  },
+  {
+   "name": "ref_id1",
+   "start": 4410,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Property Reference ID 1"
+  },
+  {
+   "name": "ref_id2",
+   "start": 4435,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Property Reference ID 2"
+  },
+  {
+   "name": "situs_num",
+   "start": 4460,
+   "len": 15,
+   "type": "char(15)",
+   "desc": "Situs Number"
+  },
+  {
+   "name": "situs_unit",
+   "start": 4475,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Situs Unit #"
+  },
+  {
+   "name": "appr_owner_id",
+   "start": 4480,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "Current Appraisal Owner ID"
+  },
+  {
+   "name": "appr_owner_name",
+   "start": 4492,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Current Appraisal Owner Name"
+  },
+  {
+   "name": "appr_addr_line1",
+   "start": 4562,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Current Appraisal Address Line 1"
+  },
+  {
+   "name": "appr_addr_line2",
+   "start": 4622,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Current Appraisal Address Line 2"
+  },
+  {
+   "name": "appr_addr_line3",
+   "start": 4682,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Current Appraisal Address Line 3"
+  },
+  {
+   "name": "appr_addr_city",
+   "start": 4742,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Current Appraisal Address City"
+  },
+  {
+   "name": "appr_addr_state",
+   "start": 4792,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Current Appraisal Address State"
+  },
+  {
+   "name": "appr_addr_country",
+   "start": 4842,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Current Appraisal Address Country"
+  },
+  {
+   "name": "appr_addr_zip",
+   "start": 4847,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Current Appraisal Address Zip (Zip Only)"
+  },
+  {
+   "name": "appr_addr_zip_cass",
+   "start": 4852,
+   "len": 4,
+   "type": "char(4)",
+   "desc": "Current Appraisal Address Zip Cass (Cass Only)"
+  },
+  {
+   "name": "appr_addr_zip_cass_route",
+   "start": 4856,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Current Appraisal Address Zip Rt (Route Only)"
+  },
+  {
+   "name": "appr_ml_deliverable",
+   "start": 4858,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Current Appraisal Owner Address Y = deliverable address N = undeliverable addres"
+  },
+  {
+   "name": "appr_confidential_flag",
+   "start": 4859,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Current Appraisal Owner Confidential Flag ('T' or 'F')"
+  },
+  {
+   "name": "appr_address_suppress_flag",
+   "start": 4860,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Current Appraisal Owner  Address Suppression Flag ('T' or 'F')"
+  },
+  {
+   "name": "appr_confidential_name",
+   "start": 4861,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Current Appraisal Owner Confidential Name"
+  },
+  {
+   "name": "py_confidential_name",
+   "start": 4931,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Property Year Owner Confidential Name"
+  },
+  {
+   "name": "jan1_confidential_name",
+   "start": 5001,
+   "len": 70,
+   "type": "char(70)",
+   "desc": "Jan 1 Owner Confidential Name"
+  },
+  {
+   "name": "filler",
+   "start": 5071,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Not In Use (SIC Code moved to end of file due to length change)"
+  },
+  {
+   "name": "rendition_filed",
+   "start": 5076,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Rendition Filed ('T' or 'F')"
+  },
+  {
+   "name": "rendition_date",
+   "start": 5077,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Rendition Filed Date"
+  },
+  {
+   "name": "rendition_penalty",
+   "start": 5102,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "If > 0, indicates that a Rendition Penalty should be calculated."
+  },
+  {
+   "name": "rendition_penalty_date_paid",
+   "start": 5117,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Rendition 10% Penalty Date Paid"
+  },
+  {
+   "name": "rendition_fraud_penalty",
+   "start": 5142,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Rendition Fraud Penalty"
+  },
+  {
+   "name": "rendition_fraud_penalty_date_paid",
+   "start": 5157,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Rendition Fraud Penalty Date Paid"
+  },
+  {
+   "name": "filler",
+   "start": 5182,
+   "len": 20,
+   "type": "char(20)",
+   "desc": "Not In Use"
+  },
+  {
+   "name": "entities",
+   "start": 5202,
+   "len": 140,
+   "type": "char(140)",
+   "desc": "Entities list"
+  },
+  {
+   "name": "eco_exempt",
+   "start": 5342,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "eco exemption"
+  },
+  {
+   "name": "dataset_id",
+   "start": 5343,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Unique number that identifies this export"
+  },
+  {
+   "name": "deed_num",
+   "start": 5358,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Deed Number"
+  },
+  {
+   "name": "chodo_exempt",
+   "start": 5408,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Exemption for charitable organizations providing low-income housing ('T' or 'F')"
+  },
+  {
+   "name": "local_option_pct_only_flag_hs",
+   "start": 5409,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Local option flag for Homesite Percentage ('T' or 'F')"
+  },
+  {
+   "name": "local_option_pct_only_flag_ov65",
+   "start": 5410,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Local option flag for OV65 exemption ('T' or 'F')"
+  },
+  {
+   "name": "local_option_pct_only_flag_ov65s",
+   "start": 5411,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Local option flag for OV65S exemption ('T' or 'F')"
+  },
+  {
+   "name": "local_option_pct_only_flag_dp",
+   "start": 5412,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Local option flag for DP exemption ('T' or 'F')"
+  },
+  {
+   "name": "freeze_only_flag_ov65",
+   "start": 5413,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Freeze only flag for OV65 exemption ('T' or 'F')"
+  },
+  {
+   "name": "freeze_only_flag_ov65s",
+   "start": 5414,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Freeze only flag for OV65S exemption ('T' or 'F')"
+  },
+  {
+   "name": "freeze_only_flag_dp",
+   "start": 5415,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Freeze only flag for DP exemption ('T' or 'F')"
+  },
+  {
+   "name": "apply_percent_exemption_flag",
+   "start": 5416,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Apply percent exemption flag ('T' or 'F')"
+  },
+  {
+   "name": "exemption_percentage",
+   "start": 5417,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Exemption percentage (string representing a floating point number)"
+  },
+  {
+   "name": "vit_flag",
+   "start": 5432,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "VIT flag; 'T' if property is VIT, otherwise 'F'"
+  },
+  {
+   "name": "lih_exempt",
+   "start": 5433,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Exemption for charitable organizations providing low-income housing with volunte"
+  },
+  {
+   "name": "git_exempt",
+   "start": 5434,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Goods in Transit Exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "dps_exempt",
+   "start": 5435,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Person - Surviving Spouse (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "filler",
+   "start": 5436,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use (DPS Deferral Date in previous version)"
+  },
+  {
+   "name": "local_option_pct_only_flag_dps",
+   "start": 5461,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Local option flag for DPS exemption ('T' or 'F')"
+  },
+  {
+   "name": "freeze_only_flag_dps",
+   "start": 5462,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Freeze only flag for DPS exemption ('T' or 'F')"
+  },
+  {
+   "name": "dvhs_exempt",
+   "start": 5463,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran Homestead - 100% ('T' or 'F')"
+  },
+  {
+   "name": "hs_qualify_yr",
+   "start": 5464,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for HS exemption"
+  },
+  {
+   "name": "ov65_qualify_yr",
+   "start": 5468,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for OV65 exemption"
+  },
+  {
+   "name": "ov65s_qualify_yr",
+   "start": 5472,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for OV65S exemption"
+  },
+  {
+   "name": "dp_qualify_yr",
+   "start": 5476,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DP exemption"
+  },
+  {
+   "name": "dps_qualify_yr",
+   "start": 5480,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DPS exemption"
+  },
+  {
+   "name": "dv1_qualify_yr",
+   "start": 5484,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DV1 exemption"
+  },
+  {
+   "name": "dv1s_qualify_yr",
+   "start": 5488,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DV1S exemption"
+  },
+  {
+   "name": "dv2_qualify_yr",
+   "start": 5492,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DV2 exemption"
+  },
+  {
+   "name": "dv2s_qualify_yr",
+   "start": 5496,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DV2S exemption"
+  },
+  {
+   "name": "dv3_qualify_yr",
+   "start": 5500,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DV3 exemption"
+  },
+  {
+   "name": "dv3s_qualify_yr",
+   "start": 5504,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DV3S exemption"
+  },
+  {
+   "name": "dv4_qualify_yr",
+   "start": 5508,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DV4 exemption"
+  },
+  {
+   "name": "dv4s_qualify_yr",
+   "start": 5512,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DV4S exemption"
+  },
+  {
+   "name": "dvhs_qualify_yr",
+   "start": 5516,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DVHS exemption"
+  },
+  {
+   "name": "ex_qualify_yr",
+   "start": 5520,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX exemption"
+  },
+  {
+   "name": "ab_qualify_yr",
+   "start": 5524,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for AB exemption"
+  },
+  {
+   "name": "en_qualify_yr",
+   "start": 5528,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EN exemption"
+  },
+  {
+   "name": "fr_qualify_yr",
+   "start": 5532,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for FR exemption"
+  },
+  {
+   "name": "ht_qualify_yr",
+   "start": 5536,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for HT exemption"
+  },
+  {
+   "name": "pro_qualify_yr",
+   "start": 5540,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for PRO exemption"
+  },
+  {
+   "name": "pc_qualify_yr",
+   "start": 5544,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for PC exemption"
+  },
+  {
+   "name": "so_qualify_yr",
+   "start": 5548,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for SO exemption"
+  },
+  {
+   "name": "ex366_qualify_yr",
+   "start": 5552,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX366 exemption"
+  },
+  {
+   "name": "ch_qualify_yr",
+   "start": 5556,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for CH exemption"
+  },
+  {
+   "name": "eco_qualify_yr",
+   "start": 5560,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for ECO exemption"
+  },
+  {
+   "name": "chodo_qualify_yr",
+   "start": 5564,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for CHODO exemption"
+  },
+  {
+   "name": "lih_qualify_yr",
+   "start": 5568,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for LIH exemption"
+  },
+  {
+   "name": "git_qualify_yr",
+   "start": 5572,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for GIT exemption"
+  },
+  {
+   "name": "mortgage_addr_line1",
+   "start": 5576,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Mortgage Company Address Line 1"
+  },
+  {
+   "name": "mortgage_addr_line2",
+   "start": 5636,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Mortgage Company Address Line 2"
+  },
+  {
+   "name": "mortgage_addr_line3",
+   "start": 5696,
+   "len": 60,
+   "type": "char(60)",
+   "desc": "Mortgage Company Address Line 3"
+  },
+  {
+   "name": "mortgage_addr_city",
+   "start": 5756,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Mortgage Company Address City"
+  },
+  {
+   "name": "mortgage_addr_state",
+   "start": 5806,
+   "len": 50,
+   "type": "char(50)",
+   "desc": "Mortgage Company Address State"
+  },
+  {
+   "name": "mortgage_addr_country",
+   "start": 5856,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Mortgage Company Address Country"
+  },
+  {
+   "name": "mortgage_addr_zip",
+   "start": 5861,
+   "len": 5,
+   "type": "char(5)",
+   "desc": "Mortgage Company Address Zip (Zip Only)"
+  },
+  {
+   "name": "mortgage_addr_zip_cass",
+   "start": 5866,
+   "len": 4,
+   "type": "char(4)",
+   "desc": "Mortgage Company Address Zip Cass (Cass Only)"
+  },
+  {
+   "name": "mortgage_addr_zip_rt",
+   "start": 5870,
+   "len": 2,
+   "type": "char(2)",
+   "desc": "Mortgage Company Address Zip Route (Route Only)"
+  },
+  {
+   "name": "mortgage_addr_ml_deliverable",
+   "start": 5872,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Mortgage Company Address Y = deliverable address N = undeliverable address"
+  },
+  {
+   "name": "sic_code",
+   "start": 5873,
+   "len": 10,
+   "type": "char(10)",
+   "desc": "SIC Code (new position in file due to change in length from 5 to 10)"
+  },
+  {
+   "name": "omitted_property_flag",
+   "start": 5883,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Omitted Property Y = Omitted N = Not omitted"
+  },
+  {
+   "name": "hs_prorate_begin",
+   "start": 5884,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "hs_prorate_end",
+   "start": 5909,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "ov65s_prorate_begin",
+   "start": 5934,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "ov65s_prorate_end",
+   "start": 5959,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dp_prorate_begin",
+   "start": 5984,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dp_prorate_end",
+   "start": 6009,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dv1_prorate_begin",
+   "start": 6034,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dv1_prorate_end",
+   "start": 6059,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dv1s_prorate_begin",
+   "start": 6084,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dv1s_prorate_end",
+   "start": 6109,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dv2_prorate_begin",
+   "start": 6134,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dv2_prorate_end",
+   "start": 6159,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dv2s_prorate_begin",
+   "start": 6184,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dv2s_prorate_end",
+   "start": 6209,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dv3_prorate_begin",
+   "start": 6234,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dv3_prorate_end",
+   "start": 6259,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dv3s_prorate_begin",
+   "start": 6284,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dv3s_prorate_end",
+   "start": 6309,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dv4_prorate_begin",
+   "start": 6334,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dv4_prorate_end",
+   "start": 6359,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dv4s_prorate_begin",
+   "start": 6384,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dv4s_prorate_end",
+   "start": 6409,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "lve_prorate_begin",
+   "start": 6434,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "lve_prorate_end",
+   "start": 6459,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "ab_prorate_begin",
+   "start": 6484,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "ab_prorate_end",
+   "start": 6509,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "en_prorate_begin",
+   "start": 6534,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "en_prorate_end",
+   "start": 6559,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "fr_prorate_begin",
+   "start": 6584,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "fr_prorate_end",
+   "start": 6609,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "ht_prorate_begin",
+   "start": 6634,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "ht_prorate_end",
+   "start": 6659,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "pro_prorate_begin",
+   "start": 6684,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "pro_prorate_end",
+   "start": 6709,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "pc_prorate_begin",
+   "start": 6734,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "pc_prorate_end",
+   "start": 6759,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "so_prorate_begin",
+   "start": 6784,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "so_prorate_end",
+   "start": 6809,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "ex366_prorate_begin",
+   "start": 6834,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "ex366_prorate_end",
+   "start": 6859,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "ch_prorate_begin",
+   "start": 6884,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "ch_prorate_end",
+   "start": 6909,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "dps_prorate_begin",
+   "start": 6934,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "dps_prorate_end",
+   "start": 6959,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "eco_prorate_begin",
+   "start": 6984,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "eco_prorate_end",
+   "start": 7009,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "chodo_prorate_begin",
+   "start": 7034,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "chodo_prorate_end",
+   "start": 7059,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "lih_prorate_begin",
+   "start": 7084,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "lih_prorate_end",
+   "start": 7109,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "git_prorate_begin",
+   "start": 7134,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began - used for proration"
+  },
+  {
+   "name": "git_prorate_end",
+   "start": 7159,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended - used for proration"
+  },
+  {
+   "name": "clt_exempt",
+   "start": 7184,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Exemption for community land trust ('T' or 'F')"
+  },
+  {
+   "name": "clt_prorate_begin",
+   "start": 7185,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began \u2013 used for proration"
+  },
+  {
+   "name": "clt_prorate_end",
+   "start": 7210,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended \u2013 used for proration"
+  },
+  {
+   "name": "clt_qualify_yr",
+   "start": 7235,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for CLT exemption"
+  },
+  {
+   "name": "dvhss_exempt",
+   "start": 7239,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Exemption for DVHS Surviving Spouse ('T' or 'F')"
+  },
+  {
+   "name": "dvhss_prorate_begin",
+   "start": 7240,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began \u2013 used for proration"
+  },
+  {
+   "name": "dvhss_prorate_end",
+   "start": 7265,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended \u2013 used for proration"
+  },
+  {
+   "name": "dvhss_qualify_yr",
+   "start": 7290,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DVHS Surviving Spouse exemption"
+  },
+  {
+   "name": "omitted_imprv_hstd_val",
+   "start": 7294,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Omitted Improvement Homestead Value"
+  },
+  {
+   "name": "omitted_imprv_non_hstd_val",
+   "start": 7309,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Omitted Improvement Non-Homestead Value"
+  },
+  {
+   "name": "dvhs_prorate_begin",
+   "start": 7324,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption began \u2013 used for proration"
+  },
+  {
+   "name": "dvhs_prorate_end",
+   "start": 7349,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date the exemption ended \u2013 used for proration"
+  },
+  {
+   "name": "ex_xd_exempt",
+   "start": 7374,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XD 11.181 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xd_qualify_yr",
+   "start": 7375,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XD 11.181 exemption"
+  },
+  {
+   "name": "ex_xd_prorate_begin",
+   "start": 7379,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XD 11.181 exemption"
+  },
+  {
+   "name": "ex_xd_prorate_end",
+   "start": 7404,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XD 11.181 exemption"
+  },
+  {
+   "name": "ex_xf_exempt",
+   "start": 7429,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XF 11.183 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xf_qualify_yr",
+   "start": 7430,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XF 11.183 exemption"
+  },
+  {
+   "name": "ex_xf_prorate_begin",
+   "start": 7434,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XF 11.183 exemption"
+  },
+  {
+   "name": "ex_xf_prorate_end",
+   "start": 7459,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XF 11.183 exemption"
+  },
+  {
+   "name": "ex_xg_exempt",
+   "start": 7484,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XG 11.184 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xg_qualify_yr",
+   "start": 7485,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XG 11.184 exemption"
+  },
+  {
+   "name": "ex_xg_prorate_begin",
+   "start": 7489,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XG 11.184 exemption"
+  },
+  {
+   "name": "ex_xg_prorate_end",
+   "start": 7514,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XG 11.184 exemption"
+  },
+  {
+   "name": "ex_xh_exempt",
+   "start": 7539,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XH 11.185 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xh_qualify_yr",
+   "start": 7540,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XH 11.185 exemption"
+  },
+  {
+   "name": "ex_xh_prorate_begin",
+   "start": 7544,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XH 11.185 exemption"
+  },
+  {
+   "name": "ex_xh_prorate_end",
+   "start": 7569,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XH 11.185 exemption"
+  },
+  {
+   "name": "ex_xi_exempt",
+   "start": 7594,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XI 11.19 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xi_qualify_yr",
+   "start": 7595,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year forEX-XI 11.19 exemption"
+  },
+  {
+   "name": "ex_xi_prorate_begin",
+   "start": 7599,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XI 11.19 exemption"
+  },
+  {
+   "name": "ex_xi_prorate_end",
+   "start": 7624,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XI 11.19 exemption"
+  },
+  {
+   "name": "ex_xj_exempt",
+   "start": 7649,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XJ 11.21 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xj_qualify_yr",
+   "start": 7650,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XJ 11.21 exemption"
+  },
+  {
+   "name": "ex_xj_prorate_begin",
+   "start": 7654,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XJ 11.21 exemption"
+  },
+  {
+   "name": "ex_xj_prorate_end",
+   "start": 7679,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XJ 11.21 exemption"
+  },
+  {
+   "name": "ex_xl_exempt",
+   "start": 7704,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XL 11.231 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xl_qualify_yr",
+   "start": 7705,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XL 11.231 exemption"
+  },
+  {
+   "name": "ex_xl_prorate_begin",
+   "start": 7709,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XL 11.231 exemption"
+  },
+  {
+   "name": "ex_xl_prorate_end",
+   "start": 7734,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XL 11.231 exemption"
+  },
+  {
+   "name": "ex_xm_exempt",
+   "start": 7759,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XM 11.25 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xm_qualify_yr",
+   "start": 7760,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XM 11.25 exemption"
+  },
+  {
+   "name": "ex_xm_prorate_begin",
+   "start": 7764,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XM 11.25 exemption"
+  },
+  {
+   "name": "ex_xm_prorate_end",
+   "start": 7789,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XM 11.25 exemption"
+  },
+  {
+   "name": "ex_xn_exempt",
+   "start": 7814,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XN 11.252 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xn_qualify_yr",
+   "start": 7815,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XN 11.252 exemption"
+  },
+  {
+   "name": "ex_xn_prorate_begin",
+   "start": 7819,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XN 11.252 exemption"
+  },
+  {
+   "name": "ex_xn_prorate_end",
+   "start": 7844,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XN 11.252 exemption"
+  },
+  {
+   "name": "ex_xo_exempt",
+   "start": 7869,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XO 11.254 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xo_qualify_yr",
+   "start": 7870,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XO 11.254 exemption"
+  },
+  {
+   "name": "ex_xo_prorate_begin",
+   "start": 7874,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XO 11.254 exemption"
+  },
+  {
+   "name": "ex_xo_prorate_end",
+   "start": 7899,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XO 11.254 exemption"
+  },
+  {
+   "name": "ex_xp_exempt",
+   "start": 7924,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XP 11.271 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xp_qualify_yr",
+   "start": 7925,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XP 11.271 exemption"
+  },
+  {
+   "name": "ex_xp_prorate_begin",
+   "start": 7929,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XP 11.271 exemption"
+  },
+  {
+   "name": "ex_xp_prorate_end",
+   "start": 7954,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XP 11.271 exemption"
+  },
+  {
+   "name": "ex_xq_exempt",
+   "start": 7979,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XQ 11.29 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xq_qualify_yr",
+   "start": 7980,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XQ 11.29 exemption"
+  },
+  {
+   "name": "ex_xq_prorate_begin",
+   "start": 7984,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XQ 11.29 exemption"
+  },
+  {
+   "name": "ex_xq_prorate_end",
+   "start": 8009,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XQ exemption 11.29 exemption"
+  },
+  {
+   "name": "ex_xr_exempt",
+   "start": 8034,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XR 11.30 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xr_qualify_yr",
+   "start": 8035,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XR 11.30 exemption"
+  },
+  {
+   "name": "ex_xr_prorate_begin",
+   "start": 8039,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XR 11.30 exemption"
+  },
+  {
+   "name": "ex_xr_prorate_end",
+   "start": 8064,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XR 11.30 exemption"
+  },
+  {
+   "name": "ex_xs_exempt",
+   "start": 8089,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XS 11.33 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xs_qualify_yr",
+   "start": 8090,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XS 11.33 exemption"
+  },
+  {
+   "name": "ex_xs_prorate_begin",
+   "start": 8094,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XS 11.33 exemption"
+  },
+  {
+   "name": "ex_xs_prorate_end",
+   "start": 8119,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XS 11.33 exemption"
+  },
+  {
+   "name": "ex_xt_exempt",
+   "start": 8144,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XT 11.34 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xt_qualify_yr",
+   "start": 8145,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XT 11.34 exemption"
+  },
+  {
+   "name": "ex_xt_prorate_begin",
+   "start": 8149,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XT 11.34 exemption"
+  },
+  {
+   "name": "ex_xt_prorate_end",
+   "start": 8174,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XT 11.34 exemption"
+  },
+  {
+   "name": "ex_xu_exempt",
+   "start": 8199,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XU 11.23 exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xu_qualify_yr",
+   "start": 8200,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XU 11.23 exemption"
+  },
+  {
+   "name": "ex_xu_prorate_begin",
+   "start": 8204,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XU 11.23 exemption"
+  },
+  {
+   "name": "ex_xu_prorate_end",
+   "start": 8229,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XU 11.23 exemption"
+  },
+  {
+   "name": "ex_xv_exempt",
+   "start": 8254,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XV  exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xv_qualify_yr",
+   "start": 8255,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XV exemption"
+  },
+  {
+   "name": "ex_xv_prorate_begin",
+   "start": 8259,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XV exemption"
+  },
+  {
+   "name": "ex_xv_prorate_end",
+   "start": 8284,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XV exemption"
+  },
+  {
+   "name": "ex_xa_exempt",
+   "start": 8309,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "EX-XA  exemption (\u2018T\u2019 or \u2018F\u2019)"
+  },
+  {
+   "name": "ex_xa_qualify_yr",
+   "start": 8310,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for EX-XA exemption"
+  },
+  {
+   "name": "ex_xa_prorate_begin",
+   "start": 8314,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration begin date for EX-XA exemption"
+  },
+  {
+   "name": "ex_xa_prorate_end",
+   "start": 8339,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Proration end date for EX-XA exemption"
+  },
+  {
+   "name": "lve_qualify_yr",
+   "start": 8364,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for LVE exemption"
+  },
+  {
+   "name": "ppv_exempt",
+   "start": 8368,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Personal Property Vehicle exemption ('T' or 'F')"
+  },
+  {
+   "name": "ppv_qualify_yr",
+   "start": 8369,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for PPV exemption"
+  },
+  {
+   "name": "ppv_prorate_begin",
+   "start": 8373,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date PPV exemption began - used for proration"
+  },
+  {
+   "name": "ppv_prorate_end",
+   "start": 8398,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date PPV exemption ended - used for proration"
+  },
+  {
+   "name": "dvch_exempt",
+   "start": 8423,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran Charity Homestead ('T' or 'F')"
+  },
+  {
+   "name": "dvch_qualify_yr",
+   "start": 8424,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DVCH exemption"
+  },
+  {
+   "name": "dvch_prorate_begin",
+   "start": 8428,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date DVCH exemption began - used for proration"
+  },
+  {
+   "name": "dvch_prorate_end",
+   "start": 8453,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date DVCH exemption ended - used for proration"
+  },
+  {
+   "name": "dvchs_exempt",
+   "start": 8478,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disabled Veteran Charity Homestead Spouse"
+  },
+  {
+   "name": "dvchs_qualify_yr",
+   "start": 8479,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DVCHS exemption ('T' or 'F')"
+  },
+  {
+   "name": "dvchs_prorate_begin",
+   "start": 8483,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date DVCHS exemption began - used for proration"
+  },
+  {
+   "name": "dvchs_prorate_end",
+   "start": 8508,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date DVCHS exemption ended - used for proration"
+  },
+  {
+   "name": "masss_exempt",
+   "start": 8533,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Member Armed Services Surviving Spouse"
+  },
+  {
+   "name": "masss_qualify_yr",
+   "start": 8534,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for MASSS exemption ('T' or 'F')"
+  },
+  {
+   "name": "masss_prorate_begin",
+   "start": 8538,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date MASSS exemption began - used for proration"
+  },
+  {
+   "name": "masss_prorate_end",
+   "start": 8563,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date MASSS exemption ended - used for proration"
+  },
+  {
+   "name": "pp_late_interstate_allocation_val",
+   "start": 8588,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Personal Property interstate allocation value that is subject to penalty"
+  },
+  {
+   "name": "appraised_val_reflecting_productivity_loss",
+   "start": 8603,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Appraised Value reflecting Productivity Loss"
+  },
+  {
+   "name": "assessed_val_reflecting_productivity_loss",
+   "start": 8618,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Assessed Value reflecting Productivity Loss"
+  },
+  {
+   "name": "frss_exempt",
+   "start": 8633,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "First Responder Surviving Spouse exemption ('T' or 'F')"
+  },
+  {
+   "name": "frss_qualify_yr",
+   "start": 8634,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for FRSS exemption"
+  },
+  {
+   "name": "frss_prorate_begin",
+   "start": 8638,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date FRSS exemption began - used for proration"
+  },
+  {
+   "name": "frss_prorate_end",
+   "start": 8663,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date FRSS exemption ended - used for proration"
+  },
+  {
+   "name": "abmno_exempt",
+   "start": 8688,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "ABMNO (Abatement-MNO) exemption ('T' or 'F')"
+  },
+  {
+   "name": "abmno_qualify_yr",
+   "start": 8689,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for ABMNO exemption"
+  },
+  {
+   "name": "abmno_prorate_begin",
+   "start": 8693,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date ABMNO exemption began - used for proration"
+  },
+  {
+   "name": "abmno_prorate_end",
+   "start": 8718,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date ABMNO exemption ended - used for proration"
+  },
+  {
+   "name": "filler",
+   "start": 8743,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use (DV1 exemption deferral date in previous version)"
+  },
+  {
+   "name": "filler",
+   "start": 8768,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use(DV2 exemption deferral date in previous version)"
+  },
+  {
+   "name": "filler",
+   "start": 8793,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use(DV3 exemption deferral date in previous version)"
+  },
+  {
+   "name": "filler",
+   "start": 8818,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use(DV4 exemption deferral date in previous version)"
+  },
+  {
+   "name": "filler",
+   "start": 8843,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use(DV1S exemption deferral date in previous version)"
+  },
+  {
+   "name": "filler",
+   "start": 8868,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use(DV2S exemption deferral date in previous version)"
+  },
+  {
+   "name": "filler",
+   "start": 8893,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use(DV3S exemption deferral date in previous version)"
+  },
+  {
+   "name": "filler",
+   "start": 8918,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Not In Use(DV4S exemption deferral date in previous version)"
+  },
+  {
+   "name": "dstr_exempt",
+   "start": 8943,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disaster Damage Exemption ('T' or 'F')"
+  },
+  {
+   "name": "dstr_qualify_yr",
+   "start": 8944,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DSTR exemption"
+  },
+  {
+   "name": "dstr_prorate_begin",
+   "start": 8948,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Date DSTR exemption began - used for proration"
+  },
+  {
+   "name": "dstr_prorate_end",
+   "start": 8973,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Date DSTR exemption ended - used for proration"
+  },
+  {
+   "name": "late_correction_val",
+   "start": 8998,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Late correction value subject to penalty"
+  },
+  {
+   "name": "dstrs_exempt",
+   "start": 9013,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Disaster Damage Exemption - STATE ('T' or 'F')"
+  },
+  {
+   "name": "dstrs_qualify_yr",
+   "start": 9014,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for DSTRS exemption"
+  },
+  {
+   "name": "dstrs_prorate_begin",
+   "start": 9018,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Date DSTRS exemption began - used for proration"
+  },
+  {
+   "name": "dstrs_prorate_end",
+   "start": 9043,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "Date DSTRS exemption ended - used for proration"
+  },
+  {
+   "name": "nhs_cap_loss",
+   "start": 9068,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "23.321 Cap Loss"
+  },
+  {
+   "name": "ccf_exempt",
+   "start": 9083,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Child Care Factility Exemption ('T' or 'F')"
+  },
+  {
+   "name": "ccf_qualify_yr",
+   "start": 9084,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for CCF exemption"
+  },
+  {
+   "name": "ccf_prorate_begin",
+   "start": 9088,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date CCF exemption began - used for proration"
+  },
+  {
+   "name": "ccf_prorate_end",
+   "start": 9113,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date CCF exemption ended - used for proration"
+  },
+  {
+   "name": "med_exempt",
+   "start": 9138,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "Medical or Biomedical Property Exemption ('T' or 'F')"
+  },
+  {
+   "name": "med_qualify_yr",
+   "start": 9139,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for MED exemption"
+  },
+  {
+   "name": "med_prorate_begin",
+   "start": 9143,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date MED exemption began - used for proration"
+  },
+  {
+   "name": "med_prorate_end",
+   "start": 9168,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date MED exemption ended - used for proration"
+  },
+  {
+   "name": "jeti_exempt",
+   "start": 9193,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "403.601 JOBS, ENERGY, TECHNOLOGY, INNOVATION ACT Exemption ('T' or 'F')"
+  },
+  {
+   "name": "jeti_qualify_yr",
+   "start": 9194,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for JETI exemption"
+  },
+  {
+   "name": "jeti_prorate_begin",
+   "start": 9198,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date JETI exemption began - used for proration"
+  },
+  {
+   "name": "jeti_prorate_end",
+   "start": 9223,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date JETI exemption ended - used for proration"
+  },
+  {
+   "name": "pp_late_freeport_val",
+   "start": 9248,
+   "len": 15,
+   "type": "numeric(15)",
+   "desc": "Personal Property freeport value that is subject to penalty"
+  },
+  {
+   "name": "bsi_exempt",
+   "start": 9263,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "11.38 Border Security Infrastructure Exemption ('T' or 'F')"
+  },
+  {
+   "name": "bsi_qualify_yr",
+   "start": 9264,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for BSI exemption"
+  },
+  {
+   "name": "bsi_prorate_begin",
+   "start": 9268,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date BSI exemption began - used for proration"
+  },
+  {
+   "name": "bsi_prorate_end",
+   "start": 9293,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date BSI exemption ended - used for proration"
+  },
+  {
+   "name": "qvss_exempt",
+   "start": 9318,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "11.136 Qualifying Veteran Surviving Spouse Exemption ('T' or 'F')"
+  },
+  {
+   "name": "qvss_qualify_yr",
+   "start": 9319,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for QVSS exemption"
+  },
+  {
+   "name": "qvss_prorate_begin",
+   "start": 9323,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date QVSS exemption began - used for proration"
+  },
+  {
+   "name": "qvss_prorate_end",
+   "start": 9348,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date QVSS exemption ended - used for proration"
+  },
+  {
+   "name": "fdhs_exempt",
+   "start": 9373,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "11.351 Temporary Exemption for Fire Destroyed HS Exemption ('T' or 'F')"
+  },
+  {
+   "name": "fdhs_qualify_yr",
+   "start": 9374,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for FDHS exemption"
+  },
+  {
+   "name": "fdhs_prorate_begin",
+   "start": 9378,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date FDHS exemption began - used for proration"
+  },
+  {
+   "name": "fdhs_prorate_end",
+   "start": 9403,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date FDHS exemption ended - used for proration"
+  },
+  {
+   "name": "145b_exempt",
+   "start": 9428,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "11.145 (b) Single Situs, Single Owner Exemption ('T' or 'F')"
+  },
+  {
+   "name": "145b_qualify_yr",
+   "start": 9429,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for 145B exemption"
+  },
+  {
+   "name": "145b_prorate_begin",
+   "start": 9433,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date 145B exemption began - used for proration"
+  },
+  {
+   "name": "145b_prorate_end",
+   "start": 9458,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date 145B exemption ended - used for proration"
+  },
+  {
+   "name": "145d_exempt",
+   "start": 9483,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "11.145 (d) Multiple Situs, Leases Exemption ('T' or 'F')"
+  },
+  {
+   "name": "145d_qualify_yr",
+   "start": 9484,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for 145D exemption"
+  },
+  {
+   "name": "145d_prorate_begin",
+   "start": 9488,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date 145D exemption began - used for proration"
+  },
+  {
+   "name": "145d_prorate_end",
+   "start": 9513,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date 145D exemption ended - used for proration"
+  },
+  {
+   "name": "145d1_exempt",
+   "start": 9538,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "11.145 (d-1) Multiple Situs, Consignment Exemption ('T' or 'F')"
+  },
+  {
+   "name": "145d1_qualify_yr",
+   "start": 9539,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for 145D1 exemption"
+  },
+  {
+   "name": "145d1_prorate_begin",
+   "start": 9543,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date 145D1 exemption began - used for proration"
+  },
+  {
+   "name": "145d1_prorate_end",
+   "start": 9568,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date 145D1 exemption ended - used for proration"
+  },
+  {
+   "name": "145f_exempt",
+   "start": 9593,
+   "len": 1,
+   "type": "char(1)",
+   "desc": "11.145 (f) Single Situs, Related Business Entity Exemption ('T' or 'F')"
+  },
+  {
+   "name": "145f_qualify_yr",
+   "start": 9594,
+   "len": 4,
+   "type": "numeric(4)",
+   "desc": "Qualify Year for 145F exemption"
+  },
+  {
+   "name": "145f_prorate_begin",
+   "start": 9598,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date 145F exemption began - used for proration"
+  },
+  {
+   "name": "145f_prorate_end",
+   "start": 9623,
+   "len": 25,
+   "type": "char(25)",
+   "desc": "date 145F exemption ended - used for proration"
+  },
+  {
+   "name": "personal_property_group",
+   "start": 9648,
+   "len": 12,
+   "type": "int(12)",
+   "desc": "This field indicates the Personal Property group that a property is part of.  Th"
+  }
+ ]
+}

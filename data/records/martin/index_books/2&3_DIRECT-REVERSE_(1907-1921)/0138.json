@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 138,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Flack, R. W.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "June 13 1921",
+   "file_date": "July 30 1921",
+   "file_time": "3 12 PM",
+   "book": "2",
+   "page": "441",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Fischer, Chas L.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "July 1 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "10 02 AM",
+   "book": "2",
+   "page": "469",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Fuhrmann, Joseph",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "July 1 1920",
+   "file_date": "Aug 19 1921",
+   "file_time": "10 00 AM",
+   "book": "19",
+   "page": "370",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Faris, Herman P.",
+   "grantor": "Dice E. Cross et ux",
+   "kind": "Design of Homestead",
+   "inst_date": "Sept 26 1921",
+   "file_date": "Sept 26 1921",
+   "file_time": "11 02 AM",
+   "book": "19",
+   "page": "378-379",
+   "remarks": "Design of Homestead"
+  },
+  {
+   "grantee": "Flack, Julius",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 14 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1 20 PM",
+   "book": "2",
+   "page": "557",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Ferguson, Mary Ellen",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 6 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 13 PM",
+   "book": "2",
+   "page": "580",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Fromholz, Fred",
+   "grantor": "A. C. Butler",
+   "kind": "assign",
+   "inst_date": "May 22 1920",
+   "file_date": "Oct 3 1921",
+   "file_time": "8 01 AM",
+   "book": "19",
+   "page": "393-394",
+   "remarks": "E1/2 of N-W1/4 of Sec No 31 Blk 35 Twp 2 N"
+  },
+  {
+   "grantee": "Fromholz, Fred",
+   "grantor": "A. C. Butler",
+   "kind": "assign",
+   "inst_date": "Mar 25 1921",
+   "file_date": "Oct 3 1921",
+   "file_time": "8 03 AM",
+   "book": "19",
+   "page": "395-396",
+   "remarks": "SE 1/4 of S.E. 1/4 of Sec No 31 Blk 35 Twp 2 N"
+  },
+  {
+   "grantee": "Figg, John C.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8 10 AM",
+   "book": "3",
+   "page": "3",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Foley, L. J. E.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "assign",
+   "inst_date": "July 18 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8 57 AM",
+   "book": "3",
+   "page": "43",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Fay, John Cowan",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4 39 PM",
+   "book": "3",
+   "page": "27",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Foster, Horace B.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4 09 PM",
+   "book": "3",
+   "page": "29",
+   "remarks": "See Assign Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Reverse. Page printed with Grantee column first, then Grantor. Grantees are alphabetized under F. Year ditto marks expanded to 1921 where applicable.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1412,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

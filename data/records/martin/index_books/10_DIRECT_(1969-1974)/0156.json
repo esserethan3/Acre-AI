@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 156,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Permian Corp, et al",
+   "grantor": "Gothman, et al, Milton A.",
+   "kind": "Easement",
+   "inst_date": "11 - 68",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "118",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Permian Corp, et al",
+   "grantor": "Gethman, et al, Joan E.",
+   "kind": "Easement",
+   "inst_date": "11 - 68",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "118",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, Tex.",
+   "grantor": "Geurin, et al, Perry E.",
+   "kind": "Lien Constn",
+   "inst_date": "9 17 69",
+   "file_date": "10 3 69",
+   "file_time": "",
+   "book": "M.M. 6",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Givens, Maynard J. (Ext. of Jay E. Jenkins, decd)",
+   "kind": "Affid.",
+   "inst_date": "7 22 69",
+   "file_date": "10 30 69",
+   "file_time": "",
+   "book": "122",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry M. Perry",
+   "grantor": "Germany, et al, Juanita, atty-in-fact",
+   "kind": "Assign",
+   "inst_date": "11 19 69",
+   "file_date": "11 28 69",
+   "file_time": "",
+   "book": "122",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. W. Sanders",
+   "grantor": "Germany, et al, Juanita, atty-in-fact",
+   "kind": "Assign",
+   "inst_date": "11 19 69",
+   "file_date": "11 28 69",
+   "file_time": "",
+   "book": "122",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry M. Perry",
+   "grantor": "Germany, et al, Juanita, Atty in fact",
+   "kind": "Assign of Over Roy",
+   "inst_date": "4 8 70",
+   "file_date": "4 15 70",
+   "file_time": "",
+   "book": "125",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. A. Sanders",
+   "grantor": "Germany, et al, Juanita, Atty in fact",
+   "kind": "Assign of Over Roy",
+   "inst_date": "4 8 70",
+   "file_date": "4 15 70",
+   "file_time": "",
+   "book": "125",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eldon A. Welch, et al",
+   "grantor": "Germany, et al, Juanita, Atty in fact",
+   "kind": "Desig of Unit",
+   "inst_date": "11 16 70",
+   "file_date": "1 26 71",
+   "file_time": "",
+   "book": "132",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. A. Sanders",
+   "grantor": "Germany, et al, Juanita, Atty in fact",
+   "kind": "Assign of Ovr. Roy",
+   "inst_date": "3 5 71",
+   "file_date": "3 10 71",
+   "file_time": "",
+   "book": "134",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry M. Perry",
+   "grantor": "Germany, et al, Juanita, Atty in fact",
+   "kind": "Assign of Ovr. Roy",
+   "inst_date": "3 5 71",
+   "file_date": "3 10 71",
+   "file_time": "",
+   "book": "134",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. I. Gist",
+   "grantor": "Gist, et ux, Morgan",
+   "kind": "Deed",
+   "inst_date": "12 21 71",
+   "file_date": "1 18 72",
+   "file_time": "",
+   "book": "144",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. G. Dawkins, et ux",
+   "grantor": "Gerald, Jerry W.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "8 8 71",
+   "file_date": "3 1 72",
+   "file_time": "",
+   "book": "142",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. G. Dawkins, et ux",
+   "grantor": "Gerald, Rex E.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "8 11 71",
+   "file_date": "3 1 72",
+   "file_time": "",
+   "book": "142",
+   "page": "276",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gerald, In Re: George Leroy, et ux",
+   "kind": "Affid",
+   "inst_date": "8 6 71",
+   "file_date": "3 1 72",
+   "file_time": "",
+   "book": "142",
+   "page": "280",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Federal Saving & Loan Assn",
+   "grantor": "Geurin, et al, Perry C.",
+   "kind": "Cont. for Lake & Mtg. F.S.D.",
+   "inst_date": "5 12 72",
+   "file_date": "5 19 72",
+   "file_time": "",
+   "book": "M.M. 10",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gist, et al, J. J. (In Re: Lizzie R. Gist)",
+   "kind": "Heirship Affid.",
+   "inst_date": "12 6 72",
+   "file_date": "1 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gist, et al, Lizzie R.",
+   "kind": "Heirship Affid.",
+   "inst_date": "12 6 72",
+   "file_date": "1 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Sample, et ux",
+   "grantor": "Gist, et ux, J. I.",
+   "kind": "M.D.",
+   "inst_date": "12 15 72",
+   "file_date": "1 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "Gist, et ux, J. I.",
+   "kind": "Transfer & Assign.",
+   "inst_date": "1 26 73",
+   "file_date": "1 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Gethmann, et al, Milton",
+   "kind": "Lease",
+   "inst_date": "1 23 73",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "594",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 37, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor G surnames. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Handwritten; some readings uncertain. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2229,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

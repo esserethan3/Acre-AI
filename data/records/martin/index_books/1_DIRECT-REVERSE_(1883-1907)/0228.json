@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 228,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. A. Merrick",
+   "grantor": "Zinn, S. H + wife",
+   "kind": "W. D.",
+   "inst_date": "June 11 1906",
+   "file_date": "June 14 1906",
+   "file_time": "11 A M",
+   "book": "5",
+   "page": "487",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS.\u2014Direct.' (printer: Geo. D. Barnard & Co.). Only one entry on the page; the rest of the ruled lines are blank. The grantor is written surname first with initials ('Zinn S. H + wife'). The page number is a little unclear and could be 487.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 220,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

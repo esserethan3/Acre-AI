@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 91,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mrs R. L. Henson",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "Apr 6 1937",
+   "file_date": "May 15 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "262",
+   "remarks": "E\u00bd Lot 56 Blk 64 Cemetery See Record"
+  },
+  {
+   "grantee": "Mrs J. F. Sims",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "7 5 38",
+   "file_date": "7 9 38",
+   "file_time": "",
+   "book": "43",
+   "page": "338",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Chas. Ebberal",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "2 7 39",
+   "file_date": "2 11 39",
+   "file_time": "",
+   "book": "43",
+   "page": "616",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "P. M. Bristow",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "3 23 39",
+   "file_date": "4 11 39",
+   "file_time": "",
+   "book": "44",
+   "page": "596",
+   "remarks": "\""
+  },
+  {
+   "grantee": "G. L. Dawkin",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "7 23 39",
+   "file_date": "9 23 39",
+   "file_time": "",
+   "book": "44",
+   "page": "461-62",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Clyde Sims",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "1 14 38",
+   "file_date": "1 5 40",
+   "file_time": "",
+   "book": "47",
+   "page": "11-12",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Finley Martin",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "3 7 40",
+   "file_date": "4 11 40",
+   "file_time": "",
+   "book": "46",
+   "page": "9",
+   "remarks": "\""
+  },
+  {
+   "grantee": "T. B. Powell",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "10 12 39",
+   "file_date": "5 14 40",
+   "file_time": "",
+   "book": "46",
+   "page": "89",
+   "remarks": "\""
+  },
+  {
+   "grantee": "G. C. Blocker",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "3 20 44",
+   "file_date": "6 7 44",
+   "file_time": "",
+   "book": "49",
+   "page": "312-313",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wilmer Jones",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "7 27 44",
+   "file_date": "8 7 44",
+   "file_time": "",
+   "book": "50",
+   "page": "189",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mrs. Walter Henson",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "3 16 44",
+   "file_date": "10 13 44",
+   "file_time": "",
+   "book": "49",
+   "page": "514-515",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Lyndon White",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "8 20 44",
+   "file_date": "1 6 45",
+   "file_time": "",
+   "book": "50",
+   "page": "237-38",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mrs. B. M. Reed",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "6 10 45",
+   "file_date": "8 7 45",
+   "file_time": "",
+   "book": "51",
+   "page": "345-46",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mrs. W. Q. O'Dell",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "2 25 45",
+   "file_date": "8 23 45",
+   "file_time": "",
+   "book": "51",
+   "page": "372",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Don McDonald",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "9 12 45",
+   "file_date": "10 11 45",
+   "file_time": "",
+   "book": "52",
+   "page": "192",
+   "remarks": "SE Corner space lot No. 29 Blk 47 Cemetery"
+  },
+  {
+   "grantee": "Mrs. Floyd Henson",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "10 22 45",
+   "file_date": "10 29 45",
+   "file_time": "",
+   "book": "51",
+   "page": "407-408",
+   "remarks": "Lot 111 Blk 56"
+  },
+  {
+   "grantee": "Robert Smith",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "11 6 41",
+   "file_date": "8 30 46",
+   "file_time": "",
+   "book": "52",
+   "page": "293-94",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 33, General Index to Deeds\u2014Grantors, Martin County, Texas (Dorsey Co.). All entries are Evergreen Cemetery as grantor; ditto marks expanded. Handwriting is hard to read, so some values are uncertain. Date of Instrument is the first line and date of filing the second in each cell pair; no filing times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1775,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

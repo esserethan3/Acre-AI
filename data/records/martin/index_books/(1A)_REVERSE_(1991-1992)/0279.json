@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 279,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Villa, Linda C.",
+   "grantor": "Dan Saunders",
+   "kind": "W.D.",
+   "inst_date": "5 8 91",
+   "file_date": "5 8 91",
+   "file_time": "",
+   "book": "5",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Velasco, Margarita",
+   "grantor": "Juanita Velasco",
+   "kind": "Exfr Deed",
+   "inst_date": "5 24 91",
+   "file_date": "5 24 91",
+   "file_time": "",
+   "book": "6",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vincent, Charlotte Felicia Hoffman",
+   "grantor": "First National Bank & Trust Company of Miami, Trustee, et al",
+   "kind": "Ray. Deed",
+   "inst_date": "6 13 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vilas, et al, Zona C., Indep. Exc.",
+   "grantor": "R.W. Self, Guardian, et al",
+   "kind": "c/c Guardian Deed",
+   "inst_date": "11 14 91",
+   "file_date": "11 20 91",
+   "file_time": "",
+   "book": "12",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux, Clemente",
+   "grantor": "J. M. Yates",
+   "kind": "Release of Lien",
+   "inst_date": "1 9 92",
+   "file_date": "1 31 92",
+   "file_time": "",
+   "book": "14",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, Emilio, Jr.",
+   "grantor": "Belen Lozano",
+   "kind": "W.D.",
+   "inst_date": "2 27 92",
+   "file_date": "2 27 92",
+   "file_time": "",
+   "book": "15",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vlcek, et al, William R., Sr., Trustee",
+   "grantor": "William R. Vlcek, a/k/a William Vlcek, et ux",
+   "kind": "Min/Roy Deed",
+   "inst_date": "3 24 92",
+   "file_date": "3 30 92",
+   "file_time": "",
+   "book": "16",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vlcek, Sr. Trust dated 3-15-91, et al, the William R.",
+   "grantor": "William R. Vlcek, a/k/a William Vlcek, et ux",
+   "kind": "Min/Roy Deed",
+   "inst_date": "3 24 92",
+   "file_date": "3 30 92",
+   "file_time": "",
+   "book": "16",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, Johnny",
+   "grantor": "Carol M. Bostic",
+   "kind": "QC Deed",
+   "inst_date": "9 16 92",
+   "file_date": "10 7 92",
+   "file_time": "",
+   "book": "22",
+   "page": "616",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45 at top right. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres or Lot or Blk (blank). No filing time columns. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1041,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

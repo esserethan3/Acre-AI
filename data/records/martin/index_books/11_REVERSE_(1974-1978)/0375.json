@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 375,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Spinks, et al, Guy H.",
+   "grantor": "G. P. Harrell, Jr. et al",
+   "kind": "M+MX",
+   "inst_date": "10 18 77",
+   "file_date": "12 8 77",
+   "file_time": "",
+   "book": "17",
+   "page": "231",
+   "remarks": "See Record; book prefix mm"
+  },
+  {
+   "grantee": "Springer, et al, Grover Marlin",
+   "grantor": "Lora Lou Springer Eastman, et al",
+   "kind": "W.D.",
+   "inst_date": "1 12 78",
+   "file_date": "1 18 78",
+   "file_time": "",
+   "book": "177",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Springer, et al, Denver Allen",
+   "grantor": "Lora Lou Springer Eastman, et al",
+   "kind": "W.D.",
+   "inst_date": "1 12 78",
+   "file_date": "1 18 78",
+   "file_time": "",
+   "book": "177",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Springer, et al, Hoyt Fritz",
+   "grantor": "Lora Lou Springer Eastman, et al",
+   "kind": "W.D.",
+   "inst_date": "1 18 78",
+   "file_date": "1 18 78",
+   "file_time": "",
+   "book": "177",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, et al, Guy H.",
+   "grantor": "Jimmy Dan Graves, et al",
+   "kind": "M+MX",
+   "inst_date": "1 17 78",
+   "file_date": "1 23 78",
+   "file_time": "",
+   "book": "177",
+   "page": "757",
+   "remarks": "See Record; book prefix mm"
+  },
+  {
+   "grantee": "Spear, et al, Ellie Sims",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign O,G+M L",
+   "inst_date": "3 9 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spear, et al, Ellie Sims",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign O,G+M L",
+   "inst_date": "1 2 78",
+   "file_date": "3 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spear, et al, Ellie Sims",
+   "grantor": "Parker + Parsley, et al",
+   "kind": "Assign O,G+M L",
+   "inst_date": "2 15 78",
+   "file_date": "3 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spielvogel, et al, Carl",
+   "grantor": "Parker + Parsley, et al",
+   "kind": "Assign",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spielvogel, et al, Carl",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparks, Don L.",
+   "grantor": "Sparco '75 Ltd.",
+   "kind": "Assign",
+   "inst_date": "3 1 78",
+   "file_date": "4 24 78",
+   "file_time": "",
+   "book": "179",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, Guy H.",
+   "grantor": "J. S. Davis, Ux",
+   "kind": "W.D.",
+   "inst_date": "6 22 78",
+   "file_date": "6 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, et al, Guy H.",
+   "grantor": "Jimmy Dan Graves, et al",
+   "kind": "M+MX",
+   "inst_date": "4 19 78",
+   "file_date": "7 28 78",
+   "file_time": "",
+   "book": "8",
+   "page": "29",
+   "remarks": "See Record; book prefix mm"
+  },
+  {
+   "grantee": "Spinks, et al, Guy H.",
+   "grantor": "J. Ronald Riley, et al",
+   "kind": "M+MX",
+   "inst_date": "2 25 78",
+   "file_date": "8 9 78",
+   "file_time": "",
+   "book": "8",
+   "page": "59",
+   "remarks": "See Record; book prefix mm"
+  },
+  {
+   "grantee": "Spinks, et al, Guy H.",
+   "grantor": "Voya Hall, Indiv + as atty-in-fact, et al",
+   "kind": "M+MX",
+   "inst_date": "10 6 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "8",
+   "page": "107",
+   "remarks": "See Record; book prefix mm"
+  },
+  {
+   "grantee": "Spinks, et al, Guy H.",
+   "grantor": "J. H. Jamison, et al",
+   "kind": "M+MX",
+   "inst_date": "10 16 78",
+   "file_date": "12 11 78",
+   "file_time": "",
+   "book": "8",
+   "page": "125",
+   "remarks": "See Record; book prefix mm"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Spinks through Springer. Description of land column says 'See Record'; acreage column blank. Handwriting is hard to read, so some names and numbers are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1757,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

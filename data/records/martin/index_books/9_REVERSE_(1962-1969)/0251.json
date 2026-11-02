@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 251,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Matthews, et al, Charles",
+   "grantor": "Cities Service Pet. Co.",
+   "kind": "Declaration for Unitization",
+   "inst_date": "2 5 62",
+   "file_date": "2 7 62",
+   "file_time": "",
+   "book": "36",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Matterson, et ux, Harold J.",
+   "grantor": "Leona Thomas",
+   "kind": "W.D.",
+   "inst_date": "8 3 63",
+   "file_date": "8 31 63",
+   "file_time": "",
+   "book": "93",
+   "page": "295",
+   "remarks": "Lot 11, Blk 5, Ridgelea Addn. to Stanton, 24."
+  },
+  {
+   "grantee": "Mattingley, W.C.",
+   "grantor": "Sunray DX Oil Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "12 31 63",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "40",
+   "page": "195",
+   "remarks": "W/2 of Sec. 14-24, 837, T&P Ry. Co. Surv."
+  },
+  {
+   "grantee": "Mathis, Bill",
+   "grantor": "Cactus Drilling Corp.",
+   "kind": "Corrected assign. O+G L",
+   "inst_date": "8 1 64",
+   "file_date": "10 31 64",
+   "file_time": "",
+   "book": "41",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Masterson, et al, Willene Boyd",
+   "grantor": "Leta Corp.",
+   "kind": "assign.",
+   "inst_date": "12 21 64",
+   "file_date": "1 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "369",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Masterson, et al, Gloria Laura",
+   "grantor": "Leta Corp.",
+   "kind": "assign.",
+   "inst_date": "12 21 64",
+   "file_date": "1 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "369",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Masterson, et al, Leigh Henry",
+   "grantor": "Leta Corp.",
+   "kind": "assign.",
+   "inst_date": "12 21 64",
+   "file_date": "1 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "369",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Matthews, et ux, Charlie",
+   "grantor": "Minnie Lee Wells, et vir",
+   "kind": "W.D.",
+   "inst_date": "1 4 65",
+   "file_date": "1 4 65",
+   "file_time": "",
+   "book": "97",
+   "page": "375",
+   "remarks": "Lot 1, B \"B\", in North Stanton Addn. to Stanton"
+  },
+  {
+   "grantee": "Mathis, Bill",
+   "grantor": "Cactus Drilling Corp.",
+   "kind": "Assign. of O+G L",
+   "inst_date": "8 22 66",
+   "file_date": "8 26 66",
+   "file_time": "",
+   "book": "43",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mashburn, Loy",
+   "grantor": "First Nat'l Bank, Big Spring",
+   "kind": "Rel.",
+   "inst_date": "11 29 66",
+   "file_date": "12 7 66",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "365",
+   "remarks": "Lot 16, Blk 20, O.T. Stanton"
+  },
+  {
+   "grantee": "Mashburn, Loy",
+   "grantor": "First Nat'l Bank, Big Spring, Inc.",
+   "kind": "Release",
+   "inst_date": "9 18 67",
+   "file_date": "9 19 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "452",
+   "remarks": "Lot 13, Blk 30, O.T. Stanton"
+  },
+  {
+   "grantee": "Mashburn, et ux, Loy",
+   "grantor": "First Nat'l Bank, Big Spring, Inc.",
+   "kind": "Release",
+   "inst_date": "9 18 67",
+   "file_date": "9 19 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "453",
+   "remarks": "W/2 of NW/4, Insert 1, Tom Addn, Stanton"
+  },
+  {
+   "grantee": "Masten, et ux, James",
+   "grantor": "Champs Aviation, Inc. of El Paso",
+   "kind": "Partial Release",
+   "inst_date": "11 24 67",
+   "file_date": "11 30 67",
+   "file_time": "",
+   "book": "116",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Matteson, et ux, Harold J.",
+   "grantor": "Leona Thomas",
+   "kind": "Release",
+   "inst_date": "12 4 67",
+   "file_date": "12 4 67",
+   "file_time": "",
+   "book": "110",
+   "page": "130",
+   "remarks": "Lot 11, Blk 5, Ridgelea Addn, Stanton"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 23. Columns include description of land and acres, which are placed in remarks. No time of filing column. Remainder of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1603,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

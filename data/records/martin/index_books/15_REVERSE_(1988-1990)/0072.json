@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 72,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dansteely, etal, Truman B. A-I-F",
+   "grantor": "Don Grantham, etal",
+   "kind": "Surface Damage Agree.",
+   "inst_date": "2 4 88",
+   "file_date": "3 11 88",
+   "file_time": "",
+   "book": "294",
+   "page": "505",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dahlgren, John O, Dec'd",
+   "grantor": "In Re; Est of",
+   "kind": "Exemplified Copy Probate Proceedings",
+   "inst_date": "10 18 89",
+   "file_date": "10 27 89",
+   "file_time": "",
+   "book": "313",
+   "page": "459",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dantine, et al, Dana Wrightsman",
+   "grantor": "The Chase Manhattan Bank NA",
+   "kind": "Conveyance & B.O.S.",
+   "inst_date": "3 6 90",
+   "file_date": "3 19 90",
+   "file_time": "",
+   "book": "318",
+   "page": "328",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dale, et al, Frank",
+   "grantor": "Edwin L. Cox, Sr. Indiv & Trustee, etal",
+   "kind": "Mineral Deed",
+   "inst_date": "1 1 90",
+   "file_date": "5 11 90",
+   "file_time": "",
+   "book": "319",
+   "page": "676",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dantine, etal Dana, AKA Dana Wrightsman Dantine, Trustee Dated April 21, 1986",
+   "grantor": "Dana Wrightsman Dantine",
+   "kind": "Convey B.O.S.",
+   "inst_date": "9 26 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "559",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dantine, etal Dana, Living Trust",
+   "grantor": "Dana Wrightsman Dantine",
+   "kind": "Convey B.O.S.",
+   "inst_date": "9 26 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "559",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 61, Reverse General Index to Deeds, Martin County, Texas. Omitted: struck-through lines \u2014 Donnelly, William J., Dec'd (In Re; Est of, marked Error), Dakoure(?), Shakeb S. (State of Texas, judgment, 1 5 89, book 305 p 214; appears struck/not clearly), and Davis, etal Bernice (marked Error, Farm Lease 12 21 90, 325/965). The Dakoure line appears not crossed out and may belong in rows if so read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 882,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

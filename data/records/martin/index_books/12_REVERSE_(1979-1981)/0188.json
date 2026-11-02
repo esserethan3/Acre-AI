@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 188,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Keyem, et al, Curtis R.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. OG&MX",
+   "inst_date": "4 25 80",
+   "file_date": "4 28 80",
+   "file_time": "",
+   "book": "196",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kauer, et al, Marie Buckner",
+   "grantor": "Vivian Middleton Buckner",
+   "kind": "Cov. Deed",
+   "inst_date": "7 15 81",
+   "file_date": "7 17 81",
+   "file_time": "",
+   "book": "208",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karagl, J. L.",
+   "grantor": "Ruby Karagl",
+   "kind": "W.D.",
+   "inst_date": "9 11 81",
+   "file_date": "10 23 81",
+   "file_time": "",
+   "book": "211",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karagl, J. L.",
+   "grantor": "Ruby Karagl",
+   "kind": "Quit Claim Deed",
+   "inst_date": "9 11 81",
+   "file_date": "10 23 81",
+   "file_time": "",
+   "book": "211",
+   "page": "470",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karagl, et al, J. L.",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kammerer, et al, Cathy",
+   "grantor": "Nora Landulale",
+   "kind": "Royalty Deed",
+   "inst_date": "11 11 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "572",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 85 of Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; the Description column reads 'See Record' on each line. Several names are hard to read (e.g. Keyem, Kauer, Landulale). Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 681,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

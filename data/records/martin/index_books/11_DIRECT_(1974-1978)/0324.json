@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 324,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bob D. Davenport, et al",
+   "grantor": "Renfro, et al, James D.",
+   "kind": "Warranty Deed",
+   "inst_date": "7 1 73",
+   "file_date": "2 18 74",
+   "file_time": "",
+   "book": "152",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bob D. Davenport, et al",
+   "grantor": "Renfro, et al, Lola C.",
+   "kind": "Warranty Deed",
+   "inst_date": "7 1 73",
+   "file_date": "2 18 74",
+   "file_time": "",
+   "book": "152",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Ringener, et al, Frances",
+   "kind": "Ob&mL",
+   "inst_date": "2 5 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est of",
+   "grantor": "Ringener, W. J., Dec'd",
+   "kind": "Ct/c Probate Proceedings",
+   "inst_date": "5 6 74",
+   "file_date": "5 9 74",
+   "file_time": "",
+   "book": "154",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frances Renfro",
+   "grantor": "Renfro, James D. (d/b/a Rittenhouse Oil & Gas)",
+   "kind": "Transfer VL Notes",
+   "inst_date": "6 28 74",
+   "file_date": "6 28 74",
+   "file_time": "",
+   "book": "155",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed A. Vogler, et al",
+   "grantor": "Rittenhouse, Dale L.",
+   "kind": "Assign O/L Int.",
+   "inst_date": "12 18 74",
+   "file_date": "12 24 74",
+   "file_time": "",
+   "book": "159",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. F. White, et ux",
+   "grantor": "Reynolds, Mildred",
+   "kind": "Rel. VL",
+   "inst_date": "12 18 75",
+   "file_date": "1 6 76",
+   "file_time": "",
+   "book": "165",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ringener, et al, Lynell (In Re: Omer Ray Long, dec'd)",
+   "kind": "Affid.",
+   "inst_date": "3 24 76",
+   "file_date": "3 24 76",
+   "file_time": "",
+   "book": "167",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp.",
+   "grantor": "Ringlein, Thomas J.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "698",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp.",
+   "grantor": "Ringlein, Thomas J.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 13 76",
+   "file_time": "",
+   "book": "170",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. Hansen",
+   "grantor": "Rendleman, Gracie Lee Clark",
+   "kind": "Ob&mL",
+   "inst_date": "3 30 77",
+   "file_date": "5 31 77",
+   "file_time": "",
+   "book": "174",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Reynolds, Mildred",
+   "kind": "Affid.",
+   "inst_date": "5 13 77",
+   "file_date": "5 31 77",
+   "file_time": "",
+   "book": "174",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Reynolds, (In Re: Est. of Clayton dec'd)",
+   "kind": "Affid.",
+   "inst_date": "5 13 77",
+   "file_date": "5 31 77",
+   "file_time": "",
+   "book": "174",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. Hansen",
+   "grantor": "Reynolds, Mildred",
+   "kind": "Ob&mL",
+   "inst_date": "4 26 77",
+   "file_date": "5 31 77",
+   "file_time": "",
+   "book": "174",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Geneva Elizabeth Harper",
+   "grantor": "Rios, et ux, Guadalupe H.",
+   "kind": "E.D.",
+   "inst_date": "8 11 77",
+   "file_date": "8 11 77",
+   "file_time": "",
+   "book": "175",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maria Brito",
+   "grantor": "Rios, et ux, Guadalupe",
+   "kind": "R.C. Deed",
+   "inst_date": "5 12 77",
+   "file_date": "1 4 78",
+   "file_time": "",
+   "book": "177",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Johnson, et ux",
+   "grantor": "Ringener, Lela Mae",
+   "kind": "Release of Lien",
+   "inst_date": "9 7 78",
+   "file_date": "9 26 78",
+   "file_time": "",
+   "book": "181",
+   "page": "244",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds \u2014 Martin County, Texas, page 93. Description of land column reads 'See Record' on each line; number of acres column blank. Handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1747,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

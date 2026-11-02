@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 312,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ramos, et ux, Raymond",
+   "grantor": "Juan Gonzales",
+   "kind": "W.D.",
+   "inst_date": "2 9 79",
+   "file_date": "2 21 79",
+   "file_time": "",
+   "book": "183",
+   "page": "829",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rainbolt, H. E.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "5 22 79",
+   "file_date": "8 1 79",
+   "file_time": "",
+   "book": "186",
+   "page": "750",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rainbolt, H. E.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 27 79",
+   "file_date": "8 1 79",
+   "file_time": "",
+   "book": "186",
+   "page": "754",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rainbolt, H. E.",
+   "grantor": "Fedco Oil Co.",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 25 79",
+   "file_date": "8 3 79",
+   "file_time": "",
+   "book": "186",
+   "page": "806",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rafferty, Charles B., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Inheritance Tax Rec.",
+   "inst_date": "1 10 80",
+   "file_date": "1 21 80",
+   "file_time": "",
+   "book": "191",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rainey, George H.",
+   "grantor": "Jet Oil Co.",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 1 80",
+   "file_date": "2 8 80",
+   "file_time": "",
+   "book": "192",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, Mary Lou",
+   "grantor": "O. J. Fisher",
+   "kind": "W.D.",
+   "inst_date": "2 25 80",
+   "file_date": "2 25 80",
+   "file_time": "",
+   "book": "193",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rafferty, C. B., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Certif. Copy Probate",
+   "inst_date": "5 19 80",
+   "file_date": "5 29 80",
+   "file_time": "",
+   "book": "197",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, Ruperta",
+   "grantor": "Raymond Ramos, et al",
+   "kind": "Q-C Deed",
+   "inst_date": "4 - 80",
+   "file_date": "6 26 80",
+   "file_time": "",
+   "book": "198",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rabner, et al, Omelia",
+   "grantor": "Robert Stephen Longbom, et al",
+   "kind": "Assign. Min. Int.",
+   "inst_date": "3 25 80",
+   "file_date": "8 22 80",
+   "file_time": "",
+   "book": "200",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rasselyy, et al, Lorena Cutter",
+   "grantor": "John L. Cox, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 18 80",
+   "file_date": "12 3 80",
+   "file_time": "",
+   "book": "202",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raman, Norman D.",
+   "grantor": "Alfred Giles",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "1 1 81",
+   "file_date": "12 11 80",
+   "file_time": "",
+   "book": "202",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raman, Norman D.",
+   "grantor": "Alfred Giles",
+   "kind": "Partial O&G Int.",
+   "inst_date": "1 1 81",
+   "file_date": "12 11 80",
+   "file_time": "",
+   "book": "202",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, et al, Josephina",
+   "grantor": "Senaido Hernandez, Sr.",
+   "kind": "Roy. D.",
+   "inst_date": "6 29 79",
+   "file_date": "2 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, et al, Josephine",
+   "grantor": "Senaido Hernandez, Sr.",
+   "kind": "Roy. D.",
+   "inst_date": "6 29 79",
+   "file_date": "Re: 3 6 81",
+   "file_time": "",
+   "book": "204",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, et ux, Luciano",
+   "grantor": "Henry Louder, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 16 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ray, Ruth, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Ck Probate",
+   "inst_date": "5 8 81",
+   "file_date": "7 17 81",
+   "file_time": "",
+   "book": "208",
+   "page": "475",
+   "remarks": "See Record; Wrong Page"
+  },
+  {
+   "grantee": "Ragsdale, Dec'd, Jerome Thorne",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceed.",
+   "inst_date": "8 19 81",
+   "file_date": "8 24 81",
+   "file_time": "",
+   "book": "210",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rains, et al, Bobby L.",
+   "grantor": "MG F Oil Corp, et al",
+   "kind": "Pooling agree.",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Railsback, et al, Lorene",
+   "grantor": "Nora Landersdale",
+   "kind": "Royalty Deed",
+   "inst_date": "11 11 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ralford, et al, Mattie Brown",
+   "grantor": "Nora Landersdale",
+   "kind": "Royalty Deed",
+   "inst_date": "11 11 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "576",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames begin Ra-. Handwritten entries; several readings uncertain. 'Wrong Page' written beside the Ruth Ray entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2181,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

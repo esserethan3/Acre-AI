@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 92,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Daniel, Linda Laverne, Decd Estate of",
+   "grantor": "",
+   "kind": "Order approving Resignation",
+   "inst_date": "12 14 61",
+   "file_date": "2 17 62",
+   "file_time": "",
+   "book": "87",
+   "page": "517",
+   "remarks": ""
+  },
+  {
+   "grantee": "Daniel, Linda Laverne, Decd Estate of",
+   "grantor": "",
+   "kind": "C/C Applic. Land Sale deed",
+   "inst_date": "12 14 61",
+   "file_date": "2 17 62",
+   "file_time": "",
+   "book": "87",
+   "page": "519",
+   "remarks": "W 1/2 of SE-1/4 Sec. 35, T-1N; 80 acres"
+  },
+  {
+   "grantee": "Daly, John",
+   "grantor": "Sunray Gas Exploration Corp.",
+   "kind": "Assignment of Royalty",
+   "inst_date": "11 10 61",
+   "file_date": "5 12 62",
+   "file_time": "",
+   "book": "89",
+   "page": "44",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, et al, Paul",
+   "grantor": "Sunray Dx Oil Co",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 29 62",
+   "file_date": "8 1 62",
+   "file_time": "",
+   "book": "38",
+   "page": "174",
+   "remarks": "N1/2 Sec. 9, B37, T-3-N"
+  },
+  {
+   "grantee": "Daniel, Linda Laverne",
+   "grantor": "Decd Estate of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "12 10 62",
+   "file_date": "12 20 62",
+   "file_time": "",
+   "book": "91",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, Linda Laverne",
+   "grantor": "Lucille Daniel",
+   "kind": "W.D.",
+   "inst_date": "4 - 61",
+   "file_date": "4 18 63",
+   "file_time": "",
+   "book": "92",
+   "page": "275",
+   "remarks": "Blk 4, Sunset Place Addit, Stanton"
+  },
+  {
+   "grantee": "Daniel, B. J., Decd",
+   "grantor": "Est. of",
+   "kind": "C/C Inheritance Tax Receipt",
+   "inst_date": "8 6 63",
+   "file_date": "8 9 63",
+   "file_time": "",
+   "book": "93",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, et al, Linda Laverne",
+   "grantor": "Cities Service oil Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "7 31 63",
+   "file_date": "9 23 63",
+   "file_time": "",
+   "book": "39",
+   "page": "401",
+   "remarks": "E1/2 of Sec. 29, B35, T-1-N"
+  },
+  {
+   "grantee": "Damron, Joel Lelman",
+   "grantor": "Minnice Aaron Damron, et al",
+   "kind": "Partition Deed",
+   "inst_date": "11 5 63",
+   "file_date": "12 31 63",
+   "file_time": "",
+   "book": "94",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damron, Roy Lee",
+   "grantor": "Minnice Aaron Damron, et al",
+   "kind": "Partition Deed",
+   "inst_date": "11 5 63",
+   "file_date": "12 31 63",
+   "file_time": "",
+   "book": "94",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damron, Minnice Aaron",
+   "grantor": "Joel Lelman Damron, et al",
+   "kind": "Partition Deed",
+   "inst_date": "11 5 63",
+   "file_date": "12 31 63",
+   "file_time": "",
+   "book": "94",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damron, Goldie Melton (Decd)",
+   "grantor": "Est. of",
+   "kind": "C/C Will",
+   "inst_date": "1 6 64",
+   "file_date": "1 24 64",
+   "file_time": "",
+   "book": "94",
+   "page": "370",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damron, Minnice Godsey",
+   "grantor": "Est. of",
+   "kind": "C/C Probate",
+   "inst_date": "1 14 64",
+   "file_date": "1 24 64",
+   "file_time": "",
+   "book": "94",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damron, et al, J. L.",
+   "grantor": "G. W. Damron, Ux",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "11 21 63",
+   "file_date": "1 24 64",
+   "file_time": "",
+   "book": "94",
+   "page": "386",
+   "remarks": "S1/2 of Sec. 42, B.40, T-1-N"
+  },
+  {
+   "grantee": "Damron, et al, M. A.",
+   "grantor": "G. W. Damron, Ux",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "11 21 63",
+   "file_date": "1 24 64",
+   "file_time": "",
+   "book": "94",
+   "page": "386",
+   "remarks": "S1/2 of Sec. 42, B.40, T-1-N"
+  },
+  {
+   "grantee": "Damron, et al, B. L.",
+   "grantor": "G. W. Damron, Ux",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "11 21 63",
+   "file_date": "1 24 64",
+   "file_time": "",
+   "book": "94",
+   "page": "386",
+   "remarks": "S1/2 of Sec. 42, B.40, T-1-N"
+  },
+  {
+   "grantee": "Daniel, Linda Laverne (Decd)",
+   "grantor": "Est. of",
+   "kind": "C/C Order closing Est. & Discharging Admin.",
+   "inst_date": "10 9 64",
+   "file_date": "10 20 64",
+   "file_time": "",
+   "book": "97",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damron, John R.",
+   "grantor": "Joel Lelman Damron",
+   "kind": "W.D.",
+   "inst_date": "9 22 65",
+   "file_date": "10 15 65",
+   "file_time": "",
+   "book": "100",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, et al, Paul",
+   "grantor": "Cities Service oil Co.",
+   "kind": "Rel. of O+G Lease",
+   "inst_date": "6 30 66",
+   "file_date": "8 10 66",
+   "file_time": "",
+   "book": "43",
+   "page": "282",
+   "remarks": "N1/2 Sec. 33, B.35, T-1-N"
+  },
+  {
+   "grantee": "Daniel, et al, Linda LaVerne",
+   "grantor": "Union Producing Co.",
+   "kind": "Rel. of O+G Lease",
+   "inst_date": "6 30 66",
+   "file_date": "8 23 66",
+   "file_time": "",
+   "book": "43",
+   "page": "356",
+   "remarks": "See (Vol. 35, Page 381)"
+  },
+  {
+   "grantee": "Daily, et al, Paul",
+   "grantor": "Cities Service oil company",
+   "kind": "Rel. of O+G Lease",
+   "inst_date": "9 30 66",
+   "file_date": "10 29 66",
+   "file_time": "",
+   "book": "44",
+   "page": "64",
+   "remarks": "NE1/4 Sec. 27, B.35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Dahlem, et ux, Maurice J.",
+   "grantor": "Connally oil Co., Inc.",
+   "kind": "Assign. of O+G+M Lease",
+   "inst_date": "11 7 66",
+   "file_date": "11 9 66",
+   "file_time": "",
+   "book": "103",
+   "page": "531",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Dahlem/Daily/Daniel/Damron. No filing times given. Handwriting is partly hard to read; some kind-of-instrument entries are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2457,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

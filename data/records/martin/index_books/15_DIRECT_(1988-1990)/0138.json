@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 138,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Gruss, Joseph S.",
+   "surname": "Gruss",
+   "given": "Joseph S.",
+   "grantee": "Lyntex? Oil Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "10 1 87",
+   "file_date": "5 6 88",
+   "book": "296",
+   "page": "703"
+  },
+  {
+   "grantor": "Grothe, Albert O., et ux",
+   "surname": "Grothe, et ux",
+   "given": "Albert O.",
+   "grantee": "Pete Girby?, et ux",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "4 19 89",
+   "file_date": "4 20 89",
+   "book": "308",
+   "page": "137"
+  },
+  {
+   "grantor": "Grover, Rosalind Redfern, Indiv. + G.P., et al",
+   "surname": "Grover, et al",
+   "given": "Rosalind Redfern, Indiv. + G.P.",
+   "grantee": "John J. Redfern, III, Indep. Exec., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + O+GL",
+   "inst_date": "1 1 89",
+   "file_date": "5 10 89",
+   "book": "308",
+   "page": "489"
+  },
+  {
+   "grantor": "Gruss, Martin D., et al",
+   "surname": "Gruss, et al",
+   "given": "Martin D.",
+   "grantee": "Prudential-Bache Energy Income Prod. Partnership, VIP-25, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Convey. of Int. OG+ML, etc.",
+   "inst_date": "1 1 89",
+   "file_date": "7 24 89",
+   "book": "310",
+   "page": "549"
+  },
+  {
+   "grantor": "Grover, Rosalind Redfern, et al",
+   "surname": "Grover, et al",
+   "given": "Rosalind Redfern",
+   "grantee": "John J. Redfern, III, Indep. Exec., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "1 1 89",
+   "file_date": "8 7 89",
+   "book": "311",
+   "page": "41"
+  },
+  {
+   "grantor": "Grover, Rosalind Redfern, Partner, et al",
+   "surname": "Grover, et al",
+   "given": "Rosalind Redfern, Partner",
+   "grantee": "John J. Redfern, III, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Distrib. Assign. + Convey.",
+   "inst_date": "12 31 88",
+   "file_date": "2 13 90",
+   "book": "316",
+   "page": "705"
+  },
+  {
+   "grantor": "Groves-Middleton, Annie Louise, Estate",
+   "surname": "Groves-Middleton",
+   "given": "Annie Louise, Estate",
+   "grantee": "Marguerite Kelly",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed of Distribution",
+   "inst_date": "12 28 89",
+   "file_date": "8 3 90",
+   "book": "321",
+   "page": "733"
+  }
+ ],
+ "notes": "G tab (Gro-/Gru-), first page; rest blank"
+}

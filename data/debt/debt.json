@@ -1,0 +1,3118 @@
+{
+ "Anderson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Anderson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 21800000,
+  "total_outstanding": 21800000
+ },
+ "Andrews": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Andrews County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 12950000,
+  "total_outstanding": 12950000
+ },
+ "Angelina": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Angelina County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 7195000,
+  "total_outstanding": 7195000
+ },
+ "Aransas": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Aransas County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 1045000,
+  "tax_supported": 15600000,
+  "total_outstanding": 16645000
+ },
+ "Archer": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Archer County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 765000,
+  "total_outstanding": 765000
+ },
+ "Armstrong": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Armstrong County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Atascosa": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Atascosa County",
+   "Atascosa County Industrial Development Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 16160000,
+  "total_outstanding": 16160000
+ },
+ "Austin": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Austin County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 21755000,
+  "total_outstanding": 21755000
+ },
+ "Bailey": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Bailey County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Bandera": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Bandera County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 1660000,
+  "total_outstanding": 1660000
+ },
+ "Bastrop": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Bastrop County"
+  ],
+  "issued_revenue": 6540000,
+  "issued_tax": 31325000,
+  "revenue_supported": 9637000,
+  "tax_supported": 70025000,
+  "total_outstanding": 79662000
+ },
+ "Baylor": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Baylor County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Bee": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Bee County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 19020000,
+  "total_outstanding": 19020000
+ },
+ "Bell": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Bell County",
+   "Bell County Health Facilities Development Corporation",
+   "Bell County Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 109355000,
+  "total_outstanding": 109355000
+ },
+ "Bexar": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Bexar County",
+   "Bexar County Health Facilities Development Corporation",
+   "Bexar County Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 324555000,
+  "tax_supported": 2145880000,
+  "total_outstanding": 2470435000
+ },
+ "Blanco": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Blanco County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 9250000,
+  "total_outstanding": 9250000
+ },
+ "Borden": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Borden County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 1080000,
+  "total_outstanding": 1080000
+ },
+ "Bosque": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Bosque County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 6485000,
+  "total_outstanding": 6485000
+ },
+ "Bowie": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Bowie County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 11210000,
+  "total_outstanding": 11210000
+ },
+ "Brazoria": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Brazoria County",
+   "Brazoria County Industrial Development Corporation",
+   "Brazoria County Toll Road Authority"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 116970000,
+  "total_outstanding": 116970000
+ },
+ "Brazos": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Brazos County",
+   "Brazos County Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 89480000,
+  "total_outstanding": 89480000
+ },
+ "Brewster": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Brewster County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 735000,
+  "total_outstanding": 735000
+ },
+ "Briscoe": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Briscoe County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Brooks": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Brooks County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 610000,
+  "total_outstanding": 610000
+ },
+ "Brown": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Brown County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 4410000,
+  "total_outstanding": 4410000
+ },
+ "Burleson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Burleson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2095000,
+  "total_outstanding": 2095000
+ },
+ "Burnet": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Burnet County",
+   "Burnet County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 5000000,
+  "revenue_supported": 0,
+  "tax_supported": 22060000,
+  "total_outstanding": 22060000
+ },
+ "Caldwell": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Caldwell County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 53495000,
+  "revenue_supported": 0,
+  "tax_supported": 66190000,
+  "total_outstanding": 66190000
+ },
+ "Calhoun": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Calhoun County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 31550000,
+  "revenue_supported": 0,
+  "tax_supported": 30620000,
+  "total_outstanding": 30620000
+ },
+ "Callahan": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Callahan County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 14255000,
+  "total_outstanding": 14255000
+ },
+ "Cameron": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Cameron County",
+   "Cameron County Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 7970000,
+  "revenue_supported": 17010000,
+  "tax_supported": 223910000,
+  "total_outstanding": 240920000
+ },
+ "Camp": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Camp County",
+   "Camp County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 19245000,
+  "tax_supported": 1225000,
+  "total_outstanding": 20470000
+ },
+ "Carson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Carson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Cass": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Cass County",
+   "Cass County Industrial Development Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2095000,
+  "total_outstanding": 2095000
+ },
+ "Castro": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Castro County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 1490000,
+  "total_outstanding": 1490000
+ },
+ "Chambers": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Chambers County",
+   "Chambers County Justice Center PFC"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 53425000,
+  "revenue_supported": 0,
+  "tax_supported": 169280000,
+  "total_outstanding": 169280000
+ },
+ "Cherokee": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Cherokee County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Childress": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Childress County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2888000,
+  "total_outstanding": 2888000
+ },
+ "Clay": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Clay County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Cochran": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Cochran County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Coke": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Coke County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Coleman": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Coleman County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 6840000,
+  "total_outstanding": 6840000
+ },
+ "Collin": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Collin County",
+   "Collin County Housing Finance Corporation",
+   "Collin County Toll Road Authority"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 228200000,
+  "revenue_supported": 0,
+  "tax_supported": 982755000,
+  "total_outstanding": 982755000
+ },
+ "Collingsworth": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Collingsworth County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Colorado": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Colorado County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2320000,
+  "total_outstanding": 2320000
+ },
+ "Comal": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Comal County",
+   "Comal County Health Facilities Development Corporation",
+   "Comal County Industrial Development Authority"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 4985000,
+  "revenue_supported": 7645000,
+  "tax_supported": 98450000,
+  "total_outstanding": 106095000
+ },
+ "Comanche": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Comanche County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 3840000,
+  "revenue_supported": 0,
+  "tax_supported": 3695000,
+  "total_outstanding": 3695000
+ },
+ "Concho": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Concho County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Cooke": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Cooke County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Coryell": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Coryell County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 1305000,
+  "revenue_supported": 0,
+  "tax_supported": 6385000,
+  "total_outstanding": 6385000
+ },
+ "Cottle": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Cottle County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Crane": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Crane County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 14955000,
+  "total_outstanding": 14955000
+ },
+ "Crockett": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Crockett County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Crosby": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Crosby County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Culberson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Culberson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Dallam": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Dallam County",
+   "Dallam County Industrial Development Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Dallas": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Dallas County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 179530000,
+  "total_outstanding": 179530000
+ },
+ "Dawson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Dawson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "DeWitt": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "DeWitt County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Deaf Smith": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Deaf Smith County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 30640000,
+  "total_outstanding": 30640000
+ },
+ "Delta": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Delta County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Denton": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Denton County",
+   "Denton County Housing Finance Corporation"
+  ],
+  "issued_revenue": 222252000,
+  "issued_tax": 106845000,
+  "revenue_supported": 222252000,
+  "tax_supported": 734040000,
+  "total_outstanding": 956292000
+ },
+ "Dickens": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Dickens County",
+   "Dickens County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Dimmit": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Dimmit County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 5615000,
+  "revenue_supported": 0,
+  "tax_supported": 15485000,
+  "total_outstanding": 15485000
+ },
+ "Donley": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Donley County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Duval": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Duval County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 3667000,
+  "total_outstanding": 3667000
+ },
+ "Eastland": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Eastland County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Ector": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Ector County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 317555000,
+  "revenue_supported": 0,
+  "tax_supported": 352510000,
+  "total_outstanding": 352510000
+ },
+ "Edwards": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Edwards County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 815000,
+  "total_outstanding": 815000
+ },
+ "El Paso": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "El Paso County",
+   "El Paso County Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 67809000,
+  "revenue_supported": 3496000,
+  "tax_supported": 268731188,
+  "total_outstanding": 272227188
+ },
+ "Ellis": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Ellis County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 21260000,
+  "total_outstanding": 21260000
+ },
+ "Erath": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Erath County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Falls": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Falls County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2010000,
+  "total_outstanding": 2010000
+ },
+ "Fannin": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Fannin County",
+   "Fannin County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 28570000,
+  "total_outstanding": 28570000
+ },
+ "Fayette": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Fayette County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 530059,
+  "total_outstanding": 530059
+ },
+ "Fisher": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Fisher County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 3655000,
+  "total_outstanding": 3655000
+ },
+ "Floyd": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Floyd County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Foard": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Foard County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Fort Bend": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Fort Bend County",
+   "Fort Bend County Housing Finance Corporation",
+   "Fort Bend County PFC",
+   "Fort Bend County Toll Road Authority",
+   "Fort Bend Grand Parkway Toll Road Authority"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 257035000,
+  "revenue_supported": 0,
+  "tax_supported": 1077388859,
+  "total_outstanding": 1077388859
+ },
+ "Franklin": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Franklin County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Freestone": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Freestone County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Frio": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Frio County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 14110000,
+  "revenue_supported": 0,
+  "tax_supported": 13505000,
+  "total_outstanding": 13505000
+ },
+ "Gaines": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Gaines County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Galveston": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Galveston County",
+   "Galveston County Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 143154091,
+  "total_outstanding": 143154091
+ },
+ "Garza": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Garza County",
+   "Garza County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 3330000,
+  "revenue_supported": 0,
+  "tax_supported": 5640000,
+  "total_outstanding": 5640000
+ },
+ "Gillespie": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Gillespie County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 6940000,
+  "total_outstanding": 6940000
+ },
+ "Glasscock": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Glasscock County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Goliad": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Goliad County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Gonzales": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Gonzales County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 11780000,
+  "revenue_supported": 0,
+  "tax_supported": 11780000,
+  "total_outstanding": 11780000
+ },
+ "Gray": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Gray County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 1430000,
+  "tax_supported": 0,
+  "total_outstanding": 1430000
+ },
+ "Grayson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Grayson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 4805000,
+  "revenue_supported": 0,
+  "tax_supported": 33370000,
+  "total_outstanding": 33370000
+ },
+ "Gregg": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Gregg County",
+   "Gregg County Health Facilities Development Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 17355000,
+  "total_outstanding": 17355000
+ },
+ "Grimes": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Grimes County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Guadalupe": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Guadalupe County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 5405000,
+  "total_outstanding": 5405000
+ },
+ "Hale": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hale County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 45090000,
+  "revenue_supported": 0,
+  "tax_supported": 44020000,
+  "total_outstanding": 44020000
+ },
+ "Hall": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hall County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 3835000,
+  "total_outstanding": 3835000
+ },
+ "Hamilton": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hamilton County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 1425000,
+  "revenue_supported": 0,
+  "tax_supported": 1425000,
+  "total_outstanding": 1425000
+ },
+ "Hansford": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hansford County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Hardeman": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hardeman County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Hardin": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hardin County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 285000,
+  "total_outstanding": 285000
+ },
+ "Harris": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Harris County",
+   "Harris County Cultural Education Facilities Finance Corporation",
+   "Harris County Health Facilities Development Corporation",
+   "Harris County Housing Finance Corporation",
+   "Harris County Industrial Development Corporation",
+   "Harris County-Toll Road"
+  ],
+  "issued_revenue": 35620000,
+  "issued_tax": 499585000,
+  "revenue_supported": 2697485000,
+  "tax_supported": 2358264736,
+  "total_outstanding": 5055749736
+ },
+ "Harrison": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Harrison County",
+   "Harrison County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Hartley": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hartley County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Haskell": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Haskell County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Hays": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hays County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 45359000,
+  "tax_supported": 445260000,
+  "total_outstanding": 490619000
+ },
+ "Hemphill": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hemphill County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Henderson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Henderson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Hidalgo": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hidalgo County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 74595000,
+  "revenue_supported": 0,
+  "tax_supported": 410610000,
+  "total_outstanding": 410610000
+ },
+ "Hill": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hill County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2335000,
+  "total_outstanding": 2335000
+ },
+ "Hockley": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hockley County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Hood": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hood County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 6104000,
+  "total_outstanding": 6104000
+ },
+ "Hopkins": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hopkins County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 10115000,
+  "total_outstanding": 10115000
+ },
+ "Houston": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Houston County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 2125000,
+  "revenue_supported": 0,
+  "tax_supported": 8460000,
+  "total_outstanding": 8460000
+ },
+ "Howard": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Howard County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 5140000,
+  "total_outstanding": 5140000
+ },
+ "Hudspeth": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Hudspeth County",
+   "Hudspeth County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Hunt": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hunt County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 9125000,
+  "total_outstanding": 9125000
+ },
+ "Hutchinson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Hutchinson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Irion": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Irion County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Jack": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Jack County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Jackson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Jackson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Jasper": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Jasper County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Jeff Davis": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Jeff Davis County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Jefferson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Jefferson County",
+   "Jefferson County Housing Finance Corporation",
+   "Jefferson County Industrial Development Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 12005000,
+  "total_outstanding": 12005000
+ },
+ "Jim Hogg": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Jim Hogg County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 895000,
+  "total_outstanding": 895000
+ },
+ "Jim Wells": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Jim Wells County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 1175000,
+  "total_outstanding": 1175000
+ },
+ "Johnson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Johnson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 30605000,
+  "revenue_supported": 0,
+  "tax_supported": 45490000,
+  "total_outstanding": 45490000
+ },
+ "Jones": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Jones County",
+   "Jones County PFC"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 4355000,
+  "total_outstanding": 4355000
+ },
+ "Karnes": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Karnes County",
+   "Karnes County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 500000,
+  "total_outstanding": 500000
+ },
+ "Kaufman": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Kaufman County",
+   "Terrell Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 169615000,
+  "total_outstanding": 169615000
+ },
+ "Kendall": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Kendall County",
+   "Kendall County Health Facilities Development Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 30700000,
+  "total_outstanding": 30700000
+ },
+ "Kenedy": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Kenedy County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Kent": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Kent County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Kerr": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Kerr County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 10275000,
+  "revenue_supported": 0,
+  "tax_supported": 32355000,
+  "total_outstanding": 32355000
+ },
+ "Kimble": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Kimble County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "King": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "King County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Kinney": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Kinney County",
+   "Kinney County Public Facility Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Kleberg": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Kleberg County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 3770000,
+  "revenue_supported": 0,
+  "tax_supported": 10215000,
+  "total_outstanding": 10215000
+ },
+ "Knox": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Knox County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "La Salle": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "La Salle County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 4200000,
+  "revenue_supported": 3019005,
+  "tax_supported": 31991000,
+  "total_outstanding": 35010005
+ },
+ "Lamar": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Lamar County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 4780000,
+  "total_outstanding": 4780000
+ },
+ "Lamb": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Lamb County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Lampasas": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Lampasas County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 13950000,
+  "total_outstanding": 13950000
+ },
+ "Lavaca": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Lavaca County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Lee": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Lee County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2040000,
+  "total_outstanding": 2040000
+ },
+ "Leon": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Leon County",
+   "Leon County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 8450000,
+  "revenue_supported": 0,
+  "tax_supported": 8450000,
+  "total_outstanding": 8450000
+ },
+ "Liberty": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Liberty County",
+   "Liberty County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 22085000,
+  "total_outstanding": 22085000
+ },
+ "Limestone": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Limestone County",
+   "Limestone County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 4580000,
+  "total_outstanding": 4580000
+ },
+ "Lipscomb": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Lipscomb County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Live Oak": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Live Oak County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2825000,
+  "total_outstanding": 2825000
+ },
+ "Llano": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Llano County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 7105000,
+  "total_outstanding": 7105000
+ },
+ "Loving": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Loving County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Lubbock": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Lubbock County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 3270000,
+  "tax_supported": 114745000,
+  "total_outstanding": 118015000
+ },
+ "Lynn": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Lynn County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Madison": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Madison County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 415000,
+  "total_outstanding": 415000
+ },
+ "Marion": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Marion County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Martin": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Martin County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 45600000,
+  "total_outstanding": 45600000
+ },
+ "Mason": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Mason County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 3325000,
+  "revenue_supported": 0,
+  "tax_supported": 3325000,
+  "total_outstanding": 3325000
+ },
+ "Matagorda": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Matagorda County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 8930000,
+  "total_outstanding": 8930000
+ },
+ "Maverick": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Maverick County",
+   "Maverick County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 25878000,
+  "total_outstanding": 25878000
+ },
+ "McCulloch": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "McCulloch County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 7047000,
+  "total_outstanding": 7047000
+ },
+ "McLennan": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "McLennan County",
+   "McLennan County Public Facility Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 28405000,
+  "revenue_supported": 32765000,
+  "tax_supported": 108375000,
+  "total_outstanding": 141140000
+ },
+ "McMullen": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "McMullen County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 11255000,
+  "revenue_supported": 0,
+  "tax_supported": 11250000,
+  "total_outstanding": 11250000
+ },
+ "Medina": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Medina County"
+  ],
+  "issued_revenue": 8143000,
+  "issued_tax": 0,
+  "revenue_supported": 23118000,
+  "tax_supported": 20845000,
+  "total_outstanding": 43963000
+ },
+ "Menard": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Menard County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 835000,
+  "total_outstanding": 835000
+ },
+ "Midland": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Midland County",
+   "Midland County Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 155115000,
+  "total_outstanding": 155115000
+ },
+ "Milam": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Milam County",
+   "Milam County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 5140000,
+  "total_outstanding": 5140000
+ },
+ "Mills": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Mills County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 5365000,
+  "total_outstanding": 5365000
+ },
+ "Mitchell": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Mitchell County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 3070000,
+  "total_outstanding": 3070000
+ },
+ "Montague": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Montague County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Montgomery": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Montgomery County",
+   "Montgomery County Housing Finance Corporation",
+   "Montgomery County Toll Road Authority"
+  ],
+  "issued_revenue": 19331000,
+  "issued_tax": 124350000,
+  "revenue_supported": 19331000,
+  "tax_supported": 517440000,
+  "total_outstanding": 536771000
+ },
+ "Moore": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Moore County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Morris": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Morris County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Motley": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Motley County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Nacogdoches": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Nacogdoches County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 315000,
+  "total_outstanding": 315000
+ },
+ "Navarro": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Navarro County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 4412000,
+  "total_outstanding": 4412000
+ },
+ "Newton": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Newton County",
+   "Newton County Public Facility Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Nolan": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Nolan County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 4901000,
+  "total_outstanding": 4901000
+ },
+ "Nueces": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Nueces County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 143005000,
+  "total_outstanding": 143005000
+ },
+ "Ochiltree": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Ochiltree County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 4285000,
+  "total_outstanding": 4285000
+ },
+ "Oldham": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Oldham County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Orange": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Orange County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2695000,
+  "total_outstanding": 2695000
+ },
+ "Palo Pinto": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Palo Pinto County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 230000,
+  "total_outstanding": 230000
+ },
+ "Panola": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Panola County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Parker": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Parker County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 197600000,
+  "total_outstanding": 197600000
+ },
+ "Parmer": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Parmer County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Pecos": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Pecos County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Polk": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Polk County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 8140000,
+  "total_outstanding": 8140000
+ },
+ "Potter": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Potter County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 58730000,
+  "total_outstanding": 58730000
+ },
+ "Presidio": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Presidio County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 1407000,
+  "total_outstanding": 1407000
+ },
+ "Rains": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Rains County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Randall": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Randall County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 9695000,
+  "revenue_supported": 0,
+  "tax_supported": 44870000,
+  "total_outstanding": 44870000
+ },
+ "Reagan": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Reagan County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Real": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Real County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Red River": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Red River County",
+   "Red River County Water Supply Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Reeves": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Reeves County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 1810000,
+  "tax_supported": 0,
+  "total_outstanding": 1810000
+ },
+ "Refugio": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Refugio County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Roberts": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Roberts County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Robertson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Robertson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 12720000,
+  "total_outstanding": 12720000
+ },
+ "Rockwall": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Rockwall County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 123500000,
+  "total_outstanding": 123500000
+ },
+ "Runnels": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Runnels County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 3865000,
+  "revenue_supported": 0,
+  "tax_supported": 3865000,
+  "total_outstanding": 3865000
+ },
+ "Rusk": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Rusk County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Sabine": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Sabine County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "San Augustine": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "San Augustine County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 345000,
+  "total_outstanding": 345000
+ },
+ "San Jacinto": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "San Jacinto County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 405000,
+  "total_outstanding": 405000
+ },
+ "San Patricio": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "San Patricio County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 8410000,
+  "revenue_supported": 0,
+  "tax_supported": 88410000,
+  "total_outstanding": 88410000
+ },
+ "San Saba": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "San Saba County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 766000,
+  "total_outstanding": 766000
+ },
+ "Schleicher": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Schleicher County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 124000,
+  "total_outstanding": 124000
+ },
+ "Scurry": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Scurry County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 7810000,
+  "total_outstanding": 7810000
+ },
+ "Shackelford": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Shackelford County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 2175000,
+  "total_outstanding": 2175000
+ },
+ "Shelby": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Shelby County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Sherman": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Sherman County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Smith": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Smith County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 6675000,
+  "revenue_supported": 17735000,
+  "tax_supported": 191620000,
+  "total_outstanding": 209355000
+ },
+ "Somervell": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Somervell County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 8900000,
+  "total_outstanding": 8900000
+ },
+ "Starr": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Starr County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 17245000,
+  "revenue_supported": 0,
+  "tax_supported": 18480000,
+  "total_outstanding": 18480000
+ },
+ "Stephens": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Stephens County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 36000,
+  "tax_supported": 4220000,
+  "total_outstanding": 4256000
+ },
+ "Sterling": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Sterling County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 4320000,
+  "revenue_supported": 0,
+  "tax_supported": 10400000,
+  "total_outstanding": 10400000
+ },
+ "Stonewall": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Stonewall County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Sutton": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Sutton County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Swisher": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Swisher County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 3541371,
+  "total_outstanding": 3541371
+ },
+ "Tarrant": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Tarrant County",
+   "Tarrant County Cultural Education Facilities Finance Corporation",
+   "Tarrant County Health Facilities Development Corporation",
+   "Tarrant County Housing Finance Corporation",
+   "Tarrant County Industrial Development Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 314050000,
+  "total_outstanding": 314050000
+ },
+ "Taylor": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Taylor County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 11030000,
+  "revenue_supported": 0,
+  "tax_supported": 56810000,
+  "total_outstanding": 56810000
+ },
+ "Terrell": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Terrell County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Terry": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Terry County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Throckmorton": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Throckmorton County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Titus": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Titus County",
+   "Titus County Economic Development Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 80100000,
+  "total_outstanding": 80100000
+ },
+ "Tom Green": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Tom Green County",
+   "Tom Green County Cultural Education Facilities Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 49200000,
+  "total_outstanding": 49200000
+ },
+ "Travis": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Travis County",
+   "Travis County Cultural Education Facilities Finance Corporation",
+   "Travis County Development Authority",
+   "Travis County Facilities Corporation",
+   "Travis County Health Facilities Development Corporation",
+   "Travis County Housing Finance Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 148615000,
+  "revenue_supported": 0,
+  "tax_supported": 1169850000,
+  "total_outstanding": 1169850000
+ },
+ "Trinity": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Trinity County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Tyler": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Tyler County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Upshur": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Upshur County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Upton": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Upton County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 35340000,
+  "total_outstanding": 35340000
+ },
+ "Uvalde": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Uvalde County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 9635000,
+  "revenue_supported": 0,
+  "tax_supported": 24400000,
+  "total_outstanding": 24400000
+ },
+ "Val Verde": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Val Verde County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 16374000,
+  "total_outstanding": 16374000
+ },
+ "Van Zandt": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Van Zandt County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Victoria": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Victoria County",
+   "Victoria County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 31550000,
+  "total_outstanding": 31550000
+ },
+ "Walker": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Walker County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 8405000,
+  "total_outstanding": 8405000
+ },
+ "Waller": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Waller County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 103710000,
+  "revenue_supported": 0,
+  "tax_supported": 166345000,
+  "total_outstanding": 166345000
+ },
+ "Ward": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Ward County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Washington": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Washington County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Webb": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Webb County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 89185000,
+  "total_outstanding": 89185000
+ },
+ "Wharton": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Wharton County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Wheeler": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Wheeler County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Wichita": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Wichita County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 54930000,
+  "total_outstanding": 54930000
+ },
+ "Wilbarger": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": true,
+  "included_issuers": [
+   "Wilbarger County",
+   "Wilbarger County-CONDUIT"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Willacy": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Willacy County",
+   "Willacy County Public Facility Corporation"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 3579000,
+  "total_outstanding": 3579000
+ },
+ "Williamson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Williamson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 295400000,
+  "revenue_supported": 0,
+  "tax_supported": 1490915000,
+  "total_outstanding": 1490915000
+ },
+ "Wilson": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Wilson County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 4470000,
+  "total_outstanding": 4470000
+ },
+ "Winkler": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Winkler County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 3875000,
+  "total_outstanding": 3875000
+ },
+ "Wise": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Wise County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 17195000,
+  "tax_supported": 11000000,
+  "total_outstanding": 28195000
+ },
+ "Wood": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Wood County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Yoakum": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Yoakum County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Young": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Young County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 0,
+  "tax_supported": 0,
+  "total_outstanding": 0
+ },
+ "Zapata": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Zapata County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 4000000,
+  "revenue_supported": 8419000,
+  "tax_supported": 18836000,
+  "total_outstanding": 27255000
+ },
+ "Zavala": {
+  "fiscal_year": 2025,
+  "has_conduit_debt": false,
+  "included_issuers": [
+   "Zavala County"
+  ],
+  "issued_revenue": 0,
+  "issued_tax": 0,
+  "revenue_supported": 45480,
+  "tax_supported": 2030000,
+  "total_outstanding": 2075480
+ }
+}

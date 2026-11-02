@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 424,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Union Pacific Resources Co. et al",
+   "grantor": "Esperanze Energy Corp, et al",
+   "kind": "Corr Assign & B.O.S.",
+   "inst_date": "10 1 89",
+   "file_date": "2 28 90",
+   "file_time": "",
+   "book": "317",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp.",
+   "grantor": "Barbara Freken, et al",
+   "kind": "Partial Assign O,G & ML",
+   "inst_date": "12 21 89",
+   "file_date": "3 8 90",
+   "file_time": "",
+   "book": "317",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas System, Board of Regents, et al, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Sale Notice Disposal Cert # 72",
+   "inst_date": "1 1 90",
+   "file_date": "3 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Pacific Resources Co.",
+   "grantor": "Bank One, Texas N.A., et al",
+   "kind": "Partial Release",
+   "inst_date": "10 1 89",
+   "file_date": "4 4 90",
+   "file_time": "",
+   "book": "318",
+   "page": "630",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Pacific Resources Co.",
+   "grantor": "Bank One, Texas N.A., et al",
+   "kind": "Partial Release",
+   "inst_date": "10 1 89",
+   "file_date": "4 4 90",
+   "file_time": "",
+   "book": "318",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Development Corp. et al",
+   "grantor": "Enstar Corp, et al",
+   "kind": "Convey, Assign & B.O.S.",
+   "inst_date": "5 1 90",
+   "file_date": "5 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "UTP-Con",
+   "grantor": "The Chase Manhattan Bank as agent, et al",
+   "kind": "Full Rel & Term. Statement",
+   "inst_date": "1 1 90",
+   "file_date": "6 25 90",
+   "file_time": "",
+   "book": "320",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union",
+   "grantor": "UTP Con, Inc.",
+   "kind": "Full Rel of Prod. Payment",
+   "inst_date": "1 1 90",
+   "file_date": "6 25 90",
+   "file_time": "",
+   "book": "320",
+   "page": "745",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Pacific Resources Co, et al",
+   "grantor": "Bank One, Tx, N.A., et al",
+   "kind": "Correction Partial Rel",
+   "inst_date": "10 1 89",
+   "file_date": "6 27 90",
+   "file_time": "",
+   "book": "321",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans Affairs, et al, Secy of",
+   "grantor": "Statesman Mortgage Company (In Re: Reginald F. Bailey, et ux)",
+   "kind": "W.D.",
+   "inst_date": "7 3 90",
+   "file_date": "7 17 90",
+   "file_time": "",
+   "book": "321",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Statesman Mortgage Company (In Re: Reginald F. Bailey, et ux)",
+   "kind": "W.D.",
+   "inst_date": "7 3 90",
+   "file_date": "7 17 90",
+   "file_time": "",
+   "book": "321",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Oil Company of California, et al dba Unocal",
+   "grantor": "Union Oil Co. of Calif, et al dba Unocal",
+   "kind": "Correction of Assign",
+   "inst_date": "6 1 88",
+   "file_date": "8 15 90",
+   "file_time": "",
+   "book": "322",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unocal, et al",
+   "grantor": "Union Oil Co. of Calif, et al",
+   "kind": "Correction of Assign",
+   "inst_date": "6 1 88",
+   "file_date": "8 15 90",
+   "file_time": "",
+   "book": "322",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Oklahoma Foundation (Successor), et al",
+   "grantor": "Edgar Blair, In Re: Blair Energy Inc.",
+   "kind": "Affid of Non-Compliance with Fairmount, etc.",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Valley National Bank, et al",
+   "grantor": "Ruth C. Lance",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 4 90",
+   "file_date": "9 7 90",
+   "file_time": "",
+   "book": "322",
+   "page": "476",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United General Insurance Agency, et al",
+   "grantor": "Adobe Drilling Prog 1973, Ltd., et al",
+   "kind": "Convey. & Assign.",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Oklahoma Foundation, Successor, et al (Parry Foundation)",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel. & Ratif. of O & GL",
+   "inst_date": "11 29 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "624",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Oil Co. of California dba UNOCAL, et al",
+   "grantor": "RK Petroleum, et al",
+   "kind": "Correction of Assign",
+   "inst_date": "5 17 88",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Venco Oil Company, Inc.",
+   "grantor": "Amoven Oil Co., Inc.",
+   "kind": "O & G Assign & B.O.S.",
+   "inst_date": "6 1 90",
+   "file_date": "10 22 90",
+   "file_time": "",
+   "book": "323",
+   "page": "701",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Remaining lines blank. Description of land column reads 'See Record' on each row (placed in remarks). Handwriting is hard to read, so some names and instrument kinds are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2165,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

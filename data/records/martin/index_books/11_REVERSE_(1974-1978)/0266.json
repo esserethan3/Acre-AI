@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 266,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mieth, et al, Bertha Dell",
+   "grantor": "Ben Mieth",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mieth, et al, Miki Ann",
+   "grantor": "Ben Mieth",
+   "kind": "Assign.",
+   "inst_date": "8 1 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mieth, et al, Bennie Charles",
+   "grantor": "Ben Mieth",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mickle, et al, E.R., Dr.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "10 9 78",
+   "file_date": "10 26 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michael, Carol B.",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign. of O&G Lse.",
+   "inst_date": "12 11 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "717",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 39 at top right. Only five lines are filled in; the rest of the page is blank. The Kind of Instrument entry on the last row is hard to read, and its book and page are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 583,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

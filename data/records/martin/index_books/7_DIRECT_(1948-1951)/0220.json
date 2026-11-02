@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 220,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Humble Oil + Refining Co",
+   "grantor": "Norton Properties, The",
+   "kind": "OG+ML",
+   "inst_date": "3 14 51",
+   "file_date": "4 9 51",
+   "file_time": "",
+   "book": "21",
+   "page": "410",
+   "remarks": "SW/4 of SE/4 & SE/4 SW/4, Sec 37, B-35, T-2N"
+  },
+  {
+   "grantee": "Humble Oil + Refining Co",
+   "grantor": "Norton Properties, The",
+   "kind": "OG+ML",
+   "inst_date": "3 14 51",
+   "file_date": "4 12 51",
+   "file_time": "",
+   "book": "21",
+   "page": "447",
+   "remarks": "NE/4 Sec 1, B-36, T-1N"
+  },
+  {
+   "grantee": "Humble Oil + Refining Co",
+   "grantor": "Norton Properties, The",
+   "kind": "OG+ML",
+   "inst_date": "3 14 51",
+   "file_date": "5 2 51",
+   "file_time": "",
+   "book": "22",
+   "page": "173",
+   "remarks": "S/2, SE/4, Sec 7, B-34, T-1N"
+  },
+  {
+   "grantee": "Reese Cleneland",
+   "grantor": "Norsworthy, Clarence L.",
+   "kind": "OG+ML",
+   "inst_date": "6 5 51",
+   "file_date": "7 18 51",
+   "file_time": "",
+   "book": "22",
+   "page": "450",
+   "remarks": "3 tracts - see record"
+  },
+  {
+   "grantee": "Nordan + Co.",
+   "grantor": "Nordan, L.a.",
+   "kind": "Misc Cons.",
+   "inst_date": "10 2 51",
+   "file_date": "10 6 51",
+   "file_time": "",
+   "book": "64",
+   "page": "192",
+   "remarks": "Sec 12, B-39, T-1N"
+  }
+ ],
+ "notes": "Page number 59. Heading: Direct General Index to Deeds, Martin County, Texas. Filing hour/min columns not present. Handwriting is hard to read; grantee/grantor spellings and kind of instrument are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 642,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 95,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fielder, O.B.",
+   "grantor": "R.C. Rhodes",
+   "kind": "R.D.",
+   "inst_date": "12 8 47",
+   "file_date": "1 12 48",
+   "file_time": "",
+   "book": "53",
+   "page": "508-9",
+   "remarks": "Sec 34, T-3-N; UR-35 acres"
+  },
+  {
+   "grantee": "Feaster, Lawrence",
+   "grantor": "Winfred L. Stroope et ux",
+   "kind": "W.D.",
+   "inst_date": "1 3 49",
+   "file_date": "3 4 49",
+   "file_time": "",
+   "book": "56",
+   "page": "125",
+   "remarks": "SW/4 Sec 39, Blk 36, T2N"
+  },
+  {
+   "grantee": "Feaster, Orin & Erwin",
+   "grantor": "Stanley E. Reid, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 30 48",
+   "file_date": "3 22 49",
+   "file_time": "",
+   "book": "56",
+   "page": "156",
+   "remarks": "Part of S/2 Sec. 2, B-36, T-1N; 280 acres"
+  },
+  {
+   "grantee": "Feltman, Rose P.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "54",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Feaster, et al, Orin",
+   "grantor": "Stanley E. Reid, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 - 50",
+   "file_date": "1 18 50",
+   "file_time": "",
+   "book": "57",
+   "page": "271",
+   "remarks": "Pt. of S/2 of Sec. 2, Blk. 36, T-1N; 260 acres"
+  },
+  {
+   "grantee": "Feaster, Orin E./Erwin",
+   "grantor": "Jay Hooks",
+   "kind": "V.L. Note",
+   "inst_date": "1 17 50",
+   "file_date": "2 10 50",
+   "file_time": "",
+   "book": "57",
+   "page": "352",
+   "remarks": "Part of S/2 of Sec. 2, B-36, T-1N; 280 acres"
+  },
+  {
+   "grantee": "Fields, Bert",
+   "grantor": "Robt. E. Mitchell",
+   "kind": "Assign",
+   "inst_date": "7 11 49",
+   "file_date": "1 5 51",
+   "file_time": "",
+   "book": "21",
+   "page": "71",
+   "remarks": "SE/4 Sec 52, B-A, B+C"
+  },
+  {
+   "grantee": "Feely, et ux, John G.",
+   "grantor": "Yadia L. Brown",
+   "kind": "W.D.",
+   "inst_date": "7 5 51",
+   "file_date": "7 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "535",
+   "remarks": "S/ pt of 2.67 ac. out of SW/4, Sec. 13, B-36, T-1-S"
+  },
+  {
+   "grantee": "Fields, James A.",
+   "grantor": "Gary B. Laughlin",
+   "kind": "Min D.",
+   "inst_date": "9 10 51",
+   "file_date": "9 11 51",
+   "file_time": "",
+   "book": "64",
+   "page": "88",
+   "remarks": "E/2, Sec 41, B-37, T-1N"
+  },
+  {
+   "grantee": "Feaster, et al, J. T.",
+   "grantor": "Emmett Grantham, et al",
+   "kind": "Dec + Agree",
+   "inst_date": "8 24 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "465",
+   "remarks": "Sec 38, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 17, Reverse General Index to Deeds, Martin County, Texas. Handwritten; Fielder/Fields surnames and some descriptions uncertain. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1218,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 451,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tonneson, Martha Jo (Campbell)",
+   "grantor": "Connie Ann Campbell",
+   "kind": "W.D.",
+   "inst_date": "7 29 87",
+   "file_date": "7 29 87",
+   "file_time": "",
+   "book": "287",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Torn, et al, Beatrice Ching",
+   "grantor": "Cheryl S. M. Torn Parker, Surviving, et al",
+   "kind": "Blanket Assignment",
+   "inst_date": "1 1 87",
+   "file_date": "8 4 87",
+   "file_time": "",
+   "book": "287",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Townsend, Charles C., Trustee",
+   "grantor": "Joe M. Pauley",
+   "kind": "Partial assign O&GL",
+   "inst_date": "8 21 87",
+   "file_date": "10 29 87",
+   "file_time": "",
+   "book": "289",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Townsend, Charles C., Trustee",
+   "grantor": "Pauley Oil Properties, Inc.",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "8 21 87",
+   "file_date": "10 29 87",
+   "file_time": "",
+   "book": "289",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Townsend, et al, Charles C., Trustee",
+   "grantor": "Parker & Parsley Dev. Co., et al",
+   "kind": "Partial assign O&GL",
+   "inst_date": "9 2 87",
+   "file_date": "12 3 87",
+   "file_time": "",
+   "book": "291",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Todd, et al, Gary L.",
+   "grantor": "Heritage Resources, Inc.",
+   "kind": "assign O/R",
+   "inst_date": "6 26 86",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "17",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; several words (grantee surnames, kind of instrument, the grantor on rows 2 and 5) are hard to read and are best guesses. The Description of Land column says 'See Record' on each line, which I put in remarks. No time column is filled in.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 765,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

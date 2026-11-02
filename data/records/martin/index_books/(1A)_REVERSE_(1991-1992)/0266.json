@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 266,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Todd, et ux, Hughlyn",
+   "grantor": "Carrol D. Yater",
+   "kind": "Mineral & Royalty Deed",
+   "inst_date": "1 1 91",
+   "file_date": "1 30 91",
+   "file_time": "",
+   "book": "2",
+   "page": "79",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tollison, et ux, Donald L.",
+   "grantor": "Miles Alan Tollison, dec'd",
+   "kind": "W.D.",
+   "inst_date": "3 7 91",
+   "file_date": "3 22 91",
+   "file_time": "",
+   "book": "4",
+   "page": "455",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tom, Deceased, Charles Alfred",
+   "grantor": "In The Matter of the Estate of",
+   "kind": "Exemplification of Court Records",
+   "inst_date": "4 2 91",
+   "file_date": "4 11 91",
+   "file_time": "",
+   "book": "5",
+   "page": "80",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend, etal, Charles C., Trustee",
+   "grantor": "Parker & Parsley Development Co., etal",
+   "kind": "Part Assign of O&GL",
+   "inst_date": "1 14 91",
+   "file_date": "4 30 91",
+   "file_time": "",
+   "book": "5",
+   "page": "467",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend, etal, Rick, Trustee",
+   "grantor": "Marals, Inc. Profit Sharing Trust, etal",
+   "kind": "Correction Deed",
+   "inst_date": "7 15 88",
+   "file_date": "5 29 91",
+   "file_time": "",
+   "book": "6",
+   "page": "419",
+   "remarks": ""
+  },
+  {
+   "grantee": "Torres, et ux, Andres",
+   "grantor": "James Walker, Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "2 12 92",
+   "file_date": "2 12 92",
+   "file_time": "",
+   "book": "14",
+   "page": "625",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend, etal, Charles C., Trustee",
+   "grantor": "Parsley Oil Properties, Inc.",
+   "kind": "Part Assign O&GL",
+   "inst_date": "10 31 91",
+   "file_date": "3 17 92",
+   "file_time": "",
+   "book": "16",
+   "page": "3",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend, etal, Charles C., Trustee",
+   "grantor": "Parsley Oil Properties, Inc.",
+   "kind": "Part Assign O&GL",
+   "inst_date": "10 31 91",
+   "file_date": "3 17 92",
+   "file_time": "",
+   "book": "16",
+   "page": "5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tom, etal, Rufus Charles",
+   "grantor": "Mitchell Energy Corp, etal",
+   "kind": "Release O,G&ML",
+   "inst_date": "4 3 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "250",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tommerup, Marsha Jo (Campbell)",
+   "grantor": "Connie C. Brenner",
+   "kind": "Release of Implied Lien & Lnd",
+   "inst_date": "4 27 92",
+   "file_date": "5 7 92",
+   "file_time": "",
+   "book": "18",
+   "page": "25",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tom, Rufus",
+   "grantor": "John Leslie Davenport, Trustee, etal",
+   "kind": "Min. Deed",
+   "inst_date": "7 13 92",
+   "file_date": "7 16 92",
+   "file_time": "",
+   "book": "20",
+   "page": "224",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend, etal, Charles C., managing Part.",
+   "grantor": "Charles C. Townsend, etal",
+   "kind": "Amend Part Assign O&GL",
+   "inst_date": "11 1 91",
+   "file_date": "9 14 92",
+   "file_time": "",
+   "book": "22",
+   "page": "37",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend, etal, Charles C., Trustee",
+   "grantor": "Charles C. Townsend aka C.C. Townsend",
+   "kind": "Part Assign O,G&GL",
+   "inst_date": "12 1 92",
+   "file_date": "9 14 92",
+   "file_time": "",
+   "book": "22",
+   "page": "38",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend Trust, etal, Charles C., dated May 1, 1992",
+   "grantor": "Charles C. Townsend aka C.C. Townsend",
+   "kind": "Part Assign O,G&GL",
+   "inst_date": "12 1 92",
+   "file_date": "9 14 92",
+   "file_time": "",
+   "book": "22",
+   "page": "38",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend, etal, Charles C., III, Trustee",
+   "grantor": "Charles C. Townsend aka C.C. Townsend",
+   "kind": "Part Assign O&GL",
+   "inst_date": "12 1 92",
+   "file_date": "9 14 92",
+   "file_time": "",
+   "book": "22",
+   "page": "38",
+   "remarks": ""
+  },
+  {
+   "grantee": "Townsend, etal, Frederick, Trustee",
+   "grantor": "Charles C. Townsend aka C.C. Townsend",
+   "kind": "Part Assign O&GL",
+   "inst_date": "12 1 92",
+   "file_date": "9 14 92",
+   "file_time": "",
+   "book": "22",
+   "page": "38",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tope, George M.",
+   "grantor": "George Tope Co., Inc.",
+   "kind": "Assign O&GL",
+   "inst_date": "11 1 92",
+   "file_date": "11 4 92",
+   "file_time": "",
+   "book": "23",
+   "page": "419",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tommerup, et vir, Marsha Jo",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Partial Release",
+   "inst_date": "9 15 92",
+   "file_date": "11 17 92",
+   "file_time": "",
+   "book": "23",
+   "page": "685",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tommerup, et vir, Marsha Jo",
+   "grantor": "Farm Credit Bank of Texas, etal",
+   "kind": "Release of Lien",
+   "inst_date": "12 2 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "157",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records, Martin County, Texas; page number 35. Grantee surnames T (Todd\u2013Tommerup). Columns for acres and file time are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2039,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

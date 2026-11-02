@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 346,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Reese, et al, J.D., Atty.-in-Fact for E. M. Reese",
+   "grantor": "Estate of Russell Maguire, et al",
+   "kind": "Release",
+   "inst_date": "3 15 68",
+   "file_date": "7 30 68",
+   "file_time": "",
+   "book": "114",
+   "page": "474",
+   "remarks": "N/2 Sec. 35, Blk. 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Reid, et ux, Stanley E.",
+   "grantor": "William Valton Laird, trust",
+   "kind": "W.D.",
+   "inst_date": "7 31 68",
+   "file_date": "8 8 68",
+   "file_time": "",
+   "book": "115",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Regan, et al, Roberta M.",
+   "grantor": "Donald M. Oliver, Trustee, etal",
+   "kind": "Resignation of Trustee & Appointment of Successor Trustee",
+   "inst_date": "9 1 68",
+   "file_date": "10 26 68",
+   "file_time": "",
+   "book": "116",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Regan, et al, Roberta M.",
+   "grantor": "Roberta M. Regan, et al",
+   "kind": "Resignation of Trustee & Appointment of Successor Trustee",
+   "inst_date": "9 1 68",
+   "file_date": "10 26 68",
+   "file_time": "",
+   "book": "116",
+   "page": "264",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 91 handwritten at top left. Only four entries; the rest of the page is blank. The first grantee surname is hard to read (Reese/Reuse). No filing times recorded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 569,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

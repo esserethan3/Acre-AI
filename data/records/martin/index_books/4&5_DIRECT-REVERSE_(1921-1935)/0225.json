@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 225,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. D. Madison",
+   "grantor": "Heffernan Beulah et vir",
+   "kind": "W D",
+   "inst_date": "Oct 29 35",
+   "file_date": "Nov 8 35",
+   "file_time": "11:01 AM",
+   "book": "39",
+   "page": "164-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "R. W. Hamilton",
+   "grantor": "Hamilton Nobye",
+   "kind": "W D",
+   "inst_date": "Nov 5 35",
+   "file_date": "Nov 12 35",
+   "file_time": "3:16 PM",
+   "book": "39",
+   "page": "186",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "M. F. King",
+   "grantor": "Hamilton R Wet ux",
+   "kind": "W D",
+   "inst_date": "Nov 6 35",
+   "file_date": "Nov 12 35",
+   "file_time": "3:20 PM",
+   "book": "39",
+   "page": "182-8",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014DIRECT' (Hargreaves Printing Co., Dallas). Only three lines are filled in; the rest of the page is blank. The description column reads 'See Rec' on line 1 and ditto marks on lines 2 and 3. Some readings are uncertain: the grantor 'Hamilton R Wet ux' on line 3 and the page numbers '164-6' and '182-8'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 466,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014S72b4o2khzMLRBP26Yxtm"
+ },
+ "read": "2026-10-15 07:53"
+}

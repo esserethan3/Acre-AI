@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 104,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Western States Producing Co.",
+   "grantor": "Douglas, Dr. Aron L.",
+   "kind": "Assign.",
+   "inst_date": "11 1 68",
+   "file_date": "2 18 70",
+   "file_time": "",
+   "book": "124",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. N. Guthrie",
+   "grantor": "Dosier, et ux, H. M.",
+   "kind": "O&G Lease",
+   "inst_date": "3 31 70",
+   "file_date": "4 3 70",
+   "file_time": "",
+   "book": "125",
+   "page": "184",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Patricia Ruth Kingsfield",
+   "grantor": "Douthit, et al, Lois Ophelia",
+   "kind": "Power Atty.",
+   "inst_date": "6 12 70",
+   "file_date": "7 8 70",
+   "file_time": "",
+   "book": "127",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Douthit, et al, Lois Ophelia",
+   "kind": "Affid of Hts.",
+   "inst_date": "6 16 70",
+   "file_date": "7 8 70",
+   "file_time": "",
+   "book": "127",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citizens National Bank, Abilene, Tx.",
+   "grantor": "Douthit, et vir, Lois Ophelia",
+   "kind": "Collateral Assign.",
+   "inst_date": "10 6 70",
+   "file_date": "10 8 70",
+   "file_time": "",
+   "book": "129",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Douthit, et al, Lois Ophelia, by Atty in fact",
+   "kind": "O&G M L",
+   "inst_date": "11 23 70",
+   "file_date": "12 14 70",
+   "file_time": "",
+   "book": "131",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp.",
+   "grantor": "Derbandt, et ux, Arnett",
+   "kind": "Ratif. of Lease",
+   "inst_date": "4 12 71",
+   "file_date": "4 27 71",
+   "file_time": "",
+   "book": "135",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp.",
+   "grantor": "Derbandt, et ux, Arnett",
+   "kind": "Ratif. of Lease",
+   "inst_date": "4 12 71",
+   "file_date": "4 27 71",
+   "file_time": "",
+   "book": "135",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerald H. Bushy, et al",
+   "grantor": "Dowdle, et al, Noah J., Ind. Ext.",
+   "kind": "Assign.",
+   "inst_date": "12 1 71",
+   "file_date": "7 6 71",
+   "file_time": "",
+   "book": "137",
+   "page": "554",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terry Smith",
+   "grantor": "Douthit, et al, Lois Ophelia",
+   "kind": "H.D. with Vendor's Lien",
+   "inst_date": "6 17 71",
+   "file_date": "7 12 71",
+   "file_time": "",
+   "book": "137",
+   "page": "634",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. L. Russell, et al",
+   "grantor": "Douthit, et al, Lois Ophelia",
+   "kind": "Release",
+   "inst_date": "6 18 71",
+   "file_date": "7 26 71",
+   "file_time": "",
+   "book": "137",
+   "page": "945",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Adoption of Van Ness (Adult Man)",
+   "grantor": "Douglas, et al, Virginia Katherine",
+   "kind": "Ct. Request to Be Adopted",
+   "inst_date": "11 29 71",
+   "file_date": "11 29 71",
+   "file_time": "",
+   "book": "140",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Adoption of Van Ness (Adult Man)",
+   "grantor": "Douglas, et al, Virginia Katherine",
+   "kind": "Ct. Request to Be Adopted",
+   "inst_date": "11 29 71",
+   "file_date": "11 29 71",
+   "file_time": "",
+   "book": "140",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Great Southwest Life Ins. Co.",
+   "grantor": "Dawling, R. F.",
+   "kind": "Trustee's Deed",
+   "inst_date": "12 13 71",
+   "file_date": "12 17 71",
+   "file_time": "",
+   "book": "140",
+   "page": "887",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Fundamental Oil Corp.",
+   "grantor": "Douglass, et ux, E. H.",
+   "kind": "O&G M L",
+   "inst_date": "12 9 71",
+   "file_date": "1 26 72",
+   "file_time": "",
+   "book": "141",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bert Murphy",
+   "grantor": "Douthit, et al, Lois Ophelia, by Agent & Atty-in-fact",
+   "kind": "O&G M L",
+   "inst_date": "3 30 72",
+   "file_date": "4 20 72",
+   "file_time": "",
+   "book": "143",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Patricia Ruth Kingsfield",
+   "grantor": "Douthit, et al, Lois Ophelia",
+   "kind": "Revocation of Power of Atty / Lease",
+   "inst_date": "7 5 72",
+   "file_date": "7 26 72",
+   "file_time": "",
+   "book": "144",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. G. Morales, et al",
+   "grantor": "Douthit, et al, Lois Ophelia",
+   "kind": "Agree.",
+   "inst_date": "7 14 72",
+   "file_date": "6 5 73",
+   "file_time": "",
+   "book": "148",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guadalupe G. Morales, et ux",
+   "grantor": "Douglass, et ux, Harold G.",
+   "kind": "W.D.",
+   "inst_date": "6 8 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guadalupe G. Morales, et al",
+   "grantor": "Douglass, et ux, Harold G.",
+   "kind": "W.D.",
+   "inst_date": "6 8 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "vs Frank Campbell, et al",
+   "grantor": "Dorsey, et al, Jessie, Co-Trustee",
+   "kind": "Auth. Order Appoint. Suc. Trustee",
+   "inst_date": "11 1 73",
+   "file_date": "11 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pat Kingsfield Thompson",
+   "grantor": "Douthit, et al, Lois Ophelia",
+   "kind": "W.D.",
+   "inst_date": "12 18 73",
+   "file_date": "12 26 73",
+   "file_time": "",
+   "book": "151",
+   "page": "6",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71, Direct General Index to Deeds, Martin County, Texas (Cotco form). Grantor names Do- section. Handwritten; some entries hard to read. 'See Record' is in the description-of-land column. No file times column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 2427,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

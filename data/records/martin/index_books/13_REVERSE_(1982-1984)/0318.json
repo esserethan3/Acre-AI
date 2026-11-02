@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 318,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nuslack, et al, George H III",
+   "grantor": "Omega Oil Corp",
+   "kind": "Assgn of Int & Corp Resol",
+   "inst_date": "12 12 82",
+   "file_date": "1 17 83",
+   "file_time": "",
+   "book": "224",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nuslack, et al, Julia Jane",
+   "grantor": "Omega Oil Corp",
+   "kind": "Assgn of Int & Corp Resol",
+   "inst_date": "12 12 82",
+   "file_date": "1 17 83",
+   "file_time": "",
+   "book": "224",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nutt, et al, Ronald D.",
+   "grantor": "Ronald D. Nutt, etal",
+   "kind": "MMZ",
+   "inst_date": "5 6 83",
+   "file_date": "5 9 83",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nutt, Ronald D.",
+   "grantor": "James F. Egly, et al",
+   "kind": "W.D.",
+   "inst_date": "5 6 83",
+   "file_date": "5 9 83",
+   "file_time": "",
+   "book": "227",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nissham, etal, J. C., A-I-F",
+   "grantor": "Eynar Oil Corp et al",
+   "kind": "Declin of unitization + Desig of unit",
+   "inst_date": "2 21 83",
+   "file_date": "8 17 83",
+   "file_time": "",
+   "book": "230",
+   "page": "685",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61, Reverse General Index to Deeds, Martin County, Texas. Handwritten, partly hard to read; the kind column and the acres column both contain handwriting. Only 5 lines are filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 597,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

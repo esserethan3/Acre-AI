@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 187,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. L. Tollett, Trustee",
+   "grantor": "Guthrie, C. H.",
+   "kind": "Min. D.",
+   "inst_date": "12 29 61",
+   "file_date": "1 5 62",
+   "file_time": "",
+   "book": "87",
+   "page": "332",
+   "remarks": "for Mary Lynn Guthrie; W/2 sec 15, B-34, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Guthrie Trust, Mary Lynn",
+   "kind": "Change of Dysnotary",
+   "inst_date": "1 23 62",
+   "file_date": "2 12 62",
+   "file_time": "",
+   "book": "36",
+   "page": "521",
+   "remarks": "NW/4 sec. 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Manuel Rodriguez, et ux",
+   "grantor": "Gutierrez, et ux, Bernardo",
+   "kind": "W.D.",
+   "inst_date": "5 20 63",
+   "file_date": "5 20 63",
+   "file_time": "",
+   "book": "92",
+   "page": "400",
+   "remarks": "Lot 9, B56, Orig. Town Stanton formerly Mariensfield"
+  },
+  {
+   "grantee": "John H. Healey",
+   "grantor": "Gump, et vir, Elsa Marie",
+   "kind": "OG+M L",
+   "inst_date": "5 28 64",
+   "file_date": "8 10 64",
+   "file_time": "",
+   "book": "40",
+   "page": "473",
+   "remarks": "E/2 sec 43, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Cities Service Oil Co.",
+   "grantor": "Guthrie, C. H.",
+   "kind": "OG+M L",
+   "inst_date": "11 19 64",
+   "file_date": "12 12 64",
+   "file_time": "",
+   "book": "41",
+   "page": "209",
+   "remarks": "NE/4 sec 27, BLK-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Cities Service Oil Co.",
+   "grantor": "Guthrie, C. H.",
+   "kind": "OG+M L",
+   "inst_date": "11 19 64",
+   "file_date": "12 12 64",
+   "file_time": "",
+   "book": "41",
+   "page": "210",
+   "remarks": "N/2 sec 33, BLK-35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Manuel Gutierrez",
+   "grantor": "Gutierrez, et ux, Bernardo",
+   "kind": "W.D.",
+   "inst_date": "2 9 65",
+   "file_date": "2 9 65",
+   "file_time": "",
+   "book": "97",
+   "page": "516",
+   "remarks": "Lot 7, Blk 56, O.T. Stanton"
+  },
+  {
+   "grantee": "Modern Homes Const. Co.",
+   "grantor": "Gutierrez, et ux, Manuel",
+   "kind": "M+M L",
+   "inst_date": "2 25 65",
+   "file_date": "3 13 65",
+   "file_time": "",
+   "book": "MM 5",
+   "page": "589",
+   "remarks": "Lot 7, Blk 56, O.T. Stanton"
+  },
+  {
+   "grantee": "R. E. Williams",
+   "grantor": "Guitar, John, Jr.",
+   "kind": "OG+M L",
+   "inst_date": "1 3 66",
+   "file_date": "1 7 66",
+   "file_time": "",
+   "book": "42",
+   "page": "105",
+   "remarks": "NW/4 sec 5, BLK-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Texaco Inc. a corp.",
+   "grantor": "Guthrie, C. H.",
+   "kind": "OG+M L",
+   "inst_date": "1 31 66",
+   "file_date": "2 17 66",
+   "file_time": "",
+   "book": "42",
+   "page": "145",
+   "remarks": "N/2 sec 9, BLK-37, T-2N; 323.4 acres"
+  },
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Guitar, John, Jr.",
+   "kind": "OG+M L",
+   "inst_date": "3 3 66",
+   "file_date": "4 1 66",
+   "file_time": "",
+   "book": "42",
+   "page": "320",
+   "remarks": "SW/4 sec 5, N/2 sec 9, BLK-35, T-1N; 480 acres"
+  },
+  {
+   "grantee": "Modern Homes Construction Co.",
+   "grantor": "Gutierrez, et ux, Manuel",
+   "kind": "W.D.",
+   "inst_date": "10 17 66",
+   "file_date": "12 19 66",
+   "file_time": "",
+   "book": "104",
+   "page": "281",
+   "remarks": "Lot 7, Blk 56, O.T. Stanton"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Gump, et vir, Elsa Marie",
+   "kind": "OG+M L",
+   "inst_date": "9 28 66",
+   "file_date": "12 22 66",
+   "file_time": "",
+   "book": "44",
+   "page": "155",
+   "remarks": "N/2 sec 43, BLK 37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Phillips Pet. Co., etal",
+   "grantor": "Guss, etal, Curtis L.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "11 9 66",
+   "file_date": "2 6 67",
+   "file_time": "",
+   "book": "105",
+   "page": "97",
+   "remarks": "SW/4 sec 14, BLK-37, T-1S"
+  },
+  {
+   "grantee": "Pan American Petroleum Corp.",
+   "grantor": "Guitar, etal, Reppa B.",
+   "kind": "Pooling Ratification",
+   "inst_date": "11 23 66",
+   "file_date": "3 21 67",
+   "file_time": "",
+   "book": "106",
+   "page": "13",
+   "remarks": "SW/4 sec 5 + N/2 sec 9, BLK-35, T-1N; 480 acres"
+  },
+  {
+   "grantee": "Pan American Petroleum Corp.",
+   "grantor": "Guitar, etal, John, Jr.",
+   "kind": "Pooling Ratification",
+   "inst_date": "11 23 66",
+   "file_date": "3 21 67",
+   "file_time": "",
+   "book": "106",
+   "page": "13",
+   "remarks": "480 acres"
+  },
+  {
+   "grantee": "Texota Oil Company",
+   "grantor": "Guthrie, C. H.",
+   "kind": "Assign. O+G L",
+   "inst_date": "5 10 67",
+   "file_date": "5 28 67",
+   "file_time": "",
+   "book": "107",
+   "page": "14",
+   "remarks": "NE/4 sec 64, BLK A, B+C; 160 acres"
+  },
+  {
+   "grantee": "Urban Renewal Agency, City of Stanton, Tex",
+   "grantor": "Gutierrez, et ux, Bernardo",
+   "kind": "W.D.",
+   "inst_date": "4 13 67",
+   "file_date": "7 10 67",
+   "file_time": "",
+   "book": "107",
+   "page": "209",
+   "remarks": "Lot 8, Blk 56, O.T. Stanton"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Guthrie, C. H.",
+   "kind": "OG+M L",
+   "inst_date": "1 16 68",
+   "file_date": "1 16 68",
+   "file_time": "",
+   "book": "45",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles Gugino, et al",
+   "grantor": "Gugino, et al, Charles",
+   "kind": "Partial assign.",
+   "inst_date": "6 10 68",
+   "file_date": "7 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles Gugino, et al",
+   "grantor": "Gugino, et al, Petrina",
+   "kind": "Partial assign.",
+   "inst_date": "6 10 68",
+   "file_date": "7 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Guthrie, C. H.",
+   "kind": "OG+M L",
+   "inst_date": "12 13 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "320",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 49 of Direct General Index to Deeds, Martin County, Texas (Cotton Universal Index). Columns: Grantor surname/given, Grantee, Description of Land, No. of Acres, Kind of Instrument, Dates, Book, Page. No file time column. Lower half blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2664,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

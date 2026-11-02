@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 405,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oscar B. Southard, et al",
+   "grantor": "Southard, et al, Oscar B.",
+   "kind": "Bnt of Sale+Purchase",
+   "inst_date": "6 5 69",
+   "file_date": "6 7 69",
+   "file_time": "",
+   "book": "120",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. A. Eiland",
+   "grantor": "Southwell, et vir, Aletha Vinson",
+   "kind": "O,G&M L",
+   "inst_date": "6 3 70",
+   "file_date": "6 11 70",
+   "file_time": "",
+   "book": "127",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bessie Jones",
+   "grantor": "Sorley, et ux, Floyd H.",
+   "kind": "A.D.",
+   "inst_date": "9 2 70",
+   "file_date": "9 3 70",
+   "file_time": "",
+   "book": "129",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Soverign, Charlotte Hill",
+   "kind": "O,G&M L",
+   "inst_date": "5 2 72",
+   "file_date": "5 17 72",
+   "file_time": "",
+   "book": "143",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. A. Gilmore, et al",
+   "grantor": "Southard, et al, Oscar B.",
+   "kind": "Assign.",
+   "inst_date": "1 3 73",
+   "file_date": "1 4 73",
+   "file_time": "",
+   "book": "146",
+   "page": "303",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17. Heading: Direct General Index to Deeds, Martin County, Texas. The Description of Land column reads 'See Record' on every entry. The Acres/Lot column is blank. The page has no filing time column. Only 5 entries; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 597,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

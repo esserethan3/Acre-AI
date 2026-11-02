@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 98,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Givens, et al, Betty A.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "12 27 91",
+   "file_date": "12 31 91",
+   "file_time": "",
+   "book": "13",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, David B.",
+   "grantor": "Betty A. Givens Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "12 27 91",
+   "file_date": "12 31 91",
+   "file_time": "",
+   "book": "13",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, Betty A.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "12 27 91",
+   "file_date": "1 2 92",
+   "file_time": "",
+   "book": "13",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, David B.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "12 27 91",
+   "file_date": "1 2 92",
+   "file_time": "",
+   "book": "13",
+   "page": "362",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 37 of the Reverse General Index to Official Public Records, Martin County, Texas. The page has Description of Land and No. of Acres columns and no hour/minute columns. The surname is handwritten ambiguously and could be Givens or Owens; I read it as Givens. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 506,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

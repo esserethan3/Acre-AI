@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 23,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Beck, Mark S.",
+   "grantor": "Alan C. Beck, et al",
+   "kind": "Assign.",
+   "inst_date": "8 1 90",
+   "file_date": "8 31 90",
+   "file_time": "",
+   "book": "322",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck, et al, Mark S.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck, et al, R. Albert",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck Trust dated 10-26-88, etal, The",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck, et al, Mark S.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck, R. Albert, et al",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beck Trust dated 10-26-88, et al, The",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bigej, et al, Jansen",
+   "grantor": "Adobe Drilling Prog-1972, Ltd, etal",
+   "kind": "Convey. & Assign.",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bell, Dannie Gene",
+   "grantor": "Mary Lee Haralson",
+   "kind": "W.D.",
+   "inst_date": "11 15 90",
+   "file_date": "11 16 90",
+   "file_time": "",
+   "book": "324",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bell, Charles Wayne, et al",
+   "grantor": "Mary Lee Haralson",
+   "kind": "W.D.",
+   "inst_date": "11 15 90",
+   "file_date": "11 16 90",
+   "file_time": "",
+   "book": "324",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bell, et al, Jimmy B.",
+   "grantor": "Mary Lee Haralson",
+   "kind": "W.D.",
+   "inst_date": "11 15 90",
+   "file_date": "11 16 90",
+   "file_time": "",
+   "book": "324",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bell, et al, Ronnie Dean",
+   "grantor": "Mary Lee Haralson",
+   "kind": "W.D.",
+   "inst_date": "11 15 90",
+   "file_date": "11 16 90",
+   "file_time": "",
+   "book": "324",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bell, et al, Dannie Gene",
+   "grantor": "Mary Lee Haralson",
+   "kind": "W.D.",
+   "inst_date": "11 15 90",
+   "file_date": "11 16 90",
+   "file_time": "",
+   "book": "324",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bedford, et al, Helen Learmont, Trustee",
+   "grantor": "Edwin L. Bedford, etal, A.I.F",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 27 90",
+   "file_time": "",
+   "book": "324",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bedford, et al, Edwin Learmont Trustee",
+   "grantor": "Edwin L. Bedford, etal, A.I.F",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 27 90",
+   "file_time": "",
+   "book": "324",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bedford, et al, William James Trustee",
+   "grantor": "Edwin L. Bedford, et al, A.I.F",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 27 90",
+   "file_time": "",
+   "book": "324",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bedford Family Trust, etal, the Helen Learmont; under Trust Agreement dated 3-26-81",
+   "grantor": "Edwin L. Bedford, etal, A.I.F",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 27 90",
+   "file_time": "",
+   "book": "324",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bedford, Edwin L.",
+   "grantor": "Helen Learmont Bedford",
+   "kind": "CK Durable POA for Assets",
+   "inst_date": "6 15 90",
+   "file_date": "11 27 90",
+   "file_time": "",
+   "book": "324",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beasley, Ray Lee",
+   "grantor": "Sandra Louise Beasley",
+   "kind": "Power of Attorney",
+   "inst_date": "12 8 90",
+   "file_date": "12 10 90",
+   "file_time": "",
+   "book": "325",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beasley, Sandra Louise",
+   "grantor": "Ray Lee Beasley",
+   "kind": "Power of Attorney",
+   "inst_date": "12 8 90",
+   "file_date": "12 10 90",
+   "file_time": "",
+   "book": "325",
+   "page": "281",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17 handwritten at top. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2131,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

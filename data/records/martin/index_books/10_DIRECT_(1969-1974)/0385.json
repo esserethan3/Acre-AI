@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 385,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Sale, et al, J.C., Decd; Trustee A & B",
+   "kind": "Stip. Agre.",
+   "inst_date": "11 1 71",
+   "file_date": "2 15 73",
+   "file_time": "",
+   "book": "146",
+   "page": "808",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company, et al",
+   "grantor": "Sale, et al, Robert K.",
+   "kind": "Stip. Agre.",
+   "inst_date": "11 1 71",
+   "file_date": "2 15 73",
+   "file_time": "",
+   "book": "146",
+   "page": "808",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Sale, et al, Lula Mae Justice",
+   "kind": "Esplin Easement",
+   "inst_date": "1 25 73",
+   "file_date": "2 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "903",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Sale, Linital Dickerson (Decd)",
+   "kind": "& Probate Proceedings",
+   "inst_date": "7 20 73",
+   "file_date": "7 30 73",
+   "file_time": "",
+   "book": "149",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nettie Milhollon Educational Trust Et.",
+   "grantor": "Sale, et al, J. Woodford",
+   "kind": "Transfer of V.L.",
+   "inst_date": "7 16 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nettie Milhollon Educational Trust Et.",
+   "grantor": "Sale, et al, Elbert L.",
+   "kind": "Transfer of V.L.",
+   "inst_date": "7 16 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "F. E. Snell, et ux",
+   "grantor": "St. Clair, et al, O.C.",
+   "kind": "W.D.",
+   "inst_date": "8 28 73",
+   "file_date": "9 5 73",
+   "file_time": "",
+   "book": "149",
+   "page": "490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans Land Board of the State of Texas",
+   "grantor": "Sackett, et al, J.B.",
+   "kind": "Deed",
+   "inst_date": "10 2 73",
+   "file_date": "10 11 73",
+   "file_time": "",
+   "book": "150",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans Land Board of the State of Texas",
+   "grantor": "Sackett, et al, J.B.",
+   "kind": "Deed",
+   "inst_date": "10 2 73",
+   "file_date": "10 11 73",
+   "file_time": "",
+   "book": "150",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Sale, et al, Robert K.",
+   "kind": "O G & M L",
+   "inst_date": "10 2 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "69",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds \u2013 Martin County, Texas', page number 1. Columns include Description of Land, No. of Acres, with no hour/min columns. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1093,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

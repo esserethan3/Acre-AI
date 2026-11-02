@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 102,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fuller, R.P.",
+   "grantor": "Harlan A. Hodges",
+   "kind": "Roy D",
+   "inst_date": "6 20 49",
+   "file_date": "6 27 49",
+   "file_time": "",
+   "book": "56",
+   "page": "326",
+   "remarks": "S/3 Sec 20, Blk 38, T1N; 213 1/3 acres"
+  },
+  {
+   "grantee": "Furr, Roy",
+   "grantor": "Gladys Sloan et vir",
+   "kind": "Min D",
+   "inst_date": "7 19 49",
+   "file_date": "9 16 49",
+   "file_time": "",
+   "book": "56",
+   "page": "506",
+   "remarks": "S/2 Sec 19, Blk 38, T1N; 320 acres"
+  },
+  {
+   "grantee": "Fuller, et ux, D.E.",
+   "grantor": "Magnolia Pet Co",
+   "kind": "Rel O&L",
+   "inst_date": "5 9 50",
+   "file_date": "10 7 50",
+   "file_time": "",
+   "book": "19",
+   "page": "400",
+   "remarks": "Lots 4, 5 & 6, Baden Co Sch Land; Lot 16, Sec 262"
+  },
+  {
+   "grantee": "Fugnay, et ux, W.E.",
+   "grantor": "Mrs Evelyn Woodard",
+   "kind": "Rel V.L.",
+   "inst_date": "2 14 51",
+   "file_date": "2 14 51",
+   "file_time": "",
+   "book": "61",
+   "page": "226",
+   "remarks": "B-84, Stanton; Lot 9, Blk 5"
+  },
+  {
+   "grantee": "Fugnay, W.E.",
+   "grantor": "Ta. Eland & Poe Woodard",
+   "kind": "W.D.",
+   "inst_date": "2 22 51",
+   "file_date": "2 26 51",
+   "file_time": "",
+   "book": "61",
+   "page": "288",
+   "remarks": "Bash Blane Addn"
+  }
+ ],
+ "notes": "Page 29 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surname and given name in separate columns. Handwriting is hard to read, so some names and descriptions are uncertain (e.g. Fuller/Fugnay, Woodard, last description). Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 705,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

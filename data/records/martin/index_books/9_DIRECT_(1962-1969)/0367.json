@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 367,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. J. Caraway",
+   "grantor": "Richards, et ux, D. E.",
+   "kind": "OG+M Lse",
+   "inst_date": "2 12 68",
+   "file_date": "3 6 68",
+   "file_time": "",
+   "book": "45",
+   "page": "442",
+   "remarks": "E/2 Sec 47, Blk 36, T-4N; 320 acres"
+  },
+  {
+   "grantee": "R. J. Caraway",
+   "grantor": "Richards, et ux, D. E.",
+   "kind": "OG+M Lse",
+   "inst_date": "2 12 68",
+   "file_date": "3 6 68",
+   "file_time": "",
+   "book": "45",
+   "page": "445",
+   "remarks": "W/2 Sec 47, Blk 36, T-4N; 320 acres"
+  },
+  {
+   "grantee": "Colorado River Mun. Water Dist.",
+   "grantor": "Reif, et al, Joseph R.",
+   "kind": "Easement of R/W",
+   "inst_date": "12 6 68",
+   "file_date": "3 6 68",
+   "file_time": "",
+   "book": "111",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texota Oil Company",
+   "grantor": "Reese, et al, Donald R.",
+   "kind": "OG+M Lse",
+   "inst_date": "3 11 68",
+   "file_date": "4 15 68",
+   "file_time": "",
+   "book": "112",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texota Oil Company",
+   "grantor": "Reese, et al, Joe Bob",
+   "kind": "OG+M Lse",
+   "inst_date": "3 11 68",
+   "file_date": "4 15 68",
+   "file_time": "",
+   "book": "112",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texota Oil Company",
+   "grantor": "Reese, et al, Donald R.",
+   "kind": "OG+M Lse",
+   "inst_date": "3 11 68",
+   "file_date": "4 15 68",
+   "file_time": "",
+   "book": "112",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texota Oil Company",
+   "grantor": "Reese, et al, Joe Bob",
+   "kind": "OG+M Lse",
+   "inst_date": "3 11 68",
+   "file_date": "4 15 68",
+   "file_time": "",
+   "book": "112",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Riker, et ux, Robert L.",
+   "kind": "OG+M Lse",
+   "inst_date": "3 12 68",
+   "file_date": "4 30 68",
+   "file_time": "",
+   "book": "112",
+   "page": "271",
+   "remarks": "Labor 6, League 261, Borden CSL; 190.42 acres"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Riker, et ux, Robert L.",
+   "kind": "Decl. of Pooling / Ratification Unit Agreement",
+   "inst_date": "4 11 68",
+   "file_date": "4 30 68",
+   "file_time": "",
+   "book": "112",
+   "page": "279",
+   "remarks": "Labor 6, League 261, Borden CSL"
+  },
+  {
+   "grantee": "Urban Renewal Agency of the City of Stanton, Texas",
+   "grantor": "Reed, et al, Elmo, Guardian",
+   "kind": "Guardian's Deed",
+   "inst_date": "1 13 68",
+   "file_date": "5 7 68",
+   "file_time": "",
+   "book": "112",
+   "page": "373",
+   "remarks": "Lots 3, 4, 5 & 6, Blk 69, O.T. Stanton"
+  },
+  {
+   "grantee": "Thelma Reed, et al",
+   "grantor": "Reed, et al, D. H.",
+   "kind": "Property Partition",
+   "inst_date": "6 5 68",
+   "file_date": "6 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thelma Reed, et al",
+   "grantor": "Reed, et al, Thelma",
+   "kind": "Property Partition",
+   "inst_date": "6 5 68",
+   "file_date": "6 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thelma Reed, et al",
+   "grantor": "Reed, et al, D. H.",
+   "kind": "Joint Tenancy Agrmt",
+   "inst_date": "6 5 68",
+   "file_date": "6 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thelma Reed, et al",
+   "grantor": "Reed, et al, Thelma",
+   "kind": "Joint Tenancy Agrmt",
+   "inst_date": "6 5 68",
+   "file_date": "6 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Earl Wilson",
+   "grantor": "Richards, et ux, D. E.",
+   "kind": "OG+M Lse",
+   "inst_date": "7 1 68",
+   "file_date": "7 26 68",
+   "file_time": "",
+   "book": "114",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roberta M. Regan",
+   "grantor": "Regan, et al, Roberta M.",
+   "kind": "Resignation of Trustee",
+   "inst_date": "9 1 68",
+   "file_date": "10 26 68",
+   "file_time": "",
+   "book": "116",
+   "page": "268",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First National Bank, Successor Trustee, et al",
+   "grantor": "Regan, et al, Roberta M.",
+   "kind": "Appoint. Sub. Trustee",
+   "inst_date": "9 1 68",
+   "file_date": "10 26 68",
+   "file_time": "",
+   "book": "116",
+   "page": "264",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 91, Direct General Index to Deeds, Martin County, Texas (1968). Grantor surnames R. Remainder of page blank. Dates written as month day year. No file times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1880,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

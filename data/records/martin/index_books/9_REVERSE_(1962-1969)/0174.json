@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 174,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Haynes, Mary Ruth",
+   "grantor": "J. B. Abbott, et ux",
+   "kind": "H.D.",
+   "inst_date": "11 18 66",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "150",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, et al, L. B.",
+   "grantor": "Leita Hazlewood, et al",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, et al, Leita",
+   "grantor": "Leita Hazlewood, et al",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, et al, Roscoe",
+   "grantor": "Leita Hazlewood, et al",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, et al, O. C.",
+   "grantor": "Leita Hazlewood, et al",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, et al, L. C.",
+   "grantor": "Leita Hazlewood, et al",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hathcoat, et ux, Henry C.",
+   "grantor": "First Federal Savings & Loan Assn., Big Spring, Tx.",
+   "kind": "W.D.",
+   "inst_date": "3 3 67",
+   "file_date": "3 3 67",
+   "file_time": "",
+   "book": "105",
+   "page": "302",
+   "remarks": "Lot 1, N/2 of Lot 2, Blk. 19, Orig. town"
+  },
+  {
+   "grantee": "Hathcoat, et ux, Henry C.",
+   "grantor": "First Federal Savings & Loan Assn., Big Spring",
+   "kind": "Agree.",
+   "inst_date": "3 3 67",
+   "file_date": "3 3 67",
+   "file_time": "",
+   "book": "105",
+   "page": "303",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Haynie, T. H.",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "H.D.",
+   "inst_date": "11 19 38",
+   "file_date": "4 17 67",
+   "file_time": "",
+   "book": "106",
+   "page": "177",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Hayes, Dertha",
+   "grantor": "The First National Bank in Big Spring",
+   "kind": "Release",
+   "inst_date": "2 7 68",
+   "file_date": "2 28 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "501",
+   "remarks": "Lot 5, Blk. 4, Ridglea Addn., Stanton"
+  },
+  {
+   "grantee": "Hathcoat, et al, Mary L.",
+   "grantor": "Henry C. Hathcoat, et al",
+   "kind": "Agreement",
+   "inst_date": "1 23 68",
+   "file_date": "3 18 68",
+   "file_time": "",
+   "book": "111",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hathcoat, et al, Henry C.",
+   "grantor": "Henry C. Hathcoat, et al",
+   "kind": "Agreement",
+   "inst_date": "1 23 68",
+   "file_date": "3 18 68",
+   "file_time": "",
+   "book": "111",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hathcoat, Mary L.",
+   "grantor": "Henry C. Hathcoat",
+   "kind": "H.D.",
+   "inst_date": "1 23 68",
+   "file_date": "3 18 68",
+   "file_time": "",
+   "book": "111",
+   "page": "474",
+   "remarks": "Lot 1, N/2 Lot 2, Blk. 19, O.T. Stanton"
+  },
+  {
+   "grantee": "Hazlewood, et al, L. C.",
+   "grantor": "J. N. Hoody, Jr., et ux",
+   "kind": "Deed",
+   "inst_date": "6 23 62",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, et al, O. C.",
+   "grantor": "J. N. Hoody, Jr., et ux",
+   "kind": "Deed",
+   "inst_date": "6 23 62",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, et al, Roscoe",
+   "grantor": "J. N. Hoody, Jr., et ux",
+   "kind": "Deed",
+   "inst_date": "6 23 62",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazlewood, et al, L. B.",
+   "grantor": "J. N. Hoody, Jr., et ux",
+   "kind": "Deed",
+   "inst_date": "6 23 62",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "148",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres (mostly blank). No file time column. Names partly uncertain (Hoody/Woody).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5399,
+  "output_tokens": 1878,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

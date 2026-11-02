@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 186,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Aubrey E. Edwards",
+   "grantor": "H & H Distributors, Inc.",
+   "kind": "Appoint. Sub-Tr.",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Henke Petroleum Corp.",
+   "kind": "O&G Mx",
+   "inst_date": "11 9 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., etal",
+   "grantor": "Henke Petroleum Corp.",
+   "kind": "Rental D/O",
+   "inst_date": "11 10 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "175",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds - Martin County, Texas; page number 105 handwritten at top right. Only three lines are filled in; the rest of the page is blank. The Description of Land column reads 'See Record' on each line. The No. of Acres column is blank. Handwriting is hard to read, so the kind of instrument on line 2 is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 433,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

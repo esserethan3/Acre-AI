@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 13,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Argo Oil Corporation",
+   "grantor": "John M. Fitz Gerald",
+   "kind": "Roy D.",
+   "inst_date": "9 22 51",
+   "file_date": "10 12 51",
+   "file_time": "",
+   "book": "64",
+   "page": "210",
+   "remarks": "SW/4, Sec 45, B-36, T-1-N"
+  },
+  {
+   "grantee": "Argo Oil Corporation",
+   "grantor": "John M. Fitz Gerald",
+   "kind": "Roy D.",
+   "inst_date": "9 22 51",
+   "file_date": "10 12 51",
+   "file_time": "",
+   "book": "64",
+   "page": "213",
+   "remarks": "NE/4, Sec 41, B-36, T-1-N"
+  },
+  {
+   "grantee": "Argo Oil Corporation",
+   "grantor": "Geo. O. Carr, et al",
+   "kind": "Roy D.",
+   "inst_date": "7 13 51",
+   "file_date": "10 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "558",
+   "remarks": "Sec. 10, B-36, T-2-N; 80 acres"
+  },
+  {
+   "grantee": "Argo Oil Corporation",
+   "grantor": "H. T. Brady, et al",
+   "kind": "Disclaimer Interest",
+   "inst_date": "10 10 51",
+   "file_date": "10 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "559",
+   "remarks": "Sec. 3, B-36, T-3-N"
+  },
+  {
+   "grantee": "Argo Oil Corporation",
+   "grantor": "John M. Fitz Gearld",
+   "kind": "Roy D.",
+   "inst_date": "10 5 51",
+   "file_date": "10 26 51",
+   "file_time": "",
+   "book": "63",
+   "page": "564",
+   "remarks": "S 1/2 of SE 1/4, Sec. 39, Blk 36, T-1-N"
+  },
+  {
+   "grantee": "Argo Oil Corporation",
+   "grantor": "John M. Fitz Gearld",
+   "kind": "Min. D.",
+   "inst_date": "9 28 51",
+   "file_date": "10 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "273",
+   "remarks": "NE/4, Sec. 45, Blk 36, T-1-N"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 77. Columns include Description of Land, No. of Acres; no filing time column. Remarks hold land descriptions.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 764,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,9 @@
+{
+ "source": "Texas Water Development Board \u2014 Regional Water Planning Areas",
+ "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/RWPA_Shapefile.zip",
+ "vintage": "TWDB_RWPAs_2014 (projected; reprojected to lon/lat on conversion)",
+ "note": "LETTER (A\u2013P) and REG_NAME are the regional water planning area whose group plans the state water plan's supplies and needs. Read at render time by rainfall.py for the planning line.",
+ "retrieved": "2026-09-15",
+ "features": 16,
+ "simplify_tolerance_m": 300
+}

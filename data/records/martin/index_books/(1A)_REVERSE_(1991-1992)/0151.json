@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 151,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "M. Elizabeth Locker",
+   "kind": "Assign",
+   "inst_date": "8 1 92",
+   "file_date": "10 21 92",
+   "file_time": "",
+   "book": "23",
+   "page": "139",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 11 of the Reverse General Index to Official Public Records, Martin County, Texas. Only the first line has an entry, and the rest of the page is blank. The Description of Land column reads \"See Record\", and the No. of Acres or Lot or Blk column is blank. This printed form has no hour or minute columns for the filing date.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 212,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

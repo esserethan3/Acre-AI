@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 292,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A. H. Field",
+   "grantor": "Olympic Petroleum Corporation, By Trustee",
+   "kind": "Assign",
+   "inst_date": "3 15 74",
+   "file_date": "4 8 74",
+   "file_time": "",
+   "book": "153",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "FBS Financial, Inc.",
+   "grantor": "Ornamental Shop The, et al",
+   "kind": "M+Md",
+   "inst_date": "8 15 74",
+   "file_date": "9 30 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, Williams & Judson, et al",
+   "grantor": "Debtills Petroleum Corp",
+   "kind": "Assign",
+   "inst_date": "10 1 74",
+   "file_date": "4 11 75",
+   "file_time": "",
+   "book": "160",
+   "page": "989",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "Oil Field Leasing Corp., et al",
+   "kind": "Assign",
+   "inst_date": "1 1 75",
+   "file_date": "4 15 75",
+   "file_time": "",
+   "book": "161",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "Oil Field Leasing Corp., et al",
+   "kind": "Assign",
+   "inst_date": "1 1 75",
+   "file_date": "4 15 75",
+   "file_time": "",
+   "book": "161",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S & L Consultants, et al",
+   "grantor": "O & G, Ltd., et al",
+   "kind": "Assign O&G L",
+   "inst_date": "5 1 75",
+   "file_date": "7 28 75",
+   "file_time": "",
+   "book": "162",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Hadley Sr.",
+   "grantor": "Olympic Petroleum Corp",
+   "kind": "Assign O&G L",
+   "inst_date": "7 9 73",
+   "file_date": "8 25 75",
+   "file_time": "",
+   "book": "163",
+   "page": "244",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dr. James P. Haas",
+   "grantor": "Olympic Petroleum Corp",
+   "kind": "Assign O&G L",
+   "inst_date": "9 14 73",
+   "file_date": "11 24 75",
+   "file_time": "",
+   "book": "164",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dr. K. D. Peterson",
+   "grantor": "Olympic Petroleum Corp",
+   "kind": "Assign O&G L",
+   "inst_date": "8 31 73",
+   "file_date": "11 24 75",
+   "file_time": "",
+   "book": "164",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Larry Schoenbeare, et al",
+   "grantor": "Olympic Petroleum Corp., et al",
+   "kind": "Order Appointing Receiver",
+   "inst_date": "12 3 75",
+   "file_date": "12 8 75",
+   "file_time": "",
+   "book": "165",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louis William Schlekau, et al",
+   "grantor": "Olympic Petroleum Corp., et al",
+   "kind": "Assign O&G L",
+   "inst_date": "5 3 73",
+   "file_date": "1 23 76",
+   "file_time": "",
+   "book": "165",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. & Susdene Bugger (JT WROS)",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign O&G L",
+   "inst_date": "7 9 73",
+   "file_date": "2 16 76",
+   "file_time": "",
+   "book": "166",
+   "page": "244",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl L. Crompton, Jr.",
+   "grantor": "Olympic Petroleum Corp",
+   "kind": "Assign O&G L",
+   "inst_date": "9 28 73",
+   "file_date": "3 4 76",
+   "file_time": "",
+   "book": "166",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. Joseph & Sandra Jean Sanders (JT WROS)",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "7 9 73",
+   "file_date": "5 13 76",
+   "file_time": "",
+   "book": "167",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. Joseph & Sandra Jean Sanders",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "9 14 73",
+   "file_date": "5 13 76",
+   "file_time": "",
+   "book": "167",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Home Security Corp",
+   "grantor": "Oxford Finance Companies, Inc., et al",
+   "kind": "Special W.D. Stipulation",
+   "inst_date": "7 15 76",
+   "file_date": "7 29 76",
+   "file_time": "",
+   "book": "148",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. W. & Joyce Odom, et al",
+   "grantor": "Odom Trucking Co., et al",
+   "kind": "Stipulation of Dist.",
+   "inst_date": "12 29 76",
+   "file_date": "3 7 77",
+   "file_time": "",
+   "book": "172",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lebow Oil Corp.",
+   "grantor": "Olympic Petroleum Corp, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "5 1 77",
+   "file_date": "8 10 77",
+   "file_time": "",
+   "book": "175",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Osprey Investment Co., et al",
+   "kind": "Assignment Gas Contr.",
+   "inst_date": "8 9 77",
+   "file_date": "10 17 77",
+   "file_time": "",
+   "book": "175",
+   "page": "662",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas, page 105. Grantor column is a single column (no separate given name). Remaining lines blank. Some kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2022,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 103,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Exxon Corp, etal",
+   "grantor": "Exxon Corp, etal",
+   "kind": "assign.",
+   "inst_date": "4 30 81",
+   "file_date": "7 10 81",
+   "file_time": "",
+   "book": "208",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E.C. & Helen Cogost & Co, etal",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Possession O&G",
+   "inst_date": "8 6 81",
+   "file_date": "8 7 81",
+   "file_time": "",
+   "book": "209",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corporation",
+   "grantor": "Thomas L. Clifton",
+   "kind": "assign. Rty g",
+   "inst_date": "1 7 81",
+   "file_date": "10 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corporation, etal",
+   "grantor": "Sam Saleh, et al",
+   "kind": "Rcty g O.G&ML",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon corporation, etal",
+   "grantor": "Exxon Corp, etal",
+   "kind": "Rcty g O.G&ML",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corporation, etal",
+   "grantor": "John Saleh, etal",
+   "kind": "Rcty g O.G&ML",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon corporation, etal",
+   "grantor": "Exxon Corp, etal",
+   "kind": "Rcty g O.G&ML",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ensource, Inc",
+   "grantor": "oppenheimer oil & Gas, Inc",
+   "kind": "assign. Power of atty",
+   "inst_date": "7 1 81",
+   "file_date": "10 23 81",
+   "file_time": "",
+   "book": "211",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ensource, Inc",
+   "grantor": "oppenheimer oil & Gas Inc",
+   "kind": "assign. Power of atty",
+   "inst_date": "7 1 81",
+   "file_date": "10 23 81",
+   "file_time": "",
+   "book": "211",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Etans Energy, Inc",
+   "grantor": "Panguad oil Co",
+   "kind": "assign. conveyance",
+   "inst_date": "10 23 81",
+   "file_date": "11 4 81",
+   "file_time": "",
+   "book": "211",
+   "page": "773",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elaion I NY",
+   "grantor": "Male operating Co, Inc",
+   "kind": "assign. Royalty conveyance",
+   "inst_date": "8 13 80",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Etans Energy Inc",
+   "grantor": "Panguad oil Co",
+   "kind": "assign",
+   "inst_date": "10 23 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "East Utah Mining Co",
+   "grantor": "Albert J. Beckon",
+   "kind": "assign",
+   "inst_date": "6 1 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eltex, LTD",
+   "grantor": "Brazos Petro Co",
+   "kind": "assign overriding Royalty",
+   "inst_date": "12 10 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "811",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 99, Reverse General Index to Deeds, Martin County, Texas (grantee index, E names). Printed columns include Description of Land and No. of Acres; the Description column reads 'See Record' and is placed in remarks. No time columns. Handwriting is uncertain in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1448,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

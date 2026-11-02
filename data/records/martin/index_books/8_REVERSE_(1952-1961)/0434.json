@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 434,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zinn, Dr. Houston J.",
+   "grantor": "William Haley, et al",
+   "kind": "Min. D.",
+   "inst_date": "5 27 52",
+   "file_date": "7 25 52",
+   "file_time": "",
+   "book": "66",
+   "page": "499",
+   "remarks": "Sec 46, B-35, T-1N"
+  },
+  {
+   "grantee": "Zimmerman, H.M.",
+   "grantor": "George Demicho, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 10 53",
+   "file_date": "3 16 53",
+   "file_time": "",
+   "book": "68",
+   "page": "209",
+   "remarks": "Lot 7, Block 1, Burleson Addition"
+  },
+  {
+   "grantee": "Zimmerman, et al, H.M.",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Ed. & SL",
+   "inst_date": "2 21 58",
+   "file_date": "4 10 58",
+   "file_time": "",
+   "book": "29",
+   "page": "172",
+   "remarks": "S\u00bd N\u00bd Sec. 31, B-36, T-1N"
+  },
+  {
+   "grantee": "Zimmerman, et al, H.M.",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Change of Description",
+   "inst_date": "3 27 58",
+   "file_date": "4 11 58",
+   "file_time": "",
+   "book": "29",
+   "page": "180",
+   "remarks": "S\u00bd Sec. 31, B-36, T-1N"
+  },
+  {
+   "grantee": "Zimmerman, et al, H.M.",
+   "grantor": "Sam B. Parham, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 23 60",
+   "file_date": "1 25 61",
+   "file_time": "",
+   "book": "83",
+   "page": "494",
+   "remarks": "N 75.415 ac. of SW\u00bc Sec. 17, B-36, T-3N"
+  }
+ ],
+ "notes": "Page 77 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Grantee surnames Z. Handwritten entries; some words uncertain (e.g. kind of instrument on the third line, 'Ed. & SL'). Columns for acres and filing time are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 692,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

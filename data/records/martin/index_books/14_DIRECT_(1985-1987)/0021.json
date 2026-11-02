@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 21,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Amax Oil + Gas Inc., et al",
+   "surname": "Amax Oil + Gas Inc., et al",
+   "given": "",
+   "grantee": "Amax Oil + Gas Inc., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed, Conveyance, Assign. + Bill of Sale",
+   "inst_date": "12 31 87",
+   "file_date": "12 31 87",
+   "book": "292",
+   "page": "325"
+  }
+ ],
+ "notes": "A firms, tenth page (back of page 20); one entry; two rows struck Error and not carried: American Trading + Production Corp., et al to American Trading Prod. Corp., et al, Agreement to Extend Primary Term of O+G Lse., filed 3 11 88, 294/501 and 294/503 (1988 filings, entered in book 15); rest of the page blank"
+}

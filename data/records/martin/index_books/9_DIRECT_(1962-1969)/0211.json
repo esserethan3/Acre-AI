@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 211,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stephen Hardy Edwards, et ux",
+   "grantor": "Hendricks, et al, Dorothy Mae, By: agents + atty-in-fact",
+   "kind": "Deed",
+   "inst_date": "6 10 68",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen Hardy Edwards, et ux",
+   "grantor": "Hendricks, et al, Otis, By: agents + atty-in-fact",
+   "kind": "Deed",
+   "inst_date": "6 10 68",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nick Sanchez",
+   "grantor": "Hinojosa, et ux, Guadalupe",
+   "kind": "W.D.",
+   "inst_date": "11 20 68",
+   "file_date": "12 9 68",
+   "file_time": "",
+   "book": "117",
+   "page": "259",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 61. Heading: Direct General Index to Deeds - Martin County, Texas. The description column reads 'See Record' on each line, and I put it in remarks. The No. of Acres or Lot/Blk column is blank. The filing date has no hour/minute columns. The surname 'Hinojosa' is a best reading of the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 456,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

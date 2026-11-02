@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 248,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McBride, Jeanne F.",
+   "grantor": "Federal Deposit Ins Corp",
+   "kind": "Ex Power Attny",
+   "inst_date": "8 10 87",
+   "file_date": "1 21 88",
+   "file_time": "",
+   "book": "293",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, Louise (aka Louise McAdam, Decd)",
+   "grantor": "In Re Est of",
+   "kind": "Probate proceedings",
+   "inst_date": "6 2 88",
+   "file_date": "6 10 88",
+   "file_time": "",
+   "book": "298",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, etal, Donald S.",
+   "grantor": "Rosewood Resources, Inc.",
+   "kind": "Release of O&GL",
+   "inst_date": "7 14 89",
+   "file_date": "7 31 89",
+   "file_time": "",
+   "book": "310",
+   "page": "654",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan Jr, etal, S. M.",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Memo of Joint Oper Agree",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan, et al, Susan Clayton",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Memo of Joint Oper Agree",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan, Jr, etal, S. M.",
+   "grantor": "Esperanza Energy Corp",
+   "kind": "Memo of Joint Oper Agree",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan, etal, Susan Clayton",
+   "grantor": "Esperanza Energy Corp.",
+   "kind": "Memo of Joint Oper Agree",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAlister, etal, Ida, Grandchildren Trust",
+   "grantor": "DeAlva Elizabeth Graham, decd",
+   "kind": "C/C M.D.",
+   "inst_date": "11 20 89",
+   "file_date": "11 29 89",
+   "file_time": "",
+   "book": "314",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAlister, etal, Ida, Grandchildren Trust",
+   "grantor": "DeAlva Elizabeth Graham, decd",
+   "kind": "C/K Deed of Gift",
+   "inst_date": "11 20 89",
+   "file_date": "11 29 89",
+   "file_time": "",
+   "book": "314",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdoo Family Trust, L. M.",
+   "grantor": "Union Texas Petroleum Corp",
+   "kind": "Release of O&GL",
+   "inst_date": "2 28 90",
+   "file_date": "3 5 90",
+   "file_time": "",
+   "book": "317",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdoo Family Trust, L. M.",
+   "grantor": "Robert Dickson, A.I.F, et al",
+   "kind": "Rel. of O,G&ML",
+   "inst_date": "4 12 90",
+   "file_date": "6 1 90",
+   "file_time": "",
+   "book": "320",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan, etal Susan Clayton",
+   "grantor": "In Re: Blair Energy Inc (Edgar Blair)",
+   "kind": "Affid of Non Compliance etc",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan, etal S M, Jr.",
+   "grantor": "In Re Blair Energy Inc (Edgar Blair)",
+   "kind": "Affid of Non Compliance etc",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAllister, et al, Jewelle L.",
+   "grantor": "Atlas Energy Corp.",
+   "kind": "Release of O,G&ML",
+   "inst_date": "8 30 90",
+   "file_date": "10 2 90",
+   "file_time": "",
+   "book": "323",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan, Susan Clayton",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign of O&GL",
+   "inst_date": "12 22 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan, S. M., Jr.",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign of O&GL",
+   "inst_date": "12 20 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "636",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 27. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee section Mc (McA...). Columns include Description of Land (all 'See Record') and No. of Acres (blank). No file time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1822,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

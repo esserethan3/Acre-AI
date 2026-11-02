@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 381,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stark, et al, H. J., Trustee",
+   "grantor": "Teal Oil Company, et al",
+   "kind": "Transfer + Sale",
+   "inst_date": "11 1 67",
+   "file_date": "11 13 67",
+   "file_time": "",
+   "book": "110",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart, J. R.",
+   "grantor": "G. L. Stewart",
+   "kind": "W.D.",
+   "inst_date": "1 8 68",
+   "file_date": "1 12 68",
+   "file_time": "",
+   "book": "110",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephenson, et al, H. S.",
+   "grantor": "A. A. Stephenson, Trustee",
+   "kind": "Deed",
+   "inst_date": "12 20 67",
+   "file_date": "1 25 68",
+   "file_time": "",
+   "book": "110",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephenson, et al, G. M.",
+   "grantor": "A. A. Stephenson, Trustee",
+   "kind": "Deed",
+   "inst_date": "12 20 67",
+   "file_date": "1 25 68",
+   "file_time": "",
+   "book": "110",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephenson, et al, J. D.",
+   "grantor": "A. A. Stephenson, Trustee",
+   "kind": "Deed",
+   "inst_date": "12 20 67",
+   "file_date": "1 25 68",
+   "file_time": "",
+   "book": "110",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephenson, et al, A. A.",
+   "grantor": "A. A. Stephenson, Trustee",
+   "kind": "Deed",
+   "inst_date": "12 20 67",
+   "file_date": "1 25 68",
+   "file_time": "",
+   "book": "110",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart, G. L.",
+   "grantor": "Housing Services Corp of Georgia",
+   "kind": "W.D.",
+   "inst_date": "3 27 68",
+   "file_date": "4 29 68",
+   "file_time": "",
+   "book": "112",
+   "page": "259",
+   "remarks": "Lot 7, Blk 4, N. Stanton, Stanton, Tx."
+  },
+  {
+   "grantee": "Stein, et al, Pierce N.",
+   "grantor": "Southwestern Natural Gas, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "6 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stein, et al, Eleanor A.",
+   "grantor": "Southwestern Natural Gas, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "6 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staude, et al, Charlotte Ann",
+   "grantor": "Ruby Johnson",
+   "kind": "Min. Deed",
+   "inst_date": "7 16 68",
+   "file_date": "7 18 68",
+   "file_time": "",
+   "book": "114",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stimson, et al, Morris J., Jr.",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release",
+   "inst_date": "7 26 68",
+   "file_date": "7 31 68",
+   "file_time": "",
+   "book": "114",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stimson, Morris J., dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "D/C Probate Proceeding",
+   "inst_date": "12 14 64",
+   "file_date": "8 7 68",
+   "file_time": "",
+   "book": "114",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart, et al, Frances M.",
+   "grantor": "Veterans Land Board of the State of Tex, et al",
+   "kind": "Cont. of Sale + Purchase",
+   "inst_date": "8 27 68",
+   "file_date": "8 29 68",
+   "file_time": "",
+   "book": "115",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart, et ux, Frances M.",
+   "grantor": "James G. Smith, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 1 68",
+   "file_date": "10 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "8",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 21. Grantee index with Surname/Given Name columns; no filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1485,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

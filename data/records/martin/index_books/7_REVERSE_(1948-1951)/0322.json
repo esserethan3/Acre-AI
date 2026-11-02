@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 322,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wells, W. T.",
+   "grantor": "Loyd Rook, et al",
+   "kind": "Contract",
+   "inst_date": "1 1 52",
+   "file_date": "6 19 51",
+   "file_time": "",
+   "book": "Misc 2",
+   "page": "190",
+   "remarks": "S/2, Sec 1, B-35, T-1N"
+  },
+  {
+   "grantee": "Wilkinson, S. M.",
+   "grantor": "Louis V. Thompson, Jr",
+   "kind": "W.D.",
+   "inst_date": "6 14 51",
+   "file_date": "6 21 51",
+   "file_time": "",
+   "book": "63",
+   "page": "162",
+   "remarks": "Several Lots in Park Place Addn"
+  },
+  {
+   "grantee": "Wilson, J. E.",
+   "grantor": "J. C. McKinney, et ux",
+   "kind": "O G+M Lse",
+   "inst_date": "5 3 51",
+   "file_date": "7 3 51",
+   "file_time": "",
+   "book": "22",
+   "page": "419",
+   "remarks": "SE/4, Sec 22, B-35, T-2N"
+  },
+  {
+   "grantee": "Willingham, J. W.",
+   "grantor": "Joe H. Bell",
+   "kind": "Min D",
+   "inst_date": "5 - 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "62",
+   "page": "612",
+   "remarks": "NE/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Willingham, Florence E.",
+   "grantor": "Willingham",
+   "kind": "Transcript Lunacy Record",
+   "inst_date": "7 30 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "63",
+   "page": "337",
+   "remarks": ""
+  },
+  {
+   "grantee": "Winfrey, S. A.",
+   "grantor": "S M Aronson",
+   "kind": "Min D",
+   "inst_date": "4 2 51",
+   "file_date": "8 11 51",
+   "file_time": "",
+   "book": "63",
+   "page": "374",
+   "remarks": "SW/4, Sec 36, B-36, T-2N"
+  },
+  {
+   "grantee": "Winfrey, S. A.",
+   "grantor": "S M Aronson",
+   "kind": "Roy D",
+   "inst_date": "4 2 51",
+   "file_date": "8 11 51",
+   "file_time": "",
+   "book": "63",
+   "page": "375",
+   "remarks": "Sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "Winfrey, S. A.",
+   "grantor": "S M Aronson",
+   "kind": "Min D",
+   "inst_date": "4 2 51",
+   "file_date": "8 11 51",
+   "file_time": "",
+   "book": "63",
+   "page": "377",
+   "remarks": "E/2, Sec 36, B-36, T-2N"
+  },
+  {
+   "grantee": "Winfrey, S. A.",
+   "grantor": "S M Aronson",
+   "kind": "Min D",
+   "inst_date": "4 2 51",
+   "file_date": "8 11 51",
+   "file_time": "",
+   "book": "63",
+   "page": "378",
+   "remarks": "NE/4, Sec 25, B-36, T-2N"
+  },
+  {
+   "grantee": "Winslow, Jr, George M.",
+   "grantor": "M. L. Koone, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 17 51",
+   "file_date": "8 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "301",
+   "remarks": "Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Wilkinson, J. P.",
+   "grantor": "Amicable Life Ins Co",
+   "kind": "Sub Ord",
+   "inst_date": "3 27 51",
+   "file_date": "9 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "578",
+   "remarks": "SW/4, Sec 33, B-35, T-2N"
+  },
+  {
+   "grantee": "Wilkinson, et al, Villa",
+   "grantor": "Irene Tom",
+   "kind": "Trust Deed",
+   "inst_date": "10 3 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilkinson, Sam",
+   "grantor": "F. A. Eiland, et al",
+   "kind": "W.D.",
+   "inst_date": "9 26 51",
+   "file_date": "10 9 51",
+   "file_time": "",
+   "book": "64",
+   "page": "197",
+   "remarks": "Lots 3,4,5 B-1, Lots 1,2,3,4,5,6 B-2, Park Place Addn"
+  },
+  {
+   "grantee": "Welch, Harold B.",
+   "grantor": "W. L. Cook",
+   "kind": "Min D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "275",
+   "remarks": "Sec 38, Blk 36, T-2-N; 648 acres"
+  },
+  {
+   "grantee": "Willis, Baker",
+   "grantor": "Ray Kelly, et ux",
+   "kind": "M+M L",
+   "inst_date": "8 22 51",
+   "file_date": "10 31 51",
+   "file_time": "",
+   "book": "M+M L 3",
+   "page": "159",
+   "remarks": "Sec 14, B-36, T-1S, S/2 of"
+  },
+  {
+   "grantee": "Windham, L. E.",
+   "grantor": "Edmond Bond, et ux",
+   "kind": "Roy D.",
+   "inst_date": "10 - 51",
+   "file_date": "11 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "570",
+   "remarks": "NE/4, Sec 3, B-37, T-1S"
+  },
+  {
+   "grantee": "Wilkinson, S. M.",
+   "grantor": "F. A. Eiland + Pae Woodard",
+   "kind": "W.D.",
+   "inst_date": "8 27 51",
+   "file_date": "11 8 51",
+   "file_time": "",
+   "book": "63",
+   "page": "586",
+   "remarks": "Lots 3,4,5, B-3, Park Place Addn"
+  },
+  {
+   "grantee": "Wells, et al, Benjamin F.",
+   "grantor": "Margaret Schaz, et vir",
+   "kind": "Roy D.",
+   "inst_date": "4 9 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "62",
+   "page": "240",
+   "remarks": "S-1/2 Sec 53, B-A, B.C. Sur."
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. A line with only 'Wilkinson' written in the grantee column and nothing else was left out as an incomplete line. The last entry is written below a wavy line, out of order.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2045,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

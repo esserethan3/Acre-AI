@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 293,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Miller, et al, Richard R/A-I-F",
+   "grantor": "Texaco Inc, etal",
+   "kind": "assign",
+   "inst_date": "10 31 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et al, David I.",
+   "grantor": "TST Paraffin Service",
+   "kind": "assign of well & equipment",
+   "inst_date": "11 13 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et al, David I.",
+   "grantor": "T.S.T. Paraffin Service Co.",
+   "kind": "General W.D.",
+   "inst_date": "11 16 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Milburn, et al, Priscilla Ann",
+   "grantor": "Priscilla Ann Milburn, etal",
+   "kind": "assign",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "763",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Page number 39 at top right. The first row's given name reads 'Richard R/A-I-F'. The 'No. of Acres or Lot or Blk' column holds the text 'assign of well & equipment' for row 2, which overlaps the kind column. No filing time column is filled in.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 524,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

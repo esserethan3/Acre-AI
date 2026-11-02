@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 169,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a deed index with the expected columns. It is a printed Cottco Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.', used as a key table. It has a Column 2 / Page and a Column 1 / Page layout, with mixed-group letters L, M, N, O, P, Q, R and page references on the right. The handwritten entries are corporation names with page numbers, so they are not grantee/grantor deed rows. I did not transcribe them as deed rows. Column 2 entries: Lenorah Gin Co. (100); Lenorah Farmers Gin (100). Column 1 entries: Land Bank Commissioner (100); Laris Oil & Gas Co. (99); Lone Star Producing Co. (99); Magnolia Petroleum Co. (102); Mid-Continent Petro. Corp (111); Martin County (22, crossed or marked); Ohio Oil Co. (104); Phillips Petroleum Corp. (106); Plymouth Oil Co. (108); Placid Oil Co. (107); Public Lse (113); Pacific Western Oil Corp (107-A); Pan American Production Co. (107-B); Pure Oil Co (108); Republic Nat'l Bank - Dallas (109). Printed instructions and the Geo. D. Barnard Stationery Co., Dallas, Texas imprint appear at the bottom, with a side label 'L to R Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 505,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

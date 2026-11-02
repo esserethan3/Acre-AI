@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 381,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed Cott Universal Index form titled 'Frequently Occurring Corporations, Firms, Etc.' It has no handwritten or typed entries, so no ruled line carries an entry. The ruled columns are 'Column 2' and 'Enter Names First in Column 1', each with a PAGE column. The right margin lists mixed group page references: S page 79, T page 81, U-V page 83, W page 85, X-Y-Z page 87. The tab reads 'S to Z Corporations, Firms and Special'. The bottom of the page has printed instructions for the Cottco Universal index. It does not have the GRANTOR/GRANTEE/Kind of Instrument columns described in the task.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5274,
+  "output_tokens": 249,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

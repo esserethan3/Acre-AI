@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 194,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hickman, et al, Betty Bennett",
+   "grantor": "Dr. John Bennett",
+   "kind": "Assign. O&G Royalty",
+   "inst_date": "11 29 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hickman, et al, Fred H.",
+   "grantor": "Dr. John Bennett",
+   "kind": "Assign. O&G Royalty",
+   "inst_date": "11 29 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heckman, et al, Fred R.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial Assign. O&G Lse.",
+   "inst_date": "12 15 83",
+   "file_date": "1 10 84",
+   "file_time": "",
+   "book": "235",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et ux, Bobby Joe",
+   "grantor": "Opal Mae Hill",
+   "kind": "Release of Lien",
+   "inst_date": "10 20 83",
+   "file_date": "4 2 84",
+   "file_time": "",
+   "book": "239",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heidelberg, et al, J. W. Jr.",
+   "grantor": "Jim Trimble, et al",
+   "kind": "Builders & Mechanics Lien contract",
+   "inst_date": "3 16 84",
+   "file_date": "4 2 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyer, et al, George S.",
+   "grantor": "Jane Gregory Marechal",
+   "kind": "Deed & assignment",
+   "inst_date": "3 1 84",
+   "file_date": "4 12 84",
+   "file_time": "",
+   "book": "239",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "High, Charles",
+   "grantor": "Laura Chandler",
+   "kind": "W.D.",
+   "inst_date": "4 9 84",
+   "file_date": "4 16 84",
+   "file_time": "",
+   "book": "239",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heffington, et al, Betty Jean",
+   "grantor": "Ida Turner",
+   "kind": "Mineral Deed",
+   "inst_date": "3 29 84",
+   "file_date": "4 17 84",
+   "file_time": "",
+   "book": "239",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heck, et al, Mr. A.C.",
+   "grantor": "Ann E. Arick",
+   "kind": "Lease amendment",
+   "inst_date": "11 27 83",
+   "file_date": "4 24 84",
+   "file_time": "",
+   "book": "239",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heffington, et al, Betty Jean",
+   "grantor": "Ida Turner",
+   "kind": "Mineral Deed",
+   "inst_date": "4 25 84",
+   "file_date": "4 30 84",
+   "file_time": "",
+   "book": "240",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hedrick, et al, Jarrell W.",
+   "grantor": "Floyd Smith agent & A-I-F, et al",
+   "kind": "W.D.",
+   "inst_date": "5 1 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heffington, et al, Betty Jean",
+   "grantor": "Ida Turner, et al",
+   "kind": "Correction M.D.",
+   "inst_date": "6 29 84",
+   "file_date": "7 18 84",
+   "file_time": "",
+   "book": "242",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et ux, Johnny J.",
+   "grantor": "Lamesa Fed Savings & Loan, anon.",
+   "kind": "W.D.",
+   "inst_date": "5 10 84",
+   "file_date": "8 1 84",
+   "file_time": "",
+   "book": "243",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heath, Victoria",
+   "grantor": "Mineral Development, Inc.",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 3 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "773",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, Andrew E.",
+   "grantor": "Goldking Properties Co., et al",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heath, Geo. A., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "8 3 84",
+   "file_date": "8 7 84",
+   "file_time": "",
+   "book": "244",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Healey, John E.",
+   "grantor": "Stephen C. Cole",
+   "kind": "Royalty Deed",
+   "inst_date": "8 23 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, Andrew E.",
+   "grantor": "Goldking Properties Co. et al",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hillman, et ux, Glen W.",
+   "grantor": "Mark L. Miller, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 17 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "581",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 59. Description of land column reads 'See Record' on every line; I put it in remarks. Handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1972,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 203,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Purvis, James H. aka J. H. Purvis",
+   "grantor": "Federal Deposit Insurance Corporation, et al",
+   "kind": "Release of Liens",
+   "inst_date": "1 9 91",
+   "file_date": "1 11 91",
+   "file_time": "",
+   "book": "1",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purycar, et al, Terry Jo O'Brien",
+   "grantor": "Larry Joe O'Brien",
+   "kind": "W.D.",
+   "inst_date": "2 11 91",
+   "file_date": "3 27 91",
+   "file_time": "",
+   "book": "4",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pulido, et al, Joe C., Trustee",
+   "grantor": "Morals, Inc. Profit Sharing Trust, et al",
+   "kind": "Correction Deed",
+   "inst_date": "7 15 88",
+   "file_date": "5 29 91",
+   "file_time": "",
+   "book": "6",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pyles Boys Camp, et al, R M",
+   "grantor": "Collect Oil Ventures, as Nominee, et al",
+   "kind": "Assign, Conveyance and BOS",
+   "inst_date": "1 1 91",
+   "file_date": "7 3 91",
+   "file_time": "",
+   "book": "7",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, James H.",
+   "grantor": "Alta Energy Corp., et al",
+   "kind": "Assign O&GL, BOS",
+   "inst_date": "6 30 91",
+   "file_date": "9 10 91",
+   "file_time": "",
+   "book": "9",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puster, et al, Manilee",
+   "grantor": "Eula Swank Cox",
+   "kind": "D. Durable PIA",
+   "inst_date": "4 3 91",
+   "file_date": "6 8 92",
+   "file_time": "",
+   "book": "19",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, Margaret Morgan",
+   "grantor": "Purvis Oil Corp.",
+   "kind": "Assign & BOS",
+   "inst_date": "12 28 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, J. Rube",
+   "grantor": "Purvis Oil Corp.",
+   "kind": "Assign & BOS",
+   "inst_date": "12 28 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "603",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records, Martin County, Texas; page number 83. Description of land column says 'See Record' on each line; the acres column is blank. No filing time column. The rest of the page is blank. Some handwriting is uncertain (e.g. Purycar, Morals, Collect).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 954,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

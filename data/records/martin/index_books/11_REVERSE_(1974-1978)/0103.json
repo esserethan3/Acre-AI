@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 103,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dyer, et al, Marsha E.",
+   "grantor": "Shelby Bearden, Trustee, et al",
+   "kind": "Lease agree.",
+   "inst_date": "2 1 74",
+   "file_date": "3 21 74",
+   "file_time": "",
+   "book": "153",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyer, et al, Marvin A.",
+   "grantor": "Shelby Bearden, Trustee, et al",
+   "kind": "Lease agree.",
+   "inst_date": "2 1 74",
+   "file_date": "3 21 74",
+   "file_time": "",
+   "book": "153",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dye, et al, George T.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Bond Agree",
+   "inst_date": "4 3 74",
+   "file_date": "6 7 74",
+   "file_time": "",
+   "book": "155",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dye, et al, George T.",
+   "grantor": "John L. Cox",
+   "kind": "Assign O&G L",
+   "inst_date": "6 1 69",
+   "file_date": "6 7 74",
+   "file_time": "",
+   "book": "155",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyer, et al, Bonnie E.",
+   "grantor": "Knight & Miller Oil Corp",
+   "kind": "Rel O&G L",
+   "inst_date": "4 7 75",
+   "file_date": "4 9 75",
+   "file_time": "",
+   "book": "160",
+   "page": "775",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyer, et vir, Bonnie Eugenia",
+   "grantor": "Mobil Oil Corp",
+   "kind": "Rel O&G L",
+   "inst_date": "5 13 75",
+   "file_date": "5 21 75",
+   "file_time": "",
+   "book": "161",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dvorin, et al, Sanford",
+   "grantor": "Securities & Exchange Comm",
+   "kind": "Order Appointing Receiver",
+   "inst_date": "12 3 75",
+   "file_date": "12 8 75",
+   "file_time": "",
+   "book": "165",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duval, et al, Gordon S.",
+   "grantor": "Santa Fe Oil Co.",
+   "kind": "Assgn",
+   "inst_date": "5 20 71",
+   "file_date": "11 1 76",
+   "file_time": "",
+   "book": "170",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyer, Jonnie B.",
+   "grantor": "Irby L. Dyer",
+   "kind": "Conveyance",
+   "inst_date": "2 10 77",
+   "file_date": "2 11 77",
+   "file_time": "",
+   "book": "172",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Durham, et al, Lynn D.",
+   "grantor": "MWJ Producing Co.",
+   "kind": "OG&M assign",
+   "inst_date": "12 5 75",
+   "file_date": "2 22 77",
+   "file_time": "",
+   "book": "172",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyer, et al, Marsha Eugena",
+   "grantor": "LaNova Williams, Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "3 23 77",
+   "file_date": "4 14 77",
+   "file_time": "",
+   "book": "173",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyer, et al, Marvin Alex",
+   "grantor": "LaNova Williams, Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "3 23 77",
+   "file_date": "4 14 77",
+   "file_time": "",
+   "book": "173",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Durham, L. M.",
+   "grantor": "Evergreen Cemetery Assoc",
+   "kind": "W.D.",
+   "inst_date": "7 22 77",
+   "file_date": "8 16 77",
+   "file_time": "",
+   "book": "175",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Durham, et al, Benson Neal",
+   "grantor": "Louise Wood",
+   "kind": "OC Deed",
+   "inst_date": "9 26 77",
+   "file_date": "10 11 77",
+   "file_time": "",
+   "book": "175",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Durham, et al, Np De Veen",
+   "grantor": "Louise Wood",
+   "kind": "OC Deed",
+   "inst_date": "9 26 77",
+   "file_date": "10 11 77",
+   "file_time": "",
+   "book": "175",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyer, Marsha Eugena",
+   "grantor": "M. E. Dyer, Jr., et ux",
+   "kind": "R.D.",
+   "inst_date": "5 1 78",
+   "file_date": "4 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyer, Marvin Alex",
+   "grantor": "M. E. Dyer, Jr., et ux",
+   "kind": "R.D.",
+   "inst_date": "5 1 78",
+   "file_date": "4 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dunning, et al, David Co.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "7 14 78",
+   "file_date": "8 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dunning, et al, Thomas M.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "7 14 78",
+   "file_date": "8 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DuBose, et al, James S.",
+   "grantor": "Cal-man Oil Co",
+   "kind": "Partial Assign O/L",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DuBose, et al, James Edwin",
+   "grantor": "James S. DuBose",
+   "kind": "Assign of O.R.",
+   "inst_date": "3 1 78",
+   "file_date": "11 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duty, Robert S., Jr.",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min D",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "595",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 75 of Reverse General Index to Deeds, Martin County, Texas. The description column is filled with 'See Record' and is placed in remarks. Handwriting is hard to read, so some names and kinds are uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2274,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

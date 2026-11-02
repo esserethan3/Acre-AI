@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 39,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Bayle, R. E.",
+   "kind": "Assign.",
+   "inst_date": "1 18 73",
+   "file_date": "4 9 73",
+   "file_time": "",
+   "book": "147",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Bayle, R. E.",
+   "kind": "Assign.",
+   "inst_date": "1 18 73",
+   "file_date": "4 9 73",
+   "file_time": "",
+   "book": "147",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Bayle, R. E.",
+   "kind": "Assign.",
+   "inst_date": "1 18 73",
+   "file_date": "4 9 73",
+   "file_time": "",
+   "book": "147",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Bayle, R. E.",
+   "kind": "Assign.",
+   "inst_date": "1 18 73",
+   "file_date": "4 9 73",
+   "file_time": "",
+   "book": "147",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Bayle, R. E.",
+   "kind": "Assign.",
+   "inst_date": "1 18 73",
+   "file_date": "4 9 73",
+   "file_time": "",
+   "book": "147",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Bayle, R. E.",
+   "kind": "Assign.",
+   "inst_date": "3 6 73",
+   "file_date": "4 9 73",
+   "file_time": "",
+   "book": "147",
+   "page": "672",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Bayle, R. E.",
+   "kind": "Assign.",
+   "inst_date": "3 28 73",
+   "file_date": "4 9 73",
+   "file_time": "",
+   "book": "147",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack Boyce",
+   "grantor": "Boyce, et al, Jack",
+   "kind": "M+M R",
+   "inst_date": "11 20 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, Tx.",
+   "grantor": "Boyce, Jack",
+   "kind": "Transfer M+M R",
+   "inst_date": "11 21 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "111",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 27. Heading: Direct General Index to Deeds, Martin County, Texas. Surname spellings Bayle/Boyce are uncertain. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 906,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

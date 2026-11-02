@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 318,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Requist, Morris N.",
+   "grantor": "Colleen F. Requist",
+   "kind": "QC Deed",
+   "inst_date": "10 5 79",
+   "file_date": "11 16 79",
+   "file_time": "",
+   "book": "189",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renteria, Ernestina",
+   "grantor": "Altagracia R. Heredia",
+   "kind": "W.D.",
+   "inst_date": "11 27 79",
+   "file_date": "11 27 79",
+   "file_time": "",
+   "book": "189",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renaud, C. Louis",
+   "grantor": "D. E. Richards, Inlor. agent, atty-in-fact, et al",
+   "kind": "O&G M L",
+   "inst_date": "2 18 80",
+   "file_date": "3 21 80",
+   "file_time": "",
+   "book": "194",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reynolds, et ux, Royce D.",
+   "grantor": "James E. Chastain, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 24 80",
+   "file_date": "3 25 80",
+   "file_time": "",
+   "book": "194",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renfro, J. D.",
+   "grantor": "Mrs. Lenorah B. Ezley",
+   "kind": "W.D.",
+   "inst_date": "6 18 48",
+   "file_date": "4 29 80",
+   "file_time": "",
+   "book": "196",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renaud, et al, C. Louis",
+   "grantor": "W. C. Blanks",
+   "kind": "O&G Assign.",
+   "inst_date": "3 27 80",
+   "file_date": "5 5 80",
+   "file_time": "",
+   "book": "196",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reynolds, Fred S.",
+   "grantor": "Jet Oil Co",
+   "kind": "O&G Assign.",
+   "inst_date": "6 1 80",
+   "file_date": "8 6 80",
+   "file_time": "",
+   "book": "199",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rinewalt, Hazel, Trustee",
+   "grantor": "Lyndell Edwin Rinewalt, et al",
+   "kind": "Trust Agreem.",
+   "inst_date": "11 6 80",
+   "file_date": "11 12 80",
+   "file_time": "",
+   "book": "202",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ringener, et ux, Dennis",
+   "grantor": "Alvin B. Nichols, Jr.",
+   "kind": "W.D.",
+   "inst_date": "4 10 81",
+   "file_date": "4 10 81",
+   "file_time": "",
+   "book": "206",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reyna, Gonzalo",
+   "grantor": "Lula Jean Blaylock",
+   "kind": "W.D.",
+   "inst_date": "7 13 81",
+   "file_date": "9 8 81",
+   "file_time": "",
+   "book": "210",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rivas, et al, Albert",
+   "grantor": "Albert Rivas, et al",
+   "kind": "M&M L",
+   "inst_date": "7 24 81",
+   "file_date": "9 16 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "639",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 93, Reverse General Index to Deeds, Martin County, Texas. Two lines struck through/marked Error and omitted: Renaud, C. Louis from W. C. Blanks (3 27 80, filed 4 1 80, 195/47), and Rodgers, et al, John J., Jr. from Bergen Oil Co et al (9 1 80, filed 6 22 81, 208/129, 'wrong page'). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1243,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 109,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gaskins, C. C. et ux",
+   "grantor": "Magnolia Pet.",
+   "kind": "R.L.",
+   "inst_date": "6 14 45",
+   "file_date": "12 13 45",
+   "file_time": "",
+   "book": "11",
+   "page": "458",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gaston, James B.",
+   "grantor": "Francisco Escobedo",
+   "kind": "W.D.",
+   "inst_date": "10 31 45",
+   "file_date": "12 30 45",
+   "file_time": "",
+   "book": "52",
+   "page": "223",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett, B. D.",
+   "grantor": "W. S. McDonald",
+   "kind": "W.D.",
+   "inst_date": "11 1 45",
+   "file_date": "12 31 45",
+   "file_time": "",
+   "book": "52",
+   "page": "227",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gault, Alton A.",
+   "grantor": "C. R. Mellison",
+   "kind": "Assn. O.L.",
+   "inst_date": "10 5 45",
+   "file_date": "1 24 46",
+   "file_time": "",
+   "book": "11",
+   "page": "583",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gaston, James, et ux",
+   "grantor": "Henry Johnson",
+   "kind": "Rel. V.L.",
+   "inst_date": "5 6 46",
+   "file_date": "5 6 46",
+   "file_time": "",
+   "book": "51",
+   "page": "547",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett, B. D.",
+   "grantor": "W. S. McDonald",
+   "kind": "Rel. V.L.",
+   "inst_date": "8 23 46",
+   "file_date": "8 23 46",
+   "file_time": "",
+   "book": "53",
+   "page": "108",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gault, Alton",
+   "grantor": "H. M. Zimmerman et ux",
+   "kind": "O.L.",
+   "inst_date": "9 5 46",
+   "file_date": "10 9 46",
+   "file_time": "",
+   "book": "12",
+   "page": "437",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 26, General Index to Deeds \u2013 GRANTEES \u2013 Martin County, Texas. Last line (Grafa?, '(Error)') is struck through and omitted. Some cells are overwritten/ambiguous: the page numbers and file dates in rows appear on two stacked lines (e.g. 458/223, 24/227, 583/94, 437/440), so the assignment of page numbers is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 798,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

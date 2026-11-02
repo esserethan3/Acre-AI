@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 107,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Donelson, et al, A. G.",
+   "kind": "Affid of Heirship",
+   "inst_date": "5 31 58",
+   "file_date": "11 17 59",
+   "file_time": "",
+   "book": "81",
+   "page": "61",
+   "remarks": "N\u00bd Sec 10, B-36, T-2S; E\u00bd B-7 First add Stanton"
+  },
+  {
+   "grantee": "J. D. Donelson, et al",
+   "grantor": "Donelson, et al, Henry, J. D., Seth B.",
+   "kind": "Agreement",
+   "inst_date": "- - -",
+   "file_date": "11 21 59",
+   "file_time": "",
+   "book": "81",
+   "page": "89",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. D. Donelson, et al",
+   "grantor": "Donelson, et al, A. G., J. L., Marvin E.",
+   "kind": "Agreement",
+   "inst_date": "- - -",
+   "file_date": "11 21 59",
+   "file_time": "",
+   "book": "81",
+   "page": "89",
+   "remarks": ""
+  },
+  {
+   "grantee": "Curtis Hancock, et ux",
+   "grantor": "Donelson, et al, Henry, J. D., Seth B.",
+   "kind": "M. D.",
+   "inst_date": "11 21 59",
+   "file_date": "12 10 59",
+   "file_time": "",
+   "book": "81",
+   "page": "148",
+   "remarks": "E\u00bd B-7 First add"
+  },
+  {
+   "grantee": "Curtis Hancock, et ux",
+   "grantor": "Donelson, et al, A. G., J. L., Marvin E.",
+   "kind": "M. D.",
+   "inst_date": "11 21 59",
+   "file_date": "12 10 59",
+   "file_time": "",
+   "book": "81",
+   "page": "148",
+   "remarks": "E\u00bd B-7 First add"
+  },
+  {
+   "grantee": "John Davis",
+   "grantor": "Donelson, et al, Addie, et vir",
+   "kind": "O,G+M Lse.",
+   "inst_date": "7 25 60",
+   "file_date": "9 17 60",
+   "file_time": "",
+   "book": "32",
+   "page": "465",
+   "remarks": "640 acres; E\u00bd Sec 45, B-39, T-1N; W\u00bd Sec 3, B-37, T-1S"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Donelson, et al, A. G.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "11 22 60",
+   "file_date": "12 6 60",
+   "file_time": "",
+   "book": "33",
+   "page": "133",
+   "remarks": "Blk 6,7,8,9,10 Hickham addition; Pt sec 14, Sec 36, T-1S"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Donham, et ux, C. H.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 14 61",
+   "file_date": "9 13 61",
+   "file_time": "",
+   "book": "35",
+   "page": "92",
+   "remarks": "320 acres; N/2 Sec 33, B-35, T-3N"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Donham, et al, C. H.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "129",
+   "remarks": "160 acres; SW\u00bc Sec 25, B-35, T-3N"
+  }
+ ],
+ "notes": "Page number 69. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1098,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

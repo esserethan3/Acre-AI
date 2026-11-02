@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 27,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bishop, William, Trustee",
+   "grantor": "Norman A. Bishop, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "12 29 67",
+   "file_date": "1 10 68",
+   "file_time": "",
+   "book": "110",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byrd, Nettie L.",
+   "grantor": "First Fed. Savings & Loan Assoc. of Big Spring",
+   "kind": "W.D.",
+   "inst_date": "7 22 68",
+   "file_date": "8 8 68",
+   "file_time": "",
+   "book": "114",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bench, Dick",
+   "grantor": "Don O. Lomar",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "9 11 68",
+   "file_date": "9 12 68",
+   "file_time": "",
+   "book": "115",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bizzell, et ux, Donald Joe",
+   "grantor": "Sec. Housing & Urban Develop., et al",
+   "kind": "W.D.",
+   "inst_date": "9 24 68",
+   "file_date": "10 1 68",
+   "file_time": "",
+   "book": "115",
+   "page": "411",
+   "remarks": "Lot 1, Blk. 1, Clardy Addn., Stanton"
+  }
+ ],
+ "notes": "Page numbered 19, heading 'Reverse General Index to Deeds - Martin County, Texas'. Only four entries; rest of page blank. Side tab letter D visible. Grantee surname column has entries beginning with B. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 521,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

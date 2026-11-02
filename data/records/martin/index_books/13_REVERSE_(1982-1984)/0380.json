@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 380,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Renaud, C. Louis",
+   "grantor": "Elmer Mack Anderson",
+   "kind": "Ratif of O&GL",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renaud, C. Louis",
+   "grantor": "John W. Anderson",
+   "kind": "Ratif of O&GL",
+   "inst_date": "11 26 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "640",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renaud, C. Louis",
+   "grantor": "Venus Brown Cost, AKA Pat Brown",
+   "kind": "Ratif of O&GL",
+   "inst_date": "12 3 84",
+   "file_date": "12 12 84",
+   "file_time": "",
+   "book": "249",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renaud, C. Louis",
+   "grantor": "Mrs. Walter Freeman",
+   "kind": "Ratif of O&GL",
+   "inst_date": "12 11 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renaud, C. Louis",
+   "grantor": "Venus B. Brown, Trustee, et al",
+   "kind": "Ratif of O&GL",
+   "inst_date": "12 13 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "511",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 93 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Description of land column reads 'See Record' on each line; acres column blank. Rest of the page is blank. The grantor on line 3 has 'Cost' written above, and the last grantor is cut off after 'et al' (uncertain).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 626,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

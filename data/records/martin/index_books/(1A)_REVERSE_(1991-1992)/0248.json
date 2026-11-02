@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 248,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barlleguet ux, Derek K.",
+   "grantor": "Charles Eugene Butler, et ux",
+   "kind": "W. Deed",
+   "inst_date": "8 1 91",
+   "file_date": "8 28 91",
+   "file_time": "",
+   "book": "9",
+   "page": "321",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Sarrela, Mildred Claudeen",
+   "grantor": "Claude n. Newlin",
+   "kind": "General Durable P/A",
+   "inst_date": "1 6 92",
+   "file_date": "1 13 92",
+   "file_time": "",
+   "book": "13",
+   "page": "602",
+   "remarks": "Description: See Record (ditto)"
+  }
+ ],
+ "notes": "Page numbered 17, headed 'Reverse General Index to Official Public Records \u2014 Martin County, Texas'. The handwriting is hard to read, so the first grantee name, the first grantor's surname, the first kind of instrument and the second grantor's surname are uncertain. The rest of the page is blank. The page has no hour/min columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 335,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

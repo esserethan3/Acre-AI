@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 197,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "McDonald, et ux, Dan",
+   "kind": "Og+ML",
+   "inst_date": "4 24 48",
+   "file_date": "9 23 48",
+   "file_time": "",
+   "book": "15",
+   "page": "11",
+   "remarks": "S/120 ac of SE/4 Sec. 2 Blk 37, T-1S; 120 acres"
+  },
+  {
+   "grantee": "L. E. Turner",
+   "grantor": "McDonald, et ux, Dan",
+   "kind": "H.D.",
+   "inst_date": "8 31 49",
+   "file_date": "9 27 49",
+   "file_time": "",
+   "book": "56",
+   "page": "535",
+   "remarks": "S 3/4 of SE/4 Sec 2, Blk 37, T1S; E. 80"
+  },
+  {
+   "grantee": "H. Rayford",
+   "grantor": "McDurmon, Mammie",
+   "kind": "H.D.",
+   "inst_date": "10 3 49",
+   "file_date": "10 7 49",
+   "file_time": "",
+   "book": "56",
+   "page": "547",
+   "remarks": "S/2 Lot 2, all of Lot 3, Blk 12"
+  },
+  {
+   "grantee": "W. C. Houston, etux",
+   "grantor": "McDurmon, Mammie",
+   "kind": "W.D.",
+   "inst_date": "11 2 49",
+   "file_date": "11 4 49",
+   "file_time": "",
+   "book": "56",
+   "page": "601",
+   "remarks": "Lot 1 and 7 1/2 of N/2 of Blk 12, Gr. Addn. Stanton"
+  },
+  {
+   "grantee": "The Texas Company",
+   "grantor": "McElvain, T. H.",
+   "kind": "OG+ML",
+   "inst_date": "10 27 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "17",
+   "page": "161",
+   "remarks": "NW/4 of Sec. 1, B-35, T-2-N"
+  },
+  {
+   "grantee": "The Texas Company",
+   "grantor": "McElvain, T. H.",
+   "kind": "OG+ML",
+   "inst_date": "9 1 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "17",
+   "page": "171",
+   "remarks": "E. 440 ac, Sec 66, Blk A, B+C Sur; 440 acres"
+  },
+  {
+   "grantee": "James Jones",
+   "grantor": "McDurmon, Mammie",
+   "kind": "W.D.",
+   "inst_date": "12 6 49",
+   "file_date": "1 13 50",
+   "file_time": "",
+   "book": "57",
+   "page": "264",
+   "remarks": "Pt of S/2 of N/2 of (Lot 2+3) Blk 13, Grisham Addn. Stanton"
+  },
+  {
+   "grantee": "H. O. Phillips, et ux",
+   "grantor": "McDurmon, Mammie",
+   "kind": "W.D.",
+   "inst_date": "1 13 50",
+   "file_date": "1 20 50",
+   "file_time": "",
+   "book": "57",
+   "page": "279",
+   "remarks": "Pt of Blk 13, Grisham Addn. Stanton (Lots 6,7,8,9) 1/2 of N/2; Blk 13"
+  },
+  {
+   "grantee": "The Texas Company",
+   "grantor": "McElvain, T. H.",
+   "kind": "Og+ML",
+   "inst_date": "12 21 49",
+   "file_date": "3 23 50",
+   "file_time": "",
+   "book": "17",
+   "page": "628",
+   "remarks": "W/200 ac, Sec 66, B+C Sur"
+  },
+  {
+   "grantee": "Re: George Thomas Davis",
+   "grantor": "McDonald, Raphie M.",
+   "kind": "Proof of Death + Missing",
+   "inst_date": "3 7 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "62",
+   "page": "395",
+   "remarks": ""
+  },
+  {
+   "grantee": "Colo. River Mun. Water Dist.",
+   "grantor": "McDonald, et ux, Wray K.",
+   "kind": "R W E",
+   "inst_date": "4 21 51",
+   "file_date": "7 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "488",
+   "remarks": "E/2, Sec 36, B-35, T-1N"
+  },
+  {
+   "grantee": "Tulane Gordon",
+   "grantor": "McElvain, T. H.",
+   "kind": "Assign",
+   "inst_date": "2 29 44",
+   "file_date": "7 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "464",
+   "remarks": "NW/4 of NE/4, Sec. 1, B-35, T-2-N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McDonald, et ux, Wray K",
+   "kind": "Affid",
+   "inst_date": "7 6 51",
+   "file_date": "9 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "133",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McDonald, dec'd, Raphie",
+   "kind": "Proof of Death + Missing",
+   "inst_date": "4 21 51",
+   "file_date": "9 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "135",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 31 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Surnames McD\u2013McE. Columns include Description of Land and No. of Acres; no filing time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1683,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

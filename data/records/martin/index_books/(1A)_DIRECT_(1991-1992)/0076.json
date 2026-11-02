@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 76,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Enns, Heinrich Z., et ux",
+   "surname": "Enns, et ux",
+   "given": "Heinrich Z.",
+   "grantee": "Terry E. Nichols",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "D.T.",
+   "inst_date": "1 1 91",
+   "file_date": "1 16 91",
+   "book": "1",
+   "page": "576"
+  },
+  {
+   "grantor": "Eoff, Ervin, et al",
+   "surname": "Eoff, et al",
+   "given": "Ervin",
+   "grantee": "Esperanza Energy Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Amend. + Renewal of Surf. Lease + Water Supply Agr.",
+   "inst_date": "4 14 91",
+   "file_date": "4 29 91",
+   "book": "5",
+   "page": "448"
+  },
+  {
+   "grantor": "Embrey, Mark C., et al",
+   "surname": "Embrey, et al",
+   "given": "Mark C.",
+   "grantee": "NCNB Texas National Bank",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "D.T., etc.",
+   "inst_date": "10 29 91",
+   "file_date": "11 22 91",
+   "book": "12",
+   "page": "197"
+  }
+ ],
+ "notes": "Em-En-Eo tab"
+}

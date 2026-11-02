@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 240,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Karpiak, et al, David",
+   "grantor": "Tahoe oil & Cattle Co",
+   "kind": "Assign",
+   "inst_date": "8 26 82",
+   "file_date": "8 27 82",
+   "file_time": "",
+   "book": "219",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karpiak, et al, David",
+   "grantor": "Tahoe oil & Cattle Co",
+   "kind": "Assign",
+   "inst_date": "8 26 82",
+   "file_date": "9 15 82",
+   "file_time": "",
+   "book": "220",
+   "page": "203",
+   "remarks": "See Record; RE"
+  },
+  {
+   "grantee": "Karagl, Larry Ray",
+   "grantor": "J. L. (Leroy) Karagl",
+   "kind": "Gift Deed",
+   "inst_date": "7 13 82",
+   "file_date": "10 15 82",
+   "file_time": "",
+   "book": "221",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaplan, et al, Sanford",
+   "grantor": "PEDoil corp et al",
+   "kind": "Assign of O.G.+M.L.",
+   "inst_date": "10 29 82",
+   "file_date": "1 4 83",
+   "file_time": "",
+   "book": "223",
+   "page": "392",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karson, et al, Amy Calloway",
+   "grantor": "Ladd Petro corp",
+   "kind": "Assign of OGGL",
+   "inst_date": "1 12 83",
+   "file_date": "1 25 83",
+   "file_time": "",
+   "book": "224",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karagl, Leroy",
+   "grantor": "Larry Ray Karagl",
+   "kind": "W.D.",
+   "inst_date": "1 28 83",
+   "file_date": "2 2 83",
+   "file_time": "",
+   "book": "224",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kasson, et al, Amy Calloway",
+   "grantor": "Evmar oil Corp",
+   "kind": "Assign of OGL",
+   "inst_date": "1 7 83",
+   "file_date": "6 1 83",
+   "file_time": "",
+   "book": "230",
+   "page": "328",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karson, et al, Amy Calloway",
+   "grantor": "Evmar oil Corp",
+   "kind": "Assign of OGGL",
+   "inst_date": "3 4 83",
+   "file_date": "8 16 83",
+   "file_time": "",
+   "book": "230",
+   "page": "674",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karagl, Mrs Elmest A.",
+   "grantor": "Collier Diamond Coats Inc",
+   "kind": "Assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "231",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karagl, J. L. \"17\" #1 Unit",
+   "grantor": "Southland Royalty Co.",
+   "kind": "Design of Pooled Unit",
+   "inst_date": "12 14 83",
+   "file_date": "12 15 83",
+   "file_time": "",
+   "book": "235",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karson, et al, Christopher O'Kelly",
+   "grantor": "Howard W. Parker et al",
+   "kind": "Assign of O&G ML",
+   "inst_date": "9 29 78",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaderlin, Nolice Hilton, Sr.",
+   "grantor": "In Re Est of",
+   "kind": "Co Probate Proceedings",
+   "inst_date": "3 22 84",
+   "file_date": "3 27 84",
+   "file_time": "",
+   "book": "238",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karagl, J. L. \"17\" #1 Unit",
+   "grantor": "Southland Royalty Co",
+   "kind": "Assmt of Design of Pooled Unit",
+   "inst_date": "6 19 84",
+   "file_date": "6 27 84",
+   "file_time": "",
+   "book": "242",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kawalchak, et al, Sandra X. O'Neal",
+   "grantor": "Alva L. O'Neal, et al",
+   "kind": "Stip of Heirs",
+   "inst_date": "9 4 84",
+   "file_date": "9 19 84",
+   "file_time": "",
+   "book": "245",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karn, Ethel M, Dec'd",
+   "grantor": "Estate of",
+   "kind": "Co Probate Proceedings",
+   "inst_date": "11 8 84",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "587",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 85 of Reverse General Index to Deeds, Martin County, Texas. Columns: Grantee (surname/given), Grantor, Description of Land, No. of Acres, Kind of Instrument, dates, Book, Page. Description column reads 'See Record' on every line. Handwriting is difficult; several entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

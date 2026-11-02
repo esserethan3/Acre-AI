@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 245,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mashburn, et al, James B.",
+   "grantor": "Dennis L. Ireton, et al",
+   "kind": "Mechanics and Materialman Lien contract",
+   "inst_date": "3 22 88",
+   "file_date": "3 23 88",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Masters, et ux, Elton B.",
+   "grantor": "Marshall M. Brown, et ux",
+   "kind": "Assign.",
+   "inst_date": "4 5 88",
+   "file_date": "4 5 88",
+   "file_time": "",
+   "book": "295",
+   "page": "317",
+   "remarks": "See Record; NCNB Texas Nat'l Bank f/k/a written above grantor"
+  },
+  {
+   "grantee": "Maron, Gwyn Shack, Trust, et al",
+   "grantor": "First Republic Bank Dallas, N.A., etal",
+   "kind": "OG&ML",
+   "inst_date": "9 1 88",
+   "file_date": "9 15 88",
+   "file_time": "",
+   "book": "301",
+   "page": "474",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Matthews, Bobby G.",
+   "grantor": "Veterans Land Board of the State of Texas",
+   "kind": "Deed",
+   "inst_date": "10 7 88",
+   "file_date": "11 8 88",
+   "file_time": "",
+   "book": "303",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mashburn, et al, James D.",
+   "grantor": "Wayne D. Stroud, et ux",
+   "kind": "Rel of Lien",
+   "inst_date": "4 3 89",
+   "file_date": "4 17 89",
+   "file_time": "",
+   "book": "308",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mashburn, et al, Judy C.",
+   "grantor": "Wayne D. Stroud, et ux",
+   "kind": "Rel of Lien",
+   "inst_date": "4 3 89",
+   "file_date": "4 17 89",
+   "file_time": "",
+   "book": "308",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mashburn, Jr., etal, James B.",
+   "grantor": "Ricky Don Fleckenstein, et al",
+   "kind": "Mechanic's Lien Contract",
+   "inst_date": "8 2 89",
+   "file_date": "8 22 89",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mathis, etal, Dale Joseph",
+   "grantor": "In Re: Estate of",
+   "kind": "Ck Probate Proceedings Distribution",
+   "inst_date": "9 27 89",
+   "file_date": "9 27 89",
+   "file_time": "",
+   "book": "312",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxcho, Maxrine H.",
+   "grantor": "NCNB Texas National Bank Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "12 21 89",
+   "file_date": "12 27 89",
+   "file_time": "",
+   "book": "315",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mathis, Dec'd, Dale Joseph",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate Proceedings Distribution",
+   "inst_date": "1 9 90",
+   "file_date": "1 17 90",
+   "file_time": "",
+   "book": "316",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mathis, Linda",
+   "grantor": "Mathis, etal, Linda, Indep. Admin.",
+   "kind": "W.D.",
+   "inst_date": "12 20 89",
+   "file_date": "1 17 90",
+   "file_time": "",
+   "book": "316",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mathis, et al, Don",
+   "grantor": "Lowe Partners, L.P.",
+   "kind": "Part Assign. & Gift",
+   "inst_date": "3 14 90",
+   "file_date": "3 19 90",
+   "file_time": "",
+   "book": "318",
+   "page": "378",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mastrangelo, etal, John J.",
+   "grantor": "Adobe Drilling Prog 1973, Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23, Reverse General Index to Deeds, Martin County, Texas. First line (Masters, et ux Elton B. / Dunkle Petroleum, Inc., 3 15 88, filed 3 17 88, book 9 p 549, contractor lien affidavit) is struck through and marked 'Error', so omitted. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1518,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

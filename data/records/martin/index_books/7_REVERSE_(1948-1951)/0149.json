@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 149,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ingram, Owen B.",
+   "grantor": "Dr. Paul Dickman",
+   "kind": "W.D.",
+   "inst_date": "1 6 48",
+   "file_date": "1 20 48",
+   "file_time": "",
+   "book": "54",
+   "page": "296",
+   "remarks": "Lot 17, Blk 19, Stanton"
+  },
+  {
+   "grantee": "Ingram, Owen B.",
+   "grantor": "Mrs. Evelyn Woodard et al",
+   "kind": "W.D.",
+   "inst_date": "4 24 48",
+   "file_date": "4 24 48",
+   "file_time": "",
+   "book": "54",
+   "page": "455",
+   "remarks": "Lots 1-2-3, Blk 84, Stanton"
+  },
+  {
+   "grantee": "Ingram, Owen B.",
+   "grantor": "City of Stanton",
+   "kind": "W.D.",
+   "inst_date": "3 23 48",
+   "file_date": "6 1 48",
+   "file_time": "",
+   "book": "54",
+   "page": "518",
+   "remarks": "N. 10 ft. off of Lot 16, Block 17, Stanton; S/2"
+  },
+  {
+   "grantee": "Irwin, W. N.",
+   "grantor": "Mac Neal Irwin, et ux",
+   "kind": "Power of attorney",
+   "inst_date": "10 14 49",
+   "file_date": "11 15 49",
+   "file_time": "",
+   "book": "56",
+   "page": "617",
+   "remarks": "Sec 47, Blk A, B+C Surv"
+  },
+  {
+   "grantee": "Inman, Curtis R.",
+   "grantor": "R. T. Hightower, et ux",
+   "kind": "Oil+M.L.",
+   "inst_date": "11 17 49",
+   "file_date": "2 8 50",
+   "file_time": "",
+   "book": "17",
+   "page": "344",
+   "remarks": "Labor 20, League 259, Borden Co. School Land; 190.44 acres"
+  },
+  {
+   "grantee": "Irwin, Mrs. W. N.",
+   "grantor": "Salina Irwin Sewell, et al",
+   "kind": "Power of Atty",
+   "inst_date": "6 29 50",
+   "file_date": "7 6 50",
+   "file_time": "",
+   "book": "58",
+   "page": "377",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ives, Dale G.",
+   "grantor": "B. D. Buckley",
+   "kind": "Assig. O&L",
+   "inst_date": "4 6 50",
+   "file_date": "7 12 50",
+   "file_time": "",
+   "book": "18",
+   "page": "479",
+   "remarks": "W/2 NW/4, Sec 50, B-A, B+C"
+  },
+  {
+   "grantee": "Ireton, Jack",
+   "grantor": "W. S. Blocker, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 13 51",
+   "file_date": "4 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "133",
+   "remarks": "Lot 8, B-5, Ridglea Addn, Pt of"
+  },
+  {
+   "grantee": "Ives, Eunice M. Martin",
+   "grantor": "Ouida E. Martin Phillips, et vir",
+   "kind": "Q.C.D.",
+   "inst_date": "8 18 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "64",
+   "page": "29",
+   "remarks": "Sec 7+10, B-37, T-1S"
+  }
+ ],
+ "notes": "Page 75, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Ingram through Ives. Handwritten, some entries uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1079,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

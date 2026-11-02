@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 305,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Wolff Trust, Ilsa B., et al, UWO",
+   "surname": "Wolff Trust, et al, UWO",
+   "given": "Ilsa B.",
+   "grantee": "Morris Radmin, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "7 1 92",
+   "file_date": "8 21 92",
+   "book": "21",
+   "page": "129"
+  },
+  {
+   "grantor": "Wolff, Ernst, Dec'd, et al",
+   "surname": "Wolff, Dec'd, et al",
+   "given": "Ernst",
+   "grantee": "Morris Radmin, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "7 1 92",
+   "file_date": "8 21 92",
+   "book": "21",
+   "page": "129"
+  }
+ ],
+ "notes": "Wo tab, second page"
+}

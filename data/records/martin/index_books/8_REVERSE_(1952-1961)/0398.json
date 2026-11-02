@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 398,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "H. S. Oxson, Executor",
+   "kind": "O&G M L",
+   "inst_date": "8 11 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "56",
+   "remarks": "S\u00bd Sec. 6, B-38, T-2N; 326.65 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "H. S. Oxson, Executor",
+   "kind": "O&G M L",
+   "inst_date": "8 11 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "57",
+   "remarks": "N\u00bd Sec. 6, B-36, T-2N; 326.65 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "H. S. Oxson, Executor",
+   "kind": "O&G M L",
+   "inst_date": "8 11 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "59",
+   "remarks": "S\u00bd Sec. 4, B-38, T-2N; 323 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "First Nat'l Bank of Midland, Trustee",
+   "kind": "Subord",
+   "inst_date": "10 6 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "61",
+   "remarks": "S\u00bd Sec. 4 & S\u00bd of NE\u00bc Sec. 5, B-38, T-2N"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "H. S. Oxson, Executor",
+   "kind": "O&G M L",
+   "inst_date": "8 11 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "62",
+   "remarks": "S\u00bd of NE\u00bc Sec. 5, B-38, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "West Texas Compress & Whse. Co.",
+   "kind": "Easement & R/W",
+   "inst_date": "9 21 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "17",
+   "remarks": "SE\u00bc Sec. 13, B-36, T-1S; 61.2 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "L. A. Oakley, et ux",
+   "kind": "O&G M L",
+   "inst_date": "10 3 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "148",
+   "remarks": "S\u00bd of NW\u00bc Sec. 21, B-36, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "John Edward Oakley, Atty-in-Fact",
+   "kind": "O&G M L",
+   "inst_date": "10 3 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "149",
+   "remarks": "N\u00bd of NW\u00bc Sec. 21, B-36, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Floyd D. Martin, et ux",
+   "kind": "O&G M L",
+   "inst_date": "9 30 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "151",
+   "remarks": "SE\u00bc Sec. 8, NE\u00bc Sec. 17, B-36, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Cecil T. Jones, et ux",
+   "kind": "O&G M L",
+   "inst_date": "10 3 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "153",
+   "remarks": "NE\u00bc Sec. 17, B-36, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Luna Kolb",
+   "kind": "Change of Depositary",
+   "inst_date": "10 10 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "154",
+   "remarks": ""
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "11 15 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "156",
+   "remarks": ""
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "11 16 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "157",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Page number 81 at top right. Grantee column has surname/given name split, but entries are written across (e.g. 'Texaco Inc.'). No time column on page. Handwritten; some readings (O&G M L, abbreviations) uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1593,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

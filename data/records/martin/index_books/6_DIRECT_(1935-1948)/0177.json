@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 177,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Curtis Hancock",
+   "grantor": "Konz, et al, Paul R.",
+   "kind": "Rel",
+   "inst_date": "7 24 47",
+   "file_date": "8 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "272",
+   "remarks": "Lots 7 + 8, Blk A-10, East add Stanton"
+  },
+  {
+   "grantee": "Oliver Vaughn",
+   "grantor": "Konz, Paul R. + Leo W.",
+   "kind": "Rel V.L.",
+   "inst_date": "11 3 47",
+   "file_date": "11 10 47",
+   "file_time": "",
+   "book": "54",
+   "page": "151",
+   "remarks": "NE/4 Sec 41 Blk 36 Twp 1N"
+  },
+  {
+   "grantee": "J. S. Tunnell",
+   "grantor": "Konz, Paul R. + Leo W.",
+   "kind": "Rel V.L.",
+   "inst_date": "11 3 47",
+   "file_date": "11 24 47",
+   "file_time": "",
+   "book": "54",
+   "page": "83",
+   "remarks": "SW/4 Sec 34, Blk 35 T-2-N"
+  },
+  {
+   "grantee": "J. J. Young et ux",
+   "grantor": "Konz, Paul R. + Leo W.",
+   "kind": "W.D.",
+   "inst_date": "11 19 47",
+   "file_date": "12 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "446-7",
+   "remarks": "Lots 1+2 Blk 68 Stanton"
+  },
+  {
+   "grantee": "Johnie Sherman",
+   "grantor": "Konz, Paul R. + Leo W.",
+   "kind": "Rel V.L.",
+   "inst_date": "12 2 47",
+   "file_date": "12 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "228-9",
+   "remarks": "Blk 90, Lots 12+13 Stanton"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Surname Konz is hard to read (could be Kong/Kunz). Given names column is PQRSTUVWXYZ for first row. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 673,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

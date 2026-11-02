@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 77,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Drossos, et al, Angelo",
+   "grantor": "Western States Prod. Co.",
+   "kind": "Assign. O+G Ls.",
+   "inst_date": "8 3 70",
+   "file_date": "8 6 70",
+   "file_time": "",
+   "book": "128",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drickey, Paul A.",
+   "grantor": "Richard S. Anderson",
+   "kind": "O.R. Roy. Conveyance",
+   "inst_date": "7 15 70",
+   "file_date": "8 17 70",
+   "file_time": "",
+   "book": "128",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drickey, et al, Paul A.",
+   "grantor": "Richard S. Anderson, Indiv, Indep Exec & Trustee, et al",
+   "kind": "Assign. O.R. Roy.",
+   "inst_date": "7 15 70",
+   "file_date": "10 1 70",
+   "file_time": "",
+   "book": "129",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragisic, N. C., Trustee",
+   "grantor": "Joseph S. O'Neill, Jr., Indiv, Indep Exec & Trustee, et al",
+   "kind": "Assign. O.R. Roy. Int.",
+   "inst_date": "10 30 70",
+   "file_date": "11 5 70",
+   "file_time": "",
+   "book": "130",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragisic, N. C., Trustee",
+   "grantor": "Joseph S. O'Neill, Jr., Indiv, Indep Exec & Trustee, et al",
+   "kind": "Assign. O.R. Roy. Int.",
+   "inst_date": "10 30 70",
+   "file_date": "11 5 70",
+   "file_time": "",
+   "book": "130",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragisic, N. C., Trustee",
+   "grantor": "Joseph S. O'Neill, Jr., Indiv, Indep. Exec & Trustee, et al",
+   "kind": "Assign. O.R. Roy. Int.",
+   "inst_date": "10 30 70",
+   "file_date": "11 5 70",
+   "file_time": "",
+   "book": "130",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drossos, Angelo",
+   "grantor": "Wilbur Roechis",
+   "kind": "Assign.",
+   "inst_date": "1 22 71",
+   "file_date": "6 30 71",
+   "file_time": "",
+   "book": "137",
+   "page": "456",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73 of Reverse General Index to Deeds, Martin County, Texas. Only the first 7 lines are filled; the rest is blank. Handwriting is hard to read in places, so some names and kinds are uncertain. Page numbers are slightly cut off at the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 917,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

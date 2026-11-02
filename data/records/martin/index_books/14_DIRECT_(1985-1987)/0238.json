@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 238,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "HCW. Exploration, Inc.",
+   "grantor": "LaForce, et al, Llora B.",
+   "kind": "assign. O&G Lse.",
+   "inst_date": "2 1 87",
+   "file_date": "2 25 87",
+   "file_time": "",
+   "book": "282",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "LaForce, Jr, et al, W. W.",
+   "kind": "assign. O,G+M L.",
+   "inst_date": "1 1 87",
+   "file_date": "2 27 87",
+   "file_time": "",
+   "book": "282",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John F. Campbell, et al",
+   "grantor": "Lakin, Kevin F.",
+   "kind": "Release D.T.",
+   "inst_date": "12 31 86",
+   "file_date": "6 2 87",
+   "file_time": "",
+   "book": "285",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dow Investment Co., Inc.",
+   "grantor": "La Force, et al, W. W., Jr.",
+   "kind": "assign. O&G L.",
+   "inst_date": "8 1 87",
+   "file_date": "7 22 87",
+   "file_time": "",
+   "book": "286",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paige K. Innerarity, Custodian, etc.",
+   "grantor": "La Force, et al, W. W. Jr.",
+   "kind": "assign. O&G Lse.",
+   "inst_date": "8 27 87",
+   "file_date": "9 10 87",
+   "file_time": "",
+   "book": "288",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "LaForce, et al, W. W. Jr.",
+   "kind": "Partial assign. O&G Lse.",
+   "inst_date": "9 1 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners L.P.",
+   "grantor": "Laird, E. T.",
+   "kind": "assignment Conveyance",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners L.P.",
+   "grantor": "Laird, et al, Louise H.",
+   "kind": "assignment Conveyance",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds \u2014 Martin County, Texas; page number 1 at top left. Columns include Description of Land, No. of Acres (blank). No filing time column on this page. Faint smudged line below last entry is not an entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 930,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

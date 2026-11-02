@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 204,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hunt, et al, Lynn S. Partner",
+   "grantor": "TD Energy, et al",
+   "kind": "Corvect Assign",
+   "inst_date": "2 1 85",
+   "file_date": "8 26 85",
+   "file_time": "",
+   "book": "261",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunziker, et al, Marcia Mosely, Trustee",
+   "grantor": "Dorothy Lee Watson, trustee, Trust Dated 2-19-57",
+   "kind": "Min. D",
+   "inst_date": "5 6 86",
+   "file_date": "6 25 86",
+   "file_time": "",
+   "book": "273",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunziker, Living Trust, et al, Marcia Mosely",
+   "grantor": "Dorothy Lee Watson, trustee, Trust Dated 2-19-57",
+   "kind": "Min. D",
+   "inst_date": "5 6 86",
+   "file_date": "6 25 86",
+   "file_time": "",
+   "book": "273",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, et al, Robert R.",
+   "grantor": "Russell R. Simonson, et al",
+   "kind": "Partial Assgmt",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, et al, Robert R.",
+   "grantor": "Virginia Glenn, Ind. Exec., et al",
+   "kind": "Partial Assgmt",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, et al, Robert R.",
+   "grantor": "Magnated Corp., et al",
+   "kind": "Partial Assgmt",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, et al, Dorthea",
+   "grantor": "Jack Hopper, et ux",
+   "kind": "Deed",
+   "inst_date": "10 9 86",
+   "file_date": "11 14 86",
+   "file_time": "",
+   "book": "278",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, et al, Dorthea",
+   "grantor": "Billie G. Hopper, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "10 13 86",
+   "file_date": "11 14 86",
+   "file_time": "",
+   "book": "278",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, et ux, Robert R.",
+   "grantor": "Robert R. Hunt Farms, Inc.",
+   "kind": "W.D.",
+   "inst_date": "12 30 86",
+   "file_date": "1 9 87",
+   "file_time": "",
+   "book": "280",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, et ux, Robert R.",
+   "grantor": "Gladys S. Denham",
+   "kind": "Rel. of Lien",
+   "inst_date": "2 18 87",
+   "file_date": "3 10 87",
+   "file_time": "",
+   "book": "282",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, R. A.",
+   "grantor": "R. A. Huse, et al",
+   "kind": "Lease contract",
+   "inst_date": "2 24 87",
+   "file_date": "7 15 87",
+   "file_time": "",
+   "book": "286",
+   "page": "539",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas. Last three lines (Hyatt, et al, George Jeffrey; John Robert; Robert H., Salt water disposal agreements, 10 29 87, filed 12 2 87, Book 290 pp. 705, 713, 721) are struck through and marked 'Error', so omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1281,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 460,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Collier Diamond C Oils, Inc.",
+   "grantor": "Zlotnik, Alice",
+   "kind": "O&G Mx",
+   "inst_date": "9 13 83",
+   "file_date": "10 14 83",
+   "file_time": "",
+   "book": "233",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phyllis Barnart",
+   "grantor": "Zouck, est. Est. of Jacob Frank Zouck, Dec'd & Marklizpha",
+   "kind": "Deed of Distribution",
+   "inst_date": "10 11 83",
+   "file_date": "10 31 83",
+   "file_time": "",
+   "book": "233",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collier Diamond C Oils, Inc.",
+   "grantor": "Zlotnik, Alice",
+   "kind": "O&G Mx",
+   "inst_date": "11 3 83",
+   "file_date": "11 16 83",
+   "file_time": "",
+   "book": "234",
+   "page": "205",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries are hard to read, so the grantor name on line 2 and the kind of instrument on lines 1 and 3 are uncertain. The Description column reads 'See Record' on each line. The acres and filing time columns are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 439,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fch1FgRJU8fAhKNTckiXW8"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,9 @@
+{
+ "source": "LCRA Watershed_MGMT FeatureServer layer 0 \u2014 Water Quality Zone With Jurisdictions (the service behind waterquality.lcra.org's address-lookup viewer)",
+ "source_url": "https://services1.arcgis.com/UN4R3TyArTjDlnhb/ArcGIS/rest/services/Watershed_MGMT/FeatureServer/0",
+ "vintage": "live service, retrieved 2026-08-26",
+ "retrieved": "2026-08-26",
+ "features": 1,
+ "simplify_tolerance_m": 60,
+ "note": "The Highland Lakes Watershed Ordinance jurisdiction polygon. Inside it: LCRA development permit above 10,000 sq ft impervious or 1 acre disturbed, and Llano County defers OSSF lot sizing to LCRA. This is LCRA's own service feeding its official 'is my property in the zone' lookup, which is as primary as the boundary gets without the ordinance exhibit itself."
+}

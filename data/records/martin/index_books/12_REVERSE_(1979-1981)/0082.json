@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 82,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dennis, et ux, Archie Lee, Jr.",
+   "grantor": "Alma Faye Graves",
+   "kind": "W.D.",
+   "inst_date": "10 17 79",
+   "file_date": "10 17 79",
+   "file_time": "",
+   "book": "188",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derington, et ux, David",
+   "grantor": "J. C. Kristor",
+   "kind": "W.D.",
+   "inst_date": "11 16 79",
+   "file_date": "11 16 79",
+   "file_time": "",
+   "book": "189",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennison, et al, Edith Pepper",
+   "grantor": "George L. Moberly",
+   "kind": "Rel. O&G Z",
+   "inst_date": "1 2 80",
+   "file_date": "1 10 80",
+   "file_time": "",
+   "book": "191",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennison, et al, Est. of J. H., Dec'd",
+   "grantor": "George L. Moberly",
+   "kind": "Rel. O&G Z",
+   "inst_date": "1 2 80",
+   "file_date": "1 10 80",
+   "file_time": "",
+   "book": "191",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deas, et al, Donald J.",
+   "grantor": "Donald W. Wiger",
+   "kind": "Assign. O/R",
+   "inst_date": "12 1 79",
+   "file_date": "2 1 80",
+   "file_time": "",
+   "book": "192",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deas, et al, Mrs. Deas",
+   "grantor": "Donald W. Wiger",
+   "kind": "Assign. O/R",
+   "inst_date": "12 1 79",
+   "file_date": "2 1 80",
+   "file_time": "",
+   "book": "192",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derington, et al, David C.",
+   "grantor": "David C. Derington, et al",
+   "kind": "MMX",
+   "inst_date": "11 14 80",
+   "file_date": "12 1 80",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dent, Grace Jalonick",
+   "grantor": "Petroleum Corp. etc.",
+   "kind": "Rel. O&G Z",
+   "inst_date": "3 5 81",
+   "file_date": "4 2 81",
+   "file_time": "",
+   "book": "205",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennison, Edith Pepper Dec'd",
+   "grantor": "In Re: Est. of:",
+   "kind": "C/C Probate",
+   "inst_date": "7 15 81",
+   "file_date": "7 19 81",
+   "file_time": "",
+   "book": "208",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dismukes, et al, Frances",
+   "grantor": "Kathryn Billingsley, Exx., et al",
+   "kind": "Roy. D.",
+   "inst_date": "7 17 81",
+   "file_date": "7 29 81",
+   "file_time": "",
+   "book": "209",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dismukes, Robert Marion",
+   "grantor": "Francis Dismukes",
+   "kind": "Roy. D.",
+   "inst_date": "8 11 81",
+   "file_date": "8 17 81",
+   "file_time": "",
+   "book": "209",
+   "page": "625",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Heading: Reverse General Index to Deeds, Martin County, Texas. Remarks column holds 'See Record' (description of land). Handwritten, some entries hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1159,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

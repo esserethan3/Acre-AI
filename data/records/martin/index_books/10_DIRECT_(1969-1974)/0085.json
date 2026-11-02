@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 85,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "George A. Moberly",
+   "grantor": "Daniel, Oliver H.",
+   "kind": "Partial Division Order & Ratif.",
+   "inst_date": "9 3 69",
+   "file_date": "9 12 69",
+   "file_time": "",
+   "book": "121",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Dempf, etal, Beverly",
+   "kind": "Affid. of Heirship",
+   "inst_date": "10 27 65",
+   "file_date": "12 23 69",
+   "file_time": "",
+   "book": "123",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Republic Nat'l Bank, Dallas, Texas, etal",
+   "grantor": "Daniel, Oliver H.",
+   "kind": "Rat. + Rental D.O.",
+   "inst_date": "3 \u2014 70",
+   "file_date": "4 8 70",
+   "file_time": "",
+   "book": "125",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James V. Jauret Oil Corp",
+   "grantor": "Daly, Mrs. Mary Maxine Lindley",
+   "kind": "OG+ML",
+   "inst_date": "3 5 70",
+   "file_date": "4 20 70",
+   "file_time": "",
+   "book": "126",
+   "page": "12",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernon E. Reichle",
+   "grantor": "Daily, et ux, Paul",
+   "kind": "OG&ML",
+   "inst_date": "7 20 71",
+   "file_date": "9 1 71",
+   "file_time": "",
+   "book": "138",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Daily, Paul",
+   "kind": "OG&ML",
+   "inst_date": "8 17 71",
+   "file_date": "9 1 71",
+   "file_time": "",
+   "book": "138",
+   "page": "660",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Daily, Paul",
+   "kind": "OG&ML",
+   "inst_date": "12 13 71",
+   "file_date": "2 22 72",
+   "file_time": "",
+   "book": "142",
+   "page": "119",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61 of Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 766,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

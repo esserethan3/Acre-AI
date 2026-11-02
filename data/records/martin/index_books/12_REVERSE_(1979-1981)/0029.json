@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 29,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bradshaw, et ux, David L.",
+   "grantor": "Ivey Brent Neill, et al",
+   "kind": "W.D.",
+   "inst_date": "2 1 79",
+   "file_date": "2 6 79",
+   "file_time": "",
+   "book": "183",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, et al, Marie",
+   "grantor": "Mollie J. Yates",
+   "kind": "Deed of Gift",
+   "inst_date": "2 27 79",
+   "file_date": "3 2 79",
+   "file_time": "",
+   "book": "184",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradfield, et al, Ernest Frances",
+   "grantor": "Julian W. Glass, Jr., Trustee, et al",
+   "kind": "Deed of Covenary",
+   "inst_date": "3 1 79",
+   "file_date": "4 19 79",
+   "file_time": "",
+   "book": "185",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Braker, et al, Barbara R.",
+   "grantor": "Robert H. Rice, Jr., et al",
+   "kind": "Min. D.",
+   "inst_date": "10 12 79",
+   "file_date": "1 29 80",
+   "file_time": "",
+   "book": "191",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brackill, et al, Robert M., Trustee",
+   "grantor": "Robert L. Monaghan, et ux",
+   "kind": "Assign. O&G",
+   "inst_date": "2 12 80",
+   "file_date": "2 15 80",
+   "file_time": "",
+   "book": "192",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, et al, Marie",
+   "grantor": "Mollie J. Yates",
+   "kind": "Deed of Gift",
+   "inst_date": "2 28 80",
+   "file_date": "3 3 80",
+   "file_time": "",
+   "book": "193",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brasher, et al, Mrs. Helen D.",
+   "grantor": "Mo-Bea, Inc. Defined Benefit Pension Plan",
+   "kind": "Partial Assign. O&G",
+   "inst_date": "5 1 80",
+   "file_date": "8 12 80",
+   "file_time": "",
+   "book": "199",
+   "page": "630",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brashear, et al, Virginia A.",
+   "grantor": "J. League Lee",
+   "kind": "Deed of Gift",
+   "inst_date": "11 18 80",
+   "file_date": "11 25 80",
+   "file_time": "",
+   "book": "202",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, Andrew A., Decd",
+   "grantor": "In Re:",
+   "kind": "Probate",
+   "inst_date": "1 26 81",
+   "file_date": "2 5 81",
+   "file_time": "",
+   "book": "203",
+   "page": "654",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, et al, Marie",
+   "grantor": "Mollie J. Yates",
+   "kind": "Deed of Gift",
+   "inst_date": "2 25 81",
+   "file_date": "2 26 81",
+   "file_time": "",
+   "book": "204",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brahaney, Tom",
+   "grantor": "The State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "3 11 81",
+   "file_date": "4 3 81",
+   "file_time": "",
+   "book": "205",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brahaney, Tom",
+   "grantor": "The State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "3 11 81",
+   "file_date": "4 3 81",
+   "file_time": "",
+   "book": "205",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brahaney, Tom",
+   "grantor": "The State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "3 11 81",
+   "file_date": "4 3 81",
+   "file_time": "",
+   "book": "205",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brahaney, Tom",
+   "grantor": "The State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "3 11 81",
+   "file_date": "4 3 81",
+   "file_time": "",
+   "book": "205",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brasher, et al, Mrs. Helen D.",
+   "grantor": "Britton Management Corp.",
+   "kind": "Strip Int.",
+   "inst_date": "8 1 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, et ux, Alvin",
+   "grantor": "Allene Robinson, Indiv.",
+   "kind": "Min. D.",
+   "inst_date": "9 16 81",
+   "file_date": "10 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brackill, et al, Robert M., Jr.",
+   "grantor": "Robert L. Monaghan, et ux",
+   "kind": "Assign. of Overriding Roy. Int.",
+   "inst_date": "1 1 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "219",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 29, Reverse General Index to Deeds, Martin County, Texas (Bra- grantees). Struck-through/Error lines omitted: Bradshaw, et ux David L. / Jim Calvin Fryar (186 603); Brashear V.G. / Edith Mary Billingsley (202 569); Brashear V.G. / Edith Mary Billingsley (202 571). Handwriting is hard to read; some names uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1845,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

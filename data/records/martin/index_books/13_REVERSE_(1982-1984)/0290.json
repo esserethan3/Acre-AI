@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 290,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McWhorter, et al, John M.",
+   "grantor": "Nora Hill McWhorter, et al",
+   "kind": "Stipulation of interest",
+   "inst_date": "3 20 84",
+   "file_date": "4 6 84",
+   "file_time": "",
+   "book": "239",
+   "page": "99",
+   "remarks": "Description of land: See record"
+  },
+  {
+   "grantee": "McWhorter, et al, Ralph B.",
+   "grantor": "Nora Hill McWhorter, et al",
+   "kind": "Stipulation of interest",
+   "inst_date": "3 20 84",
+   "file_date": "4 6 84",
+   "file_time": "",
+   "book": "239",
+   "page": "99",
+   "remarks": "Description of land: See record"
+  },
+  {
+   "grantee": "McMorries, Milton H.",
+   "grantor": "Bill R. McMorries",
+   "kind": "Power of attny",
+   "inst_date": "6 13 84",
+   "file_date": "6 15 84",
+   "file_time": "",
+   "book": "241",
+   "page": "66",
+   "remarks": "Description of land: See record"
+  },
+  {
+   "grantee": "McMorries, Bill R.",
+   "grantor": "McMorries & associates, Inc.",
+   "kind": "W.D.",
+   "inst_date": "7 3 84",
+   "file_date": "7 11 84",
+   "file_time": "",
+   "book": "242",
+   "page": "501",
+   "remarks": "Description of land: See record"
+  },
+  {
+   "grantee": "McWhorter, John M., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Ft Probate Proceedings",
+   "inst_date": "8 23 84",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "1",
+   "remarks": "Description of land: See record"
+  },
+  {
+   "grantee": "McRae, et al, Hamilton E., co-trustee",
+   "grantor": "Saxon oil Co, et al",
+   "kind": "Rel of O G&M L",
+   "inst_date": "10 24 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "134",
+   "remarks": "Description of land: See record"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee index with Surname and Given Name columns. Remaining lines are blank. Some readings (kind of instrument, filing date of last row) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 723,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

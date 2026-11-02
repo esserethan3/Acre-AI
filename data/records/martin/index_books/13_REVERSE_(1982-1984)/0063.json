@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 63,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cayton, et al Karl",
+   "grantor": "Arnold I. Seker, Gen. Partner, et al",
+   "kind": "Rel of O&G L",
+   "inst_date": "11 10 83",
+   "file_date": "11 23 83",
+   "file_time": "",
+   "book": "234",
+   "page": "427",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Catoxe, et al Katherine McWhorter",
+   "grantor": "Wood & Cockburn Inc. (formerly Wood & Cockburn Inc)",
+   "kind": "Rel",
+   "inst_date": "11 18 83",
+   "file_date": "11 28 83",
+   "file_time": "",
+   "book": "234",
+   "page": "444",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Catto, Ed-Dela Wright, et al",
+   "grantor": "John L. Cox",
+   "kind": "Partial Rel O&G Lse",
+   "inst_date": "11 15 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "715",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cauther, et al James E.",
+   "grantor": "Douglas H. Christensen",
+   "kind": "Exception O/R Int",
+   "inst_date": "11 30 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "559",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Castle, et al Cordelia",
+   "grantor": "Cordelia Castle, et al",
+   "kind": "Stipulation of Int.",
+   "inst_date": "7 7 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "662",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cayton, Karl, David",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "5 13 83",
+   "file_date": "1 25 84",
+   "file_time": "",
+   "book": "236",
+   "page": "353",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cave, Dennis",
+   "grantor": "Fred D. Cave, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 24 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "472",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cave, et ux James David",
+   "grantor": "Fred D. Cave, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 24 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "475",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cave, et ux Daniel L.",
+   "grantor": "Fred D. Cave, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 24 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "478",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cave, et ux Jerry Wayne",
+   "grantor": "Fred D. Cave, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 24 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "481",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Castenda, et al Cameselda Hinojosa",
+   "grantor": "Epifanio Hinojosa et al",
+   "kind": "Gift Deed",
+   "inst_date": "12 1 83",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "597",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cauther, James E.",
+   "grantor": "Douglas H. Christensen",
+   "kind": "Assignment of Retained Interest in O G & ML",
+   "inst_date": "3 28 84",
+   "file_date": "4 2 84",
+   "file_time": "",
+   "book": "239",
+   "page": "3",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Caton, et al Katherine M.",
+   "grantor": "Nora Hill McWhorter, et al",
+   "kind": "Stipulation of Interest",
+   "inst_date": "3 20 84",
+   "file_date": "4 6 84",
+   "file_time": "",
+   "book": "239",
+   "page": "99",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Casey, Dwala Sub Trustee",
+   "grantor": "Heart O'Texas Savings Assn",
+   "kind": "Appointment of Sub Trustee",
+   "inst_date": "5 24 84",
+   "file_date": "6 4 84",
+   "file_time": "",
+   "book": "241",
+   "page": "314",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cayzares, et ux Juan",
+   "grantor": "First Nat'l Bank of Stanton, Tex",
+   "kind": "Rel of Vendor Lien",
+   "inst_date": "7 30 84",
+   "file_date": "7 31 84",
+   "file_time": "",
+   "book": "243",
+   "page": "503",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Caton, et al R.W.",
+   "grantor": "R.W. Caton A-I-F et al",
+   "kind": "Mineral Deed",
+   "inst_date": "8 2 84",
+   "file_date": "8 3 84",
+   "file_time": "",
+   "book": "243",
+   "page": "695",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cayzares, et ux Juan, Jr.",
+   "grantor": "Juan Cayzares, Sr., et ux",
+   "kind": "W.D.",
+   "inst_date": "8 15 84",
+   "file_date": "8 16 84",
+   "file_time": "",
+   "book": "244",
+   "page": "297",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cassidy, Fred M.",
+   "grantor": "Dorthy L. Brennan",
+   "kind": "Quitclaim Deed",
+   "inst_date": "9 4 74",
+   "file_date": "9 12 84",
+   "file_time": "",
+   "book": "245",
+   "page": "381",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Cotania, et al Andrea Holt",
+   "grantor": "R K Petro Corp.",
+   "kind": "Assignment O&G L",
+   "inst_date": "12 26 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "571",
+   "remarks": "description: See Record"
+  }
+ ],
+ "notes": "Page number 43; heading 'Reverse General Index to Deeds - Martin County, Texas'. Struck-out/Error lines omitted: 'Cavanaugh, et al Peter / Henry Holding Co.' (marked Error, book 240 p 426) and a duplicate 'Caton, et al Katherine M. / R.W. Caton A-I-F et al' Mineral Deed 8 2 84 (marked Error, 243/695). The line 'Cayton, Harly Dec'd / In Re: Est of / Probate Proceedings / 10 20 84 / 10 22 84 / 247 / 69' appears struck through and is omitted. Several entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2228,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

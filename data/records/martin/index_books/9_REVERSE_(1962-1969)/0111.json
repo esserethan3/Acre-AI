@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 111,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Edwardson, Harold M.",
+   "grantor": "Linda Edwardson",
+   "kind": "C/C Deed",
+   "inst_date": "10 6 61",
+   "file_date": "1 25 62",
+   "file_time": "",
+   "book": "87",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwards, et al, M. B.",
+   "grantor": "J. D. Fames",
+   "kind": "C/C Judgment",
+   "inst_date": "3 23 62",
+   "file_date": "4 5 62",
+   "file_time": "",
+   "book": "88",
+   "page": "290",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ebbersol, Olga",
+   "grantor": "N. B. Ebbersol",
+   "kind": "Reg. Deed",
+   "inst_date": "3 26 63",
+   "file_date": "3 28 63",
+   "file_time": "",
+   "book": "92",
+   "page": "194",
+   "remarks": "SE1/2 of SE1/4 of Sec 46, B36, T-1-N"
+  },
+  {
+   "grantee": "Echols, Carson",
+   "grantor": "B. Stansell Clement",
+   "kind": "Trustee's Deed",
+   "inst_date": "8 6 63",
+   "file_date": "9 10 63",
+   "file_time": "",
+   "book": "93",
+   "page": "313",
+   "remarks": "S1/2 Sec. 8, B36, T-3-N"
+  },
+  {
+   "grantee": "Echols, Carson",
+   "grantor": "B. Stansell Clement",
+   "kind": "Trustee's Deed",
+   "inst_date": "8 6 63",
+   "file_date": "9 10 63",
+   "file_time": "",
+   "book": "93",
+   "page": "315",
+   "remarks": "S 263.85 acres of E1/2 Sec 85, Jones & Cockrell Surv, Martin Co."
+  },
+  {
+   "grantee": "Edwards, Lawrence G.",
+   "grantor": "Carson Echols, et ux",
+   "kind": "DH+ML",
+   "inst_date": "7 17 63",
+   "file_date": "10 11 63",
+   "file_time": "",
+   "book": "39",
+   "page": "445",
+   "remarks": "Labor 25, League 264, Kent Co School Land Sur."
+  },
+  {
+   "grantee": "Edwards, Lawrence G.",
+   "grantor": "Gay Wade, et ux",
+   "kind": "OG+ML",
+   "inst_date": "7 17 63",
+   "file_date": "10 11 63",
+   "file_time": "",
+   "book": "39",
+   "page": "445",
+   "remarks": "Labor 25, League 264, Kent Co School Land Sur."
+  },
+  {
+   "grantee": "Edwards, Lawrence G.",
+   "grantor": "The Federal Land Bank of Houston",
+   "kind": "Subordination of Lien OG+M L",
+   "inst_date": "10 11 63",
+   "file_date": "10 30 63",
+   "file_time": "",
+   "book": "39",
+   "page": "485",
+   "remarks": "See Vol 31, Page 329, D.R."
+  },
+  {
+   "grantee": "Echols, et al, Carson",
+   "grantor": "The Federal Land Bank of Houston",
+   "kind": "Subordination",
+   "inst_date": "11 12 63",
+   "file_date": "3 12 64",
+   "file_time": "",
+   "book": "40",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, Donnell",
+   "grantor": "Slater H. Johnson, et ux",
+   "kind": "W D",
+   "inst_date": "4 23 64",
+   "file_date": "4 29 64",
+   "file_time": "",
+   "book": "95",
+   "page": "369",
+   "remarks": "Labor 14, League 263, Kent Co. School Lands, Martin Co."
+  },
+  {
+   "grantee": "Edmiston, et ux, Doyle",
+   "grantor": "The city of Stanton, Texas",
+   "kind": "Deed",
+   "inst_date": "8 13 64",
+   "file_date": "8 29 64",
+   "file_time": "",
+   "book": "96",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edmiston, et ux, Doyle",
+   "grantor": "Urban Renewal Agency of the city of Stanton",
+   "kind": "Special W D",
+   "inst_date": "8 12 64",
+   "file_date": "8 29 64",
+   "file_time": "",
+   "book": "96",
+   "page": "349",
+   "remarks": "Lot 5, BD, North Stanton addn to City of Stanton, Martin Co."
+  },
+  {
+   "grantee": "Edelman, Elsa B.",
+   "grantor": "Connally oil Co. a corp.",
+   "kind": "Assign. O+G L",
+   "inst_date": "6 7 65",
+   "file_date": "6 8 65",
+   "file_time": "",
+   "book": "98",
+   "page": "452",
+   "remarks": "SE1/4 of Sec. 31, B.35, T-1-S"
+  },
+  {
+   "grantee": "Edelman, Dr. Elsa B.",
+   "grantor": "Connally oil Co. a corp.",
+   "kind": "Assign.",
+   "inst_date": "8 19 65",
+   "file_date": "8 20 65",
+   "file_time": "",
+   "book": "99",
+   "page": "295",
+   "remarks": "SW1/4 Sec. 31, B.35, T-1-S"
+  },
+  {
+   "grantee": "Edelman, Dr. Elsa B.",
+   "grantor": "Connally oils, Inc. a corp.",
+   "kind": "Assign.",
+   "inst_date": "8 30 65",
+   "file_date": "8 31 65",
+   "file_time": "",
+   "book": "99",
+   "page": "376",
+   "remarks": "NE1/4 of Sec. 31, B35, T-1-S"
+  },
+  {
+   "grantee": "Edison, et al, Brick P.",
+   "grantor": "Cities Service oil company",
+   "kind": "Rel. of O+G Lease",
+   "inst_date": "9 30 66",
+   "file_date": "10 29 66",
+   "file_time": "",
+   "book": "44",
+   "page": "64",
+   "remarks": "NE1/4 Sec. 27, B.35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Elbert, et al, J. Harry",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "111",
+   "page": "206",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwards, et ux, Stephen Hardy",
+   "grantor": "Homer Howard, Sr., et al",
+   "kind": "Deed",
+   "inst_date": "6 10 68",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, et al, Carson",
+   "grantor": "Pan Amer. Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "6 12 68",
+   "file_date": "7 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "363",
+   "remarks": "Labor 21, League 264, Kent Co. S.L.; 177.12"
+  },
+  {
+   "grantee": "Echols, et al, Carson",
+   "grantor": "Tipps Crude Oil Co., et al",
+   "kind": "Release OG+M",
+   "inst_date": "7 26 68",
+   "file_date": "8 28 68",
+   "file_time": "",
+   "book": "115",
+   "page": "200",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, et al, Carson",
+   "grantor": "Pan American Petroleum, Corp.",
+   "kind": "Release",
+   "inst_date": "8 20 68",
+   "file_date": "9 20 68",
+   "file_time": "",
+   "book": "115",
+   "page": "323",
+   "remarks": "Labors 18, 22, 23 League 264, Kent Co. S.L."
+  },
+  {
+   "grantee": "Echols, et ux, Carson",
+   "grantor": "Tom Coleman",
+   "kind": "Release",
+   "inst_date": "8 29 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "372",
+   "remarks": "Labors 19 + 20 League 264, Kent Co. S.L."
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns; no filing time column; a Description of Land column and No. of Acres column exist and are placed in remarks. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2547,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

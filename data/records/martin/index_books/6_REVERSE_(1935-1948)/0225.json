@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 225,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pollard, R.D.",
+   "grantor": "Nicholai Miller",
+   "kind": "Rel & D",
+   "inst_date": "Dec 5 1935",
+   "file_date": "Dec 7 1935",
+   "file_time": "",
+   "book": "39",
+   "page": "279",
+   "remarks": "NW1/4 Sec 44 - B36 Twp 1N."
+  },
+  {
+   "grantee": "Powell, W.T.",
+   "grantor": "Mat Yoes",
+   "kind": "W D",
+   "inst_date": "Dec 11 1935",
+   "file_date": "Dec 21 1935",
+   "file_time": "",
+   "book": "39",
+   "page": "400",
+   "remarks": "N1/2 Sec 12 - 37 - 1 South"
+  },
+  {
+   "grantee": "Powell, Earl",
+   "grantor": "E M Mitchell",
+   "kind": "W D",
+   "inst_date": "May 11 1936",
+   "file_date": "June 23 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "181",
+   "remarks": "SE1/4 Sec 16 - 35 - 1N."
+  },
+  {
+   "grantee": "Powell, Earl",
+   "grantor": "A D Mitchell",
+   "kind": "W D",
+   "inst_date": "May 11 1936",
+   "file_date": "June 23 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "182",
+   "remarks": "see Record"
+  },
+  {
+   "grantee": "Pollack, G.B.",
+   "grantor": "Floyd West",
+   "kind": "Rel Judg",
+   "inst_date": "Jan 4 1936",
+   "file_date": "Jan 28 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "497",
+   "remarks": "W1/2 Sec 6 35 - 1 North"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTEES - Martin County, Texas, page 27. This is a partial, unreliable transcription: only some rows are listed. Struck-through Poindexter, Joe lines (Dec 1935, Jan 1936, Oct 1936) are omitted. The remaining rows on the page are not transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

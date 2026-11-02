@@ -1,0 +1,2912 @@
+{
+ "_about": "robots.txt read once for each host behind a records-search link the registry holds under a vendor class. Nothing else on these hosts was fetched: no search was run, no account was created, no rule was bypassed. A host whose rule forbids everything moves its counties to robots_disallow; a host whose rule permits retrieval leaves them vendor_unverified, since a robots rule is not the vendor's terms of use. A host whose rule was already read is carried forward with the date it was read rather than asked again: re-asking is probing the same refusal, and losing the answer would move its counties back out of the class the answer put them in.",
+ "generated": "2026-09-19T15:40:27Z",
+ "hosts": [
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Camp"
+   ],
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "host": "24.173.220.152",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Anderson"
+   ],
+   "error": null,
+   "host": "anderson.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Atascosa"
+   ],
+   "error": null,
+   "host": "atascosa-tx-pa.iharriscomputer.com",
+   "robots_bytes": 28,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Gregg"
+   ],
+   "error": null,
+   "host": "aumentumpa.greggcounty.texas.gov",
+   "robots_bytes": 28,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Fannin",
+    "Kerr"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "ava.fidlar.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Bee"
+   ],
+   "error": null,
+   "host": "bee.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Bell"
+   ],
+   "error": null,
+   "host": "bell.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Bexar"
+   ],
+   "error": null,
+   "host": "bexar.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Blanco"
+   ],
+   "error": null,
+   "host": "blanco.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Bowie"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "bowiecountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Brazos"
+   ],
+   "error": null,
+   "host": "brazos.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Brewster"
+   ],
+   "error": null,
+   "host": "brewster.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Burleson"
+   ],
+   "error": null,
+   "host": "burleson.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Cameron"
+   ],
+   "error": null,
+   "host": "cameron.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Cass"
+   ],
+   "error": null,
+   "host": "cc.co.cass.tx.us",
+   "robots_bytes": 28,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Shelby"
+   ],
+   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1016)>",
+   "host": "cc.co.shelby.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Chambers"
+   ],
+   "error": null,
+   "host": "chambers.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Cochran"
+   ],
+   "error": null,
+   "host": "cochran.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Coleman"
+   ],
+   "error": null,
+   "host": "coleman.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Collin"
+   ],
+   "error": null,
+   "host": "collin.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Colorado"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "coloradocountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Comal"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "comal.landrecordsonline.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Coke"
+   ],
+   "error": null,
+   "host": "countyfusion1.kofiletech.us",
+   "robots_bytes": 26,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Limestone"
+   ],
+   "error": null,
+   "host": "countyfusion10.kofiletech.us",
+   "robots_bytes": 26,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Sherman"
+   ],
+   "error": null,
+   "host": "countyfusion4.govos.com",
+   "robots_bytes": 26,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Dallas"
+   ],
+   "error": null,
+   "host": "dallas.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Denton"
+   ],
+   "error": null,
+   "host": "denton.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Eastland"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "eastlandcotx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Ector"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "ectorcountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Freestone"
+   ],
+   "error": null,
+   "host": "freestone.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Gillespie"
+   ],
+   "error": null,
+   "host": "gillespie.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Goliad"
+   ],
+   "error": null,
+   "host": "goliad.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Gonzales"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "gonzalescountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Grayson"
+   ],
+   "error": null,
+   "host": "grayson.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Grimes"
+   ],
+   "error": null,
+   "host": "grimes.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hidalgo"
+   ],
+   "error": null,
+   "host": "hidalgo.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hill"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "hillcountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hockley"
+   ],
+   "error": null,
+   "host": "hockley.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Howard"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "howardcountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Castro",
+    "Cherokee",
+    "Cooke"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "i2i.uslandrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Wilbarger"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "i2j.uslandrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Glasscock"
+   ],
+   "error": null,
+   "host": "idocmarket.com",
+   "robots_bytes": 27,
+   "rules": {
+    "allow": [],
+    "disallow": [],
+    "forbids_everything": false,
+    "group": "none"
+   },
+   "sample": [
+    "\ufeffUser-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Wise"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "jail.co.wise.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Jefferson"
+   ],
+   "error": null,
+   "host": "jefferson.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Jim Hogg"
+   ],
+   "error": null,
+   "host": "jimhogg.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Jim Wells"
+   ],
+   "error": null,
+   "host": "jimwells.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Johnson"
+   ],
+   "error": null,
+   "host": "johnson.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Kaufman"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "kaufmancountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Kendall"
+   ],
+   "error": null,
+   "host": "kendall.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Bosque",
+    "Harrison",
+    "Hood",
+    "Hudspeth",
+    "Kinney",
+    "Sutton"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "kofilequicklinks.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Lamar"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "lamarcountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Lavaca"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "lavacacountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Leon"
+   ],
+   "error": null,
+   "host": "leon.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Liberty"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "libertycountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Live Oak"
+   ],
+   "error": null,
+   "host": "liveoak.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Llano"
+   ],
+   "error": null,
+   "host": "llano.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Loving"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "lovingtx.countygovernmentrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Madison"
+   ],
+   "error": null,
+   "host": "madison.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Matagorda"
+   ],
+   "error": null,
+   "host": "matagorda.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Coryell",
+    "Fayette",
+    "Lampasas"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "mclennan.edoctec.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Medina"
+   ],
+   "error": null,
+   "host": "medina.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Midland"
+   ],
+   "error": null,
+   "host": "midland.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Milam"
+   ],
+   "error": null,
+   "host": "milam.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Mills"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "millscountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Montgomery"
+   ],
+   "error": null,
+   "host": "montgomery.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Nacogdoches"
+   ],
+   "error": null,
+   "host": "nacogdoches.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Navarro"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "navarrocountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Brooks"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "newtools.cira.state.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Nueces"
+   ],
+   "error": null,
+   "host": "nueces.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Victoria"
+   ],
+   "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+   "host": "orion.vctx.org",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Palo Pinto"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "palopintocountytx-selfservice.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Marion"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "pfa.uslandrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Burnet"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "portal-txburnet.tylertech.cloud",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Guadalupe"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "portal-txguadalupe.tylertech.cloud",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hays"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "portal-txhays.tylertech.cloud",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Henderson"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "portal-txhenderson.tylertech.cloud",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hunt"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "portal-txhunt.tylertech.cloud",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Morris"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "portal-txmorris.tylertech.cloud",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Potter"
+   ],
+   "error": null,
+   "host": "potter.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Archer",
+    "Callahan",
+    "Childress",
+    "Concho",
+    "DeWitt",
+    "Dickens",
+    "Fisher",
+    "Floyd",
+    "Frio",
+    "Houston",
+    "Irion",
+    "Jones",
+    "King",
+    "Lee",
+    "Martin",
+    "McCulloch",
+    "Menard",
+    "Montague",
+    "Nolan",
+    "Rains",
+    "Runnels",
+    "Shackelford",
+    "Stonewall",
+    "Terry",
+    "Uvalde",
+    "Ward",
+    "Wheeler"
+   ],
+   "error": null,
+   "host": "public.lgsonlinesolutions.com",
+   "robots_bytes": 26,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Taylor"
+   ],
+   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
+   "host": "publicaccess.taylorcounty.texas.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Webb"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "publicaccess.webbcountytx.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Reagan"
+   ],
+   "error": null,
+   "host": "reagan.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Bastrop"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "records.co.bastrop.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Red River"
+   ],
+   "error": null,
+   "host": "redriver.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Reeves"
+   ],
+   "error": null,
+   "host": "reeves.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Refugio"
+   ],
+   "error": null,
+   "host": "refugio.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Rockwall"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "rockwalltx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Rusk"
+   ],
+   "error": null,
+   "host": "rusk.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "San Patricio"
+   ],
+   "error": null,
+   "host": "sanpatricio.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Scurry"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "scurrycountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Smith"
+   ],
+   "error": null,
+   "host": "smith.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Somervell"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "somervellcountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Starr"
+   ],
+   "error": null,
+   "host": "starr.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Tarrant"
+   ],
+   "error": null,
+   "host": "tarrant.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Tom Green"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "tomgreentx.countygovernmentrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Caldwell",
+    "Calhoun",
+    "Jasper",
+    "Titus",
+    "Van Zandt"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "tx.countygovernmentrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Austin"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "txaustin.fidlar.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Upshur"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "upshurcountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Walker"
+   ],
+   "error": null,
+   "host": "walker.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Waller"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "wallercountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Williamson"
+   ],
+   "error": null,
+   "host": "williamson.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Wilson"
+   ],
+   "error": null,
+   "host": "wilson.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Winkler"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "winklercauotx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Wood"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "woodcountytx-web.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Brown"
+   ],
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "host": "www.browncountytx.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Clay"
+   ],
+   "error": null,
+   "host": "www.claycountytx.net",
+   "robots_bytes": 494,
+   "rules": {
+    "allow": [
+     "/"
+    ],
+    "disallow": [
+     "*?lightbox="
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: *?lightbox=",
+    "# Optimization for Google Ads Bot",
+    "User-agent: AdsBot-Google-Mobile",
+    "User-agent: AdsBot-Google",
+    "Disallow: /_partials*",
+    "Disallow: /pro-gallery-webapp/v1/galleries/*",
+    "# Block PetalBot",
+    "User-agent: PetalBot",
+    "Disallow: /",
+    "# Crawl delay for overly enthusiastic bots"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Andrews"
+   ],
+   "error": null,
+   "host": "www.co.andrews.tx.us",
+   "robots_bytes": 816,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/activedit",
+     "/admin",
+     "/common/admin/",
+     "/OJA",
+     "/support",
+     "/currenteventsview.asp",
+     "/search.asp",
+     "/currenteventsview.aspx",
+     "/search.aspx",
+     "/currentevents.aspx",
+     "/Support",
+     "/CurrentEventsView.asp",
+     "/Search.asp",
+     "/CurrentEventsView.aspx",
+     "/Search.aspx",
+     "/Search",
+     "/CurrentEvents.aspx",
+     "/Currentevents.aspx",
+     "/map.aspx",
+     "/map.asp",
+     "/Map.aspx",
+     "/Map.asp",
+     "/RSS.aspx"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: Yandex",
+    "Disallow: /",
+    "User-agent: *",
+    "Disallow: /activedit",
+    "Disallow: /admin",
+    "Disallow: /common/admin/",
+    "Disallow: /OJA",
+    "Disallow: /support",
+    "Disallow: /currenteventsview.asp",
+    "Disallow: /search.asp"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Bailey"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.bailey.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Gaines"
+   ],
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "host": "www.co.gaines.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hall"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.hall.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hemphill"
+   ],
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "host": "www.co.hemphill.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Karnes"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.karnes.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Kimble"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.kimble.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Lipscomb"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.lipscomb.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Moore"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.moore.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Newton"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.newton.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Orange"
+   ],
+   "error": null,
+   "host": "www.co.orange.tx.us",
+   "robots_bytes": 156,
+   "rules": {
+    "allow": [
+     "/"
+    ],
+    "disallow": [
+     "/?action=search.view",
+     "/*action=search.view"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "User-agent: *",
+    "Allow: /",
+    "# Disallow expensive endpoints (enforced platform-wide)",
+    "User-agent: *",
+    "Disallow: /?action=search.view",
+    "Disallow: /*action=search.view"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Panola"
+   ],
+   "error": null,
+   "host": "www.co.panola.tx.us",
+   "robots_bytes": 816,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/activedit",
+     "/admin",
+     "/common/admin/",
+     "/OJA",
+     "/support",
+     "/currenteventsview.asp",
+     "/search.asp",
+     "/currenteventsview.aspx",
+     "/search.aspx",
+     "/currentevents.aspx",
+     "/Support",
+     "/CurrentEventsView.asp",
+     "/Search.asp",
+     "/CurrentEventsView.aspx",
+     "/Search.aspx",
+     "/Search",
+     "/CurrentEvents.aspx",
+     "/Currentevents.aspx",
+     "/map.aspx",
+     "/map.asp",
+     "/Map.aspx",
+     "/Map.asp",
+     "/RSS.aspx"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: Yandex",
+    "Disallow: /",
+    "User-agent: *",
+    "Disallow: /activedit",
+    "Disallow: /admin",
+    "Disallow: /common/admin/",
+    "Disallow: /OJA",
+    "Disallow: /support",
+    "Disallow: /currenteventsview.asp",
+    "Disallow: /search.asp"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "San Saba"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.san-saba.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Tyler"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.co.tyler.tx.us",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Cottle"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.cottlecountytx.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Carson",
+    "Crane",
+    "Ochiltree",
+    "Stephens"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "www.countygovernmentrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Dimmit"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.dimmitcounty.org",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Comanche",
+    "Hardeman",
+    "Mitchell",
+    "Washington"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.edoctecinc.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "El Paso"
+   ],
+   "error": null,
+   "host": "www.epcounty.com",
+   "robots_bytes": 816,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/activedit",
+     "/admin",
+     "/common/admin/",
+     "/OJA",
+     "/support",
+     "/currenteventsview.asp",
+     "/search.asp",
+     "/currenteventsview.aspx",
+     "/search.aspx",
+     "/currentevents.aspx",
+     "/Support",
+     "/CurrentEventsView.asp",
+     "/Search.asp",
+     "/CurrentEventsView.aspx",
+     "/Search.aspx",
+     "/Search",
+     "/CurrentEvents.aspx",
+     "/Currentevents.aspx",
+     "/map.aspx",
+     "/map.asp",
+     "/Map.aspx",
+     "/Map.asp",
+     "/RSS.aspx"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: Yandex",
+    "Disallow: /",
+    "User-agent: *",
+    "Disallow: /activedit",
+    "Disallow: /admin",
+    "Disallow: /common/admin/",
+    "Disallow: /OJA",
+    "Disallow: /support",
+    "Disallow: /currenteventsview.asp",
+    "Disallow: /search.asp"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Fort Bend"
+   ],
+   "error": null,
+   "host": "www.fortbendcountytx.gov",
+   "robots_bytes": 2089,
+   "rules": {
+    "allow": [
+     "/core/*.css$",
+     "/core/*.css?",
+     "/core/*.js$",
+     "/core/*.js?",
+     "/core/*.gif",
+     "/core/*.jpg",
+     "/core/*.jpeg",
+     "/core/*.png",
+     "/core/*.svg",
+     "/profiles/*.css$",
+     "/profiles/*.css?",
+     "/profiles/*.js$",
+     "/profiles/*.js?",
+     "/profiles/*.gif",
+     "/profiles/*.jpg",
+     "/profiles/*.jpeg",
+     "/profiles/*.png",
+     "/profiles/*.svg"
+    ],
+    "disallow": [
+     "/core/",
+     "/profiles/",
+     "/README.txt",
+     "/web.config",
+     "/admin/",
+     "/comment/reply/",
+     "/filter/tips",
+     "/node/add/",
+     "/search/",
+     "/user/register",
+     "/user/password",
+     "/user/login",
+     "/user/logout",
+     "/media/oembed",
+     "/*/media/oembed",
+     "/your-county/county-calendar?*page=",
+     "/your-county/county-calendar?*type=past",
+     "/your-county/county-calendar?*type=all",
+     "/index.php/admin/",
+     "/index.php/comment/reply/",
+     "/index.php/filter/tips",
+     "/index.php/node/add/",
+     "/index.php/search/",
+     "/index.php/user/password",
+     "/index.php/user/register",
+     "/index.php/user/login",
+     "/index.php/user/logout",
+     "/index.php/media/oembed",
+     "/index.php/*/media/oembed",
+     "/index.php/your-county/county-calendar?*page=",
+     "/index.php/your-county/county-calendar?*type=past",
+     "/index.php/your-county/county-calendar?*type=all"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "#",
+    "# robots.txt",
+    "#",
+    "# This file is to prevent the crawling and indexing of certain parts",
+    "# of your site by web crawlers and spiders run by sites like Yahoo!",
+    "# and Google. By telling these \"robots\" where not to go on your site,",
+    "# you save bandwidth and server resources.",
+    "#",
+    "# This file will be ignored unless it is at the root of your host:",
+    "# Used:    http://example.com/robots.txt",
+    "# Ignored: http://example.com/site/robots.txt",
+    "#"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Garza"
+   ],
+   "error": "HTTPError: HTTP Error 404: Page not found.",
+   "host": "www.garzacounty.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hardin"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.hardincountytx.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Lamb"
+   ],
+   "error": null,
+   "host": "www.idocmarket.com",
+   "robots_bytes": 27,
+   "rules": {
+    "allow": [],
+    "disallow": [],
+    "forbids_everything": false,
+    "group": "none"
+   },
+   "sample": [
+    "\ufeffUser-agent: *",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Jeff Davis"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.jeffdaviscounty.texas.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "La Salle"
+   ],
+   "error": null,
+   "host": "www.lasallecounty.com",
+   "robots_bytes": 838,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/administrator/",
+     "/bin/",
+     "/cache/",
+     "/cli/",
+     "/components/",
+     "/includes/",
+     "/installation/",
+     "/language/",
+     "/layouts/",
+     "/libraries/",
+     "/logs/",
+     "/tmp/"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "# If the Joomla site is installed within a folder",
+    "# eg www.example.com/joomla/ then the robots.txt file",
+    "# MUST be moved to the site root",
+    "# eg www.example.com/robots.txt",
+    "# AND the joomla folder name MUST be prefixed to all of the",
+    "# paths.",
+    "# eg the Disallow rule for the /administrator/ folder MUST",
+    "# be changed to read",
+    "# Disallow: /joomla/administrator/",
+    "#",
+    "# For more information about the robots.txt standard, see:",
+    "# http://www.robotstxt.org/orig.html"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "McLennan"
+   ],
+   "error": null,
+   "host": "www.mclennan.gov",
+   "robots_bytes": 816,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/activedit",
+     "/admin",
+     "/common/admin/",
+     "/OJA",
+     "/support",
+     "/currenteventsview.asp",
+     "/search.asp",
+     "/currenteventsview.aspx",
+     "/search.aspx",
+     "/currentevents.aspx",
+     "/Support",
+     "/CurrentEventsView.asp",
+     "/Search.asp",
+     "/CurrentEventsView.aspx",
+     "/Search.aspx",
+     "/Search",
+     "/CurrentEvents.aspx",
+     "/Currentevents.aspx",
+     "/map.aspx",
+     "/map.asp",
+     "/Map.aspx",
+     "/Map.asp",
+     "/RSS.aspx"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: Yandex",
+    "Disallow: /",
+    "User-agent: *",
+    "Disallow: /activedit",
+    "Disallow: /admin",
+    "Disallow: /common/admin/",
+    "Disallow: /OJA",
+    "Disallow: /support",
+    "Disallow: /currenteventsview.asp",
+    "Disallow: /search.asp"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Parker"
+   ],
+   "error": null,
+   "host": "www.parkercountytx.gov",
+   "robots_bytes": 816,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/activedit",
+     "/admin",
+     "/common/admin/",
+     "/OJA",
+     "/support",
+     "/currenteventsview.asp",
+     "/search.asp",
+     "/currenteventsview.aspx",
+     "/search.aspx",
+     "/currentevents.aspx",
+     "/Support",
+     "/CurrentEventsView.asp",
+     "/Search.asp",
+     "/CurrentEventsView.aspx",
+     "/Search.aspx",
+     "/Search",
+     "/CurrentEvents.aspx",
+     "/Currentevents.aspx",
+     "/map.aspx",
+     "/map.asp",
+     "/Map.aspx",
+     "/Map.asp",
+     "/RSS.aspx"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: Yandex",
+    "Disallow: /",
+    "User-agent: *",
+    "Disallow: /activedit",
+    "Disallow: /admin",
+    "Disallow: /common/admin/",
+    "Disallow: /OJA",
+    "Disallow: /support",
+    "Disallow: /currenteventsview.asp",
+    "Disallow: /search.asp"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Polk"
+   ],
+   "error": null,
+   "host": "www.polktx.gov",
+   "robots_bytes": 816,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/activedit",
+     "/admin",
+     "/common/admin/",
+     "/OJA",
+     "/support",
+     "/currenteventsview.asp",
+     "/search.asp",
+     "/currenteventsview.aspx",
+     "/search.aspx",
+     "/currentevents.aspx",
+     "/Support",
+     "/CurrentEventsView.asp",
+     "/Search.asp",
+     "/CurrentEventsView.aspx",
+     "/Search.aspx",
+     "/Search",
+     "/CurrentEvents.aspx",
+     "/Currentevents.aspx",
+     "/map.aspx",
+     "/map.asp",
+     "/Map.aspx",
+     "/Map.asp",
+     "/RSS.aspx"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: Yandex",
+    "Disallow: /",
+    "User-agent: *",
+    "Disallow: /activedit",
+    "Disallow: /admin",
+    "Disallow: /common/admin/",
+    "Disallow: /OJA",
+    "Disallow: /support",
+    "Disallow: /currenteventsview.asp",
+    "Disallow: /search.asp"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Randall"
+   ],
+   "error": null,
+   "host": "www.randallcounty.gov",
+   "robots_bytes": 816,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/activedit",
+     "/admin",
+     "/common/admin/",
+     "/OJA",
+     "/support",
+     "/currenteventsview.asp",
+     "/search.asp",
+     "/currenteventsview.aspx",
+     "/search.aspx",
+     "/currentevents.aspx",
+     "/Support",
+     "/CurrentEventsView.asp",
+     "/Search.asp",
+     "/CurrentEventsView.aspx",
+     "/Search.aspx",
+     "/Search",
+     "/CurrentEvents.aspx",
+     "/Currentevents.aspx",
+     "/map.aspx",
+     "/map.asp",
+     "/Map.aspx",
+     "/Map.asp",
+     "/RSS.aspx"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: Yandex",
+    "Disallow: /",
+    "User-agent: *",
+    "Disallow: /activedit",
+    "Disallow: /admin",
+    "Disallow: /common/admin/",
+    "Disallow: /OJA",
+    "Disallow: /support",
+    "Disallow: /currenteventsview.asp",
+    "Disallow: /search.asp"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Schleicher"
+   ],
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "host": "www.schleichercounty.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Angelina",
+    "Bandera",
+    "Falls",
+    "Hutchinson",
+    "Robertson",
+    "San Augustine",
+    "San Jacinto",
+    "Val Verde"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.texaslandrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Hopkins",
+    "Kleberg",
+    "Sabine"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.texasonlinerecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "McMullen"
+   ],
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "host": "www.uslandrecords.com",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Wichita"
+   ],
+   "error": null,
+   "host": "www.wichitacounty.org",
+   "robots_bytes": 816,
+   "rules": {
+    "allow": [],
+    "disallow": [
+     "/activedit",
+     "/admin",
+     "/common/admin/",
+     "/OJA",
+     "/support",
+     "/currenteventsview.asp",
+     "/search.asp",
+     "/currenteventsview.aspx",
+     "/search.aspx",
+     "/currentevents.aspx",
+     "/Support",
+     "/CurrentEventsView.asp",
+     "/Search.asp",
+     "/CurrentEventsView.aspx",
+     "/Search.aspx",
+     "/Search",
+     "/CurrentEvents.aspx",
+     "/Currentevents.aspx",
+     "/map.aspx",
+     "/map.asp",
+     "/Map.aspx",
+     "/Map.asp",
+     "/RSS.aspx"
+    ],
+    "forbids_everything": false,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: Yandex",
+    "Disallow: /",
+    "User-agent: *",
+    "Disallow: /activedit",
+    "Disallow: /admin",
+    "Disallow: /common/admin/",
+    "Disallow: /OJA",
+    "Disallow: /support",
+    "Disallow: /currenteventsview.asp",
+    "Disallow: /search.asp"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Willacy"
+   ],
+   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "host": "www.willacy.gov",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Yoakum"
+   ],
+   "error": "HTTPError: HTTP Error 404: ",
+   "host": "yoakumcountytx-selfservice.tylerhost.net",
+   "rules": null,
+   "status": null
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Young"
+   ],
+   "error": null,
+   "host": "young.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  },
+  {
+   "checked": "2026-09-19",
+   "counties": [
+    "Zapata"
+   ],
+   "error": null,
+   "host": "zapata.tx.publicsearch.us",
+   "robots_bytes": 36,
+   "rules": {
+    "allow": [
+     "/$"
+    ],
+    "disallow": [
+     "/"
+    ],
+    "forbids_everything": true,
+    "group": "wildcard"
+   },
+   "sample": [
+    "user-agent: *",
+    "Allow: /$",
+    "Disallow: /"
+   ],
+   "status": 200
+  }
+ ],
+ "seconds": 35,
+ "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AcreAI-research/1.0 (county clerk records; contact via the repository)"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 361,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a general index of deeds. It is a Cott Universal Index 'Frequently Occurring Corporations, Firms, Etc.' key sheet with no grantee/grantor entries. The only handwriting is '72 Ltd' in the Column 1 name area, in the block for S, page 79. It has no page number and no other data, so it is not transcribed as a row. The right side lists the letter groups S (page 79), T (81), U V (83), W (85) and X Y Z (87). The bottom carries printed instructions.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 185,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018mL86DKBzSvAegG6Yyoj57"
+ },
+ "read": "2026-10-15 14:52"
+}

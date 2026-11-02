@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 313,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Tom, Jim, et al (Paul Konz)",
+   "kind": "affi",
+   "inst_date": "2 29 47",
+   "file_date": "2 29 47",
+   "file_time": "",
+   "book": "52",
+   "page": "537",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tom, Jim, et al (Mrs. nettie mitchollon)",
+   "kind": "affi",
+   "inst_date": "5 16 47",
+   "file_date": "5 16 47",
+   "file_time": "",
+   "book": "52",
+   "page": "611-12",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. Price + G. W. Alsup",
+   "grantor": "Tom, Jim, et al",
+   "kind": "W.D.",
+   "inst_date": "5 16 47",
+   "file_date": "5 23 47",
+   "file_time": "",
+   "book": "52",
+   "page": "624-5",
+   "remarks": "Lots 7,8,9 + 10, Blk 26"
+  },
+  {
+   "grantee": "J. E. Kelly et ux",
+   "grantor": "Tom, Jim, et al",
+   "kind": "Rel.",
+   "inst_date": "6 11 47",
+   "file_date": "6 13 47",
+   "file_time": "",
+   "book": "53",
+   "page": "182-3",
+   "remarks": ""
+  },
+  {
+   "grantee": "Antar P. Thies",
+   "grantor": "Tom, Jim & E. Price",
+   "kind": "Lease",
+   "inst_date": "6 17 47",
+   "file_date": "6 18 47",
+   "file_time": "",
+   "book": "53",
+   "page": "192-4",
+   "remarks": "Lots 11,12,13, Blk. 47, Stanton"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Tom, Jim, Lenorah B. Epley",
+   "kind": "affida.",
+   "inst_date": "7 31 47",
+   "file_date": "7 31 47",
+   "file_time": "",
+   "book": "53",
+   "page": "268",
+   "remarks": ""
+  },
+  {
+   "grantee": "P. W. Du Bose",
+   "grantor": "Tom, Jim, et al",
+   "kind": "O.G.+M.L.",
+   "inst_date": "7 3 47",
+   "file_date": "8 7 47",
+   "file_time": "",
+   "book": "13",
+   "page": "33-36",
+   "remarks": "NW/4 Sec. 2, Blk 38, T-1-N."
+  },
+  {
+   "grantee": "Texas Pipe Line Co.",
+   "grantor": "Tom, et al Edmund",
+   "kind": "R/W Grant",
+   "inst_date": "7 28 47",
+   "file_date": "8 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "303",
+   "remarks": "Sections 32, 41 & 47, Blk 35, Twp. 1S - T&P"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Tom, Jim",
+   "kind": "affida.",
+   "inst_date": "9 5 47",
+   "file_date": "9 13 47",
+   "file_time": "",
+   "book": "53",
+   "page": "351",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. E. Christopher",
+   "grantor": "Tom, Jim",
+   "kind": "Rel. O/L",
+   "inst_date": "9 16 47",
+   "file_date": "9 16 47",
+   "file_time": "",
+   "book": "53",
+   "page": "370",
+   "remarks": "Part E/2 Blk 6, In third addi."
+  },
+  {
+   "grantee": "Anna Mae Houston",
+   "grantor": "Tom, Jim",
+   "kind": "Rel O/L",
+   "inst_date": "10 18 47",
+   "file_date": "10 20 47",
+   "file_time": "",
+   "book": "54",
+   "page": "138-9",
+   "remarks": "47 Lotto to W. 1. Wells Blk 4 Rec Vol 36 page 226-227 Industrial"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tom, Jim",
+   "kind": "affi",
+   "inst_date": "11 6 47",
+   "file_date": "11 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "177-8",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tom, Jim",
+   "kind": "affi",
+   "inst_date": "12 6 47",
+   "file_date": "12 8 47",
+   "file_time": "",
+   "book": "54",
+   "page": "211",
+   "remarks": ""
+  },
+  {
+   "grantee": "G. J. Hall",
+   "grantor": "Todd, D. L.",
+   "kind": "Deed",
+   "inst_date": "7 1 41",
+   "file_date": "7 1 41",
+   "file_time": "",
+   "book": "48",
+   "page": "24",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Dates per line: top number is date of instrument, lower is filing. Grantors' surname 'Tom' may be 'Fam/Jam' in handwriting. First line's first date has a overwritten digit (2). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1490,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

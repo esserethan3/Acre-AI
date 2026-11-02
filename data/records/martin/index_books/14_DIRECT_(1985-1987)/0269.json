@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 269,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lisa Lee Allbright Zidmar",
+   "grantor": "McLendon, et al, Helen B. Estate",
+   "kind": "Executrix's Deed",
+   "inst_date": "3 13 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "407",
+   "remarks": "See Record."
+  },
+  {
+   "grantee": "Julie Allbright Love",
+   "grantor": "McLendon, et al, Helen Estate of",
+   "kind": "Executrix's Deed",
+   "inst_date": "3 13 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "409",
+   "remarks": "See Record."
+  },
+  {
+   "grantee": "Julie Allbright Love",
+   "grantor": "McLendon, et al, Helen, Est. of",
+   "kind": "Executrix's Deed",
+   "inst_date": "3 13 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "411",
+   "remarks": "See Record."
+  },
+  {
+   "grantee": "Dan McLendon",
+   "grantor": "McLendon, et al, Helen, Est. of",
+   "kind": "Executrix's Deed",
+   "inst_date": "3 13 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "413",
+   "remarks": "See Record."
+  },
+  {
+   "grantee": "Dan McLendon",
+   "grantor": "McLendon, et al, Helen, Est. of",
+   "kind": "Executrix's Deed",
+   "inst_date": "3 13 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "415",
+   "remarks": "See Record."
+  },
+  {
+   "grantee": "Jerry Gulley, et ux",
+   "grantor": "McKinney, et ux, C. E.",
+   "kind": "W.D.",
+   "inst_date": "10 17 86",
+   "file_date": "4 23 87",
+   "file_time": "",
+   "book": "284",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul McHargue",
+   "grantor": "McHargue, H. R.",
+   "kind": "Mineral Deed",
+   "inst_date": "8 31 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul McHargue",
+   "grantor": "McHargue, H. R.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 1 87",
+   "file_date": "9 4 87",
+   "file_time": "",
+   "book": "288",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Grothe, et ux",
+   "grantor": "McLaury, Shawn",
+   "kind": "Roy. Deed",
+   "inst_date": "12 10 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Grothe, et ux",
+   "grantor": "McLaury, et al, Lonnie C.",
+   "kind": "Roy. Deed",
+   "inst_date": "11 - 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Grothe, et ux",
+   "grantor": "McLaury, et al, Paul C.",
+   "kind": "Roy. Deed",
+   "inst_date": "11 - 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "53",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35. Heading: Direct General Index to Deeds, Martin County, Texas. One line (McLaury, Shawn, Robert Grothe, et ux, Roy. Deed 12 10 87, book 292 page 52) is struck through and marked Error; omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1188,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

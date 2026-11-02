@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 448,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Terry, Annie Laurie Decd",
+   "grantor": "In Re Est of:",
+   "kind": "Probate proceeding",
+   "inst_date": "6 5 79",
+   "file_date": "4 2 82",
+   "file_time": "",
+   "book": "215",
+   "page": "431",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Terrell, etal K V, A-I-F",
+   "grantor": "Atlantic Richfield Co, et al",
+   "kind": "O&GL",
+   "inst_date": "4 19 82",
+   "file_date": "6 29 82",
+   "file_time": "",
+   "book": "218",
+   "page": "44",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Tergerson, etal Don",
+   "grantor": "Tahoe oil & Cattle Co.",
+   "kind": "assign",
+   "inst_date": "10 18 82",
+   "file_date": "12 2 82",
+   "file_time": "",
+   "book": "222",
+   "page": "348",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Tergerson, etal Nelda J.",
+   "grantor": "K.A. Freeman, d/b/a Tahoe oil & Cattle Co",
+   "kind": "assign of O&GL",
+   "inst_date": "2 15 83",
+   "file_date": "2 16 83",
+   "file_time": "",
+   "book": "225",
+   "page": "169",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Terrell, etal K V. A-I-F",
+   "grantor": "Atlantic Richfield Co etal",
+   "kind": "O&GL",
+   "inst_date": "1 19 83",
+   "file_date": "3 21 83",
+   "file_time": "",
+   "book": "226",
+   "page": "253",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Tergerson, et al Nelda J.",
+   "grantor": "K. A. Freeman, dba Tahoe oil & Cattle Co.)",
+   "kind": "assign of O&GL",
+   "inst_date": "4 29 83",
+   "file_date": "5 16 83",
+   "file_time": "",
+   "book": "228",
+   "page": "45",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Jennesoil Co by A-I-F etal",
+   "grantor": "Jennesoil Co by A-I-F etal",
+   "kind": "assign of O&GL",
+   "inst_date": "6 10 83",
+   "file_date": "6 29 83",
+   "file_time": "",
+   "book": "229",
+   "page": "294",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Tergerson, etal Nelda J.",
+   "grantor": "K. A. Freeman dba Tahoe oil & Cattle Co.) see Record",
+   "kind": "assign O&GL",
+   "inst_date": "7 26 83",
+   "file_date": "7 29 83",
+   "file_time": "",
+   "book": "230",
+   "page": "285",
+   "remarks": ""
+  },
+  {
+   "grantee": "Terrell, et al Gladys",
+   "grantor": "Evmar oil Corp.",
+   "kind": "assign",
+   "inst_date": "3 3 83",
+   "file_date": "8 1 83",
+   "file_time": "",
+   "book": "230",
+   "page": "321",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Terrell, etal Richard L. Trustee",
+   "grantor": "Collier Diamond C oil Inc",
+   "kind": "assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "230",
+   "page": "789",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Terrell, etal Richard L. Trust",
+   "grantor": "Collier Diamond C oil Inc",
+   "kind": "assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "230",
+   "page": "789",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Terrell, et al Richard L. Trustee",
+   "grantor": "Collier Diamond C oil Inc",
+   "kind": "assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "231",
+   "page": "1",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Terrell, etal Richard L. Trust",
+   "grantor": "Collier Diamond C oil Inc",
+   "kind": "assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "231",
+   "page": "1",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Tergerson, et al Don",
+   "grantor": "K.A. Freeman, d/b/a Tahoe oil & Cattle Co.",
+   "kind": "assign of O&GL",
+   "inst_date": "11 14 83",
+   "file_date": "11 18 83",
+   "file_time": "",
+   "book": "234",
+   "page": "305",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Tinsley, etal Catherine McBride Montgomery by A-I-F",
+   "grantor": "Franklin Jefferson Montgomery, A-I-F, etal",
+   "kind": "assign of O&G Int.",
+   "inst_date": "9 26 83",
+   "file_date": "12 7 83",
+   "file_time": "",
+   "book": "234",
+   "page": "665",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Tipton, Jr etal Margie, sunto",
+   "grantor": "Edna Lee Pinkerton",
+   "kind": "O/c. W.D.",
+   "inst_date": "1 12 84",
+   "file_date": "2 9 84",
+   "file_time": "",
+   "book": "237",
+   "page": "151",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 31. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surname and given-name columns; handwritten. Rest of page blank. Several kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1835,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

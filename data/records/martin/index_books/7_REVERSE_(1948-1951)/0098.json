@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 98,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Folkner, A. F.",
+   "grantor": "Borden County",
+   "kind": "Rel V L.",
+   "inst_date": "1 27 50",
+   "file_date": "4 1 50",
+   "file_time": "",
+   "book": "57",
+   "page": "543",
+   "remarks": "Labor 6, Leag 262 Borden Co Sch Land; 190.42 acres"
+  },
+  {
+   "grantee": "Fogelson, etal, E. E.",
+   "grantor": "Mann Rankin",
+   "kind": "Assign",
+   "inst_date": "4 17 51",
+   "file_date": "7 6 51",
+   "file_time": "",
+   "book": "22",
+   "page": "437",
+   "remarks": "S/ 130 ac of SW/4, Sec 28, B-36, T-1-S"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds \u2014 Martin County, Texas', page number 23. Only two entries; the rest of the page is blank. The filing date columns have no hour/minute columns on this page. Handwriting is difficult, so the surnames 'Folkner' and 'Fogelson' are best readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 350,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

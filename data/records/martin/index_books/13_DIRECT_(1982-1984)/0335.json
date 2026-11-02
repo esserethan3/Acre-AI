@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 335,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Corp, et al",
+   "grantor": "Phillips Petroleum Corp, et al",
+   "kind": "Assigned in Contract",
+   "inst_date": "10 10 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "268",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Phillips Petroleum Co., et al.",
+   "kind": "Assigned in Contract",
+   "inst_date": "10 23 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Parker-Parsley 83-A, Ltd, et al",
+   "kind": "Notice of Error",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Parker-Parsley Petroleum Co, Managing Ptr, et al",
+   "kind": "Notice of Error",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 107 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. The Kind of Instrument entries are hard to read (first two read 'Assigned in Contract'; last two read something like 'Notice of Error'). The Grantor column is a single column, not split into surname and given name. The Hour and Min columns are not on the page. The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 570,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

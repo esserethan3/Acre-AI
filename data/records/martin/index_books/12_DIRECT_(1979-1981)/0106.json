@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 106,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H S Elliot",
+   "grantor": "Epley, et al, John E., Ind. Exec. - P.O.A.",
+   "kind": "O&GL",
+   "inst_date": "12 3 80",
+   "file_date": "5 19 81",
+   "file_time": "",
+   "book": "207",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H S Elliot",
+   "grantor": "Epley, et al, Est. of Leonard B., By Ind. Exec. P.O.A.",
+   "kind": "O&GL",
+   "inst_date": "12 3 80",
+   "file_date": "5 19 81",
+   "file_time": "",
+   "book": "207",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H S Elliot",
+   "grantor": "Epley, et al, Jerome F., Jr.",
+   "kind": "O&GL",
+   "inst_date": "12 3 80",
+   "file_date": "5 19 81",
+   "file_time": "",
+   "book": "207",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Erwin, et al, Est. of H. V.",
+   "kind": "Affid.",
+   "inst_date": "8 11 66",
+   "file_date": "10 29 81",
+   "file_time": "",
+   "book": "211",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gary E. Reid, et ux",
+   "grantor": "Epley, et al, John E., Ind. Exec.",
+   "kind": "W.D.",
+   "inst_date": "12 17 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gary E. Reid, et ux",
+   "grantor": "Epley, et al, Est. of Leonard B., Dec'd",
+   "kind": "W.D.",
+   "inst_date": "12 17 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "27",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries, some words uncertain (the date years of filing were read as 81). No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 693,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

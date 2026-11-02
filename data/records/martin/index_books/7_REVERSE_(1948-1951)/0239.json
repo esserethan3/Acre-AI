@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 239,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "King, Warren Dye",
+   "kind": "Assign O&G",
+   "inst_date": "11 22 47",
+   "file_date": "1 19 48",
+   "file_time": "",
+   "book": "13",
+   "page": "340-1",
+   "remarks": "N/2 of NW/4 Sec 10, Blk 35; T-1-S"
+  },
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "King, Warren Dye",
+   "kind": "Assign O&G",
+   "inst_date": "11 22 47",
+   "file_date": "1 19 48",
+   "file_time": "",
+   "book": "13",
+   "page": "341-2",
+   "remarks": "E/2 of SW/4 Sec 10, Blk 35; T-1-S"
+  },
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "King, Warren Dye",
+   "kind": "Assign O&G",
+   "inst_date": "11 22 47",
+   "file_date": "1 19 48",
+   "file_time": "",
+   "book": "13",
+   "page": "342-3",
+   "remarks": "E/2 Sec 15, Blk 35; T-1-S"
+  },
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "King, Warren Dye",
+   "kind": "Assign O&G",
+   "inst_date": "11 22 47",
+   "file_date": "1 19 48",
+   "file_time": "",
+   "book": "13",
+   "page": "343-4",
+   "remarks": "SW/4 Sec 46, Blk 35; T-1-S"
+  },
+  {
+   "grantee": "Plymouth Oil Company",
+   "grantor": "Limpia Royalties, a Trust Estate",
+   "kind": "Amendment agreement",
+   "inst_date": "2 19 48",
+   "file_date": "3 29 48",
+   "file_time": "",
+   "book": "13",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Plymouth Oil Company",
+   "grantor": "Mildred Katherine Ragland",
+   "kind": "Ratification O&G Lse",
+   "inst_date": "10 21 48",
+   "file_date": "10 29 48",
+   "file_time": "",
+   "book": "15",
+   "page": "208",
+   "remarks": "N/2 of SW/4 Sec 2, Blk 35, T1S"
+  },
+  {
+   "grantee": "Plymouth Oil Company",
+   "grantor": "Adams & Tyson",
+   "kind": "Assign",
+   "inst_date": "11 30 50",
+   "file_date": "12 26 50",
+   "file_time": "",
+   "book": "21",
+   "page": "41",
+   "remarks": "N/2 of SE/4, Sec 9, B-35, T-1S"
+  },
+  {
+   "grantee": "Pure Oil Company",
+   "grantor": "G. T. Hall",
+   "kind": "Assign",
+   "inst_date": "11 24 50",
+   "file_date": "12 30 50",
+   "file_time": "",
+   "book": "21",
+   "page": "56",
+   "remarks": "Pt of Sec 37, B-35, T-2N"
+  },
+  {
+   "grantee": "Pure Oil Company",
+   "grantor": "Carroll W. Stuart, et al",
+   "kind": "O&G ML",
+   "inst_date": "10 14 50",
+   "file_date": "3 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "601",
+   "remarks": "N/2 of SE/4 & S/2 of SW/4, Sec 27, B-35, T-2N"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 108 at top right. Grantee/given-name columns were not split; names are in the grantee column. Handwriting is hard to read; some remarks are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1118,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

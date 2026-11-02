@@ -1,0 +1,90 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 143,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Judson, Edward H., Partner, et al",
+   "surname": "Judson, et al",
+   "given": "Edward H., Partner",
+   "grantee": "William H. Martin, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral + Roy. Deed",
+   "inst_date": "8 15 91",
+   "file_date": "8 19 91",
+   "book": "8",
+   "page": "669"
+  },
+  {
+   "grantor": "Judson, Edward H., et al",
+   "surname": "Judson, et al",
+   "given": "Edward H.",
+   "grantee": "William H. Martin, Trst., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral Royalty Deed",
+   "inst_date": "9 1 91",
+   "file_date": "9 16 91",
+   "book": "9",
+   "page": "671"
+  },
+  {
+   "grantor": "Judson, Edward H., Trustee, et al",
+   "surname": "Judson, Trustee, et al",
+   "given": "Edward H.",
+   "grantee": "Edward H. Judson",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral Roy. Deed",
+   "inst_date": "9 1 91",
+   "file_date": "11 14 91",
+   "book": "11",
+   "page": "768"
+  },
+  {
+   "grantor": "Judson, Marilyn M., Trustee, et al",
+   "surname": "Judson, Trustee, et al",
+   "given": "Marilyn M.",
+   "grantee": "Edward H. Judson",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral Roy. Deed",
+   "inst_date": "9 1 91",
+   "file_date": "11 14 91",
+   "book": "11",
+   "page": "768"
+  },
+  {
+   "grantor": "Judson Living Trust, et al",
+   "surname": "Judson Living Trust, et al",
+   "given": "",
+   "grantee": "Edward H. Judson",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral Roy. Deed",
+   "inst_date": "9 1 91",
+   "file_date": "11 14 91",
+   "book": "11",
+   "page": "768"
+  },
+  {
+   "grantor": "Judson, Edward H., Ptr., et al",
+   "surname": "Judson, et al",
+   "given": "Edward H., Ptr.",
+   "grantee": "William H. + Karen V. Martin, Trustees, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O/R Int.",
+   "inst_date": "1 1 93",
+   "file_date": "10 29 92",
+   "book": "23",
+   "page": "357"
+  }
+ ],
+ "notes": "Ju tab"
+}

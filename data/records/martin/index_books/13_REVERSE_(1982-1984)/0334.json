@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 334,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Parker, etal Harold",
+   "grantor": "James T Hollis",
+   "kind": "Declaration and Stipulation of Lot",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Parker, etal Howard W.",
+   "grantor": "Joe M. Parsley, etal",
+   "kind": "Gas contract casinghead",
+   "inst_date": "10 10 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "268",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Parsley, etal Joe M.",
+   "grantor": "Joe M. Parsley, etal",
+   "kind": "Gas contract casinghead",
+   "inst_date": "10 10 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "268",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Parker, etal Harold",
+   "grantor": "Axel Johnson Explo & Prod Corp.",
+   "kind": "Declaration and Stipulation of Lot",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Parker, etal Harold",
+   "grantor": "Warren F Johnston",
+   "kind": "Declaration and Stipulation of Lot",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Parker, etal Harold",
+   "grantor": "Roberta Holmer",
+   "kind": "Declar's Stip of Lot",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Page number 69 at top right. Grantee name is written in one column (surname with 'etal' then given name). Filing time columns not present. Some kind-of-instrument entries are partly overwritten and hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 728,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

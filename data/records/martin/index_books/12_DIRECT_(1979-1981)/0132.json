@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 132,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "No. 1 W. S. Gibbs Oil Unit",
+   "grantor": "Gentry, et al, R. Kent",
+   "kind": "Ratif.",
+   "inst_date": "6 18 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap. Rock Electric Co-op, Inc.",
+   "grantor": "Gates, Glenn E.",
+   "kind": "R.W.E.",
+   "inst_date": "4 16 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Garza, Amparo Lujan",
+   "kind": "OG&MX",
+   "inst_date": "10 14 81",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "579",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. The Description of Land column holds 'See Record' for each entry and is given under remarks. The No. of Acres column is blank. The rest of the page is blank. Handwriting is hard to read, so some readings are uncertain (e.g. 'Gentry, et al' and the kind 'OG&MX').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 454,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

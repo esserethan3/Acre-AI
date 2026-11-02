@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 103,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dodson, Lera a/k/a Lera Mary Dodson",
+   "grantor": "Texas Commerce Bank San Angelo N.A., Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "5 27 81",
+   "file_date": "2 3 82",
+   "file_time": "",
+   "book": "217",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et al, Floyd C., Jr.",
+   "grantor": "Lera Dodson",
+   "kind": "Deed of Gift",
+   "inst_date": "5 28 82",
+   "file_date": "6 10 82",
+   "file_time": "",
+   "book": "217",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et al, Dwain Freeman, Sr.",
+   "grantor": "Lera Dodson",
+   "kind": "Deed of Gift",
+   "inst_date": "5 28 82",
+   "file_date": "6 10 82",
+   "file_time": "",
+   "book": "217",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dohrmann, Barbara H.",
+   "grantor": "Security Pacific Nat'l Bank, Trustee",
+   "kind": "Quitclaim Deed",
+   "inst_date": "6 15 82",
+   "file_date": "6 21 82",
+   "file_time": "",
+   "book": "217",
+   "page": "771",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donelson, et al, Cone A.",
+   "grantor": "Barfteck, Inc.",
+   "kind": "Assign",
+   "inst_date": "5 15 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donelson, et al, Cone A.",
+   "grantor": "Barfteck, Inc.",
+   "kind": "Assign",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donelson, Aaron",
+   "grantor": "Addie Leota Donelson",
+   "kind": "Power of Atty",
+   "inst_date": "9 29 82",
+   "file_date": "10 4 82",
+   "file_time": "",
+   "book": "221",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, Carolyn Mae Martin",
+   "grantor": "John W. Martin",
+   "kind": "Mineral Deed",
+   "inst_date": "11 10 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et al, Carolyn Mae",
+   "grantor": "Harvey L. Dodson et al",
+   "kind": "Partitioning Agree. Comm. prop. mineral",
+   "inst_date": "11 17 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et al, Harvey L.",
+   "grantor": "Harvey L. Dodson, et al",
+   "kind": "Partitioning Agree. Comm. prop. mineral",
+   "inst_date": "11 17 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, Carolyn Mae Martin",
+   "grantor": "Harvey L. Dodson",
+   "kind": "Mineral Deed",
+   "inst_date": "11 17 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donnellan, Helen Evans Est. of",
+   "grantor": "Carlton Beal",
+   "kind": "Reassign",
+   "inst_date": "12 6 79",
+   "file_date": "5 5 83",
+   "file_time": "",
+   "book": "227",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Domike, Donald A.",
+   "grantor": "Wilfred R. Little",
+   "kind": "Mineral Lease",
+   "inst_date": "10 31 83",
+   "file_date": "11 30 83",
+   "file_time": "",
+   "book": "234",
+   "page": "507",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 69, Reverse General Index to Deeds, Martin County, Texas. One line (Dodson, et al, Floyd C. from Lera Dodson, 5 28 82, filed 6 10 82, 217/473) is struck through and marked 'Error'; omitted. Hand-written, some words hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1448,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 410,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Westbrook, et al, R. H.",
+   "grantor": "Getty Oil Co.",
+   "kind": "C/C Desig. of Agent",
+   "inst_date": "3 27 69",
+   "file_date": "4 9 69",
+   "file_time": "",
+   "book": "119",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wentzell, George",
+   "grantor": "Virginia McCullouge, et al",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "4 9 70",
+   "file_date": "5 14 70",
+   "file_time": "",
+   "book": "126",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winchester, Velma",
+   "grantor": "Mary Mae Welch",
+   "kind": "Min. Deed",
+   "inst_date": "6 18 70",
+   "file_date": "6 18 70",
+   "file_time": "",
+   "book": "127",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wimberly, et al, J. David",
+   "grantor": "Kelly Bell",
+   "kind": "Assign.",
+   "inst_date": "8 18 70",
+   "file_date": "9 2 70",
+   "file_time": "",
+   "book": "129",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winn, et al, Dr. Glen L. Jr.",
+   "grantor": "Southwestern Natural Gas, et al",
+   "kind": "Part. assign.",
+   "inst_date": "4 14 71",
+   "file_date": "5 19 71",
+   "file_time": "",
+   "book": "136",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbrook, et al, R. H.",
+   "grantor": "Getty Oil Co., et al",
+   "kind": "C/C Desig. of Agent",
+   "inst_date": "3 23 71",
+   "file_date": "5 21 71",
+   "file_time": "",
+   "book": "136",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West, James D., dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "3 15 72",
+   "file_date": "6 23 72",
+   "file_time": "",
+   "book": "144",
+   "page": "140",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wimberly, et al, J. David",
+   "grantor": "Kelly Bell",
+   "kind": "Assign.",
+   "inst_date": "9 7 72",
+   "file_date": "10 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wimberly, et al, J. David",
+   "grantor": "Kelly Bell",
+   "kind": "Assign.",
+   "inst_date": "9 7 72",
+   "file_date": "10 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Windle, et al, Jo Anne",
+   "grantor": "Midland Natl. Bank, Indep. Exc., et al",
+   "kind": "Distrib.",
+   "inst_date": "6 21 72",
+   "file_date": "3 22 73",
+   "file_time": "",
+   "book": "147",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wetsel, et ux, Joe L., Jr.",
+   "grantor": "Tracy Peirce, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 12 73",
+   "file_date": "4 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Windle, et al, Jo Ann",
+   "grantor": "Jo Ann Windle, et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "3 - 72",
+   "file_date": "5 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Westbrook, et al, R. H.",
+   "grantor": "Getty Oil Co.",
+   "kind": "Cert. of Desig. agent",
+   "inst_date": "9 10 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "64",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surnames begin with W. Columns include Description of Land (all 'See Record', put in remarks) and No. of Acres (blank). No time of filing column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1372,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

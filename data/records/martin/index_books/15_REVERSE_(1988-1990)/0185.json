@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 185,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Holly Petroleum, Inc.",
+   "grantor": "Greg Mungy",
+   "kind": "Assign of O & GL",
+   "inst_date": "10 15 90",
+   "file_date": "10 23 90",
+   "file_time": "",
+   "book": "323",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holly Petroleum, Inc.",
+   "grantor": "K. Bryan Reeves, et ux",
+   "kind": "Assign of Lease",
+   "inst_date": "10 9 90",
+   "file_date": "10 23 90",
+   "file_time": "",
+   "book": "323",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holly Petroleum, Inc.",
+   "grantor": "K. Bryan Reeves, et ux",
+   "kind": "Assign of Lease",
+   "inst_date": "10 9 90",
+   "file_date": "10 23 90",
+   "file_time": "",
+   "book": "323",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holly Petroleum, Inc.",
+   "grantor": "K. Bryan Reeves, et ux",
+   "kind": "Assign of Lease",
+   "inst_date": "10 9 90",
+   "file_date": "10 23 90",
+   "file_time": "",
+   "book": "323",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holly Petroleum, Inc. et al",
+   "grantor": "Holly Petroleum Inc, et al",
+   "kind": "Amended Assign ORRoy",
+   "inst_date": "4 11 90",
+   "file_date": "10 23 90",
+   "file_time": "",
+   "book": "323",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hallwood G.P. Inc, G.P., etal",
+   "grantor": "Enron Nominee Partnership Co, etal",
+   "kind": "Assign & BOS",
+   "inst_date": "9 1 90",
+   "file_date": "10 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Holding Corp.",
+   "grantor": "Darrell Jenson",
+   "kind": "General Release of Damages",
+   "inst_date": "10 8 90",
+   "file_date": "10 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Holding Corp.",
+   "grantor": "Glenda L. Tanner",
+   "kind": "Assign.",
+   "inst_date": "10 1 90",
+   "file_date": "11 8 90",
+   "file_time": "",
+   "book": "324",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanna oil properties Inc, etal",
+   "grantor": "Prudential-Bache Energy Production Inc, etal",
+   "kind": "Deed assign etc",
+   "inst_date": "11 1 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanna oil Properties Inc, etal",
+   "grantor": "Prudential Bache Energy Income Prod. Partnership PYP-20, etal",
+   "kind": "Deed assign etc",
+   "inst_date": "11 1 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Holding Corporation",
+   "grantor": "Mrs. Irene Hogue",
+   "kind": "General Release of Damages",
+   "inst_date": "10 24 90",
+   "file_date": "11 27 90",
+   "file_time": "",
+   "book": "324",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamman Oil & Refining Co. etal",
+   "grantor": "Midland Oil & Gas, Inc.",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "12 7 90",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard Energy Partners, L.P.",
+   "grantor": "First Interstate Bank Albuquerque",
+   "kind": "Rel Mortgage",
+   "inst_date": "11 27 90",
+   "file_date": "12 20 90",
+   "file_time": "",
+   "book": "325",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil Pipeline Division, etal",
+   "grantor": "Enron Oil Pipeline Co, etal",
+   "kind": "Assign.",
+   "inst_date": "12 15 90",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "325",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Pipe Line Co, etal",
+   "grantor": "Enron Oil Pipeline Co, etal",
+   "kind": "Assign.",
+   "inst_date": "12 15 90",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "325",
+   "page": "661",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 105 at top right. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land (See Record, put in remarks) and No. of Acres (blank). Remainder of page blank. No time of filing column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1645,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 311,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Turner, Geo. S.",
+   "grantor": "J. G. Sprowls et ux",
+   "kind": "O+G Lease",
+   "inst_date": "3 26 47",
+   "file_date": "3 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "508-511",
+   "remarks": "N1/2 + SE 1/4 Sec 18, Blk 36, T&P Ry Co Sur"
+  },
+  {
+   "grantee": "Turner, Geo. S.",
+   "grantor": "G. T. Hall et ux",
+   "kind": "O+G Lease",
+   "inst_date": "2 28 47",
+   "file_date": "3 28 47",
+   "file_time": "",
+   "book": "12",
+   "page": "511-515",
+   "remarks": ""
+  },
+  {
+   "grantee": "Turner, Geo. S.",
+   "grantor": "G. T. Hall et ux",
+   "kind": "O+G Lease",
+   "inst_date": "2 28 47",
+   "file_date": "3 28 47",
+   "file_time": "",
+   "book": "12",
+   "page": "515-519",
+   "remarks": ""
+  },
+  {
+   "grantee": "Turner, Geo. S.",
+   "grantor": "John M. Fitzgerald",
+   "kind": "assign O+G Lease",
+   "inst_date": "2 12 47",
+   "file_date": "4 3 47",
+   "file_time": "",
+   "book": "12",
+   "page": "529-530",
+   "remarks": ""
+  },
+  {
+   "grantee": "Turner, Geo. S.",
+   "grantor": "John M. Fitzgerald",
+   "kind": "assign O+G Lease",
+   "inst_date": "2 12 47",
+   "file_date": "4 9 47",
+   "file_time": "",
+   "book": "12",
+   "page": "546-547",
+   "remarks": "NE/4 Sec 17, Blk 36, Twp 2-N, T&P Ry Co Sur"
+  },
+  {
+   "grantee": "Turner, Edward J.",
+   "grantor": "Seaboard Oil Co.",
+   "kind": "Rel O+G",
+   "inst_date": "12 31 46",
+   "file_date": "4 18 47",
+   "file_time": "",
+   "book": "12",
+   "page": "561",
+   "remarks": "W. 200 a N/2 Sec 1, Blk 36, Twp 3-N, T&P Ry Co Sur"
+  },
+  {
+   "grantee": "Turner, Jack et ux",
+   "grantor": "J. P. Hillger et ux",
+   "kind": "W.D.",
+   "inst_date": "5 26 47",
+   "file_date": "5 31 47",
+   "file_time": "",
+   "book": "53",
+   "page": "153-5",
+   "remarks": "Part Sec 22, Blk 36, Twp 1-N, 1 acre"
+  },
+  {
+   "grantee": "Turner, John Willard",
+   "grantor": "John Atchison",
+   "kind": "Rel",
+   "inst_date": "6 7 47",
+   "file_date": "6 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "175",
+   "remarks": "Lots 9+10, Blk 64, Stanton"
+  },
+  {
+   "grantee": "Turner, Alton Eugene et ux",
+   "grantor": "Owen L. Ingram et ux",
+   "kind": "W.D.",
+   "inst_date": "10 13 47",
+   "file_date": "10 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "137-8",
+   "remarks": "Lots 8,9,10 B12 Stanton"
+  },
+  {
+   "grantee": "Trustee Gen. Council of Assembly of God",
+   "grantor": "A. S. Brown et ux",
+   "kind": "Cor W.D.",
+   "inst_date": "4 7 47",
+   "file_date": "9 2 47",
+   "file_time": "",
+   "book": "53",
+   "page": "321",
+   "remarks": "Field notes NW/4 Sec 5, Blk 54, Twp 2-N"
+  },
+  {
+   "grantee": "Tunnell, J. S.",
+   "grantor": "Paul R. King, Leo W. King",
+   "kind": "Bil VL",
+   "inst_date": "11 3 47",
+   "file_date": "11 24 47",
+   "file_time": "",
+   "book": "54",
+   "page": "183",
+   "remarks": "SW/2 of Sec 34, Blk 35, T-2-N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas (The Dorsey Co., Dallas). Handwritten; several readings uncertain (kinds, the 'Surname' of Turner, Alton Eugene). Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1364,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

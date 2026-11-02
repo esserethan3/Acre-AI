@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 397,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Viau, et al, Monette Cox",
+   "grantor": "Mary Ella Cox",
+   "kind": "Gift Deed",
+   "inst_date": "2 10 69",
+   "file_date": "2 13 69",
+   "file_time": "",
+   "book": "118",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux, Clemente M.",
+   "grantor": "R.D. + John M. Burleson",
+   "kind": "W.D.",
+   "inst_date": "6 1 65",
+   "file_date": "2 18 69",
+   "file_time": "",
+   "book": "118",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villarreal, et ux, Juan Antonio",
+   "grantor": "Nellie Rozella Schlebury, et al",
+   "kind": "W.D.",
+   "inst_date": "5 7 69",
+   "file_date": "7 22 69",
+   "file_time": "",
+   "book": "120",
+   "page": "548",
+   "remarks": "Lot 11, Blk. 30, OT Stanton"
+  },
+  {
+   "grantee": "Viney, Ralph H.",
+   "grantor": "Wichita Resources Co. LTD",
+   "kind": "Assign.",
+   "inst_date": "7 23 70",
+   "file_date": "7 27 70",
+   "file_time": "",
+   "book": "128",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Viney, Ralph H.",
+   "grantor": "Wichita Resources 69 LTD",
+   "kind": "Assign.",
+   "inst_date": "7 23 70",
+   "file_date": "7 27 70",
+   "file_time": "",
+   "book": "128",
+   "page": "206",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Viney, et al, Ralph H.",
+   "grantor": "Wichita Resources 69 LTD, et al",
+   "kind": "Assign.",
+   "inst_date": "7 23 70",
+   "file_date": "8 10 70",
+   "file_time": "",
+   "book": "128",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux, Rodolfo",
+   "grantor": "John M. Burleson",
+   "kind": "W.D.",
+   "inst_date": "8 25 70",
+   "file_date": "8 28 70",
+   "file_time": "",
+   "book": "129",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Venable, R. H., Decd.",
+   "grantor": "Estate of",
+   "kind": "Probate Proceed.",
+   "inst_date": "4 21 67",
+   "file_date": "8 31 70",
+   "file_time": "",
+   "book": "129",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vlamidas, et al, Peggy Ellis",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Division of Unit",
+   "inst_date": "6 15 71",
+   "file_date": "6 15 71",
+   "file_time": "",
+   "book": "137",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, R.C., Jr.",
+   "grantor": "Roy R. McKee",
+   "kind": "Release of Lien",
+   "inst_date": "7 6 71",
+   "file_date": "8 2 71",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Viau, et al, Monette",
+   "grantor": "Dodo Rene Hulsey, et al",
+   "kind": "Stipulation of Interest",
+   "inst_date": "8 - 71",
+   "file_date": "9 24 71",
+   "file_time": "",
+   "book": "139",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Viau, et al, Monette",
+   "grantor": "Mary Ella Cox",
+   "kind": "Deed",
+   "inst_date": "9 3 71",
+   "file_date": "9 24 71",
+   "file_time": "",
+   "book": "139",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux, Domingo",
+   "grantor": "John M. Burleson",
+   "kind": "W.D.",
+   "inst_date": "8 2 72",
+   "file_date": "9 15 72",
+   "file_time": "",
+   "book": "145",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vinson, et al, Martha",
+   "grantor": "J.B. McReynolds, Jr., et al",
+   "kind": "Agreement + Trust",
+   "inst_date": "9 23 72",
+   "file_date": "9 23 72",
+   "file_time": "",
+   "book": "145",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux, Manuel",
+   "grantor": "Henry Louder, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 7 73",
+   "file_date": "2 9 73",
+   "file_time": "",
+   "book": "146",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernon, Grace Marie",
+   "grantor": "Ernest Martin Vernon, Jr. (dec)",
+   "kind": "W.D.",
+   "inst_date": "4 6 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernon, et al, Ernest Martin, Jr.",
+   "grantor": "Grace Marie Vernon, et al",
+   "kind": "Settlement Agree.",
+   "inst_date": "4 7 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernon, et al, Jack Bradley",
+   "grantor": "Grace Marie Vernon, et al",
+   "kind": "Settlement Agree.",
+   "inst_date": "4 7 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernon, et al, Grace Marie",
+   "grantor": "Grace Marie Vernon, et al",
+   "kind": "Settlement Agree.",
+   "inst_date": "4 7 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernon, et al, Ernest Martin, Decd.",
+   "grantor": "Grace Marie Vernon, et al",
+   "kind": "Settlement Agree.",
+   "inst_date": "4 7 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vlack, William R.",
+   "grantor": "Edward J. Tehrs, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 27 73",
+   "file_date": "8 9 73",
+   "file_time": "",
+   "book": "149",
+   "page": "173",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 45 of Reverse General Index to Deeds, Martin County, Texas; grantee section V (Vi-Vl). Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2163,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

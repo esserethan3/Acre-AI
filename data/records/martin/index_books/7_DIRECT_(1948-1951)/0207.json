@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 207,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Placid Oil Co.",
+   "grantor": "Mims, et ux, Ernest",
+   "kind": "Oil ML",
+   "inst_date": "4 16 48",
+   "file_date": "4 21 48",
+   "file_time": "",
+   "book": "13",
+   "page": "586",
+   "remarks": "SW/4 Sec 40 & SE/4 Sec. 44 - Blk 36 - T1N"
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Minton, George C.",
+   "kind": "O&G+ML",
+   "inst_date": "12 7 48",
+   "file_date": "3 18 49",
+   "file_time": "",
+   "book": "16",
+   "page": "20",
+   "remarks": "SW/4 Sec 44, Blk 36, T1N. 160 acres"
+  },
+  {
+   "grantee": "Jack M. Hankins, et al",
+   "grantor": "Mims, et ux, J. T.",
+   "kind": "\"",
+   "inst_date": "1 17 50",
+   "file_date": "3 2 50",
+   "file_time": "",
+   "book": "17",
+   "page": "443",
+   "remarks": "Pts of Sec. 34 & 18 both in Blk 35, T-1-N; 379 1/2 acres"
+  },
+  {
+   "grantee": "Edward C. Lawson",
+   "grantor": "Mims, Maurine",
+   "kind": "Roy D.",
+   "inst_date": "5 16 50",
+   "file_date": "5 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "220",
+   "remarks": "Sec 10, B-38, T-1N; 652.5 acres"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Mims, et ux, Earnest",
+   "kind": "Roy D.",
+   "inst_date": "8 9 51",
+   "file_date": "8 22 51",
+   "file_time": "",
+   "book": "64",
+   "page": "21",
+   "remarks": "SE/4, Sec 44, B-36, T-1N"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Mims, et ux, Earnest",
+   "kind": "Roy D.",
+   "inst_date": "8 9 51",
+   "file_date": "8 22 51",
+   "file_time": "",
+   "book": "64",
+   "page": "23",
+   "remarks": "SW/4, Sec 40, B-36, T-1N"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Mims, et ux, Earnest",
+   "kind": "Roy D.",
+   "inst_date": "8 9 51",
+   "file_date": "8 22 51",
+   "file_time": "",
+   "book": "64",
+   "page": "25",
+   "remarks": "NE/4, Sec 44, B-36, T-1N"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres. No time of filing column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 874,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

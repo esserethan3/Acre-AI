@@ -1,0 +1,16 @@
+{
+ "source": "EPA Green Book, Current Nonattainment Counties for All Criteria Pollutants (www3.epa.gov/airquality/greenbook/ancl.html), Texas rows, on Census TIGER county boundaries \u2014 public domain",
+ "archived": [
+  "greenbook_ancl_2026-09-02.html"
+ ],
+ "fields": {
+  "POLLUTANT": "what is out of attainment",
+  "STANDARD": "which NAAQS",
+  "AREA": "EPA's area name",
+  "CLASS": "Marginal/Moderate/Serious/Severe/Extreme, where classified",
+  "PART": "true where only part of the county is designated"
+ },
+ "note": "inside one, a NEW MAJOR SOURCE needs offsets and LAER under nonattainment NSR, with the major-source threshold falling by classification \u2014 a permitting cost, not a prohibition, and whether it applies depends on the project's own emissions",
+ "retrieved": "2026-09-02",
+ "features": 44
+}

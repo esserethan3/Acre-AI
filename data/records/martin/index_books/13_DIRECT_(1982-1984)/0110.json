@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 110,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "E M Gorence",
+   "grantor": "Edmonson, Joe S.",
+   "kind": "Assign Q/K",
+   "inst_date": "11 1 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "493",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "J M Huber Corp.",
+   "grantor": "Echols, et al, Carson",
+   "kind": "OG+M",
+   "inst_date": "11 7 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "584",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "J. M. Huber Corp.",
+   "grantor": "Echols, et al, Donnell",
+   "kind": "OG+M",
+   "inst_date": "11 7 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "584",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds \u2014 Martin County, Texas. Page number 1 at top left. Index tab letters (E) at the right edge. The page has no filing time column. A small stray mark near the middle left is not an entry. Handwriting is hard to read, so some names are uncertain: Edmonson, Gorence, Echols.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 412,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

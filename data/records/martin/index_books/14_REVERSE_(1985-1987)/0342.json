@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 342,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Purvis, James H.",
+   "grantor": "Wee Oil Co.",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "12 1 84",
+   "file_date": "1 21 85",
+   "file_time": "",
+   "book": "250",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, J. N.",
+   "grantor": "Charles C. Nicolette, M.D.",
+   "kind": "assign",
+   "inst_date": "11 22 85",
+   "file_date": "12 4 85",
+   "file_time": "",
+   "book": "265",
+   "page": "534",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, J. N.",
+   "grantor": "PetroTex, Inc., et al",
+   "kind": "assign",
+   "inst_date": "1 1 86",
+   "file_date": "2 13 86",
+   "file_time": "",
+   "book": "269",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, J. N.",
+   "grantor": "Hanover Petroleum Corp., et al",
+   "kind": "amend O&GL",
+   "inst_date": "5 29 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, J. N.",
+   "grantor": "Henry Holding Corp., et al",
+   "kind": "assign O&GL",
+   "inst_date": "5 26 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "410",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, James Ruben",
+   "grantor": "J. H. Purvis, et al",
+   "kind": "assign & convey",
+   "inst_date": "10 31 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, Wendy Kim",
+   "grantor": "J. H. Purvis, et al",
+   "kind": "assign & convey",
+   "inst_date": "10 31 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, Sara Lyn",
+   "grantor": "J. H. Purvis, et al",
+   "kind": "assign & convey",
+   "inst_date": "10 31 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, Susannah Margaret",
+   "grantor": "J. H. Purvis, et al",
+   "kind": "assign & convey",
+   "inst_date": "10 31 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "259",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 83, Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No hour/min columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 960,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015m98jDWPYH7Rc4EeZE1Cxt"
+ },
+ "read": "2026-10-15 14:01"
+}

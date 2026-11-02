@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 400,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tidwell, Roy M.",
+   "grantor": "Lee Roy Tidwell, etux",
+   "kind": "W. D.",
+   "inst_date": "4 2 76",
+   "file_date": "4 5 76",
+   "file_time": "",
+   "book": "167",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teague, G. W.",
+   "grantor": "Borden County, Texas, by County Judge",
+   "kind": "Release",
+   "inst_date": "4 12 76",
+   "file_date": "4 16 76",
+   "file_time": "",
+   "book": "167",
+   "page": "324",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timberlake, etal, Dale R.",
+   "grantor": "Parker & Parsley, a Partnership, etal",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 1 76",
+   "file_date": "7 8 76",
+   "file_time": "",
+   "book": "168",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timberlake, etal, Fred H.",
+   "grantor": "Cecil Miller",
+   "kind": "Rel. of Lien",
+   "inst_date": "1 21 77",
+   "file_date": "1 25 77",
+   "file_time": "",
+   "book": "171",
+   "page": "800",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teague, etux, G. W.",
+   "grantor": "Texaco, Inc.",
+   "kind": "Release",
+   "inst_date": "8 21 59",
+   "file_date": "4 29 77",
+   "file_time": "",
+   "book": "173",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tillett, etal, W. C.",
+   "grantor": "Miller Exploration Company",
+   "kind": "Assign.",
+   "inst_date": "5 25 77",
+   "file_date": "5 26 77",
+   "file_time": "",
+   "book": "173",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tillett, etal, W. C.",
+   "grantor": "Miller Exploration Co.",
+   "kind": "Assign.",
+   "inst_date": "5 31 77",
+   "file_date": "6 1 77",
+   "file_time": "",
+   "book": "174",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timberlake, etal, Dale L.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign. of O&G L",
+   "inst_date": "3 1 77",
+   "file_date": "12 21 77",
+   "file_time": "",
+   "book": "176",
+   "page": "600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timberlake, etal, Dale L.",
+   "grantor": "Parker & Parsley, etal",
+   "kind": "Assign. O G & M L",
+   "inst_date": "2 15 78",
+   "file_date": "3 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tillett, etal, Henry A.",
+   "grantor": "Parker & Parsley, etal",
+   "kind": "Assign.",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teague, etal, Larry P. Indiv & Exec., Ind. Exec.",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teague, etal, Est. of Norma P.",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "615",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 29 of Reverse General Index to Deeds, Martin County, Texas. The description column holds 'See Record' on each line. The book on the Timberlake 3/1/77 line has an overwritten digit, read as 176. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1276,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

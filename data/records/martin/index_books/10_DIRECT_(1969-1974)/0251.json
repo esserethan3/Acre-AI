@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 251,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, George H.",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 11 73",
+   "file_time": "",
+   "book": "147",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, Alice",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 11 73",
+   "file_time": "",
+   "book": "147",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, George H.",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, Alice",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, George H.",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, Alice",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, George H.",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, Alice",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, George H.",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, Alice",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, George H.",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Bank of Commerce, Odessa, Texas",
+   "grantor": "Landreth, et al, Alice",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lawson Petroleum Corp.",
+   "grantor": "Lawson, et al, Edward Campbell, Jr.",
+   "kind": "M.D.",
+   "inst_date": "1 1 73",
+   "file_date": "6 8 73",
+   "file_time": "",
+   "book": "148",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lawson Petroleum Corp.",
+   "grantor": "Lawson, et al, Eugene Kistler",
+   "kind": "M.D.",
+   "inst_date": "1 1 73",
+   "file_date": "6 8 73",
+   "file_time": "",
+   "book": "148",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Lawson, Edward Campbell, Dec'd",
+   "kind": "c/c Probate Proceedings",
+   "inst_date": "6 11 73",
+   "file_date": "6 14 73",
+   "file_time": "",
+   "book": "148",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ercell B. Howard, et ux",
+   "grantor": "Lawson, et ux, Hugh H.",
+   "kind": "W.D.",
+   "inst_date": "7 23 73",
+   "file_date": "7 23 73",
+   "file_time": "",
+   "book": "149",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midland Savings Assn.",
+   "grantor": "Lawson, et al, Ed, Trustee",
+   "kind": "Assign of Lien",
+   "inst_date": "7 24 73",
+   "file_date": "8 2 73",
+   "file_time": "",
+   "book": "149",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southwestern Bell Telephone Co.",
+   "grantor": "Lander, et al, Herman W., Jr., Guardian",
+   "kind": "Ease.",
+   "inst_date": "8 21 73",
+   "file_date": "9 11 73",
+   "file_time": "",
+   "book": "149",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John S. Bullard",
+   "grantor": "Larson, Charlotte Hyatt",
+   "kind": "O&G Mx",
+   "inst_date": "11 6 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John S. Bullard",
+   "grantor": "Larson, Charlotte Lois Hyatt",
+   "kind": "Ratif. Agree.",
+   "inst_date": "11 16 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Lankford, Ruth Lillian",
+   "kind": "O&G Mx",
+   "inst_date": "12 18 73",
+   "file_date": "1 10 74",
+   "file_time": "",
+   "book": "151",
+   "page": "279",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 3 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Hand-written entries; no time column filled. Some spellings of grantor names (Larson/Larsom) uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2216,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

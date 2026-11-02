@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 275,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "George A. Moberly",
+   "grantor": "Mapey, et al, Carl L.",
+   "kind": "O&GL",
+   "inst_date": "5 20 69",
+   "file_date": "8 11 69",
+   "file_time": "",
+   "book": "121",
+   "page": "167",
+   "remarks": "SW/4, Sec 9, Blk 37, T-1S, T&P; 160 acres"
+  },
+  {
+   "grantee": "James M. Shaffer, Trustee, et al",
+   "grantor": "Maulden, et al, Bea",
+   "kind": "W.D.",
+   "inst_date": "11 17 69",
+   "file_date": "12 22 69",
+   "file_time": "",
+   "book": "123",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western States Producing",
+   "grantor": "Madson, Gordon C.",
+   "kind": "Assign.",
+   "inst_date": "11 1 68",
+   "file_date": "2 18 70",
+   "file_time": "",
+   "book": "124",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil-Germania Sprayberry Royalty Unit",
+   "grantor": "Madson, et al, John S., Gen. Partner",
+   "kind": "Join to Unit Agr.",
+   "inst_date": "3 6 70",
+   "file_date": "5 7 70",
+   "file_time": "",
+   "book": "126",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gene Mays Oil Company",
+   "grantor": "Mays, et ux, Eugene",
+   "kind": "A.D.",
+   "inst_date": "6 16 69",
+   "file_date": "7 9 70",
+   "file_time": "",
+   "book": "127",
+   "page": "528",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa National Bank, et al",
+   "grantor": "Maxwell, Louise Clayton",
+   "kind": "Rental Div. Order",
+   "inst_date": "6 12 70",
+   "file_date": "9 16 70",
+   "file_time": "",
+   "book": "129",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G.B. Therwhanger, et ux",
+   "grantor": "Mays, et ux, Earl",
+   "kind": "A.D.",
+   "inst_date": "11 20 70",
+   "file_date": "11 30 70",
+   "file_time": "",
+   "book": "131",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George A. Moberly",
+   "grantor": "Mapy, et ux, Carl L.",
+   "kind": "O&G M Lse",
+   "inst_date": "10 8 70",
+   "file_date": "11 23 70",
+   "file_time": "",
+   "book": "131",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D.E. Billings, Trustee",
+   "grantor": "Mays, et ux, Eugene",
+   "kind": "O&G M Lse",
+   "inst_date": "1 14 71",
+   "file_date": "3 9 71",
+   "file_time": "",
+   "book": "134",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald C. Pauley, et ux",
+   "grantor": "Madson, C.L.",
+   "kind": "A.D.",
+   "inst_date": "5 18 71",
+   "file_date": "5 26 71",
+   "file_time": "",
+   "book": "136",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hood & Cockburn, et al",
+   "grantor": "Mayo, Leona Curtis",
+   "kind": "O&G M Lse",
+   "inst_date": "8 18 71",
+   "file_date": "10 18 71",
+   "file_time": "",
+   "book": "139",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Mayo, Leona Curtis, Paid (In Re: Mrs. Maddie Curtis)",
+   "kind": "Affid. of Heirs",
+   "inst_date": "10 21 71",
+   "file_date": "10 26 71",
+   "file_time": "",
+   "book": "139",
+   "page": "846",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hood & Cockburn, et al",
+   "grantor": "Mayo, Leona Curtis",
+   "kind": "Corrected O&G M Lse",
+   "inst_date": "8 18 71",
+   "file_date": "11 9 71",
+   "file_time": "",
+   "book": "140",
+   "page": "181",
+   "remarks": "See Record; Re-"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Mayo, Leona Mae Curtis (In Re: William Norris)",
+   "kind": "Affid. of Heirs",
+   "inst_date": "11 3 71",
+   "file_date": "11 9 71",
+   "file_time": "",
+   "book": "140",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D.E. Billings, Trustee",
+   "grantor": "Mayo, et ux, Eugene",
+   "kind": "Amend. of M&L",
+   "inst_date": "1 10 74",
+   "file_date": "1 14 74",
+   "file_time": "",
+   "book": "151",
+   "page": "349",
+   "remarks": "See Records"
+  },
+  {
+   "grantee": "J.E. Floyd",
+   "grantor": "May, et al, Wayne",
+   "kind": "O&G M Lse",
+   "inst_date": "12 27 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "860",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 25, Direct General Index to Deeds, Martin County, Texas. Grantors in the Ma- section. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1690,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

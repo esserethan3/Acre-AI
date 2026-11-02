@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 6,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Donnell Echols, et ux",
+   "grantor": "Alexander, et al, Ben",
+   "kind": "Cert of Lien",
+   "inst_date": "1 12 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J.C. Durham",
+   "grantor": "Alexander, et al, Ben",
+   "kind": "Cert of Lien",
+   "inst_date": "1 20 81",
+   "file_date": "2 26 81",
+   "file_time": "",
+   "book": "204",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carrell D. Tanner, et ux",
+   "grantor": "Alexander, et al, Ben",
+   "kind": "Cert of Lien",
+   "inst_date": "1 12 81",
+   "file_date": "3 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Alexander, et al, Ben",
+   "kind": "Easem",
+   "inst_date": "6 18 74",
+   "file_date": "4 6 81",
+   "file_time": "",
+   "book": "285",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edgar S. Keefe",
+   "grantor": "Alvis, et al, Est. of Carrie Dick (by Ind. Exec.)",
+   "kind": "Deed",
+   "inst_date": "4 10 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "484",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Alexander, et al, Jack H.",
+   "kind": "Assign OG+M Lse",
+   "inst_date": "6 13 81",
+   "file_date": "7 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "745",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kevy Clay Allred",
+   "grantor": "Allred, Clara E.",
+   "kind": "Gift Deed",
+   "inst_date": "9 1 81",
+   "file_date": "9 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "629",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3. Heading: Direct General Index to Deeds, Martin County, Texas. Description of land column holds 'See Record' on each line. Acres column blank. Book for the Cox easement (285) may be misread (possibly 205). The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 788,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

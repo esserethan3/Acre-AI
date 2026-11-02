@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 151,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martha Kirby",
+   "grantor": "Glasscock, et al, R. E.",
+   "kind": "Royalty Deed",
+   "inst_date": "1 23 87",
+   "file_date": "2 16 87",
+   "file_time": "",
+   "book": "282",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martha Kirby",
+   "grantor": "Glasscock, et al, Connie S.",
+   "kind": "Royalty Deed",
+   "inst_date": "1 23 87",
+   "file_date": "2 16 87",
+   "file_time": "",
+   "book": "282",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources Corp.",
+   "grantor": "Glass, et al, George H.",
+   "kind": "Easement",
+   "inst_date": "2 10 87",
+   "file_date": "3 3 87",
+   "file_time": "",
+   "book": "282",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dale W. Buckrick, et al",
+   "grantor": "Glasscock, et al, R. E.",
+   "kind": "Correction Deed",
+   "inst_date": "2 1 86",
+   "file_date": "3 20 87",
+   "file_time": "",
+   "book": "283",
+   "page": "444",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW, Inc.",
+   "grantor": "Glasscock, et al, R. E.",
+   "kind": "Assign",
+   "inst_date": "3 1 87",
+   "file_date": "3 31 87",
+   "file_time": "",
+   "book": "283",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources Corp.",
+   "grantor": "Glass, et al, George H.",
+   "kind": "Easement",
+   "inst_date": "3 26 87",
+   "file_date": "4 8 87",
+   "file_time": "",
+   "book": "284",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enron Gas Processing Co.",
+   "grantor": "Glaze, et ux, J. L.",
+   "kind": "Pipeline Easement",
+   "inst_date": "3 16 87",
+   "file_date": "4 20 87",
+   "file_time": "",
+   "book": "284",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Iglesia Bautista Calvario",
+   "grantor": "Glenn, et al, O. R., Trustee",
+   "kind": "Deed",
+   "inst_date": "4 28 87",
+   "file_date": "4 29 87",
+   "file_time": "",
+   "book": "284",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stanley I. Glickman, et al",
+   "grantor": "Glickman, Stanley I.",
+   "kind": "Assign",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stanley I. Glickman, et al",
+   "grantor": "Glickman, Stanley I.",
+   "kind": "Assign",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Glasscock, et al, Fannie Kate Co. Trustee",
+   "kind": "Pole Line R/Way",
+   "inst_date": "12 12 86",
+   "file_date": "5 5 87",
+   "file_time": "",
+   "book": "284",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Glasscock, et al, Fannie Kate Co. Trustee",
+   "kind": "Pole Line R/Way",
+   "inst_date": "12 12 86",
+   "file_date": "5 5 87",
+   "file_time": "",
+   "book": "284",
+   "page": "772",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Glasscock, et al, Fannie Kate Co. Trustee",
+   "kind": "Pole Line R/Way",
+   "inst_date": "12 16 86",
+   "file_date": "5 5 87",
+   "file_time": "",
+   "book": "284",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enron Gas Processing Co.",
+   "grantor": "Glass, et al, George H.",
+   "kind": "Pipeline Easement",
+   "inst_date": "6 3 87",
+   "file_date": "6 11 87",
+   "file_time": "",
+   "book": "285",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alvin L. Riddle, et ux",
+   "grantor": "Glyn, et al, George H. Stanton Builders",
+   "kind": "Correction Deed",
+   "inst_date": "8 2 76",
+   "file_date": "6 16 87",
+   "file_time": "",
+   "book": "285",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R X Petroleum Corp.",
+   "grantor": "Glantz, et al, Richard + Tippy",
+   "kind": "Ratification of Lease",
+   "inst_date": "5 5 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "262",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MDI Oil Co.",
+   "grantor": "Glynn, et ux, George D.",
+   "kind": "O,G+M L.",
+   "inst_date": "8 5 87",
+   "file_date": "9 17 87",
+   "file_time": "",
+   "book": "288",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enron Gas Processing Co.",
+   "grantor": "Glass, et al, George H.",
+   "kind": "Pipeline Easement",
+   "inst_date": "9 22 87",
+   "file_date": "12 10 87",
+   "file_time": "",
+   "book": "291",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nettie Millholland Educational Trust Estate",
+   "grantor": "Glaspie, Claude Ray",
+   "kind": "Accep. of Trust",
+   "inst_date": "12 22 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "242",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39; heading 'Direct General Index to Deeds \u2014 Martin County, Texas'. One line (Born, et al, Martha H., u/s/f? to Edgar L. Powell, et al, Lease 6 19 87, filed 6 22 87, book 285 page 748) is marked 'Error' and struck through, so it was omitted. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2050,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017VXVmaj6pb2gcCaUGXDtoJ"
+ },
+ "read": "2026-10-15 04:54"
+}

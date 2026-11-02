@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 323,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Marsls, inc.",
+   "grantor": "Reeves, et al, Roberta Wright",
+   "kind": "O&G L.",
+   "inst_date": "6 26 78",
+   "file_date": "8 14 78",
+   "file_time": "",
+   "book": "180",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul Allen Jones et al",
+   "grantor": "Reed, et al, Olga",
+   "kind": "W.D.",
+   "inst_date": "9 27 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Hiker, et al, Richard A.",
+   "kind": "Partial Rel Dd Lse",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 91 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only three entries; rest of page blank. Some handwriting is uncertain (surnames Reeves/Reed/Hiker, grantee Marsls).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 401,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

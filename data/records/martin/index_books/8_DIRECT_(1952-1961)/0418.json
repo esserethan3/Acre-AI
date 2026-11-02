@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 418,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Floyd L. White, Jr.",
+   "grantor": "True, Jr., Frank L.",
+   "kind": "Cor. W.D.",
+   "inst_date": "1 30 52",
+   "file_date": "2 25 52",
+   "file_time": "",
+   "book": "65",
+   "page": "316",
+   "remarks": "Lot 7, B-1, Clardy addn."
+  },
+  {
+   "grantee": "Continental Natl Bank",
+   "grantor": "True, Jr., Frank L.",
+   "kind": "Assignment",
+   "inst_date": "3 29 52",
+   "file_date": "4 1 52",
+   "file_time": "",
+   "book": "3",
+   "page": "225",
+   "remarks": "Lots 1 & 6, B-5 and Lot 1 & 6, B-6, Clardy addn. M+ML"
+  },
+  {
+   "grantee": "Don McDonald",
+   "grantor": "Tracy, Elmer E.",
+   "kind": "W.D.",
+   "inst_date": "3 26 57",
+   "file_date": "4 8 57",
+   "file_time": "",
+   "book": "75",
+   "page": "305",
+   "remarks": "Lot 5, B-5, Ridgeview addn."
+  },
+  {
+   "grantee": "Harry Billington, et ux",
+   "grantor": "Fowler, et al, G. S.",
+   "kind": "Deed",
+   "inst_date": "11 18 59",
+   "file_date": "11 19 59",
+   "file_time": "",
+   "book": "81",
+   "page": "73",
+   "remarks": "NE/4 Sec. 10, B-36, T-1S"
+  },
+  {
+   "grantee": "Warren W. Shipman, III",
+   "grantor": "Fowler, et al, G. S.",
+   "kind": "O&G ML",
+   "inst_date": "5 17 60",
+   "file_date": "5 24 60",
+   "file_time": "",
+   "book": "82",
+   "page": "105",
+   "remarks": "SE/4 Sec. 10, B-36, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Fowler, et al, G. S.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "2 6 61",
+   "file_date": "3 25 61",
+   "file_time": "",
+   "book": "84",
+   "page": "347",
+   "remarks": "See Contract; E/J"
+  },
+  {
+   "grantee": "G. M. McGarr, et al",
+   "grantor": "Fowler, et al, G. S.",
+   "kind": "Pooling Agreement",
+   "inst_date": "2 27 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "473",
+   "remarks": "See Record; E/J"
+  },
+  {
+   "grantee": "Guy H. Sparks",
+   "grantor": "Frash, et al, Nancy Hargrove, Jr.",
+   "kind": "Q.C. Deed",
+   "inst_date": "2 20 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "504",
+   "remarks": "Lts 10-11, B-86, orig town"
+  },
+  {
+   "grantee": "Texas National Petroleum Co.",
+   "grantor": "Fowler, et al, G. S.",
+   "kind": "Assign.",
+   "inst_date": "1 25 61",
+   "file_date": "8 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennie Lou Overley",
+   "grantor": "Triplett, et al, Ruth Pearl",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 21 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "126",
+   "remarks": "NE/4 Sec 29, B-35, T-2N; et vir"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Trobaugh, Allen K.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "11 16 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "87",
+   "page": "113",
+   "remarks": "NE/4 Sec 27, B-36, T-1S"
+  }
+ ],
+ "notes": "Page numbered 37. Heading: Direct General Index to Deeds, Martin County, Texas. Surname readings uncertain (Tracy/True, Fowler/Fusler, Trobaugh).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1323,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

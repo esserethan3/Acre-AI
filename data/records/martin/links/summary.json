@@ -1,0 +1,30 @@
+{
+ "built": "2026-10-21 17:08",
+ "links": "links-1",
+ "documents": 47143,
+ "citations": {
+  "volume and page: not_read_yet": 86753,
+  "volume and page: other_county": 15069,
+  "instrument number: not_located": 27608,
+  "volume and page: resolved": 21955,
+  "volume and page: not_delivered": 10176,
+  "volume and page: page_not_found": 1326,
+  "instrument number: resolved": 1971
+ },
+ "tract_links": {
+  "candidate": 48599,
+  "same_survey_only": 71411,
+  "corroborated": 28495,
+  "names_only": 62603,
+  "conflict": 1424
+ },
+ "review_queue": {
+  "possible instrument without an index entry": 3464,
+  "instrument boundary uncertain": 40,
+  "citation not found in a volume read": 1326,
+  "tract link: conflict": 1424
+ },
+ "tracts_considered": 460,
+ "tract_links_kept_from_last_run": false,
+ "note": "links from the instruments read so far; a tract link is a lead with its evidence, not a title finding"
+}

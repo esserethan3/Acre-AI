@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 456,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Midas Energy, Inc.",
+   "grantor": "York, F R",
+   "kind": "Assign. Entire Lease",
+   "inst_date": "10 25 79",
+   "file_date": "6 23 82",
+   "file_time": "",
+   "book": "218",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laverne Hopper, et al",
+   "grantor": "Young, et ux, J. 2, Sr.",
+   "kind": "Gift Deed",
+   "inst_date": "8 19 82",
+   "file_date": "8 19 82",
+   "file_time": "",
+   "book": "219",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laverne Hopper",
+   "grantor": "Young, Wilma N.",
+   "kind": "P/A",
+   "inst_date": "8 19 82",
+   "file_date": "8 19 82",
+   "file_time": "",
+   "book": "219",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laverne Hopper",
+   "grantor": "Young, J. 2, Sr.",
+   "kind": "P/A",
+   "inst_date": "8 19 82",
+   "file_date": "8 19 82",
+   "file_time": "",
+   "book": "219",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Young, In Re: Est of Olivia, Decd.",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "9 29 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "134",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph Young",
+   "grantor": "Young, et al, Joseph III",
+   "kind": "Gift Deed",
+   "inst_date": "9 27 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "136",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph Young",
+   "grantor": "Young, et al, Jo Lynn",
+   "kind": "Gift Deed",
+   "inst_date": "9 27 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "136",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph Young",
+   "grantor": "Young, et al, Jennifer",
+   "kind": "Gift Deed",
+   "inst_date": "9 27 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "136",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph Young",
+   "grantor": "Young, et al, Jeffrey",
+   "kind": "Gift Deed",
+   "inst_date": "9 27 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "136",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph Young",
+   "grantor": "Young, et al, Bertina Denise",
+   "kind": "Gift Deed",
+   "inst_date": "9 27 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "136",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lester Ray Smith, etux",
+   "grantor": "Young, Joseph",
+   "kind": "W.D.",
+   "inst_date": "9 15 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norma Jean Yost, et al",
+   "grantor": "Yost, et al, Norma Jean",
+   "kind": "Assign. O&G L.",
+   "inst_date": "12 2 82",
+   "file_date": "1 10 83",
+   "file_time": "",
+   "book": "223",
+   "page": "655",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 73. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Remaining lines blank. The kind on the last row is hard to read (possibly 'Assign. O&G L.').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1209,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fch1FgRJU8fAhKNTckiXW8"
+ },
+ "read": "2026-10-15 05:15"
+}

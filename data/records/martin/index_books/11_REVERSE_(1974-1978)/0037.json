@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 37,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Blokney, William Lester, dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "11 8 78",
+   "file_date": "12 19 96",
+   "file_time": "",
+   "book": "182",
+   "page": "797",
+   "remarks": "See Record (description of land column)"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 21 at top right. Only one line has an entry; all other lines are blank. The grantee given name is hard to read ('William Lester, dec'd' is a best guess). The year in the instrument date is hard to read, and the book and page are best guesses. There is no filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 232,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

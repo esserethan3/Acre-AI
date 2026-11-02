@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 298,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zimmerman, et al, N. S.",
+   "grantor": "Amoco Production Co.",
+   "kind": "P/A",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zimmerman, et al, M.",
+   "grantor": "Amoco Production Co.",
+   "kind": "P/A",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zirk, et al, Lynn S.",
+   "grantor": "Southwestern Bell Telephone Co.",
+   "kind": "Spec. W.D.",
+   "inst_date": "10 9 91",
+   "file_date": "3 12 92",
+   "file_time": "",
+   "book": "15",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zupan, et al, D. J., Trustee",
+   "grantor": "Samson Operating Co. L.P., et al",
+   "kind": "4th Suppl. Mtg., etc.",
+   "inst_date": "3 9 92",
+   "file_date": "8 31 92",
+   "file_time": "",
+   "book": "21",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zugg, et ux, John Day, III",
+   "grantor": "Carolyn J. Barnes aka Carolyn Jo Barnes",
+   "kind": "W.D.",
+   "inst_date": "10 15 92",
+   "file_date": "10 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "83",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee surnames beginning Z. Description of land column reads 'See Record' on each line. Remaining lines blank. Handwritten; some readings (Zimmerman, Samson) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 627,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 269,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Messman, et ux, Raymond A.",
+   "grantor": "RAM Exploration Co.",
+   "kind": "Assign.",
+   "inst_date": "12 3 92",
+   "file_date": "4 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Messman, et al, Raymond A. (Mr)",
+   "grantor": "Robert M. Lutz, et ux",
+   "kind": "Release Sec. Agrmt.",
+   "inst_date": "6 1 77",
+   "file_date": "4 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myers, et al, William R.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "5 9 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "674",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michaels, et al, Carol B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "6 6 78",
+   "file_date": "6 16 78",
+   "file_time": "",
+   "book": "179",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, Harry L.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial assign. of Lse.",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myers, et al, Dr. William R.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial assign. of Lse.",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 43 (next sheet 45 visible). Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten; Description of Land column reads 'See Record'. Acres column blank. No file time column. Some readings uncertain (surname Messman/Messmon, instrument kinds).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 725,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 143,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nat Broadway, et ux",
+   "grantor": "Gates, et ux, Glenn D.",
+   "kind": "Partial Release of Lien",
+   "inst_date": "7 18 85",
+   "file_date": "7 15 85",
+   "file_time": "",
+   "book": "259",
+   "page": "456",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southwest Exteriors Inc, et al",
+   "grantor": "Garza, et al, Johnny D.",
+   "kind": "Contract for labor materials",
+   "inst_date": "6 27 85",
+   "file_date": "7 22 85",
+   "file_time": "",
+   "book": "9",
+   "page": "417",
+   "remarks": "See Record; book appears as 'm m 9'"
+  },
+  {
+   "grantee": "Weldon A. Linsey, Ind + Trustee",
+   "grantor": "Garrett, et al, Dorothy, Ind + Trustee",
+   "kind": "C/C Judgment",
+   "inst_date": "7 16 85",
+   "file_date": "7 31 85",
+   "file_time": "",
+   "book": "260",
+   "page": "239",
+   "remarks": "See Record; vs"
+  },
+  {
+   "grantee": "Weldon A. Linsey, Ind + Trustee",
+   "grantor": "Garrett Trust, Dorothy Ann, et al vs.",
+   "kind": "C/C Judgment",
+   "inst_date": "7 16 85",
+   "file_date": "7 31 85",
+   "file_time": "",
+   "book": "260",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weldon A. Linsey, Ind + Trustee",
+   "grantor": "Garrett Trust, Melinda Sue, et al vs.",
+   "kind": "C/C Judgment",
+   "inst_date": "7 16 85",
+   "file_date": "7 31 85",
+   "file_time": "",
+   "book": "260",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fara Operating Co.",
+   "grantor": "Garber, Dennis",
+   "kind": "Assign.",
+   "inst_date": "7 1 86",
+   "file_date": "7 2 86",
+   "file_time": "",
+   "book": "274",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nathaniel Broadway, et ux",
+   "grantor": "Gates, et ux, Glenn E.",
+   "kind": "Release of Lien",
+   "inst_date": "1 9 87",
+   "file_date": "1 9 87",
+   "file_time": "",
+   "book": "280",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co.",
+   "grantor": "Garrett, et vir, Eleanor",
+   "kind": "Ratif. + Contract O/G",
+   "inst_date": "12 23 86",
+   "file_date": "1 26 87",
+   "file_time": "",
+   "book": "281",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sam Foreman, et ux",
+   "grantor": "Gaskins, Flossie",
+   "kind": "Ratif.",
+   "inst_date": "2 4 87",
+   "file_date": "3 3 87",
+   "file_time": "",
+   "book": "282",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert De La Rosa, et ux",
+   "grantor": "Garza, et ux, Adolph",
+   "kind": "W.D.",
+   "inst_date": "4 1 87",
+   "file_date": "4 1 87",
+   "file_time": "",
+   "book": "283",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellen Clayton Garwood",
+   "grantor": "Garwood, et al, William L., Jr., Trustee",
+   "kind": "Assign.",
+   "inst_date": "3 2 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellen Clayton Garwood",
+   "grantor": "Garwood Trust, et al, Ellen Clayton",
+   "kind": "Assign.",
+   "inst_date": "3 2 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellen Clayton Garwood",
+   "grantor": "Garwood, et al, Susan Clayton, Trustee",
+   "kind": "Assign.",
+   "inst_date": "3 2 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp",
+   "grantor": "Garland, et al, William M.",
+   "kind": "Assign. of Oil + Gas Lse",
+   "inst_date": "7 1 87",
+   "file_date": "8 3 87",
+   "file_time": "",
+   "book": "287",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp",
+   "grantor": "Garland, et al, Mary Lillian",
+   "kind": "Assign. of Oil + Gas Lse",
+   "inst_date": "7 1 87",
+   "file_date": "8 3 87",
+   "file_time": "",
+   "book": "287",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Garcia, et al, Enriquez (In Re: Est. of Alfonso G. Garcia, Decd)",
+   "kind": "Affd. of Heirship",
+   "inst_date": "11 18 87",
+   "file_date": "11 18 87",
+   "file_time": "",
+   "book": "290",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "In Re: Est. of Alfonso G. Garcia, Decd",
+   "kind": "Affd. of Heirship",
+   "inst_date": "11 18 87",
+   "file_date": "11 18 87",
+   "file_time": "",
+   "book": "290",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prosula Garcia (aka Prosula R Garcia)",
+   "grantor": "Garcia, Enriquez G.",
+   "kind": "W.D.",
+   "inst_date": "11 18 87",
+   "file_date": "11 18 87",
+   "file_time": "",
+   "book": "290",
+   "page": "440",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 33, Direct General Index to Deeds, Martin County, Texas. Handwritten; no filing time column. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1981,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JpBmkcJ1wXa8SzzDYpEbGu"
+ },
+ "read": "2026-10-15 06:02"
+}

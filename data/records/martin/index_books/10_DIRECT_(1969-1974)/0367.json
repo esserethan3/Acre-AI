@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 367,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Reeves, et al, Roberta Wright",
+   "kind": "OE Dd",
+   "inst_date": "5 11 72",
+   "file_date": "6 9 72",
+   "file_time": "",
+   "book": "143",
+   "page": "948",
+   "remarks": "See Record; Grantor annotated: Indiv., Agent, Atty-in-fact"
+  },
+  {
+   "grantee": "Shelly Oil Company",
+   "grantor": "Reeves, et al, Roberta Wright",
+   "kind": "R/W Agree.",
+   "inst_date": "6 9 72",
+   "file_date": "7 13 72",
+   "file_time": "",
+   "book": "144",
+   "page": "373",
+   "remarks": "See Record; Grantor annotated: Indiv., Agent, Atty-in-fact"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Richards, et al, D. E.",
+   "kind": "Ease.",
+   "inst_date": "6 14 72",
+   "file_date": "7 17 72",
+   "file_time": "",
+   "book": "144",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Richards, et al, Della",
+   "kind": "Ease.",
+   "inst_date": "6 14 72",
+   "file_date": "7 17 72",
+   "file_time": "",
+   "book": "144",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Richards, D. E.",
+   "kind": "R/W Grant",
+   "inst_date": "9 20 72",
+   "file_date": "10 4 72",
+   "file_time": "",
+   "book": "145",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Richards, D. E.",
+   "kind": "R/W Grant",
+   "inst_date": "10 21 72",
+   "file_date": "11 30 72",
+   "file_time": "",
+   "book": "145",
+   "page": "1007",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. Alan Reed, Trustee, et al",
+   "grantor": "Reed, et al, Will of H. H. Reed, by Trustee",
+   "kind": "Deed & Convey.",
+   "inst_date": "1 1 73",
+   "file_date": "1 9 73",
+   "file_time": "",
+   "book": "146",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Reed, Horace Earl Reed",
+   "kind": "Authent. Copy Prob.",
+   "inst_date": "9 27 72",
+   "file_date": "1 23 73",
+   "file_time": "",
+   "book": "146",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "May A. Richards",
+   "grantor": "Richards, et ux, E. E.",
+   "kind": "W.D.",
+   "inst_date": "2 15 73",
+   "file_date": "2 16 73",
+   "file_time": "",
+   "book": "146",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Richards, D. E.",
+   "kind": "Easement",
+   "inst_date": "2 22 73",
+   "file_date": "3 30 73",
+   "file_time": "",
+   "book": "147",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Rees, et al, Thomas L., Exc.",
+   "kind": "Easement",
+   "inst_date": "3 30 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "92",
+   "remarks": "See Record; annotated Ind. Co-"
+  },
+  {
+   "grantee": "Forrest Armstrong, et al",
+   "grantor": "Reed, et ux, Dewey S.",
+   "kind": "M D",
+   "inst_date": "6 11 73",
+   "file_date": "6 12 73",
+   "file_time": "",
+   "book": "148",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North American Resources Corp.",
+   "grantor": "Reese, et al, Donald R.",
+   "kind": "OG+ML",
+   "inst_date": "3 8 73",
+   "file_date": "6 22 72",
+   "file_time": "",
+   "book": "148",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North American Resources Corp.",
+   "grantor": "Reese, et al, Joe Bob",
+   "kind": "OG+ML",
+   "inst_date": "3 8 73",
+   "file_date": "6 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenberger, Inc., et al",
+   "grantor": "Rice, Joseph Edward",
+   "kind": "Rental Division Order",
+   "inst_date": "8 21 73",
+   "file_date": "9 6 73",
+   "file_time": "",
+   "book": "149",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenberger, Inc., et al",
+   "grantor": "Rice, Robert Franklin",
+   "kind": "Rental D.O.",
+   "inst_date": "7 31 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Co-op Inc.",
+   "grantor": "Richards, D. E.",
+   "kind": "Ease & R/W",
+   "inst_date": "9 17 73",
+   "file_date": "9 20 73",
+   "file_time": "",
+   "book": "149",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allan Tucker",
+   "grantor": "Rice, et al, Joseph E., Power of attorney",
+   "kind": "Quit Claim Deed",
+   "inst_date": "10 12 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B&S Lumber Company, Inc., et al",
+   "grantor": "Richards, et al, E. L.",
+   "kind": "M&ML",
+   "inst_date": "11 1 73",
+   "file_date": "11 30 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl Reed, et al",
+   "grantor": "Reed, L. C.",
+   "kind": "Deed of Conveyance",
+   "inst_date": "1 1 74",
+   "file_date": "12 7 73",
+   "file_time": "",
+   "book": "150",
+   "page": "703",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Richards, E. E.",
+   "kind": "R/W Grant",
+   "inst_date": "9 29 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "853",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 91 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor names in R section (Ree-Ric). Description column 'See Record' on all rows. Bottom of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2176,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

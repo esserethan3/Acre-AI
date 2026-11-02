@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 496,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wynne, etal Howell Smith, Trust",
+   "grantor": "Interfirst Bank Dallas N.A. etal",
+   "kind": "Revocation of Stipulation",
+   "inst_date": "12 18 84",
+   "file_date": "1 7 85",
+   "file_time": "",
+   "book": "250",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal Shirley B.",
+   "grantor": "Jane Barner Ramsland, Trustee",
+   "kind": "Examination of Trust & Conveyance to Acquisition",
+   "inst_date": "12 1 55",
+   "file_date": "1 23 86",
+   "file_time": "",
+   "book": "269",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal Sleepy",
+   "grantor": "J.C. Barner Jr. Trustee etal",
+   "kind": "Dist Deed",
+   "inst_date": "6 16 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal Shirley Ann",
+   "grantor": "J.C. Barner Jr. Trustee etal",
+   "kind": "Dist Deed",
+   "inst_date": "6 16 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal C. F.",
+   "grantor": "J.C. Barner Jr. Trustee etal",
+   "kind": "Dist Deed",
+   "inst_date": "6 16 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal Adrienne Suzanne",
+   "grantor": "J.C. Barner Jr. Trustee etal",
+   "kind": "Dist Deed",
+   "inst_date": "6 16 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal Adrienne Suzanne",
+   "grantor": "R. J. Ramsland etal",
+   "kind": "Gift Convey",
+   "inst_date": "7 22 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal Sleepy",
+   "grantor": "J.C. Barner, Jr., Trustee, etal",
+   "kind": "Dist. Deed",
+   "inst_date": "6 16 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "689",
+   "remarks": "See Record; Re"
+  },
+  {
+   "grantee": "Wynn, etal Shirley Ann",
+   "grantor": "J.C. Barner, Jr., Trustee, etal",
+   "kind": "Dist. Deed",
+   "inst_date": "6 16 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "689",
+   "remarks": "See Record; Re"
+  },
+  {
+   "grantee": "Wynn, etal C. F.",
+   "grantor": "J.C. Barner, Jr., Trustee, etal",
+   "kind": "Dist. Deed",
+   "inst_date": "6 16 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "689",
+   "remarks": "See Record; Re"
+  },
+  {
+   "grantee": "Wynn, etal Adrienne Suzanne",
+   "grantor": "J.C. Barner, Jr., Trustee, etal",
+   "kind": "Dist. Deed",
+   "inst_date": "6 16 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "689",
+   "remarks": "See Record; Re"
+  },
+  {
+   "grantee": "Wynn, etal Shirley Barner, Trustee",
+   "grantor": "Adrienne Suzanne Wynn",
+   "kind": "Convey",
+   "inst_date": "7 16 86",
+   "file_date": "9 22 86",
+   "file_time": "",
+   "book": "277",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal Adrienne, 1985 Trust",
+   "grantor": "Adrienne Suzanne Wynn",
+   "kind": "Convey",
+   "inst_date": "7 16 86",
+   "file_date": "9 22 86",
+   "file_time": "",
+   "book": "277",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynn, etal W. Forest, Trustee",
+   "grantor": "Adrienne Suzanne Wynn",
+   "kind": "Convey",
+   "inst_date": "7 16 86",
+   "file_date": "9 22 86",
+   "file_time": "",
+   "book": "277",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wynne, etal Joyce",
+   "grantor": "Wesley Curtis Hull, Indiv. & Indep. Exec. etal",
+   "kind": "Ded.",
+   "inst_date": "7 8 87",
+   "file_date": "7 9 87",
+   "file_time": "",
+   "book": "286",
+   "page": "457",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee split into surname/given columns but entries written together. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1686,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

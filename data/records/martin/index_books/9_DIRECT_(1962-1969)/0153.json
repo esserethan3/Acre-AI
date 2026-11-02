@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 153,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. G. Counts + Co.",
+   "grantor": "Fuquay, et ux, H. E.",
+   "kind": "M+M L",
+   "inst_date": "8 28 61",
+   "file_date": "3 12 62",
+   "file_time": "",
+   "book": "MM 4",
+   "page": "395",
+   "remarks": "Lot 9, B-5 Park Place Addit"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Fulton, R. H.",
+   "kind": "Comingled Contract",
+   "inst_date": "12 28 62",
+   "file_date": "2 15 63",
+   "file_time": "",
+   "book": "91",
+   "page": "488",
+   "remarks": "NW/4 sec 14, B-35, T-1N"
+  },
+  {
+   "grantee": "Mike Simons",
+   "grantor": "Fussell, et al, Minnie",
+   "kind": "Correction Deed",
+   "inst_date": "6 18 63",
+   "file_date": "11 18 63",
+   "file_time": "",
+   "book": "94",
+   "page": "34",
+   "remarks": "SW/4 sec 34, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co. Inc. et al",
+   "grantor": "Fulton, et ux, R. H.",
+   "kind": "Conveyance",
+   "inst_date": "5 1 64",
+   "file_date": "5 14 64",
+   "file_time": "",
+   "book": "95",
+   "page": "410",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pioneer Builders, Inc.",
+   "grantor": "Fuquay, et al, H. E.",
+   "kind": "M+M L",
+   "inst_date": "6 3 64",
+   "file_date": "6 15 64",
+   "file_time": "",
+   "book": "MM 5",
+   "page": "444",
+   "remarks": "Lot 9, Blk 5, Park Place Addit Stanton"
+  },
+  {
+   "grantee": "Tray Cox, et ux",
+   "grantor": "Fuquay, et al, Myrtle, et vir",
+   "kind": "W.D.",
+   "inst_date": "12 18 64",
+   "file_date": "12 31 64",
+   "file_time": "",
+   "book": "97",
+   "page": "362",
+   "remarks": "Lots 14, 15 + 16, Blk 22, O.J. Stanton"
+  },
+  {
+   "grantee": "First Nat'l Bank + Trust Co. of Tulsa, Trustee, et al",
+   "grantor": "Kunde, Julianne H.",
+   "kind": "Deed",
+   "inst_date": "9 17 65",
+   "file_date": "10 7 65",
+   "file_time": "",
+   "book": "99",
+   "page": "521",
+   "remarks": "NW/4 Sec 9, Blk 37, T-1S"
+  },
+  {
+   "grantee": "George D. Sawyer, et ux",
+   "grantor": "Fuller, Betty, Admin. Est. of Tray Addie, Dec'd",
+   "kind": "Deed",
+   "inst_date": "8 4 67",
+   "file_date": "8 7 67",
+   "file_time": "",
+   "book": "107",
+   "page": "364",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. M. Fuller, et al",
+   "grantor": "Fuller, et al, H. M.",
+   "kind": "Amend. + Assign.",
+   "inst_date": "7 10 67",
+   "file_date": "8 23 67",
+   "file_time": "",
+   "book": "107",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lucy Barber",
+   "grantor": "Fuquay, et al, H. E.",
+   "kind": "D.C. Deed",
+   "inst_date": "9 27 67",
+   "file_date": "9 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "275",
+   "remarks": "Lots 3+4, Blk 56, O.J. Stanton"
+  },
+  {
+   "grantee": "Wilbur Rocchio",
+   "grantor": "Fulton, R. H.",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "10 31 68",
+   "file_date": "11 7 68",
+   "file_time": "",
+   "book": "116",
+   "page": "378",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Desana Corp.",
+   "grantor": "Fulton, R. H.",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "10 31 68",
+   "file_date": "11 7 68",
+   "file_time": "",
+   "book": "116",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard J. Shipley",
+   "grantor": "Fulton, R. H.",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "10 18 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilbur Rocchio",
+   "grantor": "Fulton, R. H.",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "12 28 68",
+   "file_date": "12 31 68",
+   "file_time": "",
+   "book": "117",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Desana Corp.",
+   "grantor": "Fulton, R. H.",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "12 28 68",
+   "file_date": "12 31 68",
+   "file_time": "",
+   "book": "117",
+   "page": "496",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 29. Columns include acres. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1694,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

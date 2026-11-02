@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 6,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alpern, et al, Jacob J., Trustee",
+   "grantor": "Bernard E. Alpern",
+   "kind": "Assign.",
+   "inst_date": "9 1 78",
+   "file_date": "10 18 78",
+   "file_time": "",
+   "book": "181",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alpern, et al, Jacob J., Trustee",
+   "grantor": "Jacob J. Alpern",
+   "kind": "Assign.",
+   "inst_date": "10 1 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alpern, et al, Bernard E., Trustee",
+   "grantor": "Jacob J. Alpern",
+   "kind": "Assign.",
+   "inst_date": "10 1 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "617",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading reads 'Reverse General Index to Deeds - Martin County, Texas'. The Description of Land column holds 'See Record' for each entry (placed in remarks). The No. of Acres or Lot column is blank. The rest of the page is empty. Tab markers are visible on the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 422,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

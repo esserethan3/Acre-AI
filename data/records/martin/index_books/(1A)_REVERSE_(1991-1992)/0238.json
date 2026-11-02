@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 238,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form (Cotto Universal Index No. 1-4) with no handwritten or typed entries on any ruled line. It has the heading 'First Search Frequently Occurring Names Below', empty columns 1-4 with PAGE columns, and a 'Key Table for Mixed Names' on the right covering surnames Sa through Z, with page references 1-77. There is a section tab on the right edge reading 'S to Z, Corporations, Firms and Special', and a small 'A' in the left margin. The footer reads 'Assign additional set out Names to succeeding ODD numbered pages'. It has no grantee, grantor, instrument, date, book or page entries to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 242,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

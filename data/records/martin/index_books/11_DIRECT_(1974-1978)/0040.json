@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 40,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Bruce, Est of Merle C.",
+   "kind": "Affid.",
+   "inst_date": "3 29 74",
+   "file_date": "4 8 74",
+   "file_time": "",
+   "book": "153",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kim-Brant Oil Co, et al",
+   "grantor": "Bruton, et al, Virginia L.",
+   "kind": "Ratif + Rental DO",
+   "inst_date": "5 29 74",
+   "file_date": "8 27 74",
+   "file_time": "",
+   "book": "157",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co, Inc.",
+   "grantor": "Bruno, Rexford E.",
+   "kind": "Assign O&G L",
+   "inst_date": "5 1 75",
+   "file_date": "6 6 75",
+   "file_time": "",
+   "book": "161",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roger D. Graves, et ux",
+   "grantor": "Bruner, et ux, Joe",
+   "kind": "W D",
+   "inst_date": "10 29 76",
+   "file_date": "11 4 76",
+   "file_time": "",
+   "book": "170",
+   "page": "477",
+   "remarks": "See Record; (Atty; Oma Womack, Decd)"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bruner, et al, Shirley Womack",
+   "kind": "Affid. of Heirship",
+   "inst_date": "1 31 77",
+   "file_date": "2 2 77",
+   "file_time": "",
+   "book": "172",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J-West, Inc, et al",
+   "grantor": "Brumley, et al, Charles W.",
+   "kind": "Memo",
+   "inst_date": "4 11 78",
+   "file_date": "4 26 78",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "80?",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Bru-; remaining lines blank. Book in last row appears as 'mm 7' (Memo records).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 686,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

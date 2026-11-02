@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 142,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Galloway, et al, Mary Helen Gettman",
+   "grantor": "Champlin Oil & Rfg. Co",
+   "kind": "Rel.",
+   "inst_date": "2 26 62",
+   "file_date": "3 2 62",
+   "file_time": "",
+   "book": "37",
+   "page": "37",
+   "remarks": "(See Vol 20 Page 94)"
+  },
+  {
+   "grantee": "Gadbery, et ux, J. N.",
+   "grantor": "H. P. Morrison, et ux",
+   "kind": "W. D.",
+   "inst_date": "5 24 62",
+   "file_date": "5 25 62",
+   "file_time": "",
+   "book": "89",
+   "page": "158",
+   "remarks": "Lots 5, 6, 7, B-3, Biltmore Addn."
+  },
+  {
+   "grantee": "Gandy, Norman",
+   "grantor": "Andy O'Neil, et ux",
+   "kind": "OG+M L",
+   "inst_date": "6 29 67",
+   "file_date": "7 11 67",
+   "file_time": "",
+   "book": "45",
+   "page": "54",
+   "remarks": "N. 140 ac. of Labor 25, League 259, Bexar Co. School Land in Martin Co."
+  }
+ ],
+ "notes": "Page number 31 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Number of acres column: 140 on third row. The rest of the page is blank. Handwriting is hard to read, so some names (e.g. Galloway/Gettman, Gadbery) and the description are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 478,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

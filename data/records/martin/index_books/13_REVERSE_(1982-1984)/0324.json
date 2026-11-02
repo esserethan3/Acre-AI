@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 324,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Beth R McMorries",
+   "kind": "Pipeline easement",
+   "inst_date": "9 25 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "345",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "James Hollis Meek, etal",
+   "kind": "Pipeline easement",
+   "inst_date": "8 20 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "348",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Exxon Corp, etal",
+   "kind": "Memorandum giving notice of agreement",
+   "inst_date": "7 24 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "469",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Exxon Corp.",
+   "kind": "Memorandum giving notice of agreement",
+   "inst_date": "7 24 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "472",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Fay Holt Flynt",
+   "kind": "Right of way agreement",
+   "inst_date": "11 2 84",
+   "file_date": "11 5 84",
+   "file_time": "",
+   "book": "247",
+   "page": "527",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "1984 Rosewood Drilling Partnership Ltd",
+   "grantor": "Rosewood Resources (POC) Inc",
+   "kind": "Assign O&G L",
+   "inst_date": "10 31 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "687",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Fay Holt Flynt",
+   "kind": "Right of way agreement",
+   "inst_date": "11 14 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "101",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "John Woodward",
+   "kind": "Pipeline easement",
+   "inst_date": "10 15 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "105",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Nat'l Cooperative Refinery Association, etal",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of ent in O&GL",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "356",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Nat'l Cooperative Refinery Assoc.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of O&GL",
+   "inst_date": "11 8 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "637",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "NWM/H-1982 Ltd a limited partnership, etal",
+   "grantor": "Hunt Oil Co, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 14 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "652",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Texas American Bank/Burkwalt N.A. Trustee, etal",
+   "kind": "Pipeline easement",
+   "inst_date": "11 23 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "293",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Lynn Franklin Camden",
+   "kind": "Pipeline easement",
+   "inst_date": "11 28 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "298",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Verl Shaw",
+   "kind": "Pipeline easement",
+   "inst_date": "12 20 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "505",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 103 handwritten top left. Grantee is in a combined surname/given name column. Some handwriting uncertain (e.g., Texas American Bank line).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1563,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

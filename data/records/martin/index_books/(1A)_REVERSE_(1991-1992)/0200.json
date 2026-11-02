@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 200,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips, Charles R.",
+   "grantor": "Craig Adams",
+   "kind": "W.D. with Vendor's Lien",
+   "inst_date": "4 30 91",
+   "file_date": "5 7 91",
+   "file_time": "",
+   "book": "5",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pfeiffer, et al, Ed",
+   "grantor": "W.D.W. Operators, Inc.",
+   "kind": "Assign and BOS",
+   "inst_date": "2 1 87",
+   "file_date": "5 23 91",
+   "file_time": "",
+   "book": "6",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et ux, J.D.",
+   "grantor": "Stanton National Bank",
+   "kind": "Rel. Lien",
+   "inst_date": "7 16 91",
+   "file_date": "8 2 91",
+   "file_time": "",
+   "book": "8",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phipps, Bob",
+   "grantor": "Jacquelyn Willingham Mayo, et al",
+   "kind": "Royalty Deed",
+   "inst_date": "7 5 91",
+   "file_date": "8 5 91",
+   "file_time": "",
+   "book": "8",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Fred",
+   "grantor": "Floyd Martin",
+   "kind": "W.D.",
+   "inst_date": "9 6 91",
+   "file_date": "9 6 91",
+   "file_time": "",
+   "book": "9",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Platt, et al, C. Ronald",
+   "grantor": "B.P. Horizons, a Partnership, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 91",
+   "file_date": "9 17 91",
+   "file_time": "",
+   "book": "10",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Platt, et al, C. Ronald",
+   "grantor": "B.P. Horizons, a Partnership, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 91",
+   "file_date": "9 17 91",
+   "file_time": "",
+   "book": "10",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, Kenneth Wayne",
+   "grantor": "Kenneth W. Phelan, Sole Heirs, et al",
+   "kind": "W.D.",
+   "inst_date": "12 17 91",
+   "file_date": "1 10 92",
+   "file_time": "",
+   "book": "13",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, Joel Scott",
+   "grantor": "Kenneth W. Phelan, Sole Heirs, et al",
+   "kind": "W.D.",
+   "inst_date": "12 17 91",
+   "file_date": "1 10 92",
+   "file_time": "",
+   "book": "13",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, Kenneth Wayne",
+   "grantor": "Kenneth W. Phelan, Sole Heirs, et al",
+   "kind": "Min Rghts & Roy. Trans.",
+   "inst_date": "12 17 91",
+   "file_date": "1 10 92",
+   "file_time": "",
+   "book": "13",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, Joel Scott",
+   "grantor": "Kenneth W. Phelan, Sole Heirs, et al",
+   "kind": "Min Rghts & Roy. Trans.",
+   "inst_date": "12 17 91",
+   "file_date": "1 10 92",
+   "file_time": "",
+   "book": "13",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Natural Gas Co.",
+   "grantor": "Leon Hancock, et ux",
+   "kind": "ROW & Grant",
+   "inst_date": "5 20 91",
+   "file_date": "1 16 92",
+   "file_time": "",
+   "book": "13",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Decd, Ted",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "3 5 92",
+   "file_date": "3 9 92",
+   "file_time": "",
+   "book": "15",
+   "page": "602",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Elnora",
+   "grantor": "Norman Phillips",
+   "kind": "P.O.A.",
+   "inst_date": "3 13 92",
+   "file_date": "3 16 92",
+   "file_time": "",
+   "book": "15",
+   "page": "769",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Norman",
+   "grantor": "Elnora Phillips",
+   "kind": "P.O.A.",
+   "inst_date": "3 13 92",
+   "file_date": "3 16 92",
+   "file_time": "",
+   "book": "15",
+   "page": "770",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phipps, Bob",
+   "grantor": "J.K. Richardson",
+   "kind": "Roy. Deed",
+   "inst_date": "4 2 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phipps, Eddie",
+   "grantor": "Bob Phipps",
+   "kind": "Roy. Deed",
+   "inst_date": "4 16 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Joyce",
+   "grantor": "Gladys Choate",
+   "kind": "Mineral Deed",
+   "inst_date": "8 31 92",
+   "file_date": "9 1 92",
+   "file_time": "",
+   "book": "21",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, Kenneth Wayne",
+   "grantor": "Kenneth Wayne Phelan, et al",
+   "kind": "W.D.",
+   "inst_date": "9 30 92",
+   "file_date": "10 29 92",
+   "file_time": "",
+   "book": "23",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, Laverne",
+   "grantor": "Kenneth Wayne Phelan, et al",
+   "kind": "W.D.",
+   "inst_date": "9 30 92",
+   "file_date": "10 29 92",
+   "file_time": "",
+   "book": "23",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Ross",
+   "grantor": "John A. Hopper, et al",
+   "kind": "Builder's & Mech. Lien Cont.",
+   "inst_date": "10 29 92",
+   "file_date": "10 30 92",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Ross",
+   "grantor": "Roy D. Madison, et al",
+   "kind": "Builders' & Mech. Lien Contract",
+   "inst_date": "11 10 92",
+   "file_date": "11 12 92",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "371",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77. Reverse General Index to Official Public Records, Martin County, Texas. Grantee index, surnames beginning Ph/Pf/Pl. The 'See Record' text is in the Description of Land column. No filing time column. Some words are hard to read (e.g., Phillips Natural Gas Co., Leon Hancock, kind of instrument for ROW).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2385,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

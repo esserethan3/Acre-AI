@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 225,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glen Baldwin, et ux",
+   "grantor": "Laird, et al, William Valton",
+   "kind": "W D",
+   "inst_date": "2 1 74",
+   "file_date": "2 22 74",
+   "file_time": "",
+   "book": "152",
+   "page": "702",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glen Baldwin, et ux",
+   "grantor": "Laird, et al, James Clifton",
+   "kind": "W D",
+   "inst_date": "2 1 74",
+   "file_date": "2 22 74",
+   "file_time": "",
+   "book": "152",
+   "page": "702",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glen Baldwin, et ux",
+   "grantor": "Laird, et al, Edward Don",
+   "kind": "W D",
+   "inst_date": "2 1 74",
+   "file_date": "2 22 74",
+   "file_time": "",
+   "book": "152",
+   "page": "702",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert E. Basham",
+   "grantor": "Lamb, et al, Mrs Inez",
+   "kind": "Quitclaim Deed",
+   "inst_date": "3 - 74",
+   "file_date": "4 1 74",
+   "file_time": "",
+   "book": "153",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James D. Payne, et ux",
+   "grantor": "Lambert, et al, Charles D.",
+   "kind": "W D",
+   "inst_date": "5 22 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "808",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James D. Payne, et ux",
+   "grantor": "Lambert, et al, Martha Lylene",
+   "kind": "W D",
+   "inst_date": "5 22 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "808",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert E. Basham",
+   "grantor": "Lamb, et al, Inez",
+   "kind": "Assign",
+   "inst_date": "7 2 74",
+   "file_date": "7 10 74",
+   "file_time": "",
+   "book": "155",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Patricia A. Ramirez, et al",
+   "grantor": "Laabs, et ux, Daniel",
+   "kind": "W D",
+   "inst_date": "3 31 75",
+   "file_date": "4 2 75",
+   "file_time": "",
+   "book": "160",
+   "page": "704",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Lambright, Billy Joe",
+   "kind": "Dist. Easc R/W",
+   "inst_date": "5 3 76",
+   "file_date": "7 28 76",
+   "file_time": "",
+   "book": "168",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary E. Lake",
+   "grantor": "Lake, F. W.",
+   "kind": "MC Deed",
+   "inst_date": "8 12 76",
+   "file_date": "8 16 76",
+   "file_time": "",
+   "book": "169",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Willa Jo Petree",
+   "grantor": "Laird, et ux, William V.",
+   "kind": "W D",
+   "inst_date": "12 21 76",
+   "file_date": "12 23 76",
+   "file_time": "",
+   "book": "171",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard M. Hull, et al",
+   "grantor": "La Fonda Trust, by Trustee, et al",
+   "kind": "Assign O R",
+   "inst_date": "7 1 76",
+   "file_date": "6 20 77",
+   "file_time": "",
+   "book": "174",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MG F Oil Corp",
+   "grantor": "Lake, Estelle L",
+   "kind": "Ratif O&G L",
+   "inst_date": "8 10 76",
+   "file_date": "12 9 77",
+   "file_time": "",
+   "book": "176",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MG F Oil Corp.",
+   "grantor": "Lake, Mary E.",
+   "kind": "Ratif",
+   "inst_date": "9 3 76",
+   "file_date": "12 9 77",
+   "file_time": "",
+   "book": "176",
+   "page": "525",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas. One line (Langham, Carrie D., In Re: Est. of, Deed, 12 20 76, filed 12 22 76, book 171 page 256) is struck through and marked 'error', so it is omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1431,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

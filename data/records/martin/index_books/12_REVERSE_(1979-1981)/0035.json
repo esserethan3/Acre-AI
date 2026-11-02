@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 35,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Burdine, et al, Irene",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Rel. O&G X",
+   "inst_date": "2 5 81",
+   "file_date": "2 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Butcher, J.A.",
+   "grantor": "Bonnie Mae Butcher",
+   "kind": "Gift D.",
+   "inst_date": "4 10 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burrow, et al, Jess Edward",
+   "grantor": "Addie B. Burrow",
+   "kind": "Gen. Power Atty.",
+   "inst_date": "6 26 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buckner, et al, Robert Charles",
+   "grantor": "Vivian Middleton Buckner",
+   "kind": "Exe. Deed",
+   "inst_date": "7 15 81",
+   "file_date": "7 17 81",
+   "file_time": "",
+   "book": "208",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buell, et al, James H.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Lease & Division Settlement",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bussell, et al, Zona Margaret",
+   "grantor": "Zona Margaret Bussell, etal Indep. Exec.",
+   "kind": "Settlement Agree.",
+   "inst_date": "2 17 81",
+   "file_date": "10 14 81",
+   "file_time": "",
+   "book": "211",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bussell, et al, Zona Margaret",
+   "grantor": "Zona Margaret Bussell, etal Indep. Exec., etal",
+   "kind": "Mineral Royalty Deed Special",
+   "inst_date": "8 1 81",
+   "file_date": "10 14 81",
+   "file_time": "",
+   "book": "211",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burnett, Lon Ada Jr.",
+   "grantor": "Kathy A. Burnett Kathryn ann Burnett",
+   "kind": "W.D.",
+   "inst_date": "11 11 81",
+   "file_date": "12 22 81",
+   "file_time": "",
+   "book": "213",
+   "page": "55",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns. Some handwriting is uncertain, especially the last row's grantee and the kind column entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 923,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

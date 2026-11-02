@@ -1,0 +1,15 @@
+{
+ "source": "USACE National Inventory of Dams, national CSV \u2014 public domain",
+ "url": "https://nid.sec.usace.army.mil/api/nation/csv",
+ "inventory": "Data Last Updated:,2026-8-28",
+ "state": "TX",
+ "fields": {
+  "HAZARD": "High | Significant | Low \u2014 what is downstream, not the dam's condition",
+  "HEIGHT_FT": "NID height",
+  "STORAGE_AF": "NID storage, acre-feet",
+  "CONDITION": "condition assessment, usually Not Rated for a private dam"
+ },
+ "note": "a point, not an inundation map: nothing here says a parcel is downstream",
+ "retrieved": "2026-09-02",
+ "features": 7421
+}

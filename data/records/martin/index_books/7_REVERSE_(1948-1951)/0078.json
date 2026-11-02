@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 78,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a standard grantee/grantor ledger page. It is a printed Cott Universal Index sheet headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW', with a 'KEY TABLE FOR MIXED NAMES' on the right (sections E through K). It has the columns Column 4, Page, Column 3, Page, Column 2, Page, 'Enter Names First in Column 1', Page. It has no grantor, kind, date, book or page-of-record columns. The only handwriting is a list of surnames with index page numbers in the right-hand column: 'Ebhersol' (2), 'Epley' (10), 'G.B.R. Oil Co.' (49), 'Hall' (52), 'Johnson' (80 & 81), 'James' (82), 'Kang' (94). These are index references, not deed entries, so no rows are transcribed. The footer reads 'To the indexer: Assign the first set out name of this unit to page 111'. A side tab reads 'E to K Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 368,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

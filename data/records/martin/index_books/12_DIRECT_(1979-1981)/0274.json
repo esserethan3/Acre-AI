@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 274,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Nichols, et al, John C.",
+   "kind": "Oil Gas Cont.",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "No. 1 W. S. Gibbs oil Unit",
+   "grantor": "Nichols, et al, John C.",
+   "kind": "Ratif.",
+   "inst_date": "6 18 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols Farms, Inc.",
+   "grantor": "Nichols, et ux, Elvin",
+   "kind": "W.D.",
+   "inst_date": "7 1 81",
+   "file_date": "8 20 81",
+   "file_time": "",
+   "book": "209",
+   "page": "722",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson Exploration, Inc., et al",
+   "grantor": "Nichols, et ux, Elvin",
+   "kind": "Rental D/O",
+   "inst_date": "5 18 81",
+   "file_date": "9 9 81",
+   "file_time": "",
+   "book": "210",
+   "page": "305",
+   "remarks": "See Record; Re:"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Nichols, et al, Clarke B.",
+   "kind": "O&G L",
+   "inst_date": "8 3 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "116",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Nichols, et al, John, Jr.",
+   "kind": "Ratif. & Rental D/O",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Nichols, et al, Christopher, Jr.",
+   "kind": "Ratif. & Rental D/O",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Nichols, et al, John, Jr.",
+   "kind": "Ratif. & Rental D/O",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Nichols, et al, Christopher, Jr.",
+   "kind": "Ratif. & Rental D/O",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter D. Froman, et ux",
+   "grantor": "Nichols, et al, Berkley",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Nichols, Elvin",
+   "kind": "Appt.",
+   "inst_date": "7 13 81",
+   "file_date": "10 29 81",
+   "file_time": "",
+   "book": "211",
+   "page": "615",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surname column reads Nichols (handwriting looks like Nichols). Margin marks at right are not entries. Grantee and kind readings partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1222,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

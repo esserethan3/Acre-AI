@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 338,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Orson, Frank",
+   "grantee": "Paul R. Kay",
+   "kind": "Tr. V.L.",
+   "inst_date": "Feb 17 1926",
+   "file_date": "Mar 6 1926",
+   "file_time": "4 PM",
+   "book": "26",
+   "page": "350-51",
+   "remarks": "SW1/4 Sec 43 Blk 36, Tp 1N"
+  },
+  {
+   "grantor": "O'Neal, O. K. et ux",
+   "grantee": "Odus Fain",
+   "kind": "W.D.",
+   "inst_date": "Nov 28 1925",
+   "file_date": "Apr 8 1926",
+   "file_time": "10 AM",
+   "book": "26",
+   "page": "406-11",
+   "remarks": "NE1/4 Sec 136 Blk A"
+  },
+  {
+   "grantor": "Orr, W. A.",
+   "grantee": "W. B. & L. O. Franklin",
+   "kind": "Rel V.L.",
+   "inst_date": "Apr - 1926",
+   "file_date": "May 23 26",
+   "file_time": "2 20 PM",
+   "book": "26",
+   "page": "470-471",
+   "remarks": "Sec 12 Blk 37 T-1-S T&P"
+  },
+  {
+   "grantor": "O'Neal, O. K.",
+   "grantee": "American Life Ins Co.",
+   "kind": "Tr V.L. + Sub. Agree.",
+   "inst_date": "May 1 1926",
+   "file_date": "June 28 26",
+   "file_time": "9 10 AM",
+   "book": "26",
+   "page": "518-577",
+   "remarks": "NE1/4 Sec 135 Blk A"
+  },
+  {
+   "grantor": "\"",
+   "grantee": "A. M. Woodard",
+   "kind": "Tr of Indebt. ness + Lien",
+   "inst_date": "May 14 1926",
+   "file_date": "June 28 26",
+   "file_time": "9 11 AM",
+   "book": "26",
+   "page": "519-20",
+   "remarks": "N1/2 of Sec 136 Blk A"
+  },
+  {
+   "grantor": "Ogle, L. A. et ux",
+   "grantee": "C. J. Smith",
+   "kind": "W.D.",
+   "inst_date": "Nov 24 26",
+   "file_date": "Aug 9 26",
+   "file_time": "9 AM",
+   "book": "27",
+   "page": "120-121",
+   "remarks": "NW1/4 Sec 16 Blk 37 T-1-S"
+  },
+  {
+   "grantor": "Offutt, F. G.",
+   "grantee": "J. Scott Gilbert",
+   "kind": "Tr. V.L.",
+   "inst_date": "Sept 1 25",
+   "file_date": "Sept 29 26",
+   "file_time": "2 06 PM",
+   "book": "27",
+   "page": "244",
+   "remarks": "Sec #23 Blk 35-2-N"
+  },
+  {
+   "grantor": "Ogle, L. A. et ux",
+   "grantee": "Federal Land Bank",
+   "kind": "Send L. Agg.",
+   "inst_date": "Nov 30 26",
+   "file_date": "Dec 15 26",
+   "file_time": "2 PM",
+   "book": "20",
+   "page": "364-6",
+   "remarks": "- - - -"
+  },
+  {
+   "grantor": "Orr, Fred",
+   "grantee": "Becker, H. A.",
+   "kind": "Rel V.L.",
+   "inst_date": "Jan 30 25",
+   "file_date": "Jan 29 27",
+   "file_time": "4 35 PM",
+   "book": "20",
+   "page": "441-442",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "O'Neal, O. K. et ux",
+   "grantee": "J. H. Burnum Etal",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "Jan 29 27",
+   "file_date": "Feb 1st 27",
+   "file_time": "4 00 PM",
+   "book": "27",
+   "page": "559-61",
+   "remarks": "N1/2 Sec 136 Blk 37-T-S-2N"
+  },
+  {
+   "grantor": "Orson, Frank",
+   "grantee": "Roger St. Hay",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "Jan 22 27",
+   "file_date": "Feb 12 27",
+   "file_time": "2 00 PM",
+   "book": "28",
+   "page": "105-106",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "O'Brien, J. H.",
+   "grantee": "City National Bank",
+   "kind": "Quit Claim Deed",
+   "inst_date": "Mar 7 27",
+   "file_date": "Mar 10 27",
+   "file_time": "11 00 AM",
+   "book": "21",
+   "page": "545",
+   "remarks": "Lot 9-10, Blk 90, Stanton"
+  },
+  {
+   "grantor": "Orsheer, F. G. Jr.",
+   "grantee": "H. A. King",
+   "kind": "Release",
+   "inst_date": "Apr 4 27",
+   "file_date": "Apr 14 27",
+   "file_time": "11 20 AM",
+   "book": "29",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Orson, Frank",
+   "grantee": "O. R. Smith",
+   "kind": "V. L.",
+   "inst_date": "4 22 27",
+   "file_date": "4 25 27",
+   "file_time": "9 00 AM",
+   "book": "28",
+   "page": "316",
+   "remarks": "N E1/4 Sec 43 Blk 36, Lots 4-10 Blk 5 Stanton"
+  },
+  {
+   "grantor": "Orson, Frank",
+   "grantee": "S. C. Houston, Mayor",
+   "kind": "W.D.",
+   "inst_date": "Jan 27 27",
+   "file_date": "Jan 29 27",
+   "file_time": "1 00 PM",
+   "book": "29",
+   "page": "460-461",
+   "remarks": ""
+  },
+  {
+   "grantor": "Our Lady of Mercy",
+   "grantee": "Texas Electric Service Co.",
+   "kind": "Right of Way",
+   "inst_date": "May 20 27",
+   "file_date": "July 2 27",
+   "file_time": "9 00 AM",
+   "book": "29",
+   "page": "529-530",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Odom, Otis",
+   "grantee": "J. F. Smith",
+   "kind": "Rel. Lien",
+   "inst_date": "Dec 5 27",
+   "file_date": "Dec 8 27",
+   "file_time": "8 00 AM",
+   "book": "30",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Ogilvy, G. Et Ux",
+   "grantee": "J. G. Powell",
+   "kind": "W.D.",
+   "inst_date": "Dec 12 27",
+   "file_date": "Feb 4 28",
+   "file_time": "8 00 AM",
+   "book": "30",
+   "page": "286-287",
+   "remarks": "N1/2 Sec 18 Blk 37 Twp 2 N"
+  },
+  {
+   "grantor": "Orr, Henry",
+   "grantee": "W. P. Clement",
+   "kind": "W.D.",
+   "inst_date": "Mch 3 28",
+   "file_date": "Mch 16 28",
+   "file_time": "2 00 PM",
+   "book": "30",
+   "page": "380",
+   "remarks": "Lot 6 Blk 4 Stanton"
+  },
+  {
+   "grantor": "Orson, Frank",
+   "grantee": "South Pipe Line Co.",
+   "kind": "Right of Way",
+   "inst_date": "April 6 28",
+   "file_date": "April 30 28",
+   "file_time": "8 00 AM",
+   "book": "30",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Orson, Frank",
+   "grantee": "",
+   "kind": "",
+   "inst_date": "June 1 28",
+   "file_date": "Jun 8 28",
+   "file_time": "8 00 AM",
+   "book": "30",
+   "page": "575",
+   "remarks": ""
+  },
+  {
+   "grantor": "O. Daniel M. D.",
+   "grantee": "Public",
+   "kind": "Aff. Assignment",
+   "inst_date": "Oct 5 28",
+   "file_date": "Oct 5 28",
+   "file_time": "1 00 PM",
+   "book": "30",
+   "page": "141",
+   "remarks": "Lot 9-10 Blk 10-9"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Several first-column lines have faint marginal marks. Row 2 (Orr/Henry, J.H.?) struck-through line (Orr, Henry / ... Dug) after Burnum row omitted. Last line (Northrup, F. G. / John F. O'Neil, Oct 17 28, Nov 2 28, 31-197) is struck through and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 2602,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

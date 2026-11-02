@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 420,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sparks, et al, Don L.",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "Assgn.",
+   "inst_date": "1 20 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Sparks, et al, John B.",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "Assgn.",
+   "inst_date": "1 20 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Spence, Berry D.",
+   "grantor": "Gibraltar Savings Assoc.",
+   "kind": "Appoint of Substitute Trustee",
+   "inst_date": "5 11 84",
+   "file_date": "5 18 84",
+   "file_time": "",
+   "book": "240",
+   "page": "659",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Spyzer, et al, Henry R.",
+   "grantor": "Goldking Properties Co., et al",
+   "kind": "Assgn of Int in OG&L",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Spyzer, et al, Henry R.",
+   "grantor": "Goldking Properties Co., et al",
+   "kind": "Assign of Int in OG&L",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Springer, et al, Grover M.",
+   "grantor": "Grover M. Springer, et al",
+   "kind": "Partition Deed & Conveyance",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "779",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Springer, et al, Hoyt G.",
+   "grantor": "Grover M. Springer, et al",
+   "kind": "Partition Deed & Conveyance",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "779",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Springer, et al, J. T., II",
+   "grantor": "Grover M. Springer, et al",
+   "kind": "Partition Deed & Conveyance",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "785",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Springer, et al, Dennis A.",
+   "grantor": "Grover M. Springer, et al",
+   "kind": "Partition Deed & Conveyance",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "779",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Springer, et ux, Allen",
+   "grantor": "Grover Marlin Springer, et al",
+   "kind": "W.D.",
+   "inst_date": "10 30 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "246",
+   "page": "221",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Springer, et ux, John Preston",
+   "grantor": "Allen Springer et ux",
+   "kind": "W.D.",
+   "inst_date": "11 5 84",
+   "file_date": "11 7 84",
+   "file_time": "",
+   "book": "247",
+   "page": "563",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Springer, et al, John Preston",
+   "grantor": "John Preston Springer, et al",
+   "kind": "Builder's Mechanic's lien contract",
+   "inst_date": "12 11 84",
+   "file_date": "12 12 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "329",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 19. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee surnames Spa\u2013Spr. Remaining lines blank. Handwritten, some names uncertain (Spyzer/Spence/Springer readings).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1355,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

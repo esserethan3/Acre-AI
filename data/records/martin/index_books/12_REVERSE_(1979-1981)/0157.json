@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 157,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hill, Linda Snyder",
+   "grantor": "Mary Louise Snyder Chesnutt",
+   "kind": "Conveyance of Min. Int.",
+   "inst_date": "7 1 81",
+   "file_date": "9 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "697",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hildreth, et ux, Jerry",
+   "grantor": "John Calvin Jones, et al",
+   "kind": "W.D.",
+   "inst_date": "7 15 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "529",
+   "remarks": ""
+  },
+  {
+   "grantee": "Heald, et al, Velma Latrice",
+   "grantor": "Velma Speck Bartlett",
+   "kind": "M.D.",
+   "inst_date": "9 16 81",
+   "file_date": "9 22 81",
+   "file_time": "",
+   "book": "210",
+   "page": "523",
+   "remarks": ""
+  },
+  {
+   "grantee": "Heck, et al, William A.",
+   "grantor": "J. H. Purvis",
+   "kind": "Assign O.G.&M.L.",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "644",
+   "remarks": ""
+  },
+  {
+   "grantee": "High, Charley C.",
+   "grantor": "Dan Saunders, Sheriff, Martin Co., Tex., Indiv & Indlp",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "9 29 81",
+   "file_time": "",
+   "book": "210",
+   "page": "661",
+   "remarks": ""
+  },
+  {
+   "grantee": "Heisen, et al, Harvey",
+   "grantor": "Opal Jones, exec, et al",
+   "kind": "Correction O.G.&M.L.",
+   "inst_date": "1 6 81",
+   "file_date": "12 25 81",
+   "file_time": "",
+   "book": "212",
+   "page": "744",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hill, Linda Snyder",
+   "grantor": "Mary Louise Snyder Chesnutt",
+   "kind": "Conveyance of Minerals",
+   "inst_date": "7 1 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "85",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 59 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Description column reads 'See Record' on all lines. Handwritten entries; some kind-of-instrument readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 788,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

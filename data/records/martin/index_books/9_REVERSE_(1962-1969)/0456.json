@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 456,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Younger, John F.",
+   "grantor": "El Charcon Corp.",
+   "kind": "Assign. O&G L.",
+   "inst_date": "1 3 62",
+   "file_date": "7 29 64",
+   "file_time": "",
+   "book": "40",
+   "page": "416",
+   "remarks": "NE/4 of Sec. 17, Blk 36, T-1-N"
+  },
+  {
+   "grantee": "Young, et al, William L.",
+   "grantor": "Herbert J. Schmitz, et al",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "10 30 67",
+   "file_time": "",
+   "book": "109",
+   "page": "312",
+   "remarks": "See Records; Tract out of NE/4, Sec. 22"
+  },
+  {
+   "grantee": "Young, et ux, Otis",
+   "grantor": "Lula Jean Blaylock",
+   "kind": "W.D.",
+   "inst_date": "10 26 67",
+   "file_date": "10 30 67",
+   "file_time": "",
+   "book": "109",
+   "page": "320",
+   "remarks": "Blk. 36, T-1-S; 1.3 acres"
+  },
+  {
+   "grantee": "Young, Elmer",
+   "grantor": "North American Acceptance Corp., Urban Renewal Agency of the",
+   "kind": "Release of Lien M+M L",
+   "inst_date": "11 16 67",
+   "file_date": "11 27 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "479",
+   "remarks": "See Record; Lots 4,5,6"
+  },
+  {
+   "grantee": "Young, et al, Erma",
+   "grantor": "City of Stanton, Texas, et al",
+   "kind": "Contract + Agreement",
+   "inst_date": "11 29 67",
+   "file_date": "12 7 67",
+   "file_time": "",
+   "book": "110",
+   "page": "178",
+   "remarks": "Blk. 95, O.T. Stanton"
+  }
+ ],
+ "notes": "Page 73, Reverse General Index to Deeds, Martin County, Texas. The first line (Young, et ux, Roy; Jim Walter Corp.; Lots 7-8, Blk 94; Mechanic's Lien; 7 5 62, filed 7 30 62, book 4 page 482) is struck through and omitted. A handwritten marginal note beside it is unclear. No time column values.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 714,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01H2mTMnKg4KA1deD9J1KWYt"
+ },
+ "read": "2026-10-15 15:12"
+}

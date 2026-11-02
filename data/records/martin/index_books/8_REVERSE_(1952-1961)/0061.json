@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 61,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Coleman, Tom",
+   "grantor": "F. W. Grotle, et ux",
+   "kind": "Rental Div. order",
+   "inst_date": "8 16 61",
+   "file_date": "9 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "69",
+   "remarks": "NW1/4 Sec. 15 B-34, T-3N"
+  },
+  {
+   "grantee": "Coleman, Tom",
+   "grantor": "C. W. Guthrie",
+   "kind": "Rental Div. order",
+   "inst_date": "8 26 61",
+   "file_date": "9 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "70",
+   "remarks": "NW1/4 Sec. 15 B-34, T-3N"
+  },
+  {
+   "grantee": "Coleman, Tom",
+   "grantor": "Aleen Brown Read, et vir",
+   "kind": "Rental Div. order",
+   "inst_date": "8 14 61",
+   "file_date": "9 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "71",
+   "remarks": "NW1/4 Sec. 15 B-34, T-3N"
+  },
+  {
+   "grantee": "Cole, John C.",
+   "grantor": "Federal National Mortgage Assn",
+   "kind": "Power of attorney, etc",
+   "inst_date": "4 14 60",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "188",
+   "remarks": ""
+  },
+  {
+   "grantee": "Collins, et al, W. B.",
+   "grantor": "Humble Oil & Ref. Co.",
+   "kind": "Rel. O&G",
+   "inst_date": "10 5 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "35",
+   "page": "393",
+   "remarks": "See Vol. 21, Page 589"
+  }
+ ],
+ "notes": "Page number 49 in the top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries only on the first five lines; the rest of the page is blank. The Cole entry's book number (86) is as written. No time-of-filing column is printed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 643,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

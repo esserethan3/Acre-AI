@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "version": "eaa-program-1",
+  "built": "2026-09-18",
+  "authority": "Edwards Aquifer Authority",
+  "source": "Edwards Aquifer Authority Rules",
+  "source_url": "https://www.edwardsaquifer.org/wp-content/uploads/2024/07/EAA-Rules.pdf",
+  "pdf_sha256": "adc4c78b8d5e298977d3a31118c03329445907d10312248be5248f40f1197cff",
+  "counties": [
+   "Bexar",
+   "Medina",
+   "Uvalde",
+   "Atascosa",
+   "Comal",
+   "Caldwell",
+   "Hays",
+   "Guadalupe"
+  ],
+  "counties_basis": "the Authority's own TWDB-approved management plan, quoted and re-verified in data/water/gcd_plan_extent.yaml",
+  "why_this_is_not_a_desired_future_condition": "GMA 10 declared the Edwards (BFZ) non-relevant for joint planning inside the Authority, so no desired future condition was adopted for it. What governs instead is this programme. No adopted condition is not the same as no rules.",
+  "read_from_a_layout_extraction": "Table 1 is read from `pdftotext -layout` on the retained PDF. In the reading-order extraction this project already held, the table's columns interleave into one undivided run of values whose order can only be GUESSED, and a guess that pairs the 44 percent cut with the wrong trigger is an error nothing downstream could catch."
+ },
+ "cap": {
+  "acre_feet_per_year": 572000,
+  "from": "January 1, 2008",
+  "rule": "\u00a7 711.164 Groundwater Available for Initial Regular Permits",
+  "quote": "pursuant to initial regular permits beginning January 1, 2008, shall not exceed, nor be less than, 572,000 acre-feet for each calendar year",
+  "shall_not_exceed_nor_be_less_than": "the rule fixes the total in both directions, which is what makes this a closed pool of rights rather than a ceiling with room under it",
+  "what_it_is_not": "not a cap on what one tract may pump, and not an amount available to a new user. New production here is obtained by ACQUIRING existing permitted rights; there is no per-acre allocation to apply for, which is the difference that matters most against a Chapter 36 district.",
+  "term_and_emergency_permits_sit_outside_it": "\u00a7 711.166 and \u00a7 711.168 place term and emergency permits outside this total, so the 572,000 figure is not the whole of what the Authority may authorise in a year"
+ },
+ "critical_period": {
+  "pools": {
+   "SAN ANTONIO POOL": [
+    {
+     "stage": "I",
+     "comal_springs_cfs_below": "<225",
+     "san_marcos_springs_cfs_below": "<96",
+     "index_well_ft_msl_below": "<660",
+     "withdrawal_reduction": "20%",
+     "line": "< 225 < 96 < 660 I 20%"
+    },
+    {
+     "stage": "II",
+     "comal_springs_cfs_below": "<200",
+     "san_marcos_springs_cfs_below": "<80",
+     "index_well_ft_msl_below": "<650",
+     "withdrawal_reduction": "30%",
+     "line": "< 200 < 80 < 650 II 30%"
+    },
+    {
+     "stage": "III",
+     "comal_springs_cfs_below": "<150",
+     "san_marcos_springs_cfs_below": null,
+     "index_well_ft_msl_below": "<640",
+     "withdrawal_reduction": "35%",
+     "line": "< 150 N/A < 640 III 35%"
+    },
+    {
+     "stage": "IV",
+     "comal_springs_cfs_below": "<100",
+     "san_marcos_springs_cfs_below": null,
+     "index_well_ft_msl_below": "<630",
+     "withdrawal_reduction": "40%",
+     "line": "< 100 N/A < 630 IV 40%"
+    },
+    {
+     "stage": "V",
+     "comal_springs_cfs_below": "<45/40",
+     "san_marcos_springs_cfs_below": null,
+     "index_well_ft_msl_below": "<625",
+     "withdrawal_reduction": "44%",
+     "line": "< 45/40** N/A <625 V** 44%"
+    }
+   ],
+   "UVALDE POOL": [
+    {
+     "stage": "I",
+     "comal_springs_cfs_below": null,
+     "san_marcos_springs_cfs_below": null,
+     "index_well_ft_msl_below": null,
+     "withdrawal_reduction": null,
+     "line": "N/A N/A N/A I N/A"
+    },
+    {
+     "stage": "II",
+     "comal_springs_cfs_below": null,
+     "san_marcos_springs_cfs_below": null,
+     "index_well_ft_msl_below": "<850",
+     "withdrawal_reduction": "5%",
+     "line": "N/A N/A < 850 II 5%"
+    },
+    {
+     "stage": "III",
+     "comal_springs_cfs_below": null,
+     "san_marcos_springs_cfs_below": null,
+     "index_well_ft_msl_below": "<845",
+     "withdrawal_reduction": "20%",
+     "line": "N/A N/A < 845 III 20%"
+    },
+    {
+     "stage": "IV",
+     "comal_springs_cfs_below": null,
+     "san_marcos_springs_cfs_below": null,
+     "index_well_ft_msl_below": "<842",
+     "withdrawal_reduction": "35%",
+     "line": "N/A N/A < 842 IV 35%"
+    },
+    {
+     "stage": "V",
+     "comal_springs_cfs_below": null,
+     "san_marcos_springs_cfs_below": null,
+     "index_well_ft_msl_below": "<840",
+     "withdrawal_reduction": "44%",
+     "line": "N/A N/A < 840 V 44%"
+    }
+   ]
+  },
+  "index_wells": {
+   "SAN ANTONIO POOL": "J-17",
+   "UVALDE POOL": "J-27"
+  },
+  "trigger_rule_quote": null,
+  "the_rule_is_asymmetric": "a stage TIGHTENS when the 10-day average of ANY ONE trigger -- Comal springflow, San Marcos springflow, or the index well -- falls below it, and loosens only when ALL of them are back above the same stage's level. Reductions arrive faster than they leave, and a supply sized on an average year will meet them sooner than a symmetric reading suggests.",
+  "what_a_reduction_is": "a percentage cut to a PERMIT HOLDER'S authorised annual volume while the stage is in force, not a cut to what the aquifer holds and not a restriction on exempt wells. A permitted acre-foot in this aquifer is not an acre-foot in a drought.",
+  "stage_v_trigger_is_two_averages": "Stage V is entered on springflow either under 45 cfs on a ten-day rolling average or under 40 cfs on a three-day one, and expires only on a ten-day average of 45 cfs or more"
+ }
+}

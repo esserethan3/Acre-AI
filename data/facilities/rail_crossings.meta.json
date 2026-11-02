@@ -1,0 +1,9 @@
+{
+ "source": "FRA Crossing Inventory (Form 71), current",
+ "url": "https://datahub.transportation.gov/resource/xp92-5xme.json",
+ "license": "public domain (US DOT)",
+ "kept": "open at-grade crossings only; closed and grade-separated records excluded",
+ "codes": "position and type codes derived by joining the coded feed to FRA's decoded feed on crossing id over all 27,591 Texas records",
+ "retrieved": "2026-09-10",
+ "features": 13986
+}

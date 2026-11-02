@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 176,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gladys Holt Camden",
+   "grantor": "Glass, Mabel Holt etvir",
+   "kind": "Min D",
+   "inst_date": "Mar 30 32",
+   "file_date": "Feb 6 35",
+   "file_time": "10 02 am",
+   "book": "38",
+   "page": "386-7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Texas Land & Mtg Co",
+   "grantor": "Gooch, J. N.",
+   "kind": "Tr Deed",
+   "inst_date": "Feb 5 35",
+   "file_date": "Feb 14 35",
+   "file_time": "10 01 am",
+   "book": "38",
+   "page": "395-6",
+   "remarks": "Sec 6-38-1N."
+  },
+  {
+   "grantee": "Mabel Holt Glass",
+   "grantor": "Glass, Geo. W. et al",
+   "kind": "W D",
+   "inst_date": "Feb 16 35",
+   "file_date": "Feb 22 35",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "407-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "West Tex Stock Raising",
+   "grantor": "Green, H. T.",
+   "kind": "W D",
+   "inst_date": "Feb 21 35",
+   "file_date": "Feb 23 35",
+   "file_time": "10 01 am",
+   "book": "38",
+   "page": "408",
+   "remarks": "NE 1/4 30-37-1N"
+  },
+  {
+   "grantee": "J. R. Ferrell et ux",
+   "grantor": "Glaser, G. A.",
+   "kind": "W D.",
+   "inst_date": "Mar 11 35",
+   "file_date": "Mar 12 35",
+   "file_time": "11 am",
+   "book": "38",
+   "page": "428-9",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "B. L. Autrey",
+   "grantor": "Gregg, Bertha L.",
+   "kind": "W D",
+   "inst_date": "Nov 24 34",
+   "file_date": "Apr 18 35",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "466-7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. A. Crow",
+   "grantor": "Gooch, J. N.",
+   "kind": "Rel T L",
+   "inst_date": "May 13 35",
+   "file_date": "July 24 35",
+   "file_time": "5 30 Pm",
+   "book": "38",
+   "page": "563-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "San Antonio and A. P. Ry Co",
+   "grantor": "Gay, Lewis et al",
+   "kind": "R/W Deed",
+   "inst_date": "Aug 6 35",
+   "file_date": "Aug 17 35",
+   "file_time": "9 30 am",
+   "book": "38",
+   "page": "581-5",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Green, W. D.",
+   "kind": "Cont",
+   "inst_date": "Sept 26 35",
+   "file_date": "Oct 3 35",
+   "file_time": "11 14 am",
+   "book": "39",
+   "page": "109",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "M. L. Gibson",
+   "grantor": "Gibson, M. C.",
+   "kind": "W D",
+   "inst_date": "Oct 12 35",
+   "file_date": "Oct 14 35",
+   "file_time": "6 02 Pm",
+   "book": "39",
+   "page": "133-34",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Green, W. D. et ux",
+   "kind": "Oil Lse",
+   "inst_date": "Sept 26 35",
+   "file_date": "Nov 20 35",
+   "file_time": "5 01 Pm",
+   "book": "39",
+   "page": "198-20?",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Some grantee names have strike-through lines (e.g. Mabel Holt Glass, Garrett Boone) but are still entries. Page numbers are partly cut off at the right edge. Remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1246,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M8JyWbbmy7hWFZeasgMMtx"
+ },
+ "read": "2026-10-15 07:23"
+}

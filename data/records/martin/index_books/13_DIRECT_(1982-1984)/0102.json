@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 102,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Est. of Walter Duncan, aka James Walter Duncan, dec'd",
+   "grantor": "Duncan, J. Walter, Jr.",
+   "kind": "Disclaimer + Renunciation",
+   "inst_date": "1 20 84",
+   "file_date": "2 7 84",
+   "file_time": "",
+   "book": "237",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peters, Ltd., et al",
+   "grantor": "Duesar, et al, Fred F., Jr., Trustee",
+   "kind": "Corr. O&G Assign. O.B. mtk",
+   "inst_date": "1 18 84",
+   "file_date": "3 22 84",
+   "file_time": "",
+   "book": "238",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peters, Ltd., et al",
+   "grantor": "Duesar, et al, Fred F., Jr., Trustee",
+   "kind": "Corr. O&G Assign. O.G.&M. Assign.",
+   "inst_date": "1 18 84",
+   "file_date": "3 22 84",
+   "file_time": "",
+   "book": "238",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Dye, George J.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "4 1 84",
+   "file_date": "5 1 84",
+   "file_time": "",
+   "book": "240",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul Blake Love, et al",
+   "grantor": "Durkon, et al, Lynn D., Trustee",
+   "kind": "Termination of Agreement etc.",
+   "inst_date": "5 7 84",
+   "file_date": "5 11 84",
+   "file_time": "",
+   "book": "240",
+   "page": "433",
+   "remarks": "See Record; In Pool"
+  },
+  {
+   "grantee": "Albert Harvey Baker",
+   "grantor": "Duke, et ux, Rex",
+   "kind": "W.D.",
+   "inst_date": "5 17 84",
+   "file_date": "5 18 84",
+   "file_time": "",
+   "book": "240",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rex Duke, et ux",
+   "grantor": "Duke, et ux, C. R.",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "5 18 84",
+   "file_date": "5 21 84",
+   "file_time": "",
+   "book": "240",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Benson Oil Corp., et al.",
+   "grantor": "Duesar, et al, Fred F., Jr., Trustee",
+   "kind": "Out chain Easg. & O&G Lse. Assign.",
+   "inst_date": "4 12 84",
+   "file_date": "5 24 84",
+   "file_time": "",
+   "book": "241",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Randall C. Johnson, trustee",
+   "grantor": "Durkon, et al, Frukn J.",
+   "kind": "Assign. O.G.&M.",
+   "inst_date": "6 28 84",
+   "file_date": "7 6 84",
+   "file_time": "",
+   "book": "242",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Randall C. Johnson, trustee",
+   "grantor": "Durkon, et al, Lynn D., Indiv. Exec.",
+   "kind": "Assign. O.G.&M.",
+   "inst_date": "6 28 84",
+   "file_date": "7 6 84",
+   "file_time": "",
+   "book": "242",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rex Morgan Duke",
+   "grantor": "Duke, et ux, Columbus W.",
+   "kind": "Rel. Lien",
+   "inst_date": "2 13 84",
+   "file_date": "8 24 84",
+   "file_time": "",
+   "book": "244",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul Delso, Jr., et ux",
+   "grantor": "Duke, Rex Morgan",
+   "kind": "W.D.",
+   "inst_date": "8 24 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louevina Jones",
+   "grantor": "Duke, et ux, Rex",
+   "kind": "W.D.",
+   "inst_date": "9 7 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert S. Morris",
+   "grantor": "Duke, Rex Morgan",
+   "kind": "Mineral Deed",
+   "inst_date": "9 7 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vincent J. Duncan, et al",
+   "grantor": "Duncan, et al, Vincent J.",
+   "kind": "Memorandum of Operating Agreement",
+   "inst_date": "8 27 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "Dye, et al, George J.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "3 16 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Edrod, et al",
+   "grantor": "Dye, et al, George J.",
+   "kind": "Partial Rel. O&G Lse.",
+   "inst_date": "11 9 84",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "561",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75 at top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Handwritten entries, Duncan/Duke/Dye surnames. Several kind-of-instrument and grantor given-name readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1893,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

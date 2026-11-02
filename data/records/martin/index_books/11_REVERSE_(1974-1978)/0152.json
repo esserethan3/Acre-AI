@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 152,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gordon, et al, Louis A.J.",
+   "grantor": "W.C. Osborne",
+   "kind": "Assign. O/R Royalty",
+   "inst_date": "3 11 74",
+   "file_date": "4 8 74",
+   "file_time": "",
+   "book": "153",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et al, Tulane, III",
+   "grantor": "W.C. Osborne",
+   "kind": "Assign. O/R Royalty",
+   "inst_date": "3 11 74",
+   "file_date": "4 8 74",
+   "file_time": "",
+   "book": "153",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gould, et al, Milton S.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et al, Tulane, III",
+   "grantor": "Apco Oil Corp.",
+   "kind": "O/R Royalty Assign.",
+   "inst_date": "7 8 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et al, Louis A.J.",
+   "grantor": "Apco Oil Corp.",
+   "kind": "O/R Royalty Assign.",
+   "inst_date": "7 8 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et al, Tulane, III",
+   "grantor": "Apco Oil Corp.",
+   "kind": "O/R Royalty Assign.",
+   "inst_date": "7 16 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et al, Louis A.J.",
+   "grantor": "Apco Oil Corp.",
+   "kind": "Assign. O/R Royalty",
+   "inst_date": "7 16 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et al, Tulane, III",
+   "grantor": "Apco Oil Corp.",
+   "kind": "O/R Royalty Assign.",
+   "inst_date": "7 16 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et al, Louis A.J.",
+   "grantor": "Apco Oil Corp.",
+   "kind": "Assign. O/R Royalty",
+   "inst_date": "7 16 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gorman, et al, Jayce",
+   "grantor": "Blanche Lester, et al",
+   "kind": "Correction Cor. Deed",
+   "inst_date": "1 28 77",
+   "file_date": "2 9 77",
+   "file_time": "",
+   "book": "172",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gotcher, et al, Mozelle",
+   "grantor": "Cora I Edwards",
+   "kind": "W.D.",
+   "inst_date": "8 23 77",
+   "file_date": "8 23 77",
+   "file_time": "",
+   "book": "175",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, Reo E.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign. O/R",
+   "inst_date": "9 28 77",
+   "file_date": "9 29 77",
+   "file_time": "",
+   "book": "175",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, et al, Reo E.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "1 12 78",
+   "file_date": "1 23 78",
+   "file_time": "",
+   "book": "177",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodrum, et al, Dorothy H.",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign. Int. O&G",
+   "inst_date": "12 15 77",
+   "file_date": "3 1 78",
+   "file_time": "",
+   "book": "178",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, et al, Ray E.",
+   "grantor": "Edward W. Parker, et al",
+   "kind": "Assign. O,G+M",
+   "inst_date": "3 9 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, et al, Ray E.",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign. O,G+M",
+   "inst_date": "2 15 78",
+   "file_date": "3 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, et al, Ray E.",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign.",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gossett, et ux, Luther",
+   "grantor": "Herman A. Jisson, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 23 78",
+   "file_date": "5 23 78",
+   "file_time": "",
+   "book": "179",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gorman, et al, Jayce",
+   "grantor": "Mark M. Clemmer, et al",
+   "kind": "Lease Agree.",
+   "inst_date": "7 6 78",
+   "file_date": "7 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "267",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 43, Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. Description column reads 'See Record' for all; put in remarks. No file time column. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2000,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

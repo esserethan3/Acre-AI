@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 60,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Donnelly, et al, Jacqueline, Trst",
+   "grantor": "Ameritrust Texas, N.A., Trst, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "9 9 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donnelly, Trust No. 2, et al",
+   "grantor": "Ameritrust Texas, N.A., Trst, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "9 9 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "531",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 69 of Reverse General Index to Official Public Records, Martin County, Texas. Only two entries; the rest of the page is blank. Columns for acreage/lot and filing time are empty. The description column reads 'See Record' on the first line, with ditto marks on the second line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 335,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

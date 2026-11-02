@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 255,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Quinn, Mabel Receiver & Tr",
+   "kind": "Oil Lse",
+   "inst_date": "Jan 11 1936",
+   "file_date": "Jan 25 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "469",
+   "remarks": "Sec 37-36-1D."
+  },
+  {
+   "grantee": "John I. Moore",
+   "grantor": "Quinn, Mabel J",
+   "kind": "Oil Lse",
+   "inst_date": "June 1 1937",
+   "file_date": "June 1 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "302",
+   "remarks": "Sec 37-36-1 Ranch, See Record"
+  },
+  {
+   "grantee": "Stanton Ind School",
+   "grantor": "Quinn, J.T.",
+   "kind": "W.D.",
+   "inst_date": "10 10 38",
+   "file_date": "5 6 38",
+   "file_time": "",
+   "book": "43",
+   "page": "452",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "May Healey",
+   "grantor": "Quckl, Elizabeth",
+   "kind": "Q.C.D.",
+   "inst_date": "12 17 38",
+   "file_date": "12 17 38",
+   "file_time": "",
+   "book": "43",
+   "page": "529",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Olga Quattlebaum",
+   "grantor": "Quattlebaum, Ray Dec'd",
+   "kind": "Pro-Proc",
+   "inst_date": "4 4 41",
+   "file_date": "4 4 41",
+   "file_time": "",
+   "book": "45",
+   "page": "508",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "L.C. Link",
+   "grantor": "Quattlebaum, Olga",
+   "kind": "O.L.",
+   "inst_date": "4 15 41",
+   "file_date": "5 20 41",
+   "file_time": "",
+   "book": "6",
+   "page": "174",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John I. Moore",
+   "grantor": "Quinn, Mabel",
+   "kind": "Rel. O.L.",
+   "inst_date": "12 8 37",
+   "file_date": "4 26 46",
+   "file_time": "",
+   "book": "11",
+   "page": "629",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "W.D. Lane",
+   "grantor": "Quinn, John B.",
+   "kind": "R.D.",
+   "inst_date": "8 13 47",
+   "file_date": "8 23 47",
+   "file_time": "",
+   "book": "13",
+   "page": "55",
+   "remarks": "1/2 Sec 45, Blk 35, 1N."
+  }
+ ],
+ "notes": "Page 31, General Index to Deeds - Grantors, Martin County, Texas. The second line (Quattlebaum, Ray to Public, Affi, Book 40 page 15, Apr 8 1936 / Apr 10 1936, Sec Rec.) is struck through and omitted. Surname column holds the surnames; given names are in the columns to the right.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 916,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 139,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Grindstaff, Exec of Ima Nell Smith",
+   "grantor": "In Re: Estate of",
+   "kind": "Inheritance Tax Affidavit",
+   "inst_date": "7 7 81",
+   "file_date": "7 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "757",
+   "remarks": "Description: See Record. Kind of instrument is hard to read."
+  },
+  {
+   "grantee": "Griffith, et al, H.E. & Rose Jean",
+   "grantor": "Howard W Parker et al",
+   "kind": "D&L",
+   "inst_date": "8 6 81",
+   "file_date": "8 7 81",
+   "file_time": "",
+   "book": "29",
+   "page": "397",
+   "remarks": "Description: See Record. Book may be 209."
+  },
+  {
+   "grantee": "Greenlees, Decd, William Everette",
+   "grantor": "In Re: Est. of",
+   "kind": "Ck Probate Pages",
+   "inst_date": "10 23 80",
+   "file_date": "9 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "161",
+   "remarks": "Description: See Record. Kind of instrument is hard to read."
+  },
+  {
+   "grantee": "Graves, G.W.",
+   "grantor": "Dan Saunders, Sheriff Martin Co., Tx.",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "650",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Green, et al, Rufus J",
+   "grantor": "Carrie Flynn, et al",
+   "kind": "Ext. Trust Agree",
+   "inst_date": "2 27 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "675",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Green, et al, Hubert",
+   "grantor": "Carrie Flynn, et al",
+   "kind": "Ext. Trust Agree",
+   "inst_date": "2 27 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "675",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Green, et al, Earl Ray",
+   "grantor": "Carrie Flynn, et al",
+   "kind": "Ext. Trust Agree",
+   "inst_date": "2 27 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "675",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Green, Edgar C",
+   "grantor": "American Crude Inc",
+   "kind": "Assign O.G.&M.L.",
+   "inst_date": "9 4 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "359",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Green, et al, Betty Lou",
+   "grantor": "Butha McKinnis Roberts",
+   "kind": "W.D.",
+   "inst_date": "10 19 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "429",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Grigg, etux, Cole",
+   "grantor": "Conoco, Inc, et al",
+   "kind": "Part Rel of OG&ML",
+   "inst_date": "11 10 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "184",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 45 handwritten at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining ruled lines are blank. Kind-of-instrument entries are small and partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5297,
+  "output_tokens": 1158,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

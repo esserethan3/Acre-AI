@@ -1,0 +1,10 @@
+{
+ "source": "Public Utility Commission of Texas \u2014 CCN Sewer digital mapping data (TXSP, five State Plane zones)",
+ "source_url": "https://ftp.puc.texas.gov/public/puct-info/industry/water/utilities/PUCT_CCN_SEWER_TXSP.zip",
+ "vintage": "PUCT files dated 2026-07-14 inside the zip; the PUC refreshes the export as CCNs are granted, amended and decertified",
+ "note": "Bounded Service Area polygons only. The 'Facilities +200 Feet' and 'Facilities Only' CCNs ship as LINE files (PUCT_CCNFAC_*) and are not in this layer \u2014 a parcel near such a utility's mains may still be entitled to service; absence here is not 'no CCN'. STATUS is the PUC's ('Commission Approved' etc.); CCN_NO joins to the PUC docket. CCN_TYPE counts as converted: {'Bounded Service Area': 1483, 'Bounded Services Area': 1}.",
+ "retrieved": "2026-09-23",
+ "features": 1484,
+ "dropped_empty_after_simplify": 0,
+ "simplify_tolerance_m": 0.0
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 148,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glass, etal, George Hall, Trustee",
+   "grantor": "George W. Glass, Trustee etal",
+   "kind": "Assign",
+   "inst_date": "4 14 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glass, etal, George Hall, sub. Co-Trustee",
+   "grantor": "George W. Glass, Trustee etal",
+   "kind": "Assign",
+   "inst_date": "4 14 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn, etal, K. L.",
+   "grantor": "Thomas B. Adams, etux",
+   "kind": "M.D.",
+   "inst_date": "10 28 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glick, etal, Gilbert M.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign. Int. Oil & Gas",
+   "inst_date": "10 11 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, etal, Richard L.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign. Oil & Gas",
+   "inst_date": "12 11 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, etal, Topsy J.",
+   "grantor": "R K Petroleum Corp",
+   "kind": "Assign. Oil & Gas",
+   "inst_date": "12 11 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "699",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 39 at top right. Grantee surnames begin with Gl. Kind of instrument entries in rows 4-6 are small and partly illegible. The description column reads 'See Record' for every row.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 718,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

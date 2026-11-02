@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 25,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First Nat'l Bank, Stanton, et al",
+   "grantor": "Bernal, Tony C., Jr.",
+   "kind": "Trans. Lien",
+   "inst_date": "9 21 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "609",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Bishop, et al, Hazel D.",
+   "kind": "Ratif. + Rental Dlg",
+   "inst_date": "2 4 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "271",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Bishop, et al, Hazel D.",
+   "kind": "Ratif. + Rental Dlg",
+   "inst_date": "2 4 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "273",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Charles D. Everts, et al",
+   "grantor": "Becker, et al, Anne Jenkins",
+   "kind": "Lease Agr.",
+   "inst_date": "9 25 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "713",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "East Utah Mining Co.",
+   "grantor": "Berkow, Albert Jr.",
+   "kind": "Assign.",
+   "inst_date": "6 1 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "188",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Benfatti, et al, John L.",
+   "kind": "Assignm. Agreem.",
+   "inst_date": "10 7 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "442",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Handwritten entries only in the first six lines; the rest blank. Kind of instrument and surnames are hard to read (handwriting), so some are best guesses. No file time column is present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 758,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

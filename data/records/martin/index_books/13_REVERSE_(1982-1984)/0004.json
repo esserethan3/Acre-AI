@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 4,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Allgood, Ronald Curtis",
+   "grantor": "Leann Marie Allgood",
+   "kind": "W.D.",
+   "inst_date": "6 23 81",
+   "file_date": "1 21 82",
+   "file_time": "",
+   "book": "213",
+   "page": "549",
+   "remarks": "See Record; assign of overriding royalty"
+  },
+  {
+   "grantee": "Allen, etal, Jaqueline W.",
+   "grantor": "Wilson Comala",
+   "kind": "assign of overriding royalty",
+   "inst_date": "5 6 81",
+   "file_date": "4 2 82",
+   "file_time": "",
+   "book": "215",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, etal, Dayle C",
+   "grantor": "L. G. Langley",
+   "kind": "assign O&GL",
+   "inst_date": "4 22 82",
+   "file_date": "4 29 82",
+   "file_time": "",
+   "book": "216",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, etal, Joe R.",
+   "grantor": "James B Lewis et al",
+   "kind": "W.D.",
+   "inst_date": "6 29 82",
+   "file_date": "6 30 82",
+   "file_time": "",
+   "book": "218",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, etal, Clayton R",
+   "grantor": "James B. Lewis, et al",
+   "kind": "W.D.",
+   "inst_date": "6 29 82",
+   "file_date": "6 30 82",
+   "file_time": "",
+   "book": "218",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Altmiller, etal, Alfred",
+   "grantor": "Baytech Inc",
+   "kind": "assign",
+   "inst_date": "5 15 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Altmiller, etal, Alfred",
+   "grantor": "Baytech Inc",
+   "kind": "assign",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert, Mitzi",
+   "grantor": "Jack Pallick",
+   "kind": "W.D.",
+   "inst_date": "7 29 82",
+   "file_date": "8 12 82",
+   "file_time": "",
+   "book": "219",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, etal, Bob",
+   "grantor": "Tahoe Oil & Cattle Co.",
+   "kind": "assign",
+   "inst_date": "8 26 82",
+   "file_date": "8 27 82",
+   "file_time": "",
+   "book": "219",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, etal, Bob",
+   "grantor": "Tahoe Oil & Cattle Co.",
+   "kind": "assign",
+   "inst_date": "8 26 82",
+   "file_date": "9 15 82",
+   "file_time": "",
+   "book": "220",
+   "page": "263",
+   "remarks": "See Record; Re:"
+  },
+  {
+   "grantee": "Alexander, Jack Dickson",
+   "grantor": "Arlen Dickson",
+   "kind": "Part assign of overriding Royalty",
+   "inst_date": "12 16 82",
+   "file_date": "12 16 82",
+   "file_time": "",
+   "book": "222",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, Jack",
+   "grantor": "Arlen Dickson",
+   "kind": "Part assign of overriding Royalty",
+   "inst_date": "12 16 82",
+   "file_date": "12 16 82",
+   "file_time": "",
+   "book": "222",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Almand, et ux, Delyn",
+   "grantor": "James Kenneth Snodgrass et ux",
+   "kind": "W.D.",
+   "inst_date": "7 18 83",
+   "file_date": "7 18 83",
+   "file_time": "",
+   "book": "230",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen, etal, C. Ray",
+   "grantor": "John G. Campbell Indiv & Co-Trustee etal",
+   "kind": "assign",
+   "inst_date": "7 18 83",
+   "file_date": "10 6 83",
+   "file_time": "",
+   "book": "232",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, etal, Alex",
+   "grantor": "Doug Tull d/b/a Tull Oil & Gas Co",
+   "kind": "Assign O&G Lse",
+   "inst_date": "12 29 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "608",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, Ima Jay",
+   "grantor": "Edward Thilbert Williamson",
+   "kind": "Power of atty.",
+   "inst_date": "1 24 84",
+   "file_date": "1 25 84",
+   "file_time": "",
+   "book": "236",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allred, et ux, Cecil",
+   "grantor": "Amoco Production Co, etal",
+   "kind": "Rel. of O&GL",
+   "inst_date": "3 19 84",
+   "file_date": "4 6 84",
+   "file_time": "",
+   "book": "239",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen, etal, Mickey R.",
+   "grantor": "Atkins Petroleum Corp.",
+   "kind": "Partial assign of O&G&ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen, etal, Mickey R.",
+   "grantor": "Atkins Petroleum Corp.",
+   "kind": "Partial assign of O&G&ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen, etal, Mickey R.",
+   "grantor": "Atkins Petroleum Corp.",
+   "kind": "Partial assign of O&G&ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allred, et ux, Carry Clayton",
+   "grantor": "Homer Swinson et ux",
+   "kind": "W.D.",
+   "inst_date": "11 29 84",
+   "file_date": "12 19 84",
+   "file_time": "",
+   "book": "249",
+   "page": "385",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 3 of Reverse General Index to Deeds, Martin County, Texas (grantee index, A names). One line (Alpine Oil Co. / John L. Cox, 3 22 82, 217/337) is marked 'Error' and omitted. Description, acres columns blank; no filing times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2185,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

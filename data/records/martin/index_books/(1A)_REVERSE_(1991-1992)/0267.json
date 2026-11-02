@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 267,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Trustee, etal, Under Will of Graydon George, Deceased",
+   "grantor": "Overton Park National Bank, a Natl Banking Corp, Successor Trustee, etal",
+   "kind": "Distribution Assignment",
+   "inst_date": "6 1 91",
+   "file_date": "7 5 91",
+   "file_time": "",
+   "book": "7",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trustee, etal, Michael Lloyd",
+   "grantor": "Overton Park National Bank, a Natl Banking Corp, Successor Trustee, etal",
+   "kind": "Distribution Assignment",
+   "inst_date": "6 1 91",
+   "file_date": "7 5 91",
+   "file_time": "",
+   "book": "7",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Truitt, Jr., Robert R., Sub-Trustee",
+   "grantor": "State National Bank of Big Spring, Texas (In Re: Charles M. McKasklo, et ux)",
+   "kind": "Appt. of Sub Trustee",
+   "inst_date": "7 15 91",
+   "file_date": "7 15 91",
+   "file_time": "",
+   "book": "7",
+   "page": "799",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trimble, Glenda J.",
+   "grantor": "First Nat'l Bank Stanton, Tx",
+   "kind": "Rel of Lien",
+   "inst_date": "2 26 92",
+   "file_date": "3 5 92",
+   "file_time": "",
+   "book": "15",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trimble, et ux, Jim",
+   "grantor": "Ted Stewart, et ux",
+   "kind": "Rel of Lien",
+   "inst_date": "3 11 92",
+   "file_date": "3 16 92",
+   "file_time": "",
+   "book": "15",
+   "page": "771",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trimble, Glenda J.",
+   "grantor": "Philip E. Whinnand",
+   "kind": "Cc W.D.",
+   "inst_date": "5 4 92",
+   "file_date": "5 5 92",
+   "file_time": "",
+   "book": "17",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trousil, etal, Ed P.",
+   "grantor": "Grace Petroleum Corp, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "4 1 90",
+   "file_date": "6 1 92",
+   "file_time": "",
+   "book": "18",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee section around Tr-. Remaining lines blank. The 'Description of Land' column holds 'See Record', placed in remarks. Handwriting is hard to read, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 904,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

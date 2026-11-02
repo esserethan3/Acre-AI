@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 153,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Allied Oil & Gas Inc, et al",
+   "grantor": "Griffis & Burnett, Inc.",
+   "kind": "Assign O&G L",
+   "inst_date": "4 6 78",
+   "file_date": "5 18 78",
+   "file_time": "",
+   "book": "179",
+   "page": "458",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jana Lillon Yates, Individually, et al",
+   "grantor": "Gene Mays Oil Company",
+   "kind": "Substitution",
+   "inst_date": "8 7 76",
+   "file_date": "8 8 76",
+   "file_time": "",
+   "book": "180",
+   "page": "392",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irvine Robbins",
+   "grantor": "Gwendolyn Weiner Oil Properties",
+   "kind": "Partial Assign ORR",
+   "inst_date": "7 1 78",
+   "file_date": "8 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph Arroyo",
+   "grantor": "Gwendolyn Weiner Oil Properties",
+   "kind": "Partial Assign ORR",
+   "inst_date": "7 1 78",
+   "file_date": "8 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "414",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Katheryn Vitaw",
+   "grantor": "Gwendolyn Weiner Oil Properties",
+   "kind": "Assign ORR",
+   "inst_date": "7 1 78",
+   "file_date": "8 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Threshold Development Co.",
+   "grantor": "Gwendolyn Weiner Oil Properties, a/k/a Gwendolyn Weiner, et al",
+   "kind": "Assign",
+   "inst_date": "7 1 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kisl Oil Co, et al",
+   "grantor": "Gulf Oil Corp, et al",
+   "kind": "Assign O&G Lse",
+   "inst_date": "5 16 78",
+   "file_date": "9 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Co, et al",
+   "grantor": "Gulf Oil Corp, et al",
+   "kind": "Amend to Assign",
+   "inst_date": "9 18 78",
+   "file_date": "9 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jimmy Bailey, et al",
+   "grantor": "Gene Mays Oil Co, et al",
+   "kind": "Farm Lease",
+   "inst_date": "11 8 77",
+   "file_date": "10 4 78",
+   "file_time": "",
+   "book": "181",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sam H. Snoddy, et al",
+   "grantor": "Gerald S. Pitts Ltd. No. 1, et al",
+   "kind": "Assign OR Int.",
+   "inst_date": "10 19 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Gerald S. Pitts Ltd. No. 1, et al",
+   "kind": "Partial Assign O&G",
+   "inst_date": "10 20 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "460",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Gerald S. Pitts, Ltd. No. 1, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Gerald S. Pitts, Ltd. No. 1, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 19 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Gerald S. Pitts, Ltd. No. 1, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary K. Self",
+   "grantor": "Getty Oil Co. by agent",
+   "kind": "Release O&G L",
+   "inst_date": "12 20 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "1",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 103. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Grantor entries G (Griffis to Getty). Grantor column is not split into surname/given; the whole name is in the surname column. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1670,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

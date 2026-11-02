@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 283,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cot",
+   "grantor": "Orson, O.W.",
+   "kind": "Esse.",
+   "inst_date": "8 14 72",
+   "file_date": "4 6 81",
+   "file_time": "",
+   "book": "205",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southland Royalty Co.",
+   "grantor": "Orson, Terry B.",
+   "kind": "Assign O&G L",
+   "inst_date": "2 2 81",
+   "file_date": "5 22 81",
+   "file_time": "",
+   "book": "207",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bob L. Boles",
+   "grantor": "Owens, et al, Violet Lee",
+   "kind": "Assmt",
+   "inst_date": "3 16 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bob L. Boles, et al",
+   "grantor": "Owens, et al, Violet Lee",
+   "kind": "Rental DO",
+   "inst_date": "3 16 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "246",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Orson, Dr. O.W.",
+   "kind": "R/W Grant",
+   "inst_date": "8 25 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "210",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Orson, O.W.",
+   "kind": "R.W.E.",
+   "inst_date": "7 16 81",
+   "file_date": "10 20 81",
+   "file_time": "",
+   "book": "211",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Orson, H.G.",
+   "kind": "R.W.E.",
+   "inst_date": "7 13 81",
+   "file_date": "10 20 81",
+   "file_time": "",
+   "book": "211",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Orson, et al, H.G., Exec. ? ?",
+   "kind": "R/W Contract",
+   "inst_date": "10 15 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Orson, et al, Est of Frank, Dec'd",
+   "kind": "R/W Contract",
+   "inst_date": "10 15 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "408",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65. Heading: Direct General Index to Deeds, Martin County, Texas. Description of land column says 'See Record' on each line; acres column blank. No filing times. Surnames are hard to read (Orson/Owens/Ogus etc.).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 978,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

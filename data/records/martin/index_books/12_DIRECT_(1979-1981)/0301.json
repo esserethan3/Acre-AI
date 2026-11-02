@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 301,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "2100 Oil Co.",
+   "grantor": "Pollock, et al, Donald E.",
+   "kind": "O&M Lse",
+   "inst_date": "8 28 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "108",
+   "remarks": "Lse Record"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds \u2014 Martin County, Texas', with handwritten page number 79 at top left. Only the first ruled line has an entry; the rest of the page is blank. The description column reads approximately 'See Record'. The kind of instrument is hard to read and is probably 'O&M' (oil and mineral lease). The surname is read as 'Pollock, et al'. Time of filing is not a column on this page. The marks at the right edge are index tab marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 269,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

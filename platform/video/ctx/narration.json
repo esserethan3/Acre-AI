@@ -1,0 +1,2616 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "title": "Acre AI: land for subdivision, 2,500 acres and more in eighteen Central Texas counties",
+ "chapters": 10,
+ "warm": [
+  "Lampasas|20598-010-000-00",
+  "Bell|532672",
+  "Gillespie|A0511-0023-000000-00",
+  "Mason|00531-02-00000",
+  "Kimble|19353",
+  "Burnet|B0929-0000-00013-000",
+  "Blanco|26870000001323001"
+ ],
+ "start": "#/home",
+ "order": {
+  "main": [
+   "open",
+   "records",
+   "region",
+   "search",
+   "lamp_page",
+   "lamp_water",
+   "lamp_more",
+   "lamp_econ",
+   "lamp_desk",
+   "lamp_memo",
+   "bell_page",
+   "bell_water",
+   "bell_more",
+   "bell_econ",
+   "gill_page",
+   "gill_water",
+   "gill_more",
+   "gill_econ",
+   "t_mason",
+   "t_kimble",
+   "t_burnet",
+   "t_blanco",
+   "gaps",
+   "compare",
+   "exports",
+   "limits",
+   "close"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "band": "Acre AI \u00b7 Central Texas",
+   "lines": [
+    {
+     "cap": "This is Acre AI, recorded live in the portal, for developers looking at land to subdivide in Central Texas.",
+     "say": "This is Acre A I, recorded live in the portal, for developers looking at land to subdivide in Central Texas.",
+     "do": [
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Land for subdivision: tracts of 2,500 acres and more in eighteen Central Texas counties</h1>\n<div class=\"flow\"><span>Records: all 254 counties</span><span>The region</span><span>Search</span><span>Three walkthroughs</span><span>Every county</span><span>Compare and monitor</span><span>Memos and exports</span><span>Limits</span></div>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
+      }
+     ]
+    },
+    {
+     "cap": "Eighteen counties: Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco, Bell, Llano and Gillespie, and tracts of 2,500 acres or more.",
+     "say": "Eighteen counties: Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco, Bell, Llano and Gillespie, and tracts of two thousand five hundred acres or more."
+    },
+    {
+     "cap": "Every figure on screen is a public record or a measurement, with its source. There are no scores and no recommendations in this demonstration.",
+     "say": "Every figure on screen is a public record or a measurement, with its source. There are no scores and no recommendations in this demonstration."
+    },
+    {
+     "cap": "Oil, gas and mineral rights are outside its scope. Groundwater, water supply, and surface, drainage and electric easements are in it.",
+     "say": "Oil, gas and mineral rights are outside its scope. Groundwater, water supply, and surface, drainage and electric easements are in it."
+    },
+    {
+     "cap": "Where the data runs out, the screen says so, and so will we.",
+     "say": "Where the data runs out, the screen says so, and so will we."
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "chapter": [
+    1,
+    "County records",
+    "All 254 Texas counties, back to sovereignty: in progress"
+   ],
+   "tag": [
+    "THE ACQUISITION \u00b7 IN PROGRESS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Before the land, the records.",
+     "say": "Before the land, the records.",
+     "do": [
+      {
+       "card": null
+      },
+      {
+       "go": "#/home",
+       "wait": ".present-records"
+      },
+      {
+       "scroll": ".present-records",
+       "off": 260
+      },
+      {
+       "hl": ".present-records"
+      }
+     ]
+    },
+    {
+     "cap": "Acre AI is acquiring the official public records of all 254 Texas counties, going back to sovereignty for each county.",
+     "say": "Acre A I is acquiring the official public records of all two hundred fifty-four Texas counties, going back to sovereignty for each county."
+    },
+    {
+     "cap": "That work is under way. Martin County's archive is already in the platform and is being read page by page, and the county clerks are in the quoting stage.",
+     "say": "That work is under way. Martin County's archive is already in the platform and is being read page by page, and the county clerks are in the quoting stage."
+    },
+    {
+     "cap": "What each clerk can deliver varies, and where a county's digital records begin late, the earlier volumes take more work.",
+     "say": "What each clerk can deliver varies, and where a county's digital records begin late, the earlier volumes take more work."
+    },
+    {
+     "cap": "The eighteen counties in this film are not in the records desk yet. When the acquisition is complete, the platform will carry up-to-date official records for every county in Texas.",
+     "say": "The eighteen counties in this film are not in the records desk yet. When the acquisition is complete, the platform will carry up-to-date official records for every county in Texas.",
+     "then": [
+      {
+       "at": 6,
+       "unhl": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "region",
+   "chapter": [
+    2,
+    "The region",
+    "Eighteen counties on the Census Bureau's county boundaries"
+   ],
+   "tag": [
+    "LIVE \u00b7 CENSUS TIGER \u00b7 STRATMAP 2026",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "This is the region: eighteen counties, drawn from the Census Bureau's county boundaries.",
+     "say": "This is the region: eighteen counties, drawn from the Census Bureau's county boundaries.",
+     "do": [
+      {
+       "go": "#/map",
+       "wait": "#regionMap canvas"
+      },
+      {
+       "zz": 2.5
+      }
+     ]
+    },
+    {
+     "cap": "The index holds 17 tracts of 2,500 acres or more across them, counting the appraisal district's acreage or the drawn outline, whichever is larger. Eight of the counties have none.",
+     "say": "The index holds seventeen tracts of two thousand five hundred acres or more across them, counting the appraisal district's acreage or the drawn outline, whichever is larger. Eight of the counties have none.",
+     "then": [
+      {
+       "scroll": ".card|2,500+ ac tracts",
+       "off": 120
+      },
+      {
+       "hl": ".card|2,500+ ac tracts"
+      }
+     ]
+    },
+    {
+     "cap": "The large tracts only: the index is not every parcel in these counties.",
+     "say": "The large tracts only: the index is not every parcel in these counties.",
+     "then": [
+      {
+       "at": 2,
+       "unhl": 1
+      },
+      {
+       "top": 1
+      }
+     ]
+    },
+    {
+     "cap": "The orange points are the seven tracts this film follows, one in each county that has one.",
+     "say": "The orange points are the seven tracts this film follows, one in each county that has one.",
+     "then": [
+      {
+       "hl": "#regionMap"
+      }
+     ]
+    },
+    {
+     "cap": "They were chosen by facts alone: 2,500 acres or more, measured on their own outlines, and clear of the subjects this film leaves out. The largest that passed was kept.",
+     "say": "They were chosen by facts alone: two thousand five hundred acres or more, measured on their own outlines, and clear of the subjects this film leaves out. The largest that passed was kept."
+    },
+    {
+     "cap": "Erath, Brown and Kerr have tracts that size, but each carries subjects this film leaves out, so none of them is shown.",
+     "say": "Erath, Brown and Kerr have tracts that size, but each carries subjects this film leaves out, so none of them is shown."
+    },
+    {
+     "cap": "Comanche, Hamilton, Mills, San Saba, McCulloch, Menard, Kendall and Llano have no tract of 2,500 acres in the index. They are named here, and nothing is put in their place.",
+     "say": "Comanche, Hamilton, Mills, San Saba, McCulloch, Menard, Kendall and Llano have no tract of two thousand five hundred acres in the index. They are named here, and nothing is put in their place."
+    },
+    {
+     "cap": "Each point is tested against the county lines. All seven fall inside the county the appraisal district names; the closest is a mile from a line.",
+     "say": "Each point is tested against the county lines. All seven fall inside the county the appraisal district names; the closest is a mile from a line.",
+     "then": [
+      {
+       "scroll": ".card|County check",
+       "off": 120
+      },
+      {
+       "hl": ".card|County check"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "chapter": [
+    3,
+    "Search",
+    "From a sentence to an inventory"
+   ],
+   "tag": [
+    "LIVE \u00b7 THE INDEX OF LARGE TRACTS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Search starts with a sentence, written the way you would ask an analyst.",
+     "say": "Search starts with a sentence, written the way you would ask an analyst.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/home",
+       "wait": "#homeQ"
+      },
+      {
+       "click": "#homeQ"
+      }
+     ],
+     "then": [
+      {
+       "type": "residential subdivision of 2,500 acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco, Bell, Llano and Gillespie counties",
+       "secs": 9.0
+      }
+     ]
+    },
+    {
+     "cap": "The chips show what Acre understood: the use, the acreage and each county.",
+     "say": "The chips show what Acre understood: the use, the acreage and each county.",
+     "do": [
+      {
+       "click": "#homeForm button"
+      },
+      {
+       "wait": "#factRows table",
+       "t": 300
+      },
+      {
+       "zz": 1.0
+      }
+     ],
+     "then": [
+      {
+       "hl": "js:document.querySelector('#view .chip.static').parentElement"
+      }
+     ]
+    },
+    {
+     "cap": "Two defaults apply as well: under a quarter of the tract in a regulatory floodway, and no public protected land.",
+     "say": "Two defaults apply as well: under a quarter of the tract in a regulatory floodway, and no public protected land.",
+     "then": [
+      {
+       "hl": ".chip.static|by default: under"
+      }
+     ]
+    },
+    {
+     "cap": "17 tracts meet that ask.",
+     "say": "seventeen tracts meet that ask.",
+     "then": [
+      {
+       "hl": ".funnel"
+      }
+     ]
+    },
+    {
+     "cap": "They are listed by county and then by size. Nothing is ranked: this is an inventory of what meets the requirements, not a judgment of it.",
+     "say": "They are listed by county and then by size. Nothing is ranked: this is an inventory of what meets the requirements, not a judgment of it."
+    },
+    {
+     "cap": "County by county: how many tracts, their median size and the largest.",
+     "say": "County by county: how many tracts, their median size and the largest.",
+     "then": [
+      {
+       "scroll": "#whereCard",
+       "off": 100
+      },
+      {
+       "hl": "#whereCard"
+      }
+     ]
+    },
+    {
+     "cap": "Each row carries its own facts: the water and sewer service areas, the jurisdiction, the groundwater district, the floodplain share, the nearest road and town.",
+     "say": "Each row carries its own facts: the water and sewer service areas, the jurisdiction, the groundwater district, the floodplain share, the nearest road and town.",
+     "then": [
+      {
+       "scroll": "#factRows",
+       "off": 90
+      },
+      {
+       "hl": "#factRows"
+      }
+     ]
+    },
+    {
+     "cap": "A dash means the index has not measured that layer on that tract. The tract's own page measures it live.",
+     "say": "A dash means the index has not measured that layer on that tract. The tract's own page measures it live."
+    },
+    {
+     "cap": "The list exports as it stands: a spreadsheet, GeoJSON or KML.",
+     "say": "The list exports as it stands: a spreadsheet, geo jason or K M L.",
+     "then": [
+      {
+       "unhl": 1
+      },
+      {
+       "top": 1
+      },
+      {
+       "hl": "#exp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lamp_page",
+   "chapter": [
+    4,
+    "Walkthrough: Lampasas County",
+    "Account 20598-010-000-00 \u00b7 inside a public water service area"
+   ],
+   "tag": [
+    "LIVE \u00b7 LAMPASAS COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Lampasas County, account 20598-010-000-00, unincorporated, outside every city's limits and ETJ.",
+     "say": "Lampasas County, account two zero five nine eight, zero one zero, zero zero zero, zero zero, unincorporated, outside every city's limits and E T J.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Lampasas/20598-010-000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "zz": 1.0
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "3,441 acres by the appraisal district's legal acreage; the drawn outline measures 3,459.4. The two agree.",
+     "say": "three thousand four hundred forty-one acres by the appraisal district's legal acreage; the drawn outline measures three thousand four hundred fifty-nine point four. The two agree."
+    },
+    {
+     "cap": "The aerial is USDA's NAIP imagery from 2022, at 0.6 metres; the cyan line is the outline from the state's StratMap layer.",
+     "say": "The aerial is U S D A's N A I P imagery from two thousand twenty-two at zero point six metres; the cyan line is the outline from the state's Strat Map layer.",
+     "then": [
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      },
+      {
+       "hl": "#aerialCard"
+      }
+     ]
+    },
+    {
+     "cap": "The outline is the state layer's own polygon for this account, found by its number.",
+     "say": "The outline is the state layer's own polygon for this account, found by its number."
+    },
+    {
+     "cap": "What changed compares two NAIP years on one grid, 2012 and 2022: about 61 acres changed on the tract.",
+     "say": "What changed compares two N A I P years on one grid, twenty twelve and twenty twenty-two: about sixty-one acres changed on the tract.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#changeBody img')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#changeCard",
+       "off": 70
+      },
+      {
+       "hl": "#changeCard"
+      }
+     ]
+    },
+    {
+     "cap": "The count is fragile and the page says to read the photographs, not the number.",
+     "say": "The count is fragile and the page says to read the photographs, not the number.",
+     "then": [
+      {
+       "hl": "#changeBody .t"
+      }
+     ]
+    },
+    {
+     "cap": "Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory, USGS elevation at ten metres, mapped transmission corridors and roads.",
+     "say": "Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory, U S G S elevation at ten metres, mapped transmission corridors and roads.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      },
+      {
+       "hl": "#geomCard"
+      }
+     ]
+    },
+    {
+     "cap": "Of 3,459.4 acres, 81.9 acres over 15% grade. No regulatory floodway. No mapped vegetated wetland.",
+     "say": "Of three thousand four hundred fifty-nine point four acres, eighty-one point nine acres over fifteen percent grade. No regulatory floodway. No mapped vegetated wetland.",
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "That leaves 3,377.5 net developable acres, 98%, before setbacks, detention or streets.",
+     "say": "That leaves three thousand three hundred seventy-seven point five net developable acres, ninety-eight percent, before setbacks, detention or streets."
+    },
+    {
+     "cap": "Frontage: 16,389 feet on FM 580 and 1,344 feet on County Road 1139. Mapped centrelines beside the boundary, not proof of legal access.",
+     "say": "Frontage: sixteen thousand three hundred eighty-nine feet on Farm to Market Road five eighty and one thousand three hundred forty-four feet on County Road eleven thirty-nine. Mapped centrelines beside the boundary, not proof of legal access.",
+     "then": [
+      {
+       "hl": "#geomBody li|road frontage"
+      }
+     ]
+    },
+    {
+     "cap": "The map shows the outline, the ground taken out in red and the developable ground in green.",
+     "say": "The map shows the outline, the ground taken out in red and the developable ground in green.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#padMap canvas')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#padMap",
+       "off": 110
+      },
+      {
+       "hl": "#padMap"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lamp_water",
+   "tag": [
+    "LIVE \u00b7 LAMPASAS COUNTY \u00b7 TWDB \u00b7 PUC",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing. Statuses, never a grade.",
+     "say": "The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing. Statuses, never a grade.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Documented here: jurisdiction; floodplain and drainage; wetlands.",
+     "say": "Documented here: jurisdiction; floodplain and drainage; wetlands."
+    },
+    {
+     "cap": "Needing confirmation: subdivision and platting rules; access; water pathway; wastewater pathway; electric service; environmental records; plat approval.",
+     "say": "Needing confirmation: subdivision and platting rules; access; water pathway; wastewater pathway; electric service; environmental records; plat approval."
+    },
+    {
+     "cap": "Missing: title and survey; studies still needed. Nobody has ordered them yet.",
+     "say": "Missing: title and survey; studies still needed. Nobody has ordered them yet."
+    },
+    {
+     "cap": "Water. The tract lies inside Corix Utilities Texas Inc's certificated water service area. A service area is an obligation to serve the area, not a main at the fence or a commitment to this tract.",
+     "say": "Water. The tract lies inside Corix Utilities Texas Inc's certificated water service area. A service area is an obligation to serve the area, not a main at the fence or a commitment to this tract.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "It sits over the Trinity aquifer, in the Saratoga UWCD.",
+     "say": "It sits over the Trinity aquifer, in the Saratoga underground water conservation district."
+    },
+    {
+     "cap": "The water desk adds the drillers' reports around the tract.",
+     "say": "The water desk adds the drillers' reports around the tract.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/records/tract/Lampasas/20598-010-000-00/water",
+       "wait": "#wtTiles",
+       "t": 300
+      },
+      {
+       "zz": 1.5
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wtTiles"
+      }
+     ]
+    },
+    {
+     "cap": "38 water wells on record within 2 miles: median depth 250 feet, water found at a median 116 feet while drilling, median reported yield 4 gallons a minute.",
+     "say": "thirty-eight water wells on record within two miles: median depth two hundred fifty feet, water found at a median one hundred sixteen feet while drilling, median reported yield four gallons a minute.",
+     "then": [
+      {
+       "hl": "#wtChart"
+      }
+     ]
+    },
+    {
+     "cap": "Across the county, 4 wells with a long record show the depth to water grown by a median 0.03 feet a year.",
+     "say": "Across the county, four wells with a long record show the depth to water grown by a median zero point zero three feet a year.",
+     "then": [
+      {
+       "scroll": ".wt-group[data-g]|What the aquifer allows",
+       "off": 90
+      },
+      {
+       "hl": ".wt-group[data-g]|What the aquifer allows"
+      }
+     ]
+    },
+    {
+     "cap": "And the region: the State Water Plan projects Lampasas County's demand at 5,427 acre-feet a year in 2030 and 6,419 in 2070, against 4,442 of existing supply in 2030.",
+     "say": "And the region: the State Water Plan projects Lampasas County's demand at five thousand four hundred twenty-seven acre-feet a year in twenty thirty and six thousand four hundred nineteen in two thousand seventy against four thousand four hundred forty-two of existing supply in twenty thirty.",
+     "then": [
+      {
+       "scroll": ".wt-group[data-g]|What the region plans",
+       "off": 90
+      },
+      {
+       "hl": ".wt-group[data-g]|What the region plans"
+      }
+     ]
+    },
+    {
+     "cap": "Each line names its source and date, so it can be checked.",
+     "say": "Each line names its source and date, so it can be checked."
+    }
+   ]
+  },
+  {
+   "id": "lamp_more",
+   "tag": [
+    "LIVE \u00b7 LAMPASAS COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.",
+     "say": "Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Lampasas/20598-010-000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "zz": 0.8
+      },
+      {
+       "scroll": "#wwCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wwCard"
+      }
+     ]
+    },
+    {
+     "cap": "Soils: the soil survey rates the dominant map unit very limited for septic fields and somewhat limited for slab foundations, for depth to soft bedrock. A rating of the map unit, not a site evaluation.",
+     "say": "Soils: the soil survey rates the dominant map unit very limited for septic fields and somewhat limited for slab foundations, for depth to soft bedrock. A rating of the map unit, not a site evaluation.",
+     "then": [
+      {
+       "hl": "#wwCard li|SSURGO"
+      }
+     ]
+    },
+    {
+     "cap": "Hazards: FEMA's National Risk Index rates the county relatively low; NOAA records 37 reports of inch-or-larger hail and 4 tornadoes within 10 miles since 1996.",
+     "say": "Hazards: FEMA's National Risk Index rates the county relatively low; NOAA records thirty-seven reports of inch-or-larger hail and four tornadoes within ten miles since nineteen ninety-six."
+    },
+    {
+     "cap": "Electric service: the retail territory of Pedernales Electric Cooperative and Hamilton County Electric Cooperative Association. Extending lines to lots is the provider's to price, under its tariff.",
+     "say": "Electric service: the retail territory of Pedernales Electric Cooperative and Hamilton County Electric Cooperative Association. Extending lines to lots is the provider's to price, under its tariff.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#powerCard"
+      }
+     ]
+    },
+    {
+     "cap": "Internet: the FCC broadband layer is not on this host, and the page says it was not read rather than guess.",
+     "say": "Internet: the FCC broadband layer is not on this host, and the page says it was not read rather than guess."
+    },
+    {
+     "cap": "Surroundings: the tract is in Lampasas ISD and Lampasas is 3.5 miles, straight-line from the tract's centre.",
+     "say": "Surroundings: the tract is in Lampasas I S D and Lampasas is three point five miles, straight-line from the tract's centre.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#svcCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#svcCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lamp_econ",
+   "tag": [
+    "LIVE \u00b7 LAMPASAS COUNTY \u00b7 ACRE ARITHMETIC",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Market: the Census puts Lampasas County's median home value at $335,800 and median rent at $1,250 a month; FHFA's index is up 68% over five years.",
+     "say": "Market: the Census puts Lampasas County's median home value at three hundred thirty-five thousand eight hundred dollars and median rent at one thousand two hundred fifty dollars a month; F H F A's index is up sixty-eight percent over five years.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#marketCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#marketCard"
+      }
+     ]
+    },
+    {
+     "cap": "The appraisal roll's land value, $23.4 million, is a value for taxation. Texas discloses no sale price, and the value ledger keeps each kind of figure apart.",
+     "say": "The appraisal roll's land value, twenty-three point four million dollars, is a value for taxation. Texas discloses no sale price, and the value ledger keeps each kind of figure apart.",
+     "then": [
+      {
+       "hl": "#marketCard table"
+      }
+     ]
+    },
+    {
+     "cap": "Lot scenarios are arithmetic on the net acres after a 60-foot street right-of-way: about 600 lots of 5 acres or 311 of 10.",
+     "say": "Lot scenarios are arithmetic on the net acres after a sixty-foot street right-of-way: about six hundred lots of five acres or three hundred eleven of ten.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#lotCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#lotCard"
+      }
+     ]
+    },
+    {
+     "cap": "The entitlement timeline lists each step, the authority that decides it, and a best, expected and difficult duration.",
+     "say": "The entitlement timeline lists each step, the authority that decides it, and a best, expected and difficult duration.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#tlCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#tlCard"
+      }
+     ]
+    },
+    {
+     "cap": "And the county's subdivision rules on file: 4 cited items for Lampasas County, each with its status and date.",
+     "say": "And the county's subdivision rules on file: four cited items for Lampasas County, each with its status and date.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#rulesCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#rulesCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lamp_desk",
+   "tag": [
+    "LIVE \u00b7 LAMPASAS COUNTY \u00b7 DRAFT ONLY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The land records desk opens the same tract by its original survey and abstract.",
+     "say": "The land records desk opens the same tract by its original survey and abstract.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/records/tract/Lampasas/20598-010-000-00",
+       "wait": "#ovAbs",
+       "t": 300
+      },
+      {
+       "zz": 1.2
+      }
+     ],
+     "then": [
+      {
+       "hl": "#ovAbs"
+      }
+     ]
+    },
+    {
+     "cap": "Lampasas County's clerk records are not loaded yet, and the desk says so. This is where the county acquisition lands.",
+     "say": "Lampasas County's clerk records are not loaded yet, and the desk says so. This is where the county acquisition lands.",
+     "then": [
+      {
+       "hl": "#ovDocs"
+      }
+     ]
+    },
+    {
+     "cap": "Back on the tract page, verification: a request to the people who can answer, drafted from the facts.",
+     "say": "Back on the tract page, verification: a request to the people who can answer, drafted from the facts.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Lampasas/20598-010-000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#verifyCard .vdraft')",
+       "t": 120
+      },
+      {
+       "scroll": "#verifyCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#verifyCard"
+      }
+     ]
+    },
+    {
+     "cap": "We draft the will-serve request to Corix Utilities Texas Inc and save it.",
+     "say": "We draft the will-serve request to Corix Utilities Texas Inc and save it.",
+     "do": [
+      {
+       "click": "js:[...document.querySelectorAll('#vSugg li')].find(li => /will-serve/i.test(li.textContent))?.querySelector('.vdraft') || document.querySelector('#verifyCard .vdraft')"
+      },
+      {
+       "wait": "#vsave"
+      },
+      {
+       "zz": 1.5
+      }
+     ],
+     "then": [
+      {
+       "at": 3.5,
+       "click": "#vsave"
+      },
+      {
+       "zz": 1.0
+      }
+     ]
+    },
+    {
+     "cap": "It stays a draft. Nothing is sent from the portal, and no one has been contacted for this demonstration.",
+     "say": "It stays a draft. Nothing is sent from the portal, and no one has been contacted for this demonstration.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#vList')",
+       "t": 60
+      }
+     ],
+     "then": [
+      {
+       "hl": "#vList"
+      }
+     ]
+    },
+    {
+     "cap": "The data room holds the title commitment, the survey and the studies once they exist; a document added here is read for easements, reservations and conditions.",
+     "say": "The data room holds the title commitment, the survey and the studies once they exist; a document added here is read for easements, reservations and conditions.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#roomCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#roomCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lamp_memo",
+   "tag": [
+    "LIVE \u00b7 LAMPASAS COUNTY \u00b7 FACT MEMO",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The fact memo writes the page down: every section with its sources, the checklist, and what is still open.",
+     "say": "The fact memo writes the page down: every section with its sources, the checklist, and what is still open.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "top": 1
+      },
+      {
+       "click": "#btnReport"
+      },
+      {
+       "wait": "body h1",
+       "t": 300
+      },
+      {
+       "zz": 1.5
+      }
+     ]
+    },
+    {
+     "cap": "No score, no rank and no recommendation in it. It closes by saying what it is not: a survey, a title opinion or a feasibility finding.",
+     "say": "No score, no rank and no recommendation in it. It closes by saying what it is not: a survey, a title opinion or a feasibility finding.",
+     "then": [
+      {
+       "js": "window.scrollTo({top: document.body.scrollHeight * 0.45, behavior: 'smooth'})"
+      },
+      {
+       "zz": 3
+      },
+      {
+       "js": "window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})"
+      },
+      {
+       "zz": 2.5
+      },
+      {
+       "goto": "/#/home",
+       "wait": "#homeQ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bell_page",
+   "chapter": [
+    5,
+    "Walkthrough: Bell County",
+    "Account 532672 \u00b7 4,219 acres"
+   ],
+   "tag": [
+    "LIVE \u00b7 BELL COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Bell County, account 532672, unincorporated, outside every city's limits and ETJ.",
+     "say": "Bell County, account five three two six seven two, unincorporated, outside every city's limits and E T J.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Bell/532672",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "zz": 1.0
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "4,219 acres by the appraisal district's legal acreage; the drawn outline measures 4,201.5. The two agree.",
+     "say": "four thousand two hundred nineteen acres by the appraisal district's legal acreage; the drawn outline measures four thousand two hundred one point five. The two agree."
+    },
+    {
+     "cap": "The aerial is USDA's NAIP imagery from 2022, at 0.6 metres; the cyan line is the outline from the state's StratMap layer.",
+     "say": "The aerial is U S D A's N A I P imagery from two thousand twenty-two at zero point six metres; the cyan line is the outline from the state's Strat Map layer.",
+     "then": [
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      },
+      {
+       "hl": "#aerialCard"
+      }
+     ]
+    },
+    {
+     "cap": "The outline is the state layer's own polygon for this account, found by its number.",
+     "say": "The outline is the state layer's own polygon for this account, found by its number."
+    },
+    {
+     "cap": "What changed compares two NAIP years on one grid, 2012 and 2022: about 7 acres changed on the tract.",
+     "say": "What changed compares two N A I P years on one grid, twenty twelve and twenty twenty-two: about seven acres changed on the tract.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#changeBody img')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#changeCard",
+       "off": 70
+      },
+      {
+       "hl": "#changeCard"
+      }
+     ]
+    },
+    {
+     "cap": "The count is fragile and the page says to read the photographs, not the number.",
+     "say": "The count is fragile and the page says to read the photographs, not the number.",
+     "then": [
+      {
+       "hl": "#changeBody .t"
+      }
+     ]
+    },
+    {
+     "cap": "Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory, USGS elevation at ten metres, mapped transmission corridors and roads.",
+     "say": "Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory, U S G S elevation at ten metres, mapped transmission corridors and roads.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      },
+      {
+       "hl": "#geomCard"
+      }
+     ]
+    },
+    {
+     "cap": "Of 4,201.5 acres, 277.2 acres in the 1% annual-chance floodplain, 99.4 acres in a regulatory floodway, 1.1 acres of mapped wetland and 242.3 acres over 15% grade.",
+     "say": "Of four thousand two hundred one point five acres, two hundred seventy-seven point two acres in the one percent annual-chance floodplain, ninety-nine point four acres in a regulatory floodway, one point one acres of mapped wetland and two hundred forty-two point three acres over fifteen percent grade.",
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "That leaves 3,729.6 net developable acres, 89%, before setbacks, detention or streets.",
+     "say": "That leaves three thousand seven hundred twenty-nine point six net developable acres, eighty-nine percent, before setbacks, detention or streets."
+    },
+    {
+     "cap": "Frontage: 3,218 feet on FM 2843 and 87 feet on Hidden Springs Dr. Mapped centrelines beside the boundary, not proof of legal access.",
+     "say": "Frontage: three thousand two hundred eighteen feet on Farm to Market Road twenty-eight forty-three and eighty-seven feet on Hidden Springs Drive. Mapped centrelines beside the boundary, not proof of legal access.",
+     "then": [
+      {
+       "hl": "#geomBody li|road frontage"
+      }
+     ]
+    },
+    {
+     "cap": "The map shows the outline, the ground taken out in red and the developable ground in green.",
+     "say": "The map shows the outline, the ground taken out in red and the developable ground in green.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#padMap canvas')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#padMap",
+       "off": 110
+      },
+      {
+       "hl": "#padMap"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bell_water",
+   "tag": [
+    "LIVE \u00b7 BELL COUNTY \u00b7 TWDB \u00b7 PUC",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing. Statuses, never a grade.",
+     "say": "The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing. Statuses, never a grade.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Documented here: jurisdiction; subdivision and platting rules; floodplain and drainage; wetlands.",
+     "say": "Documented here: jurisdiction; subdivision and platting rules; floodplain and drainage; wetlands."
+    },
+    {
+     "cap": "Needing confirmation: access; water pathway; wastewater pathway; electric service; environmental records; plat approval.",
+     "say": "Needing confirmation: access; water pathway; wastewater pathway; electric service; environmental records; plat approval."
+    },
+    {
+     "cap": "Missing: title and survey; studies still needed. Nobody has ordered them yet.",
+     "say": "Missing: title and survey; studies still needed. Nobody has ordered them yet."
+    },
+    {
+     "cap": "Water. No certificated water provider serves this ground: wells under the groundwater district's rules, or an extension a provider agrees to build.",
+     "say": "Water. No certificated water provider serves this ground: wells under the groundwater district's rules, or an extension a provider agrees to build.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "It sits over the Edwards / Trinity aquifer, in the Clearwater UWCD.",
+     "say": "It sits over the Edwards or Trinity aquifer, in the Clearwater underground water conservation district."
+    },
+    {
+     "cap": "The water desk adds the drillers' reports around the tract.",
+     "say": "The water desk adds the drillers' reports around the tract.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/records/tract/Bell/532672/water",
+       "wait": "#wtTiles",
+       "t": 300
+      },
+      {
+       "zz": 1.5
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wtTiles"
+      }
+     ]
+    },
+    {
+     "cap": "313 water wells on record within 2 miles: median depth 850 feet, water found at a median 296 feet while drilling, median reported yield 100 gallons a minute.",
+     "say": "three hundred thirteen water wells on record within two miles: median depth eight hundred fifty feet, water found at a median two hundred ninety-six feet while drilling, median reported yield one hundred gallons a minute.",
+     "then": [
+      {
+       "hl": "#wtChart"
+      }
+     ]
+    },
+    {
+     "cap": "Across the county, 48 wells with a long record show the depth to water grown by a median 4.42 feet a year.",
+     "say": "Across the county, forty-eight wells with a long record show the depth to water grown by a median four point four two feet a year.",
+     "then": [
+      {
+       "scroll": ".wt-group[data-g]|What the aquifer allows",
+       "off": 90
+      },
+      {
+       "hl": ".wt-group[data-g]|What the aquifer allows"
+      }
+     ]
+    },
+    {
+     "cap": "And the region: the State Water Plan projects Bell County's demand at 86,269 acre-feet a year in 2030 and 128,729 in 2070, against 100,494 of existing supply in 2030.",
+     "say": "And the region: the State Water Plan projects Bell County's demand at eighty-six thousand two hundred sixty-nine acre-feet a year in twenty thirty and one hundred twenty-eight thousand seven hundred twenty-nine in two thousand seventy against one hundred thousand four hundred ninety-four of existing supply in twenty thirty.",
+     "then": [
+      {
+       "scroll": ".wt-group[data-g]|What the region plans",
+       "off": 90
+      },
+      {
+       "hl": ".wt-group[data-g]|What the region plans"
+      }
+     ]
+    },
+    {
+     "cap": "Each line names its source and date, so it can be checked.",
+     "say": "Each line names its source and date, so it can be checked."
+    }
+   ]
+  },
+  {
+   "id": "bell_more",
+   "tag": [
+    "LIVE \u00b7 BELL COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.",
+     "say": "Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Bell/532672",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "zz": 0.8
+      },
+      {
+       "scroll": "#wwCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wwCard"
+      }
+     ]
+    },
+    {
+     "cap": "Soils: the soil survey rates the dominant map unit very limited for septic fields and very limited for slab foundations, for shrink-swell. A rating of the map unit, not a site evaluation.",
+     "say": "Soils: the soil survey rates the dominant map unit very limited for septic fields and very limited for slab foundations, for shrink-swell. A rating of the map unit, not a site evaluation.",
+     "then": [
+      {
+       "hl": "#wwCard li|SSURGO"
+      }
+     ]
+    },
+    {
+     "cap": "Hazards: FEMA's National Risk Index rates the county relatively moderate; NOAA records 41 reports of inch-or-larger hail and 18 tornadoes within 10 miles since 1996.",
+     "say": "Hazards: FEMA's National Risk Index rates the county relatively moderate; NOAA records forty-one reports of inch-or-larger hail and eighteen tornadoes within ten miles since nineteen ninety-six."
+    },
+    {
+     "cap": "Electric service: the retail territory of Oncor Electric Delivery Company and Pedernales Electric Cooperative. Extending lines to lots is the provider's to price, under its tariff.",
+     "say": "Electric service: the retail territory of Oncor Electric Delivery Company and Pedernales Electric Cooperative. Extending lines to lots is the provider's to price, under its tariff.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#powerCard"
+      }
+     ]
+    },
+    {
+     "cap": "Surroundings: the tract is in Salado ISD and Killeen is 5.7 miles, straight-line from the tract's centre.",
+     "say": "Surroundings: the tract is in Salado I S D and Killeen is five point seven miles, straight-line from the tract's centre.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#svcCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#svcCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bell_econ",
+   "tag": [
+    "LIVE \u00b7 BELL COUNTY \u00b7 ACRE ARITHMETIC",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Market: the Census puts Bell County's median home value at $311,200 and median rent at $1,083 a month; FHFA's index is up 50% over five years.",
+     "say": "Market: the Census puts Bell County's median home value at three hundred eleven thousand two hundred dollars and median rent at one thousand eighty-three dollars a month; F H F A's index is up fifty percent over five years.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#marketCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#marketCard"
+      }
+     ]
+    },
+    {
+     "cap": "The appraisal roll's land value, $19.7 million, is a value for taxation. It is not a price.",
+     "say": "The appraisal roll's land value, nineteen point seven million dollars, is a value for taxation. It is not a price.",
+     "then": [
+      {
+       "hl": "#marketCard table"
+      }
+     ]
+    },
+    {
+     "cap": "Lot scenarios on the same rule: about 663 lots of 5 acres or 343 of 10.",
+     "say": "Lot scenarios on the same rule: about six hundred sixty-three lots of five acres or three hundred forty-three of ten.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#lotCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#lotCard"
+      }
+     ]
+    },
+    {
+     "cap": "And the county's subdivision rules on file: 3 cited items for Bell County, each with its status and date.",
+     "say": "And the county's subdivision rules on file: three cited items for Bell County, each with its status and date.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#rulesCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#rulesCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gill_page",
+   "chapter": [
+    6,
+    "Walkthrough: Gillespie County",
+    "Account A0511-0023-000000-00 \u00b7 3,114 acres"
+   ],
+   "tag": [
+    "LIVE \u00b7 GILLESPIE COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Gillespie County, account A0511-0023-000000-00, unincorporated, outside every city's limits and ETJ.",
+     "say": "Gillespie County, account A zero five one one, zero zero two three, zero zero zero zero zero zero, zero zero, unincorporated, outside every city's limits and E T J.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Gillespie/A0511-0023-000000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "zz": 1.0
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "3,114 acres by the appraisal district's legal acreage; the drawn outline measures 3,098.1. The two agree.",
+     "say": "three thousand one hundred fourteen acres by the appraisal district's legal acreage; the drawn outline measures three thousand ninety-eight point one. The two agree."
+    },
+    {
+     "cap": "The aerial is USDA's NAIP imagery from 2022, at 0.6 metres; the cyan line is the outline from the state's StratMap layer.",
+     "say": "The aerial is U S D A's N A I P imagery from two thousand twenty-two at zero point six metres; the cyan line is the outline from the state's Strat Map layer.",
+     "then": [
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      },
+      {
+       "hl": "#aerialCard"
+      }
+     ]
+    },
+    {
+     "cap": "The outline is the state layer's own polygon for this account, found by its number.",
+     "say": "The outline is the state layer's own polygon for this account, found by its number."
+    },
+    {
+     "cap": "What changed compares two NAIP years on one grid, 2012 and 2022: about 24 acres changed on the tract.",
+     "say": "What changed compares two N A I P years on one grid, twenty twelve and twenty twenty-two: about twenty-four acres changed on the tract.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#changeBody img')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#changeCard",
+       "off": 70
+      },
+      {
+       "hl": "#changeCard"
+      }
+     ]
+    },
+    {
+     "cap": "The count is fragile and the page says to read the photographs, not the number.",
+     "say": "The count is fragile and the page says to read the photographs, not the number.",
+     "then": [
+      {
+       "hl": "#changeBody .t"
+      }
+     ]
+    },
+    {
+     "cap": "Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory, USGS elevation at ten metres, mapped transmission corridors and roads.",
+     "say": "Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory, U S G S elevation at ten metres, mapped transmission corridors and roads.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      },
+      {
+       "hl": "#geomCard"
+      }
+     ]
+    },
+    {
+     "cap": "Of 3,098.1 acres, 556.4 acres over 15% grade and 24.0 acres under transmission-line easements. No regulatory floodway. No mapped vegetated wetland.",
+     "say": "Of three thousand ninety-eight point one acres, five hundred fifty-six point four acres over fifteen percent grade and twenty-four acres under transmission-line easements. No regulatory floodway. No mapped vegetated wetland.",
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "That leaves 2,517.8 net developable acres, 81%, before setbacks, detention or streets.",
+     "say": "That leaves two thousand five hundred seventeen point eight net developable acres, eighty-one percent, before setbacks, detention or streets."
+    },
+    {
+     "cap": "No mapped public road runs beside the boundary: access is a question for the title company and the surveyor.",
+     "say": "No mapped public road runs beside the boundary: access is a question for the title company and the surveyor.",
+     "then": [
+      {
+       "hl": "#geomBody .t"
+      }
+     ]
+    },
+    {
+     "cap": "The map shows the outline, the ground taken out in red and the developable ground in green.",
+     "say": "The map shows the outline, the ground taken out in red and the developable ground in green.",
+     "do": [
+      {
+       "waitjs": "document.querySelector('#padMap canvas')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "scroll": "#padMap",
+       "off": 110
+      },
+      {
+       "hl": "#padMap"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gill_water",
+   "tag": [
+    "LIVE \u00b7 GILLESPIE COUNTY \u00b7 TWDB \u00b7 PUC",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing. Statuses, never a grade.",
+     "say": "The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing. Statuses, never a grade.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Documented here: jurisdiction; subdivision and platting rules; floodplain and drainage; wetlands.",
+     "say": "Documented here: jurisdiction; subdivision and platting rules; floodplain and drainage; wetlands."
+    },
+    {
+     "cap": "Needing confirmation: water pathway; wastewater pathway; electric service; environmental records; plat approval.",
+     "say": "Needing confirmation: water pathway; wastewater pathway; electric service; environmental records; plat approval."
+    },
+    {
+     "cap": "Missing: access; title and survey; studies still needed. Nobody has ordered them yet.",
+     "say": "Missing: access; title and survey; studies still needed. Nobody has ordered them yet."
+    },
+    {
+     "cap": "Water. No certificated water provider serves this ground: wells under the groundwater district's rules, or an extension a provider agrees to build.",
+     "say": "Water. No certificated water provider serves this ground: wells under the groundwater district's rules, or an extension a provider agrees to build.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "It sits over the Edwards-Trinity aquifer, in the Hill Country UWCD.",
+     "say": "It sits over the Edwards-Trinity aquifer, in the Hill Country underground water conservation district."
+    },
+    {
+     "cap": "The water desk adds the drillers' reports around the tract.",
+     "say": "The water desk adds the drillers' reports around the tract.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/records/tract/Gillespie/A0511-0023-000000-00/water",
+       "wait": "#wtTiles",
+       "t": 300
+      },
+      {
+       "zz": 1.5
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wtTiles"
+      }
+     ]
+    },
+    {
+     "cap": "153 water wells on record within 2 miles: median depth 440 feet, water found at a median 250 feet while drilling, median reported yield 20 gallons a minute.",
+     "say": "one hundred fifty-three water wells on record within two miles: median depth four hundred forty feet, water found at a median two hundred fifty feet while drilling, median reported yield twenty gallons a minute.",
+     "then": [
+      {
+       "hl": "#wtChart"
+      }
+     ]
+    },
+    {
+     "cap": "Across the county, 20 wells with a long record show the depth to water grown by a median 0.11 feet a year.",
+     "say": "Across the county, twenty wells with a long record show the depth to water grown by a median zero point one one feet a year.",
+     "then": [
+      {
+       "scroll": ".wt-group[data-g]|What the aquifer allows",
+       "off": 90
+      },
+      {
+       "hl": ".wt-group[data-g]|What the aquifer allows"
+      }
+     ]
+    },
+    {
+     "cap": "And the region: the State Water Plan projects Gillespie County's demand at 9,043 acre-feet a year in 2030 and 10,198 in 2070, against 11,757 of existing supply in 2030.",
+     "say": "And the region: the State Water Plan projects Gillespie County's demand at nine thousand forty-three acre-feet a year in twenty thirty and ten thousand one hundred ninety-eight in two thousand seventy against eleven thousand seven hundred fifty-seven of existing supply in twenty thirty.",
+     "then": [
+      {
+       "scroll": ".wt-group[data-g]|What the region plans",
+       "off": 90
+      },
+      {
+       "hl": ".wt-group[data-g]|What the region plans"
+      }
+     ]
+    },
+    {
+     "cap": "Each line names its source and date, so it can be checked.",
+     "say": "Each line names its source and date, so it can be checked."
+    }
+   ]
+  },
+  {
+   "id": "gill_more",
+   "tag": [
+    "LIVE \u00b7 GILLESPIE COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.",
+     "say": "Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Gillespie/A0511-0023-000000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "zz": 0.8
+      },
+      {
+       "scroll": "#wwCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wwCard"
+      }
+     ]
+    },
+    {
+     "cap": "Soils: the soil survey rates the dominant map unit very limited for septic fields and very limited for slab foundations, for shrink-swell. A rating of the map unit, not a site evaluation.",
+     "say": "Soils: the soil survey rates the dominant map unit very limited for septic fields and very limited for slab foundations, for shrink-swell. A rating of the map unit, not a site evaluation.",
+     "then": [
+      {
+       "hl": "#wwCard li|SSURGO"
+      }
+     ]
+    },
+    {
+     "cap": "Hazards: FEMA's National Risk Index rates the county relatively moderate; NOAA records 80 reports of inch-or-larger hail and 6 tornadoes within 10 miles since 1996.",
+     "say": "Hazards: FEMA's National Risk Index rates the county relatively moderate; NOAA records eighty reports of inch-or-larger hail and six tornadoes within ten miles since nineteen ninety-six."
+    },
+    {
+     "cap": "Electric service: the retail territory of Pedernales Electric Cooperative and Central Texas Electric Cooperative. Extending lines to lots is the provider's to price, under its tariff.",
+     "say": "Electric service: the retail territory of Pedernales Electric Cooperative and Central Texas Electric Cooperative. Extending lines to lots is the provider's to price, under its tariff.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#powerCard"
+      }
+     ]
+    },
+    {
+     "cap": "Surroundings: the tract is in Harper ISD and Kerrville is 6.6 miles, straight-line from the tract's centre.",
+     "say": "Surroundings: the tract is in Harper I S D and Kerrville is six point six miles, straight-line from the tract's centre.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#svcCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#svcCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gill_econ",
+   "tag": [
+    "LIVE \u00b7 GILLESPIE COUNTY \u00b7 ACRE ARITHMETIC",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Market: the Census puts Gillespie County's median home value at $368,600 and median rent at $1,276 a month; FHFA's index is up 65% over five years.",
+     "say": "Market: the Census puts Gillespie County's median home value at three hundred sixty-eight thousand six hundred dollars and median rent at one thousand two hundred seventy-six dollars a month; F H F A's index is up sixty-five percent over five years.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#marketCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#marketCard"
+      }
+     ]
+    },
+    {
+     "cap": "The appraisal roll's land value, $15.1 million, is a value for taxation. It is not a price.",
+     "say": "The appraisal roll's land value, fifteen point one million dollars, is a value for taxation. It is not a price.",
+     "then": [
+      {
+       "hl": "#marketCard table"
+      }
+     ]
+    },
+    {
+     "cap": "Lot scenarios on the same rule: about 232 lots of 10 acres.",
+     "say": "Lot scenarios on the same rule: about two hundred thirty-two lots of ten acres.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#lotCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#lotCard"
+      }
+     ]
+    },
+    {
+     "cap": "5-acre lots are left out: the county's rules on file set a 6-acre minimum lot here, and the card says so.",
+     "say": "five-acre lots are left out: the county's rules on file set a six-acre minimum lot here, and the card says so.",
+     "then": [
+      {
+       "hl": "#lotCard p|Left out"
+      }
+     ]
+    },
+    {
+     "cap": "And the county's subdivision rules on file: 7 cited items for Gillespie County, each with its status and date.",
+     "say": "And the county's subdivision rules on file: seven cited items for Gillespie County, each with its status and date.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#rulesCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#rulesCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_mason",
+   "tag": [
+    "LIVE \u00b7 MASON COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Mason County: account 00531-02-00000, 2,499.5 acres on the roll, unincorporated.",
+     "say": "Mason County: account zero zero five three one, zero two, zero zero zero zero zero, two thousand four hundred ninety-nine point five acres on the roll, unincorporated.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Mason/00531-02-00000",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "zz": 0.6
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "The checklist: 6 items need confirmation; missing: title and survey; studies still needed.",
+     "say": "The checklist: six items need confirmation; missing: title and survey; studies still needed.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Its own drawn outline measures 2,541.3 acres, which is what puts it over 2,500: the page measures the outline and shows both figures.",
+     "say": "Its own drawn outline measures two thousand five hundred forty-one point three acres, which is what puts it over two thousand five hundred: the page measures the outline and shows both figures.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#aerialCard"
+      }
+     ]
+    },
+    {
+     "cap": "Net developable: 2,133.2 of 2,541.3 acres, after 1.8 acres of mapped wetland and 406.3 acres over 15% grade.",
+     "say": "Net developable: two thousand one hundred thirty-three point two of two thousand five hundred forty-one point three acres, after one point eight acres of mapped wetland and four hundred six point three acres over fifteen percent grade.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      },
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "Water: no certificated provider; Hickory UWCD No. 1. Frontage: 539 feet on Mills Creek Rd.",
+     "say": "Water: no certificated provider; Hickory underground water conservation district No. one. Frontage: five hundred thirty-nine feet on Mills Creek Road.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "Wastewater: no certificated sewer provider. The soil survey rates the dominant map unit very limited for septic fields.",
+     "say": "Wastewater: no certificated sewer provider. The soil survey rates the dominant map unit very limited for septic fields.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#wwCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wwCard"
+      }
+     ]
+    },
+    {
+     "cap": "Electric service: Oncor Electric Delivery Company and Pedernales Electric Cooperative.",
+     "say": "Electric service: Oncor Electric Delivery Company and Pedernales Electric Cooperative.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#powerCard"
+      }
+     ]
+    }
+   ],
+   "chapter": [
+    7,
+    "Every county",
+    "The other four tracts, and the counties without one"
+   ]
+  },
+  {
+   "id": "t_kimble",
+   "tag": [
+    "LIVE \u00b7 KIMBLE COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Kimble County: account 19353, 3,723 acres by the mapped polygon; the roll records no acreage, unincorporated.",
+     "say": "Kimble County: account one nine three five three, three thousand seven hundred twenty-three acres by the mapped polygon; the roll records no acreage, unincorporated.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Kimble/19353",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "zz": 0.6
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "The checklist: 6 items need confirmation; missing: title and survey; studies still needed.",
+     "say": "The checklist: six items need confirmation; missing: title and survey; studies still needed.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Net developable: 3,714.9 of 3,737.6 acres, after 22.8 acres over 15% grade.",
+     "say": "Net developable: three thousand seven hundred fourteen point nine of three thousand seven hundred thirty-seven point six acres, after twenty-two point eight acres over fifteen percent grade.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      },
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "Water: no certificated provider; Kimble County GCD, over the Edwards-Trinity aquifer. Frontage: 119 feet on County Road 112.",
+     "say": "Water: no certificated provider; Kimble County groundwater conservation district, over the Edwards-Trinity aquifer. Frontage: one hundred nineteen feet on County Road one twelve.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "Wastewater: no certificated sewer provider. The soil survey rates the dominant map unit very limited for septic fields.",
+     "say": "Wastewater: no certificated sewer provider. The soil survey rates the dominant map unit very limited for septic fields.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#wwCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wwCard"
+      }
+     ]
+    },
+    {
+     "cap": "Electric service: Pedernales Electric Cooperative and Central Texas Electric Cooperative.",
+     "say": "Electric service: Pedernales Electric Cooperative and Central Texas Electric Cooperative.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#powerCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_burnet",
+   "tag": [
+    "LIVE \u00b7 BURNET COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Burnet County: account B0929-0000-00013-000, 3,882 acres on the roll, unincorporated.",
+     "say": "Burnet County: account B zero nine two nine, zero zero zero zero, zero zero zero one three, zero zero zero, three thousand eight hundred eighty-two acres on the roll, unincorporated.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Burnet/B0929-0000-00013-000",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "zz": 0.6
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "The checklist: 7 items need confirmation; missing: title and survey; studies still needed.",
+     "say": "The checklist: seven items need confirmation; missing: title and survey; studies still needed.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Net developable: 1,934.9 of 3,870.9 acres, after 31.2 acres in the 1% annual-chance floodplain, 6.0 acres of mapped wetland and 1,913.0 acres over 15% grade.",
+     "say": "Net developable: one thousand nine hundred thirty-four point nine of three thousand eight hundred seventy point nine acres, after thirty-one point two acres in the one percent annual-chance floodplain, six acres of mapped wetland and one thousand nine hundred thirteen acres over fifteen percent grade.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      },
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "Water: no certificated provider; Central Texas GCD, over the Trinity aquifer. Frontage: 13,503 feet on RM 1174.",
+     "say": "Water: no certificated provider; Central Texas groundwater conservation district, over the Trinity aquifer. Frontage: thirteen thousand five hundred three feet on Ranch to Market Road eleven seventy-four.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "Wastewater: no certificated sewer provider. The soil survey rates the dominant map unit very limited for septic fields.",
+     "say": "Wastewater: no certificated sewer provider. The soil survey rates the dominant map unit very limited for septic fields.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#wwCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wwCard"
+      }
+     ]
+    },
+    {
+     "cap": "Electric service: Pedernales Electric Cooperative.",
+     "say": "Electric service: Pedernales Electric Cooperative.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#powerCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_blanco",
+   "tag": [
+    "LIVE \u00b7 BLANCO COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Blanco County: account 26870000001323001, 2,359.5 acres on the roll, unincorporated.",
+     "say": "Blanco County: account two six eight seven zero zero zero zero zero zero one three two three zero zero one, two thousand three hundred fifty-nine point five acres on the roll, unincorporated.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Blanco/26870000001323001",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "zz": 0.6
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "The checklist: 7 items need confirmation; missing: title and survey; studies still needed.",
+     "say": "The checklist: seven items need confirmation; missing: title and survey; studies still needed.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Its own drawn outline measures 3,036.7 acres, which is what puts it over 2,500: the page measures the outline and shows both figures.",
+     "say": "Its own drawn outline measures three thousand thirty-six point seven acres, which is what puts it over two thousand five hundred: the page measures the outline and shows both figures.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#aerialCard"
+      }
+     ]
+    },
+    {
+     "cap": "Net developable: 2,930.1 of 3,036.7 acres, after 1.9 acres of mapped wetland, 88.0 acres over 15% grade and 17.2 acres under transmission-line easements.",
+     "say": "Net developable: two thousand nine hundred thirty point one of three thousand thirty-six point seven acres, after one point nine acres of mapped wetland, eighty-eight acres over fifteen percent grade and seventeen point two acres under transmission-line easements.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      },
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "Water: no certificated provider; Blanco-Pedernales GCD, over the Trinity aquifer. Frontage: 2,634 feet on US 281.",
+     "say": "Water: no certificated provider; Blanco-Pedernales groundwater conservation district, over the Trinity aquifer. Frontage: two thousand six hundred thirty-four feet on U.S. two eighty-one.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "Wastewater: no certificated sewer provider. The soil survey rates the dominant map unit very limited for septic fields.",
+     "say": "Wastewater: no certificated sewer provider. The soil survey rates the dominant map unit very limited for septic fields.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#wwCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wwCard"
+      }
+     ]
+    },
+    {
+     "cap": "Electric service: Pedernales Electric Cooperative and Central Texas Electric Cooperative.",
+     "say": "Electric service: Pedernales Electric Cooperative and Central Texas Electric Cooperative.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#powerCard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gaps",
+   "tag": [
+    "LIVE \u00b7 THE COUNTIES WITHOUT A TRACT",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "That is every tract of 2,500 acres or more this film can show. The other eleven counties have none in the demonstration column.",
+     "say": "That is every tract of two thousand five hundred acres or more this film can show. The other eleven counties have none in the demonstration column.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/map",
+       "wait": "#regionMap canvas"
+      },
+      {
+       "zz": 1.5
+      },
+      {
+       "scroll": ".card|2,500+ ac tracts",
+       "off": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": ".card|2,500+ ac tracts"
+      }
+     ]
+    },
+    {
+     "cap": "In Comanche, Hamilton, Mills, San Saba, McCulloch, Menard, Kendall and Llano, the index holds no tract that large. In Erath, Brown and Kerr, the tracts that large carry subjects this film leaves out.",
+     "say": "In Comanche, Hamilton, Mills, San Saba, McCulloch, Menard, Kendall and Llano, the index holds no tract that large. In Erath, Brown and Kerr, the tracts that large carry subjects this film leaves out."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "chapter": [
+    8,
+    "Compare, projects and monitoring",
+    "The same facts side by side; the tracts kept together"
+   ],
+   "tag": [
+    "LIVE \u00b7 THE THREE WALKTHROUGHS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Compare puts the same facts side by side, in the order the tracts were added. There is no ranking.",
+     "say": "Compare puts the same facts side by side, in the order the tracts were added. There is no ranking.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "js": "localStorage.setItem('acre.compare', \"[{\\\"county\\\": \\\"Lampasas\\\", \\\"apn\\\": \\\"20598-010-000-00\\\"}, {\\\"county\\\": \\\"Bell\\\", \\\"apn\\\": \\\"532672\\\"}, {\\\"county\\\": \\\"Gillespie\\\", \\\"apn\\\": \\\"A0511-0023-000000-00\\\"}]\")"
+      },
+      {
+       "go": "#/compare",
+       "wait": "#view table",
+       "t": 300
+      },
+      {
+       "zz": 1
+      }
+     ],
+     "then": [
+      {
+       "hl": "#view table"
+      }
+     ]
+    },
+    {
+     "cap": "Net developable acres, water and sewer service, the groundwater district, frontage, and what each checklist still lacks.",
+     "say": "Net developable acres, water and sewer service, the groundwater district, frontage, and what each checklist still lacks.",
+     "then": [
+      {
+       "hl": "#view table tbody tr:nth-child(2)"
+      }
+     ]
+    },
+    {
+     "cap": "The seven tracts are kept together in one project, listed by county.",
+     "say": "The seven tracts are kept together in one project, listed by county.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/project/1",
+       "wait": "#presentSites",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": "#presentSites"
+      }
+     ]
+    },
+    {
+     "cap": "The search is saved to the project with monitoring on. Each run keeps the list; the next one reports any tract that entered it or left it.",
+     "say": "The search is saved to the project with monitoring on. Each run keeps the list; the next one reports any tract that entered it or left it.",
+     "then": [
+      {
+       "scroll": ".card|Monitoring",
+       "off": 90
+      },
+      {
+       "hl": ".card|Monitoring"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exports",
+   "chapter": [
+    9,
+    "Memos and exports",
+    "What leaves the portal, and what it says"
+   ],
+   "tag": [
+    "LIVE \u00b7 FACT MEMOS \u00b7 EXPORTS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Every tract's fact memo is kept in the workspace, with a link that can be shared.",
+     "say": "Every tract's fact memo is kept in the workspace, with a link that can be shared.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/reports",
+       "wait": "#view table",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": "#view table"
+      }
+     ]
+    },
+    {
+     "cap": "The tracts export as a spreadsheet, GeoJSON for a GIS, or KML for Google Earth, with their facts and without any score.",
+     "say": "The tracts export as a spreadsheet, geo jason for a GIS, or K M L for Google Earth, with their facts and without any score.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/project/1",
+       "wait": "#presentSites",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": "#pxExp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "chapter": [
+    10,
+    "Limits",
+    "What the demonstration shows, and what it does not claim"
+   ],
+   "tag": [
+    "SUMMARY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "What this demonstration is: a screen of the public record, every figure with its source and date.",
+     "say": "What this demonstration is: a screen of the public record, every figure with its source and date.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 WHAT THIS IS, AND IS NOT</div><div class=\"rule\" style=\"margin-top:22px\"></div>\n<h1 style=\"font-size:38px;margin:14px 0 18px\">A screen of the public record, with every source named</h1>\n<div class=\"cols\">\n <div class=\"col\"><b>Shown</b><ul><li>Each tract measured on the appraisal district's drawn outline against FEMA, NWI, USGS, HIFLD, TxDOT, PUC and TWDB layers.</li><li>An evidence checklist of statuses, and drafts of the letters that get answers.</li></ul></div>\n <div class=\"col u\"><b>Still open on every tract</b><ul><li>Title, survey, legal access, will-serve letters, permits and the engineering studies.</li><li>The county's official records, until its acquisition is complete.</li></ul></div>\n <div class=\"col n\"><b>Not claimed</b><ul><li>No score, rank or recommendation; no feasibility finding; no clean-title claim.</li><li>Oil, gas and mineral rights are outside this demonstration.</li></ul></div>\n</div>"
+      }
+     ]
+    },
+    {
+     "cap": "What is still open on every tract: title, survey, legal access, the providers' will-serve letters, permits and the engineering studies.",
+     "say": "What is still open on every tract: title, survey, legal access, the providers' will-serve letters, permits and the engineering studies."
+    },
+    {
+     "cap": "What it does not claim: a score, a ranking, a recommendation, a feasibility finding or a clean title.",
+     "say": "What it does not claim: a score, a ranking, a recommendation, a feasibility finding or a clean title."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "band": "Close",
+   "lines": [
+    {
+     "cap": "Eighteen counties today. Acre AI is acquiring the official records of all 254 Texas counties, back to sovereignty, and will carry them up to date as they arrive.",
+     "say": "Eighteen counties today. Acre A I is acquiring the official records of all two hundred fifty-four Texas counties, back to sovereignty, and will carry them up to date as they arrive.",
+     "do": [
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Eighteen counties today. All 254, from sovereignty, as the records arrive.</h1>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
+      }
+     ]
+    },
+    {
+     "cap": "Thank you for watching.",
+     "say": "Thank you for watching."
+    }
+   ]
+  }
+ ]
+}

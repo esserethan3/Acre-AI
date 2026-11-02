@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 330,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert F. Duke",
+   "grantor": "Runge, et al, Lydia",
+   "kind": "O&GL",
+   "inst_date": "10 6 80",
+   "file_date": "10 29 80",
+   "file_time": "",
+   "book": "201",
+   "page": "577",
+   "remarks": "See Record; By A-I-F"
+  },
+  {
+   "grantee": "Robert F. Duke",
+   "grantor": "Runge, Carl L., Jr.",
+   "kind": "O&GL",
+   "inst_date": "10 6 80",
+   "file_date": "10 29 80",
+   "file_time": "",
+   "book": "201",
+   "page": "580",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michael James Luke, Trust",
+   "grantor": "Luke, Elizabeth Jane",
+   "kind": "Dc Deed",
+   "inst_date": "5 1 80",
+   "file_date": "11 13 80",
+   "file_time": "",
+   "book": "202",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Rutledge, et al, Mildred L.",
+   "kind": "R O E",
+   "inst_date": "2 9 81",
+   "file_date": "3 4 81",
+   "file_time": "",
+   "book": "204",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank M. Rylburn, Jr., Sr., Ind.",
+   "grantor": "Rylburn, et al, Frank M., Jr.",
+   "kind": "Assign O&GL",
+   "inst_date": "3 25 81",
+   "file_date": "4 1 81",
+   "file_time": "",
+   "book": "205",
+   "page": "387",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Frank M. Rylburn, Jr., Sr., et al",
+   "grantor": "Rylburn, et al, Frank S.",
+   "kind": "Assign O&GL",
+   "inst_date": "3 25 81",
+   "file_date": "4 1 81",
+   "file_time": "",
+   "book": "205",
+   "page": "387",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Frank M. Rylburn, Jr., Sr., et al",
+   "grantor": "Rylburn, et al, Frank M., Jr.",
+   "kind": "Royalty Deed",
+   "inst_date": "3 25 81",
+   "file_date": "4 2 81",
+   "file_time": "",
+   "book": "205",
+   "page": "397",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Frank M. Rylburn, Jr., Sr., et al",
+   "grantor": "Rylburn, et al, Frank S.",
+   "kind": "Royalty Deed",
+   "inst_date": "3 25 81",
+   "file_date": "4 2 81",
+   "file_time": "",
+   "book": "205",
+   "page": "397",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Elizabeth Jane Luke",
+   "grantor": "Luke, William James (Jr.)",
+   "kind": "Dc Deed",
+   "inst_date": "4 16 81",
+   "file_date": "4 24 81",
+   "file_time": "",
+   "book": "206",
+   "page": "325",
+   "remarks": "See Record; Indiv. & Tr."
+  },
+  {
+   "grantee": "Elizabeth Jane Luke",
+   "grantor": "Luke, Michael James (Trust)",
+   "kind": "Dc Deed",
+   "inst_date": "4 16 81",
+   "file_date": "4 24 81",
+   "file_time": "",
+   "book": "206",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, Mayer & Clifton, Inc., et al",
+   "grantor": "Ruggles, Mary Jo",
+   "kind": "Rental DO",
+   "inst_date": "3 4 81",
+   "file_date": "4 30 81",
+   "file_time": "",
+   "book": "206",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Rudovsky, et al, Mary K. Hourigan",
+   "kind": "Dc Deed",
+   "inst_date": "4 9 81",
+   "file_date": "5 4 81",
+   "file_time": "",
+   "book": "206",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Runge, Carl, Jr.",
+   "kind": "O&GL",
+   "inst_date": "2 18 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "624",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Runge, et al, Lydia M., Agent",
+   "kind": "O&GL",
+   "inst_date": "2 18 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Runge, et al, Carl, Jr.",
+   "kind": "O&GL",
+   "inst_date": "2 18 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Runge, et al, Thomas M.",
+   "kind": "O&GL",
+   "inst_date": "2 18 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Rust, et ux, William J.",
+   "kind": "O&GL",
+   "inst_date": "10 16 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Runge, Carl, Jr.",
+   "kind": "O&GL",
+   "inst_date": "11 10 81",
+   "file_date": "11 19 81",
+   "file_time": "",
+   "book": "212",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Runyan, et al, E. E.",
+   "kind": "Conveyance of Contract",
+   "inst_date": "9 29 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Runge, et al, Carl, Jr., atty-in-fact",
+   "kind": "O&GL",
+   "inst_date": "11 10 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Runge, et al, Thomas",
+   "kind": "O&GL",
+   "inst_date": "11 10 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "701",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 97, Direct General Index to Deeds, Martin County, Texas. Handwritten. No hour/minute columns. Some readings of names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2246,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V57QaMzZ2mDpAgScsefhkX"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 257,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Roe, Frederick",
+   "grantor": "Geo. R. Gibson",
+   "kind": "Roy D.",
+   "inst_date": "8 28 51",
+   "file_date": "8 31 51",
+   "file_time": "",
+   "book": "64",
+   "page": "60",
+   "remarks": "E/2, Sec 44 & SW/4, Sec 40, B-36, T-1N"
+  },
+  {
+   "grantee": "Rhodes Welding Co.",
+   "grantor": "C. B. Jones",
+   "kind": "Roy D.",
+   "inst_date": "10 8 51",
+   "file_date": "10 10 51",
+   "file_time": "",
+   "book": "63",
+   "page": "497",
+   "remarks": "NW/4, Sec 39, B-36, T-2N"
+  },
+  {
+   "grantee": "Rhodes Welding Co",
+   "grantor": "L. C. Hazlewood, et ux",
+   "kind": "Roy D.",
+   "inst_date": "10 15 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "243",
+   "remarks": "W/2, Sec 19, B-36, T-1N"
+  },
+  {
+   "grantee": "Robinson, etal, W. D.",
+   "grantor": "Amicable Life Ins Co.",
+   "kind": "Rel. Min.",
+   "inst_date": "9 14 51",
+   "file_date": "12 3 51",
+   "file_time": "",
+   "book": "63",
+   "page": "620",
+   "remarks": ""
+  },
+  {
+   "grantee": "Rhodes, etal, W. S.",
+   "grantor": "O. J. Haden et ux",
+   "kind": "W. D.",
+   "inst_date": "11 24 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "64",
+   "page": "329",
+   "remarks": "Several tracts see record"
+  },
+  {
+   "grantee": "Robertson, W. C.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "12 4 51",
+   "file_date": "12 12 51",
+   "file_time": "",
+   "book": "64",
+   "page": "344",
+   "remarks": "E/2, Sec 36, B-35, T-1N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. Rest of page blank. Some readings uncertain (kind 'Roy D.' probably royalty deed; 'Rel. Min.').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 733,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 147,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glynn, Tom R.",
+   "grantor": "George I. Glynn, et ux",
+   "kind": "M+M L",
+   "inst_date": "6 15 72",
+   "file_date": "6 19 72",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn, et ux, O.R.",
+   "grantor": "S.H. Hicks, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 27 72",
+   "file_date": "7 13 72",
+   "file_time": "",
+   "book": "144",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glendening, et al, N.E.",
+   "grantor": "N.E. Glendening, et al",
+   "kind": "M+M L",
+   "inst_date": "8 7 72",
+   "file_date": "9 13 72",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glynn, et ux, George I.",
+   "grantor": "Claude A. Hanlin, et ux",
+   "kind": "Min. Deed",
+   "inst_date": "9 18 72",
+   "file_date": "9 29 72",
+   "file_time": "",
+   "book": "145",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glover, et al, D.C.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 29 72",
+   "file_date": "10 13 72",
+   "file_time": "",
+   "book": "145",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn, et al, Sidney E.",
+   "grantor": "J. H. Gazzale",
+   "kind": "Assign.",
+   "inst_date": "11 16 72",
+   "file_date": "11 17 72",
+   "file_time": "",
+   "book": "145",
+   "page": "903",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glascock, et al, Raymond L.",
+   "grantor": "Raymond L. Glascock, et al",
+   "kind": "Stip of Int.",
+   "inst_date": "9 9 72",
+   "file_date": "12 15 72",
+   "file_time": "",
+   "book": "146",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glascock, et al, Fannie Kat.",
+   "grantor": "Raymond L. Glascock, et al",
+   "kind": "Stip of Int.",
+   "inst_date": "9 9 72",
+   "file_date": "12 15 72",
+   "file_time": "",
+   "book": "146",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glover, Katherine D. H.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "1 16 73",
+   "file_date": "1 22 73",
+   "file_time": "",
+   "book": "146",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glover, et al, Katherine D. H.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "12 28 72",
+   "file_date": "1 30 73",
+   "file_time": "",
+   "book": "146",
+   "page": "610",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn, et al, Sidney E.",
+   "grantor": "J. H. Gazzale",
+   "kind": "Assign. of O.R.",
+   "inst_date": "2 12 73",
+   "file_date": "2 15 73",
+   "file_time": "",
+   "book": "146",
+   "page": "813",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glover, et al, Katherine D. H.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "1 31 73",
+   "file_date": "2 23 73",
+   "file_time": "",
+   "book": "146",
+   "page": "891",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn, et al, Sidney E.",
+   "grantor": "J. H. Gazzale",
+   "kind": "Assign.",
+   "inst_date": "4 30 73",
+   "file_date": "10 8 73",
+   "file_time": "",
+   "book": "150",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn, et al, Sidney E.",
+   "grantor": "Knight + Miller Oil Corp., et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "11 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glaspie, et ux, Claudie R.",
+   "grantor": "Coy E. Welch, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 16 73",
+   "file_date": "11 16 73",
+   "file_time": "",
+   "book": "150",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glaze, et ux, J. L.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "11 15 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glynn, et ux, Tom Carl",
+   "grantor": "Walter Graves, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 18 73",
+   "file_date": "12 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glaze, et ux, Olvis V., Jr.",
+   "grantor": "Robert Nichols, Trustee, Trustor, et al",
+   "kind": "W.A.",
+   "inst_date": "12 28 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glynn, George",
+   "grantor": "Tom Carl Glynn, et ux",
+   "kind": "M+M L",
+   "inst_date": "12 27 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glass, Mabel Holt, dec'd.",
+   "grantor": "Estate of",
+   "kind": "Probate",
+   "inst_date": "12 12 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "134",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land and No. of Acres (mostly blank; 'See Record' in description, recorded in remarks). Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2089,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

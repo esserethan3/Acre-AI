@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 389,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Turner, Mrs. Jends",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "N. D.",
+   "inst_date": "7 14 49",
+   "file_date": "1 7 60",
+   "file_time": "",
+   "book": "81",
+   "page": "239",
+   "remarks": "Lot 93, B-68, Evergreen cemetery"
+  },
+  {
+   "grantee": "Turnbow, et al, C. M.",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "1 15 60",
+   "file_date": "2 19 60",
+   "file_time": "",
+   "book": "31",
+   "page": "414",
+   "remarks": "Tract 14, League 263, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Turnbow, et al, C. L.",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "1 15 60",
+   "file_date": "2 19 60",
+   "file_time": "",
+   "book": "31",
+   "page": "414",
+   "remarks": "Tract 17, League 263, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Tucker, J. M.",
+   "grantor": "First Methodist Church of Stanton",
+   "kind": "N. D.",
+   "inst_date": "8 15 59",
+   "file_date": "3 16 60",
+   "file_time": "",
+   "book": "81",
+   "page": "508",
+   "remarks": "Lot 5, B-\"D\", North Stanton"
+  },
+  {
+   "grantee": "Turner, Alton",
+   "grantor": "Devain Henson, et ux",
+   "kind": "N. D.",
+   "inst_date": "3 22 60",
+   "file_date": "3 25 60",
+   "file_time": "",
+   "book": "81",
+   "page": "531",
+   "remarks": "Int. in Lot 13, B-25, Stanton"
+  },
+  {
+   "grantee": "Turner, L. E.",
+   "grantor": "Paul R. Kotz",
+   "kind": "Rel. V.L.",
+   "inst_date": "10 18 60",
+   "file_date": "11 12 60",
+   "file_time": "",
+   "book": "83",
+   "page": "205",
+   "remarks": "E 1/2 of SE 1/4, Sec. 34, B-37, T-1N; 83.95 acres"
+  },
+  {
+   "grantee": "Turnbow, C. M. & C. L., et ux",
+   "grantor": "Forest Exploration Corp.",
+   "kind": "Rel. of O&G in O&G L",
+   "inst_date": "12 19 60",
+   "file_date": "12 30 60",
+   "file_time": "",
+   "book": "33",
+   "page": "194",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tunnell, et al, J. S.",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 25 60",
+   "file_date": "1 6 61",
+   "file_time": "",
+   "book": "33",
+   "page": "204",
+   "remarks": "SW 1/4, Sec. 34, B-35, T-2N"
+  },
+  {
+   "grantee": "Turnbow, et al, C. M., et ux",
+   "grantor": "Pan American Pet. Corp., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 30 60",
+   "file_date": "1 17 61",
+   "file_time": "",
+   "book": "33",
+   "page": "234",
+   "remarks": "Labor 14, League 263, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Turnbow, et al, C. L., et ux",
+   "grantor": "Pan American Pet. Corp., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 30 60",
+   "file_date": "1 17 61",
+   "file_time": "",
+   "book": "33",
+   "page": "234",
+   "remarks": "Labor 12, League 263, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "L. R. French, Jr.",
+   "kind": "Rel. O&G L",
+   "inst_date": "3 9 61",
+   "file_date": "3 10 61",
+   "file_time": "",
+   "book": "33",
+   "page": "354",
+   "remarks": "SE 1/4, Sec. 1, B-37, T-1N"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "Honolulu Oil Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "2 14 61",
+   "file_date": "4 20 61",
+   "file_time": "",
+   "book": "33",
+   "page": "457",
+   "remarks": "(See Vol. 21, Page 131)"
+  },
+  {
+   "grantee": "Tucker, Jewell",
+   "grantor": "I. W. Haynie, et ux",
+   "kind": "N. D.",
+   "inst_date": "7 10 61",
+   "file_date": "7 12 61",
+   "file_time": "",
+   "book": "85",
+   "page": "435",
+   "remarks": "Lot 7, B-\"L\", North Stanton"
+  }
+ ],
+ "notes": "Page 39, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Tu-. Columns include Description of Land, No. of Acres or Lot or Bl'k (placed in remarks). No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1629,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

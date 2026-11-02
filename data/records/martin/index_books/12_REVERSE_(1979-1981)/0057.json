@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 57,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "Joseph Guy Mabee",
+   "kind": "Easement",
+   "inst_date": "11 - 23",
+   "file_date": "4 22 81",
+   "file_time": "",
+   "book": "206",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "Fay Hall Flynt, et vir",
+   "kind": "Pipeline Easement",
+   "inst_date": "5 4 73",
+   "file_date": "4 22 81",
+   "file_time": "",
+   "book": "206",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Corday, et al, Eliot & Marion",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O+G L",
+   "inst_date": "4 28 81",
+   "file_date": "4 29 81",
+   "file_time": "",
+   "book": "206",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, et al, James R.",
+   "grantor": "John L. Cox",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 30 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "517",
+   "remarks": "See Lease"
+  },
+  {
+   "grantee": "Cornett, et al, Buna Stephen",
+   "grantor": "Kenneth Lealey",
+   "kind": "Rel of O&G L",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cornett, et al, Buna Stephen",
+   "grantor": "S.T.M. Pipe & Supply",
+   "kind": "Rel of O&G L",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cornett, et al, Buna Stephen",
+   "grantor": "Miller Exploration Co.",
+   "kind": "Rel of O&G L",
+   "inst_date": "8 17 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cornett, et al, Buna Stephen",
+   "grantor": "Bobby John Foster",
+   "kind": "Rel of O&G L",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "H. S. Elliot",
+   "kind": "Assign of O&G L",
+   "inst_date": "10 7 81",
+   "file_date": "10 8 81",
+   "file_time": "",
+   "book": "211",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, et al, Jerry Glen",
+   "grantor": "Glen Cox, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "11 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, et al, Maura Frances",
+   "grantor": "Glen Cox, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "11 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "Milton McMarrian, et al",
+   "kind": "Assign of O&G ML",
+   "inst_date": "11 12 81",
+   "file_date": "11 24 81",
+   "file_time": "",
+   "book": "212",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "Brazos Petro Co.",
+   "kind": "Assign of O&G L",
+   "inst_date": "12 15 81",
+   "file_date": "12 22 81",
+   "file_time": "",
+   "book": "213",
+   "page": "49",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53 at top right. Reverse General Index to Deeds, Martin County, Texas. One line (Cornett Investment Co / Fort Worth Natl Bank, Sub agree assign, 9 3 81, filed 9 10 81, 210/317) is marked 'Error' in margin and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1378,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

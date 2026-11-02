@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 179,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Paul Osbame",
+   "grantor": "Lewis, Amy Yale H.",
+   "kind": "Assign.",
+   "inst_date": "2 19 51",
+   "file_date": "5 10 51",
+   "file_time": "",
+   "book": "22",
+   "page": "211",
+   "remarks": "SE/4, Sec 35, B-35, T-2N; 3/27 written above description"
+  },
+  {
+   "grantee": "F.A. Eiland",
+   "grantor": "Little, et vir, Gertrude W. Vance",
+   "kind": "Roy D.",
+   "inst_date": "7 17 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "274",
+   "remarks": "Sec 10, B-36, T-1S"
+  },
+  {
+   "grantee": "Stanley Weiner",
+   "grantor": "Little, et vir, Gertrude W. Vance",
+   "kind": "Roy D.",
+   "inst_date": "7 17 51",
+   "file_date": "7 27 51",
+   "file_time": "",
+   "book": "63",
+   "page": "285",
+   "remarks": "Sec 10, B-36, T-1S"
+  },
+  {
+   "grantee": "W. L. Meadows",
+   "grantor": "Levering, Jack",
+   "kind": "O&G L.",
+   "inst_date": "7 30 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "22",
+   "page": "523",
+   "remarks": "Sec 36, B-36, T-1S"
+  },
+  {
+   "grantee": "Honolulu Oil Corp",
+   "grantor": "Levering, Jack",
+   "kind": "O&G L.",
+   "inst_date": "7 20 51",
+   "file_date": "8 17 51",
+   "file_time": "",
+   "book": "23",
+   "page": "194",
+   "remarks": "NE/4, Sec 36, B-36, T-1S, Pt of"
+  },
+  {
+   "grantee": "Ray Kelly",
+   "grantor": "Little, et vir, Gertrude W. Vance",
+   "kind": "W.D.",
+   "inst_date": "9 29 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "64",
+   "page": "290",
+   "remarks": "SE/4, Sec 10, B-36, T-1S, Pt of"
+  }
+ ],
+ "notes": "Page number 9 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only the first six lines are filled; the rest are blank. The grantor surname and given name are in separate columns. The 'Little, et vir' given name reads 'Gertrude W. Vance'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 775,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

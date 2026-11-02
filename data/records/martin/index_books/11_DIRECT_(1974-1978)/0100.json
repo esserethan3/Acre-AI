@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 100,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank index form, not a filled-in deed index. Its heading is 'First Search Frequently Occurring Names Below' (Cottco Universal Index No. 1-4, The Ott Index Company, Columbus, Ohio). It has the columns Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column, plus a 'Key Table for Mixed Names' on the right covering E to K. None of the ruled lines carries an entry. The only handwriting is a scrawl near the bottom of the K block, which looks like 'Kjar' and may be a signature or a name. It sits in the Column 2 / page area with no other data, so I did not treat it as an entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 250,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

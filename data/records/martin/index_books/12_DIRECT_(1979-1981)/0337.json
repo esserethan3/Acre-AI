@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 337,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries. It is a Cotto Universal Index No. 1-4 (1961) sheet headed 'First Search Frequently Occurring Names Below'. Its columns are Column 4, Page, Column 3, Page, Column 2, Page, Enter Names First in Column 1, Page. Beside them is a 'Key Table for Mixed Names' covering surnames Sa through Z, with page references 1 to 77. A marginal stamp on the right reads 'S to Z Corporations, Firms and Special'. All ruled lines are empty, so no rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 220,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V57QaMzZ2mDpAgScsefhkX"
+ },
+ "read": "2026-10-15 05:15"
+}

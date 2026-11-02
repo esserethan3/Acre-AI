@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 136,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hill, A. G.",
+   "grantor": "Willie Peters",
+   "kind": "O.L.",
+   "inst_date": "6 7 44",
+   "file_date": "6 14 44",
+   "file_time": "",
+   "book": "9",
+   "page": "244",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Higgins, F. R.",
+   "grantor": "Odessa Davenport",
+   "kind": "W.D.",
+   "inst_date": "9 19 44",
+   "file_date": "8 18 44",
+   "file_time": "",
+   "book": "49",
+   "page": "430",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hillger, J. P.",
+   "grantor": "State Nat Bk Big Sp.",
+   "kind": "Rel Vd",
+   "inst_date": "8 28 44",
+   "file_date": "8 28 44",
+   "file_time": "",
+   "book": "49",
+   "page": "459",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hill, W. R.",
+   "grantor": "M A Wright",
+   "kind": "Cert Copy",
+   "inst_date": "4 4 44",
+   "file_date": "9 12 44",
+   "file_time": "",
+   "book": "57",
+   "page": "63-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hines, W. C.",
+   "grantor": "Ben T. Rogers",
+   "kind": "M.D.",
+   "inst_date": "2 3 45",
+   "file_date": "5 30 45",
+   "file_time": "",
+   "book": "50",
+   "page": "376",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hillger, J. P. & wf",
+   "grantor": "Jeb Womack",
+   "kind": "W.D.",
+   "inst_date": "7 16 45",
+   "file_date": "7 18 45",
+   "file_time": "",
+   "book": "50",
+   "page": "400",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Higgins, R. S.",
+   "grantor": "Castleberry C. A.",
+   "kind": "W.D.",
+   "inst_date": "8 27 45",
+   "file_date": "9 4 45",
+   "file_time": "",
+   "book": "51",
+   "page": "378",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hittson, W. M.",
+   "grantor": "Mrs. R. P. Pallay",
+   "kind": "Rel. V.L.",
+   "inst_date": "11 24 42",
+   "file_date": "1 12 46",
+   "file_time": "",
+   "book": "50",
+   "page": "512",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hillger, J. P. et ux",
+   "grantor": "Henry Steger et ux",
+   "kind": "W.D.",
+   "inst_date": "1 22 46",
+   "file_date": "1 23 46",
+   "file_time": "",
+   "book": "50",
+   "page": "545-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hittson, W. M.",
+   "grantor": "Guy A. Eiland",
+   "kind": "W.D.",
+   "inst_date": "11 27 42",
+   "file_date": "8 6 46",
+   "file_time": "",
+   "book": "52",
+   "page": "276",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Higgins, R. S.",
+   "grantor": "Willard Pollock, d u",
+   "kind": "W.D.",
+   "inst_date": "9 9 46",
+   "file_date": "10 22 46",
+   "file_time": "",
+   "book": "52",
+   "page": "358",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hines, Floyd",
+   "grantor": "H. R. Standefer et ux",
+   "kind": "W.D.",
+   "inst_date": "2 5 47",
+   "file_date": "2 6 47",
+   "file_time": "",
+   "book": "54",
+   "page": "656",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Higgins, L. L.",
+   "grantor": "R. H. Rodgers",
+   "kind": "Rel of Mortgage",
+   "inst_date": "12 16 46",
+   "file_date": "3 3 47",
+   "file_time": "",
+   "book": "52",
+   "page": "483",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Higgins, L. L.",
+   "grantor": "R. H. Rodgers et ux",
+   "kind": "W.D.",
+   "inst_date": "7 15 46",
+   "file_date": "3 3 47",
+   "file_time": "",
+   "book": "52",
+   "page": "481-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Higgins, R. S.",
+   "grantor": "Chas. Ebersol",
+   "kind": "Rel. V.L.",
+   "inst_date": "3 1 47",
+   "file_date": "10 5 46",
+   "file_time": "",
+   "book": "52",
+   "page": "481",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hillger, J. P.",
+   "grantor": "J. L. Henson",
+   "kind": "Release",
+   "inst_date": "4 18 47",
+   "file_date": "6 23 44",
+   "file_time": "",
+   "book": "52",
+   "page": "574",
+   "remarks": "Lots No. 15 + 16 Blk 44 Stanton"
+  },
+  {
+   "grantee": "Hittson, W. M.",
+   "grantor": "B. R. Stringer et ux",
+   "kind": "W.D.",
+   "inst_date": "5 6 47",
+   "file_date": "7 28 45",
+   "file_time": "",
+   "book": "52",
+   "page": "594-5",
+   "remarks": "Lot #14, Blk 44, Stanton"
+  },
+  {
+   "grantee": "Hittson, W. M.",
+   "grantor": "Brick P. Eidson",
+   "kind": "W.D.",
+   "inst_date": "5 6 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "52",
+   "page": "595-6",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 6, General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Headings printed on the page: Recorded (Book, Page), Date of Instrument/Date of Filing (Month Day Year), Lot/Block/Survey. No crossed-out lines excluded, though some entries have overwritten or corrected numbers, so dates and page numbers are uncertain in places. Filing-date columns appear to hold two stacked dates per row, which makes the assignment of dates approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1881,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

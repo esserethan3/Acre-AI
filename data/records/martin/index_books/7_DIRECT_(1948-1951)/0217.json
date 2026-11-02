@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 217,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W.E. Lawson",
+   "grantor": "Newland, et ux, M. G.",
+   "kind": "W.D.",
+   "inst_date": "12 5 47",
+   "file_date": "1 6 48",
+   "file_time": "",
+   "book": "54",
+   "page": "247-9",
+   "remarks": "Labors of League 259 Borden Co."
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Newland, et ux, J.C.",
+   "kind": "O,G+M L.",
+   "inst_date": "5 7 48",
+   "file_date": "6 18 48",
+   "file_time": "",
+   "book": "14",
+   "page": "264",
+   "remarks": "Pt. of SW/4 Sec. 11, Blk. 36, T-1S; 140 acres"
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Newland, et ux, J.C.",
+   "kind": "O,G+M L.",
+   "inst_date": "8 14 48",
+   "file_date": "9 22 48",
+   "file_time": "",
+   "book": "15",
+   "page": "1",
+   "remarks": "Labors 6 + 15 in League 259, Borden Co. Sch. Ld.; 386.3 acres"
+  },
+  {
+   "grantee": "G. G. Jones",
+   "grantor": "Newland, et ux, J.C.",
+   "kind": "Misc. D.",
+   "inst_date": "12 29 48",
+   "file_date": "12 29 48",
+   "file_time": "",
+   "book": "56",
+   "page": "5-6",
+   "remarks": "Borden Co. Sch. Land Labor 15, League 259"
+  },
+  {
+   "grantee": "Virgil Neville, Exec.",
+   "grantor": "Neville, Estate of Barzillis",
+   "kind": "Probate Proceedings",
+   "inst_date": "2 26 49",
+   "file_date": "2 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "91",
+   "remarks": ""
+  },
+  {
+   "grantee": "Altor Turner",
+   "grantor": "Nevill, et al, Virgil",
+   "kind": "W.D.",
+   "inst_date": "7 18 49",
+   "file_date": "10 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "587",
+   "remarks": "Lots 4+5 Blk H, North Addn. Stanton; affd. T"
+  },
+  {
+   "grantee": "Doyle Davis, et al (for Line Pilgrim Primitive Bap. Church)",
+   "grantor": "Newsom, et al, S. L.",
+   "kind": "W.D.",
+   "inst_date": "12 29 49",
+   "file_date": "12 30 49",
+   "file_time": "",
+   "book": "57",
+   "page": "190",
+   "remarks": "2 tracts out of Sec. 14, Blk. 36, T-1S"
+  },
+  {
+   "grantee": "Harry Billington",
+   "grantor": "Newson, et ux, S. L.",
+   "kind": "W.D.",
+   "inst_date": "9 1 49",
+   "file_date": "1 4 50",
+   "file_time": "",
+   "book": "57",
+   "page": "224",
+   "remarks": "Lots 6, 7+8, Blk B, N. Stanton"
+  },
+  {
+   "grantee": "Stanton Assembly of God Church",
+   "grantor": "Newby, et ux, A. D.",
+   "kind": "Bill of Sale",
+   "inst_date": "12 19 49",
+   "file_date": "3 2 50",
+   "file_time": "",
+   "book": "2",
+   "page": "96",
+   "remarks": "14-room stucco house"
+  },
+  {
+   "grantee": "Elma Nichols",
+   "grantor": "Newland, et ux, J. C.",
+   "kind": "W.D.",
+   "inst_date": "11 25 50",
+   "file_date": "8 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "42",
+   "remarks": "SW/4, Sec. 11, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 55, Direct General Index to Deeds, Martin County, Texas. Rest of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1199,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

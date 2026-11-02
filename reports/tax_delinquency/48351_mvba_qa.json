@@ -1,0 +1,64 @@
+{
+ "ambiguous": 0,
+ "attached": 20,
+ "by_match_confidence": {
+  "EXACT": 20,
+  "UNMATCHED": 2
+ },
+ "by_sale_type": {
+  "RESALE": 3,
+  "SALE": 19
+ },
+ "by_status": {
+  "Scheduled for Auction": 22
+ },
+ "checked_at": "2026-09-14",
+ "county": "Newton",
+ "county_fips": "48351",
+ "deferred_records": 0,
+ "delinquent_records": 22,
+ "duplicate_count": 0,
+ "excluded": {},
+ "excluded_not_real_by_master": 0,
+ "findings": [],
+ "geo": {
+  "agreement": null,
+  "agrees": 0,
+  "conflicts": 0,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
+  "tolerance_m": 2000.0,
+  "unverifiable": 20
+ },
+ "identifier_basis": "crosswalk",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 28,320 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
+ "invalid_record_count": 0,
+ "kind": "sale_list",
+ "listings": 22,
+ "live_listings": 22,
+ "match_rate": 0.9091,
+ "max_tax_year": null,
+ "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
+ "min_tax_year": null,
+ "parcels_named": 19,
+ "parsed_record_count": 22,
+ "parser": "tx_mvba_bid_sheets_v1",
+ "partial_signal": true,
+ "provider": "McCreary, Veselka, Bragg & Allen, P.C.",
+ "provider_key": "mvba",
+ "publishable": true,
+ "reconciliation": null,
+ "reject_reasons": [],
+ "sha256": "16591bd4d6bfb9c9e7103a43c692b54a38ce4a2c2aaa4cd0baf6d8685edea688",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/mvba/2026-09-14/manifest.20260914T190208.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-14T19:02:08+00:00"
+ },
+ "source_date": "2026-09-14",
+ "source_record_count": 22,
+ "source_url": "https://mvbalaw.com/wp-content/TaxUploads/1026_Newton.pdf",
+ "sum_base_tax": "0",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 2
+}

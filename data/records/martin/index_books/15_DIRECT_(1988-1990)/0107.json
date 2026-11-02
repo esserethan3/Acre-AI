@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 107,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Ferguson, Doy",
+   "surname": "Ferguson",
+   "given": "Doy",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Non-Development",
+   "inst_date": "8 20 90",
+   "file_date": "10 16 90",
+   "book": "323",
+   "page": "651"
+  },
+  {
+   "grantor": "Ferguson, Doy",
+   "surname": "Ferguson",
+   "given": "Doy",
+   "grantee": "Robert F. Brown",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Ack. of Tenancy? Agree.",
+   "inst_date": "8 20 90",
+   "file_date": "10 16 90",
+   "book": "323",
+   "page": "652"
+  }
+ ],
+ "notes": "F tab (Fe-/Fi-), third page; two rows, rest blank"
+}

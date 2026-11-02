@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 302,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Myrick, etal, Alice",
+   "kind": "Affidavit",
+   "inst_date": "3 21 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "34",
+   "page": "451",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Myrick, S.P. Estate of",
+   "kind": "Affidavit",
+   "inst_date": "3 21 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "34",
+   "page": "451",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin, Williams + Judson",
+   "grantor": "Myrick, et al, Irvin, trf",
+   "kind": "OG+M L",
+   "inst_date": "3 3 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "33",
+   "page": "420",
+   "remarks": "E/2 sec 48, blk 37, T-1N; 326 acres"
+  },
+  {
+   "grantee": "Martin, Williams + Judson",
+   "grantor": "Myrick, et al, Roland",
+   "kind": "OG+M L",
+   "inst_date": "3 3 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "33",
+   "page": "420",
+   "remarks": "E1/2 sec 48, B-37, T-1N; 326 acres"
+  },
+  {
+   "grantee": "C. C. Grigg",
+   "grantor": "Myles, Ira Lee",
+   "kind": "W.D.",
+   "inst_date": "4 7 61",
+   "file_date": "4 26 61",
+   "file_time": "",
+   "book": "34",
+   "page": "532",
+   "remarks": "Lots 1, 2, 3, B-17, Ferris addn, Ackerly"
+  },
+  {
+   "grantee": "Martin, Williams + Judson",
+   "grantor": "Myrick, etal, Irvin",
+   "kind": "Stipulation",
+   "inst_date": "4 5 61",
+   "file_date": "5 10 61",
+   "file_time": "",
+   "book": "33",
+   "page": "493",
+   "remarks": "E/2 sec 48, blk 37, T-1N"
+  },
+  {
+   "grantee": "Martin, Williams + Judson",
+   "grantor": "Myrick, etal, Roland P.",
+   "kind": "Stipulation",
+   "inst_date": "4 5 61",
+   "file_date": "5 10 61",
+   "file_time": "",
+   "book": "33",
+   "page": "493",
+   "remarks": "E/2 sec 48, blk 37, T-1N"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Mitchell, et ux, A. L.",
+   "kind": "OG+M L",
+   "inst_date": "5 31 61",
+   "file_date": "6 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "42",
+   "remarks": "SW/4 Sec 51, B-17, B&C survey; 160 acres"
+  },
+  {
+   "grantee": "Frankfort Oil Co.",
+   "grantor": "Merren, etal, Kem",
+   "kind": "Assign O+G L",
+   "inst_date": "6 29 61",
+   "file_date": "7 27 61",
+   "file_time": "",
+   "book": "34",
+   "page": "257",
+   "remarks": "E/2 of NW/4 sec 25, B-36, T-1N"
+  },
+  {
+   "grantee": "Martin, William + Judson",
+   "grantor": "Merren, etal, Kem",
+   "kind": "Assign O+G L",
+   "inst_date": "8 7 61",
+   "file_date": "8 9 61",
+   "file_time": "",
+   "book": "34",
+   "page": "366",
+   "remarks": "W/2 sec 26, B-36, T-1N"
+  },
+  {
+   "grantee": "Martin, William + Judson",
+   "grantor": "Merren, etal, Kem",
+   "kind": "Assign O+G L",
+   "inst_date": "8 7 61",
+   "file_date": "8 9 61",
+   "file_time": "",
+   "book": "34",
+   "page": "367",
+   "remarks": "E/2 sec 26, B-36, T-1N"
+  },
+  {
+   "grantee": "H. C. Lanford, et al",
+   "grantor": "Merren, etal, Kem",
+   "kind": "Assign O&G L",
+   "inst_date": "8 21 61",
+   "file_date": "8 31 61",
+   "file_time": "",
+   "book": "34",
+   "page": "551",
+   "remarks": "See Lease"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Merren, etal, Kem",
+   "kind": "Assign O+G L",
+   "inst_date": "8 15 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "34",
+   "remarks": "S/2 sec 24, B-35, T-1N"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Merren, etal, Kem",
+   "kind": "Assign O+G L",
+   "inst_date": "8 15 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "37",
+   "remarks": "S/2 sec 24, B-35, T-1N"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Merren, etal, Kem",
+   "kind": "Assign O+G L",
+   "inst_date": "5 25 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "40",
+   "remarks": "S/2 sec 24, B-35, T-1N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Mize, Stella West",
+   "kind": "Affidavit",
+   "inst_date": "12 5 60",
+   "file_date": "9 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "173",
+   "remarks": "W1/2 of BF/4"
+  },
+  {
+   "grantee": "M. McKaskle",
+   "grantor": "Mize, etal, Stella",
+   "kind": "Min Deed",
+   "inst_date": "9 2 61",
+   "file_date": "9 22 61",
+   "file_time": "",
+   "book": "86",
+   "page": "223",
+   "remarks": "sec 2, B-35, T-1N"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Myers, Gladys",
+   "kind": "Receipt etc.",
+   "inst_date": "9 13 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "35",
+   "page": "231",
+   "remarks": "S/2 Sec 53 B-A; 320 acres"
+  }
+ ],
+ "notes": "Page number 43. Heading: Direct General Index to Deeds, Martin County, Texas. Years are 1961. Some books like 84/86 may be 34/36 misread. Ink blot near the H. C. Lanford line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2009,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

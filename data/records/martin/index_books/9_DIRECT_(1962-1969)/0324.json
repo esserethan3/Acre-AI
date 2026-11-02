@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 324,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John Webb, et ux",
+   "grantor": "Newington, et al, John C.",
+   "kind": "Rel. O&GL",
+   "inst_date": "1 22 68",
+   "file_date": "4 8 68",
+   "file_time": "",
+   "book": "45",
+   "page": "537",
+   "remarks": "N/2 N/2, Sec. 24, Blk. 35, T-3N; 160 acres"
+  },
+  {
+   "grantee": "George A. Mobely",
+   "grantor": "Neely, et al, Edna",
+   "kind": "DG&ML",
+   "inst_date": "5 8 68",
+   "file_date": "6 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "209",
+   "remarks": "SE/4 Sec. 8, Blk. 37, T-1S; 167.6 acres"
+  },
+  {
+   "grantee": "E. McReese, et al",
+   "grantor": "Newington, et al, John C.",
+   "kind": "Rel. O&GL",
+   "inst_date": "3 15 68",
+   "file_date": "7 30 68",
+   "file_time": "",
+   "book": "114",
+   "page": "474",
+   "remarks": "N/2 Sec. 35, Blk. 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Ellis Rudy",
+   "grantor": "Neel, et al, F. Eugene",
+   "kind": "Deed & Assign.",
+   "inst_date": "9 30 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connelly Oil Co., Inc.",
+   "grantor": "Newcomer, William H.",
+   "kind": "Assign. O&GL",
+   "inst_date": "10 21 68",
+   "file_date": "10 24 68",
+   "file_time": "",
+   "book": "116",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lexington Oil Corp. et al",
+   "grantor": "Newington, et al, John C.",
+   "kind": "Conveyance & Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "431",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only six lines are filled; the rest of the page is blank. Handwritten entries are hard to read, so some spellings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 750,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

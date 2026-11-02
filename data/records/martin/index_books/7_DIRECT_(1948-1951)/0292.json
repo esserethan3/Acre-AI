@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 292,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S.E. Riggen",
+   "grantor": "Toombs, et ux, H.H.",
+   "kind": "W.D.",
+   "inst_date": "12 5 47",
+   "file_date": "1 8 48",
+   "file_time": "",
+   "book": "54",
+   "page": "255-1",
+   "remarks": "NW/4 NW/4 Sec 34, T-1-5O; Blk 36"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Toombs, et ux, H.H.",
+   "kind": "Trans. + Assign.",
+   "inst_date": "1 12 48",
+   "file_date": "1 4 48",
+   "file_time": "",
+   "book": "54",
+   "page": "271-2",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. L. Richards",
+   "grantor": "Zooley, et ux, E.H.",
+   "kind": "W.D.",
+   "inst_date": "2 7 48",
+   "file_date": "3 4 48",
+   "file_time": "",
+   "book": "53",
+   "page": "613",
+   "remarks": "NW/4 Sec 44, Blk 36, Twp-1N"
+  },
+  {
+   "grantee": "J. B. Mashburn",
+   "grantor": "Towery, et ux, W.E.",
+   "kind": "W.D.",
+   "inst_date": "7 17 48",
+   "file_date": "7 23 48",
+   "file_time": "",
+   "book": "54",
+   "page": "623",
+   "remarks": "Block 10, 1st Addn. Stanton"
+  },
+  {
+   "grantee": "B. F. White",
+   "grantor": "Towery, et ux, W.C.",
+   "kind": "Install. V.L. Note",
+   "inst_date": "7 28 48",
+   "file_date": "7 31 48",
+   "file_time": "",
+   "book": "54",
+   "page": "639",
+   "remarks": "Lots 11+12, Blk 10"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tobias, E.P.",
+   "kind": "Affidavit",
+   "inst_date": "7 27 48",
+   "file_date": "8 4 48",
+   "file_time": "",
+   "book": "55",
+   "page": "102",
+   "remarks": "re: Emrick's Land"
+  },
+  {
+   "grantee": "J. C. Scott, et ux",
+   "grantor": "Towery, et ux, W.C.",
+   "kind": "W.D.",
+   "inst_date": "11 10 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "55",
+   "page": "334",
+   "remarks": "Lots 11+12, Blk 10"
+  },
+  {
+   "grantee": "Claude H. Winans",
+   "grantor": "Toombs, H.H.",
+   "kind": "Rel V.L.",
+   "inst_date": "11 17 48",
+   "file_date": "11 18 48",
+   "file_time": "",
+   "book": "55",
+   "page": "348",
+   "remarks": "SW/4 Sec 39, Blk 36, T2N"
+  },
+  {
+   "grantee": "",
+   "grantor": "Todd, William Frederick",
+   "kind": "Photostat Copy Birth Cert",
+   "inst_date": "8 17 44",
+   "file_date": "3 5 49",
+   "file_time": "",
+   "book": "56",
+   "page": "127",
+   "remarks": ""
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Toombs, et ux, H.H.",
+   "kind": "O,G+M L.",
+   "inst_date": "12 6 48",
+   "file_date": "3 18 49",
+   "file_time": "",
+   "book": "16",
+   "page": "14",
+   "remarks": "SW/4 Sec 39, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Toombs, et al, H.H.",
+   "kind": "Declaration Unit Agr.",
+   "inst_date": "1 25 49",
+   "file_date": "3 18 49",
+   "file_time": "",
+   "book": "16",
+   "page": "18",
+   "remarks": "\" \" \""
+  },
+  {
+   "grantee": "L. A. Odom",
+   "grantor": "Toombs, et al, H.H.",
+   "kind": "Rel of L.",
+   "inst_date": "1 25 49",
+   "file_date": "3 18 49",
+   "file_time": "",
+   "book": "56",
+   "page": "148",
+   "remarks": "SW/4 Sec 44, Blk 36, T-1N"
+  },
+  {
+   "grantee": "American Trading & Prod Corp",
+   "grantor": "Townsend, et ux, W.S.",
+   "kind": "O G & M L.",
+   "inst_date": "5 10 50",
+   "file_date": "7 19 50",
+   "file_time": "",
+   "book": "18",
+   "page": "518",
+   "remarks": "Lot 11, Leag 263 Kent Co. Sch Land"
+  },
+  {
+   "grantee": "Case-Pomeroy Oil Corp",
+   "grantor": "Tobin, D.F.",
+   "kind": "Roy. D.",
+   "inst_date": "1 19 51",
+   "file_date": "1 24 51",
+   "file_time": "",
+   "book": "61",
+   "page": "125",
+   "remarks": "Several tracts in Leag 255 & 258 Briscoe Co. Sch Land"
+  }
+ ],
+ "notes": "Page 35, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor split into surname/given name columns; handwritten; some readings uncertain. Description and acres columns put in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1592,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

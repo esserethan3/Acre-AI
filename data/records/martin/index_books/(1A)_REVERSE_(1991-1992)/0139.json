@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 139,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Koonce, Daniel Merrida",
+   "grantor": "Norman D. Kinney",
+   "kind": "Mineral Deed",
+   "inst_date": "4 26 89",
+   "file_date": "1 23 91",
+   "file_time": "",
+   "book": "1",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koonce, Daniel Merrida",
+   "grantor": "Norman D. Kinney",
+   "kind": "Mineral Deed",
+   "inst_date": "4 26 89",
+   "file_date": "1 23 91",
+   "file_time": "",
+   "book": "1",
+   "page": "766",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kotch, etal, Rita, Co-Trustee",
+   "grantor": "Saul Poliak",
+   "kind": "Assign O&GL",
+   "inst_date": "5 1 91",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koonce, Daniel Merrida",
+   "grantor": "Roy M. Koonce, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 2 91",
+   "file_date": "10 3 91",
+   "file_time": "",
+   "book": "10",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koestline, Jack",
+   "grantor": "Buecon Energy, Inc.",
+   "kind": "Assign of O&G Lse and BOS",
+   "inst_date": "11 1 92",
+   "file_date": "10 26 92",
+   "file_time": "",
+   "book": "23",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koestline, Jack",
+   "grantor": "Buecon Energy, Inc., etal",
+   "kind": "Corr. Assign O&GL & BOS",
+   "inst_date": "11 1 92",
+   "file_date": "12 14 92",
+   "file_time": "",
+   "book": "24",
+   "page": "335",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 93. Heading: Reverse General Index to Official Public Records - Martin County, Texas. Columns are Grantee (surname/given name), Grantor, Description of Land, Acres, Kind of Instrument, dates, Book, Page. The description column reads 'See Record' on every row, which I put in remarks. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 730,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

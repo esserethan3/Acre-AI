@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 323,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Public",
+   "grantor": "McMurray, G. A.",
+   "kind": "Affi.",
+   "inst_date": "Sept. 20 35",
+   "file_date": "Sept 20 35",
+   "file_time": "11 am",
+   "book": "39",
+   "page": "73-4",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Otto Bearden",
+   "grantor": "McMurray, G. A., et al",
+   "kind": "W. Deed",
+   "inst_date": "Aug 26 35",
+   "file_date": "Sept 20 35",
+   "file_time": "11:05 am",
+   "book": "39",
+   "page": "76-9",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Public",
+   "grantor": "McBride, W. C., et ux",
+   "kind": "Homestead Designation",
+   "inst_date": "Oct 11 35",
+   "file_date": "Oct 25 35",
+   "file_time": "8:40 am",
+   "book": "39",
+   "page": "151",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "J. R. Vance",
+   "grantor": "McReynolds, H. M.",
+   "kind": "W D",
+   "inst_date": "Nov 6 35",
+   "file_date": "Nov 7 35",
+   "file_time": "3 pm",
+   "book": "39",
+   "page": "160-61",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Land Bank Comr",
+   "grantor": "McBride, L. H.",
+   "kind": "Rel. Lien",
+   "inst_date": "Nov 12 35",
+   "file_date": "Nov 16 35",
+   "file_time": "5 pm",
+   "book": "39",
+   "page": "191",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014DIRECT. Printed by Hargreaves Printing Co., Dallas. The remaining ruled lines are blank. Row 2 has a stray flourish line through the kind cell, but it is not a strike-through of the entry. In row 2 the 'Public' grantee was replaced by Otto Bearden. The Description column holds 'See Rec.' in row 1 and ditto marks after it.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 658,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

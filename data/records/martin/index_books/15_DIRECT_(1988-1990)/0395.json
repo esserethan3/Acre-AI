@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 395,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Woody, Johncal",
+   "surname": "Woody",
+   "given": "Johncal",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid.",
+   "inst_date": "8 1 90",
+   "file_date": "8 1 90",
+   "book": "321",
+   "page": "702"
+  },
+  {
+   "grantor": "Wolfinger, Thomas E., et ux",
+   "surname": "Wolfinger, et ux",
+   "given": "Thomas E.",
+   "grantee": "L. C. Whatley, et ux",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Gen. W.D.",
+   "inst_date": "9 12 90",
+   "file_date": "10 5 90",
+   "book": "323",
+   "page": "359"
+  }
+ ],
+ "notes": "W tab (Wo-), second page; two entries, rest of the page blank"
+}

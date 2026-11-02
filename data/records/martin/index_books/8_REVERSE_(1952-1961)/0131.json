@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 131,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Frankfort Oil Co.",
+   "grantor": "George R. Gibson, et al",
+   "kind": "Assgt.",
+   "inst_date": "10 26 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "87",
+   "page": "51",
+   "remarks": "W1/2 of NW1/4, Sec. 2, B-36, T-15"
+  },
+  {
+   "grantee": "Frankfort Oil Co.",
+   "grantor": "Fred M. Cassidy, et al",
+   "kind": "O&G Lse.",
+   "inst_date": "10 23 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "131",
+   "remarks": "E1/2 of NW1/4, Sec. 2, B-36, T-15; 80 acres"
+  },
+  {
+   "grantee": "First Baptist Church of Stanton",
+   "grantor": "B. F. White, et al",
+   "kind": "Rd. V.L.",
+   "inst_date": "12 7 61",
+   "file_date": "12 12 61",
+   "file_time": "",
+   "book": "87",
+   "page": "71",
+   "remarks": "Lots 11, 12, 13 & 14, B-17, Stanton"
+  },
+  {
+   "grantee": "Frankfort Oil Co.",
+   "grantor": "J. C. Newland, et ux",
+   "kind": "Ratification of Lease",
+   "inst_date": "11 13 61",
+   "file_date": "12 13 61",
+   "file_time": "",
+   "book": "36",
+   "page": "120",
+   "remarks": "SW1/4, Sec. 11, B-36, T-15"
+  }
+ ],
+ "notes": "Page number 108 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee given-name column holds only ditto marks for line 2. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 561,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

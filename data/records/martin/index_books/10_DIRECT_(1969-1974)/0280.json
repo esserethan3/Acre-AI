@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 280,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "McDonald, Rophie M. (Ind. Exec. Serah Brown Dunnigan)",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "9 20 69",
+   "file_date": "9 23 69",
+   "file_time": "",
+   "book": "121",
+   "page": "478",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McDonald, et vir, Rophie M.",
+   "kind": "Ratification",
+   "inst_date": "8 28 69",
+   "file_date": "9 23 69",
+   "file_time": "",
+   "book": "121",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed. L. McCollum",
+   "grantor": "McDonald, etal, Dan",
+   "kind": "O.G.&M.L.",
+   "inst_date": "11 5 69",
+   "file_date": "12 16 69",
+   "file_time": "",
+   "book": "123",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe oil co.",
+   "grantor": "McDowell, et al, Esta Lee",
+   "kind": "O+G L",
+   "inst_date": "12 5 69",
+   "file_date": "1 14 70",
+   "file_time": "",
+   "book": "123",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "McElroy, et al, Courtney Schenecke (Davis)",
+   "kind": "O&G+ML",
+   "inst_date": "11 26 69",
+   "file_date": "2 17 70",
+   "file_time": "",
+   "book": "124",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Shackelford",
+   "grantor": "McElvaney, etal, Eugene, Co-Ind. Exec.",
+   "kind": "O&G&ML",
+   "inst_date": "11 20 70",
+   "file_date": "1 28 71",
+   "file_time": "",
+   "book": "135",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McElroy, et al, Courtney Schenecke Davis",
+   "kind": "O&G & ML",
+   "inst_date": "12 10 70",
+   "file_date": "5 26 71",
+   "file_time": "",
+   "book": "136",
+   "page": "404",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox, et al",
+   "grantor": "McElroy, et al, Courtney Schenecke Davis",
+   "kind": "Amend & Casualty Of?",
+   "inst_date": "4 23 71",
+   "file_date": "5 26 71",
+   "file_time": "",
+   "book": "136",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. C. Kimball",
+   "grantor": "McElvaney, etal, Eugene, Co-Exec. Indiv.",
+   "kind": "O&G&ML",
+   "inst_date": "5 27 71",
+   "file_date": "5 31 71",
+   "file_time": "",
+   "book": "136",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Ind. Trustee",
+   "grantor": "McEntire, Betty",
+   "kind": "Convey.",
+   "inst_date": "2 20 71",
+   "file_date": "6 15 71",
+   "file_time": "",
+   "book": "137",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Ind. Trustee",
+   "grantor": "McEntire, Betty",
+   "kind": "Convey.",
+   "inst_date": "6 11 71",
+   "file_date": "7 9 71",
+   "file_time": "",
+   "book": "137",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lora Bell Tom",
+   "grantor": "McDaniel, Fay",
+   "kind": "Assign of Lien",
+   "inst_date": "12 3 71",
+   "file_date": "12 8 71",
+   "file_time": "",
+   "book": "140",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Angel, et ux",
+   "grantor": "McDowell, etal, Esta Lee",
+   "kind": "W.D.",
+   "inst_date": "1 18 72",
+   "file_date": "2 17 72",
+   "file_time": "",
+   "book": "142",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, Ind. etal",
+   "grantor": "McDonald, etal, Dan",
+   "kind": "Rental Div. Order",
+   "inst_date": "12 9 69",
+   "file_date": "3 15 72",
+   "file_time": "",
+   "book": "142",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Lamesa Nat'l Bank, Trustee",
+   "grantor": "McDonald, et ux, G. K.",
+   "kind": "Assign.",
+   "inst_date": "3 9 72",
+   "file_date": "4 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "991",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Idaho Oil Company",
+   "grantor": "McDaniel, Wallace, Trustee",
+   "kind": "Convey. of Prod. Pay.",
+   "inst_date": "6 1 72",
+   "file_date": "6 7 72",
+   "file_time": "",
+   "book": "143",
+   "page": "926",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carroll Choate",
+   "grantor": "McDonald, et vir, Rophie M.",
+   "kind": "W.D.",
+   "inst_date": "9 30 72",
+   "file_date": "10 18 72",
+   "file_time": "",
+   "book": "145",
+   "page": "552",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Venture",
+   "grantor": "McDowell, et al, Esta Lee",
+   "kind": "Rel. of Prod. Pay.",
+   "inst_date": "11 30 72",
+   "file_date": "6 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert S. Holt",
+   "grantor": "McDaniel, etal, R. G.",
+   "kind": "Assign",
+   "inst_date": "9 27 73",
+   "file_date": "10 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "133",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31 of Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index). Description of Land column reads 'See Record' on every line; No. of Acres column blank. No hour/min columns. Rest of page below the last entry is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2026,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

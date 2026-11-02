@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 99,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Charles K. Dickenson",
+   "grantor": "Dickenson, et al, Alton",
+   "kind": "Corrected M.D.",
+   "inst_date": "1 1 73",
+   "file_date": "2 6 73",
+   "file_time": "",
+   "book": "146",
+   "page": "729",
+   "remarks": "See Record; Re:"
+  },
+  {
+   "grantee": "Alton Dickenson",
+   "grantor": "Dickenson, Charles K.",
+   "kind": "Assign.",
+   "inst_date": "3 1 73",
+   "file_date": "3 5 73",
+   "file_time": "",
+   "book": "147",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alton Dickenson",
+   "grantor": "Dickenson, Earl",
+   "kind": "Assign.",
+   "inst_date": "3 5 73",
+   "file_date": "3 5 73",
+   "file_time": "",
+   "book": "147",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Dickenson, Wayne",
+   "kind": "Easement",
+   "inst_date": "1 13 73",
+   "file_date": "3 28 73",
+   "file_time": "",
+   "book": "147",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cleo Imogene Ledbetter",
+   "grantor": "Dickey, et al, Bettie Almira",
+   "kind": "M.D.",
+   "inst_date": "3 23 73",
+   "file_date": "3 28 73",
+   "file_time": "",
+   "book": "147",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. E. Bayle",
+   "grantor": "Dillon, et al, Carrall W.",
+   "kind": "Ab&Mx",
+   "inst_date": "2 2 73",
+   "file_date": "4 9 73",
+   "file_time": "",
+   "book": "147",
+   "page": "670",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard H. Parker, et al",
+   "grantor": "Dickenson, et al, Alton P.",
+   "kind": "Desig. of Unit",
+   "inst_date": "8 - 72",
+   "file_date": "5 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "26",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennie Stassinos",
+   "grantor": "Delange, et al, Est. of Rodney Delange by Indep. Exec. John Leslie",
+   "kind": "Release",
+   "inst_date": "7 2 73",
+   "file_date": "7 9 73",
+   "file_time": "",
+   "book": "148",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn L. Grom, et al",
+   "grantor": "Deavenport, et al, Trustee",
+   "kind": "Deed of Trust",
+   "inst_date": "7 20 73",
+   "file_date": "8 7 73",
+   "file_time": "",
+   "book": "149",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tommy Service General Contractors, Inc.",
+   "grantor": "Decker, et ux, William S.",
+   "kind": "M&L Cont.",
+   "inst_date": "3 23 73",
+   "file_date": "8 15 73",
+   "file_time": "",
+   "book": "149",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. DeGain",
+   "grantor": "DeGain, et al, William A.",
+   "kind": "Royalty Deed",
+   "inst_date": "9 21 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. DeGain",
+   "grantor": "DeGain, et al, John E., Exec. of Est. of Edward J.",
+   "kind": "Royalty Deed",
+   "inst_date": "9 21 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. DeGain",
+   "grantor": "DeGain, et al, Est. of Edward J.",
+   "kind": "Royalty Deed",
+   "inst_date": "9 21 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Deathrage, R. J.",
+   "kind": "R/W Grant",
+   "inst_date": "9 27 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "855",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Est. of",
+   "grantor": "DeLange, Rodney, Decd",
+   "kind": "Probate Proceedings",
+   "inst_date": "5 7 73",
+   "file_date": "1 14 74",
+   "file_time": "",
+   "book": "151",
+   "page": "403",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 65 of Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index). Grantor surnames Dickenson through DeLange. Rest of page blank. Some handwriting is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1566,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

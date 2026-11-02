@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 40,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bruton, Mary Etta",
+   "grantor": "Cleta Faye Cook Fryar, et al",
+   "kind": "W.D.",
+   "inst_date": "1 27 64",
+   "file_date": "2 14 64",
+   "file_time": "",
+   "book": "94",
+   "page": "501",
+   "remarks": "Lot 4, W\u00bd of B.F.; N. Stanton, Addn. to Stanton, formerly Mariefield"
+  },
+  {
+   "grantee": "Bruner, et ux, Joe",
+   "grantor": "H. L. Shipp, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 14 64",
+   "file_date": "2 14 64",
+   "file_time": "",
+   "book": "94",
+   "page": "503",
+   "remarks": "Lot 5, E/30' of Lot 4, B.5, Park Place Addn. to Stanton, Tex."
+  },
+  {
+   "grantee": "Brownlie, et al, Roy O.",
+   "grantor": "Champlin Oil & Ref. Co., et al",
+   "kind": "Assign. O&G L.",
+   "inst_date": "3 23 64",
+   "file_date": "2 12 65",
+   "file_time": "",
+   "book": "97",
+   "page": "527",
+   "remarks": "Labor 8, League 260, Bordon Co. School Land"
+  },
+  {
+   "grantee": "Brumley, et ux, C.W.",
+   "grantor": "H.G. Counts & Company",
+   "kind": "Rel. & Paving Lien",
+   "inst_date": "1 5 67",
+   "file_date": "1 18 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "375",
+   "remarks": "Lot 8, Blk. 1, Clardy Addition, Stanton"
+  },
+  {
+   "grantee": "Bruce, et al, M.C.",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "Rel. O+G L.",
+   "inst_date": "1 19 67",
+   "file_date": "2 1 67",
+   "file_time": "",
+   "book": "44",
+   "page": "289",
+   "remarks": "Labor 23, League 260, Bordon County School Land"
+  },
+  {
+   "grantee": "Bruns, Refford E.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "8 7 67",
+   "file_date": "8 24 67",
+   "file_time": "",
+   "book": "107",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, Refford E.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "354",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 35, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only the first seven lines are filled; the rest is blank. No file time column on the page. The No. of Acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 924,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

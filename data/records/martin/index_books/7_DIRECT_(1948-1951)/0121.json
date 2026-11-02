@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 121,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. D. Wilson",
+   "grantor": "Graves, et ux, I. J.",
+   "kind": "Ray D.",
+   "inst_date": "1 15 51",
+   "file_date": "6 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "131",
+   "remarks": "SW/4, Sec 16, B-36, T-1S"
+  },
+  {
+   "grantee": "Ruth Wilson",
+   "grantor": "Graves, et ux, I. J.",
+   "kind": "Ray D.",
+   "inst_date": "1 15 51",
+   "file_date": "6 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "132",
+   "remarks": "N/3/4 of SW/4, Sec 16, B-36, T-1S"
+  },
+  {
+   "grantee": "N. T. Keaton, et al",
+   "grantor": "Graves, et ux, I. J.",
+   "kind": "Ray D.",
+   "inst_date": "5 22 51",
+   "file_date": "6 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "137",
+   "remarks": "NE/4, Sec 27, B-36, T-1S"
+  },
+  {
+   "grantee": "Lewis Grinnan Co.",
+   "grantor": "Graham, T. E.",
+   "kind": "R. L.",
+   "inst_date": "6 25 51",
+   "file_date": "7 9 51",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "139",
+   "remarks": "lot 6, Blk 90, Stanton"
+  },
+  {
+   "grantee": "Reese Cleveland",
+   "grantor": "Griffith, Warren S.",
+   "kind": "O&ML",
+   "inst_date": "2 22 51",
+   "file_date": "7 18 51",
+   "file_time": "",
+   "book": "22",
+   "page": "453",
+   "remarks": "3/138 ac of W/27 ac of Sec. 42, B-34, T-3-N"
+  },
+  {
+   "grantee": "Reese Cleveland",
+   "grantor": "Griffith, Warren S.",
+   "kind": "O&ML",
+   "inst_date": "2 22 51",
+   "file_date": "7 18 51",
+   "file_time": "",
+   "book": "22",
+   "page": "457",
+   "remarks": "up+N/4, Sec 31, B-34, T-3-N"
+  },
+  {
+   "grantee": "Reese Cleveland",
+   "grantor": "Griffith, Warren S.",
+   "kind": "O&ML",
+   "inst_date": "2 22 51",
+   "file_date": "7 18 51",
+   "file_time": "",
+   "book": "23",
+   "page": "135",
+   "remarks": "NW/4, Sec 37, B-35, T-3-N"
+  },
+  {
+   "grantee": "W. L. Cook",
+   "grantor": "Grantham, et al, Albert",
+   "kind": "Min D.",
+   "inst_date": "3 17 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "566",
+   "remarks": "Sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "Charles B. Wrightsman",
+   "grantor": "Graham, et al, Mrs. Margaret D.",
+   "kind": "Deed & Assign",
+   "inst_date": "3 30 51",
+   "file_date": "7 30 51",
+   "file_time": "",
+   "book": "63",
+   "page": "303",
+   "remarks": ""
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "Gray, et ux, C. F.",
+   "kind": "R W E",
+   "inst_date": "7 13 51",
+   "file_date": "7 31 51",
+   "file_time": "",
+   "book": "62",
+   "page": "599",
+   "remarks": "Pt Sec 22, B-36, T-1S; Pt Sec 4, B-37, T-1S"
+  },
+  {
+   "grantee": "Charles L. Lake",
+   "grantor": "Green, Jr, Chas. C.",
+   "kind": "Misc D",
+   "inst_date": "5 23 49",
+   "file_date": "8 2 51",
+   "file_time": "",
+   "book": "63",
+   "page": "326",
+   "remarks": "Pt E/2 & W/2 Sec 40, B-37, T-1N"
+  },
+  {
+   "grantee": "Charles L. Lake",
+   "grantor": "Green, Jr, Chas. C.",
+   "kind": "Ray D.",
+   "inst_date": "5 24 49",
+   "file_date": "8 2 51",
+   "file_time": "",
+   "book": "63",
+   "page": "327",
+   "remarks": "W/2, Sec 45, B-37, T-1N"
+  },
+  {
+   "grantee": "Humble Oil & Ref Co",
+   "grantor": "Griffin, C. L.",
+   "kind": "Assign",
+   "inst_date": "5 4 51",
+   "file_date": "8 25 51",
+   "file_time": "",
+   "book": "23",
+   "page": "215",
+   "remarks": "NW/4, Sec 48, B-35, T-1N"
+  },
+  {
+   "grantee": "J. W. Meeks",
+   "grantor": "Grantham, et al, Albert",
+   "kind": "W. D.",
+   "inst_date": "3 7 51",
+   "file_date": "9 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "102",
+   "remarks": "W/2, Sec 1, B-35, T-1S; E/2+SW/4, Sec 29, B-34, T-1N"
+  },
+  {
+   "grantee": "Humble Oil & Ref Co",
+   "grantor": "Griffin, C. L.",
+   "kind": "Assign",
+   "inst_date": "5 4 51",
+   "file_date": "9 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "577",
+   "remarks": "NE/4, Sec 48, B-35, T-1N"
+  },
+  {
+   "grantee": "J. F. Epley",
+   "grantor": "Grantham, et al, Albert",
+   "kind": "Min D.",
+   "inst_date": "7 23 51",
+   "file_date": "9 20 51",
+   "file_time": "",
+   "book": "63",
+   "page": "442",
+   "remarks": "Sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "J. T. Feaster, et al",
+   "grantor": "Grantham, et al, Emmett",
+   "kind": "Dec. & Agree",
+   "inst_date": "8 24 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "465",
+   "remarks": "Sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "C. R. Craig, et al",
+   "grantor": "Grantham, et al, Emmett",
+   "kind": "Min D.",
+   "inst_date": "8 31 51",
+   "file_date": "10 6 51",
+   "file_time": "",
+   "book": "64",
+   "page": "191",
+   "remarks": "Sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "I. Preston House",
+   "grantor": "Graves, Jr, et ux, I. J.",
+   "kind": "W. D.",
+   "inst_date": "11 1 51",
+   "file_date": "11 1 51",
+   "file_time": "",
+   "book": "64",
+   "page": "277",
+   "remarks": "S/105 ft of Tract 2-7; SE/4, Sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "E. Brice",
+   "grantor": "Graves, W. A.",
+   "kind": "Tr V.L.",
+   "inst_date": "3 17 50",
+   "file_date": "11 17 51",
+   "file_time": "",
+   "book": "63",
+   "page": "603",
+   "remarks": "B-A, Bell addn"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Number of acres column blank. Lower part of page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2288,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

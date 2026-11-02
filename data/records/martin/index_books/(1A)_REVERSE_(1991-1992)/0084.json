@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 84,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Flynt, et al, Fay Holt",
+   "grantor": "Amoco Production Company, et al",
+   "kind": "Part. Release O&GL",
+   "inst_date": "2 27 91",
+   "file_date": "3 12 91",
+   "file_time": "",
+   "book": "4",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flores, Antonio",
+   "grantor": "Darren E. Stevenson",
+   "kind": "W.D.",
+   "inst_date": "3 18 91",
+   "file_date": "3 27 91",
+   "file_time": "",
+   "book": "4",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, et al, J.E.",
+   "grantor": "Dennis Sledge, A-I-F, et al",
+   "kind": "Release O&GL",
+   "inst_date": "5 22 91",
+   "file_date": "5 23 91",
+   "file_time": "",
+   "book": "6",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, et al, Robert W.",
+   "grantor": "Atlantic Richfield Co., et al",
+   "kind": "Release of Lease",
+   "inst_date": "6 25 91",
+   "file_date": "7 1 91",
+   "file_time": "",
+   "book": "7",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fleming, Alan",
+   "grantor": "Lettie V. Fleming",
+   "kind": "P/A",
+   "inst_date": "10 15 91",
+   "file_date": "10 15 91",
+   "file_time": "",
+   "book": "11",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, et al, Jay E.",
+   "grantor": "Miller & Floyd, a Texas General Partnership, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "1 1 92",
+   "file_date": "1 9 92",
+   "file_time": "",
+   "book": "13",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, et al, Robert W.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O/R Int.",
+   "inst_date": "12 18 91",
+   "file_date": "1 17 92",
+   "file_time": "",
+   "book": "13",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flynt, Deceased, Fay Holt",
+   "grantor": "In Re: Estate of",
+   "kind": "c/c Probate Proceeding",
+   "inst_date": "2 4 92",
+   "file_date": "2 4 92",
+   "file_time": "",
+   "book": "14",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flynt, Deceased, Fay H.",
+   "grantor": "In Re: Estate of",
+   "kind": "c/c Probate Process (Inher. Tax)",
+   "inst_date": "2 4 92",
+   "file_date": "2 4 92",
+   "file_time": "",
+   "book": "14",
+   "page": "432",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flynn, et al, Don M.",
+   "grantor": "Collet Oil Ventures, ws, et al",
+   "kind": "Corr. Ass't + Cross Convey",
+   "inst_date": "10 1 88",
+   "file_date": "6 17 92",
+   "file_time": "",
+   "book": "19",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flippin, Eugene",
+   "grantor": "Ima Lee Graham Grigg",
+   "kind": "c/c Durable P/A",
+   "inst_date": "6 25 92",
+   "file_date": "6 30 92",
+   "file_time": "",
+   "book": "19",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, Velma J.",
+   "grantor": "Velma J. Floyd Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "7 2 92",
+   "file_date": "7 6 92",
+   "file_time": "",
+   "book": "19",
+   "page": "738",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, et al, J.E.",
+   "grantor": "Southland Royalty Co, et al",
+   "kind": "Cars. Rel. O&GL",
+   "inst_date": "9 29 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "529",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 21 of Reverse General Index to Official Public Records, Martin County, Texas. Description of land column reads 'See Record' on each line; acreage column blank. Remaining lines blank. Kind entries partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1409,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

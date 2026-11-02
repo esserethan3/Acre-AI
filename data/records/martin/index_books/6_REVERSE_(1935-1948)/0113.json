@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 113,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gethmann, Marie",
+   "grantor": "Mamie Gethmann Meisner",
+   "kind": "QCD",
+   "inst_date": "3 7 44",
+   "file_date": "7 14 45",
+   "file_time": "",
+   "book": "53",
+   "page": "26-7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gethmann, Marie",
+   "grantor": "Aleida Gethmann Wellemeyer",
+   "kind": "QCD",
+   "inst_date": "3 7 44",
+   "file_date": "7 14 45",
+   "file_time": "",
+   "book": "53",
+   "page": "27-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gethmann, Marie",
+   "grantor": "Aleida Gethmann",
+   "kind": "",
+   "inst_date": "2 4 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "605",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gill, Charlie",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "3 8 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "50",
+   "page": "606",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Gethmann, John",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "3 20 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "52",
+   "page": "246",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Gill, Charlie",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "4 13 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "51",
+   "page": "528",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Gethmann, Marie",
+   "grantor": "Alice King, etal",
+   "kind": "Quit claim Deed",
+   "inst_date": "7 24 46",
+   "file_date": "8 27 46",
+   "file_time": "",
+   "book": "51",
+   "page": "635",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Gill, Charlie",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "9 3 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "52",
+   "page": "295",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gethman, Marie",
+   "grantor": "Richfield Oil Corp.",
+   "kind": "O.G.L.",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "98-9",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gethman, Helen King",
+   "grantor": "Richfield Oil Corp.",
+   "kind": "O.G.L.",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "101-2",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gethman, Helen King",
+   "grantor": "Richfield Oil Corp.",
+   "kind": "O.G.L.",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "102-3",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 28, General Index to Deeds\u2014Grantees, Martin County, Texas. Several rows have a second line of numbers (e.g. 245, 527, 632) that are partly unclear; some dates are uncertain. The last line (Gilliam, ... J.W., Dure Roberts, 10 20 47 / 10 25 49, book 53 p 290, N1/2 of Sec #16 in Blk 37) is marked 'Error' and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1123,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

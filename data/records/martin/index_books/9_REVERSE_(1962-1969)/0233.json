@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 233,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lee, et al, George K., Trustee",
+   "grantor": "Julia J. Harmon, Trustee, et al",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leffler, et al, L.A.",
+   "grantor": "Julia J. Harmon, Trustee, et al",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leader, I. Theodore",
+   "grantor": "Rapp Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 25 68",
+   "file_date": "10 4 68",
+   "file_time": "",
+   "book": "115",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee, et al, William I.",
+   "grantor": "Alica Management Co., et al",
+   "kind": "Assign.",
+   "inst_date": "10 11 68",
+   "file_date": "10 17 68",
+   "file_time": "",
+   "book": "116",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leader, I. Theodore",
+   "grantor": "Rapp Oil Corp.",
+   "kind": "Quitclaim",
+   "inst_date": "11 12 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "83",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: 'Reverse General Index to Deeds \u2014 Martin County, Texas', page number 5. Columns include Description of Land (filled 'See Record'), and No. of Acres (blank). No filing time column. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 580,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

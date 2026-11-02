@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 225,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wooldridge, J. W.",
+   "grantor": "Geo. D. Elliott",
+   "kind": "Trans of V.L.",
+   "inst_date": "Sept 6 1907",
+   "file_date": "Sept 9 1907",
+   "file_time": "9 a m",
+   "book": "8",
+   "page": "337",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wood, J. F. Jr.",
+   "grantor": "H. Munnerlyn",
+   "kind": "2 C.D.",
+   "inst_date": "Aug 12 1907",
+   "file_date": "Sept 3 1907",
+   "file_time": "3:15",
+   "book": "8",
+   "page": "336",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walterdorf, Wm.",
+   "grantor": "D. J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "July 8 1907",
+   "file_date": "Sept 7 1907",
+   "file_time": "9",
+   "book": "7",
+   "page": "607",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walker, J. A.",
+   "grantor": "F. W. Whisenant",
+   "kind": "W.D.",
+   "inst_date": "Sep 10 1907",
+   "file_date": "Sep 16 1907",
+   "file_time": "1 p m",
+   "book": "7",
+   "page": "616",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilson, S. S.",
+   "grantor": "D. J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "Sep 11 1907",
+   "file_date": "Oct 4 1907",
+   "file_time": "5",
+   "book": "8",
+   "page": "415",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilkinson, Wm.",
+   "grantor": "J. D. Tyer",
+   "kind": "W.D.",
+   "inst_date": "Aug 29 1907",
+   "file_date": "Sep 20 1907",
+   "file_time": "1 p m",
+   "book": "7",
+   "page": "627",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilkinson, Wm.",
+   "grantor": "F. H. Tyson",
+   "kind": "W.D.",
+   "inst_date": "Aug 28 1907",
+   "file_date": "Sep 20 1907",
+   "file_time": "1",
+   "book": "7",
+   "page": "626",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilkinson, Wm.",
+   "grantor": "J. M. Caldwell etal",
+   "kind": "W.D.",
+   "inst_date": "Aug 29 1907",
+   "file_date": "Sep 18 1907",
+   "file_time": "10 a m",
+   "book": "7",
+   "page": "622",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wyjong, A. A.",
+   "grantor": "",
+   "kind": "W.D.",
+   "inst_date": "Sep 24 1907",
+   "file_date": "Sep 24 1907",
+   "file_time": "1 p m",
+   "book": "7",
+   "page": "635",
+   "remarks": ""
+  },
+  {
+   "grantee": "Williams, M. L. &",
+   "grantor": "Jacob Knudson",
+   "kind": "W.D.",
+   "inst_date": "Sep 24 1907",
+   "file_date": "Sep 24 1907",
+   "file_time": "3:10",
+   "book": "7",
+   "page": "636",
+   "remarks": ""
+  },
+  {
+   "grantee": "M. L. Burkhead",
+   "grantor": "R. E. McCord",
+   "kind": "2 C.D.",
+   "inst_date": "Sep 18 1907",
+   "file_date": "Sep 18 1907",
+   "file_time": "3:45",
+   "book": "8",
+   "page": "394",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wood, J. F.",
+   "grantor": "C. C. Slaughter",
+   "kind": "2 C.D.",
+   "inst_date": "Sep 23 1907",
+   "file_date": "Sep 23 1907",
+   "file_time": "11 a m",
+   "book": "8",
+   "page": "402",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wear, W. C.",
+   "grantor": "S. W. Morton",
+   "kind": "Deed",
+   "inst_date": "Dec 20 1906",
+   "file_date": "Feb 1 1907",
+   "file_time": "9",
+   "book": "6",
+   "page": "359",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Printed headings list Grantee before Grantor, so grantee/grantor follow the page. Entries are in the W section. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 1324,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 114,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Damson 1977-78 Natural Gas Income Fund, Series 1978-3 etal",
+   "grantor": "Damson 1977-78 Natural Gas Income Fund Series 1978-1 etal",
+   "kind": "Assign",
+   "inst_date": "12 31 82",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damson 1977-78 Natural Gas Income Fund Series 1978-3 etal",
+   "grantor": "Damson 1977-78 Natural Gas Income Fund Series 1978-1 etal",
+   "kind": "Assign",
+   "inst_date": "12 31 82",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damson Oil Corporation, General Partner etal",
+   "grantor": "Damson 1977-78 Natural Gas Income Fund Series 1978-1 etal",
+   "kind": "Assign",
+   "inst_date": "12 31 82",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Decatur Developmental Drilling Partners 1983 etal",
+   "grantor": "Alta Energy Corp.",
+   "kind": "Assign W.D. Lse.",
+   "inst_date": "7 17 84",
+   "file_date": "7 19 84",
+   "file_time": "",
+   "book": "243",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Decatur Developmental Drilling Partners 1983-A etal",
+   "grantor": "Alta Energy Corp.",
+   "kind": "Assign W.D. Lse.",
+   "inst_date": "7 17 84",
+   "file_date": "7 19 84",
+   "file_time": "",
+   "book": "243",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Decatur Developmental Drilling Partners 1983-A etal",
+   "grantor": "Alta Energy Corp.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "9 5 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Decatur Developmental Drilling Partners 1983-A etal",
+   "grantor": "Alta Energy Corp.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "9 5 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "276",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dedpain Enterprises Inc",
+   "grantor": "Henry Petroleum Corp. etal",
+   "kind": "Assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dimar Energy Corp, etal",
+   "grantor": "Dimar Energy Corp, etal",
+   "kind": "Assign of O&G L",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D.H.M Energy Corp.",
+   "grantor": "Miranda Energy Corp.",
+   "kind": "Partial assign O&G L and assign of option",
+   "inst_date": "10 23 84",
+   "file_date": "10 26 84",
+   "file_time": "",
+   "book": "247",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damson oil cap, etal",
+   "grantor": "Petroleum Cap. of Tex.",
+   "kind": "Quitclaim assign of O&G L & Bill of Sale",
+   "inst_date": "7 31 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damson Institutional Series 82F-1 Corp, etal",
+   "grantor": "Petroleum Corp. of Tex.",
+   "kind": "Quitclaim assign of O&G L & Bill of Sale",
+   "inst_date": "7 31 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damson Consolidated Energy Income Partnership etal",
+   "grantor": "Petroleum Corp. of Tex.",
+   "kind": "Quitclaim assign of O&G L & Bill of Sale",
+   "inst_date": "7 31 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damson 1981-82 Oil & Gas Income Fund, Series 1982-1 etal",
+   "grantor": "Petroleum Corp. of Tex.",
+   "kind": "Quitclaim assign of O&G L & Bill of Sale",
+   "inst_date": "7 31 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damson 1982 Oil & Gas Income Fund Series 1982-2 etal",
+   "grantor": "Petroleum Corp. of Tex.",
+   "kind": "Quitclaim assign of O&G L & Bill of Sale",
+   "inst_date": "7 31 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Damson 1982-83 Oil & Gas Income Fund Series 1983-3 etal",
+   "grantor": "Petroleum Corp. of Tex.",
+   "kind": "Quitclaim assign of O&G L & Bill of Sale",
+   "inst_date": "7 31 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel Enterprises, etal",
+   "grantor": "Collie Diamond Oil, Inc.",
+   "kind": "Partial assign of O&G ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel Enterprises, etal",
+   "grantor": "Collie Diamond Oil, Inc.",
+   "kind": "Partial assign of O&G ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dolphin Pools, etal",
+   "grantor": "Welton R. Moore, etal",
+   "kind": "Builders Mechanics Lien contract",
+   "inst_date": "12 13 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "339",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83 handwritten at top. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of land' column holds 'See Record' on each line (placed in remarks). No filing time column. Some handwriting is hard to read; the first three kind entries are partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2317,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

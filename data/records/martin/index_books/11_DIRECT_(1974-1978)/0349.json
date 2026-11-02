@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 349,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described general index of deeds. It is a blank Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.', with columns 'Column 2', 'PAGE', 'Enter Names First in Column 1', 'PAGE'. It has no GRANTOR/GRANTEE/kind/date/book columns. The only handwritten entry is 'S-H Farms' with page '81' in the column 1 block beside section T (Page 81). It is a name-and-page reference, not a deed entry, so no deed rows are transcribed. Mixed group page references printed on the right: S p.79, T p.81, UV p.83, W p.85, XYZ p.87. Side tab reads 'S to Z Corporations, Firms and Special'. Printed instructions appear at the bottom.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 287,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

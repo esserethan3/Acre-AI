@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 234,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kato, et al, Sally Moore",
+   "grantor": "Gulf Oil Producing Co. et al",
+   "kind": "Partial Rel of O&GL",
+   "inst_date": "6 5 85",
+   "file_date": "7 5 85",
+   "file_time": "",
+   "book": "259",
+   "page": "310",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kapastin, et al, Marc",
+   "grantor": "James B. Lewis Land & Oil Co",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "10 1 85",
+   "file_date": "11 18 85",
+   "file_time": "",
+   "book": "265",
+   "page": "91",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kapastin, et al, Marc",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "10 1 85",
+   "file_date": "11 18 85",
+   "file_time": "",
+   "book": "265",
+   "page": "95",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, H. Hilton, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate Proceedings",
+   "inst_date": "1 17 86",
+   "file_date": "2 7 86",
+   "file_time": "",
+   "book": "269",
+   "page": "560",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kapastin, et al, Marc",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "1 1 86",
+   "file_date": "2 25 86",
+   "file_time": "",
+   "book": "270",
+   "page": "213",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kapastin, et al, Marc",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "1 1 86",
+   "file_date": "2 25 86",
+   "file_time": "",
+   "book": "270",
+   "page": "218",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaling, Fritzanna Dretmeiler",
+   "grantor": "Lena Malaze Soule",
+   "kind": "W.D.",
+   "inst_date": "9 3 86",
+   "file_date": "9 3 86",
+   "file_time": "",
+   "book": "276",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, H. Hilton Sr., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "9 12 86",
+   "file_date": "9 12 86",
+   "file_time": "",
+   "book": "277",
+   "page": "40",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kovanewsky, Joseph",
+   "grantor": "Petroleum Reserve Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "10 1 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "673",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kahle, et al, Mimipa, Trust",
+   "grantor": "Carolyn G. Knebel",
+   "kind": "Gift Deed",
+   "inst_date": "10 17 85",
+   "file_date": "5 13 87",
+   "file_time": "",
+   "book": "285",
+   "page": "155",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kahle, et al, Mimipa, Trust",
+   "grantor": "Carolyn G. Knebel",
+   "kind": "Trust Agmt",
+   "inst_date": "10 17 85",
+   "file_date": "5 13 87",
+   "file_time": "",
+   "book": "285",
+   "page": "175",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kingf, Jimmie L.",
+   "grantor": "Susie Mae Harrell, et al",
+   "kind": "W.D.",
+   "inst_date": "7 23 87",
+   "file_date": "8 10 87",
+   "file_time": "",
+   "book": "287",
+   "page": "381",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, et al, Maurice D.",
+   "grantor": "Union Texas Petroleum Corp",
+   "kind": "Rel O&GL",
+   "inst_date": "7 31 87",
+   "file_date": "8 12 87",
+   "file_time": "",
+   "book": "287",
+   "page": "453",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, et al, H. Hilton, Jr.",
+   "grantor": "Union Tex Petroleum Corp.",
+   "kind": "Rel O&GL",
+   "inst_date": "7 31 87",
+   "file_date": "8 12 87",
+   "file_time": "",
+   "book": "287",
+   "page": "453",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, Maurice D., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "8 28 87",
+   "file_date": "9 29 87",
+   "file_time": "",
+   "book": "288",
+   "page": "772",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaegi, et al, Ruth O.",
+   "grantor": "Marcum Drilling Co., et al",
+   "kind": "Assign & Conv",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 85, Reverse General Index to Deeds, Martin County, Texas. Two lines were struck through/marked Error and omitted: 'Kyan, Magnus J., Dec'd / Estate of / C/C Probate Proceedings 5 18 87, book 285 page 518' and 'Kaegi, et al Edward / Marcum Drilling Co., et al / Assign & Conv 10 1 87, 12 11 87, 291 361' (marked error). The Kahle Trust Agreement line also has an 'Error' annotation above the name but is not struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1799,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

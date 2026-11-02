@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 108,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dragoie, et al, N.C. Co-Indep Exec",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "2 25 82",
+   "file_date": "3 31 82",
+   "file_time": "",
+   "book": "215",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, et al, N.C. Co-Indep Exec",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "3 11 82",
+   "file_date": "3 31 82",
+   "file_time": "",
+   "book": "215",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co-Indy. Exec.",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "assign",
+   "inst_date": "9 10 82",
+   "file_date": "9 13 82",
+   "file_time": "",
+   "book": "220",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co-Indep Exec",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "10 4 82",
+   "file_date": "10 7 82",
+   "file_time": "",
+   "book": "221",
+   "page": "66",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co-Indep Exec",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "9 28 82",
+   "file_date": "10 7 82",
+   "file_time": "",
+   "book": "221",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driscoll, Stephen Edward",
+   "grantor": "First Nat'l Bank Midland, Trustee",
+   "kind": "Trust Distribution Deed",
+   "inst_date": "10 7 82",
+   "file_date": "10 15 82",
+   "file_time": "",
+   "book": "221",
+   "page": "512",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co-Indep Exec",
+   "grantor": "Discovery Operating, Inc",
+   "kind": "assign",
+   "inst_date": "12 8 82",
+   "file_date": "12 31 82",
+   "file_time": "",
+   "book": "223",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Trustee",
+   "grantor": "Dragoie, etal, N.C. Trustee",
+   "kind": "Blanket assign O&G",
+   "inst_date": "11 17 82",
+   "file_date": "1 10 83",
+   "file_time": "",
+   "book": "223",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, et al, N.C. Co-Indep Exec",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "6 15 83",
+   "file_date": "6 28 83",
+   "file_time": "",
+   "book": "229",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co Indep Exec",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "5 10 83",
+   "file_date": "8 30 83",
+   "file_time": "",
+   "book": "231",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co-Indep. Exec",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "9 29 83",
+   "file_date": "11 22 83",
+   "file_time": "",
+   "book": "234",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co-Indep Exec & Patricia",
+   "grantor": "O'Neill Properties, Ltd, etal",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "9 29 83",
+   "file_date": "12 22 83",
+   "file_time": "",
+   "book": "235",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Insolv Deed",
+   "grantor": "Pitts Energy Co",
+   "kind": "Partial assign O&G Lse",
+   "inst_date": "12 15 83",
+   "file_date": "1 10 84",
+   "file_time": "",
+   "book": "235",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C.",
+   "grantor": "O'Neil Properties, Ltd, etal",
+   "kind": "Part assign O&GL",
+   "inst_date": "1 20 84",
+   "file_date": "1 24 84",
+   "file_time": "",
+   "book": "236",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co-Indep Executor",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "1 20 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C. Co-Indep Executor",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "7 16 84",
+   "file_date": "7 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C.",
+   "grantor": "O'Neill Properties, Ltd, etal",
+   "kind": "Partial assign O&GL",
+   "inst_date": "7 30 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "756",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, et al, N.C. Co-Indep Exec",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "248",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragoie, etal, N.C.",
+   "grantor": "O'Neill Properties, Ltd, et al",
+   "kind": "Partial assign O&GL",
+   "inst_date": "11 7 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "1",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73, Reverse General Index to Deeds, Martin County, Texas. Grantee surname column and given name column (N.C. etc.) combined; the names are hard to read, so spellings of Dragoie are approximate. The 'Description of Land' column says 'See Record' on every row; it is shown in remarks. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2155,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

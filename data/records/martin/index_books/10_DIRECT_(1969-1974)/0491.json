@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 491,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox, et al",
+   "grantor": "Zinn, et al, Houston J.",
+   "kind": "Pay. Comm. Agree.",
+   "inst_date": "2 13 69",
+   "file_date": "2 19 69",
+   "file_time": "",
+   "book": "118",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank, Trustee, et al",
+   "grantor": "Zimmerman, et al, Hardin M., Jr.",
+   "kind": "Cont. of Sale",
+   "inst_date": "11 3 67",
+   "file_date": "2 13 70",
+   "file_time": "",
+   "book": "124",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kem Messen, et al",
+   "grantor": "Zimmerman, et al, Johnnie, Indiv. & Ind. Exec. Est. of H.M. Zimmerman",
+   "kind": "OG+ML",
+   "inst_date": "7 13 70",
+   "file_date": "8 19 70",
+   "file_time": "",
+   "book": "128",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kem Messen, et al",
+   "grantor": "Zimmerman, et al, Johnnie, Indiv. & Ind. Exec. Est. of H.M. Zimmerman",
+   "kind": "OG+ML",
+   "inst_date": "7 13 70",
+   "file_date": "8 19 70",
+   "file_time": "",
+   "book": "128",
+   "page": "505",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77 of Direct General Index to Deeds, Martin County, Texas. Grantor entries are Zinn and Zimmerman. The grantor given-name cell on the last two lines is partly unclear (written 'Johnnie, Indiv. & Ind. Exec. Est. of H.M. Zimmerman, by Ind. Exec.'), and the grantee surname 'Messen' is uncertain. There is no filing time column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 640,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

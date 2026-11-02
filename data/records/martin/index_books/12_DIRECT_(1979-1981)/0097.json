@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 97,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no handwritten or typed entries. It is a blank Cotto Universal Index No. 1-4 form headed 'First Search Frequently Occurring Names Below', with empty ruled lines under Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. At right is a printed 'Key Table for Mixed Names' that maps the first letters of a surname to page numbers. It covers E, F, G, Ha, He, Hi, Hy, Ho, Hu, I, J and K, and a side tab reads 'E to K, Corporations, Firms and Special'. The footer reads 'Assign additional set out Names to succeeding ODD numbered pages'. A few stray pen marks near the Ha entries and scanner artifacts are not entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 278,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

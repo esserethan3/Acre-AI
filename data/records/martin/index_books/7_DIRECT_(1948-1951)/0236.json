@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 236,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. A. Simpson",
+   "grantor": "Prevo, E. S.",
+   "kind": "W.D.",
+   "inst_date": "2 - 46",
+   "file_date": "6 30 48",
+   "file_time": "",
+   "book": "54",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm. A. Wagner",
+   "grantor": "Pribyla, et ux, Raymond",
+   "kind": "O&G M L",
+   "inst_date": "10 22 48",
+   "file_date": "12 17 48",
+   "file_time": "",
+   "book": "15",
+   "page": "340",
+   "remarks": "SW/4 Sec. 17, B-36, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Earl J. Moran",
+   "grantor": "Preston, W. B.",
+   "kind": "Min D.",
+   "inst_date": "3 2 49",
+   "file_date": "4 21 49",
+   "file_time": "",
+   "book": "56",
+   "page": "226",
+   "remarks": "Sec 10, Blk 38, T 1N; 652 acres"
+  },
+  {
+   "grantee": "P. F. Bridgewater",
+   "grantor": "Preston, W. B.",
+   "kind": "Roy D.",
+   "inst_date": "5 24 49",
+   "file_date": "5 25 49",
+   "file_time": "",
+   "book": "56",
+   "page": "277",
+   "remarks": "Sec. 10, Blk 38, T-1N"
+  },
+  {
+   "grantee": "H. T. Brady",
+   "grantor": "Preston, W. B.",
+   "kind": "Roy D.",
+   "inst_date": "9 28 49",
+   "file_date": "1 2 50",
+   "file_time": "",
+   "book": "57",
+   "page": "206",
+   "remarks": "Sec. 10, Blk 38, T-1N"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Pribyla, et ux, Raymond",
+   "kind": "O&G M L",
+   "inst_date": "1 10 50",
+   "file_date": "3 10 50",
+   "file_time": "",
+   "book": "17",
+   "page": "496",
+   "remarks": "SW/4 Sec. 17, Blk 36, T-2N; 160 acres"
+  },
+  {
+   "grantee": "R. A. Watson",
+   "grantor": "Preston, W. B.",
+   "kind": "Roy D.",
+   "inst_date": "3 22 50",
+   "file_date": "3 25 50",
+   "file_time": "",
+   "book": "57",
+   "page": "512",
+   "remarks": "Sec 10, Blk-38, T-1N; 10 acres"
+  },
+  {
+   "grantee": "W. Bryant",
+   "grantor": "Preston, W. B.",
+   "kind": "Roy D.",
+   "inst_date": "3 28 50",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "589",
+   "remarks": "Sec 13, B-38, T-1N"
+  },
+  {
+   "grantee": "Preston, J. Lea, Jr.",
+   "grantor": "Preston, W. B.",
+   "kind": "Roy D.",
+   "inst_date": "5 12 50",
+   "file_date": "5 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "26",
+   "remarks": "Sec 10, B-38, T-1N"
+  },
+  {
+   "grantee": "W. F. Bateman",
+   "grantor": "Preston, W. B.",
+   "kind": "Roy. D.",
+   "inst_date": "9 30 50",
+   "file_date": "10 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "380",
+   "remarks": "Sec. 10, Blk. 38, T-1N"
+  },
+  {
+   "grantee": "G. A. Eiland",
+   "grantor": "Preston, W. B.",
+   "kind": "Assign",
+   "inst_date": "1 8 51",
+   "file_date": "1 15 51",
+   "file_time": "",
+   "book": "20",
+   "page": "326",
+   "remarks": "W/2 of NW/4, Sec 3, B-36, T-1S"
+  },
+  {
+   "grantee": "Jno. W. Nichols",
+   "grantor": "Preston, Fay",
+   "kind": "Tenants Consent",
+   "inst_date": "3 26 51",
+   "file_date": "4 6 51",
+   "file_time": "",
+   "book": "61",
+   "page": "498",
+   "remarks": "Several sections, See Record"
+  },
+  {
+   "grantee": "Mamie McDurman",
+   "grantor": "Price, et vir, Mrs Robert",
+   "kind": "Q.C.D.",
+   "inst_date": "8 20 51",
+   "file_date": "9 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "148",
+   "remarks": "S/2 of N/2, B-13, Tishan Addn"
+  }
+ ],
+ "notes": "Page number 81. Cottco Universal Index; Direct General Index to Deeds, Martin County, Texas. Hand-written; some readings uncertain. Filing time columns not used.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1453,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

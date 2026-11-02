@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 171,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Guzzetti, et al, William L.",
+   "grantor": "William L. Guzzetti, et al",
+   "kind": "Assign + Convey + Sale, Bill of Sale",
+   "inst_date": "8 1 86",
+   "file_date": "8 27 86",
+   "file_time": "",
+   "book": "276",
+   "page": "97",
+   "remarks": "No. of acres column: assign Bill of"
+  },
+  {
+   "grantee": "Guzzetti, et al, William L.",
+   "grantor": "Saxon Operating Partnership LP, et al",
+   "kind": "Assign + Convey",
+   "inst_date": "8 1 86",
+   "file_date": "8 27 86",
+   "file_time": "",
+   "book": "276",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guzzetti, et al, William L.",
+   "grantor": "Saxon Operating Partnership LP, et al",
+   "kind": "Assign + Convey",
+   "inst_date": "8 1 86",
+   "file_date": "8 27 86",
+   "file_time": "",
+   "book": "276",
+   "page": "244",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guzzetti, et al, William L.",
+   "grantor": "Saxon Operating Partnership LP, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "12 23 86",
+   "file_date": "1 7 87",
+   "file_time": "",
+   "book": "280",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guerrero, Ignacio",
+   "grantor": "Senada Orosco",
+   "kind": "W.D.",
+   "inst_date": "2 13 87",
+   "file_date": "4 9 87",
+   "file_time": "",
+   "book": "284",
+   "page": "155",
+   "remarks": "See Record; given name possibly 'acting'"
+  },
+  {
+   "grantee": "Gully, et ux, Jerry",
+   "grantor": "C. E. McKinney, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 17 86",
+   "file_date": "4 23 87",
+   "file_time": "",
+   "book": "284",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gunn, et al, Gary & Shirley",
+   "grantor": "Keystone Energy, Oil & Gas ?",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "10 30 84",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "73",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49. Heading: Reverse General Index to Deeds, Martin County, Texas. One line (Guzzetti, et al, William L. / Saxon Operating Partnership, et al Johnson Exploration & Production Corp., et al; 12 31 86; filed 1 14 87; book 280, page 73) is struck through and marked 'Error', so it is omitted. Date of Filing has no time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 894,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

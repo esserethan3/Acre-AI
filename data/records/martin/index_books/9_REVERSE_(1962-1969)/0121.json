@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 121,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Falls, C. L., Trustee",
+   "grantor": "R. C. McCarter, et ux",
+   "kind": "Trustees Deed",
+   "inst_date": "5 25 29",
+   "file_date": "11 15 63",
+   "file_time": "",
+   "book": "94",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fagan, et al, Opal",
+   "grantor": "Est. of Ada Pyle, Decd, et al",
+   "kind": "Div. of Partnership Property",
+   "inst_date": "12 8 64",
+   "file_date": "2 13 65",
+   "file_time": "",
+   "book": "97",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fadrique, et al, Beverly Jean St. Germain Trust",
+   "grantor": "Tila corp.",
+   "kind": "Assign.",
+   "inst_date": "12 21 64",
+   "file_date": "1 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "369",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas, page 13. The page has no hour/minute columns, so file_time is blank. The Description of Land column reads 'See Record' on line 1, with ditto marks on lines 2 and 3. The Acres column is blank. The given-name cell on line 2 reads 'Opal', and 'Beverly Jean St. Germain Trust' is written across the lines 2-3 boundary, so its placement is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 481,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

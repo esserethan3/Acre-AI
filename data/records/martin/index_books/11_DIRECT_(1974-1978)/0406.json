@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 406,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. Earl Wilson, et al",
+   "grantor": "Vogler, et al, Ed A.",
+   "kind": "Stip & Agree",
+   "inst_date": "12 19 74",
+   "file_date": "12 24 74",
+   "file_time": "",
+   "book": "159",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Darrell Robert Cox, et al",
+   "grantor": "Vogler, et al, Ed A.",
+   "kind": "Assign O&L",
+   "inst_date": "1 28 75",
+   "file_date": "2 3 75",
+   "file_time": "",
+   "book": "159",
+   "page": "799",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Darrell Robert Cox, et al",
+   "grantor": "Vogler, et al, Ed A.",
+   "kind": "Assign O&L",
+   "inst_date": "1 28 75",
+   "file_date": "2 3 75",
+   "file_time": "",
+   "book": "159",
+   "page": "800",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bessie Jones",
+   "grantor": "Vogler, et al, Ed A.",
+   "kind": "Assign O&L",
+   "inst_date": "1 28 75",
+   "file_date": "2 4 75",
+   "file_time": "",
+   "book": "159",
+   "page": "801",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cletus Lindsey",
+   "grantor": "Vogler, et al, Ed A.",
+   "kind": "Assign O&L",
+   "inst_date": "1 28 75",
+   "file_date": "2 4 75",
+   "file_time": "",
+   "book": "159",
+   "page": "802",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Vogler, Ed A.",
+   "kind": "Consent & Ratif",
+   "inst_date": "3 31 75",
+   "file_date": "5 7 75",
+   "file_time": "",
+   "book": "161",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth L. Howard, et al",
+   "grantor": "Vogler, et al, Ed",
+   "kind": "Settlement",
+   "inst_date": "5 8 75",
+   "file_date": "5 22 75",
+   "file_time": "",
+   "book": "161",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brymon Exploration Corp.",
+   "grantor": "Vogler, Ed A.",
+   "kind": "Assign O&G L",
+   "inst_date": "10 23 75",
+   "file_date": "11 6 75",
+   "file_time": "",
+   "book": "164",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eddie L. Odom",
+   "grantor": "Vutech, et al, Ellen C.",
+   "kind": "W D",
+   "inst_date": "2 27 76",
+   "file_date": "3 17 76",
+   "file_time": "",
+   "book": "166",
+   "page": "801",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "Vutech, et al, Ellen C.",
+   "kind": "Transfer & Assign",
+   "inst_date": "3 5 76",
+   "file_date": "3 17 76",
+   "file_time": "",
+   "book": "166",
+   "page": "805",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Vogler, Henry",
+   "kind": "Dit. Ease & R/W",
+   "inst_date": "5 13 76",
+   "file_date": "7 28 76",
+   "file_time": "",
+   "book": "168",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David L. Vogler, et ux",
+   "grantor": "Vogler, et ux, Lawrence A.",
+   "kind": "W D",
+   "inst_date": "7 28 76",
+   "file_date": "7 28 76",
+   "file_time": "",
+   "book": "168",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nicolas Sanchez, et ux",
+   "grantor": "Vutech, et al, Ellen C.",
+   "kind": "W D",
+   "inst_date": "8 24 76",
+   "file_date": "12 6 76",
+   "file_time": "",
+   "book": "171",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Syntegar Electric Corp Inc",
+   "grantor": "Vogler, David",
+   "kind": "Ease & R/W",
+   "inst_date": "1 17 77",
+   "file_date": "2 10 77",
+   "file_time": "",
+   "book": "172",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Stanton",
+   "grantor": "Vromon, et al, Harold R.",
+   "kind": "W D",
+   "inst_date": "2 2 77",
+   "file_date": "2 25 77",
+   "file_time": "",
+   "book": "172",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clear zone \"C\"",
+   "grantor": "Vromon, et al, Harold R.",
+   "kind": "Clear Zone Ease.",
+   "inst_date": "2 2 77",
+   "file_date": "2 25 77",
+   "file_time": "",
+   "book": "172",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Vogler, Jerry",
+   "kind": "Ease & R/W",
+   "inst_date": "5 17 77",
+   "file_date": "7 11 77",
+   "file_time": "",
+   "book": "174",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Nat'l Bank, et al",
+   "grantor": "Votaw, et al, Kathryn, Trustee",
+   "kind": "Ratif & Amend",
+   "inst_date": "11 15 77",
+   "file_date": "1 26 78",
+   "file_time": "",
+   "book": "177",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadie Sue Darnell",
+   "grantor": "Vogler, et ux, Henry",
+   "kind": "W D",
+   "inst_date": "4 14 78",
+   "file_date": "5 1 78",
+   "file_time": "",
+   "book": "179",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Corp",
+   "grantor": "Vogler, Jerry",
+   "kind": "Gw Cont",
+   "inst_date": "8 9 78",
+   "file_date": "8 21 78",
+   "file_time": "",
+   "book": "180",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Corp",
+   "grantor": "Vogler, Henry, Trustee",
+   "kind": "Gw Cont",
+   "inst_date": "8 16 78",
+   "file_date": "8 21 78",
+   "file_time": "",
+   "book": "180",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Threshold Development Co",
+   "grantor": "Votaw, et al, Katheryn, Trustee",
+   "kind": "Assign",
+   "inst_date": "7 1 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "724",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Direct General Index to Deeds, Martin County, Texas. Grantor surnames Vogler/Vutech/Vromon/Votaw. Description of land column reads 'See Record' on every row; acres column blank; no filing times. Some instrument kinds and the name 'Syntegar' are uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2280,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

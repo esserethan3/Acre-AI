@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 197,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Krycii, et al, James F.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign. of Overriding Roy. Int.",
+   "inst_date": "2 10 69",
+   "file_date": "2 25 69",
+   "file_time": "",
+   "book": "119",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krycii, et al, James F.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign. of Overriding Roy. Int.",
+   "inst_date": "2 10 69",
+   "file_date": "2 25 69",
+   "file_time": "",
+   "book": "119",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kruse, et al, Adolph",
+   "grantor": "Joseph G. Kluthe, et ux",
+   "kind": "Assign.",
+   "inst_date": "12 23 71",
+   "file_date": "1 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "280",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kruse, et al, Adolph",
+   "grantor": "Joseph G. Kluthe, dec",
+   "kind": "Assign.",
+   "inst_date": "1 19 72",
+   "file_date": "1 26 72",
+   "file_time": "",
+   "book": "141",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kramer, et al, Raymond H.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Assign.",
+   "inst_date": "4 17 72",
+   "file_date": "4 18 72",
+   "file_time": "",
+   "book": "143",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kruse, et al, Adolph",
+   "grantor": "Joseph G. Kluthe",
+   "kind": "Assign.",
+   "inst_date": "11 10 72",
+   "file_date": "11 27 72",
+   "file_time": "",
+   "book": "145",
+   "page": "982",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 95 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name in separate columns. The Description of Land column holds 'See Record' on every line. Acres/Lot/Blk column is blank. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 694,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

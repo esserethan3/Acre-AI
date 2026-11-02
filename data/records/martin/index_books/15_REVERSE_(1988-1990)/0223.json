@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 223,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lasater, et al, Edward B., Indiv & AIF",
+   "grantor": "Edward B Lasater, Indiv & AIF, etal",
+   "kind": "Assign, BOS & Convey",
+   "inst_date": "11 30 90",
+   "file_date": "12 7 90",
+   "file_time": "",
+   "book": "325",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lasater, et al, Frank E., Jr., Partner",
+   "grantor": "Edward B. Lasater, Indiv & AIF, etal",
+   "kind": "Assign, BOS & Convey",
+   "inst_date": "11 30 90",
+   "file_date": "12 7 90",
+   "file_time": "",
+   "book": "325",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lasater, et al, Roger D., Partner",
+   "grantor": "Edward B. Lasater, Indiv & AIF, etal",
+   "kind": "Assign, BOS & Convey",
+   "inst_date": "11 30 90",
+   "file_date": "12 7 90",
+   "file_time": "",
+   "book": "325",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lawless, et al, G. H., Jr.",
+   "grantor": "Midland Oil & Gas, Inc.",
+   "kind": "Part. Assign O,G&L",
+   "inst_date": "12 7 90",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "287",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 3 at top right. The Description of Land column says 'See Record' on every entry (put in remarks). No file time column on this page. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 560,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

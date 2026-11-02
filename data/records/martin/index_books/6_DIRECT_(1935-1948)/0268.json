@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 268,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A. C. McDaniel",
+   "grantor": "Republic National Bank Dallas",
+   "kind": "Assgn",
+   "inst_date": "4 12 39",
+   "file_date": "4 17 39",
+   "file_time": "",
+   "book": "5",
+   "page": "347",
+   "remarks": "See Occ."
+  },
+  {
+   "grantee": "C. W. Nicodemus, Executor",
+   "grantor": "Republic National Bank Dallas",
+   "kind": "W.D.",
+   "inst_date": "12 27 39",
+   "file_date": "1 9 40",
+   "file_time": "",
+   "book": "47",
+   "page": "262-7",
+   "remarks": "N W/4 Sec 4 Blk 36 twp 3 n"
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Republic National Bank Dallas",
+   "kind": "W.D.",
+   "inst_date": "5 13 40",
+   "file_date": "5 21 40",
+   "file_time": "",
+   "book": "45",
+   "page": "259-60",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Republic National Bank Dallas",
+   "kind": "W.D.",
+   "inst_date": "6 17 40",
+   "file_date": "6 25 40",
+   "file_time": "",
+   "book": "46",
+   "page": "135-36",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "M. K. Halsey, Agt",
+   "grantor": "Republic National Bank Dallas",
+   "kind": "W.D.",
+   "inst_date": "6 26 40",
+   "file_date": "10 8 40",
+   "file_time": "",
+   "book": "46",
+   "page": "166",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Republic National Bank Dallas",
+   "kind": "Assn",
+   "inst_date": "7 16 41",
+   "file_date": "7 23 41",
+   "file_time": "",
+   "book": "46",
+   "page": "290",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "American Rep. Corp.",
+   "grantor": "Republic Production Company",
+   "kind": "Cert. of Secretary",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "47",
+   "page": "398-401",
+   "remarks": ""
+  },
+  {
+   "grantee": "Raymond F. Lyles",
+   "grantor": "Petroleum Building Corporation",
+   "kind": "C. Ex. Judgmt",
+   "inst_date": "5 13 39",
+   "file_date": "9 12 44",
+   "file_time": "",
+   "book": "52",
+   "page": "61-3",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Standolind Oil Corp.",
+   "grantor": "Permian Oil Corp.",
+   "kind": "Convey",
+   "inst_date": "9 25 44",
+   "file_date": "9 27 44",
+   "file_time": "",
+   "book": "10",
+   "page": "514-515",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Dalla Slaughter",
+   "grantor": "Richfield Oil Corporation",
+   "kind": "Assgt Rel. O.L.",
+   "inst_date": "7 16 45",
+   "file_date": "7 19 45",
+   "file_time": "",
+   "book": "12",
+   "page": "220-221",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Richfield Oil Corporation",
+   "kind": "Rel. O.L.",
+   "inst_date": "7 16 45",
+   "file_date": "7 19 45",
+   "file_time": "",
+   "book": "12",
+   "page": "221-222",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "M. K. Halsey",
+   "grantor": "Republic National Bank, Dallas",
+   "kind": "Rel. V.L.",
+   "inst_date": "1 8 46",
+   "file_date": "1 15 46",
+   "file_time": "",
+   "book": "50",
+   "page": "575-16",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Sam H. Stanys",
+   "grantor": "Republic Ins Company",
+   "kind": "Rel. D.T.",
+   "inst_date": "12 27 44",
+   "file_date": "12 29 44",
+   "file_time": "",
+   "book": "50",
+   "page": "220-21",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Marie Gethman",
+   "grantor": "Richfield Oil Corporation",
+   "kind": "Quitclaim O+G L",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "98-9",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sara Gethmann Olsen etvir",
+   "grantor": "Richfield Oil Corporation",
+   "kind": "Quitclaim O+G L",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "99-100",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mamie Gethmann Meisner etal",
+   "grantor": "Richfield Oil Corporation",
+   "kind": "Quitclaim O+G L",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "100-1",
+   "remarks": ""
+  },
+  {
+   "grantee": "Helen King Gethman",
+   "grantor": "Richfield Oil Corporation",
+   "kind": "Quitclaim O+G L",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "101-2",
+   "remarks": ""
+  },
+  {
+   "grantee": "Helen King Gethman",
+   "grantor": "Richfield Oil Corporation",
+   "kind": "Quitclaim O+G L",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "102-3",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 41, General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas (Dorsey Co.). Grantor surnames not split into given-name columns; full names are in the surname column. Handwriting is hard to read, so some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1850,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

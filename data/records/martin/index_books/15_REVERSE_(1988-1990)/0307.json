@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 307,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Polson, etal Kenneth A. A.I.F.",
+   "grantor": "Board of Regents of the University of Tx System, etal",
+   "kind": "Easement O,G & water Pipeline",
+   "inst_date": "2 10 89",
+   "file_date": "2 24 89",
+   "file_time": "",
+   "book": "306",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, Arizona Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "12 15 88",
+   "file_date": "2 27 89",
+   "file_time": "",
+   "book": "306",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Post, etal Eleanor",
+   "grantor": "Saller Buckyn Co-Trustee, etal",
+   "kind": "Exec Dist Deed Residuary Beneficiaries",
+   "inst_date": "2 6 89",
+   "file_date": "4 17 89",
+   "file_time": "",
+   "book": "308",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Post, etal Eileen, a/k/a Eileen Post",
+   "grantor": "Saller Buckyn Co-Trustee, etal",
+   "kind": "Exec Dist Deed Residuary Beneficiaries",
+   "inst_date": "2 6 89",
+   "file_date": "4 17 89",
+   "file_time": "",
+   "book": "307",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pollak, Douglas A., Substitute Trustee",
+   "grantor": "Texas American Bank/Galleria N.A.",
+   "kind": "Appointment of Sub Trustee",
+   "inst_date": "5 12 89",
+   "file_date": "5 15 89",
+   "file_time": "",
+   "book": "308",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, Decd W. J.",
+   "grantor": "In Re: Estate of",
+   "kind": "Order account. succ. Represent.",
+   "inst_date": "5 22 89",
+   "file_date": "6 8 89",
+   "file_time": "",
+   "book": "309",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Polson, etal Kenneth A. A-I-F",
+   "grantor": "Board of Regents of the University of Texas System, etal",
+   "kind": "Easement",
+   "inst_date": "6 8 89",
+   "file_date": "6 22 89",
+   "file_time": "",
+   "book": "309",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Polson, etal Kenneth A. A-I-F",
+   "grantor": "Board of Regents of the University of Texas System, etal",
+   "kind": "Easement",
+   "inst_date": "6 8 89",
+   "file_date": "6 22 89",
+   "file_time": "",
+   "book": "309",
+   "page": "608",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Polson, etal, Kenneth A. A-I-F",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Easement",
+   "inst_date": "8 10 89",
+   "file_date": "8 30 89",
+   "file_time": "",
+   "book": "311",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poliak, Dec'd Janice",
+   "grantor": "In Re: Estate of",
+   "kind": "Cert. Exemp. Copy Prob. Proc.",
+   "inst_date": "10 4 89",
+   "file_date": "10 26 89",
+   "file_time": "",
+   "book": "313",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, Deceased Earl Baylor",
+   "grantor": "In Re: Estate of",
+   "kind": "Ex. Copy of Probate Proceedings",
+   "inst_date": "8 21 89",
+   "file_date": "11 3 89",
+   "file_time": "",
+   "book": "313",
+   "page": "558",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, Robert B., Jr.",
+   "grantor": "Scot D. Northern",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 89",
+   "file_date": "12 14 89",
+   "file_time": "",
+   "book": "315",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, etal Joan Gaye",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Interest O&G L",
+   "inst_date": "10 5 89",
+   "file_date": "12 20 89",
+   "file_time": "",
+   "book": "315",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, etal Joan Gaye",
+   "grantor": "R.K. Petroleum Corp",
+   "kind": "Assign of Interest O&GL",
+   "inst_date": "2 2 90",
+   "file_date": "2 16 90",
+   "file_time": "",
+   "book": "317",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, etal William C.",
+   "grantor": "Parker & Parsley Priv Inv. 88 GP etal",
+   "kind": "Part Assign O,G&L",
+   "inst_date": "12 14 89",
+   "file_date": "2 28 90",
+   "file_time": "",
+   "book": "317",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, etal William C.",
+   "grantor": "Parker & Parsley Priv Inv. 88 GP etal",
+   "kind": "Corr. Part. Assign O,G&L",
+   "inst_date": "3 12 90",
+   "file_date": "3 15 90",
+   "file_time": "",
+   "book": "318",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, Jr., Robert B.",
+   "grantor": "Stellar Petroleum, Inc.",
+   "kind": "Mineral Deed",
+   "inst_date": "8 13 90",
+   "file_date": "8 14 90",
+   "file_time": "",
+   "book": "322",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, Dec'd, Earl Baylor",
+   "grantor": "In Re: Estate of",
+   "kind": "Auth. Copy of Order allow. Acct. etc.",
+   "inst_date": "8 13 90",
+   "file_date": "8 17 90",
+   "file_time": "",
+   "book": "322",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, Kenneth Warren",
+   "grantor": "Kenneth W. Powell, Co-Trustee, etal",
+   "kind": "W.D.",
+   "inst_date": "8 10 89",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, John Terry",
+   "grantor": "Kenneth W. Powell, Co-Trustee, etal",
+   "kind": "W.D.",
+   "inst_date": "8 10 89",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "191",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index, P surnames. The 'Description of Land' column holds 'See Record' on every line, placed in remarks. No time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2257,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

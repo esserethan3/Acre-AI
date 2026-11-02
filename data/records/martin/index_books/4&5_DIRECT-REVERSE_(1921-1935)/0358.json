@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 358,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Public",
+   "grantor": "Dennis Maled Washer",
+   "kind": "affidavit",
+   "inst_date": "12 3 26",
+   "file_date": "2 2 27",
+   "file_time": "11:30 am",
+   "book": "98",
+   "page": "88",
+   "remarks": "Sec 46-40-35 Blk. 35  30 pg. H.&T.C."
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Direct'. Only one entry is present; the rest of the page is blank. The grantor name is a hard-to-read handwritten signature, so the transcription is uncertain. A faint, illegible mark appears on the line below the entry, but it is not an entry. The book number may be 98 or 08. The description of property is partly unclear.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 257,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 264,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Thos J. McLeod",
+   "grantor": "Senn, et al, Fannie Cutler",
+   "kind": "O G Mn",
+   "inst_date": "12 5 50",
+   "file_date": "1 25 51",
+   "file_time": "",
+   "book": "20",
+   "page": "380",
+   "remarks": "W/2 of SE/4 & SE/4, SW/4, Sec 25, B-35, T-1N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Sedgwick, Elizabeth",
+   "kind": "RWE",
+   "inst_date": "2 9 51",
+   "file_date": "2 12 51",
+   "file_time": "",
+   "book": "60",
+   "page": "504",
+   "remarks": "Ward Co. Sch. Land"
+  },
+  {
+   "grantee": "J. L. Crump",
+   "grantor": "Self, M. D.",
+   "kind": "Min D.",
+   "inst_date": "1 9 45",
+   "file_date": "2 17 51",
+   "file_time": "",
+   "book": "61",
+   "page": "239",
+   "remarks": "SE/4, Sec 34, B-35, T-1N"
+  },
+  {
+   "grantee": "J. L. Crump",
+   "grantor": "Self, M. D.",
+   "kind": "Min D.",
+   "inst_date": "1 18 45",
+   "file_date": "2 17 51",
+   "file_time": "",
+   "book": "61",
+   "page": "241",
+   "remarks": "E/2, Sec 39, B-35, T-1N"
+  },
+  {
+   "grantee": "C. R. Craig",
+   "grantor": "Simons, J. A.",
+   "kind": "Assign",
+   "inst_date": "2 2 51",
+   "file_date": "3 8 51",
+   "file_time": "",
+   "book": "20",
+   "page": "637",
+   "remarks": "SW/4, Sec 9, B-35, T-1N"
+  },
+  {
+   "grantee": "J. J. Cayle",
+   "grantor": "Singleton, et ux, J. R.",
+   "kind": "Ray D.",
+   "inst_date": "5 11 51",
+   "file_date": "6 8 51",
+   "file_time": "",
+   "book": "62",
+   "page": "434",
+   "remarks": "Lots 11, Leag 259, Borden Co. Sch. Land, Pt."
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Sedgwick, Elizabeth",
+   "kind": "RW/E",
+   "inst_date": "7 11 51",
+   "file_date": "7 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "350",
+   "remarks": "Lge 252, Ward Co. Sc. Land"
+  },
+  {
+   "grantee": "Harry Adams",
+   "grantor": "Sivalls, D. C.",
+   "kind": "Min D",
+   "inst_date": "6 18 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "363",
+   "remarks": "Sec 25 & 26, B-36, T-3N"
+  },
+  {
+   "grantee": "Harry Adams",
+   "grantor": "Sivalls, D. C.",
+   "kind": "Min D",
+   "inst_date": "6 18 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "364",
+   "remarks": "W/2, Sec 20, B-36, T-3N; Sec 19, B-36, T-3N"
+  },
+  {
+   "grantee": "Haskell Cox, et al",
+   "grantor": "Sellars, et ux, Elmer V.",
+   "kind": "W.D.",
+   "inst_date": "7 25 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "64",
+   "page": "30",
+   "remarks": "Lot 6, B-12, Ackerly"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Co",
+   "grantor": "Sivalls, D. C.",
+   "kind": "Stipulation",
+   "inst_date": "8 23 51",
+   "file_date": "9 26 51",
+   "file_time": "",
+   "book": "22",
+   "page": "597",
+   "remarks": "Sec 19, W/2, Sec 20 & NW/4, Sec 27, B-36, T-3N"
+  },
+  {
+   "grantee": "M. B. Pitzer",
+   "grantor": "Sears, et ux, C. F.",
+   "kind": "Roy D.",
+   "inst_date": "9 26 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "64",
+   "page": "157",
+   "remarks": "Several sections in B-36, T-2N & B-36, T-3N"
+  },
+  {
+   "grantee": "James R. Daggett, et ux",
+   "grantor": "Seago, et ux, Edward H.",
+   "kind": "W.D.",
+   "inst_date": "9 7 51",
+   "file_date": "10 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "492",
+   "remarks": "N/2 tract 15 out of E/pt, SE/4, Sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Geo. R. Carr, et al",
+   "grantor": "Sears, et ux, Arthur",
+   "kind": "Roy D.",
+   "inst_date": "7 2 51",
+   "file_date": "10 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "224",
+   "remarks": "Sec 10, B-36, T-2N"
+  },
+  {
+   "grantee": "Geo. R. Carr, et al",
+   "grantor": "Sears, et ux, Alex",
+   "kind": "Roy D.",
+   "inst_date": "7 2 51",
+   "file_date": "10 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "226",
+   "remarks": "Sec 10, B-36, T-2N"
+  },
+  {
+   "grantee": "Stanolind Oil and Gas Co.",
+   "grantor": "Sivalls, D. C.",
+   "kind": "Change of Depository",
+   "inst_date": "11 21 51",
+   "file_date": "12 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "348",
+   "remarks": "N/2, Sec 26, B-36, T-3-N"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Co",
+   "grantor": "Sivalls, D. C.",
+   "kind": "Stipulation",
+   "inst_date": "8 23 51",
+   "file_date": "12 14 51",
+   "file_time": "",
+   "book": "23",
+   "page": "349",
+   "remarks": "SE/4, Sec 25, B-36, T-3N"
+  }
+ ],
+ "notes": "Page numbered 11, Martin County, Texas. Printed headings include Description of Land, No. of Acres, Kind of Instrument. No filing time column. Remarks hold the land descriptions.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1993,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

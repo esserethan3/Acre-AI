@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 166,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hodges, Decd, Harlan D.",
+   "grantor": "In Re: Estate of",
+   "kind": "c/c Probate Proceedings",
+   "inst_date": "5 16 89",
+   "file_date": "6 8 89",
+   "file_time": "",
+   "book": "309",
+   "page": "365",
+   "remarks": "Description: See Records"
+  },
+  {
+   "grantee": "Hodges, Decd, Hallye Theresa",
+   "grantor": "In Re: Estate of",
+   "kind": "c/c Probate Proceedings",
+   "inst_date": "5 16 89",
+   "file_date": "6 8 89",
+   "file_time": "",
+   "book": "309",
+   "page": "377",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hogue, Aubrey",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "1 7 43",
+   "file_date": "6 9 89",
+   "file_time": "",
+   "book": "309",
+   "page": "463",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "The Hogue family",
+   "grantor": "Aubrey Hogue",
+   "kind": "W.D.",
+   "inst_date": "5 31 89",
+   "file_date": "6 9 89",
+   "file_time": "",
+   "book": "309",
+   "page": "464",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holguin, Teresita Rubio",
+   "grantor": "Lasiel Erives",
+   "kind": "W.D.",
+   "inst_date": "11 3 89",
+   "file_date": "11 9 89",
+   "file_time": "",
+   "book": "314",
+   "page": "23",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holloway, Margie M.",
+   "grantor": "Tommy J. Holloway, et al",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "11 11 89",
+   "file_date": "11 16 89",
+   "file_time": "",
+   "book": "314",
+   "page": "241",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hochmann, Laura L.",
+   "grantor": "NCNB Texas National Bank, et al Trustee",
+   "kind": "Distribution Deed",
+   "inst_date": "12 21 89",
+   "file_date": "12 27 89",
+   "file_time": "",
+   "book": "315",
+   "page": "269",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holdridge, et al, John",
+   "grantor": "John Holdridge, et al",
+   "kind": "Part. Assgn and E.O.S.",
+   "inst_date": "8 1 89",
+   "file_date": "1 2 90",
+   "file_time": "",
+   "book": "315",
+   "page": "371",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holloway, et ux, Glenn",
+   "grantor": "Deborah Adkins",
+   "kind": "W.D.",
+   "inst_date": "1 4 90",
+   "file_date": "1 5 90",
+   "file_time": "",
+   "book": "315",
+   "page": "495",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holley, Kaye",
+   "grantor": "Edythe M. Kelley",
+   "kind": "P/A",
+   "inst_date": "2 9 90",
+   "file_date": "2 9 90",
+   "file_time": "",
+   "book": "316",
+   "page": "623",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holcomb, Kenneth D.",
+   "grantor": "Nick Sanchez, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 18 90",
+   "file_date": "6 4 90",
+   "file_time": "",
+   "book": "320",
+   "page": "337",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holt, Robert B.",
+   "grantor": "Dorothy Hall Kinsey",
+   "kind": "Sp. W.D. & B.O.S.",
+   "inst_date": "1 1 90",
+   "file_date": "6 19 90",
+   "file_time": "",
+   "book": "320",
+   "page": "601",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holdrege, etal, Mary Ann Breedlove",
+   "grantor": "Mary Ann Breedlove Holdrege",
+   "kind": "O&GL",
+   "inst_date": "6 6 90",
+   "file_date": "8 16 90",
+   "file_time": "",
+   "book": "322",
+   "page": "120",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holton Testamentary Trust, etal, Roscoe",
+   "grantor": "In Re:",
+   "kind": "c/c Order of Court",
+   "inst_date": "8 30 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "643",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Holton, etal, Laurie Miller, Trustee",
+   "grantor": "",
+   "kind": "c/c Order of Court",
+   "inst_date": "8 30 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "643",
+   "remarks": "Resignation of; Description: See Record"
+  },
+  {
+   "grantee": "Holloway, et ux, Glenn",
+   "grantor": "Mike Welling",
+   "kind": "W.D.",
+   "inst_date": "10 15 90",
+   "file_date": "10 15 90",
+   "file_time": "",
+   "book": "323",
+   "page": "599",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 65 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surname/given name columns; columns also for description of land and number of acres (acres blank). Entries H names (Hodges to Holton). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1725,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

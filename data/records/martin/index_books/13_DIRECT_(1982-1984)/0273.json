@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 273,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "K. D. Taylor",
+   "grantor": "Muck, J. M.",
+   "kind": "OB sta Lse",
+   "inst_date": "10 30 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costex Resources, Inc, etal",
+   "grantor": "Miller, etal, Richard L, A-I-F",
+   "kind": "Assgn",
+   "inst_date": "10 31 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costex Resources, Inc, etal",
+   "grantor": "Miller, etal, Richard L, A-I-F",
+   "kind": "Assgn",
+   "inst_date": "10 31 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Miller, James L. (In re: Orville C. King, Dec'd)",
+   "kind": "Affd of Heirship",
+   "inst_date": "11 14 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United American Energy Corp",
+   "grantor": "Miller, etal, A. L.",
+   "kind": "Assgn O/R",
+   "inst_date": "11 1 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United American Energy Corp",
+   "grantor": "Miller, etal, A. L.",
+   "kind": "Assgn O/R",
+   "inst_date": "11 1 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone & Telegraph Co.",
+   "grantor": "Miller, etal, Edward C.",
+   "kind": "R.W.E.",
+   "inst_date": "11 31 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co., etal",
+   "grantor": "Millican, etal, Priscilla ?",
+   "kind": "Assgn",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp",
+   "grantor": "Muth, B. W.",
+   "kind": "O.G.Mx",
+   "inst_date": "10 22 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Muth, Bennie Charles",
+   "kind": "O.G.Mx",
+   "inst_date": "10 22 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Muth, Bertha Dell",
+   "kind": "O.G.Mx",
+   "inst_date": "10 22 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Muth, et al, Box, by A-I-F",
+   "kind": "O.G.Mx",
+   "inst_date": "10 22 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard L. Grantham, Co-Trustee, etal",
+   "grantor": "Miller, etal, Richard R A-I-F",
+   "kind": "Conveyance ABCR",
+   "inst_date": "9 22 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard R. Grantham, Co-Trustee, etal",
+   "grantor": "Miller, etal, Richard R. A-I-F",
+   "kind": "Conveyance DCR",
+   "inst_date": "10 13 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard R. Grantham, Co-Trustee, etal",
+   "grantor": "Miller, etal, Richard R. A-I-F",
+   "kind": "Conveyance DCR",
+   "inst_date": "10 25 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard R. Grantham, et al, Co-Trustee",
+   "grantor": "Miller, et al, Richard R. A-I-F",
+   "kind": "Conveyance DCR",
+   "inst_date": "12 11 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glen W. Hillman, etux",
+   "grantor": "Miller, etux, Mark L.",
+   "kind": "W.D.",
+   "inst_date": "12 17 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Miller, etal, David S.",
+   "kind": "Ratify & Conf Assgn",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; many readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1909,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

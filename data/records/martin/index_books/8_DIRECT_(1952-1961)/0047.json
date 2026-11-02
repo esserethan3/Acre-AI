@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 47,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. T. Madison",
+   "grantor": "Bruce, M.C.",
+   "kind": "M&ML",
+   "inst_date": "8 13 52",
+   "file_date": "8 19 24",
+   "file_time": "",
+   "book": "3",
+   "page": "284",
+   "remarks": "Labor 23 Leag 260 Borden Co Sch Land"
+  },
+  {
+   "grantee": "J. W. Meek",
+   "grantor": "Bruton, et vir, Mary E.",
+   "kind": "W.D.",
+   "inst_date": "4 21 39",
+   "file_date": "12 17 56",
+   "file_time": "",
+   "book": "71",
+   "page": "551",
+   "remarks": "NE\u00bc W\u00bd Sec. 29, B-35, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Pan American Prod. Co. et al",
+   "grantor": "Brunson, et al, Stanton",
+   "kind": "Unitization agreement",
+   "inst_date": "6 8 56",
+   "file_date": "8 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Prod. Co. et al",
+   "grantor": "Brunson, et al, Stanton",
+   "kind": "Unitization agreement",
+   "inst_date": "6 8 56",
+   "file_date": "8 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Pet. C.",
+   "grantor": "Bruner, et al, Shirley",
+   "kind": "Amend of Deed",
+   "inst_date": "9 30 57",
+   "file_date": "1 14 58",
+   "file_time": "",
+   "book": "28",
+   "page": "531",
+   "remarks": "SW\u00bc Sec. 46, B-36, T-2N"
+  },
+  {
+   "grantee": "Poe Woodard",
+   "grantor": "Brunson, Stanton",
+   "kind": "Roy. D.",
+   "inst_date": "2 21 58",
+   "file_date": "2 26 58",
+   "file_time": "",
+   "book": "76",
+   "page": "686",
+   "remarks": "Labor 1, League 259, Borden Co Sch land; 190.42 acres"
+  },
+  {
+   "grantee": "Donna Jean Sawyer",
+   "grantor": "Bruner, et al, Shirley Laverne",
+   "kind": "W.D.",
+   "inst_date": "1 19 59",
+   "file_date": "2 13 59",
+   "file_time": "",
+   "book": "79",
+   "page": "389",
+   "remarks": "S\u00bd Sec. 46, B-36, T-2N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bruce, et al, E.S.",
+   "kind": "Affid. of Heirship",
+   "inst_date": "3 18 60",
+   "file_date": "3 25 60",
+   "file_time": "",
+   "book": "81",
+   "page": "526",
+   "remarks": "Labor 25, League 26, Borden Co Sch land; 367.54 acres"
+  },
+  {
+   "grantee": "E. S. Bruce, et al",
+   "grantor": "Bruce, et al, M.C.",
+   "kind": "Power of Attorney",
+   "inst_date": "11 3 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "86",
+   "page": "568",
+   "remarks": ""
+  },
+  {
+   "grantee": "Webb Walker Jr.",
+   "grantor": "Bruce, et al, S. P., Jr., atty in fact",
+   "kind": "O,G+M Lse",
+   "inst_date": "11 7 61",
+   "file_date": "11 28 61",
+   "file_time": "",
+   "book": "36",
+   "page": "45",
+   "remarks": "Labor 23, League 26, Borden Co Sch Land; 177.12 acres"
+  }
+ ],
+ "notes": "Page number 35, Martin County, Texas. Handwritten, grantor index (Bru-). Description column holds land descriptions; the acreage column is included in remarks. Last row's grantor is ditto marks under Bruce, et al, M.C.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1205,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

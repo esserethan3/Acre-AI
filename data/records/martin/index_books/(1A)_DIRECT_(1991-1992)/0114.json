@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 114,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Grothe, R. L., et ux",
+   "surname": "Grothe, et ux",
+   "given": "R. L.",
+   "grantee": "Sun Operating, L.P.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Ratif. of OG+ML",
+   "inst_date": "3 22 91",
+   "file_date": "4 15 91",
+   "book": "5",
+   "page": "228"
+  },
+  {
+   "grantor": "Grothe, R. L., et al",
+   "surname": "Grothe, et al",
+   "given": "R. L.",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affidavit",
+   "inst_date": "3 25 91",
+   "file_date": "4 16 91",
+   "book": "5",
+   "page": "254"
+  },
+  {
+   "grantor": "Grothe, Ada Nell, et al",
+   "surname": "Grothe, et al",
+   "given": "Ada Nell",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affidavit",
+   "inst_date": "3 25 91",
+   "file_date": "4 16 91",
+   "book": "5",
+   "page": "254"
+  }
+ ],
+ "notes": "Gro tab"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 102,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Eidson, Robert Boyce",
+   "kind": "OG&ML",
+   "inst_date": "9 11 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "743",
+   "remarks": "Su Lease"
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only one entry; the rest of the page is blank. The grantor surname, kind of instrument and description are hard to read in the handwriting. The description column appears to read 'Su Lease' (uncertain). The page has no filing-time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 224,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

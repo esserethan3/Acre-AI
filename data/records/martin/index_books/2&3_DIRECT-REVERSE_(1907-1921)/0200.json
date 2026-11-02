@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 200,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. T. Johnson",
+   "grantor": "Johnson, W. T.",
+   "kind": "W. D.",
+   "inst_date": "Jan 1 1920",
+   "file_date": "May 23 1921",
+   "file_time": "8 A.M.",
+   "book": "19",
+   "page": "221-2",
+   "remarks": "E\u00bd Sec 40 Blk 34. Twp 3-N"
+  },
+  {
+   "grantee": "F. H. Hemphill",
+   "grantor": "Johnson, W. M.",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "July 27 1920",
+   "file_date": "June 3 1921",
+   "file_time": "3 P.M.",
+   "book": "19",
+   "page": "230-33",
+   "remarks": "W\u00bd Sec 40. Blk 34, 3N"
+  },
+  {
+   "grantee": "Elok, Morgan & Rumsey",
+   "grantor": "Jeffcoat, E. D.",
+   "kind": "Deed",
+   "inst_date": "June 9 1921",
+   "file_date": "June 20 1921",
+   "file_time": "8 A.M.",
+   "book": "19",
+   "page": "243-24",
+   "remarks": "Southwest \u00bc of section 23 Blk 35 Twp 3-N"
+  },
+  {
+   "grantee": "S. F. Ingram",
+   "grantor": "Johnson, J. H. T.",
+   "kind": "Rel-V.L.",
+   "inst_date": "Oct 22 1921",
+   "file_date": "Oct 22 1921",
+   "file_time": "3 P.M.",
+   "book": "19",
+   "page": "417",
+   "remarks": "W 3/4 of S.W. \u00bc of Sec 40-31 Blk 36 Twp 1-N"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Only four entries; rest of page blank. Some readings uncertain (grantee of the third row, the Jeffcoat page number and the property descriptions).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 601,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 72,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Elmore, et ux, Charles D.",
+   "grantor": "American Mortgage & Investment Co., a corp, A-I-F, et al",
+   "kind": "Release of Lien",
+   "inst_date": "2 11 91",
+   "file_date": "2 28 91",
+   "file_time": "",
+   "book": "3",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis, Trust No. 1, et al, N.K.",
+   "grantor": "NCNB Texas Natl Bank, Trustee, et al",
+   "kind": "O&GL",
+   "inst_date": "4 23 91",
+   "file_date": "6 5 91",
+   "file_time": "",
+   "book": "6",
+   "page": "622",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eldridge, et ux, John",
+   "grantor": "Alan Gregston, et al",
+   "kind": "W.D.",
+   "inst_date": "11 2 92",
+   "file_date": "12 23 92",
+   "file_time": "",
+   "book": "24",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eldridge, et ux, John",
+   "grantor": "Marie Airhart",
+   "kind": "W.D.",
+   "inst_date": "11 2 92",
+   "file_date": "12 23 92",
+   "file_time": "",
+   "book": "24",
+   "page": "565",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Official Public Records \u2014 Martin County, Texas', page number 5. Only four entries; the rest of the page is blank. The Description of Land column holds 'See Record' with ditto marks; it is recorded under remarks. Several handwritten words are hard to read (e.g. 'Alan Gregston', 'Airhart', 'Eldridge').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 550,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

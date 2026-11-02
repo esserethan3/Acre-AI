@@ -1,0 +1,64 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 109,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Fleming, Adele D.",
+   "surname": "Fleming",
+   "given": "Adele D.",
+   "grantee": "Scurlock Oil Company",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "ROW + Easement",
+   "inst_date": "1 26 90",
+   "file_date": "6 28 90",
+   "book": "321",
+   "page": "127"
+  },
+  {
+   "grantor": "Flynn Trust, Carrie, et al",
+   "surname": "Flynn Trust, et al",
+   "given": "Carrie",
+   "grantee": "Sun Operating, L.P.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "8 9 90",
+   "file_date": "11 6 90",
+   "book": "324",
+   "page": "273"
+  },
+  {
+   "grantor": "Flanary, Nellie Helen, Dec'd",
+   "surname": "Flanary",
+   "given": "Nellie Helen, Dec'd",
+   "grantee": "In Re: Estate of",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Last Will + Testament",
+   "inst_date": "11 6 90",
+   "file_date": "11 9 90",
+   "book": "324",
+   "page": "333"
+  },
+  {
+   "grantor": "Flanary, Nellie Helen, Dec'd",
+   "surname": "Flanary",
+   "given": "Nellie Helen, Dec'd",
+   "grantee": "In Re: Estate of",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Order Probating Will, etc.",
+   "inst_date": "11 6 90",
+   "file_date": "11 9 90",
+   "book": "324",
+   "page": "350"
+  }
+ ],
+ "notes": "F tab (Fl-), second page; rest blank"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 248,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "T.R. Louder, et al",
+   "grantor": "Louder, et al, T.R.",
+   "kind": "Cov. Deed",
+   "inst_date": "11 20 76",
+   "file_date": "11 23 83",
+   "file_time": "",
+   "book": "234",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd Smith",
+   "grantor": "Long, Brenda Clements",
+   "kind": "Power Atty.",
+   "inst_date": "10 31 83",
+   "file_date": "12 27 83",
+   "file_time": "",
+   "book": "235",
+   "page": "384",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald B. Keaton, et al",
+   "grantor": "Long, et al, Brenda Clements, Rg.",
+   "kind": "W.D.",
+   "inst_date": "1 6 84",
+   "file_date": "2 8 84",
+   "file_time": "",
+   "book": "237",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petro. Co.",
+   "grantor": "Louder, Mattie M.",
+   "kind": "Right of Way Mgmt",
+   "inst_date": "1 23 84",
+   "file_date": "2 20 84",
+   "file_time": "",
+   "book": "237",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dan Saunders",
+   "grantor": "Lozano, Joe",
+   "kind": "Quitclaim Deed",
+   "inst_date": "3 28 77",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Elec. Co-op, Inc.",
+   "grantor": "Louder, Mattie M.",
+   "kind": "R/W Agreement",
+   "inst_date": "1 13 84",
+   "file_date": "4 26 84",
+   "file_time": "",
+   "book": "239",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarrell W. Hedrick, et al",
+   "grantor": "Long, et al, Brenda Clements",
+   "kind": "W.D.",
+   "inst_date": "5 1 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold R. Hart, et al",
+   "grantor": "Long, et al, Hazel Irene",
+   "kind": "Deed of Trust & Lets. R.O.",
+   "inst_date": "4 17 84",
+   "file_date": "6 4 84",
+   "file_time": "",
+   "book": "241",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leon Jeffcoat, Trustee",
+   "grantor": "Loper, et al, John Lemon",
+   "kind": "OG&M L",
+   "inst_date": "4 23 84",
+   "file_date": "7 23 84",
+   "file_time": "",
+   "book": "243",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leon Jeffcoat, Trustee",
+   "grantor": "Loper, et al, John Lemon",
+   "kind": "OG&M L",
+   "inst_date": "4 23 84",
+   "file_date": "7 23 84",
+   "file_time": "",
+   "book": "243",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rita Mae Pinkerton",
+   "grantor": "Louder, et al, Helen Ruth, Indiv.",
+   "kind": "W.D.",
+   "inst_date": "7 31 84",
+   "file_date": "8 1 84",
+   "file_time": "",
+   "book": "243",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Valero Producing Co.",
+   "grantor": "Lloyd, et ux, Arnold",
+   "kind": "OG&M L",
+   "inst_date": "5 24 84",
+   "file_date": "8 13 84",
+   "file_time": "",
+   "book": "244",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Louder, Billy",
+   "kind": "Easement",
+   "inst_date": "9 6 84",
+   "file_date": "9 28 84",
+   "file_time": "",
+   "book": "246",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Loper, et al, John Lemon",
+   "kind": "Affid.",
+   "inst_date": "8 24 84",
+   "file_date": "9 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyle C. Doss",
+   "grantor": "Loving, et al, Pearl",
+   "kind": "OG&M L",
+   "inst_date": "8 20 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "538",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 13 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames beginning Lo-. Some handwritten marginal notes (e.g., 'By 1-2-4', 'Agent') are unclear. Description column reads 'See Record' on every line; acreage column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1584,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

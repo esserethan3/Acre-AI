@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 191,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mrs. Clay Ashlock, Miss Ruth Haggard",
+   "grantor": "Mayberry, H.C.",
+   "kind": "W.D.",
+   "inst_date": "3 10 48",
+   "file_date": "3 13 48",
+   "file_time": "",
+   "book": "54",
+   "page": "356",
+   "remarks": "Metes + bounds - See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "May, Tate",
+   "kind": "Affidavit",
+   "inst_date": "3 31 48",
+   "file_date": "7 6 48",
+   "file_time": "",
+   "book": "54",
+   "page": "594",
+   "remarks": "Sec. 48, Blk. 36, T-4N SE/4"
+  },
+  {
+   "grantee": "E. E. Van Ernad",
+   "grantor": "Mayfield, et ux, H.C.",
+   "kind": "O.L.",
+   "inst_date": "7 12 49",
+   "file_date": "8 1 49",
+   "file_time": "",
+   "book": "16",
+   "page": "474",
+   "remarks": "Sec. 7, B-34, T-3N"
+  },
+  {
+   "grantee": "E. E. Van Ernad",
+   "grantor": "Mayfield, et ux, Roy P.",
+   "kind": "O.L.",
+   "inst_date": "7 12 49",
+   "file_date": "8 1 49",
+   "file_time": "",
+   "book": "16",
+   "page": "480",
+   "remarks": "Tracts: NE/4 Sec. 19 and N/2 Sec. 18, both in B-34, T-3N; S/2"
+  },
+  {
+   "grantee": "J. D. Dyer",
+   "grantor": "Maupin, D.C.",
+   "kind": "Rel. V.L.",
+   "inst_date": "10 14 49",
+   "file_date": "11 9 49",
+   "file_time": "",
+   "book": "56",
+   "page": "605",
+   "remarks": "Sec 33, Blk 35, T2N"
+  },
+  {
+   "grantee": "J. D. Dyer",
+   "grantor": "Maupin, D.C.",
+   "kind": "Rel. V.L.",
+   "inst_date": "1 5 50",
+   "file_date": "1 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "268",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. B. Collins",
+   "grantor": "Mayfield, et ux, R.P.",
+   "kind": "D.L.M.L.",
+   "inst_date": "10 23 50",
+   "file_date": "11 20 50",
+   "file_time": "",
+   "book": "19",
+   "page": "635",
+   "remarks": "SW/4, Sec 7, B-34, T-3N, Pt of"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Mayfield, et ux, H.C.",
+   "kind": "R.W.E.",
+   "inst_date": "2 26 51",
+   "file_date": "2 26 51",
+   "file_time": "",
+   "book": "60",
+   "page": "555",
+   "remarks": "SE/4, Sec 7, B-34, T-3N"
+  },
+  {
+   "grantee": "Wm. M. Barnett",
+   "grantor": "Mayer, Randolph H.",
+   "kind": "Min D",
+   "inst_date": "4 11 51",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "140",
+   "remarks": "E/2 of E/2, Sec 25, B-36, T-1S, W/2 lot"
+  },
+  {
+   "grantee": "Wm. M. Barnett",
+   "grantor": "Mayer, Randolph H.",
+   "kind": "Min D",
+   "inst_date": "4 11 51",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "141",
+   "remarks": "E/2, Sec 25, B-36, T-1S"
+  },
+  {
+   "grantee": "Wm. M. Barnett",
+   "grantor": "Mayer, Randolph H.",
+   "kind": "Min D",
+   "inst_date": "4 11 51",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "142",
+   "remarks": "Sec 26, B-36, T-1S"
+  },
+  {
+   "grantee": "Wm. M. Barnett",
+   "grantor": "Mayer, Randolph H.",
+   "kind": "Min D",
+   "inst_date": "4 11 51",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "143",
+   "remarks": "NE/4, Sec 26, B-36, T-1S"
+  },
+  {
+   "grantee": "A. L. Mayfield",
+   "grantor": "Mayfield, Iantha E.",
+   "kind": "C/c Probate Proced.",
+   "inst_date": "5 2 51",
+   "file_date": "5 8 51",
+   "file_time": "",
+   "book": "62",
+   "page": "256",
+   "remarks": ""
+  },
+  {
+   "grantee": "Estate of Iantha E. Mayfield",
+   "grantor": "Mayfield, Iantha E.",
+   "kind": "C/c Will",
+   "inst_date": "3 16 51",
+   "file_date": "5 8 51",
+   "file_time": "",
+   "book": "62",
+   "page": "263",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds, Martin County, Texas. Page number in top right corner is 25 with 24 crossed out. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1580,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

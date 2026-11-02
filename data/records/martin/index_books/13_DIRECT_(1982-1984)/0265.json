@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 265,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Staley Gas Co.",
+   "grantor": "McGowen, Peggy Lynn",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 16 82",
+   "file_date": "3 29 82",
+   "file_time": "",
+   "book": "215",
+   "page": "249",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eddie C. Price, etal",
+   "grantor": "McGinnis, etal, Timothy",
+   "kind": "M+M Lse.",
+   "inst_date": "7 12 82",
+   "file_date": "7 13 82",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "11",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parallel Petroleum Corp.",
+   "grantor": "McGarr, etal, Maree, Ind. + Tr.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 12 83",
+   "file_date": "11 3 83",
+   "file_time": "",
+   "book": "233",
+   "page": "615",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parallel Petroleum Corp.",
+   "grantor": "McGarr, etal, Est. of George M., Dec'd",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 12 83",
+   "file_date": "11 3 83",
+   "file_time": "",
+   "book": "233",
+   "page": "615",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parallel Petroleum Corp.",
+   "grantor": "McGarr, etal, Maree, Ind. + Trustee",
+   "kind": "Extension + Primary Term of O,G+M Lse.",
+   "inst_date": "10 26 83",
+   "file_date": "11 9 83",
+   "file_time": "",
+   "book": "233",
+   "page": "767",
+   "remarks": ""
+  },
+  {
+   "grantee": "Parallel Petroleum Corp.",
+   "grantor": "McGarr, etal, George M., Dec'd",
+   "kind": "Extension of Primary Term of O,G+M Lse.",
+   "inst_date": "10 26 83",
+   "file_date": "11 9 83",
+   "file_time": "",
+   "book": "233",
+   "page": "767",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hanley Petroleum Inc.",
+   "grantor": "McGregor, Anne, a Nixon",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 20 83",
+   "file_date": "11 18 83",
+   "file_time": "",
+   "book": "234",
+   "page": "323",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McGinnis, etal, Ira R. 2-B, et ux",
+   "kind": "Affid.",
+   "inst_date": "1 31 84",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "13",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McGinnis, etal, S.B., et ux",
+   "kind": "Affid.",
+   "inst_date": "1 31 84",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "15",
+   "remarks": ""
+  },
+  {
+   "grantee": "Holly Energy Inc.",
+   "grantor": "McGarr, Sarah (now Sarah Shepperson)",
+   "kind": "Assgt. O,G+M Lse.",
+   "inst_date": "8 30 83",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "25",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 33 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries, several hard to read; the grantor column is split into surname and given name. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5398,
+  "output_tokens": 1103,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

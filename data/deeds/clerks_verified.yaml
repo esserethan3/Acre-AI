@@ -1,0 +1,76 @@
+# Hand-verified facts about county clerk recording offices — what a person or
+# this code actually saw. deeds_clerk.py --registry lays these over the
+# discovery evidence; a field stated here wins. Dates are the day it was seen.
+# Nothing here is a purchase, a login, a message sent, or a bypass of any control.
+counties:
+  Harris:
+    provider: "Harris County Clerk's own real-property search (cclerk.hctx.net, ASP.NET WebForms)"
+    search_url: https://www.cclerk.hctx.net/applications/websearch/RP.aspx
+    access: public_index_search
+    index_from: "the search offers file number, film code, grantor/grantee/trustee, subdivision or description, instrument type, volume/page and date range; the page states images available from 11/1/1960"
+    images: "online; the page notes information redacted from certain instruments and that the online database is not the official repository; copies are ordered through the site's copy-order/e-cart flow (not exercised here)"
+    fees: "copy fees are the clerk's own schedule (not read here); the index search itself asked for no fee and no login"
+    restrictions: "robots.txt (2026-09-18): Disallow /Forms/ only; 1–2 business days' lag after recording before a document shows in the search"
+    bulk: "no bulk index download is published on the search page; the clerk's data-sales route is an inquiry by email to the office — a message this code does not send"
+    last_verified: "2026-09-18"
+    last_successful_retrieval: "2026-09-18: a File Number lookup (RP-2019-264879) returned the index row — file date, type W/D, grantor, grantee, legal description fields, page count"
+    next_action: "index rows by instrument number for the parcels' CAD-referenced instruments (deeds_clerk --acquire Harris); the copy-order terms before any image"
+    evidence:
+      - {page: "https://www.cclerk.hctx.net/applications/websearch/RP.aspx", href: "https://www.cclerk.hctx.net/applications/websearch/RP.aspx", text: "search form: File Number, Film Code, Date (From/To), Grantor, Grantee, Trustee, Subdivision or Description, Instrument Type, Volume, Page …"}
+      - {page: "https://www.cclerk.hctx.net/applications/websearch/Codes.aspx?DTI=1", href: "https://www.cclerk.hctx.net/applications/websearch/Codes.aspx?DTI=1", text: "instrument type code table (167 codes; data/deeds/instrument_types.yaml)"}
+  Travis:
+    provider: "Travis County Clerk public records search (tccsearch.org)"
+    search_url: https://www.tccsearch.org/
+    access: browser_challenge
+    index_from: "the clerk's recording fee-information and search pages (read 2026-09-18) describe an online index from the mid-1980s with redacted images online and free watermarked online-printed copies; not confirmed from the search itself, which could not be opened from here"
+    images: "online (redacted), per the clerk's pages; not retrieved"
+    fees: "online-printed copies free (watermarked) per the clerk's fee-information page; certified copies at the clerk's schedule"
+    restrictions: "every request from here is answered 403 by a Cloudflare managed challenge ('Just a moment…', cf-mitigated: challenge) — a bot-management control this code does not bypass"
+    last_verified: "2026-09-18"
+    last_successful_retrieval: null
+    next_action: "a person's browser session, or the prepared records request for a bulk index extract (records_requests/deeds/travis_recording_index_request.txt)"
+    evidence:
+      - {page: "https://www.tccsearch.org/", href: "https://www.tccsearch.org/", text: "HTTP 403, cf-mitigated: challenge (2026-09-18)"}
+      - {page: "https://countyclerk.traviscountytx.gov/departments/recording/fee-information/", href: "https://countyclerk.traviscountytx.gov/departments/recording/fee-information/", text: "recording fee information (read 2026-09-18)"}
+  Martin:
+    provider: "Martin County & District Clerk (Stanton) — the clerk's own bulk-record sales; the online index is on LGS Online Solutions"
+    search_url: https://public.lgsonlinesolutions.com/ors.html
+    access: robots_disallow
+    index_from: "the clerk's office states its thumb drive holds all records from sovereignty through August 2026 — documents and indexes; format of the index and images not yet stated"
+    images: "on the thumb drive, per the clerk's office (all documents); format not yet stated"
+    fees: "thumb drive $202.17 for everything from sovereignty to August 2026; updates $20 each, weekly or monthly (deputy clerk's email of 2026-09-23 confirming that day's conversation)"
+    restrictions: "online index: robots rule disallows automated access (unchanged). Any use or redistribution terms on the drive not yet asked"
+    bulk: "OFFERED 2026-09-23: backfile thumb drive (real-property documents and indexes, district court minutes and index, probate minutes and index) plus weekly or monthly $20 updates. Not purchased; buying is the owner's decision"
+    contact: "Martin County & District Clerk, P.O. Box 906, Stanton, TX 79782; office (432) 756-3412"
+    last_verified: "2026-09-23"
+    last_successful_retrieval: null
+    next_action: "before paying, confirm the index file format (CSV/database vs a bundled viewer), the image format, the legal-description fields indexed, confidential-record handling, and any use terms; then buy the backfile and choose monthly updates"
+    evidence:
+      - {page: "email from the Martin County & District Clerk's office, 2026-09-23 13:32, subject 'Thumb Drives'", href: "", text: "we sell a thumb drive with all of our records from sovereignty until August 2026 (or last month) for $202.17 … all documents and indexes, district court minutes & indexes and probate minutes & index. After that we sell updates for $20 per update (weekly or monthly)."}
+  Dawson:
+    provider: "Dawson County Clerk (Lamesa) — the clerk's own bulk-record sales, fulfilled by LGS, the clerk's software company"
+    index_from: "the clerk's bulk-data sheet states all digitized records from 1970 to present, with indexing and images; records before 1970 are not on the offer as written; format of the index and images not stated"
+    images: "included in the bulk copy, per the clerk's sheet (1970 to present); format not stated"
+    fees: "bulk copy $750.00, check payable to Dawson County Clerk; monthly updates $25.00 a month or $300.00 a year, available by the 15th of the following month (clerk's bulk-data sheet, received 2026-09-24)"
+    restrictions: "no online index found on the clerk's pages (unchanged). Use or redistribution terms on the copy not yet asked"
+    bulk: "OFFERED (sheet received 2026-09-24): send the fee, an unopened USB 3.0 external hard drive of 1 TB or more and a pre-paid return envelope, with a written request and contact details. LGS handles every bulk request and the clerk gives no timeline for it; monthly updates are set up by LGS as an FTP account. Not purchased; buying is the owner's decision"
+    contact: "Dawson County Clerk, 400 South 1st Street, Room 205, Lamesa, TX 79331; questions by email to the clerk's office (address on the sheet)"
+    clerk_email: "clare.christy@co.dawson.tx.us"
+    last_verified: "2026-09-24"
+    last_successful_retrieval: null
+    next_action: "before paying, ask whether a pre-1970 backfile exists, the index file format (CSV/database vs a bundled viewer), the image format, the legal-description fields indexed, confidential-record handling, any use terms, and LGS's usual turnaround; then decide on the $750 copy and the $300/yr updates"
+    evidence:
+      - {page: "Dawson County Clerk, 'Bulk Data Request' sheet (one page, undated; received 2026-09-24)", href: "", text: "FEE: $750.00 … YOU WILL RECEIVE ALL DIGITIZED RECORDS FROM 1970-PRESENT WITH INDEXING AND IMAGES … USB 3.0 EXTERNAL HARD DRIVE 1 TERABYTE OR LARGER … OUR SOFTWARE COMPANY HANDLES ALL BULK DATA REQUEST AND I AM UNABLE TO GIVE A TIMELINE OF HOW LONG LGS WILL TAKE … $25.00 MONTH OR $300.00 YEARLY FEE … LGS … WILL BE IN CONTACT WITH YOU TO SET UP YOUR ACCOUNT THROUGH AN FTP SITE."}
+  Glasscock:
+    provider: "Glasscock County Clerk (Garden City) — the clerk's own bulk-record sales; an online search is linked at idocmarket.com (not exercised here)"
+    index_from: "the deputy clerk's email states data from sovereignty through September 30, 2026; what the data holds (index, images or both) and its format not yet stated"
+    images: "not stated in the reply"
+    fees: "backfile $3,008.75 (sovereignty through 2026-09-30), check payable to Glasscock County Clerk; ongoing data $80 a month, delivered weekly or monthly (deputy clerk's email of 2026-09-24 15:53)"
+    restrictions: "online search: idocmarket.com's robots.txt has no Disallow line (read 2026-09-19); its terms not read. Use or redistribution terms on the bulk data not yet asked"
+    bulk: "OFFERED 2026-09-24: send the fee with a 2 TB USB drive and a mailer; the backfile ships at the beginning of October covering everything through September. Updates weekly or monthly on pre-packaged USBs or CDs with mailers the buyer supplies, as a stock left at the office or sent each month. Not purchased; buying is the owner's decision"
+    contact: "Glasscock County Clerk's office; the deputy clerk answered by email"
+    last_verified: "2026-09-24"
+    last_successful_retrieval: null
+    next_action: "before paying, confirm that the data includes the grantor/grantee index as a file (CSV/database vs a bundled viewer) and whether images are included, the legal-description fields indexed, confidential-record handling and any use terms; then decide on the $3,008.75 backfile and the $80/month updates"
+    evidence:
+      - {page: "email from the Glasscock County Clerk's office (deputy clerk), 2026-09-24 15:53", href: "", text: "Our cost for data from sovereignty through September 30, 2026 is $3,008.75 … a check made payable to Glasscock County Clerk along with a 2TB USB and a mailer … If you would like to continue receiving data on a monthly basis, the cost per month is $80 … I will send you the bulk data at the beginning of October to cover everything through September … receive data every week or once a month … pre-packaged USB's or CD's along with mailers."}

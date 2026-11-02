@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 19,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. H. Crouch, Jr",
+   "grantor": "Baker, Buck",
+   "kind": "O&G ML",
+   "inst_date": "6 21 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "23",
+   "page": "287",
+   "remarks": "E/2 of NE/4, Sec 15, B-34, T-2N; w/2 ?"
+  },
+  {
+   "grantee": "J a Humphrey",
+   "grantor": "Baker, Mrs Buck",
+   "kind": "O&G ML",
+   "inst_date": "10 17 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "23",
+   "page": "291",
+   "remarks": "NE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bailey, Julian J.",
+   "kind": "c/r Affid",
+   "inst_date": "6 14 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "311",
+   "remarks": ""
+  },
+  {
+   "grantee": "John Badgett",
+   "grantor": "Badgett, etal, Jim",
+   "kind": "Quitclaim Dd",
+   "inst_date": "8 17 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "638",
+   "remarks": "all of Sec 3, SW/4, Sec 1, B-38, T-1-N"
+  }
+ ],
+ "notes": "Page number 11. Heading: Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Filing time columns are not printed on this page. Kind abbreviations for the first two lines (O&G ML) are uncertain readings of the handwriting. Remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 544,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

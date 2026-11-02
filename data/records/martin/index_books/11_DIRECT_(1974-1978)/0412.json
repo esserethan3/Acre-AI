@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 412,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. F. Whitlow",
+   "grantor": "Wasler, et al, Mildred Katherine",
+   "kind": "O&G M&L",
+   "inst_date": "2 18 74",
+   "file_date": "7 17 74",
+   "file_time": "",
+   "book": "156",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gin-Grant Oil Co.",
+   "grantor": "Watson, et al, H.T., Trust, by Trustee",
+   "kind": "O&G L&L",
+   "inst_date": "8 2 74",
+   "file_date": "8 30 74",
+   "file_time": "",
+   "book": "157",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ralph D. Hedrick, et ux",
+   "grantor": "Wasson, et al, Lita Eidson, Co. Indep. Exec.",
+   "kind": "W.D.",
+   "inst_date": "8 29 74",
+   "file_date": "9 17 74",
+   "file_time": "",
+   "book": "157",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ralph D. Hedrick, et ux",
+   "grantor": "Wasson, et al, J. Robert, Co. Indep. Exec.",
+   "kind": "W.D.",
+   "inst_date": "8 29 74",
+   "file_date": "9 17 74",
+   "file_time": "",
+   "book": "157",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cotton Petroleum Corp.",
+   "grantor": "Wasson, et al, Lita C., Indep. Exec.",
+   "kind": "O&G M&L",
+   "inst_date": "4 19 76",
+   "file_date": "5 18 76",
+   "file_time": "",
+   "book": "167",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cotton Petroleum Corp.",
+   "grantor": "Wasson, et al, J. Robert, Indep. Exec.",
+   "kind": "O&G M&L",
+   "inst_date": "4 19 76",
+   "file_date": "5 18 76",
+   "file_time": "",
+   "book": "167",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy McAnally, et ux",
+   "grantor": "Wasson, et al, Lita Eidson, Co-Indep. Exec.",
+   "kind": "W.D.",
+   "inst_date": "6 1 76",
+   "file_date": "6 3 76",
+   "file_time": "",
+   "book": "168",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy McAnally, et ux",
+   "grantor": "Wasson, et al, J. Robert, Co-Indep. Exec.",
+   "kind": "W.D.",
+   "inst_date": "6 1 76",
+   "file_date": "6 3 76",
+   "file_time": "",
+   "book": "168",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp, et al",
+   "grantor": "Watts, et al, Edwin E.",
+   "kind": "W.D. Ratif. Pool Design",
+   "inst_date": "4 5 76",
+   "file_date": "11 30 76",
+   "file_time": "",
+   "book": "170",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Co.",
+   "grantor": "Wasler, et al, Mildred Katherine",
+   "kind": "Ease.",
+   "inst_date": "8 12 77",
+   "file_date": "9 14 77",
+   "file_time": "",
+   "book": "175",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Wasler, et al, Mildred",
+   "kind": "Upload.",
+   "inst_date": "9 19 77",
+   "file_date": "9 26 77",
+   "file_time": "",
+   "book": "175",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Oil of California",
+   "grantor": "Watson, Robert N.",
+   "kind": "Assign O&G L",
+   "inst_date": "2 3 78",
+   "file_date": "3 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Watson, et al, Robert, Co-Ind. Exec.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 29 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Waugh, Mary",
+   "kind": "O&G M&L",
+   "inst_date": "2 27 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "213",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 53 of Direct General Index to Deeds, Martin County, Texas. Handwritten; many readings uncertain (surnames Wasler/Wasson/Watson). Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1544,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 179,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manufacturers Nat'l Bank of Detroit, et al, as Trustee",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int., etal",
+   "kind": "2nd Cart. mtg. etc",
+   "inst_date": "12 21 84",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "724",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 101 handwritten at top left. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Only one entry on the page; the rest of the lines are blank. The description of land column reads 'See Record'. The grantee surname and given name run together across the columns, with 'as Trustee' written above the given name. The kind of instrument is probably '2nd Cart. mtg. etc', and the reading is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 294,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

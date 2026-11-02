@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 130,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gerald W. Hall, et al",
+   "grantor": "Folk, et al, Danny",
+   "kind": "Inst. Cont. for Sale of Mobile Home",
+   "inst_date": "6 21 82",
+   "file_date": "6 23 82",
+   "file_time": "",
+   "book": "218",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boytech, Inc.",
+   "grantor": "Folsom, et al, Stanley, by Atty.",
+   "kind": "Assgn.",
+   "inst_date": "5 16 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "694",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Susan M. Marschall (Flugge, trustee, et al)",
+   "grantor": "Fontenot, et al, J. R., d-l-7",
+   "kind": "R.J. O&G L",
+   "inst_date": "6 6 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "262",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles L. Folkner",
+   "grantor": "Folkner, Velva",
+   "kind": "Power of atty.",
+   "inst_date": "10 31 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Folkner, et al, Charles L. (Ind. Ex. of Herbert N. Folkner, Dec'd)",
+   "kind": "Affid.",
+   "inst_date": "11 13 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Folkner, et al, Ind. Ex. of Herbert N., Dec'd",
+   "kind": "Affid.",
+   "inst_date": "11 13 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jesse E. Stephens",
+   "grantor": "Folkner, et al, Charles L., Ind. Ex. d-l-7",
+   "kind": "W.D.",
+   "inst_date": "11 15 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jesse E. Stephens",
+   "grantor": "Folkner, et al, Velva, surviving wife of Herbert N. Folkner",
+   "kind": "W.D.",
+   "inst_date": "11 15 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jesse E. Stephens",
+   "grantor": "Folkner, Velva",
+   "kind": "Ratif.",
+   "inst_date": "11 19 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "53",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 23. Rest of page blank. Handwritten entries are hard to read; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1019,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

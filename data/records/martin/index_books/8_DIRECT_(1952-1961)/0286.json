@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 286,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "",
+   "grantor": "McAdams, Estate of Olline Decd",
+   "kind": "C/C Statement Estate Tax Lien",
+   "inst_date": "12 9 60",
+   "file_date": "12 13 60",
+   "file_time": "",
+   "book": "83",
+   "page": "346",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cities Service Oil Co.",
+   "grantor": "McAdams, Garner",
+   "kind": "O,G+M L",
+   "inst_date": "10 25 60",
+   "file_date": "12 12 60",
+   "file_time": "",
+   "book": "33",
+   "page": "146",
+   "remarks": "S/2 Sec 10, Blk 35, T-1N; 331.2 acres"
+  },
+  {
+   "grantee": "Hallie Barlow Scott, et al",
+   "grantor": "McAdams, et al, June",
+   "kind": "Clarification of interest",
+   "inst_date": "1 20 61",
+   "file_date": "2 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steve B. Church",
+   "grantor": "McAlpine, et al, Adelia Roberta",
+   "kind": "R.D.",
+   "inst_date": "3 10 61",
+   "file_date": "3 30 61",
+   "file_time": "",
+   "book": "84",
+   "page": "397",
+   "remarks": "Vac. cut of NW1/4 of NW1/2 Sec 47, Blk 36, T-1N; 9 acres"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McAlpine, et al, Adelia Roberta, et vir R. et vir",
+   "kind": "O,G+M L",
+   "inst_date": "5 1 61",
+   "file_date": "5 23 61",
+   "file_time": "",
+   "book": "33",
+   "page": "554",
+   "remarks": "NE1/4 Sec 47, Blk 36, T-1N"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McAlpine, et al, Adelia Roberta, et vir R. et vir",
+   "kind": "O,G+M L",
+   "inst_date": "5 1 61",
+   "file_date": "5 23 61",
+   "file_time": "",
+   "book": "33",
+   "page": "555",
+   "remarks": "3/4 Sec 48, Blk 36, T-1N"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "McArthur, Birdie",
+   "kind": "O,G+M L",
+   "inst_date": "6 12 61",
+   "file_date": "6 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "165",
+   "remarks": "SE-1/4 Sec. 29, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McAdams, Clara",
+   "kind": "C/C Statement of ?",
+   "inst_date": "8 24 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "465",
+   "remarks": ""
+  },
+  {
+   "grantee": "George V. White",
+   "grantor": "McAdams, Clara",
+   "kind": "O,G+M L",
+   "inst_date": "9 24 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "486",
+   "remarks": "W/2 Sec 34, B-34, T-3N; 320 acres"
+  },
+  {
+   "grantee": "George V. White",
+   "grantor": "McAdams, Clara, Ind.+ as agent N. J. McAdams",
+   "kind": "O,G+M L",
+   "inst_date": "8 24 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "488",
+   "remarks": "E/2 Sec 34, B-34, T-3N; 320 acres"
+  },
+  {
+   "grantee": "George V. White",
+   "grantor": "McAdams, et al, Garner",
+   "kind": "Ratification of Lease",
+   "inst_date": "9 18 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "491",
+   "remarks": "E/2 Sec 34, B-34, T-3N"
+  },
+  {
+   "grantee": "George V. White",
+   "grantor": "McAdams, Thomas J.",
+   "kind": "Ratification of Lease",
+   "inst_date": "9 18 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "491",
+   "remarks": ""
+  },
+  {
+   "grantee": "Glen Clements, et ux",
+   "grantor": "McAdams, S. J.",
+   "kind": "Rel.",
+   "inst_date": "2 10 56",
+   "file_date": "11 15 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "337",
+   "remarks": "NW/4 Sec. 11, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 27, Direct General Index to Deeds, Martin County, Texas (Cottoo Universal Index No. 1-4). Surnames McAd-/McAl-/McAr-. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1514,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 217,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "O'Brien, J. H.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "10 29 37",
+   "file_date": "12 2 37",
+   "file_time": "",
+   "book": "42",
+   "page": "61",
+   "remarks": "Sec 6 Blk H.A. J. H. O'Brien"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "Oil Lease",
+   "inst_date": "3 20 34",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "152",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "Citation",
+   "inst_date": "3 21 34",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "",
+   "inst_date": "3 26 34",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "",
+   "inst_date": "3 21 34",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "Disclaimer notice",
+   "inst_date": "2 9 38",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "160",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "Sale",
+   "inst_date": "3 8 35",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "Public affi",
+   "inst_date": "4 30 35",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "162",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "Order Sale",
+   "inst_date": "3 9 35",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "E. M. Dorsey",
+   "kind": "Judg.",
+   "inst_date": "2 14 35",
+   "file_date": "3 7 38",
+   "file_time": "",
+   "book": "43",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brient, P. N.",
+   "grantor": "The Norton Properties",
+   "kind": "W.D.",
+   "inst_date": "12 26 41",
+   "file_date": "1 10 42",
+   "file_time": "",
+   "book": "46",
+   "page": "578-80",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Brient, P. N.",
+   "grantor": "The Norton Properties",
+   "kind": "W.D.",
+   "inst_date": "7 6 42",
+   "file_date": "",
+   "file_time": "",
+   "book": "46",
+   "page": "578-80",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Dell, W. C.",
+   "grantor": "G. L. Gerald, etal",
+   "kind": "W.D.",
+   "inst_date": "8 25 42",
+   "file_date": "10 15 43",
+   "file_time": "",
+   "book": "47",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Dell, W. A.",
+   "grantor": "Louise Suppiger",
+   "kind": "W.D.",
+   "inst_date": "10 27 43",
+   "file_date": "9 21 44",
+   "file_time": "",
+   "book": "52",
+   "page": "245",
+   "remarks": ""
+  },
+  {
+   "grantee": "O'Dell, W. A.",
+   "grantor": "Louise Suppiger",
+   "kind": "W.D.",
+   "inst_date": "10 17 44",
+   "file_date": "11 30 44",
+   "file_time": "",
+   "book": "50",
+   "page": "201",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "O'Neal, G. E.",
+   "grantor": "The Texas Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "1 25 45",
+   "file_date": "2 25 45",
+   "file_time": "",
+   "book": "12",
+   "page": "13-14",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "O'Dell, W. A.",
+   "grantor": "Evergreen Cem. Assn",
+   "kind": "W.D.",
+   "inst_date": "8 23 45",
+   "file_date": "8 27 45",
+   "file_time": "",
+   "book": "51",
+   "page": "372",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "O'Dell, Hughie etux",
+   "grantor": "W. A. O'Dell",
+   "kind": "W.D.",
+   "inst_date": "8 30 45",
+   "file_date": "10 29 45",
+   "file_time": "",
+   "book": "53",
+   "page": "37-38",
+   "remarks": ""
+  },
+  {
+   "grantee": "O'Brien, Chester",
+   "grantor": "Mrs. Mary Butrum et vir",
+   "kind": "W.D.",
+   "inst_date": "10 24 45",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "100-101",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "O'Brien, Chester",
+   "grantor": "Mrs. Elizabeth C. Kuhn",
+   "kind": "W.D.",
+   "inst_date": "10 24 45",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "103-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "O'Brien, Chester",
+   "grantor": "Mrs. Minnie R. Mack etal",
+   "kind": "W.D.",
+   "inst_date": "10 30 45",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "101-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "O'Brien, George H.",
+   "grantor": "J. L. Smith, ux",
+   "kind": "W.D.",
+   "inst_date": "12 8 47",
+   "file_date": "12 8 47",
+   "file_time": "",
+   "book": "53",
+   "page": "453-4",
+   "remarks": "See 43 Sur. B Sawers Cockrell"
+  }
+ ],
+ "notes": "Page 21, General Index to Deeds GRANTEES, Martin County, Texas (Dorsey Co. form). O' surnames. Some dates and remarks hard to read; the O'Daniel group's date columns are interleaved (instrument date above, filing date below). Last row's remarks partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2198,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

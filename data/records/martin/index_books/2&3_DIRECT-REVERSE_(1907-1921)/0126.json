@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 126,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ely, Vona A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2:51 P.M.",
+   "book": "2",
+   "page": "618",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Eaton, T. B.",
+   "grantor": "W. B. McInverkux",
+   "kind": "W. D.",
+   "inst_date": "Nov 2 1921",
+   "file_date": "Nov 3 1924",
+   "file_time": "11 A.M.",
+   "book": "19",
+   "page": "397 398",
+   "remarks": "S\u00bd + n-wtp of sec no 31 Blk 35 Top 1-N"
+  },
+  {
+   "grantee": "Eaton, T. B.",
+   "grantor": "John T. McCullough",
+   "kind": "Fo V. L",
+   "inst_date": "Mar 26 1921",
+   "file_date": "Nov 3 1924",
+   "file_time": "11:05 A.M.",
+   "book": "19",
+   "page": "398-399",
+   "remarks": "\" \" \""
+  },
+  {
+   "grantee": "Earp, T. J.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:36 A.M.",
+   "book": "3",
+   "page": "26",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Eastman, John A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Sept 20 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:27 P.M.",
+   "book": "3",
+   "page": "77",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Elkin, F. F.",
+   "grantor": "Bob Slaughter",
+   "kind": "Rel. V. L",
+   "inst_date": "Aug 22 1921",
+   "file_date": "Oct 26 1921",
+   "file_time": "8 A.M.",
+   "book": "19",
+   "page": "417 418",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Estes, A. D.",
+   "grantor": "S. L. Estes",
+   "kind": "W. D.",
+   "inst_date": "Dec 14 1921",
+   "file_date": "Dec 15 1921",
+   "file_time": "9 A.M.",
+   "book": "19",
+   "page": "441",
+   "remarks": "See Assign Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Page lists grantee first, then grantor (columns reversed from the stated order). Handwriting is hard to read, so some readings are uncertain (e.g. the grantor name 'McInverkux'). The remaining lines are blank. The ditto marks in the description column were filled in with the value above.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 906,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NGuXmPAbHjGSgBzBBhEw7o"
+ },
+ "read": "2026-10-15 10:04"
+}

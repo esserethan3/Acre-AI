@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 84,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. Phillip Haynes",
+   "grantor": "Currie, et al, L. W. Indivi+Trustee)",
+   "kind": "O&G+M L",
+   "inst_date": "8 28 73",
+   "file_date": "9 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. Phillip Haynes",
+   "grantor": "Currie, et al, Agnes",
+   "kind": "O&G+M L",
+   "inst_date": "8 28 73",
+   "file_date": "9 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. Phillip Haynes",
+   "grantor": "Currie, et al, Margaret a. decd by trustee",
+   "kind": "O&G+M L",
+   "inst_date": "8 28 73",
+   "file_date": "9 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. DeGain",
+   "grantor": "Cutting, et al, Mary Ann",
+   "kind": "Royalty Deed",
+   "inst_date": "9 21 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "73",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59. Heading: Direct General Index to Deeds, Martin County, Texas (Cott index form). Only four lines are filled in; the rest are blank. The 'Description of Land' column says 'See Record' on each line, which I put in remarks. There is no filing-time column. The grantor given name on line 1 and the kind abbreviations are partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 534,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

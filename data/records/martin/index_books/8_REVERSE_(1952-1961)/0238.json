@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 238,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manuel, Kenneth",
+   "grantor": "S. M. Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 2 52",
+   "file_date": "1 12 53",
+   "file_time": "",
+   "book": "64",
+   "page": "530",
+   "remarks": "Lots 34+35, B-17 Park Place addition; blocks 6, 7, 8-9, 10, Grisham addn"
+  },
+  {
+   "grantee": "Manning, Jr, et al, J. S.",
+   "grantor": "G. A. Eiland",
+   "kind": "Rel. Lien",
+   "inst_date": "3 10 53",
+   "file_date": "3 10 53",
+   "file_time": "",
+   "book": "68",
+   "page": "191",
+   "remarks": "pt. of NW/4, Sec. 14, B-36, T-1-S"
+  },
+  {
+   "grantee": "Maxcill, et al, M. M.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Blanket Rel. O+G L",
+   "inst_date": "4 9 54",
+   "file_date": "5 1 54",
+   "file_time": "",
+   "book": "25",
+   "page": "190",
+   "remarks": "NE 1/4 Sec. 41, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Mann, H. G.",
+   "grantor": "M. G. Reggan, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 1 56",
+   "file_date": "6 5 56",
+   "file_time": "",
+   "book": "71",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, J. A. Jr.",
+   "grantor": "Veteran's Land Board",
+   "kind": "Cont. of Sale Purchase",
+   "inst_date": "7 23 54",
+   "file_date": "8 14 54",
+   "file_time": "",
+   "book": "71",
+   "page": "275",
+   "remarks": "pt. League 252, Ward Co. Sch. land; 100.28 acres"
+  },
+  {
+   "grantee": "Manning, Jr., J. S.",
+   "grantor": "Mary Ella Fouga, et al",
+   "kind": "W.D.",
+   "inst_date": "11 15 54",
+   "file_date": "12 15 54",
+   "file_time": "",
+   "book": "71",
+   "page": "560",
+   "remarks": "E1/2 League 252, Ward Co. School land; 608 acres"
+  },
+  {
+   "grantee": "Maxcill, et al, M. M.",
+   "grantor": "American Republics Corp",
+   "kind": "Rel. O+G L",
+   "inst_date": "2 18 55",
+   "file_date": "2 25 55",
+   "file_time": "",
+   "book": "26",
+   "page": "65",
+   "remarks": "W1/2 Sec. 15, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Maxcill, et al, M. M.",
+   "grantor": "American Republics Corp",
+   "kind": "Rel. O+G L",
+   "inst_date": "2 18 55",
+   "file_date": "2 26 55",
+   "file_time": "",
+   "book": "26",
+   "page": "68",
+   "remarks": "W1/2 Sec. 15, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Malone, et al, Clarance, M.",
+   "grantor": "Daniel R. Bullard",
+   "kind": "Convey. Assign.",
+   "inst_date": "9 1 53",
+   "file_date": "6 23 55",
+   "file_time": "",
+   "book": "72",
+   "page": "558",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Malone, et al, Clarance, M.",
+   "grantor": "Daniel R. Bullard",
+   "kind": "Convey. Assign.",
+   "inst_date": "9 1 53",
+   "file_date": "7 2 55",
+   "file_time": "",
+   "book": "26",
+   "page": "248",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Manning, et al, J. S.",
+   "grantor": "Skelly Oil Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "4 7 55",
+   "file_date": "7 9 55",
+   "file_time": "",
+   "book": "26",
+   "page": "257",
+   "remarks": "League 252, Ward Co. School land"
+  },
+  {
+   "grantee": "Manning, Elizabeth Ann",
+   "grantor": "Skelly Oil Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "7 25 55",
+   "file_date": "8 19 55",
+   "file_time": "",
+   "book": "27",
+   "page": "16",
+   "remarks": "League 252"
+  },
+  {
+   "grantee": "Mann, B. C.",
+   "grantor": "Standard Oil + Gas Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "11 7 56",
+   "file_date": "12 13 56",
+   "file_time": "",
+   "book": "28",
+   "page": "83",
+   "remarks": "Sec. 26, B-35, T-1S; 650.80 acres"
+  },
+  {
+   "grantee": "Manning, et ux, J. A., Jr.",
+   "grantor": "Harry Billington, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 8 58",
+   "file_date": "3 18 58",
+   "file_time": "",
+   "book": "76",
+   "page": "583",
+   "remarks": "W1/2 Sec. 23, B-36, T-1S"
+  },
+  {
+   "grantee": "Mansfield, Richard H.",
+   "grantor": "Carl E. Siegmund",
+   "kind": "Assign.",
+   "inst_date": "4 30 58",
+   "file_date": "5 5 58",
+   "file_time": "",
+   "book": "77",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, James A.",
+   "grantor": "Veteran's Land Board of Texas",
+   "kind": "Deed",
+   "inst_date": "9 17 58",
+   "file_date": "9 24 58",
+   "file_time": "",
+   "book": "78",
+   "page": "361",
+   "remarks": "pt. League 252, Ward Co. Sch. land; 100.28 acres"
+  },
+  {
+   "grantee": "Manning, et al, J. S.",
+   "grantor": "The Atlantic Refining Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "6 30 59",
+   "file_date": "7 24 59",
+   "file_time": "",
+   "book": "31",
+   "page": "50",
+   "remarks": "pt. W1/2 League 252, Ward Co. Sch. land"
+  },
+  {
+   "grantee": "Mansfield, Richard H.",
+   "grantor": "Carl E. Siegmund",
+   "kind": "Assign.",
+   "inst_date": "6 12 59",
+   "file_date": "8 11 59",
+   "file_time": "",
+   "book": "80",
+   "page": "337",
+   "remarks": "Tolars 22, 23, 24, League 263, Hone Co. Sch. land; 531.36 acres"
+  },
+  {
+   "grantee": "Manning, et ux, J. A., Jr.",
+   "grantor": "Phillips Pet. Co., et al",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 21 59",
+   "file_date": "10 14 59",
+   "file_time": "",
+   "book": "31",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Morrison, E. P.",
+   "grantor": "D. H. Hoover, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 12 61",
+   "file_date": "5 12 61",
+   "file_time": "",
+   "book": "85",
+   "page": "1",
+   "remarks": "NE/4 Sec. 5, B-35, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page 19 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surnames Man-/Mo-. No filing time column. Lower part of page blank. Some readings of handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2387,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

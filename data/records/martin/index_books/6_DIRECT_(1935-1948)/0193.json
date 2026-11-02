@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 193,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "M. C. Gibson",
+   "grantor": "Humble Oil Co.",
+   "kind": "Rel O&G",
+   "inst_date": "3 2 43",
+   "file_date": "2 10 44",
+   "file_time": "",
+   "book": "10",
+   "page": "441",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Calvin B. Jones",
+   "grantor": "Humble Oil and Refining Co.",
+   "kind": "Rel O&L",
+   "inst_date": "3 2 43",
+   "file_date": "2 16 44",
+   "file_time": "",
+   "book": "11",
+   "page": "234",
+   "remarks": "D 1/4 45-36-2-1X"
+  },
+  {
+   "grantee": "Gada Wells",
+   "grantor": "Humble Oil and Refing Co.",
+   "kind": "Rel O&L",
+   "inst_date": "8 1 39",
+   "file_date": "4 6 44",
+   "file_time": "",
+   "book": "8",
+   "page": "170",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Annie Peters Flanagan",
+   "grantor": "Humble Oil & Ref Co.",
+   "kind": "Rel O&G",
+   "inst_date": "1 4 44",
+   "file_date": "4 29 44",
+   "file_time": "",
+   "book": "8",
+   "page": "245",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W. R. Morris",
+   "grantor": "Humble Oil + Ref Co.",
+   "kind": "Rel O&L",
+   "inst_date": "1 24 49",
+   "file_date": "8 11 44",
+   "file_time": "",
+   "book": "9",
+   "page": "362",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "F. A. King",
+   "grantor": "Humble Oil Co.",
+   "kind": "Rel O&L",
+   "inst_date": "8 23 39",
+   "file_date": "9 11 44",
+   "file_time": "",
+   "book": "9",
+   "page": "533",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Sam E. Jones",
+   "grantor": "Humble Oil Co.",
+   "kind": "Rel O&L",
+   "inst_date": "1 17 40",
+   "file_date": "10 3 44",
+   "file_time": "",
+   "book": "10",
+   "page": "543",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "H. L. McKaskle",
+   "grantor": "Humble Oil Co.",
+   "kind": "Rel O&L",
+   "inst_date": "12 6 45",
+   "file_date": "3 8 45",
+   "file_time": "",
+   "book": "11",
+   "page": "305",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "F. R. King",
+   "grantor": "Humble Oil & Refg. Co.",
+   "kind": "Rel O&L",
+   "inst_date": "2 17 45",
+   "file_date": "8 2 45",
+   "file_time": "",
+   "book": "11",
+   "page": "358",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. R. Dale, et ux",
+   "grantor": "Humble Oil & Ref. Co.",
+   "kind": "Rel O&L",
+   "inst_date": "1 20 39",
+   "file_date": "10 8 45",
+   "file_time": "",
+   "book": "12",
+   "page": "373",
+   "remarks": "205a. E 1/2 Sec 23-Blk 36 Twp. 1-S."
+  },
+  {
+   "grantee": "Mrs. Hillie Graham",
+   "grantor": "Humble Oil + Ref. Co.",
+   "kind": "Rel O&L",
+   "inst_date": "1 17 40",
+   "file_date": "10 20 45",
+   "file_time": "",
+   "book": "11",
+   "page": "395",
+   "remarks": "SW 1/4 Sec 17 + N W 1/4 Sec 20-Blk 36-1-S"
+  },
+  {
+   "grantee": "F. A. Lane et ux",
+   "grantor": "Humble Oil & Ref Co.",
+   "kind": "Rel O&L",
+   "inst_date": "11 13 45",
+   "file_date": "11 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "268",
+   "remarks": "S/2 Sec 14 T-3-N T&P"
+  }
+ ],
+ "notes": "Page 38, General Index to Deeds\u2014Grantors\u2014Martin County, Texas. All entries are Humble Oil grantors; the rest of the page is blank. Some dates and numbers are hard to read, and the date of instrument and date of filing are stacked in a single column, so the assignment is approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1337,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

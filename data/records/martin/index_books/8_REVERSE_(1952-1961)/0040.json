@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 40,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brumley, et ux Charles W.",
+   "grantor": "Norman P. Mason, Federal Housing Commissioner",
+   "kind": "Deed",
+   "inst_date": "9 28 55",
+   "file_date": "10 4 55",
+   "file_time": "",
+   "book": "73",
+   "page": "137",
+   "remarks": "Lot 8, B-1, Clardy Addn."
+  },
+  {
+   "grantee": "Brunson, et al Stanton",
+   "grantor": "Pan American Prod. Co.",
+   "kind": "Unitization Agmt",
+   "inst_date": "6 8 56",
+   "file_date": "8 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brunson, et al Stanton",
+   "grantor": "Pan American Prod. Co.",
+   "kind": "Unitization Agmt",
+   "inst_date": "6 8 56",
+   "file_date": "8 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruner, Fred",
+   "grantor": "Jerome S. Ragsdale",
+   "kind": "Roy. D.",
+   "inst_date": "1 15 60",
+   "file_date": "1 17 60",
+   "file_time": "",
+   "book": "81",
+   "page": "276",
+   "remarks": "E/2 Sec. 40, B-37, T-1N, 5 acres"
+  },
+  {
+   "grantee": "Bruner, Shirley Laverne",
+   "grantor": "Donna Sawyer, et vir",
+   "kind": "Min. D.",
+   "inst_date": "5 16 60",
+   "file_date": "6 21 60",
+   "file_time": "",
+   "book": "82",
+   "page": "410",
+   "remarks": "S/2 Sec. 46, B-36, T-2N"
+  },
+  {
+   "grantee": "Bruce, et al M.C. Ind. + surviving community",
+   "grantor": "Humble Oil + Refining Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 20 61",
+   "file_time": "",
+   "book": "36",
+   "page": "2",
+   "remarks": "(See Vol. 22, Page 139)"
+  },
+  {
+   "grantee": "Bruce, E.L. + S.P., Jr.",
+   "grantor": "M.C. Bruce, et al",
+   "kind": "Power Atty.",
+   "inst_date": "11 3 61",
+   "file_date": "11 22 61",
+   "file_time": "",
+   "book": "36",
+   "page": "568",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 35, Martin County Texas Reverse General Index to Deeds. Handwriting is hard to read; some entries are uncertain. Ditto marks expanded on row 3.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 838,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

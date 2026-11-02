@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 127,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mobil-Germania Spraberry Royalty Unit",
+   "grantor": "Fadrique, et al, Loyd P., trustee",
+   "kind": "Join. to Unit Agree.",
+   "inst_date": "2 20 70",
+   "file_date": "5 7 70",
+   "file_time": "",
+   "book": "126",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymond J. St. Germain, Jr., et al",
+   "grantor": "Fadrique, et al, Lloyd P., Indiv. & Trustee",
+   "kind": "Convey.",
+   "inst_date": "10 25 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trust for Raymond J. St. Germain, Jr., et al",
+   "grantor": "Fadrique, et al, Beverly Jeanne, Raymond J. St. Germain",
+   "kind": "Convey.",
+   "inst_date": "10 25 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymond J. St. Germain, Jr., et al",
+   "grantor": "Fadrique, et al, Trust, by Trustee",
+   "kind": "Convey.",
+   "inst_date": "10 25 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymond J. St. Germain, Jr., et al",
+   "grantor": "Fadrique, et al, Beverly Jeanne, Indiv. Trustee",
+   "kind": "Convey.",
+   "inst_date": "10 25 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "235",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 13 of Direct General Index to Deeds, Martin County, Texas. Cotco Universal Index. Headings include Description of Land, No. of Acres, which are blank except 'See Record'. Rest of page blank. The 2nd and 3rd grantor given-name cells are partly overlapping handwriting, so the readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 712,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

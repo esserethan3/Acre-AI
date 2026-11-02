@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 28,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bentley, J. J.",
+   "grantor": "W. L. Neil, et al",
+   "kind": "Rd. V. L.",
+   "inst_date": "4 27 61",
+   "file_date": "4 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "554",
+   "remarks": "N S? of SE/4 ? T-1N"
+  },
+  {
+   "grantee": "Bentley, E. C.",
+   "grantor": "Jack Turner, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 15 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "86",
+   "page": "572",
+   "remarks": "Sec. 22, B-36, T-1S; 1 acre or lot"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', handwritten page number 19 at top left. Only two entries; the rest is blank. The description of the first entry is partly illegible, with some words written over. The kind of instrument on the first line is uncertain. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 332,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

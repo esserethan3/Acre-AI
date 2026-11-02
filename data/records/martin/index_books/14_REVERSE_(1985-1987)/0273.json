@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 273,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mansjil, etal Dorthy N.",
+   "grantor": "Mineral Development Inc",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "3 20 85",
+   "file_date": "3 25 85",
+   "file_time": "",
+   "book": "253",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mansjil, etal Nolan E.",
+   "grantor": "Mineral Development Inc",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "3 20 85",
+   "file_date": "3 25 85",
+   "file_time": "",
+   "book": "253",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mansjil, etal N.P.",
+   "grantor": "Mineral Development Inc",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "3 20 85",
+   "file_date": "3 25 85",
+   "file_time": "",
+   "book": "253",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mann, etal Grace M.",
+   "grantor": "Amoco Production Co etal",
+   "kind": "Rel of OG&ML",
+   "inst_date": "3 25 85",
+   "file_date": "3 29 85",
+   "file_time": "",
+   "book": "253",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mammel, etal Carl",
+   "grantor": "Citation Oil & Gas Corp.",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "5 1 85",
+   "file_date": "5 24 85",
+   "file_time": "",
+   "book": "257",
+   "page": "174",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manulik, etal Matt",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "Assign",
+   "inst_date": "6 24 85",
+   "file_date": "7 18 85",
+   "file_time": "",
+   "book": "259",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mammel, etal Carl G.",
+   "grantor": "Citation Oil & Gas Corp.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "8 25 85",
+   "file_date": "9 5 85",
+   "file_time": "",
+   "book": "262",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mammel, etal Carl",
+   "grantor": "Citation Oil + Gas Corp",
+   "kind": "Partial assign OG&L",
+   "inst_date": "11 22 85",
+   "file_date": "12 20 85",
+   "file_time": "",
+   "book": "266",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mammel, etal Carl G.",
+   "grantor": "Citation Oil + Gas Corp",
+   "kind": "Partial assign OG&L",
+   "inst_date": "11 22 85",
+   "file_date": "12 20 85",
+   "file_time": "",
+   "book": "266",
+   "page": "706",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manulik, etal Matt",
+   "grantor": "Discovery operating, Inc",
+   "kind": "Assign",
+   "inst_date": "11 22 85",
+   "file_date": "12 24 85",
+   "file_time": "",
+   "book": "267",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mann, Robert",
+   "grantor": "Kothco Operating Co. Inc",
+   "kind": "Assign OG&ML",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "269",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mansill, Don",
+   "grantor": "Kothco Operating Co. Inc",
+   "kind": "Assign OG&ML",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "269",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manulik, etal Matthew C.",
+   "grantor": "Discovery Operating Inc",
+   "kind": "Assign",
+   "inst_date": "5 5 86",
+   "file_date": "5 7 86",
+   "file_time": "",
+   "book": "272",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mann, Helene Files, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "4 2 86",
+   "file_date": "2 13 87",
+   "file_time": "",
+   "book": "282",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mapp, W. E., Sr., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "C/C Probate Proceedings with Letters Testamentary & Death Cert Attached",
+   "inst_date": "5 20 87",
+   "file_date": "5 27 87",
+   "file_time": "",
+   "book": "285",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maney, Elizabeth A.",
+   "grantor": "David Fred Long, etal",
+   "kind": "W.D.",
+   "inst_date": "6 2 87",
+   "file_date": "6 15 87",
+   "file_time": "",
+   "book": "285",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mann, etal Grace M.",
+   "grantor": "Grace M. Mann, etal",
+   "kind": "amend of O&GL",
+   "inst_date": "3 27 87",
+   "file_date": "9 9 87",
+   "file_time": "",
+   "book": "288",
+   "page": "197",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19 of Reverse General Index to Deeds, Martin County, Texas. Printed form has no hour/min columns. The 'See Record' entries sit in the description column; I put them in remarks. Handwriting is partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1786,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

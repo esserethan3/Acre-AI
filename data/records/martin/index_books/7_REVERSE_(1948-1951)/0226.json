@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 226,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pinkston, et ux, John",
+   "grantor": "C. M. Houston, et ux",
+   "kind": "W. D.",
+   "inst_date": "2 11 50",
+   "file_date": "2 15 50",
+   "file_time": "",
+   "book": "57",
+   "page": "362",
+   "remarks": "Pt. of Sec. 14, Blk 36, T-1-S, 140' x 120'; Stanton"
+  },
+  {
+   "grantee": "Pinkerton, W. L.",
+   "grantor": "John Atchison",
+   "kind": "Rel J.V.L.",
+   "inst_date": "9 2 50",
+   "file_date": "9 5 50",
+   "file_time": "",
+   "book": "59",
+   "page": "163",
+   "remarks": "S/2 of Lot 7, all Lot 8, N/2 of Lot 9, B 'C', N/Stanton"
+  },
+  {
+   "grantee": "Pinkston, Jack",
+   "grantor": "L. A. Odom",
+   "kind": "Cert of Judgment",
+   "inst_date": "1 29 49",
+   "file_date": "9 25 50",
+   "file_time": "",
+   "book": "59",
+   "page": "250",
+   "remarks": ""
+  },
+  {
+   "grantee": "Pinkerton, Elizabeth Ann",
+   "grantor": "W. L. Pinkerton",
+   "kind": "W. D.",
+   "inst_date": "8 9 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "359",
+   "remarks": "Lots 8, 9 & 10, B-44, Stanton"
+  },
+  {
+   "grantee": "Pinkerton, et ux, Henry",
+   "grantor": "R. T. Blair",
+   "kind": "W.D.",
+   "inst_date": "7 30 51",
+   "file_date": "8 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "409",
+   "remarks": "Lot 11, B-65, Stanton; Pt of"
+  },
+  {
+   "grantee": "Pinkston, J. H.",
+   "grantor": "J. S. Manning Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "9 6 51",
+   "file_date": "9 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "101",
+   "remarks": "SW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Pendleton, Hunter",
+   "grantor": "J. D. McCreless",
+   "kind": "Roy D",
+   "inst_date": "9 12 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "241",
+   "remarks": "Sec 15, B-37, T-1S"
+  },
+  {
+   "grantee": "Pinkston, C. M.",
+   "grantor": "D. B. Wyatt, et ux",
+   "kind": "W. D.",
+   "inst_date": "11 14 51",
+   "file_date": "11 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "303",
+   "remarks": "Lot 6, B-4, Ridglea Addn"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 73. Columns include Description of Land and No. of Acres or Lot or Blk; no time columns. Handwritten, Pinkston/Pinkerton surnames.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 990,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

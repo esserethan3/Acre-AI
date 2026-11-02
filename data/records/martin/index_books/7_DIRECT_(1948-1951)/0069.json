@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 69,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John M. Fitzgerald",
+   "grantor": "Davison, Leland",
+   "kind": "Mineral D",
+   "inst_date": "9 27 51",
+   "file_date": "10 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "272",
+   "remarks": "NE/4, Sec. 45, Blk. 36, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Darby & Bathwell, Inc",
+   "grantor": "Darby, J. T.",
+   "kind": "Assign. c/r",
+   "inst_date": "12 30 50",
+   "file_date": "11 21 51",
+   "file_time": "",
+   "book": "23",
+   "page": "326",
+   "remarks": "SE/4, Sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "Davenport, A. Re: #378",
+   "kind": "Judgment",
+   "inst_date": "12 13 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "346",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 63. Heading: Direct General Index to Deeds, Martin County, Texas. Only three lines are filled in; the rest of the page is blank. The grantor on line 3 is read as 'Davenport' with given name 'A. Re: #378', and the kind on line 1 ('Mineral D') is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 440,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

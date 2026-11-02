@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 249,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Lambert, B. H.",
+   "kind": "Easement",
+   "inst_date": "11 25 68",
+   "file_date": "1 6 69",
+   "file_time": "",
+   "book": "118",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Delton L. Chesser, et ux",
+   "grantor": "Lamar, Emma Lee",
+   "kind": "W.D.",
+   "inst_date": "10 22 69",
+   "file_date": "11 3 69",
+   "file_time": "",
+   "book": "122",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sid Lacy, et ux",
+   "grantor": "Lacy, Est of Jim, decd by Exfx.",
+   "kind": "W.D.",
+   "inst_date": "1 27 70",
+   "file_date": "1 28 70",
+   "file_time": "",
+   "book": "123",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sid Lacy, et ux",
+   "grantor": "Lacy, et al, Est of Jim, dec'd.",
+   "kind": "M.D.",
+   "inst_date": "2 4 70",
+   "file_date": "2 18 70",
+   "file_time": "",
+   "book": "124",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sid Lacy, et ux",
+   "grantor": "Lacy, et al, Harvey",
+   "kind": "M.D.",
+   "inst_date": "2 4 70",
+   "file_date": "2 18 70",
+   "file_time": "",
+   "book": "124",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sid Lacy, et ux",
+   "grantor": "Lacy, et al, John",
+   "kind": "M.D.",
+   "inst_date": "2 4 70",
+   "file_date": "2 18 70",
+   "file_time": "",
+   "book": "124",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sid Lacy, et ux",
+   "grantor": "Lacy, et al, H. C.",
+   "kind": "Conveyed By",
+   "inst_date": "12 16 69",
+   "file_date": "2 19 70",
+   "file_time": "",
+   "book": "124",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wallace McDaniel, Trustee",
+   "grantor": "Lacy, et al, James W.",
+   "kind": "Conveyed By",
+   "inst_date": "12 16 69",
+   "file_date": "2 19 70",
+   "file_time": "",
+   "book": "124",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pee Woodard",
+   "grantor": "Lacy, et ux, Sid",
+   "kind": "O&G M L",
+   "inst_date": "3 3 70",
+   "file_date": "5 5 70",
+   "file_time": "",
+   "book": "126",
+   "page": "206",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale Investment Co.",
+   "grantor": "Lamar, et al, Est. of J. S., decd by Exfx.",
+   "kind": "Ratif.",
+   "inst_date": "7 29 70",
+   "file_date": "9 1 70",
+   "file_time": "",
+   "book": "129",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd D. Martin",
+   "grantor": "Lacy, et ux, Sid",
+   "kind": "Royalty Deed",
+   "inst_date": "11 24 70",
+   "file_date": "11 24 70",
+   "file_time": "",
+   "book": "131",
+   "page": "52",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corporation",
+   "grantor": "Lacy, Sid",
+   "kind": "Easement",
+   "inst_date": "9 29 71",
+   "file_date": "10 12 71",
+   "file_time": "",
+   "book": "139",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Lacy, Sid",
+   "kind": "Easement",
+   "inst_date": "4 29 71",
+   "file_date": "11 9 71",
+   "file_time": "",
+   "book": "140",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Lamb, Betty, deceased",
+   "kind": "Cf. Probate Proceeding",
+   "inst_date": "2 22 72",
+   "file_date": "3 13 72",
+   "file_time": "",
+   "book": "142",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Lambert, B. H.",
+   "kind": "R/W Grant",
+   "inst_date": "8 14 72",
+   "file_date": "8 25 72",
+   "file_time": "",
+   "book": "144",
+   "page": "857",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Gonzales, Jr.",
+   "grantor": "Laird, et al, James C.",
+   "kind": "W.D.",
+   "inst_date": "9 22 72",
+   "file_date": "10 23 72",
+   "file_time": "",
+   "book": "145",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Gonzales, Jr.",
+   "grantor": "Laird, et al, William V.",
+   "kind": "W.D.",
+   "inst_date": "9 22 72",
+   "file_date": "10 23 72",
+   "file_time": "",
+   "book": "145",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Gonzales, Jr.",
+   "grantor": "Laird, et al, Edward Don",
+   "kind": "W.D.",
+   "inst_date": "9 22 72",
+   "file_date": "10 23 72",
+   "file_time": "",
+   "book": "145",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd Martin, et ux",
+   "grantor": "Lacy, dec'd, Sid",
+   "kind": "W.D.",
+   "inst_date": "3 28 73",
+   "file_date": "4 18 73",
+   "file_time": "",
+   "book": "147",
+   "page": "801",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor entries Lamb\u2013Lacy range. No struck-through lines. Handwritten; some readings uncertain. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1931,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

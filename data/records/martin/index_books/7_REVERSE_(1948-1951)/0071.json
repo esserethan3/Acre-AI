@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 71,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Donelson, J. D.",
+   "grantor": "W. J. Thames",
+   "kind": "2.C.D",
+   "inst_date": "3 11 48",
+   "file_date": "3 17 48",
+   "file_time": "",
+   "book": "54",
+   "page": "371",
+   "remarks": "N/2 Sec 11, Blk 35, T-2-N"
+  },
+  {
+   "grantee": "Donham, et ux, C. H.",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "7 18 49",
+   "file_date": "8 1 49",
+   "file_time": "",
+   "book": "16",
+   "page": "493",
+   "remarks": "N/2 Sec. 33, B-35, T-3-N"
+  },
+  {
+   "grantee": "Donham, et ux, C. H.",
+   "grantor": "Fed. Land Bank",
+   "kind": "Rel-D/T",
+   "inst_date": "11 23 49",
+   "file_date": "12 8 49",
+   "file_time": "",
+   "book": "24 D/T",
+   "page": "375",
+   "remarks": ""
+  },
+  {
+   "grantee": "Donahue, A. L.",
+   "grantor": "M. C. Lindsey, et ux",
+   "kind": "Roy D.",
+   "inst_date": "10 31 50",
+   "file_date": "11 8 50",
+   "file_time": "",
+   "book": "60",
+   "page": "87",
+   "remarks": "League 258, Briscoe Co. School Ld., S/2 220 ac of"
+  },
+  {
+   "grantee": "Doern, Eleanor Derrick",
+   "grantor": "H. M. Zimmerman, et ux",
+   "kind": "Roy D.",
+   "inst_date": "11 2 50",
+   "file_date": "11 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "548",
+   "remarks": "Sec 31, B-36, T-1N"
+  },
+  {
+   "grantee": "Donelson, R. L.",
+   "grantor": "Jim Tom, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 27 51",
+   "file_date": "3 28 51",
+   "file_time": "",
+   "book": "62",
+   "page": "19",
+   "remarks": "E/2 B-7, First Addn, Stanton"
+  },
+  {
+   "grantee": "Doheny, Patrick A.",
+   "grantor": "Tulane Gordon",
+   "kind": "Assign.",
+   "inst_date": "11 28 50",
+   "file_date": "4 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "160",
+   "remarks": "SE/4 & W/2 of Sec 39, B-36, T-4N"
+  },
+  {
+   "grantee": "Donelson, R. L.",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "5 14 51",
+   "file_date": "6 4 51",
+   "file_time": "",
+   "book": "62",
+   "page": "411",
+   "remarks": "E/2 of Lot 47, B-73, Evergreen Cem."
+  },
+  {
+   "grantee": "Doheny, etal, Patrick A.",
+   "grantor": "Tulane Gordon",
+   "kind": "Assign.",
+   "inst_date": "11 28 50",
+   "file_date": "6 22 51",
+   "file_time": "",
+   "book": "23",
+   "page": "77",
+   "remarks": "SW/4 & W/2 of E/2, Sec 47, B-36, T-4N"
+  },
+  {
+   "grantee": "Doheny, etal, Patrick",
+   "grantor": "Tulane Gordon",
+   "kind": "Assign.",
+   "inst_date": "11 28 50",
+   "file_date": "7 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "465",
+   "remarks": "NW/4 of NE/4 of Sec. 1, B-35, T-2-N"
+  },
+  {
+   "grantee": "Doggett, et ux, James R.",
+   "grantor": "Edward H. Suggs, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 7 51",
+   "file_date": "10 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "492",
+   "remarks": "Pt of E of SE/4, Sec 15, B-36, T-1S; N/2 tract 15, 3/2 tract 15 out of E. part of"
+  },
+  {
+   "grantee": "Doggett, et ux, James R.",
+   "grantor": "L. C. Hale, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 22 51",
+   "file_date": "10 23 51",
+   "file_time": "",
+   "book": "64",
+   "page": "255",
+   "remarks": "SE/4, Sec. 15, B-36, T-1-S"
+  }
+ ],
+ "notes": "Page 69, Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name in separate columns. Remaining lines blank. Scan has punch-hole marks and noise.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1450,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

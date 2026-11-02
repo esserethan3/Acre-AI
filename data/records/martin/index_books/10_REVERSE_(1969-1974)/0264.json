@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 264,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mitchell, et ux, Myrl D.",
+   "grantor": "Edgar Standefer, et ux",
+   "kind": "M.D.",
+   "inst_date": "6 4 73",
+   "file_date": "7 18 73",
+   "file_time": "",
+   "book": "148",
+   "page": "859",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et ux, Myrl D.",
+   "grantor": "Lenorah Gin Co.",
+   "kind": "W.D.",
+   "inst_date": "6 4 73",
+   "file_date": "7 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "863",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, Bascom L., Peters",
+   "grantor": "Cal-Mon Oil Company",
+   "kind": "Assign. D.L.",
+   "inst_date": "7 9 73",
+   "file_date": "7 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "883",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, Myrl D.",
+   "grantor": "Claude N. Nowlin, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 25 73",
+   "file_date": "10 30 73",
+   "file_time": "",
+   "book": "150",
+   "page": "205",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 43. Grantee is split into Surname and Given Name columns. The 'Description of Land' column contains 'See Record' for each entry; the acres column is blank. The rest of the page is empty. Some handwriting is uncertain (e.g. 'Peters', 'Standefer', 'Lenorah').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 546,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

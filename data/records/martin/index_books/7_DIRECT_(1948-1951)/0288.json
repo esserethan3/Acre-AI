@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 288,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. R. Singleton, et ux",
+   "grantor": "Teague, George W.",
+   "kind": "Extension Agreement",
+   "inst_date": "11 27 48",
+   "file_date": "12 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "401",
+   "remarks": "2 tracts (See Record), Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Texas Gulf Producing Co.",
+   "grantor": "Teague, et ux, George W.",
+   "kind": "O,G+M L.",
+   "inst_date": "12 17 48",
+   "file_date": "3 4 49",
+   "file_time": "",
+   "book": "15",
+   "page": "603",
+   "remarks": "Labor 24, League 260; 177.12 acres"
+  },
+  {
+   "grantee": "Dr. G. T. Hall",
+   "grantor": "Teague, et ux, G. W.",
+   "kind": "\"",
+   "inst_date": "11 26 49",
+   "file_date": "12 15 49",
+   "file_time": "",
+   "book": "17",
+   "page": "200",
+   "remarks": "Labor 25, League 260, Borden Co. Sch. Ld.; 178.48 acres"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Teague, et ux, N. B.",
+   "kind": "\"",
+   "inst_date": "8 22 49",
+   "file_date": "12 27 49",
+   "file_time": "",
+   "book": "17",
+   "page": "211",
+   "remarks": "S/2 Lab. 1, S/2 Lab. 10, N W/2 Lab. 22, Leg. 260, Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Teague, et ux, G. W.",
+   "kind": "\"",
+   "inst_date": "8 22 49",
+   "file_date": "12 27 49",
+   "file_time": "",
+   "book": "17",
+   "page": "215",
+   "remarks": "All Labors 8, 15, 17, 18, 19, Leag. 260 and W/2 Lab. 24, Leg. 259, Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "L. R. Cobb",
+   "grantor": "Teague, et ux, G. W.",
+   "kind": "\"",
+   "inst_date": "10 19 49",
+   "file_date": "12 30 49",
+   "file_time": "",
+   "book": "17",
+   "page": "220",
+   "remarks": "W/2 Labor 24, Leg. 259, Borden Co. Sch. Land; 88.56 acres"
+  },
+  {
+   "grantee": "Ben Brown",
+   "grantor": "Teaff, et ux, E. B.",
+   "kind": "W.D.",
+   "inst_date": "7 13 50",
+   "file_date": "7 16 50",
+   "file_time": "",
+   "book": "57",
+   "page": "363",
+   "remarks": "W/100 of SW/4 of Sec. 9, B-34, T-?N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Teague, G. W.",
+   "kind": "R/W D.",
+   "inst_date": "9 1 50",
+   "file_date": "9 2 50",
+   "file_time": "",
+   "book": "59",
+   "page": "161",
+   "remarks": "Labor 24 & 25, Leag. 260, Borden Co. School Land"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Teague, et ux, N. B.",
+   "kind": "R/W D.",
+   "inst_date": "9 23 50",
+   "file_date": "9 26 50",
+   "file_time": "",
+   "book": "59",
+   "page": "260",
+   "remarks": "Labor 22, Leag. 260, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "J. W. Greene",
+   "grantor": "Teague, G. W.",
+   "kind": "O,G+M L.",
+   "inst_date": "2 28 51",
+   "file_date": "4 10 51",
+   "file_time": "",
+   "book": "21",
+   "page": "419",
+   "remarks": "Labor 14, Leag. 260, Borden Co. Sch. Land; Pt of Labors 1, 10 & 22"
+  },
+  {
+   "grantee": "J. W. Greene",
+   "grantor": "Teague, et ux, N. B.",
+   "kind": "O,G+M L.",
+   "inst_date": "2 28 51",
+   "file_date": "4 10 51",
+   "file_time": "",
+   "book": "22",
+   "page": "132",
+   "remarks": "Leag. 260, Borden Co. Sch. Ld."
+  }
+ ],
+ "notes": "Page 29 of Direct General Index to Deeds, Martin County, Texas (Cott Index). Grantor Teague entries. No filing time column; no struck lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1406,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 221,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Margaret Mundlsck",
+   "grantor": "Mundlsck, Leo",
+   "kind": "O/c D",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "125",
+   "remarks": "S/2 SE/4 Sec 1, Blk 36, Twp 1-S0"
+  },
+  {
+   "grantee": "Margaret Mundlsck",
+   "grantor": "Mundlsck, Joseph",
+   "kind": "O/c D",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "125-6",
+   "remarks": "S/2 SE/4 Sec, Blk 36, 1-S0"
+  },
+  {
+   "grantee": "Margaret Mundlsck",
+   "grantor": "Mundlsck, Janice R.",
+   "kind": "O/c D",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "126-7",
+   "remarks": "S/2 SE/4 Sec, Blk 36, Twp 1-S0"
+  },
+  {
+   "grantee": "Margaret Mundlsck",
+   "grantor": "Mundlsck, Albert J.",
+   "kind": "O/c D",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "128-9",
+   "remarks": "S/2 SE/4 Sec, Blk 36, Twp 1-S0"
+  },
+  {
+   "grantee": "Margaret Mundlsck",
+   "grantor": "Mundlsck, Joseph",
+   "kind": "O/c D",
+   "inst_date": "8 7 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "130-31",
+   "remarks": "S/2 SE/4 Sec, Blk 36, Twp 1-S0"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Moore, G. W. et al",
+   "kind": "Affi",
+   "inst_date": "9 20 47",
+   "file_date": "9 29 47",
+   "file_time": "",
+   "book": "54",
+   "page": "117",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mrs Lillie B. Hawarch",
+   "grantor": "Marrow, et ux",
+   "kind": "W D",
+   "inst_date": "7 11 47",
+   "file_date": "10 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "141-2",
+   "remarks": "Lots 11 & 12 Blk 11, Acreage"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Morrison, H. P.",
+   "kind": "Affid",
+   "inst_date": "10 31 47",
+   "file_date": "12 5 47",
+   "file_time": "",
+   "book": "54",
+   "page": "208-10",
+   "remarks": "N/2 Sec 21, Blk 35, T-3-N"
+  },
+  {
+   "grantee": "E. M. Frazier",
+   "grantor": "Morrison, H. P.",
+   "kind": "Ox GL",
+   "inst_date": "10 16 47",
+   "file_date": "10 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "284-7",
+   "remarks": "N/2 Sec 21, Blk 35, T-3-N"
+  }
+ ],
+ "notes": "Page numbered 12, General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Handwritten, hard to read; surnames of first five rows uncertain (Mundlsck). Row 7 has '70 S.' in the given-names column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1096,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

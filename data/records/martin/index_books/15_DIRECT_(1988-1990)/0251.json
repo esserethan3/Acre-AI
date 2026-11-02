@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 251,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Narette?, Mary Margaret",
+   "surname": "Narette?",
+   "given": "Mary Margaret",
+   "grantee": "Beach Exploration, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. Int. O+GL",
+   "inst_date": "12 8 87",
+   "file_date": "3 21 88",
+   "book": "294",
+   "page": "691"
+  },
+  {
+   "grantor": "Nancy, Sandra Sue (In Re: Est. of Doris Nell Evans, Dec'd)",
+   "surname": "Nancy",
+   "given": "Sandra Sue (In Re: Est. of Doris Nell Evans, Dec'd)",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Affid. of Heirship",
+   "inst_date": "10 13 88",
+   "file_date": "10 26 88",
+   "book": "302",
+   "page": "587"
+  },
+  {
+   "grantor": "Nall, Teri, aka Terri Nall",
+   "surname": "Nall",
+   "given": "Teri, aka Terri Nall",
+   "grantee": "J. Mike Caudle",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral Deed",
+   "inst_date": "3 14 90",
+   "file_date": "5 1 90",
+   "book": "319",
+   "page": "477"
+  }
+ ],
+ "notes": "N tab (Na-), first page; one row (NCNB Texas National Bank, Trustee, et al / E.D.D.R. Joint Venture 305/119) struck through, not carried; rest blank"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 457,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young Oil Corp.",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Assign",
+   "inst_date": "9 1 70",
+   "file_date": "10 1 70",
+   "file_time": "",
+   "book": "129",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young Oil Corp.",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "9 15 70",
+   "file_date": "11 4 70",
+   "file_time": "",
+   "book": "130",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young Oil Corp.",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "11 8 70",
+   "file_date": "1 27 71",
+   "file_time": "",
+   "book": "132",
+   "page": "506",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young Oil Corp.",
+   "grantor": "Collier Diamond C Oils Inc",
+   "kind": "Assign",
+   "inst_date": "4 27 71",
+   "file_date": "4 28 71",
+   "file_time": "",
+   "book": "135",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young Oil Corp.",
+   "grantor": "Collier Diamond C Oils, Inc.",
+   "kind": "Assign",
+   "inst_date": "5 24 71",
+   "file_date": "5 25 71",
+   "file_time": "",
+   "book": "136",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V, Ltd, a N M Limited Partnership, et al",
+   "grantor": "Minerals Ltd., et al",
+   "kind": "Assign",
+   "inst_date": "2 3 72",
+   "file_date": "3 1 72",
+   "file_time": "",
+   "book": "142",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young Oil Corp, et al",
+   "grantor": "Collier Diamond C Oils, Inc, et al",
+   "kind": "Assign",
+   "inst_date": "5 19 72",
+   "file_date": "5 25 72",
+   "file_time": "",
+   "book": "143",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd a Limited Partnership, et al",
+   "grantor": "Minerals, Ltd., et al",
+   "kind": "Agree.",
+   "inst_date": "4 4 72",
+   "file_date": "5 25 72",
+   "file_time": "",
+   "book": "143",
+   "page": "704",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd., et al",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Assign",
+   "inst_date": "4 7 72",
+   "file_date": "6 9 72",
+   "file_time": "",
+   "book": "143",
+   "page": "939",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V LTD, et al",
+   "grantor": "Minerals LTD, et al",
+   "kind": "Unitiz. Agree.",
+   "inst_date": "6 14 72",
+   "file_date": "6 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V, Ltd, et al",
+   "grantor": "Henry & Landenberger, Inc.",
+   "kind": "Unitiz. Agree.",
+   "inst_date": "6 14 72",
+   "file_date": "6 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V, Ltd., et al",
+   "grantor": "Del Mar Petroleum, Inc., et al",
+   "kind": "Unitiz. Agree.",
+   "inst_date": "6 14 72",
+   "file_date": "6 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd. et al",
+   "grantor": "Minerals Ltd, et al",
+   "kind": "Assign Int.",
+   "inst_date": "7 17 72",
+   "file_date": "7 20 72",
+   "file_time": "",
+   "book": "144",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V, Ltd, et al",
+   "grantor": "Minerals, Ltd, et al",
+   "kind": "Assign",
+   "inst_date": "7 17 72",
+   "file_date": "7 21 72",
+   "file_time": "",
+   "book": "144",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd, et al",
+   "grantor": "Hanover Planning Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "7 18 72",
+   "file_date": "7 21 72",
+   "file_time": "",
+   "book": "144",
+   "page": "474",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd, et al",
+   "grantor": "Hanover Planning Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "7 18 72",
+   "file_date": "8 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd., et al",
+   "grantor": "Henry & Landenberger, Inc.",
+   "kind": "Assign.",
+   "inst_date": "9 29 72",
+   "file_date": "10 13 72",
+   "file_time": "",
+   "book": "145",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V LTD Account # 09 021 2",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Assign",
+   "inst_date": "5 1 73",
+   "file_date": "5 25 73",
+   "file_time": "",
+   "book": "148",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd, Account # 09-021-2, et al",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Partial Assign.",
+   "inst_date": "8 1 73",
+   "file_date": "9 12 73",
+   "file_time": "",
+   "book": "149",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd., et al",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Correction Assign.",
+   "inst_date": "10 15 73",
+   "file_date": "10 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd, et al",
+   "grantor": "Minerals Ltd, et al",
+   "kind": "Assign",
+   "inst_date": "6 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X V Ltd, et al",
+   "grantor": "Henry & Landenberger, Inc.",
+   "kind": "Assign",
+   "inst_date": "12 1 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "877",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87, Reverse General Index to Deeds, Martin County, Texas (Cotton Universal Index). Top row of ditto marks is a header filler line. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Grantee initial 'X V' is read from handwriting and may be 'V V' or 'XV'. Some book/page numbers are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2293,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017YSpuFJPC77U1UPb4Ybh1B"
+ },
+ "read": "2026-10-15 14:52"
+}

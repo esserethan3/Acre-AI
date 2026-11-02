@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 214,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Douglas H. Christensen, et al",
+   "grantor": "Jochum, et al, Jochum, Trustee",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 24 87",
+   "file_date": "10 12 87",
+   "file_time": "",
+   "book": "289",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.C. Kimball",
+   "grantor": "Johnson, Foy Thrantham",
+   "kind": "D of T",
+   "inst_date": "9 21 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mattix Corp.",
+   "grantor": "Johnson, Dennis K.",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 27 87",
+   "file_date": "10 29 87",
+   "file_time": "",
+   "book": "289",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jade Corporation",
+   "grantor": "Jones, et al, Guilford L., Trustee",
+   "kind": "O+G L",
+   "inst_date": "10 2 87",
+   "file_date": "10 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Billingsley",
+   "grantor": "Johnson, S. D. Jr.",
+   "kind": "Rel Lien",
+   "inst_date": "3 24 87",
+   "file_date": "11 6 87",
+   "file_time": "",
+   "book": "290",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard L. Jones, Jr.",
+   "grantor": "Jones, et al, Katherine H.",
+   "kind": "Deed",
+   "inst_date": "10 1 87",
+   "file_date": "11 20 87",
+   "file_time": "",
+   "book": "290",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard L. Jones, Jr.",
+   "grantor": "Jones, et al, Richard L., Jr.",
+   "kind": "Deed",
+   "inst_date": "10 1 87",
+   "file_date": "11 20 87",
+   "file_time": "",
+   "book": "290",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker Parsley Petroleum Co., et al",
+   "grantor": "Jochum, et al, Julianne E., Trustee",
+   "kind": "O&G L Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enron Gas Processing Co.",
+   "grantor": "Johnson, et al, Monta",
+   "kind": "Pipeline Easement",
+   "inst_date": "9 22 87",
+   "file_date": "12 10 87",
+   "file_time": "",
+   "book": "291",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners, L.P., et al",
+   "grantor": "Johnston, et al, Carolyn",
+   "kind": "Assign. & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners, L.P., et al",
+   "grantor": "Johnston, et al, Perry",
+   "kind": "Assign. & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carolyn Perkins Shimer Merritt, Trustee, et al",
+   "grantor": "Jones, et al, Joseph B., Trustee",
+   "kind": "?",
+   "inst_date": "10 26 87",
+   "file_date": "12 18 87",
+   "file_time": "",
+   "book": "292",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Grothe, et ux",
+   "grantor": "Johnson, Evelyn",
+   "kind": "Roy. Deed",
+   "inst_date": "11 6 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "69",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 81, Direct General Index to Deeds, Martin County, Texas. Remaining lines blank. Kind-of-instrument entries are hard to read; some are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1391,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

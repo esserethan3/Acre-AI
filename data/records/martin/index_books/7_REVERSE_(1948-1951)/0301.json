@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 301,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Turner, Alton",
+   "grantor": "Roy Rolk",
+   "kind": "W.D.",
+   "inst_date": "1 11 49",
+   "file_date": "2 24 49",
+   "file_time": "",
+   "book": "56",
+   "page": "88",
+   "remarks": "2 tracts - See Record"
+  },
+  {
+   "grantee": "Turner, Altos",
+   "grantor": "M. G. Riggard, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 3 49",
+   "file_date": "3 4 49",
+   "file_time": "",
+   "book": "56",
+   "page": "118",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, L.E.",
+   "grantor": "E. L. Turner etal",
+   "kind": "Correction W.D.",
+   "inst_date": "9 2 49",
+   "file_date": "9 20 49",
+   "file_time": "",
+   "book": "56",
+   "page": "514",
+   "remarks": "Part of Sec 22, Blk 36, T1S"
+  },
+  {
+   "grantee": "Turner, L.E.",
+   "grantor": "Dan McDonald et ux",
+   "kind": "W.D.",
+   "inst_date": "8 31 49",
+   "file_date": "9 27 49",
+   "file_time": "",
+   "book": "56",
+   "page": "535",
+   "remarks": "E. 80 ac. off S 3/4 of SE/4 Sec 2, Blk 37, T1S"
+  },
+  {
+   "grantee": "Turner, Altos",
+   "grantor": "Virgil Nevill, et al",
+   "kind": "Off. & W.D.",
+   "inst_date": "7 18 49",
+   "file_date": "10 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "582",
+   "remarks": "Lots 4 & 5 (445), Blk H, N. Addn. Stanton, w/200 ac of"
+  },
+  {
+   "grantee": "Turner, E.J.",
+   "grantor": "Marris Ledbetter, et al",
+   "kind": "Rel of VL",
+   "inst_date": "2 21 50",
+   "file_date": "9 21 50",
+   "file_time": "",
+   "book": "59",
+   "page": "243",
+   "remarks": "Pt of N/2, Sec 1, B-36, T-3N"
+  },
+  {
+   "grantee": "Turner, N.V.",
+   "grantor": "L. E. Turner, et ux",
+   "kind": "Roy D.",
+   "inst_date": "10 28 50",
+   "file_date": "1 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "72",
+   "remarks": "SE/4, Sec 2, B-37, T-1N"
+  },
+  {
+   "grantee": "Turner, N.V.",
+   "grantor": "R. K. Burns",
+   "kind": "Rel O&L",
+   "inst_date": "1 15 51",
+   "file_date": "1 16 51",
+   "file_time": "",
+   "book": "20",
+   "page": "331",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 40 at top right. Surname Turner. Columns for acres and hour/min are blank. Handwriting is uncertain in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 931,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

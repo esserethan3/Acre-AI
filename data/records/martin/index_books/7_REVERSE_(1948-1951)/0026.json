@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 26,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Boren, I. C.",
+   "grantor": "S. E. Francis",
+   "kind": "W. D.",
+   "inst_date": "12 30 47",
+   "file_date": "1 6 48",
+   "file_time": "",
+   "book": "54",
+   "page": "249",
+   "remarks": "Part of Sec 19 Blk 37 T-2-N; fieldnotes"
+  },
+  {
+   "grantee": "Bond, Edmund",
+   "grantor": "L. C. Hazlewood",
+   "kind": "Rel V. L.",
+   "inst_date": "10 5 48",
+   "file_date": "10 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "216",
+   "remarks": "NE/4 Sec 3, Blk 37, T1S"
+  },
+  {
+   "grantee": "Bond, D. L.",
+   "grantor": "W. E. Smith",
+   "kind": "Ref. V. L.",
+   "inst_date": "1 8 49",
+   "file_date": "1 15 49",
+   "file_time": "",
+   "book": "55",
+   "page": "628",
+   "remarks": "S/2 of N/2 Sec 73, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Boring, M. O. Jr",
+   "grantor": "J. D. Babb, et ux",
+   "kind": "Roy D",
+   "inst_date": "3 13 50",
+   "file_date": "3 15 50",
+   "file_time": "",
+   "book": "57",
+   "page": "472",
+   "remarks": "Sec 11, B-38, T-1N"
+  },
+  {
+   "grantee": "Boothe, et ux, Ira",
+   "grantor": "W. M. Virdell, et ux",
+   "kind": "W. D.",
+   "inst_date": "3 14 50",
+   "file_date": "4 12 50",
+   "file_time": "",
+   "book": "58",
+   "page": "57",
+   "remarks": "Pt of Sec 14, B-26, T-1S"
+  },
+  {
+   "grantee": "Boehmke, Anna",
+   "grantor": "American Republic Corp.",
+   "kind": "Rel. O&G L c/c",
+   "inst_date": "7 7 50",
+   "file_date": "8 21 50",
+   "file_time": "",
+   "book": "19",
+   "page": "110",
+   "remarks": "NE/4, Sec 34, B-35, T-1-N"
+  },
+  {
+   "grantee": "Bomar, Exr, W. P.",
+   "grantor": "Elizabeth Stinson Bunley, et al",
+   "kind": "Judgment",
+   "inst_date": "12 6 50",
+   "file_date": "12 18 50",
+   "file_time": "",
+   "book": "61",
+   "page": "8",
+   "remarks": ""
+  },
+  {
+   "grantee": "Boehmke, Anna",
+   "grantor": "Johnny A. Boehmke",
+   "kind": "Deed",
+   "inst_date": "2 8 51",
+   "file_date": "7 28 51",
+   "file_time": "",
+   "book": "63",
+   "page": "292",
+   "remarks": "NE/4, Sec 34, B-35, T-1N"
+  }
+ ],
+ "notes": "Reverse General Index to Deeds, Martin County, Texas, page 25. Columns include Description of Land and No. of Acres; no filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 940,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

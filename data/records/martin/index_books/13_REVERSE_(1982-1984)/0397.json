@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 397,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed index form with no handwritten or typed entries on any ruled line. Its printed heading reads 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW. If name is not found below: refer to Mixed-Group column to right for page reference.' The column headings are Column 4, PAGE, Column 3, PAGE, Column 2, PAGE, 'Enter Names First in Column 1', PAGE. These are not the grantee/grantor/kind/date headings described in the task. On the right is a printed 'KEY TABLE for MIXED NAMES' that lists the surname letter groups from Sa to Z with page numbers (Sa p.1 through Z p.77). The bottom reads 'Assign additional set out Names to succeeding ODD numbered pages.' A marginal 'S to Z Corporations, Firms and Special' appears at the right edge, and a letter 'A' appears at the top left. The page shows scanning specks and binder-hole marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 346,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

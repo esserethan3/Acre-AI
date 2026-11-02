@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 357,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John W. Blocker",
+   "grantor": "Ragsdale, Imp R. M.",
+   "kind": "W.D.",
+   "inst_date": "4 7 52",
+   "file_date": "4 9 52",
+   "file_time": "",
+   "book": "66",
+   "page": "21",
+   "remarks": "N/70 ft of Lots 1,2,3&4, B-29, Stanton"
+  },
+  {
+   "grantee": "W. L. Ramsey",
+   "grantor": "Ramsey, W. E.",
+   "kind": "Rel. V.L. affid. Homestead",
+   "inst_date": "1 20 53",
+   "file_date": "1 23 53",
+   "file_time": "",
+   "book": "68",
+   "page": "86",
+   "remarks": "E/2, Sec. 6, B-35, T-2N Stanton"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Ramsey, et ux W. L.",
+   "kind": "",
+   "inst_date": "3 6 53",
+   "file_date": "3 13 53",
+   "file_time": "",
+   "book": "64",
+   "page": "677",
+   "remarks": "SE/4 + SW/4 of NE/4 Sec. 6 T-2N, Block 35"
+  },
+  {
+   "grantee": "Superior Building Supply",
+   "grantor": "Ragland, et ux Robert G.",
+   "kind": "M.M.L. assign.",
+   "inst_date": "9 17 53",
+   "file_date": "9 19 53",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "421",
+   "remarks": "Lots 7&8, Blk 4, Stanton"
+  },
+  {
+   "grantee": "Vega Corp",
+   "grantor": "Rachal, Hal F.",
+   "kind": "O&GL",
+   "inst_date": "11 27 53",
+   "file_date": "12 9 53",
+   "file_time": "",
+   "book": "24",
+   "page": "454",
+   "remarks": "Sec. 25, N 1/2 Sec. 36, B-37, T-1-S; Sec. 30, B-36, T-1-S; 1560 acres"
+  },
+  {
+   "grantee": "V. E. Rollow, et al",
+   "grantor": "Raggio, et al Helen",
+   "kind": "WD",
+   "inst_date": "9 12 56",
+   "file_date": "11 5 56",
+   "file_time": "",
+   "book": "74",
+   "page": "466",
+   "remarks": ""
+  },
+  {
+   "grantee": "V. E. Rollow, et al",
+   "grantor": "Raggio, et al Helen",
+   "kind": "M D",
+   "inst_date": "9 12 56",
+   "file_date": "11 5 56",
+   "file_time": "",
+   "book": "74",
+   "page": "469",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilson W. Crook, Jr.",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "8 27 58",
+   "file_date": "8 30 58",
+   "file_time": "",
+   "book": "77",
+   "page": "563",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 10 acres"
+  },
+  {
+   "grantee": "J. Burl Morse",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "8 28 58",
+   "file_date": "9 2 58",
+   "file_time": "",
+   "book": "77",
+   "page": "565",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "Chas. R. Neislar",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "8 21 58",
+   "file_date": "9 2 58",
+   "file_time": "",
+   "book": "77",
+   "page": "566",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "J. S. Wiley",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "9 15 58",
+   "file_date": "9 16 58",
+   "file_time": "",
+   "book": "77",
+   "page": "609",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "Don Ward",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "9 17 58",
+   "file_date": "9 18 58",
+   "file_time": "",
+   "book": "77",
+   "page": "611",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "Hiram O. Childress",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "9 4 58",
+   "file_date": "9 20 58",
+   "file_time": "",
+   "book": "77",
+   "page": "619",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "Frank W. Elmore, III et al",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "10 22 58",
+   "file_date": "10 23 58",
+   "file_time": "",
+   "book": "78",
+   "page": "476",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "Mrs. Mary Hampton Elliott",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "12 8 58",
+   "file_date": "12 9 58",
+   "file_time": "",
+   "book": "79",
+   "page": "70",
+   "remarks": "NW/4 Sec. 39, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ramsey, W. E. + W. L.",
+   "kind": "Affid.",
+   "inst_date": "5 26 59",
+   "file_date": "5 29 59",
+   "file_time": "",
+   "book": "80",
+   "page": "97",
+   "remarks": "SE/4 Sec. 9, B-36, T-2N"
+  },
+  {
+   "grantee": "Jerry Luria",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "11 14 59",
+   "file_date": "11 17 59",
+   "file_time": "",
+   "book": "81",
+   "page": "55",
+   "remarks": "E/2 Sec. 40, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "Fred Bruner",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "1 15 60",
+   "file_date": "1 19 60",
+   "file_time": "",
+   "book": "81",
+   "page": "276",
+   "remarks": "E/2 Sec. 40, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Ramsey, et ux W. L.",
+   "kind": "OG&ML",
+   "inst_date": "1 25 60",
+   "file_date": "3 3 60",
+   "file_time": "",
+   "book": "31",
+   "page": "403",
+   "remarks": "E/2 Sec. 6, B-35, T-2N; 330 acres"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Ramsey, et al W. L.",
+   "kind": "Subord.",
+   "inst_date": "2 2 60",
+   "file_date": "3 4 60",
+   "file_time": "",
+   "book": "31",
+   "page": "457",
+   "remarks": "E/2 Sec. 6, B-35, T-2N"
+  },
+  {
+   "grantee": "Jack H. Swisher, Jr., Trustee",
+   "grantor": "Ragsdale, Jerome I.",
+   "kind": "Roy. D.",
+   "inst_date": "2 9 61",
+   "file_date": "2 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "289",
+   "remarks": "NW/4 Sec. 39, Blk 37, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page 87, Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres; no time column. One '10' acres entry is overwritten/struck. Handwriting uncertain in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2538,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

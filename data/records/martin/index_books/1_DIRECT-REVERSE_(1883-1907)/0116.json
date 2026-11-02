@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 116,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McCord, R.E.",
+   "grantor": "M.L. Burkhead",
+   "kind": "W.D.",
+   "inst_date": "June 24 1907",
+   "file_date": "June 26 1907",
+   "file_time": "2 P.M.",
+   "book": "7",
+   "page": "449",
+   "remarks": ""
+  },
+  {
+   "grantee": "McCord, R.E.",
+   "grantor": "M.L. Burkhead",
+   "kind": "W.D.",
+   "inst_date": "June 22 1907",
+   "file_date": "June 22 1907",
+   "file_time": "? ",
+   "book": "7",
+   "page": "448",
+   "remarks": ""
+  },
+  {
+   "grantee": "McGlamery, C.B.",
+   "grantor": "J.M. Caldwell et al",
+   "kind": "W.D.",
+   "inst_date": "Apr 17 1907",
+   "file_date": "July 10 1907",
+   "file_time": "2 P.M.",
+   "book": "7",
+   "page": "475",
+   "remarks": ""
+  },
+  {
+   "grantee": "McCord, R.E.",
+   "grantor": "M.L. Burkhead et ux",
+   "kind": "W.D.",
+   "inst_date": "July 17 1907",
+   "file_date": "July 17 1907",
+   "file_time": "5 P.M.",
+   "book": "4",
+   "page": "493",
+   "remarks": ""
+  },
+  {
+   "grantee": "McElroy & Wilkinson",
+   "grantor": "T.F. Cardwell et al",
+   "kind": "W.D.",
+   "inst_date": "June 4 1907",
+   "file_date": "Aug 26 1907",
+   "file_time": "11:20 A.M.",
+   "book": "8",
+   "page": "315",
+   "remarks": ""
+  },
+  {
+   "grantee": "McElroy & Wilkinson",
+   "grantor": "T.F. Cardwell et al",
+   "kind": "SLD",
+   "inst_date": "June 4 1907",
+   "file_date": "Aug 26 1907",
+   "file_time": "11:50 A.M.",
+   "book": "8",
+   "page": "317",
+   "remarks": ""
+  },
+  {
+   "grantee": "McElroy & Wilkinson",
+   "grantor": "T.F. Cardwell et al",
+   "kind": "SLD",
+   "inst_date": "June 4 1907",
+   "file_date": "Aug 26 1907",
+   "file_time": "11:45 A.M.",
+   "book": "8",
+   "page": "319",
+   "remarks": ""
+  },
+  {
+   "grantee": "McGarr, N.G.",
+   "grantor": "M.E. Campbell etux",
+   "kind": "W.D.",
+   "inst_date": "Sep 3 1907",
+   "file_date": "Sep 5 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "603",
+   "remarks": ""
+  },
+  {
+   "grantee": "McVickerman, H.E.",
+   "grantor": "H.B. Cox",
+   "kind": "W.D.",
+   "inst_date": "Aug 15 1907",
+   "file_date": "Aug 16 1907",
+   "file_time": "5 P.M.",
+   "book": "7",
+   "page": "619",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS.\u2014Reverse.' with Grantee column first, then Grantor. Handwritten entries are hard to read; some names and times are uncertain. The kind in the later rows is inferred from ditto marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5355,
+  "output_tokens": 978,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

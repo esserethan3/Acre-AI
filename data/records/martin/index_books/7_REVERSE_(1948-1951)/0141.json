@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 141,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hunt, Sr. Dec'd, Estate of S.E.",
+   "grantor": "Order Appointing Adm.",
+   "kind": "Probate",
+   "inst_date": "11 15 48",
+   "file_date": "11 24 48",
+   "file_time": "",
+   "book": "55",
+   "page": "365",
+   "remarks": "Description: -; page appears overwritten (365 over another number)"
+  },
+  {
+   "grantee": "Hunt, Sr. Dec'd, Estate of S.E.",
+   "grantor": "Bond of Administrator",
+   "kind": "Probate",
+   "inst_date": "11 16 48",
+   "file_date": "11 24 48",
+   "file_time": "",
+   "book": "55",
+   "page": "366",
+   "remarks": "Description: -"
+  },
+  {
+   "grantee": "Hunt, Sr. Dec'd, Estate of S.E.",
+   "grantor": "Inventory + Appraisement",
+   "kind": "Probate",
+   "inst_date": "11 15 48",
+   "file_date": "11 24 48",
+   "file_time": "",
+   "book": "55",
+   "page": "367",
+   "remarks": "Description: -"
+  },
+  {
+   "grantee": "Hunt, J. H.",
+   "grantor": "C. M. Linehan",
+   "kind": "Min. D.",
+   "inst_date": "2 16 49",
+   "file_date": "9 9 49",
+   "file_time": "",
+   "book": "56",
+   "page": "494",
+   "remarks": "NW/4 Sec 38, Blk 34, T3N; 160 acres"
+  },
+  {
+   "grantee": "Hurley, H. M.",
+   "grantor": "T. D. Everts, et ux",
+   "kind": "Min. D.",
+   "inst_date": "8 17 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "363",
+   "remarks": "Secs. 19, 25, 26 & E/2 W/2 Sec. 20 all int Blk. 36, T-3N; 23.01.15"
+  },
+  {
+   "grantee": "Hurley, H. M.",
+   "grantor": "J. H. Everts, et ux",
+   "kind": "Min. D.",
+   "inst_date": "9 12 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "365",
+   "remarks": "W/2 Sec. 19, Blk. 36, T-3N; 640"
+  },
+  {
+   "grantee": "Hurley, H. M.",
+   "grantor": "J. H. Everts, et ux",
+   "kind": "Min. D.",
+   "inst_date": "9 12 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "368",
+   "remarks": "Sec. 20, Blk. 36, T-3N"
+  },
+  {
+   "grantee": "Hurley, H. M.",
+   "grantor": "J. H. Everts, et ux",
+   "kind": "Min. D.",
+   "inst_date": "9 12 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "371",
+   "remarks": "Sec. 25 & 26, Blk. 36, T-3N"
+  },
+  {
+   "grantee": "Hunter, J. D.",
+   "grantor": "R. L. Cook",
+   "kind": "Assign.",
+   "inst_date": "11 25 50",
+   "file_date": "12 26 50",
+   "file_time": "",
+   "book": "21",
+   "page": "44",
+   "remarks": "E/2 Sec 4 & W/2 Sec 16, Blk 34, T-2N"
+  },
+  {
+   "grantee": "Hurst, Kenneth",
+   "grantor": "J. Dwight Williams",
+   "kind": "Roy. D.",
+   "inst_date": "4 27 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "630",
+   "remarks": "N/2 of NW/4 & W/2 of NE/4, Sec 10, B-35, T-1S"
+  },
+  {
+   "grantee": "Hurst, Kenneth",
+   "grantor": "J. Dwight Williams",
+   "kind": "Roy. D.",
+   "inst_date": "4 27 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "634",
+   "remarks": "N/2 of NW/4 Sec 11, B-35, T-1S"
+  },
+  {
+   "grantee": "Hurst, Kenneth",
+   "grantor": "J. Dwight Williams",
+   "kind": "Roy. D.",
+   "inst_date": "4 27 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "637",
+   "remarks": "E/2, Sec 2, B-35, T-1S"
+  },
+  {
+   "grantee": "Hurley, H. M.",
+   "grantor": "Mary Jane Everts",
+   "kind": "Min. D.",
+   "inst_date": "6 1 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "125",
+   "remarks": "Secs 25 & 26, B-36, T-3N"
+  },
+  {
+   "grantee": "Hurley, H. M.",
+   "grantor": "Mary Jane Everts",
+   "kind": "Min. D.",
+   "inst_date": "6 1 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "128",
+   "remarks": "W/2, Sec 20 & all Sec 19, B-36, T-3N"
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). No Hour/Min filing columns on the page. Descriptions placed in remarks. Some readings of handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1692,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 162,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pentex Oil Corp",
+   "grantor": "King, et al, Carl B.",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "19",
+   "remarks": "S/2 NW/4, Sec 3, B-35, T-1S, Pt of"
+  },
+  {
+   "grantee": "Pentex Oil Corp",
+   "grantor": "King, et al, Carl B.",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "21",
+   "remarks": "Sec 14, B-35, T-1S"
+  },
+  {
+   "grantee": "Pentex Oil Corp",
+   "grantor": "King, et al, Carl B.",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "24",
+   "remarks": "N/2 NE/4, Sec 14, B-35, T-1S"
+  },
+  {
+   "grantee": "Pentex Oil Corp",
+   "grantor": "King, et al, Carl B.",
+   "kind": "Assign",
+   "inst_date": "3 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "26",
+   "remarks": "S/2 of NW/4, Sec 3, B-35, T-1S"
+  },
+  {
+   "grantee": "N. L. McCaskle",
+   "grantor": "King, et al, Carl B.",
+   "kind": "Rel O&G L",
+   "inst_date": "5 11 51",
+   "file_date": "6 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "72",
+   "remarks": "S/2 of SE/4, Sec 11, B-35, T-1S, w/2 of"
+  },
+  {
+   "grantee": "B. P. Nell",
+   "grantor": "King, Warren & Dye",
+   "kind": "Rel O&G L",
+   "inst_date": "5 21 51",
+   "file_date": "6 21 51",
+   "file_time": "",
+   "book": "22",
+   "page": "351",
+   "remarks": "SW/4, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "Paul L. Oles",
+   "grantor": "Kenner, et al, Janie",
+   "kind": "Ray D.",
+   "inst_date": "7 2 51",
+   "file_date": "7 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "275",
+   "remarks": "Sec 9, B-38, T-1N"
+  },
+  {
+   "grantee": "B. B. Hearn",
+   "grantor": "Kent County",
+   "kind": "Rel V L",
+   "inst_date": "7 23 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "636",
+   "remarks": "Kent Co. School Land, Tracts 12 & 13, League 264"
+  },
+  {
+   "grantee": "B. A. Crumley",
+   "grantor": "Kent County",
+   "kind": "c/c Resolution",
+   "inst_date": "7 23 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "637",
+   "remarks": "Kent Co. School Land, Labor 7, League 264"
+  },
+  {
+   "grantee": "Champlin Refining Co",
+   "grantor": "Kent County, Com'rs court of",
+   "kind": "O&G ML",
+   "inst_date": "7 9 51",
+   "file_date": "8 8 51",
+   "file_time": "",
+   "book": "23",
+   "page": "1792",
+   "remarks": "Kent Co. School Land, Sections 6, 14, 15 & 16, League 264"
+  },
+  {
+   "grantee": "The Atlantic Refining Co",
+   "grantor": "Kent County, Com'rs court of",
+   "kind": "O&G ML",
+   "inst_date": "7 9 51",
+   "file_date": "8 17 51",
+   "file_time": "",
+   "book": "22",
+   "page": "542",
+   "remarks": "Kent Co. School Land, Labor 4, League 264"
+  },
+  {
+   "grantee": "The Atlantic Refining Co",
+   "grantor": "Kent County, Com'rs court of",
+   "kind": "O&G ML",
+   "inst_date": "7 9 51",
+   "file_date": "8 17 51",
+   "file_time": "",
+   "book": "22",
+   "page": "546",
+   "remarks": "Kent County Sch Land, Labor 8, League 263"
+  },
+  {
+   "grantee": "American Trading & Production Co",
+   "grantor": "Kent County, Com'rs court of",
+   "kind": "O&G ML",
+   "inst_date": "7 9 51",
+   "file_date": "8 18 51",
+   "file_time": "",
+   "book": "22",
+   "page": "549",
+   "remarks": "Kent Co. School Land, Tracts 2, 3, 8 & 9, League 264"
+  },
+  {
+   "grantee": "American Trading & Production Co",
+   "grantor": "Kent County, Com'rs court of",
+   "kind": "O&G ML",
+   "inst_date": "7 9 51",
+   "file_date": "8 18 51",
+   "file_time": "",
+   "book": "22",
+   "page": "552",
+   "remarks": "Kent Co. School Ld, Pt of N/2 of"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "Kennedy, et ux, Hall",
+   "kind": "R W E",
+   "inst_date": "10 20 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "299",
+   "remarks": "NW/4, Sec 21, B-36, T-1S, & 2 of"
+  },
+  {
+   "grantee": "J. L. Hall",
+   "grantor": "Kennedy, et al, Hazel Richards",
+   "kind": "Q.C.D.",
+   "inst_date": "9 20 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "592",
+   "remarks": "Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Kingsfield, et ux, R. J.",
+   "kind": "R.W.D.",
+   "inst_date": "12 10 51",
+   "file_date": "12 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "383",
+   "remarks": "Pt of League 252"
+  },
+  {
+   "grantee": "Amiable Life Ins Co",
+   "grantor": "Kingsfield, et ux, R. J.",
+   "kind": "Homestead Designation",
+   "inst_date": "12 10 51",
+   "file_date": "12 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "396",
+   "remarks": "Pt of Leag 252, Ward Co. School Land"
+  }
+ ],
+ "notes": "Page 89, Direct General Index to Deeds, Martin County, Texas. Printed headings include Description of Land or Addition and No. of Acres or Lot or Blk; no hour/minute columns. Remainder of page blank. Handwriting is hard to read; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2109,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

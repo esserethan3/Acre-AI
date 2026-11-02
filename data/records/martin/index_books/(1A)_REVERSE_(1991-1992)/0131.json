@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 131,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "William H. Martin, Partner, et al",
+   "kind": "min. and Roy. Deed",
+   "inst_date": "8 15 91",
+   "file_date": "8 19 91",
+   "file_time": "",
+   "book": "8",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H., Trustee",
+   "grantor": "William H. Martin, et al",
+   "kind": "Min. and Roy. Deed",
+   "inst_date": "9 1 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Judson, et al, Marilyn M., Trustee",
+   "grantor": "William H. Martin, et al",
+   "kind": "Min and Roy Deed",
+   "inst_date": "9 1 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Judson Living Trust, et al",
+   "grantor": "William H. Martin, et al",
+   "kind": "Min and Roy Deed",
+   "inst_date": "9 1 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Judson, Edward H.",
+   "grantor": "Edward H. Judson, Trustee, et al",
+   "kind": "Min. and Roy. Deed",
+   "inst_date": "9 1 91",
+   "file_date": "11 14 91",
+   "file_time": "",
+   "book": "11",
+   "page": "768",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juarez, Faustino and Rosario",
+   "grantor": "Peggy Mowers McGowen",
+   "kind": "W.D.",
+   "inst_date": "5 22 92",
+   "file_date": "5 26 92",
+   "file_time": "",
+   "book": "18",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Martin Williams & Judson, a partnership, et al",
+   "kind": "assign overriding Roy Int",
+   "inst_date": "1 1 93",
+   "file_date": "10 29 92",
+   "file_time": "",
+   "book": "23",
+   "page": "357",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 83 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee surname/given name columns. No hour/min columns on page. Hole-punch marks along left edge. Instrument date of last row (1 1 93) is later than filing date, as written.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 823,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

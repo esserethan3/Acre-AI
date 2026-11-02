@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 86,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Frank Fleming",
+   "grantor": "Deatherage, et al, L.D., A-I-F",
+   "kind": "Rel. of Lien",
+   "inst_date": "4 17 81",
+   "file_date": "4 28 81",
+   "file_time": "",
+   "book": "206",
+   "page": "501",
+   "remarks": ""
+  },
+  {
+   "grantee": "Frank Fleming",
+   "grantor": "Deatherage, et al, Lavada, by A-I-F",
+   "kind": "Rel. of Lien",
+   "inst_date": "4 17 81",
+   "file_date": "4 28 81",
+   "file_time": "",
+   "book": "206",
+   "page": "501",
+   "remarks": ""
+  },
+  {
+   "grantee": "Frank Fleming",
+   "grantor": "Deatherage, et al, Adell",
+   "kind": "Rel. of Lien",
+   "inst_date": "4 17 81",
+   "file_date": "4 28 81",
+   "file_time": "",
+   "book": "206",
+   "page": "501",
+   "remarks": ""
+  },
+  {
+   "grantee": "Frank Fleming",
+   "grantor": "Deatherage, et al, R.J.",
+   "kind": "Rel. of Lien",
+   "inst_date": "4 17 81",
+   "file_date": "4 28 81",
+   "file_time": "",
+   "book": "206",
+   "page": "501",
+   "remarks": ""
+  },
+  {
+   "grantee": "Frank Fleming",
+   "grantor": "Deatherage, et al, Irene",
+   "kind": "Rel. of Lien",
+   "inst_date": "4 17 81",
+   "file_date": "4 28 81",
+   "file_time": "",
+   "book": "206",
+   "page": "501",
+   "remarks": ""
+  },
+  {
+   "grantee": "Richard A. Jennings, et al",
+   "grantor": "Deatherage, et al, L.D., Indiv & Tr.",
+   "kind": "Ratif. Rent DO",
+   "inst_date": "1 14 81",
+   "file_date": "4 30 81",
+   "file_time": "",
+   "book": "206",
+   "page": "549",
+   "remarks": ""
+  },
+  {
+   "grantee": "Richard A. Jennings, et al",
+   "grantor": "Deatherage, et al, LaVada, Ind. & Tr.",
+   "kind": "Ratif. Rent DO",
+   "inst_date": "1 14 81",
+   "file_date": "4 30 81",
+   "file_time": "",
+   "book": "206",
+   "page": "549",
+   "remarks": ""
+  },
+  {
+   "grantee": "Richard A. Jennings, et al",
+   "grantor": "Deatherage, et al, F.D., Ind. & Tr.",
+   "kind": "Ratif. Rent DO",
+   "inst_date": "1 14 81",
+   "file_date": "4 30 81",
+   "file_time": "",
+   "book": "206",
+   "page": "549",
+   "remarks": ""
+  },
+  {
+   "grantee": "Richard A. Jennings, et al",
+   "grantor": "Deatherage, et al, R.J., Ind. & Tr.",
+   "kind": "Ratif. Rent DO",
+   "inst_date": "1 14 81",
+   "file_date": "4 30 81",
+   "file_time": "",
+   "book": "206",
+   "page": "549",
+   "remarks": ""
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Deatherage, Frank",
+   "kind": "Grant of Ease.",
+   "inst_date": "1 30 81",
+   "file_date": "5 4 81",
+   "file_time": "",
+   "book": "206",
+   "page": "591",
+   "remarks": ""
+  },
+  {
+   "grantee": "Virginia Dickerson",
+   "grantor": "Dickerson, B.L.",
+   "kind": "Assign. Ol. Int.",
+   "inst_date": "5 5 81",
+   "file_date": "5 20 81",
+   "file_time": "",
+   "book": "207",
+   "page": "299",
+   "remarks": ""
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Dickinson, et al, Delbert, Jr.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "5 12 80",
+   "file_date": "5 27 81",
+   "file_time": "",
+   "book": "207",
+   "page": "433",
+   "remarks": "Re:"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Diaz, Gilbert (In Re: George D. Mifford, Dec'd)",
+   "kind": "Affid. of Poss.",
+   "inst_date": "10 8 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "109",
+   "remarks": ""
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Diaz, et ux, Gilbert",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 8 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "111",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Dickinson, Earl",
+   "kind": "R/W Grant",
+   "inst_date": "7 24 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "399",
+   "remarks": ""
+  },
+  {
+   "grantee": "McCormick Properties, Inc., et al",
+   "grantor": "Deatherage, et ux, R.J.",
+   "kind": "Rental D/O",
+   "inst_date": "10 1 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "23",
+   "remarks": ""
+  },
+  {
+   "grantee": "Earl D. Dickinson, et ux",
+   "grantor": "Dickinson, et ux, Olton D.",
+   "kind": "W.D.",
+   "inst_date": "11 13 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "321",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 65 at top right. Description of land column reads 'See Record' on each line. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1782,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

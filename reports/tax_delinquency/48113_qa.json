@@ -1,0 +1,64 @@
+{
+ "ambiguous": 0,
+ "attached": 3751259,
+ "by_match_confidence": {
+  "EXACT": 3751259,
+  "UNMATCHED": 1493175
+ },
+ "checked_at": "2026-09-14",
+ "county": "Dallas",
+ "county_fips": "48113",
+ "current_balance_records": 0,
+ "deferred_records": 94942,
+ "delinquent_records": 1288235,
+ "duplicate_count": 0,
+ "excluded_not_real_by_master": 0,
+ "excluded_not_real_property": 0,
+ "findings": [],
+ "invalid_record_count": 1429,
+ "match_rate": 0.7153,
+ "max_tax_year": 2025,
+ "min_tax_year": 1974,
+ "paid_records": 0,
+ "parcels_with_delinquency_or_deferral": 29993,
+ "parsed_record_count": 5244434,
+ "parser": "tx_dallas_fixed_width_v1",
+ "publishable": true,
+ "reconciliation": {
+  "available": true,
+  "control_total": "348527761.08",
+  "data_total": "348527761.08",
+  "detail": [],
+  "final_totals": {
+   "control": [
+    5245863,
+    "8306632820.42",
+    "348527761.08"
+   ],
+   "data": [
+    5245863,
+    "8306632820.42",
+    "348527761.08"
+   ]
+  },
+  "keys": 1802,
+  "kind": "act_trw_summary",
+  "mismatched": 0,
+  "note": "every one of 1,802 jurisdiction-and-year groups agrees on count, levy and levy due, and the Final Totals do too: 5,245,863 rows, levy due 348,527,761.08",
+  "ok": true
+ },
+ "reject_reasons": [
+  {
+   "count": 1429,
+   "reason": "no account number in the mapped column"
+  }
+ ],
+ "sha256": "cbceabed881a130e5b4f082c5fa31540c9cd8a2facbcde6ddadafa9494a70f65",
+ "source_date": "2026-09-14",
+ "source_record_count": 5245863,
+ "source_url": "https://www.dallascounty.org/Assets/uploads/docs/tax/trw/trwfile.752447.zip",
+ "sum_base_tax": "304752140.76",
+ "sum_total_due": "534012920.03",
+ "unknown_status_records": 3861257,
+ "unmatched": 1493175
+}

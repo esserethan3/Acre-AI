@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 158,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Guinn, Robert P.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. of OP",
+   "inst_date": "1 1 74",
+   "file_date": "2 11 74",
+   "file_time": "",
+   "book": "152",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guerrero, Est. of Primitivo, Dec'd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "6 4 74",
+   "file_date": "6 12 74",
+   "file_time": "",
+   "book": "155",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guerin, et ux, Percy C.",
+   "grantor": "First Fed. Savings & Loan Assn. Big Spring",
+   "kind": "Release MML & Assign.",
+   "inst_date": "6 27 74",
+   "file_date": "6 27 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guinn, Nancy J.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. of Int. O.G.&L.",
+   "inst_date": "7 1 75",
+   "file_date": "10 17 75",
+   "file_time": "",
+   "book": "164",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guandolo, et al, Joseph",
+   "grantor": "Chaparral 1973-2 Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "11 14 75",
+   "file_date": "2 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guandolo, et al, John L.",
+   "grantor": "Chaparral 1973-2 Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "11 14 75",
+   "file_date": "2 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie, A.K.",
+   "grantor": "Mary Doris Pike Guthrie, Indiv. Community Survivor, et al",
+   "kind": "Power of Atty.",
+   "inst_date": "10 2 75",
+   "file_date": "7 22 76",
+   "file_time": "",
+   "book": "168",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie, et al, J. E.",
+   "grantor": "Arnold Q. Sikes",
+   "kind": "Assign. O.G.&M.",
+   "inst_date": "4 8 76",
+   "file_date": "8 10 76",
+   "file_time": "",
+   "book": "169",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guevara, Santos",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Special W.D.",
+   "inst_date": "6 8 76",
+   "file_date": "9 22 76",
+   "file_time": "",
+   "book": "169",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie, et al, A.K. Trustee",
+   "grantor": "Doris Pike Guthrie, et al",
+   "kind": "Indenture of Trust",
+   "inst_date": "3 1 75",
+   "file_date": "11 29 76",
+   "file_time": "",
+   "book": "170",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie, et al, Doris Pike Trustee",
+   "grantor": "Doris Pike Guthrie, et al",
+   "kind": "Indenture of Trust",
+   "inst_date": "3 1 75",
+   "file_date": "11 29 76",
+   "file_time": "",
+   "book": "170",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie, et al, A.K. Indiv. Trustee",
+   "grantor": "Doris Pike Guthrie, et al",
+   "kind": "Formation Indenture of Trust",
+   "inst_date": "2 9 76",
+   "file_date": "11 29 76",
+   "file_time": "",
+   "book": "170",
+   "page": "799",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie, et al, Doris Pike, Trustee",
+   "grantor": "Doris Pike Guthrie, et al",
+   "kind": "Formation Indenture of Trust",
+   "inst_date": "2 9 76",
+   "file_date": "11 29 76",
+   "file_time": "",
+   "book": "170",
+   "page": "799",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guerrero, Ynasio O.",
+   "grantor": "Catarino O. Guerrero",
+   "kind": "W.D.",
+   "inst_date": "4 6 77",
+   "file_date": "4 11 77",
+   "file_time": "",
+   "book": "173",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guerrero, Ynasio",
+   "grantor": "Rosa Guerrero Vda. et vir",
+   "kind": "W.D.",
+   "inst_date": "11 9 77",
+   "file_date": "11 23 77",
+   "file_time": "",
+   "book": "176",
+   "page": "365",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten; Grantee surname/given columns; remaining lines blank. Some readings uncertain. Entries run alphabetically Gu-.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1664,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

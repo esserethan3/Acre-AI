@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 364,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Thompson T.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Mar 26 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1 04 PM",
+   "book": "2",
+   "page": "572",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Tobey A. R.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1 38 PM",
+   "book": "2",
+   "page": "629",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Todd John Gordon",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1 55 PM",
+   "book": "2",
+   "page": "562",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Thomas Mrs G.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Jan 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 15 PM",
+   "book": "2",
+   "page": "582",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Toombs H. H.",
+   "grantor": "Mrs Florence Kong",
+   "kind": "Rel D. L.",
+   "inst_date": "Oct 28 1921",
+   "file_date": "Nov 7 1921",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "513",
+   "remarks": "S\u00bd Sec 12, Blk 36, Tsp 1-S"
+  },
+  {
+   "grantee": "Terrell George M.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 2 1921",
+   "file_time": "3 PM",
+   "book": "2",
+   "page": "637",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Thurman A. J. Jr.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 2 1921",
+   "file_time": "3 PM",
+   "book": "2",
+   "page": "637",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Tiffany E. A.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 31 1921",
+   "file_time": "10 AM",
+   "book": "2",
+   "page": "641",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Thompson Virgil W.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "Assign",
+   "inst_date": "May 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8 23 AM",
+   "book": "3",
+   "page": "14",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Thompson T.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "Assign",
+   "inst_date": "Aug 6 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8 33 AM",
+   "book": "3",
+   "page": "23",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Treen Geo. D.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8 40 AM",
+   "book": "3",
+   "page": "30",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Towle John F.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "Assign",
+   "inst_date": "Aug 19 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "9 02 AM",
+   "book": "3",
+   "page": "48",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Towle John F.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4 24 PM",
+   "book": "3",
+   "page": "74",
+   "remarks": "See Assign Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Terrell line's instrument date is partly struck/overwritten ('Nov 25'?) and the Thurman line's date appears as 'Sept 23'; some entries' dates and times are uncertain. Thurman line's instrument date was ambiguous; I duplicated values by ditto.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1530,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MszFeAQupU5BgQaFPKrrUd"
+ },
+ "read": "2026-10-15 11:25"
+}

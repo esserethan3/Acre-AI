@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 46,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brown, et al, Iva Nell",
+   "grantor": "Wesley, Clearman et al",
+   "kind": "Agree.",
+   "inst_date": "6 9 78",
+   "file_date": "8 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brothers, et al, J. K.",
+   "grantor": "Cities Service Co.",
+   "kind": "P.S.A.",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, et al, Richard Lee",
+   "grantor": "Cal-Man Oil Co.",
+   "kind": "Partial Assign. O&G",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brock, et al, James W.",
+   "grantor": "CRW Corp, et al",
+   "kind": "Partial Assign",
+   "inst_date": "9 1 78",
+   "file_date": "10 9 78",
+   "file_time": "",
+   "book": "181",
+   "page": "339",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 33 at top right. Only four lines are filled in. The description of land column holds 'See Record'; I put it in remarks. No time of filing column is on this page. The grantee column is split into surname and given name.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 493,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

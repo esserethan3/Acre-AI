@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 303,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "L. J. Stone",
+   "grantor": "Ring, H. J.",
+   "kind": "assign",
+   "inst_date": "Feb 16 1921",
+   "file_date": "Feb 21 1921",
+   "file_time": "7 AM",
+   "book": "19",
+   "page": "170",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mrs Mollie Robertson",
+   "grantor": "Robertson, T. A. et al",
+   "kind": "Deed",
+   "inst_date": "July 15 1906",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 pm",
+   "book": "19",
+   "page": "349-51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byrdie Robertson et al",
+   "grantor": "Robertson, Mrs Mollie",
+   "kind": "Deed",
+   "inst_date": "Sept 1 1921",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 10 pm",
+   "book": "19",
+   "page": "361-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Zimmerman",
+   "grantor": "Rogers, Mrs. W. B. & Husband",
+   "kind": "W.D.",
+   "inst_date": "Oct 30 1921",
+   "file_date": "Nov 7 1921",
+   "file_time": "2 pm",
+   "book": "15",
+   "page": "614",
+   "remarks": "Lots 9 & 10 in Blk 85 Stanton"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Direct'. Only four entries; the rest of the page is blank. The first row's filing day is hard to read, so 21 is a best guess. Ditto marks in the Date of Filing columns were expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 539,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

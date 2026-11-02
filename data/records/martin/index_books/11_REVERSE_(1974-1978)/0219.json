@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 219,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Koger, M.R.",
+   "grantor": "Clifford D. Wiley, et ux",
+   "kind": "Mineral Deed",
+   "inst_date": "2 8 74",
+   "file_date": "2 12 74",
+   "file_time": "",
+   "book": "152",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, M.R.",
+   "grantor": "Norris W. Womack, et ux",
+   "kind": "Mineral Deed",
+   "inst_date": "3 25 74",
+   "file_date": "3 27 74",
+   "file_time": "",
+   "book": "153",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et ux, M.R.",
+   "grantor": "Peggy Chartier, Exec, et al, Indiv. + Indy.",
+   "kind": "Royalty Deed",
+   "inst_date": "4 4 74",
+   "file_date": "4 9 74",
+   "file_time": "",
+   "book": "153",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kronce, et ux, M.L.",
+   "grantor": "Roger Fleckenstein, et ux",
+   "kind": "W D",
+   "inst_date": "4 1 74",
+   "file_date": "4 16 74",
+   "file_time": "",
+   "book": "154",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, M.R.",
+   "grantor": "Lawrence E. Swanson, Succ. Trustee, et al",
+   "kind": "O&G M L",
+   "inst_date": "1 31 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "334",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Konz, Mrs. Florence",
+   "grantor": "G. N. Varnes, ux",
+   "kind": "Quit Claim Deed",
+   "inst_date": "12 31 74",
+   "file_date": "11 7 74",
+   "file_time": "",
+   "book": "158",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, M.R.",
+   "grantor": "Howard Oil Co., Inc.",
+   "kind": "Deed",
+   "inst_date": "1 24 75",
+   "file_date": "1 30 75",
+   "file_time": "",
+   "book": "159",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et ux, Robert C.",
+   "grantor": "David Fasken",
+   "kind": "Release",
+   "inst_date": "5 13 75",
+   "file_date": "5 28 75",
+   "file_time": "",
+   "book": "161",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al, Robert C., Indiv. + as successor trustee",
+   "grantor": "Robert C. Koger, et al, Indiv. + as successor, trustee",
+   "kind": "O+G Lease",
+   "inst_date": "12 3 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al, wf of C.C. decd",
+   "grantor": "Robert C. Koger, et al, Indiv. + as successor, trustee",
+   "kind": "O+G Lease",
+   "inst_date": "12 3 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al, Evelyn F., Indiv. + as successor trustee",
+   "grantor": "Robert C. Koger, et al",
+   "kind": "O+G Lease",
+   "inst_date": "12 3 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koehler, et al, C.",
+   "grantor": "Universal Resources Corp., et al",
+   "kind": "Rel of O+G",
+   "inst_date": "1 28 77",
+   "file_date": "2 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kottinger, et al, William B. III",
+   "grantor": "Ted Weiner DBA New Ted Weiner Oil Properties",
+   "kind": "Assign. M.L.",
+   "inst_date": "9 1 77",
+   "file_date": "11 21 77",
+   "file_time": "",
+   "book": "176",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koontz, et al, James M.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al, Robert B.",
+   "grantor": "The Bethel Assembly of God Church, by Trustee, et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "5 26 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al, Thomas C.",
+   "grantor": "The Bethel Assembly of God Church, by Trustee, et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "5 26 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kottinger, et al, William B. III",
+   "grantor": "Ted Weiner DBA Ted Weiner Oil Properties",
+   "kind": "Partial Assign.",
+   "inst_date": "9 1 77",
+   "file_date": "8 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kottinger, et al, William B. III",
+   "grantor": "Ted Weiner DBA Ted Weiner Oil Properties",
+   "kind": "Partial Assign.",
+   "inst_date": "3 24 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "737",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 93. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames beginning Ko-. No filing time column. Some dates and names are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1964,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

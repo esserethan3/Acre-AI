@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 169,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hughes, et al, John W., Jr.",
+   "grantor": "Lawrance H. Armam, Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "9 25 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hughes, et al, John W., Jr.",
+   "grantor": "Lawrance H. Armour, Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "11 10 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hughes, et al, John W., Jr.",
+   "grantor": "Lawrance H. Armour, Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "11 10 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hughes, et al, John W., Jr.",
+   "grantor": "Lawrance H. Armour, Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "10 11 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, Patricia, Elizabeth",
+   "grantor": "Villa Wilkinson",
+   "kind": "Gift Deed",
+   "inst_date": "12 8 81",
+   "file_date": "12 11 81",
+   "file_time": "",
+   "book": "212",
+   "page": "720",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 69 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The Description of Land column holds 'See Record' on each line; acreage column blank. Grantee names are partly hard to read (the last row's grantee reads roughly 'Hall, et al Patricia' in the surname column, 'Elizabeth' in the given name column). Only 5 entries; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 675,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

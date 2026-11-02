@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 291,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Purvis et al, Howard D.",
+   "grantor": "J. H. Purvis",
+   "kind": "Assign. O&G M L",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis et al, J. H.",
+   "grantor": "J. H. Purvis",
+   "kind": "Assign. O&G M L",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, et al, J. H.",
+   "grantor": "J. H. Purvis",
+   "kind": "Overriding Royalty Conveyance",
+   "inst_date": "8 1 81",
+   "file_date": "10 15 81",
+   "file_time": "",
+   "book": "211",
+   "page": "222",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only three lines are filled; the rest are blank. The description of land column reads 'See Record' on each line, which I put in remarks. The acres column is blank. The book number on the third line is uncertain (it could be 211 or 214). The kind of instrument on the first two lines is an abbreviation that I could not read confidently.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 446,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

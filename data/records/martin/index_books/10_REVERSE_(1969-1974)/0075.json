@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 75,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Donelson, et al, A. G., Trustee",
+   "grantor": "James D. Eiland",
+   "kind": "W.D.",
+   "inst_date": "5 19 69",
+   "file_date": "6 3 69",
+   "file_time": "",
+   "book": "120",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dondero, et ux, Joseph G.",
+   "grantor": "J. E. Connolly",
+   "kind": "Partial Assign.",
+   "inst_date": "2 20 70",
+   "file_date": "3 30 70",
+   "file_time": "",
+   "book": "125",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doggett, et ux, James R.",
+   "grantor": "Sec. of Housing & Urban Development",
+   "kind": "Special W.D.",
+   "inst_date": "4 16 70",
+   "file_date": "5 8 70",
+   "file_time": "",
+   "book": "126",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donnelly, et al, W. J.",
+   "grantor": "Atlantic Richfield Co.",
+   "kind": "Release",
+   "inst_date": "11 9 70",
+   "file_date": "11 23 70",
+   "file_time": "",
+   "book": "131",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doggett, et ux, James R.",
+   "grantor": "George T. Glynn, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 11 71",
+   "file_date": "2 11 71",
+   "file_time": "",
+   "book": "133",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doggett, et ux, James R.",
+   "grantor": "Vela Anderson",
+   "kind": "W.D.",
+   "inst_date": "3 30 71",
+   "file_date": "4 2 71",
+   "file_time": "",
+   "book": "135",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doggett, et al, James R.",
+   "grantor": "James R. Doggett, et al",
+   "kind": "McM&R Cont.",
+   "inst_date": "4 30 71",
+   "file_date": "4 30 71",
+   "file_time": "",
+   "book": "MML 6",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donelson, et al, A. G., Trustee",
+   "grantor": "Inez Elizabeth Woody",
+   "kind": "Rev. Deed",
+   "inst_date": "9 22 71",
+   "file_date": "9 23 71",
+   "file_time": "",
+   "book": "139",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donelson, et al, A. G., Trustee",
+   "grantor": "L. M. Durham, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 30 71",
+   "file_date": "11 30 71",
+   "file_time": "",
+   "book": "140",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doggett, et al, James R.",
+   "grantor": "Western Production Credit Assn.",
+   "kind": "Release",
+   "inst_date": "3 31 72",
+   "file_date": "4 21 72",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "745",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 69 at top right. Description column says 'See Record' on each line; No. of Acres column blank. Remaining lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1055,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

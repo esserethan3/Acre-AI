@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 238,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lowe, Estate of Ralph, Dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 15 74",
+   "file_time": "",
+   "book": "151",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Estate of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "10 12 73",
+   "file_date": "1 15 74",
+   "file_time": "",
+   "book": "151",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Estate of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 15 74",
+   "file_time": "",
+   "book": "151",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Estate of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 15 74",
+   "file_time": "",
+   "book": "151",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Estate of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 15 74",
+   "file_time": "",
+   "book": "151",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Estate of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 15 74",
+   "file_time": "",
+   "book": "151",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louder, Albert L.",
+   "grantor": "United Theological Seminary",
+   "kind": "M.D.",
+   "inst_date": "1 10 74",
+   "file_date": "1 15 74",
+   "file_time": "",
+   "book": "151",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Est. of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "696",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Est. of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Est. of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "704",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Est. of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "708",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Est. of Ralph, Dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "712",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Est. of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Est. of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "720",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, Est. of Ralph, dec'd",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "724",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 13. The Description of Land column reads 'See Record' on every line (placed in remarks). Acreage column blank. No filing time column. Some page numbers are partly illegible (e.g. 473, 477).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1589,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

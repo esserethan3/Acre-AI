@@ -1,0 +1,3024 @@
+{
+ "source": "levels",
+ "version": "refresh-inputs-1",
+ "built": "2026-11-02",
+ "commit": "21da81ff32d7e8f10d0488b9f3dd44018e0001e6",
+ "where": "GitHub's runner",
+ "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
+ "stores": {
+  "data/water/twdb_recorder_wells.json.gz": {
+   "written_by": [
+    "platform/bulk/build_twdb_recorder_wells.py"
+   ],
+   "sha256": "fcd821afe8d96fa4"
+  },
+  "data/water/reservoir_history.json": {
+   "written_by": [
+    "platform/bulk/build_reservoir_history.py"
+   ],
+   "sha256": "f7ef82a2cf99482a"
+  }
+ },
+ "builders": {
+  "platform/bulk/build_reservoir_history.py": {
+   "tracked": [
+    "data/water/reservoirs.json"
+   ],
+   "made": [
+    {
+     "path": "data/water/raw/wdft_reservoirs/abilene.csv",
+     "sha256": "9cb0e856407d1b86"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/addicks.csv",
+     "sha256": "3a36ebfe1e35b8ff"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/alan-henry.csv",
+     "sha256": "fc4dcf83bbcb75d3"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/amistad.csv",
+     "sha256": "be7285d14e517395"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/amon-g-carter.csv",
+     "sha256": "d7f0c91efc0df3aa"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/aquilla.csv",
+     "sha256": "099d89880e772d5f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/arlington.csv",
+     "sha256": "ef32150eda2aab21"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/arrowhead.csv",
+     "sha256": "528feaf98090e9c5"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/athens.csv",
+     "sha256": "85d5ab45e49f651b"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/austin.csv",
+     "sha256": "60137304632a9c67"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/b-a-steinhagen.csv",
+     "sha256": "d51f44715060bc34"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/bardwell.csv",
+     "sha256": "4b3b9e84507f835f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/barker.csv",
+     "sha256": "c25ccf01db6e6699"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/belton.csv",
+     "sha256": "a6c54096d4d9a4cd"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/benbrook.csv",
+     "sha256": "8a634b5606e7f730"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/bob-sandlin.csv",
+     "sha256": "6e7881f4c8335e70"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/bois-darc.csv",
+     "sha256": "dc585b684b800a8f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/bonham.csv",
+     "sha256": "86524b5df82b3708"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/brady-creek.csv",
+     "sha256": "1b06e53f98b4875c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/bridgeport.csv",
+     "sha256": "74db749628d177d7"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/brownwood.csv",
+     "sha256": "515686f628f06b3e"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/buchanan.csv",
+     "sha256": "44bb85683357c3df"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/caddo.csv",
+     "sha256": "06deb3e4952a426f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/canyon.csv",
+     "sha256": "737875f5a573be9e"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/cedar-creek.csv",
+     "sha256": "56e323751298ae26"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/champion-creek.csv",
+     "sha256": "66eb079b451b3a60"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/cherokee.csv",
+     "sha256": "164cdc9d53573fa2"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/choke-canyon.csv",
+     "sha256": "1f0c534d7526888c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/cisco.csv",
+     "sha256": "58006ec3e3468ea5"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/coleman.csv",
+     "sha256": "01b625b42164bb58"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/coleto-creek.csv",
+     "sha256": "3b9673f485810bc0"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/colorado-city.csv",
+     "sha256": "f3f23442d19dfc3f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/comanche-creek.csv",
+     "sha256": "47abe9e8a3a614c8"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/conroe.csv",
+     "sha256": "ee9c38bbe6406f20"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/corpus-christi.csv",
+     "sha256": "ad31be5a4b01ea8d"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/crook.csv",
+     "sha256": "0100b0265804cff7"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/cypress-springs.csv",
+     "sha256": "348d5703474d519d"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/e-v-spence.csv",
+     "sha256": "07d75f61bef41dcd"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/eagle-mountain.csv",
+     "sha256": "c2bced19f12d186f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/elephant-butte.csv",
+     "sha256": "973a8a7f11e925b0"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/falcon.csv",
+     "sha256": "54e6b6c19f03e53a"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/fork.csv",
+     "sha256": "686ba7f82942d466"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/fort-phantom-hill.csv",
+     "sha256": "9eedb67df56f4861"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/georgetown.csv",
+     "sha256": "aaf7b1e82afce54e"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/gibbons-creek.csv",
+     "sha256": "9d6b711e2f6c3ada"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/graham.csv",
+     "sha256": "56085ce6c325613c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/granbury.csv",
+     "sha256": "3c0a80fedaf8ff25"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/granger.csv",
+     "sha256": "56135eb44a645919"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/grapevine.csv",
+     "sha256": "21a6923b6a1e11f5"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/greenbelt.csv",
+     "sha256": "cbb51483f39482a8"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/halbert.csv",
+     "sha256": "b7de0594123c2187"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/hords-creek.csv",
+     "sha256": "069f09c4325bdb05"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/houston-county.csv",
+     "sha256": "b1c71ffec5db1bb5"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/houston.csv",
+     "sha256": "1ebff31564faa9f6"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/hubbard-creek.csv",
+     "sha256": "3c156be096ac26ec"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/hubert-h-moss.csv",
+     "sha256": "fb281f38523ecaa6"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/inks.csv",
+     "sha256": "7d674fd038815597"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/j-b-thomas.csv",
+     "sha256": "eb26bbfe24a4f57f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/jacksonville.csv",
+     "sha256": "250f3df9316dada8"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/jim-chapman.csv",
+     "sha256": "54e95f151f4c9a7e"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/joe-pool.csv",
+     "sha256": "4eb6d0f4a363e757"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/kemp.csv",
+     "sha256": "a691c8058566b30a"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/kickapoo.csv",
+     "sha256": "1c7d680e0e0f81e3"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/lake-o-the-pines.csv",
+     "sha256": "a3d1812215721a8a"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/lavon.csv",
+     "sha256": "6fc86da90071eb5c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/leon.csv",
+     "sha256": "e27504935c7eb9a9"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/lewisville.csv",
+     "sha256": "f47cb46433b2e94d"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/limestone.csv",
+     "sha256": "926961b21294b951"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/livingston.csv",
+     "sha256": "3abc830cc989d3fd"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/lost-creek.csv",
+     "sha256": "496ada5aae9e624b"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/lyndon-b-johnson.csv",
+     "sha256": "e78c6f031269f829"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/mackenzie.csv",
+     "sha256": "9295148c902a6993"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/marble-falls.csv",
+     "sha256": "ee16334f2c85f991"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/martin.csv",
+     "sha256": "1e862b113b402a90"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/medina.csv",
+     "sha256": "c7464abd2876d90b"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/meredith.csv",
+     "sha256": "ddd7947fc3535e4f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/millers-creek.csv",
+     "sha256": "009647e35a964e8c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/mineral-wells.csv",
+     "sha256": "f54a71459ac8eab6"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/monticello.csv",
+     "sha256": "f309b8a5a50ad450"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/mountain-creek.csv",
+     "sha256": "972c915aae97271c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/murvaul.csv",
+     "sha256": "666e63f5359e51bc"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/nacogdoches.csv",
+     "sha256": "4c4868bbc271d55a"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/nasworthy.csv",
+     "sha256": "dd8fa3d7dadf685c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/navarro-mills.csv",
+     "sha256": "87baf09827de3573"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/new-terrell-city.csv",
+     "sha256": "2b9ed4a0c3273f70"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/nocona.csv",
+     "sha256": "1c2fdbc1b9cad47a"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/north-fork-buffalo-creek.csv",
+     "sha256": "6f5a98f639a296c1"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/o-c-fisher.csv",
+     "sha256": "56f54649140959fd"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/o-h-ivie.csv",
+     "sha256": "5a108c7d155b7b5c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/oak-creek.csv",
+     "sha256": "71c639dd5db44345"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/palestine.csv",
+     "sha256": "698228978a96a38f"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/palo-duro.csv",
+     "sha256": "fe54932bda4a8a5d"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/palo-pinto.csv",
+     "sha256": "47e567b2166d32c1"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/pat-cleburne.csv",
+     "sha256": "d262e8570d5de457"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/pat-mayse.csv",
+     "sha256": "2b63adc77a54fc75"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/possum-kingdom.csv",
+     "sha256": "c5984a7dcf233c51"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/proctor.csv",
+     "sha256": "a0d119eb24369898"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/ray-hubbard.csv",
+     "sha256": "6fde917a3a14fa6d"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/ray-roberts.csv",
+     "sha256": "a939a7735d5155d8"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/red-bluff.csv",
+     "sha256": "4373784d43ca6438"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/richland-chambers.csv",
+     "sha256": "2c13b94d3728d1c6"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/sam-rayburn.csv",
+     "sha256": "774beb2d0b4d5cca"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/somerville.csv",
+     "sha256": "b7f07e3a88af15fb"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/stamford.csv",
+     "sha256": "76d7e454b74c8968"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/statewide.html",
+     "sha256": "fe1152f0e0dfad2c"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/stillhouse-hollow.csv",
+     "sha256": "3ad7c1e4803c684d"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/striker.csv",
+     "sha256": "268add5fb6781087"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/sulphur-springs.csv",
+     "sha256": "bfe9a0443866ae12"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/sweetwater.csv",
+     "sha256": "3df54d451f826954"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/tawakoni.csv",
+     "sha256": "f375a5108c77df16"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/texana.csv",
+     "sha256": "cec0397ed20f74ba"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/texoma.csv",
+     "sha256": "f18f75bfcbc55749"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/toledo-bend.csv",
+     "sha256": "e6481f788496a986"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/travis.csv",
+     "sha256": "8cf00c3fc46a89df"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/twin-buttes.csv",
+     "sha256": "928cdd51cc0404ef"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/tyler.csv",
+     "sha256": "a22b6341abb7828d"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/waco.csv",
+     "sha256": "5c2cd1fdd75eb655"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/waxahachie.csv",
+     "sha256": "982ef68e15ee1c63"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/weatherford.csv",
+     "sha256": "b0084ea7590768ca"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/white-river.csv",
+     "sha256": "82b011f3e5671af9"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/whitney.csv",
+     "sha256": "58acf0505c59fcaf"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/worth.csv",
+     "sha256": "aa313f011f29480d"
+    },
+    {
+     "path": "data/water/raw/wdft_reservoirs/wright-patman.csv",
+     "sha256": "e85cb312cb5f89f2"
+    }
+   ],
+   "untracked": [],
+   "missing_optional": [],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 1,
+   "wrote": [
+    "data/water/raw/wdft_reservoirs/abilene.csv",
+    "data/water/raw/wdft_reservoirs/addicks.csv",
+    "data/water/raw/wdft_reservoirs/alan-henry.csv",
+    "data/water/raw/wdft_reservoirs/amistad.csv",
+    "data/water/raw/wdft_reservoirs/amon-g-carter.csv",
+    "data/water/raw/wdft_reservoirs/aquilla.csv",
+    "data/water/raw/wdft_reservoirs/arlington.csv",
+    "data/water/raw/wdft_reservoirs/arrowhead.csv",
+    "data/water/raw/wdft_reservoirs/athens.csv",
+    "data/water/raw/wdft_reservoirs/austin.csv",
+    "data/water/raw/wdft_reservoirs/b-a-steinhagen.csv",
+    "data/water/raw/wdft_reservoirs/bardwell.csv",
+    "data/water/raw/wdft_reservoirs/barker.csv",
+    "data/water/raw/wdft_reservoirs/belton.csv",
+    "data/water/raw/wdft_reservoirs/benbrook.csv",
+    "data/water/raw/wdft_reservoirs/bob-sandlin.csv",
+    "data/water/raw/wdft_reservoirs/bois-darc.csv",
+    "data/water/raw/wdft_reservoirs/bonham.csv",
+    "data/water/raw/wdft_reservoirs/brady-creek.csv",
+    "data/water/raw/wdft_reservoirs/bridgeport.csv",
+    "data/water/raw/wdft_reservoirs/brownwood.csv",
+    "data/water/raw/wdft_reservoirs/buchanan.csv",
+    "data/water/raw/wdft_reservoirs/caddo.csv",
+    "data/water/raw/wdft_reservoirs/canyon.csv",
+    "data/water/raw/wdft_reservoirs/cedar-creek.csv",
+    "data/water/raw/wdft_reservoirs/champion-creek.csv",
+    "data/water/raw/wdft_reservoirs/cherokee.csv",
+    "data/water/raw/wdft_reservoirs/choke-canyon.csv",
+    "data/water/raw/wdft_reservoirs/cisco.csv",
+    "data/water/raw/wdft_reservoirs/coleman.csv",
+    "data/water/raw/wdft_reservoirs/coleto-creek.csv",
+    "data/water/raw/wdft_reservoirs/colorado-city.csv",
+    "data/water/raw/wdft_reservoirs/comanche-creek.csv",
+    "data/water/raw/wdft_reservoirs/conroe.csv",
+    "data/water/raw/wdft_reservoirs/corpus-christi.csv",
+    "data/water/raw/wdft_reservoirs/crook.csv",
+    "data/water/raw/wdft_reservoirs/cypress-springs.csv",
+    "data/water/raw/wdft_reservoirs/e-v-spence.csv",
+    "data/water/raw/wdft_reservoirs/eagle-mountain.csv",
+    "data/water/raw/wdft_reservoirs/elephant-butte.csv",
+    "data/water/raw/wdft_reservoirs/falcon.csv",
+    "data/water/raw/wdft_reservoirs/fork.csv",
+    "data/water/raw/wdft_reservoirs/fort-phantom-hill.csv",
+    "data/water/raw/wdft_reservoirs/georgetown.csv",
+    "data/water/raw/wdft_reservoirs/gibbons-creek.csv",
+    "data/water/raw/wdft_reservoirs/graham.csv",
+    "data/water/raw/wdft_reservoirs/granbury.csv",
+    "data/water/raw/wdft_reservoirs/granger.csv",
+    "data/water/raw/wdft_reservoirs/grapevine.csv",
+    "data/water/raw/wdft_reservoirs/greenbelt.csv",
+    "data/water/raw/wdft_reservoirs/halbert.csv",
+    "data/water/raw/wdft_reservoirs/hords-creek.csv",
+    "data/water/raw/wdft_reservoirs/houston-county.csv",
+    "data/water/raw/wdft_reservoirs/houston.csv",
+    "data/water/raw/wdft_reservoirs/hubbard-creek.csv",
+    "data/water/raw/wdft_reservoirs/hubert-h-moss.csv",
+    "data/water/raw/wdft_reservoirs/inks.csv",
+    "data/water/raw/wdft_reservoirs/j-b-thomas.csv",
+    "data/water/raw/wdft_reservoirs/jacksonville.csv",
+    "data/water/raw/wdft_reservoirs/jim-chapman.csv",
+    "data/water/raw/wdft_reservoirs/joe-pool.csv",
+    "data/water/raw/wdft_reservoirs/kemp.csv",
+    "data/water/raw/wdft_reservoirs/kickapoo.csv",
+    "data/water/raw/wdft_reservoirs/lake-o-the-pines.csv",
+    "data/water/raw/wdft_reservoirs/lavon.csv",
+    "data/water/raw/wdft_reservoirs/leon.csv",
+    "data/water/raw/wdft_reservoirs/lewisville.csv",
+    "data/water/raw/wdft_reservoirs/limestone.csv",
+    "data/water/raw/wdft_reservoirs/livingston.csv",
+    "data/water/raw/wdft_reservoirs/lost-creek.csv",
+    "data/water/raw/wdft_reservoirs/lyndon-b-johnson.csv",
+    "data/water/raw/wdft_reservoirs/mackenzie.csv",
+    "data/water/raw/wdft_reservoirs/marble-falls.csv",
+    "data/water/raw/wdft_reservoirs/martin.csv",
+    "data/water/raw/wdft_reservoirs/medina.csv",
+    "data/water/raw/wdft_reservoirs/meredith.csv",
+    "data/water/raw/wdft_reservoirs/millers-creek.csv",
+    "data/water/raw/wdft_reservoirs/mineral-wells.csv",
+    "data/water/raw/wdft_reservoirs/monticello.csv",
+    "data/water/raw/wdft_reservoirs/mountain-creek.csv",
+    "data/water/raw/wdft_reservoirs/murvaul.csv",
+    "data/water/raw/wdft_reservoirs/nacogdoches.csv",
+    "data/water/raw/wdft_reservoirs/nasworthy.csv",
+    "data/water/raw/wdft_reservoirs/navarro-mills.csv",
+    "data/water/raw/wdft_reservoirs/new-terrell-city.csv",
+    "data/water/raw/wdft_reservoirs/nocona.csv",
+    "data/water/raw/wdft_reservoirs/north-fork-buffalo-creek.csv",
+    "data/water/raw/wdft_reservoirs/o-c-fisher.csv",
+    "data/water/raw/wdft_reservoirs/o-h-ivie.csv",
+    "data/water/raw/wdft_reservoirs/oak-creek.csv",
+    "data/water/raw/wdft_reservoirs/palestine.csv",
+    "data/water/raw/wdft_reservoirs/palo-duro.csv",
+    "data/water/raw/wdft_reservoirs/palo-pinto.csv",
+    "data/water/raw/wdft_reservoirs/pat-cleburne.csv",
+    "data/water/raw/wdft_reservoirs/pat-mayse.csv",
+    "data/water/raw/wdft_reservoirs/possum-kingdom.csv",
+    "data/water/raw/wdft_reservoirs/proctor.csv",
+    "data/water/raw/wdft_reservoirs/ray-hubbard.csv",
+    "data/water/raw/wdft_reservoirs/ray-roberts.csv",
+    "data/water/raw/wdft_reservoirs/red-bluff.csv",
+    "data/water/raw/wdft_reservoirs/richland-chambers.csv",
+    "data/water/raw/wdft_reservoirs/sam-rayburn.csv",
+    "data/water/raw/wdft_reservoirs/somerville.csv",
+    "data/water/raw/wdft_reservoirs/stamford.csv",
+    "data/water/raw/wdft_reservoirs/statewide.html",
+    "data/water/raw/wdft_reservoirs/stillhouse-hollow.csv",
+    "data/water/raw/wdft_reservoirs/striker.csv",
+    "data/water/raw/wdft_reservoirs/sulphur-springs.csv",
+    "data/water/raw/wdft_reservoirs/sweetwater.csv",
+    "data/water/raw/wdft_reservoirs/tawakoni.csv",
+    "data/water/raw/wdft_reservoirs/texana.csv",
+    "data/water/raw/wdft_reservoirs/texoma.csv",
+    "data/water/raw/wdft_reservoirs/toledo-bend.csv",
+    "data/water/raw/wdft_reservoirs/travis.csv",
+    "data/water/raw/wdft_reservoirs/twin-buttes.csv",
+    "data/water/raw/wdft_reservoirs/tyler.csv",
+    "data/water/raw/wdft_reservoirs/waco.csv",
+    "data/water/raw/wdft_reservoirs/waxahachie.csv",
+    "data/water/raw/wdft_reservoirs/weatherford.csv",
+    "data/water/raw/wdft_reservoirs/white-river.csv",
+    "data/water/raw/wdft_reservoirs/whitney.csv",
+    "data/water/raw/wdft_reservoirs/worth.csv",
+    "data/water/raw/wdft_reservoirs/wright-patman.csv",
+    "data/water/reservoir_history.json"
+   ],
+   "removed": []
+  },
+  "platform/bulk/build_twdb_recorder_wells.py": {
+   "tracked": [
+    "data/water/district_water_levels.json",
+    "data/water/eaa_wells.json",
+    "data/water/usgs_gwlevels.json"
+   ],
+   "made": [
+    {
+     "path": "data/water/raw/twdb_recorders/0260303.json",
+     "sha256": "8f7bfc10d9cc1569"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0343406.json",
+     "sha256": "d2141ddef8af6300"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0354301.json",
+     "sha256": "77c8ef0c3790f4fd"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0354304.json",
+     "sha256": "17f7fdfdf5efab96"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0461902.json",
+     "sha256": "fb345ffd96940a3c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0503709.json",
+     "sha256": "57a28fc196a6abf7"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0509553.json",
+     "sha256": "61a8dd971007b4d2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0510953.json",
+     "sha256": "a3bb7f13252a0709"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0517203.json",
+     "sha256": "76b5c89f97c29c92"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0520903.json",
+     "sha256": "8834f6e78aaf483c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0526501.json",
+     "sha256": "5e63b64fa9f66922"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0529505.json",
+     "sha256": "0d2e2212dfa5b0d5"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0529711.json",
+     "sha256": "bcf7b1c502e1712b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0539904.json",
+     "sha256": "a624f2d82e5c4872"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0548121.json",
+     "sha256": "09e9f55a8476b624"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0603701.json",
+     "sha256": "8ac10eee3e1efed3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0616702.json",
+     "sha256": "cc331cd2b258accb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0635912.json",
+     "sha256": "1bf556618e068316"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0636602.json",
+     "sha256": "448128c2acaee4dc"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0637710.json",
+     "sha256": "076ddaded1cb7c99"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0644102.json",
+     "sha256": "f0e71e72d1ae0010"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0645305.json",
+     "sha256": "2fec7e8b977baf8f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0646805.json",
+     "sha256": "ff6c9f837d8d4976"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0652603.json",
+     "sha256": "00738c542c05a1e0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0653401.json",
+     "sha256": "5bbd969d2e78f078"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0655504.json",
+     "sha256": "2116b7b1bc4cd5c0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/0712401.json",
+     "sha256": "a7846d161602437f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1004901.json",
+     "sha256": "2758a9f9bf0f32a0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1051909.json",
+     "sha256": "c70aea0fd90d3435"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1053602.json",
+     "sha256": "89c3a56421b32925"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1142315.json",
+     "sha256": "89c00370218026ee"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1151403.json",
+     "sha256": "e5b4c3fec1605c85"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1202959.json",
+     "sha256": "0ecc12bffce04a3a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1203112.json",
+     "sha256": "a33e7659b12b0f22"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1204452.json",
+     "sha256": "85667b2469becdfd"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1211118.json",
+     "sha256": "762327366fbc5ff6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1211128.json",
+     "sha256": "905ba7088eeb88ec"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1710301.json",
+     "sha256": "5fb2700b1e1ee5b9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1713303.json",
+     "sha256": "a5d989de9651edf4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1819301.json",
+     "sha256": "f128a81fa2ed635e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1925206.json",
+     "sha256": "f5c24f9c46ba409c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/1952309.json",
+     "sha256": "518d1bfb1e8fa404"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2122850.json",
+     "sha256": "0d855f9094df5b59"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2134448.json",
+     "sha256": "c65b26828c3deca9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2135748.json",
+     "sha256": "e42131236d4bdaff"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2310401.json",
+     "sha256": "db7415e26aeb6e9f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2312401.json",
+     "sha256": "86c74a9412bb914d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2330103.json",
+     "sha256": "a0384d9d06a2ed8f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2462601.json",
+     "sha256": "57cd0ccb8ac356c3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2462603.json",
+     "sha256": "3a213e9779e54a96"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2739903.json",
+     "sha256": "4f12b9f0f7c8b481"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2803601.json",
+     "sha256": "2c008bbabb2e77bb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2817119.json",
+     "sha256": "5ba66db7c012b5b4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/2825604.json",
+     "sha256": "0412d245db27ad9e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3155504.json",
+     "sha256": "ce9043b255e6de18"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3203103.json",
+     "sha256": "486d45fbde9b3670"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3203104.json",
+     "sha256": "2ae99c7328556373"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3215504.json",
+     "sha256": "31bb51e4cff2d15f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3228703.json",
+     "sha256": "6f9b2217fd9eb5af"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3231906.json",
+     "sha256": "2d2c3dd2f2f828e8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3237315.json",
+     "sha256": "abb6bcc362e54ea8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3240703.json",
+     "sha256": "3490c4d76cf6c618"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3240704.json",
+     "sha256": "6bc826ac9b7d5aee"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3242604.json",
+     "sha256": "57616837d7b97716"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3242805.json",
+     "sha256": "ad77767972c31490"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3242906.json",
+     "sha256": "22c1ea8f8a4426fe"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3242907.json",
+     "sha256": "a413af1ccb6ba5c6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3246403.json",
+     "sha256": "ac1e9d2d89c8acab"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3248607.json",
+     "sha256": "f4ec26513184f964"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3250201.json",
+     "sha256": "eb2297d6db2c7c0f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3251105.json",
+     "sha256": "ab950e9c8bf4cbac"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3319101.json",
+     "sha256": "0becafa8e73ae36a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3325202.json",
+     "sha256": "e7c260660839acfb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3325803.json",
+     "sha256": "1cec92b8825d0fc2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3326822.json",
+     "sha256": "3bd77eb4e04d77e2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3333203.json",
+     "sha256": "dab0d1504a9aa8fb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3333304.json",
+     "sha256": "230183a6e6137196"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3334207.json",
+     "sha256": "734640fd8b65fe77"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3334209.json",
+     "sha256": "9e7c8b144bdb2314"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3430907.json",
+     "sha256": "607f636e2545681b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3541604.json",
+     "sha256": "d55ffa96e09297c7"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3543906.json",
+     "sha256": "2739d6bc1316ed31"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3552602.json",
+     "sha256": "b0d21c7a5563b740"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3558405.json",
+     "sha256": "c6dc13f85d752c03"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3702905.json",
+     "sha256": "93b4da831b3e81e8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3710905.json",
+     "sha256": "845e85ef6a3847cb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3742102.json",
+     "sha256": "997edcebf59eee94"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/3813106.json",
+     "sha256": "19aca00c4dbb0165"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4007502.json",
+     "sha256": "a1d886b493e5e43f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4014602.json",
+     "sha256": "5bc0396424b81fe0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4015102.json",
+     "sha256": "4c1107391fca7e4d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4026201.json",
+     "sha256": "78ca3b158b37146c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4035404.json",
+     "sha256": "621fe3a3721d806d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4039204.json",
+     "sha256": "8e50c18e85ec3aed"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4049601.json",
+     "sha256": "18cb30cab510998d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4054701.json",
+     "sha256": "c62aa9a07833101b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4057601.json",
+     "sha256": "29f94a7832eee87e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4057602.json",
+     "sha256": "961c129e7450f6ce"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4058201.json",
+     "sha256": "19645a6cde86f607"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4061509.json",
+     "sha256": "6ee4dea60ffc0986"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4062501.json",
+     "sha256": "857c68f09a0b9be7"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4110321.json",
+     "sha256": "2accb81ac51e06d2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4337101.json",
+     "sha256": "30003641e542e8fc"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4345306.json",
+     "sha256": "faa073e7ed59ed96"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4346217.json",
+     "sha256": "d1f1b0145712e7a9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4357905.json",
+     "sha256": "c93cbacca84c84ad"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4361706.json",
+     "sha256": "32d621e89af59be1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4362607.json",
+     "sha256": "820f5803a8900cea"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4412611.json",
+     "sha256": "06fad7d0d51f5e6f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4420854.json",
+     "sha256": "2cdc866ee39201ad"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4525713.json",
+     "sha256": "50e66c74b2894d08"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4525715.json",
+     "sha256": "f2fc1bff5ed0e93b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4526203.json",
+     "sha256": "e82b3958f1ddcba4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4557603.json",
+     "sha256": "d12e54532586bbf1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4563705.json",
+     "sha256": "6e915f84a5115bce"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4615924.json",
+     "sha256": "6b710c656fe46c1c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4644501.json",
+     "sha256": "8762ef000b4d4107"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4648806.json",
+     "sha256": "13f9b11a6aafc93d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4655603.json",
+     "sha256": "495785adcc5c39f2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4656309.json",
+     "sha256": "de14a8d511e67797"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4657503.json",
+     "sha256": "cf6604de138e117a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4662501.json",
+     "sha256": "254d6cdf950fbcba"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4759123.json",
+     "sha256": "852bc33465933121"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4759212.json",
+     "sha256": "b64eb5d48fc7e664"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4807516.json",
+     "sha256": "1007bedf47f796ec"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4815903.json",
+     "sha256": "c139aa1f40ca0875"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4904474.json",
+     "sha256": "b88ab483dde41c35"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4904475.json",
+     "sha256": "840d655eb382b1d0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4904476.json",
+     "sha256": "474f871c9fed6bf6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4904477.json",
+     "sha256": "c16f0e1b00434d20"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4913301.json",
+     "sha256": "60bfb5692154e451"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4931201.json",
+     "sha256": "5753e05b67cab39d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/4940104.json",
+     "sha256": "9b1e678c0547aaa9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5110305.json",
+     "sha256": "7ef6e9ee9f952b19"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5124901.json",
+     "sha256": "031e8400a8288458"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5129805.json",
+     "sha256": "c843ff8e255f5ff2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5148604.json",
+     "sha256": "8e5ec14c278c15e0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5156902.json",
+     "sha256": "50bcd3204b2e001a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5164401.json",
+     "sha256": "c0f9c19da77348d8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5206604.json",
+     "sha256": "6fe6f68e638e1c77"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5207304.json",
+     "sha256": "47fd8b9909e00f3b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5207905.json",
+     "sha256": "90e16a9408e8dbd1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5208802.json",
+     "sha256": "2cc65f9ce853fd06"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5216311.json",
+     "sha256": "f8c466f6f2d93397"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5216802.json",
+     "sha256": "b9ef33b8104e8f14"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5216909.json",
+     "sha256": "0e58e816aa97bec0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5216911.json",
+     "sha256": "532872c5c60a04b9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5223603.json",
+     "sha256": "cece96ca758fd334"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5225209.json",
+     "sha256": "5ecf206ea3aa8a77"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5225509.json",
+     "sha256": "18d82c618afc1245"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5230107.json",
+     "sha256": "e50e96902cff8e57"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5234302.json",
+     "sha256": "3da2508dc0369c2f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5235710.json",
+     "sha256": "fbbe02212deb1d56"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5248301.json",
+     "sha256": "6091c53e102d06bd"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5249402.json",
+     "sha256": "edf1705035d9dbdf"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5301209.json",
+     "sha256": "afe9430d1151d171"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5306901.json",
+     "sha256": "0b62f8eea8116a34"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5309301.json",
+     "sha256": "15d5021ec014b250"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5312301.json",
+     "sha256": "e698dc1129cbb8c4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5312802.json",
+     "sha256": "8d13d10eb2a993ad"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5312803.json",
+     "sha256": "e5a80d7305abfd10"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5316601.json",
+     "sha256": "7d6e9daf0ed53087"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5319701.json",
+     "sha256": "0803d412bea6df7e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5320603.json",
+     "sha256": "9c6375fac7f7243c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5320903.json",
+     "sha256": "6de6e77adaf7da71"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5321704.json",
+     "sha256": "be022a601cb3a308"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5328303.json",
+     "sha256": "3d3476f94a8c8df7"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5334401.json",
+     "sha256": "ac65dbe02d872ac9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5342101.json",
+     "sha256": "320da4c29523d75d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5418510.json",
+     "sha256": "f71bb0c9b1c2a155"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5423106.json",
+     "sha256": "a8921773f78b61d6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5425401.json",
+     "sha256": "5f67d6ba0c2a5a80"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5434501.json",
+     "sha256": "30b1aea5d491b938"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5463401.json",
+     "sha256": "240e9f7b787ff500"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5502807.json",
+     "sha256": "9d3a7bf57f790182"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5503109.json",
+     "sha256": "6502ff5344402da6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5510611.json",
+     "sha256": "fedbb2034ecf0106"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5512134.json",
+     "sha256": "c0ea87ce0ce22889"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5512606.json",
+     "sha256": "2c99d9a90060de00"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5514909.json",
+     "sha256": "3e6a629026d75188"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5545308.json",
+     "sha256": "71c3703737e4576b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5545902.json",
+     "sha256": "8e2b3dbbd911dd3e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5564503.json",
+     "sha256": "9cc454e5b7f8390a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5606613.json",
+     "sha256": "f67c5abe2b6f336b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5606614.json",
+     "sha256": "c52edde92c7b29a2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5621401.json",
+     "sha256": "8c0529c06fe0adb6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5630102.json",
+     "sha256": "0f0c528686f6a360"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5634504.json",
+     "sha256": "ba317c9d3fb72911"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5634505.json",
+     "sha256": "34fb29668d1d25b9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5642403.json",
+     "sha256": "9b2c54bb74010942"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5643901.json",
+     "sha256": "907fd0821f832d77"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5644901.json",
+     "sha256": "ac14b7abe1466f3a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5652704.json",
+     "sha256": "8419590cd7518570"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5654106.json",
+     "sha256": "513a286e441c3072"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5654405.json",
+     "sha256": "cca47c2c23d3c9b1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5655805.json",
+     "sha256": "327b9c734240b138"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5659201.json",
+     "sha256": "b9c804f19ee130dd"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5661101.json",
+     "sha256": "f2805a656cab8597"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5661102.json",
+     "sha256": "e06970ab30917146"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5661907.json",
+     "sha256": "b763782fbaaaef46"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5663922.json",
+     "sha256": "2e0ad302e4f30bac"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5663923.json",
+     "sha256": "76c1f0b0736d272c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5663924.json",
+     "sha256": "c6c682c99f0f512e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5664301.json",
+     "sha256": "5b4806b14e3a665f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5664302.json",
+     "sha256": "270caae624390799"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5714604.json",
+     "sha256": "748571b62ffc516b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5715901.json",
+     "sha256": "19b2461934d9cadc"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5715902.json",
+     "sha256": "3da713b191c29d48"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5722505.json",
+     "sha256": "5298d4f663bf638e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5723406.json",
+     "sha256": "23515f24e3c50f73"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5724101.json",
+     "sha256": "2a15f1d41c72b2d6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5745822.json",
+     "sha256": "66b68c97f9d48f21"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5747310.json",
+     "sha256": "a65618a4f3e42129"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5747312.json",
+     "sha256": "9a58f6a7eba1677c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5747314.json",
+     "sha256": "c6cbce7e7b09412d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5748109.json",
+     "sha256": "881c99bc120c5ef9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5748505.json",
+     "sha256": "d9e83530bb9a7420"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5748811.json",
+     "sha256": "24487ac7d176db65"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5750108.json",
+     "sha256": "83c6fd9a7d24b8a4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5750324.json",
+     "sha256": "ffd17e08f211277e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5751407.json",
+     "sha256": "eb1857540c0aee66"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5755405.json",
+     "sha256": "f0dd317a2c23fb25"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5755607.json",
+     "sha256": "fe1946534d864969"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5755803.json",
+     "sha256": "723ad68e4536cf18"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5756702.json",
+     "sha256": "34b6aed7d29944f8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5756716.json",
+     "sha256": "4016dc56d67c288c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5757805.json",
+     "sha256": "2d5c8cb3246cf057"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5758203.json",
+     "sha256": "980e4016e84a3cb3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5758402.json",
+     "sha256": "c13be152cbcadeaa"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5761229.json",
+     "sha256": "bad2e8c0c432228b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5763504.json",
+     "sha256": "2b78591a132c1a90"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5763705.json",
+     "sha256": "c2591d4fa1b411c2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5764405.json",
+     "sha256": "f870076f393504c6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5764502.json",
+     "sha256": "b65440f1d89ae5ca"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5764705.json",
+     "sha256": "3c6d483e51c9bc8e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5764721.json",
+     "sha256": "2f5b19f41e8aaee6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5801202.json",
+     "sha256": "2956db4ace1dab77"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5802202.json",
+     "sha256": "08ef6538bf12e7a8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5802302.json",
+     "sha256": "e939ca2661a85c55"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5802303.json",
+     "sha256": "d2d5f7293f67713b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5802304.json",
+     "sha256": "c9daa2a4bf5eebf3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5803701.json",
+     "sha256": "e5aa7b8ecf3053dd"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5803702.json",
+     "sha256": "898f5b91ce344da0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5804628.json",
+     "sha256": "6dffc6e83635d7e9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5804702.json",
+     "sha256": "023df9699fb38219"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5804816.json",
+     "sha256": "fadb0546eb9aacbc"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5809303.json",
+     "sha256": "2efb409eca302401"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5826312.json",
+     "sha256": "2c6017a032549a02"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5827305.json",
+     "sha256": "c25d3fa17604eb0a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5829603.json",
+     "sha256": "72e556dcd0fc7adb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5835811.json",
+     "sha256": "b858a61223e18dca"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5840206.json",
+     "sha256": "389ebeb8231c7360"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5840207.json",
+     "sha256": "e00b2c03fad27c20"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5840903.json",
+     "sha256": "e2d01fa06a65dc11"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5841406.json",
+     "sha256": "046fcdf0ce24e88f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5849326.json",
+     "sha256": "3650d4cab94fb667"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5850120.json",
+     "sha256": "5e98cee716fa4c2b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5850301.json",
+     "sha256": "991b6d00b335a8d3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5857502.json",
+     "sha256": "569abf96bc6e8261"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5862208.json",
+     "sha256": "e2214ab84c37671e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5911621.json",
+     "sha256": "d09b7b22bb50a67b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/5953915.json",
+     "sha256": "8ee5cbfbd540ef78"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6027401.json",
+     "sha256": "662971efe985d55b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6028802.json",
+     "sha256": "1ec140427f82d12b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6032219.json",
+     "sha256": "5173739f3718521c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6035202.json",
+     "sha256": "a4151b86b2a5128f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6035503.json",
+     "sha256": "486b5124fae9f04a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6035505.json",
+     "sha256": "c6e74db43dc7fa32"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6044805.json",
+     "sha256": "c4e6eacd061012a0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6045412.json",
+     "sha256": "b4ad981adb2bf060"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6045414.json",
+     "sha256": "6fe7a996df21e21d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6053516.json",
+     "sha256": "ec1aed71172a2afb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6053718.json",
+     "sha256": "bc198411c2fddce4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6055710.json",
+     "sha256": "9b7f2ac88834e55a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6113802.json",
+     "sha256": "3786dff2c213a9c6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6119417.json",
+     "sha256": "2af329b73ed0009d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6133114.json",
+     "sha256": "d67f54aa73c05d8a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6148209.json",
+     "sha256": "ce7b1d81b24686bc"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6154805.json",
+     "sha256": "c3c19d3c14530096"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6203704.json",
+     "sha256": "e5679ba198d05df7"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6433920.json",
+     "sha256": "b472773889557f03"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6507905.json",
+     "sha256": "8ec49240d997a54b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6507909.json",
+     "sha256": "332f6ff309bb1623"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6512725.json",
+     "sha256": "1495a9ed4d8ca274"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6512726.json",
+     "sha256": "60219628d83debfd"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6512729.json",
+     "sha256": "97c28ce6f372beb6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6514409.json",
+     "sha256": "decf0c7938ea22e4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6514738.json",
+     "sha256": "eda4bda854066c56"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6514746.json",
+     "sha256": "df6b3b59ace11b85"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6516930.json",
+     "sha256": "683577283a3d42f0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6516931.json",
+     "sha256": "e182454a4b2d3cf1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6519106.json",
+     "sha256": "a85e6a96cb5a2881"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6521226.json",
+     "sha256": "0b23652ff573f6c3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6521230.json",
+     "sha256": "5fd491663a1397a1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6522622.json",
+     "sha256": "400a430abccb54e3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6523322.json",
+     "sha256": "9aabb4ffd6e0f59f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6532401.json",
+     "sha256": "ca6a34f7c9beace7"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6532428.json",
+     "sha256": "f1aa9d4fd709c541"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6532625.json",
+     "sha256": "1326aa10063008f9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6540707.json",
+     "sha256": "b339bbe997fcdba6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6619904.json",
+     "sha256": "94ab0f052bbccc00"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6631107.json",
+     "sha256": "f262977710761081"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6653406.json",
+     "sha256": "ff262644a872b99f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6661302.json",
+     "sha256": "a1377f80c03a0f18"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6711501.json",
+     "sha256": "3f7e21f6a0696822"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6713707.json",
+     "sha256": "cc49257ad2eff322"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6727507.json",
+     "sha256": "d5b0f322dc33f1fe"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6727805.json",
+     "sha256": "554aef6abacee8ba"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6730902.json",
+     "sha256": "b94823bebdf7d6ed"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6733805.json",
+     "sha256": "54e187c2760f87d4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6733907.json",
+     "sha256": "d641b7e96ae6ac13"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6742503.json",
+     "sha256": "67d71f57693e42dd"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6745104.json",
+     "sha256": "10031e8b57836c26"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6801314.json",
+     "sha256": "80e1ed297d28365e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6801703.json",
+     "sha256": "4027c0e57a88b47b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6801704.json",
+     "sha256": "9ff296d98fac232e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6802302.json",
+     "sha256": "b079529110202714"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6802509.json",
+     "sha256": "0485206e1d20138e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6802609.json",
+     "sha256": "9e95902097aa5eaf"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6802807.json",
+     "sha256": "acbbc3e4ef967ea9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6803109.json",
+     "sha256": "81af6d5e59eeb2e7"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6803503.json",
+     "sha256": "bc459c1d4f4ff1d4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6804214.json",
+     "sha256": "105643663616f805"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6804312.json",
+     "sha256": "9d70d619a6d4575f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6806105.json",
+     "sha256": "f542edfd6cd870c3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6807407.json",
+     "sha256": "034f98b0adad7733"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6809303.json",
+     "sha256": "9e4cd3fad7d8a9f1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6810616.json",
+     "sha256": "b05316bc7f73d486"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6810626.json",
+     "sha256": "f94ce8ec0068a306"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6811302.json",
+     "sha256": "04315f2056b8fded"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6811417.json",
+     "sha256": "4503b2d3185f0f7d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6811418.json",
+     "sha256": "0d50c5dd90311d81"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6811509.json",
+     "sha256": "5997d2c72fdb82cf"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6811708.json",
+     "sha256": "4b00146561e35f15"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6811817.json",
+     "sha256": "8591f31cfec8d17c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6812106.json",
+     "sha256": "9ddcb1ce09c2ed1a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6812414.json",
+     "sha256": "008cb0ff9b582f9c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6815211.json",
+     "sha256": "1c0113d3f5f6c1bc"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6819208.json",
+     "sha256": "9ad96d185fbcbc25"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6819618.json",
+     "sha256": "02d785101192e708"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6819806.json",
+     "sha256": "8e87e085e3c12ee1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6820110.json",
+     "sha256": "9a84cc38d24a0e6e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6820602.json",
+     "sha256": "05648a3bf53f915f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6820603.json",
+     "sha256": "ed8c40a0b006c714"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6821410.json",
+     "sha256": "ff7dc247f5df9870"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6821519.json",
+     "sha256": "64bf7918375aad3a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6827112.json",
+     "sha256": "6e04c9d2b113b3f4"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6827609.json",
+     "sha256": "5bf3d31f7d49603c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6827610.json",
+     "sha256": "ee28f9c0121b8d1d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6828211.json",
+     "sha256": "fbb7134bfa72c547"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6829112.json",
+     "sha256": "d85cdb4420e815fe"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6836132.json",
+     "sha256": "cd515e7331a0229b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6837203.json",
+     "sha256": "70f75d8ce2068d30"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6853928.json",
+     "sha256": "a6d51600a5549593"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6861302.json",
+     "sha256": "13ffe8f5c4399daa"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6862104.json",
+     "sha256": "4865e0cf8137afdc"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6904503.json",
+     "sha256": "19428878da24712f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6907107.json",
+     "sha256": "06feed21c23df034"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6908304.json",
+     "sha256": "8f27a3b9c694f6e3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6908305.json",
+     "sha256": "2bd5a6f7ba9faf29"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6908513.json",
+     "sha256": "7d1015f3dce3ff58"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6912206.json",
+     "sha256": "83c33d3addf4fa26"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6913802.json",
+     "sha256": "39f428b3a8d1e6f3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6919401.json",
+     "sha256": "8e09982d77e32f33"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6923402.json",
+     "sha256": "354740e6f938edc9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6924225.json",
+     "sha256": "1e7f7ae68f26c448"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6932703.json",
+     "sha256": "ba0af40fd15a6fc1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6935602.json",
+     "sha256": "92dddbb3929355f7"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6938601.json",
+     "sha256": "d699d7501fe87776"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6950302.json",
+     "sha256": "86c8451e2d9e4a94"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/6953404.json",
+     "sha256": "f148d2db18f52195"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7001402.json",
+     "sha256": "9d2d5bdc7a9605b2"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7001405.json",
+     "sha256": "a612484920852e55"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7001707.json",
+     "sha256": "bb4559432ecbe480"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7001804.json",
+     "sha256": "459cee94fe026a18"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7013906.json",
+     "sha256": "1678d0171a5b6729"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7038902.json",
+     "sha256": "41da95dc1b44e69a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7048703.json",
+     "sha256": "0a6701b9c7e9896c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7333501.json",
+     "sha256": "62a38f906cd9bb9b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7333801.json",
+     "sha256": "e937049899db5ae3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7346703.json",
+     "sha256": "959aeb05698a18cf"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7347404.json",
+     "sha256": "e36299d5801025aa"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7404801.json",
+     "sha256": "51eab4502ed1703e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7413101.json",
+     "sha256": "09fafff64fff4fb0"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7413402.json",
+     "sha256": "ebd0f6545b04b887"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7413502.json",
+     "sha256": "dfbae1fe279bf91b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7430813.json",
+     "sha256": "59d39f5eb531efb8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7431602.json",
+     "sha256": "2ded751c5559f226"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7448101.json",
+     "sha256": "1d1559e872d19dcb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7702509.json",
+     "sha256": "12ccf5858ce144ee"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7708511.json",
+     "sha256": "91022be2545daf4b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7710301.json",
+     "sha256": "16c252a1057da31b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7710304.json",
+     "sha256": "f71a927d7c82e61d"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7738103.json",
+     "sha256": "809d75c8cb12f5aa"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7804508.json",
+     "sha256": "c95f5b5cabd04755"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7910406.json",
+     "sha256": "16edec3124fc17f5"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7913510.json",
+     "sha256": "e2a83ec577544b7f"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7934409.json",
+     "sha256": "1fd4730a174f1808"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7938303.json",
+     "sha256": "bc4865857aeae10e"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7950106.json",
+     "sha256": "437a238fae3fdcbb"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/7960104.json",
+     "sha256": "326a2867f7becfa1"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8007203.json",
+     "sha256": "fd7454a4c20880f8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8017502.json",
+     "sha256": "455547f436ad4be6"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8326701.json",
+     "sha256": "471a0ae0e0a96d36"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8415702.json",
+     "sha256": "c10421ebf6fbabcf"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8438902.json",
+     "sha256": "efdc53a43d0468f3"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8455216.json",
+     "sha256": "953f9b8e5a3c218a"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8703901.json",
+     "sha256": "348c2e1543f4b05c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8739308.json",
+     "sha256": "1e191f37085e77a9"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/8860415.json",
+     "sha256": "e78a11d33c2337d8"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/download.html",
+     "sha256": "40cc86802c58df2c"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/recent-conditions.json",
+     "sha256": "48d4983a064f938b"
+    },
+    {
+     "path": "data/water/raw/twdb_recorders/wells.geojson",
+     "sha256": "de9f0617e1861412"
+    }
+   ],
+   "untracked": [
+    {
+     "path": "data/gwdb/wells.parquet",
+     "sha256": "41ac3a1dd8740006"
+    }
+   ],
+   "missing_optional": [],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 2,
+   "wrote": [
+    "data/water/raw/twdb_recorders/0260303.json",
+    "data/water/raw/twdb_recorders/0343406.json",
+    "data/water/raw/twdb_recorders/0354301.json",
+    "data/water/raw/twdb_recorders/0354304.json",
+    "data/water/raw/twdb_recorders/0461902.json",
+    "data/water/raw/twdb_recorders/0503709.json",
+    "data/water/raw/twdb_recorders/0509553.json",
+    "data/water/raw/twdb_recorders/0510953.json",
+    "data/water/raw/twdb_recorders/0517203.json",
+    "data/water/raw/twdb_recorders/0520903.json",
+    "data/water/raw/twdb_recorders/0526501.json",
+    "data/water/raw/twdb_recorders/0529505.json",
+    "data/water/raw/twdb_recorders/0529711.json",
+    "data/water/raw/twdb_recorders/0539904.json",
+    "data/water/raw/twdb_recorders/0548121.json",
+    "data/water/raw/twdb_recorders/0603701.json",
+    "data/water/raw/twdb_recorders/0616702.json",
+    "data/water/raw/twdb_recorders/0635912.json",
+    "data/water/raw/twdb_recorders/0636602.json",
+    "data/water/raw/twdb_recorders/0637710.json",
+    "data/water/raw/twdb_recorders/0644102.json",
+    "data/water/raw/twdb_recorders/0645305.json",
+    "data/water/raw/twdb_recorders/0646805.json",
+    "data/water/raw/twdb_recorders/0652603.json",
+    "data/water/raw/twdb_recorders/0653401.json",
+    "data/water/raw/twdb_recorders/0655504.json",
+    "data/water/raw/twdb_recorders/0712401.json",
+    "data/water/raw/twdb_recorders/1004901.json",
+    "data/water/raw/twdb_recorders/1051909.json",
+    "data/water/raw/twdb_recorders/1053602.json",
+    "data/water/raw/twdb_recorders/1142315.json",
+    "data/water/raw/twdb_recorders/1151403.json",
+    "data/water/raw/twdb_recorders/1202959.json",
+    "data/water/raw/twdb_recorders/1203112.json",
+    "data/water/raw/twdb_recorders/1204452.json",
+    "data/water/raw/twdb_recorders/1211118.json",
+    "data/water/raw/twdb_recorders/1211128.json",
+    "data/water/raw/twdb_recorders/1710301.json",
+    "data/water/raw/twdb_recorders/1713303.json",
+    "data/water/raw/twdb_recorders/1819301.json",
+    "data/water/raw/twdb_recorders/1925206.json",
+    "data/water/raw/twdb_recorders/1952309.json",
+    "data/water/raw/twdb_recorders/2122850.json",
+    "data/water/raw/twdb_recorders/2134448.json",
+    "data/water/raw/twdb_recorders/2135748.json",
+    "data/water/raw/twdb_recorders/2310401.json",
+    "data/water/raw/twdb_recorders/2312401.json",
+    "data/water/raw/twdb_recorders/2330103.json",
+    "data/water/raw/twdb_recorders/2462601.json",
+    "data/water/raw/twdb_recorders/2462603.json",
+    "data/water/raw/twdb_recorders/2739903.json",
+    "data/water/raw/twdb_recorders/2803601.json",
+    "data/water/raw/twdb_recorders/2817119.json",
+    "data/water/raw/twdb_recorders/2825604.json",
+    "data/water/raw/twdb_recorders/3155504.json",
+    "data/water/raw/twdb_recorders/3203103.json",
+    "data/water/raw/twdb_recorders/3203104.json",
+    "data/water/raw/twdb_recorders/3215504.json",
+    "data/water/raw/twdb_recorders/3228703.json",
+    "data/water/raw/twdb_recorders/3231906.json",
+    "data/water/raw/twdb_recorders/3237315.json",
+    "data/water/raw/twdb_recorders/3240703.json",
+    "data/water/raw/twdb_recorders/3240704.json",
+    "data/water/raw/twdb_recorders/3242604.json",
+    "data/water/raw/twdb_recorders/3242805.json",
+    "data/water/raw/twdb_recorders/3242906.json",
+    "data/water/raw/twdb_recorders/3242907.json",
+    "data/water/raw/twdb_recorders/3246403.json",
+    "data/water/raw/twdb_recorders/3248607.json",
+    "data/water/raw/twdb_recorders/3250201.json",
+    "data/water/raw/twdb_recorders/3251105.json",
+    "data/water/raw/twdb_recorders/3319101.json",
+    "data/water/raw/twdb_recorders/3325202.json",
+    "data/water/raw/twdb_recorders/3325803.json",
+    "data/water/raw/twdb_recorders/3326822.json",
+    "data/water/raw/twdb_recorders/3333203.json",
+    "data/water/raw/twdb_recorders/3333304.json",
+    "data/water/raw/twdb_recorders/3334207.json",
+    "data/water/raw/twdb_recorders/3334209.json",
+    "data/water/raw/twdb_recorders/3430907.json",
+    "data/water/raw/twdb_recorders/3541604.json",
+    "data/water/raw/twdb_recorders/3543906.json",
+    "data/water/raw/twdb_recorders/3552602.json",
+    "data/water/raw/twdb_recorders/3558405.json",
+    "data/water/raw/twdb_recorders/3702905.json",
+    "data/water/raw/twdb_recorders/3710905.json",
+    "data/water/raw/twdb_recorders/3742102.json",
+    "data/water/raw/twdb_recorders/3813106.json",
+    "data/water/raw/twdb_recorders/4007502.json",
+    "data/water/raw/twdb_recorders/4014602.json",
+    "data/water/raw/twdb_recorders/4015102.json",
+    "data/water/raw/twdb_recorders/4026201.json",
+    "data/water/raw/twdb_recorders/4035404.json",
+    "data/water/raw/twdb_recorders/4039204.json",
+    "data/water/raw/twdb_recorders/4049601.json",
+    "data/water/raw/twdb_recorders/4054701.json",
+    "data/water/raw/twdb_recorders/4057601.json",
+    "data/water/raw/twdb_recorders/4057602.json",
+    "data/water/raw/twdb_recorders/4058201.json",
+    "data/water/raw/twdb_recorders/4061509.json",
+    "data/water/raw/twdb_recorders/4062501.json",
+    "data/water/raw/twdb_recorders/4110321.json",
+    "data/water/raw/twdb_recorders/4337101.json",
+    "data/water/raw/twdb_recorders/4345306.json",
+    "data/water/raw/twdb_recorders/4346217.json",
+    "data/water/raw/twdb_recorders/4357905.json",
+    "data/water/raw/twdb_recorders/4361706.json",
+    "data/water/raw/twdb_recorders/4362607.json",
+    "data/water/raw/twdb_recorders/4412611.json",
+    "data/water/raw/twdb_recorders/4420854.json",
+    "data/water/raw/twdb_recorders/4525713.json",
+    "data/water/raw/twdb_recorders/4525715.json",
+    "data/water/raw/twdb_recorders/4526203.json",
+    "data/water/raw/twdb_recorders/4557603.json",
+    "data/water/raw/twdb_recorders/4563705.json",
+    "data/water/raw/twdb_recorders/4615924.json",
+    "data/water/raw/twdb_recorders/4644501.json",
+    "data/water/raw/twdb_recorders/4648806.json",
+    "data/water/raw/twdb_recorders/4655603.json",
+    "data/water/raw/twdb_recorders/4656309.json",
+    "data/water/raw/twdb_recorders/4657503.json",
+    "data/water/raw/twdb_recorders/4662501.json",
+    "data/water/raw/twdb_recorders/4759123.json",
+    "data/water/raw/twdb_recorders/4759212.json",
+    "data/water/raw/twdb_recorders/4807516.json",
+    "data/water/raw/twdb_recorders/4815903.json",
+    "data/water/raw/twdb_recorders/4904474.json",
+    "data/water/raw/twdb_recorders/4904475.json",
+    "data/water/raw/twdb_recorders/4904476.json",
+    "data/water/raw/twdb_recorders/4904477.json",
+    "data/water/raw/twdb_recorders/4913301.json",
+    "data/water/raw/twdb_recorders/4931201.json",
+    "data/water/raw/twdb_recorders/4940104.json",
+    "data/water/raw/twdb_recorders/5110305.json",
+    "data/water/raw/twdb_recorders/5124901.json",
+    "data/water/raw/twdb_recorders/5129805.json",
+    "data/water/raw/twdb_recorders/5148604.json",
+    "data/water/raw/twdb_recorders/5156902.json",
+    "data/water/raw/twdb_recorders/5164401.json",
+    "data/water/raw/twdb_recorders/5206604.json",
+    "data/water/raw/twdb_recorders/5207304.json",
+    "data/water/raw/twdb_recorders/5207905.json",
+    "data/water/raw/twdb_recorders/5208802.json",
+    "data/water/raw/twdb_recorders/5216311.json",
+    "data/water/raw/twdb_recorders/5216802.json",
+    "data/water/raw/twdb_recorders/5216909.json",
+    "data/water/raw/twdb_recorders/5216911.json",
+    "data/water/raw/twdb_recorders/5223603.json",
+    "data/water/raw/twdb_recorders/5225209.json",
+    "data/water/raw/twdb_recorders/5225509.json",
+    "data/water/raw/twdb_recorders/5230107.json",
+    "data/water/raw/twdb_recorders/5234302.json",
+    "data/water/raw/twdb_recorders/5235710.json",
+    "data/water/raw/twdb_recorders/5248301.json",
+    "data/water/raw/twdb_recorders/5249402.json",
+    "data/water/raw/twdb_recorders/5301209.json",
+    "data/water/raw/twdb_recorders/5306901.json",
+    "data/water/raw/twdb_recorders/5309301.json",
+    "data/water/raw/twdb_recorders/5312301.json",
+    "data/water/raw/twdb_recorders/5312802.json",
+    "data/water/raw/twdb_recorders/5312803.json",
+    "data/water/raw/twdb_recorders/5316601.json",
+    "data/water/raw/twdb_recorders/5319701.json",
+    "data/water/raw/twdb_recorders/5320603.json",
+    "data/water/raw/twdb_recorders/5320903.json",
+    "data/water/raw/twdb_recorders/5321704.json",
+    "data/water/raw/twdb_recorders/5328303.json",
+    "data/water/raw/twdb_recorders/5334401.json",
+    "data/water/raw/twdb_recorders/5342101.json",
+    "data/water/raw/twdb_recorders/5418510.json",
+    "data/water/raw/twdb_recorders/5423106.json",
+    "data/water/raw/twdb_recorders/5425401.json",
+    "data/water/raw/twdb_recorders/5434501.json",
+    "data/water/raw/twdb_recorders/5463401.json",
+    "data/water/raw/twdb_recorders/5502807.json",
+    "data/water/raw/twdb_recorders/5503109.json",
+    "data/water/raw/twdb_recorders/5510611.json",
+    "data/water/raw/twdb_recorders/5512134.json",
+    "data/water/raw/twdb_recorders/5512606.json",
+    "data/water/raw/twdb_recorders/5514909.json",
+    "data/water/raw/twdb_recorders/5545308.json",
+    "data/water/raw/twdb_recorders/5545902.json",
+    "data/water/raw/twdb_recorders/5564503.json",
+    "data/water/raw/twdb_recorders/5606613.json",
+    "data/water/raw/twdb_recorders/5606614.json",
+    "data/water/raw/twdb_recorders/5621401.json",
+    "data/water/raw/twdb_recorders/5630102.json",
+    "data/water/raw/twdb_recorders/5634504.json",
+    "data/water/raw/twdb_recorders/5634505.json",
+    "data/water/raw/twdb_recorders/5642403.json",
+    "data/water/raw/twdb_recorders/5643901.json",
+    "data/water/raw/twdb_recorders/5644901.json",
+    "data/water/raw/twdb_recorders/5652704.json",
+    "data/water/raw/twdb_recorders/5654106.json",
+    "data/water/raw/twdb_recorders/5654405.json",
+    "data/water/raw/twdb_recorders/5655805.json",
+    "data/water/raw/twdb_recorders/5659201.json",
+    "data/water/raw/twdb_recorders/5661101.json",
+    "data/water/raw/twdb_recorders/5661102.json",
+    "data/water/raw/twdb_recorders/5661907.json",
+    "data/water/raw/twdb_recorders/5663922.json",
+    "data/water/raw/twdb_recorders/5663923.json",
+    "data/water/raw/twdb_recorders/5663924.json",
+    "data/water/raw/twdb_recorders/5664301.json",
+    "data/water/raw/twdb_recorders/5664302.json",
+    "data/water/raw/twdb_recorders/5714604.json",
+    "data/water/raw/twdb_recorders/5715901.json",
+    "data/water/raw/twdb_recorders/5715902.json",
+    "data/water/raw/twdb_recorders/5722505.json",
+    "data/water/raw/twdb_recorders/5723406.json",
+    "data/water/raw/twdb_recorders/5724101.json",
+    "data/water/raw/twdb_recorders/5745822.json",
+    "data/water/raw/twdb_recorders/5747310.json",
+    "data/water/raw/twdb_recorders/5747312.json",
+    "data/water/raw/twdb_recorders/5747314.json",
+    "data/water/raw/twdb_recorders/5748109.json",
+    "data/water/raw/twdb_recorders/5748505.json",
+    "data/water/raw/twdb_recorders/5748811.json",
+    "data/water/raw/twdb_recorders/5750108.json",
+    "data/water/raw/twdb_recorders/5750324.json",
+    "data/water/raw/twdb_recorders/5751407.json",
+    "data/water/raw/twdb_recorders/5755405.json",
+    "data/water/raw/twdb_recorders/5755607.json",
+    "data/water/raw/twdb_recorders/5755803.json",
+    "data/water/raw/twdb_recorders/5756702.json",
+    "data/water/raw/twdb_recorders/5756716.json",
+    "data/water/raw/twdb_recorders/5757805.json",
+    "data/water/raw/twdb_recorders/5758203.json",
+    "data/water/raw/twdb_recorders/5758402.json",
+    "data/water/raw/twdb_recorders/5761229.json",
+    "data/water/raw/twdb_recorders/5763504.json",
+    "data/water/raw/twdb_recorders/5763705.json",
+    "data/water/raw/twdb_recorders/5764405.json",
+    "data/water/raw/twdb_recorders/5764502.json",
+    "data/water/raw/twdb_recorders/5764705.json",
+    "data/water/raw/twdb_recorders/5764721.json",
+    "data/water/raw/twdb_recorders/5801202.json",
+    "data/water/raw/twdb_recorders/5802202.json",
+    "data/water/raw/twdb_recorders/5802302.json",
+    "data/water/raw/twdb_recorders/5802303.json",
+    "data/water/raw/twdb_recorders/5802304.json",
+    "data/water/raw/twdb_recorders/5803701.json",
+    "data/water/raw/twdb_recorders/5803702.json",
+    "data/water/raw/twdb_recorders/5804628.json",
+    "data/water/raw/twdb_recorders/5804702.json",
+    "data/water/raw/twdb_recorders/5804816.json",
+    "data/water/raw/twdb_recorders/5809303.json",
+    "data/water/raw/twdb_recorders/5826312.json",
+    "data/water/raw/twdb_recorders/5827305.json",
+    "data/water/raw/twdb_recorders/5829603.json",
+    "data/water/raw/twdb_recorders/5835811.json",
+    "data/water/raw/twdb_recorders/5840206.json",
+    "data/water/raw/twdb_recorders/5840207.json",
+    "data/water/raw/twdb_recorders/5840903.json",
+    "data/water/raw/twdb_recorders/5841406.json",
+    "data/water/raw/twdb_recorders/5849326.json",
+    "data/water/raw/twdb_recorders/5850120.json",
+    "data/water/raw/twdb_recorders/5850301.json",
+    "data/water/raw/twdb_recorders/5857502.json",
+    "data/water/raw/twdb_recorders/5862208.json",
+    "data/water/raw/twdb_recorders/5911621.json",
+    "data/water/raw/twdb_recorders/5953915.json",
+    "data/water/raw/twdb_recorders/6027401.json",
+    "data/water/raw/twdb_recorders/6028802.json",
+    "data/water/raw/twdb_recorders/6032219.json",
+    "data/water/raw/twdb_recorders/6035202.json",
+    "data/water/raw/twdb_recorders/6035503.json",
+    "data/water/raw/twdb_recorders/6035505.json",
+    "data/water/raw/twdb_recorders/6044805.json",
+    "data/water/raw/twdb_recorders/6045412.json",
+    "data/water/raw/twdb_recorders/6045414.json",
+    "data/water/raw/twdb_recorders/6053516.json",
+    "data/water/raw/twdb_recorders/6053718.json",
+    "data/water/raw/twdb_recorders/6055710.json",
+    "data/water/raw/twdb_recorders/6113802.json",
+    "data/water/raw/twdb_recorders/6119417.json",
+    "data/water/raw/twdb_recorders/6133114.json",
+    "data/water/raw/twdb_recorders/6148209.json",
+    "data/water/raw/twdb_recorders/6154805.json",
+    "data/water/raw/twdb_recorders/6203704.json",
+    "data/water/raw/twdb_recorders/6433920.json",
+    "data/water/raw/twdb_recorders/6507905.json",
+    "data/water/raw/twdb_recorders/6507909.json",
+    "data/water/raw/twdb_recorders/6512725.json",
+    "data/water/raw/twdb_recorders/6512726.json",
+    "data/water/raw/twdb_recorders/6512729.json",
+    "data/water/raw/twdb_recorders/6514409.json",
+    "data/water/raw/twdb_recorders/6514738.json",
+    "data/water/raw/twdb_recorders/6514746.json",
+    "data/water/raw/twdb_recorders/6516930.json",
+    "data/water/raw/twdb_recorders/6516931.json",
+    "data/water/raw/twdb_recorders/6519106.json",
+    "data/water/raw/twdb_recorders/6521226.json",
+    "data/water/raw/twdb_recorders/6521230.json",
+    "data/water/raw/twdb_recorders/6522622.json",
+    "data/water/raw/twdb_recorders/6523322.json",
+    "data/water/raw/twdb_recorders/6532401.json",
+    "data/water/raw/twdb_recorders/6532428.json",
+    "data/water/raw/twdb_recorders/6532625.json",
+    "data/water/raw/twdb_recorders/6540707.json",
+    "data/water/raw/twdb_recorders/6619904.json",
+    "data/water/raw/twdb_recorders/6631107.json",
+    "data/water/raw/twdb_recorders/6653406.json",
+    "data/water/raw/twdb_recorders/6661302.json",
+    "data/water/raw/twdb_recorders/6711501.json",
+    "data/water/raw/twdb_recorders/6713707.json",
+    "data/water/raw/twdb_recorders/6727507.json",
+    "data/water/raw/twdb_recorders/6727805.json",
+    "data/water/raw/twdb_recorders/6730902.json",
+    "data/water/raw/twdb_recorders/6733805.json",
+    "data/water/raw/twdb_recorders/6733907.json",
+    "data/water/raw/twdb_recorders/6742503.json",
+    "data/water/raw/twdb_recorders/6745104.json",
+    "data/water/raw/twdb_recorders/6801314.json",
+    "data/water/raw/twdb_recorders/6801703.json",
+    "data/water/raw/twdb_recorders/6801704.json",
+    "data/water/raw/twdb_recorders/6802302.json",
+    "data/water/raw/twdb_recorders/6802509.json",
+    "data/water/raw/twdb_recorders/6802609.json",
+    "data/water/raw/twdb_recorders/6802807.json",
+    "data/water/raw/twdb_recorders/6803109.json",
+    "data/water/raw/twdb_recorders/6803503.json",
+    "data/water/raw/twdb_recorders/6804214.json",
+    "data/water/raw/twdb_recorders/6804312.json",
+    "data/water/raw/twdb_recorders/6806105.json",
+    "data/water/raw/twdb_recorders/6807407.json",
+    "data/water/raw/twdb_recorders/6809303.json",
+    "data/water/raw/twdb_recorders/6810616.json",
+    "data/water/raw/twdb_recorders/6810626.json",
+    "data/water/raw/twdb_recorders/6811302.json",
+    "data/water/raw/twdb_recorders/6811417.json",
+    "data/water/raw/twdb_recorders/6811418.json",
+    "data/water/raw/twdb_recorders/6811509.json",
+    "data/water/raw/twdb_recorders/6811708.json",
+    "data/water/raw/twdb_recorders/6811817.json",
+    "data/water/raw/twdb_recorders/6812106.json",
+    "data/water/raw/twdb_recorders/6812414.json",
+    "data/water/raw/twdb_recorders/6815211.json",
+    "data/water/raw/twdb_recorders/6819208.json",
+    "data/water/raw/twdb_recorders/6819618.json",
+    "data/water/raw/twdb_recorders/6819806.json",
+    "data/water/raw/twdb_recorders/6820110.json",
+    "data/water/raw/twdb_recorders/6820602.json",
+    "data/water/raw/twdb_recorders/6820603.json",
+    "data/water/raw/twdb_recorders/6821410.json",
+    "data/water/raw/twdb_recorders/6821519.json",
+    "data/water/raw/twdb_recorders/6827112.json",
+    "data/water/raw/twdb_recorders/6827609.json",
+    "data/water/raw/twdb_recorders/6827610.json",
+    "data/water/raw/twdb_recorders/6828211.json",
+    "data/water/raw/twdb_recorders/6829112.json",
+    "data/water/raw/twdb_recorders/6836132.json",
+    "data/water/raw/twdb_recorders/6837203.json",
+    "data/water/raw/twdb_recorders/6853928.json",
+    "data/water/raw/twdb_recorders/6861302.json",
+    "data/water/raw/twdb_recorders/6862104.json",
+    "data/water/raw/twdb_recorders/6904503.json",
+    "data/water/raw/twdb_recorders/6907107.json",
+    "data/water/raw/twdb_recorders/6908304.json",
+    "data/water/raw/twdb_recorders/6908305.json",
+    "data/water/raw/twdb_recorders/6908513.json",
+    "data/water/raw/twdb_recorders/6912206.json",
+    "data/water/raw/twdb_recorders/6913802.json",
+    "data/water/raw/twdb_recorders/6919401.json",
+    "data/water/raw/twdb_recorders/6923402.json",
+    "data/water/raw/twdb_recorders/6924225.json",
+    "data/water/raw/twdb_recorders/6932703.json",
+    "data/water/raw/twdb_recorders/6935602.json",
+    "data/water/raw/twdb_recorders/6938601.json",
+    "data/water/raw/twdb_recorders/6950302.json",
+    "data/water/raw/twdb_recorders/6953404.json",
+    "data/water/raw/twdb_recorders/7001402.json",
+    "data/water/raw/twdb_recorders/7001405.json",
+    "data/water/raw/twdb_recorders/7001707.json",
+    "data/water/raw/twdb_recorders/7001804.json",
+    "data/water/raw/twdb_recorders/7013906.json",
+    "data/water/raw/twdb_recorders/7038902.json",
+    "data/water/raw/twdb_recorders/7048703.json",
+    "data/water/raw/twdb_recorders/7333501.json",
+    "data/water/raw/twdb_recorders/7333801.json",
+    "data/water/raw/twdb_recorders/7346703.json",
+    "data/water/raw/twdb_recorders/7347404.json",
+    "data/water/raw/twdb_recorders/7404801.json",
+    "data/water/raw/twdb_recorders/7413101.json",
+    "data/water/raw/twdb_recorders/7413402.json",
+    "data/water/raw/twdb_recorders/7413502.json",
+    "data/water/raw/twdb_recorders/7430813.json",
+    "data/water/raw/twdb_recorders/7431602.json",
+    "data/water/raw/twdb_recorders/7448101.json",
+    "data/water/raw/twdb_recorders/7702509.json",
+    "data/water/raw/twdb_recorders/7708511.json",
+    "data/water/raw/twdb_recorders/7710301.json",
+    "data/water/raw/twdb_recorders/7710304.json",
+    "data/water/raw/twdb_recorders/7738103.json",
+    "data/water/raw/twdb_recorders/7804508.json",
+    "data/water/raw/twdb_recorders/7910406.json",
+    "data/water/raw/twdb_recorders/7913510.json",
+    "data/water/raw/twdb_recorders/7934409.json",
+    "data/water/raw/twdb_recorders/7938303.json",
+    "data/water/raw/twdb_recorders/7950106.json",
+    "data/water/raw/twdb_recorders/7960104.json",
+    "data/water/raw/twdb_recorders/8007203.json",
+    "data/water/raw/twdb_recorders/8017502.json",
+    "data/water/raw/twdb_recorders/8326701.json",
+    "data/water/raw/twdb_recorders/8415702.json",
+    "data/water/raw/twdb_recorders/8438902.json",
+    "data/water/raw/twdb_recorders/8455216.json",
+    "data/water/raw/twdb_recorders/8703901.json",
+    "data/water/raw/twdb_recorders/8739308.json",
+    "data/water/raw/twdb_recorders/8860415.json",
+    "data/water/raw/twdb_recorders/download.html",
+    "data/water/raw/twdb_recorders/recent-conditions.json",
+    "data/water/raw/twdb_recorders/wells.geojson",
+    "data/water/twdb_recorder_wells.json.gz"
+   ],
+   "removed": []
+  },
+  "platform/bulk/build_water_county_coverage.py": {
+   "tracked": [
+    "data/boundaries/tx_counties.geojson",
+    "data/overlays/capture_zones.geojson",
+    "data/pws/facilities.json",
+    "data/water/bracs.json",
+    "data/water/bracs_geology.json",
+    "data/water/desal_plants.json",
+    "data/water/dfc_2021.json",
+    "data/water/dfc_county_conditions.json",
+    "data/water/dfc_district_tracking.json",
+    "data/water/disposal_wells.json",
+    "data/water/district_aquifer_atlas.json",
+    "data/water/district_drilling_permits.json",
+    "data/water/district_fee_schedules.json",
+    "data/water/district_fees.json",
+    "data/water/district_mgmt_plans.json",
+    "data/water/district_plan_ocr.json",
+    "data/water/district_production_units.json",
+    "data/water/district_rainfall.json",
+    "data/water/district_rules.yaml",
+    "data/water/district_water_levels.json",
+    "data/water/district_water_quality.json",
+    "data/water/district_well_registers.json.gz",
+    "data/water/dmr_flows.json",
+    "data/water/drought_history.json",
+    "data/water/eaa_permits.json",
+    "data/water/eaa_program.json",
+    "data/water/eaa_wells.json",
+    "data/water/entity_pumpage.json",
+    "data/water/flood_stages.json",
+    "data/water/flow_stats.json",
+    "data/water/fracfocus_tx.json.gz",
+    "data/water/gam_county_properties.json",
+    "data/water/gam_grids.json",
+    "data/water/gauge_conditions.json.gz",
+    "data/water/gauges.json",
+    "data/water/gcd_directory.json",
+    "data/water/ghcn_precip.json.gz",
+    "data/water/gw_contamination.json",
+    "data/water/gw_levels_county.json",
+    "data/water/gw_pumpage.json",
+    "data/water/gwdb_chemistry.json",
+    "data/water/gwdb_construction.json",
+    "data/water/gwdb_lithology.json",
+    "data/water/gwdb_welltest.json",
+    "data/water/municipal_intake.json",
+    "data/water/nclimdiv_county.json.gz",
+    "data/water/npdes_permits.json",
+    "data/water/npdes_sics.json",
+    "data/water/oilfield_supply_wells.json.gz",
+    "data/water/orphan_wells.json.gz",
+    "data/water/outfalls.json",
+    "data/water/produced_water_chem.json.gz",
+    "data/water/produced_water_permits.json",
+    "data/water/puc_water_utilities.json",
+    "data/water/pws_compliance.json",
+    "data/water/pws_connections.json",
+    "data/water/pws_enforcement.json",
+    "data/water/pws_lcr.json",
+    "data/water/pws_restrictions.json",
+    "data/water/pws_site_visits.json",
+    "data/water/pws_sources.json",
+    "data/water/reservoirs.json",
+    "data/water/rrc_waste_sites.json",
+    "data/water/rrc_wellbores.json.gz",
+    "data/water/sdr_tech.json",
+    "data/water/seismicity.json.gz",
+    "data/water/soil_water.json",
+    "data/water/spring_flow.json.gz",
+    "data/water/springs.json",
+    "data/water/sso.json",
+    "data/water/subsidence.json",
+    "data/water/surface_casing.json.gz",
+    "data/water/swqm_stations.json",
+    "data/water/ters.json",
+    "data/water/texnet_injection.json.gz",
+    "data/water/twdb_recorder_wells.json.gz",
+    "data/water/uic_tests.json",
+    "data/water/uic_wells.json.gz",
+    "data/water/usgs_gwlevels.json",
+    "data/water/usgs_spring_measurements.json.gz",
+    "data/water/water_conservation.json",
+    "data/water/water_districts.json",
+    "data/water/water_loss.json",
+    "data/water/watershed_plans.json",
+    "data/water/wqp_results.json",
+    "data/water/wqp_stations.json"
+   ],
+   "made": [],
+   "untracked": [
+    {
+     "path": "data/gwdb/wells.parquet",
+     "sha256": "41ac3a1dd8740006"
+    }
+   ],
+   "missing_optional": [],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 1,
+   "wrote": [
+    "data/water/county_coverage.json",
+    "platform/docs/water-county-coverage.md"
+   ],
+   "removed": []
+  },
+  "platform/bulk/water_freshness.py": {
+   "tracked": [
+    "data/gwdb/gwdb.meta.json",
+    "data/mag/mag.meta.json",
+    "data/overlays/eagleford_aus.meta.json",
+    "data/overlays/permian_aus.meta.json",
+    "data/pws/facilities.json",
+    "data/pws/pws.meta.json",
+    "data/water/bgpz.json",
+    "data/water/bracs.json",
+    "data/water/bracs_geology.json",
+    "data/water/ccn_release.json",
+    "data/water/county_coverage.json",
+    "data/water/desal_plants.json",
+    "data/water/desal_supply.json",
+    "data/water/designstorm.meta.json",
+    "data/water/dfc_2021.json",
+    "data/water/dfc_county_conditions.json",
+    "data/water/dfc_district_tracking.json",
+    "data/water/dfc_reports.json",
+    "data/water/disposal_wells.json",
+    "data/water/district_agol_probe.json",
+    "data/water/district_aquifer_atlas.json",
+    "data/water/district_drilling_permits.json",
+    "data/water/district_fee_docs.json",
+    "data/water/district_fee_requests.json",
+    "data/water/district_fee_schedules.json",
+    "data/water/district_fees.json",
+    "data/water/district_mgmt_plans.json",
+    "data/water/district_oilfield_passages.json",
+    "data/water/district_orders.json",
+    "data/water/district_permit_registers.json",
+    "data/water/district_plan_ocr.json",
+    "data/water/district_production.json",
+    "data/water/district_production_units.json",
+    "data/water/district_rainfall.json",
+    "data/water/district_registry.json",
+    "data/water/district_request_queue.json",
+    "data/water/district_rule_docs.json",
+    "data/water/district_rule_passages.json",
+    "data/water/district_water_levels.json",
+    "data/water/district_water_quality.json",
+    "data/water/district_well_registers.json.gz",
+    "data/water/dmr_flows.json",
+    "data/water/drought.json",
+    "data/water/drought_history.json",
+    "data/water/eaa_permits.json",
+    "data/water/eaa_program.json",
+    "data/water/eaa_wells.json",
+    "data/water/eaa_withdrawals.json",
+    "data/water/entity_pumpage.json",
+    "data/water/evaporation.json",
+    "data/water/flood_stages.json",
+    "data/water/flow_stats.json",
+    "data/water/fracfocus_tx.json.gz",
+    "data/water/freshness.json",
+    "data/water/freshness.yaml",
+    "data/water/gam_county_properties.json",
+    "data/water/gam_grids.json",
+    "data/water/gam_models.json",
+    "data/water/gam_properties.json",
+    "data/water/gaps.json",
+    "data/water/gauge_conditions.json.gz",
+    "data/water/gauge_conditions_rows.json.gz",
+    "data/water/gauges.json",
+    "data/water/gcd_counties.json",
+    "data/water/gcd_directory.json",
+    "data/water/ghcn_precip.json.gz",
+    "data/water/ghcn_precip_rows.json.gz",
+    "data/water/gw_contamination.json",
+    "data/water/gw_levels_county.json",
+    "data/water/gw_pumpage.json",
+    "data/water/gwdb_chemistry.json",
+    "data/water/gwdb_construction.json",
+    "data/water/gwdb_lithology.json",
+    "data/water/gwdb_welltest.json",
+    "data/water/impaired.json",
+    "data/water/municipal_intake.json",
+    "data/water/nclimdiv_county.json.gz",
+    "data/water/nclimdiv_county_rows.json.gz",
+    "data/water/npdes_permits.json",
+    "data/water/npdes_sics.json",
+    "data/water/oilfield_supply_wells.json.gz",
+    "data/water/orphan_wells.json.gz",
+    "data/water/outfalls.json",
+    "data/water/plan_reviews.json",
+    "data/water/prism_normals.json",
+    "data/water/produced_water_chem.json.gz",
+    "data/water/produced_water_permits.json",
+    "data/water/production_report_docs.json",
+    "data/water/provider_costs.json",
+    "data/water/provider_links.json",
+    "data/water/puc_water_utilities.json",
+    "data/water/pws_compliance.json",
+    "data/water/pws_connections.json",
+    "data/water/pws_enforcement.json",
+    "data/water/pws_lcr.json",
+    "data/water/pws_restrictions.json",
+    "data/water/pws_site_visits.json",
+    "data/water/pws_source_wells.json",
+    "data/water/pws_sources.json",
+    "data/water/reservoir_history.json",
+    "data/water/reservoirs.json",
+    "data/water/rrc_api_locations.json",
+    "data/water/rrc_waste_sites.json",
+    "data/water/rrc_wellbores.json.gz",
+    "data/water/sdr_tech.json",
+    "data/water/seismicity.json.gz",
+    "data/water/soil_water.json",
+    "data/water/source_checks.json",
+    "data/water/spring_flow.json.gz",
+    "data/water/springs.json",
+    "data/water/sso.json",
+    "data/water/subsidence.json",
+    "data/water/subsidence_wells.json",
+    "data/water/surface_casing.json.gz",
+    "data/water/swp_2022.json",
+    "data/water/swp_2027.json",
+    "data/water/swqm_stations.json",
+    "data/water/ters.json",
+    "data/water/texnet_injection.json.gz",
+    "data/water/twdb_recorder_wells.json.gz",
+    "data/water/ucmr.json",
+    "data/water/uic_tests.json",
+    "data/water/uic_wells.json.gz",
+    "data/water/usgs_aquifer_codes.json",
+    "data/water/usgs_doy_stats.json.gz",
+    "data/water/usgs_gwlevels.json",
+    "data/water/usgs_spring_measurements.json.gz",
+    "data/water/usgs_statistics_periods.json",
+    "data/water/usgs_waterservices_p90.json",
+    "data/water/wam.json",
+    "data/water/water_conservation.json",
+    "data/water/water_districts.json",
+    "data/water/water_loss.json",
+    "data/water/water_plan.json",
+    "data/water/water_rights.json",
+    "data/water/water_rights_use.json",
+    "data/water/water_use.json",
+    "data/water/water_use_sources.json",
+    "data/water/watershed_plans.json",
+    "data/water/wqp_results.json",
+    "data/water/wqp_stations.json",
+    "data/wells/wells.meta.json"
+   ],
+   "made": [],
+   "untracked": [],
+   "missing_optional": [
+    {
+     "input": "data/water/protection_depths.json.gz",
+     "then": "declared before it is built (RRC's Full Wellbore, through Ethan's download): the freshness page marks it MISSING, as in every checkout"
+    },
+    {
+     "input": "data/water/raw/twdb_recorders/manifest.json",
+     "then": "a fetcher's manifest, git-ignored: the freshness page carries each store's recorded failures from freshness.json as committed, and the coverage reads none"
+    },
+    {
+     "input": "data/water/raw/wdft_reservoirs/manifest.json",
+     "then": "a fetcher's manifest, git-ignored: the freshness page carries each store's recorded failures from freshness.json as committed, and the coverage reads none"
+    },
+    {
+     "input": "data/water/reclaimed_auth.json",
+     "then": "declared before TCEQ answers the reclaimed-water request: the freshness page marks it MISSING, as in every checkout"
+    }
+   ],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 2,
+   "wrote": [
+    "data/water/freshness.json",
+    "platform/docs/water-freshness.md"
+   ],
+   "removed": []
+  }
+ },
+ "required_missing": []
+}

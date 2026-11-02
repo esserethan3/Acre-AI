@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 205,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Helen Joan Holt, et al",
+   "grantor": "Holt, et al, Helen Joan",
+   "kind": "Assign",
+   "inst_date": "6 28 73",
+   "file_date": "7 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. P. Harrell, et ux",
+   "grantor": "Holt, et al, Lena Evelyn",
+   "kind": "M D",
+   "inst_date": "5 11 73",
+   "file_date": "2 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "87?",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K & M Company",
+   "grantor": "Holt, et al, Robert B.",
+   "kind": "Assign",
+   "inst_date": "9 25 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "781",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B Holt, et al",
+   "grantor": "Holt, et al, Robert B.",
+   "kind": "Amend of agree & Assign",
+   "inst_date": "9 17 73",
+   "file_date": "10 11 73",
+   "file_time": "",
+   "book": "150",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vernon Holcomb",
+   "grantor": "Holcomb, et al, E. B.",
+   "kind": "W D",
+   "inst_date": "9 24 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. B. Holcomb",
+   "grantor": "Holcomb, et ux, Vernon",
+   "kind": "W D",
+   "inst_date": "9 24 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. M. Holcomb, et al",
+   "grantor": "Holcomb, et ux, Vernon",
+   "kind": "W D",
+   "inst_date": "9 25 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don D. Holcomb",
+   "grantor": "Holcomb, et ux, Vernon",
+   "kind": "W D",
+   "inst_date": "9 26 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "174",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. D. Holcomb",
+   "grantor": "Holcomb, et ux, Vernon",
+   "kind": "W D",
+   "inst_date": "9 26 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. M. Holcomb",
+   "grantor": "Holcomb, et ux, Vernon",
+   "kind": "W D",
+   "inst_date": "9 26 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. L. Holcomb",
+   "grantor": "Holcomb, et ux, Vernon",
+   "kind": "W D",
+   "inst_date": "9 26 73",
+   "file_date": "10 24 73",
+   "file_time": "",
+   "book": "150",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Holcomb, William Gordon",
+   "kind": "Affidavit",
+   "inst_date": "11 16 73",
+   "file_date": "11 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Holcomb, Ila Mae",
+   "kind": "Affidavit",
+   "inst_date": "11 16 73",
+   "file_date": "11 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "441",
+   "remarks": "See Record; 'Inke' written above given name"
+  },
+  {
+   "grantee": "J. H. Moore",
+   "grantor": "Huddleston, D. O.",
+   "kind": "Abstmt",
+   "inst_date": "12 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter B. Holton",
+   "grantor": "Holcomb, et al, Artie Marion",
+   "kind": "Abstmt",
+   "inst_date": "1 15 74",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "865",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Columns have no hour/min filing time. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1479,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 97,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dana, et al, Benney L",
+   "grantor": "Bayteck Inc",
+   "kind": "Assign",
+   "inst_date": "5 15 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dana, et al, Lucille B",
+   "grantor": "Bayteck Inc",
+   "kind": "Assign",
+   "inst_date": "5 15 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Danna, et al, Ben L",
+   "grantor": "Bayteck Inc",
+   "kind": "Assign",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Danna, et al, Lucille B",
+   "grantor": "Bayteck Inc",
+   "kind": "Assign",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dannenbaum, et al, LaWanda",
+   "grantor": "Dale Gene Zant et al",
+   "kind": "Family Revocable Trust Assign of O&G L",
+   "inst_date": "1 1 77",
+   "file_date": "3 8 83",
+   "file_time": "",
+   "book": "226",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dalley, Wesley W.",
+   "grantor": "Petroleum Acquisitions Corp.",
+   "kind": "Assign of O&G L",
+   "inst_date": "4 1 83",
+   "file_date": "6 13 83",
+   "file_time": "",
+   "book": "228",
+   "page": "769",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dalley, Giler",
+   "grantor": "Joe Melton Drilling Co, Inc",
+   "kind": "Partial assign of O&G L",
+   "inst_date": "9 10 84",
+   "file_date": "9 12 84",
+   "file_time": "",
+   "book": "245",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dahlgren, John O.",
+   "grantor": "Joe Melton Drilling Co, Inc",
+   "kind": "Partial assign of O&G L",
+   "inst_date": "9 10 84",
+   "file_date": "9 12 84",
+   "file_time": "",
+   "book": "245",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, et al, Roxie Delour, Trust",
+   "grantor": "Alva L. O'Neal, et al",
+   "kind": "Stipulation Pdst.",
+   "inst_date": "9 4 84",
+   "file_date": "9 19 84",
+   "file_time": "",
+   "book": "245",
+   "page": "632",
+   "remarks": "See Record; c/o/o"
+  }
+ ],
+ "notes": "Page 61, Reverse General Index to Deeds, Martin County, Texas. Handwritten entries. No time column used. Kind of instrument entries are partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 970,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

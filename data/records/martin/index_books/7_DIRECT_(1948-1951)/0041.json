@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 41,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "William a Knight, et al",
+   "grantor": "Big Basin Lease & Roy Co, Inc",
+   "kind": "Assign",
+   "inst_date": "5 21 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "246",
+   "remarks": "Lot 7, B-82, Stanton"
+  },
+  {
+   "grantee": "Charles Strafbold",
+   "grantor": "Big Basin Lease & Roy Co, Inc",
+   "kind": "Assign",
+   "inst_date": "5 15 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "23",
+   "page": "101",
+   "remarks": "Lot 1, B-83, Stanton; Labor 23, Leag 259"
+  },
+  {
+   "grantee": "J. H. Burk",
+   "grantor": "Borden County",
+   "kind": "Rel VL",
+   "inst_date": "9 10 51",
+   "file_date": "10 5 51",
+   "file_time": "",
+   "book": "64",
+   "page": "188",
+   "remarks": "Borden Co Sch. Land"
+  }
+ ],
+ "notes": "Page number 79. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column is a single name field (surname/given columns not separated). No Acres or Lot/Block column is blank. No filing time column. Handwritten readings of some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 425,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

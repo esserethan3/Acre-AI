@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 443,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mark E. Payne",
+   "grantor": "Winters, et al, Richard W., Jr., Ty",
+   "kind": "O,G+M Lse.",
+   "inst_date": "1 4 84",
+   "file_date": "2 15 84",
+   "file_time": "",
+   "book": "237",
+   "page": "393",
+   "remarks": "Lot 1-7"
+  },
+  {
+   "grantee": "Mark E. Payne",
+   "grantor": "Winters, et al, Richard W., Jr., Ty",
+   "kind": "O,G+M Lse.",
+   "inst_date": "1 4 84",
+   "file_date": "2 15 84",
+   "file_time": "",
+   "book": "237",
+   "page": "403",
+   "remarks": "Lot 2-7"
+  },
+  {
+   "grantee": "Mark E. Payne",
+   "grantor": "Winters, et al, Richard W., Jr., Ty",
+   "kind": "O,G+M Lse.",
+   "inst_date": "1 4 84",
+   "file_date": "2 15 84",
+   "file_time": "",
+   "book": "237",
+   "page": "413",
+   "remarks": "Lot 3-7"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "West, Lucile S., Dec'd",
+   "kind": "Inheritance Tax Receipt",
+   "inst_date": "11 10 82",
+   "file_date": "3 29 84",
+   "file_time": "",
+   "book": "238",
+   "page": "697",
+   "remarks": ""
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "West, Lucile S., Dec'd",
+   "kind": "Est. Tax Closing",
+   "inst_date": "8 30 82",
+   "file_date": "3 29 84",
+   "file_time": "",
+   "book": "238",
+   "page": "698",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Wetzel, Joe L., Jr.",
+   "kind": "R/W Grant",
+   "inst_date": "3 30 84",
+   "file_date": "4 17 84",
+   "file_time": "",
+   "book": "239",
+   "page": "395",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barron Properties Ltd., etal",
+   "grantor": "Wiseman, etal, Marjorie B., Gen Partner + Co. Trustee",
+   "kind": "Blanket B+D. Conv. + Assig.",
+   "inst_date": "3 1 84",
+   "file_date": "4 23 84",
+   "file_time": "",
+   "book": "239",
+   "page": "547",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barron Properties Ltd., etal",
+   "grantor": "Wiseman, etal, Marjorie B., Co-Trustee",
+   "kind": "Blanket B+D. Conv. + Assig.",
+   "inst_date": "3 1 84",
+   "file_date": "4 23 84",
+   "file_time": "",
+   "book": "239",
+   "page": "553",
+   "remarks": ""
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Wetzel, et ux, Joe L., Jr.",
+   "kind": "Pipeline Easement",
+   "inst_date": "6 15 84",
+   "file_date": "6 21 84",
+   "file_time": "",
+   "book": "242",
+   "page": "47",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mesa, Inc.",
+   "grantor": "Westlake, Richard L.",
+   "kind": "ORR Assign.",
+   "inst_date": "1 2 84",
+   "file_date": "7 11 84",
+   "file_time": "",
+   "book": "242",
+   "page": "507",
+   "remarks": ""
+  },
+  {
+   "grantee": "J+D Consulting",
+   "grantor": "Westlake, Richard L.",
+   "kind": "Assign of ORR",
+   "inst_date": "1 2 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "761",
+   "remarks": ""
+  },
+  {
+   "grantee": "Minnie Lee Williams (Derhoff)",
+   "grantor": "Westbrook, Jesse R. (Ken Williams)",
+   "kind": "Revocation of Power of Atty.",
+   "inst_date": "11 29 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "524",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 59. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column is split into surname/given name. Description of land column reads 'See Record' for every row. No filing time column. Rest of page blank. Handwriting is hard to read, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1357,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

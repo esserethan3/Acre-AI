@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 321,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R D & J. M Burleson",
+   "grantor": "Wheeler, et ux, S. W.",
+   "kind": "W.D.",
+   "inst_date": "8 15 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "474",
+   "remarks": "Lots 1,2,3+4, B-1, Belvue Addn"
+  },
+  {
+   "grantee": "R D & J. M Burleson",
+   "grantor": "Wheeler, et ux, S W.",
+   "kind": "W.D.",
+   "inst_date": "10 9 51",
+   "file_date": "10 11 51",
+   "file_time": "",
+   "book": "63",
+   "page": "513",
+   "remarks": "Lots 5,6+7, B-1, Belvue Addn"
+  },
+  {
+   "grantee": "Jessie A. Talton",
+   "grantor": "Wheeler, et ux, S W.",
+   "kind": "W.D.",
+   "inst_date": "10 17 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "238",
+   "remarks": "Lots 1,2,3+4, B-4 + Lot 1 B-5, Belvue Addn"
+  },
+  {
+   "grantee": "Artie I. Jordan",
+   "grantor": "Wheeler, et ux, S.W.",
+   "kind": "W.D.",
+   "inst_date": "10 24 51",
+   "file_date": "10 24 51",
+   "file_time": "",
+   "book": "64",
+   "page": "262",
+   "remarks": "Lots 5,6,7 - Bl 4 - Belvue A."
+  },
+  {
+   "grantee": "Jesse N. Woody",
+   "grantor": "Wheeler, et ux, S.W.",
+   "kind": "W.D.",
+   "inst_date": "10 18 51",
+   "file_date": "10 25 51",
+   "file_time": "",
+   "book": "63",
+   "page": "561",
+   "remarks": "Lot 8, B-4, Belvue A."
+  },
+  {
+   "grantee": "Whitehead Motor Co",
+   "grantor": "Whitehead, et ux, Lucas",
+   "kind": "W.D.",
+   "inst_date": "11 26 51",
+   "file_date": "11 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "324",
+   "remarks": "S/2, B-4, High School Addn"
+  }
+ ],
+ "notes": "Page number 61. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor is split into surname and given name columns. Remaining lines are blank. The third row's description is written in two lines, with the second line squeezed in above the rule.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 779,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Xheau9WwMGTdN79xFjwxh3"
+ },
+ "read": "2026-10-15 06:22"
+}

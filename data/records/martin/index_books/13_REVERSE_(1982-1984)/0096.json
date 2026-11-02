@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 96,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Alen Cox",
+   "kind": "Right of way easement",
+   "inst_date": "7 7 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Ina Jones",
+   "kind": "Right of way easement",
+   "inst_date": "7 9 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "N. E. Holloway",
+   "kind": "Right of way easement",
+   "inst_date": "8 19 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Lois Wheelen",
+   "kind": "Right of way easement",
+   "inst_date": "7 26 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "184",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "B. J. Wells",
+   "kind": "Right of way easement",
+   "inst_date": "10 18 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Bob Cox",
+   "kind": "Right of way easement",
+   "inst_date": "5 8 83",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "James L. Billingsley",
+   "kind": "Right of way easement",
+   "inst_date": "5 4 83",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Max Everts",
+   "kind": "Right of way easement",
+   "inst_date": "9 24 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Robert Haggard",
+   "kind": "Right of way easement",
+   "inst_date": "6 10 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Earl Dickenson",
+   "kind": "Right of way easement",
+   "inst_date": "9 5 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Ryan Tom for Tom Ranch Co.",
+   "kind": "Right of way easement",
+   "inst_date": "7 31 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Mrs Alice M. Grimes",
+   "kind": "Right of way easement",
+   "inst_date": "10 1 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Corday Living Trust, N. S., et al",
+   "grantor": "Corday Living Trust, N.S., et al",
+   "kind": "Average",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costex Resources Inc et al",
+   "grantor": "Costex Resources Inc et al",
+   "kind": "Casing Head Contract",
+   "inst_date": "10 23 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "CJF Investments et al",
+   "grantor": "Earl R. Bruns",
+   "kind": "Assign of ORRoy",
+   "inst_date": "12 17 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costex Resources Inc",
+   "grantor": "Earl R. Bruns, etal",
+   "kind": "Partial Assign of OGML",
+   "inst_date": "12 10 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co. Inc.",
+   "grantor": "Clarence William Jones, etal",
+   "kind": "Ratify agree",
+   "inst_date": "12 13 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "598",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; handwritten page number 81. One line (Costex Resources, Inc / Earl R. Bruns etal, Error for Partial assign OGML, 12 10 84, filed 12 26 84, 249/527) is struck through and marked Error, so it is omitted. Note that a non-struck entry with the same details appears just above it, so it is the one included. Columns for acres and filing time are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1887,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 3,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Abbott, J.B.",
+   "grantor": "Church of God",
+   "kind": "W.D.",
+   "inst_date": "2 15 45",
+   "file_date": "12 11 45",
+   "file_time": "",
+   "book": "51",
+   "page": "438-439",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Airhart, E. C.",
+   "grantor": "B. T. Hill",
+   "kind": "Rel. V.L.",
+   "inst_date": "12 31 45",
+   "file_date": "1 25 46",
+   "file_time": "",
+   "book": "50",
+   "page": "559",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Airhart, E. C.",
+   "grantor": "B. T. Hill",
+   "kind": "Rel. V.L.",
+   "inst_date": "12 31 45",
+   "file_date": "1 25 46",
+   "file_time": "",
+   "book": "50",
+   "page": "560",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Abbott, J. B.",
+   "grantor": "J. B. Rains, et al",
+   "kind": "Confirm of D.C.D.",
+   "inst_date": "5 1 46",
+   "file_date": "5 25 46",
+   "file_time": "",
+   "book": "51",
+   "page": "572-573",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Abbott, J. B.",
+   "grantor": "Fidelity + Columbia Trust Co.",
+   "kind": "Release V.L.",
+   "inst_date": "6 24 44",
+   "file_date": "4 4 47",
+   "file_time": "",
+   "book": "52",
+   "page": "552-A",
+   "remarks": ""
+  },
+  {
+   "grantee": "Abbott, J. B.",
+   "grantor": "American Republic",
+   "kind": "Release",
+   "inst_date": "5 1 47",
+   "file_date": "5 9 47",
+   "file_time": "",
+   "book": "52",
+   "page": "603-4",
+   "remarks": "240 a. NE/4 + N/2 of NW/4 Sec 47, Blk 35 2-1-N abst. 64"
+  },
+  {
+   "grantee": "Adams et ux, Fred",
+   "grantor": "Phillips Pet Corp",
+   "kind": "Rel-OL",
+   "inst_date": "5 28 47",
+   "file_date": "6 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "599-600",
+   "remarks": "NW/4 Sec 39, Blk 34-3N-T+P"
+  },
+  {
+   "grantee": "Abbott, J. B.",
+   "grantor": "Farmers Gin + Butter Co",
+   "kind": "QCD",
+   "inst_date": "10 17 47",
+   "file_date": "11 20 47",
+   "file_time": "",
+   "book": "54",
+   "page": "382-3",
+   "remarks": "all of Hill's 1st Addition, Stanton"
+  }
+ ],
+ "notes": "Page 2 of General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Handwritten; several entries have the instrument date and filing date stacked in the same column. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 904,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

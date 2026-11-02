@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 396,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Slaughter, etal, Estate of Dorothy L. Dowid",
+   "kind": "affid.",
+   "inst_date": "2 8 67",
+   "file_date": "8 4 67",
+   "file_time": "",
+   "book": "107",
+   "page": "345",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 13 at top left. Only one line is filled in. The grantor given name column reads 'Estate of Dorothy L. Dowid' (the last word is uncertain). The Description of Land column reads 'See Record' and I put it in remarks. The acreage column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 226,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

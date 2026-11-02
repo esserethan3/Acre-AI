@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acre-AI — Scored Parcels</title>
+<!-- MapLibre GL 4.7.1, vendored (3-Clause BSD) so the map works offline and on a
+     locked-down network. Only the basemap TILES are remote; if they fail the
+     parcels still draw on a blank ground — see BASEMAP below. -->
+<link href="vendor/maplibre-gl.css" rel="stylesheet">
+<script src="vendor/maplibre-gl.js"></script>
+<style>
+  :root{
+    --ink:#17242B; --deep:#1F5560; --mid:#6E9F8E; --low:#B8892F;
+    --muted:#6E7F84; --line:#cdd3ce; --paper:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Source Sans 3',system-ui,sans-serif;color:var(--ink)}
+  #map{position:absolute;inset:0}
+  .panel{position:absolute;background:var(--paper);border:1px solid var(--line);
+         border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:13px}
+  h1,h2,.rank,.big{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+
+  /* ---- controls (left) ---- */
+  #controls{top:12px;left:12px;width:310px;padding:13px 15px}
+  #controls h1{font-size:20px;text-transform:uppercase;letter-spacing:.01em}
+  #note{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;
+         text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-top:7px}
+  /* an explicit display: beats the UA [hidden] rule, so restate it */
+  .badge[hidden],#empty[hidden]{display:none}
+  .badge.lic{background:#EFE7F0;color:#5B3A63;border:1px solid #CDB4D4;margin-left:4px}
+  .badge.prov{background:#F6EBD5;color:#7A5B12;border:1px solid #E2C98E}
+  .badge.spec{background:#E4EFEA;color:#1F5560;border:1px solid #A9CCBF}
+  .badge.deep{background:#E7EDF0;color:#2A4A57;border:1px solid #AFC4CD;margin-left:4px}
+  /* Product #2's acquisition angle. It sits beside the score because within
+     one county the score moves about eight points and the angle is the part
+     that differs — the rock is the county's, the angle is the parcel's. */
+  .ang{display:inline-block;margin-left:7px;font-size:9.5px;font-weight:700;
+       letter-spacing:.07em;padding:2px 6px;border-radius:3px;vertical-align:2px;
+       background:#F3E4DC;color:#7A3B1B;border:1px solid #DFBCA6}
+  label{display:block;margin-top:11px;font-size:10px;letter-spacing:.07em;
+        text-transform:uppercase;color:var(--muted);font-weight:600}
+  select,input[type=range]{width:100%;margin-top:4px;font:inherit}
+  select{padding:5px 6px;font-size:13px;border:1px solid var(--line);
+         border-radius:4px;background:var(--paper);color:var(--ink)}
+  select:disabled{color:var(--muted);background:#f4f6f5}
+  input[type=range]{accent-color:var(--deep);cursor:pointer}
+  .filterline{display:flex;justify-content:space-between;font-size:12px;
+              color:var(--muted);margin-top:3px}
+  .filterline b{color:var(--ink)}
+
+  /* ---- ranked list (right) ---- */
+  #list{top:12px;right:12px;width:262px;max-height:calc(100vh - 24px);
+        display:flex;flex-direction:column}
+  #list h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+           color:var(--muted);padding:11px 14px 8px;border-bottom:1px solid var(--line)}
+  #rows{overflow-y:auto}
+  .item{display:flex;gap:9px;align-items:baseline;padding:7px 14px;cursor:pointer;
+        border-bottom:1px solid #eef1ef}
+  .item:hover{background:#F2F6F4}
+  .item:last-child{border-bottom:none}
+  .item .rank{font-size:12px;color:var(--muted);min-width:20px}
+  .item .sc{font-weight:700;color:var(--deep);min-width:34px}
+  .item .who{font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;
+             white-space:nowrap;flex:1}
+  .item .ac{font-size:11px;color:var(--muted)}
+  #empty{padding:14px;font-size:12px;color:var(--muted)}
+
+  /* ---- legend ---- */
+  #legend{bottom:22px;left:12px;padding:10px 13px}
+  #legend b{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  #legend .nodata{margin-top:5px;font-size:10px;color:var(--muted)}
+  #legend .nodata i{display:inline-block;width:10px;height:10px;background:#C9C9C9;vertical-align:middle;margin-right:5px;border-radius:2px}
+  .ramp{width:180px;height:10px;border-radius:2px;margin-top:6px;
+        background:linear-gradient(90deg,var(--low),var(--mid),var(--deep))}
+  .ends{display:flex;justify-content:space-between;font-size:11px;
+        color:var(--muted);margin-top:3px}
+
+  /* ---- popup ---- */
+  .maplibregl-popup-content{font-family:inherit;padding:12px 14px;border-radius:6px;
+                            max-width:290px}
+  .pop h3{font-size:18px;text-transform:uppercase;margin-bottom:4px;line-height:1.15;
+          font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+  .pop .big{font-size:25px;font-weight:700;color:var(--deep)}
+  .pop .k{color:var(--muted)}
+  .pop table{border-collapse:collapse;margin-top:7px;font-size:12px;width:100%}
+  .pop td{padding:1px 0}
+  .pop td:first-child{color:var(--muted);padding-right:12px;white-space:nowrap}
+  .bars{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}
+  .bar{display:flex;align-items:center;gap:7px;font-size:11px;margin-top:3px}
+  .bar span:first-child{color:var(--muted);min-width:38px}
+  .bar .track{flex:1;height:7px;background:#EDF1EF;border-radius:2px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--mid)}
+  .bar .v{min-width:20px;text-align:right;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="controls" class="panel">
+  <h1>Scored parcels</h1>
+  <p id="note">Loading datasets…</p>
+  <div><span id="badge" class="badge"></span><span id="kindbadge" class="badge deep" hidden>deep scan</span><span id="licbadge" class="badge lic" hidden>licensed source</span></div>
+
+  <label for="dataset">Dataset</label>
+  <select id="dataset"></select>
+
+  <label for="colorby">Color by</label>
+  <select id="colorby">
+    <option value="score">Composite score</option>
+    <option value="water">Water</option>
+    <option value="physical">Physical</option>
+    <option value="entitlement">Entitlement</option>
+    <option value="financial">Financial</option>
+    <option value="location">Location</option>
+    <option value="acquisition">Acquisition</option>
+  </select>
+
+  <label for="minscore">Minimum score</label>
+  <input type="range" id="minscore" min="0" max="100" value="0" step="1">
+  <div class="filterline"><span>≥ <b id="minval">0</b></span><span><b id="shown">0</b> shown</span></div>
+</div>
+
+<div id="list" class="panel">
+  <h2>Ranked — best first</h2>
+  <div id="rows"></div>
+  <div id="empty" hidden>No parcels above this score.</div>
+</div>
+
+<div id="legend" class="panel">
+  <b id="legendlabel">Opportunity score</b>
+  <div class="ramp"></div>
+  <div class="ends"><span id="lo">—</span><span id="hi">—</span></div>
+  <div class="nodata"><i></i>no value — not the low end</div>
+</div>
+
+<script>
+const NODATA = '#C9C9C9';   // the legend's 'no value' swatch — never the ramp's low end
+const SUBS = ['water','physical','entitlement','financial','location','acquisition'];
+/* Product #2's engine. Deliberately a separate list — see the popup bars. */
+const ESUBS = ['resource','proven','availability','scale','water','takeaway','liability'];
+/* Product #3's. Three engines, three sub-score sets, no shared keys. */
+const SSUBS = ['interconnect','assembly','cost','buildable'];
+/* Product #4's. Six sub-scores, i_-prefixed at export — `cost` and `buildable`
+   exist in the solar set too and mean different things. */
+const ISUBS = ['freight','power','utilities','buildable','momentum','cost'];
+const el = id => document.getElementById(id);
+const money = n => n==null ? '—' : '$' + Number(n).toLocaleString();
+
+let DATASETS = [], current = null, features = [], popup = null;
+
+/* The basemap is declared INLINE rather than fetched as a remote style.json.
+   A remote style is a hard dependency — if that one fetch fails, the map never
+   loads and you see nothing. Declaring raster tiles inline means a tile failure
+   costs you the backdrop, not the parcels. */
+const BASEMAP = {
+  version: 8,
+  // Needed by the rank-label layer, and vendored so the numbers cannot depend
+  // on a CDN (the cartocdn template previously named here is dead — the fonts
+  // moved hosts). Braces are appended after the URL constructor because the
+  // WHATWG parser percent-encodes { and } in paths.
+  glyphs: new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
+  sources: {
+    carto: {
+      type: 'raster', tileSize: 256, maxzoom: 19,
+      tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+              'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+              'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'],
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>'
+    }
+  },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': '#EFF2F0' } },
+    { id: 'carto', type: 'raster', source: 'carto' }
+  ]
+};
+
+const map = new maplibregl.Map({
+  container: 'map', style: BASEMAP,
+  center: [-98.45, 30.65], zoom: 9
+});
+map.addControl(new maplibregl.NavigationControl(), 'top-right');
+map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-right');
+
+/* Color ramp spans the dataset's own range, so a tight bulk pass (55.3–55.8)
+   still shows contrast instead of one flat block. */
+function ramp(field) {
+  const vals = features.map(f => f.properties[field]).filter(v => typeof v === 'number');
+  let lo = vals.length ? Math.min(...vals) : 0;
+  let hi = vals.length ? Math.max(...vals) : 100;
+  if (hi - lo < 0.5) { lo -= 0.5; hi += 0.5; }        // avoid a degenerate stop
+  el('lo').textContent = lo.toFixed(1);
+  el('hi').textContent = hi.toFixed(1);
+  // A parcel without this value is NOT the lowest class: it is painted
+  // neutral grey with its own legend entry (nodata is not zero).
+  return ['case', ['==', ['get', field], null], NODATA,
+          ['interpolate', ['linear'], ['get', field],
+           lo, '#B8892F', (lo + hi) / 2, '#6E9F8E', hi, '#1F5560']];
+}
+
+function paint() {
+  const field = el('colorby').value;
+  const min = +el('minscore').value;
+  const color = ramp(field);
+  const filter = ['>=', ['coalesce', ['get', 'score'], -1], min];
+
+  // parcels-line is filtered too. Left out, a parcel excluded by the score floor
+  // loses its fill and keeps its outline — a ghost of a tract the filter says
+  // should not be on the map.
+  for (const id of ['parcels-fill', 'parcels-line', 'parcels-dot']) {
+    if (!map.getLayer(id)) continue;
+    const geom = id === 'parcels-dot' ? 'Point' : 'Polygon';
+    map.setFilter(id, ['all', ['==', ['geometry-type'], geom], filter]);
+    if (id === 'parcels-line') continue;              // outline colour is fixed
+    map.setPaintProperty(id, id === 'parcels-fill' ? 'fill-color' : 'circle-color', color);
+  }
+  if (map.getLayer('parcels-rank')) map.setFilter('parcels-rank', filter);
+
+  const bare = field.replace(/^[esi]_/, '');
+  el('legendlabel').textContent =
+    field === 'score' ? 'Opportunity score' : bare[0].toUpperCase() + bare.slice(1) + ' sub-score';
+
+  const visible = features.filter(f => (f.properties.score ?? -1) >= min);
+  el('shown').textContent = visible.length;
+  renderList(visible);
+}
+
+function renderList(visible) {
+  const rows = el('rows');
+  rows.innerHTML = '';
+  el('empty').hidden = visible.length > 0;
+  visible.slice(0, 60).forEach(f => {
+    const p = f.properties;
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = `<span class="rank">${p.rank}</span>
+                   <span class="sc">${p.score ?? '—'}</span>
+                   <span class="who">${p.owner || (p.redacted ? 'withheld' : '—')}</span>
+                   <span class="ac">${p.acres != null ? p.acres + ' ac' : ''}</span>`;
+    d.onclick = () => {
+      const c = center(f.geometry);
+      map.flyTo({ center: c, zoom: Math.max(map.getZoom(), 14) });
+      openPopup(c, p);
+    };
+    rows.appendChild(d);
+  });
+}
+
+function center(geom) {
+  if (geom.type === 'Point') return geom.coordinates;
+  const b = new maplibregl.LngLatBounds();
+  (function walk(c) { Array.isArray(c[0]) ? c.forEach(walk) : b.extend(c); })(geom.coordinates);
+  return b.getCenter();
+}
+
+/* One popup for both passes: bulk rows carry the six sub-scores, deep rows carry
+   live-connector fields (flood, slope, frontage). Show whichever is present. */
+function openPopup(lngLat, p) {
+  if (popup) popup.remove();
+  const row = (k, v) => v == null || v === '' ? '' : `<tr><td>${k}</td><td>${v}</td></tr>`;
+  /* Two engines, two sub-score sets, and they must never share a bar. `water`
+     exists in both and means opposite things — a constraint in the land engine,
+     an asset in the energy one — so the energy keys are prefixed e_ at export
+     and picked up separately here. */
+  const ekeys = ESUBS.filter(s => typeof p['e_' + s] === 'number');
+  const skeys = SSUBS.filter(s => typeof p['s_' + s] === 'number');
+  const ikeys = ISUBS.filter(s => typeof p['i_' + s] === 'number');
+  const hasSubs = SUBS.some(s => typeof p[s] === 'number');
+  const barsFor = (keys, get) => '<div class="bars">' + keys.map(s => {
+    const v = get(s);
+    return `<div class="bar"><span>${s.slice(0,4)}</span>
+      <span class="track"><span class="fill" style="width:${v==null?0:v}%"></span></span>
+      <span class="v">${v ?? '—'}</span></div>`;
+  }).join('') + '</div>';
+  const bars = ekeys.length ? barsFor(ekeys, s => p['e_' + s])
+             : skeys.length ? barsFor(skeys, s => p['s_' + s])
+             : ikeys.length ? barsFor(ikeys, s => p['i_' + s])
+             : !hasSubs ? '' : barsFor(SUBS, s => p[s]);
+
+  popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(lngLat).setHTML(`
+    <div class="pop">
+      <h3>#${p.rank} · ${p.owner
+        || (p.redacted ? 'owner withheld (license)'
+        /* Leads never carry an owner by design — the license line keeps names
+           out of the export. Saying "owner unknown" claims we looked and
+           failed. Name the parcel instead: its subdivision, else its APN. */
+        : (p.discount ? (p.legal || p.apn || 'lead') : 'owner unknown'))}</h3>
+      <div><span class="big">${p.score ?? '—'}</span><span class="k">/100${
+        p.band_lo != null ? ` · band ${p.band_lo}–${p.band_hi}` : ''}</span>${
+        p.angle ? `<span class="ang">${p.angle}</span>` : ''}</div>
+      <table>
+        ${row('acres', p.acres)}
+        ${row('why', p.why)}
+        ${row('pay', p.pay)}
+        ${row('aquifer', p.aquifer)}
+        ${row('vs neighborhood', p.discount)}
+        ${row('area', p.area_rank)}
+        ${row('the play', p.play)}
+        ${row('engine vet', p.vet === 'BLOCKED' ? '⛔ ' + (p.vet_why || 'blocked') : p.vet === 'CLEAR' ? '✓ gates clear' : null)}
+        ${row('', p.vet_pending)}
+        ${row('district', p.district)}
+        ${row('groundwater', p.pgma)}
+        ${row('terrain', p.terrain)}
+        ${row('flood', p.flood)}
+        ${row('access', p.access)}
+        ${row('stale read', p.stale)}
+        ${row('oil & gas', p.wells)}
+        ${row('takeaway', p.takeaway)}
+        ${row('disposal', p.disposal)}
+        ${row('co-tenancy', p.cotenancy)}
+        ${row('cleanup', p.cleanup)}
+        ${row('capacity', p.mw)}
+        ${row('grid', p.grid)}
+        ${row('substation', p.substation)}
+        ${row('power', p.power)}
+        ${row('fiber', p.fiber)}
+        ${row('utilities', p.utilities)}
+        ${row('groundwater', p.groundwater)}
+        ${row('water evidence', p.groundwater_evidence)}
+        ${row('aquifer condition', p.aquifer_condition)}
+        ${row('USGS groundwater', p.usgs_groundwater)}
+        ${row('water planning', p.groundwater_planning)}
+        ${row('desired future conditions', p.desired_future_conditions)}
+        ${row('recoverable storage', p.recoverable_storage)}
+        ${row('brackish evidence', p.brackish_evidence)}
+        ${row('water rights', p.water_rights)}
+        ${row('watermaster', p.watermaster)}
+        ${row('CCN release', p.ccn_release)}
+        ${row('water system', p.water_system)}
+        ${row('water use', p.water_use)}
+        ${row('groundwater pumpage', p.groundwater_pumpage)}
+        ${row('who reported pumping', p.entity_pumpage)}
+        ${row('water plan', p.water_plan)}
+        ${row('planning area', p.water_planning_area)}
+        ${row('stream gauge', p.gauge)}
+        ${row('reservoir', p.reservoir)}
+        ${row('drought', p.drought)}
+        ${row('impaired water', p.impaired)}
+        ${row('rainfall', p.rainfall)}
+        ${row('springs', p.springs)}
+        ${row('watershed', p.watershed)}
+        ${row('design storm', p.design_storm)}
+        ${row('evaporation', p.evaporation)}
+        ${row('disposal wells', p.disposal_wells)}
+        ${row('daily injection (TexNet)', p.daily_injection)}
+        ${row('public water sources', p.pws_sources)}
+        ${row('source-water protection', p.source_water_protection)}
+        ${row('water quality monitoring', p.water_quality_monitoring)}
+        ${row('wastewater capacity', p.wastewater_capacity)}
+        ${row('wastewater outfalls', p.outfalls)}
+        ${row('groundwater contamination', p.gw_contamination)}
+        ${row('oilfield supply wells', p.oilfield_supply_wells)}
+        ${row('oilfield demand', p.oilfield_demand)}
+        ${row('frac jobs (FracFocus)', p.frac_activity)}
+        ${row('oilfield water quality', p.oilfield_water_quality)}
+        ${row('brackish band (1,000–9,999 mg/L)', p.brackish_band)}
+        ${row('desalination plant (TWDB)', p.desal_plant)}
+        ${row('produced-water chemistry (USGS)', p.produced_water_chemistry)}
+        ${row('produced-water discharge applications (TCEQ)', p.produced_water_permits)}
+        ${row('seismic response area (RRC)', p.seismic_response_area)}
+        ${row('disposal-site screen (RRC Permian)', p.swd_screen)}
+        ${row('oil and gas wellbores (RRC)', p.oil_gas_wellbores)}
+        ${row('orphan wells (RRC list)', p.orphan_wells)}
+        ${row('commercial waste sites (RRC)', p.commercial_waste_sites)}
+        ${row('usable-water bound (RRC casing)', p.usable_water_bound)}
+        ${row('groundwater model', p.groundwater_model)}
+        ${row('subsidence', p.subsidence)}
+        ${row("drillers' reports", p.drillers_reports)}
+        ${row('streams', p.streams)}
+        ${row('notes', p.notes)}
+        ${row('nearest road', p.road)}
+        ${row('posted bridges', p.bridges)}
+        ${row('rail crossing', p.crossings)}
+        ${row('highway', p.highway)}
+        ${row('hurricane evacuation route', p.evacuation)}
+        ${row('traffic', p.traffic)}
+        ${row('rail', p.rail)}
+        ${row('airport', p.airport)}
+        ${row('aviation', p.aviation)}
+        ${row('city / ETJ', p.city)}
+        ${row('zoning', p.zoning)}
+        ${row('schools', p.schools)}
+        ${row('services', p.services)}
+        ${row('flood zones', p.floodzones)}
+        ${row('wetlands', p.wetlands)}
+        ${row('soil', p.soil)}
+        ${row('land cover', p.landcover)}
+        ${row('structures', p.structures)}
+        ${row('wildfire fuels', p.wildfire)}
+        ${row('severe weather', p.severe_weather)}
+        ${row('hazard index (FEMA NRI)', p.hazard_index)}
+        ${row('earthquakes (USGS ComCat)', p.seismicity)}
+        ${row('levees (USACE NLD)', p.levees)}
+        ${row('sea-level rise (NOAA)', p.sea_level)}
+        ${row('radon zone (EPA)', p.radon)}
+        ${row('geology', p.geology)}
+        ${row('TxDOT project', p.project)}
+        ${row('growth', p.growth)}
+        ${row('incentives', p.incentives)}
+        ${row('incentive geography', p.incentive_geography)}
+        ${row('housing market', p.housing_market)}
+        ${row('agriculture (county)', p.agriculture)}
+        ${row('cropland (CDL)', p.cropland)}
+        ${row('air quality', p.air)}
+        ${row('protected land', p.protected)}
+        ${row('National Register', p.historic)}
+        ${row('mineral sites (USGS MRDS)', p.mineral_sites)}
+        ${row('critical habitat', p.habitat)}
+        ${row('aquifer geology', p.aquifer_geology)}
+        ${row('brackish production zone', p.brackish_production_zone)}
+        ${row('oil and gas', p.oil_gas)}
+        ${row('environment', p.environment)}
+        ${row('enforcement', p.enforcement)}
+        ${row('acquisition est.', p.acq_est)}
+        ${row('entitled value', p.entitled_est)}
+        ${row('price', p.price)}
+        ${row('buyers', p.buyers)}
+        ${row('property tax', p.tax)}
+        ${row('deed record', p.deeds)}
+        ${row('TCAD live', p.tcad)}
+        ${row('assemblage', p.cluster)}
+        ${row('held', p.held)}
+        ${row('lots by right', p.lots != null && p.lots >= 2 ? `${p.lots} @ ${p.basis_per_lot != null ? money(p.basis_per_lot) + '/lot' : '—'}` : null)}
+        ${row('ceiling', p.ceiling)}
+        ${row('public water', p.if_public_water)}
+        ${row('yield basis', p.yield_basis)}
+        ${row('comps', p.comps)}
+        ${row('flags', p.flags)}
+        ${row('confidence', p.confidence)}
+        ${row('assessed $/ac', p.vpa != null ? money(p.vpa) + '/ac' : null)}
+        ${row('CAD land value', p.land_val != null ? money(p.land_val) : null)}
+        ${row('water frontage', p.frontage_ft > 0 ? Math.round(p.frontage_ft) + ' ft' : null)}
+        ${row('flood (FEMA)', p.sfha != null ? Math.round(p.sfha * 100) + '% SFHA' : null)}
+        ${row('slope', p.slope != null ? p.slope + '%' : null)}
+        ${row('water plan', p.water_strategy)}
+        ${row('APN', p.apn)}
+        ${row('legal', p.legal ? String(p.legal).slice(0, 40) : null)}
+        ${row('withheld', p.redacted ? p.redacted.join(', ') + ' — source license' : null)}
+      </table>
+      ${bars}
+    </div>`).addTo(map);
+}
+
+/* Never gate the app on the map. If the basemap can't reach its tiles, the
+   'load' event may never arrive — and if the dropdown, the ranked list and the
+   data fetch all hang off that event, a missing backdrop silently costs you the
+   entire tool. Data loads immediately; only layer creation waits on the style.
+
+   NOTE: do not use map.isStyleLoaded() here. It stays false while tiles are
+   pending, so with an unreachable basemap it never flips — even though the style
+   spec is parsed and addSource/addLayer work fine. Test the spec instead. */
+function whenStyleReady() {
+  const ready = () => {
+    try { return (map.getStyle()?.layers || []).length > 0; } catch { return false; }
+  };
+  if (ready()) return Promise.resolve();
+  return new Promise(res => {
+    const t = setInterval(() => { if (ready()) { clearInterval(t); res(); } }, 50);
+  });
+}
+
+function ensureLayers() {
+  if (map.getSource('parcels')) return;
+  map.addSource('parcels', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'parcels-fill', type: 'fill', source: 'parcels',
+    filter: ['==', ['geometry-type'], 'Polygon'],
+    paint: { 'fill-color': '#6E9F8E', 'fill-opacity': 0.75 } });
+  map.addLayer({ id: 'parcels-line', type: 'line', source: 'parcels',
+    filter: ['==', ['geometry-type'], 'Polygon'],
+    paint: { 'line-color': '#17242B', 'line-width': 1 } });
+  map.addLayer({ id: 'parcels-dot', type: 'circle', source: 'parcels',
+    filter: ['==', ['geometry-type'], 'Point'],
+    paint: { 'circle-color': '#6E9F8E',
+             'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 12, 6, 16, 11],
+             'circle-stroke-color': '#17242B', 'circle-stroke-width': 1,
+             'circle-opacity': 0.85 } });
+  /* The rank labels get their OWN source holding the same features, which looks
+     redundant and is not. A source's tile is parsed once for every layer that
+     uses it, and a symbol layer's parse needs glyphs — which come from a CDN. If
+     that fetch fails, the parse fails, and the tile is dropped for EVERY layer on
+     the source: the fills, the outlines and the dots all vanish along with the
+     labels, and the console blames a font. This exact defect was measured in
+     minerals.html as 254 county boundaries loaded and zero rendered. Keeping the
+     symbol layer on its own source means a glyph failure costs the numbers only. */
+  map.addSource('parcel-labels', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'parcels-rank', type: 'symbol', source: 'parcel-labels',
+    minzoom: 12,
+    layout: { 'text-field': ['to-string', ['get', 'rank']], 'text-size': 11,
+              // One font, deliberately. A multi-font stack is requested as a
+              // single comma-joined fontstack, a composite only a glyph server
+              // can assemble — vendored locally there is one directory per
+              // font. The fallback never did anything here: the label is
+              // digits, and Open Sans has those.
+              'text-font': ['Open Sans Bold'] },
+    paint: { 'text-color': '#fff', 'text-halo-color': '#17242B', 'text-halo-width': 1.2 } });
+
+  for (const id of ['parcels-fill', 'parcels-dot']) {
+    map.on('click', id, e => openPopup(e.lngLat, e.features[0].properties));
+    map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer');
+    map.on('mouseleave', id, () => map.getCanvas().style.cursor = '');
+  }
+}
+
+async function show(key) {
+  const ds = DATASETS.find(d => d.key === key) || DATASETS[0];
+  if (!ds) return;
+  current = ds;
+  // An empty or thin dataset says why — a gate that excluded everything is a
+  // finding, not a failure.
+  const why = (ds.excluded || []).map(e => `${e.reason} × ${e.count.toLocaleString()}`);
+  el('note').innerHTML = (ds.note || '') +
+    (why.length && ds.count === 0
+      ? `<br><b>No parcels qualified.</b> Excluded: ${why.join(', ')}.`
+      : why.length ? `<br><span style="color:#8a949a">Excluded: ${why.join(', ')}.</span>` : '');
+  // A licensed source's raw values are withheld from the export; the scores are
+  // ours and stay. Say which, and carry the credits the source requires — an
+  // attribution that only lives in the agreement is one nobody honours.
+  if (ds.redacted || (ds.attribution || []).length) {
+    el('note').innerHTML += '<br><span style="color:#8a949a">' +
+      (ds.redacted ? 'Owner and assessor values withheld under the source license — scores unaffected. ' : '') +
+      (ds.attribution || []).join(' · ') + '</span>';
+  }
+  // When this county's export was built, and from what (the inputs' last write
+  // times — not a claim that every source behind them is current). An entry
+  // without a build date says so rather than implying it is current.
+  if (ds.kind === 'leads') {
+    const inp = Object.entries(ds.inputs || {}).filter(([, t]) => t).map(([k, t]) => `${k.replace('_', ' ')} ${t}`);
+    el('note').innerHTML += '<br><span style="color:#8a949a">' +
+      (ds.built ? `Built ${ds.built} UTC` + (inp.length ? ` from ${inp.join(', ')}` : '') + '.'
+                : 'Build date not recorded for this export.') + '</span>';
+  }
+  const badge = el('badge');
+  badge.textContent = ds.provisional ? 'provisional spec — wide bands' : 'verified county spec';
+  badge.className = 'badge ' + (ds.provisional ? 'prov' : 'spec');
+  el('kindbadge').hidden = ds.kind !== 'deep';
+  el('licbadge').hidden = !ds.redacted;
+
+  let fc;
+  try {
+    fc = await readFeatures(await fetch(ds.kind === 'leads'
+        ? (ds.file || `${ds.key}.geojson`) : `scored_${ds.key}.geojson`));
+  } catch (e) {
+    el('note').innerHTML += `<br><b>This dataset could not be opened:</b> ${e.message}`;
+    return;
+  }
+  features = fc.features;
+  await whenStyleReady();
+  ensureLayers();
+  map.getSource('parcels').setData(fc);
+  map.getSource('parcel-labels').setData(fc);
+
+  // Sub-score coloring only makes sense where sub-scores exist, and WHICH
+  // sub-scores depends on the engine that produced the dataset: the land
+  // engine's six ride unprefixed, the energy, solar and industrial engines'
+  // ride e_/s_/i_ so they can never be painted with another engine's meaning.
+  // Rebuild the dropdown from whatever the features actually carry.
+  const sets = [['', SUBS], ['e_', ESUBS], ['s_', SSUBS], ['i_', ISUBS]];
+  const found = sets.find(([pre, keys]) =>
+    features.some(f => keys.some(s => typeof f.properties[pre + s] === 'number')));
+  const sel2 = el('colorby');
+  sel2.innerHTML = '<option value="score">Composite score</option>';
+  if (found) {
+    const [pre, keys] = found;
+    keys.filter(s => features.some(f => typeof f.properties[pre + s] === 'number')).forEach(s => {
+      const o = document.createElement('option');
+      o.value = pre + s;
+      o.textContent = s[0].toUpperCase() + s.slice(1);
+      sel2.appendChild(o);
+    });
+  }
+  sel2.value = 'score';
+
+  el('minscore').value = 0; el('minval').textContent = '0';
+  paint();
+
+  const b = new maplibregl.LngLatBounds();
+  features.forEach(f => {
+    (function walk(c) { Array.isArray(c[0]) ? c.forEach(walk) : b.extend(c); })(f.geometry.coordinates);
+  });
+  if (!b.isEmpty()) map.fitBounds(b, { padding: { top: 40, bottom: 40, left: 340, right: 290 }, maxZoom: 14 });
+}
+
+/* A lead export is plain GeoJSON, or the compact form (etl/leadfile.py): gzip,
+   with each repeated string stored once in `shared` and referenced by position.
+   Either way the map gets the same FeatureCollection. The gzip magic bytes, not
+   the file name, decide — a server that already decoded it hands over JSON. */
+async function readFeatures(resp) {
+  if (!resp.ok) throw new Error(`the file answered ${resp.status}`);
+  const buf = new Uint8Array(await resp.arrayBuffer());
+  let text;
+  if (buf[0] === 0x1f && buf[1] === 0x8b) {
+    if (typeof DecompressionStream === 'undefined')
+      throw new Error('this browser cannot read compressed exports (no DecompressionStream)');
+    const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    text = await new Response(stream).text();
+  } else {
+    text = new TextDecoder().decode(buf);
+  }
+  const fc = JSON.parse(text);
+  const shared = fc.shared;
+  if (shared) {
+    for (const f of fc.features) {
+      const p = f.properties;
+      for (const k in shared) if (k in p) p[k] = shared[k][p[k]];
+    }
+    delete fc.shared;
+  }
+  return fc;
+}
+
+async function boot() {
+  try {
+    DATASETS = await (await fetch('datasets.json')).json();
+  } catch (e) {
+    el('note').textContent = 'No datasets.json — run etl/export_scored.py to generate one.';
+    return;
+  }
+  /* Value leads are optional and deliberately uncommitted (they derive from
+     licensed parcel attributes). Missing file = "no leads yet", never an error. */
+  try {
+    const leads = await (await fetch('leads.json')).json();
+    if (Array.isArray(leads)) DATASETS = DATASETS.concat(leads);
+  } catch (e) { /* no leads exported — fine */ }
+  const sel = el('dataset');
+  DATASETS.forEach(d => {
+    const o = document.createElement('option');
+    o.value = d.key;
+    o.textContent = `${d.label} (${d.count})`;
+    sel.appendChild(o);
+  });
+  const start = new URLSearchParams(location.search).get('d');
+  if (start && DATASETS.some(d => d.key === start)) sel.value = start;
+  sel.onchange = () => show(sel.value);
+  show(sel.value);
+}
+
+el('colorby').onchange = paint;
+el('minscore').oninput = () => { el('minval').textContent = el('minscore').value; paint(); };
+boot();          // not map.on('load') — see whenStyleReady()
+</script>
+</body>
+</html>

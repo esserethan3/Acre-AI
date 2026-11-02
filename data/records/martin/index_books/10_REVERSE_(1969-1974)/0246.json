@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 246,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martin, et al, John",
+   "grantor": "Adobe Oil Co., et al",
+   "kind": "Pooling Agree.",
+   "inst_date": "12 1 71",
+   "file_date": "12 14 71",
+   "file_time": "",
+   "book": "140",
+   "page": "808",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, Beulah Edna, Dec'd",
+   "grantor": "In re: Est of",
+   "kind": "C/C Probate",
+   "inst_date": "12 20 71",
+   "file_date": "12 21 71",
+   "file_time": "",
+   "book": "141",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, et al, Floyd D.",
+   "grantor": "Andrew Hancock, et ux",
+   "kind": "Assign. O&Roy.",
+   "inst_date": "3 10 72",
+   "file_date": "3 16 72",
+   "file_time": "",
+   "book": "142",
+   "page": "616",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, et al, Floyd D.",
+   "grantor": "Andrew Hancock, et ux",
+   "kind": "Assign. Oil Roy.",
+   "inst_date": "3 10 72",
+   "file_date": "3 16 72",
+   "file_time": "",
+   "book": "142",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, et al, Floyd D.",
+   "grantor": "Andrew Hancock, et ux",
+   "kind": "Assign. O.R. Roy.",
+   "inst_date": "3 10 72",
+   "file_date": "3 16 72",
+   "file_time": "",
+   "book": "142",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, et ux, E. B.",
+   "grantor": "Bessie E. Smith, et al",
+   "kind": "Quitclaim Deed",
+   "inst_date": "6 12 72",
+   "file_date": "6 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, et al, Marian Hilton",
+   "grantor": "(trustee) Louise Miller Hilton",
+   "kind": "Gift Deed",
+   "inst_date": "5 15 72",
+   "file_date": "6 23 72",
+   "file_time": "",
+   "book": "144",
+   "page": "152",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marmaduke, R. C.",
+   "grantor": "The Fundamental Oil Corp.",
+   "kind": "Assign. O.R.",
+   "inst_date": "8 10 72",
+   "file_date": "8 15 72",
+   "file_time": "",
+   "book": "144",
+   "page": "784",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, Wayne K.",
+   "grantor": "L. S. Melzer, et ux",
+   "kind": "Assign. Oil Roy.",
+   "inst_date": "10 1 72",
+   "file_date": "9 22 72",
+   "file_time": "",
+   "book": "145",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, Mrs. Leonard",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W. D.",
+   "inst_date": "11 6 72",
+   "file_date": "3 8 73",
+   "file_time": "",
+   "book": "147",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, et ux, Floyd",
+   "grantor": "Sid Lacy, et ux",
+   "kind": "W. D.",
+   "inst_date": "3 28 73",
+   "file_date": "4 18 73",
+   "file_time": "",
+   "book": "147",
+   "page": "801",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marquez, et ux, Andrea",
+   "grantor": "J. C. Mashburn, et ux",
+   "kind": "W. D.",
+   "inst_date": "9 10 73",
+   "file_date": "10 11 73",
+   "file_time": "",
+   "book": "150",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marschall, William S., Jr., dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "1 23 74",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "811",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Grantee entries are Mar- surnames.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1390,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

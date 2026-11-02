@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 122,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R.C. Bowden",
+   "grantor": "Grube, B.H.",
+   "kind": "R.D.",
+   "inst_date": "2 19 48",
+   "file_date": "3 11 48",
+   "file_time": "",
+   "book": "53",
+   "page": "627",
+   "remarks": "N/2 Sec 35, Blk 35, T-3-N."
+  },
+  {
+   "grantee": "P.J. Grigg",
+   "grantor": "Grothe, et ux, J.H.",
+   "kind": "W.D.",
+   "inst_date": "12 21 48",
+   "file_date": "2 4 49",
+   "file_time": "",
+   "book": "56",
+   "page": "37",
+   "remarks": "W/2 Sec 15, Blk 34, T3N."
+  },
+  {
+   "grantee": "Ewel H. Stone",
+   "grantor": "Grube, B.H.",
+   "kind": "R.D.",
+   "inst_date": "2 19 48",
+   "file_date": "2 19 49",
+   "file_time": "",
+   "book": "56",
+   "page": "85",
+   "remarks": "N/2 Sec 35, Blk 35, T3N.; 320 acres"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Grothe, et ux, J.H.",
+   "kind": "R/W Linkel",
+   "inst_date": "7 16 49",
+   "file_date": "7 18 49",
+   "file_time": "",
+   "book": "56",
+   "page": "406",
+   "remarks": "N. 50 ft. of NW/4 Sec 15, Blk 34, T3N."
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Grothe, J.W.",
+   "kind": "Assign of V.L.",
+   "inst_date": "12 1 50",
+   "file_date": "12 19 50",
+   "file_time": "",
+   "book": "60",
+   "page": "233",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 47 of Direct General Index to Deeds, Martin County, Texas (Cottoo Universal Index No. 1-4). Handwritten entries; some readings are uncertain (surnames Grube/Grothe, kind of instrument on last two lines). Columns include Description of Land and No. of Acres, put in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 664,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

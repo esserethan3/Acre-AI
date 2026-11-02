@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 241,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Loftis, et al, Carrie Jane",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "11 2 73",
+   "file_date": "2 4 74",
+   "file_time": "",
+   "book": "152",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, George R.",
+   "grantor": "Wood + Cockburn, Inc.",
+   "kind": "Assign. O.R.",
+   "inst_date": "3 2 74",
+   "file_date": "4 26 74",
+   "file_time": "",
+   "book": "154",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loftis, et al, Carrie Jane",
+   "grantor": "Adobe-Sole Ranch, Ltd, etal",
+   "kind": "Assign.",
+   "inst_date": "12 1 73",
+   "file_date": "7 2 74",
+   "file_time": "",
+   "book": "155",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Lois Marie",
+   "grantor": "Myrtle Powell Reese, Indiv. + Indep. Exec, etal",
+   "kind": "Min. Deed",
+   "inst_date": "1 6 75",
+   "file_date": "1 7 75",
+   "file_time": "",
+   "book": "159",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "Wood + Cockburn, Inc.",
+   "kind": "Assign. O.R.",
+   "inst_date": "10 29 74",
+   "file_date": "1 13 75",
+   "file_time": "",
+   "book": "159",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, George R.",
+   "grantor": "Wood + Cockburn, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 28 74",
+   "file_date": "1 13 75",
+   "file_time": "",
+   "book": "159",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, George R.",
+   "grantor": "Equity Oil Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "5 15 75",
+   "file_date": "6 24 75",
+   "file_time": "",
+   "book": "162",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, Walter A., Jr.",
+   "grantor": "John W. Wood, Jr. etal",
+   "kind": "Cert. of Disc.",
+   "inst_date": "9 10 74",
+   "file_date": "11 5 75",
+   "file_time": "",
+   "book": "164",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, Tom R.",
+   "grantor": "Anderson B. Carothers",
+   "kind": "Assign. of",
+   "inst_date": "11 1 75",
+   "file_date": "11 11 75",
+   "file_time": "",
+   "book": "164",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "Cecil H. Branscum",
+   "kind": "Partial Assign. O.G.L.",
+   "inst_date": "10 7 75",
+   "file_date": "1 7 76",
+   "file_time": "",
+   "book": "165",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "Clem C. George",
+   "kind": "Partial Assign. O.G.L.",
+   "inst_date": "10 7 75",
+   "file_date": "1 7 76",
+   "file_time": "",
+   "book": "165",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "A. W. Rutter, Sr.",
+   "kind": "Partial Assign. O.G.L.",
+   "inst_date": "10 7 75",
+   "file_date": "1 7 76",
+   "file_time": "",
+   "book": "165",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loeb, et al, Rene",
+   "grantor": "K. K. Amini",
+   "kind": "Partial Assign.",
+   "inst_date": "1 28 76",
+   "file_date": "4 15 76",
+   "file_time": "",
+   "book": "167",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loeb, et al, Rene",
+   "grantor": "Rail Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "3 23 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loeb, et al, Rene",
+   "grantor": "Rail Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "3 23 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "454",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loeb, et al, Rene",
+   "grantor": "Rail Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "4 12 78",
+   "file_date": "4 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loeb, et al, Rene",
+   "grantor": "Rail Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "6 16 78",
+   "file_date": "6 19 78",
+   "file_time": "",
+   "book": "179",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lokken, et al, Sara Elizabeth",
+   "grantor": "In the matter of the Guardianship of the Est of)",
+   "kind": "Dec. of Change of Guardian",
+   "inst_date": "10 16 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lokken, et al, Carolyn Bates",
+   "grantor": "In the matter of the Guardianship of the Est of)",
+   "kind": "Dec. of Change of Guardian",
+   "inst_date": "10 16 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, et al, George R.",
+   "grantor": "Adobe Spraberry, Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 78",
+   "file_date": "12 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 11. One line (Lowe, et al, Clarence A., Balanced Tax Deferred Energy, 1 1 77, filed 3 29 77, 172/125) is marked 'Error' and was omitted. Kind-of-instrument entries are partly illegible and approximated. The page has no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2133,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

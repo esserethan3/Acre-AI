@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 340,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Quisenberry, et al, Ida Bristow",
+   "grantor": "Bertie Bow Long, et al",
+   "kind": "Agreem.",
+   "inst_date": "3 22 62",
+   "file_date": "4 6 62",
+   "file_time": "",
+   "book": "88",
+   "page": "299",
+   "remarks": "Pt of Sec 21 & Pt of 22, Sec. 22, B-36, T-1S; 213.140 acres"
+  },
+  {
+   "grantee": "Quaid, Glynda",
+   "grantor": "Saal P. Brown, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 28 62",
+   "file_date": "1 11 63",
+   "file_time": "",
+   "book": "91",
+   "page": "290",
+   "remarks": "Lot 11, B90, formerly Mariensfield, Martin Co."
+  },
+  {
+   "grantee": "Quisenberry, et al, Ida Bristow",
+   "grantor": "The State of Texas, et al",
+   "kind": "Judgment",
+   "inst_date": "7 13 65",
+   "file_date": "7 30 65",
+   "file_time": "",
+   "book": "99",
+   "page": "219",
+   "remarks": "Out of & part of Sec. 21, B36, T-1-S"
+  },
+  {
+   "grantee": "Quattlebaum, et al",
+   "grantor": "Shell oil Company",
+   "kind": "Blanket Rel O+G L",
+   "inst_date": "7 15 66",
+   "file_date": "7 19 66",
+   "file_time": "",
+   "book": "43",
+   "page": "143",
+   "remarks": "W/2 Sec. 43, B36, T-2-N"
+  },
+  {
+   "grantee": "Quigley, et al, Raymond L., a partner in Western Homes",
+   "grantor": "Southwestern Natural Gas Inc, et al",
+   "kind": "Partial Assign O+G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 18 67",
+   "file_time": "",
+   "book": "108",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quaid, et ux, Darrell V.",
+   "grantor": "Tom Smith, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 27 67",
+   "file_date": "11 6 67",
+   "file_time": "",
+   "book": "109",
+   "page": "358",
+   "remarks": "1 ac. tract out of N/2 of NE/4 Sec. 25, Blk. 36, T-1S; 1 acre"
+  },
+  {
+   "grantee": "Quigley, et al, Raymond L., a partner in Western Homes",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign",
+   "inst_date": "2 5 68",
+   "file_date": "2 29 68",
+   "file_time": "",
+   "book": "111",
+   "page": "291",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 85, Reverse General Index to Deeds, Martin County, Texas (printed header reads Marfin). Grantee surnames Qu-. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 925,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

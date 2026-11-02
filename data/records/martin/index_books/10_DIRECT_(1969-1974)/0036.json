@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 36,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cary M. Maguire",
+   "grantor": "Boissevain, et al, Natasha Trust",
+   "kind": "Conveyance",
+   "inst_date": "4 19 69",
+   "file_date": "5 1 69",
+   "file_time": "",
+   "book": "119",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. D. Brown",
+   "grantor": "Bodine, et al, Leon, Trustee",
+   "kind": "W.D.",
+   "inst_date": "4 - 69",
+   "file_date": "5 9 69",
+   "file_time": "",
+   "book": "120",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Bohanon, Luther",
+   "kind": "O G+G L",
+   "inst_date": "8 8 69",
+   "file_date": "8 25 69",
+   "file_time": "",
+   "book": "121",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed L. McCollum",
+   "grantor": "Bohanan, et ux, Marion, Jr.",
+   "kind": "O.G.+M.L.",
+   "inst_date": "11 3 69",
+   "file_date": "12 11 69",
+   "file_time": "",
+   "book": "123",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bostman, et al, C. M. (Est of Ernest William Rea, decd)",
+   "kind": "Affid. of Heirship & Will",
+   "inst_date": "8 12 64",
+   "file_date": "1 5 70",
+   "file_time": "",
+   "book": "123",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil-Germania Sprayberry Royalty Unit",
+   "grantor": "Beesche, et al, Fenelon, Exec.",
+   "kind": "Joinder to Unit Agr.",
+   "inst_date": "2 13 70",
+   "file_date": "5 7 70",
+   "file_time": "",
+   "book": "126",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company",
+   "grantor": "Bohanon, et ux, M.",
+   "kind": "R/W",
+   "inst_date": "4 9 71",
+   "file_date": "4 15 71",
+   "file_time": "",
+   "book": "135",
+   "page": "313",
+   "remarks": "NE/4 Sec. 3, Blk. 37, T-1-S, T&P RR Co. Sur., Martin Co., Texas"
+  },
+  {
+   "grantee": "The Permian Corp, et al",
+   "grantor": "Bohanon, M.",
+   "kind": "Easement",
+   "inst_date": "1 21 71",
+   "file_date": "4 20 71",
+   "file_time": "",
+   "book": "135",
+   "page": "388",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joel L. Smith, et al",
+   "grantor": "Boling, et al, Ray L., partner",
+   "kind": "Assign.",
+   "inst_date": "1 19 72",
+   "file_date": "1 21 72",
+   "file_time": "",
+   "book": "141",
+   "page": "490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George H. Bale, Trustee, et al",
+   "grantor": "Bale, George",
+   "kind": "Assign.",
+   "inst_date": "1 1 72",
+   "file_date": "2 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "921",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George H. Bale, Trustee, et al",
+   "grantor": "Bale, George",
+   "kind": "Assign.",
+   "inst_date": "1 1 72",
+   "file_date": "2 15 72",
+   "file_time": "",
+   "book": "142",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louise Ballinger",
+   "grantor": "Ballinger, et al, Felix Doyle",
+   "kind": "Power of Atty.",
+   "inst_date": "4 13 71",
+   "file_date": "4 5 72",
+   "file_time": "",
+   "book": "142",
+   "page": "977",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louise Ballinger",
+   "grantor": "Ballinger, et al, Janice",
+   "kind": "Power of Atty.",
+   "inst_date": "4 13 71",
+   "file_date": "4 5 72",
+   "file_time": "",
+   "book": "142",
+   "page": "977",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fundamental Oil Corp of Dallas",
+   "grantor": "Ballinger, et al, Louise, Indiv. & Atty-in-fact",
+   "kind": "Aff & M L",
+   "inst_date": "3 6 72",
+   "file_date": "5 1 72",
+   "file_time": "",
+   "book": "143",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fundamental Oil Corp of Dallas, Tx",
+   "grantor": "Ballinger, et al, Doyle, by Atty-in-fact",
+   "kind": "Aff & M L",
+   "inst_date": "3 6 72",
+   "file_date": "5 1 72",
+   "file_time": "",
+   "book": "143",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fundamental Oil Corp of Dallas, Tx",
+   "grantor": "Ballinger, et al, Janice, by Atty-in-fact",
+   "kind": "Aff & M L",
+   "inst_date": "3 6 72",
+   "file_date": "5 1 72",
+   "file_time": "",
+   "book": "143",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Admin.",
+   "grantor": "Bohanan, et ux, Marion, Jr.",
+   "kind": "Assign. of Income",
+   "inst_date": "12 1 72",
+   "file_date": "12 1 72",
+   "file_time": "",
+   "book": "145",
+   "page": "1021",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry D. Patrick, et ux",
+   "grantor": "Boggs, et al, Vila Lee",
+   "kind": "W.D.",
+   "inst_date": "4 1 73",
+   "file_date": "4 3 73",
+   "file_time": "",
+   "book": "147",
+   "page": "544",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23 of Direct General Index to Deeds, Martin County, Texas (grantor index, Bo- surnames). Date of filing has no time columns. Remainder of page blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1957,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 359,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Phillips Petroleum Co. et al",
+   "kind": "Unitized Gas Contract",
+   "inst_date": "9 19 68",
+   "file_date": "10 24 68",
+   "file_time": "",
+   "book": "116",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co et al",
+   "grantor": "Phillips Petroleum Co. et al",
+   "kind": "Unitized Gas Contract",
+   "inst_date": "9 11 68",
+   "file_date": "10 24 68",
+   "file_time": "",
+   "book": "116",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beatrice M. McCrelen Unit, et al",
+   "grantor": "Petroleum Exploration + Operating Corp.",
+   "kind": "Designation of Pooled Unit",
+   "inst_date": "11 11 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "assign.",
+   "inst_date": "7 2 68",
+   "file_date": "11 26 68",
+   "file_time": "",
+   "book": "117",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University Lands by the State of Texas",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "Del. O G+M L",
+   "inst_date": "10 25 68",
+   "file_date": "11 29 68",
+   "file_time": "",
+   "book": "117",
+   "page": "168",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. H. Chandler, et al",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "Del. O+G L",
+   "inst_date": "11 25 68",
+   "file_date": "12 10 68",
+   "file_time": "",
+   "book": "117",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Pan American Petroleum Corp.",
+   "kind": "assign.",
+   "inst_date": "7 8 68",
+   "file_date": "12 11 68",
+   "file_time": "",
+   "book": "117",
+   "page": "278",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Phillips Petroleum Company",
+   "kind": "Partial assign.",
+   "inst_date": "11 21 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "303",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds \u2014 Martin County, Texas; page number 107 at top right. Grantor is in a single column (no separate given-name entries). The 'Description of Land' column holds 'See Record' for every row; it is given in remarks. No filing times. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 915,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

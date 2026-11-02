@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 342,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Woody, Inez Houston et vir",
+   "grantor": "Magnolia Petroleum Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "9 18 47",
+   "file_date": "10 8 47",
+   "file_time": "",
+   "book": "13",
+   "page": "168",
+   "remarks": "Sec. 32 Blk 37 Sup. 2N."
+  },
+  {
+   "grantee": "Wahlyard, C. J.",
+   "grantor": "J. C. Allred",
+   "kind": "mineral deed",
+   "inst_date": "11 25 44",
+   "file_date": "11 12 47",
+   "file_time": "",
+   "book": "54",
+   "page": "152-3",
+   "remarks": "SW/4, Sec 35 Blk 35 T-1-N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Printed by The Dorsey Co., Dallas. Only two entries; the rest of the page is blank. The surname of the second grantee is hard to read (possibly Wahlyard). The 'Kind of Instrument' for the first entry is uncertain. Each entry carries two dates, the date of instrument above and the date of filing below. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 388,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NvWKYNkue6ymz8Zzq7D3nF"
+ },
+ "read": "2026-10-15 15:33"
+}

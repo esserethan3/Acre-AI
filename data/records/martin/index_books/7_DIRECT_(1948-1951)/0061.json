@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 61,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. C. Kennedy",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Power of attorney",
+   "inst_date": "12 23 47",
+   "file_date": "3 12 48",
+   "file_time": "",
+   "book": "53",
+   "page": "630",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mrs. Ida Walcott",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Rel of Lien",
+   "inst_date": "10 29 48",
+   "file_date": "4 23 49",
+   "file_time": "",
+   "book": "16",
+   "page": "116",
+   "remarks": "N/2 Sec 5, Blk 38, T1N"
+  },
+  {
+   "grantee": "H. Ben Coy",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Power of Atty",
+   "inst_date": "7 13 49",
+   "file_date": "9 8 49",
+   "file_time": "",
+   "book": "56",
+   "page": "493",
+   "remarks": ""
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Waiver of Sur Rights",
+   "inst_date": "7 12 50",
+   "file_date": "7 21 50",
+   "file_time": "",
+   "book": "58",
+   "page": "460",
+   "remarks": "SE/4 & NE/4, Sec 13, B-37, T-1S"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Waiver of Min Rts",
+   "inst_date": "7 26 50",
+   "file_date": "7 31 50",
+   "file_time": "",
+   "book": "58",
+   "page": "482",
+   "remarks": "NW/4, Sec 1, B-37, T-1S"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Waiver of Min Rts",
+   "inst_date": "9 21 50",
+   "file_date": "9 26 50",
+   "file_time": "",
+   "book": "59",
+   "page": "262",
+   "remarks": "SE/4, Sec 37, B-37, T-1N"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Waiver of Sur Rights",
+   "inst_date": "5 14 53",
+   "file_date": "6 29 53",
+   "file_time": "",
+   "book": "69",
+   "page": "111",
+   "remarks": "NW/4 Sec 20, B-36, T-1S"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Waiver of Sur Rights",
+   "inst_date": "5 14 53",
+   "file_date": "6 29 53",
+   "file_time": "",
+   "book": "69",
+   "page": "114",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 89. Heading: Direct General Index to Deeds, Martin County, Texas. Only grantor on page is Cities Service Oil Co. (ditto marks expanded). No time of filing column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 914,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

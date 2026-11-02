@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 29,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Begner, et al Jacob",
+   "grantor": "Collier Diamond C Oils Inc",
+   "kind": "Partial assgn O,G&ML",
+   "inst_date": "5 23 84",
+   "file_date": "6 11 84",
+   "file_time": "",
+   "book": "241",
+   "page": "486",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Begner, et al Jacob",
+   "grantor": "Collier Diamond C Oils Inc",
+   "kind": "Partial assgn O,G&ML",
+   "inst_date": "1 11 84",
+   "file_date": "6 11 84",
+   "file_time": "",
+   "book": "241",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Begner, et al Jacob",
+   "grantor": "Collier Diamond C Oils Inc",
+   "kind": "Partial assgn O,G&ML",
+   "inst_date": "1 11 84",
+   "file_date": "6 11 84",
+   "file_time": "",
+   "book": "241",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bergman, Wm. R.",
+   "grantor": "Republic Bank Dallas N.A Indep. Exec, et al",
+   "kind": "O,G&ML",
+   "inst_date": "1 6 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "242",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bergman, et al Wm R.",
+   "grantor": "Republic Bank Dallas N.A Indep. Exec, et al",
+   "kind": "Ratification & R/D Order",
+   "inst_date": "1 12 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "242",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bennett, Dr. John",
+   "grantor": "Mc Shaffer, Co-Exec, et al",
+   "kind": "Ratif of O&G Lse",
+   "inst_date": "6 27 84",
+   "file_date": "7 27 84",
+   "file_time": "",
+   "book": "243",
+   "page": "444",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bishop, D. L.",
+   "grantor": "Evelyn V. Breedlove, et al",
+   "kind": "Ratif of Lease",
+   "inst_date": "6 13 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "799",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bishop, D. L.",
+   "grantor": "Republic Bank First Natl Midland, Trustee",
+   "kind": "Ratif of Lease",
+   "inst_date": "6 13 84",
+   "file_date": "8 7 84",
+   "file_time": "",
+   "book": "244",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Berry, et al Oran H, A-J-F",
+   "grantor": "FC Stickney Inc, et al",
+   "kind": "Assign",
+   "inst_date": "8 30 84",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bennett, Sam P.",
+   "grantor": "Hombre Oil & Gas Co, et al",
+   "kind": "Non-Participating Royalty Deed",
+   "inst_date": "10 18 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "710",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bench, et al Deborah Smith",
+   "grantor": "Dick Bench, et al",
+   "kind": "Assign of Interests",
+   "inst_date": "11 15 79",
+   "file_date": "10 30 84",
+   "file_time": "",
+   "book": "247",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bench, et al Dick",
+   "grantor": "Dick Bench, et al",
+   "kind": "Assign of Interests",
+   "inst_date": "11 15 79",
+   "file_date": "10 30 84",
+   "file_time": "",
+   "book": "247",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Begner, Jacob",
+   "grantor": "Collier Diamond C Oils, Inc.",
+   "kind": "Partial assign O,G&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Begner, et al Jacob",
+   "grantor": "Collier Diamond C Oils, Inc.",
+   "kind": "Partial assign O,G&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bergman, et al Wm. R.",
+   "grantor": "Republic Bank Dallas N.A Indep. Exec, et al",
+   "kind": "Ratification & R/D Order",
+   "inst_date": "4 5 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bergman, Wm. R.",
+   "grantor": "Republic Bank Dallas N.A Indep. Exec, et al",
+   "kind": "O,G&ML",
+   "inst_date": "3 29 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernsen, Franklin E., Dec'd",
+   "grantor": "In the matter of the Est of",
+   "kind": "authenticated copy Last Will & Testament",
+   "inst_date": "12 27 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernsen, Franklin E., Dec'd",
+   "grantor": "In the matter of the Est of",
+   "kind": "authenticated copy of order admitting Will to Probate, determining heirs & appointing Exec",
+   "inst_date": "12 27 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "642",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernsen, Franklin E., Dec'd",
+   "grantor": "In the matter of the Est of",
+   "kind": "Letter Testamentary, authenticated copy of order approving Bond",
+   "inst_date": "12 27 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernsen, Franklin E., Dec'd",
+   "grantor": "In the matter of the Est of",
+   "kind": "Order Delg of Heirs and Test.",
+   "inst_date": "12 19 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "649",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Description of land column says 'See Record' on every line. No filing time column on page. Kind-of-instrument entries are partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2218,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

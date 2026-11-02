@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 166,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dan McDonald",
+   "grantor": "Kong, Leo W.",
+   "kind": "Rel Vl",
+   "inst_date": "10 16 51",
+   "file_date": "11 19 51",
+   "file_time": "",
+   "book": "63",
+   "page": "607",
+   "remarks": "E/2, B-12, 1st addn"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas. Only one line has an entry; the rest are blank. The page has no hour/minute columns. The kind of instrument is hard to read and may be 'Rel Vl' (Release of Vendor's Lien). The surname may be 'Kong' or 'Kang'. The description column was read as 'E/2, B-12, 1st addn'. The acres/lot column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 258,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

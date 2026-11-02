@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 255,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed index form with no handwritten or typed entries on any ruled line. The heading reads 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW', with the instruction 'IF NAME IS NOT FOUND BELOW: Refer to Mixed Group column to right for page reference'. The printed column headings are Column 4, PAGE, Column 3, PAGE, Column 2, PAGE, 'Enter Names First in Column 1' and PAGE. These differ from the Grantee/Grantor headings in the task description. At the right is a 'KEY TABLE for MIXED NAMES' listing surname ranges with page numbers. The ranges run from L (Laa to Lai through Lu-Ly) through M (Ma, Mc, Me, Mi, Mo, Mu, My), N, O, P, and Q-R (Raa through Ru-Ry). The right edge has a tab labelled 'L to R Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The scan is a high-contrast copy with a CITCO Universal Index No. 1-4 imprint (1961) and punch-hole marks along the left edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 433,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

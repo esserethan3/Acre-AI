@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 278,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nichols, etal, Elvin",
+   "grantor": "Jackson Exploration Inc.",
+   "kind": "Rel of O&G ML",
+   "inst_date": "12 1 87",
+   "file_date": "1 25 88",
+   "file_time": "",
+   "book": "293",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, et ux, Jerry",
+   "grantor": "Zula McCrary, Indiv & Indep Exec, etal",
+   "kind": "W.D.",
+   "inst_date": "3 25 88",
+   "file_date": "3 30 88",
+   "file_time": "",
+   "book": "295",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, etal, Jerry",
+   "grantor": "Jerry Nichols, etal",
+   "kind": "Mechanics lien contract",
+   "inst_date": "5 2 88",
+   "file_date": "5 10 88",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, etal, Dorthy",
+   "grantor": "Jerry Nichols, etal",
+   "kind": "Mechanics lien contract",
+   "inst_date": "5 2 88",
+   "file_date": "5 10 88",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, et ux, Barney L.",
+   "grantor": "R-K Petroleum Corp",
+   "kind": "Rel of O&G L",
+   "inst_date": "6 6 88",
+   "file_date": "6 20 88",
+   "file_time": "",
+   "book": "298",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nix, Troy V.",
+   "grantor": "Lois Nix",
+   "kind": "W.D.",
+   "inst_date": "8 19 88",
+   "file_date": "8 19 88",
+   "file_time": "",
+   "book": "301",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, et ux, Robert M.",
+   "grantor": "Robert J. Cook",
+   "kind": "Royalty Deed",
+   "inst_date": "10 5 88",
+   "file_date": "10 7 88",
+   "file_time": "",
+   "book": "302",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, etal, Robert M.",
+   "grantor": "IXL Inc, etal",
+   "kind": "Assign O/R",
+   "inst_date": "10 6 88",
+   "file_date": "10 7 88",
+   "file_time": "",
+   "book": "302",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, etal, Robert M.",
+   "grantor": "R.R. Hazlewood",
+   "kind": "Consent to O/R",
+   "inst_date": "10 6 88",
+   "file_date": "11 1 88",
+   "file_time": "",
+   "book": "303",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, etal, Robert M.",
+   "grantor": "Darlene Chapman, Indep Exec, etal",
+   "kind": "Consent to O/R",
+   "inst_date": "10 14 88",
+   "file_date": "11 1 88",
+   "file_time": "",
+   "book": "303",
+   "page": "74",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, Robert M.",
+   "grantor": "HCW Exploration, Inc.",
+   "kind": "Bill of Sale & Assign Rel",
+   "inst_date": "8 11 88",
+   "file_date": "11 18 88",
+   "file_time": "",
+   "book": "303",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, etal, John W.",
+   "grantor": "M.A. Hanna Co., etal",
+   "kind": "Assign B.O.S.",
+   "inst_date": "12 1 88",
+   "file_date": "1 6 89",
+   "file_time": "",
+   "book": "305",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, Dick Charles",
+   "grantor": "Lonnie N. Nichols",
+   "kind": "Royalty Deed",
+   "inst_date": "1 19 88",
+   "file_date": "9 1 89",
+   "file_time": "",
+   "book": "311",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, et al, Berkley",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign Int in O&GL",
+   "inst_date": "2 2 90",
+   "file_date": "2 16 90",
+   "file_time": "",
+   "book": "317",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, et al, Berkley Ann",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign Int in O&GL",
+   "inst_date": "2 25 90",
+   "file_date": "4 25 90",
+   "file_time": "",
+   "book": "319",
+   "page": "336",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, etal, Berkley Ann",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 24 90",
+   "file_date": "5 4 90",
+   "file_time": "",
+   "book": "319",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, et al, Berkley Ann",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign Int O&GL",
+   "inst_date": "7 24 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "907",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nicholson, etal, Don R., Trustee",
+   "grantor": "Meridian Reserve, Inc., etal",
+   "kind": "Q. Claim Assign & DT & Assign",
+   "inst_date": "1 19 90",
+   "file_date": "10 3 90",
+   "file_time": "",
+   "book": "323",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, et al, Berkley Ann",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign Int in O&GL",
+   "inst_date": "10 10 90",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nix, etal, S. Clinton",
+   "grantor": "Fisher-Webb, Inc.",
+   "kind": "Assignment",
+   "inst_date": "6 7 88",
+   "file_date": "10 18 90",
+   "file_time": "",
+   "book": "323",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, et al, Berkley",
+   "grantor": "R K Petroleum Corp",
+   "kind": "Assign of Int O&GL",
+   "inst_date": "9 15 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "216",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 57 of Reverse General Index to Deeds, Martin County, Texas. Remarks column holds 'See Record' in the Description of Land column. Acres/Lot column blank. Lower part of page empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2218,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

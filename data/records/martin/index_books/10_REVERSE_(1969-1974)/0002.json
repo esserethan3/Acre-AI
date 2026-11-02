@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 2,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed Cott Universal index sheet, not a filled-in Texas general index of deeds. Its heading reads 'Frequently Occurring Corporations, Firms, Etc.' with columns 'Column 2', 'PAGE', 'Enter Names First in Column 1' and 'PAGE'. A right-hand key lists the mixed-group sections A (Page 77), B (Page 79), C (Page 81) and D (Page 83). The side tab reads 'A to D Corporations, Firms and Special'. The bottom of the page carries printed instructions. No ruled line has an entry, and no line is struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 222,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

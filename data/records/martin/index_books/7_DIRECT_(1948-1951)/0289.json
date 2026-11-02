@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 289,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Terrill, J. V.",
+   "kind": "Roy D.",
+   "inst_date": "9 26 49",
+   "file_date": "10 18 49",
+   "file_time": "",
+   "book": "56",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Venable",
+   "grantor": "Terrill, J. V.",
+   "kind": "Min D.",
+   "inst_date": "10 18 49",
+   "file_date": "2 2 50",
+   "file_time": "",
+   "book": "57",
+   "page": "331",
+   "remarks": "SW/4 of Sec. 9, B-37, T-1S; 160 acres"
+  },
+  {
+   "grantee": "R. H. Venable",
+   "grantor": "Terrill, J. V.",
+   "kind": "Min D.",
+   "inst_date": "10 18 49",
+   "file_date": "2 2 50",
+   "file_time": "",
+   "book": "57",
+   "page": "332",
+   "remarks": "SE/4 of Sec. 9, B-37, T-1S; 160 acres"
+  },
+  {
+   "grantee": "J. C. Barnes",
+   "grantor": "Terrill, J. V.",
+   "kind": "Roy D.",
+   "inst_date": "4 26 50",
+   "file_date": "4 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "80",
+   "remarks": "Secs 38,40,41, B-35, T-3N; N/2 Sec 68, ?; Secs 13,10,11,29, B-34, T-2N; Several Sections"
+  },
+  {
+   "grantee": "Charles R. Rider",
+   "grantor": "Terrill, J. V.",
+   "kind": "Roy D.",
+   "inst_date": "7 27 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "63",
+   "page": "345",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31, Direct General Index to Deeds, Martin County, Texas. Cott index form. Filing day in rows 2 and 3 is written as a ditto-like mark, read as 2 2 50 (uncertain). No time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

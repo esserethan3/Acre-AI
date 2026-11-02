@@ -1,0 +1,229 @@
+# Develop and sell lots — model dsl-2 (2026-10-08)
+
+The develop-and-sell-lots score (`landscore.py`, strategy `develop_and_sell_lots`)
+is versioned. Every result carries `model_version`; the portal's search,
+property page and memo show it beside the number.
+
+| Version | In force | Where it lives |
+|---|---|---|
+| `dsl-1 (2026-07 to 2026-10-07)` | baseline | git history; the Burnet results were purged with the Regrid data (2026-10-09) |
+| `dsl-2 (2026-10-08)` | current | this document; the Burnet results were purged with the Regrid data (2026-10-09) |
+
+**The weights did not change**: location 0.22, physical 0.18, water 0.20,
+entitlement 0.20, financial 0.15, acquisition 0.05. Nothing below was tuned
+toward a score. Each change fixes an error the Burnet audit demonstrated, and
+each one has a regression check in `platform/etl/test_dsl2.py`.
+
+## What changed, and why
+
+### Terrain: slope inside the polygon, not a relief proxy
+
+- **dsl-1** read `parcel.avg_slope_pct` from `terrain_bulk --slope`. That is
+  (highest − lowest of five sampled elevations) ÷ √(parcel area): an average
+  grade across the tract, not a slope. On a 3,868-acre ranch (57333) it read
+  0.8%. The 3DEP surface inside the same polygon averages 16.5%, and SSURGO
+  calls the map unit "10 to 30 percent slopes". The error grows with parcel
+  size, so it flattered exactly the large tracts a land screen looks for.
+- **dsl-2** reads `parcel.slope_pct` from `platform/bulk/zonal_slope_bulk.py`:
+  - 3DEP at 30 m (EPSG:5070), Horn 3×3 slope in per cent (metres both ways, so
+    no z-factor).
+  - Every polygon piece is rasterized; a cell counts when its centre is inside.
+  - Outputs: mean, p90, share over 8%, share over 15%, cells, coverage, method.
+  - Every Burnet candidate has coverage ≥ 0.996.
+- The proxy stays on the record as the baseline. Nothing in the engine reads it.
+- The 10 m slope from `outline_bulk.py` is kept as a cross-check, not an input,
+  so one method applies county-wide.
+
+### Financial: net developable acres, evidenced lot products, sell-out, carry
+
+dsl-1 divided gross acres by the county's minimum lot size (one acre in
+Burnet). It priced those lots against an asking-price band for **five-acre**
+lots and assumed an 18-month sell-out. A 2,400-acre ranch became ~2,000
+one-acre lots sold in a year and a half.
+
+dsl-2 (`landfinance.analyse_development`) works through these steps:
+
+1. **Net developable acres** = gross × (1 − 1% floodplain share, where FEMA has
+   measured it) × (1 − share over 15% slope). Wetlands, easements and corridors
+   are not subtracted county-wide; the outline measurement shows them where it
+   ran.
+2. **Lot products**: only those the price evidence is about (5-acre and 10-acre
+   in Burnet), never below the legal minimum.
+3. **Lots after streets**: net acres less street right-of-way. Right-of-way =
+   the cost model's centreline length × the county's minimum ROW width.
+4. **Sell-out** = lots × 1.6 months a lot. This is a model constant with no
+   cited source, and it is labelled that way everywhere.
+5. **Cost**: the cost stack over that sell-out, including carry. The land
+   basis is the whole tract's assessed value.
+6. **Required price per lot** at the target margin and selling cost, compared
+   with the asking band. Verdicts: PENCILS, TOP OF MARKET REQUIRED, DOES NOT
+   PENCIL.
+7. **Supported only if the sell-out is within 18 months**, which is the hold
+   the price evidence describes. Otherwise the verdict is **INSUFFICIENTLY
+   SUPPORTED**: the sub-score is `None`, every figure is still shown, and the
+   composite imputes the no-evidence prior of 25 and widens the band.
+
+The lot counts and their assumptions appear in the evidence rows, on the
+property page and in the memo.
+
+### Water and wastewater: overlap is not service
+
+- **CCN coverage.** `ccn_bulk --share` measures how much of the polygon each
+  CCN covers. A tract plats on public water only when the CCN covers at least
+  half of it; otherwise it is a well parcel (`load_cad_local.water_strategy_for`).
+- **CCN path.** It is scored as service-area overlap: value 85, confidence 0.6.
+  These stay unknown in the evidence:
+  - a will-serve letter (confirmed service);
+  - capacity for new connections;
+  - line-extension distance and cost.
+- **Wells.** Nearby wells are described as nearby wells: "not a yield test or a
+  permit".
+- **Drought stage not polled.** This is a labelled **missing-data prior**
+  (−10 × the share of the tract in the district, with confidence capped). It is
+  not a reading.
+- **Septic suitability** (SSURGO, dominant soil at the centroid map unit) is
+  shown as measured but is not scored. The lot cost already assumes an aerobic
+  OSSF. Sewer CCN presence is shown.
+
+### Flood: unmapped is unknown
+
+- A parcel with no FEMA reading keeps `sfha_fraction = 0.0` for the arithmetic
+  but is marked `flood_measured = False`.
+- The evidence says "not mapped by FEMA — unknown; no deduction", physical
+  confidence ×0.85, and the net-acre arithmetic says it did not subtract a
+  floodplain.
+- Where the outline measurement found NFHL panels on a parcel the county pass
+  left unmapped (12 Burnet candidates), the outline's figure is stamped with
+  `parcel.sfha_source` naming it.
+
+### Acquisition: an address match is not a homestead
+
+- `owner_occupied` is a normalized mailing-address = situs-address match: an
+  occupancy proxy.
+- The −8 applies only to a non-entity owner, and is worded as an address match.
+- An entity mailed at its own parcel takes no deduction.
+- The homestead exemption is listed as unknown (not in the roll extract).
+
+### Location: one job-centre rule
+
+- **dsl-1** used a hand list of 15 centres with estimated weights (Round Rock
+  34, Cedar Park 22, Georgetown 20). Killeen and Temple were absent.
+- **dsl-2** uses every Texas Census place with at least 5,000 LODES 2022
+  workplace jobs within 100 miles of a covered county seat. The 5,000 floor is
+  the data file's own; the source is `data/market/lodes_place_jobs_2022.json`.
+- Weight = jobs ÷ Austin's jobs × 100. Burnet's neighbourhood holds 44 centres.
+- The "major employment center" proximity modifier (+6 within 25 minutes, −8
+  beyond 75) counts places with 15,000+ jobs. A town of 7,000 jobs adds what it
+  holds to the gravity sum, but does not earn the major-centre bonus.
+- Drive times are labelled **ESTIMATED: straight-line × terrain friction at 44
+  mph — not routed**.
+- The dsl-1 list is preserved as `JOB_CENTERS_DSL1`.
+
+### Missing data: one treatment, visible
+
+`score()` returns:
+
+- `missing_data`: every evidence row whose standing is `unknown`, with what the
+  score did about it, plus each imputed sub-score;
+- `weights`;
+- `band_formula`.
+
+The band is a heuristic uncertainty range: score ± 100 × (0.5 × weight of imputed
+sub-scores + 0.4 × Σ weight × (1 − confidence) + 0.25 × (1 − county spec
+confidence)). The coefficients are judgement, not fitted: it is **not** a
+statistically calibrated confidence interval and **not** a best/worst-case bound.
+
+Every evidence row is labelled one of:
+
+- measured;
+- estimated;
+- assumed;
+- unknown.
+
+## One acreage everywhere
+
+The acquisition acreage is the district's legal acreage where recorded, else
+the mapped polygon. `county_inventory.py --stamp-cad` writes it as
+`parcel.acquisition_acres` with its basis, beside `parcel.legal_acres` and
+`parcel.acres_discrepancy_pct`. The search's acreage terms
+(`criteria.ACRES`), the result rows, the property page and the memo read it,
+and a discrepancy of 10% or more is shown as material. The engine's net
+developable estimate is measured on the polygon and labelled as such, so it
+is never confused with the acreage being bought. No score depends on the
+acquisition acreage.
+
+## Financial: three states, never confused
+
+The financial line is always one of three states:
+
+- an **imputed placeholder** (25, insufficient evidence — not a finding);
+- a **supported finding** (which can be "does not pencil");
+- the **no-pro-forma heuristic**.
+
+`strategyscore.financial_status` decides which, and every surface prints its
+label. When the lot test is unsupported, the per-product verdicts are labelled
+"indicative only at the assumed absorption rate — not a finding".
+
+## One number everywhere
+
+`strategyscore.py` is the single function. It is used by:
+
+- `build_index.py --strategy-scores` (the `score.dsl*` columns the search
+  filters and ranks by);
+- the property page (`strategy_scores.develop_and_sell_lots`, which shows the
+  index's copy beside it and says if they differ);
+- the memo;
+- `platform/bulk/strategy_scores.py` (the durable record).
+
+The index keeps no owner names, so the inputs the gates need from one travel as
+flags: `ownership.owner_public` and `ownership.owner_on_record`. An index row
+therefore scores and gates exactly as the county record does.
+
+A strategy search is a hard filter on county, acreage, the strategy's gates and
+the score floor ("above N" is strict, "at least N" is not), ranked by the
+score. The develop-and-sell-lots score is labelled apart from the readiness
+"Acre score" and the "Industrial development score".
+
+## Statewide coverage (2026-10-08)
+
+The statewide screen (`docs/statewide-develop-lots-screen-2026-10-08.md`) ran
+the model on every Texas county, and six defects surfaced that a single-county
+run could not show. Each one is fixed, and each has a regression check:
+
+1. **Job centres.** A county outside the 13 the model was built for adds the
+   places within 100 miles of its own centre (`landlocation.job_centers_for`).
+   The 13 keep exactly the set they had.
+2. **Public owners.** The gate reads the statewide spellings: "U S A", a county
+   without "of", port, transit and airport authorities, special districts and
+   parks boards.
+3. **Not a development holding.** A develop-and-sell-lots gate
+   (`strategyscore.holding_class`) excludes two kinds of account:
+   - accounts whose every state land-use code is commercial/industrial,
+     utility, mineral or exempt;
+   - accounts whose owner names a railroad, utility, landfill, quarry, refinery,
+     church, conservation trust, school, airport or plant.
+4. **No county minimum.** The financial line opens at the no-basis anchor (25),
+   not 60.
+5. **Flood share.** Tracts of 100+ acres are measured by area over every piece,
+   not by a dozen sample points (`terrain_bulk.FloodIndex`, also used by
+   `floodzones_bulk`).
+6. **Label.** The no-pro-forma financial state says 25 is held as a placeholder.
+
+In Burnet, only the new gate changes anything: two aggregate and lime holdings
+(53.3 and 56.6) now fail it. No Burnet score moves. Burnet's flood shares predate
+the area method; see the statewide report's limitations.
+
+## Reproduce
+
+The Burnet run below was built on the Regrid export. That export and everything derived from it were
+purged on 2026-10-09 (see `docs/data-licensing.md`), so these commands no longer have inputs; they are kept as the
+record of how the run was made. Burnet can be rebuilt from TxGIO's public StratMap file instead.
+
+```sh
+python3 platform/etl/regrid_pull.py cad_local/regrid/burnet/tx_burnet.geojson --county Burnet   # the licensed export, not in git
+python3 platform/bulk/enrichment_snapshot.py apply --county Burnet --snapshot data/burnet/enrichment_public.jsonl.gz
+python3 platform/bulk/strategy_scores.py --county Burnet --apns data/inventory/burnet_candidate_apns.txt \
+    --inventory data/inventory/burnet_candidates.csv --out data/burnet/scores_dsl2.jsonl
+python3 platform/bulk/build_index.py --county Burnet --redo --strategy-scores
+python3 platform/etl/test_dsl2.py
+```

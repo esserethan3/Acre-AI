@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 269,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Slaughter, R. L.",
+   "grantor": "The State of Texas",
+   "kind": "C.C. Patent",
+   "inst_date": "12 21 48",
+   "file_date": "1 25 49",
+   "file_time": "",
+   "book": "56",
+   "page": "17",
+   "remarks": "W/2 + NE/4 of SE/4 Sec 18, Blk 31, T1S; 124 acres"
+  },
+  {
+   "grantee": "Sloan, Mrs. Gladys",
+   "grantor": "Bryant Heatley",
+   "kind": "Min D.",
+   "inst_date": "5 18 49",
+   "file_date": "5 19 49",
+   "file_time": "",
+   "book": "56",
+   "page": "266",
+   "remarks": "S/2 Sec 19, Blk 38, T1N"
+  },
+  {
+   "grantee": "Sloan, Rollie",
+   "grantor": "Vick Jones",
+   "kind": "Roy D.",
+   "inst_date": "6 14 49",
+   "file_date": "6 18 49",
+   "file_time": "",
+   "book": "56",
+   "page": "319",
+   "remarks": "S/3 Sec 31, Blk 38"
+  },
+  {
+   "grantee": "Sloan, Gladys",
+   "grantor": "Rayford P. (Rufford) Jones",
+   "kind": "Roy D.",
+   "inst_date": "8 - 49",
+   "file_date": "8 18 49",
+   "file_time": "",
+   "book": "56",
+   "page": "457",
+   "remarks": "S/4 Sec 14, B-39, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Sloan, Rollie",
+   "grantor": "Vick Jones, et ux",
+   "kind": "Roy D.",
+   "inst_date": "3 25 50",
+   "file_date": "3 27 50",
+   "file_time": "",
+   "book": "58",
+   "page": "48",
+   "remarks": "S/3, Sec 31, B-38, T-1N"
+  },
+  {
+   "grantee": "Skelton, J. E.",
+   "grantor": "Windell Area Thomason, Gdn",
+   "kind": "Gdns Deed C/C",
+   "inst_date": "9 11 50",
+   "file_date": "9 11 50",
+   "file_time": "",
+   "book": "59",
+   "page": "187",
+   "remarks": "Int. in W/2 of NE/4, Sec 25, B-35, T-1S"
+  },
+  {
+   "grantee": "Slaughter, Alex A.",
+   "grantor": "C. C. Slaughter, et ux",
+   "kind": "W D",
+   "inst_date": "10 4 50",
+   "file_date": "10 12 50",
+   "file_time": "",
+   "book": "59",
+   "page": "356",
+   "remarks": "SE/4, Sec 27, B-34, T-3N"
+  },
+  {
+   "grantee": "Skelton, J. E.",
+   "grantor": "Windell Area Thompson",
+   "kind": "Guardian Deed",
+   "inst_date": "3 24 51",
+   "file_date": "4 13 51",
+   "file_time": "",
+   "book": "61",
+   "page": "500",
+   "remarks": "W/2 of NE/4, Sec 25, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 13 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Columns include Description of Land and No. of Acres, placed in remarks. No filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1002,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

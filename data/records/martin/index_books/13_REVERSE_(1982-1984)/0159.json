@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 159,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gallegly, et al, H. L.",
+   "grantor": "Banztech Inc",
+   "kind": "assign",
+   "inst_date": "5 15 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallegly, et al, H. L.",
+   "grantor": "Banztech Inc / Texas American Bank",
+   "kind": "assign / convey",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gahr, et al, Jerry",
+   "grantor": "Midland Indep Exec et al",
+   "kind": "assign",
+   "inst_date": "10 1 82",
+   "file_date": "1 31 83",
+   "file_time": "",
+   "book": "224",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaddis, et al, Maurice P., Jr.",
+   "grantor": "Stringer Joint Venture f/k/a Stringer Oil & Gas",
+   "kind": "assign of overriding Roy Int",
+   "inst_date": "3 8 83",
+   "file_date": "3 11 83",
+   "file_time": "",
+   "book": "226",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaddis, et al, Maurice P., Jr.",
+   "grantor": "Stringer Oil & Gas Co Inc",
+   "kind": "assign of overriding Roy Int",
+   "inst_date": "7 1 82",
+   "file_date": "4 15 83",
+   "file_time": "",
+   "book": "227",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaines, Richard F.",
+   "grantor": "Majestic Petro. Corp",
+   "kind": "assign",
+   "inst_date": "7 10 82",
+   "file_date": "2 8 84",
+   "file_time": "",
+   "book": "237",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaines, Richard F.",
+   "grantor": "Majestic Petro. Corp",
+   "kind": "assign",
+   "inst_date": "6 30 72",
+   "file_date": "2 8 84",
+   "file_time": "",
+   "book": "237",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaddis, et al, Maurice P., Jr.",
+   "grantor": "Stringer Oil & Gas Trustee 1983 et al",
+   "kind": "assign of OR Int",
+   "inst_date": "3 20 84",
+   "file_date": "3 22 84",
+   "file_time": "",
+   "book": "238",
+   "page": "501",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 31. Columns include Description of Land and No. of Acres (blank). Handwritten entries; some readings uncertain (e.g. given names Richard F./2, dates 82/72).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 921,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

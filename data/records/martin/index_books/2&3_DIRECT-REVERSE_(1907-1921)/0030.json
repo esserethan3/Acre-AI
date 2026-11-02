@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 30,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "F. H. Tyson",
+   "grantor": "Bell, Joseph et ux",
+   "kind": "Rel. V.L.",
+   "inst_date": "Oct 25 1912",
+   "file_date": "Oct 25 1912",
+   "file_time": "4 PM",
+   "book": "14",
+   "page": "353",
+   "remarks": "Part Sec 13, Blk 36, Twp 1-S."
+  },
+  {
+   "grantee": "A. E. Dillion",
+   "grantor": "Burleson, J. S.",
+   "kind": "Tr. V.L.N",
+   "inst_date": "Jan 1 1919",
+   "file_date": "May 24 1920",
+   "file_time": "8 am",
+   "book": "18",
+   "page": "569",
+   "remarks": "S\u00bd of Sec No 24 Blk No 34 Twp 3-N"
+  },
+  {
+   "grantee": "W. D. Smith",
+   "grantor": "Bell, Joe et ux",
+   "kind": "W.D.",
+   "inst_date": "Aug 23 1920",
+   "file_date": "Sept 6 1920",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "19-20",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "W. D. Smith",
+   "grantor": "Bell, Mattie C.",
+   "kind": "W.D.",
+   "inst_date": "Aug 23 1920",
+   "file_date": "Sept 6 1920",
+   "file_time": "8:05 AM",
+   "book": "19",
+   "page": "21",
+   "remarks": "Lots No 6-7-8-9-10 Blk H in North Add."
+  },
+  {
+   "grantee": "J. L. White",
+   "grantor": "Bland, J. M.",
+   "kind": "W.D.",
+   "inst_date": "Sept 18 1920",
+   "file_date": "Oct 2 1920",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "36-37",
+   "remarks": "Blks 3,4,5 + 18"
+  },
+  {
+   "grantee": "E. W. Gulley et al",
+   "grantor": "Buther, A. C.",
+   "kind": "Assignment",
+   "inst_date": "Sept 29 1920",
+   "file_date": "Oct 2 1920",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "39-40",
+   "remarks": "Sec 31, Blk 35 Twp 2 N"
+  },
+  {
+   "grantee": "J. L. White",
+   "grantor": "Bland, J. M.",
+   "kind": "R. V. L.",
+   "inst_date": "Dec 2 1920",
+   "file_date": "Dec 3 1920",
+   "file_time": "9 am",
+   "book": "19",
+   "page": "68",
+   "remarks": "Blks 3, 4, 5 + 10, Erickson addition to Stanton"
+  },
+  {
+   "grantee": "Ira E. Williams",
+   "grantor": "Butter, A. C.",
+   "kind": "Assign",
+   "inst_date": "July 9 1920",
+   "file_date": "Jan 7 1921",
+   "file_time": "8 am",
+   "book": "19",
+   "page": "122-123",
+   "remarks": "E\u00bd of SE\u00bc Sec 20 31 Blk 35 Twp 2 N"
+  },
+  {
+   "grantee": "L. I. Lyon",
+   "grantor": "Brown, W. J.",
+   "kind": "O&G L Assignment",
+   "inst_date": "Jan 10 1921",
+   "file_date": "Jan 17 1921",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "137-9",
+   "remarks": "Sec 10 83.316 acres, Sec 8 601.02 acres, Sec 20 649.04 acres all in Blk 34 - 255 to 258 incl. Leag"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Birge-Forbes Land Co",
+   "kind": "Plat",
+   "inst_date": "",
+   "file_date": "Oct 20 1920",
+   "file_time": "10 am",
+   "book": "20",
+   "page": "38-39",
+   "remarks": "Briscoe School Land"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Birge-Forbes Land Co",
+   "kind": "Plat",
+   "inst_date": "",
+   "file_date": "Oct 20 1920",
+   "file_time": "10:10 am",
+   "book": "20",
+   "page": "40-41",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index of Deeds---Direct. Handwritten entries; the rest of the page is blank. Some readings of the description column are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1339,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017c9jUAtDfS1qxhTKBNKP85"
+ },
+ "read": "2026-10-15 09:54"
+}

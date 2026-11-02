@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 7,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atchison, Mable",
+   "grantor": "Carl Whitley, et ux",
+   "kind": "D.T.",
+   "inst_date": "4 1 91",
+   "file_date": "4 1 91",
+   "file_time": "",
+   "book": "4",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atchison, Carl",
+   "grantor": "Mable Atchison",
+   "kind": "P/A",
+   "inst_date": "4 19 91",
+   "file_date": "4 22 91",
+   "file_time": "",
+   "book": "5",
+   "page": "314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atkins, et al, Richard D.",
+   "grantor": "Mariah Energy Corp.",
+   "kind": "Release Lien and Sec. Int.",
+   "inst_date": "10 21 91",
+   "file_date": "10 29 91",
+   "file_time": "",
+   "book": "11",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arizmendi, et ux, Marco A., Jr.",
+   "grantor": "Roy Glen Madison, et ux",
+   "kind": "Deed with V.L.",
+   "inst_date": "3 1 92",
+   "file_date": "3 2 92",
+   "file_time": "",
+   "book": "15",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atkins, et al, Richard D.",
+   "grantor": "Texas National Bank of Midland",
+   "kind": "Partial Rel of Lien",
+   "inst_date": "5 6 92",
+   "file_date": "5 27 92",
+   "file_time": "",
+   "book": "18",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atkins, et al, Richard D. (Pat)",
+   "grantor": "Texas National Bank of Midland",
+   "kind": "Partial Rel & Lien",
+   "inst_date": "5 6 92",
+   "file_date": "7 27 92",
+   "file_time": "",
+   "book": "20",
+   "page": "341",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas; page number 9. Columns include Description of Land (filled 'See Record') and No. of Acres or Lot or Blk (blank). No file time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 698,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 179,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "B. G. Grafa",
+   "grantor": "Lankford, W.C. et ux",
+   "kind": "O.L.",
+   "inst_date": "6 12 45",
+   "file_date": "6 28 45",
+   "file_time": "",
+   "book": "12",
+   "page": "190-193",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Lankford, W.C.",
+   "kind": "Chg of Dep",
+   "inst_date": "6 12 45",
+   "file_date": "6 28 45",
+   "file_time": "",
+   "book": "12",
+   "page": "193-195",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "P. W. Du Bose",
+   "grantor": "Lankford, B. T. et ux",
+   "kind": "O.L.",
+   "inst_date": "6 12 45",
+   "file_date": "7 23 45",
+   "file_time": "",
+   "book": "12",
+   "page": "223-227",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "J. D. Pinkston",
+   "grantor": "Lamar, J. S. et ux",
+   "kind": "W.D.",
+   "inst_date": "10 1 45",
+   "file_date": "10 22 45",
+   "file_time": "",
+   "book": "51",
+   "page": "398-399",
+   "remarks": "Lots 5 + 6 Blk 6 Stanton"
+  },
+  {
+   "grantee": "Rollins Jones",
+   "grantor": "Laahs, Daniel et ux",
+   "kind": "W.D.",
+   "inst_date": "4 8 46",
+   "file_date": "4 8 46",
+   "file_time": "",
+   "book": "52",
+   "page": "254",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "William Allen, etal",
+   "grantor": "Lay, J. H.",
+   "kind": "Rt. O.L.",
+   "inst_date": "7 2 46",
+   "file_date": "7 12 46",
+   "file_time": "",
+   "book": "51",
+   "page": "618-619",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "?",
+   "grantor": "Lawyers Surety Corp",
+   "kind": "Bond",
+   "inst_date": "12 12 46",
+   "file_date": "12 23 46",
+   "file_time": "",
+   "book": "52",
+   "page": "452-453",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "A. C. Woodward",
+   "grantor": "Lamesa National Bank",
+   "kind": "Assn of Lien",
+   "inst_date": "2 11 46",
+   "file_date": "1 15 47",
+   "file_time": "",
+   "book": "52",
+   "page": "467",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "C. R. Woodward",
+   "grantor": "Lamesa National Bank",
+   "kind": "Rel of Lien",
+   "inst_date": "1 22 47",
+   "file_date": "1 24 47",
+   "file_time": "",
+   "book": "54",
+   "page": "423",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Mrs. Pearl Payton",
+   "grantor": "Laird, James C. et ux",
+   "kind": "W.D.",
+   "inst_date": "9 12 46",
+   "file_date": "2 14 47",
+   "file_time": "",
+   "book": "52",
+   "page": "477",
+   "remarks": "Lots 1, 2 + 3 in Blk 7, Stanton"
+  },
+  {
+   "grantee": "A. D. Brown",
+   "grantor": "Lawdermilk, J. L. et ux",
+   "kind": "W.D.",
+   "inst_date": "12 22 45",
+   "file_date": "3 5 47",
+   "file_time": "",
+   "book": "52",
+   "page": "492",
+   "remarks": "N\u00bd Sec 38 Blk 34 3-N"
+  },
+  {
+   "grantee": "Owen E. Ingram",
+   "grantor": "Lamar, J. S. et ux",
+   "kind": "W.D.",
+   "inst_date": "3 12 47",
+   "file_date": "3 17 47",
+   "file_time": "",
+   "book": "52",
+   "page": "519-20",
+   "remarks": "E\u00bd lots 7, 8 + So 33\u2153 off of the E\u00bd of 9, Blk 6 in Stanton"
+  },
+  {
+   "grantee": "J. D. Eiland",
+   "grantor": "Lamar, J. S. et ux",
+   "kind": "W.D.",
+   "inst_date": "10 10 47",
+   "file_date": "4 2 47",
+   "file_time": "",
+   "book": "52",
+   "page": "543",
+   "remarks": "Lot 11, 13\u2153 ft of 12, 8 ft 4 in of 10, Blk 6, Stanton"
+  },
+  {
+   "grantee": "T. H. McCann",
+   "grantor": "Lawdermilk, J. P.",
+   "kind": "Lease agreement",
+   "inst_date": "3 27 47",
+   "file_date": "7 2 47",
+   "file_time": "",
+   "book": "53",
+   "page": "234-5",
+   "remarks": "Lot - Blk 24, Ackerly"
+  },
+  {
+   "grantee": "Phil Jackel",
+   "grantor": "Larsen et Vir, Mattie Viola",
+   "kind": "O+G. L",
+   "inst_date": "6 17 47",
+   "file_date": "7 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "26-30",
+   "remarks": "All S\u00bd of NW\u00bc Sec 10, Blk 35, T-15-T+P; 5/16 int of E\u00bd of NE\u00bc Sec 10, Blk 35-T-15"
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Langham, D. L. et ux",
+   "kind": "O+G ML",
+   "inst_date": "9 23 47",
+   "file_date": "10 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "160-2",
+   "remarks": "E\u00bd Sec 24 Blk 35 Twp 3 N."
+  },
+  {
+   "grantee": "S. King + Lillian Holges",
+   "grantor": "Lamesa Cotton Oil Company + Capo.",
+   "kind": "W.D.",
+   "inst_date": "10 13 47",
+   "file_date": "11 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "410-8",
+   "remarks": "Blk 18, First Alm Ackerly"
+  },
+  {
+   "grantee": "",
+   "grantor": "Lamesa Cotton Oil Company",
+   "kind": "Resolution",
+   "inst_date": "8 13 47",
+   "file_date": "11 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "419",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jim Easter et ux",
+   "grantor": "Lawdermilk et ux, J. P.",
+   "kind": "W.D.",
+   "inst_date": "11 12 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "54",
+   "page": "167-3",
+   "remarks": "Loop of Hiway #9 Ackerly Blk 24"
+  }
+ ],
+ "notes": "Page 30, General Index to Deeds \u2013 Grantors, Martin County, Texas. Last line 'Lamar, J. S.' to Paul Beckman (W.D., 54/200, 11 28 47 / 12 1 47) is struck through and marked 'Error' in margin, so omitted. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2174,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

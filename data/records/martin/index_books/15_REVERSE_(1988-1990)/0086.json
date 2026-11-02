@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 86,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Durban, et al, Kevin W.",
+   "grantor": "Seay Exploration, Inc.",
+   "kind": "Assign.",
+   "inst_date": "5 30 90",
+   "file_date": "6 4 90",
+   "file_time": "",
+   "book": "320",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duke, et ux, Larry",
+   "grantor": "Larry M. Elliott, dba L.J.E. Property and Investments, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 18 90",
+   "file_date": "6 6 90",
+   "file_time": "",
+   "book": "320",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dudley, et al, Darrell D.",
+   "grantor": "Tom Brown Inc.",
+   "kind": "Partial Assignment",
+   "inst_date": "6 1 90",
+   "file_date": "7 10 90",
+   "file_time": "",
+   "book": "321",
+   "page": "282",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duke, Robert F.",
+   "grantor": "Eugene James Buchanan, Jr.",
+   "kind": "D+G?",
+   "inst_date": "5 1 90",
+   "file_date": "7 31 90",
+   "file_time": "",
+   "book": "321",
+   "page": "690",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duke, Robert F.",
+   "grantor": "Eugene James Buchanan, Jr. Co-Trustee, et al",
+   "kind": "D+G?",
+   "inst_date": "5 1 90",
+   "file_date": "7 31 90",
+   "file_time": "",
+   "book": "321",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duncan, et al, John K. Trustee",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duncan Living Trst, et al, WA dated 9-20-84",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duncan, et al, John K., Trustee",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duncan Living Trst, et al, WA dated 9-20-84",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyers, Deceased, E. Royce",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "12 4 90",
+   "file_date": "12 6 90",
+   "file_time": "",
+   "book": "325",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyers, Jr., J. D.",
+   "grantor": "Jimmie Keith Wade",
+   "kind": "W.D.",
+   "inst_date": "11 3 90",
+   "file_date": "12 17 90",
+   "file_time": "",
+   "book": "325",
+   "page": "390",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75 handwritten at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Filing time columns absent. 'Description of Land' column holds 'See Record'; acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1211,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

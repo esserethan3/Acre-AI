@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 120,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a grantee/grantor ledger page. It is an index subdivision table for the letters H, I, J, K and L, mapping surname groups to page numbers (Ha 1, He 3, Hi 5, Ho 7, Hu 9, Hy 11, I 13, Ja/Je/Ji 15, Jo 17, Ju 19, Ka 21, Ke/Ki 23, Kl/Kn/Ko 25, Kr 27, La 29, Le/Li 31, Ll/Lo 33, Lu/Ly 35, Firms and Corporations H&I&J 37, Firms and Corporations K&L 39). Handwritten additions on the page are index annotations, not deed entries: 'Humble Oil + Ref. Co. 38-?' under Hu; '24' under Ke, Ki (page 23); 'Harris Anderson Corporation 37' and 'Humble Oil + Refining Co 37' under Firms and Corporations H&I&J; 'Kent County 39' under Firms and Corporations K&L. No ruled lines carry grantee/grantor entries, so rows is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 389,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

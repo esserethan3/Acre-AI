@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 25,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Billingsley, et al, T. B. Durham, et al Lykins, Jr. L.",
+   "kind": "Affid & Heirship",
+   "inst_date": "10 10 77",
+   "file_date": "10 31 77",
+   "file_time": "",
+   "book": "126",
+   "page": "19",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Richard C. Blackwell",
+   "grantor": "Belcher, Robert L.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 17 77",
+   "file_date": "11 14 77",
+   "file_time": "",
+   "book": "176",
+   "page": "219",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Beam, James",
+   "kind": "R/W Esmt",
+   "inst_date": "11 29 77",
+   "file_date": "11 29 77",
+   "file_time": "",
+   "book": "176",
+   "page": "578",
+   "remarks": "Description: See Record; also written: Esp Ind- Esmt, (the Paul Beardens)"
+  },
+  {
+   "grantee": "Paul Bearden, et al",
+   "grantor": "Bearden, et al, Wm Oscar Otto, decd",
+   "kind": "M. D.",
+   "inst_date": "12 30 77",
+   "file_date": "1 18 77",
+   "file_time": "",
+   "book": "177",
+   "page": "237",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Jack Matthews",
+   "grantor": "Beckmeyer, et ux, F. W.",
+   "kind": "O&G m L",
+   "inst_date": "1 11 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "321",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Billington, et al, Anna",
+   "kind": "O&G m L",
+   "inst_date": "3 30 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "671",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Billington, et al, James A.",
+   "kind": "O&G m L",
+   "inst_date": "3 30 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "671",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Robert C. Koger, et al",
+   "grantor": "Beckmeyers, et al, F. W. Trustee",
+   "kind": "Ex Deed",
+   "inst_date": "5 26 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "751",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Beal, et al, Carlton, Indiv. & Gen. Partner",
+   "kind": "Assign O&G L",
+   "inst_date": "6 19 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "153",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "L. L. Strauk, et ux",
+   "grantor": "Billington, et al, James Harry",
+   "kind": "W D",
+   "inst_date": "8 29 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "768",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Beal, Ralph Willis, decd & Gen. Partner",
+   "kind": "Decree on final acct.",
+   "inst_date": "8 31 78",
+   "file_date": "9 11 78",
+   "file_time": "",
+   "book": "181",
+   "page": "5",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Beal, et al, Carlton, Indiv.",
+   "kind": "Assign O&G L",
+   "inst_date": "10 5 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "512",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Security First Nat'l Bank, (Co-Trustee, et al)",
+   "grantor": "Beal, et al, Carlton, & Gen Partner",
+   "kind": "Assign O.G. Lse",
+   "inst_date": "10 3 78",
+   "file_date": "10 31 78",
+   "file_time": "",
+   "book": "181",
+   "page": "604",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Beal, et al, Carlton, Indiv.",
+   "kind": "Assign O-G L",
+   "inst_date": "10 30 78",
+   "file_date": "11 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "5",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Caswel Minerals Ltd, et al",
+   "grantor": "Beal, et al, Carlton",
+   "kind": "Amend Equip Oil Payment",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "474",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Caswel Minerals Ltd, et al",
+   "grantor": "Beal, et al, Carlton, Jr.",
+   "kind": "Amend Equip Oil Payment",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "474",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Caswel Minerals Ltd, et al",
+   "grantor": "Beal, et al, Barry",
+   "kind": "Amend Equip Oil Payment",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "474",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Caswel Minerals Ltd, et al",
+   "grantor": "Beal, et al, Spencer",
+   "kind": "Amend Equip Oil Payment",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "474",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Caswel Minerals Ltd, et al",
+   "grantor": "Beal, et al, Kelly",
+   "kind": "Amend Equip Oil Payment",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "474",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "J. A. Matthews, et al",
+   "grantor": "Beckmeyers, et ux, F. W.",
+   "kind": "Assign Deposit (Rental Strip.)",
+   "inst_date": "1 13 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "742",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 17 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Filing time column not present. Handwriting is hard to read in places, so some names and kinds are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2228,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

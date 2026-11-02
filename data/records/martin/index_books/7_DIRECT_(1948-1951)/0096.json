@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 96,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John E. Sylvanus",
+   "grantor": "Flynt, Ella",
+   "kind": "O&GL",
+   "inst_date": "1 31 48",
+   "file_date": "2 13 48",
+   "file_time": "",
+   "book": "13",
+   "page": "397",
+   "remarks": "1/4 int. E side of W/2 Section 5, B&C Sur."
+  },
+  {
+   "grantee": "G.B.R. Oil Co.",
+   "grantor": "Flowers, Jim",
+   "kind": "Min. D.",
+   "inst_date": "5 - 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "54",
+   "page": "482",
+   "remarks": "N/2 of SW/4 of Sec. 31, Blk 34, T-3N"
+  },
+  {
+   "grantee": "G.B.R. Oil Co.",
+   "grantor": "Flowers, Jim",
+   "kind": "\"",
+   "inst_date": "5 17 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "54",
+   "page": "483",
+   "remarks": "275 ac. out of Sec. 42, Blk 34, T-3N; 275 acres"
+  },
+  {
+   "grantee": "G.B.R. Oil Co.",
+   "grantor": "Flowers, Jim",
+   "kind": "\"",
+   "inst_date": "5 - 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "54",
+   "page": "485",
+   "remarks": "SE/4 Sec. 31, Blk 34, T-3N"
+  },
+  {
+   "grantee": "G.B.R. Oil Co.",
+   "grantor": "Flowers, Jim",
+   "kind": "Assign O&G L",
+   "inst_date": "5 17 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "14",
+   "page": "97",
+   "remarks": "W/2 of SW/4 of Sec. 8, Blk 34, T-2N"
+  },
+  {
+   "grantee": "G.B.R. Oil Co.",
+   "grantor": "Flowers, Jim",
+   "kind": "Assign O&G L",
+   "inst_date": "5 - 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "14",
+   "page": "98",
+   "remarks": "E/2 20 ac. of SE/4 of Sec. 5, Blk 34, T-2N; 120 acres"
+  },
+  {
+   "grantee": "H.A. Kaderli",
+   "grantor": "Fletcher, E.B.",
+   "kind": "W.D.",
+   "inst_date": "9 21 48",
+   "file_date": "10 9 48",
+   "file_time": "",
+   "book": "55",
+   "page": "223",
+   "remarks": "Lot 3, Blk \"L\" N. Stanton"
+  },
+  {
+   "grantee": "Lee Hanson",
+   "grantor": "Flynt, Ella",
+   "kind": "W.D.",
+   "inst_date": "12 31 48",
+   "file_date": "3 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "113",
+   "remarks": "Out of east side of W/2 of Sec. 45, B&G Sur.; 141 acres"
+  },
+  {
+   "grantee": "Ben I. Rogers",
+   "grantor": "Flanagan, etal, Mrs. Alice",
+   "kind": "O&G+ML",
+   "inst_date": "11 2 48",
+   "file_date": "3 3 49",
+   "file_time": "",
+   "book": "15",
+   "page": "597",
+   "remarks": "Sec 22, Blk 37, T1S; 640 acres"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Flynt, et vir, Mrs Fay Holt",
+   "kind": "R/W D",
+   "inst_date": "4 19 48",
+   "file_date": "7 8 49",
+   "file_time": "",
+   "book": "56",
+   "page": "360",
+   "remarks": "League 319, Gorge Co. S.L.L."
+  },
+  {
+   "grantee": "Ben T. Rogers",
+   "grantor": "Flanagan, Mattie Low",
+   "kind": "O&G+ML",
+   "inst_date": "8 19 49",
+   "file_date": "9 13 49",
+   "file_time": "",
+   "book": "16",
+   "page": "582",
+   "remarks": "Sec 22, Blk 37, T1S; 640 acres"
+  },
+  {
+   "grantee": "C.A. Hollingsworth, etal",
+   "grantor": "Flower Grove Miss. Baptist Church, Bd Deacons",
+   "kind": "W.D.",
+   "inst_date": "2 16 50",
+   "file_date": "5 1 50",
+   "file_time": "",
+   "book": "58",
+   "page": "84",
+   "remarks": "Execs of C.C. Koger Estate; 153x174 ft of Sec. 10, B-35, T-3N"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co",
+   "grantor": "Flowers, et ux, Ralph L.",
+   "kind": "R/W E",
+   "inst_date": "4 24 50",
+   "file_date": "5 3 50",
+   "file_time": "",
+   "book": "58",
+   "page": "123",
+   "remarks": "NW/14, SE/4 Sec. 25, B-36, T-2N Pt. 9"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Flanagan, Mrs. I.W.",
+   "kind": "R/W E",
+   "inst_date": "2 8 51",
+   "file_date": "2 9 51",
+   "file_time": "",
+   "book": "60",
+   "page": "494",
+   "remarks": "Sec. 34, B-36, T-1-S"
+  },
+  {
+   "grantee": "Standard Oil & Gas Co",
+   "grantor": "Flynt, et vir, Mrs Fay",
+   "kind": "O&G ML",
+   "inst_date": "5 8 51",
+   "file_date": "5 21 51",
+   "file_time": "",
+   "book": "22",
+   "page": "231",
+   "remarks": "Several sections see record"
+  }
+ ],
+ "notes": "Page number 21. Cottco Universal Index; Martin County, Texas. Handwritten entries; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1805,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

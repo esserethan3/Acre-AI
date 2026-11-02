@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 228,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McElroy, et al, Betty Beasley",
+   "grantor": "Murphy H. Baxter, et al",
+   "kind": "Assigned Contract",
+   "inst_date": "1 1 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, J.H., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "c/w Probate",
+   "inst_date": "4 19 63",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, Catherine B.",
+   "grantor": "George B. Broome",
+   "kind": "assign. O+G Lse",
+   "inst_date": "9 20 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, J.H., Jr.",
+   "grantor": "George B. Broome",
+   "kind": "assign. O+G Lse",
+   "inst_date": "9 20 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonnell, et al, Wilma",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "11 16 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, J.H., Jr.",
+   "grantor": "First Nat'l Bank of Midland, Inc. ?",
+   "kind": "O+G Lse",
+   "inst_date": "1 25 80",
+   "file_date": "2 13 80",
+   "file_time": "",
+   "book": "192",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, J.H., Jr.",
+   "grantor": "Catherine B. McElvain",
+   "kind": "Misc. D",
+   "inst_date": "10 10 79",
+   "file_date": "2 25 80",
+   "file_time": "",
+   "book": "193",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, Catherine B.",
+   "grantor": "McCormick Properties, Inc., et al",
+   "kind": "Cross-assign. O&G Lse",
+   "inst_date": "10 10 79",
+   "file_date": "3 13 80",
+   "file_time": "",
+   "book": "194",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, J.H., Jr.",
+   "grantor": "McCormick Properties, Inc., et al",
+   "kind": "Cross-assign. O&G Lse",
+   "inst_date": "10 10 79",
+   "file_date": "3 13 80",
+   "file_time": "",
+   "book": "194",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, Catherine B.",
+   "grantor": "Newmont Oil Co.",
+   "kind": "Consent to assign.",
+   "inst_date": "2 27 80",
+   "file_date": "3 17 80",
+   "file_time": "",
+   "book": "194",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, J.H., Jr.",
+   "grantor": "Newmont Oil Co.",
+   "kind": "Consent to assign.",
+   "inst_date": "2 27 80",
+   "file_date": "3 17 80",
+   "file_time": "",
+   "book": "194",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, Catherine B.",
+   "grantor": "Newmont Oil Co.",
+   "kind": "Amend. O&G Lse",
+   "inst_date": "10 24 80",
+   "file_date": "11 6 80",
+   "file_time": "",
+   "book": "201",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElvain, et al, J.H., Jr.",
+   "grantor": "Newmont Oil Co.",
+   "kind": "Amend. O&G Lse",
+   "inst_date": "10 24 80",
+   "file_date": "11 6 80",
+   "file_time": "",
+   "book": "201",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et ux, M.J.",
+   "grantor": "Bobby G. Presley, et al",
+   "kind": "W.D.",
+   "inst_date": "2 12 81",
+   "file_date": "2 12 81",
+   "file_time": "",
+   "book": "206",
+   "page": "109",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 31, Reverse General Index to Deeds, Martin County, Texas. Second line (Macdonald, et al, Diana Davidson; grantor James ... Locke, Jr., et al; Deed 12 12 75, filed 8 2 79, book 186 page 191) is struck through and marked error, so omitted. No hour/minute filing times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1560,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

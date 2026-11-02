@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 389,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Swinson, etal, Michael Wayne dba MWS Producing Co.",
+   "grantor": "Earl D. Dickenson, etal",
+   "kind": "Salt water dispos. well agree.",
+   "inst_date": "9 19 83",
+   "file_date": "1 11 88",
+   "file_time": "",
+   "book": "292",
+   "page": "662",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swenson, etal, Mary Charlotte, Revocable Trust",
+   "grantor": "Mary Charlotte Swenson",
+   "kind": "Conney Mineral and R. Int.",
+   "inst_date": "12 1 87",
+   "file_date": "3 10 88",
+   "file_time": "",
+   "book": "294",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Saxon Operating Partnership, L.P., etal",
+   "kind": "Assign, convey, Bill of Sale",
+   "inst_date": "3 1 88",
+   "file_date": "5 9 88",
+   "file_time": "",
+   "book": "297",
+   "page": "44",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Susin, et al, Russell T.",
+   "grantor": "Macoil, Inc.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 12 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "George Sutphen, etal",
+   "kind": "Assign, convey + BOS",
+   "inst_date": "9 1 88",
+   "file_date": "10 26 88",
+   "file_time": "",
+   "book": "302",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swartz, etal, Larry G. A-I-F",
+   "grantor": "Mabee Petroleum Corp. etal",
+   "kind": "Assign + convey",
+   "inst_date": "1 1 89",
+   "file_date": "12 21 88",
+   "file_time": "",
+   "book": "304",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swartwout, etal, Ann M. Swartz, Successor Trustee under the Trust Agmt dated Sept 19, 1972 fbo Personal Representative",
+   "grantor": "John M. Seaton, Trustee etal",
+   "kind": "Assign & convey",
+   "inst_date": "10 1 87",
+   "file_date": "2 9 89",
+   "file_time": "",
+   "book": "305",
+   "page": "799",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sukman, et al, Carole J.",
+   "grantor": "R.K. Petroleum",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "6 30 89",
+   "file_time": "",
+   "book": "310",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sukman, et al, Carole J.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "10 17 89",
+   "file_time": "",
+   "book": "313",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swadell, Joice (aka Joyce)",
+   "grantor": "Murtie L. Evans",
+   "kind": "Durable P/A",
+   "inst_date": "4 1 89",
+   "file_date": "10 31 89",
+   "file_time": "",
+   "book": "313",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swartz, etal, Gene C., Investment Trustee",
+   "grantor": "The Northern Trust Company, Trustee, etal",
+   "kind": "Transfer to Trust Property, Mater. etc",
+   "inst_date": "8 29 89",
+   "file_date": "10 6 89",
+   "file_time": "",
+   "book": "313",
+   "page": "636",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swartz, etal, Gene C. Investment Trustee",
+   "grantor": "New Operating Co. etal",
+   "kind": "Assign of O&G and other Interests",
+   "inst_date": "11 10 89",
+   "file_date": "11 15 89",
+   "file_time": "",
+   "book": "314",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sukman, et al, Carole J.",
+   "grantor": "Samedan Royalties Corporation",
+   "kind": "Consent to Assign",
+   "inst_date": "10 31 89",
+   "file_date": "11 15 89",
+   "file_time": "",
+   "book": "314",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swartwout, etal, Ann M., Co-Trustee, Personal Representative of the Louis V. Seaton Estate",
+   "grantor": "John M. Seaton, Trustee, et al",
+   "kind": "Assign.",
+   "inst_date": "10 1 88",
+   "file_date": "1 15 90",
+   "file_time": "",
+   "book": "315",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, Louise",
+   "grantor": "Ray Webb, Ind. Exec., etal",
+   "kind": "Deed & Partial Distribution",
+   "inst_date": "7 3 90",
+   "file_date": "8 21 90",
+   "file_time": "",
+   "book": "322",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swerdloff, et al, Sam",
+   "grantor": "Alaska Drilling Prog-1971, Ltd., etal",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "429",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 25, Reverse General Index to Deeds, Martin County, Texas. Grantee index with 'Description of Land' column (all 'See Record'). Remainder of page blank. Handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1862,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

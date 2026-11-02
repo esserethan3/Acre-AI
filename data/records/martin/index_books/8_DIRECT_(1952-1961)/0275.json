@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 275,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Lone Star Producing Co.",
+   "grantee": "L. L. Houston, et ux",
+   "kind": "Cel. O&GL",
+   "inst_date": "1 29 59",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "30",
+   "page": "221",
+   "remarks": "E1/2 NW1/4, Sec. 2, B-36, T-1S; 80 acres"
+  },
+  {
+   "grantor": "Lone Star Producing Co.",
+   "grantee": "Lenarah B. Epley",
+   "kind": "Cel. O&GL",
+   "inst_date": "1 29 59",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "30",
+   "page": "222",
+   "remarks": "NW1/4, Sec. 2, B-36, T-1S; 80 acres"
+  },
+  {
+   "grantor": "Lone Star Producing Co.",
+   "grantee": "E. Price, et ux",
+   "kind": "Cel. O&GL",
+   "inst_date": "1 29 59",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "30",
+   "page": "223",
+   "remarks": "NW1/4, Sec. 2, B-36, T-1S; 80 acres"
+  },
+  {
+   "grantor": "Lone Star Producing Co.",
+   "grantee": "L. E. McCauley, et ux",
+   "kind": "Cel. O&GL",
+   "inst_date": "1 29 59",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "30",
+   "page": "225",
+   "remarks": "NE1/4, Sec. 46, B-36, T-1N; 161.2 acres"
+  },
+  {
+   "grantor": "Lamesa National Bank, Lamesa",
+   "grantee": "First Nat'l Bank of Lamesa",
+   "kind": "Trans V.L.",
+   "inst_date": "3 11 59",
+   "file_date": "3 13 59",
+   "file_time": "",
+   "book": "79",
+   "page": "457",
+   "remarks": "Sec. 23, B-36, T-3N; 180.3 acres"
+  },
+  {
+   "grantor": "Lubbock Nat'l Bank, Trustee, The",
+   "grantee": "J. W. Crouch, Jr.",
+   "kind": "O&GL",
+   "inst_date": "9 3 58",
+   "file_date": "3 23 59",
+   "file_time": "",
+   "book": "30",
+   "page": "378",
+   "remarks": "Sec. 10, B-\"HA\"; S.R. Lanir Sur.; 539.6 acres"
+  },
+  {
+   "grantor": "Lubbock Nat'l Bank, Trustee, The",
+   "grantee": "J. W. Crouch, Jr.",
+   "kind": "O&GL",
+   "inst_date": "9 3 58",
+   "file_date": "3 23 59",
+   "file_time": "",
+   "book": "30",
+   "page": "379",
+   "remarks": "Sec. 10, B-\"HA\"; S.R. Lanir Sur.; 539.6 acres"
+  },
+  {
+   "grantor": "Lubbock Nat'l Bank, Trustee, The",
+   "grantee": "J. W. Crouch, Jr.",
+   "kind": "O&GL",
+   "inst_date": "9 3 58",
+   "file_date": "3 23 59",
+   "file_time": "",
+   "book": "30",
+   "page": "381",
+   "remarks": "Sec. 10, B-\"HA\"; S.R. Lanir Sur.; 539.6 acres"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, The",
+   "grantee": "Federal Land Bank of Houston",
+   "kind": "Trans & Assign.",
+   "inst_date": "3 27 59",
+   "file_date": "4 3 59",
+   "file_time": "",
+   "book": "79",
+   "page": "492",
+   "remarks": ""
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, The",
+   "grantee": "Federal Land Bank of Houston",
+   "kind": "Trans & Assign.",
+   "inst_date": "4 15 59",
+   "file_date": "4 17 59",
+   "file_time": "",
+   "book": "79",
+   "page": "519",
+   "remarks": ""
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, The",
+   "grantee": "Federal Land Bank of Houston",
+   "kind": "Trans & Assign.",
+   "inst_date": "6 15 59",
+   "file_date": "6 18 59",
+   "file_time": "",
+   "book": "80",
+   "page": "117",
+   "remarks": ""
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, The",
+   "grantee": "Federal Land Bank of Houston",
+   "kind": "Trans & Assign.",
+   "inst_date": "9 22 59",
+   "file_date": "9 23 59",
+   "file_time": "",
+   "book": "80",
+   "page": "411",
+   "remarks": ""
+  },
+  {
+   "grantor": "Laris Oil + Gas Co.",
+   "grantee": "G. W. Teague, et ux",
+   "kind": "Rel. O&GL",
+   "inst_date": "11 5 59",
+   "file_date": "1 16 60",
+   "file_time": "",
+   "book": "31",
+   "page": "358",
+   "remarks": "W1/2 Labor 24, League 259, Borden Co. School land"
+  },
+  {
+   "grantor": "Lone Star Producing Co.",
+   "grantee": "H. L. Harrison",
+   "kind": "Partial Assign. O.G+M.L.",
+   "inst_date": "5 25 61",
+   "file_date": "5 29 61",
+   "file_time": "",
+   "book": "85",
+   "page": "163",
+   "remarks": ""
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, The",
+   "grantee": "Lamesa Federal Savings + Loan",
+   "kind": "Assign. Lien",
+   "inst_date": "6 6 61",
+   "file_date": "6 15 61",
+   "file_time": "",
+   "book": "MM- 4",
+   "page": "289",
+   "remarks": "assn; Lots 4,5,6, B-11, Alderly"
+  },
+  {
+   "grantor": "Lorenzo State Bank, Lorenzo, Tx.",
+   "grantee": "Jones + Lyons",
+   "kind": "Subord Agreem.",
+   "inst_date": "9 2 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "136",
+   "remarks": "NW1/4 Sec 48, B-36, T-2N"
+  }
+ ],
+ "notes": "Page number 99 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1956,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

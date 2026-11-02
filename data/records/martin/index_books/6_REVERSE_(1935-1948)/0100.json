@@ -1,0 +1,89 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 100,
+ "side": "reverse",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence; the batch request for this page failed when the API credit ran out",
+ "rows": [
+  {
+   "grantee": "Fraser, Burr & McAlpin?",
+   "grantor": "American Republics Corp.",
+   "kind": "Rel. O&GL",
+   "inst_date": "5 29 47",
+   "file_date": "6 16 47",
+   "file_time": "",
+   "book": "14",
+   "page": "595",
+   "remarks": "W/2 Sec 41, Blk 35, T-1N - (320 ac) T&P Ry Co"
+  },
+  {
+   "grantee": "Frazier, Nell",
+   "grantor": "Bruce Frazier",
+   "kind": "Roy. Deed",
+   "inst_date": "6 19 47",
+   "file_date": "6 23 47",
+   "file_time": "",
+   "book": "53",
+   "page": "221-2",
+   "remarks": "SW/4 Sec 31, Blk 35 - T1N T&P"
+  },
+  {
+   "grantee": "Franklin, W. B. et ux",
+   "grantor": "Magnolia Pet. Co",
+   "kind": "Rel. O&G",
+   "inst_date": "4 18 47",
+   "file_date": "7 8 47",
+   "file_time": "",
+   "book": "12",
+   "page": "613-4",
+   "remarks": "E/2 Sec 38, Blk 37, T-1-N"
+  },
+  {
+   "grantee": "Froman, S. W. et ux",
+   "grantor": "Magnolia Pet. Co",
+   "kind": "Rel. O&G",
+   "inst_date": "6 11 47",
+   "file_date": "9 8 47",
+   "file_time": "",
+   "book": "13",
+   "page": "106",
+   "remarks": "SE/4 Sec 62, & SW/4 Sec 63 Blk \"A\" Bauer & Cockrell Sur."
+  },
+  {
+   "grantee": "Froman, W. D. et ux",
+   "grantor": "Joe Froman",
+   "kind": "W.D.",
+   "inst_date": "9 1 47",
+   "file_date": "10 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "140",
+   "remarks": "SE1/4 Sec 62 Blk \"A\" Bauer & Cockrell Survey"
+  },
+  {
+   "grantee": "Froman, Joe et ux",
+   "grantor": "W. D. Froman",
+   "kind": "W.D.",
+   "inst_date": "9 1 47",
+   "file_date": "10 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "139-40",
+   "remarks": "SW1/4 Sec 63 Blk \"A\" Bauer & Cockrell Survey"
+  },
+  {
+   "grantee": "Froman, Walter",
+   "grantor": "W. D. Pugh? et ux",
+   "kind": "W.D.",
+   "inst_date": "12 18 47",
+   "file_date": "12 18 47",
+   "file_time": "",
+   "book": "53",
+   "page": "473-5?",
+   "remarks": "120 A of SE/4 of Sec 5 Blk 34 - T-2-N"
+  }
+ ],
+ "notes": "General Index to Deeds - Grantees - Martin County, Texas (F: Fr); seven entries, the rest of the page blank. Checked against the direct index: Frazier 53/221-2, Franklin 12/613-4, S. W. Froman 13/106, the two Froman deeds 54/139-40 and 54/140 agree; the Walter Froman deed (53/473-5?) has no direct-index line.",
+ "read": "2026-10-15"
+}

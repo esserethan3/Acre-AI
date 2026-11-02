@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 289,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "Jess Bohan",
+   "kind": "Assign",
+   "inst_date": "5 21 51",
+   "file_date": "6 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "382",
+   "remarks": "N/100 ac of Sec 17, B-35, T-2N"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "Jess Bohon",
+   "kind": "Assign",
+   "inst_date": "6 15 51",
+   "file_date": "6 26 51",
+   "file_time": "",
+   "book": "23",
+   "page": "82",
+   "remarks": "E/2, Sec 4, B-36, T-1N"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "The State of Texas",
+   "kind": "O G&M L",
+   "inst_date": "6 8 51",
+   "file_date": "6 26 51",
+   "file_time": "",
+   "book": "22",
+   "page": "382",
+   "remarks": "SW/4, Sec 42, B-6, University"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "The State of Texas",
+   "kind": "O G&M L",
+   "inst_date": "6 8 51",
+   "file_date": "6 26 51",
+   "file_time": "",
+   "book": "22",
+   "page": "388",
+   "remarks": "N/2, Sec 43, B-6, University"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "The State of Texas",
+   "kind": "O G&M L",
+   "inst_date": "6 8 51",
+   "file_date": "6 26 51",
+   "file_time": "",
+   "book": "22",
+   "page": "392",
+   "remarks": "SE/4, Sec 43, B-6, University"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "The State of Texas",
+   "kind": "O G&M L",
+   "inst_date": "6 8 51",
+   "file_date": "6 26 51",
+   "file_time": "",
+   "book": "22",
+   "page": "397",
+   "remarks": "SW/4, Sec 43, B-6, University"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "Paul McHargue",
+   "kind": "Assign",
+   "inst_date": "6 12 51",
+   "file_date": "6 27 51",
+   "file_time": "",
+   "book": "23",
+   "page": "96",
+   "remarks": "S/2, Sec 7, B-36, T-1S"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "J. E. Wilson",
+   "kind": "Assign",
+   "inst_date": "6 11 51",
+   "file_date": "7 3 51",
+   "file_time": "",
+   "book": "22",
+   "page": "423",
+   "remarks": "SE/4, Sec 22, B-35, T-2N"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "Jess Bohon",
+   "kind": "Assign",
+   "inst_date": "7 9 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "23",
+   "page": "143",
+   "remarks": "NE/4, Sec 28, B-35, T-1N"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "Jess Bohon",
+   "kind": "Assign",
+   "inst_date": "7 9 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "479",
+   "remarks": "NE/4, Sec 28, B-35, T-1N"
+  },
+  {
+   "grantee": "Stanolind Oil & Gas Co",
+   "grantor": "Jess Bohon",
+   "kind": "Assign",
+   "inst_date": "7 9 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "484",
+   "remarks": "NE/4, Sec 28, B-35, T-1N"
+  },
+  {
+   "grantee": "Standard Oil Co of Texas",
+   "grantor": "Mrs Cora James, et al",
+   "kind": "Ratf + Rent Invoelc",
+   "inst_date": "7 20 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "23",
+   "page": "264",
+   "remarks": "SE/4, Sec 45, B-34, T-3N"
+  },
+  {
+   "grantee": "Stanolind Oil And Gas Company",
+   "grantor": "J. H. Crouch, Jr.",
+   "kind": "Assign O.G.L.",
+   "inst_date": "10 22 51",
+   "file_date": "10 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "635",
+   "remarks": "E/2 of NE/4, Sec 15, B-34, T-3-N"
+  },
+  {
+   "grantee": "Stanolind Oil And Gas Company",
+   "grantor": "D. C. Sivalls",
+   "kind": "Change Depositary",
+   "inst_date": "11 21 51",
+   "file_date": "12 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "348",
+   "remarks": "N/2, Sec 26, B-36, T-3-N"
+  }
+ ],
+ "notes": "Page number 89. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. The first row's filing month is hard to read (12 possibly overwritten).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1628,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

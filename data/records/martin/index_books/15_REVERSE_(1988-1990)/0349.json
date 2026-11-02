@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 349,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ramsland, etal, Russell J., Sr.",
+   "grantor": "Federal Deposit Ins. Corp, etal",
+   "kind": "Conveyance O&G M Prop. etc.",
+   "inst_date": "9 1 87",
+   "file_date": "5 27 88",
+   "file_time": "",
+   "book": "297",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsland, etal, Jane B.",
+   "grantor": "Russell J. Ramsland Sr., etal",
+   "kind": "Partition Agree + Deed",
+   "inst_date": "5 13 88",
+   "file_date": "5 27 88",
+   "file_time": "",
+   "book": "297",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsland, etal, Russell J., Jr.",
+   "grantor": "Russell J. Ramsland Sr., etal",
+   "kind": "Partition Agree + Deed",
+   "inst_date": "5 13 88",
+   "file_date": "5 27 88",
+   "file_time": "",
+   "book": "297",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsland, etal, Jane B.",
+   "grantor": "Russell J. Ramsland Sr., etal",
+   "kind": "Partition Agree + Deed",
+   "inst_date": "5 13 88",
+   "file_date": "Re- 6 2 88",
+   "file_time": "",
+   "book": "298",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsland, etal, Russell J., Sr.",
+   "grantor": "Russell J. Ramsland Sr., etal",
+   "kind": "Partition Agree + Deed",
+   "inst_date": "5 13 88",
+   "file_date": "Re- 6 2 88",
+   "file_time": "",
+   "book": "298",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rainey, etal, J. R. Jr., Co-Trustee",
+   "grantor": "J. R. Rainey Jr. agent, A-I-F, etal",
+   "kind": "Gen Conveyance & Transfer of Real & Personal Property",
+   "inst_date": "10 13 88",
+   "file_date": "10 31 88",
+   "file_time": "",
+   "book": "303",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsland, Sr., Russell J.",
+   "grantor": "Federal Deposit Insurance Corp, etal",
+   "kind": "Release Liens",
+   "inst_date": "3 1 89",
+   "file_date": "10 10 89",
+   "file_time": "",
+   "book": "312",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, et ux, Rogelio",
+   "grantor": "Floyd Martin, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 25 90",
+   "file_date": "10 31 90",
+   "file_time": "",
+   "book": "324",
+   "page": "117",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 87. Description of land column reads 'See Record' on every row. Rest of page blank. No file-time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 984,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FxUUPMXzhxn1pa5yCRVZkf"
+ },
+ "read": "2026-10-15 13:50"
+}

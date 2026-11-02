@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 199,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kyzgenet al, Melvin C.",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree.",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record; handwritten above grantee: Ind & A-I-F"
+  },
+  {
+   "grantee": "Kyzgen, etal, Murray",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree.",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record; handwritten above grantee: Ind & A-I-F"
+  },
+  {
+   "grantee": "Kuzmeik, etal, R. W.",
+   "grantor": "R.K. Petroleum Corp",
+   "kind": "Assigning Entire O&G L.",
+   "inst_date": "7 1 80",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmeik, etal, Clinton J.",
+   "grantor": "R.K Petroleum Corp",
+   "kind": "Assigning Entire O&G L.",
+   "inst_date": "7 1 80",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "732",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas, page 97. Only four lines filled; the rest blank. Surname spellings are uncertain (handwritten).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 524,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

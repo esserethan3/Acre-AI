@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 193,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Exchange Oil & Gas Corp.",
+   "grantor": "Harvard Exploration, Ltd. - Series 6, by A-I-F, et al",
+   "kind": "Partial Rel. Q.C. & ?",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp.",
+   "grantor": "Harvard Exploration, Ltd. 1975 Program, by A-I-F, et al",
+   "kind": "Partial Rel. Q.C. & ?",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp.",
+   "grantor": "Hanover Petroleum Corp, by A-I-F, et al",
+   "kind": "Partial Rel. Q.C. & ?",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hoelscher Equipment, Inc.",
+   "kind": "Cert. of Corp. Resolution",
+   "inst_date": "12 14 78",
+   "file_date": "12 28 78",
+   "file_time": "",
+   "book": "183",
+   "page": "49",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 105, Direct General Index to Deeds, Martin County, Texas. A small mark '71' appears under the last entry. Kind of instrument text is hard to read and the grantor column is not split into surname and given name. File time column is absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 569,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 57,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cone, Jr., Stephen E.",
+   "grantor": "Claudean Terrazas Cone",
+   "kind": "Sp. Warr. Assign. of Leasehold Int. & B.O.S.",
+   "inst_date": "4 1 89",
+   "file_date": "3 13 90",
+   "file_time": "",
+   "book": "318",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cone, Jr., Stephen E.",
+   "grantor": "Claudean Terrazas Cone",
+   "kind": "Sp. Warr. Assign. of Leasehold Int. & B.O.S.",
+   "inst_date": "4 1 89",
+   "file_date": "3 13 90",
+   "file_time": "",
+   "book": "318",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cone, Jr., Stephen E.",
+   "grantor": "Claudean Terrazas Cone",
+   "kind": "Sp. Warr. Assign. of Leasehold Int. & B.O.S.",
+   "inst_date": "4 1 89",
+   "file_date": "3 13 90",
+   "file_time": "",
+   "book": "318",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cone, Jr., Stephen E.",
+   "grantor": "Claudean Terrazas Cone",
+   "kind": "Sp. Warranty Roy. Deed",
+   "inst_date": "4 1 89",
+   "file_date": "3 13 90",
+   "file_time": "",
+   "book": "318",
+   "page": "106",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cone, Jr., Stephen E.",
+   "grantor": "Claudean Terrazas Cone",
+   "kind": "Sp. Warranty Min. Deed",
+   "inst_date": "4 1 89",
+   "file_date": "3 13 90",
+   "file_time": "",
+   "book": "318",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, Eddie",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "10 22 87",
+   "file_date": "3 16 90",
+   "file_time": "",
+   "book": "318",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cone, Jr., Stephen E.",
+   "grantor": "Claudean Terrazas Cone",
+   "kind": "Sp. Warr. Assign. of Leasehold Int. & B.O.S.",
+   "inst_date": "4 1 89",
+   "file_date": "3 19 90",
+   "file_time": "",
+   "book": "318",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conray, et al, William",
+   "grantor": "Shell Western E & P Inc. a subsidiary of Shell Oil Co., et al.",
+   "kind": "Assign O&G L",
+   "inst_date": "12 14 89",
+   "file_date": "4 2 90",
+   "file_time": "",
+   "book": "318",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coomer, et al, Elmer",
+   "grantor": "Elmer Coomer, et al",
+   "kind": "Subord. Agree.",
+   "inst_date": "3 13 90",
+   "file_date": "4 6 90",
+   "file_time": "",
+   "book": "318",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cone, Jr., Stephen E.",
+   "grantor": "Claudean Terrazas Cone",
+   "kind": "Sp. Warr. Assign. of Leasehold Int. & B.O.S.",
+   "inst_date": "4 1 89",
+   "file_date": "5 17 90",
+   "file_time": "",
+   "book": "320",
+   "page": "6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, Eddie",
+   "grantor": "Cook, Kyle",
+   "kind": "W.D.",
+   "inst_date": "5 30 90",
+   "file_date": "5 31 90",
+   "file_time": "",
+   "book": "320",
+   "page": "204",
+   "remarks": "See Record; (1834) dated Jan. 14, 1960"
+  },
+  {
+   "grantee": "Cook Parental Trust, et al, Susanclaire",
+   "grantor": "Ameritrust Texas N.A. Trustee, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "5 29 90",
+   "file_date": "7 2 90",
+   "file_time": "",
+   "book": "321",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coone, et al, Clifford V.",
+   "grantor": "Beacon Exploration, Inc.",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "12 11 89",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Compton, et ux, E.B.",
+   "grantor": "John Mark Macon, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 2 90",
+   "file_date": "7 30 90",
+   "file_time": "",
+   "book": "321",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Comola, et al, Andrea Z.",
+   "grantor": "E.C. Odle, Trustee, et al",
+   "kind": "Notice of Termination of Trust Estate",
+   "inst_date": "7 25 90",
+   "file_date": "7 31 90",
+   "file_time": "",
+   "book": "321",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Comola 1981 Trust, et al, Andrea Z.",
+   "grantor": "E.C. Odle, Trustee, et al",
+   "kind": "Notice of Termination of Trust Estate",
+   "inst_date": "7 25 90",
+   "file_date": "7 31 90",
+   "file_time": "",
+   "book": "321",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et ux, Eddie C.",
+   "grantor": "First Nat'l Bank, Stanton, Tx",
+   "kind": "Rel",
+   "inst_date": "8 23 90",
+   "file_date": "8 23 90",
+   "file_time": "",
+   "book": "322",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conaway, Jr., et al, H. James",
+   "grantor": "Adobe Drilling Prog 1972, Ltd et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coons, Jr., Everett",
+   "grantor": "Robert B. Porter, Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "10 5 90",
+   "file_date": "10 15 90",
+   "file_time": "",
+   "book": "323",
+   "page": "584",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee surnames Con\u2013Coo. Description of land column reads 'See Record' on every line. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2183,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

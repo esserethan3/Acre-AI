@@ -1,0 +1,775 @@
+{
+ "retrieved": "2026-10-16",
+ "apn": "00600-00070-00100-000000",
+ "wells": [
+  {
+   "api10": "42-317-30248",
+   "on_tract": true,
+   "lateral_under": false,
+   "rrc_symbol": "Plugged Oil Well",
+   "operator": null,
+   "lease": null,
+   "well_no": null,
+   "profile": null,
+   "spud": null,
+   "completed": null,
+   "issued": null,
+   "total_depth_ft": null,
+   "fields": [],
+   "surface_survey": {},
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-30275",
+   "on_tract": true,
+   "lateral_under": false,
+   "rrc_symbol": "Plugged Oil Well",
+   "operator": null,
+   "lease": null,
+   "well_no": null,
+   "profile": null,
+   "spud": null,
+   "completed": null,
+   "issued": null,
+   "total_depth_ft": null,
+   "fields": [],
+   "surface_survey": {},
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-32783",
+   "on_tract": true,
+   "lateral_under": false,
+   "rrc_symbol": "Oil Well",
+   "operator": "COLLIER DIAMOND -C- OILS, INC.",
+   "lease": "LUCY",
+   "well_no": "1",
+   "profile": "Vertical",
+   "spud": "1983-11-28",
+   "completed": "1983-12-14",
+   "issued": "1983-09-16",
+   "total_depth_ft": 9100.0,
+   "fields": [
+    "SPRABERRY(TREND AREA DEAN-WLFCP)"
+   ],
+   "surface_survey": {
+    "section": "",
+    "block": "",
+    "survey": "SEC. 70, BLK. B, BAUER & COCKRELL SURVEY",
+    "abstract": "",
+    "county": "Martin"
+   },
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-32961",
+   "on_tract": true,
+   "lateral_under": false,
+   "rrc_symbol": "Oil Well",
+   "operator": "WALTER EXPLORATION INC.",
+   "lease": "GRACE",
+   "well_no": "1",
+   "profile": "Vertical",
+   "spud": "1984-08-29",
+   "completed": "1984-09-27",
+   "issued": "1984-07-03",
+   "total_depth_ft": 9100.0,
+   "fields": [
+    "SPRABERRY(TREND AREA DEAN-WLFCP)"
+   ],
+   "surface_survey": {
+    "section": "70",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "",
+    "county": "Martin"
+   },
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-33169",
+   "on_tract": true,
+   "lateral_under": false,
+   "rrc_symbol": "Plugged Oil Well",
+   "operator": "WALTER EXPLORATION INC.",
+   "lease": "MAY, BERTIE",
+   "well_no": "1",
+   "profile": "Vertical",
+   "spud": null,
+   "completed": "1985-07-25",
+   "issued": "1985-05-02",
+   "total_depth_ft": 9100.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "70",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "",
+    "county": "Martin"
+   },
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-35706",
+   "on_tract": true,
+   "lateral_under": false,
+   "rrc_symbol": "Oil Well",
+   "operator": "PIONEER NATURAL RES. USA, INC.",
+   "lease": "STONE \"70\"",
+   "well_no": "1",
+   "profile": "Vertical",
+   "spud": "2010-04-10",
+   "completed": "2010-04-26",
+   "issued": "2009-12-16",
+   "total_depth_ft": 11000.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "70",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "346",
+    "county": "Martin"
+   },
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-41506",
+   "on_tract": true,
+   "lateral_under": false,
+   "rrc_symbol": "Oil Well",
+   "operator": "LARIO OIL & GAS COMPANY",
+   "lease": "ARNOLD",
+   "well_no": "401",
+   "profile": "Horizontal",
+   "spud": "2018-07-01",
+   "completed": "2018-07-24",
+   "issued": "2018-06-11",
+   "total_depth_ft": 9605.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "76",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "352",
+    "county": "Martin"
+   },
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-42020",
+   "on_tract": true,
+   "lateral_under": false,
+   "rrc_symbol": "Oil Well",
+   "operator": "LARIO OIL & GAS COMPANY",
+   "lease": "ARNOLD 2",
+   "well_no": "101",
+   "profile": "Horizontal",
+   "spud": "2019-01-23",
+   "completed": "2019-02-27",
+   "issued": "2019-01-07",
+   "total_depth_ft": 9610.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "76",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "352",
+    "county": "Martin"
+   },
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-42212",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "ST. ELMO 70-19",
+   "well_no": "1WB",
+   "profile": "Horizontal",
+   "spud": null,
+   "completed": null,
+   "issued": "2019-04-10",
+   "total_depth_ft": 10500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "70",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "346",
+    "county": "Martin"
+   },
+   "horizontal": null,
+   "p16": null
+  },
+  {
+   "api10": "42-317-42213",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "ST. ELMO 70-19",
+   "well_no": "1WA",
+   "profile": "Horizontal",
+   "spud": null,
+   "completed": null,
+   "issued": "2019-04-10",
+   "total_depth_ft": 10500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "70",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "346",
+    "county": "Martin"
+   },
+   "horizontal": "Stacked Lateral",
+   "p16": null
+  },
+  {
+   "api10": "42-317-42214",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "ST. ELMO 70-19",
+   "well_no": "1LS",
+   "profile": "Horizontal",
+   "spud": null,
+   "completed": null,
+   "issued": "2019-04-10",
+   "total_depth_ft": 10500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "70",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "346",
+    "county": "Martin"
+   },
+   "horizontal": "Stacked Lateral",
+   "p16": null
+  },
+  {
+   "api10": "42-317-43570",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "BALCONES W UNIT A",
+   "well_no": "1LS",
+   "profile": "Horizontal",
+   "spud": "2021-05-25",
+   "completed": "2021-08-31",
+   "issued": "2021-05-25",
+   "total_depth_ft": 12500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)",
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "73",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "349",
+    "county": "Martin"
+   },
+   "horizontal": "Allocation",
+   "p16": {
+    "url": "https://webapps.rrc.texas.gov/dpimages/r/5414450",
+    "file": "p-16.pdf",
+    "tracts": [
+     {
+      "tract": "A",
+      "id": "1",
+      "beginning_acres": 159.96,
+      "allocated_acres": 26.66
+     },
+     {
+      "tract": "B",
+      "id": "2",
+      "beginning_acres": 159.54,
+      "allocated_acres": 26.59
+     },
+     {
+      "tract": "C",
+      "id": "3",
+      "beginning_acres": 182.86,
+      "allocated_acres": 30.48
+     },
+     {
+      "tract": "D",
+      "id": "4",
+      "beginning_acres": 160.32,
+      "allocated_acres": 26.72
+     }
+    ],
+    "wells_carried": [
+     {
+      "rrc_lease": "33804",
+      "lease": "Lucy",
+      "api": "317-32783",
+      "well_no": "1",
+      "acres": 160.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-39018",
+      "well_no": "2",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-38069",
+      "well_no": "6",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43553",
+      "lease": "Farms 19",
+      "api": "317-38637",
+      "well_no": "3",
+      "acres": 80.4
+     }
+    ]
+   }
+  },
+  {
+   "api10": "42-317-43571",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "BALCONES W UNIT A",
+   "well_no": "1WB",
+   "profile": "Horizontal",
+   "spud": "2021-05-28",
+   "completed": "2021-08-23",
+   "issued": "2021-05-26",
+   "total_depth_ft": 12500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)",
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "73",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "349",
+    "county": "Martin"
+   },
+   "horizontal": "Allocation, Stacked Lateral",
+   "p16": null
+  },
+  {
+   "api10": "42-317-43572",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "BALCONES W UNIT B",
+   "well_no": "1WA",
+   "profile": "Horizontal",
+   "spud": "2021-05-26",
+   "completed": "2021-09-09",
+   "issued": "2021-05-26",
+   "total_depth_ft": 12500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)",
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "73",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "349",
+    "county": "Martin"
+   },
+   "horizontal": "Allocation",
+   "p16": {
+    "url": "https://webapps.rrc.texas.gov/dpimages/r/5414460",
+    "file": "p-16.pdf",
+    "tracts": [
+     {
+      "tract": "A",
+      "id": "1",
+      "beginning_acres": 159.96,
+      "allocated_acres": 53.32
+     },
+     {
+      "tract": "B",
+      "id": "2",
+      "beginning_acres": 159.54,
+      "allocated_acres": 53.18
+     },
+     {
+      "tract": "C",
+      "id": "3",
+      "beginning_acres": 182.86,
+      "allocated_acres": 60.96
+     },
+     {
+      "tract": "D",
+      "id": "4",
+      "beginning_acres": 160.32,
+      "allocated_acres": 53.44
+     }
+    ],
+    "wells_carried": [
+     {
+      "rrc_lease": "33804",
+      "lease": "Lucy",
+      "api": "317-32783",
+      "well_no": "1",
+      "acres": 160.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-39018",
+      "well_no": "2",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-38069",
+      "well_no": "6",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43553",
+      "lease": "Farms 19",
+      "api": "317-38637",
+      "well_no": "3",
+      "acres": 80.4
+     }
+    ]
+   }
+  },
+  {
+   "api10": "42-317-43573",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "BALCONES W UNIT C",
+   "well_no": "2LS",
+   "profile": "Horizontal",
+   "spud": "2021-07-04",
+   "completed": "2021-09-19",
+   "issued": "2021-05-26",
+   "total_depth_ft": 12500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)",
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "73",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "349",
+    "county": "Martin"
+   },
+   "horizontal": "Allocation",
+   "p16": {
+    "url": "https://webapps.rrc.texas.gov/dpimages/r/5414463",
+    "file": "p-16.pdf",
+    "tracts": [
+     {
+      "tract": "A",
+      "id": "1",
+      "beginning_acres": 159.96,
+      "allocated_acres": 26.66
+     },
+     {
+      "tract": "B",
+      "id": "2",
+      "beginning_acres": 159.54,
+      "allocated_acres": 26.59
+     },
+     {
+      "tract": "C",
+      "id": "3",
+      "beginning_acres": 182.86,
+      "allocated_acres": 30.48
+     },
+     {
+      "tract": "D",
+      "id": "4",
+      "beginning_acres": 160.32,
+      "allocated_acres": 26.72
+     }
+    ],
+    "wells_carried": [
+     {
+      "rrc_lease": "33804",
+      "lease": "Lucy",
+      "api": "317-32783",
+      "well_no": "1",
+      "acres": 160.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-39018",
+      "well_no": "2",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-38069",
+      "well_no": "6",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43553",
+      "lease": "Farms 19",
+      "api": "317-38637",
+      "well_no": "3",
+      "acres": 80.4
+     }
+    ]
+   }
+  },
+  {
+   "api10": "42-317-43574",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "BALCONES W UNIT C",
+   "well_no": "2WB",
+   "profile": "Horizontal",
+   "spud": "2021-05-27",
+   "completed": "2021-09-30",
+   "issued": "2021-05-26",
+   "total_depth_ft": 12500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)",
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "73",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "349",
+    "county": "Martin"
+   },
+   "horizontal": "Allocation, Stacked Lateral",
+   "p16": null
+  },
+  {
+   "api10": "42-317-43575",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "BALCONES W UNIT D",
+   "well_no": "2WA",
+   "profile": "Horizontal",
+   "spud": "2021-05-27",
+   "completed": "2021-10-10",
+   "issued": "2021-05-28",
+   "total_depth_ft": 12500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)",
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "73",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "349",
+    "county": "Martin"
+   },
+   "horizontal": "Allocation",
+   "p16": {
+    "url": "https://webapps.rrc.texas.gov/dpimages/r/5424380",
+    "file": "p-16.pdf",
+    "tracts": [
+     {
+      "tract": "A",
+      "id": "1",
+      "beginning_acres": 159.96,
+      "allocated_acres": 53.32
+     },
+     {
+      "tract": "B",
+      "id": "2",
+      "beginning_acres": 159.54,
+      "allocated_acres": 53.18
+     },
+     {
+      "tract": "C",
+      "id": "3",
+      "beginning_acres": 182.86,
+      "allocated_acres": 60.94
+     },
+     {
+      "tract": "D",
+      "id": "4",
+      "beginning_acres": 160.32,
+      "allocated_acres": 53.44
+     }
+    ],
+    "wells_carried": [
+     {
+      "rrc_lease": "33804",
+      "lease": "Lucy",
+      "api": "317-32783",
+      "well_no": "1",
+      "acres": 160.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-39018",
+      "well_no": "2",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-38069",
+      "well_no": "6",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43553",
+      "lease": "Farms 19",
+      "api": "317-38637",
+      "well_no": "3",
+      "acres": 80.4
+     }
+    ]
+   }
+  },
+  {
+   "api10": "42-317-43576",
+   "on_tract": false,
+   "lateral_under": true,
+   "rrc_symbol": null,
+   "operator": "PETROLEGACY ENERGY II, LLC",
+   "lease": "BALCONES E UNIT D",
+   "well_no": "2WA",
+   "profile": "Horizontal",
+   "spud": "2021-05-25",
+   "completed": "2021-08-12",
+   "issued": "2021-05-27",
+   "total_depth_ft": 12500.0,
+   "fields": [
+    "SPRABERRY (TREND AREA)",
+    "SPRABERRY (TREND AREA)"
+   ],
+   "surface_survey": {
+    "section": "73",
+    "block": "B",
+    "survey": "BAUER & COCKRELL",
+    "abstract": "349",
+    "county": "Martin"
+   },
+   "horizontal": "Allocation",
+   "p16": {
+    "url": "https://webapps.rrc.texas.gov/dpimages/r/5414473",
+    "file": "p-16.pdf",
+    "tracts": [
+     {
+      "tract": "A",
+      "id": "1",
+      "beginning_acres": 160.75,
+      "allocated_acres": 160.75
+     },
+     {
+      "tract": "B",
+      "id": "2",
+      "beginning_acres": 160.33,
+      "allocated_acres": 160.33
+     },
+     {
+      "tract": "C",
+      "id": "3",
+      "beginning_acres": 295.65,
+      "allocated_acres": 295.65
+     }
+    ],
+    "wells_carried": [
+     {
+      "rrc_lease": "33803",
+      "lease": "Grace",
+      "api": "317-32961",
+      "well_no": "1",
+      "acres": 160.0
+     },
+     {
+      "rrc_lease": "40341",
+      "lease": "Stone 70",
+      "api": "317-35706",
+      "well_no": "1",
+      "acres": 160.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-38610",
+      "well_no": "1",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-38626",
+      "well_no": "4",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-38613",
+      "well_no": "5",
+      "acres": 80.0
+     },
+     {
+      "rrc_lease": "43532",
+      "lease": "Nance 19",
+      "api": "317-38069",
+      "well_no": "3R",
+      "acres": 80.0
+     }
+    ]
+   }
+  }
+ ],
+ "laterals_under": 20,
+ "wells_on_tract": 8,
+ "sources": [
+  "RRC public map service (well locations, horizontal lateral lines)",
+  "RRC drilling permit query (W-1) and its attachments, webapps2.rrc.texas.gov / webapps.rrc.texas.gov"
+ ],
+ "note": "Regulatory records: operator, lease name, field and acreage as the Commission holds them on the date retrieved. A well on or under the section does not show that any instrument in the register covers it, and a lease's or unit's production is not one tract's."
+}

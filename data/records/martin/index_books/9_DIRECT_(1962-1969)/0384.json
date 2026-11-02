@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 384,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Scott, etux, Floyd H.",
+   "kind": "O&G+M L",
+   "inst_date": "7 1 68",
+   "file_date": "8 1 68",
+   "file_time": "",
+   "book": "114",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Scott, etux, Floyd H.",
+   "kind": "O&G+M L",
+   "inst_date": "7 1 68",
+   "file_date": "8 1 68",
+   "file_time": "",
+   "book": "114",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Scott, etux, Floyd H.",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 19 68",
+   "file_date": "8 1 68",
+   "file_time": "",
+   "book": "114",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co. Inc.",
+   "grantor": "Scott, etal, Jimmie",
+   "kind": "Damage Receipt + Release",
+   "inst_date": "7 26 68",
+   "file_date": "8 8 68",
+   "file_time": "",
+   "book": "114",
+   "page": "540",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Repp Oil Corporation",
+   "grantor": "Scalamandre, Gino",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "8 8 68",
+   "file_time": "",
+   "book": "115",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company",
+   "grantor": "Scott, etal, Jimmie D.",
+   "kind": "R/W",
+   "inst_date": "11 4 68",
+   "file_date": "11 7 68",
+   "file_time": "",
+   "book": "116",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co. Inc.",
+   "grantor": "Scott, etal, Jimmie D.",
+   "kind": "Surface Damage Agmt.",
+   "inst_date": "11 11 68",
+   "file_date": "11 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "89",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas. Page number 5 at top left. Cottco Universal Index form. Description column reads 'See Record' for all rows; acres column blank. No file time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 770,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

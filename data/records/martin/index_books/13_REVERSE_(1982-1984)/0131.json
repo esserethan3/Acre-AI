@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 131,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Enserch Exploration Inc.",
+   "grantor": "Wanda Louise Lawzy, et vir",
+   "kind": "OG&ML",
+   "inst_date": "10 19 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl R. Bruno & Sons, et al",
+   "grantor": "Texas Pacific Oil Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "11 5 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Energy Resources Inc.",
+   "grantor": "Helene J. Kubala",
+   "kind": "Assign of ORRoy.",
+   "inst_date": "11 19 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enkes Company, the, et al",
+   "grantor": "Collin Diamond C. Oil, Inc.",
+   "kind": "Partial assign OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enkes Company, The, et al",
+   "grantor": "Collin Diamond C. Oil, Inc.",
+   "kind": "Partial assign OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evnar-oil Corp, et al",
+   "grantor": "Guss Petroleum Corp., et al",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "11 2 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "522",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration Inc.",
+   "grantor": "Albert A. Johnson et al",
+   "kind": "OG&L",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration Inc.",
+   "grantor": "Robert F. Haggard et al",
+   "kind": "OG&L",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eltex Royalty Inc.",
+   "grantor": "Eltex Ltd et al",
+   "kind": "Assign of OR Roy",
+   "inst_date": "12 1 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Larry Howard",
+   "kind": "OG&ML",
+   "inst_date": "11 13 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Patricia Carol Howard Nickelson",
+   "kind": "OG&ML",
+   "inst_date": "11 13 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Inc.",
+   "grantor": "Visa Energy Corp.",
+   "kind": "Assign",
+   "inst_date": "1 1 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "604",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 99, Reverse General Index to Deeds, Martin County, Texas. Three lines (Elrod, et al, Joe / David / W. J. grantor John L. Cox et al, Book 248 p 561) are struck through and marked ERROR; omitted. The line for Evergreen Cemetery Assoc. from Mark Cummings (W.D., 11 11 84, filed 12 21 84, 249/503) is struck through and marked ERROR; omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1361,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

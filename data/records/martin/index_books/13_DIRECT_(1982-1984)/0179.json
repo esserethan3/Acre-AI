@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 179,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Coy Rock Electric Corp., Inc",
+   "grantor": "Heidelberg, J. H., Jr",
+   "kind": "R.W.E.",
+   "inst_date": "6 18 84",
+   "file_date": "7 31 84",
+   "file_time": "",
+   "book": "243",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. S. Adkins, Jr., et al",
+   "grantor": "Hill, et al, Andrew E.",
+   "kind": "Assign. of Int. in O+G Lse",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Heath, Geo A., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "8 3 84",
+   "file_date": "8 7 84",
+   "file_time": "",
+   "book": "244",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Federal Savings & Loan",
+   "grantor": "Hill, et ux, Johnny J.",
+   "kind": "W.D.",
+   "inst_date": "5 10 84",
+   "file_date": "8 8 84",
+   "file_time": "",
+   "book": "244",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martha S. Leck",
+   "grantor": "Healy, John H.",
+   "kind": "Roy D.",
+   "inst_date": "8 24 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Margaret R. Farrel",
+   "grantor": "Healy, John H.",
+   "kind": "Roy D.",
+   "inst_date": "8 24 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone & Telegraph Co.",
+   "grantor": "Hightower, C. Oratta",
+   "kind": "R/W Easement",
+   "inst_date": "8 29 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. S. Adkins Jr., et al.",
+   "grantor": "Hill, et al., Andrew E.",
+   "kind": "Assign. of Int. in O&G Lse",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corp.",
+   "grantor": "Hilburn, Sam E.",
+   "kind": "O,G+M Lse",
+   "inst_date": "9 6 84",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kevin Wery",
+   "grantor": "Hill, et ux, Johnny J.",
+   "kind": "W.D.",
+   "inst_date": "8 27 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Hyatt, George J.",
+   "kind": "R/W Grant",
+   "inst_date": "10 23 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp.",
+   "grantor": "High, Susan Graham",
+   "kind": "Assign. of Int. in O+G Lse",
+   "inst_date": "12 12 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "769",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 handwritten top left. Heading: Direct General Index to Deeds - Martin County, Texas. Entries cover surnames beginning He-Hy. No crossed-out lines. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1275,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 274,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stephens Sale",
+   "grantor": "Sale, Elbert B. Glor?",
+   "kind": "P. of At.",
+   "inst_date": "5 10 43",
+   "file_date": "2 20 45",
+   "file_time": "",
+   "book": "51",
+   "page": "174-75",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. E. Dickinson",
+   "grantor": "Schmidt, Durward",
+   "kind": "Oil Lease",
+   "inst_date": "12 1 44",
+   "file_date": "3 6 45",
+   "file_time": "",
+   "book": "11",
+   "page": "52-278",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "First nat. midland",
+   "grantor": "Self, M. D.",
+   "kind": "Ch. of Lp.",
+   "inst_date": "3 22 45",
+   "file_date": "3 26 45",
+   "file_time": "",
+   "book": "51",
+   "page": "21-220",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mr. Elizabeth Grace",
+   "grantor": "Sadler, Mrs. Maud",
+   "kind": "W.D.",
+   "inst_date": "8 20 43",
+   "file_date": "4 4 45",
+   "file_time": "",
+   "book": "51",
+   "page": "247-248",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "B. C. Mann",
+   "grantor": "Sovell, D. B.",
+   "kind": "O.L.",
+   "inst_date": "2 24 44",
+   "file_date": "4 27 45",
+   "file_time": "",
+   "book": "11",
+   "page": "341-44",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. S. Tunnell",
+   "grantor": "Sears, C. F.",
+   "kind": "Q-C D.",
+   "inst_date": "2 28 45",
+   "file_date": "5 9 45",
+   "file_time": "",
+   "book": "51",
+   "page": "296",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gus. Schmidt",
+   "grantor": "Schmidt, Durward",
+   "kind": "W.D.",
+   "inst_date": "5 26 45",
+   "file_date": "5 29 45",
+   "file_time": "",
+   "book": "50",
+   "page": "374-375",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Addie Beth Sadler",
+   "grantor": "Sadler, Russell Y.",
+   "kind": "P.A.",
+   "inst_date": "3 7 45",
+   "file_date": "6 29 45",
+   "file_time": "",
+   "book": "51",
+   "page": "336-337",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Bruce C. McKague",
+   "grantor": "Sale, J. R. et ux",
+   "kind": "O.L.",
+   "inst_date": "7 31 45",
+   "file_date": "10 8 45",
+   "file_time": "",
+   "book": "12",
+   "page": "373-378",
+   "remarks": "205a. E1/2 Sec. 23 Blk 36 Twp. 1-S. Sec. 3&10 Blk 36 Twp. 2 N."
+  },
+  {
+   "grantee": "Robert B. Brown",
+   "grantor": "Sears, C. F. et ux",
+   "kind": "W.D.",
+   "inst_date": "11 28 44",
+   "file_date": "10 25 45",
+   "file_time": "",
+   "book": "51",
+   "page": "401-402",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Meek",
+   "grantor": "Sellers, J. F.",
+   "kind": "W.D.",
+   "inst_date": "11 3 45",
+   "file_date": "11 5 45",
+   "file_time": "",
+   "book": "51",
+   "page": "416-417",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Alex Sears, et al",
+   "grantor": "Sears, C. F.",
+   "kind": "W.D.",
+   "inst_date": "1 21 45",
+   "file_date": "1 23 45",
+   "file_time": "",
+   "book": "50",
+   "page": "544-45",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Harvey Luter",
+   "grantor": "Sears, C. F. et ux",
+   "kind": "W.D.",
+   "inst_date": "1 21 46",
+   "file_date": "1 28 46",
+   "file_time": "",
+   "book": "51",
+   "page": "448-49",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Schnecker, E. M.",
+   "kind": "Affidavit",
+   "inst_date": "11 5 43",
+   "file_date": "2 9 46",
+   "file_time": "",
+   "book": "50",
+   "page": "606-607",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. D. Bodkins",
+   "grantor": "Schnecker, Edmund M.",
+   "kind": "O.L.",
+   "inst_date": "11 20 45",
+   "file_date": "2 9 46",
+   "file_time": "",
+   "book": "11",
+   "page": "564-67",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Fed. Land Bank",
+   "grantor": "Sears, C. F.",
+   "kind": "Trans. & Assn.",
+   "inst_date": "2 22 46",
+   "file_date": "3 25 46",
+   "file_time": "",
+   "book": "51",
+   "page": "510",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sadler, V. Y.",
+   "kind": "Affi.",
+   "inst_date": "11 20 46",
+   "file_date": "6 3 46",
+   "file_time": "",
+   "book": "52",
+   "page": "264",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Sears, C. F.",
+   "kind": "Assn.",
+   "inst_date": "8 1 46",
+   "file_date": "8 22 46",
+   "file_time": "",
+   "book": "52",
+   "page": "290",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mrs. Maggie Saunders",
+   "grantor": "Schuelke, Cecil, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 20 46",
+   "file_date": "8 23 46",
+   "file_time": "",
+   "book": "53",
+   "page": "109-110",
+   "remarks": "All NW/4 Blk 2 Link Add."
+  },
+  {
+   "grantee": "Cugley Incubator Co.",
+   "grantor": "Shanks, John I.",
+   "kind": "Sales Contract",
+   "inst_date": "1 8 47",
+   "file_date": "1 25 47",
+   "file_time": "",
+   "book": "54",
+   "page": "43-44",
+   "remarks": ""
+  },
+  {
+   "grantee": "L. H. Haynie",
+   "grantor": "Salgado, Miguels & husband",
+   "kind": "W.D.",
+   "inst_date": "12 17 47",
+   "file_date": "2 11 47",
+   "file_time": "",
+   "book": "54",
+   "page": "76-7",
+   "remarks": "Lot 2 in Blk 95 Stanton"
+  },
+  {
+   "grantee": "Fred Brown et ux",
+   "grantor": "Sypulveda, et ux, Edwards",
+   "kind": "W.D.",
+   "inst_date": "12 1 47",
+   "file_date": "12 1 49",
+   "file_time": "",
+   "book": "54",
+   "page": "199",
+   "remarks": "Lot 11 Blk 56 Stanton"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTORS - Martin County, Texas. Page is hand-written with many uncertain readings; the inst_date/file_date pairings were taken from the stacked date cells and may be imperfect. Page numbers shown like 174-75 combine stacked entries. Lower half of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2266,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

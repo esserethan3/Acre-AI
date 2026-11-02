@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 450,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atlantic Richfield Co.",
+   "grantor": "Wyant, et al, J. A., Managing General Ptr.",
+   "kind": "Assign. O&G L.",
+   "inst_date": "8 19 82",
+   "file_date": "10 18 82",
+   "file_time": "",
+   "book": "221",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Wyant, J. A., Jr., In Re: Wyant Ventures, Ltd.",
+   "kind": "Appt. of Authority",
+   "inst_date": "11 19 82",
+   "file_date": "12 8 82",
+   "file_time": "",
+   "book": "222",
+   "page": "532",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Employees Transfer Corp.",
+   "grantor": "Wyckoff, et ux, John S.",
+   "kind": "W.D.",
+   "inst_date": "8 10 82",
+   "file_date": "4 20 82",
+   "file_time": "",
+   "book": "227",
+   "page": "314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyant Ventures Ltd",
+   "grantor": "Wyckoff, Joe A., Dora A.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "7 1 83",
+   "file_date": "7 5 83",
+   "file_time": "",
+   "book": "229",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. J. Ramsland, et al",
+   "grantor": "Wynn, et al, Shirley B., Attorney",
+   "kind": "Distrib. Deed",
+   "inst_date": "1 17 82",
+   "file_date": "7 19 83",
+   "file_time": "",
+   "book": "230",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. O. Blackerly, et ux",
+   "grantor": "Wyant, Jr., et al, J. A., Attorney",
+   "kind": "Release O&G",
+   "inst_date": "6 30 83",
+   "file_date": "7 28 83",
+   "file_time": "",
+   "book": "230",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver Whitener, et al",
+   "grantor": "Wynne Trust, et al, Howell Smith",
+   "kind": "Amend. of Assign. O&G L.",
+   "inst_date": "11 8 83",
+   "file_date": "5 14 84",
+   "file_time": "",
+   "book": "240",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver Whitener, et al",
+   "grantor": "Wynne Trust, et al, Howell Smith",
+   "kind": "Amend. of Assign. O&G L.",
+   "inst_date": "11 9 83",
+   "file_date": "5 14 84",
+   "file_time": "",
+   "book": "240",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. Leroy Reeves",
+   "grantor": "Wycke, et al, Joyce",
+   "kind": "O&G Mx",
+   "inst_date": "4 10 84",
+   "file_date": "5 17 84",
+   "file_time": "",
+   "book": "240",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. Leroy Reeves",
+   "grantor": "Wycke, et al, Joyce",
+   "kind": "O&G Mx",
+   "inst_date": "4 10 84",
+   "file_date": "5 17 84",
+   "file_time": "",
+   "book": "240",
+   "page": "648",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodside + Payne, Inc.",
+   "grantor": "Wulff, Frederick Bartlett",
+   "kind": "O&G Mx",
+   "inst_date": "5 12 84",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodside + Payne, Inc.",
+   "grantor": "Wulff, Emily Katherine",
+   "kind": "O&G Mx",
+   "inst_date": "3 23 84",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "186",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodside + Payne, Inc.",
+   "grantor": "Wulff, Emily Katherine",
+   "kind": "O&G Mx",
+   "inst_date": "3 23 84",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodside + Payne, Inc.",
+   "grantor": "Wulff, Emily Katherine",
+   "kind": "O&G Mx",
+   "inst_date": "3 23 84",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver Whitener, et al",
+   "grantor": "Wynne Trust, et al, Howell Smith",
+   "kind": "Amend. of Assign. O&G L.",
+   "inst_date": "11 10 83",
+   "file_date": "6 25 84",
+   "file_time": "",
+   "book": "242",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanzy Petroleum Corp.",
+   "grantor": "Wynne Trust, et al, Howell Smith",
+   "kind": "Ratif. of Easm. Lease",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 67, Direct General Index to Deeds, Martin County, Texas. Grantor names Wy-/Wu- range. Handwriting is hard to read, so several names and kinds are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1749,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fch1FgRJU8fAhKNTckiXW8"
+ },
+ "read": "2026-10-15 05:15"
+}

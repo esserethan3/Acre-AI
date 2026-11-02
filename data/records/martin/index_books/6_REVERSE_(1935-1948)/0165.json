@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 165,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hunkel, Ervin",
+   "grantor": "A. C. Steanbrehey",
+   "kind": "W.D.",
+   "inst_date": "May 14 1936",
+   "file_date": "June 11 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "174",
+   "remarks": "Part 11 - Ikadd"
+  },
+  {
+   "grantee": "Kreps, W. E.",
+   "grantor": "R. L. Cook",
+   "kind": "Mineral D.",
+   "inst_date": "1 31 38",
+   "file_date": "1 31 38",
+   "file_time": "",
+   "book": "43",
+   "page": "101-21",
+   "remarks": "NW 1/4 of Sec. 40 Blk 35 T2p 1n. See Record"
+  },
+  {
+   "grantee": "Kydd, Anna Mae et al",
+   "grantor": "George Kydd",
+   "kind": "Deed",
+   "inst_date": "12 4 42",
+   "file_date": "12 14 42",
+   "file_time": "",
+   "book": "48",
+   "page": "195",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Kuhn, Elizabeth C.",
+   "grantor": "Mary Mack Butrum etal",
+   "kind": "Q/C Deed",
+   "inst_date": "4 26 45",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "126-7",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTEES - Martin County, Texas, page 27. Printed by The Dorsey Co., Dallas. In the Kreps row the kind was written as 'Mineral D.' with an earlier 'W.D.' struck through, so I used the corrected entry. Each row has two dates, but the instrument and filing dates sit on staggered lines and the pairing is uncertain. The grantor name in row 1 is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 579,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

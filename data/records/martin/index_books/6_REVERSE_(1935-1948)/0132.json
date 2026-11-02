@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 132,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henson, F W",
+   "grantor": "Chas Eppersol",
+   "kind": "QCD",
+   "inst_date": "Feb 4 1936",
+   "file_date": "Feb 4 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "498",
+   "remarks": "Bek 15 - all N.W. 1/4 Sec 19-35-1S"
+  },
+  {
+   "grantee": "Henson, R L",
+   "grantor": "J E B Boone et al",
+   "kind": "Rel",
+   "inst_date": "Jan 2 1937",
+   "file_date": "Jan 13 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "428",
+   "remarks": "E1/2 48 W1/2 24-34-1S"
+  },
+  {
+   "grantee": "Henson, F W",
+   "grantor": "J E B Boone et al",
+   "kind": "Rel",
+   "inst_date": "Jan 2 1937",
+   "file_date": "Jan 16 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "440",
+   "remarks": "NW1/4 of SW1/4 19-35-1S"
+  },
+  {
+   "grantee": "Henson, F W",
+   "grantor": "J E B Boone et al",
+   "kind": "Rel",
+   "inst_date": "Jan 2 1937",
+   "file_date": "Jan 16 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "440",
+   "remarks": "N1/2 E Sec 24 36-1S"
+  },
+  {
+   "grantee": "Henderson, Mrs M E",
+   "grantor": "A J Franklin",
+   "kind": "W D",
+   "inst_date": "Feb 15 1937",
+   "file_date": "Feb 16 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "510",
+   "remarks": "N1/2 Sec 27 B35-2N"
+  },
+  {
+   "grantee": "Henderson, Mrs M E",
+   "grantor": "Wess A Henderson et al",
+   "kind": "QCD",
+   "inst_date": "Feb 6 1937",
+   "file_date": "Feb 16 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "511",
+   "remarks": "N1/2 Sec 27 Blk 35-2-N"
+  },
+  {
+   "grantee": "Henderson, Teddie",
+   "grantor": "Mrs M E Henderson",
+   "kind": "QCD",
+   "inst_date": "Feb 16 1937",
+   "file_date": "Feb 26 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "552",
+   "remarks": "W1/2 Sec 36 B & C"
+  }
+ ],
+ "notes": "Partial transcription only; the page has many more entries not transcribed. Crossed-out line: 'Herrington F.W.' (Nicholas Mueller, W D, 40 490) omitted. Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas, page 3.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 871,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

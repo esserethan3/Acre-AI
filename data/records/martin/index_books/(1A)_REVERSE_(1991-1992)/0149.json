@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 149,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lendrum, John J, III",
+   "grantor": "HCNB Texas Nat'l Bank",
+   "kind": "Rl. Lien",
+   "inst_date": "3 6 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lingo, et al, Ann D.",
+   "grantor": "Ann D. Lingo, fka Ann Graham Chandler, Indep Co-Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "5 23 91",
+   "file_date": "7 1 91",
+   "file_time": "",
+   "book": "7",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lingo, et al, Ann D.",
+   "grantor": "Ann D. Lingo, fka Ann Graham Chandler, Indep Co-Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "5 23 91",
+   "file_date": "7 1 91",
+   "file_time": "",
+   "book": "7",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lippett, Phyllis E, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Exemplified Probate Proceedings",
+   "inst_date": "10 29 91",
+   "file_date": "1 6 92",
+   "file_time": "",
+   "book": "13",
+   "page": "396",
+   "remarks": "See Record; Copy"
+  },
+  {
+   "grantee": "Lippett, Gordon L, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Exemplified Probate Proceedings",
+   "inst_date": "10 29 91",
+   "file_date": "1 6 92",
+   "file_time": "",
+   "book": "13",
+   "page": "419",
+   "remarks": "See Record; Copy"
+  },
+  {
+   "grantee": "Lemon, Helen",
+   "grantor": "Autry Stephens",
+   "kind": "Rel. Assum. Ded. Pay.",
+   "inst_date": "2 14 92",
+   "file_date": "3 6 92",
+   "file_time": "",
+   "book": "15",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lemon, et al, James Clay",
+   "grantor": "James Clay Lemon, et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "5 8 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lemon, et al, William Lee M.D.",
+   "grantor": "William Lee Lemon M.D., et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "5 21 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "591",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7 of Reverse General Index to Official Public Records, Martin County, Texas. Remaining lines are blank. The 'Description of Land' column holds 'See Record'. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 964,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

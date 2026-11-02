@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 113,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Grace L. Woodward, et al",
+   "grantor": "Fasken, David",
+   "kind": "Release O&G L",
+   "inst_date": "3 14 74",
+   "file_date": "4 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Earl Wilson, et al",
+   "grantor": "Fasken, et al, Murray",
+   "kind": "Strip & agree.",
+   "inst_date": "12 19 74",
+   "file_date": "12 24 74",
+   "file_time": "",
+   "book": "159",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank B. Jones Jr. Indiv & Trustee, Atty-in-fact, et al",
+   "grantor": "Fasken, David",
+   "kind": "Release",
+   "inst_date": "2 10 75",
+   "file_date": "2 28 75",
+   "file_time": "",
+   "book": "160",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grace L. Woodward, et al",
+   "grantor": "Fasken, David",
+   "kind": "Sol. O&G Lse",
+   "inst_date": "3 13 75",
+   "file_date": "3 21 75",
+   "file_time": "",
+   "book": "160",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert C. Hoger, et ux",
+   "grantor": "Fasken, David",
+   "kind": "Release",
+   "inst_date": "5 13 75",
+   "file_date": "5 28 75",
+   "file_time": "",
+   "book": "161",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. Durward Schmidt",
+   "grantor": "Fasken, et al, David",
+   "kind": "Release O&G L",
+   "inst_date": "9 5 74",
+   "file_date": "7 10 75",
+   "file_time": "",
+   "book": "162",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig F. Swoboda, Trustee",
+   "grantor": "Farner, Kay S.",
+   "kind": "Assign",
+   "inst_date": "6 12 75",
+   "file_date": "8 28 75",
+   "file_time": "",
+   "book": "162",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John W. LeSassier",
+   "grantor": "Fasken, David",
+   "kind": "Assign O.R.",
+   "inst_date": "5 18 76",
+   "file_date": "5 27 76",
+   "file_time": "",
+   "book": "167",
+   "page": "823",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louise Schmidt, Indiv & Ind. Exec., et al",
+   "grantor": "Fasken, David",
+   "kind": "Release O&G Mtg",
+   "inst_date": "5 24 77",
+   "file_date": "6 17 77",
+   "file_time": "",
+   "book": "174",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John W. LeSassier",
+   "grantor": "Fasken, David",
+   "kind": "Assign OR",
+   "inst_date": "12 21 77",
+   "file_date": "1 11 78",
+   "file_time": "",
+   "book": "177",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irma Lee Moore",
+   "grantor": "Fasken, David",
+   "kind": "Release O&G Mtg",
+   "inst_date": "11 2 78",
+   "file_date": "11 29 78",
+   "file_time": "",
+   "book": "182",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing Inc.",
+   "grantor": "Fasken, et al, Murray",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing Inc.",
+   "grantor": "Farish, et al, C. Webb, Partner",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing Inc.",
+   "grantor": "Fasken, et al, Murray",
+   "kind": "Partial Assign",
+   "inst_date": "10 19 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "755",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 15 of Direct General Index to Deeds, Martin County, Texas. Columns: Grantor (surname, given name), Grantee, Description of Land, No. of Acres, Kind of Instrument, dates. The 'See Record' entries are in the Description column and are captured in remarks. No hour/min filing columns are present. Handwritten; some words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1492,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

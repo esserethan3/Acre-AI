@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 247,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mauzy, Greg dba M&M Oil Co.",
+   "grantor": "NCNB Texas Nat'l Bank",
+   "kind": "Rel of Lien",
+   "inst_date": "9 25 90",
+   "file_date": "10 2 90",
+   "file_time": "",
+   "book": "323",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign of O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "10 30 90",
+   "file_time": "",
+   "book": "324",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign of O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "10 30 90",
+   "file_time": "",
+   "book": "324",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign of O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "10 30 90",
+   "file_time": "",
+   "book": "324",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign of O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "10 30 90",
+   "file_time": "",
+   "book": "324",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign of O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "10 30 90",
+   "file_time": "",
+   "book": "324",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell, Lynn Parsley, Trust, et al",
+   "grantor": "West Texas Working Int II General Partnership, et al",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "11 5 90",
+   "file_time": "",
+   "book": "324",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell, Lynn Parsley, Trust, et al",
+   "grantor": "West Texas Working Int II General Partnership, et al",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "11 5 90",
+   "file_time": "",
+   "book": "324",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, fbo Lynn Parsley",
+   "grantor": "Parker & Parsley 89-B, LP & GP, et al",
+   "kind": "Part Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "11 14 90",
+   "file_time": "",
+   "book": "324",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, fbo Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "11 14 90",
+   "file_time": "",
+   "book": "324",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, fbo Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "11 15 90",
+   "file_time": "",
+   "book": "324",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell Trust, et al, fbo Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "11 15 90",
+   "file_time": "",
+   "book": "324",
+   "page": "458",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell, Trust, et al, Lynn Parsley",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "11 21 90",
+   "file_time": "",
+   "book": "324",
+   "page": "588",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25 at top left. Heading 'Reverse General Index to Deeds \u2014 Martin County, Texas'. Description of land column reads 'See Record' on each line (placed in remarks). Index tab marks on the right edge. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1594,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

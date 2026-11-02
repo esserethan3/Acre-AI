@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 335,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "York, R. L.",
+   "grantor": "W. O. Rasco, et al",
+   "kind": "Oil & ML",
+   "inst_date": "3 7 49",
+   "file_date": "3 17 49",
+   "file_time": "",
+   "book": "15",
+   "page": "627",
+   "remarks": "S/2 Sec. 19, B-38, T-1N"
+  },
+  {
+   "grantee": "York, R. L.",
+   "grantor": "Rollie Sloan",
+   "kind": "Oil & ML",
+   "inst_date": "3 7 49",
+   "file_date": "3 17 49",
+   "file_time": "",
+   "book": "15",
+   "page": "631",
+   "remarks": "S/2 Sec. 19, B-38, T-1N"
+  },
+  {
+   "grantee": "York, R. L.",
+   "grantor": "Bryant Heatley, et ux",
+   "kind": "Oil & ML",
+   "inst_date": "3 7 49",
+   "file_date": "3 24 49",
+   "file_time": "",
+   "book": "16",
+   "page": "46",
+   "remarks": "S/2 Sec. 19, B-38, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Youngblood, L. B.",
+   "grantor": "R. L. Foree",
+   "kind": "Assign Oil Lse",
+   "inst_date": "5 14 49",
+   "file_date": "6 22 49",
+   "file_time": "",
+   "book": "16",
+   "page": "390",
+   "remarks": "NE/4 Sec 45, Blk 6, Univ Ld; 160 acres"
+  },
+  {
+   "grantee": "Youngblood, L. B.",
+   "grantor": "R. L. Foree",
+   "kind": "Assign Oil Lse",
+   "inst_date": "5 14 49",
+   "file_date": "6 22 49",
+   "file_time": "",
+   "book": "16",
+   "page": "391",
+   "remarks": "SE/4 Sec 44, Blk 6, Univ Ld; 160 acres"
+  },
+  {
+   "grantee": "Young, Emma Suton",
+   "grantor": "B. D. Buckley",
+   "kind": "Assign",
+   "inst_date": "4 3 50",
+   "file_date": "5 1 50",
+   "file_time": "",
+   "book": "18",
+   "page": "188",
+   "remarks": "E/2 of NW/4 Sec 50, B-A, B&C Sur.; 80 acres"
+  },
+  {
+   "grantee": "York and Harper, Inc.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Roy D.",
+   "inst_date": "9 21 50",
+   "file_date": "9 30 50",
+   "file_time": "",
+   "book": "59",
+   "page": "286",
+   "remarks": "Sec 44, B-37, T-1N; 1314 acres"
+  },
+  {
+   "grantee": "York and Harper, Inc.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Roy D.",
+   "inst_date": "9 29 50",
+   "file_date": "10 11 50",
+   "file_time": "",
+   "book": "59",
+   "page": "340",
+   "remarks": "W/2, Sec 41, B-37, T-1N"
+  },
+  {
+   "grantee": "Young, Emma",
+   "grantor": "Willie Harper, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 6 50",
+   "file_date": "1 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "71",
+   "remarks": "Lot 8, B-94, Stanton"
+  }
+ ],
+ "notes": "Page 73, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames York/Young/Youngblood. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1073,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

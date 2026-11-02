@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 341,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Orr, Henry",
+   "grantor": "H. T. Green",
+   "kind": "W.D.",
+   "inst_date": "Nov 24 28",
+   "file_date": "Jan 29 29",
+   "file_time": "4 PM",
+   "book": "21",
+   "page": "587",
+   "remarks": "NE1/4 Sec 39 Blk 37 T-4-N"
+  },
+  {
+   "grantee": "O'Connor, T. P.",
+   "grantor": "John B. Lewis, et ux",
+   "kind": "W.D.",
+   "inst_date": "Jan 12 29",
+   "file_date": "Jan 18 29",
+   "file_time": "1 30 PM",
+   "book": "31",
+   "page": "474-5",
+   "remarks": "Lots 7-8-9-10-11-12-89"
+  },
+  {
+   "grantee": "Orr, Henry",
+   "grantor": "Paul K. Jones",
+   "kind": "Q C D",
+   "inst_date": "May 29 30",
+   "file_date": "June 18 30",
+   "file_time": "3 PM",
+   "book": "34",
+   "page": "79-80",
+   "remarks": "Lot 9 Blk 83 Stanton, Lot 2 Blk 92"
+  },
+  {
+   "grantee": "Orson, Dellie T.",
+   "grantor": "Frank Orson",
+   "kind": "W D",
+   "inst_date": "July 5 30",
+   "file_date": "Sept 19 30",
+   "file_time": "5 PM",
+   "book": "21",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oneal, J. T.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "Sept 5 30",
+   "file_date": "Sept 25 30",
+   "file_time": "10 01 AM",
+   "book": "34",
+   "page": "225",
+   "remarks": "NE1/4 Sec 34-35-2N"
+  },
+  {
+   "grantee": "Orr, Henry",
+   "grantor": "Mrs Bessie Reeves Fuim",
+   "kind": "Rel & L",
+   "inst_date": "Jun 8 1931",
+   "file_date": "Feb 6 31",
+   "file_time": "6 01 PM",
+   "book": "34",
+   "page": "577",
+   "remarks": "Lot 1 Blk 19 Stanton"
+  },
+  {
+   "grantee": "Orson, Francis",
+   "grantor": "Dollie T Orson et vir",
+   "kind": "W D",
+   "inst_date": "Nov 5 30",
+   "file_date": "Apr 28 32",
+   "file_time": "4 PM",
+   "book": "35",
+   "page": "594-5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ory, J. F.",
+   "grantor": "Lee Eubanks et ux",
+   "kind": "W D",
+   "inst_date": "Mar 18 33",
+   "file_date": "Oct 26 33",
+   "file_time": "1 PM",
+   "book": "36",
+   "page": "602-4",
+   "remarks": "SE1/4 Sec 8-36-1S"
+  },
+  {
+   "grantee": "Oneal, Mary M.",
+   "grantor": "W C McClane Co",
+   "kind": "Rel & L",
+   "inst_date": "Nov 15 30",
+   "file_date": "Nov 15 33",
+   "file_time": "1 PM",
+   "book": "36",
+   "page": "637",
+   "remarks": "Pt Sec 14-36-1S"
+  },
+  {
+   "grantee": "Oneal, G. E.",
+   "grantor": "Fidelity & Columbia Tr Co",
+   "kind": "Rel & L",
+   "inst_date": "June 26 28",
+   "file_date": "Feb 13 34",
+   "file_time": "9 10 AM",
+   "book": "37",
+   "page": "217-8",
+   "remarks": "NE1/4 15-36-1N"
+  },
+  {
+   "grantee": "Ory, J. F.",
+   "grantor": "J. R. Vance",
+   "kind": "Ext. Lien",
+   "inst_date": "Jan 9 34",
+   "file_date": "Aug 21 34",
+   "file_time": "10 01 AM",
+   "book": "38",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olguin, Francisco",
+   "grantor": "Joe Equimones",
+   "kind": "W D",
+   "inst_date": "Jan 31 29",
+   "file_date": "Nov 17 34",
+   "file_time": "8 04 AM",
+   "book": "38",
+   "page": "164",
+   "remarks": "Lots 4 Blk 95"
+  },
+  {
+   "grantee": "Orson, Frank",
+   "grantor": "Fidelity Union Life Ins Co",
+   "kind": "Rel of Judg",
+   "inst_date": "Dec 17 34",
+   "file_date": "Dec 18 34",
+   "file_time": "1 PM",
+   "book": "38",
+   "page": "230-31",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ogden, Robert",
+   "grantor": "E. Dick Slaughter",
+   "kind": "Deed (certified copy)",
+   "inst_date": "June 1 35",
+   "file_date": "Sept 16 35",
+   "file_time": "9 03 AM",
+   "book": "39",
+   "page": "64-66",
+   "remarks": "\""
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Reverse (grantee listed first, so indexed by grantee). Some cells are hard to read, and the last row's kind and remarks are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 1594,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

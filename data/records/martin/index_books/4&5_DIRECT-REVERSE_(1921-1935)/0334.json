@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 334,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Nelson, J. A. et al",
+   "grantee": "A L. Nelson",
+   "kind": "W D",
+   "remarks": "N/2 Sec 47-B&C.",
+   "inst_date": "Jan 27 32",
+   "file_date": "Mar 8 32",
+   "file_time": "9 am",
+   "book": "35",
+   "page": "524"
+  },
+  {
+   "grantor": "Norton, The Properties",
+   "grantee": "Edmond Tom",
+   "kind": "Rel & L",
+   "remarks": "S/2 19-36-2N",
+   "inst_date": "Mar 29 32",
+   "file_date": "Apr 12 32",
+   "file_time": "10:32 am",
+   "book": "35",
+   "page": "572-3"
+  },
+  {
+   "grantor": "Norton, The Properties",
+   "grantee": "W Otha Jones",
+   "kind": "Rel & L",
+   "remarks": "SW1/4-43-36-2",
+   "inst_date": "Apr 4 1932",
+   "file_date": "May 4 32",
+   "file_time": "4 pm",
+   "book": "35",
+   "page": "596-7"
+  },
+  {
+   "grantor": "Norton, The Properties",
+   "grantee": "W. Otha Jones",
+   "kind": "Rel & L",
+   "remarks": "NW1/4-43-36-2N",
+   "inst_date": "Apr 4 1932",
+   "file_date": "May 4 32",
+   "file_time": "4:01 pm",
+   "book": "35",
+   "page": "598-9"
+  },
+  {
+   "grantor": "Nibleit, J. C. et ux",
+   "grantee": "C. D. White et al",
+   "kind": "W D",
+   "remarks": "Lot-7-Blk 11 Ackerly",
+   "inst_date": "May 9 29",
+   "file_date": "July 1 32",
+   "file_time": "1:02 pm",
+   "book": "36",
+   "page": "27-8"
+  },
+  {
+   "grantor": "Norton, Geo. W. III et al",
+   "grantee": "The Norton Properties",
+   "kind": "Dec of Trust",
+   "remarks": "See Record",
+   "inst_date": "May 2 27",
+   "file_date": "Aug 20 32",
+   "file_time": "10:30 am",
+   "book": "36",
+   "page": "60-64"
+  },
+  {
+   "grantor": "Norton, Geo W. III",
+   "grantee": "F. J. Stubblefield",
+   "kind": "Rel & L",
+   "remarks": "W/2 23-36-2N",
+   "inst_date": "Dec 3 32",
+   "file_date": "Dec 22 32",
+   "file_time": "10:10 am",
+   "book": "36",
+   "page": "207-8"
+  },
+  {
+   "grantor": "Norton, Geo W.",
+   "grantee": "F W Standifer",
+   "kind": "Rel & L",
+   "remarks": "W1/2 Sec 5-38-2N",
+   "inst_date": "Sept 12 33",
+   "file_date": "Sept 18 33",
+   "file_time": "6 pm",
+   "book": "36",
+   "page": "571"
+  },
+  {
+   "grantor": "Nolen, A. L. by J. T. Bell",
+   "grantee": "Francisco Escobedo",
+   "kind": "W D",
+   "remarks": "Lot-4-5-B 57 Stanton",
+   "inst_date": "Apr 7 33",
+   "file_date": "Nov 8 33",
+   "file_time": "8 am",
+   "book": "27",
+   "page": "630"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "W. L. Cook",
+   "kind": "Rel & L",
+   "remarks": "NE1/4 Sec 37-35-1N",
+   "inst_date": "Dec 27 33",
+   "file_date": "Jan 9 34",
+   "file_time": "11 am",
+   "book": "37",
+   "page": "117-8"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "Federal Land Bk",
+   "kind": "Tr & Assn",
+   "remarks": "N1/2 37-35-2N",
+   "inst_date": "Feb 17 34",
+   "file_date": "Feb 22 34",
+   "file_time": "11 am",
+   "book": "37",
+   "page": "245-7"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "Land Bk Comr",
+   "kind": "Tr & Assn",
+   "remarks": "See Rec",
+   "inst_date": "Mar 29 34",
+   "file_date": "Apr 2 34",
+   "file_time": "8 am",
+   "book": "37",
+   "page": "398-9"
+  },
+  {
+   "grantor": "Nelson J. A.",
+   "grantee": "Public",
+   "kind": "Affid",
+   "remarks": "N1/2 47-B&C",
+   "inst_date": "Mar 19 34",
+   "file_date": "June 27 34",
+   "file_time": "8:01 am",
+   "book": "37",
+   "page": "552-3"
+  },
+  {
+   "grantor": "Nelson Allen L.",
+   "grantee": "Public",
+   "kind": "Homestead",
+   "remarks": "See Rec",
+   "inst_date": "June 19 34",
+   "file_date": "June 27 34",
+   "file_time": "8:04 am",
+   "book": "37",
+   "page": "553"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "Land Bank Comr",
+   "kind": "Tr & assn",
+   "remarks": "NW1/4 Sec 7-36-2N",
+   "inst_date": "Sept 5 34",
+   "file_date": "Sept 14 34",
+   "file_time": "11 am",
+   "book": "38",
+   "page": "40-41"
+  },
+  {
+   "grantor": "Neveau, G. F.",
+   "grantee": "C. C. Slaughter",
+   "kind": "W.D.",
+   "remarks": "See Record",
+   "inst_date": "Jan 16 33",
+   "file_date": "Dec 6 34",
+   "file_time": "9:30 am",
+   "book": "38",
+   "page": "190-1"
+  },
+  {
+   "grantor": "Nichols, Mrs. Myrtle",
+   "grantee": "Walter Nichols",
+   "kind": "W D",
+   "remarks": "See Record",
+   "inst_date": "Jan 21 35",
+   "file_date": "Jan 22 35",
+   "file_time": "10:20 am",
+   "book": "38",
+   "page": "298-9"
+  },
+  {
+   "grantor": "Norton, The Properties",
+   "grantee": "J. W. Meek",
+   "kind": "Rel & L",
+   "remarks": "W/2 25-35-2N",
+   "inst_date": "Mar 16 35",
+   "file_date": "Mar 21 35",
+   "file_time": "9 am",
+   "book": "38",
+   "page": "445"
+  },
+  {
+   "grantor": "Nichols, Mrs. Myrtle Guardian",
+   "grantee": "G. I. Madison",
+   "kind": "Guardian Deed",
+   "remarks": "See Rec",
+   "inst_date": "Oct 29 35",
+   "file_date": "Nov 8 35",
+   "file_time": "11 am",
+   "book": "39",
+   "page": "161-4"
+  },
+  {
+   "grantor": "Nichols, Mrs. Myrtle et al",
+   "grantee": "G. I. Madison",
+   "kind": "W D",
+   "remarks": "See Rec",
+   "inst_date": "Oct 29 35",
+   "file_date": "Nov 8 35",
+   "file_time": "11:01 am",
+   "book": "39",
+   "page": "164-6"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Rows below the last entry are blank. In row 6 the page '50-64' appears with '50' overwritten/struck, read as 60-64.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 2207,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

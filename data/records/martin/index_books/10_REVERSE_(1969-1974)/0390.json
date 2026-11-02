@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 390,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Teutsch, Floyd G.",
+   "grantor": "Dale C. Stokes",
+   "kind": "Revoking Power of Atty",
+   "inst_date": "4 29 69",
+   "file_date": "5 1 69",
+   "file_time": "",
+   "book": "119",
+   "page": "545",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Terry, et al, W. H., Jr., Trustee",
+   "grantor": "Nettie Millhollon Educational Trust Estate",
+   "kind": "Amended Desig of Trustee",
+   "inst_date": "5 6 69",
+   "file_date": "5 9 69",
+   "file_time": "",
+   "book": "120",
+   "page": "56",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 31. The page has only two entries and the rest is blank. The grantee surnames and the kind-of-instrument wording are hard to read; 'Teutsch' and 'Terry' are best guesses, and the second kind is read as 'Amended Desig of Trustee'. The grantor on row 2 has 'Nettie Millhollon' written small above 'Educational Trust Estate'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 393,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

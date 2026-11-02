@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 143,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goff, Jr., Ralph",
+   "grantor": "L. R. Cobb",
+   "kind": "Roy. D.",
+   "inst_date": "1 20 52",
+   "file_date": "2 4 52",
+   "file_time": "",
+   "book": "65",
+   "page": "203",
+   "remarks": "Sec 16, B-38, T-1N; 65 acres"
+  },
+  {
+   "grantee": "Goff, Jr., Ralph",
+   "grantor": "L. R. Cobb",
+   "kind": "Roy. D.",
+   "inst_date": "1 20 52",
+   "file_date": "2 4 52",
+   "file_time": "",
+   "book": "65",
+   "page": "205",
+   "remarks": "Sec 17, B-38, T-1N; 65 acres"
+  },
+  {
+   "grantee": "Gonzales, Rafael",
+   "grantor": "Pascual R. Gonzales",
+   "kind": "W.D.",
+   "inst_date": "3 25 52",
+   "file_date": "3 26 52",
+   "file_time": "",
+   "book": "65",
+   "page": "455",
+   "remarks": "Lot 9, B-78, Stanton, w/80 ft off"
+  },
+  {
+   "grantee": "Gonzales, Fermin",
+   "grantor": "Pascual R. Gonzales",
+   "kind": "W.D.",
+   "inst_date": "3 25 52",
+   "file_date": "4 16 52",
+   "file_time": "",
+   "book": "66",
+   "page": "77",
+   "remarks": "Lots 1 & 2, B-97 & w/80 ft Lots 10 & 11, B-98 Stanton"
+  },
+  {
+   "grantee": "Gober, Olin B.",
+   "grantor": "Bell Investments Co.",
+   "kind": "Roy. D.",
+   "inst_date": "2 13 52",
+   "file_date": "6 24 58",
+   "file_time": "",
+   "book": "64",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, Jesse",
+   "grantor": "Rev. Laurence J. Fitzpatrick",
+   "kind": "W.D.",
+   "inst_date": "7 19 56",
+   "file_date": "7 28 56",
+   "file_time": "",
+   "book": "74",
+   "page": "288",
+   "remarks": "Lot 12, B-86, orig. town"
+  },
+  {
+   "grantee": "Gonzales, et ux, Juan",
+   "grantor": "Rev. Laurence J. Fitzpatrick",
+   "kind": "W.D.",
+   "inst_date": "5 31 58",
+   "file_date": "6 24 58",
+   "file_time": "",
+   "book": "77",
+   "page": "271",
+   "remarks": "Lot 10, B-68, orig. town"
+  },
+  {
+   "grantee": "Goff et al, R. N.",
+   "grantor": "Herman Brown",
+   "kind": "Assign. of overriding Royalty",
+   "inst_date": "6 10 59",
+   "file_date": "6 19 59",
+   "file_time": "",
+   "book": "80",
+   "page": "118",
+   "remarks": "W 1/2 league 253, E 1/4 league 254, Ward Co. Lds, 3,386.2 acres"
+  },
+  {
+   "grantee": "Gomillion, Jessie D.",
+   "grantor": "Stanley B. Shaeffer",
+   "kind": "Roy. D.",
+   "inst_date": "9 7 61",
+   "file_date": "7 11 61",
+   "file_time": "",
+   "book": "85",
+   "page": "399",
+   "remarks": "S 130 ac. of SE 1/4 & W 30 ac. of NE 1/4 Sec 19, B-36, T-1N"
+  }
+ ],
+ "notes": "Page 41 of Reverse General Index to Deeds, Martin County, Texas. One line (Glynn, et ux, George J. / Midland Nat'l Bank, Rel. Lien, 6 11 59, filed 6 19 59, MML 4 148) is struck through and marked Error, so it is omitted. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1179,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

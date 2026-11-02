@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 340,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sanders, et al, Ella Grace Trust",
+   "grantor": "Clarence W. Sanders aka C. W. Sanders",
+   "kind": "Royalty assgn",
+   "inst_date": "12 15 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "25",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 3 at top left. Only one line is filled in; the rest are blank. The grantee text is partly unclear: 'Sanders, et al' in the surname column, and the given name reads 'Ella Grace' with 'Trust' written above it, possibly 'Trustee'. The description column reads 'See Record'. The kind of instrument is hard to read and may be 'Royalty assgn'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 281,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XsKjstERsL2aCfBMtmqonL"
+ },
+ "read": "2026-10-15 14:21"
+}

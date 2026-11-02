@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 331,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pallick, Jack, Indiv & Ind'l Exec",
+   "grantor": "J. W. Heidelberg, Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "2 25 82",
+   "file_date": "4 14 82",
+   "file_time": "",
+   "book": "215",
+   "page": "804",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Bonnie Belle",
+   "grantor": "Exxon Corp, by A-I-F, et al",
+   "kind": "Rel of Lease",
+   "inst_date": "4 21 82",
+   "file_date": "4 29 82",
+   "file_time": "",
+   "book": "216",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pallick, et al, Jack",
+   "grantor": "Lee Bell, et al",
+   "kind": "W.D.",
+   "inst_date": "6 9 82",
+   "file_date": "6 11 82",
+   "file_time": "",
+   "book": "217",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "?, et al, David Paul",
+   "grantor": "Vada Lee Pace Taylor",
+   "kind": "Mineral Deed",
+   "inst_date": "8 6 82",
+   "file_date": "9 22 82",
+   "file_time": "",
+   "book": "220",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Sandra",
+   "grantor": "Discovery Operating Inc",
+   "kind": "Assign",
+   "inst_date": "9 28 82",
+   "file_date": "10 7 82",
+   "file_time": "",
+   "book": "221",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Sandra",
+   "grantor": "Discovery Operating Inc",
+   "kind": "Assign",
+   "inst_date": "12 8 82",
+   "file_date": "12 21 82",
+   "file_time": "",
+   "book": "223",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padgett, Mary Alice David",
+   "grantor": "In Re: Est of",
+   "kind": "Certified copy of Last Will & Testament",
+   "inst_date": "1 6 83",
+   "file_date": "1 11 83",
+   "file_time": "",
+   "book": "223",
+   "page": "708",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pallick, Jack",
+   "grantor": "B. G. Milner, Sr. et ux",
+   "kind": "W.D.",
+   "inst_date": "1 20 83",
+   "file_date": "1 18 83",
+   "file_time": "",
+   "book": "225",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pallick, Jack",
+   "grantor": "Jim Moroney",
+   "kind": "Limited Power of Atty",
+   "inst_date": "3 14 83",
+   "file_date": "3 24 83",
+   "file_time": "",
+   "book": "226",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Sandra",
+   "grantor": "Discovery Operating Inc",
+   "kind": "Assign",
+   "inst_date": "6 8 83",
+   "file_date": "6 13 83",
+   "file_time": "",
+   "book": "228",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Sandra",
+   "grantor": "Discovery Operating Inc",
+   "kind": "Assign",
+   "inst_date": "6 15 83",
+   "file_date": "6 28 83",
+   "file_time": "",
+   "book": "229",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Sandra",
+   "grantor": "Discovery Operating, Inc",
+   "kind": "Assign",
+   "inst_date": "5 10 83",
+   "file_date": "8 30 83",
+   "file_time": "",
+   "book": "231",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Sandra",
+   "grantor": "Discovery Operating Inc",
+   "kind": "Assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Sandra",
+   "grantor": "Discovery Operating, Inc",
+   "kind": "Assign",
+   "inst_date": "1 26 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, et al, Paul Blake",
+   "grantor": "Lynn D. Durham, Trustee, et al",
+   "kind": "Termination of O&G & casinghead Gas Pooling agreed Design Unit",
+   "inst_date": "5 7 84",
+   "file_date": "5 11 84",
+   "file_time": "",
+   "book": "240",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padilla, et ux, Richard",
+   "grantor": "Joe T. Rivas, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 15 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, et al, Teri Nell",
+   "grantor": "Roy Phemister et ux",
+   "kind": "W.D.",
+   "inst_date": "6 4 84",
+   "file_date": "6 6 84",
+   "file_time": "",
+   "book": "241",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, et al, Fred",
+   "grantor": "Roy Phemister et ux",
+   "kind": "W.D.",
+   "inst_date": "6 4 84",
+   "file_date": "6 6 84",
+   "file_time": "",
+   "book": "241",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, et al, Betty",
+   "grantor": "Roy Phemister et ux",
+   "kind": "W.D.",
+   "inst_date": "6 4 84",
+   "file_date": "6 6 84",
+   "file_time": "",
+   "book": "241",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pagan, et al, Katheryn Jo",
+   "grantor": "Grover M. Springer, et al",
+   "kind": "Partition Deed & Conveyance",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "242",
+   "page": "785",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 67 of Reverse General Index to Deeds, Martin County, Texas. Description of land column reads 'See Record' on each line (placed in remarks). Acres column blank. Filing time not recorded. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2038,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 222,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Keon Bredget- T.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "June 11 1921",
+   "file_date": "July 30 1921",
+   "file_time": "2:41 PM",
+   "book": "2",
+   "page": "410",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "King M. A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "June 11 1921",
+   "file_date": "July 30 1921",
+   "file_time": "2:59 PM",
+   "book": "2",
+   "page": "429",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kleckley J. M.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "June 11 1921",
+   "file_date": "July 30 1921",
+   "file_time": "3:22 PM",
+   "book": "2",
+   "page": "457",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kirsch Otto P.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "June 13 1921",
+   "file_date": "July 30 1921",
+   "file_time": "3:27 PM",
+   "book": "2",
+   "page": "456",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kendall Thelma L.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 31 1921",
+   "file_date": "Sept 3 1921",
+   "file_time": "8:00 AM",
+   "book": "2",
+   "page": "494",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Klump Alex J.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "July 14 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:12 PM",
+   "book": "2",
+   "page": "520",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kump Chas F.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "July 14 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2:12 PM",
+   "book": "2",
+   "page": "579",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kelly Michael J.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "July 14 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2:45 PM",
+   "book": "2",
+   "page": "612",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Krsek August",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 13 1921",
+   "file_date": "Dec 5 1921",
+   "file_time": "10:05 AM",
+   "book": "2",
+   "page": "635",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kemmler Robert E.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 27 1921",
+   "file_date": "Oct 31 1921",
+   "file_time": "8:13 AM",
+   "book": "2",
+   "page": "638",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kidney Mrs Rose A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 19 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:46 AM",
+   "book": "3",
+   "page": "35",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kershaw W.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:55 AM",
+   "book": "3",
+   "page": "41",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Klopp C. H.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:03 AM",
+   "book": "3",
+   "page": "53",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Kelly A. A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:23 AM",
+   "book": "3",
+   "page": "73",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "King F. A.",
+   "grantor": "J. E. McLeod",
+   "kind": "W.D.",
+   "inst_date": "Nov 19",
+   "file_date": "Nov 19",
+   "file_time": "4:30",
+   "book": "15",
+   "page": "619",
+   "remarks": "Lot No. 3 Blk 42 Stanton"
+  },
+  {
+   "grantee": "Kadelli W. A. et al",
+   "grantor": "T. S. Haynie",
+   "kind": "Q.C.D.",
+   "inst_date": "Sept 21 1922",
+   "file_date": "Sept 21 1922",
+   "file_time": "5:05",
+   "book": "19",
+   "page": "538",
+   "remarks": "Lot 8 Blk 17 Stanton"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Columns on page are Grantee then Grantor. Year of many filing dates and times' AM/PM are inferred from ditto marks; some years are blank on the page. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1807,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

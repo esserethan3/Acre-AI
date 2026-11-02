@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 149,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Glasscock, R.E.",
+   "kind": "Assgn. O&G L",
+   "inst_date": "5 22 84",
+   "file_date": "7 10 84",
+   "file_time": "",
+   "book": "242",
+   "page": "474",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Glasscock, R.E.",
+   "kind": "Assgn. O&G L",
+   "inst_date": "6 4 84",
+   "file_date": "7 10 84",
+   "file_time": "",
+   "book": "242",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Glasscock, R.E.",
+   "kind": "Assgn. O&G L",
+   "inst_date": "7 24 84",
+   "file_date": "8 10 84",
+   "file_time": "",
+   "book": "244",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clayton Michael Black, et al",
+   "grantor": "Glasscock, et al, Fannie Kate",
+   "kind": "Corr. Roy. D.",
+   "inst_date": "8 10 84",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone & Telegraph Co",
+   "grantor": "Glenn, Parilee",
+   "kind": "R/W Easement",
+   "inst_date": "8 22 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Glasscock, R.E.",
+   "kind": "Correction Lease & O&G Lse",
+   "inst_date": "5 22 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone & Telegraph Co",
+   "grantor": "Glass, et al, George H. aka George Holt Glass",
+   "kind": "R.W.E.",
+   "inst_date": "11 28 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al",
+   "grantor": "Glass, et al, George Holt",
+   "kind": "Ratification of Commingling Agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al",
+   "grantor": "Glass, et al, George Holt Co-Trustee",
+   "kind": "Commingling Agreement",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al",
+   "grantor": "Glass, et al, Mabel Holt Dec'd u/w/o",
+   "kind": "Commingling Agreement",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record; created by testamentary will Nov 5, 1948"
+  },
+  {
+   "grantee": "Robert B. Holt, et al",
+   "grantor": "Glass, et al, George Holt, Trust #23",
+   "kind": "Commingling Agreement",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries, 1984 filings. Readings of some kinds of instruments are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1230,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

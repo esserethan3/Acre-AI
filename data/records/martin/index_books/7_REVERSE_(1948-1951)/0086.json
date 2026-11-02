@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 86,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Equinones, Mike",
+   "grantor": "Mrs. Ella Davis",
+   "kind": "W.D.",
+   "inst_date": "12 31 47",
+   "file_date": "1 29 48",
+   "file_time": "",
+   "book": "53",
+   "page": "539",
+   "remarks": "Lots 7, 8, 9, 10, 11, + 12, Blk 94"
+  },
+  {
+   "grantee": "Erwin, Viola Powell",
+   "grantor": "Lay Powell, et ux",
+   "kind": "2.C.D.",
+   "inst_date": "2 4 48",
+   "file_date": "3 3 48",
+   "file_time": "",
+   "book": "53",
+   "page": "600",
+   "remarks": "Secs. 33+40, Blk 36, T-1-S"
+  },
+  {
+   "grantee": "Erwin Jr, Curtis",
+   "grantor": "Viola Erwin",
+   "kind": "W.D.",
+   "inst_date": "1 5 50",
+   "file_date": "6 1 50",
+   "file_time": "",
+   "book": "59",
+   "page": "50",
+   "remarks": "Several tracts, see Record; 3878.5 acres"
+  },
+  {
+   "grantee": "Epps, V. A.",
+   "grantor": "Big Basin Lease & Roy Co, Inc.",
+   "kind": "Assign.",
+   "inst_date": "2 20 51",
+   "file_date": "2 24 51",
+   "file_time": "",
+   "book": "20",
+   "page": "554",
+   "remarks": "Lot 11, Blk O, Stanton"
+  }
+ ],
+ "notes": "Page 9 of Reverse General Index to Deeds, Martin County, Texas. Remaining lines are blank. The given name of the third entry is uncertain (written 'Curtis' or similar).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 524,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

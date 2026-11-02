@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 268,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Schmidt, et al, Ella",
+   "kind": "Missing Affid",
+   "inst_date": "9 17 51",
+   "file_date": "9 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "149",
+   "remarks": "The word \"DuBose\" is written above the surname. The kind of instrument has a small word written above \"Affid\" that may read \"Missing\"."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Smith, et al, R. E.",
+   "kind": "Affid",
+   "inst_date": "8 18 51",
+   "file_date": "9 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "149",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page heading: DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas. The Description of Land column holds a dash on both lines and the acres column is blank. The page has no filing time columns. The rest of the page is blank. The scan is noisy, with punch-hole marks along the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 332,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

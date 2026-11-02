@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 134,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Karger, Gay Crabb, et al",
+   "grantor": "Billy L. Easley, Ind. Exec. et al",
+   "kind": "Distribution Deed",
+   "inst_date": "1 1 91",
+   "file_date": "3 25 91",
+   "file_time": "",
+   "book": "4",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kahookele, et al, Sharon",
+   "grantor": "Ellen Oaks Robinson",
+   "kind": "W.D.",
+   "inst_date": "3 25 91",
+   "file_date": "5 3 91",
+   "file_time": "",
+   "book": "5",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kamon, Ken",
+   "grantor": "Charles R. Wiggins",
+   "kind": "Mineral Deed",
+   "inst_date": "5 1 91",
+   "file_date": "5 17 91",
+   "file_time": "",
+   "book": "6",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kamon, Ken",
+   "grantor": "Charles R. Wiggins",
+   "kind": "Mineral Deed",
+   "inst_date": "5 1 91",
+   "file_date": "6 13 91",
+   "file_time": "",
+   "book": "6",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kalish, David D.",
+   "grantor": "Charles B. Lewis",
+   "kind": "Assign O/R Int.",
+   "inst_date": "6 1 91",
+   "file_date": "7 31 91",
+   "file_time": "",
+   "book": "8",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kastman Family Trust #1",
+   "grantor": "Enron Oil & Gas Co., et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 91",
+   "file_date": "9 23 91",
+   "file_time": "",
+   "book": "10",
+   "page": "290",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kastman, Benton A.",
+   "grantor": "Enron Oil & Gas Co., et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 91",
+   "file_date": "9 23 91",
+   "file_time": "",
+   "book": "10",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "fbo Karger Family Trust et al",
+   "grantor": "Lawrence E. Karger, Indiv & Trustee, et al",
+   "kind": "Dist. Deed conv'g to Trustee",
+   "inst_date": "11 5 91",
+   "file_date": "11 25 91",
+   "file_time": "",
+   "book": "12",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "fbo Karger Family Trust et al",
+   "grantor": "Lawrence E. Karger, Indiv & Trustee, et al",
+   "kind": "Dist. Deed conv'g to Trustee",
+   "inst_date": "11 5 91",
+   "file_date": "11 25 91",
+   "file_time": "",
+   "book": "12",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kading, Fitzanna Dachweiler",
+   "grantor": "Lura Madge Soule",
+   "kind": "Gift W.D.",
+   "inst_date": "1 2 92",
+   "file_date": "1 2 92",
+   "file_time": "",
+   "book": "13",
+   "page": "380",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kamon, et al, Ken",
+   "grantor": "Charles R. Wiggins",
+   "kind": "Roy/OIR/ Min Conv.",
+   "inst_date": "10 12 92",
+   "file_date": "10 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaderli, Dorthy V.",
+   "grantor": "Robert Dickson, AIF, et al",
+   "kind": "Release OG&ML",
+   "inst_date": "10 19 92",
+   "file_date": "11 17 92",
+   "file_time": "",
+   "book": "23",
+   "page": "678",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaderli, H. Hilton, Jr.",
+   "grantor": "Robert Dickson, AIF, et al",
+   "kind": "Release OG&ML",
+   "inst_date": "10 19 92",
+   "file_date": "11 17 92",
+   "file_time": "",
+   "book": "23",
+   "page": "679",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 85 of Reverse General Index to Official Public Records, Martin County, Texas. Description of land column reads 'See Record' on every line; acreage column blank. No time column on the page. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1423,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

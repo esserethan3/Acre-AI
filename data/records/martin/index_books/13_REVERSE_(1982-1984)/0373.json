@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 373,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Quisenberry, Marilyn Parker aka Marilyn Pollard Quisenberry",
+   "grantor": "Phyllis Parker Autery",
+   "kind": "Quit Claim Deed",
+   "inst_date": "3 24 82",
+   "file_date": "4 8 82",
+   "file_time": "",
+   "book": "215",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualt, et al, Raymond A.",
+   "grantor": "Vanell (Nell) Walka, et al",
+   "kind": "Family Settlement Agreement",
+   "inst_date": "4 13 82",
+   "file_date": "4 15 82",
+   "file_time": "",
+   "book": "216",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualt, et al, Jean",
+   "grantor": "Vanell (Nell) Walka, et al",
+   "kind": "Family Settlement Agreement",
+   "inst_date": "4 13 82",
+   "file_date": "4 15 82",
+   "file_time": "",
+   "book": "216",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Queen, Jr., Indiv. Annie A.",
+   "grantor": "J. E. Snell, Jr. + Atty-in-fact, et al",
+   "kind": "Amendment of Assignment",
+   "inst_date": "1 14 82",
+   "file_date": "6 17 82",
+   "file_time": "",
+   "book": "217",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualia, et al, C. F.",
+   "grantor": "McCormick Properties Inc, et al",
+   "kind": "Assignment",
+   "inst_date": "3 23 82",
+   "file_date": "9 7 82",
+   "file_time": "",
+   "book": "220",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quail Creek Petroleum Management Corp",
+   "grantor": "Presidio Exploration Inc",
+   "kind": "Bill of Sale",
+   "inst_date": "1 1 84",
+   "file_date": "3 26 84",
+   "file_time": "",
+   "book": "238",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualia, Charles R.",
+   "grantor": "Nada Mae Davis",
+   "kind": "O G & M L",
+   "inst_date": "4 10 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualia, Charles R.",
+   "grantor": "Nada Mae Davis",
+   "kind": "Ratification + R Mortgage",
+   "inst_date": "4 11 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinn, et al, Ellis M., Jr.",
+   "grantor": "Goldking Properties Co, etal",
+   "kind": "Assignment in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinn, et al, Ellis M., Jr.",
+   "grantor": "Goldking Properties Co, etal",
+   "kind": "Assignment of Entire O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quaid, Robert Wayne",
+   "grantor": "Darrell Quaid, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "9 19 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "245",
+   "page": "715",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 85, Reverse General Index to Deeds, Martin County, Texas. Grantee section Q. Description column 'See Record' on every line; acres column blank. Kind entries are cramped and partly illegible, so some are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1246,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

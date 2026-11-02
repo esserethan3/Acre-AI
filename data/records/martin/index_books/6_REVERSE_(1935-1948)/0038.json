@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 38,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barnsdall Oil Company (H.A. Shick)",
+   "grantor": "Standard Oil Co.",
+   "kind": "assign",
+   "inst_date": "7 1 46",
+   "file_date": "2 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "489-90",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barnsdall Oil Company (H.R. Howard)",
+   "grantor": "Standard Oil Co.",
+   "kind": "assign",
+   "inst_date": "7 1 46",
+   "file_date": "2 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "492-93",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barnsdall Oil Company (W.A. Howard)",
+   "grantor": "Standard Oil Co.",
+   "kind": "assign",
+   "inst_date": "7 1 46",
+   "file_date": "2 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "489-90",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barnsdall Oil Company (J. Alfred Tom)",
+   "grantor": "Standard Oil Co.",
+   "kind": "assign",
+   "inst_date": "7 1 46",
+   "file_date": "2 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "490-91",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barnsdall Oil Company (Bonnie E. Dyer)",
+   "grantor": "Standard Oil Co.",
+   "kind": "assign",
+   "inst_date": "7 1 46",
+   "file_date": "2 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "493-94",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barnsdall Oil Company (H. Rayford)",
+   "grantor": "Standard Oil Co.",
+   "kind": "assign",
+   "inst_date": "7 1 46",
+   "file_date": "2 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "495-96",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barnsdall Oil Company (B. Parker et al)",
+   "grantor": "Standard Oil Co.",
+   "kind": "assign",
+   "inst_date": "7 1 46",
+   "file_date": "2 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "494-95",
+   "remarks": ""
+  },
+  {
+   "grantee": "Barnsdall Oil Company (O.B. Nichols et al)",
+   "grantor": "Standard Oil Co.",
+   "kind": "assign",
+   "inst_date": "7 1 46",
+   "file_date": "3 22 47",
+   "file_time": "",
+   "book": "12",
+   "page": "507",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas; page number 40-8 at top right. Printed by The Dorsey Co., Dallas. Each date pair is written with the instrument date above the filing date. No hour/minute columns. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 892,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

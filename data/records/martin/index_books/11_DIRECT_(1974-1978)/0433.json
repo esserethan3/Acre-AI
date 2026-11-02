@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 433,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hanover Planning Company Inc.",
+   "grantor": "V V, Ltd., et al",
+   "kind": "Assign of Leasehold Int.",
+   "inst_date": "3 5 74",
+   "file_date": "3 21 74",
+   "file_time": "",
+   "book": "153",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanover Planning Co. Inc.",
+   "grantor": "V V, Ltd., et al",
+   "kind": "Assign O&G Lse.",
+   "inst_date": "3 5 74",
+   "file_date": "3 21 74",
+   "file_time": "",
+   "book": "153",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "V V L Oil & Gas 73B, et al",
+   "kind": "Assignment Gas Contract",
+   "inst_date": "7 1 74",
+   "file_date": "9 5 74",
+   "file_time": "",
+   "book": "157",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "V V L Oil & Gas 73B, et al",
+   "kind": "Assignment Gas Contract",
+   "inst_date": "7 1 74",
+   "file_date": "9 5 74",
+   "file_time": "",
+   "book": "157",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Young Oil Corp., et al",
+   "kind": "Assign",
+   "inst_date": "2 25 75",
+   "file_date": "3 26 75",
+   "file_time": "",
+   "book": "160",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John H. Hill",
+   "grantor": "Young Oil Corp., et al",
+   "kind": "Assign O&G",
+   "inst_date": "12 15 74",
+   "file_date": "6 18 75",
+   "file_time": "",
+   "book": "162",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H & L Consultants, et al",
+   "grantor": "V V, Ltd., et al",
+   "kind": "Assign O&G",
+   "inst_date": "5 1 75",
+   "file_date": "7 28 75",
+   "file_time": "",
+   "book": "162",
+   "page": "703",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James C. Henry",
+   "grantor": "V V L, Inc. (73B), et al",
+   "kind": "Assign",
+   "inst_date": "10 1 77",
+   "file_date": "4 27 78",
+   "file_time": "",
+   "book": "179",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James C. Henry",
+   "grantor": "V V L, Inc., et al",
+   "kind": "Assign",
+   "inst_date": "10 1 77",
+   "file_date": "4 27 78",
+   "file_time": "",
+   "book": "179",
+   "page": "54",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87, Direct General Index to Deeds, Martin County, Texas. Grantor given name column holds 'et al'. Description of land column reads 'See Record' (put in remarks). No filing times column present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 958,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

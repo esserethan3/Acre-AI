@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 15,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Sylvia Birmax",
+   "kind": "Convey. + Assign.",
+   "inst_date": "1 1 90",
+   "file_date": "12 5 90",
+   "file_time": "",
+   "book": "325",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "E. Merritt McDonough",
+   "kind": "Conveyance Assign.",
+   "inst_date": "1 1 90",
+   "file_date": "12 10 90",
+   "file_time": "",
+   "book": "325",
+   "page": "220",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allison Ranch Company, a Partnership, etal",
+   "grantor": "Midland Oil & Gas, Inc.",
+   "kind": "Part. Assn. O&G L",
+   "inst_date": "12 7 90",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Janis Weiss",
+   "kind": "Convey + assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 12 90",
+   "file_time": "",
+   "book": "325",
+   "page": "322",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Janis Weiss",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 17 90",
+   "file_time": "",
+   "book": "325",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Robert H. Thomas",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 26 90",
+   "file_time": "",
+   "book": "325",
+   "page": "584",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Janis Weiss",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 26 90",
+   "file_time": "",
+   "book": "325",
+   "page": "590",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "H. James Conaway, Jr.",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 26 90",
+   "file_time": "",
+   "book": "325",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "F. Raymond McClox, etal",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Georgia Rosenbloom Frontiere",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "714",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Georgia Rosenbloom Frontiere, Co-Trustee, etal",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Georgia Rosenbloom Frontiere, Co-Trustee, etal",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Georgia Rosenbloom Frontiere, Co-Trustee, etal",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Georgia Rosenbloom Frontiere, Co-Trustee, etal",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "325",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "Suzanne R. Irwin",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "742",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "S. Daniel Rosenbloom",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources, Corp.",
+   "grantor": "D. Stephen Rosenbloom",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "757",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 77. Columns also include Description of Land (all 'See Record') and No. of Acres (blank). No time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1837,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 26,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bolton, et al, Janet E., Trustee",
+   "grantor": "Janet E. Bolton, Trustee, etal",
+   "kind": "assign",
+   "inst_date": "10 4 83",
+   "file_date": "5 9 88",
+   "file_time": "",
+   "book": "296",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, Family Trust, etal George N. + Janet E.",
+   "grantor": "Janet E. Bolton, Trustee, etal",
+   "kind": "assign",
+   "inst_date": "10 4 83",
+   "file_date": "5 9 88",
+   "file_time": "",
+   "book": "296",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, Janet E., Trustee",
+   "grantor": "Janet E. Bolton",
+   "kind": "assign",
+   "inst_date": "10 4 83",
+   "file_date": "5 9 88",
+   "file_time": "",
+   "book": "296",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton Family Trust, et al George N. + Janet E.",
+   "grantor": "Janet E. Bolton",
+   "kind": "assign",
+   "inst_date": "10 4 83",
+   "file_date": "5 9 88",
+   "file_time": "",
+   "book": "296",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bailes, et ux, E. V.",
+   "grantor": "Ora Mae Simpson",
+   "kind": "Rel of Lien",
+   "inst_date": "6 21 88",
+   "file_date": "7 7 88",
+   "file_time": "",
+   "book": "299",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boehm, et al, Earl W., Jr.",
+   "grantor": "Macoil, Inc.",
+   "kind": "Assign O&GL",
+   "inst_date": "8 12 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, Janet E., Trustee of Trust A of the George N. and Janet E. Bolton Family Trust, et al",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "6 30 89",
+   "file_time": "",
+   "book": "310",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, H. Ross, Jr.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "6 30 89",
+   "file_time": "",
+   "book": "310",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, George E., Trust A Janet E. Family Trust",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign of Int O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "6 30 89",
+   "file_time": "",
+   "book": "310",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boehmke, et al, William",
+   "grantor": "Patricia Mensing",
+   "kind": "W.D.",
+   "inst_date": "9 13 89",
+   "file_date": "10 5 89",
+   "file_time": "",
+   "book": "312",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boehmke, et al, William",
+   "grantor": "Lynold Boehmke, et al",
+   "kind": "W.D.",
+   "inst_date": "7 30 89",
+   "file_date": "10 5 89",
+   "file_time": "",
+   "book": "312",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, Janet E., Trustee of Trust A of the George N. and Janet E. Bolton Family Trust, et al",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "10 17 89",
+   "file_time": "",
+   "book": "313",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, H. Ross",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "10 17 89",
+   "file_time": "",
+   "book": "313",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, George N. and Janet E. Family Trust, Trust A, et al",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "10 17 89",
+   "file_time": "",
+   "book": "313",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, Janet, Trustee",
+   "grantor": "Samedan Royalty Corporation",
+   "kind": "Consent to Assign",
+   "inst_date": "10 31 89",
+   "file_date": "11 15 89",
+   "file_time": "",
+   "book": "314",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, George N. Janet E. Trust A of Family Trust",
+   "grantor": "Samedan Royalty Corporation",
+   "kind": "Consent to Assign",
+   "inst_date": "10 31 89",
+   "file_date": "11 15 89",
+   "file_time": "",
+   "book": "314",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, et al, H. Ross, Jr.",
+   "grantor": "Samedan Royalty Corporation",
+   "kind": "Consent to Assign",
+   "inst_date": "10 31 89",
+   "file_date": "11 15 89",
+   "file_time": "",
+   "book": "314",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohanon, Richard L.",
+   "grantor": "Union Texas Petroleum Corp.",
+   "kind": "Release O&GL",
+   "inst_date": "2 28 90",
+   "file_date": "3 5 90",
+   "file_time": "",
+   "book": "317",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohanon, Richard L.",
+   "grantor": "Robert Dickson, A.I.F., et al",
+   "kind": "Release O&G&ML",
+   "inst_date": "4 12 90",
+   "file_date": "4 24 90",
+   "file_time": "",
+   "book": "320",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bobo, deceased, Maude",
+   "grantor": "In Re: Estate of",
+   "kind": "Exp. Copy of Probate Proceedings",
+   "inst_date": "9 18 90",
+   "file_date": "9 21 90",
+   "file_time": "",
+   "book": "323",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ball Family Trust, et al, Mary Anderson",
+   "grantor": "Edmund Z. Anderson IV, Ind. Exec & Trustee (In Re: Est of E T Anderson III) et al",
+   "kind": "Distribution Deed",
+   "inst_date": "12 31 88",
+   "file_date": "10 8 90",
+   "file_time": "",
+   "book": "323",
+   "page": "395",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 23. Columns are Grantee (surname/given), Grantor, Description of Land, No. of Acres, Kind of Instrument, dates, Book, Page. Description column 'See Record' placed in remarks. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2408,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

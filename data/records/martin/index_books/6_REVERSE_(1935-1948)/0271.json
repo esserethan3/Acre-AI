@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 271,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Richfield Oil Co.",
+   "grantor": "Paul L. Davis",
+   "kind": "Assn O.L.",
+   "inst_date": "11 10 44",
+   "file_date": "3 15 45",
+   "file_time": "",
+   "book": "11",
+   "page": "328-29",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Richfield Oil Co.",
+   "grantor": "Paul L. Davis",
+   "kind": "Assn",
+   "inst_date": "9 21 44",
+   "file_date": "3 15 45",
+   "file_time": "",
+   "book": "11",
+   "page": "329-30",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Richfield Oil Co",
+   "grantor": "Paul L. Davis",
+   "kind": "Assn",
+   "inst_date": "10 27 45",
+   "file_date": "4 4 45",
+   "file_time": "",
+   "book": "12",
+   "page": "59-60",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Richfield Oil Co",
+   "grantor": "Paul L. Davis",
+   "kind": "Assn",
+   "inst_date": "10 27 45",
+   "file_date": "4 4 45",
+   "file_time": "",
+   "book": "12",
+   "page": "61",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Richfield Oil Co",
+   "grantor": "Paul L. Davis",
+   "kind": "Assn",
+   "inst_date": "10 27 45",
+   "file_date": "4 4 45",
+   "file_time": "",
+   "book": "12",
+   "page": "60-59",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Richfield Oil Co.",
+   "grantor": "Paul L. Davis",
+   "kind": "Assn",
+   "inst_date": "11 29 44",
+   "file_date": "5 9 45",
+   "file_time": "",
+   "book": "12",
+   "page": "130-131",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "L. C. Mollesan",
+   "kind": "Assn",
+   "inst_date": "7 13 45",
+   "file_date": "7 23 45",
+   "file_time": "",
+   "book": "12",
+   "page": "222-23",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "Jefferson Davis",
+   "kind": "Assn",
+   "inst_date": "9 21 44",
+   "file_date": "4 23 45",
+   "file_time": "",
+   "book": "12",
+   "page": "83",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "Jefferson Davis",
+   "kind": "Assn",
+   "inst_date": "4 16 45",
+   "file_date": "9 28 45",
+   "file_time": "",
+   "book": "12",
+   "page": "356-357",
+   "remarks": "D. Pt. of E 1/2 League 252 Ward Co. School Land"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Dates and page numbers are interleaved on two lines per entry; the upper numbers were read as the second page and the date of instrument. The last row's dates are uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 958,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

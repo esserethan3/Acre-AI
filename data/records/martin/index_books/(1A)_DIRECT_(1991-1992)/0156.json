@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 156,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Kaiser-Francis Oil Co., et al",
+   "surname": "Kaiser-Francis Oil Co., et al",
+   "given": "",
+   "grantee": "Kaiser-Francis Oil Co., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+L",
+   "inst_date": "9 21 92",
+   "file_date": "12 10 92",
+   "book": "24",
+   "page": "256"
+  },
+  {
+   "grantor": "Kodak Retirement Income Plan Trust Agreement Dated Jan. 1, 1975, et al",
+   "surname": "Kodak Retirement Income Plan Trust Agreement Dated Jan. 1, 1975, et al",
+   "given": "",
+   "grantee": "Boston Safe Deposit + Trust Co., Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Correction Mod. DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "book": "24",
+   "page": "707"
+  },
+  {
+   "grantor": "Kodak Retirement + Income Plan Trust Agree. Dated Jan. 1, 1975, et al",
+   "surname": "Kodak Retirement + Income Plan Trust Agree. Dated Jan. 1, 1975, et al",
+   "given": "",
+   "grantee": "Boston Safe Deposit + Trust Co., Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Correction Mod. DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "book": "24",
+   "page": "718"
+  }
+ ],
+ "notes": "Corporations, Firms and Special, K, second sheet"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 398,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bert Murphy, et al",
+   "grantor": "Sealy, et al, Tom, Trustee",
+   "kind": "Amend.",
+   "inst_date": "8 8 72",
+   "file_date": "8 25 72",
+   "file_time": "",
+   "book": "144",
+   "page": "865",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anna Beth Irwin, et al",
+   "grantor": "Sewell, et vir, Salena Bess",
+   "kind": "Stipulation",
+   "inst_date": "8 8 72",
+   "file_date": "8 31 72",
+   "file_time": "",
+   "book": "144",
+   "page": "929",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sewell, Marvin Richard (Jr. Bettie Irwin)",
+   "kind": "Affid. of Heir",
+   "inst_date": "8 3 72",
+   "file_date": "8 31 72",
+   "file_time": "",
+   "book": "144",
+   "page": "933",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Self, Clarence B.",
+   "kind": "R/W Grant",
+   "inst_date": "10 23 72",
+   "file_date": "11 30 72",
+   "file_time": "",
+   "book": "145",
+   "page": "1011",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Cooperative, Inc.",
+   "grantor": "Self, Loyd E.",
+   "kind": "Ease & R/W",
+   "inst_date": "1 8 73",
+   "file_date": "1 17 73",
+   "file_time": "",
+   "book": "146",
+   "page": "452",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Cooperative, Inc.",
+   "grantor": "Self, Clarence B.",
+   "kind": "Ease & R/W",
+   "inst_date": "1 13 73",
+   "file_date": "1 17 73",
+   "file_time": "",
+   "book": "146",
+   "page": "454",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaparral Drilling Co., Inc.",
+   "grantor": "Sikes, et al, Arnold I., Partner",
+   "kind": "Assign.",
+   "inst_date": "9 11 72",
+   "file_date": "2 2 73",
+   "file_time": "",
+   "book": "146",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jimmy D. Seely, et al",
+   "grantor": "Seely, et al, Jimmy D.",
+   "kind": "Contract of Sale/Purchase",
+   "inst_date": "1 19 73",
+   "file_date": "2 9 73",
+   "file_time": "",
+   "book": "146",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odessa Hatch, et al",
+   "grantor": "Senn, et vir, Fannie",
+   "kind": "M.D.",
+   "inst_date": "3 13 64",
+   "file_date": "2 23 73",
+   "file_time": "",
+   "book": "146",
+   "page": "889",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baker Petroleum Corp.",
+   "grantor": "Sivalls, D.C.",
+   "kind": "Lease Agmt & Ratif.",
+   "inst_date": "11 15 72",
+   "file_date": "3 22 73",
+   "file_time": "",
+   "book": "147",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Self, C.B.",
+   "kind": "Easement",
+   "inst_date": "2 28 73",
+   "file_date": "3 29 73",
+   "file_time": "",
+   "book": "147",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baker Petroleum Corp.",
+   "grantor": "Sivalls, D.C.",
+   "kind": "Lease Amend. & Ratif.",
+   "inst_date": "3 21 73",
+   "file_date": "3 30 73",
+   "file_time": "",
+   "book": "147",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Self, Clarence B.",
+   "kind": "R/W Grant",
+   "inst_date": "3 9 73",
+   "file_date": "4 2 73",
+   "file_time": "",
+   "book": "147",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carroll D. Simmons, Co-Trustee, et al",
+   "grantor": "Simmons, et al, Carroll D., Co-Trustee",
+   "kind": "Deed",
+   "inst_date": "1 1 73",
+   "file_date": "4 27 73",
+   "file_time": "",
+   "book": "147",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaparral Drilling Co., Inc.",
+   "grantor": "Sikes, et al, Arnold I., Partner",
+   "kind": "Assign",
+   "inst_date": "4 30 73",
+   "file_date": "5 1 73",
+   "file_time": "",
+   "book": "148",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter Bailey, et al",
+   "grantor": "Sexton, et al, Cynthia Lee",
+   "kind": "Release",
+   "inst_date": "6 25 73",
+   "file_date": "8 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Odessa, Trustee, et al",
+   "grantor": "Simmons, et al, Est. of H.H. dec'd (by Indep. Exec.)",
+   "kind": "Roy. Deed",
+   "inst_date": "5 8 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Odessa, Trustee, et al",
+   "grantor": "Simmons, et al, Est. of H.H. dec'd (by Indep. Exec.)",
+   "kind": "Roy. Deed",
+   "inst_date": "5 8 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Odessa, Trustee, et al",
+   "grantor": "Simmons, et al, Est. of H.H. dec'd (by Indep. Exec.)",
+   "kind": "Roy. Deed",
+   "inst_date": "5 3 71",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Odessa, Trustee, et al",
+   "grantor": "Simmons, et al, Est. of H.H. dec'd (by Indep. Exec.)",
+   "kind": "Roy. Deed",
+   "inst_date": "5 3 71",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Simmons, H.H., Dec'd.",
+   "kind": "Probate",
+   "inst_date": "9 7 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Magnated Corp., et al",
+   "grantor": "Simonson, et al, Russell R.",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "11 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "359",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 11 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Handwriting is hard to read; some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 2434,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 338,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zimmerman, Trus H. M.",
+   "grantor": "Byrda R. Parker, et al",
+   "kind": "Sub-Agr.",
+   "inst_date": "4 14 48",
+   "file_date": "5 21 48",
+   "file_time": "",
+   "book": "14",
+   "page": "143",
+   "remarks": "S/2 of N/2 of Sec. 31, Blk. 36, T-1N"
+  },
+  {
+   "grantee": "Zimmerman, etux H. M.",
+   "grantor": "Byrda Robertson Parker, etal",
+   "kind": "Rel VL",
+   "inst_date": "4 16 49",
+   "file_date": "5 2 49",
+   "file_time": "",
+   "book": "56",
+   "page": "345",
+   "remarks": ""
+  },
+  {
+   "grantee": "Zimmerman, et al H. M.",
+   "grantor": "Equitable Life Assur Soc of U.S.",
+   "kind": "Pav Del (min int.)",
+   "inst_date": "7 6 51",
+   "file_date": "9 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "433",
+   "remarks": "S/2 of N/2 & E/200 ac of S/2, Sec. 31, B-36, T-1N"
+  }
+ ],
+ "notes": "Page 77 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only three lines have entries; the rest of the page is blank. The page has no filing-time column. The kind of instrument on row 3 and the description words are hard to read, so those are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 482,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

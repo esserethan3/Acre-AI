@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 301,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bryan Bradbury, et al",
+   "grantor": "Parker, et al, Howard W.",
+   "kind": "Partial Assign",
+   "inst_date": "6 20 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryan Bradbury, et al",
+   "grantor": "Parsley, et al, Joe M.",
+   "kind": "Partial Assign",
+   "inst_date": "6 20 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "156",
+   "remarks": "See Record; aka J. R. Parker, aka Joe M. Parker"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Parker, Thomas R., decd",
+   "kind": "Probate",
+   "inst_date": "9 7 78",
+   "file_date": "9 28 78",
+   "file_time": "",
+   "book": "181",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sandra Lynn Parsley (Maxwell, et al)",
+   "grantor": "Parker, et al, Howard W.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "9 7 78",
+   "file_date": "10 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sandra Lynn Parsley Maxwell, et al)",
+   "grantor": "Parsley, et al, Joe M.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "9 7 78",
+   "file_date": "10 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenneth E. Biggs, et al",
+   "grantor": "Parker, et al, Howard W.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenneth E. Biggs, et al",
+   "grantor": "Parsley, et al, Joe M.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Patricof, Alan J.",
+   "kind": "Assign",
+   "inst_date": "9 1 78",
+   "file_date": "11 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Patricof, Alan J.",
+   "kind": "Assign",
+   "inst_date": "9 1 78",
+   "file_date": "11 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack Smith Buchanan, et al)",
+   "grantor": "Parker, et al, Howard W.",
+   "kind": "Partial Assign O&G",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack Smith Buchanan, et al)",
+   "grantor": "Parsley, et al, Joe M.",
+   "kind": "Partial Assign O&G",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record'). Remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1222,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

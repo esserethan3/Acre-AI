@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 227,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young, Isaac S., D. & A. Oppenheimer & Wm Cassin",
+   "grantor": "T&P. Ry Co",
+   "kind": "Deed",
+   "inst_date": "Apr 3 86",
+   "file_date": "Aug 31 86",
+   "file_time": "9 am",
+   "book": "",
+   "page": "1599",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, Isaac S., D. & A. Oppenheimer & Wm Cassin",
+   "grantor": "T&P Ry Co",
+   "kind": "Deed",
+   "inst_date": "Apr 29 86",
+   "file_date": "Aug 31 86",
+   "file_time": "9 am",
+   "book": "",
+   "page": "1603",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, C. M.",
+   "grantor": "A. C. Rush",
+   "kind": "Deed",
+   "inst_date": "Nov 27 88",
+   "file_date": "Dec 8 88",
+   "file_time": "3 PM",
+   "book": "2",
+   "page": "326",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, C. M.",
+   "grantor": "A. C. Rush",
+   "kind": "Deed",
+   "inst_date": "Nov 27 88",
+   "file_date": "Dec 8 88",
+   "file_time": "3 PM",
+   "book": "2",
+   "page": "329",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, Bartram L.",
+   "grantor": "Isaac S. Young",
+   "kind": "Will",
+   "inst_date": "Dec 21 1895",
+   "file_date": "Nov 14 1895",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, William S.",
+   "grantor": "Isaac S. Young",
+   "kind": "Will",
+   "inst_date": "Dec 21 1895",
+   "file_date": "Nov 14 1895",
+   "file_time": "",
+   "book": "3",
+   "page": "240-241",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, Edwin S.",
+   "grantor": "Isaac S. Young",
+   "kind": "Will",
+   "inst_date": "Dec 21 1895",
+   "file_date": "Nov 14 1895",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, W. P.",
+   "grantor": "J. P. Wagner",
+   "kind": "A.L.D.",
+   "inst_date": "Jan 21 1903",
+   "file_date": "Jan 23 1903",
+   "file_time": "8 Am",
+   "book": "4",
+   "page": "773",
+   "remarks": ""
+  },
+  {
+   "grantee": "Yato, E. R.",
+   "grantor": "State of Texas",
+   "kind": "Certificate",
+   "inst_date": "Aug 26 1905",
+   "file_date": "Feb 1 1906",
+   "file_time": "3 P.M.",
+   "book": "5",
+   "page": "260",
+   "remarks": ""
+  },
+  {
+   "grantee": "Yates, J. H.",
+   "grantor": "The Stanton Investment Co.",
+   "kind": "W.D.",
+   "inst_date": "Oct 30 1906",
+   "file_date": "Nov 5 1906",
+   "file_time": "2 PM",
+   "book": "6",
+   "page": "171",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, J. F.",
+   "grantor": "H. B. Cox",
+   "kind": "W.D.",
+   "inst_date": "Feb 6 1907",
+   "file_date": "Feb 14 1907",
+   "file_time": "5 PM",
+   "book": "7",
+   "page": "111",
+   "remarks": ""
+  },
+  {
+   "grantee": "Yates, J. H.",
+   "grantor": "The Stanton Invest. Co.",
+   "kind": "Release",
+   "inst_date": "Feb 8 1907",
+   "file_date": "Feb 25 1907",
+   "file_time": "2 PM",
+   "book": "6",
+   "page": "459",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, J. F.",
+   "grantor": "M. L. Williams & wife",
+   "kind": "W.D.",
+   "inst_date": "Feb 21 1907",
+   "file_date": "Feb 22 1907",
+   "file_time": "5:40 PM",
+   "book": "7",
+   "page": "132",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, Dr. J. B.",
+   "grantor": "H. B. Cox & J. F. Young",
+   "kind": "W.D.",
+   "inst_date": "Mar 9 1907",
+   "file_date": "Mar 22 1907",
+   "file_time": "1 PM",
+   "book": "7",
+   "page": "190",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, J. H.",
+   "grantor": "E. C. Shannon, et ux",
+   "kind": "W.D.",
+   "inst_date": "Mar 30 1907",
+   "file_date": "Apr 11 1907",
+   "file_time": "1 PM",
+   "book": "7",
+   "page": "267",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, J. ?",
+   "grantor": "? ? ?",
+   "kind": "W.D.",
+   "inst_date": "? ? 1907",
+   "file_date": "May 12 1907",
+   "file_time": "? PM",
+   "book": "7",
+   "page": "348",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, Dr. J. B.",
+   "grantor": "? ? Meaning",
+   "kind": "W.D.",
+   "inst_date": "? ? 1907",
+   "file_date": "? 10 1907",
+   "file_time": "",
+   "book": "7",
+   "page": "325",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, J. F.",
+   "grantor": "Jot. & J. A. Moore",
+   "kind": "W.D.",
+   "inst_date": "May 20 1907",
+   "file_date": "May 30 1907",
+   "file_time": "1 PM",
+   "book": "7",
+   "page": "380",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, J. H.",
+   "grantor": "James Rodenberry",
+   "kind": "W.D.",
+   "inst_date": "Mar 30 1907",
+   "file_date": "June 6 1907",
+   "file_time": "1 PM",
+   "book": "7",
+   "page": "404",
+   "remarks": ""
+  },
+  {
+   "grantee": "Young, R. C.",
+   "grantor": "A. L. Allenston",
+   "kind": "W.D.",
+   "inst_date": "Feb 11 1907",
+   "file_date": "Sept 21 1907",
+   "file_time": "4 PM",
+   "book": "7",
+   "page": "628",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading printed: GENERAL INDEX OF DEEDS.\u2014Reverse. Columns are Grantee first, then Grantor (reverse index). Several handwritten lines in the lower middle are faint and partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5355,
+  "output_tokens": 1971,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

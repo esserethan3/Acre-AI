@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 357,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries, so there are no rows to transcribe. It is a Cott Universal Index No. 1-4 sheet headed 'First Search Frequently Occurring Names Below'. It has Columns 4, 3, 2 and 1, each with a PAGE column, and a 'Key Table for Mixed Names' on the right covering S to Z surnames (Sa through Sz, T, U, V, Wa, We, Wi, Wh, Wo, Wr, Wu, Wy, X, Y, Z). The side tab reads 'S to Z, Corporations, Firms and Special'. The footer reads 'Assign additional set out Names to succeeding ODD numbered pages'. The marginal letter 'A' appears at the top left. The scan has punch-hole marks and specks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 287,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

@@ -1,0 +1,72 @@
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Data (large / generated GIS files — keep these out of git)
+data/raw/
+data/downloads/
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.geojson.gz
+
+# Licensed / purchased parcel data (Regrid, TNRIS, CAD exports) — never commit
+tx_*.csv
+tx_*.zip
+tx_*.geojson
+tx_*.shp
+tx_*.kml
+tx_*.sql
+*_parcels.csv
+*regrid*
+scored_*.csv
+ridge_*.zip
+# ...but the CODE that reads it must be tracked. The rule above is deliberately
+# broad and it did its job — it caught etl/regrid_pull.py on the way in.
+!etl/regrid_pull.py
+
+# Database dumps
+*.sql.bak
+backup*.sql
+
+# Logs
+*.log
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Full-county intermediate/output CSVs
+*_full.csv
+*_enriched*.csv
+verify.csv
+
+# Built map data for app/minerals.html. The parcel slices carry raw owner names
+# under StratMap/TxGIO terms and the mineral dumps are gigabytes of GLO GeoJSON —
+# neither belongs in git. Rebuild both with bulk/build_tx_map.py.
+app/tx/*
+# ...except the county boundaries and the manifest. Census TIGER is public domain
+# and 0.4 MB, and shipping it means a fresh clone opens on a working Texas map
+# instead of an empty black rectangle.
+!app/tx/counties.geojson
+!app/tx/index.json
+
+# Value-screen lead exports — derived from StratMap parcel attributes, so they
+# stay on the machine that built them, exactly like app/tx/parcels. The app
+# treats a missing leads.json as "no leads yet". The compact form
+# (etl/leadfile.py) and its in-flight temp file are the same data.
+app/leads_*.geojson
+app/leads_*.geojson.gz
+app/.leads_*.partial
+app/leads.json

@@ -1,0 +1,1825 @@
+{
+ "access_classes": {
+  "browser_challenge": 1,
+  "no_online_index": 32,
+  "public_index_search": 1,
+  "robots_disallow": 86,
+  "unresearched": 20,
+  "vendor_login": 15,
+  "vendor_unverified": 99
+ },
+ "counties_in_local_index": 253,
+ "counties_in_registry": 254,
+ "counties_ingested": 64,
+ "counties_not_ingested": {},
+ "counties_researched": 234,
+ "counties_with_a_county_file": 253,
+ "generated": "2026-09-21",
+ "parcels_in_local_index": 12461694,
+ "rows": [
+  {
+   "county": "Angelina",
+   "date_kinds": {
+    "cad_deed_date": 54227
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 5211,
+    "deed_number": 50164,
+    "none": 49
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 60693,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 52010,
+   "parcels_with_transfer": 0,
+   "refs": 52013,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1874",
+    "last": "2026",
+    "refs_dated": 54227
+   }
+  },
+  {
+   "county": "Aransas",
+   "date_kinds": {
+    "cad_deed_date": 23912
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 1088,
+    "deed_number": 22527,
+    "none": 309
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 26011,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 22843,
+   "parcels_with_transfer": 0,
+   "refs": 22940,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1926",
+    "last": "2026",
+    "refs_dated": 23912
+   }
+  },
+  {
+   "county": "Atascosa",
+   "date_kinds": {
+    "cad_deed_date": 26712
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 11532,
+    "deed_number": 15079,
+    "none": 119
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 34949,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 25666,
+   "parcels_with_transfer": 0,
+   "refs": 25683,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1923",
+    "last": "2026",
+    "refs_dated": 26712
+   }
+  },
+  {
+   "county": "Bandera",
+   "date_kinds": {
+    "cad_deed_date": 26122
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 2596,
+    "deed_number": 23364,
+    "none": 167
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 33259,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 24870,
+   "parcels_with_transfer": 0,
+   "refs": 24886,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1946",
+    "last": "2026",
+    "refs_dated": 26122
+   }
+  },
+  {
+   "county": "Bastrop",
+   "date_kinds": {
+    "cad_recorded_date": 59202,
+    "cad_sale_date": 159080
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs",
+   "id_kinds": {
+    "book_page": 147857,
+    "none": 93846,
+    "unverified": 48371
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 62963,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 44354,
+   "parcels_with_transfer": 0,
+   "refs": 224110,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1869",
+    "last": "5025",
+    "refs_dated": 218282
+   }
+  },
+  {
+   "county": "Bee",
+   "date_kinds": {
+    "cad_deed_date": 16695
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 9968,
+    "deed_number": 6443,
+    "none": 356
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 23030,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 14234,
+   "parcels_with_transfer": 0,
+   "refs": 14234,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1872",
+    "last": "2026",
+    "refs_dated": 16695
+   }
+  },
+  {
+   "county": "Bell",
+   "date_kinds": {
+    "cad_recorded_date": 143721,
+    "cad_sale_date": 622041
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs",
+   "id_kinds": {
+    "book_page": 223065,
+    "none": 82757,
+    "unverified": 488441
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 167417,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 148089,
+   "parcels_with_transfer": 0,
+   "refs": 732532,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1890",
+    "last": "2026",
+    "refs_dated": 765762
+   }
+  },
+  {
+   "county": "Brazoria",
+   "date_kinds": {
+    "cad_deed_date": 159547
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 157322,
+    "deed_number": 166,
+    "none": 2364
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 171222,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 147192,
+   "parcels_with_transfer": 0,
+   "refs": 147192,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1914",
+    "last": "2026",
+    "refs_dated": 159547
+   }
+  },
+  {
+   "county": "Brazos",
+   "date_kinds": {
+    "cad_deed_date": 78766
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 12142,
+    "deed_number": 66646,
+    "none": 3
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 74664,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 69795,
+   "parcels_with_transfer": 0,
+   "refs": 69797,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1818",
+    "last": "2026",
+    "refs_dated": 78766
+   }
+  },
+  {
+   "county": "Brown",
+   "date_kinds": {
+    "cad_deed_date": 26546
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4162,
+    "deed_number": 22560,
+    "none": 4
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 31167,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 26111,
+   "parcels_with_transfer": 0,
+   "refs": 26121,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1900",
+    "last": "2026",
+    "refs_dated": 26546
+   }
+  },
+  {
+   "county": "Caldwell",
+   "date_kinds": {
+    "cad_deed_date": 24212
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4317,
+    "deed_number": 21108,
+    "none": 3
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 25577,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 23792,
+   "parcels_with_transfer": 0,
+   "refs": 23793,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1871",
+    "last": "2026",
+    "refs_dated": 24212
+   }
+  },
+  {
+   "county": "Cameron",
+   "date_kinds": {
+    "cad_deed_date": 186055
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 2,
+    "deed_number": 139998,
+    "none": 46842
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 185061,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 166603,
+   "parcels_with_transfer": 0,
+   "refs": 166603,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1818",
+    "last": "2027",
+    "refs_dated": 186055
+   }
+  },
+  {
+   "county": "Camp",
+   "date_kinds": {
+    "cad_deed_date": 10218
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 394,
+    "deed_number": 9840,
+    "none": 21
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 11550,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 9768,
+   "parcels_with_transfer": 0,
+   "refs": 9923,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1907",
+    "last": "2027",
+    "refs_dated": 10218
+   }
+  },
+  {
+   "county": "Collin",
+   "date_kinds": {
+    "cad_deed_date": 427845
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "dbf",
+   "id_kinds": {
+    "book_page": 24900,
+    "deed_number": 398908,
+    "none": 4265
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 387674,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 376674,
+   "parcels_with_transfer": 0,
+   "refs": 376674,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1818",
+    "last": "2026",
+    "refs_dated": 427845
+   }
+  },
+  {
+   "county": "Comanche",
+   "date_kinds": {
+    "cad_deed_date": 14635
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 13617,
+    "deed_number": 1020,
+    "none": 23
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 17173,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 12348,
+   "parcels_with_transfer": 0,
+   "refs": 14525,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1969",
+    "last": "2026",
+    "refs_dated": 14635
+   }
+  },
+  {
+   "county": "Dallas",
+   "date_kinds": {
+    "cad_deed_date": 562229,
+    "cad_transfer_date": 125161
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "dcad",
+   "id_kinds": {
+    "none": 211939,
+    "unverified": 475666
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 693556,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 641811,
+   "parcels_with_transfer": 0,
+   "refs": 680636,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1877",
+    "last": "2027",
+    "refs_dated": 687390
+   }
+  },
+  {
+   "county": "DeWitt",
+   "date_kinds": {
+    "cad_deed_date": 10474
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "gis_parcels",
+   "id_kinds": {
+    "book_page": 3105,
+    "file_number": 7500,
+    "none": 66
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 20763,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 10486,
+   "parcels_with_transfer": 0,
+   "refs": 10487,
+   "retrieved": "2026-09-19",
+   "years": {
+    "first": "1825",
+    "last": "2026",
+    "refs_dated": 10474
+   }
+  },
+  {
+   "county": "Delta",
+   "date_kinds": {
+    "cad_deed_date": 5628
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 1640,
+    "deed_number": 3983,
+    "none": 12
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 6102,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 5481,
+   "parcels_with_transfer": 0,
+   "refs": 5488,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1944",
+    "last": "2024",
+    "refs_dated": 5628
+   }
+  },
+  {
+   "county": "Dimmit",
+   "date_kinds": {
+    "cad_deed_date": 10435
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 1380,
+    "deed_number": 5622,
+    "none": 3434
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 9444,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 7951,
+   "parcels_with_transfer": 0,
+   "refs": 8270,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1924",
+    "last": "2026",
+    "refs_dated": 10435
+   }
+  },
+  {
+   "county": "Fort Bend",
+   "date_kinds": {
+    "cad_deed_date": 724410
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pde",
+   "id_kinds": {
+    "book_page": 69832,
+    "none": 28954,
+    "unverified": 813148
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 367024,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 348694,
+   "parcels_with_transfer": 0,
+   "refs": 873041,
+   "retrieved": "2026-09-19",
+   "years": {
+    "first": "1876",
+    "last": "2026",
+    "refs_dated": 724410
+   }
+  },
+  {
+   "county": "Freestone",
+   "date_kinds": {
+    "cad_deed_date": 20938,
+    "cad_sale_date": 957
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "gis_parcels",
+   "id_kinds": {
+    "book_page": 10547,
+    "none": 11604
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 23934,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 21975,
+   "parcels_with_transfer": 0,
+   "refs": 21975,
+   "retrieved": "2026-09-19",
+   "years": {
+    "first": "1899",
+    "last": "2027",
+    "refs_dated": 21895
+   }
+  },
+  {
+   "county": "Gaines",
+   "date_kinds": {
+    "cad_deed_date": 16629
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 16525,
+    "deed_number": 86,
+    "none": 27
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 16532,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 14623,
+   "parcels_with_transfer": 0,
+   "refs": 14626,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1818",
+    "last": "2026",
+    "refs_dated": 16629
+   }
+  },
+  {
+   "county": "Galveston",
+   "date_kinds": {
+    "cad_deed_date": 155497
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 3267,
+    "deed_number": 155010,
+    "none": 5
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 188243,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 155159,
+   "parcels_with_transfer": 0,
+   "refs": 155159,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1907",
+    "last": "2025",
+    "refs_dated": 155497
+   }
+  },
+  {
+   "county": "Gillespie",
+   "date_kinds": {
+    "cad_deed_date": 22809
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 20668,
+    "deed_number": 2276,
+    "none": 38
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 31648,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 9834,
+   "parcels_with_transfer": 0,
+   "refs": 21799,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1884",
+    "last": "2026",
+    "refs_dated": 22809
+   }
+  },
+  {
+   "county": "Grayson",
+   "date_kinds": {
+    "cad_deed_date": 89349
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 27307,
+    "deed_number": 61603,
+    "none": 998
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 89318,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 72649,
+   "parcels_with_transfer": 0,
+   "refs": 72901,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1883",
+    "last": "2026",
+    "refs_dated": 89349
+   }
+  },
+  {
+   "county": "Gregg",
+   "date_kinds": {
+    "cad_deed_date": 50902
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4960,
+    "deed_number": 45985,
+    "none": 8
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 76067,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 49738,
+   "parcels_with_transfer": 0,
+   "refs": 49924,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1939",
+    "last": "2025",
+    "refs_dated": 50902
+   }
+  },
+  {
+   "county": "Guadalupe",
+   "date_kinds": {
+    "cad_deed_date": 95730
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 10257,
+    "deed_number": 86562,
+    "none": 32
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 94204,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 90140,
+   "parcels_with_transfer": 0,
+   "refs": 90140,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1872",
+    "last": "2026",
+    "refs_dated": 95730
+   }
+  },
+  {
+   "county": "Hardin",
+   "date_kinds": {
+    "cad_deed_date": 9741
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 413,
+    "deed_number": 8586,
+    "none": 745
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 41617,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 8479,
+   "parcels_with_transfer": 0,
+   "refs": 8504,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1976",
+    "last": "2026",
+    "refs_dated": 9741
+   }
+  },
+  {
+   "county": "Harris",
+   "date_kinds": {
+    "cad_sale_date": 2441217
+   },
+   "documents_looked_up": 301,
+   "documents_read": 0,
+   "documents_retrieved": 300,
+   "format": "hcad",
+   "id_kinds": {
+    "film_code": 1353510,
+    "instrument_number": 1064207,
+    "none": 15,
+    "unverified": 23496
+   },
+   "linked_rows": 369,
+   "parcel_inventory": 536512,
+   "parcels_linked": 365,
+   "parcels_multi": 4,
+   "parcels_with_refs": 362743,
+   "parcels_with_transfer": 313,
+   "refs": 816761,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1818",
+    "last": "2024",
+    "refs_dated": 2441217
+   }
+  },
+  {
+   "county": "Hill",
+   "date_kinds": {
+    "cad_deed_date": 38004
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 3142,
+    "deed_number": 34199,
+    "none": 993
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 39027,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 36840,
+   "parcels_with_transfer": 0,
+   "refs": 36959,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1883",
+    "last": "2026",
+    "refs_dated": 38004
+   }
+  },
+  {
+   "county": "Hood",
+   "date_kinds": {
+    "cad_deed_date": 215527
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "webprop",
+   "id_kinds": {
+    "book_page": 101936,
+    "none": 13530,
+    "unverified": 103839
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 51251,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 48286,
+   "parcels_with_transfer": 0,
+   "refs": 212459,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1894",
+    "last": "2026",
+    "refs_dated": 215527
+   }
+  },
+  {
+   "county": "Howard",
+   "date_kinds": {
+    "cad_deed_date": 3560
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 42,
+    "deed_number": 3521,
+    "none": 1
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 20638,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 3198,
+   "parcels_with_transfer": 0,
+   "refs": 3198,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1825",
+    "last": "2026",
+    "refs_dated": 3560
+   }
+  },
+  {
+   "county": "Hudspeth",
+   "date_kinds": {
+    "cad_deed_date": 12522
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 11350,
+    "deed_number": 1182,
+    "none": 2
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 23601,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 4759,
+   "parcels_with_transfer": 0,
+   "refs": 4761,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1974",
+    "last": "2020",
+    "refs_dated": 12522
+   }
+  },
+  {
+   "county": "Jefferson",
+   "date_kinds": {
+    "cad_deed_date": 108510
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 111,
+    "deed_number": 108477,
+    "none": 3
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 122196,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 102810,
+   "parcels_with_transfer": 0,
+   "refs": 102810,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1904",
+    "last": "2026",
+    "refs_dated": 108510
+   }
+  },
+  {
+   "county": "Johnson",
+   "date_kinds": {
+    "cad_sale_date": 36873
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs",
+   "id_kinds": {
+    "book_page": 7015,
+    "none": 1397,
+    "unverified": 28794
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 100660,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 37009,
+   "parcels_with_transfer": 0,
+   "refs": 37009,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1880",
+    "last": "2027",
+    "refs_dated": 36873
+   }
+  },
+  {
+   "county": "Kaufman",
+   "date_kinds": {
+    "cad_deed_date": 90126
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4655,
+    "deed_number": 85641,
+    "none": 67
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 94525,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 84944,
+   "parcels_with_transfer": 0,
+   "refs": 84946,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1874",
+    "last": "2026",
+    "refs_dated": 90126
+   }
+  },
+  {
+   "county": "Kenedy",
+   "date_kinds": {
+    "cad_deed_date": 306
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 15,
+    "deed_number": 291
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 538,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 252,
+   "parcels_with_transfer": 0,
+   "refs": 264,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1965",
+    "last": "2026",
+    "refs_dated": 306
+   }
+  },
+  {
+   "county": "Kimble",
+   "date_kinds": {
+    "cad_deed_date": 9099
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 5319,
+    "deed_number": 3823,
+    "none": 4
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 9556,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 8502,
+   "parcels_with_transfer": 0,
+   "refs": 8584,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1902",
+    "last": "2025",
+    "refs_dated": 9099
+   }
+  },
+  {
+   "county": "Lavaca",
+   "date_kinds": {
+    "cad_deed_date": 19029
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 11051,
+    "deed_number": 8257,
+    "none": 29
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 19767,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 16881,
+   "parcels_with_transfer": 0,
+   "refs": 17577,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1881",
+    "last": "2027",
+    "refs_dated": 19029
+   }
+  },
+  {
+   "county": "Liberty",
+   "date_kinds": {
+    "cad_deed_date": 102814
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 65976,
+    "deed_number": 41240,
+    "none": 420
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 151660,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 96901,
+   "parcels_with_transfer": 0,
+   "refs": 96901,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1897",
+    "last": "2026",
+    "refs_dated": 102814
+   }
+  },
+  {
+   "county": "Midland",
+   "date_kinds": {
+    "cad_deed_date": 140066
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "webprop",
+   "id_kinds": {
+    "book_page": 338,
+    "none": 36254,
+    "unverified": 138314
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 72948,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 55163,
+   "parcels_with_transfer": 0,
+   "refs": 142092,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1939",
+    "last": "2026",
+    "refs_dated": 140066
+   }
+  },
+  {
+   "county": "Milam",
+   "date_kinds": {
+    "cad_deed_date": 18154
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 9544,
+    "deed_number": 9360,
+    "none": 36
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 20596,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 17984,
+   "parcels_with_transfer": 0,
+   "refs": 18072,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1886",
+    "last": "2026",
+    "refs_dated": 18154
+   }
+  },
+  {
+   "county": "Mitchell",
+   "date_kinds": {
+    "cad_deed_date": 7993
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 277,
+    "deed_number": 6549,
+    "none": 1169
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 7829,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 7371,
+   "parcels_with_transfer": 0,
+   "refs": 7463,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1929",
+    "last": "2024",
+    "refs_dated": 7993
+   }
+  },
+  {
+   "county": "Newton",
+   "date_kinds": {
+    "cad_deed_date": 11730
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 74,
+    "deed_number": 11677,
+    "none": 8
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 23031,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 10680,
+   "parcels_with_transfer": 0,
+   "refs": 10700,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1912",
+    "last": "2026",
+    "refs_dated": 11730
+   }
+  },
+  {
+   "county": "Nueces",
+   "date_kinds": {
+    "cad_deed_date": 140267
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 31,
+    "deed_number": 140277,
+    "none": 1
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 155396,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 119242,
+   "parcels_with_transfer": 0,
+   "refs": 119242,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1825",
+    "last": "2027",
+    "refs_dated": 140267
+   }
+  },
+  {
+   "county": "Orange",
+   "date_kinds": {
+    "cad_deed_date": 66963,
+    "cad_sale_date": 10036
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "orion",
+   "id_kinds": {
+    "book_page": 37047,
+    "none": 3657,
+    "unverified": 66728
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 46258,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 43314,
+   "parcels_with_transfer": 0,
+   "refs": 103204,
+   "retrieved": "2026-09-19",
+   "years": {
+    "first": "1918",
+    "last": "2026",
+    "refs_dated": 76999
+   }
+  },
+  {
+   "county": "San Jacinto",
+   "date_kinds": {
+    "cad_deed_date": 31158
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 3112,
+    "deed_number": 28154,
+    "none": 21
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 35793,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 29679,
+   "parcels_with_transfer": 0,
+   "refs": 29780,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1944",
+    "last": "2026",
+    "refs_dated": 31158
+   }
+  },
+  {
+   "county": "San Patricio",
+   "date_kinds": {
+    "cad_deed_date": 26032
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 28,
+    "deed_number": 25887,
+    "none": 167
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 48247,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 24371,
+   "parcels_with_transfer": 0,
+   "refs": 24449,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1913",
+    "last": "2026",
+    "refs_dated": 26032
+   }
+  },
+  {
+   "county": "Scurry",
+   "date_kinds": {
+    "cad_deed_date": 12253
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 2229,
+    "deed_number": 9742,
+    "none": 319
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 13546,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 10917,
+   "parcels_with_transfer": 0,
+   "refs": 11058,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1908",
+    "last": "2026",
+    "refs_dated": 12253
+   }
+  },
+  {
+   "county": "Shackelford",
+   "date_kinds": {
+    "cad_deed_date": 4263
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 1212,
+    "deed_number": 3039,
+    "none": 14
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 5030,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 3471,
+   "parcels_with_transfer": 0,
+   "refs": 3530,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1930",
+    "last": "2025",
+    "refs_dated": 4263
+   }
+  },
+  {
+   "county": "Shelby",
+   "date_kinds": {
+    "cad_deed_date": 17932
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 6155,
+    "deed_number": 11882,
+    "none": 166
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 20246,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 17110,
+   "parcels_with_transfer": 0,
+   "refs": 17387,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1903",
+    "last": "2026",
+    "refs_dated": 17932
+   }
+  },
+  {
+   "county": "Smith",
+   "date_kinds": {
+    "cad_recorded_date": 134414
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs",
+   "id_kinds": {
+    "none": 15156,
+    "unverified": 129162
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 140245,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 124134,
+   "parcels_with_transfer": 0,
+   "refs": 124138,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1900",
+    "last": "2027",
+    "refs_dated": 134414
+   }
+  },
+  {
+   "county": "Tarrant",
+   "date_kinds": {
+    "cad_deed_date": 677149
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "tad",
+   "id_kinds": {
+    "book_page": 93903,
+    "none": 585375
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 689838,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 663310,
+   "parcels_with_transfer": 0,
+   "refs": 673578,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1901",
+    "last": "2026",
+    "refs_dated": 677149
+   }
+  },
+  {
+   "county": "Taylor",
+   "date_kinds": {
+    "cad_deed_date": 66349
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 13930,
+    "deed_number": 52375,
+    "none": 48
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 69737,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 62084,
+   "parcels_with_transfer": 0,
+   "refs": 62221,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1894",
+    "last": "2026",
+    "refs_dated": 66349
+   }
+  },
+  {
+   "county": "Titus",
+   "date_kinds": {
+    "cad_deed_date": 17418
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4416,
+    "deed_number": 13021,
+    "none": 4
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 20370,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 17083,
+   "parcels_with_transfer": 0,
+   "refs": 17086,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1900",
+    "last": "2025",
+    "refs_dated": 17418
+   }
+  },
+  {
+   "county": "Travis",
+   "date_kinds": {
+    "cad_deed_date": 423502
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "deed_number": 382934,
+    "none": 40584
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 380876,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 364452,
+   "parcels_with_transfer": 0,
+   "refs": 374095,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1819",
+    "last": "2026",
+    "refs_dated": 423502
+   }
+  },
+  {
+   "county": "Trinity",
+   "date_kinds": {
+    "cad_deed_date": 15663
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 15641,
+    "deed_number": 10,
+    "none": 45
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 25952,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 14275,
+   "parcels_with_transfer": 0,
+   "refs": 14560,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1931",
+    "last": "2026",
+    "refs_dated": 15663
+   }
+  },
+  {
+   "county": "Victoria",
+   "date_kinds": {
+    "cad_deed_date": 39387
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 8473,
+    "deed_number": 30831,
+    "none": 92
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 43987,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 37579,
+   "parcels_with_transfer": 0,
+   "refs": 37584,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1918",
+    "last": "2024",
+    "refs_dated": 39387
+   }
+  },
+  {
+   "county": "Washington",
+   "date_kinds": {
+    "cad_deed_date": 5139
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 99,
+    "deed_number": 5041,
+    "none": 6
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 22899,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 4406,
+   "parcels_with_transfer": 0,
+   "refs": 4406,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1911",
+    "last": "2026",
+    "refs_dated": 5139
+   }
+  },
+  {
+   "county": "Wichita",
+   "date_kinds": {
+    "cad_deed_date": 56575
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 587,
+    "deed_number": 55711,
+    "none": 279
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 57444,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 55487,
+   "parcels_with_transfer": 0,
+   "refs": 55727,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1916",
+    "last": "2026",
+    "refs_dated": 56575
+   }
+  },
+  {
+   "county": "Williamson",
+   "date_kinds": {
+    "cad_deed_date": 648420
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pde_socrata",
+   "id_kinds": {
+    "book_page": 66057,
+    "none": 24859,
+    "unverified": 567674
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 282858,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 271404,
+   "parcels_with_transfer": 0,
+   "refs": 653498,
+   "retrieved": "2026-09-19",
+   "years": {
+    "first": "1875",
+    "last": "2026",
+    "refs_dated": 648420
+   }
+  },
+  {
+   "county": "Wilson",
+   "date_kinds": {
+    "cad_deed_date": 25414
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 10945,
+    "deed_number": 14921,
+    "none": 24
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 28725,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 24283,
+   "parcels_with_transfer": 0,
+   "refs": 24283,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1901",
+    "last": "2024",
+    "refs_dated": 25414
+   }
+  },
+  {
+   "county": "Wood",
+   "date_kinds": {
+    "cad_deed_date": 40016
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 15237,
+    "deed_number": 25697,
+    "none": 34
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 44086,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 38718,
+   "parcels_with_transfer": 0,
+   "refs": 38800,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1879",
+    "last": "2027",
+    "refs_dated": 40016
+   }
+  },
+  {
+   "county": "Yoakum",
+   "date_kinds": {
+    "cad_deed_date": 4178
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4154,
+    "deed_number": 41,
+    "none": 1
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 7288,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 2555,
+   "parcels_with_transfer": 0,
+   "refs": 2555,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1939",
+    "last": "2024",
+    "refs_dated": 4178
+   }
+  }
+ ],
+ "totals": {
+  "documents_looked_up": 301,
+  "documents_read": 0,
+  "documents_retrieved": 300,
+  "linked_rows": 369,
+  "parcel_inventory_of_ingested": 6404018,
+  "parcels_linked": 365,
+  "parcels_multi": 4,
+  "parcels_with_refs": 5423566,
+  "parcels_with_transfer": 313,
+  "refs": 7935713
+ }
+}

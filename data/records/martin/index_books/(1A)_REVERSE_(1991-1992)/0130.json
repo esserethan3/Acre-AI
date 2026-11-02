@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 130,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jochimsen, Alan",
+   "grantor": "James F. Epley, et al",
+   "kind": "Memorandum",
+   "inst_date": "8 20 92",
+   "file_date": "8 28 92",
+   "file_time": "",
+   "book": "21",
+   "page": "297",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Johnson, et ux, Albert",
+   "grantor": "First Gibraltar Bank, FSB, A-I-F, et al",
+   "kind": "Release of Lien",
+   "inst_date": "8 12 92",
+   "file_date": "9 25 92",
+   "file_time": "",
+   "book": "22",
+   "page": "349",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Joy, et al, Rodney D., Trustee",
+   "grantor": "Federal Deposit Insurance Corp., as Receiver, et al",
+   "kind": "Removal Trust; Appt Sub Trust",
+   "inst_date": "9 24 92",
+   "file_date": "10 2 92",
+   "file_time": "",
+   "book": "22",
+   "page": "504",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Jochimsen, Alan",
+   "grantor": "James F. Epley, et ux",
+   "kind": "Mineral Deed",
+   "inst_date": "12 28 92",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "649",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Jochetz, et ux, Milton H.",
+   "grantor": "James C. Wilson, Sr., A-I-F, et al",
+   "kind": "W.D. with V.L.",
+   "inst_date": "12 30 92",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "690",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 81. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Grantee index with Surname/Given Name columns. Only 5 entries; the rest of the page is blank. Description of land column has 'See Record' with ditto marks. Surname spellings (Jochetz, Joy) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 673,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 266,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Narrell, et al Don",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Narrell, et al Don",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Narrell, et al Don",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Narrell, et al Don",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Narrell, et al Don",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Narrell, et al Don",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Narrell, et al Don",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vaughten, et al, Nancy McNamara Holbrook",
+   "grantor": "Mary Louise Cooke Holbrook, et al, Exec.",
+   "kind": "O&G assign",
+   "inst_date": "10 11 88",
+   "file_date": "10 12 88",
+   "file_time": "",
+   "book": "302",
+   "page": "253",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 53, Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns appear merged in the last row. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 826,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

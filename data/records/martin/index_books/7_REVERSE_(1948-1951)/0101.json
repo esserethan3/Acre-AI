@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 101,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Frerichs, Bertha",
+   "grantor": "John M. Frerichs",
+   "kind": "Ref & Tr",
+   "inst_date": "12 24 50",
+   "file_date": "2 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "466",
+   "remarks": "Sec 31, B-35, T-2N"
+  },
+  {
+   "grantee": "Frerichs, Hans J.",
+   "grantor": "John M. Frerichs",
+   "kind": "c/c Petition",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "173",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Frerichs, John A.",
+   "grantor": "John Frerichs",
+   "kind": "c/c of Will",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "179",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Frerichs, John",
+   "grantor": "Sophia Outjes",
+   "kind": "c/c of Will",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "176",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Frerichs, John",
+   "grantor": "Talka Frerichs",
+   "kind": "c/c of Will",
+   "inst_date": "3 20 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "181",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Frick, Harold C.",
+   "grantor": "I. T. Peters, et ux",
+   "kind": "Roy D.",
+   "inst_date": "6 5 51",
+   "file_date": "6 22 51",
+   "file_time": "",
+   "book": "63",
+   "page": "163",
+   "remarks": "SE/4, Sec 3, B-36, T-1S"
+  },
+  {
+   "grantee": "Frazier, et ux, A. L.",
+   "grantor": "E. J. Thomas, et ux",
+   "kind": "Roy D.",
+   "inst_date": "6 28 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "231",
+   "remarks": "3 tracts, see Record"
+  },
+  {
+   "grantee": "Freeman, Norman",
+   "grantor": "Mayer N. Nalff",
+   "kind": "Min D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "475",
+   "remarks": "N/2, Sec 9, B-36, T-2N"
+  },
+  {
+   "grantee": "Freeman, Norman",
+   "grantor": "Mayer N. Nalff",
+   "kind": "Min D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "476",
+   "remarks": "Secs 25 & 26, B-36, T-3N"
+  },
+  {
+   "grantee": "Freeman, Norman",
+   "grantor": "Mayer N. Nalff",
+   "kind": "Min D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "478",
+   "remarks": "Sec 30, B-36, T-3N"
+  },
+  {
+   "grantee": "Freeman, Norman",
+   "grantor": "Mayer N. Nalff",
+   "kind": "Min D.",
+   "inst_date": "10 1 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "479",
+   "remarks": "Sec 4, B-36, T-2N"
+  },
+  {
+   "grantee": "Frazier, Bruce",
+   "grantor": "R. W. Kelley, et ux",
+   "kind": "Roy D.",
+   "inst_date": "11 7 51",
+   "file_date": "11 8 51",
+   "file_time": "",
+   "book": "63",
+   "page": "587",
+   "remarks": "NW/4, Sec 9, B-37, T-1S"
+  },
+  {
+   "grantee": "Frazier, Bruce",
+   "grantor": "Eunice M. Martin Invs, et Vir",
+   "kind": "Roy D.",
+   "inst_date": "11 - 51",
+   "file_date": "11 17 51",
+   "file_time": "",
+   "book": "63",
+   "page": "600",
+   "remarks": "NE/4, Sec 9, B-37, T-1S"
+  }
+ ],
+ "notes": "Page number 27. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns also include Description of Land and No. of Acres or Lot or Blk (blank); no filing time column. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1397,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

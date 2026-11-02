@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 71,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cook, et al Zella Reed, trustee under trust agreement dated April 1, 1974",
+   "grantor": "Discovery operating, Inc.",
+   "kind": "assign",
+   "inst_date": "5 10 83",
+   "file_date": "8 30 83",
+   "file_time": "",
+   "book": "231",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al Jack",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "5 10 83",
+   "file_date": "8 30 83",
+   "file_time": "",
+   "book": "231",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cone, et al S. E. Jr",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "5 10 83",
+   "file_date": "8 30 83",
+   "file_time": "",
+   "book": "231",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conly, et al, Geo. J.",
+   "grantor": "Hallmark 80 Ventures, et al",
+   "kind": "Assign of O&G Lse",
+   "inst_date": "11 21 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conly, et al, Irina A.",
+   "grantor": "Hallmark 80 Ventures, et al",
+   "kind": "Assign of O&G Lse",
+   "inst_date": "11 21 83",
+   "file_date": "12 9 83",
+   "file_time": "",
+   "book": "234",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connark, et al",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of O&G Lse",
+   "inst_date": "12 15 83",
+   "file_date": "1 10 84",
+   "file_time": "",
+   "book": "235",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al C. W. Jr.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "assign of OG&M",
+   "inst_date": "9 29 78",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al Jack II, trustee under trust agreement dated April 1, 1974",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al Zella Reed, trustee under trust agreement dated April 1, 1974",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al Jack",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al Colt",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al Zella",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al, Jack",
+   "grantor": "Discovery operating, Inc",
+   "kind": "assign",
+   "inst_date": "1 20 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally, J. E.",
+   "grantor": "PEP Corp.",
+   "kind": "amend of partial assign trust",
+   "inst_date": "1 1 75",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connaughton, et al, Carol Cobb",
+   "grantor": "Charles L. Cobb, et al",
+   "kind": "Inheritance",
+   "inst_date": "7 27 84",
+   "file_date": "8 16 84",
+   "file_time": "",
+   "book": "244",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coomer, et ux Helen",
+   "grantor": "Keith Williamson, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 31 84",
+   "file_date": "9 4 84",
+   "file_time": "",
+   "book": "245",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Combs, Max E.",
+   "grantor": "Courtney Gin Co. Inc",
+   "kind": "OG&ML",
+   "inst_date": "10 1 84",
+   "file_date": "11 7 84",
+   "file_time": "",
+   "book": "247",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Combs, Max E.",
+   "grantor": "Doralene Robnett, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 1 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "689",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Two lines (Cook, et al Susan Cline, Parental Trust / Cook, et al William Robb, Parental Trust; grantor Betty Robb Indep Exec, Ratif & R/Darden, 10 15 84, filed 11 1 84, 247/243) are struck through and marked Error, so omitted. No filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1908,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

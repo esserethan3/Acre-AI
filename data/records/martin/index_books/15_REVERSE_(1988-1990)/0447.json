@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 447,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wyche, et al, Joyce",
+   "grantor": "Exxon Corp, et al",
+   "kind": "Rel of Lease",
+   "inst_date": "9 9 88",
+   "file_date": "9 26 88",
+   "file_time": "",
+   "book": "302",
+   "page": "18",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Wyman, David Evans, Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Exemplified Copy of Probate Proceedings",
+   "inst_date": "10 18 88",
+   "file_date": "10 21 88",
+   "file_time": "",
+   "book": "302",
+   "page": "505",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Wyman, decd, David Evans",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "4 21 89",
+   "file_date": "5 24 89",
+   "file_time": "",
+   "book": "309",
+   "page": "65",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Wyman, Helen Marie",
+   "grantor": "David E Wyman",
+   "kind": "Conveyance",
+   "inst_date": "5 17 89",
+   "file_date": "5 24 89",
+   "file_time": "",
+   "book": "309",
+   "page": "68",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Wyman, Mrs David E",
+   "grantor": "David E Wyman",
+   "kind": "Conveyance",
+   "inst_date": "5 17 89",
+   "file_date": "5 24 89",
+   "file_time": "",
+   "book": "309",
+   "page": "68",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Wynne, Howell Smith",
+   "grantor": "Howell Smith Wynne, et al Co-Trustee",
+   "kind": "Part. Assig O&G Lease",
+   "inst_date": "4 28 89",
+   "file_date": "5 26 89",
+   "file_time": "",
+   "book": "309",
+   "page": "137",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Wyche, et al, Joyce",
+   "grantor": "Hunt Oil Co, et al",
+   "kind": "Release O&G Lse",
+   "inst_date": "1 17 90",
+   "file_date": "1 29 90",
+   "file_time": "",
+   "book": "316",
+   "page": "229",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 67 at top right. Columns on this page: Grantee (surname, given name), Grantor, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing (no time), Book, Page. The last row's book is written '3/6' and read as 316.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 850,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

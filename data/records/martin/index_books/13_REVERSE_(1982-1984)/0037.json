@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 37,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bowman, et al Dacia, Dec'd",
+   "grantor": "Lis Jackie Thomas, Indep Executrix, et al",
+   "kind": "Executor's Deed",
+   "inst_date": "8 3 84",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boeeker, et al Ramah J.",
+   "grantor": "Garry Mauro, commissioner of the Gen Land office",
+   "kind": "F/C Final Judgment",
+   "inst_date": "6 6 84",
+   "file_date": "9 18 84",
+   "file_time": "",
+   "book": "245",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boeeker, et al Chin",
+   "grantor": "Garry Mauro commissioner of the General Land office",
+   "kind": "F/C Final Judgment",
+   "inst_date": "6 6 84",
+   "file_date": "9 18 84",
+   "file_time": "",
+   "book": "245",
+   "page": "609",
+   "remarks": "See record"
+  }
+ ],
+ "notes": "Page number 27 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column is split into surname and given name. No hour/minute columns on this page. Remaining lines are blank, with some faint smudges.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 424,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

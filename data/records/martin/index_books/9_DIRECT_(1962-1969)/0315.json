@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 315,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Moses, et al, Lucy G. Trust",
+   "kind": "Suppl. assign.",
+   "inst_date": "9 26 68",
+   "file_date": "10 7 68",
+   "file_time": "",
+   "book": "115",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roadrunner Construction, Inc.",
+   "grantor": "Morgan, Wes",
+   "kind": "Q.C. Deed",
+   "inst_date": "10 7 68",
+   "file_date": "10 8 68",
+   "file_time": "",
+   "book": "115",
+   "page": "491",
+   "remarks": "Lots 1, 2, 3 & 4, Blk-63, O.J. Stanton"
+  },
+  {
+   "grantee": "The Permian Corporation",
+   "grantor": "Morris, Myrtle",
+   "kind": "Easement",
+   "inst_date": "9 5 68",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Archie G. Morrison, et ux",
+   "grantor": "Morrison, etux, J.S.",
+   "kind": "W. D.",
+   "inst_date": "11 27 68",
+   "file_date": "11 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "164",
+   "remarks": "W/2 Sec 5, Blk-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Morris, etux, L.C.",
+   "kind": "O/G Grant",
+   "inst_date": "11 22 68",
+   "file_date": "12 5 68",
+   "file_time": "",
+   "book": "117",
+   "page": "198",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 47 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only five entries; rest of page blank. Handwriting is hard to read, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 615,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

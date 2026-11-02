@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 174,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Albert Straub",
+   "grantor": "Kienkle, Ervin",
+   "kind": "W.D.",
+   "inst_date": "Nov 18 1936",
+   "file_date": "Nov 21 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "323",
+   "remarks": "Pt. Blk 11 - 1st Add. Stanton"
+  },
+  {
+   "grantee": "J. D. Crockett",
+   "grantor": "Kroc, Velma",
+   "kind": "W.D.",
+   "inst_date": "1 30 41",
+   "file_date": "2 12 41",
+   "file_time": "",
+   "book": "47",
+   "page": "280",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anna Mae Kydd et al",
+   "grantor": "Kydd, George",
+   "kind": "W.D.",
+   "inst_date": "12 4 42",
+   "file_date": "12 14 42",
+   "file_time": "",
+   "book": "48",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. D. Crockett",
+   "grantor": "Kroc, Velma et vir",
+   "kind": "Cl.D.",
+   "inst_date": "2 5 44",
+   "file_date": "2 9 44",
+   "file_time": "",
+   "book": "57",
+   "page": "90",
+   "remarks": "NW/4 Sec 17, 36-2N"
+  },
+  {
+   "grantee": "Frances Annie Witt",
+   "grantor": "Kuhn, Elizabeth C. et al",
+   "kind": "Q.C.D.",
+   "inst_date": "8 14 45",
+   "file_date": "10 29 45",
+   "file_time": "",
+   "book": "51",
+   "page": "404-405",
+   "remarks": "D. 25a. of SE/4 Sec. 35 Blk 36 - Twp 1-S."
+  },
+  {
+   "grantee": "H. Heaton",
+   "grantor": "Kydd, George",
+   "kind": "Lease",
+   "inst_date": "8 18 45",
+   "file_date": "12 16 45",
+   "file_time": "",
+   "book": "51",
+   "page": "436-437",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Chester O'Brien",
+   "grantor": "Kuhn, Mrs. Elizabeth C.",
+   "kind": "W.D.",
+   "inst_date": "10 24 45",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "1034",
+   "remarks": "Part of Survey #35 Blk 36 1-S"
+  },
+  {
+   "grantee": "Mellie R. Mack",
+   "grantor": "Kuhn, Elizabeth C. et al",
+   "kind": "Q/C Ded",
+   "inst_date": "4 26 45",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "1046",
+   "remarks": "Part of SE/4 Survey 35 Blk 36 1-S"
+  }
+ ],
+ "notes": "Page 27, General Index to Deeds - Grantors, Martin County, Texas. Printed by The Dorsey Co., Dallas. Handwritten entries; some words uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 926,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

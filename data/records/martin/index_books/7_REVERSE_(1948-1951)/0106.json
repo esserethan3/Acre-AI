@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 106,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gamey, et al, Horacio",
+   "grantor": "Juan Barroza",
+   "kind": "W.D.",
+   "inst_date": "5 18 48",
+   "file_date": "10 9 48",
+   "file_time": "",
+   "book": "55",
+   "page": "221",
+   "remarks": "Pt. of a tract of 2.21 acres - out of S/pt. of E/2 of SE/4 of Sec. 18, Blk 34, T-3N"
+  },
+  {
+   "grantee": "Gallaher, 2nd, Joseph Wesley",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "51",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Gallaher, 2nd, Charles T.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "52",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Gage, F. Wallace",
+   "grantor": "C. M. Turnbow, et ux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "12 13 49",
+   "file_date": "4 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "66",
+   "remarks": "Tr. 14, Leag 262 Borden Co Sch Ld"
+  },
+  {
+   "grantee": "Gage, F. Wallace",
+   "grantor": "C. M. Turnbow, et ux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "12 13 49",
+   "file_date": "4 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "71",
+   "remarks": "Tr 17, Leag 262 Borden Co Sch Ld"
+  },
+  {
+   "grantee": "Gallagher jr, E. R.",
+   "grantor": "S. F. Hurlbut",
+   "kind": "Roy D.",
+   "inst_date": "3 19 51",
+   "file_date": "4 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "90",
+   "remarks": "Sec 47, B-34, T-3N"
+  },
+  {
+   "grantee": "Tail, Herbert",
+   "grantor": "Oren F. Crocker",
+   "kind": "Roy D.",
+   "inst_date": "4 12 51",
+   "file_date": "4 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "159",
+   "remarks": "E/2, Sec 2, B-35, T-1S"
+  },
+  {
+   "grantee": "Tail, Herbert",
+   "grantor": "Oren F. Crocker",
+   "kind": "Roy D.",
+   "inst_date": "4 12 51",
+   "file_date": "4 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "160",
+   "remarks": "N/2 of NW/4, Sec 11, B-35, T-1S"
+  },
+  {
+   "grantee": "Tail, Herbert",
+   "grantor": "Oren F. Crocker",
+   "kind": "Roy D.",
+   "inst_date": "4 12 51",
+   "file_date": "4 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "162",
+   "remarks": "NE/4, Sec 2, B-35, T-1S"
+  },
+  {
+   "grantee": "Tail, Herbert",
+   "grantor": "Oren F. Crocker",
+   "kind": "Roy D.",
+   "inst_date": "4 12 51",
+   "file_date": "4 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "164",
+   "remarks": "SE/4, Sec 47, B-35, T-1N"
+  }
+ ],
+ "notes": "Page 31, Reverse General Index to Deeds, Martin County, Texas. Two lines marked 'Error' in the margin (Gage, F. Wallace from Forest Oil Corporation, Assign., inst 1 24 50, filed 8 2 50, Book 18 pages 564 and 565) were omitted. No filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1273,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

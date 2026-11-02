@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 153,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The City of Midland",
+   "grantor": "First Nat'l Bank, Midland, Trustee",
+   "kind": "Water Rights Lease",
+   "inst_date": "4 1 60",
+   "file_date": "4 26 60",
+   "file_time": "",
+   "book": "82",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert A. White, et ux",
+   "grantor": "First Nat'l Bank, Midland",
+   "kind": "Rel",
+   "inst_date": "1 26 60",
+   "file_date": "8 24 60",
+   "file_time": "",
+   "book": "4",
+   "page": "211",
+   "remarks": "SE1/4 Sec 20, Blk ?, Tsp-1-S, T&P; 53 acres"
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Subord. Agreement",
+   "inst_date": "7 2 60",
+   "file_date": "8 24 60",
+   "file_time": "",
+   "book": "32",
+   "page": "404",
+   "remarks": "see Record; 54 acres"
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Subord.",
+   "inst_date": "7 2 60",
+   "file_date": "8 24 60",
+   "file_time": "",
+   "book": "32",
+   "page": "408",
+   "remarks": "see Record; 54 acres"
+  },
+  {
+   "grantee": "Irvin Yates, et al",
+   "grantor": "First Nat'l Bank, Ft. Worth, Trustee",
+   "kind": "Rel of Production Payment",
+   "inst_date": "11 16 60",
+   "file_date": "12 6 60",
+   "file_time": "",
+   "book": "33",
+   "page": "130",
+   "remarks": "SW1/4 Sec 10, Blk 36, T-1-S; 144 acres"
+  },
+  {
+   "grantee": "S. H. Wheeler",
+   "grantor": "First Nat'l Bank, Stanton, Texas",
+   "kind": "Rel V. L.",
+   "inst_date": "11 13 60",
+   "file_date": "12 9 60",
+   "file_time": "",
+   "book": "83",
+   "page": "300",
+   "remarks": "Blk 4-11, Business Addition"
+  },
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "First Nat'l Bank & Trustee of Sales, et al",
+   "kind": "Rel. Production Payment & Assign of Lien",
+   "inst_date": "5 29 61",
+   "file_date": "6 9 61",
+   "file_time": "",
+   "book": "85",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midland Savings Assn.",
+   "grantor": "First Nat'l Bank, Midland",
+   "kind": "Assign of Lien",
+   "inst_date": "6 20 61",
+   "file_date": "6 7 61",
+   "file_time": "",
+   "book": "MM 4",
+   "page": "293",
+   "remarks": "Lots 6 & 7, Blk B, Grisham"
+  },
+  {
+   "grantee": "R. L. Grant, et al",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Release of Lien",
+   "inst_date": "9 11 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "220",
+   "remarks": "N/2 B-5, second addit, Town of Stanton"
+  },
+  {
+   "grantee": "First Federal Savings & Loan Assn, Big Spring",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Trans. Lien",
+   "inst_date": "9 18 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "MM 4",
+   "page": "331",
+   "remarks": "Sec 34, B-36, T-2N"
+  },
+  {
+   "grantee": "Curtis Norman Prod. Co.",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Subord",
+   "inst_date": "6 9 60",
+   "file_date": "10 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "305",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "First Nat'l Bank, Big Spring",
+   "kind": "Subord",
+   "inst_date": "9 26 61",
+   "file_date": "10 21 61",
+   "file_time": "",
+   "book": "35",
+   "page": "589",
+   "remarks": "SE/4 Sec 22, B-35, T-2N; 161.9 acres"
+  },
+  {
+   "grantee": "Texas Inc",
+   "grantor": "First Nat'l Bank, Midland, Trustee",
+   "kind": "Subord",
+   "inst_date": "10 6 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "61",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 111. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor not split into surname/given columns; full names are in the surname column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1526,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

@@ -1,0 +1,59 @@
+{
+ "ambiguous": 0,
+ "attached": 64005,
+ "by_match_confidence": {
+  "EXACT": 64005,
+  "UNMATCHED": 29169
+ },
+ "checked_at": "2026-09-14",
+ "county": "Angelina",
+ "county_fips": "48005",
+ "current_balance_records": 0,
+ "deferred_records": 7131,
+ "delinquent_records": 86043,
+ "duplicate_count": 0,
+ "excluded_not_real_by_master": 0,
+ "excluded_not_real_property": 0,
+ "findings": [],
+ "invalid_record_count": 0,
+ "match_rate": 0.6869,
+ "max_tax_year": 2024,
+ "min_tax_year": 1981,
+ "paid_records": 0,
+ "parcels_with_delinquency_or_deferral": 4592,
+ "parsed_record_count": 93174,
+ "parser": "tx_angelina_fixed_width_v1",
+ "publishable": true,
+ "reconciliation": {
+  "available": true,
+  "control_total": "9286865.31",
+  "data_total": "9286865.31",
+  "detail": [],
+  "final_totals": {
+   "control": [
+    93174,
+    "11562144.52",
+    "9286865.31"
+   ],
+   "data": [
+    93174,
+    "11562144.52",
+    "9286865.31"
+   ]
+  },
+  "keys": 449,
+  "kind": "act_trw_summary",
+  "mismatched": 0,
+  "note": "every one of 449 jurisdiction-and-year groups agrees on count, levy and levy due, and the Final Totals do too: 93,174 rows, levy due 9,286,865.31",
+  "ok": true
+ },
+ "reject_reasons": [],
+ "sha256": "2a3e03c94fda3f8a02abcc3d6233f09d87dfd1b9c6287e1eb0b49f42523664e4",
+ "source_date": null,
+ "source_record_count": 93174,
+ "source_url": "https://www.angelinacounty.net/files/pdf/tax/Delinquent/trwfile.110125.zip",
+ "sum_base_tax": "7903315.61",
+ "sum_total_due": "14657691.34",
+ "unknown_status_records": 0,
+ "unmatched": 29169
+}

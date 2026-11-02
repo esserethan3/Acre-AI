@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 433,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Voss, et al, D. H.",
+   "grantor": "Maracaibo Oil Exploration Corp., et al",
+   "kind": "Unitization Agreem",
+   "inst_date": "3 30 62",
+   "file_date": "4 19 62",
+   "file_time": "",
+   "book": "88",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vaight, et ux, Charlie S.",
+   "grantor": "G N Gadbury, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 31 62",
+   "file_date": "9 15 62",
+   "file_time": "",
+   "book": "90",
+   "page": "224",
+   "remarks": "Lot 6, B3 Belvue addition; 1/64 int. in Lot 7, 529 ft."
+  },
+  {
+   "grantee": "Vorbach, John L.",
+   "grantor": "J E Connally d/b/a Connally Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "5 8 63",
+   "file_date": "5 27 63",
+   "file_time": "",
+   "book": "92",
+   "page": "447",
+   "remarks": "Sec. 16, B34, T-1-N"
+  },
+  {
+   "grantee": "Van Ness, et al, O'Leta C.",
+   "grantor": "W. C. Lankford",
+   "kind": "Correction Deed",
+   "inst_date": "5 13 63",
+   "file_date": "3 19 64",
+   "file_time": "",
+   "book": "95",
+   "page": "277",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47, Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns. Only four entries; rest of page blank. Handwriting is hard to read in places (e.g. kind of instrument, Lot description).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 543,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

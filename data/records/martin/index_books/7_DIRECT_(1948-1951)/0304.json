@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 304,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A. C. Woodward",
+   "grantor": "Vittrup, N. F. S.",
+   "kind": "Correction W.D.",
+   "inst_date": "2 17 49",
+   "file_date": "9 23 49",
+   "file_time": "",
+   "book": "56",
+   "page": "530",
+   "remarks": "SE/4 Sec 41, Blk 36, T1N; 160 acres"
+  },
+  {
+   "grantee": "Leas Graves",
+   "grantor": "Villalobos, Sof-, Nicolaya",
+   "kind": "W.D.",
+   "inst_date": "12 17 49",
+   "file_date": "12 28 49",
+   "file_time": "",
+   "book": "57",
+   "page": "16F",
+   "remarks": "Lot 1, Blk 37; Statutory"
+  },
+  {
+   "grantee": "C. W. Snoddy",
+   "grantor": "Vinson, et vir, Audie",
+   "kind": "Oil & Gas L",
+   "inst_date": "1 2 50",
+   "file_date": "1 26 50",
+   "file_time": "",
+   "book": "17",
+   "page": "310",
+   "remarks": "S/2 of Sec 43, Blk A-ArC Sur; 320 acres"
+  },
+  {
+   "grantee": "Alvis Brewer, et ux",
+   "grantor": "Virdell, et ux, W. M.",
+   "kind": "W.D.",
+   "inst_date": "11 18 49",
+   "file_date": "2 10 50",
+   "file_time": "",
+   "book": "57",
+   "page": "353",
+   "remarks": "Pt. of Sec. 14, B-36, T-1S (miles & bounds)"
+  },
+  {
+   "grantee": "S. M. Wilkinson, et al",
+   "grantor": "Virdell, et al, W. M.",
+   "kind": "Boundary Agreement",
+   "inst_date": "3 1 50",
+   "file_date": "3 4 50",
+   "file_time": "",
+   "book": "57",
+   "page": "218",
+   "remarks": "a part of Town addition"
+  },
+  {
+   "grantee": "Ira Boothe, et ux",
+   "grantor": "Virdell, et ux, W M",
+   "kind": "W.D.",
+   "inst_date": "3 24 50",
+   "file_date": "4 12 50",
+   "file_time": "",
+   "book": "58",
+   "page": "57",
+   "remarks": "Pt of Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Glen D. Peeler",
+   "grantor": "Weed, Ella Tittman",
+   "kind": "O&G ML",
+   "inst_date": "10 11 50",
+   "file_date": "11 22 50",
+   "file_time": "",
+   "book": "20",
+   "page": "64",
+   "remarks": "S/3, Sec 30, B-35, T-2N"
+  },
+  {
+   "grantee": "Humble Oil & Ref. Co.",
+   "grantor": "West, Earl",
+   "kind": "O&G ML",
+   "inst_date": "10 5 51",
+   "file_date": "10 25 51",
+   "file_time": "",
+   "book": "23",
+   "page": "299",
+   "remarks": "NW/4 + SE/4, Sec 10, B-32, T-1-S"
+  }
+ ],
+ "notes": "Page 45 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor names V. Remaining lines blank. Columns include description and acres.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5296,
+  "output_tokens": 985,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 113,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Essner, et al, Howard",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evangelou, et al, M. G.",
+   "grantor": "Ernest Angelo, Jr.",
+   "kind": "Assign",
+   "inst_date": "12 31 74",
+   "file_date": "2 19 75",
+   "file_time": "",
+   "book": "160",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Russell G.",
+   "grantor": "Parker & Parsley, a partnership, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "6 1 76",
+   "file_date": "7 8 76",
+   "file_time": "",
+   "book": "168",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Russell G.",
+   "grantor": "Parker & Parsley, a partnership, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "3 1 77",
+   "file_date": "3 7 77",
+   "file_time": "",
+   "book": "172",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Russell G.",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign Int O&G L",
+   "inst_date": "12 15 77",
+   "file_date": "3 1 78",
+   "file_time": "",
+   "book": "178",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Everts, et al, Max Thomas",
+   "grantor": "Amoco Lead Co.",
+   "kind": "Release O&M L",
+   "inst_date": "3 7 78",
+   "file_date": "3 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Elizabeth William",
+   "grantor": "RK Petroleum",
+   "kind": "Declar. of Pooling",
+   "inst_date": "2 20 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "452",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Russell A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign O,G+M L",
+   "inst_date": "4 5 78",
+   "file_date": "4 11 78",
+   "file_time": "",
+   "book": "178",
+   "page": "580",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estep, et al, Jessie Lee",
+   "grantor": "Eda M. Rollins",
+   "kind": "M. D.",
+   "inst_date": "6 8 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Esparza, et al, Blas",
+   "grantor": "Abelardo M. Perez",
+   "kind": "W.D.",
+   "inst_date": "7 12 78",
+   "file_date": "7 17 78",
+   "file_time": "",
+   "book": "180",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Esparza, et al, Paula",
+   "grantor": "Abelardo M. Perez",
+   "kind": "W.D.",
+   "inst_date": "7 12 78",
+   "file_date": "7 17 78",
+   "file_time": "",
+   "book": "180",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Russell G.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evans, et al, Richard Harry, Trustee",
+   "grantor": "Richard Harry Evans, et ux",
+   "kind": "Min. D.",
+   "inst_date": "1 1 79",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evans Trust, et al, 1976",
+   "grantor": "Richard Harry Evans, et ux",
+   "kind": "Min. D.",
+   "inst_date": "1 1 79",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evans, Mabel Phyllis",
+   "grantor": "Robert L. Evans",
+   "kind": "W.D. Spec.",
+   "inst_date": "10 6 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Russell G.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Par. Assign. O+G L",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 11. Heading: Reverse General Index to Deeds - Martin County, Texas. Description of land column holds 'See Record'; no acreage entries. Handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1654,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

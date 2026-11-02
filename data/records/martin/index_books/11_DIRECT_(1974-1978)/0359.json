@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 359,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "MGf Oil Corp, et al",
+   "grantor": "Schwenneman, Louise",
+   "kind": "Rental DD",
+   "inst_date": "9 26 77",
+   "file_date": "10 11 77",
+   "file_time": "",
+   "book": "175",
+   "page": "609",
+   "remarks": "No. of acres column has a note, partly illegible"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Shortes, et al, L.O.",
+   "kind": "Affid of Heirship",
+   "inst_date": "11 10 77",
+   "file_date": "1 6 77",
+   "file_time": "",
+   "book": "177",
+   "page": "109",
+   "remarks": "Written above the given name: In Re: Floyd Blagrave decd"
+  },
+  {
+   "grantee": "Dickie Shortes, et als",
+   "grantor": "Shortes, et al, C.C.",
+   "kind": "WD",
+   "inst_date": "1 10 78",
+   "file_date": "1 11 78",
+   "file_time": "",
+   "book": "177",
+   "page": "185",
+   "remarks": ""
+  },
+  {
+   "grantee": "J B Shockley",
+   "grantor": "Shockley, et al, Zada Lee",
+   "kind": "WD",
+   "inst_date": "3 17 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "699",
+   "remarks": "Written above the given name: Indiv & Ind Exec"
+  },
+  {
+   "grantee": "J B Shockley",
+   "grantor": "Shockley, et al, Est. of Cecil J. decd",
+   "kind": "WD",
+   "inst_date": "3 17 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "697",
+   "remarks": "Written above the given name: Exr Ind. Exec-"
+  },
+  {
+   "grantee": "Real Oil Co.",
+   "grantor": "Schmidt, et ux, G Durwood",
+   "kind": "O&M L",
+   "inst_date": "2 10 78",
+   "file_date": "6 14 78",
+   "file_time": "",
+   "book": "179",
+   "page": "691",
+   "remarks": ""
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Schlagel, et al, John L.",
+   "kind": "Assign",
+   "inst_date": "3 1 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "547",
+   "remarks": ""
+  },
+  {
+   "grantee": "MGf Oil Corp.",
+   "grantor": "Shortes, et al, Elmer",
+   "kind": "O&M L",
+   "inst_date": "8 17 78",
+   "file_date": "10 4 78",
+   "file_time": "",
+   "book": "181",
+   "page": "313",
+   "remarks": ""
+  },
+  {
+   "grantee": "MGf Oil Corp.",
+   "grantor": "Shortes, et al, Willie Epley",
+   "kind": "Corrected O&M L",
+   "inst_date": "8 17 78",
+   "file_date": "10 19 78",
+   "file_time": "",
+   "book": "181",
+   "page": "481",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 9 at top right. Description of land column reads 'See Record' on every entry. Handwritten entries; the kind-of-instrument abbreviations are partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 985,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

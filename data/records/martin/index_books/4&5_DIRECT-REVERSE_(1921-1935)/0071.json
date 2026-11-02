@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 71,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cosden oil & Gas Co.",
+   "grantor": "G B Brown",
+   "kind": "oil & gas Lease",
+   "inst_date": "Mch 14 27",
+   "file_date": "Dec 18 28",
+   "file_time": "10 00 AM",
+   "book": "31",
+   "page": "324-326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clements, W L Etal",
+   "grantor": "Jno Frerichs",
+   "kind": "Lease Contract",
+   "inst_date": "Dec 6 28",
+   "file_date": "Dec 13 28",
+   "file_time": "9 00 AM",
+   "book": "31",
+   "page": "331-332",
+   "remarks": "\u2713 \u2713"
+  },
+  {
+   "grantee": "Costle, J D",
+   "grantor": "Burton Lingo Co.",
+   "kind": "Rel. L",
+   "inst_date": "Sept 25 28",
+   "file_date": "Dec 19 28",
+   "file_time": "9 00 AM",
+   "book": "31",
+   "page": "335-336",
+   "remarks": "\u2713 \u2713"
+  },
+  {
+   "grantee": "Currie, W E",
+   "grantor": "J A Murphy",
+   "kind": "W D",
+   "inst_date": "Nov 6 28",
+   "file_date": "Dec 17 28",
+   "file_time": "2 00 PM",
+   "book": "31",
+   "page": "337-339",
+   "remarks": "S \u2713"
+  },
+  {
+   "grantee": "Covington, H D",
+   "grantor": "Fidelity & Columbia Trust Co",
+   "kind": "Exr Deed",
+   "inst_date": "Dec 17 28",
+   "file_date": "Jan 3 29",
+   "file_time": "2 PM",
+   "book": "31",
+   "page": "387-8",
+   "remarks": "W\u00bd Sec 47-35-1N"
+  },
+  {
+   "grantee": "Cook, J W",
+   "grantor": "J P Michals",
+   "kind": "Tr. & L",
+   "inst_date": "Dec 19 28",
+   "file_date": "Jan 5 29",
+   "file_time": "7 PM",
+   "book": "31",
+   "page": "416",
+   "remarks": "N\u00bd of SE 1/4 Sec 50-B+C"
+  },
+  {
+   "grantee": "Colwell, W T",
+   "grantor": "J H Burnam Admr",
+   "kind": "Admr Deed",
+   "inst_date": "Jan 4 29",
+   "file_date": "Jan 7 29",
+   "file_time": "2 16 PM",
+   "book": "31",
+   "page": "420-21",
+   "remarks": "W\u00bd Lots 7-8-9 B-63"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Columns on page are Grantee then Grantor. Remainder of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 818,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01E1GRGdw13TAU2WK1DcDiDX"
+ },
+ "read": "2026-10-15 07:13"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 188,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "MHJ Producing Co.",
+   "kind": "Release",
+   "inst_date": "1 13 69",
+   "file_date": "1 16 69",
+   "file_time": "",
+   "book": "118",
+   "page": "199",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H. a Partner",
+   "grantor": "Y. D. McMurry, et al",
+   "kind": "Agree.",
+   "inst_date": "7 2 69",
+   "file_date": "7 24 69",
+   "file_time": "",
+   "book": "120",
+   "page": "597",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "J. W. Purser, et ux",
+   "kind": "Royal. Deed",
+   "inst_date": "2 17 70",
+   "file_date": "2 23 70",
+   "file_time": "",
+   "book": "124",
+   "page": "261",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Nev-O-Tex Corp., et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "11 28 69",
+   "file_date": "3 16 70",
+   "file_time": "",
+   "book": "124",
+   "page": "457",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 83. The columns are Grantee (Surname, Given Name), Grantor, Description of Land, No. of Acres or Lot or Blk, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. There is no filing time column. The rest of the page is blank. Some readings are uncertain: the given name in row 3 may be 'Edward R.', and the grantor names in rows 3 and 4 are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 605,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

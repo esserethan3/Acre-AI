@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 280,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "T.A. Fraser",
+   "kind": "Assign.",
+   "inst_date": "9 25 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "T.A. Fraser",
+   "kind": "Assign.",
+   "inst_date": "9 25 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "T.A. Fraser",
+   "kind": "Assign.",
+   "inst_date": "9 12 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "T.A. Fraser",
+   "kind": "Assign.",
+   "inst_date": "9 12 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "T.A. Frasen",
+   "kind": "Assign.",
+   "inst_date": "9 25 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "T.A. Fraser",
+   "kind": "Assign.",
+   "inst_date": "9 12 68",
+   "file_date": "12 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "358",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "T.A. Fraser",
+   "kind": "Assign.",
+   "inst_date": "9 12 68",
+   "file_date": "12 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minardo Investment Co., Inc.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "381",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 101 at top right. Columns for description of land and acres are blank except 'See Record' in description. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 818,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

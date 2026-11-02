@@ -1,0 +1,9 @@
+{
+ "source": "Texas Commission on Environmental Quality \u2014 Water Rights Viewer",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/WaterRights/WaterRightsViewer/MapServer/9",
+ "vintage": "TCEQ map service as read 2026-09-16",
+ "retrieved": "2026-09-16",
+ "features": 4,
+ "simplify_tolerance_m": 100,
+ "note": "TCEQ watermaster areas (Rio Grande, South Texas, Concho, Brazos): where a watermaster allocates, monitors and enforces surface-water diversions. WM_AREA is the area's name. Says how diversions are administered, never that any right attaches to a parcel. Read at render time by the water-rights line."
+}

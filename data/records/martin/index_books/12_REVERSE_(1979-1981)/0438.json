@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 438,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wyckoff, etal, John S.",
+   "grantor": "John S. Wyckoff, etal",
+   "kind": "M+M X",
+   "inst_date": "5 22 79",
+   "file_date": "6 14 79",
+   "file_time": "",
+   "book": "MM 18",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyman, Max H.",
+   "grantor": "Max H. Wyman, Exec & Trustee, et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "8 4 81",
+   "file_date": "8 27 81",
+   "file_time": "",
+   "book": "26",
+   "page": "55",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Heading: Reverse General Index to Deeds, Martin County, Texas. The description of land column reads 'See Record' on both lines. The rest of the page is blank. The book entry on line 1 appears to be 'MM 18' (possibly overwritten), and the kind of instrument on line 1 is hard to read (M+M X?).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 336,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

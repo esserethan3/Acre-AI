@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 149,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gewin, et ux, Clyde H.",
+   "grantor": "J. M. Burleson",
+   "kind": "W.D.",
+   "inst_date": "2 27 62",
+   "file_date": "2 27 62",
+   "file_time": "",
+   "book": "87",
+   "page": "565",
+   "remarks": "Block A-29, East odd."
+  },
+  {
+   "grantee": "Gethman, et al, Milton A. John E.",
+   "grantor": "Champlin Oil + Rf. Co.",
+   "kind": "Rel.",
+   "inst_date": "2 26 62",
+   "file_date": "3 2 62",
+   "file_time": "",
+   "book": "37",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gewin, et al, Emma",
+   "grantor": "Humble Oil + Rf. Co.",
+   "kind": "Cel. O+G L",
+   "inst_date": "5 31 62",
+   "file_date": "6 4 62",
+   "file_time": "",
+   "book": "37",
+   "page": "527",
+   "remarks": "(In Vol. 27 Page 479)"
+  },
+  {
+   "grantee": "Gethmann, Richard",
+   "grantor": "J. G. Binkley, et ux",
+   "kind": "Min. Deed",
+   "inst_date": "3 26 63",
+   "file_date": "3 28 63",
+   "file_time": "",
+   "book": "92",
+   "page": "192",
+   "remarks": "NW1/4, Sec. 30, B35, T-2-N"
+  },
+  {
+   "grantee": "Germain, Raymond J. Sr.",
+   "grantor": "Est. of",
+   "kind": "Probate Proceeding",
+   "inst_date": "4 24 63",
+   "file_date": "6 14 63",
+   "file_time": "",
+   "book": "93",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gerald, George Leroy Dec'd.",
+   "grantor": "Est. of",
+   "kind": "Probate Proceeding",
+   "inst_date": "2 18 64",
+   "file_date": "3 2 64",
+   "file_time": "",
+   "book": "95",
+   "page": "134",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gerald, et al, Gerald Fitz",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "O,G+M L.",
+   "inst_date": "7 2 64",
+   "file_date": "7 6 64",
+   "file_time": "",
+   "book": "40",
+   "page": "349",
+   "remarks": "Labor 9, League 260, Borden Co. School Land; 177.12 acres"
+  },
+  {
+   "grantee": "Gerald, et al, Gerald Fitz",
+   "grantor": "Juana Henke, et vir",
+   "kind": "Conveyance",
+   "inst_date": "10 25 60",
+   "file_date": "10 21 64",
+   "file_time": "",
+   "book": "97",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gist, et al, Morgan",
+   "grantor": "Murphy H. Baster, et al",
+   "kind": "Rel. of O+G L",
+   "inst_date": "12 1 65",
+   "file_date": "12 11 65",
+   "file_time": "",
+   "book": "42",
+   "page": "58",
+   "remarks": "SE/4 Sec. 56, B 'A', Bauer + Cockrell, S/2"
+  },
+  {
+   "grantee": "Gethman, et ux, John E.",
+   "grantor": "Texaco, Inc.",
+   "kind": "Release",
+   "inst_date": "6 20 66",
+   "file_date": "9 30 66",
+   "file_time": "",
+   "book": "43",
+   "page": "558",
+   "remarks": "Sec. 30, B.35, T-2-N; 325.8 acres"
+  },
+  {
+   "grantee": "Gewin, Perry C.",
+   "grantor": "Veteran's Land Board of the State of Texas",
+   "kind": "Deed",
+   "inst_date": "4 24 67",
+   "file_date": "4 26 67",
+   "file_time": "",
+   "book": "106",
+   "page": "304",
+   "remarks": "N1/2 of Sec. 15, Blk. 35, T-1-N, T+P Ry. Sur.; 160 acres"
+  }
+ ],
+ "notes": "Page number 37. Printed heading: Reverse General Index to Deeds, Martin County, Texas. Filing date has no time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1289,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

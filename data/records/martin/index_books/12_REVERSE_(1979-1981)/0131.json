@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 131,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gerley, G. Edward, III",
+   "grantor": "Franca L Ducker",
+   "kind": "M.D.",
+   "inst_date": "4 18 79",
+   "file_date": "4 23 79",
+   "file_time": "",
+   "book": "185",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gervin, Perry C, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Inheritance tax lien",
+   "inst_date": "- - -",
+   "file_date": "5 4 79",
+   "file_time": "",
+   "book": "185",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gethman, et al, Milton A.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Lease Dbl.",
+   "inst_date": "8 29 79",
+   "file_date": "8 31 79",
+   "file_time": "",
+   "book": "187",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gerald, et ux, Peter B.",
+   "grantor": "Thomas B. Nunn, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 20 79",
+   "file_date": "11 29 79",
+   "file_time": "",
+   "book": "189",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gerald, et ux, Peter B.",
+   "grantor": "Thomas B. Nunn, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 20 79",
+   "file_date": "12 19 79",
+   "file_time": "",
+   "book": "190",
+   "page": "409",
+   "remarks": "See Record; re-filed"
+  },
+  {
+   "grantee": "Geren, Preston M. III",
+   "grantor": "C. Louis Renaud",
+   "kind": "Assign. O/L",
+   "inst_date": "6 25 80",
+   "file_date": "7 3 80",
+   "file_time": "",
+   "book": "198",
+   "page": "497",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page 37. Handwritten; several readings uncertain (surnames, kinds).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 658,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

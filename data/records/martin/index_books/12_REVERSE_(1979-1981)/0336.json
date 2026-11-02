@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 336,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no handwritten or typed entries. It is a blank Cott Universal Index form (No. 1-4, 1961), not the Grantee/Grantor/Kind/Date/Book/Page layout described. The printed headings are 'First Search Frequently Occurring Names Below' and, from left to right, Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. A 'Key Table for Mixed Names' on the right lists the alphabet divisions Sa through Z with page numbers. A margin label reads 'S to Z Corporations, Firms and Special'. A small 'A' appears at the left. The foot of the page reads 'Assign additional set out Names to succeeding ODD numbered pages'. No lines are struck through or marked Error.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 279,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XsKjstERsL2aCfBMtmqonL"
+ },
+ "read": "2026-10-15 14:21"
+}

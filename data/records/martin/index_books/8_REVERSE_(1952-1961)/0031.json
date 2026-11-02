@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 31,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bobb, Geo. E.",
+   "grantor": "Jno. A. Coffee, Jr",
+   "kind": "Assign",
+   "inst_date": "1 17 52",
+   "file_date": "2 11 52",
+   "file_time": "",
+   "book": "23",
+   "page": "461",
+   "remarks": "Sec 24, B-35, T-2N"
+  },
+  {
+   "grantee": "Bobb, Geo. E.",
+   "grantor": "Elton Gilliland, et al",
+   "kind": "Ratif",
+   "inst_date": "3 28 52",
+   "file_date": "5 15 52",
+   "file_time": "",
+   "book": "23",
+   "page": "603",
+   "remarks": "Sec 24, B-35, T-2N"
+  },
+  {
+   "grantee": "Bollinger, et ux O. L.",
+   "grantor": "Mabel Julia Harris",
+   "kind": "Deed",
+   "inst_date": "6 27 52",
+   "file_date": "7 1 52",
+   "file_time": "",
+   "book": "66",
+   "page": "413",
+   "remarks": "Lot 8, Sub-Blk 13, Grisham Addn"
+  },
+  {
+   "grantee": "Bollinger, et ux O. L.",
+   "grantor": "Mabel Julia Harris",
+   "kind": "W.D.",
+   "inst_date": "7 27 52",
+   "file_date": "8 20 52",
+   "file_time": "",
+   "book": "67",
+   "page": "155",
+   "remarks": "Lot 8, Sub-Blk 13, Grisham Addn"
+  },
+  {
+   "grantee": "Bobb, Nora Belle",
+   "grantor": "George E. Bobb",
+   "kind": "Assign. of oil payment",
+   "inst_date": "5 25 53",
+   "file_date": "6 1 53",
+   "file_time": "",
+   "book": "24",
+   "page": "247",
+   "remarks": "N\u00bd Sec 28, Cert 2409, B-35, T-2N"
+  },
+  {
+   "grantee": "Bock, Mrs Viola Ruth",
+   "grantor": "Mr. B.J. Bock, et al",
+   "kind": "Deed",
+   "inst_date": "4 6 56",
+   "file_date": "8 28 56",
+   "file_time": "",
+   "book": "74",
+   "page": "330",
+   "remarks": "Lot 1 Block 50"
+  },
+  {
+   "grantee": "Blake, Jack E.",
+   "grantor": "Equitable Life Assur Society et al",
+   "kind": "Subord",
+   "inst_date": "7 29 58",
+   "file_date": "9 27 58",
+   "file_time": "",
+   "book": "29",
+   "page": "629",
+   "remarks": ""
+  },
+  {
+   "grantee": "Bobb, George E.",
+   "grantor": "Lee K. Hanson, et ux",
+   "kind": "Ob&ML",
+   "inst_date": "3 31 59",
+   "file_date": "5 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "497",
+   "remarks": "SE\u00bc Sec 14 + NE\u00bc Sec 17, B-35, T-2N; 325.2 acres"
+  },
+  {
+   "grantee": "Bobb, George E.",
+   "grantor": "Connecticut General Life Ins Co.",
+   "kind": "Subord",
+   "inst_date": "4 13 59",
+   "file_date": "5 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "498",
+   "remarks": "SE\u00bc Sec 14 + NE\u00bc Sec 17, B-35, T-2N"
+  },
+  {
+   "grantee": "Bobb, et al George E.",
+   "grantor": "C. M. Phelan, et ux",
+   "kind": "Ratification of Lease",
+   "inst_date": "3 31 59",
+   "file_date": "5 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "499",
+   "remarks": "SE\u00bc Sec 14 + NE\u00bc Sec 17, B-35, T-2N; 325.2 acres"
+  },
+  {
+   "grantee": "Bobb, et al George E.",
+   "grantor": "Joe Vandiver, et ux",
+   "kind": "Ob&ML",
+   "inst_date": "3 31 59",
+   "file_date": "5 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "501",
+   "remarks": "SE\u00bc Sec 14, B-35, T-2N; 165.2 acres"
+  },
+  {
+   "grantee": "Boehmke, Anna",
+   "grantor": "Humble Oil + Refining Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "12 22 60",
+   "file_date": "1 11 61",
+   "file_time": "",
+   "book": "33",
+   "page": "222",
+   "remarks": "NE\u00bc Sec 34, B-35, T-1N; 160"
+  },
+  {
+   "grantee": "Bodine, et al Leon, trustee",
+   "grantor": "Cecil Campbell, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 16 61",
+   "file_date": "1 26 61",
+   "file_time": "",
+   "book": "83",
+   "page": "500",
+   "remarks": "See Records"
+  },
+  {
+   "grantee": "Blocker, et al H. A.",
+   "grantor": "Kyle Shoemaker, et al",
+   "kind": "Agreement",
+   "inst_date": "3 7 61",
+   "file_date": "3 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "298",
+   "remarks": "NE\u00bc Sec 9, B-37, T-1S; 160"
+  },
+  {
+   "grantee": "Bobb, Laurcetta P.",
+   "grantor": "Ingeline Peterson Shaw",
+   "kind": "Q-C Deed",
+   "inst_date": "8 15 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "85",
+   "remarks": "N\u00bd of S\u00bd Sec 10, B-34, T-2N"
+  }
+ ],
+ "notes": "Printed heading: Reverse General Index to Deeds - Martin County, Texas, page 23. Handwritten entries; some readings uncertain. Columns for description and acres appear in remarks. No file times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1789,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

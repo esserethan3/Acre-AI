@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 455,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ransom, Elmer F.",
+   "grantor": "San Antonio Joint Stk Ld Bk",
+   "kind": "Appt of Sub Tr",
+   "inst_date": "May 9 35",
+   "file_date": "May 20 35",
+   "file_time": "3 Pm",
+   "book": "38",
+   "page": "489-90",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stythemon, Frank",
+   "grantor": "J. D. Jones",
+   "kind": "W D",
+   "inst_date": "May 17 35",
+   "file_date": "May 27 35",
+   "file_time": "8 31 Am",
+   "book": "38",
+   "page": "502-3",
+   "remarks": "Dec 13-38-18"
+  },
+  {
+   "grantee": "Lovell, D. B.",
+   "grantor": "A B Brown",
+   "kind": "Release",
+   "inst_date": "Sept 18 33",
+   "file_date": "June 10 35",
+   "file_time": "4 Pm",
+   "book": "38",
+   "page": "517-18",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Satterwhite, W. D.",
+   "grantor": "L. M. Hembree",
+   "kind": "W D",
+   "inst_date": "July 13 35",
+   "file_date": "July 23 35",
+   "file_time": "10 01 Am",
+   "book": "38",
+   "page": "550",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Sloan, Rollie",
+   "grantor": "Bryan Heatly",
+   "kind": "Min Deed",
+   "inst_date": "July 27 35",
+   "file_date": "July 29 35",
+   "file_time": "9 Am",
+   "book": "38",
+   "page": "562-6",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "San Antonio Joint Str Ld Bk",
+   "grantor": "Lewis Gay et ux",
+   "kind": "Tr. Deed",
+   "inst_date": "Aug 6 35",
+   "file_date": "Aug 17 35",
+   "file_time": "9 30 Am",
+   "book": "38",
+   "page": "581-5",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Stuart, Irvin R.",
+   "grantor": "John A. Stuart",
+   "kind": "Q C D",
+   "inst_date": "Mar 4 35",
+   "file_date": "Aug 27 35",
+   "file_time": "9 01 Am",
+   "book": "39",
+   "page": "40-41",
+   "remarks": "NE/4 Sec 40-35-17"
+  },
+  {
+   "grantee": "Southwestern Life Ins Co",
+   "grantor": "Frank Walcott ux Sh",
+   "kind": "Tr D",
+   "inst_date": "Sept 3 35",
+   "file_date": "Sept 9 35",
+   "file_time": "9 02 Am",
+   "book": "39",
+   "page": "54-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Stoeger, Mable",
+   "grantor": "Henry Stoeger, etal",
+   "kind": "Agreement",
+   "inst_date": "Sept 16 35",
+   "file_date": "Sept 16 35",
+   "file_time": "3 30 Pm",
+   "book": "39",
+   "page": "71-2",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Sprawls, I. L.",
+   "grantor": "W. M. Wezencraft",
+   "kind": "WHL",
+   "inst_date": "Sept 16 35",
+   "file_date": "Sept 23 35",
+   "file_time": "11 02 Am",
+   "book": "39",
+   "page": "84-5",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Stokes, C. W. D.",
+   "grantor": "Mrs. Florence Kanz",
+   "kind": "Rel. V. L.",
+   "inst_date": "Oct 26 35",
+   "file_date": "Nov 12 35",
+   "file_time": "9 30 Am",
+   "book": "39",
+   "page": "182",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Sullivan, Mrs H. L.",
+   "grantor": "A. M. Sullivan etal",
+   "kind": "Q C D",
+   "inst_date": "Apr 9 35",
+   "file_date": "Nov 19 35",
+   "file_time": "10 31 Am",
+   "book": "39",
+   "page": "191-3",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014REVERSE (grantee column first). Columns on the page are Grantee, Grantor. Rest of page blank. Several readings are uncertain (handwriting).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1355,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

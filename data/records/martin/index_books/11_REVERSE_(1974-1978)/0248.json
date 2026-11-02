@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 248,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lyntegar Electric Coop, Inc.",
+   "grantor": "Ervin Goff",
+   "kind": "Easement Gas",
+   "inst_date": "12 22 77",
+   "file_date": "6 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "653",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ladd Petroleum Corp.",
+   "grantor": "Hillcard Oil + Gas, Inc.",
+   "kind": "Assign. Oil & Gas",
+   "inst_date": "6 16 78",
+   "file_date": "7 27 78",
+   "file_time": "",
+   "book": "180",
+   "page": "223",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Lone Star Building Centers (Southwest), Inc., et al",
+   "grantor": "Imagene Ledbetter, et al",
+   "kind": "M&M L",
+   "inst_date": "7 26 78",
+   "file_date": "7 26 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "25",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Lafayette Development Partnership-1977, et al",
+   "grantor": "Henry Petroleum Corp., et al",
+   "kind": "Assign.",
+   "inst_date": "3 24 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "647",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Lafayette Development Partnership-1977, et al",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "4 19 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "651",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Logistics, Inc.",
+   "grantor": "Space Center Co, Inc.",
+   "kind": "Resolution of Board of Directors",
+   "inst_date": "11 3 78",
+   "file_date": "11 10 78",
+   "file_time": "",
+   "book": "181",
+   "page": "700",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Louisville Nat'l Bank, Louisville, Ky., et al",
+   "grantor": "Thomas J. McAdams",
+   "kind": "Cty. Ct. Dist. order",
+   "inst_date": "11 13 78",
+   "file_date": "12 6 78",
+   "file_time": "",
+   "book": "182",
+   "page": "589",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 99. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column is split into surname/given name but entries run across both. Kind of instrument entries are hard to read; marginal numbers on right are not entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 851,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

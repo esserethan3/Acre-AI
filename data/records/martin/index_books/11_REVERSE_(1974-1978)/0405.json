@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 405,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Irice, Garland L.",
+   "grantor": "Veterans' Land Board of State of Texas",
+   "kind": "Deed",
+   "inst_date": "3 12 74",
+   "file_date": "3 19 74",
+   "file_time": "",
+   "book": "153",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irione, et al, Henry F.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irione, et al, Mark H.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irione, et al, Victor S.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Truitt, et al, R.R. + Dorothy",
+   "grantor": "Ernest Angelo, Jr.",
+   "kind": "Assign",
+   "inst_date": "12 3 74",
+   "file_date": "2 19 75",
+   "file_time": "",
+   "book": "160",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irelinder, et al, Jolene",
+   "grantor": "J. M. Meek",
+   "kind": "Royalty Deed",
+   "inst_date": "4 4 75",
+   "file_date": "4 4 75",
+   "file_time": "",
+   "book": "160",
+   "page": "750",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irelinder, et al, Jolene",
+   "grantor": "J. M. Meek",
+   "kind": "Royalty Deed",
+   "inst_date": "4 4 75",
+   "file_date": "4 4 75",
+   "file_time": "",
+   "book": "160",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irelinder, et al, Jolene",
+   "grantor": "J. M. Meek",
+   "kind": "Gift Deed",
+   "inst_date": "11 20 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irelinder, et al, Jolene",
+   "grantor": "J. M. Meek, Indiv. & admin., et al",
+   "kind": "M.D.",
+   "inst_date": "11 20 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irelinder, et al, Jolene",
+   "grantor": "J. M. Meek, Indiv. & admin., et al",
+   "kind": "Royalty Deed",
+   "inst_date": "11 26 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irelinder, et al, Jolene",
+   "grantor": "J. M. Meek, Indiv. & admin., et al",
+   "kind": "Royalty Deed",
+   "inst_date": "11 26 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irelinder, et al, Jolene",
+   "grantor": "J. M. Meek",
+   "kind": "W.D.",
+   "inst_date": "1 9 76",
+   "file_date": "1 9 76",
+   "file_time": "",
+   "book": "165",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Iramtham, et al, Fay L.",
+   "grantor": "Coquina 74-A Program, et al Exploration",
+   "kind": "Rel. O.& G. Lse.",
+   "inst_date": "2 6 76",
+   "file_date": "2 16 76",
+   "file_time": "",
+   "book": "166",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Truitt, et al, R.R.",
+   "grantor": "Arnold Z. Sikes",
+   "kind": "Assign O&G M.L.",
+   "inst_date": "4 8 76",
+   "file_date": "5 10 76",
+   "file_time": "",
+   "book": "169",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tribolet, et al, Craig E.",
+   "grantor": "Eula Moyer, et al",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 15 77",
+   "file_date": "8 16 77",
+   "file_time": "",
+   "book": "175",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irice, et ux, Garland L.",
+   "grantor": "Kerr-McGee Corp.",
+   "kind": "Release of M.L.",
+   "inst_date": "12 15 77",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irice, G.L., deceased",
+   "grantor": "In re: Est. of",
+   "kind": "Probate",
+   "inst_date": "8 30 78",
+   "file_date": "9 1 78",
+   "file_time": "",
+   "book": "180",
+   "page": "653",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 37, Reverse General Index to Deeds, Martin County, Texas. Surname spellings (Irice/Irione/Irelinder/Iramtham/Tribolet) are uncertain handwriting readings. Remarks column taken from the 'Description of land' column ('See Record'). No filing times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1801,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 158,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. B. Harward",
+   "grantor": "Taddis, et ux Dona Q.",
+   "kind": "W.D.",
+   "inst_date": "5 15 52",
+   "file_date": "5 16 52",
+   "file_time": "",
+   "book": "66",
+   "page": "244",
+   "remarks": "S/60 ft of NE/4, B-2 Linder Add."
+  },
+  {
+   "grantee": "Gordon Gray",
+   "grantor": "Gaar, et vir Flossie L.",
+   "kind": "D Gmt",
+   "inst_date": "7 30 55",
+   "file_date": "9 2 55",
+   "file_time": "",
+   "book": "37",
+   "page": "37",
+   "remarks": "N/2 Sec 37, B-37, T-1N, 320 acres"
+  },
+  {
+   "grantee": "Andy O'Neal",
+   "grantor": "Sandy, et ux Norman",
+   "kind": "W.D.",
+   "inst_date": "11 17 58",
+   "file_date": "11 24 58",
+   "file_time": "",
+   "book": "78",
+   "page": "557",
+   "remarks": "Sec. 17, B-36, T-3N, 9.17 acres"
+  },
+  {
+   "grantee": "Sam B. Parham",
+   "grantor": "Sandy, et ux Norman",
+   "kind": "W.D.",
+   "inst_date": "12 16 58",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "79",
+   "page": "362",
+   "remarks": "N/2 of SW/4 Sec. 17, B-36, T-3N"
+  },
+  {
+   "grantee": "Alvin Shafer",
+   "grantor": "Sandy, et ux Norman",
+   "kind": "W.D.",
+   "inst_date": "12 16 58",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "79",
+   "page": "364",
+   "remarks": "S/2 of SW/4 Sec. 17, B-36, T-3N"
+  },
+  {
+   "grantee": "Jennie Lou Overby",
+   "grantor": "Gamel, et al, Minnie Mae, et vir",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 21 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "126",
+   "remarks": "NE/4 Sec 29, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 31, Direct General Index to Deeds, Martin County, Texas. Remaining lines blank. Handwriting is hard to read; some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 753,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

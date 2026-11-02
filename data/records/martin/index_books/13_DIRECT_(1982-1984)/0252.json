@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 252,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pemberton Production Co., Inc.",
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "O,G+M Lse",
+   "inst_date": "9 13 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pemberton Production Co., Inc.",
+   "grantor": "Lamesa Nat'l Bank, trustee, et al",
+   "kind": "O,G+M Lse",
+   "inst_date": "9 13 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pemberton Production Co., Inc.",
+   "grantor": "Lamesa Nat'l Bank, trustee, et al",
+   "kind": "O,G+M Lse",
+   "inst_date": "9 13 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steven Ray Walton, et ux",
+   "grantor": "Lamesa Federal Savings & Loan Assoc.",
+   "kind": "W.D.",
+   "inst_date": "10 2 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James E. Oneth, et al",
+   "grantor": "Lyon Energy Corp.",
+   "kind": "Assgn O,G+M",
+   "inst_date": "10 5 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis Land & Oil Co.",
+   "grantor": "Lewis & Atkins Oil & Gas, Inc.",
+   "kind": "Assgn O,G+M",
+   "inst_date": "11 20 84",
+   "file_date": "11 26 84",
+   "file_time": "",
+   "book": "248",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lantern Petroleum Corp., et al",
+   "grantor": "Lantern Petroleum Corp., et al",
+   "kind": "Four Range Lease Agt.",
+   "inst_date": "3 1 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co",
+   "grantor": "Love Oil Co., Inc.",
+   "kind": "Assgn",
+   "inst_date": "11 1 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H C W Exploration, Inc.",
+   "grantor": "Love Oil Co., Inc.",
+   "kind": "Assgn",
+   "inst_date": "11 1 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "483",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 99 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column has surname and given name columns, but names are written across them. Description column says 'See Record'; acreage column blank. Handwriting is hard to read, so some names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1060,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

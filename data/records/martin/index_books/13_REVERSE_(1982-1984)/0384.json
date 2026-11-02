@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 384,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robinson, et al, W. Bruce",
+   "grantor": "Orseth & Robinson, Inc.",
+   "kind": "assign of O&G L",
+   "inst_date": "9 5 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rouse, et al, Randall L., Trustee",
+   "grantor": "Home Savings Assn",
+   "kind": "Rep. of Trustee & Apptmt of Sub-Tr",
+   "inst_date": "9 6 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rogers, et al, James W.",
+   "grantor": "Hanley Petroleum Inc",
+   "kind": "D/R Convey",
+   "inst_date": "7 6 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ronning, et al, Gary L.",
+   "grantor": "Ferguson & Bosworth, et al",
+   "kind": "Correct assign",
+   "inst_date": "4 2 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robinson, et al, Richard L.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosa, Genero Jr.",
+   "grantor": "Ollie C. Cook",
+   "kind": "W.D.",
+   "inst_date": "10 25 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robinson, et al, W. Bruce",
+   "grantor": "Lyon Energy Corp.",
+   "kind": "assignmt O&G L",
+   "inst_date": "10 5 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rogers, Hazel",
+   "grantor": "Hazel Rogers Indep Exec, et al",
+   "kind": "Mineral Lease",
+   "inst_date": "10 22 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rogers, et al, Robert W.",
+   "grantor": "Robert W. Rogers, et al",
+   "kind": "Assign",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "750",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rogers, et al, Margery C.",
+   "grantor": "Robert W. Rogers, et al",
+   "kind": "Assign",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "750",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 95 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Three lines (Robb, et al J.Y. Jr. Dec'd; Robb, et al H.B. Jr.; Robb, et al Harold B. III; grantor Betty Robb Indep Exec & Trustee; Ratify & R/Border; 10 15 84, filed 11 1 84, book 247 page 243) are struck through and bracketed, so omitted. Filing time column is not present on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1194,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 97,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Dayer, et ux, Elmer",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 20 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Dayer, M. E., Jr.",
+   "kind": "Elw Esm.",
+   "inst_date": "8 4 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gurynne DuBose Keyland, et al",
+   "grantor": "DuBose, James S.",
+   "kind": "Assign Oil",
+   "inst_date": "3 1 78",
+   "file_date": "11 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "331",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only three entries; the rest of the page is blank. The kind-of-instrument entries are abbreviated and hard to read, so the second and third are best guesses. The Date of Filing columns have no hour/minute columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 422,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

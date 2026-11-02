@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 145,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index. It is a blank Cott Universal index sub-index sheet titled 'Frequently Occurring Corporations, Firms, Etc.' (Cottco Universal Index No. 1-4, 1961). Columns 'Column 2' and 'Enter Names First in Column 1' each have a PAGE column, and all ruled lines are empty. The right-hand mixed-group key lists L (Page 99), M (Page 101), N (Page 103), O (Page 105), P/Q (Page 107) and R (Page 109). The edge tab reads 'L to R Corporations, Firms and Special'. An instructions block is printed at the bottom. A small 'B' appears at the top left. The scan has heavy edge noise and punch holes.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5382,
+  "output_tokens": 267,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

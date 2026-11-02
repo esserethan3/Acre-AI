@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 132,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "The page is blank. It has the printed heading 'GENERAL INDEX OF DEEDS.\u2014Reverse.' (printer: St. Louis), and the column headings run Grantee, Grantor, Kind of Instrument, Date of Instrument, Date of Filing (Month Day Year Hour Min A.M./P.M.), Book, Page. Note that the printed order is Grantee then Grantor, which differs from the order given in the task. No ruled line carries an entry. The only handwriting is 'Over' near the top of the Grantee column, which is a note to turn the page and not an entry. The rest is stray ink marks, a smudge and scanning noise.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 230,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

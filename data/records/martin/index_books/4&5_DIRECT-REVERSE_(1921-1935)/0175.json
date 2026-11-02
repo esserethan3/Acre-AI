@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 175,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glass, Mabel Holt",
+   "grantor": "May Jones",
+   "kind": "W.D.",
+   "inst_date": "June 21 35",
+   "file_date": "June 26 35",
+   "file_time": "9 30 AM",
+   "book": "38",
+   "page": "528",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Guitar Trust Estate",
+   "grantor": "Mrs Nobye Hamilton",
+   "kind": "W D",
+   "inst_date": "July 16 35",
+   "file_date": "July 19 35",
+   "file_time": "2 01 PM",
+   "book": "38",
+   "page": "557-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Glass, Mabel Holt",
+   "grantor": "Merle Jones Miller",
+   "kind": "W D",
+   "inst_date": "Oct 8 35",
+   "file_date": "Oct 11 35",
+   "file_time": "9 AM",
+   "book": "39",
+   "page": "120",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Glass, Mabel Holt",
+   "grantor": "S.P. Jones + Nellie Jones",
+   "kind": "W D",
+   "inst_date": "Sept 25 35",
+   "file_date": "Oct 12 35",
+   "file_time": "2 02 PM",
+   "book": "39",
+   "page": "129-30",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gibson, MC. etal",
+   "grantor": "M. L. Gibson",
+   "kind": "W D",
+   "inst_date": "Oct 12 35",
+   "file_date": "Oct 14 35",
+   "file_time": "6 02 PM",
+   "book": "39",
+   "page": "133-34",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gathings, J. P.",
+   "grantor": "State of Texas",
+   "kind": "Cert of Red",
+   "inst_date": "Feb 24 32",
+   "file_date": "Oct 5 35",
+   "file_time": "5 PM",
+   "book": "1",
+   "page": "155",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gathings, J. P.",
+   "grantor": "State of Texas",
+   "kind": "Cert of Red",
+   "inst_date": "Mar 31 33",
+   "file_date": "Oct 5 35",
+   "file_time": "5 01 PM",
+   "book": "1",
+   "page": "153",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Gibson, Martin",
+   "grantor": "J. R. Vance",
+   "kind": "Release Judg",
+   "inst_date": "Oct 22 35",
+   "file_date": "Oct 25 35",
+   "file_time": "9 AM",
+   "book": "39",
+   "page": "152",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014REVERSE. Columns on the page are Grantee then Grantor. The rest of the page is blank. Some readings are uncertain: the filing dates and times in the Gathings rows, and the book numbers of 1 for those rows.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 908,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M8JyWbbmy7hWFZeasgMMtx"
+ },
+ "read": "2026-10-15 07:23"
+}

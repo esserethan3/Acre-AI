@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 82,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Esquina Oil Corp",
+   "grantor": "Daily, Paul",
+   "kind": "O&G M L",
+   "inst_date": "1 10 74",
+   "file_date": "3 11 74",
+   "file_time": "",
+   "book": "153",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Apco Oil Corporation",
+   "grantor": "Daniel, Oliver H.",
+   "kind": "Ratif",
+   "inst_date": "1 18 75",
+   "file_date": "2 7 75",
+   "file_time": "",
+   "book": "159",
+   "page": "823",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Janet Boyle",
+   "grantor": "Damuth, et al, Malcolm C., Trustee",
+   "kind": "Royalty Deed",
+   "inst_date": "3 21 75",
+   "file_date": "4 2 75",
+   "file_time": "",
+   "book": "160",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Janet Boyle",
+   "grantor": "Damuth, et al, Malcolm C., Trustee",
+   "kind": "Assign O.L.",
+   "inst_date": "3 1 75",
+   "file_date": "4 10 75",
+   "file_time": "",
+   "book": "160",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jesse E. Stephens",
+   "grantor": "Daniel, et al, Hazel",
+   "kind": "Ratif",
+   "inst_date": "8 26 75",
+   "file_date": "9 15 75",
+   "file_time": "",
+   "book": "163",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Daily, Paul",
+   "kind": "O&G M L",
+   "inst_date": "1 13 76",
+   "file_date": "2 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cotton Petroleum Corp.",
+   "grantor": "Daily, Paul",
+   "kind": "O&G M L",
+   "inst_date": "4 14 76",
+   "file_date": "5 18 76",
+   "file_time": "",
+   "book": "167",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David Thompson, et ux",
+   "grantor": "Daniel, Tommie M.",
+   "kind": "W D",
+   "inst_date": "9 28 76",
+   "file_date": "10 22 76",
+   "file_time": "",
+   "book": "170",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Antonio D'Amato, etal",
+   "grantor": "D'Amato, etal, Antonio",
+   "kind": "Contract of Sale & Purchase",
+   "inst_date": "1 15 66",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "194",
+   "page": "206",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chef Tony's Restaurant, etal",
+   "grantor": "D'Amato, et ux, Anthony",
+   "kind": "W D",
+   "inst_date": "11 3 77",
+   "file_date": "11 3 77",
+   "file_time": "",
+   "book": "196",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Suzanne Mae Boyle",
+   "grantor": "Damuth, et al, Malcolm C., Trustee",
+   "kind": "Royalty Deed",
+   "inst_date": "6 8 77",
+   "file_date": "11 4 77",
+   "file_time": "",
+   "book": "196",
+   "page": "222",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "D'Amato, et al, Tony - Chef Tony's Restaurant",
+   "kind": "Affid.",
+   "inst_date": "2 22 78",
+   "file_date": "2 22 78",
+   "file_time": "",
+   "book": "198",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Real Oil Co.",
+   "grantor": "Dalmont, et vir, Louise, Schmidt, sole remaining partner",
+   "kind": "O&G M L",
+   "inst_date": "2 10 78",
+   "file_date": "6 14 78",
+   "file_time": "",
+   "book": "199",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Services Unlimited, etal",
+   "grantor": "D'Amato, et al, Tony, Indiv &",
+   "kind": "Contract of Sale & Purchase",
+   "inst_date": "7 20 78",
+   "file_date": "7 20 78",
+   "file_time": "",
+   "book": "180",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Daniel, et al, W. A. atty-in-fact",
+   "kind": "Assign O&G M L",
+   "inst_date": "7 15 78",
+   "file_date": "11 14 78",
+   "file_time": "",
+   "book": "182",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Daniel, et al, W. A. atty-in-fact",
+   "kind": "Assign O&G M L",
+   "inst_date": "6 1 78",
+   "file_date": "11 14 78",
+   "file_time": "",
+   "book": "182",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl Whisnand",
+   "grantor": "Daniels, Virginia Breedlove",
+   "kind": "O&G L",
+   "inst_date": "10 26 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "691",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61 of Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); there is no filing time column. Grantee on the 11th row is partly obscured by smudging.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1793,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

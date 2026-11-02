@@ -1,0 +1,545 @@
+{
+ "Sd0bc7721521a:d0162": {
+  "by": "Assistant visual check (Claude) against the page image; not human review",
+  "at": "2026-10-16",
+  "note": "DR 55 pages 247-248 (PDF pages 247-248; printed page numbers match the PDF positions).",
+  "summary": "type, consideration recital, interest conveyed, land, acreage, lease clause, dates, filing",
+  "items": [
+   {
+    "what": "Instrument",
+    "as_on_scan": "MINERAL DEED",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "lines": [
+     0
+    ]
+   },
+   {
+    "what": "Interest conveyed",
+    "as_on_scan": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "note": "the fraction in words and in figures agree",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "what": "Land",
+    "as_on_scan": "The North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Sixty-Nine (69), and the North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Seventy (70), both in Block B, Bauer and Cockrell Surveys of Martin County, Texas",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "what": "Acreage as stated",
+    "as_on_scan": "containing 960 acres, more or less",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "note": "the gross acreage of the land described (Sections 69 and 70 together), not net mineral acres",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "what": "Existing lease",
+    "as_on_scan": "This sale is made subject to any rights now existing to any lessee or assigns under any valid and subsisting oil and gas lease heretofore executed and now of legal record",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "note": "the deed names no lease; which lease, if any, is not stated",
+    "lines": [
+     21
+    ]
+   },
+   {
+    "what": "Signed",
+    "as_on_scan": "WITNESS my hand this 25th day of October A.D. 1948",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "lines": [
+     41
+    ]
+   },
+   {
+    "what": "Filed",
+    "as_on_scan": "FILED: October 30, 1948 at 11:00 A.M.",
+    "page_id": "Sd0bc7721521a#p248",
+    "status": "matches",
+    "note": "the index gives 10/30/1948",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "what": "Recorded",
+    "as_on_scan": "RECORDED: November 1, 1948 at 10:40 A.M.",
+    "page_id": "Sd0bc7721521a#p248",
+    "status": "matches",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ },
+ "S34be2e87f4b1:d0098": {
+  "by": "Assistant visual check (Claude) against the page image; not human review",
+  "at": "2026-10-16",
+  "note": "OGL 42 pages 162-163 (PDF pages 162-163; printed page numbers match the PDF positions). The filing stamp at the top of page 162 is the end of the instrument before it (No. 211); this lease's own stamp is on page 163. The index book reading gives the lessor as 'McClure, W.H.'; the lease and its signature read 'W. W. McClure'.",
+  "summary": "type, date, lessee, land, acreage, primary term, royalty, rental, signature, acknowledgment, filing",
+  "items": [
+   {
+    "what": "Instrument",
+    "as_on_scan": "OIL, GAS AND MINERAL LEASE (Producers 88 form)",
+    "page_id": "S34be2e87f4b1#p162",
+    "status": "matches",
+    "lines": [
+     22
+    ]
+   },
+   {
+    "what": "Made",
+    "as_on_scan": "THIS AGREEMENT made this 27th day of January 1966",
+    "page_id": "S34be2e87f4b1#p162",
+    "status": "matches",
+    "lines": [
+     23
+    ]
+   },
+   {
+    "what": "Lessee",
+    "as_on_scan": "Pan American Petroleum Corporation",
+    "page_id": "S34be2e87f4b1#p162",
+    "status": "matches",
+    "lines": [
+     27
+    ]
+   },
+   {
+    "what": "Land",
+    "as_on_scan": "N/2 and SW/4 Section 70, Block B, Bauer & Cockrell Survey, Martin County, Texas",
+    "page_id": "S34be2e87f4b1#p162",
+    "status": "matches",
+    "lines": [
+     39
+    ]
+   },
+   {
+    "what": "Acreage as stated",
+    "as_on_scan": "estimated to comprise 480 acres, whether it actually comprises more or less",
+    "page_id": "S34be2e87f4b1#p162",
+    "status": "matches",
+    "note": "the gross acreage of the land described",
+    "lines": [
+     46
+    ]
+   },
+   {
+    "what": "Primary term",
+    "as_on_scan": "a term of 5 years from this date (the 5 written by hand over the form's printed figure)",
+    "page_id": "S34be2e87f4b1#p162",
+    "status": "matches",
+    "note": "the machine reading does not read the hand-written figure",
+    "lines": [
+     47
+    ]
+   },
+   {
+    "what": "Royalty on oil",
+    "as_on_scan": "on oil, one-eighth of that produced and saved from said land",
+    "page_id": "S34be2e87f4b1#p162",
+    "status": "matches",
+    "lines": [
+     49
+    ]
+   },
+   {
+    "what": "Delay rental",
+    "as_on_scan": "Four Hundred Eighty and No/100 Dollars ($480.00), depository First National Bank & Trust Company, Tulsa, Oklahoma",
+    "page_id": "S34be2e87f4b1#p162",
+    "status": "matches",
+    "lines": [
+     66
+    ]
+   },
+   {
+    "what": "Acknowledged",
+    "as_on_scan": "Given under my hand and seal of office this the 29th day of January A.D. 1966, Tulsa County, Oklahoma",
+    "page_id": "S34be2e87f4b1#p163",
+    "status": "matches",
+    "lines": [
+     55
+    ],
+    "placed": "line placed by hand: the machine transcription reads this hand-filled line poorly"
+   },
+   {
+    "what": "Filed",
+    "as_on_scan": "FILED FOR RECORD ON THE 25 DAY OF February A.D. 1966 AT 10:15 O'CLOCK A.M.",
+    "page_id": "S34be2e87f4b1#p163",
+    "status": "matches",
+    "note": "the index gives 02/25/1966",
+    "box": [
+     600,
+     3030,
+     2310,
+     105
+    ],
+    "placed": "box placed by hand on the filing stamp: the machine transcription reads only part of it",
+    "lines": []
+   },
+   {
+    "what": "Recorded",
+    "as_on_scan": "DULY RECORDED THIS THE 1 DAY OF March A.D. 1966 AT 4:30 O'CLOCK P.M.; INSTRUMENT NO. 212",
+    "page_id": "S34be2e87f4b1#p163",
+    "status": "matches",
+    "box": [
+     590,
+     3135,
+     2340,
+     190
+    ],
+    "placed": "box placed by hand on the filing stamp: the machine transcription reads only part of it",
+    "lines": []
+   }
+  ]
+ },
+ "S2b5bd41d2f0e:d0084": {
+  "by": "Assistant visual check (Claude) against the page image; not human review",
+  "at": "2026-10-16",
+  "note": "OGL 15 pages 154-157 (PDF pages 154-157). Page 154 opens with the end of the instrument before it (a release, filed October 18, 1948); this lease begins below it. Its lessees are individuals.",
+  "summary": "type, date, land, acreage, primary term, royalty on oil, filing",
+  "items": [
+   {
+    "what": "Instrument",
+    "as_on_scan": "OIL, GAS AND MINERAL LEASE",
+    "page_id": "S2b5bd41d2f0e#p154",
+    "status": "matches",
+    "lines": [
+     27
+    ]
+   },
+   {
+    "what": "Made",
+    "as_on_scan": "THIS AGREEMENT made this 13th day of September, 1948",
+    "page_id": "S2b5bd41d2f0e#p154",
+    "status": "matches",
+    "lines": [
+     29
+    ]
+   },
+   {
+    "what": "Land",
+    "as_on_scan": "South West Quarter (SW1/4) of Section Seventy (70), Block B, of the Bauer & Cockrell Survey",
+    "page_id": "S2b5bd41d2f0e#p154",
+    "status": "matches",
+    "lines": [
+     43
+    ]
+   },
+   {
+    "what": "Acreage as stated",
+    "as_on_scan": "said land is estimated to comprise 160 acres, whether it actually comprises more or less",
+    "page_id": "S2b5bd41d2f0e#p154",
+    "status": "matches",
+    "lines": [
+     45
+    ]
+   },
+   {
+    "what": "Primary term",
+    "as_on_scan": "a term of ten years from this date (called \"primary term\")",
+    "page_id": "S2b5bd41d2f0e#p154",
+    "status": "matches",
+    "lines": [
+     48
+    ]
+   },
+   {
+    "what": "Royalty on oil",
+    "as_on_scan": "on oil, one-eighth of that produced and saved from said land",
+    "page_id": "S2b5bd41d2f0e#p154",
+    "status": "matches",
+    "lines": [
+     50
+    ]
+   },
+   {
+    "what": "Filed",
+    "as_on_scan": "FILED: October 19, 1948 at 1:05 P.M.",
+    "page_id": "S2b5bd41d2f0e#p157",
+    "status": "matches",
+    "note": "the index gives 10/19/1948",
+    "lines": [
+     37
+    ]
+   },
+   {
+    "what": "Recorded",
+    "as_on_scan": "RECORDED: October 19, 1948 at 2:30 P.M.",
+    "page_id": "S2b5bd41d2f0e#p157",
+    "status": "matches",
+    "lines": [
+     38
+    ]
+   }
+  ]
+ },
+ "Sccf9f3b76fea:d0019": {
+  "by": "Assistant visual check (Claude) against the page image; not human review",
+  "at": "2026-10-16",
+  "note": "OGL 30 pages 23-24 (PDF pages 23-24). The release gives the lessee's initials as R. E.; the 1948 lease at volume 15 page 154 reads R. B. The index also lists a release of the same date at book 78 page 23, not located yet.",
+  "summary": "type, the lease released and where it is recorded, land, acreage, execution, filing",
+  "items": [
+   {
+    "what": "Instrument",
+    "as_on_scan": "RELEASE OF OIL AND GAS LEASE",
+    "page_id": "Sccf9f3b76fea#p23",
+    "status": "matches",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "what": "Lease released",
+    "as_on_scan": "a certain oil and gas lease, dated September 13, 1948, ... and recorded in volume 15 at page 154 of the Oil & Gas records of Martin County, State of Texas",
+    "page_id": "Sccf9f3b76fea#p23",
+    "status": "matches",
+    "note": "the 1948 lease checked at OGL 15 p.154: same date, same volume and page",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "what": "Land",
+    "as_on_scan": "SW/4 of Section 70, Block B, of the Bauer and Cockrell Survey",
+    "page_id": "Sccf9f3b76fea#p23",
+    "status": "matches",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "what": "Acreage as stated",
+    "as_on_scan": "and containing 160.00 acres, more or less",
+    "page_id": "Sccf9f3b76fea#p23",
+    "status": "matches",
+    "lines": [
+     19
+    ]
+   },
+   {
+    "what": "Executed",
+    "as_on_scan": "EXECUTED this 14th day of Oct, 1958; GETTY OIL COMPANY and MISSION CORPORATION, by their vice president",
+    "page_id": "Sccf9f3b76fea#p23",
+    "status": "matches",
+    "note": "the day and month are written by hand",
+    "lines": [
+     24
+    ]
+   },
+   {
+    "what": "Filed",
+    "as_on_scan": "Filed for Record on the 18 day of Oct. A.D. 1958, at 8:40 o'clock A.M.",
+    "page_id": "Sccf9f3b76fea#p24",
+    "box": [
+     370,
+     4585,
+     2360,
+     85
+    ],
+    "status": "matches",
+    "note": "the index gives 10/18/1958",
+    "placed": "box placed by hand on the filing stamp: the machine transcription does not read it",
+    "lines": []
+   },
+   {
+    "what": "Recorded",
+    "as_on_scan": "Duly Recorded this the 21 day of Oct. A.D. 1958, at 10:30 o'clock A.M.; Instrument No. 1189",
+    "page_id": "Sccf9f3b76fea#p24",
+    "box": [
+     370,
+     4690,
+     2360,
+     170
+    ],
+    "status": "matches",
+    "placed": "box placed by hand on the filing stamp: the machine transcription does not read it",
+    "lines": []
+   }
+  ]
+ },
+ "index:IB-7_DIRECT_(1948-1951)-0053-07": {
+  "by": "Assistant visual check (Claude) against the page image; not human review",
+  "at": "2026-10-16",
+  "note": "Index book 7, DIRECT, page 53, line 7, compared with the page image.",
+  "items": [
+   {
+    "what": "Land as written",
+    "as_on_scan": "N/2 + SW/4 Sec 69 & N/2 + SW/4 Sec 70, both in Blk \"B\", B&C Surv",
+    "status": "matches"
+   },
+   {
+    "what": "Acres",
+    "as_on_scan": "960",
+    "status": "matches"
+   },
+   {
+    "what": "Kind",
+    "as_on_scan": "Min. D.",
+    "status": "matches"
+   },
+   {
+    "what": "Date of instrument",
+    "as_on_scan": "10 25 48",
+    "status": "not read",
+    "machine": "none"
+   },
+   {
+    "what": "Date of filing",
+    "as_on_scan": "10 30 48",
+    "status": "matches"
+   },
+   {
+    "what": "Book, page",
+    "as_on_scan": "55, 247",
+    "status": "matches"
+   }
+  ]
+ },
+ "index:IB-7_DIRECT_(1948-1951)-0053-08": {
+  "by": "Assistant visual check (Claude) against the page image; not human review",
+  "at": "2026-10-16",
+  "note": "Index book 7, DIRECT, page 53, line 8, compared with the page image: the land column is ditto marks under line 7, so it repeats line 7's land.",
+  "items": [
+   {
+    "what": "Land as written",
+    "as_on_scan": "N/2 + SW/4 Sec 69 & N/2 + SW/4 Sec 70, both in Blk \"B\", B&C Surv (ditto marks under line 7)",
+    "status": "differs",
+    "machine": "N/2 of SW/4 Sec 69 & N/2 of SW/4 Sec 70, in Blk B, B&C Sur; 960"
+   },
+   {
+    "what": "Acres",
+    "as_on_scan": "960",
+    "status": "matches"
+   },
+   {
+    "what": "Kind",
+    "as_on_scan": "Min. D.",
+    "status": "matches"
+   },
+   {
+    "what": "Date of filing",
+    "as_on_scan": "10 30 48",
+    "status": "matches"
+   },
+   {
+    "what": "Book, page",
+    "as_on_scan": "55, 248",
+    "status": "matches"
+   }
+  ]
+ },
+ "privacy_boxes": {
+  "S34be2e87f4b1#p163": [
+   [
+    1950,
+    2722,
+    1180,
+    160
+   ],
+   [
+    470,
+    2250,
+    560,
+    550
+   ],
+   [
+    1891,
+    1691,
+    1260,
+    261
+   ]
+  ],
+  "Sccf9f3b76fea#p24": [
+   [
+    1650,
+    3200,
+    1350,
+    560
+   ],
+   [
+    1297,
+    1019,
+    556,
+    93
+   ],
+   [
+    1297,
+    2649,
+    556,
+    93
+   ],
+   [
+    1636,
+    1559,
+    803,
+    201
+   ],
+   [
+    2377,
+    1513,
+    617,
+    587
+   ]
+  ],
+  "S34be2e87f4b1#p162": [
+   [
+    276,
+    491,
+    537,
+    583
+   ],
+   [
+    706,
+    630,
+    583,
+    92
+   ],
+   [
+    1797,
+    958,
+    860,
+    184
+   ]
+  ],
+  "S2b5bd41d2f0e#p154": [
+   [
+    2261,
+    2702,
+    520,
+    92
+   ]
+  ],
+  "S2b5bd41d2f0e#p157": [
+   [
+    477,
+    1907,
+    954,
+    92
+   ],
+   [
+    3030,
+    569,
+    246,
+    86
+   ],
+   [
+    3030,
+    1501,
+    246,
+    86
+   ]
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 305,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. W. Milner Jr.",
+   "grantor": "Vore, Joe",
+   "kind": "Roy. D.",
+   "inst_date": "1 12 49",
+   "file_date": "2 14 50",
+   "file_time": "",
+   "book": "57",
+   "page": "467",
+   "remarks": "320 ac. E/2 of Sec 39, B34, T3N; 320 acres"
+  },
+  {
+   "grantee": "The Federal Land Bank",
+   "grantor": "Vutesky, Robert W.",
+   "kind": "D.T.",
+   "inst_date": "11 9 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "O.T. 20",
+   "page": "480",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 47 of Direct General Index to Deeds, Martin County, Texas (Cott index form). Only two entries; the rest of the page is blank. The grantor surname on the second line is hard to read (written 'Vutesky' with a possible suffix). The first-line kind of instrument is read as 'Roy. D.' (probably royalty deed). The book on line two is written as 'O.T.' above '20'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 358,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 119,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hull, Steve",
+   "grantor": "Lanny Hamby, Substitute Trustee (On Re: Douglas Allan Murrey, dec)",
+   "kind": "Substitute Trustee's Deed",
+   "inst_date": "1 16 91",
+   "file_date": "1 17 91",
+   "file_time": "",
+   "book": "1",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hull, Deceased, Constance",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "1 29 91",
+   "file_date": "1 30 91",
+   "file_time": "",
+   "book": "2",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hughes, Ronald B.",
+   "grantor": "Trinity Production Co.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 27 90",
+   "file_date": "12 12 91",
+   "file_time": "",
+   "book": "2",
+   "page": "450",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hughes, Ronald B.",
+   "grantor": "W. Watson LaForce, Jr.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 27 90",
+   "file_date": "12 12 91",
+   "file_time": "",
+   "book": "2",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hull, et al, Michela Ag & A-1-F",
+   "grantor": "Michela I Hull, et al Ag & A-1-F",
+   "kind": "Ext of Real Est. Note & Lien",
+   "inst_date": "6 1 91",
+   "file_date": "6 6 91",
+   "file_time": "",
+   "book": "6",
+   "page": "634",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hull, et al, Carl Neil",
+   "grantor": "Michela I Hull, et al Ag & A-1-F",
+   "kind": "Ext of Real Est. Note & Lien",
+   "inst_date": "6 1 91",
+   "file_date": "6 6 91",
+   "file_time": "",
+   "book": "6",
+   "page": "634",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hudson, et al, R. W. S.",
+   "grantor": "Amoco Production Co.",
+   "kind": "P/A",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hull, et ux, Bobby Don",
+   "grantor": "Nancy Allred, Indiv. & Agent, and Attorney-in-fact, et al",
+   "kind": "W.D.",
+   "inst_date": "8 23 91",
+   "file_date": "8 23 91",
+   "file_time": "",
+   "book": "8",
+   "page": "780",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hughes, et al, M. L.",
+   "grantor": "National Cooperative Refinery Assn",
+   "kind": "Assign and BOS",
+   "inst_date": "6 1 91",
+   "file_date": "12 27 91",
+   "file_time": "",
+   "book": "13",
+   "page": "202",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huddleston, et al, Ruth Indiv & Trst",
+   "grantor": "Ruth Huddleston, Individually, Indep. Executor & Trustee, et al",
+   "kind": "Partition Deed",
+   "inst_date": "11 27 91",
+   "file_date": "1 8 92",
+   "file_time": "",
+   "book": "13",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huddleston A-Tip Trust, et al, D.O.",
+   "grantor": "Ruth Huddleston, Individually, Indep. Executor & Trustee, et al",
+   "kind": "Partition Deed",
+   "inst_date": "11 27 91",
+   "file_date": "1 8 92",
+   "file_time": "",
+   "book": "13",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huffman, Kristi Turner",
+   "grantor": "James L. McGilvray, Trustee (On Re: Jeanne E. Castleberry)",
+   "kind": "Trustee's Deed",
+   "inst_date": "4 7 92",
+   "file_date": "4 7 92",
+   "file_time": "",
+   "book": "16",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Humphrey, et al, Layton A. Jr.",
+   "grantor": "Layton A. Humphrey, Jr., et al",
+   "kind": "Stipulation & Quitclaim",
+   "inst_date": "2 24 92",
+   "file_date": "4 10 92",
+   "file_time": "",
+   "book": "16",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hughes Trust, et al, Milton L.",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "412",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hughes Trust, et al, Milton L.",
+   "grantor": "William J. Krueger, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "4 1 92",
+   "file_date": "4 23 92",
+   "file_time": "",
+   "book": "17",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huffman, Kristi Turner",
+   "grantor": "Daryl Montez, et ux",
+   "kind": "D/T",
+   "inst_date": "5 27 92",
+   "file_date": "5 28 92",
+   "file_time": "",
+   "book": "18",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hueske, et al, Barbara Howard",
+   "grantor": "Betty R. Howard, Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "9 10 92",
+   "file_date": "9 15 92",
+   "file_time": "",
+   "book": "22",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hull, et al, Michela I, Ag & A-1-F",
+   "grantor": "Stanton National Bank",
+   "kind": "Rel of Lien",
+   "inst_date": "9 28 92",
+   "file_date": "9 30 92",
+   "file_time": "",
+   "book": "22",
+   "page": "452",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hull, et al, Carl Neil",
+   "grantor": "Stanton National Bank",
+   "kind": "Rel of Lien",
+   "inst_date": "9 28 92",
+   "file_date": "9 30 92",
+   "file_time": "",
+   "book": "22",
+   "page": "452",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 69, Reverse General Index to Official Public Records, Martin County, Texas (grantee index). Description of land column reads 'See Record' on every line; acres column blank. No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2135,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 78,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Culbert, et al Llewellyn B.",
+   "grantor": "Horizon Exploration Co. et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "2 20 85",
+   "file_date": "3 5 85",
+   "file_time": "",
+   "book": "252",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, George Milton",
+   "grantor": "Doris Powell Rogers",
+   "kind": "W.P.",
+   "inst_date": "3 6 85",
+   "file_date": "3 6 85",
+   "file_time": "",
+   "book": "252",
+   "page": "450",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, Dec'd Robert H.",
+   "grantor": "In Re: Estate",
+   "kind": "C/C Probate",
+   "inst_date": "5 9 85",
+   "file_date": "5 15 85",
+   "file_time": "",
+   "book": "256",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Culverhouse, et al. Hugh F. Co-Tr.",
+   "grantor": "Hugh F. Culverhouse, Co-Tr., JB Cyrus, et al",
+   "kind": "Stipulation Non-Conv",
+   "inst_date": "6 1 81",
+   "file_date": "5 31 85",
+   "file_time": "",
+   "book": "257",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cule, et al Albert S.",
+   "grantor": "Albert S. Cule, et al",
+   "kind": "Lease agree",
+   "inst_date": "4 9 85",
+   "file_date": "9 26 85",
+   "file_time": "",
+   "book": "263",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Culbert, et al Llewellyn B.",
+   "grantor": "Horizon Exploration Co., et al",
+   "kind": "assign O/R Int",
+   "inst_date": "12 9 85",
+   "file_date": "12 12 85",
+   "file_time": "",
+   "book": "266",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al. Melvin",
+   "grantor": "RK Petroleum, et al",
+   "kind": "agree to commingle prod",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al Duane",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "5 5 86",
+   "file_date": "5 7 86",
+   "file_time": "",
+   "book": "272",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curnutt, et al. James W.",
+   "grantor": "Stinger Oil & Gas Co. Trustee 12/83",
+   "kind": "assign O/R Int",
+   "inst_date": "6 11 86",
+   "file_date": "6 18 86",
+   "file_time": "",
+   "book": "273",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Culp, et al Janie Marie",
+   "grantor": "Janie Marie Culp, et al",
+   "kind": "Lease Contract",
+   "inst_date": "3 30 87",
+   "file_date": "4 22 87",
+   "file_time": "",
+   "book": "284",
+   "page": "430",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curley, Lloyd F. Family Trust",
+   "grantor": "Lloyd F. Curley aka Lloyd F. Curley Jr.",
+   "kind": "Assign & Bill of Sale",
+   "inst_date": "9 30 86",
+   "file_date": "8 14 87",
+   "file_time": "",
+   "book": "287",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, Mamie, Dec'd.",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "9 21 87",
+   "file_date": "12 9 87",
+   "file_time": "",
+   "book": "291",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curry, et al J. L. Jr. Sub. Trustee",
+   "grantor": "Briarcroft Savings Assoc",
+   "kind": "appoint sub. trustee",
+   "inst_date": "12 2 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curry, et al Lamar, Sub. Trustee",
+   "grantor": "Briarcroft Savings Assoc",
+   "kind": "appoint sub trustee",
+   "inst_date": "12 2 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curry, et al Donald F. Sub Trustee",
+   "grantor": "Briarcroft Savings Assoc",
+   "kind": "appoint sub trustee",
+   "inst_date": "12 2 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "167",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 59. Columns include a Description of Land column (all 'See Record') and No. of Acres (blank). No file time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

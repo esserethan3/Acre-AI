@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 258,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W.C. Everitt",
+   "grantor": "Saunders, et al, James Jackson",
+   "kind": "W.D.",
+   "inst_date": "1 2 48",
+   "file_date": "1 14 48",
+   "file_time": "",
+   "book": "53",
+   "page": "518-9",
+   "remarks": "W/2 Sec 29, Blk 35, T-2-N"
+  },
+  {
+   "grantee": "A.D. Brown",
+   "grantor": "Savell, et ux, D.B.",
+   "kind": "O&G M L",
+   "inst_date": "1 15 48",
+   "file_date": "2 11 48",
+   "file_time": "",
+   "book": "13",
+   "page": "389",
+   "remarks": "W/2 Sec 35, Blk 34, T-2-N; NE/4; 240 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sanders, et al, Cynthia",
+   "kind": "Affi.",
+   "inst_date": "12 13 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "431",
+   "remarks": "Blk 16, Stanton Heights"
+  },
+  {
+   "grantee": "W. A. Ringener",
+   "grantor": "Sanders, et al, Cynthia",
+   "kind": "W.D.",
+   "inst_date": "11 26 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "432",
+   "remarks": "Blk 16, Stanton Heights"
+  },
+  {
+   "grantee": "F. T. Sanders",
+   "grantor": "Sanders, Dec'd, Estate of: Minnie E.",
+   "kind": "Cert. Copy Pet. Probate",
+   "inst_date": "7 25 49",
+   "file_date": "8 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "428",
+   "remarks": ""
+  },
+  {
+   "grantee": "F. T. Sanders",
+   "grantor": "Sanders, et al, Earnest E.",
+   "kind": "Cert. Copy Rel. Deed",
+   "inst_date": "7 25 49",
+   "file_date": "8 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "433",
+   "remarks": ""
+  },
+  {
+   "grantee": "Chas. S. Longcope",
+   "grantor": "Sanders, F.T.",
+   "kind": "Min. D.",
+   "inst_date": "7 26 49",
+   "file_date": "8 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "435",
+   "remarks": "S/2 Sec 3, B-35, T-2-N; 320 acres"
+  },
+  {
+   "grantee": "V.J. Coleman, dba Coleman Lbr. Co.",
+   "grantor": "Savell, et ux, D.B.",
+   "kind": "Mech. L. Cont.",
+   "inst_date": "8 10 49",
+   "file_date": "8 12 49",
+   "file_time": "",
+   "book": "3",
+   "page": "22",
+   "remarks": "book prefix M r M Lien"
+  },
+  {
+   "grantee": "C. S. Longcope",
+   "grantor": "Sanders, F.T.",
+   "kind": "O&G+ML",
+   "inst_date": "8 15 49",
+   "file_date": "8 22 49",
+   "file_time": "",
+   "book": "16",
+   "page": "554",
+   "remarks": "S/2 Sec 3, Blk 35, T-2-N; 320 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Savell, et al, D.B.",
+   "kind": "Affi.",
+   "inst_date": "9 22 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "566",
+   "remarks": ""
+  },
+  {
+   "grantee": "Rose Hay",
+   "grantor": "Saunders, Mrs. Maggie",
+   "kind": "W.D.",
+   "inst_date": "2 7 50",
+   "file_date": "2 23 50",
+   "file_time": "",
+   "book": "57",
+   "page": "386",
+   "remarks": "Part 4, Blk 2, Link Addn.; Stanton; 60'x120'"
+  },
+  {
+   "grantee": "J. E. Gipson, et ux",
+   "grantor": "Sanders, et ux, O.L.",
+   "kind": "W.D.",
+   "inst_date": "2 27 50",
+   "file_date": "3 1 50",
+   "file_time": "",
+   "book": "58",
+   "page": "31",
+   "remarks": "Lot 6, Blk 64; Stanton"
+  },
+  {
+   "grantee": "Sarah E. King",
+   "grantor": "Sanford, W.H.",
+   "kind": "Assign.",
+   "inst_date": "8 24 50",
+   "file_date": "9 14 50",
+   "file_time": "",
+   "book": "19",
+   "page": "287",
+   "remarks": "Borden Co. School Land; Secs 4 & 16, Leag. 262"
+  },
+  {
+   "grantee": "Ira Dement",
+   "grantor": "Savell, et ux, D.B.",
+   "kind": "Roy. D.",
+   "inst_date": "10 2 50",
+   "file_date": "10 4 50",
+   "file_time": "",
+   "book": "59",
+   "page": "307",
+   "remarks": "W/2 of NE/4, Sec 35, B-34, T-2-N"
+  },
+  {
+   "grantee": "L. W. Wheeler",
+   "grantor": "Satterwhite, W.S.",
+   "kind": "W.D.",
+   "inst_date": "11 9 50",
+   "file_date": "12 21 50",
+   "file_time": "",
+   "book": "60",
+   "page": "262",
+   "remarks": "Lot 4, B-37, Stanton"
+  },
+  {
+   "grantee": "H. L. Shipp",
+   "grantor": "Sanes, et ux, R.R.",
+   "kind": "Q.C.D.",
+   "inst_date": "11 10 50",
+   "file_date": "1 9 51",
+   "file_time": "",
+   "book": "60",
+   "page": "331",
+   "remarks": "Lot 11, B-37, Stanton; Secs 33,39,40,41,45&44"
+  },
+  {
+   "grantee": "N. David Christian",
+   "grantor": "Sawyer, Hortense H.",
+   "kind": "Roy. D.",
+   "inst_date": "3 14 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "624",
+   "remarks": "B-36, T-1S, Sec 4, B-36, T-2S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sanders, et al, Dan",
+   "kind": "Affid",
+   "inst_date": "7 13 51",
+   "file_date": "7 27 51",
+   "file_time": "",
+   "book": "62",
+   "page": "583",
+   "remarks": "Lots 4&5, B-L, N/Addn"
+  },
+  {
+   "grantee": "Ira Echols, et al",
+   "grantor": "Sanders, et ux, O.L.",
+   "kind": "W.D.",
+   "inst_date": "8 4 51",
+   "file_date": "8 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "632",
+   "remarks": "Lot 6, B-64, Stanton"
+  }
+ ],
+ "notes": "Page 3, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Handwritten; Sa- surnames. Filing time not recorded. Some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2152,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

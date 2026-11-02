@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 451,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wright, Gilbert G., Jr., Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Last Will",
+   "inst_date": "6 20 60",
+   "file_date": "1 29 62",
+   "file_time": "",
+   "book": "87",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Gilbert G., Jr., Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C order Probating Will",
+   "inst_date": "12 17 58",
+   "file_date": "1 29 62",
+   "file_time": "",
+   "book": "87",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, H. W.",
+   "grantor": "Robert C. Pinkerton, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 11 64",
+   "file_date": "2 15 64",
+   "file_time": "",
+   "book": "94",
+   "page": "520",
+   "remarks": "S1/2 Sec. 6, B34, T-2-N"
+  },
+  {
+   "grantee": "Wright, Jowell S., by Roberta Wright Reeves agent & atty-in-fact",
+   "grantor": "Husky Oil Co.",
+   "kind": "Rel. O&G L.",
+   "inst_date": "11 24 64",
+   "file_date": "12 28 64",
+   "file_time": "",
+   "book": "41",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Stuart P.",
+   "grantor": "Husky Oil Co.",
+   "kind": "Rel. O&G L.",
+   "inst_date": "11 24 64",
+   "file_date": "12 28 64",
+   "file_time": "",
+   "book": "41",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Gilbert G., III, Indiv. Trustee & Indep. Exec. under the Will of Gilbert G. Wright, Jr.",
+   "grantor": "Husky Oil Co.",
+   "kind": "Rel. O&G L.",
+   "inst_date": "11 24 64",
+   "file_date": "12 28 64",
+   "file_time": "",
+   "book": "41",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weliger, Ernest M.",
+   "grantor": "Burke Holman",
+   "kind": "Roy. Deed (Perpetual)",
+   "inst_date": "1 14 65",
+   "file_date": "1 15 65",
+   "file_time": "",
+   "book": "97",
+   "page": "436",
+   "remarks": "Sec 29, B.38, T-1-N"
+  },
+  {
+   "grantee": "Wren, Chalmer",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "1 28 65",
+   "file_date": "3 2 65",
+   "file_time": "",
+   "book": "98",
+   "page": "88",
+   "remarks": "Sec 4, B.77, E 1/2 of Lot 156, Evergreen Cemetery SW/4"
+  },
+  {
+   "grantee": "Wright, et al, H. W.",
+   "grantor": "Murphy H. Baxter, et al",
+   "kind": "Rel. of O&G L.",
+   "inst_date": "12 1 65",
+   "file_date": "12 11 65",
+   "file_time": "",
+   "book": "42",
+   "page": "55",
+   "remarks": "Sec. 6, B34, T-2-N"
+  },
+  {
+   "grantee": "Wright, et al, H. W.",
+   "grantor": "Murphy H. Baxter, et al",
+   "kind": "Rel. of O&G L.",
+   "inst_date": "12 1 65",
+   "file_date": "12 11 65",
+   "file_time": "",
+   "book": "42",
+   "page": "55",
+   "remarks": "SE/4 Sec. 6, B34, T-2-N"
+  },
+  {
+   "grantee": "Wright, et al, Cara R.",
+   "grantor": "Ashmun & Hilliard Oil Co., et al",
+   "kind": "Rel. O&G L.",
+   "inst_date": "3 7 66",
+   "file_date": "3 9 66",
+   "file_time": "",
+   "book": "42",
+   "page": "193",
+   "remarks": "N1/2 and SW1/4 Sec. 69, Blk. B, Bauer & Cockrell Surv."
+  },
+  {
+   "grantee": "Wright, et al, Fred S., Decd, Will of",
+   "grantor": "Ashmun & Hilliard Oil Co., et al",
+   "kind": "Rel. O&G L.",
+   "inst_date": "3 7 66",
+   "file_date": "3 9 66",
+   "file_time": "",
+   "book": "42",
+   "page": "193",
+   "remarks": "N1/2 and SW1/4 Sec. 69, Blk. B, Bauer & Cockrell Surv."
+  },
+  {
+   "grantee": "Wren, L. A.",
+   "grantor": "Chalmer Wren, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 28 66",
+   "file_date": "3 28 66",
+   "file_time": "",
+   "book": "101",
+   "page": "258",
+   "remarks": "Lot 11, B.26, Orig. Marienfield-Stanton"
+  },
+  {
+   "grantee": "Wright, Roberta",
+   "grantor": "Ethel Davis, et vir",
+   "kind": "W.D.",
+   "inst_date": "11 1 66",
+   "file_date": "11 3 66",
+   "file_time": "",
+   "book": "103",
+   "page": "429",
+   "remarks": "6 acre tract out of E1/2 of Sec. 46, B.34, T-3-N"
+  },
+  {
+   "grantee": "Wren, et al, B. H.",
+   "grantor": "Jo Cherry Holman",
+   "kind": "Conveyance",
+   "inst_date": "12 12 66",
+   "file_date": "12 15 66",
+   "file_time": "",
+   "book": "104",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et al, Arnauld",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign. O&G L.",
+   "inst_date": "9 6 67",
+   "file_date": "9 23 67",
+   "file_time": "",
+   "book": "108",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et al, C. Adeline, Family Trust by Arnauld L. Wright as Trustee",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign. O&G L.",
+   "inst_date": "9 6 67",
+   "file_date": "9 23 67",
+   "file_time": "",
+   "book": "108",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et al",
+   "grantor": "Arnauld L. Wright, et al",
+   "kind": "Assignment",
+   "inst_date": "9 19 67",
+   "file_date": "9 23 67",
+   "file_time": "",
+   "book": "108",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et al, Arnauld L.",
+   "grantor": "Arnauld L. Wright, et al",
+   "kind": "Assignment",
+   "inst_date": "9 19 67",
+   "file_date": "9 23 67",
+   "file_time": "",
+   "book": "108",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et al, C. Adeline",
+   "grantor": "Arnauld L. Wright, et al",
+   "kind": "Assignment",
+   "inst_date": "9 19 67",
+   "file_date": "9 23 67",
+   "file_time": "",
+   "book": "108",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et ux, Norman",
+   "grantor": "Jane Mints, Indep. Exec. of Est. Lonie Mae Mints, dec'd.",
+   "kind": "W.D.",
+   "inst_date": "9 26 68",
+   "file_date": "9 28 68",
+   "file_time": "",
+   "book": "115",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, G. G., Decd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "6 24 68",
+   "file_date": "12 22 68",
+   "file_time": "",
+   "book": "116",
+   "page": "222",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 65, Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Ditto marks expanded. No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2598,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01H2mTMnKg4KA1deD9J1KWYt"
+ },
+ "read": "2026-10-15 15:12"
+}

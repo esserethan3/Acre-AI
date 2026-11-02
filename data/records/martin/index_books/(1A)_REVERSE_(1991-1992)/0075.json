@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 75,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Estes, et al, Jack",
+   "grantor": "Jack Estes, et al",
+   "kind": "D.T., Mort., SA & Assign",
+   "inst_date": "9 20 90",
+   "file_date": "1 7 91",
+   "file_time": "",
+   "book": "1",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Jack",
+   "grantor": "Tara Operating Co.",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "1 7 91",
+   "file_time": "",
+   "book": "1",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et al, Jack",
+   "grantor": "Tara Operating Co.",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "8 1 90",
+   "file_date": "1 7 91",
+   "file_time": "",
+   "book": "1",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et ux, Tom A.",
+   "grantor": "The Equitable Life Assurance Society of the United States",
+   "kind": "Texas Release DIT",
+   "inst_date": "3 15 91",
+   "file_date": "3 27 91",
+   "file_time": "",
+   "book": "4",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et ux, Tom A.",
+   "grantor": "The Equitable Life Assurance Society of the United States",
+   "kind": "Texas Release of DIT",
+   "inst_date": "3 15 91",
+   "file_date": "3 27 91",
+   "file_time": "",
+   "book": "4",
+   "page": "554",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, Jack",
+   "grantor": "Derrell Froman",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "5 1 91",
+   "file_date": "8 21 91",
+   "file_time": "",
+   "book": "8",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Espinosa, et al, Felix",
+   "grantor": "Roy Keele, et al",
+   "kind": "QC Deed",
+   "inst_date": "8 27 91",
+   "file_date": "8 27 91",
+   "file_time": "",
+   "book": "9",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Espinosa, et al, Velia",
+   "grantor": "Roy Keele, et al",
+   "kind": "QC Deed",
+   "inst_date": "8 27 91",
+   "file_date": "8 27 91",
+   "file_time": "",
+   "book": "9",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estrada, Tomasa",
+   "grantor": "Jim Walter Homes, Inc.",
+   "kind": "Deed w/ Vendors Lien - Texas Resale",
+   "inst_date": "11 7 91",
+   "file_date": "12 20 91",
+   "file_time": "",
+   "book": "13",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Everts, Ellis Ray",
+   "grantor": "Ida Louretta Everts",
+   "kind": "C/C Gen. PIA",
+   "inst_date": "7 30 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "512",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Everts, Charles David",
+   "grantor": "Ida Louretta Everts",
+   "kind": "C/C Gen. PIA",
+   "inst_date": "7 30 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "515",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records - Martin County, Texas, page 11. Grantee split into surname and given name columns. Columns for description of land and acres are present (Description 'See Record'); acres blank. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1189,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

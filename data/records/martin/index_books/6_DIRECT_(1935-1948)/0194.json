@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 194,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Anderson, Clayton",
+   "grantor": "Leusrati Jue Co",
+   "kind": "Oil Gas Lse",
+   "inst_date": "1 24 38",
+   "file_date": "7 21 38",
+   "file_time": "",
+   "book": "43",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. M. Dewey?",
+   "grantor": "Land Bank Commissioner",
+   "kind": "Lse Sub",
+   "inst_date": "6 6 39",
+   "file_date": "9 20 39",
+   "file_time": "",
+   "book": "5",
+   "page": "381-3 130-",
+   "remarks": "\" \""
+  },
+  {
+   "grantee": "Plymouth Oil Co",
+   "grantor": "Limpia Royalties",
+   "kind": "O.L.",
+   "inst_date": "2 4 44",
+   "file_date": "3 25 44",
+   "file_time": "",
+   "book": "8",
+   "page": "135",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 39 of General Index to Deeds - GRANTORS - Martin County, Texas (The Dorsey Co., Dallas). Only three entries; the rest of the page is blank. Handwriting is hard to read, so the first grantor, the second grantee and the kind and page of the second row are uncertain. The second row has a crossed or overlapping mark in the kind and date columns, and its page cell has two numbers (381-3 and 130-).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 444,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

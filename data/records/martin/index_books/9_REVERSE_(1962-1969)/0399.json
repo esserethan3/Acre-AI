@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 399,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Taylor, et al, Lynn W.",
+   "grantor": "Samuel W. West",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "4 4 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "73",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Taylor, et al, Richard",
+   "grantor": "Samuel W. West",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "4 4 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "73",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Tate, et ux, Newell W.",
+   "grantor": "A. Emmet Pittman",
+   "kind": "W.D.",
+   "inst_date": "12 27 67",
+   "file_date": "1 8 68",
+   "file_time": "",
+   "book": "110",
+   "page": "384",
+   "remarks": "Description: NE/4 Sec. 29, Blk 37, T-2N"
+  },
+  {
+   "grantee": "Tate, et ux, Newell W.",
+   "grantor": "A. Emmet Pittman, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 27 67",
+   "file_date": "1 8 68",
+   "file_time": "",
+   "book": "110",
+   "page": "386",
+   "remarks": "Description: NW/4 Sec. 10, Blk 37, T-2N"
+  },
+  {
+   "grantee": "Talbot, et al, A. G.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "12 1 67",
+   "file_date": "1 10 68",
+   "file_time": "",
+   "book": "110",
+   "page": "415",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Taylor, et al, James B.",
+   "grantor": "Pomeroy Smith, Trustee",
+   "kind": "Assign. Overriding Roy.",
+   "inst_date": "3 1 68",
+   "file_date": "3 9 68",
+   "file_time": "",
+   "book": "111",
+   "page": "423",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 27 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee section T (Taylor, Tate, Talbot). Acres column blank. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 742,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

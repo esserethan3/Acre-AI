@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 532,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wm Hix",
+   "grantor": "Walcott, Mrs. Ida",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "June 3 35",
+   "file_date": "Aug 21 35",
+   "file_time": "10:15 Am",
+   "book": "38",
+   "page": "591-4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm Hix",
+   "grantor": "Walcott, Frank, etux",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "June 3 35",
+   "file_date": "Aug 21 35",
+   "file_time": "10:16 Am",
+   "book": "38",
+   "page": "594-7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm Hix",
+   "grantor": "Walcott, Henry T.",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "June 3 35",
+   "file_date": "Aug 21 35",
+   "file_time": "10:17 Am",
+   "book": "38",
+   "page": "597-600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southwestern Life Ins Co.",
+   "grantor": "Wilcott, Frank by Sh",
+   "kind": "Sh D",
+   "inst_date": "Sept 3 35",
+   "file_date": "Sept 9 35",
+   "file_time": "9:02 Am",
+   "book": "39",
+   "page": "54-6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mrs. Lou Ella Williams",
+   "grantor": "Williams, C. S.",
+   "kind": "W.D.",
+   "inst_date": "Dec 31 34",
+   "file_date": "Dec 19 35",
+   "file_time": "2:00 Pm",
+   "book": "39",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. L. Sprauls",
+   "grantor": "Wazencraft, Wm",
+   "kind": "W.D.",
+   "inst_date": "Sept 16 35",
+   "file_date": "Sept 23 35",
+   "file_time": "11:02 Am",
+   "book": "39",
+   "page": "84-5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Wolf, Louise",
+   "kind": "Cont",
+   "inst_date": "Sept 28 35",
+   "file_date": "Oct 3 35",
+   "file_time": "11:03 Am",
+   "book": "39",
+   "page": "98-99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. D. Widner",
+   "grantor": "Willingham, Jim et al",
+   "kind": "W.D.",
+   "inst_date": "Oct 9 35",
+   "file_date": "Oct 10 35",
+   "file_time": "5:01 Pm",
+   "book": "39",
+   "page": "124-5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. W. Blacker",
+   "grantor": "Wright, Dela S. et al",
+   "kind": "W.D.",
+   "inst_date": "Oct 5 35",
+   "file_date": "Oct 11 35",
+   "file_time": "9:30 Am",
+   "book": "39",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Wells, Zada",
+   "kind": "Cont",
+   "inst_date": "Oct 9 35",
+   "file_date": "Oct 18 35",
+   "file_time": "5:00 Pm",
+   "book": "39",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. T. Walker",
+   "grantor": "Walker, Howard H. etux",
+   "kind": "W.D.",
+   "inst_date": "Oct 19 35",
+   "file_date": "Nov 2 35",
+   "file_time": "10:00 Am",
+   "book": "39",
+   "page": "157-8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. D. Widner",
+   "grantor": "Webb, W. A. etux",
+   "kind": "Q.C.D.",
+   "inst_date": "Oct 22 35",
+   "file_date": "Nov 2 35",
+   "file_time": "2:00 Pm",
+   "book": "39",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Homer Wright et al",
+   "grantor": "Wright, J. D.",
+   "kind": "W.D. of Part",
+   "inst_date": "Nov 2 35",
+   "file_date": "Nov 6 35",
+   "file_time": "11:00 Am",
+   "book": "39",
+   "page": "159-60",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014DIRECT. Printed by Hargreaves Printing Co., Dallas. The 'See Record' description is dittoed down. Some words in grantor/grantee names are struck through or hard to read, and several page numbers and times are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1453,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XvtkUpqSYZiZuFAmyKCFQj"
+ },
+ "read": "2026-10-15 09:14"
+}

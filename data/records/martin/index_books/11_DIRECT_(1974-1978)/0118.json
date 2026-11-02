@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 118,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Flynt, et vir, Fay Holt",
+   "kind": "R/W Contract",
+   "inst_date": "12 13 77",
+   "file_date": "1 4 78",
+   "file_time": "",
+   "book": "177",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald Combs",
+   "grantor": "Flanagan, et ux, Curtis Glenn",
+   "kind": "O&G M L",
+   "inst_date": "3 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Flynt, Marion",
+   "kind": "Ease & R/W",
+   "inst_date": "4 22 78",
+   "file_date": "7 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jat Oil Company",
+   "grantor": "Flynn, et al, Carrie Trust, By Trustee",
+   "kind": "O&G M L",
+   "inst_date": "6 27 78",
+   "file_date": "7 21 78",
+   "file_time": "",
+   "book": "180",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Flynt, et vir, Fay Holt",
+   "kind": "R/W Cont.",
+   "inst_date": "7 31 78",
+   "file_date": "8 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edgar A. Derm, et ux",
+   "grantor": "Floyd, et ux, Frank L.",
+   "kind": "W.D.",
+   "inst_date": "8 18 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Flynn, et al, Carrie Trust, By Trustee",
+   "kind": "O&G M L",
+   "inst_date": "9 30 78",
+   "file_date": "9 29 78",
+   "file_time": "",
+   "book": "181",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joel G. Fletcher, etal",
+   "grantor": "Fletcher, et al, Joel G.",
+   "kind": "M&M L",
+   "inst_date": "10 5 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ceballos Siding Systems",
+   "grantor": "Flores, et ux, Jesus G.",
+   "kind": "M L",
+   "inst_date": "11 8 78",
+   "file_date": "11 9 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enserch Exploration, Inc.",
+   "grantor": "Flynt, et al, Fay Holt",
+   "kind": "O&G M L",
+   "inst_date": "12 15 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "33",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 21 of Direct General Index to Deeds, Martin County, Texas. Grantor entries F (Fl...). Description column reads 'See Record' on each line; acres column blank. Handwriting is difficult, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1093,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

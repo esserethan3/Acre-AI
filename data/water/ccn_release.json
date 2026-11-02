@@ -1,0 +1,1327 @@
+{
+ "big_cities": {
+  "Austin": 961855,
+  "Dallas": 1304379,
+  "El Paso": 678815,
+  "Fort Worth": 918915,
+  "Houston": 2304580,
+  "San Antonio": 1434625
+ },
+ "built": "2026-09-15",
+ "census": {
+  "retrieved": "2026-09-15",
+  "source": "US Census Bureau TIGERweb, Census 2020 county (POP100) and incorporated-place layers",
+  "urls": [
+   "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/55/query?where=STATE%3D%2748%27&outFields=NAME,GEOID,POP100&returnGeometry=false&f=json",
+   "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2748%27+AND+POP100%3E%3D500000&outFields=NAME,GEOID,POP100&returnGeometry=false&f=json"
+  ]
+ },
+ "counties": {
+  "Anderson": {
+   "pop2020": 57922,
+   "streamlined": false,
+   "why": "population 57,922: none of the county tests"
+  },
+  "Andrews": {
+   "pop2020": 18610,
+   "streamlined": false,
+   "why": "population 18,610: none of the county tests"
+  },
+  "Angelina": {
+   "pop2020": 86395,
+   "streamlined": false,
+   "why": "population 86,395: none of the county tests"
+  },
+  "Aransas": {
+   "pop2020": 23830,
+   "streamlined": false,
+   "why": "population 23,830: none of the county tests"
+  },
+  "Archer": {
+   "pop2020": 8560,
+   "streamlined": false,
+   "why": "population 8,560: none of the county tests"
+  },
+  "Armstrong": {
+   "pop2020": 1848,
+   "streamlined": false,
+   "why": "population 1,848: none of the county tests"
+  },
+  "Atascosa": {
+   "pop2020": 48981,
+   "streamlined": true,
+   "why": "adjacent to Bexar (2,009,324)"
+  },
+  "Austin": {
+   "pop2020": 30167,
+   "streamlined": false,
+   "why": "population 30,167: none of the county tests"
+  },
+  "Bailey": {
+   "pop2020": 6904,
+   "streamlined": false,
+   "why": "population 6,904: none of the county tests"
+  },
+  "Bandera": {
+   "pop2020": 20851,
+   "streamlined": true,
+   "why": "adjacent to Bexar (2,009,324)"
+  },
+  "Bastrop": {
+   "pop2020": 97216,
+   "streamlined": true,
+   "why": "adjacent to Travis (1,290,188)"
+  },
+  "Baylor": {
+   "pop2020": 3465,
+   "streamlined": false,
+   "why": "population 3,465: none of the county tests"
+  },
+  "Bee": {
+   "pop2020": 31047,
+   "streamlined": false,
+   "why": "population 31,047: none of the county tests"
+  },
+  "Bell": {
+   "pop2020": 370647,
+   "streamlined": false,
+   "why": "population 370,647: none of the county tests"
+  },
+  "Bexar": {
+   "pop2020": 2009324,
+   "streamlined": true,
+   "why": "population 2,009,324 is at least 1,200,000"
+  },
+  "Blanco": {
+   "pop2020": 11374,
+   "streamlined": true,
+   "why": "adjacent to Travis (1,290,188)"
+  },
+  "Borden": {
+   "pop2020": 631,
+   "streamlined": false,
+   "why": "population 631: none of the county tests"
+  },
+  "Bosque": {
+   "pop2020": 18235,
+   "streamlined": false,
+   "why": "population 18,235: none of the county tests"
+  },
+  "Bowie": {
+   "pop2020": 92893,
+   "streamlined": false,
+   "why": "population 92,893: none of the county tests"
+  },
+  "Brazoria": {
+   "pop2020": 372031,
+   "streamlined": true,
+   "why": "adjacent to Harris (4,731,145)"
+  },
+  "Brazos": {
+   "pop2020": 233849,
+   "streamlined": false,
+   "why": "population 233,849: none of the county tests"
+  },
+  "Brewster": {
+   "pop2020": 9546,
+   "streamlined": false,
+   "why": "population 9,546: none of the county tests"
+  },
+  "Briscoe": {
+   "pop2020": 1435,
+   "streamlined": false,
+   "why": "population 1,435: none of the county tests"
+  },
+  "Brooks": {
+   "pop2020": 7076,
+   "streamlined": false,
+   "why": "population 7,076: none of the county tests"
+  },
+  "Brown": {
+   "pop2020": 38095,
+   "streamlined": false,
+   "why": "population 38,095: none of the county tests"
+  },
+  "Burleson": {
+   "pop2020": 17642,
+   "streamlined": false,
+   "why": "population 17,642: none of the county tests"
+  },
+  "Burnet": {
+   "pop2020": 49130,
+   "streamlined": true,
+   "why": "adjacent to Travis (1,290,188)"
+  },
+  "Caldwell": {
+   "pop2020": 45883,
+   "streamlined": true,
+   "why": "adjacent to Travis (1,290,188)"
+  },
+  "Calhoun": {
+   "pop2020": 20106,
+   "streamlined": false,
+   "why": "population 20,106: none of the county tests"
+  },
+  "Callahan": {
+   "pop2020": 13708,
+   "streamlined": false,
+   "why": "population 13,708: none of the county tests"
+  },
+  "Cameron": {
+   "pop2020": 421017,
+   "streamlined": false,
+   "why": "population 421,017: none of the county tests"
+  },
+  "Camp": {
+   "pop2020": 12464,
+   "streamlined": false,
+   "why": "population 12,464: none of the county tests"
+  },
+  "Carson": {
+   "pop2020": 5807,
+   "streamlined": false,
+   "why": "population 5,807: none of the county tests"
+  },
+  "Cass": {
+   "pop2020": 28454,
+   "streamlined": false,
+   "why": "population 28,454: none of the county tests"
+  },
+  "Castro": {
+   "pop2020": 7371,
+   "streamlined": false,
+   "why": "population 7,371: none of the county tests"
+  },
+  "Chambers": {
+   "pop2020": 46571,
+   "streamlined": true,
+   "why": "adjacent to Harris (4,731,145)"
+  },
+  "Cherokee": {
+   "pop2020": 50412,
+   "streamlined": false,
+   "why": "population 50,412: none of the county tests"
+  },
+  "Childress": {
+   "pop2020": 6664,
+   "streamlined": false,
+   "why": "population 6,664: none of the county tests"
+  },
+  "Clay": {
+   "pop2020": 10218,
+   "streamlined": false,
+   "why": "population 10,218: none of the county tests"
+  },
+  "Cochran": {
+   "pop2020": 2547,
+   "streamlined": false,
+   "why": "population 2,547: none of the county tests"
+  },
+  "Coke": {
+   "pop2020": 3285,
+   "streamlined": false,
+   "why": "population 3,285: none of the county tests"
+  },
+  "Coleman": {
+   "pop2020": 7684,
+   "streamlined": false,
+   "why": "population 7,684: none of the county tests"
+  },
+  "Collin": {
+   "pop2020": 1064465,
+   "streamlined": true,
+   "why": "adjacent to Dallas (2,613,539)"
+  },
+  "Collingsworth": {
+   "pop2020": 2652,
+   "streamlined": false,
+   "why": "population 2,652: none of the county tests"
+  },
+  "Colorado": {
+   "pop2020": 20557,
+   "streamlined": false,
+   "why": "population 20,557: none of the county tests"
+  },
+  "Comal": {
+   "pop2020": 161501,
+   "streamlined": true,
+   "why": "adjacent to Bexar (2,009,324)"
+  },
+  "Comanche": {
+   "pop2020": 13594,
+   "streamlined": false,
+   "why": "population 13,594: none of the county tests"
+  },
+  "Concho": {
+   "pop2020": 3303,
+   "streamlined": false,
+   "why": "population 3,303: none of the county tests"
+  },
+  "Cooke": {
+   "pop2020": 41668,
+   "streamlined": false,
+   "why": "population 41,668: none of the county tests"
+  },
+  "Coryell": {
+   "pop2020": 83093,
+   "streamlined": false,
+   "why": "population 83,093: none of the county tests"
+  },
+  "Cottle": {
+   "pop2020": 1380,
+   "streamlined": false,
+   "why": "population 1,380: none of the county tests"
+  },
+  "Crane": {
+   "pop2020": 4675,
+   "streamlined": false,
+   "why": "population 4,675: none of the county tests"
+  },
+  "Crockett": {
+   "pop2020": 3098,
+   "streamlined": false,
+   "why": "population 3,098: none of the county tests"
+  },
+  "Crosby": {
+   "pop2020": 5133,
+   "streamlined": false,
+   "why": "population 5,133: none of the county tests"
+  },
+  "Culberson": {
+   "pop2020": 2188,
+   "streamlined": false,
+   "why": "population 2,188: none of the county tests"
+  },
+  "Dallam": {
+   "pop2020": 7115,
+   "streamlined": false,
+   "why": "population 7,115: none of the county tests"
+  },
+  "Dallas": {
+   "pop2020": 2613539,
+   "streamlined": true,
+   "why": "population 2,613,539 is at least 1,200,000; adjacent to Tarrant (2,110,640)"
+  },
+  "Dawson": {
+   "pop2020": 12456,
+   "streamlined": false,
+   "why": "population 12,456: none of the county tests"
+  },
+  "DeWitt": {
+   "pop2020": 19824,
+   "streamlined": false,
+   "why": "population 19,824: none of the county tests"
+  },
+  "Deaf Smith": {
+   "pop2020": 18583,
+   "streamlined": false,
+   "why": "population 18,583: none of the county tests"
+  },
+  "Delta": {
+   "pop2020": 5230,
+   "streamlined": false,
+   "why": "population 5,230: none of the county tests"
+  },
+  "Denton": {
+   "pop2020": 906422,
+   "streamlined": true,
+   "why": "adjacent to Dallas, Tarrant (2,613,539, 2,110,640)"
+  },
+  "Dickens": {
+   "pop2020": 1770,
+   "streamlined": false,
+   "why": "population 1,770: none of the county tests"
+  },
+  "Dimmit": {
+   "pop2020": 8615,
+   "streamlined": false,
+   "why": "population 8,615: none of the county tests"
+  },
+  "Donley": {
+   "pop2020": 3258,
+   "streamlined": false,
+   "why": "population 3,258: none of the county tests"
+  },
+  "Duval": {
+   "pop2020": 9831,
+   "streamlined": false,
+   "why": "population 9,831: none of the county tests"
+  },
+  "Eastland": {
+   "pop2020": 17725,
+   "streamlined": false,
+   "why": "population 17,725: none of the county tests"
+  },
+  "Ector": {
+   "pop2020": 165171,
+   "streamlined": false,
+   "why": "population 165,171: none of the county tests"
+  },
+  "Edwards": {
+   "pop2020": 1422,
+   "streamlined": false,
+   "why": "population 1,422: none of the county tests"
+  },
+  "El Paso": {
+   "pop2020": 865657,
+   "streamlined": false,
+   "why": "population 865,657: none of the county tests"
+  },
+  "Ellis": {
+   "pop2020": 192455,
+   "streamlined": true,
+   "why": "adjacent to Dallas, Tarrant (2,613,539, 2,110,640)"
+  },
+  "Erath": {
+   "pop2020": 42545,
+   "streamlined": false,
+   "why": "population 42,545: none of the county tests"
+  },
+  "Falls": {
+   "pop2020": 16968,
+   "streamlined": false,
+   "why": "population 16,968: none of the county tests"
+  },
+  "Fannin": {
+   "pop2020": 35662,
+   "streamlined": false,
+   "why": "population 35,662: none of the county tests"
+  },
+  "Fayette": {
+   "pop2020": 24435,
+   "streamlined": false,
+   "why": "population 24,435: none of the county tests"
+  },
+  "Fisher": {
+   "pop2020": 3672,
+   "streamlined": false,
+   "why": "population 3,672: none of the county tests"
+  },
+  "Floyd": {
+   "pop2020": 5402,
+   "streamlined": false,
+   "why": "population 5,402: none of the county tests"
+  },
+  "Foard": {
+   "pop2020": 1095,
+   "streamlined": false,
+   "why": "population 1,095: none of the county tests"
+  },
+  "Fort Bend": {
+   "pop2020": 822779,
+   "streamlined": true,
+   "why": "adjacent to Harris (4,731,145)"
+  },
+  "Franklin": {
+   "pop2020": 10359,
+   "streamlined": false,
+   "why": "population 10,359: none of the county tests"
+  },
+  "Freestone": {
+   "pop2020": 19435,
+   "streamlined": false,
+   "why": "population 19,435: none of the county tests"
+  },
+  "Frio": {
+   "pop2020": 18385,
+   "streamlined": false,
+   "why": "population 18,385: none of the county tests"
+  },
+  "Gaines": {
+   "pop2020": 21598,
+   "streamlined": false,
+   "why": "population 21,598: none of the county tests"
+  },
+  "Galveston": {
+   "pop2020": 350682,
+   "streamlined": true,
+   "why": "adjacent to Harris (4,731,145)"
+  },
+  "Garza": {
+   "pop2020": 5816,
+   "streamlined": false,
+   "why": "population 5,816: none of the county tests"
+  },
+  "Gillespie": {
+   "pop2020": 26725,
+   "streamlined": false,
+   "why": "population 26,725: none of the county tests"
+  },
+  "Glasscock": {
+   "pop2020": 1116,
+   "streamlined": false,
+   "why": "population 1,116: none of the county tests"
+  },
+  "Goliad": {
+   "pop2020": 7012,
+   "streamlined": false,
+   "why": "population 7,012: none of the county tests"
+  },
+  "Gonzales": {
+   "pop2020": 19653,
+   "streamlined": false,
+   "why": "population 19,653: none of the county tests"
+  },
+  "Gray": {
+   "pop2020": 21227,
+   "streamlined": false,
+   "why": "population 21,227: none of the county tests"
+  },
+  "Grayson": {
+   "pop2020": 135543,
+   "streamlined": false,
+   "why": "population 135,543: none of the county tests"
+  },
+  "Gregg": {
+   "pop2020": 124239,
+   "streamlined": false,
+   "why": "population 124,239: none of the county tests"
+  },
+  "Grimes": {
+   "pop2020": 29268,
+   "streamlined": false,
+   "why": "population 29,268: none of the county tests"
+  },
+  "Guadalupe": {
+   "pop2020": 172706,
+   "streamlined": true,
+   "why": "adjacent to Bexar (2,009,324)"
+  },
+  "Hale": {
+   "pop2020": 32522,
+   "streamlined": false,
+   "why": "population 32,522: none of the county tests"
+  },
+  "Hall": {
+   "pop2020": 2825,
+   "streamlined": false,
+   "why": "population 2,825: none of the county tests"
+  },
+  "Hamilton": {
+   "pop2020": 8222,
+   "streamlined": false,
+   "why": "population 8,222: none of the county tests"
+  },
+  "Hansford": {
+   "pop2020": 5285,
+   "streamlined": false,
+   "why": "population 5,285: none of the county tests"
+  },
+  "Hardeman": {
+   "pop2020": 3549,
+   "streamlined": false,
+   "why": "population 3,549: none of the county tests"
+  },
+  "Hardin": {
+   "pop2020": 56231,
+   "streamlined": false,
+   "why": "population 56,231: none of the county tests"
+  },
+  "Harris": {
+   "pop2020": 4731145,
+   "streamlined": true,
+   "why": "population 4,731,145 is at least 1,200,000"
+  },
+  "Harrison": {
+   "pop2020": 68839,
+   "streamlined": false,
+   "why": "population 68,839: none of the county tests"
+  },
+  "Hartley": {
+   "pop2020": 5382,
+   "streamlined": false,
+   "why": "population 5,382: none of the county tests"
+  },
+  "Haskell": {
+   "pop2020": 5416,
+   "streamlined": false,
+   "why": "population 5,416: none of the county tests"
+  },
+  "Hays": {
+   "pop2020": 241067,
+   "streamlined": true,
+   "why": "adjacent to Travis (1,290,188)"
+  },
+  "Hemphill": {
+   "pop2020": 3382,
+   "streamlined": false,
+   "why": "population 3,382: none of the county tests"
+  },
+  "Henderson": {
+   "pop2020": 82150,
+   "streamlined": false,
+   "why": "population 82,150: none of the county tests"
+  },
+  "Hidalgo": {
+   "pop2020": 870781,
+   "streamlined": false,
+   "why": "population 870,781: none of the county tests"
+  },
+  "Hill": {
+   "pop2020": 35874,
+   "streamlined": false,
+   "why": "population 35,874: none of the county tests"
+  },
+  "Hockley": {
+   "pop2020": 21537,
+   "streamlined": false,
+   "why": "population 21,537: none of the county tests"
+  },
+  "Hood": {
+   "pop2020": 61598,
+   "streamlined": false,
+   "why": "population 61,598: none of the county tests"
+  },
+  "Hopkins": {
+   "pop2020": 36787,
+   "streamlined": false,
+   "why": "population 36,787: none of the county tests"
+  },
+  "Houston": {
+   "pop2020": 22066,
+   "streamlined": false,
+   "why": "population 22,066: none of the county tests"
+  },
+  "Howard": {
+   "pop2020": 34860,
+   "streamlined": false,
+   "why": "population 34,860: none of the county tests"
+  },
+  "Hudspeth": {
+   "pop2020": 3202,
+   "streamlined": false,
+   "why": "population 3,202: none of the county tests"
+  },
+  "Hunt": {
+   "pop2020": 99956,
+   "streamlined": false,
+   "why": "population 99,956: none of the county tests"
+  },
+  "Hutchinson": {
+   "pop2020": 20617,
+   "streamlined": false,
+   "why": "population 20,617: none of the county tests"
+  },
+  "Irion": {
+   "pop2020": 1513,
+   "streamlined": false,
+   "why": "population 1,513: none of the county tests"
+  },
+  "Jack": {
+   "pop2020": 8472,
+   "streamlined": false,
+   "why": "population 8,472: none of the county tests"
+  },
+  "Jackson": {
+   "pop2020": 14988,
+   "streamlined": false,
+   "why": "population 14,988: none of the county tests"
+  },
+  "Jasper": {
+   "pop2020": 32980,
+   "streamlined": false,
+   "why": "population 32,980: none of the county tests"
+  },
+  "Jeff Davis": {
+   "pop2020": 1996,
+   "streamlined": false,
+   "why": "population 1,996: none of the county tests"
+  },
+  "Jefferson": {
+   "pop2020": 256526,
+   "streamlined": false,
+   "why": "population 256,526: none of the county tests"
+  },
+  "Jim Hogg": {
+   "pop2020": 4838,
+   "streamlined": false,
+   "why": "population 4,838: none of the county tests"
+  },
+  "Jim Wells": {
+   "pop2020": 38891,
+   "streamlined": false,
+   "why": "population 38,891: none of the county tests"
+  },
+  "Johnson": {
+   "pop2020": 179927,
+   "streamlined": true,
+   "why": "adjacent to Tarrant (2,110,640)"
+  },
+  "Jones": {
+   "pop2020": 19663,
+   "streamlined": false,
+   "why": "population 19,663: none of the county tests"
+  },
+  "Karnes": {
+   "pop2020": 14710,
+   "streamlined": false,
+   "why": "population 14,710: none of the county tests"
+  },
+  "Kaufman": {
+   "pop2020": 145310,
+   "streamlined": true,
+   "why": "adjacent to Dallas (2,613,539)"
+  },
+  "Kendall": {
+   "pop2020": 44279,
+   "streamlined": true,
+   "why": "adjacent to Bexar (2,009,324)"
+  },
+  "Kenedy": {
+   "pop2020": 350,
+   "streamlined": false,
+   "why": "population 350: none of the county tests"
+  },
+  "Kent": {
+   "pop2020": 753,
+   "streamlined": false,
+   "why": "population 753: none of the county tests"
+  },
+  "Kerr": {
+   "pop2020": 52598,
+   "streamlined": false,
+   "why": "population 52,598: none of the county tests"
+  },
+  "Kimble": {
+   "pop2020": 4286,
+   "streamlined": false,
+   "why": "population 4,286: none of the county tests"
+  },
+  "King": {
+   "pop2020": 265,
+   "streamlined": false,
+   "why": "population 265: none of the county tests"
+  },
+  "Kinney": {
+   "pop2020": 3129,
+   "streamlined": false,
+   "why": "population 3,129: none of the county tests"
+  },
+  "Kleberg": {
+   "pop2020": 31040,
+   "streamlined": false,
+   "why": "population 31,040: none of the county tests"
+  },
+  "Knox": {
+   "pop2020": 3353,
+   "streamlined": false,
+   "why": "population 3,353: none of the county tests"
+  },
+  "La Salle": {
+   "pop2020": 6664,
+   "streamlined": false,
+   "why": "population 6,664: none of the county tests"
+  },
+  "Lamar": {
+   "pop2020": 50088,
+   "streamlined": false,
+   "why": "population 50,088: none of the county tests"
+  },
+  "Lamb": {
+   "pop2020": 13045,
+   "streamlined": false,
+   "why": "population 13,045: none of the county tests"
+  },
+  "Lampasas": {
+   "pop2020": 21627,
+   "streamlined": false,
+   "why": "population 21,627: none of the county tests"
+  },
+  "Lavaca": {
+   "pop2020": 20337,
+   "streamlined": false,
+   "why": "population 20,337: none of the county tests"
+  },
+  "Lee": {
+   "pop2020": 17478,
+   "streamlined": false,
+   "why": "population 17,478: none of the county tests"
+  },
+  "Leon": {
+   "pop2020": 15719,
+   "streamlined": false,
+   "why": "population 15,719: none of the county tests"
+  },
+  "Liberty": {
+   "pop2020": 91628,
+   "streamlined": true,
+   "why": "adjacent to Harris (4,731,145)"
+  },
+  "Limestone": {
+   "pop2020": 22146,
+   "streamlined": false,
+   "why": "population 22,146: none of the county tests"
+  },
+  "Lipscomb": {
+   "pop2020": 3059,
+   "streamlined": false,
+   "why": "population 3,059: none of the county tests"
+  },
+  "Live Oak": {
+   "pop2020": 11335,
+   "streamlined": false,
+   "why": "population 11,335: none of the county tests"
+  },
+  "Llano": {
+   "pop2020": 21243,
+   "streamlined": false,
+   "why": "population 21,243: none of the county tests"
+  },
+  "Loving": {
+   "pop2020": 64,
+   "streamlined": false,
+   "why": "population 64: none of the county tests"
+  },
+  "Lubbock": {
+   "pop2020": 310639,
+   "streamlined": false,
+   "why": "population 310,639: none of the county tests"
+  },
+  "Lynn": {
+   "pop2020": 5596,
+   "streamlined": false,
+   "why": "population 5,596: none of the county tests"
+  },
+  "Madison": {
+   "pop2020": 13455,
+   "streamlined": false,
+   "why": "population 13,455: none of the county tests"
+  },
+  "Marion": {
+   "pop2020": 9725,
+   "streamlined": false,
+   "why": "population 9,725: none of the county tests"
+  },
+  "Martin": {
+   "pop2020": 5237,
+   "streamlined": false,
+   "why": "population 5,237: none of the county tests"
+  },
+  "Mason": {
+   "pop2020": 3953,
+   "streamlined": false,
+   "why": "population 3,953: none of the county tests"
+  },
+  "Matagorda": {
+   "pop2020": 36255,
+   "streamlined": false,
+   "why": "population 36,255: none of the county tests"
+  },
+  "Maverick": {
+   "pop2020": 57887,
+   "streamlined": false,
+   "why": "population 57,887: none of the county tests"
+  },
+  "McCulloch": {
+   "pop2020": 7630,
+   "streamlined": false,
+   "why": "population 7,630: none of the county tests"
+  },
+  "McLennan": {
+   "pop2020": 260579,
+   "streamlined": false,
+   "why": "population 260,579: none of the county tests"
+  },
+  "McMullen": {
+   "pop2020": 600,
+   "streamlined": false,
+   "why": "population 600: none of the county tests"
+  },
+  "Medina": {
+   "pop2020": 50748,
+   "streamlined": false,
+   "why": "adjacent to Bexar (2,009,324); but population 50,748 is more than 50,500 and less than 52,000, which \u00a713.2541(b) excludes"
+  },
+  "Menard": {
+   "pop2020": 1962,
+   "streamlined": false,
+   "why": "population 1,962: none of the county tests"
+  },
+  "Midland": {
+   "pop2020": 169983,
+   "streamlined": false,
+   "why": "population 169,983: none of the county tests"
+  },
+  "Milam": {
+   "pop2020": 24754,
+   "streamlined": false,
+   "why": "population 24,754: none of the county tests"
+  },
+  "Mills": {
+   "pop2020": 4456,
+   "streamlined": false,
+   "why": "population 4,456: none of the county tests"
+  },
+  "Mitchell": {
+   "pop2020": 8990,
+   "streamlined": false,
+   "why": "population 8,990: none of the county tests"
+  },
+  "Montague": {
+   "pop2020": 19965,
+   "streamlined": false,
+   "why": "population 19,965: none of the county tests"
+  },
+  "Montgomery": {
+   "pop2020": 620443,
+   "streamlined": true,
+   "why": "adjacent to Harris (4,731,145)"
+  },
+  "Moore": {
+   "pop2020": 21358,
+   "streamlined": false,
+   "why": "population 21,358: none of the county tests"
+  },
+  "Morris": {
+   "pop2020": 11973,
+   "streamlined": false,
+   "why": "population 11,973: none of the county tests"
+  },
+  "Motley": {
+   "pop2020": 1063,
+   "streamlined": false,
+   "why": "population 1,063: none of the county tests"
+  },
+  "Nacogdoches": {
+   "pop2020": 64653,
+   "streamlined": false,
+   "why": "population 64,653: none of the county tests"
+  },
+  "Navarro": {
+   "pop2020": 52624,
+   "streamlined": false,
+   "why": "population 52,624: none of the county tests"
+  },
+  "Newton": {
+   "pop2020": 12217,
+   "streamlined": false,
+   "why": "population 12,217: none of the county tests"
+  },
+  "Nolan": {
+   "pop2020": 14738,
+   "streamlined": false,
+   "why": "population 14,738: none of the county tests"
+  },
+  "Nueces": {
+   "pop2020": 353178,
+   "streamlined": false,
+   "why": "population 353,178: none of the county tests"
+  },
+  "Ochiltree": {
+   "pop2020": 10015,
+   "streamlined": false,
+   "why": "population 10,015: none of the county tests"
+  },
+  "Oldham": {
+   "pop2020": 1758,
+   "streamlined": false,
+   "why": "population 1,758: none of the county tests"
+  },
+  "Orange": {
+   "pop2020": 84808,
+   "streamlined": false,
+   "why": "population 84,808: none of the county tests"
+  },
+  "Palo Pinto": {
+   "pop2020": 28409,
+   "streamlined": false,
+   "why": "population 28,409: none of the county tests"
+  },
+  "Panola": {
+   "pop2020": 22491,
+   "streamlined": false,
+   "why": "population 22,491: none of the county tests"
+  },
+  "Parker": {
+   "pop2020": 148222,
+   "streamlined": true,
+   "why": "adjacent to Tarrant (2,110,640)"
+  },
+  "Parmer": {
+   "pop2020": 9869,
+   "streamlined": false,
+   "why": "population 9,869: none of the county tests"
+  },
+  "Pecos": {
+   "pop2020": 15193,
+   "streamlined": false,
+   "why": "population 15,193: none of the county tests"
+  },
+  "Polk": {
+   "pop2020": 50123,
+   "streamlined": false,
+   "why": "population 50,123: none of the county tests"
+  },
+  "Potter": {
+   "pop2020": 118525,
+   "streamlined": false,
+   "why": "population 118,525: none of the county tests"
+  },
+  "Presidio": {
+   "pop2020": 6131,
+   "streamlined": false,
+   "why": "population 6,131: none of the county tests"
+  },
+  "Rains": {
+   "pop2020": 12164,
+   "streamlined": false,
+   "why": "population 12,164: none of the county tests"
+  },
+  "Randall": {
+   "pop2020": 140753,
+   "streamlined": false,
+   "why": "population 140,753: none of the county tests"
+  },
+  "Reagan": {
+   "pop2020": 3385,
+   "streamlined": false,
+   "why": "population 3,385: none of the county tests"
+  },
+  "Real": {
+   "pop2020": 2758,
+   "streamlined": false,
+   "why": "population 2,758: none of the county tests"
+  },
+  "Red River": {
+   "pop2020": 11587,
+   "streamlined": false,
+   "why": "population 11,587: none of the county tests"
+  },
+  "Reeves": {
+   "pop2020": 14748,
+   "streamlined": false,
+   "why": "population 14,748: none of the county tests"
+  },
+  "Refugio": {
+   "pop2020": 6741,
+   "streamlined": false,
+   "why": "population 6,741: none of the county tests"
+  },
+  "Roberts": {
+   "pop2020": 827,
+   "streamlined": false,
+   "why": "population 827: none of the county tests"
+  },
+  "Robertson": {
+   "pop2020": 16757,
+   "streamlined": false,
+   "why": "population 16,757: none of the county tests"
+  },
+  "Rockwall": {
+   "pop2020": 107819,
+   "streamlined": true,
+   "why": "adjacent to Dallas (2,613,539)"
+  },
+  "Runnels": {
+   "pop2020": 9900,
+   "streamlined": false,
+   "why": "population 9,900: none of the county tests"
+  },
+  "Rusk": {
+   "pop2020": 52214,
+   "streamlined": false,
+   "why": "population 52,214: none of the county tests"
+  },
+  "Sabine": {
+   "pop2020": 9894,
+   "streamlined": false,
+   "why": "population 9,894: none of the county tests"
+  },
+  "San Augustine": {
+   "pop2020": 7918,
+   "streamlined": false,
+   "why": "population 7,918: none of the county tests"
+  },
+  "San Jacinto": {
+   "pop2020": 27402,
+   "streamlined": false,
+   "why": "population 27,402: none of the county tests"
+  },
+  "San Patricio": {
+   "pop2020": 68755,
+   "streamlined": false,
+   "why": "population 68,755: none of the county tests"
+  },
+  "San Saba": {
+   "pop2020": 5730,
+   "streamlined": false,
+   "why": "population 5,730: none of the county tests"
+  },
+  "Schleicher": {
+   "pop2020": 2451,
+   "streamlined": false,
+   "why": "population 2,451: none of the county tests"
+  },
+  "Scurry": {
+   "pop2020": 16932,
+   "streamlined": false,
+   "why": "population 16,932: none of the county tests"
+  },
+  "Shackelford": {
+   "pop2020": 3105,
+   "streamlined": false,
+   "why": "population 3,105: none of the county tests"
+  },
+  "Shelby": {
+   "pop2020": 24022,
+   "streamlined": false,
+   "why": "population 24,022: none of the county tests"
+  },
+  "Sherman": {
+   "pop2020": 2782,
+   "streamlined": false,
+   "why": "population 2,782: none of the county tests"
+  },
+  "Smith": {
+   "pop2020": 233479,
+   "streamlined": true,
+   "why": "population 233,479 is more than 200,000 and less than 233,500, with no 40,000-enrolment university"
+  },
+  "Somervell": {
+   "pop2020": 9205,
+   "streamlined": false,
+   "why": "population 9,205: none of the county tests"
+  },
+  "Starr": {
+   "pop2020": 65920,
+   "streamlined": false,
+   "why": "population 65,920: none of the county tests"
+  },
+  "Stephens": {
+   "pop2020": 9101,
+   "streamlined": false,
+   "why": "population 9,101: none of the county tests"
+  },
+  "Sterling": {
+   "pop2020": 1372,
+   "streamlined": false,
+   "why": "population 1,372: none of the county tests"
+  },
+  "Stonewall": {
+   "pop2020": 1245,
+   "streamlined": false,
+   "why": "population 1,245: none of the county tests"
+  },
+  "Sutton": {
+   "pop2020": 3372,
+   "streamlined": false,
+   "why": "population 3,372: none of the county tests"
+  },
+  "Swisher": {
+   "pop2020": 6971,
+   "streamlined": false,
+   "why": "population 6,971: none of the county tests"
+  },
+  "Tarrant": {
+   "pop2020": 2110640,
+   "streamlined": true,
+   "why": "population 2,110,640 is at least 1,200,000; adjacent to Dallas (2,613,539)"
+  },
+  "Taylor": {
+   "pop2020": 143208,
+   "streamlined": false,
+   "why": "population 143,208: none of the county tests"
+  },
+  "Terrell": {
+   "pop2020": 760,
+   "streamlined": false,
+   "why": "population 760: none of the county tests"
+  },
+  "Terry": {
+   "pop2020": 11831,
+   "streamlined": false,
+   "why": "population 11,831: none of the county tests"
+  },
+  "Throckmorton": {
+   "pop2020": 1440,
+   "streamlined": false,
+   "why": "population 1,440: none of the county tests"
+  },
+  "Titus": {
+   "pop2020": 31247,
+   "streamlined": false,
+   "why": "population 31,247: none of the county tests"
+  },
+  "Tom Green": {
+   "pop2020": 120003,
+   "streamlined": false,
+   "why": "population 120,003: none of the county tests"
+  },
+  "Travis": {
+   "pop2020": 1290188,
+   "streamlined": true,
+   "why": "population 1,290,188 is at least 1,200,000"
+  },
+  "Trinity": {
+   "pop2020": 13602,
+   "streamlined": false,
+   "why": "population 13,602: none of the county tests"
+  },
+  "Tyler": {
+   "pop2020": 19798,
+   "streamlined": false,
+   "why": "population 19,798: none of the county tests"
+  },
+  "Upshur": {
+   "pop2020": 40892,
+   "streamlined": false,
+   "why": "population 40,892: none of the county tests"
+  },
+  "Upton": {
+   "pop2020": 3308,
+   "streamlined": false,
+   "why": "population 3,308: none of the county tests"
+  },
+  "Uvalde": {
+   "pop2020": 24564,
+   "streamlined": false,
+   "why": "population 24,564: none of the county tests"
+  },
+  "Val Verde": {
+   "pop2020": 47586,
+   "streamlined": false,
+   "why": "population 47,586: none of the county tests"
+  },
+  "Van Zandt": {
+   "pop2020": 59541,
+   "streamlined": false,
+   "why": "population 59,541: none of the county tests"
+  },
+  "Victoria": {
+   "pop2020": 91319,
+   "streamlined": false,
+   "why": "population 91,319: none of the county tests"
+  },
+  "Walker": {
+   "pop2020": 76400,
+   "streamlined": false,
+   "why": "population 76,400: none of the county tests"
+  },
+  "Waller": {
+   "pop2020": 56794,
+   "streamlined": true,
+   "why": "adjacent to Harris (4,731,145)"
+  },
+  "Ward": {
+   "pop2020": 11644,
+   "streamlined": false,
+   "why": "population 11,644: none of the county tests"
+  },
+  "Washington": {
+   "pop2020": 35805,
+   "streamlined": false,
+   "why": "population 35,805: none of the county tests"
+  },
+  "Webb": {
+   "pop2020": 267114,
+   "streamlined": false,
+   "why": "population 267,114: none of the county tests"
+  },
+  "Wharton": {
+   "pop2020": 41570,
+   "streamlined": false,
+   "why": "population 41,570: none of the county tests"
+  },
+  "Wheeler": {
+   "pop2020": 4990,
+   "streamlined": false,
+   "why": "population 4,990: none of the county tests"
+  },
+  "Wichita": {
+   "pop2020": 129350,
+   "streamlined": false,
+   "why": "population 129,350: none of the county tests"
+  },
+  "Wilbarger": {
+   "pop2020": 12887,
+   "streamlined": false,
+   "why": "population 12,887: none of the county tests"
+  },
+  "Willacy": {
+   "pop2020": 20164,
+   "streamlined": false,
+   "why": "population 20,164: none of the county tests"
+  },
+  "Williamson": {
+   "pop2020": 609017,
+   "streamlined": true,
+   "why": "adjacent to Travis (1,290,188)"
+  },
+  "Wilson": {
+   "pop2020": 49753,
+   "streamlined": true,
+   "why": "adjacent to Bexar (2,009,324)"
+  },
+  "Winkler": {
+   "pop2020": 7791,
+   "streamlined": false,
+   "why": "population 7,791: none of the county tests"
+  },
+  "Wise": {
+   "pop2020": 68632,
+   "streamlined": true,
+   "why": "adjacent to Tarrant (2,110,640)"
+  },
+  "Wood": {
+   "pop2020": 44843,
+   "streamlined": false,
+   "why": "population 44,843: none of the county tests"
+  },
+  "Yoakum": {
+   "pop2020": 7694,
+   "streamlined": false,
+   "why": "population 7,694: none of the county tests"
+  },
+  "Young": {
+   "pop2020": 17867,
+   "streamlined": false,
+   "why": "population 17,867: none of the county tests"
+  },
+  "Zapata": {
+   "pop2020": 13889,
+   "streamlined": false,
+   "why": "population 13,889: none of the county tests"
+  },
+  "Zavala": {
+   "pop2020": 9670,
+   "streamlined": false,
+   "why": "population 9,670: none of the county tests"
+  }
+ },
+ "statute": {
+  "amended_through": "Acts 2023, 88th Leg., R.S., Ch. 644 (H.B. 4559) and Ch. 718 (H.B. 2442), eff. September 1, 2023",
+  "official": "https://statutes.capitol.texas.gov/Docs/WA/htm/WA.13.htm#13.2541",
+  "population_rule": "Government Code \u00a7311.005(3): the most recent federal decennial census (2020)",
+  "read": "2026-09-15",
+  "sections": [
+   "Water Code \u00a713.254(a-1), (a-2)",
+   "Water Code \u00a713.2541(b)"
+  ],
+  "source": "https://texas.public.law/statutes/tex._water_code_section_13.2541 (mirror; its copy of statutes.capitol.texas.gov accessed 2025-05-26)"
+ },
+ "thresholds": {
+  "acres_13_2541": 25.0,
+  "acres_13_254_a1": 50.0,
+  "big_city": 500000,
+  "big_county": 1200000,
+  "excluded_bracket": [
+   50500,
+   52000
+  ],
+  "mid_bracket": [
+   200000,
+   233500
+  ]
+ },
+ "university_40k_counties": {
+  "Bexar": "The University of Texas at San Antonio",
+  "Brazos": "Texas A&M University",
+  "Denton": "University of North Texas",
+  "Harris": "University of Houston",
+  "Hays": "Texas State University",
+  "Lubbock": "Texas Tech University",
+  "Tarrant": "The University of Texas at Arlington",
+  "Travis": "The University of Texas at Austin"
+ },
+ "version": "ccnrel-1"
+}

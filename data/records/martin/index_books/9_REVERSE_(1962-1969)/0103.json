@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 103,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Druey, Bishop Thomas J., San Angelo",
+   "grantor": "Bishop John L. Morkovsky, Amarillo",
+   "kind": "M. D.",
+   "inst_date": "2 9 62",
+   "file_date": "3 31 62",
+   "file_time": "",
+   "book": "18",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driggers, Driggers Const. Co.",
+   "grantor": "Carlos Brantley, et ux",
+   "kind": "M+M L",
+   "inst_date": "11 9 62",
+   "file_date": "11 26 62",
+   "file_time": "",
+   "book": "4",
+   "page": "581",
+   "remarks": "Part E/2 of SE/4 Sec. 15, B-36, T-1-S; 1.0 acres; book prefixed MM"
+  },
+  {
+   "grantee": "Dryer, et al",
+   "grantor": "Urban Renewal Agency of Stanton",
+   "kind": "C/C award Commr.",
+   "inst_date": "6 22 63",
+   "file_date": "6 22 63",
+   "file_time": "",
+   "book": "93",
+   "page": "115",
+   "remarks": "Joya Coolbaugh; See Record"
+  },
+  {
+   "grantee": "Dryer, et al",
+   "grantor": "Urban Renewal Agency of Stanton",
+   "kind": "Judgment",
+   "inst_date": "6 22 63",
+   "file_date": "6 22 63",
+   "file_time": "",
+   "book": "93",
+   "page": "118",
+   "remarks": "Lot 1, N1/2 of Lot 2, all of B 12, Orig. Town of Stanton"
+  },
+  {
+   "grantee": "Drennan, et al, Ruth",
+   "grantor": "Dorena Bell Alexander, et al",
+   "kind": "Transfer & Conveyance",
+   "inst_date": "1 4 63",
+   "file_date": "1 25 64",
+   "file_time": "",
+   "book": "94",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driggers, et ux, Harold D.",
+   "grantor": "Harry Billington, et ux",
+   "kind": "W D",
+   "inst_date": "2 4 64",
+   "file_date": "2 11 64",
+   "file_time": "",
+   "book": "94",
+   "page": "485",
+   "remarks": "NW corner Sec. 23, B36, T-1-S"
+  },
+  {
+   "grantee": "Driggers, et al, Joe D.",
+   "grantor": "Carlos Brantley, et ux",
+   "kind": "M.M.L.",
+   "inst_date": "11 9 62",
+   "file_date": "11 26 62",
+   "file_time": "",
+   "book": "4",
+   "page": "581",
+   "remarks": "Fr. part of E/2 of SE/4 of Sec. 15, B.36 T-1-S"
+  },
+  {
+   "grantee": "Driggers, Harold D.",
+   "grantor": "Frank Cardell, et ux",
+   "kind": "W D",
+   "inst_date": "11 2 65",
+   "file_date": "11 16 65",
+   "file_time": "",
+   "book": "100",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driscoll, et al, Hulda M., Est. Trust",
+   "grantor": "Edward T. Driscoll, et al",
+   "kind": "Partition Deed",
+   "inst_date": "9 28 66",
+   "file_date": "10 6 66",
+   "file_time": "",
+   "book": "103",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driscoll, et al, Edward T.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Release",
+   "inst_date": "1 28 68",
+   "file_date": "2 1 68",
+   "file_time": "",
+   "book": "45",
+   "page": "387",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 73. Grantee columns Surname/Given Name; no filing time column. First row handwriting is hard to read and partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1208,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

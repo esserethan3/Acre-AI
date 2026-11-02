@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 361,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Norman A. Saf, et al",
+   "grantor": "Saf, et al, Norman A.",
+   "kind": "Amend. to Assgmt.",
+   "inst_date": "3 25 83",
+   "file_date": "7 2 84",
+   "file_time": "",
+   "book": "242",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss",
+   "grantor": "Sanders, Fred A.",
+   "kind": "O&G Lse",
+   "inst_date": "7 14 83",
+   "file_date": "8 3 84",
+   "file_time": "",
+   "book": "243",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norman A. Saf, et al",
+   "grantor": "Saf, et al, Norman A.",
+   "kind": "Cov. Agmt.",
+   "inst_date": "6 1 84",
+   "file_date": "8 21 84",
+   "file_time": "",
+   "book": "244",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co. Inc",
+   "grantor": "Sargent, Ruth Estell",
+   "kind": "O&G Lse",
+   "inst_date": "10 18 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "379",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; kind of instrument entries are hard to read (first and third are multi-line abbreviations, guessed). Remaining lines are blank. The Description column reads 'See Record' for each entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 507,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

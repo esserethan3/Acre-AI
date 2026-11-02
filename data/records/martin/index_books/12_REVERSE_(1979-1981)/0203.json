@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 203,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "LaBarge, et al, William E.",
+   "grantor": "Sparks Producing, Inc.",
+   "kind": "Assign.",
+   "inst_date": "9 18 79",
+   "file_date": "10 11 79",
+   "file_time": "",
+   "book": "181",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaBarge, et al, William E.",
+   "grantor": "Sparks Producing, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 30 79",
+   "file_date": "11 12 79",
+   "file_time": "",
+   "book": "189",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaBarge, et al, William E.",
+   "grantor": "Sparks Producing, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 30 79",
+   "file_date": "11 12 79",
+   "file_time": "",
+   "book": "189",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaBarge, et al, William E.",
+   "grantor": "Sparks Producing, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 30 79",
+   "file_date": "11 12 79",
+   "file_time": "",
+   "book": "189",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambert, et al, Harlon",
+   "grantor": "West Texas Oil & Gas Corp.",
+   "kind": "Assign. O&G",
+   "inst_date": "10 1 80",
+   "file_date": "10 8 80",
+   "file_time": "",
+   "book": "201",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambert, et al, Harlon",
+   "grantor": "West Texas Oil & Gas Corp.",
+   "kind": "Assign. O&G",
+   "inst_date": "11 20 80",
+   "file_date": "12 3 80",
+   "file_time": "",
+   "book": "202",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambright, et ux, Billy Joe",
+   "grantor": "Warren F. Anderson",
+   "kind": "Rel. Lien",
+   "inst_date": "12 29 80",
+   "file_date": "1 2 81",
+   "file_time": "",
+   "book": "203",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambright, et ux, Billy Joe",
+   "grantor": "Texas Commerce Bank Nat'l Assoc., Ind. Exec. & Trustee, et al",
+   "kind": "Rel. Lien",
+   "inst_date": "1 20 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambright, et ux, Billy Joe",
+   "grantor": "Texas Commerce Bank Nat'l Assoc., Ind. Exec. & Trustee, et al",
+   "kind": "Rel. Lien",
+   "inst_date": "1 20 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "La Force, W. W., Jr.",
+   "grantor": "Jack G. Wilkinson, et al",
+   "kind": "O&G Mx",
+   "inst_date": "1 14 81",
+   "file_date": "3 30 81",
+   "file_time": "",
+   "book": "205",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambert, et al, Harlon",
+   "grantor": "West Texas Oil & Gas Corp., et al",
+   "kind": "Corrected Assignment of O&G",
+   "inst_date": "10 1 80",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "La Force, et al, W. W., Jr.",
+   "grantor": "W. W. La Force, Jr., et al",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "4 16 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "La Force, et al, W. W., Jr.",
+   "grantor": "W. W. La Force, Jr., et al",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "4 16 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "La Force, W. W., Jr.",
+   "grantor": "Jack G. Wilkinson, et al",
+   "kind": "OG&ML",
+   "inst_date": "6 22 81",
+   "file_date": "7 31 81",
+   "file_time": "",
+   "book": "209",
+   "page": "238",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "La Force, et al, W. W., Jr.",
+   "grantor": "Jack G. Wilkinson, et al",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "8 10 81",
+   "file_date": "9 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "La Force, et al, W. W., Jr.",
+   "grantor": "Jack G. Wilkinson, et al",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "8 10 81",
+   "file_date": "9 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamar, et al, Robert R.",
+   "grantor": "First Nat'l Bank Dallas, Indep. Exec., et al",
+   "kind": "Convey",
+   "inst_date": "11 5 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "573",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index No. 1-4). Handwritten; the 'Description of Land' column holds 'See Record'. Acres column blank; no filing time column. Many readings of kinds and names are uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1910,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

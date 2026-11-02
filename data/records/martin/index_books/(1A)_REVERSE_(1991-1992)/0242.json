@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 242,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Scott, et al, O.V., Sr.",
+   "grantor": "Beach Exploration, Inc",
+   "kind": "Assign",
+   "inst_date": "11 1 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, O.V., Jr.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "11 1 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, J.D.",
+   "grantor": "Clem E. George",
+   "kind": "Release of O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "7 9 91",
+   "file_time": "",
+   "book": "7",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Eugene H.",
+   "grantor": "Clem E. George",
+   "kind": "Rel O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "7 9 91",
+   "file_time": "",
+   "book": "7",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Kayye Ella",
+   "grantor": "Clem E. George",
+   "kind": "Rel O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "7 9 91",
+   "file_time": "",
+   "book": "7",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, William W.",
+   "grantor": "Clem E. George",
+   "kind": "Rel O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "7 9 91",
+   "file_time": "",
+   "book": "7",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Rayburn E.",
+   "grantor": "Clem E. George",
+   "kind": "Rel O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "7 9 91",
+   "file_time": "",
+   "book": "7",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Samuel Alton",
+   "grantor": "Clem E. George",
+   "kind": "Rel O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "7 9 91",
+   "file_time": "",
+   "book": "7",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, David E.",
+   "grantor": "Clem E. George",
+   "kind": "Rel O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "7 9 91",
+   "file_time": "",
+   "book": "7",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Ewell K.",
+   "grantor": "Sweetwater Cotton Oil Co., a Div. of South Cotton Co. a Div. Archer Daniels Midland Co",
+   "kind": "Release of Lien",
+   "inst_date": "5 9 91",
+   "file_date": "7 11 91",
+   "file_time": "",
+   "book": "7",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Jr., O.V.",
+   "grantor": "Enron Oil & Gas Co., et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 91",
+   "file_date": "9 19 91",
+   "file_time": "",
+   "book": "10",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Jr., et al, O.V.",
+   "grantor": "Beach Exploration, Inc",
+   "kind": "Mem. of Op. Agree",
+   "inst_date": "10 4 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Sr., et al, O.V.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op. Agree",
+   "inst_date": "10 4 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Nina Jean Seevers, Successor Trustee",
+   "grantor": "Nina Jean Seevers Scott",
+   "kind": "Rem. of Trust & Appt Succ",
+   "inst_date": "11 25 91",
+   "file_date": "12 4 91",
+   "file_time": "",
+   "book": "12",
+   "page": "415",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 5 of Reverse General Index to Official Public Records, Martin County, Texas. All grantees are Scott. Rest of page blank. Punch holes and scan noise at edges.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1487,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

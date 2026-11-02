@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 132,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fain, Deid, John B",
+   "grantor": "In Re Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "6 25 82",
+   "file_date": "8 12 82",
+   "file_time": "",
+   "book": "219",
+   "page": "190",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fain, Deid, Eula L",
+   "grantor": "In Re Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "6 26 82",
+   "file_date": "8 12 82",
+   "file_time": "",
+   "book": "219",
+   "page": "?",
+   "remarks": "Description: See Record. Page number is overwritten and hard to read."
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 13. Only two lines are filled in. The page has columns for Description of Land and No. of Acres, and Date of Filing has no hour or minute columns. The grantee 'Fain, Deid' is probably 'Fain, deceased'. The kind of instrument is written 'Probate Proceeding', with a 'Cc' or 'Ct' prefix that is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 370,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

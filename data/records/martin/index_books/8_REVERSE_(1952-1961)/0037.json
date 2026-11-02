@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 37,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Breckenridge, Gibson, trustee",
+   "grantor": "Bobby Joe Hill, trustee",
+   "kind": "OG&M L",
+   "inst_date": "1 11 60",
+   "file_date": "5 26 60",
+   "file_time": "",
+   "book": "32",
+   "page": "165",
+   "remarks": "NW 1/4 Sec. 62, B-A, BBC Survey; 160 acres"
+  },
+  {
+   "grantee": "Bryan, et al, Johnnie Bess",
+   "grantor": "L. F. Kennedy, et ux",
+   "kind": "Min. D.",
+   "inst_date": "12 28 60",
+   "file_date": "12 29 60",
+   "file_time": "",
+   "book": "83",
+   "page": "376",
+   "remarks": "SE 1/4 Sec. 5, B-35, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Brantley, J. L. & Carolyn W., Brantley Chev. Co.",
+   "grantor": "Lyndon W. Lite",
+   "kind": "W.D.",
+   "inst_date": "2 11 61",
+   "file_date": "3 1 61",
+   "file_time": "",
+   "book": "84",
+   "page": "288",
+   "remarks": "Lots 8 & 9, B-36, Stanton"
+  },
+  {
+   "grantee": "Breckenridge, F. E.",
+   "grantor": "Jack Lindsay, et ux",
+   "kind": "OG&M L",
+   "inst_date": "2 9 61",
+   "file_date": "3 9 61",
+   "file_time": "",
+   "book": "33",
+   "page": "351",
+   "remarks": "SW 1/4 Sec. 21, B-37, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Breckenridge, F. E.",
+   "grantor": "Clovis Tom",
+   "kind": "OG&M L",
+   "inst_date": "2 9 61",
+   "file_date": "3 21 61",
+   "file_time": "",
+   "book": "33",
+   "page": "378",
+   "remarks": "NW 1/4 Sec. 21, B-37, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Breckenridge, F. E.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "3 7 61",
+   "file_date": "3 21 61",
+   "file_time": "",
+   "book": "33",
+   "page": "380",
+   "remarks": ""
+  },
+  {
+   "grantee": "Britt, W. A.",
+   "grantor": "E. L. Richards",
+   "kind": "W.D.",
+   "inst_date": "4 19 61",
+   "file_date": "5 9 61",
+   "file_time": "",
+   "book": "84",
+   "page": "587",
+   "remarks": "Sec. 6, B-36, T-3N; 40 acres"
+  },
+  {
+   "grantee": "Brennan, Dorothy",
+   "grantor": "Fred M. Cassidy",
+   "kind": "Min. D.",
+   "inst_date": "7 5 61",
+   "file_date": "7 6 61",
+   "file_time": "",
+   "book": "85",
+   "page": "391",
+   "remarks": "E 1/2 of NW 1/4 Sec. 2, B-36, T-1S; 80 acres"
+  },
+  {
+   "grantee": "Brent, et al, Kelly",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign O&G L",
+   "inst_date": "8 21 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "60",
+   "remarks": "NW 1/4 Sec. 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Brent, et al, Kelly",
+   "grantor": "Hugh Story",
+   "kind": "Assign O&G L",
+   "inst_date": "8 30 61",
+   "file_date": "8 31 61",
+   "file_time": "",
+   "book": "30",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brent, et al, Kelly",
+   "grantor": "Harve H. Mayfield",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "10 20 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "413",
+   "remarks": "NW 1/4 Sec. 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Britton, et ux, J. W.",
+   "grantor": "H. P. Morrison, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 13 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "529",
+   "remarks": "Lot 5, B-2, Clearyview"
+  },
+  {
+   "grantee": "Brent, et al, Kelly",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign O&G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Bryant, W. D.",
+   "grantor": "J. A. Ferrell",
+   "kind": "Rd Lien",
+   "inst_date": "11 16 61",
+   "file_date": "12 1 61",
+   "file_time": "",
+   "book": "87",
+   "page": "42",
+   "remarks": "S 1/2 Sec. 33, B-35, T-1N"
+  }
+ ],
+ "notes": "Page numbered 31, Reverse General Index to Deeds, Martin County, Texas. Handwritten; several readings uncertain. Description and acreage columns put in remarks. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1653,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

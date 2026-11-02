@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 96,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A.R.D. '72 Ltd., et al",
+   "grantor": "Davis, H.R., Ly Wlyjjoint",
+   "kind": "Assign.",
+   "inst_date": "10 27 72",
+   "file_date": "10 30 72",
+   "file_time": "",
+   "book": "145",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George M. Archer",
+   "grantor": "Davis, et ux, J.2.",
+   "kind": "M.D.",
+   "inst_date": "10 31 72",
+   "file_date": "11 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "742",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas American Oil Corp.",
+   "grantor": "Davis, et al, H.R.",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "12 12 72",
+   "file_time": "",
+   "book": "146",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. E. Boyle",
+   "grantor": "Davis, et ux, Albert",
+   "kind": "OG&ML",
+   "inst_date": "11 6 72",
+   "file_date": "12 22 72",
+   "file_time": "",
+   "book": "146",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary Etta Hause, et al",
+   "grantor": "Davis, et al, Est. of Geraldine T., Decd",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "12 22 72",
+   "file_time": "",
+   "book": "146",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James M. Davis",
+   "grantor": "Davis, et ux, Monroe",
+   "kind": "M.D.",
+   "inst_date": "10 23 72",
+   "file_date": "1 22 73",
+   "file_time": "",
+   "book": "146a",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Davenport, Tom C.",
+   "kind": "R/W Grant",
+   "inst_date": "12 19 72",
+   "file_date": "2 1 73",
+   "file_time": "",
+   "book": "146",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Cooperative, Inc.",
+   "grantor": "Davis, Wayne",
+   "kind": "Esm. & R/W",
+   "inst_date": "3 23 73",
+   "file_date": "3 29 73",
+   "file_time": "",
+   "book": "147",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. C. Wilson",
+   "grantor": "Davis, et al, Orvis F.",
+   "kind": "Release",
+   "inst_date": "4 17 73",
+   "file_date": "5 9 73",
+   "file_time": "",
+   "book": "148",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Davis, Albert, Decd",
+   "kind": "Probate Proceeding",
+   "inst_date": "9 4 73",
+   "file_date": "9 5 73",
+   "file_time": "",
+   "book": "149",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Melba Jean Davis Sneed",
+   "grantor": "Davis, W. R.",
+   "kind": "Assign.",
+   "inst_date": "3 1 73",
+   "file_date": "9 18 73",
+   "file_time": "",
+   "book": "149",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Davis, et al, Bernice (an Indep. Exec. etc.)",
+   "kind": "Lease Agree.",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Davis, et al, Dee Jon, Indiv.",
+   "kind": "Lease Agree.",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Davis, et al, Est. of Albert, decd",
+   "kind": "Lease Agree.",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. W. Manaugh",
+   "grantor": "Davis, W. R.",
+   "kind": "Assign.",
+   "inst_date": "9 14 73",
+   "file_date": "10 4 73",
+   "file_time": "",
+   "book": "149",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. O. Huddleston",
+   "grantor": "Day, et al, Gladys sr.",
+   "kind": "OG&M",
+   "inst_date": "12 5 72",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Davis, In Re: Est. of S.H. Davis, decd",
+   "kind": "Affidavit",
+   "inst_date": "8 5 71",
+   "file_date": "1 14 74",
+   "file_time": "",
+   "book": "151",
+   "page": "354",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L&M Builders, Inc.",
+   "grantor": "Davis, et al, James M.",
+   "kind": "MENL",
+   "inst_date": "4 23 73",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "MR 7",
+   "page": "133",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 63, Direct General Index to Deeds, Martin County, Texas (Cott index). Surname Davis/Davenport/Day. Description column 'See Record' on all rows. Handwriting is hard to read; some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1843,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 451,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Grace Marie Vernon",
+   "grantor": "Vernon, et al, Ernest Martin, Jr.",
+   "kind": "W.D.",
+   "inst_date": "4 6 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grace Marie Vernon",
+   "grantor": "Vernon, et al, Jack Bradley",
+   "kind": "W.D.",
+   "inst_date": "4 6 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ernest Martin Vernon, Jr., et al",
+   "grantor": "Vernon, et al, Grace Marie",
+   "kind": "Family Settlement Agree.",
+   "inst_date": "4 7 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ernest Martin Vernon, Jr., et al",
+   "grantor": "Vernon, et al, Ernest Martin, Jr.",
+   "kind": "Family Settlement Agree.",
+   "inst_date": "4 7 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ernest Martin Vernon, Jr., et al",
+   "grantor": "Vernon, et al, Jack Bradley",
+   "kind": "Family Settlement Agree.",
+   "inst_date": "4 7 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ernest Martin Vernon, Jr., et al",
+   "grantor": "Vernon, et al, Est. of Ernest Martin, Dec'd",
+   "kind": "Family Settlement Agree.",
+   "inst_date": "4 7 73",
+   "file_date": "5 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Solan Electric Service Company",
+   "grantor": "Vinson, et al, Martha McReynolds",
+   "kind": "Ease & R/W",
+   "inst_date": "3 20 73",
+   "file_date": "10 8 73",
+   "file_time": "",
+   "book": "150",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company, et al",
+   "grantor": "Vithup, Mrs. Bennie",
+   "kind": "Assg. of Dep. Oil & Gas Rental DB",
+   "inst_date": "10 26 73",
+   "file_date": "11 9 73",
+   "file_time": "",
+   "book": "150",
+   "page": "341",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 45, Direct General Index to Deeds, Martin County, Texas. Surnames Vinson/Vithup and some kind-of-instrument entries are hard to read. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 958,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

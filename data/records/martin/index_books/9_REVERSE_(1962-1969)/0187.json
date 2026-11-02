@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 187,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "Ina Bostick, et al",
+   "kind": "OG&M L",
+   "inst_date": "2 26 68",
+   "file_date": "3 28 68",
+   "file_time": "",
+   "book": "45",
+   "page": "492",
+   "remarks": "S/2 Sec. 18, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "Reinhardt A. Huse",
+   "kind": "OG&M L",
+   "inst_date": "2 27 68",
+   "file_date": "3 30 68",
+   "file_time": "",
+   "book": "45",
+   "page": "513",
+   "remarks": "N/2 Sec. 7, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "R. T. Bedwell, et al",
+   "kind": "OG&M L",
+   "inst_date": "2 24 68",
+   "file_date": "3 30 68",
+   "file_time": "",
+   "book": "45",
+   "page": "515",
+   "remarks": "S/2 Sec. 7, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "H. C. Holcomb, et ux",
+   "kind": "OG&M L",
+   "inst_date": "2 24 68",
+   "file_date": "3 30 68",
+   "file_time": "",
+   "book": "45",
+   "page": "518",
+   "remarks": "N/2 Sec. 18, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "G. C. Wilson, et ux",
+   "kind": "OG&M L",
+   "inst_date": "2 27 68",
+   "file_date": "3 30 68",
+   "file_time": "",
+   "book": "45",
+   "page": "521",
+   "remarks": "N/2 Sec. 7, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "H. C. Holcomb, et ux",
+   "kind": "OG&M L",
+   "inst_date": "2 24 68",
+   "file_date": "3 30 68",
+   "file_time": "",
+   "book": "45",
+   "page": "523",
+   "remarks": "N/2 Sec. 7, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "Iris E. Bedwell",
+   "kind": "Ratification",
+   "inst_date": "3 19 68",
+   "file_date": "6 5 68",
+   "file_time": "",
+   "book": "114",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hulsey, Doda Rene",
+   "grantor": "David Fasken",
+   "kind": "Release",
+   "inst_date": "7 3 68",
+   "file_date": "7 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "353",
+   "remarks": "SE/4 Sec. 24, Blk. 36, T-3N; 161.5 acres"
+  },
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "H. C. Holcomb, et ux",
+   "kind": "Subord.",
+   "inst_date": "2 29 68",
+   "file_date": "7 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "365",
+   "remarks": "N/2 Sec. 7, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "Huddleston, D. O.",
+   "grantor": "Ben Huse",
+   "kind": "Tenant's consent agree.",
+   "inst_date": "3 5 68",
+   "file_date": "7 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "367",
+   "remarks": "N/2 Sec. 7, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "Humphrey, J. A.",
+   "grantor": "Midwest Oil Corp.",
+   "kind": "Assign. Contract of",
+   "inst_date": "10 21 68",
+   "file_date": "10 24 68",
+   "file_time": "",
+   "book": "116",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hull, et al, Homer Lee",
+   "grantor": "C. B. Peckham, et al",
+   "kind": "Sale of Idey Land",
+   "inst_date": "9 4 68",
+   "file_date": "11 12 68",
+   "file_time": "",
+   "book": "116",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hudgins, A. J.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "12 3 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hudgins, A. J.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "12 3 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "315",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 69. Heading: Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Columns include Description of Land and No. of Acres, which are put in remarks. No filing time column is filled. Lower part of page is blank. Some readings of handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1641,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

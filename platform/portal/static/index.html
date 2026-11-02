@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acre AI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<script src="/vendor/maplibre-gl.js"></script>
+<script src="/vendor/pmtiles.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/records.css">
+</head>
+<body>
+<div id="login" hidden>
+  <main class="card">
+    <div class="brand">ACRE AI</div>
+    <h1>Sign in</h1>
+    <p class="mute small">The Texas Site Readiness Engine. Your workspace, your pipeline.</p>
+    <form id="loginForm">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+      <div id="codeRow" hidden><label for="code">Authenticator code</label><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code"></div>
+      <div id="loginErr" class="bad small" style="margin-top:8px"></div>
+      <div style="margin-top:16px"><button class="pri" type="submit" style="width:100%">Sign in</button></div>
+    </form>
+  </main>
+</div>
+<div id="shell" hidden>
+  <a class="skip" href="#view">Skip to content</a>
+  <nav id="rail">
+    <div class="brand">ACRE <span>AI</span></div>
+    <a href="#/home" data-nav="home">Home</a>
+    <a href="#/map" data-nav="map">Map</a>
+    <a href="#/assemble" data-nav="assemble">Assemble</a>
+    <a href="#/search" data-nav="search">AI Search</a>
+    <a href="#/records" data-nav="records">Land records</a>
+    <a href="#/projects" data-nav="projects">Projects</a>
+    <a href="#/searches" data-nav="searches">Saved Searches</a>
+    <a href="#/sites" data-nav="sites">Sites</a>
+    <a href="#/tasks" data-nav="tasks">Tasks</a>
+    <a href="#/reports" data-nav="reports">Reports</a>
+    <a href="#/alerts" data-nav="alerts">Alerts <span class="badge" id="alertBadge" hidden></span></a>
+    <a href="#/digest" data-nav="digest">Digest</a>
+    <a href="#/knowledge" data-nav="knowledge">Knowledge</a>
+    <a href="#/data" data-nav="data">Data / Exports</a>
+    <a href="#/team" data-nav="team">Team</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <div class="ws"><b id="wsName"></b><span id="whoami"></span> · <a href="#" id="logout" style="color:inherit">sign out</a></div>
+  </nav>
+  <header id="top">
+    <form id="topSearch"><input id="topQ" placeholder="What are you trying to find? e.g. 300 acres for a 150 MW data center in Central Texas, 345 kV within 3 miles" aria-label="Search"><button class="pri" type="submit">Search</button></form>
+    <span class="mute small right" id="indexLine"></span>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div id="drawer" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+<script src="/static/records.js"></script>
+<script src="/static/present.js"></script>
+</body>
+</html>

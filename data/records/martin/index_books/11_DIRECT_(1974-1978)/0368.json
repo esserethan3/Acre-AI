@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 368,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Granville Graves d/b/a Graves Plumbing",
+   "grantor": "Sorley, et ux, Floyd H. Jr.",
+   "kind": "M&ML",
+   "inst_date": "1 30 74",
+   "file_date": "2 6 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Granville Graves d/b/a Graves Plumbing",
+   "grantor": "Sorley, et ux, Floyd H. Jr.",
+   "kind": "M&ML",
+   "inst_date": "2 11 74",
+   "file_date": "2 18 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Francisco Sotelo",
+   "grantor": "Sotelo, Paula",
+   "kind": "WD",
+   "inst_date": "11 7 75",
+   "file_date": "11 14 75",
+   "file_time": "",
+   "book": "164",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James W. Doyle, et ux",
+   "grantor": "Sorrels, et ux, N.I.",
+   "kind": "WD",
+   "inst_date": "1 2 76",
+   "file_date": "1 12 76",
+   "file_time": "",
+   "book": "165",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don D. Holcomb",
+   "grantor": "Southard, et al, Essie",
+   "kind": "WD",
+   "inst_date": "2 23 76",
+   "file_date": "3 17 76",
+   "file_time": "",
+   "book": "166",
+   "page": "813",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George Glynn, et al",
+   "grantor": "Sorley, et al, Herb",
+   "kind": "M&ML",
+   "inst_date": "6 13 77",
+   "file_date": "6 14 77",
+   "file_time": "",
+   "book": "MM 174",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charlie Pinkerton, et al",
+   "grantor": "Sotelo, et al, Valentino",
+   "kind": "M&ML",
+   "inst_date": "10 4 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe M. Parsley, et al",
+   "grantor": "Soule, Lira Madge",
+   "kind": "O,G&M Lse",
+   "inst_date": "10 5 78",
+   "file_date": "11 8 78",
+   "file_time": "",
+   "book": "181",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonita Mae Hart, et al",
+   "grantor": "Soule, et al, Lira Madge",
+   "kind": "MD",
+   "inst_date": "10 31 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "91",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17 of Direct General Index to Deeds, Martin County, Texas. Land description column reads 'See Record' on every row (put in remarks). The first two rows have 'Graves Plumbing' written above the grantee. No hour/minute filing column on the page. Kind readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 999,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 108,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Davis",
+   "kind": "Assign",
+   "inst_date": "6 3 68",
+   "file_date": "6 4 68",
+   "file_time": "",
+   "book": "114",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "4 25 68",
+   "file_date": "7 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "7 19 68",
+   "file_date": "7 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "7 29 68",
+   "file_date": "7 31 68",
+   "file_time": "",
+   "book": "114",
+   "page": "477",
+   "remarks": "N/2 Sec. 35, Blk. 35, T-1N"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "8 12 68",
+   "file_date": "8 14 68",
+   "file_time": "",
+   "book": "115",
+   "page": "63",
+   "remarks": "E/2 Sec. 28, Blk. 35, T-1N"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 10 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "7 11 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 18 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "162",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "Alpine Oil Co., et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "7 8 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox",
+   "kind": "Assign. ABJ",
+   "inst_date": "9 18 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "9 11 68",
+   "file_date": "10 24 68",
+   "file_time": "",
+   "book": "116",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Desana Corporation, The",
+   "grantor": "R. H. Fulton",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "10 31 68",
+   "file_date": "11 7 68",
+   "file_time": "",
+   "book": "116",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "George Powell",
+   "kind": "Ratification of Lease",
+   "inst_date": "12 3 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "12 6 68",
+   "file_date": "12 9 68",
+   "file_time": "",
+   "book": "117",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "12 6 68",
+   "file_date": "12 9 68",
+   "file_time": "",
+   "book": "117",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery, Inc., et al",
+   "grantor": "T. E. Graham",
+   "kind": "Ratification",
+   "inst_date": "12 18 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Desana Corporation, The",
+   "grantor": "R. H. Fulton",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "12 28 68",
+   "file_date": "12 31 68",
+   "file_time": "",
+   "book": "117",
+   "page": "496",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83. Heading: Reverse General Index to Deeds, Martin County, Texas. No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1724,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

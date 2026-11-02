@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 418,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vest, etux, R. C.",
+   "grantor": "Donald L. Tollison, etux",
+   "kind": "W.D.",
+   "inst_date": "7 26 74",
+   "file_date": "8 1 74",
+   "file_time": "",
+   "book": "156",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, etux, Manuel R.",
+   "grantor": "Beatrice Strand, etal",
+   "kind": "W.D.",
+   "inst_date": "8 13 74",
+   "file_date": "10 30 74",
+   "file_time": "",
+   "book": "158",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, Deed L.",
+   "grantor": "Coke H. Vest, Indiv. & Attorney-in-fact",
+   "kind": "Power of Atty.",
+   "inst_date": "8 29 74",
+   "file_date": "2 21 75",
+   "file_time": "",
+   "book": "160",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, et al, Deed L., Indiv. & Atty in fact",
+   "grantor": "Deed L. Vest, etal",
+   "kind": "Settlement Agree. & Deeds",
+   "inst_date": "9 15 74",
+   "file_date": "3 24 75",
+   "file_time": "",
+   "book": "160",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, et al, Coke H., By Attorney in fact",
+   "grantor": "Deed L. Vest, etal",
+   "kind": "Settlement Agree. & Deeds",
+   "inst_date": "9 15 74",
+   "file_date": "3 24 75",
+   "file_time": "",
+   "book": "160",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, et al, Bonnie E., Indiv. & Indep. Executrix",
+   "grantor": "Deed L. Vest, etal",
+   "kind": "Settlement Agree. & Deeds",
+   "inst_date": "9 15 74",
+   "file_date": "3 24 75",
+   "file_time": "",
+   "book": "160",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, et al, Birtha H., by Indep. Executrix (Est. of Dec'd)",
+   "grantor": "Deed L. Vest, etal",
+   "kind": "Settlement Agree. & Deeds",
+   "inst_date": "9 15 74",
+   "file_date": "3 24 75",
+   "file_time": "",
+   "book": "160",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vinson, et ux, Robert L.",
+   "grantor": "G.B. Shelburne, Sr., etal",
+   "kind": "W.D.",
+   "inst_date": "5 1 74",
+   "file_date": "5 22 75",
+   "file_time": "",
+   "book": "161",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, R.C., Jr.",
+   "grantor": "Hayden Harward",
+   "kind": "W.D.",
+   "inst_date": "11 25 74",
+   "file_date": "5 20 75",
+   "file_time": "",
+   "book": "161",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, R.C., Jr.",
+   "grantor": "Hayden Harward",
+   "kind": "Rel. V.L. D.T.",
+   "inst_date": "6 6 75",
+   "file_date": "7 7 75",
+   "file_time": "",
+   "book": "162",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, R.C. & the Public",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Resolution Closing Street",
+   "inst_date": "4 1 75",
+   "file_date": "8 21 75",
+   "file_time": "",
+   "book": "163",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vlcek, William R.",
+   "grantor": "Violet O. Zehrer, etal",
+   "kind": "D.C.D.",
+   "inst_date": "11 28 75",
+   "file_date": "12 16 75",
+   "file_time": "",
+   "book": "165",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, etux, Felipe",
+   "grantor": "Mrs C.C. Kelly, etal",
+   "kind": "W.D.",
+   "inst_date": "7 14 75",
+   "file_date": "12 16 75",
+   "file_time": "",
+   "book": "165",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, Jose Angle",
+   "grantor": "I.C. Clearman",
+   "kind": "W.D.",
+   "inst_date": "10 24 70",
+   "file_date": "6 1 76",
+   "file_time": "",
+   "book": "168",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vinson, etal, Martha",
+   "grantor": "J.B. McReynolds Jr., etal",
+   "kind": "Agmt+Sud",
+   "inst_date": "9 23 72",
+   "file_date": "10 1 76",
+   "file_time": "",
+   "book": "169",
+   "page": "577",
+   "remarks": "See Record; Re:"
+  },
+  {
+   "grantee": "Vinson, etal, M.Y.",
+   "grantor": "J.B. McReynolds Jr., etal",
+   "kind": "Agmt+Sud",
+   "inst_date": "9 23 72",
+   "file_date": "10 1 76",
+   "file_time": "",
+   "book": "169",
+   "page": "577",
+   "remarks": "See Record; Re:"
+  },
+  {
+   "grantee": "Villarreal, etux, Juan",
+   "grantor": "The City of Stanton, Texas",
+   "kind": "Special W.D.",
+   "inst_date": "4 27 77",
+   "file_date": "4 29 77",
+   "file_time": "",
+   "book": "173",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, Felipe",
+   "grantor": "Lorenza Villa",
+   "kind": "W.D.",
+   "inst_date": "6 17 77",
+   "file_date": "7 1 77",
+   "file_time": "",
+   "book": "174",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vinson, M.C.",
+   "grantor": "Elizabeth Stinson Burley, etal",
+   "kind": "W.D.",
+   "inst_date": "6 10 77",
+   "file_date": "7 6 77",
+   "file_time": "",
+   "book": "174",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vinson, M.C.",
+   "grantor": "Gene Mays Oil Co.",
+   "kind": "W.D.",
+   "inst_date": "6 10 77",
+   "file_date": "7 12 77",
+   "file_time": "",
+   "book": "174",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Velasco, Juanita",
+   "grantor": "Elisa A. Hubbard, etal",
+   "kind": "W.D.",
+   "inst_date": "3 20 78",
+   "file_date": "3 31 78",
+   "file_time": "",
+   "book": "179",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villarreal, etal, Juan A.",
+   "grantor": "Juan A. Villarreal, etal",
+   "kind": "M+M L",
+   "inst_date": "3 31 78",
+   "file_date": "4 10 78",
+   "file_time": "",
+   "book": "MM 17",
+   "page": "787",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page 45. Grantee surnames V (Vest, Villa, Vinson, etc.). Columns include Description of Land (all 'See Record') and No. of Acres (blank). Handwriting is partly hard to read; some values are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2376,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

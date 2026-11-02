@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 119,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fryar, Craig N.",
+   "grantor": "Danny N. Fryar, Ixx",
+   "kind": "W.D.",
+   "inst_date": "5 3 90",
+   "file_date": "5 4 90",
+   "file_time": "",
+   "book": "319",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fryar, et ux, Danney N.",
+   "grantor": "Team Bank, fka Texas American Bank / Midland",
+   "kind": "Release of Lien",
+   "inst_date": "5 4 90",
+   "file_date": "6 7 90",
+   "file_time": "",
+   "book": "320",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fryar, et al, Neil",
+   "grantor": "Rosewood Resources, Inc.",
+   "kind": "Release of Lease",
+   "inst_date": "5 22 90",
+   "file_date": "6 22 90",
+   "file_time": "",
+   "book": "320",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fryar, et al, Dale",
+   "grantor": "Rosewood Resources, Inc.",
+   "kind": "Release of Lease",
+   "inst_date": "5 22 90",
+   "file_date": "6 22 90",
+   "file_time": "",
+   "book": "320",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fry, Melva J.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assn O&G L",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank, et al, Gerald W.",
+   "grantor": "Adobe Drilling Prog. 1972, Ltd, etal",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fredrick, et al, David W.",
+   "grantor": "Crump Petroleum Corp.",
+   "kind": "Assn O&G L & B.O.S.",
+   "inst_date": "11 1 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frederick, et al, David W.",
+   "grantor": "New Operating Co.",
+   "kind": "Assn, BOS & Convey.",
+   "inst_date": "12 1 90",
+   "file_date": "12 26 90",
+   "file_time": "",
+   "book": "325",
+   "page": "644",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 27. The 'See Record' text is in the Description of Land column. The surname and given name were written together in the grantee column. No time column is present. No lines are crossed out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 903,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

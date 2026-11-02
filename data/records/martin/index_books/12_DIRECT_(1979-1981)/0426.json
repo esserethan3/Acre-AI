@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 426,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chalfant, Mage & Clifton, Jr.",
+   "grantor": "Wyche, et al, Joyce, Eyatt-in-fact",
+   "kind": "D&L",
+   "inst_date": "12 12 78",
+   "file_date": "2 1 79",
+   "file_time": "",
+   "book": "183",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exteriors Designers, et al",
+   "grantor": "Wyckoff, et al, John S.",
+   "kind": "Mtg &",
+   "inst_date": "5 22 79",
+   "file_date": "6 14 79",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Corp. of Texas",
+   "grantor": "Wyatt, et ux, William L.",
+   "kind": "Partial Assgmt",
+   "inst_date": "9 1 79",
+   "file_date": "11 21 79",
+   "file_time": "",
+   "book": "189",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Max H. Wyman",
+   "grantor": "Wyman, et al, Max H., Edw. etc.",
+   "kind": "Q-C Deed",
+   "inst_date": "8 4 81",
+   "file_date": "8 27 81",
+   "file_time": "",
+   "book": "210",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Max H. Wyman",
+   "grantor": "Wyman, et al, Max A.",
+   "kind": "Q-C Deed",
+   "inst_date": "8 4 81",
+   "file_date": "8 27 81",
+   "file_time": "",
+   "book": "210",
+   "page": "55",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 67, Direct General Index to Deeds, Martin County, Texas. Surname-section W (Wyche to Wyman). Handwriting is hard to read; some entries are uncertain. The file-time column is absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 599,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

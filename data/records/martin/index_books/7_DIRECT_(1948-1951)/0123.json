@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 123,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "B. F. White, Co Judge",
+   "grantor": "Guitar Trust Estate",
+   "kind": "W.D.",
+   "inst_date": "6 22 48",
+   "file_date": "7 15 48",
+   "file_time": "",
+   "book": "54",
+   "page": "612",
+   "remarks": "Lots 2,4,5,6,7,8,9,10,11,12,13,14+16, Blk 2 out of W/2 Sec 5, Blk 35, T1N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Guitar Trust Estate",
+   "kind": "R/W E.",
+   "inst_date": "3 29 49",
+   "file_date": "8 15 49",
+   "file_time": "",
+   "book": "56",
+   "page": "465",
+   "remarks": "out of W/2 Sec 5, Blk 35, T1N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Guitar Trust Estate",
+   "kind": "R/W D.",
+   "inst_date": "3 29 49",
+   "file_date": "8 15 49",
+   "file_time": "",
+   "book": "56",
+   "page": "466",
+   "remarks": "out of W/2 Sec 5, Blk 35, T1N"
+  },
+  {
+   "grantee": "H. G. Keaton",
+   "grantor": "Gulstaff, Carl",
+   "kind": "Rel/VL",
+   "inst_date": "5 8 50",
+   "file_date": "7 5 50",
+   "file_time": "",
+   "book": "58",
+   "page": "375",
+   "remarks": "Sec 38, B-35, T-2N"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Guthrie, C. W.",
+   "kind": "O&G Lse",
+   "inst_date": "3 21 51",
+   "file_date": "4 3 51",
+   "file_time": "",
+   "book": "21",
+   "page": "362",
+   "remarks": "S/3, Sec 11, B-35, T-2N"
+  },
+  {
+   "grantee": "Standard Oil + Gas Co",
+   "grantor": "Guitar Trust Estate",
+   "kind": "O&G Lse",
+   "inst_date": "4 17 51",
+   "file_date": "4 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "151",
+   "remarks": "SW/4, Sec 5, A-35, T-1N"
+  }
+ ],
+ "notes": "Page 49 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor given-name column blank except where shown. Remaining lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 760,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

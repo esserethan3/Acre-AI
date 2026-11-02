@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 298,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Estate of Mary Rebecca Beal",
+   "grantor": "Treasury Department, I.R. Service",
+   "kind": "Rel Fed. Est. Tax",
+   "inst_date": "1 11 49",
+   "file_date": "2 9 49",
+   "file_time": "",
+   "book": "56",
+   "page": "47",
+   "remarks": ""
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Texas Pacific Coal + Oil Co.",
+   "kind": "Waiver of min. Rights",
+   "inst_date": "7 19 49",
+   "file_date": "7 25 49",
+   "file_time": "",
+   "book": "56",
+   "page": "420",
+   "remarks": "S/2 Sec 5, Blk OH O.W. Bennett Sur"
+  },
+  {
+   "grantee": "Lucas Whitehead",
+   "grantor": "Tri-State Equipment Co.",
+   "kind": "Rel of L",
+   "inst_date": "10 11 49",
+   "file_date": "10 12 49",
+   "file_time": "",
+   "book": "3",
+   "page": "27",
+   "remarks": "1-D8 Caterpillar Tractor; M+M in margin"
+  },
+  {
+   "grantee": "Virgie Spraberry, et al",
+   "grantor": "Texas Gulf Producing Co.",
+   "kind": "Rel of O+G L",
+   "inst_date": "10 3 49",
+   "file_date": "10 13 49",
+   "file_time": "",
+   "book": "16",
+   "page": "617",
+   "remarks": "SW/4 Sec 31, Blk 35, T4N; 160 acres"
+  },
+  {
+   "grantee": "Humble Oil + Refining Co.",
+   "grantor": "Texas + Eastern Investment Corp.",
+   "kind": "Chg Dep",
+   "inst_date": "9 - 49",
+   "file_date": "10 27 49",
+   "file_time": "",
+   "book": "16",
+   "page": "638",
+   "remarks": "SE/4 Sec 9, + SW/4 Sec 10, Blk 37, T13"
+  },
+  {
+   "grantee": "H. S. Kelton, et ux",
+   "grantor": "Texas Pacific Coal + Oil Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "11 30 49",
+   "file_date": "12 21 49",
+   "file_time": "",
+   "book": "17",
+   "page": "205",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Texas Pacific Coal + Oil Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "2 8 50",
+   "file_date": "2 15 50",
+   "file_time": "",
+   "book": "17",
+   "page": "369",
+   "remarks": "N/2 of N/2 Sec 7, NE/4 Sec 28, NW/4 Sec 15, all in Blk 37, T-1N; 488 acres"
+  },
+  {
+   "grantee": "D. E. Cross, et al",
+   "grantor": "Texas Pacific Coal + Oil Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "2 8 50",
+   "file_date": "2 16 50",
+   "file_time": "",
+   "book": "17",
+   "page": "381",
+   "remarks": "N/2 of Sec 35, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Mrs Lenora B Epley, et al",
+   "grantor": "Texas Pacific Coal + Oil Co.",
+   "kind": "Rel O&G L",
+   "inst_date": "2 8 50",
+   "file_date": "5 13 50",
+   "file_time": "",
+   "book": "18",
+   "page": "287",
+   "remarks": "W/2 of W/2 Sec 2, B-37, T-1N; 166 acres"
+  },
+  {
+   "grantee": "Richard S. Anderson",
+   "grantor": "Texas Land + Mortgage Co. Inc",
+   "kind": "Min D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "61",
+   "page": "560",
+   "remarks": "E C Woodward Land"
+  },
+  {
+   "grantee": "Shell, Sinclair + Cities Service Co",
+   "grantor": "Texas Pipe Line Company",
+   "kind": "Assign",
+   "inst_date": "8 10 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "15",
+   "remarks": "Right of Way grants"
+  }
+ ],
+ "notes": "Page 81, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor is a single name column in the entries (no separate given names). Remainder of page blank. Scan has punch-hole marks and noise.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1407,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

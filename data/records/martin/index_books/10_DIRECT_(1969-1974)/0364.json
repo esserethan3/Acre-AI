@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 364,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ruth Flowers Wood",
+   "grantor": "Ray, et al, G. F., Jr; Indiv. & Ind. Exec.",
+   "kind": "Mineral Deed",
+   "inst_date": "7 26 72",
+   "file_date": "8 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "724",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ruth Flowers Wood",
+   "grantor": "Ray, et al, Est. of Ruth Smith, by Ind. Exec.",
+   "kind": "Mineral Deed",
+   "inst_date": "7 26 72",
+   "file_date": "8 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "724",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ruth Flowers Wood",
+   "grantor": "Ray, et al, Est. of Harlan, by Ind. Exec.",
+   "kind": "Mineral Deed",
+   "inst_date": "7 26 72",
+   "file_date": "8 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "724",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Ray, et al, Est. of J. Harlan, by Ind. Exec.",
+   "kind": "Ob&Ml",
+   "inst_date": "7 1 72",
+   "file_date": "8 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "883",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Ray, et al, G. F.",
+   "kind": "Ob&Ml",
+   "inst_date": "7 1 72",
+   "file_date": "8 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "883",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Ray, et al, G. F., Jr, Indiv. & Ind. Exec.",
+   "kind": "Ob&Ml",
+   "inst_date": "7 1 72",
+   "file_date": "8 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "883",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Ray, et al, Est. of Ruth Smith, by Ind. Exec.",
+   "kind": "Ob&Ml",
+   "inst_date": "7 1 72",
+   "file_date": "8 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "883",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Gazzale, et al",
+   "grantor": "Ray, et al, Est. of J. Harlan, by Ind. Exec.",
+   "kind": "Rent. Div. Order",
+   "inst_date": "8 18 72",
+   "file_date": "8 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "886",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Gazzale, et al",
+   "grantor": "Ray, et al, G. F.",
+   "kind": "Rent. Div. Order",
+   "inst_date": "8 18 72",
+   "file_date": "8 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "886",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Gazzale, et al",
+   "grantor": "Ray, et al, G. F., Jr, Indiv. & Ind. Exec.",
+   "kind": "Rent. Div. Order",
+   "inst_date": "8 18 72",
+   "file_date": "8 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "886",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. Gazzale, et al",
+   "grantor": "Ray, et al, Est. of Ruth Smith, by Ind. Exec.",
+   "kind": "Rent. Div. Order",
+   "inst_date": "8 18 72",
+   "file_date": "8 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "886",
+   "remarks": ""
+  },
+  {
+   "grantee": "Glyn L. Snell",
+   "grantor": "Raynes, et ux, Fray Russell",
+   "kind": "N. D.",
+   "inst_date": "8 24 72",
+   "file_date": "10 10 72",
+   "file_time": "",
+   "book": "145",
+   "page": "393",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knight & Miller Oil Corporation",
+   "grantor": "Ray, et al, Est. of Harlan",
+   "kind": "Ratif.",
+   "inst_date": "11 30 72",
+   "file_date": "12 12 72",
+   "file_time": "",
+   "book": "146",
+   "page": "83",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knight & Miller Oil Corporation",
+   "grantor": "Ray, et al, Jane, Indiv. & Co-Trustee",
+   "kind": "Ratif.",
+   "inst_date": "11 30 72",
+   "file_date": "12 12 72",
+   "file_time": "",
+   "book": "146",
+   "page": "83",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knight & Miller Oil Corporation",
+   "grantor": "Ray, et al, G. F., Jr, Trustee",
+   "kind": "Ratif.",
+   "inst_date": "11 30 72",
+   "file_date": "12 12 72",
+   "file_time": "",
+   "book": "146",
+   "page": "83",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knight & Miller Oil Corporation",
+   "grantor": "Ray, et al, Ruth Smith, by Trustee",
+   "kind": "Ratif.",
+   "inst_date": "11 30 72",
+   "file_date": "12 12 72",
+   "file_time": "",
+   "book": "146",
+   "page": "83",
+   "remarks": ""
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Ray, Harlan, dec'd.",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "12 10 73",
+   "file_date": "12 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "783",
+   "remarks": ""
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Ray, Harlan, dec'd.",
+   "kind": "C/C Letters Testamentary",
+   "inst_date": "12 10 73",
+   "file_date": "12 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "801",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 89. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor split into Surname and Given Name columns. No file time column. Handwriting is hard to read, so some given names and instrument kinds are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1970,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

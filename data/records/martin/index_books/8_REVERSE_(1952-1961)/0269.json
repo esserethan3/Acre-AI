@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 269,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Narbaiz, Margarito",
+   "grantor": "A. D. Brown",
+   "kind": "W.D.",
+   "inst_date": "3 30 51",
+   "file_date": "2 3 53",
+   "file_time": "",
+   "book": "64",
+   "page": "567",
+   "remarks": "pt Lt 10, B-36, T-3N"
+  },
+  {
+   "grantee": "Nail, James H. Jr. Trustee",
+   "grantor": "J. V. Terrill",
+   "kind": "Rel. O&GL",
+   "inst_date": "12 20 51",
+   "file_date": "10 30 53",
+   "file_time": "",
+   "book": "24",
+   "page": "361",
+   "remarks": "E1/2 Sec 33, B-38, T-1N"
+  },
+  {
+   "grantee": "Nance, et ux, M. H.",
+   "grantor": "Mid-continent Pet. Corp.",
+   "kind": "Rel. O&GL",
+   "inst_date": "10 7 53",
+   "file_date": "11 20 53",
+   "file_time": "",
+   "book": "24",
+   "page": "410",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nalley, et ux, C. O.",
+   "grantor": "Humble Oil & Refining Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "2 5 54",
+   "file_date": "2 9 54",
+   "file_time": "",
+   "book": "24",
+   "page": "547",
+   "remarks": "NW/4 Sec 34, B-35, T-1N; 162.5 acres"
+  },
+  {
+   "grantee": "Napper, Glenn",
+   "grantor": "B. F. White",
+   "kind": "W.D.",
+   "inst_date": "7 15 54",
+   "file_date": "7 21 54",
+   "file_time": "",
+   "book": "71",
+   "page": "189",
+   "remarks": "Lot 13, Blk 5"
+  },
+  {
+   "grantee": "Naylor, et al, Frances",
+   "grantor": "Daniel R. Bullard, et al",
+   "kind": "Conv. & Assign.",
+   "inst_date": "9 1 53",
+   "file_date": "6 23 55",
+   "file_time": "",
+   "book": "72",
+   "page": "558",
+   "remarks": "also filed 7 2 55, Book 26 Page 248"
+  },
+  {
+   "grantee": "Nance, M. H.",
+   "grantor": "H. Rayford, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 17 55",
+   "file_date": "11 19 55",
+   "file_time": "",
+   "book": "73",
+   "page": "288",
+   "remarks": "S1/2 Sec 6, B-36, T-1S"
+  },
+  {
+   "grantee": "Nash, T. J.",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "7 26 57",
+   "file_date": "7 26 57",
+   "file_time": "",
+   "book": "75",
+   "page": "569",
+   "remarks": "grave space & driveway section"
+  },
+  {
+   "grantee": "Nail, et al, James H. Jr.",
+   "grantor": "Chloe A. Nail",
+   "kind": "Conveyance of Mineral Interest",
+   "inst_date": "11 27 57",
+   "file_date": "12 17 57",
+   "file_time": "",
+   "book": "76",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nail, James H. Jr. Trustee",
+   "grantor": "Gulf Oil Corp.",
+   "kind": "Rel.",
+   "inst_date": "1 31 58",
+   "file_date": "2 6 58",
+   "file_time": "",
+   "book": "78",
+   "page": "561",
+   "remarks": "W1/2 Sec 1, B-39, T-1S"
+  },
+  {
+   "grantee": "Nail, James H. Jr. Trustee",
+   "grantor": "Gulf Oil Corp.",
+   "kind": "Rel.",
+   "inst_date": "1 31 58",
+   "file_date": "2 6 58",
+   "file_time": "",
+   "book": "78",
+   "page": "562",
+   "remarks": "W1/2 Sec 36, B-39, T-1N"
+  },
+  {
+   "grantee": "Nail, James H. Jr. Trustee, et al",
+   "grantor": "Chloe A. Nail, et al",
+   "kind": "Deed",
+   "inst_date": "9 16 58",
+   "file_date": "11 14 58",
+   "file_time": "",
+   "book": "78",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nail, James H. Jr. Trustee",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. O&GL",
+   "inst_date": "3 10 60",
+   "file_date": "3 18 60",
+   "file_time": "",
+   "book": "31",
+   "page": "496",
+   "remarks": "N1/2 & SE/4 Sec 26, B-39, T-1N; 491.25 acres"
+  },
+  {
+   "grantee": "Nail, James H. Jr. Trustee",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. O&GL",
+   "inst_date": "4 22 60",
+   "file_date": "5 5 60",
+   "file_time": "",
+   "book": "32",
+   "page": "100",
+   "remarks": "N1/2 & SE/4 Sec 37, B-37, T-1N; 480 acres"
+  },
+  {
+   "grantee": "Nance Unit, Grace M., et al",
+   "grantor": "Chase Petroleum Co.",
+   "kind": "Declaration of Unitization, etc.",
+   "inst_date": "2 8 61",
+   "file_date": "2 10 61",
+   "file_time": "",
+   "book": "33",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nance Unit, Grace M., et al",
+   "grantor": "Chase Petroleum Co.",
+   "kind": "Declaration of Unitization, etc.",
+   "inst_date": "3 9 61",
+   "file_date": "3 10 61",
+   "file_time": "",
+   "book": "33",
+   "page": "352",
+   "remarks": "SE/4 of SE/4 Sec 19, B-36, T-1S"
+  },
+  {
+   "grantee": "Nance, et al, Grace M., Ind & Exec.",
+   "grantor": "Chase Petroleum Co., et al",
+   "kind": "Declaration of Unitization, etc.",
+   "inst_date": "5 31 61",
+   "file_date": "6 2 61",
+   "file_time": "",
+   "book": "33",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nance, et al, M. H. Jr., dec'd",
+   "grantor": "",
+   "kind": "Unitization, etc.",
+   "inst_date": "5 31 61",
+   "file_date": "6 2 61",
+   "file_time": "",
+   "book": "33",
+   "page": "599",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 53, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Na-. Handwritten; some readings uncertain. No struck-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2071,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

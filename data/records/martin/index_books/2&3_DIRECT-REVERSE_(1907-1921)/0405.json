@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 405,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zimmerman, Mary K.",
+   "grantor": "W. P. Leach",
+   "kind": "W.D.",
+   "inst_date": "Feb 12 1910",
+   "file_date": "Mar 23 1910",
+   "file_time": "8 a.m.",
+   "book": "12",
+   "page": "455",
+   "remarks": "N.E. 1/4 Sec 43, blk 34, Tsp 3 N."
+  },
+  {
+   "grantee": "Zimmerman, Mary K.",
+   "grantor": "W. P. Leach",
+   "kind": "W.D.",
+   "inst_date": "Feb 12 1910",
+   "file_date": "Mar 23 1910",
+   "file_time": "8 a.m.",
+   "book": "12",
+   "page": "458",
+   "remarks": "S.E. 1/4 Sec. 43, blk 34, Tsp 3 N."
+  },
+  {
+   "grantee": "Zimmerman, Mary K.",
+   "grantor": "W. P. Leach",
+   "kind": "W.D.",
+   "inst_date": "Feb 12 1910",
+   "file_date": "Mar 23 1910",
+   "file_time": "8 a.m.",
+   "book": "12",
+   "page": "457",
+   "remarks": "S.W. 1/4 Sec. 43, blk 34, Tsp 3 N."
+  },
+  {
+   "grantee": "Zimmerman, Mary K.",
+   "grantor": "W. P. Leach",
+   "kind": "W.D.",
+   "inst_date": "Feb 12 1910",
+   "file_date": "Mar 23 1910",
+   "file_time": "8 a.m.",
+   "book": "12",
+   "page": "456",
+   "remarks": "N.W. 1/4 Sec 43, blk 34, Tsp 3 N."
+  },
+  {
+   "grantee": "Zapp, Mrs Isolda",
+   "grantor": "G. G. Speckels",
+   "kind": "W.D.",
+   "inst_date": "Sept 10 1912",
+   "file_date": "Oct 20 1913",
+   "file_time": "10 a.m.",
+   "book": "15",
+   "page": "87",
+   "remarks": "Section 6, Blk 34, Tsp 3 North"
+  },
+  {
+   "grantee": "Zimmerman, G. H.",
+   "grantor": "David Eames et al",
+   "kind": "W.D.",
+   "inst_date": "Dec 10 1914",
+   "file_date": "Dec 26 1915",
+   "file_time": "2 P.m.",
+   "book": "15",
+   "page": "194",
+   "remarks": "Lots 11, 12 & 13, Blk 36, Stanton"
+  },
+  {
+   "grantee": "Zimmerman, Mary R.",
+   "grantor": "C. C. Slaughter",
+   "kind": "R.V.L.",
+   "inst_date": "Nov 13 1918",
+   "file_date": "Dec 4 1918",
+   "file_time": "9 a.m.",
+   "book": "16",
+   "page": "604",
+   "remarks": "?"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS--REVERSE. Columns printed as Grantee then Grantor. Last description line is crowded and illegible. Kind of instrument on the last row and the file time are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 953,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018WitV73p6oyByjT1DAxnUB"
+ },
+ "read": "2026-10-15 11:25"
+}

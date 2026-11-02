@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 350,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Smith, et al, Earl W.",
+   "grantor": "MGF oil Corp.",
+   "kind": "Pooling agree",
+   "inst_date": "7 22 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "755",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et al, Earl W.",
+   "grantor": "MGF oil Corp, Etal",
+   "kind": "pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, Lester",
+   "grantor": "General Petro. Corp.",
+   "kind": "assign overriding Royalty Int",
+   "inst_date": "9 29 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "398",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Snodgrass, et ux, James Kenneth",
+   "grantor": "J. W. Heidelberg Jr., etux",
+   "kind": "W.D.",
+   "inst_date": "10 22 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "411",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et ux, Timothy Wayne",
+   "grantor": "Jessie H. Talton",
+   "kind": "W.D.",
+   "inst_date": "11 16 81",
+   "file_date": "12 1 81",
+   "file_time": "",
+   "book": "212",
+   "page": "511",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Snell, et al, F. E. Indiv & a T F & N.",
+   "grantor": "F. E. Snell, et al",
+   "kind": "Div & Int agree",
+   "inst_date": "11 3 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "546",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Snell, et al, Glynn I. Indiv & Trustee",
+   "grantor": "F. E. Snell, et al",
+   "kind": "Div & Int agree",
+   "inst_date": "11 3 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "546",
+   "remarks": "Description: See Record; surname partly overwritten"
+  },
+  {
+   "grantee": "Snell, et al, J. D. Indiv & Trustee",
+   "grantor": "F. E. Snell, et al",
+   "kind": "Div & Int agree",
+   "inst_date": "11 3 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "546",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Snell, et al, Duane",
+   "grantor": "F. E. Snell, et al",
+   "kind": "Div & Int agree",
+   "inst_date": "11 3 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "546",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et al, James S.",
+   "grantor": "Sage Energy Co.",
+   "kind": "assign",
+   "inst_date": "12 5 81",
+   "file_date": "12 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "667",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 15 of Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres, which are mostly blank or 'See Record'. No filing time column. Handwritten entries; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1128,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XsKjstERsL2aCfBMtmqonL"
+ },
+ "read": "2026-10-15 14:21"
+}

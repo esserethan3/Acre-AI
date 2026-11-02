@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 64,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "W W Connell",
+   "kind": "Assn",
+   "inst_date": "2 28 38",
+   "file_date": "3 1 38",
+   "file_time": "",
+   "book": "4",
+   "page": "174",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "O. E. Tunstill",
+   "kind": "Assn",
+   "inst_date": "3 10 38",
+   "file_date": "3 16 38",
+   "file_time": "",
+   "book": "4",
+   "page": "254",
+   "remarks": "N\u00bd Sec 10-35-1N."
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "O. E. Tunstill",
+   "kind": "Assn",
+   "inst_date": "3 25 38",
+   "file_date": "3 26 38",
+   "file_time": "",
+   "book": "4",
+   "page": "347",
+   "remarks": "SE/4 Sec 25, Blk 35-T-1-N."
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "W. D. Anderson",
+   "kind": "Assn",
+   "inst_date": "3 14 38",
+   "file_date": "4 12 38",
+   "file_time": "",
+   "book": "4",
+   "page": "453",
+   "remarks": "NW/4 Sec 16-36-1-S."
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "H. N. Harris",
+   "kind": "Assn",
+   "inst_date": "3 16 38",
+   "file_date": "4 18 38",
+   "file_time": "",
+   "book": "4",
+   "page": "480",
+   "remarks": "NE\u00bc Sec 1-Blk 35 Twp 1-N."
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "O. E. Tunstill",
+   "kind": "Assn",
+   "inst_date": "4 6 38",
+   "file_date": "4 28 38",
+   "file_time": "",
+   "book": "4",
+   "page": "527",
+   "remarks": "120 A SE\u00bc 2-37-1S"
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "O. E. Tunstill",
+   "kind": "Assn",
+   "inst_date": "5 6 38",
+   "file_date": "5 7 38",
+   "file_time": "",
+   "book": "4",
+   "page": "545",
+   "remarks": "SE\u00bc Sec 20-35-1N."
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "T. G. Shaw",
+   "kind": "Assn",
+   "inst_date": "7 29 38",
+   "file_date": "8 3 38",
+   "file_time": "",
+   "book": "5",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "W. D. Anderson",
+   "kind": "Assn",
+   "inst_date": "1 9 39",
+   "file_date": "1 19 39",
+   "file_time": "",
+   "book": "5",
+   "page": "297",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Combined Oil Co",
+   "grantor": "Combined Oil Co",
+   "kind": "Assn",
+   "inst_date": "1 9 39",
+   "file_date": "3 3 39",
+   "file_time": "",
+   "book": "5",
+   "page": "32?",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 49 of General Index to Deeds \u2013 Grantees, Martin County, Texas. Each entry has instrument date over filing date in the date columns. Grantee is Combined Oil Co throughout (ditto marks expanded). Some page and remark readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1062,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

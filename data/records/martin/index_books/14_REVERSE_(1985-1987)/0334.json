@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 334,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pierson, et al, Sam J.",
+   "grantor": "Discovery Operating Inc",
+   "kind": "assign",
+   "inst_date": "1 20 85",
+   "file_date": "2 5 85",
+   "file_time": "",
+   "book": "251",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearson, et al, Bruce T.",
+   "grantor": "Earl R. Bruno Jr, et al",
+   "kind": "assign of O&GL",
+   "inst_date": "10 4 68",
+   "file_date": "4 1 85",
+   "file_time": "",
+   "book": "254",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pelletier, J. J.",
+   "grantor": "Sinne Mercantile Co. Inc a New Mexico Corp",
+   "kind": "W.D.",
+   "inst_date": "3 27 85",
+   "file_date": "4 16 85",
+   "file_time": "",
+   "book": "254",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearson, et al, Bruce T.",
+   "grantor": "Earl R. Bruno, Jr, et al",
+   "kind": "amend assign of O&GL",
+   "inst_date": "10 4 68",
+   "file_date": "5 20 85",
+   "file_time": "",
+   "book": "256",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Penny, et al, S. H., Jr.",
+   "grantor": "Larry O Hulsey & Co.",
+   "kind": "corrected assign of O&GL Royalty & O/R Int",
+   "inst_date": "7 1 84",
+   "file_date": "6 10 85",
+   "file_time": "",
+   "book": "257",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peele, et al, Kenneth A.",
+   "grantor": "Montgomery Production Co",
+   "kind": "assign O&GL",
+   "inst_date": "8 1 85",
+   "file_date": "8 21 85",
+   "file_time": "",
+   "book": "261",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilon, et al, Jack",
+   "grantor": "BTA Oil Producers, a Partnership, et al",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pikens, et ux, Mark A.",
+   "grantor": "Earl Creech, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 13 85",
+   "file_date": "12 13 85",
+   "file_time": "",
+   "book": "266",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearson, et al, Bruce T.",
+   "grantor": "Belco Development Corp, et al",
+   "kind": "Partial assign O&G Lease O/R",
+   "inst_date": "9 24 85",
+   "file_date": "2 6 86",
+   "file_time": "",
+   "book": "269",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearson, et al, Bruce T, et al",
+   "grantor": "Bruce T. Pearson, et al",
+   "kind": "amend O&G Lease & Ratif",
+   "inst_date": "12 16 85",
+   "file_date": "2 6 86",
+   "file_time": "",
+   "book": "269",
+   "page": "506",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearson, et al, Bruce T, et al",
+   "grantor": "Belco Development Corp, et al",
+   "kind": "Amend & Ratif of Unit",
+   "inst_date": "5 14 85",
+   "file_date": "2 6 86",
+   "file_time": "",
+   "book": "269",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickett, Virginia Booth",
+   "grantor": "Leon Wesley Pickett",
+   "kind": "Q-C Deed",
+   "inst_date": "2 9 86",
+   "file_date": "2 14 86",
+   "file_time": "",
+   "book": "269",
+   "page": "760",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilon, et al, Lila E.",
+   "grantor": "Oxy Petroleum, Inc., et al",
+   "kind": "Rel of O&GL",
+   "inst_date": "8 21 85",
+   "file_date": "3 17 86",
+   "file_time": "",
+   "book": "271",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pilon, et al, Edmond",
+   "grantor": "Oxy Petroleum Inc, et al",
+   "kind": "Rel of O&GL",
+   "inst_date": "8 21 85",
+   "file_date": "3 17 86",
+   "file_time": "",
+   "book": "271",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearson, et al, Bruce T.",
+   "grantor": "Gladys Terrill, et al",
+   "kind": "Stipulation agree.",
+   "inst_date": "5 15 86",
+   "file_date": "8 28 86",
+   "file_time": "",
+   "book": "272",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearson, et al, Bruce T.",
+   "grantor": "Primary Fuels, Inc., et al",
+   "kind": "Casing Head Gas Contract",
+   "inst_date": "1 15 86",
+   "file_date": "9 15 86",
+   "file_time": "",
+   "book": "277",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickerill, et al, J. L., A-I-F",
+   "grantor": "Atlantic Richfield Co, et al",
+   "kind": "O&GL",
+   "inst_date": "12 2 85",
+   "file_date": "9 22 86",
+   "file_time": "",
+   "book": "277",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickens, et al, T.L. Grant-Childress Joint Venture",
+   "grantor": "Tenneco Oil Co, et al",
+   "kind": "Rel. NS+MX",
+   "inst_date": "3 10 87",
+   "file_date": "4 3 87",
+   "file_time": "",
+   "book": "284",
+   "page": "21",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71. Reverse General Index to Deeds, Martin County, Texas. Columns include description of land and number of acres, all blank except 'See Record'. Some handwriting in the kind column is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1959,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015m98jDWPYH7Rc4EeZE1Cxt"
+ },
+ "read": "2026-10-15 14:01"
+}

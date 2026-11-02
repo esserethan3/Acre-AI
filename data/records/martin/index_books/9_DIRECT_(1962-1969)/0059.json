@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 59,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alma Thornton",
+   "grantor": "Carriger, et ux, Tommie Brice",
+   "kind": "W.D.",
+   "inst_date": "1 16 68",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "110",
+   "page": "497",
+   "remarks": "Lot 3, Blk-10, O.T. Stanton"
+  },
+  {
+   "grantee": "Southland Royalty Company",
+   "grantor": "Carlton, et vir, Alsie H.",
+   "kind": "O,G+M L.",
+   "inst_date": "3 11 68",
+   "file_date": "5 7 68",
+   "file_time": "",
+   "book": "112",
+   "page": "385",
+   "remarks": "S/2 Sec 3, Blk-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "H. G. Counts + Company",
+   "grantor": "Cass, et al, H. D.",
+   "kind": "Special W.D.",
+   "inst_date": "2 9 68",
+   "file_date": "5 24 68",
+   "file_time": "",
+   "book": "113",
+   "page": "423",
+   "remarks": "Lot 5, Blk-23, O.T. Stanton"
+  },
+  {
+   "grantee": "James B. Francis, Trustee",
+   "grantor": "Caraway, R. J.",
+   "kind": "Assign. of O&G L",
+   "inst_date": "5 22 68",
+   "file_date": "5 24 68",
+   "file_time": "",
+   "book": "113",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Francis, Trustee",
+   "grantor": "Caraway, R. J.",
+   "kind": "Assign. of O&G L",
+   "inst_date": "5 22 68",
+   "file_date": "5 24 68",
+   "file_time": "",
+   "book": "113",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Carwile, et al, Estate of Dixie Stokes, Dec'd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "7 17 68",
+   "file_date": "8 22 68",
+   "file_time": "",
+   "book": "115",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Carwile, et al, Estate of C. S., Dec'd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "6 17 68",
+   "file_date": "8 22 68",
+   "file_time": "",
+   "book": "115",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midwest Oil Corporation",
+   "grantor": "Caraway, Reagan J.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 16 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefferson Davis, et al",
+   "grantor": "Carstens, et al, Dr. George",
+   "kind": "Assign.",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Caraway, Reagan J. Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "11 7 68",
+   "file_date": "11 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Caraway, Reagan J. Dec'd",
+   "kind": "Letters Testamentary",
+   "inst_date": "10 21 68",
+   "file_date": "11 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold Cain",
+   "grantor": "Cain, et ux, Herman",
+   "kind": "W.D.",
+   "inst_date": "12 13 68",
+   "file_date": "12 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "289",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 41. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor entries under C (1968). Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1287,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

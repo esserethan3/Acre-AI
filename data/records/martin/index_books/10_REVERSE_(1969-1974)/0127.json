@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 127,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fisher, et al, Glyn Dora Everts",
+   "grantor": "Glyn Dora Everts Fisher, et al",
+   "kind": "Change of Depositary",
+   "inst_date": "1 10 69",
+   "file_date": "1 23 69",
+   "file_time": "",
+   "book": "118",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitts, Johnnie Mae",
+   "grantor": "Mirtie Nichols",
+   "kind": "Deed",
+   "inst_date": "10 10 69",
+   "file_date": "10 13 69",
+   "file_time": "",
+   "book": "122",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Finley, et ux, Carl E.",
+   "grantor": "W. J. Sprawls, et ux",
+   "kind": "W. D.",
+   "inst_date": "11 18 69",
+   "file_date": "11 26 69",
+   "file_time": "",
+   "book": "122",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fisher, et ux, A. M.",
+   "grantor": "S. W. Wheeler",
+   "kind": "W. D.",
+   "inst_date": "2 12 70",
+   "file_date": "2 19 70",
+   "file_time": "",
+   "book": "124",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitting, et al, Robert D., Trustee",
+   "grantor": "James Reardon Sharp",
+   "kind": "Assign.",
+   "inst_date": "5 1 67",
+   "file_date": "8 3 70",
+   "file_time": "",
+   "book": "128",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ferguson, et al, Fredrick Harrison",
+   "grantor": "Fredrick Harrison Ferguson, et al",
+   "kind": "Agreement",
+   "inst_date": "7 14 70",
+   "file_date": "9 11 70",
+   "file_time": "",
+   "book": "129",
+   "page": "170",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitch, et al, Victoria R.",
+   "grantor": "R. K. Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "10 23 70",
+   "file_date": "11 6 70",
+   "file_time": "",
+   "book": "130",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitch, et al, Victoria R.",
+   "grantor": "R K Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "12 4 70",
+   "file_date": "12 16 70",
+   "file_time": "",
+   "book": "131",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitch, et al, Victoria R.",
+   "grantor": "R K Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "12 1 70",
+   "file_date": "1 4 71",
+   "file_time": "",
+   "book": "132",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fishman, Felix",
+   "grantor": "Monitor Resources Corp",
+   "kind": "Assign.",
+   "inst_date": "3 31 71",
+   "file_date": "4 28 71",
+   "file_time": "",
+   "book": "135",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitch, et al, Victoria R.",
+   "grantor": "R K Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "8 12 71",
+   "file_date": "9 2 71",
+   "file_time": "",
+   "book": "138",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitch, et al, Victoria R.",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 21 71",
+   "file_date": "10 1 71",
+   "file_time": "",
+   "book": "139",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fisherman, Sam, dec'd.",
+   "grantor": "Estate of",
+   "kind": "O/c Probate",
+   "inst_date": "8 1 72",
+   "file_date": "8 2 72",
+   "file_time": "",
+   "book": "144",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fisher, et ux, Allen M.",
+   "grantor": "Mary Alice King",
+   "kind": "W. D.",
+   "inst_date": "5 28 73",
+   "file_date": "6 1 73",
+   "file_time": "",
+   "book": "148",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fisherman, Pearl, dec'd.",
+   "grantor": "Estate of",
+   "kind": "C/c Probate",
+   "inst_date": "8 24 73",
+   "file_date": "8 29 73",
+   "file_time": "",
+   "book": "149",
+   "page": "391",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19 of Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Book 135 page for Fishman may be written over (538).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1549,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

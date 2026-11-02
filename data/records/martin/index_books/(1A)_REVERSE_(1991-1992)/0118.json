@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 118,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hawley, et al, Chuck",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "11 1 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, et al, Annette",
+   "grantor": "Atlantic Richfield Company, et al",
+   "kind": "Release of Lease",
+   "inst_date": "3 26 91",
+   "file_date": "4 2 91",
+   "file_time": "",
+   "book": "4",
+   "page": "676",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, et al, Andre Mae",
+   "grantor": "Atlantic Richfield Company, et al",
+   "kind": "Release of Lease",
+   "inst_date": "3 26 91",
+   "file_date": "4 2 91",
+   "file_time": "",
+   "book": "4",
+   "page": "676",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, et al, Keith",
+   "grantor": "Atlantic Richfield Company, et al",
+   "kind": "Release of Lease",
+   "inst_date": "3 26 91",
+   "file_date": "4 2 91",
+   "file_time": "",
+   "book": "4",
+   "page": "676",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston, et al, Francis E., Trustee",
+   "grantor": "Rodger N. Burch, Trustee, et al",
+   "kind": "Amend. Deed of Trust, etc.",
+   "inst_date": "9 12 91",
+   "file_date": "9 13 91",
+   "file_time": "",
+   "book": "9",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hawley, et al, Chuck",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "10 4 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hourigan, et al, John A., Sr.",
+   "grantor": "Evelyn Joyce Hourigan, Independent Executrix, et al",
+   "kind": "Roy. Deed",
+   "inst_date": "1 13 92",
+   "file_date": "1 27 92",
+   "file_time": "",
+   "book": "14",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hourigan, et al, Richard A.",
+   "grantor": "Evelyn Joyce Hourigan, Independent Executrix, et al",
+   "kind": "Roy. Deed",
+   "inst_date": "1 13 92",
+   "file_date": "1 27 92",
+   "file_time": "",
+   "book": "14",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hourigan, et al, Evelyn J.",
+   "grantor": "Evelyn Joyce Hourigan, Independent Executrix, et al",
+   "kind": "Roy. Deed",
+   "inst_date": "1 13 92",
+   "file_date": "1 27 92",
+   "file_time": "",
+   "book": "14",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hopper, et ux, John A.",
+   "grantor": "Robert L. Mullins, et al",
+   "kind": "W.D.",
+   "inst_date": "4 15 92",
+   "file_date": "4 15 92",
+   "file_time": "",
+   "book": "17",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, et al, Jeanne",
+   "grantor": "Corrinne Wilson Luna",
+   "kind": "PIA",
+   "inst_date": "5 5 92",
+   "file_date": "6 16 92",
+   "file_time": "",
+   "book": "19",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hopson, et al, DeMar Johnson",
+   "grantor": "Dorothy Hall Kinsey",
+   "kind": "Assign O/R Int.",
+   "inst_date": "12 19 91",
+   "file_date": "7 20 92",
+   "file_time": "",
+   "book": "20",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howell, et al, Betty Ann Kelton",
+   "grantor": "Vernia Thelma Kelton, et al",
+   "kind": "Corr. Deed Pure and Dir. of Assn.",
+   "inst_date": "3 5 92",
+   "file_date": "7 24 92",
+   "file_time": "",
+   "book": "20",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hope, et al, Eugene B.",
+   "grantor": "Eugene B. Hope, et al",
+   "kind": "Nat. Seismic Opt Agr.",
+   "inst_date": "6 3 92",
+   "file_date": "8 21 92",
+   "file_time": "",
+   "book": "21",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, et al, James R.",
+   "grantor": "Betty R. Howard, Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "9 10 92",
+   "file_date": "9 15 92",
+   "file_time": "",
+   "book": "22",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hopper, et ux, John Allan",
+   "grantor": "John Allan Hopper, et ux",
+   "kind": "Ease. & Rd. Main. Agr.",
+   "inst_date": "11 17 92",
+   "file_date": "11 19 92",
+   "file_time": "",
+   "book": "23",
+   "page": "695",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 67 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee split into surname and given name. Description of land column reads 'See Record'; I put that in remarks. No hour/min columns on this page. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1808,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

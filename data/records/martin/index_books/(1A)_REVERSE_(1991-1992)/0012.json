@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 12,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "AT&T Master Pension, Trust Agr. et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int. et al",
+   "kind": "Corr. Mtg DT. etc",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "715",
+   "remarks": "dated 1-1-84; description: See Record"
+  },
+  {
+   "grantee": "AT&T Divestiture Trust Agr. et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int. et al",
+   "kind": "2nd Corr. Mtg. DT. etc",
+   "inst_date": "12 21 84",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "727",
+   "remarks": "dated 1-1-84; description: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records, Martin County, Texas. Page number 77 at top right. Only two entries; the rest of the page is blank. Grantee surname/given columns run together (e.g. 'AT&T Master Pension' in surname, 'Trust Agr. et al' in given name). Year in the first entry's instrument date is written as 85 (the second says 84).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 425,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

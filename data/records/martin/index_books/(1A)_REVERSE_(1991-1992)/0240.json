@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 240,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sale, et al, J. Woodfard",
+   "grantor": "James V. Jauret Oil Corp, et al",
+   "kind": "Release of Lis. Pend. Proceedings",
+   "inst_date": "7 25 91",
+   "file_date": "8 21 91",
+   "file_time": "",
+   "book": "8",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sage, Russell R.",
+   "grantor": "Arleta M. Sage",
+   "kind": "Assgn.",
+   "inst_date": "6 11 91",
+   "file_date": "10 30 91",
+   "file_time": "",
+   "book": "11",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, et ux, Ray, Jr.",
+   "grantor": "Mason D. Cozzin, Indiv. & A-I-F, et al",
+   "kind": "W.D. with Vendor's Lien",
+   "inst_date": "11 20 91",
+   "file_date": "11 21 91",
+   "file_time": "",
+   "book": "12",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, et al, Robert",
+   "grantor": "Team Bank, Trustee, et al",
+   "kind": "Special W.D.",
+   "inst_date": "12 14 91",
+   "file_date": "12 26 91",
+   "file_time": "",
+   "book": "13",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, et al, Diane",
+   "grantor": "Team Bank, Trustee, et al",
+   "kind": "Special W.D.",
+   "inst_date": "12 14 91",
+   "file_date": "12 26 91",
+   "file_time": "",
+   "book": "13",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadler, Doris M.",
+   "grantor": "Cindy Sadler Kelmell",
+   "kind": "Mineral Deed",
+   "inst_date": "2 24 92",
+   "file_date": "2 24 92",
+   "file_time": "",
+   "book": "15",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saenz, Eva A.",
+   "grantor": "Cruz Arguello",
+   "kind": "Gift Deed",
+   "inst_date": "3 6 92",
+   "file_date": "3 6 92",
+   "file_time": "",
+   "book": "15",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salazar, et ux, Jaime M.",
+   "grantor": "J. H. Ceston, et ux",
+   "kind": "WD w/ VL",
+   "inst_date": "7 1 92",
+   "file_date": "7 9 92",
+   "file_time": "",
+   "book": "20",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadler, et al, Doris Marie",
+   "grantor": "Gladys Irene Snodgrass",
+   "kind": "P/A",
+   "inst_date": "2 11 92",
+   "file_date": "7 28 92",
+   "file_time": "",
+   "book": "20",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sachen, et al, Kenneth D. Co-Trst.",
+   "grantor": "Keron McAlister Sachen",
+   "kind": "Quitclaim & All Prop.",
+   "inst_date": "11 2 92",
+   "file_date": "11 25 92",
+   "file_time": "",
+   "book": "24",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sachen, et al, Keron McAlister, Co-Trst",
+   "grantor": "Keron McAlister Sachen",
+   "kind": "Quitclaim & All Prop.",
+   "inst_date": "11 2 92",
+   "file_date": "11 25 92",
+   "file_time": "",
+   "book": "24",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sachen Trust, et al, K & K",
+   "grantor": "Keron McAlister Sachen",
+   "kind": "Quitclaim & All Prop.",
+   "inst_date": "11 2 92",
+   "file_date": "11 25 92",
+   "file_time": "",
+   "book": "24",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sachen, et al, Kenneth D. Co-Trst.",
+   "grantor": "Keron McAlister Sachen",
+   "kind": "Min. & Roy. Deed",
+   "inst_date": "11 2 92",
+   "file_date": "11 25 92",
+   "file_time": "",
+   "book": "24",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sachen, et al, Keron McAlister, Co-Trst",
+   "grantor": "Keron McAlister Sachen",
+   "kind": "Min. & Roy. Deed",
+   "inst_date": "11 2 92",
+   "file_date": "11 25 92",
+   "file_time": "",
+   "book": "24",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sachen Trust, et al, K & K",
+   "grantor": "Keron McAlister Sachen",
+   "kind": "Min. & Roy. Deed",
+   "inst_date": "11 2 92",
+   "file_date": "11 25 92",
+   "file_time": "",
+   "book": "24",
+   "page": "25",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee surname/given name columns; 'See Record' appears in the Description of Land column; acreage column blank. No filing time column. Scan has punch holes and dark edges.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1674,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 201,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Potter, et al, Chris A., A-1-F",
+   "grantor": "Sun Operating Limited Partnership, et al",
+   "kind": "Part Assign O&GL",
+   "inst_date": "4 1 91",
+   "file_date": "4 10 91",
+   "file_time": "",
+   "book": "5",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Potter, et al, Chris A., A-1-F",
+   "grantor": "Sun Operating LP, et al",
+   "kind": "Part Assign O&GL",
+   "inst_date": "4 1 91",
+   "file_date": "4 25 91",
+   "file_time": "",
+   "book": "5",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poinsett, et al, William S.",
+   "grantor": "River Oaks Trust Co, Admin, et al",
+   "kind": "Deed, Assign BOS & Conv",
+   "inst_date": "5 1 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poinsett, Jr, et al, Leroy M.",
+   "grantor": "River Oaks Trust Co, Admin, et al",
+   "kind": "Deed, Assign BOS & Conv",
+   "inst_date": "5 1 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poinsett Trust, et al, James P.",
+   "grantor": "River Oaks Trust Co, Admin, et al",
+   "kind": "Deed, Assign BOS & Conv",
+   "inst_date": "5 1 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porterfield, Deceased, Eunice Elizabeth",
+   "grantor": "In Re: Estate of",
+   "kind": "Order Probating Will",
+   "inst_date": "2 5 91",
+   "file_date": "5 28 91",
+   "file_time": "",
+   "book": "6",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Potter, et al, Chris A., A-1-F",
+   "grantor": "Sun Operating LP, et al",
+   "kind": "Part Assign O&GL",
+   "inst_date": "6 3 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Potter, et al, Chris A., A-1-F",
+   "grantor": "Sun Operating LP, et al",
+   "kind": "Part Assign O&GL",
+   "inst_date": "6 3 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ponder, et al, Brian",
+   "grantor": "L.W. Dorbandt, Ind. Exc, et al",
+   "kind": "Royalty Deed",
+   "inst_date": "7 9 91",
+   "file_date": "7 11 91",
+   "file_time": "",
+   "book": "7",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ponder, et al, Lara",
+   "grantor": "L.W. Dorbandt, Ind. Exc, et al",
+   "kind": "Royalty Deed",
+   "inst_date": "7 9 91",
+   "file_date": "7 11 91",
+   "file_time": "",
+   "book": "7",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Posey, et al, J. H.",
+   "grantor": "Amoco Production Co.",
+   "kind": "PIA",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poliak, et al, Saul, Co-Trustee",
+   "grantor": "Saul Poliak",
+   "kind": "Assign O&GL",
+   "inst_date": "5 1 91",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poliak Revocable Management Trust, The Saul, et al",
+   "grantor": "Saul Poliak",
+   "kind": "Assign O&GL",
+   "inst_date": "5 1 91",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ponder, et al, Brian",
+   "grantor": "L.W. Dorbandt, Indep. Exec, et al",
+   "kind": "Correction Roy. Deed",
+   "inst_date": "7 9 91",
+   "file_date": "8 28 91",
+   "file_time": "",
+   "book": "9",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ponder, et al, Lara",
+   "grantor": "L.W. Dorbandt, Indep. Exec, et al",
+   "kind": "Correction Roy. Deed",
+   "inst_date": "7 9 91",
+   "file_date": "8 28 91",
+   "file_time": "",
+   "book": "9",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, Karalyn H.",
+   "grantor": "Jennie Mae Bohannon, aka Mrs. H. L. Bohannon",
+   "kind": "PIA",
+   "inst_date": "11 26 91",
+   "file_date": "11 27 91",
+   "file_time": "",
+   "book": "12",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Porter, Trustee, David",
+   "grantor": "Holly Hall Williamson",
+   "kind": "Min. Conv.",
+   "inst_date": "1 16 92",
+   "file_date": "1 22 92",
+   "file_time": "",
+   "book": "14",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Posey, et al, Leslie R.",
+   "grantor": "Robert E. Klein, et ux",
+   "kind": "WD&VL",
+   "inst_date": "7 1 92",
+   "file_date": "7 2 92",
+   "file_time": "",
+   "book": "19",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ponce, John",
+   "grantor": "Ruby Etta Mitchell, AIF, et al",
+   "kind": "WD",
+   "inst_date": "8 24 92",
+   "file_date": "8 26 92",
+   "file_time": "",
+   "book": "21",
+   "page": "268",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee index, P entries. Remainder of page blank. No time-of-filing column; the 'No. of Acres or Lot or Blk' column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2120,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

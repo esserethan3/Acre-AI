@@ -1,0 +1,58 @@
+PUBLIC INFORMATION ACT REQUEST — REAL PROPERTY RECORDS INDEX (BULK EXTRACT)
+County: Robertson County, Texas
+Office: Robertson County Clerk
+County site: https://www.co.robertson.tx.us/
+Records search reachable from here: https://www.texaslandrecords.com/txlr/TxlrApp/index.jsp (vendor_login)
+Prepared: 2026-09-23
+Prepared by ACRE AI for submission by a person. NOT SENT.
+
+---
+
+To the Public Information Officer, Robertson County Clerk:
+
+First, a simpler question: if your office already sells a copy of its
+recorded documents and indexes — on a thumb drive or other media — together
+with periodic updates (weekly or monthly), please send the price, what the copy
+contains (years covered, index file format, image format) and how updates are
+delivered. I may prefer to buy that product, and if so this request can be
+set aside.
+
+Otherwise, under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting an electronic copy of the county clerk's real property records
+INDEX in the native electronic form your recording system already produces —
+the grantor/grantee index of Official Public Records (Local Government Code
+193.003 and Property Code 11.004), as a delimited text, CSV or database
+extract, for the years the index exists electronically.
+
+For each recorded instrument, where your system keeps it, the index row:
+  - the instrument (file/document) number, and the volume and page where used
+  - the recording (file) date and time
+  - the instrument type code and its description
+  - the grantor and grantee names as indexed
+  - the legal description fields as indexed (subdivision, abstract, survey,
+    lot, block, section, tract, acreage, condominium unit)
+  - the number of pages, and any related-document references the index holds
+
+I am requesting EXISTING RECORDS in the form they are kept; I am not asking
+your office to create a new report or to image documents. If the index is
+published in bulk under a data-sales or subscription agreement, please send
+that agreement and its fee schedule so it can be reviewed before any purchase
+— this request is for the public index, and a quotation of any charge under
+Section 552.261 is requested before work is done that would incur one.
+
+On charges: Local Government Code 118.011(e), as amended in 2025 (SB 1547),
+provides that a non-paper copy of a record the clerk maintains, including real
+property records, is charged under Government Code 552.231 and 552.262. Please
+send the written itemized estimate described in Government Code 552.2615
+before any work is done; if the document images can be copied in their native
+format as well, please quote them as a separate line.
+
+If any part of the index is withheld, please identify the exception relied on.
+Please treat this as a request for records already held; questions about
+format can be answered by describing what your system exports.
+
+Thank you,
+
+[name]
+[organisation]
+[email] · [telephone]

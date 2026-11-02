@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 218,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank Cott Universal Index sheet, not a filled-in ledger. Its heading reads 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW'. The ruled columns are labelled Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. At right is a 'KEY TABLE for MIXED NAMES' that lists alphabet divisions from L through R with page numbers (L: Laa to Lai = 1 ... Ru-Ry = 97). The only handwriting is 'L'Ecluse (Also See Page 5)', written near the bottom of the L section. No ruled line carries a grantee, grantor, instrument, date, book or page entry, so there are no rows to transcribe. A side tab reads 'L to R, Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 339,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

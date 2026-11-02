@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 153,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jaynes, John R.",
+   "grantor": "Alex Moore",
+   "kind": "Jail Judge",
+   "inst_date": "1 ? 48",
+   "file_date": "1 ? 49",
+   "file_time": "",
+   "book": "3",
+   "page": "50",
+   "remarks": ""
+  },
+  {
+   "grantee": "Johnson, Slater",
+   "grantor": "General Anderson",
+   "kind": "W.D.",
+   "inst_date": "3 24 47",
+   "file_date": "3 18 48",
+   "file_time": "",
+   "book": "55",
+   "page": "58",
+   "remarks": "Labor 14, League 263, Kent Co. School land"
+  },
+  {
+   "grantee": "Johnson, A. Ellmore",
+   "grantor": "Paul R. Kemy",
+   "kind": "Rel-V.L.",
+   "inst_date": "7 16 48",
+   "file_date": "7 21 48",
+   "file_time": "",
+   "book": "54",
+   "page": "620",
+   "remarks": "S/2 Lot 2 & all of 3 in Blk 19 - Stanford"
+  },
+  {
+   "grantee": "Jonas, Executrix, Martha Y.",
+   "grantor": "Estate of Leo M. Jonas",
+   "kind": "Probate Cert of Arnold",
+   "inst_date": "10 8 48",
+   "file_date": "11 1 48",
+   "file_time": "",
+   "book": "55",
+   "page": "244 et seq",
+   "remarks": "Kent Co."
+  },
+  {
+   "grantee": "Johnson, Slater",
+   "grantor": "General Anderson",
+   "kind": "W.D.",
+   "inst_date": "3 24 47",
+   "file_date": "7 29 49",
+   "file_time": "",
+   "book": "56",
+   "page": "424",
+   "remarks": "Labor 14, League 263, Kent Co. School land"
+  },
+  {
+   "grantee": "Johnson, Elmer G.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "69",
+   "remarks": "Sec 34, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Johnson, et ux, A. Ellmore",
+   "grantor": "Edmund Tom et ux",
+   "kind": "W.D.",
+   "inst_date": "6 12 50",
+   "file_date": "6 14 50",
+   "file_time": "",
+   "book": "58",
+   "page": "293",
+   "remarks": "SW cor of B-9, Linn Addn"
+  },
+  {
+   "grantee": "Johnson, A. Ellmore",
+   "grantor": "Paul R. Kemy",
+   "kind": "Rel of V.L.",
+   "inst_date": "6 13 50",
+   "file_date": "6 20 50",
+   "file_time": "",
+   "book": "58",
+   "page": "311",
+   "remarks": "N/80 ac"
+  },
+  {
+   "grantee": "Johnson, A. B.",
+   "grantor": "J. W. Muk",
+   "kind": "Min. D.",
+   "inst_date": "3 27 51",
+   "file_date": "3 29 51",
+   "file_time": "",
+   "book": "62",
+   "page": "21",
+   "remarks": "NW/4, Sec 34, B-36, T-2N"
+  },
+  {
+   "grantee": "Jowell, Jr, J. Holt",
+   "grantor": "Charles A. Shaw",
+   "kind": "Roy D.",
+   "inst_date": "8 6 51",
+   "file_date": "8 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "6",
+   "remarks": "NW/4, Sec 23, B-36, T-3N"
+  },
+  {
+   "grantee": "Jordan, Artie I.",
+   "grantor": "S. W. Wheeler, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 24 51",
+   "file_date": "8 24 51",
+   "file_time": "",
+   "book": "44",
+   "page": "262",
+   "remarks": "Lots 1-2-3-4 in Blk 24; Lots 5-6-7 in Blk 4 - Bellue"
+  },
+  {
+   "grantee": "Johnson, et al, J. M.",
+   "grantor": "W. E. Parry",
+   "kind": "Assgn",
+   "inst_date": "11 6 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "13",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 81. Handwriting is hard to read; some entries are uncertain. Lower part of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1358,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 490,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jim Zack, Trustee, et al",
+   "grantor": "Zack, et al, Jim",
+   "kind": "Mineral Deed",
+   "inst_date": "12 31 68",
+   "file_date": "2 4 69",
+   "file_time": "",
+   "book": "118",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jim Zack, Trustee, et al",
+   "grantor": "Zack, et al, Clara Brenner",
+   "kind": "Mineral Deed",
+   "inst_date": "12 31 68",
+   "file_date": "2 4 69",
+   "file_time": "",
+   "book": "118",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Adminis.",
+   "grantor": "Zant, et ux, Rex A.",
+   "kind": "Assign of Income",
+   "inst_date": "6 1 70",
+   "file_date": "6 2 70",
+   "file_time": "",
+   "book": "126",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zant, et ux, Rex A.",
+   "kind": "Homestead Designation",
+   "inst_date": "6 1 70",
+   "file_date": "6 12 70",
+   "file_time": "",
+   "book": "127",
+   "page": "184",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly Bell",
+   "grantor": "Zack, et al, Jim & Clara Trust, by Trustee",
+   "kind": "Ratif. & Amend.",
+   "inst_date": "1 - 71",
+   "file_date": "4 12 71",
+   "file_time": "",
+   "book": "135",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly Bell",
+   "grantor": "Zack, et al, Jim, Trustee",
+   "kind": "Ratif. & Amend.",
+   "inst_date": "1 - 71",
+   "file_date": "4 12 71",
+   "file_time": "",
+   "book": "135",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly Bell, et al",
+   "grantor": "Zack, et al, Jim, Trustee",
+   "kind": "Rev. Pool. Agree & Slip.",
+   "inst_date": "7 7 71",
+   "file_date": "10 7 71",
+   "file_time": "",
+   "book": "139",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly Bell, et al",
+   "grantor": "Zack, et al, Jim & Clara Trust, by Trustee",
+   "kind": "Rev. Pool. Agree & Slip.",
+   "inst_date": "7 7 71",
+   "file_date": "10 7 71",
+   "file_time": "",
+   "book": "139",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly Bell, et al",
+   "grantor": "Zack, et al, Jim & Clara Trust by Trustee",
+   "kind": "Rev. Pool. Agree & Slip.",
+   "inst_date": "7 7 71",
+   "file_date": "10 7 71",
+   "file_time": "",
+   "book": "139",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bess C. Emmons, et al",
+   "grantor": "Zate, Joyce",
+   "kind": "Convey.",
+   "inst_date": "5 3 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. W. Gazzale",
+   "grantor": "Zant, et al, Harry & Zona Trust",
+   "kind": "O&G Mtg",
+   "inst_date": "3 21 72",
+   "file_date": "6 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. W. Gazzale",
+   "grantor": "Zant, et al, Harry W., Trustee",
+   "kind": "O&G Mtg",
+   "inst_date": "3 21 72",
+   "file_date": "6 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. W. Gazzale",
+   "grantor": "Zant, et al, Zona Inchard, Trustee",
+   "kind": "O&G Mtg",
+   "inst_date": "3 21 72",
+   "file_date": "6 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John Zant, et al",
+   "grantor": "Zant, et al, John, Trustee",
+   "kind": "Amended Deed of Trust",
+   "inst_date": "12 26 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruce Key, Trustee, et al",
+   "grantor": "Zant, et al, John, Trustee",
+   "kind": "Amended Deed of Trust",
+   "inst_date": "4 3 73",
+   "file_date": "4 6 73",
+   "file_time": "",
+   "book": "147",
+   "page": "601",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor section Z (Zack/Zant/Zate). Remaining lines blank. Handwriting is hard to read; some kinds of instrument and names are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1645,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

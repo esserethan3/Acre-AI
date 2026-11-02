@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 121,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Embrey, et al, Boley B",
+   "grantor": "Staley Gas Co Inc",
+   "kind": "assign of overriding Royalty",
+   "inst_date": "4 26 83",
+   "file_date": "4 28 83",
+   "file_time": "",
+   "book": "227",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al, Mark",
+   "grantor": "Staley Gas Co Inc",
+   "kind": "assign of overriding Royalty",
+   "inst_date": "4 26 83",
+   "file_date": "4 28 83",
+   "file_time": "",
+   "book": "227",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al, Jodie R",
+   "grantor": "Staley Gas Co Inc",
+   "kind": "assign of O+GL",
+   "inst_date": "4 28 83",
+   "file_date": "4 28 83",
+   "file_time": "",
+   "book": "227",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al, Jodie R",
+   "grantor": "Staley Gas Co Inc",
+   "kind": "Corrected assign of O+GL",
+   "inst_date": "7 13 83",
+   "file_date": "7 14 83",
+   "file_time": "",
+   "book": "229",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al, Jodie R",
+   "grantor": "Staley Gas Co Inc",
+   "kind": "Corrected assign of O+GL",
+   "inst_date": "7 13 83",
+   "file_date": "2 14 83",
+   "file_time": "",
+   "book": "229",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embrey, et al, Jodie R",
+   "grantor": "Staley Gas Co Inc",
+   "kind": "Corrected assign of O+GL",
+   "inst_date": "7 13 83",
+   "file_date": "7 14 83",
+   "file_time": "",
+   "book": "229",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Energy, et al, J. D.",
+   "grantor": "Discovery Operating, Inc",
+   "kind": "Assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "239",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embry, et al, Rayze Ann",
+   "grantor": "Staley Gas Co, Inc",
+   "kind": "assign of O/R",
+   "inst_date": "2 29 84",
+   "file_date": "4 9 84",
+   "file_time": "",
+   "book": "239",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embry, et al, Boley B",
+   "grantor": "Staley Gas Co, Inc",
+   "kind": "assign of O/R",
+   "inst_date": "2 29 84",
+   "file_date": "4 9 84",
+   "file_time": "",
+   "book": "239",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embry, et al, Mark",
+   "grantor": "Staley Gas Co, Inc",
+   "kind": "assign of O/R",
+   "inst_date": "2 29 84",
+   "file_date": "4 9 84",
+   "file_time": "",
+   "book": "239",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Embry, et al, Jodie R",
+   "grantor": "Staley Gas Co, Inc",
+   "kind": "assign of O+GL",
+   "inst_date": "2 29 84",
+   "file_date": "4 9 84",
+   "file_time": "",
+   "book": "239",
+   "page": "133",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas, page 7. Last two lines (Engwall, et al, Carl / Henry Holding Co; Enstar Petroleum Co, et al) are struck through and marked Error, so omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1196,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

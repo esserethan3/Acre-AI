@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 308,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Porter, Mrs E. G.",
+   "grantor": "Urban Renewal Agency, City of Stanton",
+   "kind": "c/c Judgment",
+   "inst_date": "1 26 67",
+   "file_date": "1 26 67",
+   "file_time": "",
+   "book": "105",
+   "page": "36",
+   "remarks": "Lot 4, Blk. 60, O.T. Stanton"
+  },
+  {
+   "grantee": "Powell, Curtis",
+   "grantor": "Veterans' Land Board, State of Texas",
+   "kind": "Deed",
+   "inst_date": "1 30 67",
+   "file_date": "2 2 67",
+   "file_time": "",
+   "book": "105",
+   "page": "81",
+   "remarks": "S 60 ac. of SW/4 Sec. 9, Blk. 37, T-1S; 60 acres"
+  },
+  {
+   "grantee": "Polk, Jim M.",
+   "grantor": "Connally Oil Co. Inc.",
+   "kind": "Assign. O+G Lse.",
+   "inst_date": "2 2 67",
+   "file_date": "3 7 67",
+   "file_time": "",
+   "book": "105",
+   "page": "455",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Polk, Jim M.",
+   "grantor": "Connally Oil Co.",
+   "kind": "Assign. O+G Lse.",
+   "inst_date": "3 1 67",
+   "file_date": "3 7 67",
+   "file_time": "",
+   "book": "105",
+   "page": "459",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Polk, Jim M.",
+   "grantor": "Connally Oil Co.",
+   "kind": "Assign. O+G Lse.",
+   "inst_date": "3 1 67",
+   "file_date": "3 7 67",
+   "file_time": "",
+   "book": "105",
+   "page": "467",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Polk, W. J.",
+   "grantor": "First National Bank, Big Spring, Texas",
+   "kind": "Release",
+   "inst_date": "1 2 67",
+   "file_date": "4 28 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "411",
+   "remarks": "Lot 4 in Blk. 3 of Clardy Add., Stanton, Tex."
+  },
+  {
+   "grantee": "Polk, et ux, Roy",
+   "grantor": "Bobby Joe Gray, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 15 67",
+   "file_date": "5 15 67",
+   "file_time": "",
+   "book": "106",
+   "page": "456",
+   "remarks": "Lot 11, Blk 4, Ridgelea Addit, Stanton"
+  },
+  {
+   "grantee": "Posey, et ux, Albert",
+   "grantor": "C. O. Nalley, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 16 67",
+   "file_date": "6 19 67",
+   "file_time": "",
+   "book": "107",
+   "page": "140",
+   "remarks": "Tract of land in NW/4 of Sec. 36, Blk 35, T-1-N; 2.0 acres"
+  },
+  {
+   "grantee": "Pollock, et al, Millie B.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "9 29 67",
+   "file_date": "10 12 67",
+   "file_time": "",
+   "book": "45",
+   "page": "242",
+   "remarks": "SW/4 Sec. 37, Blk 36, T-2N"
+  },
+  {
+   "grantee": "Pollocks, et al, Willard",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "10 31 67",
+   "file_date": "11 9 67",
+   "file_time": "",
+   "book": "45",
+   "page": "279",
+   "remarks": "SW/4 Sec. 37, Blk. 36, T-2N; NW/4"
+  },
+  {
+   "grantee": "Polk, Jim M.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 1 67",
+   "file_date": "12 7 67",
+   "file_time": "",
+   "book": "110",
+   "page": "187",
+   "remarks": "Sec. 12, Blk. 39, T-1N"
+  },
+  {
+   "grantee": "Polk, Jim M.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, et al, A.C., Trustee",
+   "grantor": "Leonard Brown, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 18 67",
+   "file_date": "1 10 68",
+   "file_time": "",
+   "book": "110",
+   "page": "418",
+   "remarks": "Lots 4, 5, 6, Blk A-13, East Addit. Stanton"
+  },
+  {
+   "grantee": "Powell, et ux, George",
+   "grantor": "The Federal Land Bank of Houston",
+   "kind": "Partial Release",
+   "inst_date": "10 25 67",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pait, et al, Walter H.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign. O+G L.",
+   "inst_date": "2 5 68",
+   "file_date": "3 16 68",
+   "file_time": "",
+   "book": "111",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Polk, et al, Roy",
+   "grantor": "H. G. Counts + Company",
+   "kind": "Release",
+   "inst_date": "2 22 68",
+   "file_date": "4 8 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "515",
+   "remarks": "Lot 11, Blk. 4, Ridgelea Addn., Stanton"
+  },
+  {
+   "grantee": "Powell, et al, W. J.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "347",
+   "remarks": "NE/4 Sec. 43, Blk. 36, T-1N"
+  },
+  {
+   "grantee": "Powell, et al, W. J.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "NE/4 Sec. 43, Blk. 36, T-1N; 160.0 acres"
+  },
+  {
+   "grantee": "Powell, et al, W. J.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Polly, et al, Jack H.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "9 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, et ux, Curtis",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "9 15 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Polk, Jim",
+   "grantor": "Howard H. Parker, et al",
+   "kind": "Assign. of Overriding Roy. Int.",
+   "inst_date": "10 1 68",
+   "file_date": "10 19 68",
+   "file_time": "",
+   "book": "116",
+   "page": "182",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index, Po- surnames. Time of filing columns not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2509,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 174,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henson, et al June Edward + Earl",
+   "grantor": "J. L. Henson",
+   "kind": "Min. D.",
+   "inst_date": "2 22 60",
+   "file_date": "2 22 60",
+   "file_time": "",
+   "book": "81",
+   "page": "379",
+   "remarks": "NE-1/4 Sec. 17 B-36, T-15"
+  },
+  {
+   "grantee": "Henson, F. W.",
+   "grantor": "R. C. Louder, et ux",
+   "kind": "W. D.",
+   "inst_date": "1 20 60",
+   "file_date": "3 8 60",
+   "file_time": "",
+   "book": "81",
+   "page": "462",
+   "remarks": "B-A-27 East addn."
+  },
+  {
+   "grantee": "Henson, et al Jessie Edward",
+   "grantor": "J. L. Henson, Executor",
+   "kind": "M. D.",
+   "inst_date": "6 3 60",
+   "file_date": "6 4 60",
+   "file_time": "",
+   "book": "82",
+   "page": "381",
+   "remarks": "Lot 3, B-H North Stanton"
+  },
+  {
+   "grantee": "Hines, Denton",
+   "grantor": "M. L. Hooner, et ux",
+   "kind": "MMML",
+   "inst_date": "6 20 60",
+   "file_date": "7 1 60",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "198",
+   "remarks": "E 260 ac. of N 1/2 Sec. 15, B-36, T-15"
+  },
+  {
+   "grantee": "Henderson, J. L.",
+   "grantor": "Walter Nichols, et al",
+   "kind": "Declaration of Int.",
+   "inst_date": "3 1 60",
+   "file_date": "9 26 60",
+   "file_time": "",
+   "book": "83",
+   "page": "98",
+   "remarks": "SW 1/4 Sec. 36, B-\"A\" B+C Survey; 60 acres"
+  },
+  {
+   "grantee": "Henderson, J. L.",
+   "grantor": "H. G. Keaton, et al",
+   "kind": "Declaration of Int.",
+   "inst_date": "2 25 60",
+   "file_date": "9 26 60",
+   "file_time": "",
+   "book": "83",
+   "page": "101",
+   "remarks": "SW 1/4 Sec. 36, B-\"A\" B+C Survey; 100 acres"
+  },
+  {
+   "grantee": "Hines, Marvin",
+   "grantor": "George H. Londreth",
+   "kind": "Partial assign.",
+   "inst_date": "8 23 61",
+   "file_date": "9 1 61",
+   "file_time": "",
+   "book": "34",
+   "page": "552",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, Jimmy + Kenneth",
+   "grantor": "Earl + Lulie Henson",
+   "kind": "Min. D.",
+   "inst_date": "10 31 61",
+   "file_date": "11 1 61",
+   "file_time": "",
+   "book": "86",
+   "page": "426",
+   "remarks": "NE-1/4 Sec. 17, B-36, T-15"
+  },
+  {
+   "grantee": "Hines, et al Marvin",
+   "grantor": "H. L. Harrison",
+   "kind": "assign. O+G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Henson, Jimmy",
+   "grantor": "J. L. Henson",
+   "kind": "M. D.",
+   "inst_date": "11 15 61",
+   "file_date": "11 22 61",
+   "file_time": "",
+   "book": "86",
+   "page": "555",
+   "remarks": "NW 1/4 of NE-1/4 Sec. 17, B-36, T-15; 1 acre"
+  }
+ ],
+ "notes": "Page number 61. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. A name on the Henderson line is blacked out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1174,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 100,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Drum, et al, Guy Nell W.",
+   "kind": "Ratification, Oil & Gas Lease",
+   "inst_date": "9 14 81",
+   "file_date": "1 20 82",
+   "file_time": "",
+   "book": "213",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Drury, et al, Irene Gage",
+   "kind": "C/C Appt. of Heirship",
+   "inst_date": "2 12 82",
+   "file_date": "2 15 82",
+   "file_time": "",
+   "book": "214",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gronville Graves",
+   "grantor": "Droll, et al Rev., Larry J., P.O.A.",
+   "kind": "W.D.",
+   "inst_date": "6 29 82",
+   "file_date": "7 7 82",
+   "file_time": "",
+   "book": "218",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Drury, et al, Irene",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "4 5 82",
+   "file_date": "8 9 82",
+   "file_time": "",
+   "book": "219",
+   "page": "146",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph D. O'Neill, Jr., et al",
+   "grantor": "Dragisic, et al, N.C. Trustee",
+   "kind": "Blanket Assign. O.&G.",
+   "inst_date": "11 17 82",
+   "file_date": "1 10 83",
+   "file_time": "",
+   "book": "223",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. J. Manulik, et al",
+   "grantor": "Dragisic, et al, N.C. Co-Indep. Exec.",
+   "kind": "Assign. O.R.",
+   "inst_date": "1 11 82",
+   "file_date": "2 26 83",
+   "file_time": "",
+   "book": "225",
+   "page": "324",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelle A. Ragsdale",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec. + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. Mark Snowdy",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec. + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. Mark Snowdy",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec. + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelle A. Ragsdale",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec. + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. Mark Snowdy",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec. + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelle A. Ragsdale",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec. + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelle A. Ragsdale",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec. + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. Mark Snowdy",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec. + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "3 1 84",
+   "file_date": "2 17 84",
+   "file_time": "",
+   "book": "237",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelle A. Ragsdale",
+   "grantor": "Dragisic, et al, N.C. Co-Ind. Exec.",
+   "kind": "Assign. O/R",
+   "inst_date": "2 27 84",
+   "file_date": "4 5 84",
+   "file_time": "",
+   "book": "239",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. Mark Snowdy",
+   "grantor": "Dragisic, et al, N.C. Co-Indep. Executor + Co-Trustee",
+   "kind": "Assign. O/R",
+   "inst_date": "2 27 84",
+   "file_date": "4 5 84",
+   "file_time": "",
+   "book": "239",
+   "page": "81",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries; many words are uncertain, especially the surnames and given names in the first rows. Page is otherwise blank below the last entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1883,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

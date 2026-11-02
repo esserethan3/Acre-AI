@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 195,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a grantor/grantee entry page. It is an index guide page for surnames beginning M, N, O, P, Q, R, with a subdivision table (Ma-MB p.1, Mc-MD p.3, Me p.5, Mi p.7, Mo p.9, Mu p.11, My p.13, Na/Ne/Ni p.15, No/Nu/Ny p.17, Oa-Oz p.19, O'A-O'Z p.21, Pa p.23, Pe/Ph/Pi p.25, Pl/Po p.27, Pr p.29, Q p.31, Ra p.33, Re/Rh/Ri p.35, Ro/Ru/Ry p.37, Firms M&N&O p.39, Firms P&Q&R p.41). It has no columns for grantor, grantee, kind, dates, book or page, so I transcribed no rows. Handwritten cross-reference entries (name, page): Magee, W. E. 2C; Munn(?), B. C. 2C; Mabee, J. E. 2C; Magnolia Pet Co. 40; Moore, John J. 45; Phillips, J. R. 26A; Pough(?), D. D. et ux 26A; Pierce, C. A. 26A; Reed, Lula Caviness 36A; Robert, Mrs. Dora 38B. Firms M&N&O: Mid-Continent Oil Co. 43 (struck through); Midland Farms Co 39; Magnolia Petr. Co. 36 (with T40 beside it); M. J. Delaney Co. 40. Firms P&Q&R: Phillips Petr. Corp 47; Pure Oil Company 49.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 576,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

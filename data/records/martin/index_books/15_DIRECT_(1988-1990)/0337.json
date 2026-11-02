@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 337,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Snell, F. E.",
+   "surname": "Snell",
+   "given": "F. E.",
+   "grantee": "Joline? Haney?, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Gift Deed",
+   "inst_date": "9 25 90",
+   "file_date": "10 4 90",
+   "book": "323",
+   "page": "349"
+  },
+  {
+   "grantor": "Smith (In Re:), Est. of William Noble, Jr.",
+   "surname": "Smith (In Re:)",
+   "given": "Est. of William Noble, Jr.",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Death + Probate",
+   "inst_date": "9 21 90",
+   "file_date": "11 12 90",
+   "book": "324",
+   "page": "371"
+  },
+  {
+   "grantor": "Smith, William Noble, Jr., 1984 Trust, et al",
+   "surname": "Smith",
+   "given": "William Noble, Jr., 1984 Trust, et al",
+   "grantee": "Virginia Howe Smith, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+G + M. Int.",
+   "inst_date": "1 1 89",
+   "file_date": "11 12 90",
+   "book": "324",
+   "page": "375"
+  },
+  {
+   "grantor": "Smith, Virginia Howe, et al",
+   "surname": "Smith, et al",
+   "given": "Virginia Howe",
+   "grantee": "Virginia Howe Smith, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+G + M. Int.",
+   "inst_date": "1 1 89",
+   "file_date": "11 12 90",
+   "book": "324",
+   "page": "375"
+  },
+  {
+   "grantor": "Snell, Robert B. (In Re: Bonnie M. Cook Butchee, Dec'd)",
+   "surname": "Snell",
+   "given": "Robert B. (In Re: Bonnie M. Cook Butchee, Dec'd)",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid.",
+   "inst_date": "12 10 90",
+   "file_date": "12 11 90",
+   "book": "325",
+   "page": "285"
+  },
+  {
+   "grantor": "Smith, Edith Young, Indiv. + Indep. Exec., et al, et al",
+   "surname": "Smith, et al",
+   "given": "Edith Young, Indiv. + Indep. Exec., et al",
+   "grantee": "Ricky Croasdale",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Corr. Deed",
+   "inst_date": "12 19 90",
+   "file_date": "12 31 90",
+   "book": "325",
+   "page": "795"
+  },
+  {
+   "grantor": "Smith, Estate of John E., et al",
+   "surname": "Smith, et al",
+   "given": "Estate of John E.",
+   "grantee": "Ricky Croasdale",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Corr. Deed",
+   "inst_date": "12 19 90",
+   "file_date": "12 31 90",
+   "book": "325",
+   "page": "795"
+  }
+ ],
+ "notes": "S tab (Sm-/Sn-), third page; the two Smith 324/375 assignments read instrument 1 1 84 and 1 1 89 (1 1 89 kept for both, ? not marked: see image) ; lower rows blank"
+}

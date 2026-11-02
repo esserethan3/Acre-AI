@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 62,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "George Everett Cave",
+   "grantor": "Cave, Fred See",
+   "kind": "W.D.",
+   "inst_date": "3 17 67",
+   "file_date": "7 10 67",
+   "file_time": "",
+   "book": "107",
+   "page": "211",
+   "remarks": "2ac tract out of SE/4 sec 9, BLK-35, T-3N; 2 acres"
+  },
+  {
+   "grantee": "Dwayne Clawson, et al",
+   "grantor": "Cave, et al, George Everett",
+   "kind": "M+M L",
+   "inst_date": "7 20 67",
+   "file_date": "7 24 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "437",
+   "remarks": "2 ac out of SE/4 sec 9, BLK-35, T-3N; 2 acres"
+  },
+  {
+   "grantee": "Connally Oil Co. Inc.",
+   "grantor": "Castles, et al, Mark J.",
+   "kind": "Assign.",
+   "inst_date": "3 31 67",
+   "file_date": "8 4 67",
+   "file_time": "",
+   "book": "107",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry P. Cauer, Trustee, et al",
+   "grantor": "Cauer, et al, Harry P. Trustee for Cass H. Cauer Trust",
+   "kind": "Partial assign. O+G+L",
+   "inst_date": "9 6 67",
+   "file_date": "10 9 67",
+   "file_time": "",
+   "book": "108",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harry P. Cauer, Trustee, et al",
+   "grantor": "Cauer, et al, Harry P. Cauer, Trustee",
+   "kind": "Partial assign. O+G+L",
+   "inst_date": "9 6 67",
+   "file_date": "10 9 67",
+   "file_time": "",
+   "book": "108",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. M. (Van) Greene, et al",
+   "grantor": "Cayton, Karl",
+   "kind": "Roy. Deed",
+   "inst_date": "2 6 68",
+   "file_date": "2 22 68",
+   "file_time": "",
+   "book": "111",
+   "page": "?",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Cassidy, et al, Fred M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "1 17 68",
+   "file_date": "4 3 68",
+   "file_time": "",
+   "book": "112",
+   "page": "93",
+   "remarks": "sec 26, BLK-35, T-1N"
+  },
+  {
+   "grantee": "Paula Sotelo",
+   "grantor": "Cook, et ux, H. M.",
+   "kind": "W.D.",
+   "inst_date": "5 22 67",
+   "file_date": "4 8 68",
+   "file_time": "",
+   "book": "112",
+   "page": "146",
+   "remarks": "Lot 14, Blk 13, O.T. Stanton; Re"
+  },
+  {
+   "grantee": "Isidoro Rodriguez, et al",
+   "grantor": "Cash, et ux, H. M.",
+   "kind": "Rel. V.L.",
+   "inst_date": "5 3 68",
+   "file_date": "5 13 68",
+   "file_time": "",
+   "book": "113",
+   "page": "345",
+   "remarks": "Lots 7+8, Blk A-10, East addn, Stanton"
+  },
+  {
+   "grantee": "Phillips Pet. Co., et al",
+   "grantor": "Cassidy, et al, Fred M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "4 3 68",
+   "file_date": "5 24 68",
+   "file_time": "",
+   "book": "113",
+   "page": "478",
+   "remarks": "SE/4 sec 15, BLK-35, T-1N"
+  },
+  {
+   "grantee": "Cecil Schuelke, Indiv. + agent + atty-in-fact, et al",
+   "grantor": "Cave, et al, O. B.",
+   "kind": "M+M L",
+   "inst_date": "6 3 68",
+   "file_date": "6 6 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "527",
+   "remarks": "W/2 lot 11, lot 12, BLK-6, Park Place addn"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Cassidy, et al, Fred M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "5 6 68",
+   "file_date": "7 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "269",
+   "remarks": "NE/4 sec 22, BLK-35, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Cassidy, et al, Fred M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "4 25 68",
+   "file_date": "7 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "332",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Cassidy, et al, Fred M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "7 11 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "Cassidy, et al, Fred",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 18 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "162",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Caton, et al, Katherine M. Indiv + Exec.",
+   "kind": "OG+M L",
+   "inst_date": "8 29 68",
+   "file_date": "9 10 68",
+   "file_time": "",
+   "book": "115",
+   "page": "238",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph G. Klutts",
+   "grantor": "Cassidy, et al, Fred M.",
+   "kind": "Amend. assign. O+G",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefferson Davis, et al",
+   "grantor": "Cassidy, et al, Fred M.",
+   "kind": "Assign.",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aureliano H. Garza, et ux",
+   "grantor": "Casey, et al, K. H.",
+   "kind": "W.D.",
+   "inst_date": "7 12 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "33",
+   "remarks": "Lots 1,2,3,11+12, BLK A-10, East addn, Stanton"
+  },
+  {
+   "grantee": "Aureliano H. Garza, et ux",
+   "grantor": "Casey, et al, H. L.",
+   "kind": "W.D.",
+   "inst_date": "7 12 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "33",
+   "remarks": "Lots 1,2,3,11+12, BLK A-10, East addn, Stanton"
+  }
+ ],
+ "notes": "Page 43, Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index No. 14). Grantor surnames Ca-. Columns for filing hour/min are not used. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2374,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

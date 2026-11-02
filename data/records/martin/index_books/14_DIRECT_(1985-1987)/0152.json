@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 152,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Xien Co.",
+   "grantor": "Goldin, Grace",
+   "kind": "O G & M X",
+   "inst_date": "11 16 84",
+   "file_date": "1 28 85",
+   "file_time": "",
+   "book": "251",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carrie R. Hope",
+   "grantor": "Goff, Dorothy L. Clark",
+   "kind": "Corr. Gen. W.D.",
+   "inst_date": "6 5 85",
+   "file_date": "6 11 85",
+   "file_time": "",
+   "book": "257",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HOC, Ltd; etal",
+   "grantor": "Golding, etal, Ben A-I-F",
+   "kind": "Assign. O&G L",
+   "inst_date": "12 4 84",
+   "file_date": "7 10 85",
+   "file_time": "",
+   "book": "259",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dirk Dieterich, etal",
+   "grantor": "Goff, Dewitt C. aka D. C. Goff, etal",
+   "kind": "Deed",
+   "inst_date": "7 1 85",
+   "file_date": "8 7 85",
+   "file_time": "",
+   "book": "260",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HOC, Ltd, LP, etal",
+   "grantor": "Golding, etal, Ben A-I-F",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 85",
+   "file_date": "10 10 85",
+   "file_time": "",
+   "book": "263",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R Z Strauss, etal",
+   "grantor": "Gonzales, etal, Juan",
+   "kind": "M&M X",
+   "inst_date": "2 25 86",
+   "file_date": "2 28 86",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walko Energy Inc, etal",
+   "grantor": "Goeppenger, etal, Edward Jr.",
+   "kind": "Mineral Oper. Agmt",
+   "inst_date": "12 1 85",
+   "file_date": "4 7 86",
+   "file_time": "",
+   "book": "271",
+   "page": "710",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "NWA/21-1582, Ltd, etal",
+   "grantor": "Golding, etal, Ben Agent A-I-F",
+   "kind": "Correction Assign. O&G L",
+   "inst_date": "12 4 84",
+   "file_date": "4 10 86",
+   "file_time": "",
+   "book": "271",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. F. Campbell, etux",
+   "grantor": "Goin, etal, Martha W. A-I-F",
+   "kind": "Rel. of Lease",
+   "inst_date": "12 8 86",
+   "file_date": "1 30 87",
+   "file_time": "",
+   "book": "281",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corporation, etal",
+   "grantor": "Goin, etal, Martha W. A-I-F",
+   "kind": "Rel. of Lease",
+   "inst_date": "6 17 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "286",
+   "page": "748",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manuel Hernandez, etal",
+   "grantor": "Gonzales, etal, Dora",
+   "kind": "W.D.",
+   "inst_date": "8 10 87",
+   "file_date": "8 11 87",
+   "file_time": "",
+   "book": "287",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manuel Hernandez, etal",
+   "grantor": "Gonzales, etal, Louis M. Jr.",
+   "kind": "W.D.",
+   "inst_date": "8 10 87",
+   "file_date": "8 11 87",
+   "file_time": "",
+   "book": "287",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp.",
+   "grantor": "Goldman, M.D., Leonard",
+   "kind": "Assign. Int. in Oil Lse.",
+   "inst_date": "7 1 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kitty Goldschmidt, trustee, etal",
+   "grantor": "Goldschmidt, etal Kitty Trustee & Exec.",
+   "kind": "Indenture",
+   "inst_date": "6 29 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kitty Goldschmidt, trustee, etal",
+   "grantor": "Goldschmidt, etal Est. of Frank Dec'd",
+   "kind": "Indenture",
+   "inst_date": "6 29 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Melvin E. George, etal",
+   "grantor": "Gonzales, Rosa aka Rosa Behrezt, etal",
+   "kind": "Agree.",
+   "inst_date": "6 16 87",
+   "file_date": "11 23 87",
+   "file_time": "",
+   "book": "290",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners LP",
+   "grantor": "Godfrey, etal, Jane",
+   "kind": "Assign. & Conveyance",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners LP",
+   "grantor": "Godfrey, etal, Joseph E.",
+   "kind": "Assign. & Conveyance",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles Golden, Jr, etal",
+   "grantor": "Golden, etal, Charles Jr.",
+   "kind": "Assign. & Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "114",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas. Grantors starting with Go-. Handwritten; many readings uncertain. The 'Description of Land' column holds 'See Record' and is recorded in remarks. No filing times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2081,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017VXVmaj6pb2gcCaUGXDtoJ"
+ },
+ "read": "2026-10-15 04:54"
+}

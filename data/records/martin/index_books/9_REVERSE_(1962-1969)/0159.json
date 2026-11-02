@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 159,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gruss, et al Caroline, Trustee for Evelyn Rebecca Gruss",
+   "grantor": "Joseph S. Gruss",
+   "kind": "Assigned",
+   "inst_date": "3 1 67",
+   "file_date": "4 25 67",
+   "file_time": "",
+   "book": "106",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Evelyn Rebecca Gruss by Trustees",
+   "grantor": "Joseph S. Gruss",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "4 25 67",
+   "file_time": "",
+   "book": "106",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Joseph, Trustee for Martin D. Gruss",
+   "grantor": "Joseph S. Gruss",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "4 25 67",
+   "file_time": "",
+   "book": "106",
+   "page": "277",
+   "remarks": "SE/4 of Sec. 8, Blk. 36, T-1-S, T&P Ry. Sur."
+  },
+  {
+   "grantee": "Gruss, et al Benjamin, Trustee for Martin D. Gruss",
+   "grantor": "Joseph S. Gruss",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "4 25 67",
+   "file_time": "",
+   "book": "106",
+   "page": "277",
+   "remarks": "SE/4 of Sec. 8, Blk. 36, T-1-S, T&P Ry. Sur."
+  },
+  {
+   "grantee": "Gruss, et al Martin D. by Trustees",
+   "grantor": "Joseph S. Gruss",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "4 25 67",
+   "file_time": "",
+   "book": "106",
+   "page": "277",
+   "remarks": "SE/4 of Sec. 8, Blk. 36, T-1-S, T&P Ry. Sur."
+  },
+  {
+   "grantee": "Gruss, et al Carolyn, Trustee for Martin D. Gruss",
+   "grantor": "Joseph S. Gruss",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "4 25 67",
+   "file_time": "",
+   "book": "106",
+   "page": "280",
+   "remarks": "SE/4 of Sec. 8, Blk. 36, T-1-S, T&P Ry. Sur."
+  },
+  {
+   "grantee": "Gruss, et al Benjamin, Trustee for Martin D. Gruss",
+   "grantor": "Joseph S. Gruss",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "4 25 67",
+   "file_time": "",
+   "book": "106",
+   "page": "280",
+   "remarks": "SE/4 of Sec. 8, Blk. 36, T-1-S, T&P Ry. Sur."
+  },
+  {
+   "grantee": "Gruss, et al Martin D. by Trustees",
+   "grantor": "Joseph S. Gruss",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "4 25 67",
+   "file_time": "",
+   "book": "106",
+   "page": "280",
+   "remarks": "SE/4 of Sec. 8, Blk. 36, T-1-S, T&P Ry. Sur."
+  },
+  {
+   "grantee": "Grothe, A. J.",
+   "grantor": "A. D. Brown",
+   "kind": "W.D.",
+   "inst_date": "6 28 68",
+   "file_date": "7 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, A. J.",
+   "grantor": "A. D. Brown",
+   "kind": "W.D.",
+   "inst_date": "7 8 68",
+   "file_date": "7 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "385",
+   "remarks": "Lots 5, 6, 7 Blk. 13, Parmley Addn, Ackerly"
+  },
+  {
+   "grantee": "Gruss, et al Caroline, Trustee",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "11 7 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Evelyn R. by Trustees",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "11 7 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Benjamin, Trustee",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "11 7 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Martin D. by Trustees",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "11 7 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Joseph, Trustee",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "11 7 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Benjamin, Trustee",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "11 7 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Martin D. by Trustees",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "11 7 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al Caroline, Trustee",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "11 7 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "2",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 47. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres (blank). Description placed in remarks. Grantee given names are multi-line; the 'for ...' beneficiary text is included.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2120,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

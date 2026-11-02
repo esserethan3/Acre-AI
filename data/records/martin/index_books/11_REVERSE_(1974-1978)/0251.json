@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 251,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mackris, etal, Maurice A., Trust (by Trustee)",
+   "grantor": "Maurice A. Mackris",
+   "kind": "R/D.",
+   "inst_date": "7 22 77",
+   "file_date": "7 27 77",
+   "file_time": "",
+   "book": "174",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mackris, etal, Maurice A., Trustee (by Trustee)",
+   "grantor": "Maurice A Mackris",
+   "kind": "R.D.",
+   "inst_date": "7 22 77",
+   "file_date": "7 27 77",
+   "file_time": "",
+   "book": "174",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mackris, etal, Maurice A., Trust (by Trustee)",
+   "grantor": "Maurice A. Mackris",
+   "kind": "R.D.",
+   "inst_date": "7 28 77",
+   "file_date": "7 27 77",
+   "file_time": "",
+   "book": "174",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maggard, etal, Rev. L.D., Trustee",
+   "grantor": "Lone Pilgrim Primitive Baptist Church (by Trustees, etal)",
+   "kind": "W.D.",
+   "inst_date": "8 16 77",
+   "file_date": "8 19 77",
+   "file_time": "",
+   "book": "175",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, etal, G.I., Jr.",
+   "grantor": "G.I. Madison, Sr.",
+   "kind": "Release",
+   "inst_date": "10 5 77",
+   "file_date": "10 5 77",
+   "file_time": "",
+   "book": "175",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, etal, Doris C.",
+   "grantor": "G.I. Madison, Sr.",
+   "kind": "Release",
+   "inst_date": "10 5 77",
+   "file_date": "10 5 77",
+   "file_time": "",
+   "book": "175",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madry, Martha",
+   "grantor": "Sam Wilkerson, etux",
+   "kind": "W.D.",
+   "inst_date": "1 9 78",
+   "file_date": "2 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mailand, etal, Wallace M.",
+   "grantor": "Wallace M. Mailand",
+   "kind": "Assign. O/R.",
+   "inst_date": "4 12 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mailand, etal, Mary Ellen",
+   "grantor": "Wallace M. Mailand",
+   "kind": "Assign. O/R.",
+   "inst_date": "4 12 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, etux, Dick R.",
+   "grantor": "Brenda Bizzell Wells, etvir",
+   "kind": "W.D.",
+   "inst_date": "7 20 78",
+   "file_date": "8 25 78",
+   "file_time": "",
+   "book": "180",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, G.I.",
+   "grantor": "Lula Mae Dale, Indiv. + Indiv. Exec., etal (co-Trustee)",
+   "kind": "W.D.",
+   "inst_date": "8 28 78",
+   "file_date": "9 29 78",
+   "file_time": "",
+   "book": "181",
+   "page": "278",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MacDonald, Diana Davidson",
+   "grantor": "James Lee DeLoach, Trustee",
+   "kind": "Deed",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "510",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 17. Columns are Grantee (surname, given name), Grantor, Description of Land, No. of Acres, Kind of Instrument, dates, Book, Page. No hour/min columns. Description column holds 'See Record', put under remarks. Handwriting is difficult, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1376,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

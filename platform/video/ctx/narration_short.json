@@ -1,0 +1,508 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "title": "Acre AI: Central Texas in four minutes",
+ "chapters": 4,
+ "warm": [
+  "Lampasas|20598-010-000-00",
+  "Bell|532672",
+  "Burnet|B0929-0000-00013-000",
+  "Kimble|19353",
+  "Gillespie|A0511-0023-000000-00"
+ ],
+ "start": "#/home",
+ "order": {
+  "short": [
+   "s_open",
+   "s_records",
+   "s_region",
+   "s_tract",
+   "s_tour",
+   "s_close"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s_open",
+   "band": "Acre AI \u00b7 Central Texas",
+   "lines": [
+    {
+     "cap": "Acre AI, recorded live: land for subdivision, tracts of 2,500 acres and more, in eighteen Central Texas counties, from the public record.",
+     "say": "Acre A I, recorded live: land for subdivision, tracts of two thousand five hundred acres and more, in eighteen Central Texas counties, from the public record.",
+     "do": [
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Land for subdivision: tracts of 2,500 acres and more in eighteen Central Texas counties</h1>\n<div class=\"flow\"><span>Records: all 254 counties</span><span>The region</span><span>Search</span><span>Three walkthroughs</span><span>Every county</span><span>Compare and monitor</span><span>Memos and exports</span><span>Limits</span></div>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
+      }
+     ]
+    },
+    {
+     "cap": "No scores and no recommendations: facts with their sources. Oil, gas and mineral rights are outside this film.",
+     "say": "No scores and no recommendations: facts with their sources. Oil, gas and mineral rights are outside this film."
+    }
+   ]
+  },
+  {
+   "id": "s_records",
+   "chapter": [
+    1,
+    "County records",
+    "All 254 Texas counties, back to sovereignty: in progress"
+   ],
+   "tag": [
+    "THE ACQUISITION \u00b7 IN PROGRESS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Acre AI is acquiring the official public records of all 254 Texas counties, back to sovereignty for each county.",
+     "say": "Acre A I is acquiring the official public records of all two hundred fifty-four Texas counties, back to sovereignty for each county.",
+     "do": [
+      {
+       "card": null
+      },
+      {
+       "go": "#/home",
+       "wait": ".present-records"
+      },
+      {
+       "scroll": ".present-records",
+       "off": 260
+      },
+      {
+       "hl": ".present-records"
+      }
+     ]
+    },
+    {
+     "cap": "The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county.",
+     "say": "The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county."
+    },
+    {
+     "cap": "What each clerk can deliver varies, and the eighteen counties in this film are not in the records desk yet.",
+     "say": "What each clerk can deliver varies, and the eighteen counties in this film are not in the records desk yet."
+    }
+   ]
+  },
+  {
+   "id": "s_region",
+   "chapter": [
+    2,
+    "The region and the search",
+    "Eighteen counties; tracts of 2,500 acres and more"
+   ],
+   "tag": [
+    "LIVE \u00b7 CENSUS TIGER \u00b7 STRATMAP 2026",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Eighteen counties on the Census Bureau's boundaries, and seven tracts of 2,500 acres or more, one in each county that has one, chosen by facts alone.",
+     "say": "Eighteen counties on the Census Bureau's boundaries, and seven tracts of two thousand five hundred acres or more, one in each county that has one, chosen by facts alone.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/map",
+       "wait": "#regionMap canvas"
+      },
+      {
+       "zz": 2.5
+      }
+     ],
+     "then": [
+      {
+       "hl": "#regionMap"
+      }
+     ]
+    },
+    {
+     "cap": "The other eleven counties have no tract that large, or only ones that carry subjects this film leaves out; the table names each.",
+     "say": "The other eleven counties have no tract that large, or only ones that carry subjects this film leaves out; the table names each.",
+     "then": [
+      {
+       "scroll": ".card|2,500+ ac tracts",
+       "off": 120
+      },
+      {
+       "hl": ".card|2,500+ ac tracts"
+      }
+     ]
+    },
+    {
+     "cap": "Each point is tested against the county lines; all seven fall inside the county the appraisal district names.",
+     "say": "Each point is tested against the county lines; all seven fall inside the county the appraisal district names.",
+     "then": [
+      {
+       "scroll": ".card|County check",
+       "off": 120
+      },
+      {
+       "hl": ".card|County check"
+      }
+     ]
+    },
+    {
+     "cap": "Ask for a residential subdivision of 2,500 acres or more in those counties, and 17 tracts meet it: listed by county and size, never ranked.",
+     "say": "Ask for a residential subdivision of two thousand five hundred acres or more in those counties, and seventeen tracts meet it: listed by county and size, never ranked.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/search/residential%20subdivision%20of%202%2C500%20acres%20or%20more%20in%20Erath%2C%20Comanche%2C%20Hamilton%2C%20Mills%2C%20San%20Saba%2C%20Brown%2C%20McCulloch%2C%20Mason%2C%20Menard%2C%20Kimble%2C%20Kerr%2C%20Kendall%2C%20Lampasas%2C%20Burnet%2C%20Blanco%2C%20Bell%2C%20Llano%20and%20Gillespie%20counties",
+       "wait": "#factRows table",
+       "t": 300
+      }
+     ],
+     "then": [
+      {
+       "hl": ".funnel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_tract",
+   "chapter": [
+    3,
+    "One tract",
+    "Lampasas County \u00b7 inside a public water service area"
+   ],
+   "tag": [
+    "LIVE \u00b7 LAMPASAS COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "One of them, in Lampasas County, unincorporated: 3,441 acres on the roll, measured on its own outline.",
+     "say": "One of them, in Lampasas County, unincorporated: three thousand four hundred forty-one acres on the roll, measured on its own outline.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Lampasas/20598-010-000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "zz": 0.6
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      },
+      {
+       "at": 4.5,
+       "scroll": "#aerialCard",
+       "off": 70
+      },
+      {
+       "hl": "#aerialCard"
+      }
+     ]
+    },
+    {
+     "cap": "Floodplain, wetlands, grade and corridors taken out leave 3,377.5 net developable acres, before setbacks or streets.",
+     "say": "Floodplain, wetlands, grade and corridors taken out leave three thousand three hundred seventy-seven point five net developable acres, before setbacks or streets.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      },
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "Frontage: 16,389 feet on FM 580 and 1,344 feet on County Road 1139, mapped beside the boundary. Legal access is the title company's question.",
+     "say": "Frontage: sixteen thousand three hundred eighty-nine feet on Farm to Market Road five eighty and one thousand three hundred forty-four feet on County Road eleven thirty-nine, mapped beside the boundary. Legal access is the title company's question.",
+     "then": [
+      {
+       "hl": "#geomBody li|road frontage"
+      }
+     ]
+    },
+    {
+     "cap": "The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.",
+     "say": "The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Water: inside Corix Utilities Texas Inc's service area, which is an obligation to serve the area, not a commitment to this tract; the Trinity aquifer underneath.",
+     "say": "Water: inside Corix Utilities Texas Inc's service area, which is an obligation to serve the area, not a commitment to this tract; the Trinity aquifer underneath.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
+     "say": "The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/records/tract/Lampasas/20598-010-000-00/water",
+       "wait": "#wtTiles",
+       "t": 300
+      },
+      {
+       "zz": 1.2
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wtTiles"
+      }
+     ]
+    },
+    {
+     "cap": "Back on the page: power and internet, schools and services, market and values, lot arithmetic and the entitlement timeline.",
+     "say": "Back on the page: power and internet, schools and services, market and values, lot arithmetic and the entitlement timeline.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Lampasas/20598-010-000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "at": 3,
+       "scroll": "#lotCard",
+       "off": 70
+      },
+      {
+       "hl": "#lotCard"
+      }
+     ]
+    },
+    {
+     "cap": "And a fact memo that writes it all down, with no score and no recommendation in it.",
+     "say": "And a fact memo that writes it all down, with no score and no recommendation in it.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "top": 1
+      }
+     ],
+     "then": [
+      {
+       "hl": "#btnReport"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_tour",
+   "chapter": [
+    4,
+    "Every county",
+    "The same page for each of the seven"
+   ],
+   "tag": [
+    "LIVE \u00b7 CENTRAL TEXAS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The same page for every tract. Bell: 4,219 acres, unincorporated.",
+     "say": "The same page for every tract. Bell: four thousand two hundred nineteen acres, unincorporated.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Bell/532672",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "Burnet: 3,882 acres, unincorporated.",
+     "say": "Burnet: three thousand eight hundred eighty-two acres, unincorporated.",
+     "do": [
+      {
+       "go": "#/site/Burnet/B0929-0000-00013-000",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "Kimble: 3,723 acres, unincorporated.",
+     "say": "Kimble: three thousand seven hundred twenty-three acres, unincorporated.",
+     "do": [
+      {
+       "go": "#/site/Kimble/19353",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "Gillespie: 3,114 acres, unincorporated.",
+     "say": "Gillespie: three thousand one hundred fourteen acres, unincorporated.",
+     "do": [
+      {
+       "go": "#/site/Gillespie/A0511-0023-000000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": ".hero"
+      }
+     ]
+    },
+    {
+     "cap": "Compare puts any of them side by side, fact for fact, with no ranking.",
+     "say": "Compare puts any of them side by side, fact for fact, with no ranking.",
+     "do": [
+      {
+       "js": "localStorage.setItem('acre.compare', \"[{\\\"county\\\": \\\"Lampasas\\\", \\\"apn\\\": \\\"20598-010-000-00\\\"}, {\\\"county\\\": \\\"Bell\\\", \\\"apn\\\": \\\"532672\\\"}, {\\\"county\\\": \\\"Gillespie\\\", \\\"apn\\\": \\\"A0511-0023-000000-00\\\"}]\")"
+      },
+      {
+       "go": "#/compare",
+       "wait": "#view table",
+       "t": 300
+      }
+     ],
+     "then": [
+      {
+       "hl": "#view table"
+      }
+     ]
+    },
+    {
+     "cap": "And all seven side by side in one project, ready to export with a fact memo for each.",
+     "say": "And all seven side by side in one project, ready to export with a fact memo for each.",
+     "do": [
+      {
+       "go": "#/project/1",
+       "wait": "#presentSites",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": "#presentSites"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_close",
+   "band": "Close",
+   "lines": [
+    {
+     "cap": "Every figure with its source; every gap named. Title, survey, access and the providers' answers are still to come on every tract.",
+     "say": "Every figure with its source; every gap named. Title, survey, access and the providers' answers are still to come on every tract.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 WHAT THIS IS, AND IS NOT</div><div class=\"rule\" style=\"margin-top:22px\"></div>\n<h1 style=\"font-size:38px;margin:14px 0 18px\">A screen of the public record, with every source named</h1>\n<div class=\"cols\">\n <div class=\"col\"><b>Shown</b><ul><li>Each tract measured on the appraisal district's drawn outline against FEMA, NWI, USGS, HIFLD, TxDOT, PUC and TWDB layers.</li><li>An evidence checklist of statuses, and drafts of the letters that get answers.</li></ul></div>\n <div class=\"col u\"><b>Still open on every tract</b><ul><li>Title, survey, legal access, will-serve letters, permits and the engineering studies.</li><li>The county's official records, until its acquisition is complete.</li></ul></div>\n <div class=\"col n\"><b>Not claimed</b><ul><li>No score, rank or recommendation; no feasibility finding; no clean-title claim.</li><li>Oil, gas and mineral rights are outside this demonstration.</li></ul></div>\n</div>"
+      }
+     ]
+    },
+    {
+     "cap": "Eighteen counties today; all 254, back to sovereignty, as the county records arrive.",
+     "say": "Eighteen counties today; all two hundred fifty-four back to sovereignty, as the county records arrive.",
+     "do": [
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Eighteen counties today. All 254, from sovereignty, as the records arrive.</h1>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

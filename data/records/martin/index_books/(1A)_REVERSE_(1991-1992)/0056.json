@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 56,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Daniel, et al, Stephen W.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "11 1 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, et al, Stephen W.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem of Op Agree",
+   "inst_date": "10 4 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dale, et al, Frank",
+   "grantor": "LaWayne E. Jones, et al",
+   "kind": "Mem. Pritchp Agree & PA",
+   "inst_date": "5 8 92",
+   "file_date": "7 29 92",
+   "file_time": "",
+   "book": "20",
+   "page": "386",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61 of Reverse General Index to Official Public Records, Martin County, Texas. Only three lines are filled in; the rest are blank. The Description of Land column reads 'See Record' on line 1, with ditto marks on lines 2 and 3. The Acres/Lot/Blk column is blank. The kind of instrument on line 3 is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 439,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

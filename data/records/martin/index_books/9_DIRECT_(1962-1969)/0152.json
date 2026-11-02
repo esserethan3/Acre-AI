@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 152,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "Fryar, Clarence",
+   "kind": "O,G+M L",
+   "inst_date": "10 24 68",
+   "file_date": "11 25 68",
+   "file_time": "",
+   "book": "117",
+   "page": "143",
+   "remarks": "SE/4 sec 22, Blk-35, T-2N; 161.9 acres"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 21 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "297",
+   "remarks": "E/4 of N/2 sec 1, Blk-38, T-2N"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 29 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 29 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "336",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 29 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "338",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 29 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 25 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 25 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "344",
+   "remarks": "W 3/4 of N/2 sec 1, Blk-38, T-2N"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 25 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "345",
+   "remarks": "E/4 of N/2 sec 1, Blk-38, T-2N"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 25 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 68",
+   "file_date": "12 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "358",
+   "remarks": "E/2, sec 139, Blk-A, Mary a. Curtis O.G."
+  },
+  {
+   "grantee": "Mobil Oil Corp.",
+   "grantor": "Fraser, J.a.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 12 68",
+   "file_date": "12 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "359",
+   "remarks": "SE/4, sec 138, Blk A, Mary a. Curtis O.G."
+  }
+ ],
+ "notes": "Page number 27 handwritten top left. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include No. of Acres and Description of Land. Grantor of first row reads 'Fryar, et ux, Clarence' (uncertain). No time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1677,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

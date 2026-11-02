@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 197,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pearson, Deceased, Bruce T.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "1 16 91",
+   "file_date": "1 23 91",
+   "file_time": "",
+   "book": "1",
+   "page": "769",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickett, et al, Substitute Trustee, Ray",
+   "grantor": "Bluebonnet Savings Bank FSB",
+   "kind": "Removal of Notes & Appt Sub. Trustee",
+   "inst_date": "1 29 91",
+   "file_date": "2 4 91",
+   "file_time": "",
+   "book": "2",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickett, et al, Substitute Trustee, Ray",
+   "grantor": "Jim Walter Homes, Inc.",
+   "kind": "Appt of Sub. Trustee",
+   "inst_date": "3 25 91",
+   "file_date": "6 4 91",
+   "file_time": "",
+   "book": "6",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pearce, et al, Bradford Glenn",
+   "grantor": "Berkley Ann Nichols, etal",
+   "kind": "Premuptial Agreement",
+   "inst_date": "8 12 91",
+   "file_date": "8 27 91",
+   "file_time": "",
+   "book": "9",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickett, Ray",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "9 22 83",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "659",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Columns include Description of Land, No. of Acres or Lot or Blk (all blank except 'See Record' in description). No hour/min columns. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 644,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

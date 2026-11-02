@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 100,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goeppinger Family Trust dated Dec. 28, 1967, et al, E.G.",
+   "grantor": "Henry Petroleum Corp. et al",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "1 8 91",
+   "file_time": "",
+   "book": "1",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppingers, et al, Edward, Trustee",
+   "grantor": "Henry Petroleum Corp. et al",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "1 8 91",
+   "file_time": "",
+   "book": "1",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger Family Trust dated December 28, 1967, et al, E.G.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 22 91",
+   "file_date": "10 23 91",
+   "file_time": "",
+   "book": "11",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger, et al, Edward, Trustee",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 22 91",
+   "file_date": "10 23 91",
+   "file_time": "",
+   "book": "11",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger Family Trust dated December 28, 1967, et al, E.G.",
+   "grantor": "Henry Petroleum Corp. et al",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "12 5 91",
+   "file_time": "",
+   "book": "12",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger, et al, Edward, Trustee",
+   "grantor": "Henry Petroleum Corp. et al",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "12 5 91",
+   "file_time": "",
+   "book": "12",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger, et al, Edward, Trustee",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 18 91",
+   "file_date": "1 17 92",
+   "file_time": "",
+   "book": "13",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger Family Trust, et al, E.G.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 18 91",
+   "file_date": "1 17 92",
+   "file_time": "",
+   "book": "13",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger, et al, Edward, Trustee",
+   "grantor": "Henry Petroleum Corp. et al",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "3 2 92",
+   "file_time": "",
+   "book": "15",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger Family Trust dated 12-28-67, et al, the E.G.",
+   "grantor": "Henry Petroleum Corp. et al",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "4 2 90",
+   "file_date": "3 2 92",
+   "file_time": "",
+   "book": "15",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goldman, et al, Babette, Trustees",
+   "grantor": "Patricia Ann Schaen, Trustee, et al",
+   "kind": "Assign",
+   "inst_date": "7 1 92",
+   "file_date": "8 21 92",
+   "file_time": "",
+   "book": "21",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Golden Trust No. 2, et al",
+   "grantor": "Ameritrust Texas, N.A., Trst, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "9 9 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, Omar O.",
+   "grantor": "Zaragosa H. Gonzales, et ux",
+   "kind": "Life Min. Deed",
+   "inst_date": "11 3 92",
+   "file_date": "11 3 92",
+   "file_time": "",
+   "book": "23",
+   "page": "408",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee index. Columns include description of land and acres, which are blank or 'See Record'. Remainder of page is blank. Punch-hole marks along the left edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1546,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 386,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Toombs, Deverl",
+   "grantor": "H. H. Toombs",
+   "kind": "Power of attorney",
+   "inst_date": "6 26 58",
+   "file_date": "1 31 61",
+   "file_time": "",
+   "book": "83",
+   "page": "523",
+   "remarks": "All property"
+  },
+  {
+   "grantee": "Toombs, H. H.",
+   "grantor": "Willis Justice, et al",
+   "kind": "Deed",
+   "inst_date": "11 3 54",
+   "file_date": "1 31 61",
+   "file_time": "",
+   "book": "83",
+   "page": "526",
+   "remarks": "All property"
+  },
+  {
+   "grantee": "Tomlin, et al, Ross E.",
+   "grantor": "J. F. Epley, et al",
+   "kind": "W.D.",
+   "inst_date": "12 16 60",
+   "file_date": "2 1 61",
+   "file_time": "",
+   "book": "83",
+   "page": "556",
+   "remarks": "S/2 Sur. 44, B-36, T-2N, Labor 11, League 263; 322.5 acres"
+  },
+  {
+   "grantee": "Townsend, et ux, W. S.",
+   "grantor": "American Trading & Prod Co",
+   "kind": "Rel O&G",
+   "inst_date": "2 8 61",
+   "file_date": "2 17 61",
+   "file_time": "",
+   "book": "33",
+   "page": "318",
+   "remarks": "Kent Co. sch. land; 1721 acres"
+  },
+  {
+   "grantee": "Tom, Jim",
+   "grantor": "Edmund Tom, et ux",
+   "kind": "Deed",
+   "inst_date": "2 24 61",
+   "file_date": "3 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom, Edmund",
+   "grantor": "Jim Tom, et ux",
+   "kind": "Deed",
+   "inst_date": "2 24 61",
+   "file_date": "3 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "370",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 35, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames T (Toombs, Tomlin, Townsend, Tom). Rest of page blank. No filing time column on this page. Acres/lot column has the values noted in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 702,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

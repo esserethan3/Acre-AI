@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 10,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Laurance H. Armour, Jr., etal, Jr.",
+   "grantor": "Armour, Laurance H., Jr.",
+   "kind": "Min D",
+   "inst_date": "11 10 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laurance H. Armour, Jr., etal, Jr.",
+   "grantor": "Armour, Laurance H., Jr.",
+   "kind": "Min D",
+   "inst_date": "11 10 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laurance H. Armour, Jr., etal, Jr.",
+   "grantor": "Armour, Laurance H., Jr.",
+   "kind": "Min D",
+   "inst_date": "11 10 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co",
+   "grantor": "Armstrong, etal Est of J M By Exec.",
+   "kind": "O+G L",
+   "inst_date": "10 15 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Armstrong, etal, James Galbraith, Ind. Exec.",
+   "kind": "O+G L",
+   "inst_date": "10 15 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Armstrong, etal Est of J M By Exec.",
+   "kind": "O+G L",
+   "inst_date": "10 15 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Armstrong, etal, James Galbraith, Ind. Exec.",
+   "kind": "O+G L",
+   "inst_date": "10 15 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Armstrong, etal Est of J M Exec.",
+   "kind": "O+G L",
+   "inst_date": "10 15 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Armstrong, etal, James Galbraith, Ind. Exec.",
+   "kind": "O+G L",
+   "inst_date": "10 15 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowell T. Warren, etux",
+   "grantor": "Wry, etal, J. A., b-2-7",
+   "kind": "Rel. Mining Lease",
+   "inst_date": "12 10 81",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Addie L. Jeffcoat, etal",
+   "grantor": "Wry, etal, J. A., b-2-7",
+   "kind": "Rel. Mining Lease",
+   "inst_date": "12 10 81",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Armstrong, etal, James Galbraith, Ind. Exec.",
+   "kind": "O+G L",
+   "inst_date": "10 15 81",
+   "file_date": "12 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Armstrong, etal Est of J M",
+   "kind": "O+G L",
+   "inst_date": "10 15 81",
+   "file_date": "12 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "783",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 7 at top left. Handwritten; some names uncertain (e.g. Wry/Cary, Armstrong). No file time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1449,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

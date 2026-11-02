@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 8,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Humble Oil Co.",
+   "grantor": "Angel, J.W. et ux",
+   "kind": "Change Deposit",
+   "inst_date": "1 23 47",
+   "file_date": "4 5 47",
+   "file_time": "",
+   "book": "12",
+   "page": "533-534",
+   "remarks": "SW/4 Sec 10, & SE/4 Sec 9 - Blk 37 Twp 1S"
+  },
+  {
+   "grantee": "John M. Fitzgerald",
+   "grantor": "Amicable Life Ins. Co",
+   "kind": "Subor.",
+   "inst_date": "3 18 47",
+   "file_date": "4 28 47",
+   "file_time": "",
+   "book": "52",
+   "page": "586-9",
+   "remarks": "NE/4 Sec 17 - Blk 36 Twp 2-N"
+  },
+  {
+   "grantee": "J. B. Abbott",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "5 1 47",
+   "file_date": "5 9 47",
+   "file_time": "",
+   "book": "52",
+   "page": "603-4",
+   "remarks": "240a. NE/2 + N1/2 of NW/4 Sec. 47 Blk 35, T-1-N abst #64"
+  },
+  {
+   "grantee": "B. J. Daniels",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "5 20 47",
+   "file_date": "6 6 47",
+   "file_time": "",
+   "book": "12",
+   "page": "586-7",
+   "remarks": "W/2 of SE/4 Sec 27, Blk. 35, Twp 1-N T+P Ry Co Sur."
+  },
+  {
+   "grantee": "B. J. Daniels",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "5 20 47",
+   "file_date": "6 6 47",
+   "file_time": "",
+   "book": "12",
+   "page": "586",
+   "remarks": "NE/4 Sec 29, Blk 35, Twp 1N T+P Ry Co. Sur."
+  },
+  {
+   "grantee": "Foster, Burr & McAlpine",
+   "grantor": "American Republics Corp.",
+   "kind": "Rel. O.&G.L.",
+   "inst_date": "5 29 47",
+   "file_date": "6 16 47",
+   "file_time": "",
+   "book": "12",
+   "page": "595",
+   "remarks": "W/2 Sec. 41, Blk 35, Twp 1N, T+P Ry Co - 320 acres"
+  },
+  {
+   "grantee": "J. D. Wright",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "6 23 47",
+   "file_date": "6 28 47",
+   "file_time": "",
+   "book": "12",
+   "page": "609",
+   "remarks": "(60 acres) NE/4 Sec. 45, Blk 35, T-1-N, T+P"
+  },
+  {
+   "grantee": "Lee J. Harrison",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "6 13 47",
+   "file_date": "6 30 47",
+   "file_time": "",
+   "book": "12",
+   "page": "611",
+   "remarks": "W/2 Sec 15, Blk 35, Twp 1-N"
+  },
+  {
+   "grantee": "J. C. Hale et ux",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "6 19 47",
+   "file_date": "7 1 47",
+   "file_time": "",
+   "book": "12",
+   "page": "611-12",
+   "remarks": "N/2 Sec 33, Blk 35, Twp 1-N"
+  },
+  {
+   "grantee": "Norton Properties",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "8 19 47",
+   "file_date": "8 25 47",
+   "file_time": "",
+   "book": "13",
+   "page": "57",
+   "remarks": "SW/4 Sec 33 + SW/4 Sec 39, Blk 35, 1-N"
+  },
+  {
+   "grantee": "L. E. Lowdin et ux (now C.O. Nalley)",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "8 26 47",
+   "file_date": "8 30 47",
+   "file_time": "",
+   "book": "13",
+   "page": "94",
+   "remarks": "160 acres - S.W 1/4 of Sec. 37 Blk 35 Twp. 1N. T+P RR Co. Sur."
+  },
+  {
+   "grantee": "Mrs. C. L. Williamson",
+   "grantor": "American Republics Corp.",
+   "kind": "Release",
+   "inst_date": "8 19 47",
+   "file_date": "9 11 47",
+   "file_time": "",
+   "book": "13",
+   "page": "109",
+   "remarks": "NW/4 Sec 34, Blk 35, T-1-N"
+  },
+  {
+   "grantee": "Chester L. Wright",
+   "grantor": "American Rebublics Corp.",
+   "kind": "Rel O+G L",
+   "inst_date": "9 25 47",
+   "file_date": "10 4 47",
+   "file_time": "",
+   "book": "13",
+   "page": "154-5",
+   "remarks": "Und. 1/8 int in SE/4 Sec 34, Blk 35, T.1N."
+  },
+  {
+   "grantee": "Homer C. Wright et al",
+   "grantor": "American Rebublics Corp.",
+   "kind": "Rel O.+G.L.",
+   "inst_date": "9 25 47",
+   "file_date": "10 4 47",
+   "file_time": "",
+   "book": "13",
+   "page": "155",
+   "remarks": "160 acres being an und. 1/5 int. in SE/4 Sec. 34 Blk 35 1N"
+  },
+  {
+   "grantee": "E. M. Aquish",
+   "grantor": "Amicable Life Ins. Co.",
+   "kind": "O&G ML",
+   "inst_date": "11 4 47",
+   "file_date": "12 5 47",
+   "file_time": "",
+   "book": "13",
+   "page": "280-3",
+   "remarks": "N/2 Sec 21 Blk 35 T-3-N"
+  },
+  {
+   "grantee": "B. B. Free",
+   "grantor": "Anderson, Eura Belle + L. O. Free",
+   "kind": "W. D.",
+   "inst_date": "1 24 47",
+   "file_date": "2 1 47",
+   "file_time": "",
+   "book": "54",
+   "page": "59-60",
+   "remarks": "640 ac. S1/2 Sec 29 B-36, N 250 ac. Sec 32, B-A, B+C Howard Co. Sec 40, B-A, B+C Survey"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Page is mostly 1947 entries. Some readings are uncertain; the Amicable Life entry at the bottom is handwritten faintly. The \u2018586-7\u2019 page for Daniels has '586' overwritten/corrected.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2096,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

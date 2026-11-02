@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 433,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zeppa, J.",
+   "grantor": "SKLAR Oil Corp.",
+   "kind": "Assgn.",
+   "inst_date": "7 23 52",
+   "file_date": "8 23 52",
+   "file_time": "",
+   "book": "24",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, W.N.",
+   "grantor": "J. P. Nichols, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 10 52",
+   "file_date": "5 14 52",
+   "file_time": "",
+   "book": "64",
+   "page": "484",
+   "remarks": "N/2 of NW/4, Sec 57, B-A, B+C"
+  },
+  {
+   "grantee": "Zephr Drilling Corp, et al",
+   "grantor": "Magnolia Petroleum Co.",
+   "kind": "Assignment",
+   "inst_date": "3 11 53",
+   "file_date": "5 28 53",
+   "file_time": "",
+   "book": "24",
+   "page": "241",
+   "remarks": "NW1/4 and SE1/4 of Sec. 12, Blk-39, T-1N"
+  },
+  {
+   "grantee": "Zant, Wanita Reid, et al",
+   "grantor": "W.S. Reid, et ux",
+   "kind": "R.D.",
+   "inst_date": "3 8 54",
+   "file_date": "3 12 54",
+   "file_time": "",
+   "book": "70",
+   "page": "391",
+   "remarks": "Sec 27, Bk 34 T3N"
+  },
+  {
+   "grantee": "Zaterkha, et al, Joyce C.",
+   "grantor": "Sara B. Emmons",
+   "kind": "Q.C.D.",
+   "inst_date": "7 16 54",
+   "file_date": "7 24 54",
+   "file_time": "",
+   "book": "71",
+   "page": "194",
+   "remarks": "Sec. 17, B-34, T-3N, NW 1/4, 160 acres"
+  },
+  {
+   "grantee": "Zant, et ux, D.C.",
+   "grantor": "Jerusha Estelle McWhorter",
+   "kind": "W.D.",
+   "inst_date": "8 20 54",
+   "file_date": "8 20 54",
+   "file_time": "",
+   "book": "71",
+   "page": "283",
+   "remarks": "NE1/4 B-3 Fuiston addn"
+  },
+  {
+   "grantee": "Zeppa, Joseph",
+   "grantor": "Ashland Oil + Refining Co.",
+   "kind": "Assgn.",
+   "inst_date": "1 28 55",
+   "file_date": "2 4 56",
+   "file_time": "",
+   "book": "26",
+   "page": "34",
+   "remarks": "Sec. 17, B-38, T-1N, 320 acres"
+  },
+  {
+   "grantee": "Zant, et ux, Dale Gene",
+   "grantor": "L. M. Brown, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 8 55",
+   "file_date": "2 12 55",
+   "file_time": "",
+   "book": "72",
+   "page": "211",
+   "remarks": "SE1/4 Sec. 9, SW 1/4 Sec. 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Zant, et al, Harry Nathan",
+   "grantor": "Dale Gene Zant, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 22 56",
+   "file_date": "5 24 56",
+   "file_time": "",
+   "book": "74",
+   "page": "93",
+   "remarks": "SE/4 of Sec. 9 + W 1/2 of SW/4 Sec 10 Blk 34 T3N"
+  },
+  {
+   "grantee": "Zant, Derwood C.",
+   "grantor": "Frances Zant",
+   "kind": "Deed",
+   "inst_date": "8 9 57",
+   "file_date": "11 8 57",
+   "file_time": "",
+   "book": "76",
+   "page": "184",
+   "remarks": "NE1/4 B-3, Fuiston addn."
+  }
+ ],
+ "notes": "Page 75, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Handwritten, scanned with punch-hole marks. Columns include Description of Land and No. of Acres. Several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1263,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 71,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "George D. Gould",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "Sam Schachter",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "865",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "O. J. Anderson",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "868",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "Sid Wyman",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "872",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "Tazoro Fund '71 Ltd., etal",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "875",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "F. K. Bell",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "879",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "Investors Fund '71, Ltd, etal",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "883",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "Investors Fund '71-A Ltd, etal",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "885",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "3 22 73",
+   "file_date": "3 28 73",
+   "file_time": "",
+   "book": "147",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Jefferson",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "3 22 73",
+   "file_date": "3 28 73",
+   "file_time": "",
+   "book": "147",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davenport, Odessa",
+   "grantor": "Continental Oil Co.",
+   "kind": "Partial Release",
+   "inst_date": "2 20 73",
+   "file_date": "4 30 73",
+   "file_time": "",
+   "book": "148",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "Kelly Bell, Trustee",
+   "kind": "Assign.",
+   "inst_date": "12 1 72",
+   "file_date": "7 26 73",
+   "file_time": "",
+   "book": "149",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, Albert, Dec'd",
+   "grantor": "Estate of",
+   "kind": "CC Probate",
+   "inst_date": "9 4 73",
+   "file_date": "9 5 73",
+   "file_time": "",
+   "book": "149",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, W. R.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "10 2 70",
+   "file_date": "10 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, Nada Mae",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "9 11 73",
+   "file_time": "",
+   "book": "149",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, Nada Mae",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "9 11 73",
+   "file_time": "",
+   "book": "149",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Bernice",
+   "grantor": "Bernice Davis, etal",
+   "kind": "Lease Agreement",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Dee Jo, Indiv, Exec of Estate of ? (Attorney in fact)",
+   "grantor": "Bernice Davis, etal",
+   "kind": "Lease Agreement",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Albert, Dec'd",
+   "grantor": "Bernice Davis, etal",
+   "kind": "Lease Agreement",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Nada Mae",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "10 1 73",
+   "file_date": "9 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "723",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds \u2013 Martin County, Texas. Columns: Description of Land ('See Record'), acres blank. Rows 18-19 have interlined given-name annotations that are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1974,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

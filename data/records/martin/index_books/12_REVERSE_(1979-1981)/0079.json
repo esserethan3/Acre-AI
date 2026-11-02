@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 79,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Davis, et ux, R. Brent",
+   "grantor": "Frank Fleming, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 17 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "201",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, etal, J. Terrell",
+   "grantor": "Paul L. Davis, et ux",
+   "kind": "M.D.",
+   "inst_date": "2 27 81",
+   "file_date": "5 14 81",
+   "file_time": "",
+   "book": "207",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, etal, Paul L., Jr.",
+   "grantor": "Paul L. Davis, et ux",
+   "kind": "M.D.",
+   "inst_date": "2 27 81",
+   "file_date": "5 14 81",
+   "file_time": "",
+   "book": "207",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dawson, etal, Gary J.",
+   "grantor": "Stringer Oil & Gas, etal; Stringer Joint Venture DBA",
+   "kind": "Assign O&G M? Lease",
+   "inst_date": "5 4 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dawson, etal, Gary J.",
+   "grantor": "Sterling Oil + Gas, et al",
+   "kind": "C/N Gas Cont",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Imogene",
+   "grantor": "Imogene Davis, etal",
+   "kind": "Correction W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, George Indep Exec?",
+   "grantor": "Imogene Davis, etal",
+   "kind": "Correction W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davant, etal, Marcie D. Jenkin",
+   "grantor": "Mary S. Jenkin, etal",
+   "kind": "Lease Agree",
+   "inst_date": "9 25 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, etal, Nada mae",
+   "grantor": "MGF Oil Corp",
+   "kind": "Pooling agre",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, Dewayne",
+   "grantor": "Evergreen Cemetery assn",
+   "kind": "W.D.",
+   "inst_date": "11 9 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "107",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Dav-/Daw-. Description column holds 'See Record'; no acres entries. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1103,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

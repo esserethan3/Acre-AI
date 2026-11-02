@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 190,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Lowe, T. T.",
+   "kind": "D.L.",
+   "inst_date": "9 27 44",
+   "file_date": "10 31 44",
+   "file_time": "",
+   "book": "10",
+   "page": "609-613",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "J. K. Barfield",
+   "grantor": "Long, Bertie Bow",
+   "kind": "W.D. Ratif.",
+   "inst_date": "11 9 44",
+   "file_date": "4 17 44",
+   "file_time": "",
+   "book": "49",
+   "page": "602-04",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Lowe, T. T.",
+   "kind": "",
+   "inst_date": "10 26 44",
+   "file_date": "12 20 44",
+   "file_time": "",
+   "book": "51",
+   "page": "131-32",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "P. M. Bristow II",
+   "grantor": "Long, Bertie Bow et al",
+   "kind": "W.D.",
+   "inst_date": "11 9 44",
+   "file_date": "12 20 44",
+   "file_time": "",
+   "book": "51",
+   "page": "135-36",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Hazelrene Long",
+   "grantor": "Long, Elmer J.",
+   "kind": "PofA",
+   "inst_date": "12 12 44",
+   "file_date": "2 14 45",
+   "file_time": "",
+   "book": "50",
+   "page": "281-84",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Logan, B. A. et ux",
+   "kind": "W.D.",
+   "inst_date": "1 17 45",
+   "file_date": "1 27 45",
+   "file_time": "",
+   "book": "53",
+   "page": "9",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "State Natl Bank",
+   "grantor": "Lester, Harry",
+   "kind": "Chg. Sight",
+   "inst_date": "4 13 46",
+   "file_date": "4 19 46",
+   "file_time": "",
+   "book": "11",
+   "page": "626",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "",
+   "grantor": "Lindsay, Estate of Dora",
+   "kind": "Probate C.C.",
+   "inst_date": "10 8 46",
+   "file_date": "10 28 46",
+   "file_time": "",
+   "book": "52",
+   "page": "369-377",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "",
+   "grantor": "Lindsey, Estate of H. L. Decd.",
+   "kind": "Probate C.C.",
+   "inst_date": "10 19 46",
+   "file_date": "10 28 46",
+   "file_time": "",
+   "book": "52",
+   "page": "385-386",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "M. D. Self",
+   "grantor": "Lewis, Frank E.",
+   "kind": "Min. D.",
+   "inst_date": "10 28 46",
+   "file_date": "10 31 46",
+   "file_time": "",
+   "book": "52",
+   "page": "387",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Methodist Church",
+   "grantor": "Louder, Jay H., et ux",
+   "kind": "W.D.",
+   "inst_date": "11 8 46",
+   "file_date": "11 11 46",
+   "file_time": "",
+   "book": "52",
+   "page": "396",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Midland National Bank",
+   "grantor": "Lewis, Frank E.",
+   "kind": "Change of Depository",
+   "inst_date": "11 6 46",
+   "file_date": "11 13 46",
+   "file_time": "",
+   "book": "12",
+   "page": "456-457",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Jack Jones",
+   "grantor": "Long, Bertie Bow et vir",
+   "kind": "W.D.",
+   "inst_date": "12 16 46",
+   "file_date": "12 28 46",
+   "file_time": "",
+   "book": "52",
+   "page": "458-459",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Loving, Avery et ux",
+   "kind": "Road Easement",
+   "inst_date": "2 24 47",
+   "file_date": "2 26 47",
+   "file_time": "",
+   "book": "52",
+   "page": "527-528",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Louder, Henry + J. B. Abbott",
+   "kind": "Affi",
+   "inst_date": "10 21 47",
+   "file_date": "10 27 47",
+   "file_time": "",
+   "book": "54",
+   "page": "141",
+   "remarks": "W/2 Sec 33 Blk 34 T-3-N"
+  },
+  {
+   "grantee": "Alex Haggard",
+   "grantor": "Louder, ?, Marshall",
+   "kind": "W.D.",
+   "inst_date": "12 31 47",
+   "file_date": "12 31 47",
+   "file_time": "",
+   "book": "53",
+   "page": "494-5",
+   "remarks": "Lot 8 Blk 7 North Stanton"
+  }
+ ],
+ "notes": "Page number 34. Heading: General Index to Deeds - GRANTORS - Martin County, Texas. Surname and given name columns are partly combined in the handwriting. Dates are in the order instrument date, then filing date, and some were hard to read, so the instrument and filing dates may be misaligned. No filing times are given. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1630,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

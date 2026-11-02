@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 98,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "South Plains P. L. Co.",
+   "grantor": "Davidson, D. T.",
+   "kind": "Right of Way D.",
+   "inst_date": "Mar 22 28",
+   "file_date": "May 31 28",
+   "file_time": "2 00 P.M",
+   "book": "30",
+   "page": "563-64",
+   "remarks": "N.W.\u00bc, Sec. 40, Blk. 36, T-4-N"
+  },
+  {
+   "grantee": "Paul K. Jones",
+   "grantor": "Davis, K. Jr.",
+   "kind": "Quit C. Deed",
+   "inst_date": "May 28 28",
+   "file_date": "June 1 28",
+   "file_time": "3 00 P.M",
+   "book": "30",
+   "page": "566-67",
+   "remarks": "Lot 6, 7, 8, Blk. L."
+  },
+  {
+   "grantee": "J. G. Quinn",
+   "grantor": "Dunagan, H. B.",
+   "kind": "W. D.",
+   "inst_date": "June 1 28",
+   "file_date": "June 11 28",
+   "file_time": "10 00 A.M",
+   "book": "30",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Zimmerman",
+   "grantor": "Davis, R. J.",
+   "kind": "Q.C.D.",
+   "inst_date": "May 9 28",
+   "file_date": "June 21 28",
+   "file_time": "2 00 P.M",
+   "book": "30",
+   "page": "596",
+   "remarks": "Stanton property, Lot 4, Blk. 32, Stanton"
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Dickenson, Mrs. Mary E.",
+   "kind": "W.D.",
+   "inst_date": "June 21 28",
+   "file_date": "June 21 28",
+   "file_time": "2 00 P.M",
+   "book": "30",
+   "page": "596-597",
+   "remarks": "N\u00bd Sec. 35, Blk. 36, Twp. 2-N"
+  },
+  {
+   "grantee": "Bill Davis",
+   "grantor": "Davis, W. H. Est of",
+   "kind": "Lease",
+   "inst_date": "Feb 1 28",
+   "file_date": "June 28 28",
+   "file_time": "8 00 A.M",
+   "book": "30",
+   "page": "609-611",
+   "remarks": "Oil & gas; Twp. 2-N"
+  },
+  {
+   "grantee": "South Plains Pipe Line Co",
+   "grantor": "Dodds, J. D.",
+   "kind": "Right-of-way Deed",
+   "inst_date": "June 16 28",
+   "file_date": "June 28 28",
+   "file_time": "8 00 A.M",
+   "book": "30",
+   "page": "618-62",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mrs. Lucil Darmer",
+   "grantor": "Dowdy, J. A.",
+   "kind": "W.D.",
+   "inst_date": "July 14 28",
+   "file_date": "July 16 28",
+   "file_time": "5 00 P.M",
+   "book": "31",
+   "page": "1-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Consumer Fuel Assn.",
+   "grantor": "Davis, R. J. Et al",
+   "kind": "W.D.",
+   "inst_date": "Aug 20 28",
+   "file_date": "Aug 20 28",
+   "file_time": "2 00 P.M",
+   "book": "31",
+   "page": "37",
+   "remarks": "Lot #1 Blk. No. 38"
+  },
+  {
+   "grantee": "Joe H. Smoot",
+   "grantor": "Davis, W. H.",
+   "kind": "W.D.",
+   "inst_date": "Aug 9 28",
+   "file_date": "Sept 4 28",
+   "file_time": "8 00 A.M",
+   "book": "31",
+   "page": "70-71",
+   "remarks": "W\u00bd & N\u00bd Sec 35 Blk 36, Twp. 2-N"
+  },
+  {
+   "grantee": "G. B. Slaton",
+   "grantor": "Davis, W. H.",
+   "kind": "W.D.",
+   "inst_date": "Aug 9 28",
+   "file_date": "Sept 4 28",
+   "file_time": "8 00 A.M",
+   "book": "31",
+   "page": "71-72",
+   "remarks": "36-2-N"
+  },
+  {
+   "grantee": "South Plain Pipe Line Co",
+   "grantor": "Dodds, R.",
+   "kind": "Right of way",
+   "inst_date": "Sept 4 28",
+   "file_date": "Sept 10 28",
+   "file_time": "5 00 P.M",
+   "book": "31",
+   "page": "?",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rev. Rudolph A. Thursen",
+   "grantor": "Droascerts, Rev. Arthur Jr.",
+   "kind": "W.D.",
+   "inst_date": "Jan 30 28",
+   "file_date": "Oct 2 28",
+   "file_time": "5 00 P.M",
+   "book": "31",
+   "page": "122-123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Davidson, N. B. Etal",
+   "kind": "Off.",
+   "inst_date": "Dec 12 28",
+   "file_date": "Dec 14 28",
+   "file_time": "2 00 P.M",
+   "book": "31",
+   "page": "318-319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eunice K. Dowdy",
+   "grantor": "Dowdy, J. A.",
+   "kind": "W.D.",
+   "inst_date": "Dec 17 28",
+   "file_date": "Dec 18 28",
+   "file_time": "9 00 A.M",
+   "book": "31",
+   "page": "343-344",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. A. Zimmerman",
+   "grantor": "Dunagan, H. B.",
+   "kind": "Rent",
+   "inst_date": "Jan 7 29",
+   "file_date": "Jan 19 29",
+   "file_time": "9 A.M",
+   "book": "Misc 2",
+   "page": "23-24",
+   "remarks": "Blk 3 - Schoolhouse Add"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Handwritten; the page is only partly filled, and the rest is blank. Some entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1859,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01E1GRGdw13TAU2WK1DcDiDX"
+ },
+ "read": "2026-10-15 07:13"
+}

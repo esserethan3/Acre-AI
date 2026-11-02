@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 71,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martin County",
+   "grantor": "Dickenson, E. B.",
+   "kind": "RWE.",
+   "inst_date": "2 16 51",
+   "file_date": "2 16 51",
+   "file_time": "",
+   "book": "60",
+   "page": "514",
+   "remarks": "Sec 25, 24, 13, & 12, B-37, T-1N; Stoff N/2"
+  },
+  {
+   "grantee": "James A. Steedman, et al",
+   "grantor": "Dickenson, E. B.",
+   "kind": "Od&L",
+   "inst_date": "1 12 51",
+   "file_date": "2 23 51",
+   "file_time": "",
+   "book": "21",
+   "page": "139",
+   "remarks": "N/2 N/2, Sec 7, B-37, T-1N; Sec 7 & 18"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Dickenson, E. B.",
+   "kind": "RWE.",
+   "inst_date": "3 3 51",
+   "file_date": "3 5 51",
+   "file_time": "",
+   "book": "60",
+   "page": "575",
+   "remarks": "Blk-37, T-1N"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Dickenson, E. B.",
+   "kind": "O&G Lse",
+   "inst_date": "2 15 51",
+   "file_date": "3 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "276",
+   "remarks": "Sec 14, B-37, T-1N"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Dickenson, E. B.",
+   "kind": "O&G Lse",
+   "inst_date": "2 15 51",
+   "file_date": "3 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "278",
+   "remarks": "Sec 11, B-37, T-1N"
+  },
+  {
+   "grantee": "S. B. Hale",
+   "grantor": "Dement, Essie",
+   "kind": "Rel VL.",
+   "inst_date": "1 7 48",
+   "file_date": "4 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "95",
+   "remarks": "W/2, Sec 33, B-34, T-3N"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Dickenson, E. B.",
+   "kind": "Ray D.",
+   "inst_date": "5 10 51",
+   "file_date": "5 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "324",
+   "remarks": "Sec 22, B-37, T-1N"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Dickenson, E. B.",
+   "kind": "Ray D.",
+   "inst_date": "5 10 51",
+   "file_date": "5 17 51",
+   "file_time": "",
+   "book": "62",
+   "page": "334",
+   "remarks": "Sec 22, B-37, T-1N"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Dickenson, E. B.",
+   "kind": "O&G Lse",
+   "inst_date": "5 3 51",
+   "file_date": "5 23 51",
+   "file_time": "",
+   "book": "21",
+   "page": "636",
+   "remarks": "NW/4, Sec 15, B-37, T-1N"
+  },
+  {
+   "grantee": "Mrs. Sarah Elizabeth Loving",
+   "grantor": "Dickenson, E. B.",
+   "kind": "W.D.",
+   "inst_date": "6 19 51",
+   "file_date": "6 22 51",
+   "file_time": "",
+   "book": "63",
+   "page": "165",
+   "remarks": "E/2 of Lot 4, B-40, Evergreen Cemetery"
+  },
+  {
+   "grantee": "Reese Cleveland",
+   "grantor": "Dillon, et al, J. F.",
+   "kind": "Assign. Lease",
+   "inst_date": "3 16 51",
+   "file_date": "6 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "360",
+   "remarks": "SW/4, Sec 63, B-A, B&C"
+  },
+  {
+   "grantee": "Robt E. Stripling, et al",
+   "grantor": "Dickenson, E. B.",
+   "kind": "Ray D.",
+   "inst_date": "5 10 51",
+   "file_date": "6 28 51",
+   "file_time": "",
+   "book": "62",
+   "page": "479",
+   "remarks": "Sec 22, B-37, T-1N"
+  },
+  {
+   "grantee": "J. Wallace Kelly",
+   "grantor": "Denicho, Exr, George",
+   "kind": "W.D.",
+   "inst_date": "9 11 51",
+   "file_date": "9 11 51",
+   "file_time": "",
+   "book": "64",
+   "page": "89",
+   "remarks": "NE/4, Blk 3, 1st Addn"
+  },
+  {
+   "grantee": "The Federal Land Bank",
+   "grantor": "Dickenson, E. B.",
+   "kind": "Trs Assign",
+   "inst_date": "11 13 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "595",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 65. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1549,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

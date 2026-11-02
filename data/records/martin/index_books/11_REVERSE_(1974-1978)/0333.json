@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 333,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Public, The",
+   "grantor": "J. A. Ulmer",
+   "kind": "Affid.",
+   "inst_date": "10 12 78",
+   "file_date": "10 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "William E. Fulbright, et al (In Re: Est of E.E. Hatchett, dec'd)",
+   "kind": "Affid.",
+   "inst_date": "10 12 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "J. A. Ulmer",
+   "kind": "Affid.",
+   "inst_date": "10 18 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Dan Saunders, etal",
+   "kind": "Affid.",
+   "inst_date": "10 18 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley, Inc.",
+   "grantor": "Allied Chemical Corp.",
+   "kind": "Partial Assign",
+   "inst_date": "9 28 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "L. D. Snell",
+   "kind": "Homestead Designation",
+   "inst_date": "9 28 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Acquisitions, Inc.",
+   "grantor": "Hulen Lemon",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Board of Directors of Farmers Co-op Society No. 2",
+   "kind": "Resolution",
+   "inst_date": "11 - 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "James Ira DeLoache, Jr. In Re: Est. of M. Sim Davidson, dec'd",
+   "kind": "Affid. re Closing Stmt.",
+   "inst_date": "11 27 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "532",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Anna Bochmke, In Re: Est. A. E. Monzenburg, testate",
+   "kind": "Affid.",
+   "inst_date": "11 30 78",
+   "file_date": "12 7 78",
+   "file_time": "",
+   "book": "182",
+   "page": "594",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "James Ira DeLoache, Jr. In Re: Nelle DeLoache Davidson, dec'd",
+   "kind": "Affid.",
+   "inst_date": "11 27 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "David Greenhaw, atty. In Re: Divorce of Lugeda Irvin & D. Rodriguez",
+   "kind": "Affid.",
+   "inst_date": "12 5 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Betty Lynn Blandford Dickerson, In Re: E. L. Bulock McMurry, Blandford, Ind, et al",
+   "kind": "Affid. of Identity",
+   "inst_date": "12 5 78",
+   "file_date": "12 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "867",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Woelaker Equipment, Inc.",
+   "kind": "C/C Corp. Resolution",
+   "inst_date": "12 14 78",
+   "file_date": "12 28 78",
+   "file_time": "",
+   "book": "183",
+   "page": "49",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 107 handwritten top right. Grantee column split into surname and given name. No filing time column. Remaining lines blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1508,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

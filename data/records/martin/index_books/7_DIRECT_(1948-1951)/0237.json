@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 237,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Humble Oil & Ry Co.",
+   "grantor": "Price, E & Jim Zoan",
+   "kind": "Lease Extension",
+   "inst_date": "11 26 47",
+   "file_date": "1 5 48",
+   "file_time": "",
+   "book": "53",
+   "page": "497-8",
+   "remarks": "Lots 5 & 6 Blk 38"
+  },
+  {
+   "grantee": "C. G. Standifer",
+   "grantor": "Price, etal, E.",
+   "kind": "W.D.",
+   "inst_date": "1 5 48",
+   "file_date": "1 8 48",
+   "file_time": "",
+   "book": "54",
+   "page": "251-3",
+   "remarks": "S/2 Sec 30 T-2-N, Blk 36"
+  },
+  {
+   "grantee": "G. W. Alsup",
+   "grantor": "Price, R. R.",
+   "kind": "Q.C.D.",
+   "inst_date": "3 23 48",
+   "file_date": "4 3 48",
+   "file_time": "",
+   "book": "54",
+   "page": "426",
+   "remarks": "E/2 30 A of N/4 Sec 19 & the N. 30 A of SE/4 Sec 19, Blk 36 T 1N"
+  },
+  {
+   "grantee": "J. L. Griffin et al",
+   "grantor": "Price, et al, Andrew",
+   "kind": "W.D.",
+   "inst_date": "4 20 48",
+   "file_date": "5 3 48",
+   "file_time": "",
+   "book": "55",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Price, E.",
+   "kind": "Sub. Agrt.",
+   "inst_date": "9 28 48",
+   "file_date": "11 1 48",
+   "file_time": "",
+   "book": "15",
+   "page": "212",
+   "remarks": "N/132 ac. of Sec. 5, Blk 36, T-1N; 132 acres"
+  },
+  {
+   "grantee": "Wm. A. Wagner",
+   "grantor": "Price, et ux, E.",
+   "kind": "Oil & G. L.",
+   "inst_date": "11 16 48",
+   "file_date": "3 2 49",
+   "file_time": "",
+   "book": "15",
+   "page": "593",
+   "remarks": "Sec. 6, B-36, T-1S"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Price, E.",
+   "kind": "Tr. & Assign. of L.",
+   "inst_date": "5 27 49",
+   "file_date": "5 28 49",
+   "file_time": "",
+   "book": "24",
+   "page": "268",
+   "remarks": "See Vol. 51, Pg. 550 - Deed Records; D/T; marginal: See D/T Rec."
+  },
+  {
+   "grantee": "Standard Oil Co.",
+   "grantor": "Price, E.",
+   "kind": "Mutual Termination Lease Agree.",
+   "inst_date": "3 25 49",
+   "file_date": "6 9 49",
+   "file_time": "",
+   "book": "16",
+   "page": "362",
+   "remarks": "Lots 4,5,6 - Blk 42"
+  },
+  {
+   "grantee": "Standard Oil Co.",
+   "grantor": "Price, E.",
+   "kind": "Owners Consent to Lessee Cure",
+   "inst_date": "3 25 49",
+   "file_date": "6 9 49",
+   "file_time": "",
+   "book": "16",
+   "page": "364",
+   "remarks": "Lots 4,5 & 6 - Blk 42"
+  },
+  {
+   "grantee": "J. W. Dennison",
+   "grantor": "Price, et ux, O. B.",
+   "kind": "Oil & M L",
+   "inst_date": "12 6 49",
+   "file_date": "1 12 50",
+   "file_time": "",
+   "book": "17",
+   "page": "251",
+   "remarks": "Labor 9, League 262, Borden Co. Sch. Ld; 177.12 acres"
+  },
+  {
+   "grantee": "J. W. Dennison",
+   "grantor": "Price, et ux, G. W.",
+   "kind": "Oil & M L",
+   "inst_date": "12 6 49",
+   "file_date": "1 12 50",
+   "file_time": "",
+   "book": "17",
+   "page": "256",
+   "remarks": "Labor 7, League 262, Borden Co. Sch. Ld; 177.12 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Price, et al, E.",
+   "kind": "Affid.",
+   "inst_date": "12 6 49",
+   "file_date": "3 6 50",
+   "file_time": "",
+   "book": "57",
+   "page": "433",
+   "remarks": "Re: Lots 14, 15, T16, Blk 28 Stanton"
+  },
+  {
+   "grantee": "Lenorah B. Epley",
+   "grantor": "Price, et ux, E.",
+   "kind": "Rel of V.L.",
+   "inst_date": "5 16 50",
+   "file_date": "5 27 50",
+   "file_time": "",
+   "book": "58",
+   "page": "252",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jim Zoan",
+   "grantor": "Price, E.",
+   "kind": "W.D.",
+   "inst_date": "6 15 50",
+   "file_date": "6 22 50",
+   "file_time": "",
+   "book": "58",
+   "page": "322",
+   "remarks": "pt sec. 14, B-36 - T-1-S; 5.11 acres"
+  },
+  {
+   "grantee": "Mrs. Lenorah B. Epley",
+   "grantor": "Price, et ux, E.",
+   "kind": "Q.C.D.",
+   "inst_date": "7 21 50",
+   "file_date": "10 14 50",
+   "file_time": "",
+   "book": "60",
+   "page": "19",
+   "remarks": "N/132 ac of Sec. 5, Blk 36, T-1N"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Price, E.",
+   "kind": "Assign. consent",
+   "inst_date": "10 6 50",
+   "file_date": "11 2 50",
+   "file_time": "",
+   "book": "19",
+   "page": "536",
+   "remarks": "SW/4, Sec. 21, B-36, T-2N"
+  },
+  {
+   "grantee": "L. Weiner",
+   "grantor": "Price, James R.",
+   "kind": "Agree.",
+   "inst_date": "8 9 50",
+   "file_date": "1 29 51",
+   "file_time": "",
+   "book": "20",
+   "page": "400",
+   "remarks": "SW/4 of NE/4, Sec 5, B-35, T-1N"
+  },
+  {
+   "grantee": "Joseph B. Ruppe",
+   "grantor": "Price, et ux, E.",
+   "kind": "O G L M L",
+   "inst_date": "2 12 51",
+   "file_date": "2 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "609",
+   "remarks": "S/2, Sec. 7, B-36, T-2N"
+  },
+  {
+   "grantee": "Ogal Avery",
+   "grantor": "Price, E.",
+   "kind": "Rel V L",
+   "inst_date": "11 16 51",
+   "file_date": "11 17 51",
+   "file_time": "",
+   "book": "63",
+   "page": "604",
+   "remarks": "B-A, Bell Addn"
+  },
+  {
+   "grantee": "E. L. Thomas",
+   "grantor": "Price, et al, E.",
+   "kind": "Q.C.D.",
+   "inst_date": "12 6 51",
+   "file_date": "12 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "374",
+   "remarks": "Lot 2, B-64, Stanton"
+  }
+ ],
+ "notes": "Page number 82 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. All grantors are Price. Handwriting is difficult; some readings uncertain. No file times columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2301,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

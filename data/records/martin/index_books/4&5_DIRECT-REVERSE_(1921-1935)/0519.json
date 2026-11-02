@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 519,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wells, J R + C W Fincher",
+   "grantor": "The First State Bank Hereford, Tex. Trust Co.",
+   "kind": "Rel V.L.",
+   "inst_date": "Sept 19 28",
+   "file_date": "Jan 5 29",
+   "file_time": "4 P.M.",
+   "book": "31",
+   "page": "402-403",
+   "remarks": "N/2 15-36-2-N"
+  },
+  {
+   "grantee": "Wallace A. W.",
+   "grantor": "William P. Stephens",
+   "kind": "Royalty agre",
+   "inst_date": "Jan 4 29",
+   "file_date": "Jan 5 29",
+   "file_time": "3.03 P.M.",
+   "book": "2 misc",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb W. A.",
+   "grantor": "Frank Mundloch, et ux",
+   "kind": "WD",
+   "inst_date": "Dec 27 28",
+   "file_date": "Jan 7 29",
+   "file_time": "4 P.M.",
+   "book": "31",
+   "page": "422-423",
+   "remarks": "W/2 of N-W/4 Sec-2-36-4S"
+  },
+  {
+   "grantee": "Wilkinson Eddie W.",
+   "grantor": "S M Wilkinson, et ux",
+   "kind": "WD",
+   "inst_date": "Jan 1 29",
+   "file_date": "Jan 9 29",
+   "file_time": "9 A.M.",
+   "book": "31",
+   "page": "438-439",
+   "remarks": "Lots-6 + 7 Blk-31"
+  },
+  {
+   "grantee": "White Paul B.",
+   "grantor": "W F White et ux",
+   "kind": "WD",
+   "inst_date": "Nov 17 24",
+   "file_date": "Jan 9 29",
+   "file_time": "2 P.M.",
+   "book": "31",
+   "page": "440-441",
+   "remarks": "Lot 9 Blk 15 Ackley"
+  },
+  {
+   "grantee": "West Texas Gas Co.",
+   "grantor": "Ida L. Joyner",
+   "kind": "Deed of R.O.W.",
+   "inst_date": "9 29 28",
+   "file_date": "Oct 4 28",
+   "file_time": "300 A.M.",
+   "book": "31",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West Texas Gas Co.",
+   "grantor": "R. D. Pollard",
+   "kind": "Deed of R.O.W.",
+   "inst_date": "10 1 28",
+   "file_date": "10 4 28",
+   "file_time": "3.00 P.M.",
+   "book": "31",
+   "page": "130",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Columns on this page are Grantee then Grantor. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 854,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XvtkUpqSYZiZuFAmyKCFQj"
+ },
+ "read": "2026-10-15 09:14"
+}

@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 49,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Callaway, et al, F. H. + J. M.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 21 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "60",
+   "remarks": "NW/4 Sec. 17 B-36, T-15"
+  },
+  {
+   "grantee": "Campbell, et al, Roy E.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 21 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "60",
+   "remarks": "NW/4 Sec. 17 B-36, T-15"
+  },
+  {
+   "grantee": "Campbell, et al, Roy E.",
+   "grantor": "Hugh Story",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 30 61",
+   "file_date": "8 31 61",
+   "file_time": "",
+   "book": "34",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Callaway, et al, F. H. + J. M.",
+   "grantor": "Hugh Story",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 30 61",
+   "file_date": "8 31 61",
+   "file_time": "",
+   "book": "34",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, Roy E. + Willie M.",
+   "grantor": "John M. Clark",
+   "kind": "Assign.",
+   "inst_date": "9 19 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "225",
+   "remarks": ""
+  },
+  {
+   "grantee": "Callaway, et al, F. H. + J. M.",
+   "grantor": "John M. Clark",
+   "kind": "Assign.",
+   "inst_date": "9 19 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "225",
+   "remarks": ""
+  },
+  {
+   "grantee": "Callaway, et al, F. H. + J. M.",
+   "grantor": "Harve H. Mayfield",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "10 26 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "413",
+   "remarks": "NW/4 Sec. 17, B-36, T-15"
+  },
+  {
+   "grantee": "Campbell, et al, Roy E.",
+   "grantor": "Harve H. Mayfield",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "10 26 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "413",
+   "remarks": "NW/4 Sec. 17, B-36, T-15"
+  },
+  {
+   "grantee": "Campbell, et al, Roy E. + Willie M.",
+   "grantor": "John M. Clark",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 15 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "518",
+   "remarks": "NW/4 Sec. 30, B-36, T-15"
+  },
+  {
+   "grantee": "Callaway, et al, F. H. + J. M.",
+   "grantor": "John M. Clark",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 15 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "518",
+   "remarks": "NW/4 Sec. 30, B-36, T-15"
+  },
+  {
+   "grantee": "Callaway, et al, F. H. + J. M.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Campbell, et al, Roy E.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Campbell, et ux, K. F.",
+   "grantor": "Hunt Oil Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "10 13 61",
+   "file_date": "12 19 61",
+   "file_time": "",
+   "book": "36",
+   "page": "166",
+   "remarks": "League 321, Rusk Co. Sch. Land; 4,287.2 acres"
+  }
+ ],
+ "notes": "Page number 39. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten; the rest of the page is blank. Some readings are uncertain (the 8 30 61 dates, and the Campbell name in the last row).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1496,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

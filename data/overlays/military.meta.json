@@ -1,0 +1,8 @@
+{
+ "source": "TxDOT Texas Military Boundaries, ArcGIS Online feature service",
+ "source_url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/Texas_Military_Boundaries/FeatureServer/0",
+ "note": "Installation boundaries for 43 bases, reservations and ranges. A parcel inside one is federal or state land; the layer carries no accident-potential or noise zones, which are per-installation JLUS documents.",
+ "simplify_tolerance_m": 30.0,
+ "retrieved": "2026-09-02",
+ "features": 43
+}

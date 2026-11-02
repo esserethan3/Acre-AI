@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 258,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Long, Hugh H., Dec'd",
+   "kind": "Elem. Copy Probate",
+   "inst_date": "4 10 73",
+   "file_date": "4 16 73",
+   "file_time": "",
+   "book": "147",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David Hutchins d/b/a Hutchins Production, et al",
+   "grantor": "Lawrance, et al, Marc H., Jr.",
+   "kind": "Assign.",
+   "inst_date": "4 1 73",
+   "file_date": "4 23 73",
+   "file_time": "",
+   "book": "147",
+   "page": "840",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Long, Elmer J.",
+   "kind": "Affid",
+   "inst_date": "1 9 74",
+   "file_date": "1 90 74",
+   "file_time": "",
+   "book": "151",
+   "page": "293",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13 at top right. Heading: Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index form). The description column reads 'See Record' on every entry; the acres column is blank. The filing date of the third entry is written '1 90 74', which may be 1 20 74 or similar. The page has no Hour/Min columns. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 434,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

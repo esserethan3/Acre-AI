@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 325,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Runge, et al, Lydia M., Individually & Exec. Operating",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "7 22 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "755",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Runge, et al, Carl, Est. of",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "7 22 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "755",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Runge, et al, Carl, Jr.",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "7 22 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "755",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Runge, et al, Lydia M., Int. Exec.",
+   "grantor": "MGF oil corp, et al",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Runge, et al, Est. of Carl, decd",
+   "grantor": "MGF oil corp, et al",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Runge, et al, Carl, Jr.",
+   "grantor": "MGF oil corp, et al",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Runge, et al, Thomas M.",
+   "grantor": "MGF oil corp, et al",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Runge, et al, Thomas M.",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "7 22 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "755",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Runyon, et al, E E",
+   "grantor": "Plains oil Co, Inc, et al",
+   "kind": "Gas Purchase contract",
+   "inst_date": "9 29 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "425",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 97. Heading: Reverse General Index to Deeds, Martin County, Texas. Kind of instrument for the last row is hard to read (possibly 'Casing head gas contract'). The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1013,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XsKjstERsL2aCfBMtmqonL"
+ },
+ "read": "2026-10-15 14:21"
+}

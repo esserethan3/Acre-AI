@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 83,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eiland, T.A.",
+   "grantor": "Jim + Edmund Tom",
+   "kind": "Min. D.",
+   "inst_date": "12 26 50",
+   "file_date": "12 27 50",
+   "file_time": "",
+   "book": "61",
+   "page": "55",
+   "remarks": "Several tracts, East Powell oil land"
+  },
+  {
+   "grantee": "Eiland, T.A.",
+   "grantor": "W. B. Preston",
+   "kind": "Assign",
+   "inst_date": "1 8 51",
+   "file_date": "1 15 51",
+   "file_time": "",
+   "book": "20",
+   "page": "326",
+   "remarks": "W/2 of NW/4, Sec 2, B-36, T-1-S"
+  },
+  {
+   "grantee": "Eiland + Pae Woodard, Ivy",
+   "grantor": "Ola mae Oldham",
+   "kind": "Q.C.D.",
+   "inst_date": "1 17 51",
+   "file_date": "1 24 51",
+   "file_time": "",
+   "book": "61",
+   "page": "109",
+   "remarks": "Pt of Sec 14, B-36, T-1-S"
+  },
+  {
+   "grantee": "Eiland, T.A.",
+   "grantor": "L. T. Graves, et ux",
+   "kind": "Roy D.",
+   "inst_date": "12 9 50",
+   "file_date": "1 24 51",
+   "file_time": "",
+   "book": "61",
+   "page": "127",
+   "remarks": "N/3/4 NE/4, Sec 27, B-36, T-1-S"
+  },
+  {
+   "grantee": "Eiland, T.A.",
+   "grantor": "L. T. Graves, et ux",
+   "kind": "Roy D.",
+   "inst_date": "1 12 51",
+   "file_date": "1 24 51",
+   "file_time": "",
+   "book": "61",
+   "page": "129",
+   "remarks": "S/2, NE/4, Sec 34, B-36, T-1-S"
+  },
+  {
+   "grantee": "Eiland, G.A.",
+   "grantor": "V. A. Best, et ux",
+   "kind": "Roy D.",
+   "inst_date": "1 22 51",
+   "file_date": "2 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "158",
+   "remarks": "S/2 NE/4, Sec 13, B-36, T-1-S"
+  },
+  {
+   "grantee": "Eiland, G.A.",
+   "grantor": "W. J. Montgomery",
+   "kind": "Roy D.",
+   "inst_date": "2 8 51",
+   "file_date": "2 12 51",
+   "file_time": "",
+   "book": "61",
+   "page": "221",
+   "remarks": "B-36, T-1-S"
+  },
+  {
+   "grantee": "Eidson, B.P.",
+   "grantor": "T.A. Eiland & Pae Woodard",
+   "kind": "W.D.",
+   "inst_date": "3 14 51",
+   "file_date": "3 21 51",
+   "file_time": "",
+   "book": "60",
+   "page": "599",
+   "remarks": "Lots 2,3,4 + 5, B-4, Park Place"
+  },
+  {
+   "grantee": "Eiland, T.A.",
+   "grantor": "W. E. Inguay",
+   "kind": "W.V.L.",
+   "inst_date": "3 15 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "620",
+   "remarks": "Lots 4,5+6, B-84, Stanton"
+  },
+  {
+   "grantee": "Eiland, T.A.",
+   "grantor": "D. O. Lawson, ux",
+   "kind": "Roy D.",
+   "inst_date": "4 14 51",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "146",
+   "remarks": "Pt of NE/4 Sec 20, B-36, T-1-S"
+  },
+  {
+   "grantee": "Egan, Louis",
+   "grantor": "George D. Carr, et al",
+   "kind": "Roy D.",
+   "inst_date": "2 16 51",
+   "file_date": "4 17 51",
+   "file_time": "",
+   "book": "61",
+   "page": "519",
+   "remarks": "Tracts in Secs 20,21,28,29, B-35, T-1-S"
+  },
+  {
+   "grantee": "Eidson, B.P.",
+   "grantor": "T.A. Eiland & Pae Woodard",
+   "kind": "W.D.",
+   "inst_date": "4 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "189",
+   "remarks": "Lots 6,7+8, B-1, Park Place Addn"
+  },
+  {
+   "grantee": "Eiland, James D.",
+   "grantor": "S. M. Wilkinson, ux",
+   "kind": "W.D.",
+   "inst_date": "5 26 51",
+   "file_date": "6 4 51",
+   "file_time": "",
+   "book": "62",
+   "page": "412",
+   "remarks": "N/5 ft off Lot 5 in pt of Sec 14, B-36, T-1-S"
+  },
+  {
+   "grantee": "Eiland, T.A.",
+   "grantor": "Gertrude W. Vance Little, et vir",
+   "kind": "Roy D",
+   "inst_date": "7 17 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "274",
+   "remarks": "Sec 10, B-36, T-1-S"
+  },
+  {
+   "grantee": "Eiland, W.W.",
+   "grantor": "Evergreen cemetery assn",
+   "kind": "W.D.",
+   "inst_date": "8 7 51",
+   "file_date": "10 3 51",
+   "file_time": "",
+   "book": "64",
+   "page": "171",
+   "remarks": "N/2, Lot 133, B-71, Evergreen cemetery"
+  },
+  {
+   "grantee": "Eiland, T.A.",
+   "grantor": "J. W. Sale",
+   "kind": "Roy D.",
+   "inst_date": "11 14 51",
+   "file_date": "11 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "315",
+   "remarks": "NE/4, Sec 12, B-36, T-1-S"
+  }
+ ],
+ "notes": "Page number 3. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index (Ei- names). Description column holds remarks; the No. of Acres column is blank. Some descriptions are partly illegible and were approximated.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1879,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

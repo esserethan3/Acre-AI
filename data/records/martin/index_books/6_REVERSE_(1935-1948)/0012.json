@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 12,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Avery, Billy Ray et ux",
+   "grantor": "John Atchison",
+   "kind": "W.D.",
+   "inst_date": "9 15 47",
+   "file_date": "9 22 47",
+   "file_time": "",
+   "book": "53",
+   "page": "374",
+   "remarks": "Lots 10, 11 + 12, Blk A-23, Eastside Stanton"
+  }
+ ],
+ "notes": "Page heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Only one entry on the page; the rest of the ruled lines are blank. The page has no separate hour/minute columns. The remarks (Brief Description of Property) are in the Lot/Block/Survey columns. 'Eastside' may be misread (looks like 'Eastaddn').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 252,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

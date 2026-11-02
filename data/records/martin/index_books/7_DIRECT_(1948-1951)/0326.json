@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 326,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. G. Tohen",
+   "grantor": "Woodward, A. C",
+   "kind": "Cor Rey D",
+   "inst_date": "8 9 51",
+   "file_date": "9 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "430",
+   "remarks": "SE/4, Leag 245, Dickens Co. School Land"
+  },
+  {
+   "grantee": "Juliette Inge Wolcott",
+   "grantor": "Wolcott, Dec'd, Mrs. Ida",
+   "kind": "Probate Proceeding cert. copy",
+   "inst_date": "10 22 51",
+   "file_date": "10 23 51",
+   "file_time": "",
+   "book": "64",
+   "page": "256",
+   "remarks": "Re Estate; Ward Co. School land"
+  },
+  {
+   "grantee": "Juliette Inge Wolcott",
+   "grantor": "Wolcott, Dec'd, Mrs. Ida",
+   "kind": "probate Pro.",
+   "inst_date": "10 25 51",
+   "file_date": "10 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "267",
+   "remarks": "Re Estate; Ward Co. School land"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Womack, zeb",
+   "kind": "QWE.",
+   "inst_date": "10 18 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "250",
+   "remarks": "Sec 16, B-36, T-2N"
+  },
+  {
+   "grantee": "The Texas Company",
+   "grantor": "Wolcott, Juliette Inge",
+   "kind": "OG+ML",
+   "inst_date": "11 1 51",
+   "file_date": "12 5 51",
+   "file_time": "",
+   "book": "23",
+   "page": "337",
+   "remarks": "See record. Several tracts"
+  }
+ ],
+ "notes": "Page numbered 63. Heading: Direct General Index to Deeds, Martin County, Texas. The page has no hour/min columns. Handwritten entries; some words uncertain (e.g. grantee 'J. G. Tohen', 'Zeb' in Womack's given name).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 649,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Xheau9WwMGTdN79xFjwxh3"
+ },
+ "read": "2026-10-15 06:22"
+}

@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 246,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McCrary, J.D.",
+   "grantor": "W.P. Morrison, et ux",
+   "kind": "N.D.",
+   "inst_date": "2 28 57",
+   "file_date": "3 11 57",
+   "file_time": "",
+   "book": "75",
+   "page": "238",
+   "remarks": "Sec. 140, B-\"A\" C.C. Collins Orig. Grantee; 294.75 acres"
+  },
+  {
+   "grantee": "McClane, Viola",
+   "grantor": "Royalty Holding Co.",
+   "kind": "Min. D.",
+   "inst_date": "11 25 57",
+   "file_date": "12 3 57",
+   "file_time": "",
+   "book": "76",
+   "page": "265",
+   "remarks": "S\u00bd SE\u00bc Sec. 27 + N\u00bd of SW\u00bc Sec. 26, B-36, T-2N"
+  },
+  {
+   "grantee": "McCrary, et al, J.D., B.E., N.F.",
+   "grantor": "Humble Oil & Refining Co.",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "12 31 57",
+   "file_date": "1 6 58",
+   "file_time": "",
+   "book": "28",
+   "page": "520",
+   "remarks": "E\u00bd of S\u00bd Sec. 21, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "McCrary, et al, Nell Rhea, J.F.",
+   "grantor": "Humble Oil & Refining Co.",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "12 31 57",
+   "file_date": "1 6 58",
+   "file_time": "",
+   "book": "28",
+   "page": "520",
+   "remarks": "E\u00bd of E\u00bd Sec. 21, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "McClane, Vestal",
+   "grantor": "Don Hiswell",
+   "kind": "N.D.",
+   "inst_date": "5 9 58",
+   "file_date": "5 10 58",
+   "file_time": "",
+   "book": "77",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCauley, et ux, L.G.",
+   "grantor": "Lone Star Producing Co.",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "1 29 59",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "30",
+   "page": "225",
+   "remarks": "NE\u00bc Sec. 46, B-36, T-1N; 161.2 acres"
+  },
+  {
+   "grantee": "McCracken, et ux, Byron",
+   "grantor": "M.H. Nance, et ux",
+   "kind": "N.D.",
+   "inst_date": "3 12 59",
+   "file_date": "4 4 59",
+   "file_time": "",
+   "book": "79",
+   "page": "493",
+   "remarks": "S\u00bd Sec. 6, B-36, T-1S"
+  },
+  {
+   "grantee": "McCombs, et ux, Tom",
+   "grantor": "Travis L. Scott, et ux",
+   "kind": "N.D.",
+   "inst_date": "3 27 59",
+   "file_date": "4 25 59",
+   "file_time": "",
+   "book": "79",
+   "page": "566",
+   "remarks": "Lot 11, B-1, Burleson Addn."
+  },
+  {
+   "grantee": "McClane, Vestal",
+   "grantor": "Viola McClane",
+   "kind": "N.D.",
+   "inst_date": "5 22 59",
+   "file_date": "5 22 59",
+   "file_time": "",
+   "book": "80",
+   "page": "63",
+   "remarks": "Lot 16, B-5, Stanton"
+  },
+  {
+   "grantee": "McCall, J.W.",
+   "grantor": "Cities Service Production Co.",
+   "kind": "Power of attorney",
+   "inst_date": "4 23 55",
+   "file_date": "6 8 59",
+   "file_time": "",
+   "book": "80",
+   "page": "106",
+   "remarks": ""
+  },
+  {
+   "grantee": "McClosky, L.A.",
+   "grantor": "R.W. Haislip, et ux",
+   "kind": "N.D.",
+   "inst_date": "6 15 59",
+   "file_date": "7 23 59",
+   "file_time": "",
+   "book": "80",
+   "page": "274",
+   "remarks": "Lot 10, B-F, North Stanton"
+  },
+  {
+   "grantee": "McCrary, et al, J.D., B.E., J.G.",
+   "grantor": "Colorado Oil + Gas Corp., et al",
+   "kind": "Rel. O+G L",
+   "inst_date": "1 20 60",
+   "file_date": "2 8 60",
+   "file_time": "",
+   "book": "31",
+   "page": "387",
+   "remarks": "S\u00bd Sec. 21, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "McCrary, et al, N.F., J.F., Nell Rhea",
+   "grantor": "Colorado Oil + Gas Corp., et al",
+   "kind": "Rel. O+G L",
+   "inst_date": "1 20 60",
+   "file_date": "2 8 60",
+   "file_time": "",
+   "book": "31",
+   "page": "387",
+   "remarks": "S\u00bd Sec. 21, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "McCrary, et al, May Elizabeth",
+   "grantor": "Colorado Oil + Gas Corp., et al",
+   "kind": "Rel. O+G L",
+   "inst_date": "1 20 60",
+   "file_date": "2 8 60",
+   "file_time": "",
+   "book": "31",
+   "page": "387",
+   "remarks": "S\u00bd Sec. 21, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "McCreless, Beatrice M.",
+   "grantor": "Kathleen M. Lewis, et vir",
+   "kind": "N.D.",
+   "inst_date": "8 8 60",
+   "file_date": "8 10 60",
+   "file_time": "",
+   "book": "82",
+   "page": "574",
+   "remarks": "NW\u00bc + N\u00bd of SW\u00bc Sec. 15, B-37, T-1S; N\u00bd of S\u00bd Sec. 16, B-37, T-1S, etc."
+  },
+  {
+   "grantee": "McCreless, et ux, J.D.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "4 28 61",
+   "file_date": "5 6 61",
+   "file_time": "",
+   "book": "33",
+   "page": "491",
+   "remarks": "Sec 15, S/2 Sec 16, Blk 37, T-1S"
+  },
+  {
+   "grantee": "McCreless, et al, Beatrice M.",
+   "grantor": "The Public",
+   "kind": "Affd. + agreement",
+   "inst_date": "5 15 61",
+   "file_date": "5 23 61",
+   "file_time": "",
+   "book": "85",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCreless, J.D., Dec'd",
+   "grantor": "Estate of",
+   "kind": "Affid. of Inheritance Tax appr. order",
+   "inst_date": "5 15 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCreless, J.D., Dec'd",
+   "grantor": "Estate of In Re:",
+   "kind": "Inheritance Tax Inheritance",
+   "inst_date": "6 8 61",
+   "file_date": "6 19 61",
+   "file_time": "",
+   "book": "85",
+   "page": "270",
+   "remarks": ""
+  },
+  {
+   "grantee": "McCreless, J.D., Dec'd",
+   "grantor": "Estate of In Re:",
+   "kind": "Tax Receipt c/c",
+   "inst_date": "6 23 61",
+   "file_date": "6 26 61",
+   "file_time": "",
+   "book": "85",
+   "page": "373",
+   "remarks": ""
+  },
+  {
+   "grantee": "McConnell, M.W., Dec'd",
+   "grantor": "Estate of",
+   "kind": "Probate",
+   "inst_date": "9 22 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "242",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 29, Reverse General Index to Deeds, Martin County, Texas. Rest of page blank. Several entries have ditto marks expanded; readings of handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2508,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

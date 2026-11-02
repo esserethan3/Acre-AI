@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 31,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Banque Paribas, Houston Agency, et al",
+   "grantor": "Thru Line Inc, et al",
+   "kind": "3rd Supple Mtg & DT, etc",
+   "inst_date": "9 9 92",
+   "file_date": "9 17 92",
+   "file_time": "",
+   "book": "22",
+   "page": "170",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Beach Exploration, Inc.",
+   "grantor": "Mobile Producing Texas and New Mexico, Inc, et al",
+   "kind": "Record. Not. Memo. of Term Assign O&GL",
+   "inst_date": "8 11 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "368",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Beach Exploration, Inc.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Assign.",
+   "inst_date": "7 28 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "371",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Benny Stone Farms, Inc.",
+   "grantor": "Benny L Stone",
+   "kind": "QC Deed",
+   "inst_date": "10 5 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "559",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Benny Stone Farms, Inc.",
+   "grantor": "Benny L. Stone",
+   "kind": "Sp W.D. & BOS",
+   "inst_date": "10 5 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "564",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Bradley Producing Company",
+   "grantor": "Reef Exploration, Inc.",
+   "kind": "Pur. Assign O&GL",
+   "inst_date": "5 1 92",
+   "file_date": "10 7 92",
+   "file_time": "",
+   "book": "22",
+   "page": "677",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Bank One Texas, N.A. Trustee, et al",
+   "grantor": "Ina Jo Mapp",
+   "kind": "QC Min Deed",
+   "inst_date": "10 8 92",
+   "file_date": "10 20 92",
+   "file_time": "",
+   "book": "23",
+   "page": "114",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Brackett Energy, Inc.",
+   "grantor": "Walker Drilling Prog. 1983-C, Ltd, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "9 1 92",
+   "file_date": "10 21 92",
+   "file_time": "",
+   "book": "23",
+   "page": "121",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Briercraft Service Corp.",
+   "grantor": "Resolution Trust Corp. Receiver, et al",
+   "kind": "Assign & Trans. of Lease etc.",
+   "inst_date": "7 31 92",
+   "file_date": "10 26 92",
+   "file_time": "",
+   "book": "MEML 10",
+   "page": "361",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "B. D. Resources",
+   "grantor": "Hallwood Energy Corp, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "11 1 92",
+   "file_date": "10 28 92",
+   "file_time": "",
+   "book": "23",
+   "page": "278",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Bankers Trust Co., as Trustee, et al",
+   "grantor": "Pacific Enterprises Oil Co., (USA) Successor in Int., et al",
+   "kind": "Corr. Mtg DT, etc",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "705",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Boston Safe Deposit & Trust Co., Trustee, et al",
+   "grantor": "Pacific Enterprises Oil Co., (USA) Successor in Int., et al",
+   "kind": "Corr. Mtg. DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "707",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Bankers Trust Co., as Trustee, et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int., et al",
+   "kind": "Corr. Mtg DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "712",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Boston Safe Deposit & Trust Co., Trustee, et al",
+   "grantor": "Pacific Enterprises Oil Co., (USA) Successor in Int., et al",
+   "kind": "Corr. Mtg DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "718",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page numbered 79 at top left. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Grantee column is not split into surname/given name; full names are in the surname column. Description of land column has 'See Record' on the first line, with ditto marks after. Index tab marks at right edge. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1769,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 76,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Daniells, ux, John W.",
+   "grantor": "Kin Agricultural Corp",
+   "kind": "W.D.",
+   "inst_date": "10 2 79",
+   "file_date": "10 11 79",
+   "file_time": "",
+   "book": "188",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, etal, Paul",
+   "grantor": "Belco Oil & Gas Fund, Ltd., 1971, etal",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "12 28 79",
+   "file_date": "2 14 80",
+   "file_time": "",
+   "book": "192",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Delmont, etal Louise",
+   "grantor": "Richard T. Brooks",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "2 11 80",
+   "file_date": "2 15 80",
+   "file_time": "",
+   "book": "192",
+   "page": "639",
+   "remarks": "Schmidt, Indiv. Exec, et al (written above grantee given name)"
+  },
+  {
+   "grantee": "Daly, John",
+   "grantor": "North American Royalties, Inc.",
+   "kind": "Assign. OR. Int.",
+   "inst_date": "4 22 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, Hazel, Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "CC Probate Proceeding",
+   "inst_date": "8 12 81",
+   "file_date": "8 21 81",
+   "file_time": "",
+   "book": "209",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dalley, et al, Wesley Jr.",
+   "grantor": "J. H. Purvis",
+   "kind": "Assign. O&G M L",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, etal, Robert E",
+   "grantor": "First Nat'l Bank Dallas Indep. Exc., etal",
+   "kind": "Conveyance",
+   "inst_date": "11 5 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "573",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 61, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames start with Da/De. Handwritten, some words uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 810,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

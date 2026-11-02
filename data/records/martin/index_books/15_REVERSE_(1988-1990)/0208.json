@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 208,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Koenig, et al, John L.",
+   "grantor": "Atlantic Financial Mortgage Corp.",
+   "kind": "Removal of Trustee, Appt of Sub. Trustee",
+   "inst_date": "3 24 88",
+   "file_date": "4 12 88",
+   "file_time": "",
+   "book": "295",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koone, Louis G.",
+   "grantor": "Roy Pickett, Trustee (In Re: Louis G. Koone, et al)",
+   "kind": "Trustee's Deed",
+   "inst_date": "7 5 88",
+   "file_date": "7 8 88",
+   "file_time": "",
+   "book": "299",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kash, et al, Douglas C.",
+   "grantor": "John J. Culbertson, IV",
+   "kind": "Royalty Deed",
+   "inst_date": "10 8 88",
+   "file_date": "10 19 88",
+   "file_time": "",
+   "book": "302",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koone, et al, Reva E.",
+   "grantor": "Joseph Brooks Williams, Sub. Trustee (In Re: Crawford + Koone, et al)",
+   "kind": "Sub. Trustee's Deed",
+   "inst_date": "1 9 89",
+   "file_date": "1 9 89",
+   "file_time": "",
+   "book": "305",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koone Trust, et al, M.L.",
+   "grantor": "Joseph Brooks Williams, Sub. Trustee (In Re: Crawford + Koone, et al)",
+   "kind": "Sub. Trustee's Deed",
+   "inst_date": "1 9 89",
+   "file_date": "1 9 89",
+   "file_time": "",
+   "book": "305",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuchel, Teresa R.",
+   "grantor": "Federal Deposit Insurance Corp.",
+   "kind": "C/C P/A",
+   "inst_date": "2 8 90",
+   "file_date": "2 12 90",
+   "file_time": "",
+   "book": "316",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koone, Louis G.",
+   "grantor": "Roy M. Koone",
+   "kind": "W.D.",
+   "inst_date": "4 3 90",
+   "file_date": "4 16 90",
+   "file_time": "",
+   "book": "319",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kolasek, et ux, Dennis L.",
+   "grantor": "James Randall Henson",
+   "kind": "W.D.",
+   "inst_date": "8 9 90",
+   "file_date": "8 9 90",
+   "file_time": "",
+   "book": "322",
+   "page": "5",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 93, Reverse General Index to Deeds, Martin County, Texas. First line (Koone, et al Randy; Atlantic Financial Mortgage Corp; 3 24 88, filed 4 12 88, 295/613) is struck through and marked 'Error', so omitted. Section is K names.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 991,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

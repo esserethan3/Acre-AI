@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 309,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, Young J., Jr.",
+   "kind": "OG&MZ",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "256",
+   "remarks": "EY2 Sec. 20, all Sec. 21, NY2 Sec. 28, B-35, T-15; 1285.25 acres"
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, Eleanor G. + H. J.",
+   "kind": "OG&MZ",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "256",
+   "remarks": "EY2 Sec. 20, all Sec. 21, NY2 Sec. 28, B-35, T-15; 1285.25 acres"
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, George F. + Madge",
+   "kind": "OG&MZ",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "256",
+   "remarks": "EY2 Sec. 20, all Sec. 21, NY2 Sec. 28, B-35, T-15; 1285.25 acres"
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, George F. + Madge",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "262",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, Young J., Jr.",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "262",
+   "remarks": "EY2 Sec. 20, all Sec. 21, NY2 Sec. 28, B-35, T-15"
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, Eleanor G. + H. J.",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "262",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, Young J., Jr.",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "266",
+   "remarks": "Sec. 27, S1/2 Sec. 28, EY2 Sec. 29, B-35, T-15"
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, Eleanor G. + H. J.",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "266",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, George F. + Madge",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "266",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, George F. + Madge",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "270",
+   "remarks": "Secs. 22 & 23, B-35, T-15"
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, Young J., Jr.",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "270",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lewis A. J. Gordon",
+   "grantor": "Mulkey, et al, Eleanor G. + H. J.",
+   "kind": "Rental Div. order + agreement",
+   "inst_date": "2 19 58",
+   "file_date": "5 8 58",
+   "file_time": "",
+   "book": "29",
+   "page": "270",
+   "remarks": ""
+  },
+  {
+   "grantee": "G. M. McGan",
+   "grantor": "Mullins, et ux, Robert Lee",
+   "kind": "OG&ML assgn.",
+   "inst_date": "10 28 59",
+   "file_date": "12 8 59",
+   "file_time": "",
+   "book": "31",
+   "page": "260",
+   "remarks": "Sec. 10, B-36, T-15; 1.44 acres"
+  },
+  {
+   "grantee": "Gulf Oil Corp.",
+   "grantor": "Mulkey, et al, George F.",
+   "kind": "OGL",
+   "inst_date": "12 21 59",
+   "file_date": "1 19 60",
+   "file_time": "",
+   "book": "31",
+   "page": "362",
+   "remarks": "NY2 Sec. 20, B-37, T-15; 331.3 acres"
+  },
+  {
+   "grantee": "Mrs. J. S. Liles (a widow)",
+   "grantor": "Muniz, (a widow) Mrs. Jeanne",
+   "kind": "W.D.",
+   "inst_date": "9 16 60",
+   "file_date": "11 25 60",
+   "file_time": "",
+   "book": "33",
+   "page": "221",
+   "remarks": "Lot 8 Blk 8 Town of Stanton"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Mullins, et vir, Bertha D.",
+   "kind": "OG&ML",
+   "inst_date": "1 12 61",
+   "file_date": "2 4 61",
+   "file_time": "",
+   "book": "33",
+   "page": "277",
+   "remarks": "W1/2 Sec 12, Blk 35, T-3N; 431 acres"
+  },
+  {
+   "grantee": "W. L. Warrison",
+   "grantor": "Murphy, J. A.",
+   "kind": "OG&ML",
+   "inst_date": "6 1 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "34",
+   "page": "3",
+   "remarks": "NY2 Sec. 33, B-35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Travis M. Yater, et al",
+   "grantor": "Mullins, et al, Robert Lee",
+   "kind": "Pooling agreement",
+   "inst_date": "2 27 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "35",
+   "page": "461",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Murphree, et ux, A. D.",
+   "kind": "OG&ML",
+   "inst_date": "8 9 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "41",
+   "remarks": "SW1/4 Sec 9, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Frontier Oil Co.",
+   "grantor": "Morris, et al, Mrs. Ila",
+   "kind": "OG&ML",
+   "inst_date": "10 14 61",
+   "file_date": "11 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "474",
+   "remarks": "SW1/4 Sec. 12, B-36, T-15; 160 acres"
+  },
+  {
+   "grantee": "George H. Echols",
+   "grantor": "Murray, et al, Harry S. Sr.",
+   "kind": "OG&ML Admend",
+   "inst_date": "10 5 61",
+   "file_date": "11 13 61",
+   "file_time": "",
+   "book": "35",
+   "page": "547",
+   "remarks": "N 3/4 of NE1/4 Sec 27, B-36, T-15; 120 acres"
+  },
+  {
+   "grantee": "George H. Echols",
+   "grantor": "Murray, et al, Harry S., Jr.",
+   "kind": "OG&ML Admend",
+   "inst_date": "10 5 61",
+   "file_date": "11 13 61",
+   "file_time": "",
+   "book": "35",
+   "page": "549",
+   "remarks": "120 acres"
+  }
+ ],
+ "notes": "Page number 49 at top left. Heading: Direct General Index to Deeds, Marin County, Texas. Handwritten entries; the lower half of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2720,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 250,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McDonald, etal, Robert Stuart",
+   "grantor": "Lomesa Nat'l Bank, Trustee etal",
+   "kind": "assign",
+   "inst_date": "12 28 84",
+   "file_date": "3 10 88",
+   "file_time": "",
+   "book": "294",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, Maurine, David",
+   "grantor": "Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "10 7 87",
+   "file_date": "5 23 88",
+   "file_time": "",
+   "book": "297",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDowell, Don H & Ernestine",
+   "grantor": "Golda Partain Hall",
+   "kind": "Mineral Deed",
+   "inst_date": "10 31 88",
+   "file_date": "11 4 88",
+   "file_time": "",
+   "book": "303",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, etal, Robert W",
+   "grantor": "Preminy Fuels Inc, etal",
+   "kind": "amend & assign",
+   "inst_date": "9 1 87",
+   "file_date": "2 27 89",
+   "file_time": "",
+   "book": "306",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElroy, George Lee",
+   "grantor": "Irma Lee Smentek",
+   "kind": "Min Deed",
+   "inst_date": "5 26 89",
+   "file_date": "5 26 89",
+   "file_time": "",
+   "book": "309",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, Johnny, etal dba McDonald Production",
+   "grantor": "Atlantic Richfield Co., et al",
+   "kind": "O&GL",
+   "inst_date": "4 20 89",
+   "file_date": "12 14 89",
+   "file_time": "",
+   "book": "315",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEntire, Betty",
+   "grantor": "NCNB Texas National Bank, Trustee etal",
+   "kind": "Distribution Deed",
+   "inst_date": "12 21 89",
+   "file_date": "12 27 89",
+   "file_time": "",
+   "book": "315",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, etal, Craig M.",
+   "grantor": "M. McDonnold Jr. Indep. Extr. etal",
+   "kind": "General Conveyance",
+   "inst_date": "1 1 90",
+   "file_date": "6 21 90",
+   "file_time": "",
+   "book": "320",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonnold, etal, Kyle H.",
+   "grantor": "M. McDonnold Jr. Indep. Extr. etal",
+   "kind": "General Conveyance",
+   "inst_date": "1 1 90",
+   "file_date": "6 21 90",
+   "file_time": "",
+   "book": "320",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald Trust, etal, G K & Ruth",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op. Agmt",
+   "inst_date": "12 17 89",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDowell, etal, Neil & Sue",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign of O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDowell, etal, Neil & Sue",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign of O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonough, etal, E. Merrit",
+   "grantor": "Adobe Drilling Prog 1972, Ltd. etal",
+   "kind": "convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEldowney, etal, Eloise M.",
+   "grantor": "Eloise M. McEldowney, Co-Trst. etal",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEldowney, etal, Margaret R., Co-Trustee",
+   "grantor": "Eloise M. McEldowney, Co-Trustee etal",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEldowney Trust \"B\", etal, the Margaret R.",
+   "grantor": "Eloise M. McEldowney, Co-Trustee etal",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEldowney Revocable Trust, etal, James R.",
+   "grantor": "Eloise M. McEldowney, Co-Trustee etal",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "385",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31, Reverse General Index to Deeds, Martin County, Texas. One line (McDonnold, Clyde B., Estate of, Letter Testamentary, 5 16 83, filed 3 22 90, book 318 page 417) is struck through and marked 'Error', so it was omitted. The 'See Record' text sits in the Description of Land column, so it is recorded under remarks. No filing times appear on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1945,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

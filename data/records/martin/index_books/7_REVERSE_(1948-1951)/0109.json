@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 109,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gunrind, H.E.",
+   "grantor": "Herman Jeffcoat, et ux",
+   "kind": "QCD",
+   "inst_date": "2 3 49",
+   "file_date": "3 2 49",
+   "file_time": "",
+   "book": "56",
+   "page": "100",
+   "remarks": "N/10 ac. of SW/4 Sec. V, B-36, T-1S; 10 acres; kind also shows a second line, possibly 'Warranty' or 'Quit claim' (hard to read)"
+  },
+  {
+   "grantee": "Gunrin, Percy C.",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "Sale & Purchase",
+   "inst_date": "4 26 50",
+   "file_date": "5 15 50",
+   "file_time": "",
+   "book": "58",
+   "page": "168",
+   "remarks": "NW/4, Sec 15, B-35, T-1N; S/2 of; 160 acres"
+  },
+  {
+   "grantee": "George, J.W.",
+   "grantor": "Yale H. Lewis",
+   "kind": "Assign",
+   "inst_date": "12 26 50",
+   "file_date": "1 22 51",
+   "file_time": "",
+   "book": "20",
+   "page": "364",
+   "remarks": "SE/4, Sec 35, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 37 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only three entries; the rest of the page is blank. Surnames are handwritten and the spellings (Gunrind/Gunrin/George) are uncertain. The page has no Hour/Min filing columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 514,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

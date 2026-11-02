@@ -1,0 +1,137 @@
+# QA: the separate readers, the driver's cases and the clock
+
+These scripts check the platform's outputs against their sources, apart from the code that built them. The platform
+imports nothing from here, and nothing here writes a store. They came into the repository in oilfield-water round 5,
+step 43, from the scratchpads of rounds 3 and 4, so that a fresh session can repeat each check.
+
+They keep the oilfield work's rules:
+- each reads only the columns it needs, and none reads or prints an operator, lease, well, supplier, trade or ingredient
+  name;
+- certificate checks stay on, and a host that refuses is reported, never worked around;
+- run from the repository root.
+
+## The golden rows, re-read at source
+
+When `python3 platform/etl/goldenparcels.py --check` lists a row as stale (a store it reads was refreshed), re-read the row
+at its source. Rewrite the facts with `goldenparcels.py --write` only when every figure agrees. The one exception, since
+round 7, step 62: a figure that differs from its source only because a store rounds a position more coarsely than the
+source gives it, at a ring's edge, is written as the row gives it with the difference stated in the fact's `differs`
+note (three such, each under a metre). Each reader takes the golden file (`platform/etl/golden/oilfield_parcels.json`) for
+the parcel records, and writes what it read to `OUT.json`.
+
+A reader holds its phrases to the row text the golden file keeps, which is the text as last written, not the row as the
+refreshed stores now render it. When a row's words moved, run the reader on a copy of the golden file whose `lines` hold
+the rows as rendered now (`goldenparcels.render()` over the parcel records), and keep that run's result: on 2026-11-02 the
+readers run on the golden file itself matched the old TexNet rows and never read the months new to them (round 9,
+step 81).
+
+| Row | Reader | What it reads | Run |
+|---|---|---|---|
+| `oilfield_supply_wells` | `sdr_check.py` | TWDB's WellReports layer within 5 mi of each parcel; `WellLevels.txt` and `WellTest.txt` in TWDB's `SDRDownload.zip` (the table with names is never opened) | `python3 platform/qa/sdr_check.py platform/etl/golden/oilfield_parcels.json data/sdr/raw/SDRDownload.zip OUT.json` |
+| `usable_water_bound` | `casing_check.py` | RRC's GIS viewer surface points (layers 9, then 1) and RRC-Wellbore Casing (`u9m4-xnh6`), live | `python3 platform/qa/casing_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `disposal_wells` | `viewer_check.py` | RRC's GIS viewer, layers 4 (injection/disposal) and 3 (commercial disposal), by envelope | `python3 platform/qa/viewer_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `frac_activity` | `fracfocus_check.py` | FracFocus's `DisclosureList_1.csv` and `WaterSource_1.csv` in the zip; the county polygons; RRC's casing store, for the jobs placed by API number, and since round 5 RRC's GIS viewer (layers 9 and 1) and bottom locations (`uumf-5r4y`) read live for the wells that store lacks | `python3 platform/qa/fracfocus_check.py data/water/raw/fracfocus/FracFocusCSV.zip data/boundaries/tx_counties.geojson data/water/surface_casing.json.gz PLACED.json` |
+| `frac_activity` (the jobs placed by API number) | `rrc_loc_check.py` | the jobs in `PLACED.json` against RRC's GIS viewer (layer 9) and RRC-Well Bottom Location (`uumf-5r4y`) | `python3 platform/qa/rrc_loc_check.py PLACED.json` |
+| `orphan_wells` | `orphan_golden_check.py` | RRC's orphan-list zip, read as sheet XML, the name columns never touched; RRC's bottom spots (`uumf-5r4y`) and W-3 records (`wfzn-9fje`); since round 5, RRC's GIS viewer (layers 9 and 1) read live for the wells the list gives no position, kept within a mile of a county they name | `python3 platform/qa/orphan_golden_check.py data/water/raw/rrc_orphan/<zip> platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `seismicity` | `seismicity_check.py` | USGS ComCat's FDSN event service: every earthquake within 25 km (1900 to the day after the row's read), and those of M3 or more within 100 km; each answer held to ComCat's own count of the same query | `python3 platform/qa/seismicity_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `oil_gas_wellbores` | `wellbores_check.py` | RRC's bottom locations (`uumf-5r4y`), W-3 plugging (`wfzn-9fje`) and casing (`u9m4-xnh6`) on the Texas Open Data Portal, live, by `qa_wells.py` | `python3 platform/qa/wellbores_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `swd_screen` | `swd_screen_check.py` | the county's RRC district and the disposal wells within 5 mi (`givw-z9t4`), their H-10 months (`qq2j-f2zm`) over the row's window, their latest bottom-hole pressure gradients (`qxfy-wcfs`), and the ½- and 2-mi wellbores (`qa_wells.py`); the row's earthquakes and response area are `seismicity_check.py`'s and `sra_check.py`'s | `python3 platform/qa/swd_screen_check.py platform/etl/golden/oilfield_parcels.json data/boundaries/tx_counties.geojson OUT.json` |
+| `seismic_response_area` | `sra_check.py` | RRC's three Seismic Response Area zips, read with pyshp, each ring closed in EPSG:3083 | `python3 platform/qa/sra_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `daily_injection` | `daily_injection_check.py` | TexNet's wells (layer 0) within 5 mi and every daily row (table 1) of each in the row's window and the months since, recomputed apart from the server's summaries, from the rows TexNet held on the row's read date (`DateRowAdded`, round 9, step 81); the permit from `givw-z9t4` | `python3 platform/qa/daily_injection_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `oilfield_demand` | `demand_check.py` | TWDB's pumpage and water-use-survey reports, exported from its SSRS viewer a year at a time; the 2027 plan workbook's demand and need sheets; TWDB's WellReports count of rig and fracking supply reports | `python3 platform/qa/demand_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `oilfield_water_quality` | `water_quality_check.py` | TCEQ's contamination viewer (layers 23 and 4, RRC's cases), TCEQ's outfalls layer, and EPA ECHO's detailed facility report for each permit's SIC codes | `python3 platform/qa/water_quality_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `produced_water_chemistry` | `pw_chemistry_check.py` | USGS's NPWGD v3.0 workbook as downloaded, its Texas samples; the county polygons for the one-mile conflict rule | `python3 platform/qa/pw_chemistry_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/pwgd/USGS_NPWGDv3_excel.xlsx data/boundaries/tx_counties.geojson OUT.json` |
+| `produced_water_permits` | `pw_permits_check.py` | TCEQ's Pending TPDES Applications page, live (number, county, dates and package links only), and each candidate's packages, downloaded to a temporary directory and read with pdftotext | `python3 platform/qa/pw_permits_check.py platform/etl/golden/oilfield_parcels.json data/boundaries/tx_counties.geojson OUT.json` |
+| `commercial_waste_sites` | `waste_sites_check.py` | RRC's GIS viewer, layer 36, live: the permit type and point only, held to the layer's count | `python3 platform/qa/waste_sites_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `desal_plant` | `desal_check.py` | TWDB's Desalination Plants map service, live: county, source water, status, the figure and the six-decimal position, never the plant's name, held to the layer's count | `python3 platform/qa/desal_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `brackish_band` | `brackish_check.py` | TWDB's BRACS GIS release: the well positions, the laboratory analyses and the log-interpreted TDS | `python3 platform/qa/brackish_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/bracs_gis OUT.json` |
+| `brackish_band` (the zones by depth) | `brackish_zones_check.py` | TWDB's BRACS Access database, through mdbtools (`apt-get install mdbtools`; round 7, step 64), apart from the builder's access_parser: `tblWell_Location`'s position and state and `tblWell_Geology`'s salinity-zone picks, by named columns (the owner, address, directions and remarks are never asked for), each table held to its own row count | `python3 platform/qa/brackish_zones_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/bracs/dbBracs_Public_01272025.zip OUT.json` |
+
+The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
+comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for
+each parcel whether the row as rendered carries every one, and which it does not. A difference is for a person to read: a
+source that moved on since its store was built is a difference with a cause, not a failure to hide.
+
+**The network rule, in every reader** (since round 6, step 54, the older ones too). A reset, a timeout, a rate limit
+or a server error is tried again, three more times at most. A 403 or 407 stops the reader at once, never retried and
+never worked around. Certificate checks stay on (TexNet's chain ends at a root in certifi's Mozilla list, which
+`qa_common.mozilla_context()` adds to the proxy's CA). The portal and ComCat send their answers with no stated length,
+so their rows are held to the count each publishes.
+
+**Distances.** Since round 7, step 62, the platform and every reader measure along the GRS80 ellipsoid: the platform
+through `pointgrid.distance_m`, each reader through pyproj's `Geod` on its own. Until then both measured on a sphere of
+the mean radius, except the orphan reader, and in Texas the sphere is up to about 30 m out at 5 mi. So a reader checks
+the sources' data, not the distance model (round 6, step 54, and round 7, step 62, in `platform/docs/oilfield-water.md`).
+
+## Internal checks behind recorded results
+
+| Check | Script | Run |
+|---|---|---|
+| The orphan store: county names against API codes, distances outside the listed county, W-3 records | `orphan_cross.py` | `python3 platform/qa/orphan_cross.py` |
+| The orphan list's NAD27 positions moved to NAD83, against RRC's bottom spots | `orphan_datum_check.py` | `python3 platform/qa/orphan_datum_check.py data/water/raw/rrc_orphan/<zip> data/water/rrc_wellbores.json.gz` |
+| FracFocus's jobs against USGS's 2009–2019 Permian release, by well and year | `usgs_dedup_check.py` | `python3 platform/qa/usgs_dedup_check.py <USGS csv> data/water/fracfocus_tx.json.gz` |
+| Which Stanton test the SDR row and TWDB's export disagree on (round 4's "80-40") | `stanton_tests.py` | `python3 platform/qa/stanton_tests.py data/sdr/raw/SDRDownload.zip` |
+| FracFocus: the county each job names against the county its API number codes | `ff_county.py` | `python3 platform/qa/ff_county.py OUT.json` |
+| The parcel pipeline's wrong-county test, before and after the county-distance fix, over the county files held | `wrongcounty_rerun.py` | `python3 platform/qa/wrongcounty_rerun.py <county_shapes.py as of 22fe00e3^>` (Martin skipped) |
+| GHCN's station files as read, against the sizes NCEI serves now (valid until NCEI's next daily rewrite) | `ghcn_size_check.py` | `python3 platform/qa/ghcn_size_check.py data/water/ghcn_precip.json.gz OUT.json` |
+| The day-of-year statistics computed from USGS's approved daily means against WaterServices' own tables, as the gauge-condition and flow-statistics stores held them before the switch (round 7, step 63): each difference with its cause (rounding, a year approved since, a tie in the record-low year) | `usgs_doy_compare.py` | `git show bcd729b9:data/water/gauge_conditions_rows.json.gz > WS_ROWS.json.gz` (the last build on WaterServices' tables, read 2026-10-31), then `python3 platform/qa/usgs_doy_compare.py data/water/usgs_doy_stats.json.gz WS_ROWS.json.gz platform/etl/frozen/flow_stats.json OUT.json [data/water/raw/usgs_daily]` |
+| The 90th percentile computed from USGS's daily values against WaterServices' own, while the service answers (round 8, step 74): WaterServices fills its daily 90th only for `statTypeCd=all`; every 90th classed like the other percentiles, and WaterServices' table kept for each site that does not match | `usgs_p90_compare.py` | `python3 platform/qa/usgs_p90_compare.py OUT.json [--raw data/water/raw/waterservices_stats] [--keep data/water/usgs_waterservices_p90.json]` (fetches the 545 gauges' statistics ten a request, or reads them from the raw folder; 2026-11-02: the 90th matched at 543, and 08088000 and 08158860 kept) |
+
+## Runner parity
+
+`runner_parity.py` runs refresh sources the way GitHub's runner does (round 8, step 75): a fresh worktree, sparse in cone
+mode to the folders the workflow checks out, so no git-ignored file is in it; a Python whose packages are
+`requirements.txt` alone (give it a virtualenv made from that file); and `GITHUB_ACTIONS` unset, so `refresh.sh` stops
+before any commit. It reads back the inputs record the driver writes, checks each program a builder started against the
+runner image's software list (GitHub's Ubuntu 24.04 readme, image 20261026.354.1) and the programs `refresh.sh` installs,
+and with `--strace` names any file a process looked for that the record does not. A source passes when the driver exits
+0, no required input is missing, every program is on the runner or installed there, and nothing was read that the run
+neither tracked nor made.
+
+    python3 -m venv VENV && VENV/bin/pip install -r requirements.txt
+    python3 platform/qa/runner_parity.py OUT.json SOURCE [SOURCE ...] --python VENV/bin/python [--strace] [--ref REF]
+
+`parity_changed.py` (round 9, step 82) runs it for the sources a change reaches, and `checks.sh` calls it before each
+push: the files changed since the branch's last push, committed or not, mapped to the builders `refresh.sh` names for
+each source and followed import by import; `requirements.txt`, `refresh.sh`, `refresh_audit/` and `refresh_inputs.py`
+reach every source. It makes the virtualenv itself (`~/.cache/acre-parity-venv`, remade when `requirements.txt` changes),
+runs on a commit of the working tree made in a scratch index, and keeps each pass with a hash of the files the source's
+run depends on (`~/.cache/acre-parity-passes.json`), so a source whose files are unchanged since it passed is skipped.
+
+    python3 platform/qa/parity_changed.py [--list] [--all] [--out FILE] [--seed RESULTS] [--self-test]
+
+`--all` runs every source whatever is kept (the monthly run); `--seed` keeps the passes in an earlier run's results.
+
+## The refresh driver's cases
+
+`driver_cases.sh` runs `platform/refresh.sh`, as it is in this checkout, through ten cases on a stand-in repository. The
+builders and checks are stubs, `gh_standin.py` stands in for `gh`, and each case gets a fresh shallow single-branch clone,
+as the workflow's checkout leaves it. The cases:
+1. a first run;
+2. a second run, with another source's store stale;
+3. a run after someone else's commit on the refresh branch, which is left alone;
+4. a run after the pull request merges;
+5. a failed golden check;
+6. the source's own store stale;
+7. nothing changed;
+8. GitHub's API down;
+9. the derived steps' order: the freshness page is written after the county coverage it dates (round 5,
+   step 42);
+10. a builder that looks for an input, lacks it and carries on: the inputs check fails the run before anything is
+   pushed, the store is kept as the checkout held it, and the inputs record names the input (round 8, step 75). The
+   seed carries the real audit hook and inputs check for it.
+
+It exits 1 if any case comes out otherwise. Nothing touches the repository or GitHub.
+
+    sh platform/qa/driver_cases.sh
+
+## The clock
+
+`as_of.sh DATE COMMAND...` runs a command with the calendar moved to `DATE`, keeping the time of day. It works through
+`clock/sitecustomize.py`, which shifts `time.time()`. This is how the suites were checked as of a later date in round 4:
+
+    sh platform/qa/as_of.sh 2026-12-31 python3 platform/etl/test_etl.py
+    sh platform/qa/as_of.sh 2027-06-30 python3 platform/etl/goldenparcels.py --check
+
+For the freshness statuses alone, `python3 platform/bulk/water_freshness.py --as-of DATE --check` says the same without a
+shim, and writes nothing.

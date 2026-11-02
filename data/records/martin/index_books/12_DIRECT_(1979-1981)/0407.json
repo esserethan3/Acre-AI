@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 407,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Wade, et al, Walter Lee",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Oil Co., Inc",
+   "grantor": "Walker, Minnie Lee",
+   "kind": "OG&M L",
+   "inst_date": "10 13 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "542",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn D. Madison, ux",
+   "grantor": "Walters, et vir, Brenda Lee",
+   "kind": "W.D.",
+   "inst_date": "12 15 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn D. Madison, ux",
+   "grantor": "Walters, Brenda Lee, by gen mgmt Hommden Howard",
+   "kind": "W.D.",
+   "inst_date": "12 15 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn D. Madison, ux",
+   "grantor": "Walters, et al, Brenda Lee",
+   "kind": "Consent to Sale",
+   "inst_date": "12 21 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "45",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwriting is difficult; some names and instrument kinds are uncertain, especially the 4th row's grantor.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 602,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

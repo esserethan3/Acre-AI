@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 34,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Daugherty, J. S. et al",
+   "grantor": "Texas Land & Mtg. (Decree of Court) Limited",
+   "kind": "Certified Copy",
+   "inst_date": "Apr 18 1907",
+   "file_date": "May 22 1907",
+   "file_time": "4 P M",
+   "book": "8",
+   "page": "96",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dawson, Ellen A.",
+   "grantor": "A. C. Dawson et ux",
+   "kind": "W.D.",
+   "inst_date": "May 16 1907",
+   "file_date": "May 24 1907",
+   "file_time": "6 P M",
+   "book": "8",
+   "page": "142",
+   "remarks": ""
+  },
+  {
+   "grantee": "Douglass, Brown",
+   "grantor": "J. W. Wooldridge",
+   "kind": "W.D.",
+   "inst_date": "Mar 29 1907",
+   "file_date": "May 27 1907",
+   "file_time": "11:30 a m",
+   "book": "7",
+   "page": "370",
+   "remarks": ""
+  },
+  {
+   "grantee": "Douglass, Brown",
+   "grantor": "J. W. Wooldridge",
+   "kind": "W.D.",
+   "inst_date": "Mar 29 1907",
+   "file_date": "May 29 1907",
+   "file_time": "11:30 a m",
+   "book": "7",
+   "page": "371",
+   "remarks": ""
+  },
+  {
+   "grantee": "Douglass, Brown",
+   "grantor": "J. W. Wooldridge",
+   "kind": "W.D.",
+   "inst_date": "May 11 1907",
+   "file_date": "May 27 1907",
+   "file_time": "11:30 a m",
+   "book": "7",
+   "page": "369",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dewald, J. A.",
+   "grantor": "D. J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "May 26 1907",
+   "file_date": "June 1 1907",
+   "file_time": "10",
+   "book": "7",
+   "page": "388",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dewald, Clarence E.",
+   "grantor": "D. J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "May 31 1907",
+   "file_date": "June 6 1907",
+   "file_time": "1 P M",
+   "book": "7",
+   "page": "405",
+   "remarks": ""
+  },
+  {
+   "grantee": "De Bruler, Margaretta",
+   "grantor": "F. M. Sabin et al Pr Atty",
+   "kind": "W.D.",
+   "inst_date": "May 24 1906",
+   "file_date": "May 17 1907",
+   "file_time": "1 P M",
+   "book": "8",
+   "page": "223",
+   "remarks": ""
+  },
+  {
+   "grantee": "De Bruler, Margaretta",
+   "grantor": "Stella Sabin Anderson",
+   "kind": "P. Atty",
+   "inst_date": "June 1 1906",
+   "file_date": "May 17 1907",
+   "file_time": "9 A M",
+   "book": "8",
+   "page": "226",
+   "remarks": ""
+  },
+  {
+   "grantee": "Duncan, J. A.",
+   "grantor": "Burkhead & King",
+   "kind": "W.D.",
+   "inst_date": "May 18 1907",
+   "file_date": "June 15 1907",
+   "file_time": "9 A M",
+   "book": "7",
+   "page": "421",
+   "remarks": ""
+  },
+  {
+   "grantee": "Davis, P. F.",
+   "grantor": "D. J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "June ? 1907",
+   "file_date": "Aug 5 1907",
+   "file_time": "11:30 A M",
+   "book": "7",
+   "page": "533",
+   "remarks": ""
+  },
+  {
+   "grantee": "Deitz, F. S.",
+   "grantor": "T. R. Martin",
+   "kind": "W.D.",
+   "inst_date": "Aug 8 1907",
+   "file_date": "Aug 17 1907",
+   "file_time": "9 A M",
+   "book": "7",
+   "page": "560",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dickerson, J. M.",
+   "grantor": "Cox & Young",
+   "kind": "W.D.",
+   "inst_date": "Aug 16 1907",
+   "file_date": "Aug 19 1907",
+   "file_time": "9 A M",
+   "book": "7",
+   "page": "562",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dickerson, J. M.",
+   "grantor": "M. E. Campbell et vir",
+   "kind": "W.D.",
+   "inst_date": "Aug 12 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "10:30 A M",
+   "book": "7",
+   "page": "577",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse (Printers, Lithographers and Stationers, St. Louis). Page lists grantees starting with D; grantee column is first on this page. Handwriting is hard to read; several values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 1449,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017YmBchHUAPdQYHHaXhqywc"
+ },
+ "read": "2026-10-15 11:45"
+}

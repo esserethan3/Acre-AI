@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 271,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Maralas, et ux, Guadalupe G.",
+   "grantor": "Harold G. Douglas, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 8 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maralas, et ux, Guadalupe G.",
+   "grantor": "Harold G. Douglas, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 8 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Morrison, et al, J. K.",
+   "grantor": "Getty Oil Co.",
+   "kind": "Cert. of Rev. of Agt.",
+   "inst_date": "9 10 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "64",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas; page number 47 at top right. Only three lines are filled in; the rest of the page is blank. The day of instrument on row 2 is unclear and may be 8 or 9. The kind of instrument on row 3 is written small and is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 424,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

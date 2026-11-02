@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 253,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Riggan, D. E.",
+   "grantor": "W. H. Toombs, trust",
+   "kind": "W.D.",
+   "inst_date": "12 5 47",
+   "file_date": "1 8 48",
+   "file_time": "",
+   "book": "54",
+   "page": "255-6",
+   "remarks": "NW/4 Sec 34 - T-1-SO, Blk-36"
+  },
+  {
+   "grantee": "Reed, H. L.",
+   "grantor": "Arah Phillips a/k/a Sale",
+   "kind": "Rel UX",
+   "inst_date": "1 14 48",
+   "file_date": "1 17 48",
+   "file_time": "",
+   "book": "54",
+   "page": "285",
+   "remarks": "NE/4 of Sec 29, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "Reed, H. L.",
+   "grantor": "A. J. McAdams et ux",
+   "kind": "W.D.",
+   "inst_date": "12 5 47",
+   "file_date": "1 20 48",
+   "file_time": "",
+   "book": "53",
+   "page": "578",
+   "remarks": "Sec 27, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "Richards, E. L.",
+   "grantor": "E. H. Fasley, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 7 48",
+   "file_date": "3 5 48",
+   "file_time": "",
+   "book": "53",
+   "page": "613",
+   "remarks": "NW/4 Sec 44, Blk 36, T-4-N"
+  },
+  {
+   "grantee": "Reed, Mrs Bunnice",
+   "grantor": "R D & J m Burleson",
+   "kind": "W.D.",
+   "inst_date": "5 12 50",
+   "file_date": "6 14 50",
+   "file_time": "",
+   "book": "58",
+   "page": "289",
+   "remarks": "? of Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Reed, Ed",
+   "grantor": "Ford Peirce, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 27 46",
+   "file_date": "8 22 50",
+   "file_time": "",
+   "book": "58",
+   "page": "588",
+   "remarks": "Lots 1,2,3 B-A"
+  },
+  {
+   "grantee": "Reeder, Shackelford",
+   "grantor": "Ted Weiner",
+   "kind": "Assign",
+   "inst_date": "10 9 50",
+   "file_date": "10 12 50",
+   "file_time": "",
+   "book": "19",
+   "page": "430",
+   "remarks": "several tract see record"
+  },
+  {
+   "grantee": "Reeder, Shackelford",
+   "grantor": "C. H. Roberts Jr",
+   "kind": "Roy D.",
+   "inst_date": "11 27 50",
+   "file_date": "11 29 50",
+   "file_time": "",
+   "book": "59",
+   "page": "607",
+   "remarks": "S/2, Sec 33, B-37, T-1N; several tracts in"
+  },
+  {
+   "grantee": "Read, Shelby F.",
+   "grantor": "A. D. Brown",
+   "kind": "Roy Assign",
+   "inst_date": "11 21 50",
+   "file_date": "1 23 51",
+   "file_time": "",
+   "book": "60",
+   "page": "438",
+   "remarks": "Blk-34, T-3N; several tracts in"
+  },
+  {
+   "grantee": "Reid, et ux, Joel E.",
+   "grantor": "M. F. Riggan, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 8 51",
+   "file_date": "2 13 51",
+   "file_time": "",
+   "book": "61",
+   "page": "223",
+   "remarks": "NN/4, Sec 9, B-36, T-1S; Sec 29, Sec 30 &"
+  },
+  {
+   "grantee": "Reilly, Jr, Wm.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Roy D.",
+   "inst_date": "4 25 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "218",
+   "remarks": "Sec 23, B-28, T-1N"
+  },
+  {
+   "grantee": "Reed, Earl A.",
+   "grantor": "Geo. C. Burke et ux",
+   "kind": "Min D.",
+   "inst_date": "6 25 51",
+   "file_date": "7 17 51",
+   "file_time": "",
+   "book": "62",
+   "page": "260",
+   "remarks": "E/2, Sec-39, B-35, T-1-N"
+  },
+  {
+   "grantee": "Reed, et al, H. W.",
+   "grantor": "J. Hugh Liedtke",
+   "kind": "Roy D.",
+   "inst_date": "10 23 50",
+   "file_date": "12 11 58",
+   "file_time": "",
+   "book": "61",
+   "page": "45",
+   "remarks": "Sec 17, B-38, T1N"
+  }
+ ],
+ "notes": "Page number 92 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name in separate columns. Rest of page blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1495,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

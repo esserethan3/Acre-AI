@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ACRE AI — executive brief</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @page { size: Letter; margin: 9mm 12mm; }
+  :root { --ink: #1b2a33; --mute: #5a6b75; --line: #d9e0e4; --acre: #0f5c5a; --go: #1f7a3f; --inv: #9a6a00; --no: #a3271f; --bg: #fff; }
+  html, body { background: var(--bg); color: var(--ink); font: 9.3pt/1.32 "Helvetica Neue", Arial, sans-serif; margin: 0; }
+  main { max-width: 7.8in; margin: 0 auto; padding: 6px 10px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--acre); padding-bottom: 4px; margin-bottom: 6px; }
+  .brand { font-weight: 700; letter-spacing: .14em; color: var(--acre); font-size: 11pt; }
+  h1 { font-size: 14.5pt; margin: 2px 0 0; }
+  .sub { color: var(--mute); font-size: 9pt; }
+  h2 { font-size: 9.4pt; letter-spacing: .06em; text-transform: uppercase; color: var(--acre); margin: 8px 0 3px; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  p { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+  th, td { text-align: left; vertical-align: top; padding: 2px 5px; border-bottom: 1px solid var(--line); }
+  th { color: var(--mute); font-weight: 600; font-size: 8.4pt; text-transform: uppercase; letter-spacing: .04em; }
+  .n { text-align: right; white-space: nowrap; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 3px; color: #fff; font-weight: 700; font-size: 8pt; letter-spacing: .04em; }
+  .go { background: var(--go); } .inv { background: var(--inv); } .no { background: var(--no); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+  .num { font-size: 13pt; font-weight: 700; color: var(--acre); line-height: 1.1; }
+  .lab { color: var(--mute); font-size: 8.4pt; }
+  ul { margin: 3px 0 3px 16px; padding: 0; } li { margin: 2px 0; }
+  footer { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 5px; color: var(--mute); font-size: 8pt; }
+  @media print { main { padding: 0; } }
+</style></head>
+<body><main>
+<header><div><div class="brand">ACRE AI</div><h1>Land, scored against what you are building — with the evidence on the page</h1>
+<div class="sub">Executive brief for the 2026-09-24 workshop · every figure here is in the evidence register with the command that reproduces it</div></div>
+<div class="sub" style="text-align:right">prepared 2026-09-23<br>branch claude/real-estate-scoring-platform-ncahlg</div></header>
+
+<h2>What it does</h2>
+<p>One sentence in — <em>"100 to 600 acres in Comal County for a master-planned residential community, outside city limits, water CCN"</em> — and every Texas appraisal account it holds is screened against that target. Each parcel then gets a decision brief: six readiness components (development, commercial, water, transportation, power, land fit) weighted for the stated use, every finding tagged as a verified public record, an ACRE estimate, or a question still to confirm, with its source and observation date. Two to four parcels compare on one table with the same rows; the brief prints as a memo with a share link, a PDF and a markdown twin; the list exports as CSV, GeoJSON, KML or Excel.</p>
+
+<h2>What it holds (counts of records, not claims about the water)</h2>
+<div class="grid">
+  <div><span class="num">12,461,694</span> <span class="lab">parcels · 253 of 254 counties · 401 fields each</span></div>
+  <div><span class="num">111</span> <span class="lab">water datasets in the 254-county coverage matrix</span></div>
+  <div><span class="num">292,027</span> <span class="lab">wells on 29 groundwater districts' own registers</span></div>
+  <div><span class="num">38,255</span> <span class="lab">district water-level readings at 7,917 wells, 16 districts</span></div>
+  <div><span class="num">1,233</span> <span class="lab">district production observations, 12 districts, 40 restatements kept</span></div>
+  <div><span class="num">5</span> <span class="lab">districts' own desired-future-condition tracking (Headwaters, North Plains, Clearwater, Wintergarden, Panhandle)</span></div>
+</div>
+<p class="lab" style="margin-top:6px">A register is not a permit; a level is not a supply; a district's total is not a parcel's allocation; a zero in the matrix is an absence of records, never a finding about water. The pages say so on the line where it matters.</p>
+
+<h2>Three real properties, one target (master-planned residential · 10 MW · 800 acre-ft/yr · 100–600 acres)</h2>
+<table><thead><tr><th>Parcel</th><th>Where</th><th class="n">Score</th><th>Verdict</th><th class="n">Measured</th><th>What the page says</th></tr></thead><tbody>
+<tr><td>Comal 740306006801</td><td>100.7 ac · New Braunfels ETJ · Crystal Clear SUD CCN · Comal Trinity GCD / EAA</td><td class="n">76</td><td><span class="pill go">LIKELY GO</span></td><td class="n">93%</td><td>every component at 45 or better; 2% floodplain, no floodway; will-serve letter and the district's permit still to obtain</td></tr>
+<tr><td>Comal 740206013027</td><td>146.0 ac · Bulverde ETJ · SJWTX CCN · Comal Trinity GCD</td><td class="n">48</td><td><span class="pill no">LIKELY NO-GO</span></td><td class="n">89%</td><td>100% in the FEMA 1% floodplain, 69% regulatory floodway (NFHL) — development scores 0, and the reason is printed</td></tr>
+<tr><td>Kendall 1-0576-0003-0020</td><td>150.4 ac · unincorporated · no water or sewer CCN · Cow Creek GCD</td><td class="n">54</td><td><span class="pill inv">INVESTIGATE</span></td><td class="n">86%</td><td>Cow Creek GCD's 0.7 acre-ft per acre cap (about 105 af/yr on 150 ac against 800 asked); no certificated provider, no observation well within 2 mi, access unverified — each unknown labelled, the authority to ask named</td></tr>
+</tbody></table>
+
+<h2>Why the group can trust the numbers</h2>
+<ul>
+  <li><b>Same number everywhere.</b> The score on the site page, the compare table, the CSV export and the memo agree, because all four are written from the same target — checked in the rehearsal on 2026-09-23.</li>
+  <li><b>Unknown is not negative.</b> "Not measured", "none mapped" and "0%" are three different statements and the pages keep them apart; coverage ("inputs measured") is printed beside the score, never folded into it.</li>
+  <li><b>Public records with dates.</b> Every finding names its dataset and observation date; owner names and legal descriptions are licensed fields and are not printed.</li>
+  <li><b>Nothing bought, nothing sent.</b> 64 district request letters are prepared and unsent; no data agreement was entered for this release; no valuation, certification or competitive claim is made.</li>
+  <li><b>A release, not a demo build.</b> The demonstrated commit passed the repository's nine gates and its remote CI; the runbook says how to start, warm and recover it, and the fallback pack opens offline.</li>
+</ul>
+
+<h2>What we propose</h2>
+<p>A thirty-day pilot on one of the group's live projects, its analysts on their own parcels, a named decision owner on each side, six written acceptance criteria and a review date — the plan is in the pack. The group can run the same written questions on any platform it is evaluating and compare the sheets itself; we make no claim about anyone else's product.</p>
+
+<footer>ACRE AI · workshop pack: runbook · evidence register · evaluation plan · hard questions · fallback exports (platform/docs/meeting/). Timings on the development machine: portal ready in 2.3 s; first parcel of a fresh process 24 s, then 1–3 s; search 2.4 s first run, 0.2 s repeated.</footer>
+</main></body></html>

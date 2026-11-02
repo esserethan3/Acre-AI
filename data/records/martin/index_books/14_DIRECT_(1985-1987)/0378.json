@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 378,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jay Bowder, et al.",
+   "grantor": "Snowdy, et al, S. Mark",
+   "kind": "Unit Agreement",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jay Bowder, et al.",
+   "grantor": "Snoddy, et al., Sam H.",
+   "kind": "Unit Agreement",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 89",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Shackelford",
+   "grantor": "Snoddy, et al, Sam H, Trustee",
+   "kind": "Amend. O&G Lse.",
+   "inst_date": "8 4 87",
+   "file_date": "9 28 87",
+   "file_time": "",
+   "book": "288",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Shackelford",
+   "grantor": "Snowdy Trust, et al, The S. Mark",
+   "kind": "Amend. O&G Lse.",
+   "inst_date": "8 4 87",
+   "file_date": "9 28 87",
+   "file_time": "",
+   "book": "288",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Felmo Producing, Inc.",
+   "grantor": "Snell, Bonnie",
+   "kind": "Pipeline Easement",
+   "inst_date": "7 21 87",
+   "file_date": "10 16 87",
+   "file_time": "",
+   "book": "289",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Snell, F.E.",
+   "kind": "Assig.",
+   "inst_date": "10 6 87",
+   "file_date": "10 23 87",
+   "file_time": "",
+   "book": "289",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen R. Payton",
+   "grantor": "Snell, et al, F.E., Trustee",
+   "kind": "Extension O&G Lse.",
+   "inst_date": "10 5 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen R. Payton",
+   "grantor": "Snell Management Trust, et al, Wm.",
+   "kind": "Extension O&G Lse.",
+   "inst_date": "10 5 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen R. Payton",
+   "grantor": "Snell, et al, Phyllis, Trustee",
+   "kind": "Extension O&G Lse.",
+   "inst_date": "10 5 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen R. Payton",
+   "grantor": "Snell, et al, Elyn I., Trustee",
+   "kind": "Extension O&G Lse.",
+   "inst_date": "10 5 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners LP",
+   "grantor": "Smith, et al, Barbara R.",
+   "kind": "Assign. Hobey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners LP",
+   "grantor": "Smith, et al, Roger B.",
+   "kind": "Assign. Hobey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 15 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of page blank. Handwriting is hard to read in places, so some kinds of instrument and names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1300,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

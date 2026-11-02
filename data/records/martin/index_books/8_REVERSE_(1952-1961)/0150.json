@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 150,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Guitar Trust Estate & Trustees",
+   "grantor": "Phillips Petroleum Co",
+   "kind": "Rel O&L",
+   "inst_date": "10 28 52",
+   "file_date": "11 20 52",
+   "file_time": "",
+   "book": "24",
+   "page": "106",
+   "remarks": "N/2, Sec 8, B36, T-1N"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "A. D. Brown",
+   "kind": "Min. D.",
+   "inst_date": "10 19 53",
+   "file_date": "10 30 53",
+   "file_time": "",
+   "book": "69",
+   "page": "490",
+   "remarks": "W\u00bd Sec. 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Guthrie, W. S. & H. H. Coffield",
+   "grantor": "Coffield & Guthrie, Inc.",
+   "kind": "Assign.",
+   "inst_date": "1 31 56",
+   "file_date": "5 18 56",
+   "file_time": "",
+   "book": "27",
+   "page": "351",
+   "remarks": ""
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "Jack Borolie, et ux",
+   "kind": "OG&ML",
+   "inst_date": "8 18 56",
+   "file_date": "9 22 56",
+   "file_time": "",
+   "book": "27",
+   "page": "565",
+   "remarks": "SW\u00bc Sec. 13, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Gump, Elsa M.",
+   "grantor": "Leonard W. Wainwright, et ux",
+   "kind": "Deed",
+   "inst_date": "10 30 56",
+   "file_date": "11 2 56",
+   "file_time": "",
+   "book": "74",
+   "page": "468",
+   "remarks": "Int. in Sec. 43, Blk 37, T1N"
+  },
+  {
+   "grantee": "Guthrie, et al, C. W.",
+   "grantor": "C. C. Gugg, et al",
+   "kind": "Stipulation of Interest",
+   "inst_date": "12 14 56",
+   "file_date": "1 25 57",
+   "file_time": "",
+   "book": "28",
+   "page": "132",
+   "remarks": "SW\u00bc Sec. 15, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Guitar Trust Est, et al",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "5 28 57",
+   "file_date": "6 25 57",
+   "file_time": "",
+   "book": "28",
+   "page": "337",
+   "remarks": "NW\u00bc Sec. 7, B-36, T-1N"
+  },
+  {
+   "grantee": "Gutierrez, et ux, Bernardo",
+   "grantor": "Maria Valverde",
+   "kind": "W. D.",
+   "inst_date": "3 27 58",
+   "file_date": "3 27 58",
+   "file_time": "",
+   "book": "76",
+   "page": "614",
+   "remarks": "Lot 9, B-56, Orig. town"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "D. B. Sewell, et ux",
+   "kind": "OG&ML",
+   "inst_date": "8 19 59",
+   "file_date": "10 27 59",
+   "file_time": "",
+   "book": "31",
+   "page": "181",
+   "remarks": "W\u00bd of NE\u00bc Sec. 35, B-34, T-3N; 80 acres"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "F. J. Grigg, et ux",
+   "kind": "OG&ML",
+   "inst_date": "11 3 59",
+   "file_date": "12 15 59",
+   "file_time": "",
+   "book": "31",
+   "page": "282",
+   "remarks": "E\u00bd of NE\u00bc + SE\u00bc Sec. 35, B-34, T-3N; 240 acres"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "Amicable Life Ins. Co. et al",
+   "kind": "Subord.",
+   "inst_date": "11 9 59",
+   "file_date": "12 15 59",
+   "file_time": "",
+   "book": "31",
+   "page": "283",
+   "remarks": "E\u00bd NE\u00bc + SE\u00bc Sec. 35, B-34, T-3N"
+  },
+  {
+   "grantee": "Gruss, et al, Caroline, Trustee",
+   "grantor": "Chace Petroleum Co.",
+   "kind": "Assign.",
+   "inst_date": "12 15 60",
+   "file_date": "12 22 60",
+   "file_time": "",
+   "book": "83",
+   "page": "343",
+   "remarks": "SE\u00bc Sec. 29, B-36, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Gruss, et al, Evelyn Rebecca",
+   "grantor": "Chace Petroleum Co.",
+   "kind": "Assign.",
+   "inst_date": "12 15 60",
+   "file_date": "12 22 60",
+   "file_time": "",
+   "book": "83",
+   "page": "343",
+   "remarks": "SE\u00bc Sec. 29, B-36, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Guitar, et al, John, Jr. & Reppy B.",
+   "grantor": "Guitar Trust Estate, Trustee",
+   "kind": "Deed",
+   "inst_date": "4 7 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "456",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guitar, et al, Earl B.",
+   "grantor": "Guitar Trust Estate, Trustee",
+   "kind": "Deed",
+   "inst_date": "4 7 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "454",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guitar, et al, John, Jr., Reppy B. & Earl B.",
+   "grantor": "Virginia Guitar Wetthergroom, et al",
+   "kind": "Partition Deed",
+   "inst_date": "4 8 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "456",
+   "remarks": ""
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "Humble Oil & Refining Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 7 61",
+   "file_date": "9 22 61",
+   "file_time": "",
+   "book": "35",
+   "page": "191",
+   "remarks": "S\u00bd Sec. 11, B-35, T-2N; 320 acres"
+  }
+ ],
+ "notes": "Page number 49, Reverse General Index to Deeds, Martin County, Texas. Hand-written. Hour/min columns absent. Some entries partly illegible; the Chace Petroleum line has a struck-through correction in the description (B-36, T-1S).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2060,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

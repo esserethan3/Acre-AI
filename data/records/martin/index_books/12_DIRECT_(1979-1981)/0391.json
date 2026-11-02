@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 391,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chapple = Thomas Reynolds, Inc., et al",
+   "grantor": "Tunnell, et al, M.W.",
+   "kind": "Barn & Contract",
+   "inst_date": "4 2 81",
+   "file_date": "7 2 81",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Turner, et al, Hazelann Hix",
+   "kind": "Ratif + Rental D/L",
+   "inst_date": "12 13 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Turner, et al, Hazelann Hix",
+   "kind": "Ratif + Rental D/L",
+   "inst_date": "12 13 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J.C. Tubb, Trustee",
+   "grantor": "Tubb, et al, J.C.",
+   "kind": "N.D.",
+   "inst_date": "10 16 81",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of Nettie Hale aka Nettie Hale",
+   "grantor": "Tyson, L.H., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "9 12 77",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth Pace Hale",
+   "grantor": "Turner, et al, Fred, Jr., trust",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "10 16 81",
+   "file_date": "12 1 81",
+   "file_time": "",
+   "book": "212",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn A. Morrison, Trus",
+   "grantor": "Tubb, et al, J.C., Spec. Master",
+   "kind": "N.D.",
+   "inst_date": "12 15 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "43",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwriting is difficult; some names are uncertain. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 824,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

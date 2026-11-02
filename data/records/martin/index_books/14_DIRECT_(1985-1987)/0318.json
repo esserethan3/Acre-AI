@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 318,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alta Energy Corp.",
+   "grantor": "Pratt, et al, Alice Evans, trustee",
+   "kind": "Katy 9 Lease",
+   "inst_date": "12 17 84",
+   "file_date": "1 7 85",
+   "file_time": "",
+   "book": "250",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Prather, Kathy",
+   "kind": "Deed",
+   "inst_date": "6 19 85",
+   "file_date": "6 24 85",
+   "file_time": "",
+   "book": "258",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, Jr. et ux",
+   "grantor": "Prather, et al, Mark, Paul, Robert, Kathy's Linda",
+   "kind": "Release of Lien",
+   "inst_date": "7 2 85",
+   "file_date": "7 23 85",
+   "file_time": "",
+   "book": "260",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas E. Price, et ux",
+   "grantor": "Price, Thomas E.",
+   "kind": "Assign. Int. O&G Lse",
+   "inst_date": "9 1 85",
+   "file_date": "9 19 85",
+   "file_time": "",
+   "book": "262",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Price, Info: Ernest Dec'd etal",
+   "kind": "Affid.",
+   "inst_date": "2 23 85",
+   "file_date": "10 16 85",
+   "file_time": "",
+   "book": "264",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert L. Rick, Jr.",
+   "grantor": "Prather, Kathy formerly Kathy Mother Jackson",
+   "kind": "Min. Deed",
+   "inst_date": "11 11 85",
+   "file_date": "11 12 85",
+   "file_time": "",
+   "book": "264",
+   "page": "703",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Prilyla, Raymond A.",
+   "kind": "Pipeline Easement",
+   "inst_date": "8 9 85",
+   "file_date": "11 20 85",
+   "file_time": "",
+   "book": "265",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernert M. S. Lezey, etal",
+   "grantor": "Price, etal, Thomas E.",
+   "kind": "Agreement to Convey Prod.",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Prather, Decd, Josie",
+   "kind": "O/c Probate Proceedings",
+   "inst_date": "2 6 86",
+   "file_date": "2 7 86",
+   "file_time": "",
+   "book": "269",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. M. Day, etal",
+   "grantor": "Prokop, etal, Frank",
+   "kind": "Assign",
+   "inst_date": "2 1 86",
+   "file_date": "8 25 86",
+   "file_time": "",
+   "book": "275",
+   "page": "624",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. M. Day, etal",
+   "grantor": "Prokop, etal, Darna",
+   "kind": "Assign",
+   "inst_date": "2 1 86",
+   "file_date": "8 25 86",
+   "file_time": "",
+   "book": "275",
+   "page": "624",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conquest Exploration Co., etal",
+   "grantor": "Pringle, et al, E. M., etc",
+   "kind": "O&G Lse",
+   "inst_date": "12 2 85",
+   "file_date": "9 22 86",
+   "file_time": "",
+   "book": "277",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Probandt, W. J.",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "10 1 86",
+   "file_date": "11 4 86",
+   "file_time": "",
+   "book": "278",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jane Priddy Gardner",
+   "grantor": "Priddy, Trust, etal, John F.",
+   "kind": "Assign O&G Min",
+   "inst_date": "7 8 85",
+   "file_date": "4 21 87",
+   "file_time": "",
+   "book": "284",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fortune Royalty Co.",
+   "grantor": "Prindle, Barclay L.",
+   "kind": "Assign O/R Int.",
+   "inst_date": "1 1 87",
+   "file_date": "5 6 87",
+   "file_time": "",
+   "book": "285",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of - Decd",
+   "grantor": "Pringle, John F.",
+   "kind": "O/c Probate Proceeding",
+   "inst_date": "9 10 84",
+   "file_date": "5 15 87",
+   "file_time": "",
+   "book": "285",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Borica Oil, Inc.",
+   "grantor": "Powell, Edgar L.",
+   "kind": "Mineral Deed",
+   "inst_date": "10 30 87",
+   "file_date": "11 5 87",
+   "file_time": "",
+   "book": "290",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co., etal",
+   "grantor": "Prendergast, etal, Thomas L.",
+   "kind": "Assign O&G + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co., etal",
+   "grantor": "Prendergast, etal, Thomas L.",
+   "kind": "Assign O&G + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "20",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 81, Direct General Index to Deeds, Martin County, Texas. One line (Folson, etal, Kenneth L. to Phillips Petroleum Co., etal, Easement, 10 11 85, filed 7 25 86, 274/537) is struck through and marked 'Error', so it is omitted. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2047,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

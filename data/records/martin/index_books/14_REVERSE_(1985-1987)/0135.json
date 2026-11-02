@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 135,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tasker, et al, Barbara",
+   "grantor": "R.C. Kimball",
+   "kind": "Assgn. O,G+M",
+   "inst_date": "12 11 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "71",
+   "remarks": "Description of land: Su Decark (uncertain reading)"
+  }
+ ],
+ "notes": "Page header: 'Reverse General Index to Deeds - Martin County, Texas'; page number 15 at top left. Only one line carries an entry; the rest are blank. The grantee surname is hard to read (could be Tasker or Facker). The kind of instrument is a two-line handwritten entry that begins 'Assgn.' and is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 242,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

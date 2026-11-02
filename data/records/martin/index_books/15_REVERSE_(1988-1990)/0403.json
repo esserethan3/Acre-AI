@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 403,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Teague, et al, Emma",
+   "grantor": "Barbara Lunsford, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "5 2 88",
+   "file_date": "5 18 88",
+   "file_time": "",
+   "book": "297",
+   "page": "224",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "528",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "531",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "534",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "537",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "540",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "543",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "546",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "549",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Van",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 88",
+   "file_date": "8 12 88",
+   "file_time": "",
+   "book": "300",
+   "page": "552",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tidwell, Mabel W, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "11 2 88",
+   "file_date": "11 7 88",
+   "file_time": "",
+   "book": "303",
+   "page": "375",
+   "remarks": ""
+  },
+  {
+   "grantee": "Teague, deceased, N.B.",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate Proceedings",
+   "inst_date": "9 25 89",
+   "file_date": "9 27 89",
+   "file_time": "",
+   "book": "312",
+   "page": "379",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tilley, et al, Paul D.",
+   "grantor": "C.S. Adkins, Jr, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 89",
+   "file_date": "4 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "735",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple, et al, Harry C. Trustee",
+   "grantor": "Seay Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "5 30 90",
+   "file_date": "6 4 90",
+   "file_time": "",
+   "book": "320",
+   "page": "300",
+   "remarks": ""
+  },
+  {
+   "grantee": "Temple Trust Dated 12-15-86, et al, Harry C.",
+   "grantor": "Seay Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "5 30 90",
+   "file_date": "6 4 90",
+   "file_time": "",
+   "book": "320",
+   "page": "300",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 29 of Reverse General Index to Deeds, Martin County, Texas. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1441,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

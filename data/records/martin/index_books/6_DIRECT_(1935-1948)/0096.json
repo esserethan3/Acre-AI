@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 96,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Epley, Mrs. Lenorah B.",
+   "kind": "affid.",
+   "inst_date": "7 9 47",
+   "file_date": "7 9 47",
+   "file_time": "",
+   "book": "53",
+   "page": "249",
+   "remarks": "SE/4 Sec 25, Blk 36, T-2-N."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Epley, Mrs. Lenorah B.",
+   "kind": "affid.",
+   "inst_date": "8 2 47",
+   "file_date": "8 4 47",
+   "file_time": "",
+   "book": "53",
+   "page": "271",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Epley, Mrs. Lenorah B. et al",
+   "kind": "affid.",
+   "inst_date": "8 27 47",
+   "file_date": "8 29 47",
+   "file_time": "",
+   "book": "53",
+   "page": "323",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Epley, Mrs. Lenoral B.",
+   "kind": "affid.",
+   "inst_date": "11 12 47",
+   "file_date": "11 29 47",
+   "file_time": "",
+   "book": "54",
+   "page": "193",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martha Pearge Spellbird",
+   "grantor": "Epley, Mrs. Lenorah B.",
+   "kind": "W.D.",
+   "inst_date": "2 5 45",
+   "file_date": "12 1 47",
+   "file_time": "",
+   "book": "54",
+   "page": "198",
+   "remarks": "Lot 11 Blk 6"
+  },
+  {
+   "grantee": "P. G. Berry",
+   "grantor": "Epley, Mrs. Lenorah B. et al",
+   "kind": "W.D.",
+   "inst_date": "5 9 47",
+   "file_date": "12 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "466-7",
+   "remarks": "Lots 14-15-16 Blk 6 Stanton"
+  }
+ ],
+ "notes": "Page 40, General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Handwritten entries; all Epley. Some readings of grantee/remarks are uncertain. Filing time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 677,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

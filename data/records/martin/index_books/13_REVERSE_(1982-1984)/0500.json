@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 500,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wyckoff, etux John S.",
+   "grantor": "Summit Savings Assn Plainview",
+   "kind": "Rel of Lien",
+   "inst_date": "8 5 82",
+   "file_date": "4 20 83",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "139",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynn, etal Sleepy",
+   "grantor": "J C Barnes Jr Trustee etal",
+   "kind": "Dist Deed",
+   "inst_date": "1 17 82",
+   "file_date": "7 19 83",
+   "file_time": "",
+   "book": "230",
+   "page": "99",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynn, etal Shirley Ann",
+   "grantor": "J C Barnes Jr Trustee etal",
+   "kind": "Dist Deed",
+   "inst_date": "1 17 82",
+   "file_date": "7 19 83",
+   "file_time": "",
+   "book": "230",
+   "page": "99",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynn, etal C. F.",
+   "grantor": "J C Barnes Jr Trustee etal",
+   "kind": "Dist Deed",
+   "inst_date": "1 17 82",
+   "file_date": "7 19 83",
+   "file_time": "",
+   "book": "230",
+   "page": "99",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wyckoff, etux John S.",
+   "grantor": "Garvin Owen Sims, dux",
+   "kind": "W.D.",
+   "inst_date": "10 4 83",
+   "file_date": "10 14 83",
+   "file_time": "",
+   "book": "233",
+   "page": "109",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynne, etal Howell Smith, Trust",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "amend of assign of O+G L",
+   "inst_date": "11 8 83",
+   "file_date": "5 14 84",
+   "file_time": "",
+   "book": "240",
+   "page": "535",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynne, etal Howell Smith, Trust",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "amend of assign of O+G L",
+   "inst_date": "11 9 83",
+   "file_date": "5 14 84",
+   "file_time": "",
+   "book": "240",
+   "page": "539",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynne, etal Howell Smith Trust",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "assign of O+G L",
+   "inst_date": "5 10 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "612",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynne, etal Howell Smith Trust",
+   "grantor": "Henry Petroleum Corp",
+   "kind": "assign of O+G L",
+   "inst_date": "5 18 84",
+   "file_date": "5 22 84",
+   "file_time": "",
+   "book": "240",
+   "page": "728",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynne, etal Howell Smith Trust",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "correction assignment",
+   "inst_date": "5 30 84",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "267",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynne, etal Howell Smith Trust",
+   "grantor": "Henry Petroleum Corp etal",
+   "kind": "amend assign of O+G L",
+   "inst_date": "11 10 83",
+   "file_date": "6 25 84",
+   "file_time": "",
+   "book": "242",
+   "page": "111",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wynne, etal Howell Smith Trust",
+   "grantor": "Henry Petroleum Corp etal",
+   "kind": "assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 67, Reverse General Index to Deeds, Martin County, Texas. Description column reads 'See Record' on every row. One struck-through line (Watt, Frederick Garrett) between the Wyckoff and Wynne entries was omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1284,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

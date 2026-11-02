@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 298,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "O'Brien, et al, Dand L.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign",
+   "inst_date": "5 7 28",
+   "file_date": "6 12 28",
+   "file_time": "",
+   "book": "179",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odom, Eddie L.",
+   "grantor": "Bess Herring, Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "5 25 28",
+   "file_date": "11 3 28",
+   "file_time": "",
+   "book": "181",
+   "page": "623",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The page has no hour/min filing columns. The rest of the page is blank. The grantee given name 'Dand L.' is uncertain, and the book/page for the first row (179, 629) is uncertain. The grantor 'Howard W. Parker' is partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 332,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

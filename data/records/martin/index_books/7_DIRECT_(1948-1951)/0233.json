@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 233,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eunice M. Martin",
+   "grantor": "Phillips, Ouida Elizabeth Martin",
+   "kind": "W.D.",
+   "inst_date": "7 20 51",
+   "file_date": "7 24 51",
+   "file_time": "",
+   "book": "62",
+   "page": "567",
+   "remarks": "Pts of Sec. 9+10, B-37, T-1-S"
+  },
+  {
+   "grantee": "Eunice M. Martin Ivey",
+   "grantor": "Phillips, Ouida E. Martin",
+   "kind": "Q.C.D.",
+   "inst_date": "8 18 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "64",
+   "page": "29",
+   "remarks": "Pts of Secs 9+10, B-37, T-1S"
+  }
+ ],
+ "notes": "Page number 77. Heading: Direct General Index to Deeds - Martin County, Texas. Only two entries; rest of the page is blank. The grantor surname on the second line reads 'Phillips, Ivie' (uncertain), and the grantee on the first line is partly cut off by the column edge. The acreage column holds only the trailing 'S' of the description.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 369,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

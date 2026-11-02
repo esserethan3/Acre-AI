@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 70,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Cook, Delwayne, et al",
+   "surname": "Cook, et al",
+   "given": "Delwayne",
+   "grantee": "The State of Texas",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed",
+   "inst_date": "4 24 87",
+   "file_date": "4 28 87",
+   "book": "284",
+   "page": "517"
+  },
+  {
+   "grantor": "Cook, Wayne, et al",
+   "surname": "Cook, et al",
+   "given": "Wayne",
+   "grantee": "Stanton Independent School Dist.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "8 12 87",
+   "file_date": "8 18 87",
+   "book": "287",
+   "page": "549"
+  },
+  {
+   "grantor": "Cook, Eddie Claude",
+   "surname": "Cook",
+   "given": "Eddie Claude",
+   "grantee": "Gayle Delwayne Cook",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "General P.O.A.",
+   "inst_date": "9 1 87",
+   "file_date": "9 11 87",
+   "book": "288",
+   "page": "362?"
+  },
+  {
+   "grantor": "Cook, Gayle Delwayne",
+   "surname": "Cook",
+   "given": "Gayle Delwayne",
+   "grantee": "Eddie Claude Cook",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "General P.O.A.",
+   "inst_date": "9 3 87",
+   "file_date": "9 11 87",
+   "book": "288",
+   "page": "368"
+  },
+  {
+   "grantor": "Cook, R. L., Dec'd",
+   "surname": "Cook",
+   "given": "R. L., Dec'd",
+   "grantee": "In Re: Estate of",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Probate",
+   "inst_date": "10 22 87",
+   "file_date": "11 9 87",
+   "book": "290",
+   "page": "165"
+  },
+  {
+   "grantor": "Conroy, William J., et al",
+   "surname": "Conroy, et al",
+   "given": "William J.",
+   "grantee": "Parker + Parsley Petroleum Co., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "book": "290",
+   "page": "754"
+  },
+  {
+   "grantor": "Conroy, William J., et al",
+   "surname": "Conroy, et al",
+   "given": "William J.",
+   "grantee": "Parker + Parsley Petroleum Co., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "book": "290",
+   "page": "760"
+  }
+ ],
+ "notes": "C tab (Co- names), second page (back of page 69); the first Cook P.O.A. page 288/36? is overwritten; rest of the page blank"
+}

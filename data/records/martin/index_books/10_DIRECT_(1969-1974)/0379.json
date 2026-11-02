@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 379,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co. et al",
+   "grantor": "R. K. Petroleum Corp et al",
+   "kind": "contract",
+   "inst_date": "7 17 73",
+   "file_date": "8 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard Exploration, LTD Series 7)",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "8 24 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murphy Minerals Corporation",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "8 24 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "432",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ralph B. Graham, Jr. etal",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "8 24 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK 1972A Exploration Program, etal)",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "8 24 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John Woodward",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Declaration of Trust",
+   "inst_date": "8 6 73",
+   "file_date": "9 6 73",
+   "file_time": "",
+   "book": "149",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard Exploration, LTD Series 7)",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "10 30 73",
+   "file_date": "11 21 73",
+   "file_time": "",
+   "book": "150",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amarex, Inc.",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "10 30 73",
+   "file_date": "11 21 73",
+   "file_time": "",
+   "book": "150",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK 1972B Exploration Program, etal",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "10 30 73",
+   "file_date": "11 21 73",
+   "file_time": "",
+   "book": "150",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. L. Glaze, et ux",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Release D&G L",
+   "inst_date": "11 15 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hetta Belle Knox, etal",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Release",
+   "inst_date": "11 15 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard Exploration, Ltd. Series 7)",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "1 9 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amarex, Inc.",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "1 9 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "742",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK 1972B Exploration Program, etal)",
+   "grantor": "R. K. Petroleum Corporation",
+   "kind": "Assign",
+   "inst_date": "1 9 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "745",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 109, Direct General Index to Deeds, Martin County, Texas. Remaining lines blank. Grantor given in a single combined field (surname 'R. K. Petroleum', given 'Corporation'). Description column 'See Record' placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1474,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 173,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henson, T. Lemon",
+   "grantor": "Pauline Henson",
+   "kind": "Deed",
+   "inst_date": "2 1 73",
+   "file_date": "2 5 73",
+   "file_time": "",
+   "book": "146",
+   "page": "708",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "First Nat'l Bank of Artesia, N.M., Trustee",
+   "kind": "Assign.",
+   "inst_date": "1 24 73",
+   "file_date": "2 12 73",
+   "file_time": "",
+   "book": "146",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "First Nat'l Bank of Artesia, N.M., Trustee",
+   "kind": "Assign. O.R.",
+   "inst_date": "2 23 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hinojosa, et ux, Epifanio Lomez",
+   "grantor": "Lara Bell Tom",
+   "kind": "Release",
+   "inst_date": "8 22 73",
+   "file_date": "8 23 73",
+   "file_time": "",
+   "book": "149",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "Valley Industries, Inc.",
+   "kind": "Assign.",
+   "inst_date": "8 21 73",
+   "file_date": "9 6 73",
+   "file_time": "",
+   "book": "149",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "Henry & Leaderberger, Inc.",
+   "kind": "Assign.",
+   "inst_date": "9 5 73",
+   "file_date": "9 20 73",
+   "file_time": "",
+   "book": "149",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "Valley Industries, Inc., et al",
+   "kind": "Assign.",
+   "inst_date": "9 - 73",
+   "file_date": "9 20 73",
+   "file_time": "",
+   "book": "149",
+   "page": "706",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, et al, Lynn",
+   "grantor": "John L. Cox, et al",
+   "kind": "Release",
+   "inst_date": "9 3 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "714",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, et al, Cleo Alma",
+   "grantor": "John L. Cox, et al",
+   "kind": "Release",
+   "inst_date": "9 3 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "714",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, et al, Zeta Frankie",
+   "grantor": "John L. Cox, et al",
+   "kind": "Release",
+   "inst_date": "9 3 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "714",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, et al, William Franklin",
+   "grantor": "John L. Cox, et al",
+   "kind": "Release",
+   "inst_date": "9 3 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "714",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "Hanover Planning Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 18 73",
+   "file_date": "12 26 73",
+   "file_time": "",
+   "book": "151",
+   "page": "1",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of land or addition' column reads 'See Record' on every row and is placed in remarks. The No. of Acres column is blank. Grantee entries are in the Hen- section.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1256,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

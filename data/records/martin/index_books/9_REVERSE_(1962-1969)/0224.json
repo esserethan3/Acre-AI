@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 224,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kuhlman, et ux, Jack H.",
+   "grantor": "C. W. Fryar, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 2 63",
+   "file_date": "3 12 63",
+   "file_time": "",
+   "book": "92",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuykendall, et al, Delia",
+   "grantor": "Geraldine Flaherty, et vir",
+   "kind": "W.D.",
+   "inst_date": "1 4 66",
+   "file_date": "1 28 66",
+   "file_time": "",
+   "book": "100",
+   "page": "560",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuhlman, et ux, Jack",
+   "grantor": "C. W. Fryar, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 5 67",
+   "file_date": "1 9 67",
+   "file_time": "",
+   "book": "104",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuhlman, et al, Jack",
+   "grantor": "C. W. Fryar, et al",
+   "kind": "Correction Deed",
+   "inst_date": "10 31 67",
+   "file_date": "11 3 67",
+   "file_time": "",
+   "book": "109",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuhlman, et ux, Jack H.",
+   "grantor": "Calvin B. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 3 67",
+   "file_date": "11 3 67",
+   "file_time": "",
+   "book": "109",
+   "page": "354",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 97. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. Remaining lines are blank. There are no filing time columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 579,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

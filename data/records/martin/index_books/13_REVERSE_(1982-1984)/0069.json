@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 69,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Coggin, et ux Billy Eugene",
+   "grantor": "First Bankers Trust & Savings, assn.",
+   "kind": "Rel. of Lien",
+   "inst_date": "11 14 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coffman, et al Durard K.",
+   "grantor": "Collier Diamond C. Oil, Inc.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coffman, et al Durard K.",
+   "grantor": "Collier Diamond C. Oil, Inc.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "501",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 49 handwritten at top right. Only three lines are filled; the rest of the page is blank. Grantee is split into surname and given name columns. The page has no hour/minute columns. Handwriting is hard to read, so the names (Coggin/Coffman, Durard K.) and the instrument abbreviation are best guesses. The description column reads 'See Record' on each line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 485,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

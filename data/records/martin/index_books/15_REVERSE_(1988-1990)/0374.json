@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 374,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Schwarm, et al, Virgil M.",
+   "grantor": "Adobe Drilling Prog-1971, Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schwarm, et al, Virgil",
+   "grantor": "Adobe Drilling Prog-1972 Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Art",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign of Int O&GL",
+   "inst_date": "10 10 90",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schofield, et al, Vickie dba Fall Creek of San Angelo",
+   "grantor": "Greg Hays, et ux",
+   "kind": "Assign of O,G&ML",
+   "inst_date": "10 26 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Art",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of Int O&GL",
+   "inst_date": "9 15 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, et ux Fobein George",
+   "grantor": "Hunt oil Co, et al",
+   "kind": "Rel of O&GL",
+   "inst_date": "10 29 90",
+   "file_date": "11 5 90",
+   "file_time": "",
+   "book": "324",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, et ux Lonie O",
+   "grantor": "Hunt oil Co, et al",
+   "kind": "Rel of O&GL",
+   "inst_date": "10 29 90",
+   "file_date": "11 5 90",
+   "file_time": "",
+   "book": "324",
+   "page": "220",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Handwritten entries partly hard to read; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 844,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FxUUPMXzhxn1pa5yCRVZkf"
+ },
+ "read": "2026-10-15 13:50"
+}

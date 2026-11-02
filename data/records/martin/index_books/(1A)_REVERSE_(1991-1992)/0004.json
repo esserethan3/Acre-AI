@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 4,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Allgood, Ronald C.",
+   "grantor": "Delbert Dickenson, et ux",
+   "kind": "D.T.",
+   "inst_date": "4 24 89",
+   "file_date": "3 15 91",
+   "file_time": "",
+   "book": "4",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alford, et al, J. E., A-I-F",
+   "grantor": "Exxon Corp., et al",
+   "kind": "Assign O.G.&M.L.",
+   "inst_date": "5 17 91",
+   "file_date": "6 26 91",
+   "file_time": "",
+   "book": "7",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen, etal, Janie",
+   "grantor": "Calvin R. Freeman",
+   "kind": "Royalty Deed",
+   "inst_date": "6 13 91",
+   "file_date": "7 2 91",
+   "file_time": "",
+   "book": "7",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allred, Nancy",
+   "grantor": "Kevy Clay Allred",
+   "kind": "P/A to deli Real Prop.",
+   "inst_date": "8 23 91",
+   "file_date": "8 23 91",
+   "file_time": "",
+   "book": "8",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allred, et al, Kevy Clay",
+   "grantor": "Bobby Don Hull, et ux",
+   "kind": "D.T.",
+   "inst_date": "8 23 91",
+   "file_date": "8 23 91",
+   "file_time": "",
+   "book": "8",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allred, et al, Nancy",
+   "grantor": "Bobby Don Hull, et ux",
+   "kind": "D.T.",
+   "inst_date": "8 23 91",
+   "file_date": "8 23 91",
+   "file_time": "",
+   "book": "8",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, Decd, Joe Riley",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "9 25 91",
+   "file_date": "10 4 91",
+   "file_time": "",
+   "book": "10",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allred, et ux, Billy Ray",
+   "grantor": "Clara E. Allred",
+   "kind": "W.D./V.L.",
+   "inst_date": "1 29 92",
+   "file_date": "1 30 92",
+   "file_time": "",
+   "book": "14",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Almand, et ux, Delwyn",
+   "grantor": "James Kenneth Snodgrass, et ux",
+   "kind": "Rel/Lien",
+   "inst_date": "2 14 92",
+   "file_date": "3 17 92",
+   "file_time": "",
+   "book": "16",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allensworth, Patricia Kingsfield",
+   "grantor": "Pascuala R. Garcia, et al",
+   "kind": "DT",
+   "inst_date": "5 14 92",
+   "file_date": "5 14 92",
+   "file_time": "",
+   "book": "18",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allensworth, Patricia Kingsfield",
+   "grantor": "Pascuala R. Garcia, et al",
+   "kind": "DT",
+   "inst_date": "5 14 92",
+   "file_date": "5 14 92",
+   "file_time": "",
+   "book": "18",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Joe R.",
+   "grantor": "Texas National Bank of Midland",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "5 6 92",
+   "file_date": "5 27 92",
+   "file_time": "",
+   "book": "18",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Clayton R.",
+   "grantor": "Texas National Bank of Midland",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "5 6 92",
+   "file_date": "5 27 92",
+   "file_time": "",
+   "book": "18",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Joe R. (Pres)",
+   "grantor": "Texas National Bank of Midland",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "5 6 92",
+   "file_date": "7 27 92",
+   "file_time": "",
+   "book": "20",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Clayton R (Pres)",
+   "grantor": "Texas National Bank of Midland",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "5 6 92",
+   "file_date": "7 27 92",
+   "file_time": "",
+   "book": "20",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albin, David S.",
+   "grantor": "Delbert Bates Construction Co., Inc., et al",
+   "kind": "W.D.",
+   "inst_date": "9 3 92",
+   "file_date": "9 4 92",
+   "file_time": "",
+   "book": "21",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allred, et al, Ruby",
+   "grantor": "Amerada Hess Corp, et al",
+   "kind": "Release O&GL",
+   "inst_date": "9 15 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alaniz, et ux, Adolfo",
+   "grantor": "Vestal McClane",
+   "kind": "W.D.",
+   "inst_date": "10 2 92",
+   "file_date": "10 2 92",
+   "file_time": "",
+   "book": "22",
+   "page": "521",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 3 of Reverse General Index to Official Public Records, Martin County, Texas. Columns: Grantee (surname/given), Grantor, Description of Land (See Record), No. of Acres or Lot, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1951,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

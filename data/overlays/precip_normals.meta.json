@@ -1,0 +1,9 @@
+{
+ "source": "Texas Water Development Board \u2014 Precipitation (NRCS/PRISM 1981\u20132010 annual normals, one-inch bands)",
+ "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/Precipitation_Shapefile.zip",
+ "vintage": "TX_Precip_1981_2010_NRCS (file dated 2014-10-29; server Last-Modified 2014-10-29)",
+ "note": "PrecipInch is the band's mean annual precipitation in whole inches (8 to 61) for the 1981\u20132010 normal period. A 30-year normal for the band the point falls in, never a measurement at a parcel. Read at render time by rainfall.py.",
+ "retrieved": "2026-09-15",
+ "features": 54,
+ "simplify_tolerance_m": 500
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 64,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cassady, et al, Joe",
+   "grantor": "Ellen C Metcir, A-I-F, et al",
+   "kind": "Mineral Quit Claim Deed with Power of Attorney attached",
+   "inst_date": "12 7 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "512",
+   "remarks": "Xerox copy"
+  },
+  {
+   "grantee": "Cavett, et al, Deborah Ann Mieth",
+   "grantor": "Statoil Oil & Gas Investors L.P., et al",
+   "kind": "Partial Rel 06042",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": ""
+  },
+  {
+   "grantee": "Castor, et al, Robert J",
+   "grantor": "Parker & Parsley Petroleum Co, et al",
+   "kind": "Partial assign 0362",
+   "inst_date": "10 31 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "25",
+   "remarks": ""
+  },
+  {
+   "grantee": "Castor, et al, Robert J",
+   "grantor": "Parker Parsley Petroleum Co",
+   "kind": "Partial assign 0362",
+   "inst_date": "10 31 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "169",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page numbered 43 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Description of land column reads 'See Record' for every entry. The page has no time column. Only four lines are filled in; the rest is blank. Handwriting is hard to read in places, so some names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 554,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

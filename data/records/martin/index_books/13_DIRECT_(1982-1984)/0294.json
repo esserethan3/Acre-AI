@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 294,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fields-Newton International, Inc. Subsea?",
+   "grantor": "Newton, et al, H.R.",
+   "kind": "W.D.",
+   "inst_date": "11 15 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "1",
+   "remarks": "Grantee and description columns run together; the end of the entry (possibly 'Subsea' or 'Se Dessand') is hard to read. Description and acres columns appear blank."
+  }
+ ],
+ "notes": "Page header: DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas. Page number 55 at top left. Only one line is filled in; the rest are blank. The page has no Hour/Min columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 242,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

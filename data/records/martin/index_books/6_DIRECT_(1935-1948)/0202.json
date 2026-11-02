@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 202,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Darrell Smith",
+   "grantor": "Mayo, A. C. et ux",
+   "kind": "W.D.",
+   "inst_date": "3 22 47",
+   "file_date": "3 28 47",
+   "file_time": "",
+   "book": "52",
+   "page": "529-530",
+   "remarks": "Lots 1+2 Blk 19 in Ackerly, Tex"
+  },
+  {
+   "grantee": "Jno. M. Fitz Gerald",
+   "grantor": "Madison, G. I.",
+   "kind": "O.& M. Lse.",
+   "inst_date": "2 12 47",
+   "file_date": "4 8 47",
+   "file_time": "",
+   "book": "12",
+   "page": "525-529",
+   "remarks": "SE 1/4 Sec 17, Blk 36 Twp 2-N"
+  },
+  {
+   "grantee": "Leo O. Rogers et ux",
+   "grantor": "Martin, Charlie et ux",
+   "kind": "W.D.",
+   "inst_date": "6 9 47",
+   "file_date": "6 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "177-79",
+   "remarks": "Sec 42, Blk 36 T-2-N. 645 acres T & P Ry Co. Sur."
+  },
+  {
+   "grantee": "Clyde I. Martin",
+   "grantor": "Martin, Olin J.",
+   "kind": "W.D.",
+   "inst_date": "7 1 47",
+   "file_date": "7 3 47",
+   "file_time": "",
+   "book": "53",
+   "page": "236-8",
+   "remarks": ""
+  },
+  {
+   "grantee": "Humble Oil + Ref. Co.",
+   "grantor": "Marshall, E. R. et ux",
+   "kind": "O.& G. Lea.",
+   "inst_date": "6 11 47",
+   "file_date": "8 21 47",
+   "file_time": "",
+   "book": "13",
+   "page": "46",
+   "remarks": "S/2 Sec 45, Blk 35, 4N"
+  },
+  {
+   "grantee": "Clyde I. Martin et ux",
+   "grantor": "Martin, Olin J.",
+   "kind": "Bal V.L.",
+   "inst_date": "10 9 47",
+   "file_date": "10 28 47",
+   "file_time": "",
+   "book": "53",
+   "page": "403-4",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Natl Bk, Stanton",
+   "grantor": "Madison, N. W. & Paul",
+   "kind": "Pro VL",
+   "inst_date": "11 25 47",
+   "file_date": "12 1 47",
+   "file_time": "",
+   "book": "54",
+   "page": "197",
+   "remarks": "W/2 Sec 36 Blk 36 T-S P-2N 7 + P"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTORS - Martin County, Texas. Rest of page blank. File date day on first two rows is partly unclear (3 28 and 4 8 are guesses).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 873,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 281,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Alston, G. B. et al",
+   "kind": "Affi.",
+   "inst_date": "12 27 43",
+   "file_date": "9 29 45",
+   "file_time": "",
+   "book": "51",
+   "page": "384",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jim Tom + Jefferson Davis",
+   "grantor": "Skeen, Mrs. Martha",
+   "kind": "W.D.",
+   "inst_date": "4 13 46",
+   "file_date": "5 1 46",
+   "file_time": "",
+   "book": "51",
+   "page": "544-545",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Page heading: '6 General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas'. Only two entries on the page; the rest is blank. The Skeen entry has page 544 written above 545 in the page column (instrument date 4 13 46 and filing date 5 1 46 are likewise written on two lines), so I combined them as '544-545'. The surname of the first grantor is read as 'Alston' (handwriting uncertain). The grantee of the second entry is read as 'Jim Tom + Jefferson Davis' (the last word is partly cut off by the column line).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 393,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

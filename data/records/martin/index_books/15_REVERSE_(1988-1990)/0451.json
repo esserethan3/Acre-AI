@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 451,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "Claude C. Miller, et ux",
+   "kind": "OG&MX",
+   "inst_date": "6 15 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "732",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc, et al",
+   "grantor": "Mary Pearl Alstie",
+   "kind": "Ratif & Rental D/O",
+   "inst_date": "8 14 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "734",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc, et al",
+   "grantor": "W. J. Pirkle, Jr.",
+   "kind": "Ratif & Rental D/O",
+   "inst_date": "8 14 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "736",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "Nathan Hughes",
+   "kind": "OG&MX",
+   "inst_date": "7 7 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "738",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "Calvin Hughes, et ux",
+   "kind": "OG&MX",
+   "inst_date": "7 7 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "741",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "Gilene King",
+   "kind": "OG&MX",
+   "inst_date": "7 7 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "323",
+   "page": "1",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "Rickey Hughes",
+   "kind": "OG&MX",
+   "inst_date": "7 7 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "323",
+   "page": "3",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "Connie Zent",
+   "kind": "OG&MX",
+   "inst_date": "7 7 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "323",
+   "page": "5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Waste Enterprises, Inc, et al",
+   "grantor": "HEP Operating Partners, LP, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "9 1 90",
+   "file_date": "9 25 90",
+   "file_time": "",
+   "book": "323",
+   "page": "124",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "D. C. Johnson",
+   "kind": "O,G&ML",
+   "inst_date": "7 23 90",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "195",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "Jane Clevenger",
+   "kind": "O,G&ML",
+   "inst_date": "7 23 90",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "199",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "Arnold Lloyd, et ux",
+   "kind": "O,G&ML",
+   "inst_date": "7 9 90",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "201",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc, et al",
+   "grantor": "Ruth Grantham",
+   "kind": "Rat. & RDO",
+   "inst_date": "8 28 90",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "216",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc, et al",
+   "grantor": "Sam Saleh",
+   "kind": "Ratification & R.D.O.",
+   "inst_date": "8 30 90",
+   "file_date": "10 4 90",
+   "file_time": "",
+   "book": "323",
+   "page": "345",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin, Inc.",
+   "grantor": "James Davis, et ux",
+   "kind": "O,G&ML",
+   "inst_date": "7 26 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "426",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wood & Locker, Inc, et al",
+   "grantor": "Westar Energy, Inc, et al",
+   "kind": "Rel of Lien",
+   "inst_date": "10 23 90",
+   "file_date": "10 24 90",
+   "file_time": "",
+   "book": "324",
+   "page": "1",
+   "remarks": "grantee note: as Reorganized Debtor"
+  },
+  {
+   "grantee": "Wilderspin, Inc, et al",
+   "grantor": "John Saleh",
+   "kind": "Ratification & R.D.O.",
+   "inst_date": "10 5 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "183",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilderspin Inc.",
+   "grantor": "John A. Currie, Julius Lucuna, trustee, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 23 90",
+   "file_date": "11 21 90",
+   "file_time": "",
+   "book": "324",
+   "page": "585",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wallace Petroleum Investments, Inc.",
+   "grantor": "Torch Oil & Gas Company",
+   "kind": "Assign OG&GL",
+   "inst_date": "11 19 90",
+   "file_date": "11 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "695",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Handwritten page number 85 at top left. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1855,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NCHKy3dvug8p5ztj1N5sm8"
+ },
+ "read": "2026-10-15 13:50"
+}

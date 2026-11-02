@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 294,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Queen, et al, Annie A.",
+   "grantor": "L. D. Snell, et al",
+   "kind": "Partition Deed",
+   "inst_date": "3 7 69",
+   "file_date": "3 13 69",
+   "file_time": "",
+   "book": "119",
+   "page": "125",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Quattlebaum, Billy",
+   "grantor": "Olga Quattlebaum",
+   "kind": "Power of Atty.",
+   "inst_date": "4 27 72",
+   "file_date": "6 27 72",
+   "file_time": "",
+   "book": "144",
+   "page": "239",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Queen, et al, Annie A.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Release",
+   "inst_date": "9 17 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "785",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas; page number 85. Columns include Description of Land or Addition and No. of Acres or Lot or Blk (blank). Only three entries; the rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 387,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

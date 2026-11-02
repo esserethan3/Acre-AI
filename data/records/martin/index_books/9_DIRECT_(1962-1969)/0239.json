@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 239,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pan American Pet. Corp. et al",
+   "grantor": "Johnson, et al, Skeeter H.",
+   "kind": "Change of Depositary",
+   "inst_date": "6 25 68",
+   "file_date": "7 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John + Dee Burleson",
+   "grantor": "Jones, et ux, James",
+   "kind": "W.D.",
+   "inst_date": "7 16 68",
+   "file_date": "7 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gejford Lee Johnson, et al",
+   "grantor": "Johnson, Ruby",
+   "kind": "M.D.",
+   "inst_date": "7 16 68",
+   "file_date": "7 18 68",
+   "file_time": "",
+   "book": "114",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mace Durham",
+   "grantor": "Jones, Otie",
+   "kind": "Power of Attorney",
+   "inst_date": "5 28 68",
+   "file_date": "7 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Jones, B.T.",
+   "kind": "O+G L",
+   "inst_date": "7 10 68",
+   "file_date": "7 30 68",
+   "file_time": "",
+   "book": "114",
+   "page": "468",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gardner Knox Oil + Exploration Co.",
+   "grantor": "Johnson, etal, Ray W.",
+   "kind": "Amend.",
+   "inst_date": "6 ? 68",
+   "file_date": "8 14 68",
+   "file_time": "",
+   "book": "115",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James F. Krejci, et al",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "7 5 67",
+   "file_date": "9 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Apolinar Montes, et al",
+   "grantor": "Jones, etux, Robert Conner",
+   "kind": "W.D.",
+   "inst_date": "9 5 68",
+   "file_date": "9 17 68",
+   "file_time": "",
+   "book": "115",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "45",
+   "remarks": "NE/4 sec 60, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "47",
+   "remarks": "SE/4 sec 60, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "48",
+   "remarks": "NW/4 sec 61, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "49",
+   "remarks": "NE/4 sec 61, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "50",
+   "remarks": "SW/4 sec 61, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "52",
+   "remarks": "SE/4 sec 61, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "102",
+   "remarks": "NE/4 sec 42, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "103",
+   "remarks": "SE/4 sec 42, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "105",
+   "remarks": "NW/4 sec 42, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "Jordan, etal, John R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "106",
+   "remarks": "SW/4 sec 42, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Floyd Oliver",
+   "grantor": "Jones, etal, Joseph H., Indiv + Exec. + Trustee",
+   "kind": "W.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "211",
+   "remarks": "N/2 of N/2 sec 138, Blk A, Mary A. Curtis Survey; 160 acres"
+  },
+  {
+   "grantee": "Layton Oliver",
+   "grantor": "Jones, etal, Joseph H., Indiv + Exec. + Trustee",
+   "kind": "W.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "214",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Marlin County, Texas; page number 81. Columns include description of land and number of acres. Filing time columns not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2238,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

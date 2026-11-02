@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 63,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Continental Oil Co",
+   "grantor": "W. C. Stack",
+   "kind": "Assn",
+   "inst_date": "6 17 1937",
+   "file_date": "7 26 37",
+   "file_time": "",
+   "book": "42",
+   "page": "194",
+   "remarks": "S/2 Sec 2; Blk 35-3N"
+  },
+  {
+   "grantee": "Atlantic Rfg Co, The",
+   "grantor": "John L Moore",
+   "kind": "Assn",
+   "inst_date": "7 6 37",
+   "file_date": "10 2 37",
+   "file_time": "",
+   "book": "42",
+   "page": "296",
+   "remarks": "Blk 26 2-1S"
+  },
+  {
+   "grantee": "Atlantic Rfg Co, The",
+   "grantor": "John L Moore",
+   "kind": "Assn",
+   "inst_date": "6 12 37",
+   "file_date": "12 3 37",
+   "file_time": "",
+   "book": "43",
+   "page": "58",
+   "remarks": "N/4 Sec 43 Blk 35-1S"
+  },
+  {
+   "grantee": "Amerada Petr. Co",
+   "grantor": "John L Moore",
+   "kind": "Assn",
+   "inst_date": "6 12 37",
+   "file_date": "12 4 37",
+   "file_time": "",
+   "book": "43",
+   "page": "70",
+   "remarks": "S/2 of NE/4 Sec 32 Blk 35-1S"
+  },
+  {
+   "grantee": "Amerada Petr. Co",
+   "grantor": "John L Moore",
+   "kind": "Assn",
+   "inst_date": "6 12 37",
+   "file_date": "12 4 37",
+   "file_time": "",
+   "book": "43",
+   "page": "71",
+   "remarks": "S/2 of SE/4 Sec 27 Blk 26-1S"
+  },
+  {
+   "grantee": "Cosden Development Corp.",
+   "grantor": "W D Anderson",
+   "kind": "Assn",
+   "inst_date": "6 28 38",
+   "file_date": "6 6 38",
+   "file_time": "",
+   "book": "5",
+   "page": "20",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Crestmont Oil Co",
+   "grantor": "Black Arrow Oil Co",
+   "kind": "Min D",
+   "inst_date": "6 30 38",
+   "file_date": "6 6 38",
+   "file_time": "",
+   "book": "43",
+   "page": "322",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Transcription is partial and uncertain. The page is headed 'General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas', page 39. Two Crestmont Oil Co lines are crossed out, as are some remarks. The lower part of the page (Bomar Creameries, Anderson-Clayton Co, Cosden Pet. Co, Amicable Life Ins. Co, the many Basin Pipe Line Co right-of-way and contract entries from Book 45 and 46, Collinsville State Bank, and City of Stanton) was not transcribed. The dates in the printed columns are interleaved and hard to align.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 919,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

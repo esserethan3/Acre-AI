@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 365,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Staley, George E.",
+   "kind": "Assgn. ABX",
+   "inst_date": "3 9 80",
+   "file_date": "9 23 81",
+   "file_time": "",
+   "book": "210",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Stewart, R.C.",
+   "kind": "Affid.",
+   "inst_date": "9 18 81",
+   "file_date": "9 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. E. Langley",
+   "grantor": "Stark, Gene",
+   "kind": "Partial Assgn. of ?",
+   "inst_date": "9 11 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "680",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Stafford, Estate: Earl E., Dec'd",
+   "kind": "Affid. re Heirship",
+   "inst_date": "10 2 81",
+   "file_date": "10 26 81",
+   "file_time": "",
+   "book": "211",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert J. Cook",
+   "grantor": "Stewart, Alvin A.",
+   "kind": "R.D.",
+   "inst_date": "10 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil + Minerals Corp., et al",
+   "grantor": "Stewart, et al, Robbie M. (Reynolds, Dec'd)",
+   "kind": "Ratif. + Lease O&G",
+   "inst_date": "10 29 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Stephenson, Doris (Estate of Clayton)",
+   "kind": "Affid.",
+   "inst_date": "11 30 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "509",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 21 handwritten at top left. Grantor section S (Sta\u2013Ste). The Date of Filing columns have no hour/minute. Several handwritten entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 781,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V57QaMzZ2mDpAgScsefhkX"
+ },
+ "read": "2026-10-15 05:15"
+}

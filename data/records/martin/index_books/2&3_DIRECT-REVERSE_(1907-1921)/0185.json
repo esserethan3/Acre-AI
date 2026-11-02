@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 185,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "M. P. Baze",
+   "grantor": "Hamilton H.",
+   "kind": "Tx V. L.",
+   "inst_date": "Feb 21 1921",
+   "file_date": "Feb 21 1921",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "160-161",
+   "remarks": "Sec 44, Blk 37 Tsp 1-N"
+  },
+  {
+   "grantee": "Thomas Larsen",
+   "grantor": "Hightower, John C.",
+   "kind": "Assignment",
+   "inst_date": "Jan 5 1921",
+   "file_date": "Jan 21 1921",
+   "file_time": "10 10 AM",
+   "book": "19",
+   "page": "174-175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. E. J. Cox Company",
+   "grantor": "Holt, O. B. et al",
+   "kind": "Extension of Contract",
+   "inst_date": "Mch 4 1921",
+   "file_date": "Mch 23 1921",
+   "file_time": "1 15 PM",
+   "book": "19",
+   "page": "172-173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Hill, J. Gregg",
+   "kind": "application",
+   "inst_date": "May 17 1921",
+   "file_date": "May 19 1921",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "187-188",
+   "remarks": "Sec 12, S.F. 8679, Jesse D. Cross"
+  },
+  {
+   "grantee": "Magnolia Petroleum Co",
+   "grantor": "Hemphill, F. W.",
+   "kind": "assignment",
+   "inst_date": "Aug 10 1920",
+   "file_date": "June 3 1921",
+   "file_time": "3 05 PM",
+   "book": "19",
+   "page": "233-4",
+   "remarks": "W\u00bd Sec 40, Blk 34, 3-N"
+  },
+  {
+   "grantee": "C. H. Harbison",
+   "grantor": "Herndon, Sallie",
+   "kind": "W. D.",
+   "inst_date": "July 16 1910",
+   "file_date": "May 26 1921",
+   "file_time": "8 30 AM",
+   "book": "19",
+   "page": "229",
+   "remarks": "Sec 17, Blk 35, Tsp 1-N"
+  },
+  {
+   "grantee": "J. C. Brothers",
+   "grantor": "Hyers, J. A. et al",
+   "kind": "W. D.",
+   "inst_date": "June 10 1921",
+   "file_date": "July 1 1921",
+   "file_time": "4 10 PM",
+   "book": "19",
+   "page": "261",
+   "remarks": "Pt of Blk no 3, 3rd addition to Stanton"
+  },
+  {
+   "grantee": "Clyde Nations",
+   "grantor": "Hamilton H.",
+   "kind": "Release Vendor's Lien",
+   "inst_date": "July 5 1921",
+   "file_date": "July 5 1921",
+   "file_time": "3 10 PM",
+   "book": "19",
+   "page": "273-4",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "L. E. Parmley",
+   "grantor": "Hill, W. R.",
+   "kind": "W. D.",
+   "inst_date": "July 6 1921",
+   "file_date": "Aug 9 1921",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "335",
+   "remarks": "See no 12"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Hill, J. Gregg",
+   "kind": "Application Oil+Gas",
+   "inst_date": "Sept 14 1921",
+   "file_date": "Sept 17 1921",
+   "file_time": "11 AM",
+   "book": "19",
+   "page": "378",
+   "remarks": "Cert S.F. 8679, Lot no 1 Blk no 6"
+  },
+  {
+   "grantee": "J. B. McReynolds",
+   "grantor": "Home National Bank",
+   "kind": "W. D.",
+   "inst_date": "Apr 8 1922",
+   "file_date": "Mch 19 1922",
+   "file_time": "4 PM",
+   "book": "15",
+   "page": "618",
+   "remarks": "Lots no 4-5 Blk no 13, Stanton"
+  },
+  {
+   "grantee": "W. A. Kaderli et al",
+   "grantor": "T. S. Haynie",
+   "kind": "Q.C.D.",
+   "inst_date": "Sept 21 1922",
+   "file_date": "Sept 21 1922",
+   "file_time": "5 05 PM",
+   "book": "19",
+   "page": "538",
+   "remarks": "Lot 8, Blk 17, Stanton"
+  },
+  {
+   "grantee": "J. R. Kisee, wife",
+   "grantor": "Houston C. M.",
+   "kind": "W. D.",
+   "inst_date": "Dec 8 1926",
+   "file_date": "Jan 10 1927",
+   "file_time": "11 00 AM",
+   "book": "27",
+   "page": "460",
+   "remarks": "Sec 26, Blk 35, T+P Ry. Co. 640"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Handwritten; several entries uncertain (dates, names). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1549,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

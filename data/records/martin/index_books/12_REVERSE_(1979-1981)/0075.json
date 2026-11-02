@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 75,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cima Exploration, Inc, etal",
+   "grantor": "Palomino Oil Co",
+   "kind": "assign overriding Roy Int",
+   "inst_date": "10 28 81",
+   "file_date": "10 30 81",
+   "file_time": "",
+   "book": "211",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rancho Valley Saving & Loan Assoc",
+   "grantor": "Jay Elkin d/b/a Town & Country Home Building Co",
+   "kind": "Transfer of Lien",
+   "inst_date": "10 28 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "8",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick Inc, etal",
+   "grantor": "Tammarack Petro Co Inc, etal",
+   "kind": "amend assgn",
+   "inst_date": "10 7 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Central Bank Wayland Cnty, etal",
+   "grantor": "Jessie Lee Estep",
+   "kind": "Ratif R.D. order",
+   "inst_date": "11 12 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cima Exploration, etal",
+   "grantor": "R.A. Jennings",
+   "kind": "assign O&GL",
+   "inst_date": "11 3 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "CPC Exploration, Inc, etal",
+   "grantor": "CPC Exploration Inc as managing Venture, etal",
+   "kind": "assign O&GL",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "CPC Exploration Inc as managing Venture, etal",
+   "grantor": "CPC Exploration Inc as managing Venture, etal",
+   "kind": "assign O&GL",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Colton Petroleum Corp, etal",
+   "grantor": "Colton Petro Corp, etal",
+   "kind": "Assign Fund for Contract",
+   "inst_date": "10 21 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "187",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 81. Description of land column reads 'See Record' on every row; acres column blank. Handwritten and hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 917,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

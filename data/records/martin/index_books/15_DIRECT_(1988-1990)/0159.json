@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 159,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Herm, Oma L.",
+   "surname": "Herm",
+   "given": "Oma L.",
+   "grantee": "Edgar D. Herm, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "P.A.",
+   "inst_date": "11 9 90",
+   "file_date": "11 12 90",
+   "book": "324",
+   "page": "388"
+  },
+  {
+   "grantor": "Herm, Edgar D.",
+   "surname": "Herm",
+   "given": "Edgar D.",
+   "grantee": "Oma L. Herm, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "P.A.",
+   "inst_date": "11 9 90",
+   "file_date": "11 12 90",
+   "book": "324",
+   "page": "389?"
+  }
+ ],
+ "notes": "H tab (Her-), second page; two rows, rest blank"
+}

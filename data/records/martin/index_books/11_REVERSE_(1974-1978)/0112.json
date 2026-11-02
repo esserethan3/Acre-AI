@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 112,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Equinones, Domingo",
+   "grantor": "Stephen H. Edwards, et ux",
+   "kind": "M+M L",
+   "inst_date": "2 15 74",
+   "file_date": "3 5 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et ux, J. C.",
+   "grantor": "Lee Bellah, et ux",
+   "kind": "WD",
+   "inst_date": "5 29 75",
+   "file_date": "5 29 75",
+   "file_time": "",
+   "book": "161",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et ux, James C.",
+   "grantor": "J. C. Epley, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 3 75",
+   "file_date": "6 10 75",
+   "file_time": "",
+   "book": "161",
+   "page": "764",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, Charlotte W.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "1 13 76",
+   "file_date": "1 21 76",
+   "file_time": "",
+   "book": "165",
+   "page": "696",
+   "remarks": "See Record; Deed"
+  },
+  {
+   "grantee": "Epley, etal, Lenorah B.",
+   "grantor": "Sale Investment Co, etal",
+   "kind": "Rel. & O+G Lease",
+   "inst_date": "11 13 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, etal, J. F.",
+   "grantor": "Sale Investment Co, etal",
+   "kind": "Rel. & O+G Lease",
+   "inst_date": "11 13 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, etal, Lenorah B.",
+   "grantor": "Earl Powell",
+   "kind": "Stipulation & Interest",
+   "inst_date": "12 30 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "586",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, etal, Fillmore",
+   "grantor": "Earl Powell",
+   "kind": "Stipulation & Interest",
+   "inst_date": "12 30 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "586",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Erwin, et al, Curtis, Jr.",
+   "grantor": "Curtis Erwin, Jr., et ux",
+   "kind": "Deed",
+   "inst_date": "12 29 76",
+   "file_date": "1 6 77",
+   "file_time": "",
+   "book": "171",
+   "page": "472",
+   "remarks": "See Record; Irrevocable Trust"
+  },
+  {
+   "grantee": "Epley, J. C.",
+   "grantor": "Willie Epley Shorter",
+   "kind": "W.D.",
+   "inst_date": "1 4 77",
+   "file_date": "1 17 77",
+   "file_time": "",
+   "book": "171",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, etal, Lenorah B.",
+   "grantor": "Epley & Epley, etal",
+   "kind": "M.D.",
+   "inst_date": "11 1 76",
+   "file_date": "1 25 77",
+   "file_time": "",
+   "book": "171",
+   "page": "806",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, etal, Est. of J. F. Decd, by Indp. Exec.",
+   "grantor": "Epley & Epley, etal",
+   "kind": "M.D.",
+   "inst_date": "11 1 76",
+   "file_date": "1 25 77",
+   "file_time": "",
+   "book": "171",
+   "page": "806",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, Lenorah B.",
+   "grantor": "Raymond L. Staub (R.L.)",
+   "kind": "AC Deed",
+   "inst_date": "3 26 77",
+   "file_date": "8 29 77",
+   "file_time": "",
+   "book": "175",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, John E.",
+   "grantor": "Lenorah B. Epley",
+   "kind": "P.O.A.",
+   "inst_date": "9 22 77",
+   "file_date": "9 22 77",
+   "file_time": "",
+   "book": "175",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, etal, J. C.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Part Rel. O&G L",
+   "inst_date": "10 31 77",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, etal, Ernest",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Part Rel. O&G L",
+   "inst_date": "10 31 77",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, J. F., decd.",
+   "grantor": "In Re: Est. of",
+   "kind": "C/C Probate",
+   "inst_date": "4 21 78",
+   "file_date": "5 3 78",
+   "file_time": "",
+   "book": "179",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Equinones, Domingo (Mrs.)",
+   "grantor": "Evergreen Cemetery Assoc",
+   "kind": "W.D.",
+   "inst_date": "4 7 78",
+   "file_date": "5 5 78",
+   "file_time": "",
+   "book": "179",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, J. C.",
+   "grantor": "Evergreen Cemetery Ass.",
+   "kind": "W.D.",
+   "inst_date": "11 17 77",
+   "file_date": "10 31 78",
+   "file_time": "",
+   "book": "181",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, etal, J. C.",
+   "grantor": "John L. Cox, etal",
+   "kind": "Release O&G L",
+   "inst_date": "9 29 78",
+   "file_date": "11 7 78",
+   "file_time": "",
+   "book": "181",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Equinions, Domingo",
+   "grantor": "Candaleria Equinones",
+   "kind": "W.D.",
+   "inst_date": "8 29 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "727",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns; no time column. Rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2131,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

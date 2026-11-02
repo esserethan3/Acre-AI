@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 241,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Koch, Douglas C.",
+   "grantor": "Howard H. Hollowell, etux",
+   "kind": "Royalty Deed",
+   "inst_date": "3 19 85",
+   "file_date": "4 2 85",
+   "file_time": "",
+   "book": "254",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koehler, etal, Wayne, Trustee",
+   "grantor": "Charles Koehler a/k/a Charles H. Koehler a/k/a C. Koehler, et ux",
+   "kind": "Deed",
+   "inst_date": "5 3 85",
+   "file_date": "5 28 85",
+   "file_time": "",
+   "book": "257",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koehler, etal Charles, Family Trust",
+   "grantor": "Charles Koehler a/k/a Charles H. Koehler a/k/a C. Koehler, et ux",
+   "kind": "Deed",
+   "inst_date": "5 3 85",
+   "file_date": "5 28 85",
+   "file_time": "",
+   "book": "257",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koone, et ux, Randy",
+   "grantor": "Roy M. Koone, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 12 85",
+   "file_date": "12 18 85",
+   "file_time": "",
+   "book": "266",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koone, et ux, Randy",
+   "grantor": "Roy M. Koone",
+   "kind": "W.D.",
+   "inst_date": "12 17 85",
+   "file_date": "1 2 86",
+   "file_time": "",
+   "book": "267",
+   "page": "409",
+   "remarks": "See Record; Re-filed"
+  },
+  {
+   "grantee": "Koeth, etal, Otto",
+   "grantor": "Henry Landenberger 1973, Ltd.",
+   "kind": "Assign.",
+   "inst_date": "1 1 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelvin, etal, Dorothy",
+   "grantor": "Keystone Energy Oil & Gas, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 30 84",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Konzel, etal, Frank W.",
+   "grantor": "Keystone Energy Oil & Gas, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 30 84",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koonce, etal, Louis E.",
+   "grantor": "Stanton Mobil Home Sales, Inc.",
+   "kind": "W.D.",
+   "inst_date": "5 12 87",
+   "file_date": "5 13 87",
+   "file_time": "",
+   "book": "285",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Korth, etal, Otto",
+   "grantor": "Henry Landenberger 1973, Ltd., etal",
+   "kind": "Corr. Assign.",
+   "inst_date": "1 1 87",
+   "file_date": "7 6 87",
+   "file_time": "",
+   "book": "286",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koerner, etal, Roy H., d-s-9",
+   "grantor": "Texas Producing, Inc., etal",
+   "kind": "Assign.",
+   "inst_date": "5 1 87",
+   "file_date": "7 7 87",
+   "file_time": "",
+   "book": "286",
+   "page": "366",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 93, Reverse General Index to Deeds, Martin County, Texas. Printed form has Description of Land column (all 'See Record') and acreage column (blank). Handwritten; some names uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1246,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

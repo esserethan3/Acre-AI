@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 173,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ne-O-Tex Corp.",
+   "grantor": "General Resources, Inc",
+   "kind": "Assign",
+   "inst_date": "5 1 71",
+   "file_date": "2 3 72",
+   "file_time": "",
+   "book": "141",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe H. McSpadden, et al",
+   "grantor": "Green & Michaelson Producing Co., et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "4 3 72",
+   "file_date": "4 12 72",
+   "file_time": "",
+   "book": "143",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leona Lois Kingsfield, et al",
+   "grantor": "Green & Michaelson Producing Co., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "3 31 72",
+   "file_date": "7 27 72",
+   "file_time": "",
+   "book": "144",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kitta Belle Knox, et al",
+   "grantor": "Green & Michaelson Producing Co., et al",
+   "kind": "Release",
+   "inst_date": "7 31 72",
+   "file_date": "8 18 72",
+   "file_time": "",
+   "book": "144",
+   "page": "811",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon S. Knox, GMK Acct.",
+   "grantor": "G-M-K Oil Co., Inc.",
+   "kind": "Assign. of O.R.",
+   "inst_date": "9 12 72",
+   "file_date": "9 13 72",
+   "file_time": "",
+   "book": "145",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Guthrie Investment Company",
+   "kind": "Oil & Gas Lse",
+   "inst_date": "7 17 72",
+   "file_date": "9 25 72",
+   "file_time": "",
+   "book": "145",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loyd M. Wiggins, et al",
+   "grantor": "Getty Oil Company",
+   "kind": "Release",
+   "inst_date": "10 24 72",
+   "file_date": "11 1 72",
+   "file_time": "",
+   "book": "145",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed A. Vagler, et al",
+   "grantor": "Gulf Oil Corporation, et al",
+   "kind": "Assign.",
+   "inst_date": "7 28 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John DePauw, et al",
+   "grantor": "Great Southwest Life Ins. Co.",
+   "kind": "A.D.",
+   "inst_date": "12 8 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John St. John",
+   "grantor": "G-M-K Account, Gordon S. Knox",
+   "kind": "Assign. of O.R. Int.",
+   "inst_date": "10 13 72",
+   "file_date": "1 12 73",
+   "file_time": "",
+   "book": "146",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juliette Inge Walcott",
+   "grantor": "Green & Michaelson Producing Co., et al",
+   "kind": "Surrender O&G L",
+   "inst_date": "2 14 73",
+   "file_date": "3 13 73",
+   "file_time": "",
+   "book": "147",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard H. Parker, et al",
+   "grantor": "Gulf Oil Corporation, et al",
+   "kind": "Assign.",
+   "inst_date": "11 21 72",
+   "file_date": "4 4 73",
+   "file_time": "",
+   "book": "147",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard H. Parker, et al",
+   "grantor": "Gulf Oil Corporation, et al",
+   "kind": "Amend.",
+   "inst_date": "1 10 73",
+   "file_date": "4 4 73",
+   "file_time": "",
+   "book": "147",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juliette Inge Walcott",
+   "grantor": "Green & Michaelson Producing Co., et al",
+   "kind": "Joint Surrender of O&G L",
+   "inst_date": "3 14 73",
+   "file_date": "4 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "U.S. Smelting Refining & Mining Co.",
+   "grantor": "Great Western Drilling Company",
+   "kind": "Release O&G L",
+   "inst_date": "7 1 73",
+   "file_date": "7 10 73",
+   "file_time": "",
+   "book": "148",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Company",
+   "grantor": "Gerald S. Pitts, Ltd. No. 1, et al",
+   "kind": "Assign.",
+   "inst_date": "7 6 73",
+   "file_date": "7 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "885",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Company",
+   "grantor": "Gifford & Mitchell, et al",
+   "kind": "Assign.",
+   "inst_date": "7 6 73",
+   "file_date": "7 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "885",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "T. J. Pujol, et al",
+   "grantor": "Getty Oil Company",
+   "kind": "Cert. of Division of Agmt.",
+   "inst_date": "9 10 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landesberger, Inc. et al",
+   "grantor": "Gulf Oil Corporation, et al",
+   "kind": "Assign.",
+   "inst_date": "4 11 73",
+   "file_date": "10 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "106",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Moore",
+   "grantor": "Gerald S. Pitts, Ltd. No. 1, et al",
+   "kind": "Assign.",
+   "inst_date": "12 3 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "176",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 103; Direct General Index to Deeds, Martin County, Texas. Grantor section G. Handwritten; the printed headings have no hour/min columns, and the Description column holds 'See Record'. The Acres column is blank. Some kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2132,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

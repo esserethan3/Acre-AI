@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 168,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a deed index with grantee/grantor entries. It is a Cotto Universal Index 'First Search Frequently Occurring Names Below' sheet with a Key Table for Mixed Names (L, Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q, R divisions with page numbers). It has no ruled deed entries. Only handwritten index notes appear in the 'Enter Names First in Column 1' area: 'Martin County 22', 'Price 82', 'Public, The 113', and 'Reid, Reed, Read 92'. The footer reads 'To the indexer: Assign the first set out name of this unit to page 111'. The side tab reads 'L to R Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 264,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

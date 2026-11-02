@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 160,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Guthrie, Mary Lynne, Trust",
+   "grantor": "C. W. Guthrie",
+   "kind": "Min. D.",
+   "inst_date": "12 29 61",
+   "file_date": "1 5 62",
+   "file_time": "",
+   "book": "87",
+   "page": "232",
+   "remarks": "W/2 Sec. 15, B-36, T-3N"
+  },
+  {
+   "grantee": "Guthrie, et al C. W.",
+   "grantor": "Sunray Mid-Continent oil Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "3 30 62",
+   "file_date": "5 14 62",
+   "file_time": "",
+   "book": "37",
+   "page": "447",
+   "remarks": "N/2 Sec. 9, B-31, T-2N"
+  },
+  {
+   "grantee": "Guerra, Domingo",
+   "grantor": "Bill Fleming et ux",
+   "kind": "W. D.",
+   "inst_date": "5 15 62",
+   "file_date": "5 19 62",
+   "file_time": "",
+   "book": "89",
+   "page": "112",
+   "remarks": "Sec. 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "Ray Phillips, et ux",
+   "kind": "Min. D.",
+   "inst_date": "11 21 63",
+   "file_date": "11 22 63",
+   "file_time": "",
+   "book": "94",
+   "page": "73",
+   "remarks": "NW/4, Sec. 3, B34, T-2-N"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "Cullen Tunnell, et ux",
+   "kind": "OG+M L",
+   "inst_date": "3 6 64",
+   "file_date": "3 26 64",
+   "file_time": "",
+   "book": "40",
+   "page": "239",
+   "remarks": "SE/4 of Sec. 26, B.34, T-3-N"
+  },
+  {
+   "grantee": "Guevara, Santos",
+   "grantor": "Basilio Sanchez, et ux",
+   "kind": "W D",
+   "inst_date": "4 15 64",
+   "file_date": "7 20 64",
+   "file_time": "",
+   "book": "96",
+   "page": "218",
+   "remarks": "Lots 10+11, B.69 Stanton form. Mariefield, Martin Co. Tx"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "D. B. Savell, et ux",
+   "kind": "OG+M L",
+   "inst_date": "7 29 64",
+   "file_date": "8 8 64",
+   "file_time": "",
+   "book": "40",
+   "page": "460",
+   "remarks": "W/2 NE/4 of Sec. 35, B34, T-3-N"
+  },
+  {
+   "grantee": "Gutierrez, Bernardo",
+   "grantor": "Maria Reyes",
+   "kind": "W D",
+   "inst_date": "7 8 61",
+   "file_date": "2 9 65",
+   "file_time": "",
+   "book": "97",
+   "page": "515",
+   "remarks": "Lots 7+8 B.56, Martin Co. Texas"
+  },
+  {
+   "grantee": "Gutierrez, Bernardo",
+   "grantor": "Bernardo Gutierrez, et ux",
+   "kind": "W D",
+   "inst_date": "2 9 65",
+   "file_date": "2 9 65",
+   "file_time": "",
+   "book": "97",
+   "page": "516",
+   "remarks": "Lot 7, B.56, Martin Co. Texas"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "W. M. Dozier, et ux",
+   "kind": "OG+M L",
+   "inst_date": "2 17 65",
+   "file_date": "2 23 65",
+   "file_time": "",
+   "book": "41",
+   "page": "335",
+   "remarks": "W 220 acres of NE/4 of Sec. 13, B34, T-3-N"
+  },
+  {
+   "grantee": "Guthrie, et al C. W.",
+   "grantor": "Cities Service oil co.",
+   "kind": "Rel. of O&G L",
+   "inst_date": "11 30 65",
+   "file_date": "1 7 66",
+   "file_time": "",
+   "book": "42",
+   "page": "104",
+   "remarks": "W/2 Sec. 33, B35, T-1-N"
+  },
+  {
+   "grantee": "Guitar, et al, Trust Estate John Jr. and",
+   "grantor": "Southland Royalty Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "7 15 65",
+   "file_date": "3 5 66",
+   "file_time": "",
+   "book": "42",
+   "page": "173",
+   "remarks": "See Vol. 32, Page 360"
+  },
+  {
+   "grantee": "Guitar, et al, Repps B., Trustee",
+   "grantor": "Southland Royalty Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "7 15 65",
+   "file_date": "3 5 66",
+   "file_time": "",
+   "book": "42",
+   "page": "173",
+   "remarks": "\" \" \""
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "Salome P. Ellsberry, et vir",
+   "kind": "OG+M L",
+   "inst_date": "6 23 66",
+   "file_date": "7 13 66",
+   "file_time": "",
+   "book": "43",
+   "page": "106",
+   "remarks": "all NE/4 of Sec. 64, Blk. \"A\" Bauer + Cockrell Sur."
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "Derwood Blagrave, et ux",
+   "kind": "OG+M L",
+   "inst_date": "7 8 66",
+   "file_date": "7 30 66",
+   "file_time": "",
+   "book": "43",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "Annie Louise Middleton",
+   "kind": "OG+M L",
+   "inst_date": "9 30 66",
+   "file_date": "11 9 66",
+   "file_time": "",
+   "book": "44",
+   "page": "73",
+   "remarks": "W/2 of Sec. 24, B34, T-3-N; 320 acres"
+  },
+  {
+   "grantee": "Guthrie, C. W.",
+   "grantor": "R. V. Middleton",
+   "kind": "Ratification of Lease",
+   "inst_date": "10 5 66",
+   "file_date": "11 9 66",
+   "file_time": "",
+   "book": "44",
+   "page": "74",
+   "remarks": "all of W/2 of Sec. 24, B34, T-3-N"
+  },
+  {
+   "grantee": "Gutherie, et al C. W.",
+   "grantor": "Cities Service Oil Company",
+   "kind": "Rel. O+G R",
+   "inst_date": "11 30 66",
+   "file_date": "1 23 67",
+   "file_time": "",
+   "book": "44",
+   "page": "268",
+   "remarks": "NE/4 Sec. 27, B4.35, T-1-N"
+  },
+  {
+   "grantee": "Gutierrez, et ux Manuel",
+   "grantor": "Modern Homes Const. Co.",
+   "kind": "Release",
+   "inst_date": "2 13 67",
+   "file_date": "2 16 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "389",
+   "remarks": "Lot 7, Blk 56, Stanton"
+  },
+  {
+   "grantee": "Gutierrez, et ux Bernardo",
+   "grantor": "John M. Burleson",
+   "kind": "W D",
+   "inst_date": "10 4 67",
+   "file_date": "10 5 67",
+   "file_time": "",
+   "book": "108",
+   "page": "304",
+   "remarks": "Lot 1 + N 23 ft of Lot 2, Blk \"B\", Burleson, Stanton"
+  },
+  {
+   "grantee": "Gugino, et al Charles",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign",
+   "inst_date": "6 10 68",
+   "file_date": "7 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gugino, et al Petrina",
+   "grantor": "Southwestern Natural Gas, Inc, et al",
+   "kind": "Partial Assign",
+   "inst_date": "6 10 68",
+   "file_date": "7 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "357",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 49 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Columns include Description of Land, put in remarks. No filing times column. Handwriting is hard to read in places; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2611,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

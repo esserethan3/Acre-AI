@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 161,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gidley, Cletus W.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:18 AM",
+   "book": "3",
+   "page": "10",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Goodall, Wm. D.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:34 AM",
+   "book": "3",
+   "page": "24",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Goodall, Mrs. B. M.",
+   "grantor": "Mrs. B. M. Goodall",
+   "kind": "Assign",
+   "inst_date": "Sept 8 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "5:05 PM",
+   "book": "19",
+   "page": "247",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Graham, A. J.",
+   "grantor": "Mrs Flounce Romeye",
+   "kind": "Rel V.L.",
+   "inst_date": "Oct 12 1921",
+   "file_date": "Oct 17 1921",
+   "file_time": "10:00 AM",
+   "book": "19",
+   "page": "415-416",
+   "remarks": "N.E.1/4 of Sec. No. 19 Blk 36 Twp. 1 S"
+  },
+  {
+   "grantee": "Graham, A. J.",
+   "grantor": "T. W. Bond",
+   "kind": "Rel V.L.",
+   "inst_date": "Dec 20 1916",
+   "file_date": "Oct 17 1921",
+   "file_time": "10:05 AM",
+   "book": "19",
+   "page": "416",
+   "remarks": "N.E.1/4 of Sec. No. 19 Blk 36 Twp. 1 S"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'; columns printed as Grantee then Grantor. Rest of page blank. Some handwriting uncertain (e.g. 'Romeye', filing years/times).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5296,
+  "output_tokens": 696,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 334,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Yates, W. M.",
+   "grantor": "Walter B. Ruth",
+   "kind": "2 C.D.",
+   "inst_date": "3 5 48",
+   "file_date": "3 27 48",
+   "file_time": "",
+   "book": "54",
+   "page": "394",
+   "remarks": "Labor 12, League 263 Kent Co. School Land"
+  },
+  {
+   "grantee": "Yarbrough, Paris",
+   "grantor": "Nellie Yarbrough",
+   "kind": "W.D.",
+   "inst_date": "2 19 48",
+   "file_date": "5 3 48",
+   "file_time": "",
+   "book": "55",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yates, et ux, P. G.",
+   "grantor": "Paul L. Davis",
+   "kind": "Rel O+GL",
+   "inst_date": "8 18 48",
+   "file_date": "10 4 48",
+   "file_time": "",
+   "book": "15",
+   "page": "113",
+   "remarks": "SW/4 Sec 20, Blk 35, T-2N"
+  },
+  {
+   "grantee": "Yates, Milt",
+   "grantor": "Mrs. A. J. Graham",
+   "kind": "R/W Easement",
+   "inst_date": "1 6 49",
+   "file_date": "1 8 49",
+   "file_time": "",
+   "book": "55",
+   "page": "614",
+   "remarks": ""
+  },
+  {
+   "grantee": "Yates, H. H.",
+   "grantor": "H. H. White et ux",
+   "kind": "W.D.",
+   "inst_date": "2 8 49",
+   "file_date": "2 15 49",
+   "file_time": "",
+   "book": "56",
+   "page": "60",
+   "remarks": "NE/4 Sec 24 + Part SE/4 Sec 24, Blk 37, T1S"
+  },
+  {
+   "grantee": "Yates, W. M.",
+   "grantor": "Kent County Com's Court",
+   "kind": "Cert. Copy Com's Ct Min.",
+   "inst_date": "4 11 49",
+   "file_date": "5 12 49",
+   "file_time": "",
+   "book": "56",
+   "page": "260",
+   "remarks": "Labors 12 + 13 in League 263 Kent Co. Sch Ld. Martin County"
+  },
+  {
+   "grantee": "Yarbrough, Paris",
+   "grantor": "W. T. Powell, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 18 50",
+   "file_date": "2 6 50",
+   "file_time": "",
+   "book": "57",
+   "page": "344",
+   "remarks": "W/2 of Sec 45, Blk 37, T-- (320)"
+  },
+  {
+   "grantee": "Yates, W. M.",
+   "grantor": "Robert L. Riker, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 17 50",
+   "file_date": "2 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "370",
+   "remarks": "Labors 21, 22, 23, 24, 25 + part Labor 20, Lge 263 Kent Co. Sch Ld"
+  },
+  {
+   "grantee": "Yeckel, Phil",
+   "grantor": "H. M. Hurley",
+   "kind": "Min. D.",
+   "inst_date": "9 16 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "364",
+   "remarks": "Secs 19, 25, 26 & W/2 Sec 20, all in Blk 36, T-3N; 2301.15 acres"
+  },
+  {
+   "grantee": "Yeckel, Phil",
+   "grantor": "H. M. Hurley",
+   "kind": "Min. D.",
+   "inst_date": "9 16 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "367",
+   "remarks": "Sec 19, Blk 36, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Yeckel, Phil",
+   "grantor": "H. M. Hurley",
+   "kind": "Min. D.",
+   "inst_date": "9 16 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "370",
+   "remarks": "W/2 of Sec 20, Blk 36, T-3N"
+  },
+  {
+   "grantee": "Yeckel, Phil",
+   "grantor": "H. M. Hurley",
+   "kind": "Min. D.",
+   "inst_date": "9 16 50",
+   "file_date": "10 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "373",
+   "remarks": "Sec 25 & 26, Blk 36, T-3N"
+  },
+  {
+   "grantee": "Yates, Arminda Jane",
+   "grantor": "Standard Oil + Gas Co",
+   "kind": "Rel O+GL",
+   "inst_date": "11 7 50",
+   "file_date": "12 13 50",
+   "file_time": "",
+   "book": "20",
+   "page": "197",
+   "remarks": "SE/4, Sec 38, B-36, T-4N"
+  },
+  {
+   "grantee": "Yater, et ux, Travis M.",
+   "grantor": "S. M. Wilkinson",
+   "kind": "W.D.",
+   "inst_date": "2 15 51",
+   "file_date": "2 16 51",
+   "file_time": "",
+   "book": "61",
+   "page": "232",
+   "remarks": "Lot 7 in plat; Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Yates, W. M.",
+   "grantor": "Kent County Comm",
+   "kind": "C/C of Com Min",
+   "inst_date": "3 15 51",
+   "file_date": "3 23 51",
+   "file_time": "",
+   "book": "60",
+   "page": "637",
+   "remarks": "Several Labors Leag 263 Kent Co. Sch Land"
+  },
+  {
+   "grantee": "Yates, W. M.",
+   "grantor": "Kent County, Texas",
+   "kind": "Rel V.L.",
+   "inst_date": "3 12 51",
+   "file_date": "3 23 51",
+   "file_time": "",
+   "book": "60",
+   "page": "639",
+   "remarks": "Several Labors Leag 262 Kent Co. Sch Land"
+  },
+  {
+   "grantee": "Yell, et ux, J. B.",
+   "grantor": "T. K. Hammer",
+   "kind": "W.D.",
+   "inst_date": "4 18 51",
+   "file_date": "4 18 51",
+   "file_time": "",
+   "book": "62",
+   "page": "155",
+   "remarks": "Lots 7+8, B-A10, E/addition"
+  },
+  {
+   "grantee": "Yeckel, Phil",
+   "grantor": "Mattie Viola Larsen",
+   "kind": "O+G L",
+   "inst_date": "5 3 51",
+   "file_date": "5 25 51",
+   "file_time": "",
+   "book": "22",
+   "page": "272",
+   "remarks": "S/2, NW/4, Sec 10, B-35, T-1S"
+  },
+  {
+   "grantee": "Yadon, C. P.",
+   "grantor": "Walter C. Cremin",
+   "kind": "Min D.",
+   "inst_date": "5 28 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "272",
+   "remarks": "Lab 22, Lge 259"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 71. Handwritten; grantee surnames Y. No time of filing column. Some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2213,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

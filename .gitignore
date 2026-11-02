@@ -1,0 +1,93 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Everything under cad_local is derived from licensed StratMap attribute rows
+# or is the licensed source archive itself — local use only, never redistributed.
+# This was a set of file globs (cad_local/*.json, digest.csv, ...) which by
+# construction cannot cover a SUBDIRECTORY: cad_local/src/ holding a 326 MB
+# StratMap county ZIP showed up as untracked and a commit hook asked for it to
+# be pushed. Ignore the tree and allow back the two files that are ours.
+cad_local/*
+!cad_local/*.example.json
+!cad_local/README.md
+
+tea_ratings.json
+broadband_local.json
+
+# Public data, but 60 MB of it: 45 cities' zoning districts exploded to one
+# feature per part. Rebuilt in ~35 minutes by platform/bulk/build_zoning.py;
+# the .meta.json beside it (committed) records what was pulled and when.
+data/overlays/zoning.geojson
+
+# Outreach sheets — contain raw owner names/addresses from licensed sources
+contacts/
+
+# advisory-lock sidecars the manifest writers leave beside datasets.json / leads.json
+platform/app/*.lock
+
+# PAD-US Texas polygons, tens of MB: rebuilt by platform/bulk/build_protected.py; the .meta.json is committed
+data/overlays/protected_areas.geojson
+
+# USFWS National Wetlands Inventory state geodatabase (2.2 GB zip, public domain; wetlands_bulk reads it)
+data/nwi/
+# FCC Form 477 rows, the per-county fiber blocks and the TIGER 2010 blocks (build_fiber.py); the meta travels
+data/broadband/*
+!data/broadband/*.meta.json
+data/census/
+# ERCOT GIS report and EIA-860 workbooks (build_power_queue.py, build_generators.py); the meta travels
+data/ercot/*
+!data/ercot/*.meta.json
+data/eia/*
+!data/eia/*.meta.json
+# OpenStreetMap road graphs, ~1 GB statewide, rebuilt by build_roads_osm.py; the meta file is kept
+data/osm/roads/
+data/osm/*.pbf
+
+# Overture building footprints (ODbL) — pulled by build_buildings.py; the meta file and pull ledger stay
+data/buildings/parts/
+data/buildings/pull.*
+data/overlays/districts.geojson
+data/wells/wells.json
+
+# The ECHO exporter download cache: 428 MB of national data that
+# build_enforcement.py streams a Texas slice out of. The 2.8 MB result is
+# committed; the raw archive is not.
+data/facilities/.echo_exporter.zip
+
+# The FAA daily obstacle download cache: build_obstacles.py streams a Texas
+# slice out of it. The 3.3 MB result is committed; the raw archive is not.
+data/facilities/.dof.zip
+
+# The USFS WHP national archive: build_wildfire.py clips a Texas window out
+# of it. The 4 MB result is committed; the 368 MB archive and the extracted
+# national raster are not.
+data/wildfire/.whp2023.zip
+data/wildfire/.whp2023_cls_conus.tif
+
+# Tax-delinquency records-request responses. A county's delinquent roll carries
+# owner names, mailing addresses, situs and legal descriptions; incoming/ is
+# where a person drops one before it is imported. The README that explains the
+# drop is ours and travels.
+incoming/*
+!incoming/README.md
+
+# deploy/deploytest.py writes its throwaway state here (a portal store, reports, backups)
+.deploytest/
+
+# per-machine Claude Code permission settings, never shared
+.claude/settings.local.json
+data/gwdb/raw/
+data/sdr/raw/
+data/gwdb/*.parquet
+data/gwdb/well_summary.json
+data/mag/raw/
+data/water/raw/
+
+# walkthrough video build output
+platform/video/audio/
+platform/video/take*/
+platform/video/out/
+
+# replies to the water records requests, while they are worked on: the records stay in Gmail; only the stores built from them enter git (round 7, step 65)
+records_requests/water/replies/

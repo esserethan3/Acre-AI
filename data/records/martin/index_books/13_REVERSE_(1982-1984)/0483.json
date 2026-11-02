@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 483,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wayman, et al, Rosemary Shop",
+   "grantor": "James R. Sharp",
+   "kind": "assign",
+   "inst_date": "12 19 81",
+   "file_date": "1 20 82",
+   "file_time": "",
+   "book": "213",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watkin, et al, A. J.",
+   "grantor": "Banyteck, Inc.",
+   "kind": "assign",
+   "inst_date": "5 15 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watkins, et al, A. J.",
+   "grantor": "Banyteck, Inc.",
+   "kind": "assign",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, James L., Jr.",
+   "grantor": "RK Petro Corp",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "7 19 82",
+   "file_date": "9 2 82",
+   "file_time": "",
+   "book": "219",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, H.H. Trust F&O Martha Thompson #00023",
+   "grantor": "Franklin G. Thompson",
+   "kind": "assign",
+   "inst_date": "8 18 82",
+   "file_date": "10 18 82",
+   "file_time": "",
+   "book": "221",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Tex American oil Corp",
+   "kind": "assign of Int of O&GL",
+   "inst_date": "11 29 82",
+   "file_date": "4 15 83",
+   "file_time": "",
+   "book": "227",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Waugh, et al, Mary",
+   "grantor": "Amoco Prod Co et al",
+   "kind": "Rel of OG&ML",
+   "inst_date": "5 6 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "228",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "6 8 83",
+   "file_date": "6 13 83",
+   "file_time": "",
+   "book": "228",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "6 15 83",
+   "file_date": "6 28 83",
+   "file_time": "",
+   "book": "229",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Part assign O&GL",
+   "inst_date": "9 29 83",
+   "file_date": "11 22 83",
+   "file_time": "",
+   "book": "234",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "12 15 83",
+   "file_date": "1 10 84",
+   "file_time": "",
+   "book": "235",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Discovery operating, Inc",
+   "kind": "assign",
+   "inst_date": "1 22 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Int in Partial assign O&GL",
+   "inst_date": "7 16 84",
+   "file_date": "7 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watts, Ed",
+   "grantor": "Jimmy Henson",
+   "kind": "assign of O&GL",
+   "inst_date": "8 - 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watts, Ed",
+   "grantor": "Jimmy Henson",
+   "kind": "assign of O&GL",
+   "inst_date": "8 8 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watts, Ed",
+   "grantor": "Jimmy Henson",
+   "kind": "assign of O&GL",
+   "inst_date": "9 7 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "244",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Brent",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watson, et al, Dick",
+   "grantor": "Small Business Adm",
+   "kind": "Removal of Trustee + ? Sub",
+   "inst_date": "10 22 84",
+   "file_date": "10 23 84",
+   "file_time": "",
+   "book": "246",
+   "page": "745",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watkin, et al, Jean B. Trustee & 2 Co-Trustees",
+   "grantor": "Jean B. Watkin, Trust, et al",
+   "kind": "amend",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watkin, et al, Michael M.A-I-F Trust Dated 11-4-62",
+   "grantor": "Jean B. Watkin, Trust, et al",
+   "kind": "Amend",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Watkin, et al, Louise Dec 1, 1922",
+   "grantor": "Jean B. Watkin Trust, et al",
+   "kind": "Amend",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 53 of Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (See Record) and No. of Acres (blank). Several kind entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2237,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

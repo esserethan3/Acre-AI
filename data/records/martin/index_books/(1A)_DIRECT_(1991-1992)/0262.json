@@ -1,0 +1,77 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 262,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Stone, Benny L.",
+   "surname": "Stone",
+   "given": "Benny L.",
+   "grantee": "Benny Stone Farms, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Q.C. Deed",
+   "inst_date": "10 5 92",
+   "file_date": "10 5 92",
+   "book": "22",
+   "page": "559"
+  },
+  {
+   "grantor": "Stone, Benny L.",
+   "surname": "Stone",
+   "given": "Benny L.",
+   "grantee": "Benny Stone Farms, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Special W.D. + B.O.S.",
+   "inst_date": "10 5 92",
+   "file_date": "10 5 92",
+   "book": "22",
+   "page": "564"
+  },
+  {
+   "grantor": "Stone, Paula M., et al, FKA",
+   "surname": "Stone, et al, FKA",
+   "given": "Paula M.",
+   "grantee": "Benny L. Stone",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Q.C. Deed",
+   "inst_date": "10 5 92",
+   "file_date": "10 5 92",
+   "book": "22",
+   "page": "553"
+  },
+  {
+   "grantor": "Stokes, L. Shane, Trustee",
+   "surname": "Stokes, Trustee",
+   "given": "L. Shane",
+   "grantee": "Elwin C. Lookabaugh",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. Overriding Roy. Int.",
+   "inst_date": "11 20 92",
+   "file_date": "11 24 92",
+   "book": "24",
+   "page": "6"
+  },
+  {
+   "grantor": "Stroud, J. P.",
+   "surname": "Stroud",
+   "given": "J. P.",
+   "grantee": "Community Nat'l Bank",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Extension O+G D.T. Note + Lien",
+   "inst_date": "11 27 92",
+   "file_date": "12 1 92",
+   "book": "24",
+   "page": "45"
+  }
+ ],
+ "notes": "Sto-Str tab, second page"
+}

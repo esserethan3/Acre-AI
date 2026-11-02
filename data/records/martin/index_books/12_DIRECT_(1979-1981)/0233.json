@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 233,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "MGF Oil Corp.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign",
+   "inst_date": "4 1 79",
+   "file_date": "4 16 79",
+   "file_time": "",
+   "book": "185",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth",
+   "grantor": "Mann, Grace M.",
+   "kind": "O,G&M",
+   "inst_date": "10 29 79",
+   "file_date": "12 6 79",
+   "file_time": "",
+   "book": "190",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Manning, Corene",
+   "kind": "O,G&M L",
+   "inst_date": "2 19 80",
+   "file_date": "2 26 80",
+   "file_time": "",
+   "book": "193",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Manning, Corene",
+   "kind": "O,G&M L",
+   "inst_date": "4 2 80",
+   "file_date": "4 15 80",
+   "file_time": "",
+   "book": "195",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Mangrum, Jerry E., III",
+   "kind": "O,G&M L",
+   "inst_date": "5 12 80",
+   "file_date": "6 5 80",
+   "file_time": "",
+   "book": "197",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Energy Producing Co.",
+   "grantor": "Mann, Helene Files (Palmer)",
+   "kind": "O,G&M L",
+   "inst_date": "5 21 80",
+   "file_date": "6 26 80",
+   "file_time": "",
+   "book": "198",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Manning, et al, Ina Corene Cook",
+   "kind": "O&G L",
+   "inst_date": "2 19 81",
+   "file_date": "4 10 81",
+   "file_time": "",
+   "book": "206",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Manning, et al, Ina Corene Cook",
+   "kind": "Ratif & Rest DO",
+   "inst_date": "3 6 81",
+   "file_date": "4 10 81",
+   "file_time": "",
+   "book": "206",
+   "page": "15",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19. Heading: Direct General Index to Deeds - Martin County, Texas. Filing time columns not present. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 841,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

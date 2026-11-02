@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 37,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Estate of",
+   "grantor": "Bomer, Jewel Neil, Dec'd",
+   "kind": "c/c Probate",
+   "inst_date": "2 7 69",
+   "file_date": "5 15 69",
+   "file_time": "",
+   "book": "120",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco Inc",
+   "grantor": "Boren, et ux, William J.",
+   "kind": "O,G&ML",
+   "inst_date": "6 23 69",
+   "file_date": "8 20 69",
+   "file_time": "",
+   "book": "121",
+   "page": "222",
+   "remarks": "SW/4, Sec 16 Blk 39 T-2N; 160 acres"
+  },
+  {
+   "grantee": "Texaco Inc",
+   "grantor": "Boren, et ux, William J.",
+   "kind": "Division Order/Agmt",
+   "inst_date": "8 1 69",
+   "file_date": "9 8 69",
+   "file_time": "",
+   "book": "121",
+   "page": "432",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cal-Mon Oil Company",
+   "grantor": "Boren, William J.",
+   "kind": "O,G&ML",
+   "inst_date": "6 19 69",
+   "file_date": "6 8 70",
+   "file_time": "",
+   "book": "127",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerald H. Bartley, et al",
+   "grantor": "Borman, et al, Burton, Ltd. Part.",
+   "kind": "Assign.",
+   "inst_date": "12 1 70",
+   "file_date": "9 6 71",
+   "file_time": "",
+   "book": "137",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Boren, William J.",
+   "kind": "O,G&ML",
+   "inst_date": "7 26 71",
+   "file_date": "10 1 71",
+   "file_time": "",
+   "book": "139",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Boren, William J.",
+   "kind": "O,G&ML",
+   "inst_date": "8 24 71",
+   "file_date": "10 8 71",
+   "file_time": "",
+   "book": "139",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sele Investment Company",
+   "grantor": "Boren, William J.",
+   "kind": "O,G&ML",
+   "inst_date": "6 16 71",
+   "file_date": "11 19 71",
+   "file_time": "",
+   "book": "140",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. G. Roberts",
+   "grantor": "Boren, William J.",
+   "kind": "O,G&ML",
+   "inst_date": "10 28 71",
+   "file_date": "1 27 72",
+   "file_time": "",
+   "book": "141",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John H. Cox",
+   "grantor": "Boren, W. J.",
+   "kind": "Power of Atty",
+   "inst_date": "7 7 70",
+   "file_date": "3 16 72",
+   "file_time": "",
+   "book": "142",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Boren, et al, William J., by Agent & Atty-in-fact",
+   "kind": "O,G&ML",
+   "inst_date": "2 7 72",
+   "file_date": "3 16 73",
+   "file_time": "",
+   "book": "142",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Boren, et al, William J., by Agent & atty-in-fact",
+   "kind": "O,G&ML",
+   "inst_date": "9 20 72",
+   "file_date": "11 15 72",
+   "file_time": "",
+   "book": "145",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Boren, et al, William J., by agent & atty-in-fact",
+   "kind": "O,G&ML",
+   "inst_date": "4 18 73",
+   "file_date": "5 21 73",
+   "file_time": "",
+   "book": "148",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K C M Company",
+   "grantor": "Boren, et al, William J., by agent & atty-in-fact",
+   "kind": "O,G&ML",
+   "inst_date": "5 15 73",
+   "file_date": "6 5 73",
+   "file_time": "",
+   "book": "148",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K C M Company",
+   "grantor": "Boren, et al, William J., by agent & atty-in-fact",
+   "kind": "O,G&ML",
+   "inst_date": "5 15 73",
+   "file_date": "6 18 73",
+   "file_time": "",
+   "book": "148",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Boren, et al, William J., by atty-in-fact",
+   "kind": "Ratify Agree",
+   "inst_date": "6 29 73",
+   "file_date": "8 3 72",
+   "file_time": "",
+   "book": "149",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Boren, et al, William J., by agent & atty-in-fact",
+   "kind": "O,G&ML",
+   "inst_date": "7 20 73",
+   "file_date": "8 17 73",
+   "file_time": "",
+   "book": "149",
+   "page": "242",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Boren, et al, William J., by agent & atty-in-fact",
+   "kind": "O,G&ML",
+   "inst_date": "10 12 72",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Boren, William J.",
+   "kind": "O,G&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "513",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 25 of Direct General Index to Deeds, Martin County, Texas. Filing time columns are not present. Remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1964,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

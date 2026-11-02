@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 401,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Voss, et al, D. H.",
+   "grantor": "A. E. Black",
+   "kind": "Assgn. O&G Lse",
+   "inst_date": "3 4 58",
+   "file_date": "3 17 58",
+   "file_time": "",
+   "book": "29",
+   "page": "95",
+   "remarks": "W/2 Sec. 31, B-35, T-2N"
+  },
+  {
+   "grantee": "Vogel, Alfred J.",
+   "grantor": "Ellis Conner",
+   "kind": "Roy D.",
+   "inst_date": "4 23 59",
+   "file_date": "4 24 59",
+   "file_time": "",
+   "book": "79",
+   "page": "559",
+   "remarks": "Sec. 9, B-HA; 3 acres"
+  },
+  {
+   "grantee": "Vogel, Paula F.",
+   "grantor": "Ellis Conner",
+   "kind": "Roy D.",
+   "inst_date": "4 23 59",
+   "file_date": "4 24 59",
+   "file_time": "",
+   "book": "79",
+   "page": "561",
+   "remarks": "Sec. 9, B-HA; 3 acres"
+  }
+ ],
+ "notes": "Page 47 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only three lines are filled in; the rest of the page is blank. The kind of instrument in row 1 is hard to read (possibly an assignment of an oil and gas lease), and rows 2-3 read 'Roy D.' (probably royalty deed). The grantor in row 3 is given by ditto marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 479,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

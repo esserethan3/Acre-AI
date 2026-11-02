@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 114,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries on any ruled line. It is a Cotco Universal Index No. 1-4 (The Cott Index Company, Columbus, Ohio). The heading reads 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW'. The column headings are Column 4, PAGE, Column 3, PAGE, Column 2, PAGE, 'Enter Names First in Column 1', PAGE. A 'KEY TABLE FOR MIXED NAMES' on the right covers sections E, F, G, Ha/He/Hi/Hy, Ho/Hu, I/J and K, with page numbers 1 to 97. The side tab reads 'E to K, Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The columns do not match the grantee/grantor layout described in the prompt. No rows were transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 342,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

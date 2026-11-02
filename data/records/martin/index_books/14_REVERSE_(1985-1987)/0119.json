@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 119,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries on any ruled line. The heading reads 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW' (Cotto Universal Index No. 1-4, 1961). The form has Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. On the right is a 'KEY TABLE FOR MIXED NAMES' with alphabet divisions E, F, G, Ha, He, Hi, Hy, Ho, Hu, I, J and K, each with its page numbers. The page numbers run from 1 to 97, and the page-number blanks are not filled in. The side tab reads 'E to K Corporations, Firms and Special'. The footer reads 'Assign additional set out Names to succeeding ODD numbered pages'. The page does not have the GRANTEE/GRANTOR/Kind of Instrument columns described in the task, so there is nothing to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 350,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

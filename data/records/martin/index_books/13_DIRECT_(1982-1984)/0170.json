@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 170,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Margaret Theresa Franks",
+   "grantor": "Hansen, et al, John, A-2-7",
+   "kind": "Rel. O+G L",
+   "inst_date": "9 11 84",
+   "file_date": "9 25 84",
+   "file_time": "",
+   "book": "246",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Baptist Church, Stanton, TX",
+   "grantor": "Hamilton, et ux, Clark S.",
+   "kind": "W.D.",
+   "inst_date": "9 14 84",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "147",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 53 handwritten at top right. Only two lines are filled in; the rest of the page is blank. The description column contains 'See Record' and is placed in remarks. The grantor's given name on line 1 is uncertain (the 'A-2-7' after John may be a section or abstract note). No hour/minute columns are printed on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 351,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

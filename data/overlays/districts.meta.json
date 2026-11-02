@@ -1,0 +1,41 @@
+{
+ "source": "TCEQ Water Districts Viewer (iwud/WaterDistricts_PRD) \u2014 the agency's registry of the districts it supervises, fourteen kinds. Public domain.",
+ "layer": "https://gisweb.tceq.texas.gov/arcgis/rest/services/iwud/WaterDistricts_PRD/MapServer",
+ "simplified_m": 25,
+ "counts": {
+  "Drainage District": 45,
+  "Fresh Water Supply District": 84,
+  "Irrigation District": 29,
+  "Levee Improvement District": 35,
+  "Municipal Management District": 201,
+  "Municipal Utility District": 1910,
+  "Navigation District": 23,
+  "Regional District": 2,
+  "River Authority": 29,
+  "Soil & Water Conservation District": 1,
+  "Special Utility District": 83,
+  "Storm Water Control District": 0,
+  "Water Control & Improvement District": 250,
+  "Water Improvement District": 34,
+  "Other": 74
+ },
+ "districts": 2800,
+ "dropped": {
+  "Municipal Utility District": 6
+ },
+ "dropped_total": 6,
+ "fields": {
+  "KIND": "mud / wcid / fwsd / sud / mmd / drainage / levee / irrigation / navigation / river_authority / regional / soil_water / storm_water / wid / other",
+  "LABEL": "the kind in words",
+  "NAME": "district name",
+  "DISTRICT_ID": "TCEQ district number",
+  "COUNTY": "county of record (a district may cross a line)",
+  "STATUS": "active / inactive as TCEQ has it",
+  "ACRES": "district acreage as surveyed or platted",
+  "CREATED": "year the district was created",
+  "TAXING": "true where the kind levies on the property inside it"
+ },
+ "note": "A Public Improvement District is created by a city or county under Local Government Code 372, not by TCEQ, and has no statewide layer: a parcel with no district here may still sit in a PID. The layer carries identity, kind, acreage and creation year only \u2014 a district's tax rate and outstanding debt are filed per district per year with the Comptroller and the Bond Review Board, and are a separate read rather than a property of a boundary. 6 of the service's polygons would not close as geometry and were left out; they are counted in `dropped` by kind rather than dropped quietly.",
+ "retrieved": "2026-09-09",
+ "features": 2800
+}

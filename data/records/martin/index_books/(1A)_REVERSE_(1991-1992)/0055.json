@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 55,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chemical Bank as Successor by Merger, et al",
+   "grantor": "MEC Development, Ltd, et al",
+   "kind": "Notg FF",
+   "inst_date": "- - -",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Colack, Inc, et al",
+   "grantor": "Charter Nat'l Bank Colonial",
+   "kind": "Partial Release",
+   "inst_date": "12 15 92",
+   "file_date": "12 21 92",
+   "file_time": "",
+   "book": "24",
+   "page": "474",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Colorado River Municipal Water District, a municipal Corp",
+   "grantor": "MKN, Inc, et al",
+   "kind": "W.D.",
+   "inst_date": "10 2 92",
+   "file_date": "12 22 92",
+   "file_time": "",
+   "book": "24",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Colorado River Municipal Water District, a municipal Corp",
+   "grantor": "Mardon Investments, Inc.",
+   "kind": "W.D.",
+   "inst_date": "10 2 92",
+   "file_date": "12 22 92",
+   "file_time": "",
+   "book": "24",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Colorado River Municipal Water District",
+   "grantor": "J. S. Tunnell, et al",
+   "kind": "W.D.",
+   "inst_date": "12 10 92",
+   "file_date": "12 22 92",
+   "file_time": "",
+   "book": "24",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative Inc.",
+   "grantor": "Leslie Paul",
+   "kind": "counterpart utility R.O.W easement",
+   "inst_date": "6 18 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative",
+   "grantor": "Walter Owen Kelly, et ux",
+   "kind": "water well usage",
+   "inst_date": "6 18 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative Inc.",
+   "grantor": "Kenneth T. Atchison, et ux",
+   "kind": "utility R.O.W easement addendum",
+   "inst_date": "12 24 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "James D. Jones, et ux",
+   "kind": "utility R.O.W easement",
+   "inst_date": "2 25 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caterpillar Tractor Trust Agr., et al, dated 7-1-77",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Interest, et al",
+   "kind": "Corr., Mrtg., DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caterpillar Tractor Trust Agr., et al, dated 7-1-77",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Interest, et al",
+   "kind": "Corr. Mrtg. DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caterpillar Tractor Trust Agr., et al, dated 7-1-77",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Interest, et al",
+   "kind": "Corr. Mrtg DT, etc.",
+   "inst_date": "12 21 84",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Comercia Bank, Successor in Interest, et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Interest, et al",
+   "kind": "2nd Corr. Mrtg, etc.",
+   "inst_date": "12 21 84",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "724",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81 handwritten top left. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Columns include description of land and number of acres, with no entries in the acres column. Ditto marks in the description column expanded as 'See Record'. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1590,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

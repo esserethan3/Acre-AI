@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 243,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Low, J.I.",
+   "grantor": "City of Stanton Texas",
+   "kind": "Deed",
+   "inst_date": "4 23 70",
+   "file_date": "7 19 78",
+   "file_time": "",
+   "book": "180",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Looney, etux, Eric",
+   "grantor": "Harrell R. Newton, etux",
+   "kind": "W.D.",
+   "inst_date": "8 15 78",
+   "file_date": "8 15 78",
+   "file_time": "",
+   "book": "180",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lauder, etux, Johnny",
+   "grantor": "Granville Graves",
+   "kind": "W.D.",
+   "inst_date": "6 16 78",
+   "file_date": "10 24 78",
+   "file_time": "",
+   "book": "181",
+   "page": "507",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13. Heading: Reverse General Index to Deeds - Martin County, Texas. Description of land column holds 'See Record' on each line. Surnames read as Low, Looney and Lauder, and some are uncertain. The book number on line 1 is overwritten, read as 180. The remaining lines are blank. There is no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 396,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

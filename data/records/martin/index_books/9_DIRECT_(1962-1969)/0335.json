@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 335,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Southwest Resources, Inc",
+   "grantor": "Oil Well Supply Division, United States Steel Corp., et al",
+   "kind": "Assign. of Oil Prod. #82",
+   "inst_date": "8 30 62",
+   "file_date": "9 28 62",
+   "file_time": "",
+   "book": "90",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Pet. Co.",
+   "grantor": "Ocotillo Pet. Corp., et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "10 5 62",
+   "file_date": "11 7 62",
+   "file_time": "",
+   "book": "90",
+   "page": "451",
+   "remarks": "SW/4 sec 46, S/2 sec 45 Blk 36, T-1N"
+  },
+  {
+   "grantee": "Phillips Pet. Co.",
+   "grantor": "Ocotillo Pet. Corp., et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "3 6 63",
+   "file_date": "4 25 63",
+   "file_time": "",
+   "book": "92",
+   "page": "303",
+   "remarks": "NW/4 sec 46, B-36, T-1N"
+  },
+  {
+   "grantee": "Investors Syndicate Credit Corp.",
+   "grantor": "Odessa Aluminum Mfg. Co.",
+   "kind": "Assign. M+M X",
+   "inst_date": "2 11 64",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "M M 5",
+   "page": "365",
+   "remarks": "Lot 1, Blk 4, Clardy addit, Stanton"
+  },
+  {
+   "grantee": "Tri-Service Drilling Co.",
+   "grantor": "Oil Well Supply, Division United States Steel Corp.",
+   "kind": "Reassign. Oil Payment",
+   "inst_date": "2 1 64",
+   "file_date": "2 22 64",
+   "file_time": "",
+   "book": "95",
+   "page": "77",
+   "remarks": "Vol. 83, Page 44; No. 82"
+  },
+  {
+   "grantee": "J. S. Manning, Jr., et ux",
+   "grantor": "Ohio Oil Company, et al",
+   "kind": "Release",
+   "inst_date": "2 11 64",
+   "file_date": "3 16 64",
+   "file_time": "",
+   "book": "40",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Oil Participations, Inc., et al",
+   "kind": "Assign.",
+   "inst_date": "8 18 66",
+   "file_date": "9 13 66",
+   "file_time": "",
+   "book": "103",
+   "page": "148",
+   "remarks": "S/2 of NW/4 sec 19, Blk 39, T-2N, DMMC-?"
+  },
+  {
+   "grantee": "Monroe Davis, et al",
+   "grantor": "Oil Participations, Inc., et al",
+   "kind": "Rel O&G+MX",
+   "inst_date": "10 11 66",
+   "file_date": "10 15 66",
+   "file_time": "",
+   "book": "44",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peoples Nat'l Fund, Inc.",
+   "grantor": "Odessa Aluminum Mfg. Co.",
+   "kind": "Assign. M+M X",
+   "inst_date": "8 19 66",
+   "file_date": "10 20 66",
+   "file_time": "",
+   "book": "M M 6",
+   "page": "353",
+   "remarks": "Lot 7, Blk 1, Clardy Addit, Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Odd Fellows, The Independent Order, The Grand Lodge of State of Texas",
+   "kind": "Affid.",
+   "inst_date": "12 30 57",
+   "file_date": "11 14 66",
+   "file_time": "",
+   "book": "103",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David Fasken",
+   "grantor": "Oak Royalty Co., a corp.",
+   "kind": "OG+M L",
+   "inst_date": "12 16 66",
+   "file_date": "12 27 66",
+   "file_time": "",
+   "book": "44",
+   "page": "166",
+   "remarks": "N/2 sec 65, Blk A, B+C; 320 acres"
+  },
+  {
+   "grantee": "National Bank of Tulsa",
+   "grantor": "Oak Development Company",
+   "kind": "Collateral Assign. Prod. Payment",
+   "inst_date": "1 11 67",
+   "file_date": "1 23 67",
+   "file_time": "",
+   "book": "105",
+   "page": "7",
+   "remarks": "Vol. 104, Page 492"
+  },
+  {
+   "grantee": "Guy Mabee, et al",
+   "grantor": "Oil Participations, Incorp. et al",
+   "kind": "Partial Release",
+   "inst_date": "9 28 67",
+   "file_date": "12 1 67",
+   "file_time": "",
+   "book": "110",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Clements, et ux",
+   "grantor": "Ocotillo Petroleum Corp., et al",
+   "kind": "Rel O+G L",
+   "inst_date": "10 24 68",
+   "file_date": "11 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "438",
+   "remarks": "NE/4 sec 10, Blk 36, T-1N"
+  }
+ ],
+ "notes": "Page numbered 105; heading 'Direct General Index to Deeds, Martin County, Texas'. Grantor names mostly begin with O. Remaining lines blank. No file times recorded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1700,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

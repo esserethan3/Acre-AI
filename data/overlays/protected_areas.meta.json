@@ -1,0 +1,17 @@
+{
+ "source": "USGS Gap Analysis Project, PAD-US 4.1 combined inventory (Manager_Name_PADUS), Texas \u2014 public domain",
+ "layer": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Manager_Name_PADUS/FeatureServer/0",
+ "simplified_m": 30,
+ "fields": {
+  "CATEGORY": "Fee / Designation / Easement / Proclamation / Marine / Unknown",
+  "NAME": "unit name",
+  "MANAGER": "managing agency",
+  "MANAGER_TYPE": "federal / state / local government / nonprofit / private ...",
+  "DESIGNATION": "state park, wildlife management area, conservation easement ...",
+  "ACCESS": "Open / Restricted / Closed / Unknown",
+  "GAP": "GAP status 1-4"
+ },
+ "note": "Fee is public ground and not for sale; Easement is private ground with the development right sold; Proclamation is a boundary that holds private inholdings and says nothing about a parcel inside it",
+ "retrieved": "2026-09-02",
+ "features": 23422
+}

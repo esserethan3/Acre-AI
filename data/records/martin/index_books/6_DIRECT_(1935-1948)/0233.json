@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 233,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. R. Hessell",
+   "grantor": "Odell, W. C.",
+   "kind": "O.L.",
+   "inst_date": "7 9 45",
+   "file_date": "7 24 45",
+   "file_time": "",
+   "book": "12",
+   "page": "227-230",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "N. W. Madison",
+   "grantor": "Odom, E. L.",
+   "kind": "W.D.",
+   "inst_date": "11 10 44",
+   "file_date": "11 25 45",
+   "file_time": "",
+   "book": "49",
+   "page": "627-628",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Oles, Paul S.",
+   "kind": "Assn. O.L.",
+   "inst_date": "11 17 44",
+   "file_date": "12 8 44",
+   "file_time": "",
+   "book": "11",
+   "page": "137-140",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "J. Alfred Son",
+   "grantor": "Orson, Frank",
+   "kind": "W.D.",
+   "inst_date": "10 16 39",
+   "file_date": "9 7 46",
+   "file_time": "",
+   "book": "50",
+   "page": "598-99",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "C. R. Melleson",
+   "grantor": "Ory, Mrs. Pearl et al",
+   "kind": "O.L.",
+   "inst_date": "10 15 45",
+   "file_date": "1 23 46",
+   "file_time": "",
+   "book": "11",
+   "page": "529-33",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Ory, Mrs. Pearl et al",
+   "kind": "Clg.",
+   "inst_date": "10 15 45",
+   "file_date": "1 24 46",
+   "file_time": "",
+   "book": "11",
+   "page": "556-56",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "P. W. DuBose",
+   "grantor": "Orson, O. W.",
+   "kind": "O.L.",
+   "inst_date": "5 14 46",
+   "file_date": "6 14 46",
+   "file_time": "",
+   "book": "12",
+   "page": "397-400",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "P. W. DuBose",
+   "grantor": "Orson, Frank, Aux",
+   "kind": "O.L.",
+   "inst_date": "5 14 46",
+   "file_date": "6 14 46",
+   "file_time": "",
+   "book": "12",
+   "page": "400-403",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Hughie Odell",
+   "grantor": "Odell, W. A.",
+   "kind": "W.D.",
+   "inst_date": "8 27 45",
+   "file_date": "8 30 45",
+   "file_time": "",
+   "book": "53",
+   "page": "37-8",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. E. Gunn et al",
+   "grantor": "Ohio Oil Co.",
+   "kind": "Release",
+   "inst_date": "4 25 47",
+   "file_date": "4 7 47",
+   "file_time": "",
+   "book": "12",
+   "page": "564",
+   "remarks": "S/2 Sec. 10, Blk 35-1-N, T&P RR Co. Sur."
+  },
+  {
+   "grantee": "Otto Deatz",
+   "grantor": "Offutt, Lonnie D. et ux",
+   "kind": "M.D.",
+   "inst_date": "6 28 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "635",
+   "remarks": "Labor 3, League 259."
+  },
+  {
+   "grantee": "Otto Deatz",
+   "grantor": "Offutt, Lonnie D. et ux",
+   "kind": "O.G.+M.L.",
+   "inst_date": "6 28 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "17-20",
+   "remarks": "Labor 3, League 259."
+  }
+ ],
+ "notes": "Page 20, General Index to Deeds\u2014Grantors, Martin County, Texas. Handwritten; some figures are uncertain (overwritten page numbers, first-row dates). Grantee names and some book/page numbers are best readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1251,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

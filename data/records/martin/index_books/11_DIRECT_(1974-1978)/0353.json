@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 353,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John C. Snyder, Inc.",
+   "grantor": "Scroggie, Frances Ann",
+   "kind": "O&G M&L",
+   "inst_date": "3 21 74",
+   "file_date": "6 3 74",
+   "file_time": "",
+   "book": "155",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dale L. Rittenhouse d/b/a Rittenhouse Oil & Gas Co.",
+   "grantor": "Scott, A.A.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 15 76",
+   "file_date": "8 16 76",
+   "file_time": "",
+   "book": "169",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, J.D. Indiv & Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, Katye by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, Samuel Alton by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, David Edward by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, William W. by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, Rayburn by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, J.D. Indiv & Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, Katye by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, Samuel Alton by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, David Edward by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, William W. by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem E. George, et al",
+   "grantor": "Scott, et al, Rayburn by Agent",
+   "kind": "O&G M&L",
+   "inst_date": "8 8 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart Backman, Jr., Trustee, et al",
+   "grantor": "Scott, et al, Nina Jean Sewers",
+   "kind": "Ge Trust Agre.",
+   "inst_date": "7 19 76",
+   "file_date": "9 16 76",
+   "file_time": "",
+   "book": "169",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart Backman, Jr., Trustee, et al",
+   "grantor": "Scott, et al, Nina Jean Sewers (Trust) Co-Trustee",
+   "kind": "Ge Trust Agre.",
+   "inst_date": "7 19 76",
+   "file_date": "9 16 76",
+   "file_time": "",
+   "book": "169",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl V. Hightower",
+   "grantor": "Scott, et al, Eulane",
+   "kind": "W D",
+   "inst_date": "9 23 76",
+   "file_date": "1 6 77",
+   "file_time": "",
+   "book": "121",
+   "page": "426",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exterior Designers, et al",
+   "grantor": "Scroggins, et al, Calvin L. Elder",
+   "kind": "Misc",
+   "inst_date": "6 29 77",
+   "file_date": "7 14 77",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Scott, et al, Thornton A.",
+   "kind": "Ease R/W",
+   "inst_date": "9 28 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "343",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 5 of Direct General Index to Deeds, Martin County, Texas. Handwritten; several readings of kinds and some names are uncertain. Last page number may be overwritten.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2008,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 160,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gidley, et al Chris",
+   "grantor": "Doug Tull dba Tull Oil & Gas Co",
+   "kind": "Assign of O&GL",
+   "inst_date": "12 26 84",
+   "file_date": "1 4 85",
+   "file_time": "",
+   "book": "249",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Genzer, et al Toby R.",
+   "grantor": "Jackson Exploration Inc, Employee Overriding Roy. Ownership Plan, et al",
+   "kind": "Assign of O/R Int",
+   "inst_date": "11 28 84",
+   "file_date": "5 1 85",
+   "file_time": "",
+   "book": "255",
+   "page": "556",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al Betty Alsup, Trustee",
+   "grantor": "Emma K. Alsup, et al",
+   "kind": "Revocable Trust",
+   "inst_date": "10 26 84",
+   "file_date": "6 26 85",
+   "file_time": "",
+   "book": "258",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al David B., Successor Trustee",
+   "grantor": "Emma K. Alsup, et al",
+   "kind": "Revocable Trust",
+   "inst_date": "10 26 84",
+   "file_date": "6 26 85",
+   "file_time": "",
+   "book": "258",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al Betty Alsup, Trustee",
+   "grantor": "Emma K. Alsup, et al",
+   "kind": "Irrevocable Trust",
+   "inst_date": "10 26 84",
+   "file_date": "6 26 85",
+   "file_time": "",
+   "book": "258",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al David B., Successor Trustee",
+   "grantor": "Emma K. Alsup, et al",
+   "kind": "Irrevocable Trust",
+   "inst_date": "10 26 84",
+   "file_date": "6 26 85",
+   "file_time": "",
+   "book": "258",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al Betty Alsup, Trustee",
+   "grantor": "Emma Kay Alsup",
+   "kind": "Deed",
+   "inst_date": "5 20 85",
+   "file_date": "6 26 85",
+   "file_time": "",
+   "book": "258",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al Betty A., Trustee",
+   "grantor": "Emma K. Alsup",
+   "kind": "Deed",
+   "inst_date": "5 20 85",
+   "file_date": "6 26 85",
+   "file_time": "",
+   "book": "258",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al Betty Alsup, Trustee",
+   "grantor": "Emma K. Alsup",
+   "kind": "Deed",
+   "inst_date": "5 20 85",
+   "file_date": "6 26 85",
+   "file_time": "",
+   "book": "258",
+   "page": "388",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, Jack",
+   "grantor": "Ketleo Operating Co., Inc.",
+   "kind": "Assign O&G ML",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "269",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, Betty Alsup Indiv.",
+   "grantor": "Betty A. Givens Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "2 15 86",
+   "file_date": "3 24 86",
+   "file_time": "",
+   "book": "271",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al Betty A.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "12 26 86",
+   "file_date": "1 27 87",
+   "file_time": "",
+   "book": "281",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al David B.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "12 26 86",
+   "file_date": "1 27 87",
+   "file_time": "",
+   "book": "281",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al Betty A.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "1 3 87",
+   "file_date": "1 27 87",
+   "file_time": "",
+   "book": "281",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al David B.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "1 3 87",
+   "file_date": "1 27 87",
+   "file_time": "",
+   "book": "281",
+   "page": "323",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 37, Reverse General Index to Deeds, Martin County, Texas. Last three lines (Gibson, et al George R.; Randall; Richard C.; grantor John L. Cox; Assign O&GL 5 4 82, filed 11 13 87, Book 290 Page 311) are struck through and marked 'Error' in the margin, so omitted. File time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1669,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

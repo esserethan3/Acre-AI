@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 252,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stokes, Jo Ann",
+   "grantor": "Marie Bradford, Independent Executer, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "11 16 90",
+   "file_date": "1 8 91",
+   "file_time": "",
+   "book": "1",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, Phil",
+   "grantor": "Federal Deposit Insurance Corp, Manager, et al",
+   "kind": "Special W.D.",
+   "inst_date": "1 18 91",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, Phil",
+   "grantor": "The Travelers Insurance Co.",
+   "kind": "Easement",
+   "inst_date": "3 4 91",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et al, Phil, General Manager",
+   "grantor": "Atkins Petroleum Corp, et al",
+   "kind": "Amend SWD Agreement",
+   "inst_date": "4 1 91",
+   "file_date": "4 8 91",
+   "file_time": "",
+   "book": "5",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Deceased, Robert E.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "4 11 91",
+   "file_date": "4 18 91",
+   "file_time": "",
+   "book": "5",
+   "page": "274",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stokes, Jo Ann",
+   "grantor": "Marie Bradford, Indep. Exec. et al",
+   "kind": "Mineral Deed",
+   "inst_date": "5 6 91",
+   "file_date": "5 15 91",
+   "file_time": "",
+   "book": "6",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et al, Wayne D.",
+   "grantor": "Curtis Doyle, et ux",
+   "kind": "D.T.",
+   "inst_date": "7 16 91",
+   "file_date": "7 18 91",
+   "file_time": "",
+   "book": "8",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et al, Geraldine",
+   "grantor": "Curtis Doyle, et ux",
+   "kind": "D.T.",
+   "inst_date": "7 16 91",
+   "file_date": "7 18 91",
+   "file_time": "",
+   "book": "8",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strickling, etal, B.A., Jr.",
+   "grantor": "John L. Cox",
+   "kind": "Assign",
+   "inst_date": "11 26 90",
+   "file_date": "7 22 91",
+   "file_time": "",
+   "book": "8",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, Geraldine L.",
+   "grantor": "Donald R. Stroud, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 22 91",
+   "file_date": "10 22 91",
+   "file_time": "",
+   "book": "11",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et ux, Wayne D.",
+   "grantor": "Delbert Dickenson, et ux",
+   "kind": "D.T.",
+   "inst_date": "1 8 92",
+   "file_date": "1 13 92",
+   "file_time": "",
+   "book": "13",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, E. Hunter, II Trust",
+   "grantor": "E. Hunter Stone, II",
+   "kind": "Quit Claim Deed",
+   "inst_date": "12 20 91",
+   "file_date": "1 27 91",
+   "file_time": "",
+   "book": "14",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, E. Hunter, II Trust",
+   "grantor": "E. Hunter Stone II Trustee, etal",
+   "kind": "Quit Claim Deed",
+   "inst_date": "12 20 91",
+   "file_date": "1 27 91",
+   "file_time": "",
+   "book": "14",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, etal, Wayne D.",
+   "grantor": "Marsha Jo Tommerup",
+   "kind": "W.D.",
+   "inst_date": "5 11 92",
+   "file_date": "5 26 92",
+   "file_time": "",
+   "book": "18",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, etal, Waddell",
+   "grantor": "Samson Exploration Co, etal",
+   "kind": "Part. Rel. OG&ML",
+   "inst_date": "7 6 92",
+   "file_date": "7 17 92",
+   "file_time": "",
+   "book": "20",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, etal, Edd Homan",
+   "grantor": "Samson Exploration Co, etal",
+   "kind": "Part. Rel. OG&ML",
+   "inst_date": "7 6 92",
+   "file_date": "7 17 92",
+   "file_time": "",
+   "book": "20",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, etal, Larry Waddell",
+   "grantor": "Samson Exploration Co, etal",
+   "kind": "Part. Rel. OG&ML",
+   "inst_date": "7 6 92",
+   "file_date": "7 17 92",
+   "file_time": "",
+   "book": "20",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, etal, Waddell, managing Ptr.",
+   "grantor": "Waddell Strain, Managing Ptr., etal",
+   "kind": "Salt Water Disp. Lse. Agree.",
+   "inst_date": "7 7 92",
+   "file_date": "8 3 92",
+   "file_time": "",
+   "book": "20",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et ux, Wayne D.",
+   "grantor": "Jose Cruz DeLeon, Jr., et al",
+   "kind": "D.T.",
+   "inst_date": "8 3 92",
+   "file_date": "8 3 92",
+   "file_time": "",
+   "book": "20",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stokes, et al, L. Shane; Sub. Trust",
+   "grantor": "Federal Deposit Insurance Corp., as Receiver, etal",
+   "kind": "Removal Trst & Appt Sub. Trst",
+   "inst_date": "9 24 92",
+   "file_date": "10 2 92",
+   "file_time": "",
+   "book": "22",
+   "page": "504",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, Bennet L.",
+   "grantor": "Cherylene Stone Moore Hables f/k/a Paula M. Stone",
+   "kind": "C/C QC Deed",
+   "inst_date": "10 5 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroup, et ux, Wayne",
+   "grantor": "Robert Dickson AIF, etal",
+   "kind": "Release OG&ML",
+   "inst_date": "10 19 92",
+   "file_date": "11 17 92",
+   "file_time": "",
+   "book": "23",
+   "page": "672",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23 of Reverse General Index to Official Public Records, Martin County, Texas (grantee index). No hour/min columns. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2364,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

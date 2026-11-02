@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 88,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "B. T. Hill",
+   "grantor": "Cauterberry, J. W.",
+   "kind": "W D",
+   "inst_date": "Jan 5 35",
+   "file_date": "Feb 6 1935",
+   "file_time": "8 am",
+   "book": "38",
+   "page": "380-1",
+   "remarks": "NE 1/4 Sec 59 - B 1"
+  },
+  {
+   "grantee": "J. A. Clements",
+   "grantor": "Clements, H. B.",
+   "kind": "Pof Atty",
+   "inst_date": "Feb 13 35",
+   "file_date": "Feb 22 35",
+   "file_time": "3 01 PM",
+   "book": "38",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Clements",
+   "grantor": "Clements, H. B.",
+   "kind": "W D",
+   "inst_date": "Feb 21 35",
+   "file_date": "Feb 25 35",
+   "file_time": "4 30 PM",
+   "book": "38",
+   "page": "409-10",
+   "remarks": "1/2 23-35-27"
+  },
+  {
+   "grantee": "Joe Poindexter",
+   "grantor": "Cox, R. A. et ux",
+   "kind": "W D",
+   "inst_date": "Jan 29 35",
+   "file_date": "Feb 28 35",
+   "file_time": "11 AM",
+   "book": "38",
+   "page": "418-20",
+   "remarks": "NW 1/4 14-35-27"
+  },
+  {
+   "grantee": "Mrs. Nannie M. Hargrave",
+   "grantor": "Casey, Nell B.",
+   "kind": "Tr. Deed",
+   "inst_date": "Mar 5 35",
+   "file_date": "Mar 5 35",
+   "file_time": "5 PM",
+   "book": "38",
+   "page": "421-22",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Currie, W. E.",
+   "kind": "Ext. Lein",
+   "inst_date": "Jan 5 35",
+   "file_date": "Apr 23 35",
+   "file_time": "9 01 AM",
+   "book": "38",
+   "page": "471",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "G. T. Hall & J. A. Murphy",
+   "grantor": "Currie, J. N.",
+   "kind": "Ext. Lein",
+   "inst_date": "Jan 5 35",
+   "file_date": "Apr 23 35",
+   "file_time": "9 02 AM",
+   "book": "38",
+   "page": "472",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "J. A. Clements",
+   "grantor": "Clements, H. B.",
+   "kind": "W D",
+   "inst_date": "Mar 21 35",
+   "file_date": "Apr 27 35",
+   "file_time": "10 20 AM",
+   "book": "38",
+   "page": "473",
+   "remarks": "NE 1/4 34-35-27"
+  },
+  {
+   "grantee": "A. B. Crider",
+   "grantor": "Carroll, L.",
+   "kind": "W D",
+   "inst_date": "Dec 15 32",
+   "file_date": "May 25 35",
+   "file_time": "3 02 PM",
+   "book": "38",
+   "page": "497-50?",
+   "remarks": "Labor 16 - Lea 263"
+  },
+  {
+   "grantee": "J. W. Meek",
+   "grantor": "Crow, J. A.",
+   "kind": "R/W Way",
+   "inst_date": "June 26 35",
+   "file_date": "June 26 35",
+   "file_time": "2 PM",
+   "book": "38",
+   "page": "520",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. A. Clements",
+   "grantor": "Clements, H. B.",
+   "kind": "W D",
+   "inst_date": "June 12 35",
+   "file_date": "July 5 35",
+   "file_time": "5 PM",
+   "book": "38",
+   "page": "534-5",
+   "remarks": "N 1/2 Sec 37-36-27"
+  },
+  {
+   "grantee": "Jack Womack",
+   "grantor": "Crider, A. B. & ux",
+   "kind": "Deed",
+   "inst_date": "Aug 8 35",
+   "file_date": "Aug 21 35",
+   "file_time": "9 01 AM",
+   "book": "38",
+   "page": "588-91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. F. Weathers",
+   "grantor": "Clements, J. A. et ux",
+   "kind": "W D",
+   "inst_date": "Aug 29 35",
+   "file_date": "Aug 29 35",
+   "file_time": "10 30 AM",
+   "book": "39",
+   "page": "41-42",
+   "remarks": "S 1/2 Sec 23-35-27"
+  },
+  {
+   "grantee": "Steve Calverley",
+   "grantor": "Cox, John F.",
+   "kind": "W D",
+   "inst_date": "Sept 19 35",
+   "file_date": "Oct 2 35",
+   "file_time": "11",
+   "book": "39",
+   "page": "93-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Chesser, A. O.",
+   "kind": "Cont",
+   "inst_date": "Sept 30 35",
+   "file_date": "Oct 4 35",
+   "file_time": "10",
+   "book": "39",
+   "page": "116",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W. G. Pierce",
+   "grantor": "Clements, H. B.",
+   "kind": "Sell Land",
+   "inst_date": "Oct 21 35",
+   "file_date": "Oct 25 35",
+   "file_time": "3 PM",
+   "book": "39",
+   "page": "152-4",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Last line (Connell, W. J. et ux to Garrett Boone, Cont, Nov 9 35, book 39 page 166-7) has the grantee struck through, so it is omitted. Several grantee names are crossed or underlined (e.g. J. A. Clements); they are kept as entries. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1785,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01E1GRGdw13TAU2WK1DcDiDX"
+ },
+ "read": "2026-10-15 07:13"
+}

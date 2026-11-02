@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 222,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Randall C. Johnson, Trustee",
+   "grantor": "Kimsey, et al, Dorothy Holt",
+   "kind": "Assgn. O&G Lse",
+   "inst_date": "7 6 84",
+   "file_date": "7 6 84",
+   "file_time": "",
+   "book": "242",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Randall C. Johnson, Trustee",
+   "grantor": "Kelly, et al, Mary Frances",
+   "kind": "Assgn. O&G Lse",
+   "inst_date": "6 28 84",
+   "file_date": "7 6 84",
+   "file_time": "",
+   "book": "242",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Kemper, et ux, Harvie Lee",
+   "kind": "Pipeline Easement",
+   "inst_date": "6 22 84",
+   "file_date": "7 12 84",
+   "file_time": "",
+   "book": "242",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter Devon Kelly, et ux",
+   "grantor": "Kelly, W. E.",
+   "kind": "Rel. Lien",
+   "inst_date": "6 13 84",
+   "file_date": "7 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert & Estella Barber",
+   "grantor": "Keith, et ux, Arthur",
+   "kind": "W.D.",
+   "inst_date": "10 24 72",
+   "file_date": "7 26 84",
+   "file_time": "",
+   "book": "243",
+   "page": "364",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp.",
+   "grantor": "Kelly, W. Devon",
+   "kind": "Easement",
+   "inst_date": "5 25 84",
+   "file_date": "8 20 84",
+   "file_time": "",
+   "book": "244",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone & Telegraph Co.",
+   "grantor": "Kilton, Mrs. Robert William",
+   "kind": "R/w Easmt",
+   "inst_date": "8 30 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone & Telegraph Co.",
+   "grantor": "Kilton Estate by",
+   "kind": "R/w Easmt",
+   "inst_date": "8 30 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone & Telegraph Co.",
+   "grantor": "Kilton, Ben Neely",
+   "kind": "R/w Easmt",
+   "inst_date": "9 4 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Keith, Dock, Jr., Hazel StIdwell Re: Est. Geo D. Keith",
+   "kind": "Affid. of Heirship",
+   "inst_date": "10 6 84",
+   "file_date": "11 7 84",
+   "file_time": "",
+   "book": "247",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midland Resources, Inc.",
+   "grantor": "Kidd, Barron W.",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "11 30 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al",
+   "grantor": "Kimsey, et al, Dorothy Holt",
+   "kind": "Commingling Agreement",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al",
+   "grantor": "Kimsey, et al, Dorothy Holt",
+   "kind": "Cor. Ltd.",
+   "inst_date": "2 20 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "664",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 87. Heading: Direct General Index to Deeds, Martin County, Texas. No filing time column. Some kind-of-instrument entries are hard to read (e.g. last one 'Cor. Ltd.' uncertain).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1429,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

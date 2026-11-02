@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 109,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eiland, et al, Paige d/b/a Stanton Builders",
+   "grantor": "Robert N. Haislip, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 4 75",
+   "file_date": "2 6 75",
+   "file_time": "",
+   "book": "159",
+   "page": "817",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eidson, Rose",
+   "grantor": "In re: Est of Dec'd",
+   "kind": "Cert. of Compliance, Ref. to Inventory",
+   "inst_date": "3 3 75",
+   "file_date": "3 19 75",
+   "file_time": "",
+   "book": "160",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, et al, Paige d/b/a Stanton Builders",
+   "grantor": "First Natl Bank, Stanton",
+   "kind": "Ref. to Lien",
+   "inst_date": "10 6 75",
+   "file_date": "10 17 75",
+   "file_time": "",
+   "book": "1?",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, et al, Paige d/b/a Stanton Builders",
+   "grantor": "First Nat'l Bank of Midland, Trustee",
+   "kind": "Special W.D.",
+   "inst_date": "10 13 75",
+   "file_date": "11 14 75",
+   "file_time": "",
+   "book": "164",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, et ux, James D.",
+   "grantor": "Stanton Chemical & Seed Co., et al",
+   "kind": "W.D.",
+   "inst_date": "11 18 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Effress, M. Rodney",
+   "grantor": "Love Oil Co., Inc.",
+   "kind": "Assign. O.R.",
+   "inst_date": "11 19 75",
+   "file_date": "12 29 75",
+   "file_time": "",
+   "book": "165",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Effress, et al, M. Rodney",
+   "grantor": "Love Oil Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "1 16 76",
+   "file_date": "1 21 76",
+   "file_time": "",
+   "book": "165",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, et al, Paige d/b/a Stanton Builders",
+   "grantor": "Lorena Flowers",
+   "kind": "W.D.",
+   "inst_date": "11 21 75",
+   "file_date": "2 5 76",
+   "file_time": "",
+   "book": "166",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Effress, et al, M. Rodney",
+   "grantor": "Nugget Oil Corp, et al",
+   "kind": "Assign of O.R.",
+   "inst_date": "6 1 76",
+   "file_date": "5 28 76",
+   "file_time": "",
+   "book": "167",
+   "page": "860",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Effress, et al, M. Rodney",
+   "grantor": "Nugget Oil Corp, et al",
+   "kind": "Assign O.R.",
+   "inst_date": "6 1 76",
+   "file_date": "5 28 76",
+   "file_time": "",
+   "book": "167",
+   "page": "866",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, et al, Paige d/b/a Stanton Bldrs",
+   "grantor": "Lorena Flowers",
+   "kind": "Correction W.D.",
+   "inst_date": "11 21 75",
+   "file_date": "11 18 76",
+   "file_time": "",
+   "book": "170",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, James",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "11 29 76",
+   "file_date": "12 3 76",
+   "file_time": "",
+   "book": "170",
+   "page": "853",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, Paige",
+   "grantor": "Stanton Builders, et al",
+   "kind": "Mom & Pa?",
+   "inst_date": "10 25 76",
+   "file_date": "12 6 76",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, et al, Guy A.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Partial Rel. of O&G",
+   "inst_date": "3 24 76",
+   "file_date": "1 26 77",
+   "file_time": "",
+   "book": "171",
+   "page": "828",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eiland, Mark Chapman",
+   "grantor": "Board of Directors of Stanton Lions Club",
+   "kind": "W.D. Assign",
+   "inst_date": "6 13 77",
+   "file_date": "6 20 77",
+   "file_time": "",
+   "book": "174",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ehmcke, et al, Caspar",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "O,G&M L",
+   "inst_date": "2 16 78",
+   "file_date": "2 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "429",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 3, Reverse General Index to Deeds, Martin County, Texas. Three lines for Edgar, et al (Arlen L. Snider/Mark H. Trust/Bradley J. Clarst, trustee; MBJ 76-B Ltd, et al; 8 20 76; filed 2 28 77; book 172 page 381) are struck through and marked Error, so omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1787,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

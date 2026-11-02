@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 116,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Grube, B. H.",
+   "grantor": "E. M. Reese et ux",
+   "kind": "R.D.",
+   "inst_date": "1 19 48",
+   "file_date": "3 11 48",
+   "file_time": "",
+   "book": "53",
+   "page": "626",
+   "remarks": "N/2 Sec 35, Blk 35, T-3-N."
+  },
+  {
+   "grantee": "Grothe, A. F.",
+   "grantor": "A. D. Brown",
+   "kind": "W.D.",
+   "inst_date": "7 21 49",
+   "file_date": "9 2 49",
+   "file_time": "",
+   "book": "56",
+   "page": "488",
+   "remarks": "Part of Sec 10, Blk 34, T3N."
+  },
+  {
+   "grantee": "Groth, Robert E.",
+   "grantor": "J. Dwight Williams",
+   "kind": "Ray D.",
+   "inst_date": "4 27 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "632",
+   "remarks": "N/2 of NW/4 & W/2 of NE/4, Sec 10, B-35, T-1S"
+  },
+  {
+   "grantee": "Groth, Robert E.",
+   "grantor": "J. Dwight Williams",
+   "kind": "Ray D.",
+   "inst_date": "4 27 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "635",
+   "remarks": "N/2 of NW/4, Sec 11, B-35, T-1S"
+  },
+  {
+   "grantee": "Groth, Robert E.",
+   "grantor": "J. Dwight Williams",
+   "kind": "Ray D.",
+   "inst_date": "4 27 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "639",
+   "remarks": "E/2, Sec 2, B-35, T-1S"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas, page 47. Columns include Description of Land and No. of Acres (blank). Grantee surname spellings (Grube, Grothe, Groth) are uncertain handwriting; the last three may read Froth/Troth.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 663,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

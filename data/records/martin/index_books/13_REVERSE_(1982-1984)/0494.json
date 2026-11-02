@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 494,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Whitener, et al, Oliver",
+   "grantor": "Henry Petroleum corp et al",
+   "kind": "operating agreement",
+   "inst_date": "8 3 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wheeler, et al, James E.",
+   "grantor": "Maurice Meyer Jr et al",
+   "kind": "Special W.D.",
+   "inst_date": "11 5 84",
+   "file_date": "11 6 84",
+   "file_time": "",
+   "book": "247",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wheeler Trust, etc, Leona Lois",
+   "grantor": "Leona Lois Wheeler",
+   "kind": "Y-C Dec",
+   "inst_date": "11 28 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "543",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas; page number 61 at top right. Only three lines are filled; the rest are blank. The kind of instrument on the third line is uncertain (looks like 'Y-C Dec'). No Hour/Min columns are on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 411,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

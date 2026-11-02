@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 205,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kaderli, N.A.",
+   "grantor": "R. T. Coleman",
+   "kind": "W.D.",
+   "inst_date": "8 18 54",
+   "file_date": "8 31 54",
+   "file_time": "",
+   "book": "71",
+   "page": "307",
+   "remarks": "Lot 12, B-45, Stanton; Lot 15, B-39 Stanton"
+  },
+  {
+   "grantee": "Karx, et al, Ethel",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "12 21 53",
+   "file_date": "3 16 55",
+   "file_time": "",
+   "book": "26",
+   "page": "91",
+   "remarks": "E1/2 Sec. 4, B-35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Kaderli, et ux, N.A.",
+   "grantor": "J. O. Blackerly, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 17 55",
+   "file_date": "5 18 55",
+   "file_time": "",
+   "book": "72",
+   "page": "487",
+   "remarks": "Lot 16, B-19 Stanton"
+  },
+  {
+   "grantee": "Kaderli, Nicholas + Mary",
+   "grantor": "Elizabeth",
+   "kind": "Joint + mutual Will",
+   "inst_date": "1 16 41",
+   "file_date": "10 12 56",
+   "file_time": "",
+   "book": "74",
+   "page": "414",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, Albert J.",
+   "grantor": "Louis Idena Kaderli",
+   "kind": "Power of attorney",
+   "inst_date": "10 6 56",
+   "file_date": "12 27 57",
+   "file_time": "",
+   "book": "76",
+   "page": "333",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, et ux, N.",
+   "grantor": "Honolulu Oil Corp.",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "12 19 57",
+   "file_date": "2 19 58",
+   "file_time": "",
+   "book": "28",
+   "page": "574",
+   "remarks": "W1/2 Sec. 25, B-36, T-1S"
+  },
+  {
+   "grantee": "Kaderli, A.J.",
+   "grantor": "N. A. Kaderli",
+   "kind": "W.D.",
+   "inst_date": "3 3 58",
+   "file_date": "3 24 58",
+   "file_time": "",
+   "book": "76",
+   "page": "597",
+   "remarks": "W1/2 Sec. 25, B-36, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Kaderli, Fred + Albert Turner",
+   "grantor": "James Nicholas Kaderli",
+   "kind": "W.D.",
+   "inst_date": "3 25 58",
+   "file_date": "3 31 58",
+   "file_time": "",
+   "book": "77",
+   "page": "8",
+   "remarks": "W1/2 Sec. 25, B-36, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Kaderli, et ux, N.A.",
+   "grantor": "Honolulu Oil Corp.",
+   "kind": "Rel. Oil & Gas",
+   "inst_date": "6 16 58",
+   "file_date": "6 24 58",
+   "file_time": "",
+   "book": "29",
+   "page": "365",
+   "remarks": "SE1/4 Sec. 27, B-36, T-1S; 130 acres"
+  },
+  {
+   "grantee": "Karns, et ux, Donald W.",
+   "grantor": "B. J. Faulkner",
+   "kind": "W.D.",
+   "inst_date": "1 8 60",
+   "file_date": "1 19 60",
+   "file_time": "",
+   "book": "81",
+   "page": "284",
+   "remarks": "Lot 7, B-2, Ridgelea Addn."
+  },
+  {
+   "grantee": "Kaderli, et ux, N.A.",
+   "grantor": "Bailey W. Clark, et ux",
+   "kind": "Min. D.",
+   "inst_date": "2 10 61",
+   "file_date": "2 13 61",
+   "file_time": "",
+   "book": "84",
+   "page": "149",
+   "remarks": "N1/2 Sec. 7, B-36, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Kaderli, Unis, et al, N.A.",
+   "grantor": "George R. Gibson, et al",
+   "kind": "Declaration of Trust",
+   "inst_date": "3 15 61",
+   "file_date": "3 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "375",
+   "remarks": "Sec. 22, B-36, T-1S"
+  },
+  {
+   "grantee": "Kasper, Alexander G.",
+   "grantor": "Gordon Stone, et ux",
+   "kind": "O,G&M L.",
+   "inst_date": "6 2 61",
+   "file_date": "7 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "186",
+   "remarks": "Sec. 40, B-35, T-1S; 643 acres"
+  },
+  {
+   "grantee": "Kasper, Alexander G.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "6 8 61",
+   "file_date": "7 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "189",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, James Nicholas, Dec'd",
+   "grantor": "Estate of",
+   "kind": "c/o Probate",
+   "inst_date": "8 1 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "86",
+   "page": "22",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 85, Reverse General Index to Deeds, Martin County, Texas. Handwritten entries are partly hard to read; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1728,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

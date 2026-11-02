@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 8,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atkin, et al, Albert J.",
+   "grantor": "Trinity Production Co.",
+   "kind": "Assign O/R Int.",
+   "inst_date": "4 1 88",
+   "file_date": "4 13 88",
+   "file_time": "",
+   "book": "295",
+   "page": "625",
+   "remarks": "See Record."
+  },
+  {
+   "grantee": "Atherton, Etal, Gary",
+   "grantor": "Macoil, Inc.",
+   "kind": "Assign O&GL",
+   "inst_date": "8 12 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Author's Family Trust-B, etal",
+   "grantor": "Author's Family Trust-B etal",
+   "kind": "Correct Bill of Sale",
+   "inst_date": "6 1 88",
+   "file_date": "11 15 88",
+   "file_time": "",
+   "book": "303",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atkins, et al, Richard D.",
+   "grantor": "James R. Sall",
+   "kind": "B.O.S. Assign O&G&ML",
+   "inst_date": "10 24 85",
+   "file_date": "11 27 89",
+   "file_time": "",
+   "book": "314",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atkins, Richard D.",
+   "grantor": "King Mountain SWD, a Partnership etal",
+   "kind": "Assign O&G&L",
+   "inst_date": "11 7 89",
+   "file_date": "11 27 89",
+   "file_time": "",
+   "book": "314",
+   "page": "481",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top right. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Description of land column reads 'See Record' on each line, which I put in remarks. Acres column blank. Remainder of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 595,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

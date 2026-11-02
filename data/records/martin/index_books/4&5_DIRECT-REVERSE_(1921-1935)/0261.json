@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 261,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kiser, J. R.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "Nov 10 34",
+   "file_date": "Nov 19 34",
+   "file_time": "8 01 am",
+   "book": "38",
+   "page": "164-5",
+   "remarks": "N\u00bd 38-37-1?"
+  },
+  {
+   "grantee": "Kiser, J. R.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "Nov 10 34",
+   "file_date": "Nov 19 34",
+   "file_time": "8 02 am",
+   "book": "38",
+   "page": "165",
+   "remarks": "S\u00bd 38-37-1?"
+  },
+  {
+   "grantee": "Kitchens, Alice J.",
+   "grantor": "A F Kitchens",
+   "kind": "W D",
+   "inst_date": "Oct 30 34",
+   "file_date": "Jan 28 35",
+   "file_time": "3 pm",
+   "book": "38",
+   "page": "360-3",
+   "remarks": "Blk 1 - Stanton Adds"
+  },
+  {
+   "grantee": "Kitchens, Alice J.",
+   "grantor": "J N Williams & A Hall",
+   "kind": "Affi",
+   "inst_date": "Dec 3 34",
+   "file_date": "Jan 28 35",
+   "file_time": "3 01 pm",
+   "book": "38",
+   "page": "363-4",
+   "remarks": "Blk 1 - Stanton Adds"
+  },
+  {
+   "grantee": "Konz, Mrs. Florence",
+   "grantor": "J. G. Peters",
+   "kind": "W.D.",
+   "inst_date": "Feb 2 35",
+   "file_date": "Feb 2 35",
+   "file_time": "1 02 pm",
+   "book": "38",
+   "page": "375-6",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Konz, Mrs. Florence",
+   "grantor": "M L Burrus & wife",
+   "kind": "W.D.",
+   "inst_date": "April 10 34",
+   "file_date": "Mar 15 35",
+   "file_time": "4 pm",
+   "book": "38",
+   "page": "431-32",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Kilpatrick Ice",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W D",
+   "inst_date": "Feb 26 35",
+   "file_date": "Mar 16 35",
+   "file_time": "2 pm",
+   "book": "38",
+   "page": "434-5",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Konz, Mrs. Florence",
+   "grantor": "J. C. Peters",
+   "kind": "Tr. Deed",
+   "inst_date": "Nov 6 34",
+   "file_date": "June 3 35",
+   "file_time": "3 pm",
+   "book": "38",
+   "page": "512-13",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "King, M. T.",
+   "grantor": "B. C. Parrish",
+   "kind": "W D",
+   "inst_date": "June 24 35",
+   "file_date": "June 29 35",
+   "file_time": "3 pm",
+   "book": "38",
+   "page": "531",
+   "remarks": "Lot 11 - B 48"
+  },
+  {
+   "grantee": "King, M. T.",
+   "grantor": "J. J. Cook",
+   "kind": "W D",
+   "inst_date": "Sept 9 35",
+   "file_date": "Sept 21 35",
+   "file_time": "9 am",
+   "book": "39",
+   "page": "80",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "King, M. T.",
+   "grantor": "R. W. Hamilton & wife",
+   "kind": "W D",
+   "inst_date": "Nov 6 35",
+   "file_date": "Nov 12 35",
+   "file_time": "3 20 pm",
+   "book": "39",
+   "page": "187-8",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Knox, et al, Kitta Belle Wolcott",
+   "grantor": "Ida Wolcott, et al",
+   "kind": "Partition Deed",
+   "inst_date": "1 23 35",
+   "file_date": "2 28 35",
+   "file_time": "2 00 pm",
+   "book": "38",
+   "page": "415",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Heading 'General Index of Deeds\u2014Reverse'. Printed columns are Grantee then Grantor (reverse index). Rest of page blank. Some page numbers and descriptions are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1317,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D44bTB2ZN3AHRauFjzP7AE"
+ },
+ "read": "2026-10-15 08:03"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 141,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. E. Anthony",
+   "grantor": "Gore, Thelma C.",
+   "kind": "O&G L",
+   "inst_date": "11 8 78",
+   "file_date": "1 24 79",
+   "file_time": "",
+   "book": "183",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Betty G. Hammerstrom",
+   "grantor": "Gorman, Henry Benjamin",
+   "kind": "W D",
+   "inst_date": "6 19 79",
+   "file_date": "7 3 79",
+   "file_time": "",
+   "book": "186",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Gorman, Ruth Simmons, decd",
+   "kind": "Probate",
+   "inst_date": "6 20 79",
+   "file_date": "7 3 79",
+   "file_time": "",
+   "book": "186",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Goodwin, H. Russell, decd",
+   "kind": "Probate",
+   "inst_date": "9 14 79",
+   "file_date": "10 1 79",
+   "file_time": "",
+   "book": "188",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Goodwin, et al, H. Russell, decd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 18 79",
+   "file_date": "10 1 79",
+   "file_time": "",
+   "book": "188",
+   "page": "12",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Goodwin, et al, H. Russell, decd",
+   "kind": "Affid.",
+   "inst_date": "8 9 79",
+   "file_date": "10 1 79",
+   "file_time": "",
+   "book": "188",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Goodwin, Est. of H. Russell, decd",
+   "kind": "Inherit. Tax Lien",
+   "inst_date": "1 10 80",
+   "file_date": "1 18 80",
+   "file_time": "",
+   "book": "191",
+   "page": "392",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Good, Joe S.",
+   "kind": "O&G L",
+   "inst_date": "3 12 80",
+   "file_date": "3 28 80",
+   "file_time": "",
+   "book": "194",
+   "page": "666",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hershel S. Carver, Jr.",
+   "grantor": "Gourley, et al, John D.",
+   "kind": "Assign. O R Int.",
+   "inst_date": "6 13 80",
+   "file_date": "7 7 80",
+   "file_time": "",
+   "book": "198",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. Casey",
+   "grantor": "Gourley, et al, John D.",
+   "kind": "Assign. O R Int.",
+   "inst_date": "6 13 80",
+   "file_date": "7 8 80",
+   "file_time": "",
+   "book": "198",
+   "page": "552",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Gorman, et al, Joyce",
+   "kind": "Pipeline Easement",
+   "inst_date": "7 8 80",
+   "file_date": "8 14 80",
+   "file_time": "",
+   "book": "199",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. H. Boney, et al",
+   "grantor": "Goodwin, et al, Kay E.",
+   "kind": "Assign & Agree",
+   "inst_date": "3 1 80",
+   "file_date": "8 20 80",
+   "file_time": "",
+   "book": "200",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMorries Limousin Ranch, Inc.",
+   "grantor": "Gorman, et al, Joyce",
+   "kind": "W D",
+   "inst_date": "8 25 80",
+   "file_date": "9 16 80",
+   "file_time": "",
+   "book": "200",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadox Oil Co.",
+   "grantor": "Gourley, et al, John D.",
+   "kind": "Partial Assign.",
+   "inst_date": "11 30 80",
+   "file_date": "1 14 81",
+   "file_time": "",
+   "book": "203",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Gossett, Maude",
+   "kind": "O&G L",
+   "inst_date": "1 16 81",
+   "file_date": "1 27 81",
+   "file_time": "",
+   "book": "203",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Gorsuch, Fay Pearl",
+   "kind": "Grant of Easement",
+   "inst_date": "1 23 81",
+   "file_date": "2 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary Ruth Hall, et al",
+   "grantor": "Gooch, J. F.",
+   "kind": "OC Deed",
+   "inst_date": "2 26 81",
+   "file_date": "3 16 81",
+   "file_time": "",
+   "book": "204",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Goodlad, Marie",
+   "kind": "Lase.",
+   "inst_date": "12 7 72",
+   "file_date": "4 6 81",
+   "file_time": "",
+   "book": "205",
+   "page": "638",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadox Oil Co.",
+   "grantor": "Gordin, et al, Elizabeth Ann",
+   "kind": "O&G L",
+   "inst_date": "2 19 81",
+   "file_date": "4 10 81",
+   "file_time": "",
+   "book": "206",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadox Oil Co., et al",
+   "grantor": "Gordin, et al, Elizabeth Ann",
+   "kind": "Ratif. of Rent DD",
+   "inst_date": "3 6 81",
+   "file_date": "4 10 81",
+   "file_time": "",
+   "book": "206",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. A. Nichols, et ux",
+   "grantor": "Gready, et al, H. A. ?",
+   "kind": "Rel. Lien",
+   "inst_date": "8 6 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gould, W. O. (Late), Earl Castle, decd",
+   "kind": "Appl. of Heirship",
+   "inst_date": "10 26 81",
+   "file_date": "10 29 81",
+   "file_time": "",
+   "book": "211",
+   "page": "622",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas, page 43. Handwritten; some readings uncertain. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 2223,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

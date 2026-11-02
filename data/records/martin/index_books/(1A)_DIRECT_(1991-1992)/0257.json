@@ -1,0 +1,77 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 257,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Soloman, D. K., et al",
+   "surname": "Soloman, et al",
+   "given": "D. K.",
+   "grantee": "John Martin, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Part/Rel. OG+ML",
+   "inst_date": "11 15 90",
+   "file_date": "4 17 91",
+   "book": "5",
+   "page": "357"
+  },
+  {
+   "grantor": "Soloman, D. K., et al",
+   "surname": "Soloman, et al",
+   "given": "D. K.",
+   "grantee": "L. C. Hazlewood, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Release of O+GL",
+   "inst_date": "2 6 91",
+   "file_date": "5 8 91",
+   "book": "5",
+   "page": "689"
+  },
+  {
+   "grantor": "Sorley, Derek K., et ux",
+   "surname": "Sorley, et ux",
+   "given": "Derek K.",
+   "grantee": "Charles Eugene Butler, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "D.T.",
+   "inst_date": "8 1 91",
+   "file_date": "8 28 91",
+   "book": "9",
+   "page": "323"
+  },
+  {
+   "grantor": "Soule, Lura Madge",
+   "surname": "Soule",
+   "given": "Lura Madge",
+   "grantee": "Fritzanna Deitweiler Keding",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Gift W.D.",
+   "inst_date": "1 2 91",
+   "file_date": "1 2 92",
+   "book": "13",
+   "page": "360"
+  },
+  {
+   "grantor": "Soroka, Michael H., et al, as Receiver",
+   "surname": "Soroka, et al, as Receiver",
+   "given": "Michael H.",
+   "grantee": "ITT Bowest Corp.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Ltd. P.O.A.",
+   "inst_date": "4 15 92",
+   "file_date": "7 27 92",
+   "book": "20",
+   "page": "339"
+  }
+ ],
+ "notes": "So tab"
+}

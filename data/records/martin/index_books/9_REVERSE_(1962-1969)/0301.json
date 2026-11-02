@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 301,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "9 19 68",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parham, S. L.",
+   "grantor": "The Federal Land Bank of Houston",
+   "kind": "Subord. of Lien",
+   "inst_date": "10 3 68",
+   "file_date": "10 24 68",
+   "file_time": "",
+   "book": "116",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker, et al, Howard W.",
+   "grantor": "Lottie J. Jalonick",
+   "kind": "OG+ML",
+   "inst_date": "10 16 68",
+   "file_date": "11 23 68",
+   "file_time": "",
+   "book": "117",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Lottie J. Jalonick",
+   "kind": "OG+ML",
+   "inst_date": "10 16 68",
+   "file_date": "11 23 68",
+   "file_time": "",
+   "book": "117",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parham, S. L.",
+   "grantor": "Clarence Dryar, et ux",
+   "kind": "OG+ML",
+   "inst_date": "10 24 68",
+   "file_date": "11 25 68",
+   "file_time": "",
+   "book": "117",
+   "page": "143",
+   "remarks": "SE/4 Sec. 22, Blk. 35, T-2N; 161.9 acres"
+  },
+  {
+   "grantee": "Parham, S. L.",
+   "grantor": "The Federal Land Bank of Houston",
+   "kind": "Subord.",
+   "inst_date": "11 14 68",
+   "file_date": "11 25 68",
+   "file_time": "",
+   "book": "117",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parham, S. L.",
+   "grantor": "Mamie Meissner",
+   "kind": "OG+ML",
+   "inst_date": "10 11 68",
+   "file_date": "11 25 68",
+   "file_time": "",
+   "book": "117",
+   "page": "145",
+   "remarks": "NW/4 Sec. 30, Blk. 35, T-2N; 163.98 acres"
+  },
+  {
+   "grantee": "Parham, S. L.",
+   "grantor": "Richard Gethmann",
+   "kind": "OG+ML",
+   "inst_date": "11 8 68",
+   "file_date": "12 9 68",
+   "file_time": "",
+   "book": "117",
+   "page": "253",
+   "remarks": "NW/4 Sec. 30, Blk. 35, T-2N; 163.98 acres"
+  },
+  {
+   "grantee": "Parham, S. L.",
+   "grantor": "Sarah Louise Olsen",
+   "kind": "OG+ML",
+   "inst_date": "11 26 68",
+   "file_date": "12 9 68",
+   "file_time": "",
+   "book": "117",
+   "page": "254",
+   "remarks": "NW/4 Sec. 30, Blk. 35, T-2N; 163.98 acres"
+  },
+  {
+   "grantee": "Parker, et al, Howard W.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "11 21 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "11 21 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Patterson, et al, J. M.",
+   "grantor": "Sinclair Oil Corp.",
+   "kind": "Release",
+   "inst_date": "11 29 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "325",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten page number at top left (appears 69 or 49). Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1321,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 242,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mann, et al, Shore M.",
+   "grantor": "Shore M. Mann",
+   "kind": "Extend primary term O&GL",
+   "inst_date": "1 5 88",
+   "file_date": "3 11 88",
+   "file_time": "",
+   "book": "294",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, et al, Naroline, Trustee",
+   "grantor": "Atlantic Financial Mortgage Corp",
+   "kind": "Removal of Trustee, Sub. Trustee",
+   "inst_date": "3 24 88",
+   "file_date": "4 12 88",
+   "file_time": "",
+   "book": "295",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, et al, J. Wallace, agents of A-I-F",
+   "grantor": "J. Menden",
+   "kind": "Convey & assign",
+   "inst_date": "12 9 88",
+   "file_date": "1 24 89",
+   "file_time": "",
+   "book": "305",
+   "page": "424",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, et al, J. Wallace, agents of A-I-F, et al",
+   "grantor": "J. Menden",
+   "kind": "Convey & assign",
+   "inst_date": "12 9 88",
+   "file_date": "1 24 89",
+   "file_time": "",
+   "book": "305",
+   "page": "428",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mapp, Jr., et al, W.E.",
+   "grantor": "Adobe Drilling Prog 1972, Ltd, et al",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. The 'Description of land' column contains 'See Record' for each entry, which is placed in remarks. The 'No. of Acres' column holds part of the kind-of-instrument notes. Some handwriting is uncertain, and the first name on the last row is partly faded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 672,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 293,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Omega Oil Corporation, et al Oklahoma, et al",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel. & Reassig. O & G Ls",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "615",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "University of Texas, successor to Larry Fox, Inc.",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel. & Reassig. O&G Ls",
+   "inst_date": "11 29 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "624",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 105 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only two lines are filled in; the rest are blank. The grantee names on both lines are hard to read in the handwriting, and the surname and given-name split is unclear.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 345,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

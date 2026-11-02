@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 106,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Daily, Paul",
+   "kind": "OG+M L",
+   "inst_date": "8 21 68",
+   "file_date": "9 3 68",
+   "file_time": "",
+   "book": "115",
+   "page": "213",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: 'Direct General Index to Deeds - Martin County, Texas', page number 61. Only one entry on the page; the rest of the ruled lines are blank. The kind of instrument is hard to read and is probably an oil, gas and mineral lease. The Description of Land column holds 'See Record'; the No. of Acres or Lot or Blk column is blank. There are no Hour/Min columns on this page. Section tab letter D.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 244,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

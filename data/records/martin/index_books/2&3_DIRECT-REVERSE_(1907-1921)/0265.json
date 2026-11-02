@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 265,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nelson, W.C.",
+   "grantor": "G.B. Patterson",
+   "kind": "Oil Assignment",
+   "inst_date": "June 12 1918",
+   "file_date": "June 25 1918",
+   "file_time": "2 P.M.",
+   "book": "18",
+   "page": "98",
+   "remarks": "S 1/2 Sec 2 Blk 36 Tsp 1N"
+  },
+  {
+   "grantee": "Norrell, T.J.",
+   "grantor": "Lillian Miller",
+   "kind": "Rel. V.L.",
+   "inst_date": "Sept 18 ?",
+   "file_date": "Sept 18 ?",
+   "file_time": "3 P.M.",
+   "book": "16",
+   "page": "511",
+   "remarks": ""
+  },
+  {
+   "grantee": "Nations, Clyde",
+   "grantor": "H. Hamilton Inv",
+   "kind": "W.D.",
+   "inst_date": "Feb 14 1919",
+   "file_date": "Feb 15 1919",
+   "file_time": "10 am",
+   "book": "15",
+   "page": "473",
+   "remarks": "Lots 1 & 3 Blk 36 Stanton"
+  },
+  {
+   "grantee": "Nichols, James L.",
+   "grantor": "R.E.L. Kite et ux",
+   "kind": "Power of atty",
+   "inst_date": "Feb 10 1919",
+   "file_date": "Mar 5 1919",
+   "file_time": "10 am",
+   "book": "18",
+   "page": "162-63",
+   "remarks": "See Deed"
+  },
+  {
+   "grantee": "Nichols, J.L.",
+   "grantor": "I.J. Nichols",
+   "kind": "Power of atty",
+   "inst_date": "Jan 29 1919",
+   "file_date": "Mar 6 1919",
+   "file_time": "8 am",
+   "book": "18",
+   "page": "163",
+   "remarks": "See Deed"
+  },
+  {
+   "grantee": "Nichols, J.L.",
+   "grantor": "B.H. Wilson",
+   "kind": "Power of atty",
+   "inst_date": "Feb 5 1919",
+   "file_date": "Mar 5 1919",
+   "file_time": "10 am",
+   "book": "18",
+   "page": "164",
+   "remarks": "See Deed"
+  },
+  {
+   "grantee": "Nichols, James L.",
+   "grantor": "Julia Nichols Goetzitel",
+   "kind": "Power of atty",
+   "inst_date": "Feb 1 1919",
+   "file_date": "Mar 5 1919",
+   "file_time": "10 am",
+   "book": "18",
+   "page": "164-65",
+   "remarks": "See Deed"
+  },
+  {
+   "grantee": "Nichols, James",
+   "grantor": "William L. Nichols",
+   "kind": "Power of atty",
+   "inst_date": "Dec 18 1918",
+   "file_date": "Mar 5 1919",
+   "file_time": "10 am",
+   "book": "18",
+   "page": "165-66",
+   "remarks": "See Deed"
+  },
+  {
+   "grantee": "Nance, M.H.",
+   "grantor": "F.A. King",
+   "kind": "Rel. V.L.",
+   "inst_date": "Oct 4 1919",
+   "file_date": "Oct 4 1919",
+   "file_time": "11 am",
+   "book": "18",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, Chalmers H.",
+   "grantor": "Herman P. Faris",
+   "kind": "Satisfaction of Lien",
+   "inst_date": "Dec 16 1919",
+   "file_date": "Dec 19 1919",
+   "file_time": "1 pm",
+   "book": "18",
+   "page": "378-379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, J.B.",
+   "grantor": "D.W. Johnston",
+   "kind": "aff.",
+   "inst_date": "Apr 10 1920",
+   "file_date": "Apr 20 1920",
+   "file_time": "1 pm",
+   "book": "18",
+   "page": "544-545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, J.B.",
+   "grantor": "D.W. Johnston",
+   "kind": "W.D.",
+   "inst_date": "Sept 25 1920",
+   "file_date": "Apr 26 1920",
+   "file_time": "9 am",
+   "book": "18",
+   "page": "549-550",
+   "remarks": "S 1/2 NW 1/4 Sec 51 Blk A Bauer & Cockrell"
+  },
+  {
+   "grantee": "Nail, J.H.",
+   "grantor": "John Schartower et al",
+   "kind": "W.D.",
+   "inst_date": "Feb 17 1920",
+   "file_date": "May 28 1920",
+   "file_time": "2 pm",
+   "book": "18",
+   "page": "597",
+   "remarks": "Sec 28 Blk 38 Tsp 1-N"
+  },
+  {
+   "grantee": "Nations, Clyde",
+   "grantor": "H.W. Haynie et ux",
+   "kind": "W.D.",
+   "inst_date": "June 19 1920",
+   "file_date": "June 19 1920",
+   "file_time": "10 am",
+   "book": "15",
+   "page": "555",
+   "remarks": "Lots Nos 7-8-9-10 Block 49 Stanton"
+  },
+  {
+   "grantee": "Nail, J.H.",
+   "grantor": "Alphonse Klokt et al",
+   "kind": "W.D.",
+   "inst_date": "Aug 31 1920",
+   "file_date": "Nov 2 1920",
+   "file_time": "2 pm",
+   "book": "19",
+   "page": "51-52",
+   "remarks": "Sur No 1 Blk 39 Tsp 1-N"
+  },
+  {
+   "grantee": "Norton, C.H.",
+   "grantor": "S.B. Montgomery",
+   "kind": "Rel V.L.",
+   "inst_date": "Aug 5 1912",
+   "file_date": "Aug 21 1912",
+   "file_time": "9 am",
+   "book": "14",
+   "page": "299-300",
+   "remarks": "Sec No 31 Blk 35 Tsp 1-N"
+  },
+  {
+   "grantee": "Niederheith, Otto",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 13 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1:25 P.M.",
+   "book": "1",
+   "page": "26",
+   "remarks": "See assign Record"
+  }
+ ],
+ "notes": "Heading 'General Index of Deeds\u2014Reverse' (grantee first). A smudged/struck-out line after the first entry was omitted. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1930,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

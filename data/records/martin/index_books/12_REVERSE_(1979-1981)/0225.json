@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 225,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mays, et al, Eugene, Indiv.",
+   "grantor": "Gene Mays Oil Co., et al",
+   "kind": "Rel.",
+   "inst_date": "12 18 76",
+   "file_date": "1 8 79",
+   "file_time": "",
+   "book": "183",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, R P, dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "3 7 79",
+   "file_date": "3 22 79",
+   "file_time": "",
+   "book": "184",
+   "page": "466",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, Ollie, dec'd.",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "3 15 79",
+   "file_date": "3 27 79",
+   "file_time": "",
+   "book": "184",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, Henry C.",
+   "grantor": "Jessie L. Sisk",
+   "kind": "Disclaimer",
+   "inst_date": "5 22 79",
+   "file_date": "5 31 79",
+   "file_time": "",
+   "book": "185",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "May, Frances",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign. of Int. in O&G",
+   "inst_date": "5 1 79",
+   "file_date": "7 3 79",
+   "file_time": "",
+   "book": "186",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell, Jan",
+   "grantor": "Barney L. Nichols, et ux",
+   "kind": "Deed",
+   "inst_date": "9 3 79",
+   "file_date": "12 27 79",
+   "file_time": "",
+   "book": "190",
+   "page": "524",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, et ux, Gary L.",
+   "grantor": "Henry C. Mayfield, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 27 79",
+   "file_date": "12 31 79",
+   "file_time": "",
+   "book": "190",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxwell, Jan",
+   "grantor": "Barney L. Nichols, et ux",
+   "kind": "Deed",
+   "inst_date": "1 2 80",
+   "file_date": "1 8 80",
+   "file_time": "",
+   "book": "191",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxey, et al, Carl L., et ux",
+   "grantor": "George C. Moberly",
+   "kind": "Rel. O&G Lse.",
+   "inst_date": "1 2 80",
+   "file_date": "1 8 80",
+   "file_time": "",
+   "book": "191",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, et ux, Gary L.",
+   "grantor": "Henry C. Mayfield, et ux",
+   "kind": "Correction W.D.",
+   "inst_date": "12 27 79",
+   "file_date": "3 6 80",
+   "file_time": "",
+   "book": "193",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "May, et al, Frances",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign. Int. O&G",
+   "inst_date": "4 30 80",
+   "file_date": "5 5 80",
+   "file_time": "",
+   "book": "196",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mays, Eugene",
+   "grantor": "Kathryn Billingsley, Exec. Est. (Mays Marshall)",
+   "kind": "Rel. V.L.",
+   "inst_date": "7 24 80",
+   "file_date": "7 25 80",
+   "file_time": "",
+   "book": "198",
+   "page": "208",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten; some readings uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1252,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

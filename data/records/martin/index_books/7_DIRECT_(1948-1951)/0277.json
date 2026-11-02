@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 277,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. E. Mayfee, et ux",
+   "grantor": "Sunray Oil Corpn",
+   "kind": "Rel Oil&G",
+   "inst_date": "4 21 47",
+   "file_date": "2 28 48",
+   "file_time": "",
+   "book": "15",
+   "page": "445",
+   "remarks": "Parts of Legua #255, 256, 257, 258 Briscoe Co. Sch. L."
+  },
+  {
+   "grantee": "H. W. Milton",
+   "grantor": "Stanolind Oil + Gas Co.",
+   "kind": "Power of Atty",
+   "inst_date": "5 5 48",
+   "file_date": "5 28 48",
+   "file_time": "",
+   "book": "54",
+   "page": "503",
+   "remarks": "-"
+  },
+  {
+   "grantee": "J. E. Mabee et ux",
+   "grantor": "Stanolind Oil + Gas Co. etal",
+   "kind": "Rel O+G L",
+   "inst_date": "8 5 48",
+   "file_date": "10 14 48",
+   "file_time": "",
+   "book": "15",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. H. Davis",
+   "grantor": "Sweetwater Cotton Oil Co.",
+   "kind": "Resolution",
+   "inst_date": "10 9 48",
+   "file_date": "11 24 48",
+   "file_time": "",
+   "book": "55",
+   "page": "368",
+   "remarks": "Sec 20, Blk 34, T3N; 648.6 acres"
+  },
+  {
+   "grantee": "A. H. Davis",
+   "grantor": "Sweetwater Cotton Oil Co.",
+   "kind": "W.D.",
+   "inst_date": "10 12 48",
+   "file_date": "11 24 48",
+   "file_time": "",
+   "book": "55",
+   "page": "370",
+   "remarks": "Sec 20, Blk 34, T3N; 648.6 acres"
+  },
+  {
+   "grantee": "Jim + Edmund Tom",
+   "grantor": "Sweetwater Cotton Oil Co.",
+   "kind": "J.C.D.",
+   "inst_date": "12 3 48",
+   "file_date": "12 10 48",
+   "file_time": "",
+   "book": "55",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren Oil Corp",
+   "grantor": "Sweetwater Cotton Oil Co.",
+   "kind": "Subord Agr",
+   "inst_date": "12 10 48",
+   "file_date": "1 1 49",
+   "file_time": "",
+   "book": "15",
+   "page": "452",
+   "remarks": "Sec 20, B-34, T-3N"
+  },
+  {
+   "grantee": "John R. Evans",
+   "grantor": "Stanolind Oil + Gas Co",
+   "kind": "Power of attorney",
+   "inst_date": "5 31 50",
+   "file_date": "7 21 50",
+   "file_time": "",
+   "book": "59",
+   "page": "105",
+   "remarks": ""
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Sinclair Prairie Oil Co",
+   "kind": "Waiver of Min Rts",
+   "inst_date": "7 21 50",
+   "file_date": "7 22 50",
+   "file_time": "",
+   "book": "58",
+   "page": "463",
+   "remarks": "SW/4, Sec 43, B-36, T-1N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "\"",
+   "inst_date": "9 5 50",
+   "file_date": "9 7 50",
+   "file_time": "",
+   "book": "59",
+   "page": "169",
+   "remarks": "N/2, Sec 7, B-36, T-1-S"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Sinclair Oil + Gas Co",
+   "kind": "Waiver of Min Rts",
+   "inst_date": "9 20 50",
+   "file_date": "9 25 50",
+   "file_time": "",
+   "book": "59",
+   "page": "246",
+   "remarks": "NW/4, Sec 43, B-36, T-1N"
+  },
+  {
+   "grantee": "-",
+   "grantor": "Southern Ice Co, Inc",
+   "kind": "Cert of Dissolution",
+   "inst_date": "9 30 50",
+   "file_date": "11 13 50",
+   "file_time": "",
+   "book": "59",
+   "page": "532",
+   "remarks": "Re: (under Sinclair Oil + Gas Co entry)"
+  },
+  {
+   "grantee": "Southern Ice Co",
+   "grantor": "Southern Ice Co, Inc",
+   "kind": "Deed",
+   "inst_date": "11 20 50",
+   "file_date": "11 28 50",
+   "file_time": "",
+   "book": "59",
+   "page": "604",
+   "remarks": "Lot 2, B-39, Stanton"
+  },
+  {
+   "grantee": "Honolulu Oil Corp",
+   "grantor": "Sabine Royalty Corporation",
+   "kind": "O+G L",
+   "inst_date": "1 23 51",
+   "file_date": "2 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "135",
+   "remarks": "S/2, Sec 1, B-37, T-1N"
+  },
+  {
+   "grantee": "Mrs Ida Wolcott",
+   "grantor": "Spartan Drilling Co",
+   "kind": "Rel O+G L",
+   "inst_date": "3 7 51",
+   "file_date": "3 23 51",
+   "file_time": "",
+   "book": "21",
+   "page": "336",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. D. Wilson",
+   "grantor": "Sabine Royalty Corp",
+   "kind": "O+G+M L",
+   "inst_date": "2 28 51",
+   "file_date": "4 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "154",
+   "remarks": "NW/4, Sec 39, B-37, T-2N"
+  },
+  {
+   "grantee": "Mabel Nolt Glass, et vir",
+   "grantor": "Stanolind Oil + Gas Co",
+   "kind": "Rel O+G L",
+   "inst_date": "4 27 51",
+   "file_date": "5 9 51",
+   "file_time": "",
+   "book": "22",
+   "page": "209",
+   "remarks": "NE/4, Sec 25, B-39, T-1N"
+  },
+  {
+   "grantee": "Ashland Oil + Ref Co",
+   "grantor": "Standard-Frye Drilling Co",
+   "kind": "Assign",
+   "inst_date": "4 14 51",
+   "file_date": "5 18 51",
+   "file_time": "",
+   "book": "22",
+   "page": "225",
+   "remarks": "S/2, Sec 17, B-38, T-1N"
+  },
+  {
+   "grantee": "Tide Water Assn Oil Co",
+   "grantor": "Seaboard Oil Co of Delaware",
+   "kind": "Assign O&G L",
+   "inst_date": "5 12 53",
+   "file_date": "6 3 53",
+   "file_time": "",
+   "book": "24",
+   "page": "249",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 79, Direct General Index to Deeds, Martin County, Texas. Grantor given in a single column (surname/given name run together). Remainder of page blank. Handwriting is hard to read; some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2138,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

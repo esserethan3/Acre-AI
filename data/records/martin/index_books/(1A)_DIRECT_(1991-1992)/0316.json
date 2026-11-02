@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 316,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Zivney, D. H., A-I-F, et al",
+   "surname": "Zivney, et al",
+   "given": "D. H., A-I-F",
+   "grantee": "Spraberry Development Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign., Convey. + B.O.S.",
+   "inst_date": "12 11 91",
+   "file_date": "12 18 91",
+   "book": "13",
+   "page": "35"
+  },
+  {
+   "grantor": "Zupan, A. J., Trustee, et al",
+   "surname": "Zupan, et al",
+   "given": "A. J., Trustee",
+   "grantee": "E. H. Schang, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "4th Supp. D.T., etc.",
+   "inst_date": "3 9 92",
+   "file_date": "8 31 92",
+   "book": "21",
+   "page": "319"
+  },
+  {
+   "grantor": "Zugg, John, III, et ux",
+   "surname": "Zugg, III, et ux",
+   "given": "John",
+   "grantee": "Pioneer Savings + Trust, FA",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "D.T.",
+   "inst_date": "10 15 92",
+   "file_date": "10 16 92",
+   "book": "23",
+   "page": "86"
+  }
+ ],
+ "notes": "Zi-Zu tab (last page of the book)"
+}

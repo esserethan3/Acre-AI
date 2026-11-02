@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 432,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Updon, et al, Eileen L.",
+   "kind": "O&GL",
+   "inst_date": "3 20 81",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norman L. Wright",
+   "grantor": "Yater, Carrol",
+   "kind": "W.D.",
+   "inst_date": "4 30 81",
+   "file_date": "5 1 81",
+   "file_time": "",
+   "book": "206",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams",
+   "grantor": "Yadon, et al u/w/o, Cecil L.",
+   "kind": "O&GL",
+   "inst_date": "7 14 81",
+   "file_date": "7 31 81",
+   "file_time": "",
+   "book": "209",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams",
+   "grantor": "Yadon, et al, Eileen R., Ind.",
+   "kind": "O&GL",
+   "inst_date": "7 14 81",
+   "file_date": "7 31 81",
+   "file_time": "",
+   "book": "209",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams, et al",
+   "grantor": "Yadon, et al u/w/o, Cecil L.",
+   "kind": "Rental A/O",
+   "inst_date": "7 14 81",
+   "file_date": "7 31 81",
+   "file_time": "",
+   "book": "209",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd & McWilliams, et al",
+   "grantor": "Yadon, et al, Eileen R., Ind.",
+   "kind": "Rental A/O",
+   "inst_date": "7 14 81",
+   "file_date": "7 31 81",
+   "file_time": "",
+   "book": "209",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caprock Electric Coop, Inc.",
+   "grantor": "Yater, Carrol",
+   "kind": "L.H.E.",
+   "inst_date": "7 15 81",
+   "file_date": "8 24 81",
+   "file_time": "",
+   "book": "210",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Larry D. Douglas, et al",
+   "grantor": "Yater, Carrol",
+   "kind": "W.D.",
+   "inst_date": "9 29 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Yeager, et al, G. Goss, b-2-7",
+   "kind": "O&GL",
+   "inst_date": "10 15 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "242",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Yeager, et al, W. A., Ag. b-2-7",
+   "kind": "O&GL",
+   "inst_date": "10 15 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "242",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Yeager, et al, G. Goss, b-2-7",
+   "kind": "O&GL",
+   "inst_date": "10 15 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Yeager, et al, W. A., Ag. b-2-7",
+   "kind": "O&GL",
+   "inst_date": "10 15 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Yeager, et al, G. Goss, b-2-7",
+   "kind": "O&GL",
+   "inst_date": "10 15 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Yeager, et al, W. A., Ag. b-2-7",
+   "kind": "O&GL",
+   "inst_date": "10 15 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Yeager, et al, G. Goss, b-2-7",
+   "kind": "O&GL",
+   "inst_date": "10 15 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Yeager, et al, W. A., Ag. b-2-7",
+   "kind": "O&GL",
+   "inst_date": "10 15 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Yater, et ux, Carrol",
+   "kind": "O&G M L",
+   "inst_date": "11 12 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "164",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column split into surname and given name. Description column says 'See Record' on every line. Handwriting is difficult, so some names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1816,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

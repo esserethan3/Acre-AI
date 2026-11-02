@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 102,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Enron Oil Pipeline Company, et al",
+   "surname": "Enron Oil Pipeline Company, et al",
+   "given": "",
+   "grantee": "Houston Oil Pipeline Division, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "12 15 90",
+   "file_date": "12 27 90",
+   "book": "325",
+   "page": "661"
+  },
+  {
+   "grantor": "Enron Oil Trading + Transportation Co., et al",
+   "surname": "Enron Oil Trading + Transportation Co., et al",
+   "given": "",
+   "grantee": "Houston Oil Pipeline Division, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "12 15 90",
+   "file_date": "12 27 90",
+   "book": "325",
+   "page": "661"
+  },
+  {
+   "grantor": "Enron Corp., et al",
+   "surname": "Enron Corp., et al",
+   "given": "",
+   "grantee": "Northern Natural Gas Co., a Del. Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey., Assign. + B.O.S.",
+   "inst_date": "12 31 90",
+   "file_date": "12 31 90",
+   "book": "325",
+   "page": "767"
+  }
+ ],
+ "notes": "E firms tab, fifth page (last); rest blank"
+}

@@ -1,0 +1,7 @@
+{
+ "source": "TxDOT Texas Airports (Aviation Division), ArcGIS Online feature service",
+ "source_url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/Texas_Airports/FeatureServer/0",
+ "note": "Public-use airports as points with FAA identifier and a customs (port of entry) flag. No runway length or surface is carried on this layer, so 'airport 4 mi' says nothing about whether a jet can land there; the FAA identifier is the key to look that up.",
+ "retrieved": "2026-09-02",
+ "features": 365
+}

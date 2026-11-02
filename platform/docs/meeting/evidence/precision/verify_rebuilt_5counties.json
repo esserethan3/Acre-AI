@@ -1,0 +1,846 @@
+{
+ "edwards_zones": {
+  "layer": "edwards_zones",
+  "stamp_field": "parcel.edwards_zone",
+  "stamp_mode": "first",
+  "simplify_tolerance_m": 0.0,
+  "version": {
+   "committed_features": 24,
+   "source_features": 24,
+   "paired": 24,
+   "source_missing_from_committed": [],
+   "hausdorff_m_sampled": {
+    "median": 0.7,
+    "p95": 0.7,
+    "max": 0.7
+   },
+   "pairs_beyond_3x_tolerance": 0,
+   "invalid": {
+    "committed": 0,
+    "source": 0
+   }
+  },
+  "points": {
+   "parcels": 1338750,
+   "no_centroid_not_evaluated": 3,
+   "evaluated": 1338747,
+   "stamp_matches_committed": 1337363,
+   "same": 1338731,
+   "stamp_differs_from_committed": 1384,
+   "fp": 2,
+   "fp_and_fn": 12,
+   "fn": 2
+  },
+  "differs_by_county": {
+   "Bexar": 6,
+   "Hays": 6,
+   "Comal": 2,
+   "Travis": 2
+  },
+  "counties_affected": 4,
+  "difference_edge_distance": {
+   "<= 1 m": 16
+  },
+  "multi_membership": {
+   "source": {},
+   "committed": {}
+  },
+  "examples": [
+   {
+    "county": "Bexar",
+    "apn": "17957-006-0080",
+    "stamp": "Edwards Aquifer Transition Zone",
+    "committed": [
+     "Edwards Aquifer Transition Zone"
+    ],
+    "source": [],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "18890-013-0140",
+    "stamp": "Edwards Aquifer Transition Zone",
+    "committed": [
+     "Edwards Aquifer Recharge Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Transition Zone"
+    ],
+    "edge_m": 0.4
+   },
+   {
+    "county": "Bexar",
+    "apn": "19156-012-0300",
+    "stamp": null,
+    "committed": [
+     "Edwards Aquifer Transition Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Recharge Zone"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "16371-050-0500",
+    "stamp": "Edwards Aquifer Recharge Zone",
+    "committed": [
+     "Edwards Aquifer Transition Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Recharge Zone"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "04930-204-0720",
+    "stamp": "Edwards Aquifer Recharge Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Recharge Zone"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "04930-204-0910",
+    "stamp": "Edwards Aquifer Recharge Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Recharge Zone"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Comal",
+    "apn": "740307000600",
+    "stamp": null,
+    "committed": [
+     "Edwards Aquifer Recharge Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Comal",
+    "apn": "500760011800",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [],
+    "source": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Hays",
+    "apn": "11-5625-1200-00100-2",
+    "stamp": "Edwards Aquifer Transition Zone",
+    "committed": [
+     "Edwards Aquifer Transition Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Contributing Zone within the Transition Zone"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Hays",
+    "apn": "10-0002-0030-00003-3",
+    "stamp": "Edwards Aquifer Recharge Zone",
+    "committed": [
+     "Edwards Aquifer Recharge Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Contributing Zone within the Transition Zone"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Hays",
+    "apn": "11-8068-000E-017EO-2",
+    "stamp": "Edwards Aquifer Transition Zone",
+    "committed": [],
+    "source": [
+     "Edwards Aquifer Transition Zone"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Hays",
+    "apn": "15-4300-00A30-00111-3",
+    "stamp": "Edwards Aquifer Transition Zone",
+    "committed": [
+     "Edwards Aquifer Recharge Zone"
+    ],
+    "source": [
+     "Edwards Aquifer Transition Zone"
+    ],
+    "edge_m": 0.0
+   }
+  ],
+  "seconds": 15,
+  "scope": "counties: Comal, Kendall, Bexar, Hays, Travis"
+ },
+ "pgma": {
+  "layer": "pgma",
+  "stamp_field": "parcel.pgma",
+  "stamp_mode": "first",
+  "simplify_tolerance_m": 0.0,
+  "version": {
+   "committed_features": 7,
+   "source_features": 7,
+   "paired": 7,
+   "source_missing_from_committed": [],
+   "hausdorff_m_sampled": {
+    "median": 0.7,
+    "p95": 0.7,
+    "max": 0.7
+   },
+   "pairs_beyond_3x_tolerance": 0,
+   "invalid": {
+    "committed": 1,
+    "source": 0
+   }
+  },
+  "points": {
+   "parcels": 1338750,
+   "no_centroid_not_evaluated": 3,
+   "evaluated": 1338747,
+   "stamp_matches_committed": 1338384,
+   "same": 1338744,
+   "stamp_differs_from_committed": 363,
+   "fp": 2,
+   "fn": 1
+  },
+  "differs_by_county": {
+   "Bexar": 2,
+   "Travis": 1
+  },
+  "counties_affected": 2,
+  "difference_edge_distance": {
+   "<= 1 m": 3
+  },
+  "multi_membership": {
+   "source": {},
+   "committed": {}
+  },
+  "examples": [
+   {
+    "county": "Bexar",
+    "apn": "19216-031-0800",
+    "stamp": "Hill Country PGMA",
+    "committed": [
+     "Hill Country PGMA"
+    ],
+    "source": [],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "04900-118-0740",
+    "stamp": null,
+    "committed": [
+     "Hill Country PGMA"
+    ],
+    "source": [],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Travis",
+    "apn": "428530115",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "Hill Country PGMA"
+    ],
+    "edge_m": 0.0
+   }
+  ],
+  "seconds": 11,
+  "scope": "counties: Comal, Kendall, Bexar, Hays, Travis"
+ },
+ "aquifers": {
+  "layer": "aquifers",
+  "stamp_field": "parcel.major_aquifer",
+  "stamp_mode": "all_slash",
+  "simplify_tolerance_m": 0.0,
+  "version": {
+   "committed_features": 139,
+   "source_features": 139,
+   "paired": 139,
+   "source_missing_from_committed": [],
+   "hausdorff_m_sampled": {
+    "median": 0.7,
+    "p95": 0.7,
+    "max": 0.7
+   },
+   "pairs_beyond_3x_tolerance": 0,
+   "invalid": {
+    "committed": 0,
+    "source": 0
+   }
+  },
+  "points": {
+   "parcels": 1338750,
+   "no_centroid_not_evaluated": 3,
+   "evaluated": 1338747,
+   "stamp_matches_committed": 1330954,
+   "same": 1338707,
+   "stamp_differs_from_committed": 7793,
+   "fp": 23,
+   "fn": 17
+  },
+  "differs_by_county": {
+   "Bexar": 20,
+   "Travis": 16,
+   "Comal": 2,
+   "Hays": 2
+  },
+  "counties_affected": 4,
+  "difference_edge_distance": {
+   "<= 1 m": 40
+  },
+  "multi_membership": {
+   "source": {
+    "2": 697872,
+    "3": 3441
+   },
+   "committed": {
+    "2": 697877,
+    "3": 3440
+   }
+  },
+  "examples": [
+   {
+    "county": "Bexar",
+    "apn": "03303-035-0010",
+    "stamp": "Edwards",
+    "committed": [
+     "Edwards",
+     "Trinity"
+    ],
+    "source": [
+     "Edwards"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "03325-057-0200",
+    "stamp": "Edwards",
+    "committed": [
+     "Edwards",
+     "Trinity"
+    ],
+    "source": [
+     "Edwards"
+    ],
+    "edge_m": 0.3
+   },
+   {
+    "county": "Bexar",
+    "apn": "04299-022-0200",
+    "stamp": "Edwards / Trinity",
+    "committed": [
+     "Edwards",
+     "Trinity"
+    ],
+    "source": [
+     "Carrizo",
+     "Edwards",
+     "Trinity"
+    ],
+    "edge_m": 0.4
+   },
+   {
+    "county": "Bexar",
+    "apn": "04556-110-1060",
+    "stamp": "Edwards / Trinity",
+    "committed": [
+     "Trinity"
+    ],
+    "source": [
+     "Edwards",
+     "Trinity"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "04560-019-0060",
+    "stamp": "Trinity",
+    "committed": [
+     "Trinity"
+    ],
+    "source": [
+     "Edwards",
+     "Trinity"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "05051-507-0100",
+    "stamp": "Edwards",
+    "committed": [
+     "Edwards"
+    ],
+    "source": [
+     "Edwards",
+     "Trinity"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "05062-206-0070",
+    "stamp": "NONE",
+    "committed": [
+     "Edwards"
+    ],
+    "source": [],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "05080-516-0260",
+    "stamp": "Edwards",
+    "committed": [
+     "Edwards"
+    ],
+    "source": [],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "05768-024-0090",
+    "stamp": "Edwards",
+    "committed": [],
+    "source": [
+     "Edwards"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "05875-000-0060",
+    "stamp": "NONE",
+    "committed": [
+     "Carrizo"
+    ],
+    "source": [],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "08625-000-0101",
+    "stamp": "Trinity",
+    "committed": [
+     "Trinity"
+    ],
+    "source": [],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "07850-000-4451",
+    "stamp": "Trinity",
+    "committed": [
+     "Trinity"
+    ],
+    "source": [
+     "Edwards",
+     "Trinity"
+    ],
+    "edge_m": 0.1
+   }
+  ],
+  "seconds": 55,
+  "scope": "counties: Comal, Kendall, Bexar, Hays, Travis"
+ },
+ "ccn_water": {
+  "layer": "ccn_water",
+  "stamp_field": "parcel.water_ccn",
+  "stamp_mode": "all",
+  "simplify_tolerance_m": 0.0,
+  "version": {
+   "committed_features": 4005,
+   "source_features": 4005,
+   "paired": 4005,
+   "source_missing_from_committed": [],
+   "hausdorff_m_sampled": {
+    "median": 0.6,
+    "p95": 0.7,
+    "max": 0.7
+   },
+   "pairs_beyond_3x_tolerance": 0,
+   "invalid": {
+    "committed": 200,
+    "source": 33
+   }
+  },
+  "points": {
+   "parcels": 1338750,
+   "no_centroid_not_evaluated": 3,
+   "evaluated": 1338747,
+   "stamp_matches_committed": 1331456,
+   "same": 1338703,
+   "stamp_differs_from_committed": 840,
+   "fp_and_fn": 16,
+   "fp": 13,
+   "fn": 15,
+   "stamp_absent": 6451
+  },
+  "differs_by_county": {
+   "Travis": 18,
+   "Bexar": 12,
+   "Hays": 6,
+   "Comal": 5,
+   "Kendall": 3
+  },
+  "counties_affected": 5,
+  "difference_edge_distance": {
+   "<= 1 m": 44
+  },
+  "multi_membership": {
+   "source": {
+    "2": 10599
+   },
+   "committed": {
+    "2": 10601
+   }
+  },
+  "examples": [
+   {
+    "county": "Bexar",
+    "apn": "04018-216-0830",
+    "stamp": "CITY OF KIRBY",
+    "committed": [
+     "CITY OF KIRBY"
+    ],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "04233-000-0250",
+    "stamp": "ATASCOSA RURAL WSC",
+    "committed": [
+     "ATASCOSA RURAL WSC"
+    ],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "05737-059-0064",
+    "stamp": "ATASCOSA RURAL WSC | SAN ANTONIO WATER SYSTEM",
+    "committed": [
+     "ATASCOSA RURAL WSC"
+    ],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "16556-000-0091",
+    "stamp": "CITY OF SCHERTZ",
+    "committed": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "source": [
+     "CITY OF SCHERTZ"
+    ],
+    "edge_m": 0.4
+   },
+   {
+    "county": "Bexar",
+    "apn": "18557-002-0620",
+    "stamp": "LACKLAND WATER COMPANY | SAN ANTONIO WATER SYSTEM",
+    "committed": [
+     "LACKLAND WATER COMPANY",
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "18557-002-1120",
+    "stamp": "LACKLAND WATER COMPANY | SAN ANTONIO WATER SYSTEM",
+    "committed": [
+     "LACKLAND WATER COMPANY",
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "04782-532-2050",
+    "stamp": "SAN ANTONIO WATER SYSTEM",
+    "committed": [
+     "SHAVANO PARK"
+    ],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.3
+   },
+   {
+    "county": "Bexar",
+    "apn": "05052-968-0230",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF CONVERSE"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "04450-232-0070",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "05080-610-9010",
+    "stamp": "CITY OF CONVERSE",
+    "committed": [
+     "CITY OF CONVERSE"
+    ],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "298678",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF LIVE OAK"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "-1090~15",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "YANCEY WSC"
+    ],
+    "edge_m": 0.1
+   }
+  ],
+  "seconds": 89,
+  "scope": "counties: Comal, Kendall, Bexar, Hays, Travis"
+ },
+ "ccn_sewer": {
+  "layer": "ccn_sewer",
+  "stamp_field": "parcel.sewer_ccn",
+  "stamp_mode": "all",
+  "simplify_tolerance_m": 0.0,
+  "version": {
+   "committed_features": 1484,
+   "source_features": 1484,
+   "paired": 1484,
+   "source_missing_from_committed": [],
+   "hausdorff_m_sampled": {
+    "median": 0.6,
+    "p95": 0.7,
+    "max": 0.7
+   },
+   "pairs_beyond_3x_tolerance": 0,
+   "invalid": {
+    "committed": 88,
+    "source": 16
+   }
+  },
+  "points": {
+   "parcels": 1338750,
+   "no_centroid_not_evaluated": 3,
+   "evaluated": 1338747,
+   "stamp_matches_committed": 1331728,
+   "same": 1338722,
+   "stamp_differs_from_committed": 568,
+   "fp": 9,
+   "fp_and_fn": 5,
+   "fn": 11,
+   "stamp_absent": 6451
+  },
+  "differs_by_county": {
+   "Travis": 12,
+   "Bexar": 8,
+   "Hays": 3,
+   "Comal": 2
+  },
+  "counties_affected": 4,
+  "difference_edge_distance": {
+   "<= 1 m": 25
+  },
+  "multi_membership": {
+   "source": {
+    "2": 20358
+   },
+   "committed": {
+    "2": 20359
+   }
+  },
+  "examples": [
+   {
+    "county": "Bexar",
+    "apn": "04018-216-0830",
+    "stamp": "CITY OF KIRBY | SAN ANTONIO WATER SYSTEM",
+    "committed": [
+     "CITY OF KIRBY",
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "05071-308-0140",
+    "stamp": "NONE",
+    "committed": [
+     "CITY OF CONVERSE"
+    ],
+    "source": [],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "18132-002-0100",
+    "stamp": "SAN ANTONIO WATER SYSTEM",
+    "committed": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "source": [
+     "DENTON UTILITY CO"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "35132-150-0120",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "04709-165-1070",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "04007-312-0150",
+    "stamp": "SAN ANTONIO WATER SYSTEM",
+    "committed": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "source": [],
+    "edge_m": 0.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "298678",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF LIVE OAK"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "-1020~488",
+    "stamp": null,
+    "committed": [
+     "SAN ANTONIO WATER SYSTEM"
+    ],
+    "source": [
+     "DENTON UTILITY CO"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Comal",
+    "apn": "350521019500",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF NEW BRAUNFELS"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Comal",
+    "apn": "350541038200",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "GREEN VALLEY SUD"
+    ],
+    "edge_m": 0.3
+   },
+   {
+    "county": "Hays",
+    "apn": "11-5610-0800-00100-2",
+    "stamp": "CITY OF KYLE",
+    "committed": [
+     "CITY OF KYLE"
+    ],
+    "source": [],
+    "edge_m": 0.3
+   },
+   {
+    "county": "Hays",
+    "apn": "10-0261-0009-00000-2",
+    "stamp": "CITY OF KYLE",
+    "committed": [],
+    "source": [
+     "CITY OF KYLE"
+    ],
+    "edge_m": 0.1
+   }
+  ],
+  "seconds": 39,
+  "scope": "counties: Comal, Kendall, Bexar, Hays, Travis"
+ }
+}

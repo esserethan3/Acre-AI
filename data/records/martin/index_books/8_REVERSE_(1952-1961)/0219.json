@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 219,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries. It is a Cott Universal Index sheet headed 'First Search Frequently Occurring Names Below', with empty ruled lines in Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. At right is a 'Key Table for Mixed Names' covering L through R (La-Ly, Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q, R). A printed note at the bottom reads 'TO THE INDEXER: Assign the first set out name of this unit to page 111'. The right edge is tabbed 'L to R Corporations, Firms and Special'. The scan has noise and punch-hole marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 267,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

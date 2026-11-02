@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 139,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fleck, et al, Charlotte",
+   "grantor": "Trans-Tex Royalty Cap.",
+   "kind": "assign.",
+   "inst_date": "9 1 86",
+   "file_date": "11 10 86",
+   "file_time": "",
+   "book": "278",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fleck, et al, Maude",
+   "grantor": "Trans-Tex Royalty Cap.",
+   "kind": "assign.",
+   "inst_date": "9 1 86",
+   "file_date": "11 10 86",
+   "file_time": "",
+   "book": "278",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flores, et al, Antonia",
+   "grantor": "Antonia Flores, et al",
+   "kind": "M+MX",
+   "inst_date": "2 17 87",
+   "file_date": "2 17 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flowers, Lorena Hardin",
+   "grantor": "Jimmy Stallings, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 16 87",
+   "file_date": "4 16 87",
+   "file_time": "",
+   "book": "284",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fleckstein, et al, Roger",
+   "grantor": "Roger Fleckstein, et al",
+   "kind": "contract for improvement with transfer of lien",
+   "inst_date": "3 26 87",
+   "file_date": "5 6 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fleckstein, et al, Tanya",
+   "grantor": "Roger Fleckstein, et al",
+   "kind": "contract for improvement with transfer of lien",
+   "inst_date": "3 26 87",
+   "file_date": "5 6 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flinn, et al, George M.D.",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "assign. O+G2",
+   "inst_date": "12 30 86",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flanagan, et al, William C",
+   "grantor": "William C. Flanagan, et al",
+   "kind": "consolidation extension modification agree.",
+   "inst_date": "6 11 87",
+   "file_date": "6 16 87",
+   "file_time": "",
+   "book": "285",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flanagan, et al, Betty Kaye",
+   "grantor": "William C. Flanagan, et al",
+   "kind": "consolidation extension modification agree.",
+   "inst_date": "6 11 87",
+   "file_date": "6 16 87",
+   "file_time": "",
+   "book": "285",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flowers, Ina Lorena",
+   "grantor": "Betty Gene Porter, Indiv. & Ind. Exec., et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "7 13 87",
+   "file_date": "7 16 87",
+   "file_time": "",
+   "book": "286",
+   "page": "556",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, et al, J.E. Gen. Partner",
+   "grantor": "Henry Petroleum Corp., et al",
+   "kind": "unit agree.",
+   "inst_date": "9 11 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flanagan, E.W., Dec'd",
+   "grantor": "Est of",
+   "kind": "c/c Probate proceedings",
+   "inst_date": "10 2 87",
+   "file_date": "10 5 87",
+   "file_time": "",
+   "book": "289",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flanagan, Leona, Dec'd",
+   "grantor": "Est of",
+   "kind": "c/c Inventory appraisement & list of claims",
+   "inst_date": "10 2 87",
+   "file_date": "10 5 87",
+   "file_time": "",
+   "book": "289",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fleck, Charles H., M.D., Dec'd",
+   "grantor": "In the Est of",
+   "kind": "Exemplified copy Probate Proceedings",
+   "inst_date": "10 19 87",
+   "file_date": "11 9 87",
+   "file_time": "",
+   "book": "290",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flanagan, et al, Nellie Helen",
+   "grantor": "Citation Oil & Gas Investors L.P., et al",
+   "kind": "Partial Rel OG&ML",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flanagan, et al, D.R.",
+   "grantor": "Citation Oil & Gas Investors L.P. et al",
+   "kind": "Partial Rel OG&ML",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 21, Reverse General Index to Deeds, Martin County, Texas. One line (Floyd, et al J. E. / Chevron U.S.A. Inc., Partial Rel, 4 7 87, filed 4 13 87, book 284 page 241) is struck through and marked 'Error' in the margin, so it is omitted. The Description of Land column reads 'See Record' on each line, put in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1818,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

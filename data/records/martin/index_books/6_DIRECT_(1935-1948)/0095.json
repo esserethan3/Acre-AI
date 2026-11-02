@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 95,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. N. Gregory",
+   "grantor": "General Crude Oil Co",
+   "kind": "Assn",
+   "inst_date": "12 31 37",
+   "file_date": "5 19 38",
+   "file_time": "",
+   "book": "4",
+   "page": "589",
+   "remarks": "W\u00bd H B E \u00bc, Sec 45-36-1N, See Record"
+  },
+  {
+   "grantee": "Rachael B. Rhodes",
+   "grantor": "General Crude Oil Co.",
+   "kind": "Rel OR",
+   "inst_date": "11 10 41",
+   "file_date": "11 14 41",
+   "file_time": "",
+   "book": "6",
+   "page": "259-8",
+   "remarks": ""
+  },
+  {
+   "grantee": "B. C. Mann",
+   "grantor": "First National Bank, Big Spring",
+   "kind": "Sub.",
+   "inst_date": "4 6 45",
+   "file_date": "5 4 45",
+   "file_time": "",
+   "book": "12",
+   "page": "114-116",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Page 39 of General Index to Deeds - Grantors, Martin County, Texas. The fourth line, First National Bank, Stanton to Mrs. R. D. Pollard (Trans. V.L., book 51 page 285, dated 4 18 45, filed 5 4 45, See Rec.), is struck through and left out. The third line (First National Bank, Big Spring) has a handwritten 'Error' in the left margin and a line through part of it. Because the margin note suggests it is an error, it may not be a valid entry, but I kept it in the rows because its own text is not fully struck out. The page's remarks column and the date and book/page cells overlap with strike lines, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 537,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

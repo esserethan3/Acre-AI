@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 2,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed Cott Universal Index form, 'Frequently Occurring Corporations, Firms, Etc.' (Cottco Universal Index No. 1-4, 1961, made by The Cott Index Company, Columbus, Ohio). It has no handwritten or typed entries. The ruled blocks have the columns 'Column 2', 'Page', 'Enter Names First in Column 1' and 'Page'. The mixed-group page references on the right are A Page 77, B Page 79, C Page 81 and D Page 83. The bottom of the page carries printed instructions. A side tab reads 'A to D Corporations, Firms and Special'. It does not use the GRANTOR/GRANTEE column layout described in the prompt, so no rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 270,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

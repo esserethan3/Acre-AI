@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 274,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texas National Bank of Midland",
+   "grantor": "Discovery Exploration, etal",
+   "kind": "DT, Mortg, SAIES, etc",
+   "inst_date": "9 8 92",
+   "file_date": "12 28 92",
+   "file_time": "",
+   "book": "24",
+   "page": "573",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Texas National Bank of Midland",
+   "grantor": "Jerry D. Williams, et ux",
+   "kind": "D.T.",
+   "inst_date": "12 17 92",
+   "file_date": "12 28 92",
+   "file_time": "",
+   "book": "24",
+   "page": "596",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "J.H. McElvain Oil & Gas L.P.",
+   "grantor": "J.H. McElvain Jr, Indiv & Al E etal",
+   "kind": "Quitclaim Deed",
+   "inst_date": "8 1 92",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "650",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Texas National Bank of Midland",
+   "grantor": "Milton H. Jochetz, et ux",
+   "kind": "DT",
+   "inst_date": "12 30 92",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "679",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 81. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Grantee column is a single column on this page, not split into surname/given name. The filing date has no hour/min columns. The rest of the page is blank. Some handwriting is uncertain (e.g. grantor surname 'Jochetz', 'Al E').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 556,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

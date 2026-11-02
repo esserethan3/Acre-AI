@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 146,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "La Forge, John",
+   "grantor": "Bluebonnet Savings Bank FSB",
+   "kind": "Special W.D. with Vendor's Lien",
+   "inst_date": "2 28 91",
+   "file_date": "3 8 91",
+   "file_time": "",
+   "book": "3",
+   "page": "819",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaForce, et al, N. Watson, Jr.",
+   "grantor": "N. Watson LaForce, Jr., et al",
+   "kind": "First Extension B.S. etc.",
+   "inst_date": "1 30 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "3",
+   "page": "843",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Labive, Willie Sue",
+   "grantor": "Balarn Fraken",
+   "kind": "Rl. Lip. OG+ML",
+   "inst_date": "1 23 91",
+   "file_date": "3 13 91",
+   "file_time": "",
+   "book": "4",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambright, et ux, Billy Joe",
+   "grantor": "The Lamesa National Bank",
+   "kind": "Part. Rel. of Lien",
+   "inst_date": "2 25 91",
+   "file_date": "4 4 91",
+   "file_time": "",
+   "book": "4",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaForge, John",
+   "grantor": "Denver Springer",
+   "kind": "ROW and Main. Agree.",
+   "inst_date": "3 11 91",
+   "file_date": "4 10 91",
+   "file_time": "",
+   "book": "5",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamonica, et al, Michael R.",
+   "grantor": "James C. Henry",
+   "kind": "assign & B.O.S.",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaMonica, et al, Michael R.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "12 18 91",
+   "file_date": "1 17 92",
+   "file_time": "",
+   "book": "13",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamb, et al, Mary J., Partner",
+   "grantor": "James F. Epley, Jr.",
+   "kind": "mineral & Roy. Deed",
+   "inst_date": "5 1 92",
+   "file_date": "4 28 92",
+   "file_time": "",
+   "book": "17",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lambert, et al, Linda S. S.P.",
+   "grantor": "LaWayne E. Jones, et al",
+   "kind": "Memo. Mtge. Agr. & J.O.A.",
+   "inst_date": "5 8 92",
+   "file_date": "7 29 92",
+   "file_time": "",
+   "book": "20",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LaBorde, et al, James O.",
+   "grantor": "Patsy S. Allen, et al",
+   "kind": "Deed",
+   "inst_date": "9 28 92",
+   "file_date": "10 9 92",
+   "file_time": "",
+   "book": "22",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laclare-Schwarzkopf, J.V., et al",
+   "grantor": "Walker Drilling Prog. 1983-C Ltd, et al",
+   "kind": "Stip Int & Cross Conv.",
+   "inst_date": "12 1 91",
+   "file_date": "10 21 92",
+   "file_time": "",
+   "book": "23",
+   "page": "118",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas; page 1. Grantee surname/given name columns. Remarks column 'Description of land' contains 'See Record'. No file times. Some readings of handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1248,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 42,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ana Vertas Dunagan, et vir",
+   "grantor": "Campbell, James",
+   "kind": "Dc.D.",
+   "inst_date": "1 3 48",
+   "file_date": "1 12 48",
+   "file_time": "",
+   "book": "54",
+   "page": "266",
+   "remarks": "W/2 NE/4 Sec 57; Blk A"
+  },
+  {
+   "grantee": "Placid Oil Co.",
+   "grantor": "Callaway, et ux, B.",
+   "kind": "Og+M L",
+   "inst_date": "4 19 48",
+   "file_date": "4 24 48",
+   "file_time": "",
+   "book": "14",
+   "page": "21",
+   "remarks": "Pt. S/2 Sec. 34, B-36, T-1N; 299.25 ac"
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Campbell, et ux, K.F.",
+   "kind": "Og+M L",
+   "inst_date": "5 19 48",
+   "file_date": "5 22 48",
+   "file_time": "",
+   "book": "14",
+   "page": "146",
+   "remarks": "(see Record); 4771.7"
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Campbell, et ux, K.F.",
+   "kind": "Og+M L",
+   "inst_date": "6 22 48",
+   "file_date": "7 21 48",
+   "file_time": "",
+   "book": "14",
+   "page": "430",
+   "remarks": "Pt. League 247-Hartley Co.; Pt. League 246-Wheeler Co.; Lots/Lds"
+  },
+  {
+   "grantee": "Carson Echols",
+   "grantor": "Cade, et ux, Joe",
+   "kind": "W.D.",
+   "inst_date": "12 17 48",
+   "file_date": "12 22 48",
+   "file_time": "",
+   "book": "55",
+   "page": "468",
+   "remarks": "Labor 19 + Labor 20, in League 264, Kent Co. School Ld.; 177.17 ac"
+  },
+  {
+   "grantee": "Lamesa Investment Co.",
+   "grantor": "Cade, Joe",
+   "kind": "Assign. L",
+   "inst_date": "12 21 48",
+   "file_date": "12 22 48",
+   "file_time": "",
+   "book": "55",
+   "page": "469",
+   "remarks": "\""
+  },
+  {
+   "grantee": "J. C. Scott",
+   "grantor": "Camp, et ux, Bernis",
+   "kind": "W.D.",
+   "inst_date": "1 17 49",
+   "file_date": "1 21 49",
+   "file_time": "",
+   "book": "56",
+   "page": "14",
+   "remarks": "S/2 of lot 7, Lot 8, N 1/2 of lot 9, Blk C, North Addn. Stanton"
+  },
+  {
+   "grantee": "Bart Davis",
+   "grantor": "Campbell, R.L.",
+   "kind": "Rel V.L.",
+   "inst_date": "9 27 49",
+   "file_date": "10 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "543",
+   "remarks": "SE/4 Sec 36, Blk 37, T1N"
+  },
+  {
+   "grantee": "C. L. Teiffit",
+   "grantor": "Campbell, et ux, K.F.",
+   "kind": "Og+M L",
+   "inst_date": "9 26 49",
+   "file_date": "10 31 49",
+   "file_time": "",
+   "book": "17",
+   "page": "67",
+   "remarks": "Part of League 247 Hartley Sch Ld"
+  },
+  {
+   "grantee": "W. C. Huffakes, Jr.",
+   "grantor": "Cade, et ux, C.H.",
+   "kind": "W.D.",
+   "inst_date": "2 24 50",
+   "file_date": "3 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "483",
+   "remarks": "Labor 11, League 264, Kent Co. Sch Land"
+  },
+  {
+   "grantee": "Leland Davison",
+   "grantor": "Campbell, et ux, R.C.",
+   "kind": "O G+M L",
+   "inst_date": "4 27 50",
+   "file_date": "6 13 50",
+   "file_time": "",
+   "book": "18",
+   "page": "415",
+   "remarks": "NW/4, Sec 8, B-36, T-1S"
+  },
+  {
+   "grantee": "Harvey L. Dunagan",
+   "grantor": "Campbell, Castle B",
+   "kind": "W.D.",
+   "inst_date": "4 3 51",
+   "file_date": "5 11 51",
+   "file_time": "",
+   "book": "62",
+   "page": "282",
+   "remarks": "W/2 of NE/4, Sec 57, B.A. B&C"
+  },
+  {
+   "grantee": "J. H. Baldwin",
+   "grantor": "Cade, et ux, Joe",
+   "kind": "Roy. D",
+   "inst_date": "6 18 51",
+   "file_date": "6 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "169",
+   "remarks": "Lab. 19+20-Lgp. 264, Kent Co School Ld."
+  },
+  {
+   "grantee": "P. H. Oates",
+   "grantor": "Cade, et ux, Joe",
+   "kind": "Roy D",
+   "inst_date": "6 18 51",
+   "file_date": "7 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "251",
+   "remarks": "Lab 19+20, Lge 264, Kent Co Sch Ld."
+  },
+  {
+   "grantee": "J. W. Meek",
+   "grantor": "Campbell, et ux, R.C.",
+   "kind": "Roy D",
+   "inst_date": "9 24 51",
+   "file_date": "12 29 51",
+   "file_time": "",
+   "book": "64",
+   "page": "442",
+   "remarks": "NW/4; Sec 44; B-36; T-1-N"
+  }
+ ],
+ "notes": "Page 39, Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index). Grantor surnames Cade/Camp/Campbell/Callaway. No filing time column. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1787,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

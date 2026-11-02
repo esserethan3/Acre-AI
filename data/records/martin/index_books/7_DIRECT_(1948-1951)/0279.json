@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 279,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tide Water Assoc. Oil Co.",
+   "grantor": "Seaboard Oil Co.",
+   "kind": "Assignment of Oil Lease",
+   "inst_date": "6 1 49",
+   "file_date": "6 13 49",
+   "file_time": "",
+   "book": "16",
+   "page": "378",
+   "remarks": "SW/4 Sec 2, Tract 33, B-7, Univ Ld."
+  },
+  {
+   "grantee": "Pan American Productions",
+   "grantor": "Seaboard Oil Co.",
+   "kind": "Assignment",
+   "inst_date": "4 16 51",
+   "file_date": "5 2 51",
+   "file_time": "",
+   "book": "21",
+   "page": "539",
+   "remarks": "W/2 Sec 35, B-36, T-2N; S/2 of"
+  },
+  {
+   "grantee": "W. B. Collins",
+   "grantor": "Seaboard Oil Co.",
+   "kind": "Q.C.D.",
+   "inst_date": "30 15 51",
+   "file_date": "8 8 51",
+   "file_time": "",
+   "book": "23",
+   "page": "166",
+   "remarks": "N/2 Sec 42, B-36, T-4N"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds, Martin County, Texas; page number 80-A. Grantor on rows 2 and 3 is given by ditto marks (expanded). Surname/given-name columns: grantor is a company, so only the surname column is used. The instrument day on row 3 reads '15' and the month '30' as written, which is probably a writing error. Handwriting is hard to read, so some values are uncertain. Number of acres column is blank except possibly 'Univ Ld.' on row 1.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 531,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

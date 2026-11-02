@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 22,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bennett, Lee G.",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "O.L.",
+   "inst_date": "3 26 46",
+   "file_date": "3 29 46",
+   "file_time": "",
+   "book": "11",
+   "page": "605-606",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Belaude, Eluteros",
+   "grantor": "Vidal Trevino, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 10 46",
+   "file_date": "4 10 46",
+   "file_time": "",
+   "book": "51",
+   "page": "523-524",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Bell, W. S.",
+   "grantor": "Mary E. Bell",
+   "kind": "W.D.",
+   "inst_date": "5 8 46",
+   "file_date": "5 27 46",
+   "file_time": "",
+   "book": "51",
+   "page": "575-576",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Bearden, Mrs. Pearl",
+   "grantor": "E. B. Stafford, Executor",
+   "kind": "R.D.",
+   "inst_date": "5 27 47",
+   "file_date": "5 31 47",
+   "file_time": "",
+   "book": "53",
+   "page": "160-1",
+   "remarks": "N/2 Sec 29, Blk 34, T-1-N"
+  },
+  {
+   "grantee": "Berry, (J. E. Hale) J. O.",
+   "grantor": "General Land Office",
+   "kind": "Patent",
+   "inst_date": "8 18 47",
+   "file_date": "8 21 47",
+   "file_time": "",
+   "book": "53",
+   "page": "308",
+   "remarks": "Field notes"
+  },
+  {
+   "grantee": "Berry, (J. E. Hale) J. O.",
+   "grantor": "General Land Office",
+   "kind": "Patent",
+   "inst_date": "8 18 47",
+   "file_date": "8 21 47",
+   "file_time": "",
+   "book": "53",
+   "page": "310",
+   "remarks": "Field notes"
+  },
+  {
+   "grantee": "Berry, (J. E. Hale) J. O.",
+   "grantor": "General Land Office",
+   "kind": "Patent",
+   "inst_date": "8 18 47",
+   "file_date": "8 21 47",
+   "file_time": "",
+   "book": "53",
+   "page": "311",
+   "remarks": "Field notes"
+  },
+  {
+   "grantee": "Berry, (J. E. Hale) J. O.",
+   "grantor": "General Land Office",
+   "kind": "Patent",
+   "inst_date": "8 18 47",
+   "file_date": "8 21 47",
+   "file_time": "",
+   "book": "53",
+   "page": "313",
+   "remarks": "Field notes"
+  },
+  {
+   "grantee": "Berry, Pk.",
+   "grantor": "Mrs. Lynsah L. Epley",
+   "kind": "W.D.",
+   "inst_date": "5 19 49",
+   "file_date": "12 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "466-7",
+   "remarks": "Lots 14-15-16, Sec 16 Stanton"
+  }
+ ],
+ "notes": "Page 12, General Index to Deeds \u2013 GRANTEES \u2013 Martin County, Texas. Columns: Recorded (Book, Page), Date of Instrument/Filing, Brief Description. Each entry spans two lines (instrument date above, filing date below). Rest of page blank. Some readings uncertain (Berry/Pk. entry, instrument year).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1027,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

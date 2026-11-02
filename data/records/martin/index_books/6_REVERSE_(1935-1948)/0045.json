@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 45,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "N. L. Langham",
+   "kind": "Oil Lse",
+   "inst_date": "5 11 37",
+   "file_date": "6 14 37",
+   "file_time": "",
+   "book": "42",
+   "page": "51",
+   "remarks": "NE 1/4 Sec 24 35-3-N. W 320 acres"
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "T. B. Currie",
+   "kind": "Oil Lse",
+   "inst_date": "May 10 37",
+   "file_date": "June 14 37",
+   "file_time": "",
+   "book": "42",
+   "page": "55",
+   "remarks": "Sec 32-34-3-N."
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "A. B. Brown",
+   "kind": "Oil Lse",
+   "inst_date": "May 15 37",
+   "file_date": "June 14 37",
+   "file_time": "",
+   "book": "42",
+   "page": "59",
+   "remarks": "NW 1/4 Sec 5 34-2-N."
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "A. B. Brown Guar",
+   "kind": "Oil Lse",
+   "inst_date": "May 19 1937",
+   "file_date": "June 14 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "63",
+   "remarks": "1/4 int in NW 1/4 Sec 5-34-2-N."
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "Fred H. Adams",
+   "kind": "Oil Lse",
+   "inst_date": "5 10 37",
+   "file_date": "6 30 37",
+   "file_time": "",
+   "book": "41",
+   "page": "568",
+   "remarks": "NE 1/4 Sec 29 Blk 24 T.N."
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "E. H. Williams",
+   "kind": "Oil Lse",
+   "inst_date": "5 31 37",
+   "file_date": "7 2 37",
+   "file_time": "",
+   "book": "41",
+   "page": "575",
+   "remarks": "N 1/2 Sec 1 Blk 38-1-N."
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "J. B. McReynolds et al",
+   "kind": "Oil Lse",
+   "inst_date": "7 9 37",
+   "file_date": "8 7 37",
+   "file_time": "",
+   "book": "42",
+   "page": "223",
+   "remarks": "Sec 5-R. N. Grisham"
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "? ? Buard",
+   "kind": "Oil Lse",
+   "inst_date": "6 23 37",
+   "file_date": "8 7 37",
+   "file_time": "",
+   "book": "42",
+   "page": "226",
+   "remarks": "\" \" \" \""
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "Wm Peterson Est",
+   "kind": "Oil Lse",
+   "inst_date": "5 8 37",
+   "file_date": "8 7 37",
+   "file_time": "",
+   "book": "42",
+   "page": "229",
+   "remarks": "NW 1/4 Sec 64 Blk A B&C"
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "Ollie Belle McReynolds",
+   "kind": "Oil Lse",
+   "inst_date": "6 9 37",
+   "file_date": "8 7 37",
+   "file_time": "",
+   "book": "42",
+   "page": "238",
+   "remarks": "Sec 5-R. N. Grisham"
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "J. S. Currie",
+   "kind": "Sub",
+   "inst_date": "6 23 37",
+   "file_date": "8 20 37",
+   "file_time": "",
+   "book": "42",
+   "page": "273",
+   "remarks": "NW 1/4 Sec 64 Blk A B&C"
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "Grady Dorsey Guar",
+   "kind": "O. L.",
+   "inst_date": "9 4 37",
+   "file_date": "10 26 37",
+   "file_time": "",
+   "book": "42",
+   "page": "456",
+   "remarks": "NW 1/4 Sec 64 Blk A B&C"
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "The Federal Land Bk",
+   "kind": "Ratifi Lse",
+   "inst_date": "1 31 38",
+   "file_date": "4 11 38",
+   "file_time": "",
+   "book": "43",
+   "page": "230",
+   "remarks": "Sec 5-Blk 34-N"
+  },
+  {
+   "grantee": "Benton, L. B.",
+   "grantor": "Martha Vinson",
+   "kind": "Ratifi OL",
+   "inst_date": "6 26 41",
+   "file_date": "7 30 41",
+   "file_time": "",
+   "book": "6",
+   "page": "226",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47, General Index to Deeds - Grantees, Martin County, Texas (Dorsey Co., Dallas). A final line 'Benton, L. B.' at the bottom is a carried-forward name with no entry, so it is omitted. Handwriting is difficult to read in places, so some grantors and remarks are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1595,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

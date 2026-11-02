@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 309,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Quantum Resources Corp.",
+   "grantor": "Prudential Group, Inc., Ind. + Gen. Ptr.",
+   "kind": "Assgn.",
+   "inst_date": "7 1 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quantum Resources Corp.",
+   "grantor": "Plaza Income Partnership, et al",
+   "kind": "Assgn.",
+   "inst_date": "7 1 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quantum Resources Corp.",
+   "grantor": "Plaza II Development Fund, et al",
+   "kind": "Assgn.",
+   "inst_date": "7 1 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quantum Resources Corp.",
+   "grantor": "Plaza II Development Fund, et al",
+   "kind": "Assgn.",
+   "inst_date": "7 1 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Phillips Petroleum Co., et al",
+   "kind": "Gas Contract",
+   "inst_date": "10 21 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "187",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 107 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only the first five lines are filled; the rest are blank. Kind of instrument entries are hard to read (likely 'Assign.' and 'Gas Contract'). No Hour/Min columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 622,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

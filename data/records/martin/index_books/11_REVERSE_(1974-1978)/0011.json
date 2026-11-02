@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 11,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atchison, et ux, C.F.",
+   "grantor": "Western States Producing Co.",
+   "kind": "Release O&L",
+   "inst_date": "2 28 74",
+   "file_date": "3 11 74",
+   "file_time": "",
+   "book": "153",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aufhauser, et al, Alfred",
+   "grantor": "B2A Oil Producers et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Athens, Dean",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Power of Atty. Contract of Sale",
+   "inst_date": "11 6 74",
+   "file_date": "1 28 75",
+   "file_time": "",
+   "book": "159",
+   "page": "748",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atkins, et al, J. W.",
+   "grantor": "J. W. Atkins, Jr., et al",
+   "kind": "Contract of Sale",
+   "inst_date": "1 15 66",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "174",
+   "page": "906",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Avalos, et ux, Pedro",
+   "grantor": "Joe Padilla, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 13 77",
+   "file_date": "10 24 77",
+   "file_time": "",
+   "book": "175",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Averitt, et ux, Joe Bill",
+   "grantor": "Jim Miller, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 9 77",
+   "file_date": "11 10 77",
+   "file_time": "",
+   "book": "176",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Athens, et al, Dean, Atty-in-fact",
+   "grantor": "Cities Service Co.",
+   "kind": "P.S.A.",
+   "inst_date": "6 30 78",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "135",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Description of land column reads 'See Record' on every line; I put it in remarks. The acres/lot column is blank. No time column is printed. No lines are crossed out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 791,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

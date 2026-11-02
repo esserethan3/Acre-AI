@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 228,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Leonard, etal, L. S.",
+   "grantor": "Hallie Barlow Scott, etal",
+   "kind": "Clarification Interest",
+   "inst_date": "1 20 61",
+   "file_date": "2 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "1",
+   "remarks": "Description of land: See Recess"
+  },
+  {
+   "grantee": "Linney, etux, Roy",
+   "grantor": "H. S. Blocker",
+   "kind": "W. D.",
+   "inst_date": "1 7 61",
+   "file_date": "2 21 61",
+   "file_time": "",
+   "book": "84",
+   "page": "189",
+   "remarks": "Lot 6, B-3, Ridgles addn."
+  },
+  {
+   "grantee": "Leonard, J. M.",
+   "grantor": "Seventh Street Realty Co.",
+   "kind": "Rel. Cov.",
+   "inst_date": "3 20 61",
+   "file_date": "3 24 61",
+   "file_time": "",
+   "book": "33",
+   "page": "391",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Lindsey, Weldon A., Trustee",
+   "grantor": "Tommie Lindsey",
+   "kind": "Min. D.",
+   "inst_date": "4 4 61",
+   "file_date": "4 13 61",
+   "file_time": "",
+   "book": "84",
+   "page": "475",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page numbered 7. Heading: Reverse General Index to Deeds - Martin County, Texas. Only four entries; the rest of the page is blank. Some handwriting is uncertain, notably the kind on line 1 and the description on line 1.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 511,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

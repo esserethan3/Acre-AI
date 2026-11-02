@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 106,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pan American Production",
+   "grantor": "Forest Oil Corporation",
+   "kind": "Assignt of ML",
+   "inst_date": "8 15 49",
+   "file_date": "8 20 49",
+   "file_time": "",
+   "book": "16",
+   "page": "552",
+   "remarks": "Leagues 255, 256, 257, 258, Briscoe Co. Sch. Land, E. 440 ac"
+  },
+  {
+   "grantee": "The Texas Company",
+   "grantor": "Federal Life Insurance Co.",
+   "kind": "O,G+M L",
+   "inst_date": "9 1 49",
+   "file_date": "11 25 49",
+   "file_time": "",
+   "book": "17",
+   "page": "132",
+   "remarks": "Sec 66, Blk A, B+C Survey, E/2 (440 ac)"
+  },
+  {
+   "grantee": "Gilbert Holladay",
+   "grantor": "Federal Life Insurance Co.",
+   "kind": "Rel-V.L.",
+   "inst_date": "12 30 49",
+   "file_date": "1 12 50",
+   "file_time": "",
+   "book": "57",
+   "page": "261",
+   "remarks": "E/2 Sec. 66, B+C Survey"
+  },
+  {
+   "grantee": "F. D. Breedlove, et al",
+   "grantor": "Forest Oil Corp., et al",
+   "kind": "Rel-O&L",
+   "inst_date": "2 21 50",
+   "file_date": "2 24 50",
+   "file_time": "",
+   "book": "17",
+   "page": "423",
+   "remarks": "Several tracts - See Record"
+  },
+  {
+   "grantee": "L. E. Parmley",
+   "grantor": "Farmers State Bank, Burkburnett, Tex",
+   "kind": "Rel-V.L.",
+   "inst_date": "8 11 28",
+   "file_date": "5 9 50",
+   "file_time": "",
+   "book": "58",
+   "page": "141",
+   "remarks": "Sec 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Pan American Production Co",
+   "grantor": "Forest Oil corporation",
+   "kind": "Assign O&G",
+   "inst_date": "6 19 50",
+   "file_date": "6 26 50",
+   "file_time": "",
+   "book": "18",
+   "page": "438",
+   "remarks": "Labor 4, Leag 259, Borden Co. Sch. Land; 177.12 acres"
+  },
+  {
+   "grantee": "Pan American Production Co",
+   "grantor": "Forest Oil corporation",
+   "kind": "Assign O&G",
+   "inst_date": "1 23 50",
+   "file_date": "8 2 50",
+   "file_time": "",
+   "book": "18",
+   "page": "557",
+   "remarks": "Tract 24, Leag 262, Borden Co Sch Land"
+  },
+  {
+   "grantee": "Pan American Production Co",
+   "grantor": "Forest Oil corporation",
+   "kind": "Assign O&G",
+   "inst_date": "1 30 50",
+   "file_date": "8 2 50",
+   "file_time": "",
+   "book": "18",
+   "page": "558",
+   "remarks": "Tract 14, Leag 262, Borden Co Sch Land"
+  },
+  {
+   "grantee": "Pan American Production Co",
+   "grantor": "Forest Oil corporation",
+   "kind": "Assign O&G",
+   "inst_date": "1 30 50",
+   "file_date": "8 2 50",
+   "file_time": "",
+   "book": "18",
+   "page": "559",
+   "remarks": "Tract 17, Leag 262, Borden Co Sch Land"
+  },
+  {
+   "grantee": "Pan American Production Co",
+   "grantor": "Forest Oil corporation",
+   "kind": "Assign O&G",
+   "inst_date": "3 17 50",
+   "file_date": "8 2 50",
+   "file_time": "",
+   "book": "18",
+   "page": "561",
+   "remarks": "Labor 7, Leag 262, Borden Co Sch Land"
+  },
+  {
+   "grantee": "Houston Oil Co of Texas",
+   "grantor": "Forest Oil corporation",
+   "kind": "Assign O&G",
+   "inst_date": "7 24 50",
+   "file_date": "8 21 50",
+   "file_time": "",
+   "book": "19",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Federal Land Bank",
+   "grantor": "Federal Farm Mortgage Corporation",
+   "kind": "Tr. + As.",
+   "inst_date": "6 7 46",
+   "file_date": "8 22 50",
+   "file_time": "",
+   "book": "25",
+   "page": "216",
+   "remarks": ""
+  },
+  {
+   "grantee": "Pan American Prod. Co.",
+   "grantor": "Forest Oil Corporation",
+   "kind": "Assign.",
+   "inst_date": "8 16 50",
+   "file_date": "8 23 50",
+   "file_time": "",
+   "book": "19",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Prod. Co",
+   "grantor": "Forest Oil Corporation",
+   "kind": "Assign.",
+   "inst_date": "9 7 50",
+   "file_date": "9 16 50",
+   "file_time": "",
+   "book": "19",
+   "page": "277",
+   "remarks": "Sec 8, B-35, T-1N"
+  },
+  {
+   "grantee": "W. E. Parry",
+   "grantor": "Forest Oil corporation",
+   "kind": "Assign.",
+   "inst_date": "9 21 50",
+   "file_date": "9 25 50",
+   "file_time": "",
+   "book": "19",
+   "page": "324",
+   "remarks": "Several tracts, See Record"
+  },
+  {
+   "grantee": "C. R. Craig",
+   "grantor": "Fowler Farm Oil Corp",
+   "kind": "Assign.",
+   "inst_date": "11 3 50",
+   "file_date": "11 13 50",
+   "file_time": "",
+   "book": "20",
+   "page": "39",
+   "remarks": "SW/4, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "C. R. Craig",
+   "grantor": "Fowler Farm Oil Corp",
+   "kind": "Assign.",
+   "inst_date": "11 3 50",
+   "file_date": "11 13 50",
+   "file_time": "",
+   "book": "20",
+   "page": "41",
+   "remarks": "W/2 of NE/4, Sec 57, B-A, B+C; 1/2 of ?"
+  },
+  {
+   "grantee": "C. R. Craig",
+   "grantor": "Fowler Farm Oil Corp",
+   "kind": "Assign.",
+   "inst_date": "11 3 50",
+   "file_date": "11 13 50",
+   "file_time": "",
+   "book": "20",
+   "page": "43",
+   "remarks": "NW/4, Sec 57, B-A, B+C"
+  },
+  {
+   "grantee": "Ted Weiner",
+   "grantor": "Forest Oil corporation",
+   "kind": "Assign.",
+   "inst_date": "4 6 51",
+   "file_date": "5 7 51",
+   "file_time": "",
+   "book": "22",
+   "page": "202",
+   "remarks": "Several Sections, Earl Powell Land"
+  },
+  {
+   "grantee": "Chas. H. Houston",
+   "grantor": "Federal Life Ins Co.",
+   "kind": "O,G+M L",
+   "inst_date": "3 20 51",
+   "file_date": "5 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "612",
+   "remarks": "NW/4, Sec 31, B-36, T-4N"
+  },
+  {
+   "grantee": "Harry Hailip etux",
+   "grantor": "First Bancredit Corporation",
+   "kind": "Release MML",
+   "inst_date": "11 20 51",
+   "file_date": "12 10 51",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "171",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 101, Direct General Index to Deeds, Martin County, Texas. First line (Farmers Home Administration to Elma Nichols et ux, Park Rel, 11 29 48, filed 1 21 49, Book 23 p 619) is struck through and marked 'Error', so omitted. Ditto marks expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2371,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

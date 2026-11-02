@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 126,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Epley, et al, Lenorah B. + J. F., et ux",
+   "grantee": "Lenorah B. Epley, et ux",
+   "kind": "Stipulation",
+   "inst_date": "7 21 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Epley, James Fillmore, Jr. + John Edward",
+   "grantee": "Lenorah B. Epley, et ux",
+   "kind": "Stipulation",
+   "inst_date": "7 21 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Epley, James Fillmore, Jr. + John Edward",
+   "grantee": "Lenorah B. Epley, et ux",
+   "kind": "Stipulation",
+   "inst_date": "7 10 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "568",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Epley, et al, Lenorah B. + J. F., et ux",
+   "grantee": "Lenorah B. Epley, et ux",
+   "kind": "Stipulation",
+   "inst_date": "7 10 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "568",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Erwin, et ux, C. G.",
+   "grantee": "Hunt Oil Co.",
+   "kind": "Amend. O+G L&L",
+   "inst_date": "4 11 61",
+   "file_date": "8 11 61",
+   "file_time": "",
+   "book": "34",
+   "page": "388",
+   "remarks": "see Record"
+  },
+  {
+   "grantor": "Erwin, et al, Viola P.",
+   "grantee": "Magnolia Pipe Line Co.",
+   "kind": "ROW",
+   "inst_date": "7 21 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "5",
+   "remarks": "sec 33, B-36, T-1S"
+  },
+  {
+   "grantor": "Erwin, et al, Curtis, et ux",
+   "grantee": "Magnolia Pipe Line Co.",
+   "kind": "ROW",
+   "inst_date": "7 21 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "5",
+   "remarks": "sec 33, B-36, T-1S"
+  },
+  {
+   "grantor": "Epley, et al, Lenorah B.",
+   "grantee": "Lenorah B. Epley, et al",
+   "kind": "Stipulation",
+   "inst_date": "8 22 61",
+   "file_date": "9 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "108",
+   "remarks": ""
+  },
+  {
+   "grantor": "Epley, et al, J. F., et ux",
+   "grantee": "Lenorah B. Epley, et al",
+   "kind": "Stipulation",
+   "inst_date": "8 22 61",
+   "file_date": "9 2 61",
+   "file_time": "",
+   "book": "86",
+   "page": "108",
+   "remarks": ""
+  },
+  {
+   "grantor": "Epley, et al, Lenorah B.",
+   "grantee": "Shell Oil Co.",
+   "kind": "O G+M L",
+   "inst_date": "6 14 61",
+   "file_date": "9 2 61",
+   "file_time": "",
+   "book": "35",
+   "page": "4",
+   "remarks": "S/2 of NW/4 sec 17, B-36, T-1N; 80 acres"
+  },
+  {
+   "grantor": "Epley, et al, J. F., et ux",
+   "grantee": "Shell Oil Co.",
+   "kind": "O G+M L",
+   "inst_date": "6 14 61",
+   "file_date": "9 2 61",
+   "file_time": "",
+   "book": "35",
+   "page": "4",
+   "remarks": "S/2 of NW/4 sec 17, B-36, T-1N; 80 acres"
+  },
+  {
+   "grantor": "Epley, et al, Lenorah B.",
+   "grantee": "The Public",
+   "kind": "Affid",
+   "inst_date": "8 7 61",
+   "file_date": "9 13 61",
+   "file_time": "",
+   "book": "86",
+   "page": "175",
+   "remarks": ""
+  },
+  {
+   "grantor": "Epley, et al, Lenorah B.",
+   "grantee": "The Public",
+   "kind": "Affid",
+   "inst_date": "8 22 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "261",
+   "remarks": ""
+  },
+  {
+   "grantor": "Epley, et al, J. Fillmore",
+   "grantee": "Shell Oil Co.",
+   "kind": "Waiver and Agreement",
+   "inst_date": "9 1 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "277",
+   "remarks": "S/2 of NW/4 sec 17, B-36, T-1N"
+  },
+  {
+   "grantor": "Epley, et al, Lenorah B.",
+   "grantee": "Shell Oil Co.",
+   "kind": "Waiver and Agreement",
+   "inst_date": "9 1 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "277",
+   "remarks": "S/2 of NW/4 sec 17, B-36, T-1N"
+  },
+  {
+   "grantor": "Epley, et al, Lenorah B.",
+   "grantee": "The Public",
+   "kind": "Affid",
+   "inst_date": "10 10 61",
+   "file_date": "10 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "345",
+   "remarks": ""
+  },
+  {
+   "grantor": "Epley, et al, Lenorah B.",
+   "grantee": "Transport Oil Co.",
+   "kind": "OG&M L",
+   "inst_date": "10 23 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "131",
+   "remarks": "E/2 of NW/4 sec 2, B-36, T-1S; 80 acres"
+  }
+ ],
+ "notes": "Page numbered 9 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Some entries in the Epley group are ditto-expanded; the first rows' grantor names are partly illegible. Handwriting is difficult, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1909,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

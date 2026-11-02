@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 403,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Farmers Home Admin",
+   "grantor": "Vogler, et ux, David L.",
+   "kind": "Assign of License",
+   "inst_date": "2 16 79",
+   "file_date": "2 16 79",
+   "file_time": "",
+   "book": "183",
+   "page": "75?",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Threshold Development Co. (et al)",
+   "grantor": "Votaw, et al, Katheryn, Jr.",
+   "kind": "Correction Assign.",
+   "inst_date": "7 1 78",
+   "file_date": "4 6 79",
+   "file_time": "",
+   "book": "184",
+   "page": "73?",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadie Lee Darnell",
+   "grantor": "Vogler, Henry",
+   "kind": "Rel. V.L.",
+   "inst_date": "5 2 79",
+   "file_date": "5 9 79",
+   "file_time": "",
+   "book": "185",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. V. Beck, Jr.",
+   "grantor": "Vogler, et ux, David L.",
+   "kind": "O,G&M L",
+   "inst_date": "12 18 78",
+   "file_date": "6 13 79",
+   "file_time": "",
+   "book": "186",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Vass, D. H., Dec'd",
+   "kind": "Cl. Probate",
+   "inst_date": "9 15 78",
+   "file_date": "9 19 79",
+   "file_time": "",
+   "book": "187",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M&F Oil Corp.",
+   "grantor": "Vogler, Ed A.",
+   "kind": "Assign O,G&M L",
+   "inst_date": "2 15 80",
+   "file_date": "3 10 80",
+   "file_time": "",
+   "book": "193",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Vogler, Henry",
+   "kind": "Gas Grant",
+   "inst_date": "3 24 80",
+   "file_date": "4 14 80",
+   "file_time": "",
+   "book": "195",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Risal Oil Co.",
+   "grantor": "von Merz, et al, Barbara",
+   "kind": "Cor Assign O&G L",
+   "inst_date": "9 19 79",
+   "file_date": "4 15 80",
+   "file_time": "",
+   "book": "195",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seven Oil, Ltd., et al",
+   "grantor": "Vogler, Ed A.",
+   "kind": "Assign O.R.",
+   "inst_date": "4 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Vogler, Jerry",
+   "kind": "R/W Grant",
+   "inst_date": "6 16 80",
+   "file_date": "6 20 80",
+   "file_time": "",
+   "book": "198",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Vogler, Henry",
+   "kind": "Ease.",
+   "inst_date": "1 31 81",
+   "file_date": "3 24 81",
+   "file_time": "",
+   "book": "205",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Vogler, et ux, Henry F.",
+   "kind": "Pipeline Easement",
+   "inst_date": "7 29 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Vogler, Jerzy Paul",
+   "kind": "Pipeline Easement",
+   "inst_date": "8 11 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "643",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Direct General Index to Deeds, Martin County, Texas (Cotton Universal Index). Grantor surnames Vogler/Vass/Votaw/von Merz. The remainder of the page is blank. The description of land column reads 'See Record' on every line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1374,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

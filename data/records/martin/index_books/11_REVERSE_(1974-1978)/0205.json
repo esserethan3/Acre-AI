@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 205,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jinks, Vera Lucile",
+   "grantor": "Olin L Cox",
+   "kind": "E.J.D. R/W",
+   "inst_date": "4 8 78",
+   "file_date": "9 2 78",
+   "file_time": "",
+   "book": "180",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jenkins, etal, Annie Sate",
+   "grantor": "Annie Sate Jenkins, etal",
+   "kind": "R/W Contract",
+   "inst_date": "9 20 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "181",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jenkins, etal, Mary S. (Mrs)",
+   "grantor": "Mrs Mary S Jenkins, etal",
+   "kind": "R/W Contract",
+   "inst_date": "9 20 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "181",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, Braden W.",
+   "grantor": "Keith Unruh, et ux",
+   "kind": "Assign.",
+   "inst_date": "12 1 78",
+   "file_date": "11 30 78",
+   "file_time": "",
+   "book": "182",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jeffcoat, etal, James Carl",
+   "grantor": "Addie Lee Jeffcoat, etal",
+   "kind": "Corr. Deed",
+   "inst_date": "2 15 75",
+   "file_date": "12 12 78",
+   "file_time": "",
+   "book": "182",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jeffcoat, etal, Addie Lee",
+   "grantor": "Addie Lee Jeffcoat, etal",
+   "kind": "Corr. Deed",
+   "inst_date": "2 15 75",
+   "file_date": "12 12 78",
+   "file_time": "",
+   "book": "182",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jeffcoat, etal, Loray",
+   "grantor": "Addie Lee Jeffcoat, etal",
+   "kind": "Corr. Deed",
+   "inst_date": "2 15 75",
+   "file_date": "12 12 78",
+   "file_time": "",
+   "book": "182",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jenkins, etal, Howard",
+   "grantor": "Chrysler Financial Corp, etal",
+   "kind": "Rel. Mtg. + D.S.",
+   "inst_date": "12 19 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jenkins, etal, Ella B.",
+   "grantor": "Chrysler Financial Corp, etal",
+   "kind": "Rel. Mtg. + D.S.",
+   "inst_date": "12 19 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "143",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames starting Ji-Je. Rest of page blank; some marginal marks at right edge. Description of land column says 'See Record' on each line (put in remarks). No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1055,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

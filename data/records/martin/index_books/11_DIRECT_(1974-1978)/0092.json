@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 92,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Derkoff, Minnie Lee",
+   "kind": "O&G",
+   "inst_date": "10 14 77",
+   "file_date": "10 18 77",
+   "file_time": "",
+   "book": "176",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Derkoff, Minnie Lee",
+   "kind": "L.D.A.",
+   "inst_date": "10 4 77",
+   "file_date": "11 18 77",
+   "file_time": "",
+   "book": "176",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Dent, Grace Jalonick",
+   "kind": "Ct Inherit Tax Cert",
+   "inst_date": "2 16 78",
+   "file_date": "2 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Derkoff, Minnie L.",
+   "kind": "Ratification",
+   "inst_date": "3 13 78",
+   "file_date": "3 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atilano Casarez, et al",
+   "grantor": "DeLauw, et al, John, decd (by Ind. Exec. & Trustee)",
+   "kind": "Release of Lien",
+   "inst_date": "4 20 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atilano Casarez, et al",
+   "grantor": "DeLauw, et al, Mary (Inter Vivos Trust) (by Ind. Exec. & Trustee)",
+   "kind": "Release of Lien",
+   "inst_date": "4 20 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atilano Casarez, et al",
+   "grantor": "DeLauw, et al, John Martin (by Trustee of Inter Vivos Trust)",
+   "kind": "Release of Lien",
+   "inst_date": "4 20 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atilano Casarez, et al",
+   "grantor": "DeLauw, et al, Jean Ellen (by Trustee of Inter Vivos Trust)",
+   "kind": "Release of Lien",
+   "inst_date": "4 20 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atilano Casarez, et al",
+   "grantor": "DeLauw, et al, John David (by Trustee of Inter Vivos Trust)",
+   "kind": "Release of Lien",
+   "inst_date": "4 20 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwin L. Linewalt, et ux",
+   "grantor": "DeLauw, et al, Est. of John, decd (by Ind. Exec. & Trustee)",
+   "kind": "Release of Lien",
+   "inst_date": "2 21 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwin L. Linewalt, et ux",
+   "grantor": "DeLauw, et al, Mary (Inter Vivos Trust) (by Ind. Exec. & Trustee)",
+   "kind": "Release of Lien",
+   "inst_date": "2 21 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwin L. Linewalt, et ux",
+   "grantor": "DeLauw, et al, John Martin (by Trustee of Inter Vivos Trust)",
+   "kind": "Release of Lien",
+   "inst_date": "2 21 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwin L. Linewalt, et ux",
+   "grantor": "DeLauw, et al, Jean Ellen (by Trustee of Inter Vivos Trust)",
+   "kind": "Release of Lien",
+   "inst_date": "2 21 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwin L. Linewalt, et ux",
+   "grantor": "DeLauw, et al, John David (by Trustee of Inter Vivos Trust)",
+   "kind": "Release of Lien",
+   "inst_date": "2 21 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Derkoff, et al, Minnie Lee",
+   "kind": "R/W Ease",
+   "inst_date": "7 10 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Derkoff, et al, Rudolph P.",
+   "kind": "R/W Ease",
+   "inst_date": "7 10 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "329",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 67. Handwritten. Small interlined notes in the grantor column (capacity such as Ind. Exec. & Trustee) are transcribed in parentheses. No crossed-out lines. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1922,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

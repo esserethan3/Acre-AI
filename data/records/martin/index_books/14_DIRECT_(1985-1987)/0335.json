@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 335,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cap Rock Elec. Co-op, Inc.",
+   "grantor": "Quaid, Darrell",
+   "kind": "Easmt & R/W",
+   "inst_date": "2 4 85",
+   "file_date": "3 8 85",
+   "file_time": "",
+   "book": "252",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alva Lee Queen",
+   "grantor": "Queen, et al, Annie A., Trustee",
+   "kind": "Decl & Distribution",
+   "inst_date": "3 12 85",
+   "file_date": "4 3 85",
+   "file_time": "",
+   "book": "254",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Turner",
+   "grantor": "Quisenberry, Marilyn P.",
+   "kind": "O,G&M Lse",
+   "inst_date": "2 28 85",
+   "file_date": "4 19 85",
+   "file_time": "",
+   "book": "255",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James L. Decker, et ux",
+   "grantor": "Quaid, et ux, Darrell V.",
+   "kind": "W.D.",
+   "inst_date": "8 13 85",
+   "file_date": "10 1 85",
+   "file_time": "",
+   "book": "263",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen R. Payton",
+   "grantor": "Queen, et al, Annie A., Trustee",
+   "kind": "O,G&M Lse",
+   "inst_date": "10 15 85",
+   "file_date": "12 24 85",
+   "file_time": "",
+   "book": "267",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "T. E. Snell",
+   "grantor": "Queen, Annie A.",
+   "kind": "Revocation POA",
+   "inst_date": "3 14 86",
+   "file_date": "3 18 86",
+   "file_time": "",
+   "book": "271",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James L. Decker, et ux",
+   "grantor": "Quaid, et ux, Darrell V.",
+   "kind": "Corr. W.D.",
+   "inst_date": "8 13 85",
+   "file_date": "4 1 87",
+   "file_time": "",
+   "book": "283",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen R. Payton",
+   "grantor": "Queen, et al, Alvin, Ind. & Ad. of ?",
+   "kind": "Extension O,G&M Lse",
+   "inst_date": "10 5 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "601",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Printed heading: Direct General Index to Deeds, Martin County, Texas; page number 85. Remainder of page blank. Some handwriting uncertain (e.g., last grantor given name, kinds of instrument).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5398,
+  "output_tokens": 888,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

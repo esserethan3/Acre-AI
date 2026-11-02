@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 212,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "MGF Oil Corp.",
+   "grantor": "Kygger, et al, Melvin C.",
+   "kind": "O&G M L",
+   "inst_date": "9 4 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Kygger, et al, Murray",
+   "kind": "O&G M L",
+   "inst_date": "9 4 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Robert Creek",
+   "grantor": "Kygger, et al, Melvin",
+   "kind": "O&G M L",
+   "inst_date": "9 20 79",
+   "file_date": "2 1 80",
+   "file_time": "",
+   "book": "192",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Robert Creek",
+   "grantor": "Kygger, et al, Murray",
+   "kind": "O&G M L",
+   "inst_date": "9 20 79",
+   "file_date": "2 1 80",
+   "file_time": "",
+   "book": "192",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop. Inc.",
+   "grantor": "Kuhlman, Jack",
+   "kind": "R/W Ease.",
+   "inst_date": "10 17 79",
+   "file_date": "2 7 80",
+   "file_time": "",
+   "book": "192",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juliette Inge Wolcott",
+   "grantor": "Kuzmick, R. W.",
+   "kind": "Release O&G L",
+   "inst_date": "11 12 79",
+   "file_date": "2 29 80",
+   "file_time": "",
+   "book": "193",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp., et al",
+   "grantor": "Kygger, et al, Melvin C.",
+   "kind": "Ratif & Rent DO",
+   "inst_date": "9 4 79",
+   "file_date": "8 11 80",
+   "file_time": "",
+   "book": "199",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp., et al",
+   "grantor": "Kygger, et al, Murray",
+   "kind": "Ratif & Rent DO",
+   "inst_date": "9 4 79",
+   "file_date": "8 11 80",
+   "file_time": "",
+   "book": "199",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert F. Duke",
+   "grantor": "Kygger, et al, Melvin",
+   "kind": "O&G L",
+   "inst_date": "10 6 80",
+   "file_date": "10 29 80",
+   "file_time": "",
+   "book": "201",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert F. Duke",
+   "grantor": "Kygger, et al, Murray",
+   "kind": "O&G L",
+   "inst_date": "10 6 80",
+   "file_date": "10 29 80",
+   "file_time": "",
+   "book": "201",
+   "page": "577",
+   "remarks": "See Record; Indiv & A-I-F"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Kygger, et al, Murray",
+   "kind": "O&G L",
+   "inst_date": "2 18 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "626",
+   "remarks": "See Record; Ind, agent & A-I-F"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Kygger, et al, Melvin C.",
+   "kind": "O&G L",
+   "inst_date": "2 18 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter E. Browning, etux",
+   "grantor": "Kuzmick, et al, Clinton J.",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter E. Browning, etux",
+   "grantor": "Kuzmick, et al, John",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter E. Browning, etux",
+   "grantor": "Kuzmick, et al, Stephen H.",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter E. Browning, etux",
+   "grantor": "Kuzmick, et al, Mary Ann",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peter Williams, Jr., et al",
+   "grantor": "Kuzmick, et al, R. W.",
+   "kind": "Rel. O&G L",
+   "inst_date": "8 10 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Kygger, et al, Murray",
+   "kind": "O&G L",
+   "inst_date": "11 10 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "701",
+   "remarks": "See Record; Ind, agent & A-I-F"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Kygger, et al, Melvin",
+   "kind": "O&G L",
+   "inst_date": "11 10 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "701",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas, page 97. Grantee names in the Browning lines are partly scratched/overwritten but appear to be entries, not struck lines. Many readings of handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1989,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

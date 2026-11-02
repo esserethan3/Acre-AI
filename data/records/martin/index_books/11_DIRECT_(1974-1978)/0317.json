@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 317,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Tusenberry, et al, Ida, dec'd, In the Life estate",
+   "kind": "Affidavit",
+   "inst_date": "1 31 74",
+   "file_date": "2 7 74",
+   "file_time": "",
+   "book": "152",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ralph E. Williamson",
+   "grantor": "Owen, et al, Annie A.",
+   "kind": "Adm.x",
+   "inst_date": "3 25 74",
+   "file_date": "5 8 74",
+   "file_time": "",
+   "book": "154",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kim-Brant Oil Co.",
+   "grantor": "Oualia, C. F.",
+   "kind": "Assign.",
+   "inst_date": "6 26 74",
+   "file_date": "7 15 74",
+   "file_time": "",
+   "book": "156",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timothy C. Boren, et ux",
+   "grantor": "Miller, et al, Sally",
+   "kind": "W D",
+   "inst_date": "12 - 75",
+   "file_date": "10 25 76",
+   "file_time": "",
+   "book": "170",
+   "page": "397",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 85, heading 'Direct General Index to Deeds - Martin County, Texas'. Handwritten entries; grantor surnames are hard to read (e.g. 'Tusenberry', 'Oualia', 'Miller' are best guesses). The 'In the Life estate' note is written above 'Ida, dec'd' in the given-name column. The Description column reads 'See Record' on each line. No filing-time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 542,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

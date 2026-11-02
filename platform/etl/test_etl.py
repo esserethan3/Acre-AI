@@ -9818,6 +9818,52 @@ try:
     check(False, "a register with no volume column is refused")
 except SystemExit:
     check(True, "a register with no volume column is refused rather than imported empty")
+# check-in 2026-11-02: a district's producer sheets (Lost Pines GCD's answer), one workbook a year, as aggregates only
+def _prow(permit, kgal_month, label=None):
+    ytd = kgal_month * 12
+    af = ytd * 1000 / 325851
+    return [[label], [permit, "Gal./1000"] + [kgal_month] * 12 + [ytd, af, None, af / permit, af / 12]]
+_psh = [[], ["Well Producers 2024 YTD     BASED ON PERMITTED VOLUME"], [],
+        ["PRODUCER & PERMIT TOTAL", None, "January", "February", "March", "April", "May", "June", "July", "August",
+         "September", "October", "November", "December", "YTD TOTALS", "ACRE FT", "% of TOT. Pmt.", "% of PERMIT", "MO. AVG. AF"]]
+for _pp in (_prow(1000, 10000, "FIXTURE WSC"), _prow(500, 5000, "J. FARMER"), _prow(20000, 100000, "ACME SAND"), _prow(80, 1000, "SOLO RANCH")):
+    _psh += _pp
+_ppump = sum(_r[15] for _r in _psh[5:12:2][:3])
+_psh += [[], ["Operating Permit Total AF"] + [None] * 11 + ["Acre ft. pumped YTD", None, _ppump],
+         [21580, "AF/Y", None, _ppump / 21580, "YTD PUMPING % OF PERMITED TOTAL"] + [None] * 7 + ["Acre ft. exported YTD", None, 50.0]]
+_pf = {"O14": "=(O20*1000)/325851", "O20": "=SUM(O6+O8+O10)", "A15": "=SUM(A6+A8+A10+A12)"}
+_py = _idp.producer_year(_psh, _pf)
+_pjs = json.dumps(_py)
+check(_py["year"] == 2024 and _py["producer_rows"] == 4 and _py["printed"]["permitted_af_per_year"] == 21580
+      and abs(_py["printed"]["pumped_af"] - _ppump) < 1e-9 and _py["printed"]["exported_af"] == 50.0
+      and _py["from_every_producer_row"]["permitted_af_per_year"] == 21580 and _py["months_with_production"] == 12
+      and _py["checks"]["months_sum_to_year"] == "4 of 4" and _py["checks"]["share_of_permit_matches"] == "4 of 4"
+      and _py["size_distribution_of_permit_totals_af"]["10000-"] == 1,
+      "a producer sheet enters as the year's printed totals beside the same sums over every producer row, with its checks")
+check(_py["printed_pumped_total_adds"] == "3 of 4 producer rows" and _py["printed_permit_total_adds"] == "4 of 4 permit totals"
+      and "pumped_af" not in _py["from_every_producer_row"],
+      "  the formula says how many producer rows the printed pumped total adds, and a sum that would differ from it by one "
+      "producer's figure is not carried")
+check(all(_v not in _pjs for _v in ("FIXTURE", "FARMER", "ACME", "SOLO")) and "368.2" not in _pjs,
+      "  no label and no producer's figure reaches the store")
+_py2 = _idp.producer_year(_psh, None)
+check(_py2["printed_pumped_total_adds"].startswith("not checked") and _py2["from_every_producer_row"].get("pumped_af"),
+      "  a workbook with no formulas says the printed total was not checked")
+try:
+    _idp.producer_year([[], ["no year here"], ["a", "b", "c"]], None)
+    check(False, "a sheet that is not a producer sheet is refused")
+except SystemExit:
+    check(True, "  a sheet with no year and no month header is refused, not read")
+_lpg = os.path.join(_REPO, "data", "water", "district_permit_registers", "lost_pines_groundwater_conservation_district.json")
+if os.path.exists(_lpg):
+    with open(_lpg, encoding="utf-8") as _fh:
+        _lpd = json.load(_fh)
+    _lpy = _lpd["years"]
+    check(sorted(_lpy) == ["2021", "2022", "2023", "2024", "2025"] and _lpd["meta"]["request_ref"] == "frac24 n=23"
+          and all(_y["printed"]["permitted_af_per_year"] == _y["from_every_producer_row"]["permitted_af_per_year"] for _y in _lpy.values())
+          and all(_y["months_with_production"] == 12 and _y["printed_pumped_total_adds"].endswith("producer rows") for _y in _lpy.values()),
+          f"Lost Pines GCD's five producer sheets: each year's printed permit total is the sum of its producers' totals, and "
+          f"the printed pumped total adds {', '.join(_y['printed_pumped_total_adds'].split(' producer')[0] for _y in _lpy.values())} producer rows")
 
 # ---------------------------------------------------------------- district production: what the districts themselves report was pumped, beside what they permit
 print("\ndistrict production: permitted beside reported beside estimated, from the districts' own reports, with the page")
@@ -25411,6 +25457,31 @@ check(_dsil and all("water for hydraulic fracturing needs" not in _dof.clause(ne
       f"  a district SILENT on frac water ({len(_dsil)} of them) is never rendered as answering it")
 check(_dof.clause("Blanco-Pedernales GCD") == "" and _dof.clause(None) == "" and _dof.clause("NONE") == "",
       "  a district with no block, or no district, adds nothing")
+# check-in 2026-11-02: the first district office's answer on such wells, in the block's responses: (REPLIES.md section 3)
+_dlp = _dof.clause("Lost Pines GCD")
+check(len(_dof.responses(_dob["Lost Pines GCD"])) == 1 and "silent on water for hydraulic fracturing" in _dlp
+      and ("asked for its records on such wells, the District's office answered on 2026-11-02: \u201cApart from the LPGCD Rules, "
+           "there are no other documents referring to Oil/Gas wells, to my knowledge\u201d") in _dlp
+      and _dlp.index("silent on") < _dlp.index("answered on 2026-11-02") and _dlp.endswith("the board decides each application"),
+      "Lost Pines' office answered that it holds nothing on oil or gas wells beyond its rules: the clause quotes it, dated, "
+      "after the rules, which stay SILENT on frac water")
+import importlib.util as _ilu_do                                          # noqa: E402
+_sp_do = _ilu_do.spec_from_file_location("log_reply_do", os.path.join(_REPO, "records_requests", "water", "log_reply.py"))
+_lr_do = _ilu_do.module_from_spec(_sp_do)
+_sp_do.loader.exec_module(_lr_do)
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8", newline="") as _fh:
+    _dsha = {r["sha256"] for r in _csv.DictReader(_fh)}
+_drbad = [k for k, b in _dob.items() for r in (b.get("responses") or [])
+          if not (isinstance(r, dict) and _re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(r.get("received") or ""))
+                  and r.get("kind") in _lr_do.KINDS and r.get("kind") != "acknowledged"
+                  and r.get("says") and ";" not in str(r["says"])
+                  and (str(r.get("record") or "") in _dsha or _re.match(r"Gmail message [0-9a-f]{16}\b", str(r.get("record") or ""))))]
+check(not _drbad, f"  every office's answer is dated, an answer's kind (not an acknowledgement), rests on a logged attachment or "
+                  f"a Gmail message, and carries no semicolon ({_drbad[:3]})")
+_dresp = {k for k, b in _dob.items() if _dof.responses(b)}
+check(all(_dof.clause(next(iter(_dshort[k]))).count("the District's office answered on") == len(_dof.responses(_dob[k])) for k in _dresp)
+      and all("the District's office answered" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dob) - _dresp),
+      f"  only a district whose office has answered ({len(_dresp)}) says so, once per answer")
 _dol = _slg.LINES["oilfield_supply_wells"]({"location.lat": 31.42, "location.lon": -103.49, "parcel.county": "Reeves",
                                              "parcel.gcd": "Reeves County GCD"})
 check(bool(_dol) and "Reeves County Groundwater Conservation District's own rules on oilfield water" in _dol
@@ -27271,8 +27342,8 @@ _lr65 = _ilu65.module_from_spec(_sp65)
 _sp65.loader.exec_module(_lr65)
 check(_lr65.self_test() == 0,
       "the reply logger writes a reply's date, kind and fee into a copy of its request's log and each attachment's size and "
-      "sha256, puts a second reply after the first, and refuses an unknown kind, an e-mail address and a file outside the "
-      "git-ignored replies folder")
+      "sha256, puts a second reply after the first, notes an acknowledgement without taking it for an answer, and refuses an "
+      "unknown kind, an e-mail address and a file outside the git-ignored replies folder")
 with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8") as _fh:
     _ra65 = _fh.readline().strip()
 with open(os.path.join(_REPO, ".gitignore"), encoding="utf-8") as _fh:

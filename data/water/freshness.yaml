@@ -1147,6 +1147,18 @@ stores:
       and nothing between now and then changes these grids"
     recheck_days: 365
     builder: "python3 platform/bulk/build_prism_normals.py --fetch"
+  water/district_permit_registers/lost_pines_groundwater_conservation_district.json:
+    source: "Lost Pines GCD's producer sheets (LPGCD_WProd2021-2025.xls, each producer's permit total beside its monthly
+      production), sent in answer to the records request of 2026-10-31 (frac24_reply_log.csv n=23)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-02; a later year comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"Lost Pines Groundwater Conservation District\" --received 2026-11-02 --request-ref \"frac24 n=23\" --producer-sheets records_requests/water/replies/frac24_23/LPGCD_WProd2021-2025.xls"
+    note: >-
+      Each year's printed totals beside the same sums over every producer row, with
+      how many producer rows the printed pumped total adds; no label and no sum over
+      fewer than three producers. The workbooks stay in the git-ignored replies
+      folder. No row reads the store yet.
   reclaimed_auth.json:
     source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
       answered to the records request in platform/docs/reclaimed-water-request.md

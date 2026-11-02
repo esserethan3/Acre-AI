@@ -15,7 +15,11 @@ check-in looks for replies; whoever handles one follows this page, after reading
   --fee 45.00 --note "itemized estimate" replies/frac24_13/*`. It writes the reply's date, kind and fee into the
   request's own log, and each attachment's name, size and sha256 into `reply_attachments.csv`.
 - **The kinds:** `records`, `partial`, `estimate`, `clarification`, `no_records`, `ag_ruling` (the office has asked the
-  Attorney General for a ruling). A second reply to one request is added after the first, never over it.
+  Attorney General for a ruling), and `acknowledged` (the office confirmed receipt and nothing more). A second reply to
+  one request is added after the first, never over it.
+- **An acknowledgement is not an answer.** It is noted with its date, but `reply_received` stays empty until records, an
+  estimate, a question, a no-records answer or a ruling request comes, so a request only acknowledged by its due date
+  still gets its follow-up.
 - **No person's name or personal address is stored.** A note names the office ("the District's office"), not whoever
   signed. A note or an attachment name holding an e-mail address is refused until reworded or renamed.
 
@@ -38,9 +42,10 @@ Never resend a request to anyone who has replied.
 
 | What came | Where it goes | How |
 |---|---|---|
-| A district's rules, or its answer on a frac-supply well | The district's `oilfield:` block in `data/water/district_rules.yaml` | Read by hand. A rule text a district sends is read into the block's question values with the record it rests on, as the blocks were read in round 2. An answer that is not rule text goes in the block's `responses:` list, apart from the rule values: `received`, `kind`, `record` (the attachment's sha256 from `reply_attachments.csv`) and `says`, a line in the office's own terms. The first answer also extends `districtoilfield.py`'s clause to say it, with a test. |
+| A district's rules, or its answer on a frac-supply well | The district's `oilfield:` block in `data/water/district_rules.yaml` | Read by hand. A rule text a district sends is read into the block's question values with the record it rests on, as the blocks were read in round 2. An answer that is not rule text goes in the block's `responses:` list, apart from the rule values: `received`, `kind`, `record` (the attachment's sha256 from `reply_attachments.csv`, or "Gmail message <id>" where the reply's own text is the answer) and `says`, the office's own words. The clause quotes it, dated, after the rules (since 2026-11-02, Lost Pines GCD's); it never changes a rule value. |
 | A permit register | `data/water/district_permit_registers/<slug>.json` | `python3 platform/bulk/import_district_permit_register.py --district "<name>" --file replies/<log>_<n>/<file> --received YYYY-MM-DD --request-ref <log> n=<n>` keeps counts, sums and a size distribution by use, county and aquifer. No holder name, permit number or per-permit volume is carried. |
-| Reported production | The same importer's production figures, or `district_production.json` where the district's report is a published one | As the importer says |
+| Reported production | The same importer's production figures, or `district_production.json` where the district's report is a published one | A district that keeps its permit totals and production in one workbook a year (Lost Pines GCD's producer sheets): `python3 platform/bulk/import_district_permit_register.py --district "<name>" --received YYYY-MM-DD --request-ref "<log> n=<n>" --producer-sheets replies/<log>_<n>/<files>`. Each year enters as the sheet's printed totals beside the same sums over every producer row; no label, and no sum over fewer than three producers, is carried. |
+| Anything the request did not ask for, or a copy of what is already held | Nowhere yet | Logged with the reply and kept in `replies/`; the doc records what it holds, and a plan round decides whether it becomes a store |
 | TCEQ's Chapter 210 authorizations | `data/water/reclaimed_auth.json` | `python3 platform/bulk/import_reclaimed_auth.py --file replies/tceq_1/<file> --received YYYY-MM-DD --request-ref tceq n=1` |
 | TCEQ's volume reports (30 TAC 210.36) or the Chapter 321 Subchapter P production facilities | A new store, built when they come | It gets its `gaps.yaml`, freshness, site-fields and data-rights entries, with golden checks where it reaches a parcel row |
 

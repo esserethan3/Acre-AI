@@ -32,6 +32,17 @@ are listed in the store so the drop is auditable.
 PERMITTED IS NOT PUMPED. A register states what may be produced. Where a
 district also publishes production, that is a different file and a different
 importer; this store carries nothing about actual use and says so.
+
+A DISTRICT'S PRODUCER SHEETS (--producer-sheets FILE ...). Some districts keep
+the permit totals and the reported production in one workbook a year: a block
+per producer, the producer's permit total beside its months, and the sheet's
+own totals at the foot. Lost Pines GCD answered its records request that way on
+2026-11-02 (LPGCD_WProd2021-2025.xls). Each year enters as AGGREGATES: the
+sheet's own printed totals (the permits' total, acre-feet pumped, acre-feet
+exported), the same sums taken over every producer row, how many producer rows
+the sheet's printed pumped total adds up, and a size distribution of the permit
+totals. No label is read and no producer's figure is kept; a sum over fewer
+than three producer rows is not carried, since it could be one producer's.
 """
 from __future__ import annotations
 
@@ -183,7 +194,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
     vols.sort()
     total = round(sum(vols), 3)
     return {"meta": {
-        "version": "district-permit-register-1", "district": district, "received": received,
+        "version": "district-permit-register-1", "district": district, "received": received, "retrieved": received,
         "request_ref": request_ref, "source_file": os.path.basename(source_file), "source_sha256": sha,
         "source_url": source_url, "imported": _dt.date.today().isoformat(),
         "unit_as_received": unit, "columns_read": cols, "columns_dropped_by_name": dropped,
@@ -201,10 +212,163 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         "by_status": dict(sorted(by_status.items())), "size_distribution_af": bins}
 
 
+# ---------------------------------------------------------------- a district's producer sheets, one workbook a year
+AF_GAL = 325851.0
+MIN_ROWS = 3                       # a sum over fewer producer rows than this is not carried: it could be one producer's
+_UNITS = re.compile(r"gal\.?/1000", re.I)
+_LABELS = {"permitted": "operating permit total af", "pumped": "acre ft. pumped ytd", "exported": "acre ft. exported ytd",
+           "share": "ytd pumping % of permited total"}
+
+
+def _xlsx(path: str) -> str:
+    """An .xls workbook converted to .xlsx by LibreOffice in a fresh temporary folder (openpyxl reads only .xlsx)."""
+    if not path.lower().endswith(".xls"):
+        return path
+    import shutil
+    import subprocess
+    import tempfile
+    soffice = shutil.which("soffice") or shutil.which("libreoffice")
+    if not soffice:
+        raise SystemExit(f"{path}: an .xls workbook needs LibreOffice (soffice) to convert it; or save it as .xlsx first")
+    out = tempfile.mkdtemp(prefix="producer_sheet_")
+    subprocess.run([soffice, "--headless", "--norestore", "--convert-to", "xlsx", "--outdir", out, os.path.abspath(path)],
+                   check=True, capture_output=True, timeout=300, cwd=out)
+    conv = os.path.join(out, os.path.splitext(os.path.basename(path))[0] + ".xlsx")
+    if not os.path.exists(conv):
+        raise SystemExit(f"{path}: LibreOffice did not convert it")
+    return conv
+
+
+def _n(v) -> float | None:
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def _refs(formula, col: str) -> set[int]:
+    """The rows of column col a formula adds: O6+O9 and O6:O9 alike."""
+    f = str(formula or "")
+    rows = {int(x) for x in re.findall(rf"(?<![A-Z]){col}(\d+)", f)}
+    for a, b in re.findall(rf"(?<![A-Z]){col}(\d+):{col}(\d+)", f):
+        rows |= set(range(int(a), int(b) + 1))
+    return rows
+
+
+def producer_year(rows: list[list], formulas: dict | None = None) -> dict:
+    """One year's aggregates from a producer sheet's cell values (rows, first row = sheet row 1) and, where the workbook
+    keeps them, its formulas ({"O59": "=SUM(O6+O9)", ...}). Layout (Lost Pines GCD's): a title naming the year; a header
+    row whose third cell is January; per producer a label row (never read) and a units row: col A the permit total in
+    acre-feet a year, col B 'Gal./1000', C-N the months and O the year in thousands of gallons, P the year in acre-feet;
+    at the foot the sheet's own totals beside their labels."""
+    rows = [list(r) + [None] * max(0, 19 - len(r)) for r in rows]
+    title = next((str(c) for r in rows[:4] for c in r if isinstance(c, str) and re.search(r"\b(19|20)\d{2}\b", c)), "")
+    year = int(re.search(r"\b((?:19|20)\d{2})\b", title).group(1)) if title else None
+    hdr = next((i for i, r in enumerate(rows) if isinstance(r[2], str) and r[2].strip().lower() == "january"), None)
+    if hdr is None or year is None:
+        raise SystemExit("not a producer sheet: no title naming the year, or no header row with the months")
+    units = [i for i, r in enumerate(rows) if i > hdr and isinstance(r[1], str) and _UNITS.fullmatch(r[1].strip())]
+    if not units:
+        raise SystemExit("not a producer sheet: no producer row with its 'Gal./1000' unit")
+    printed, where = {}, {}
+    for i, r in enumerate(rows):
+        for j, c in enumerate(r):
+            lab = re.sub(r"\s+", " ", c.strip().lower()) if isinstance(c, str) else ""
+            for k, want in _LABELS.items():
+                if lab != want or k in printed:
+                    continue
+                if k == "permitted":
+                    v, at = (_n(rows[i + 1][j]), (i + 1, j)) if i + 1 < len(rows) else (None, None)
+                elif k == "share":
+                    v, at = (_n(r[j - 1]), (i, j - 1)) if j else (None, None)
+                else:
+                    at = next(((i, x) for x in range(j + 1, len(r)) if _n(r[x]) is not None), None)
+                    v = _n(r[at[1]]) if at else None
+                if v is not None:
+                    printed[k], where[k] = v, at
+    ok = {"months_sum_to_year": 0, "year_converts_to_acre_feet": 0, "share_of_permit_matches": 0}
+    permits, af_all, months = [], 0.0, [0.0] * 12
+    for i in units:
+        r = rows[i]
+        permit, ytd, af = _n(r[0]), _n(r[14]), _n(r[15])
+        ms = [_n(x) or 0.0 for x in r[2:14]]
+        months = [a + b for a, b in zip(months, ms)]
+        ok["months_sum_to_year"] += ytd is not None and abs(sum(ms) - ytd) <= max(1.0, 0.001 * abs(ytd))
+        ok["year_converts_to_acre_feet"] += ytd is not None and af is not None and abs(ytd * 1000 / AF_GAL - af) <= max(0.05, 0.002 * abs(af))
+        pct = _n(r[17])
+        ok["share_of_permit_matches"] += bool(permit and af is not None and pct is not None and abs(af / permit - pct) <= 0.002)
+        if permit:
+            permits.append(permit)
+        af_all += af or 0.0
+    bins = {f"{lo}-{'' if hi == float('inf') else hi}": 0 for lo, hi in BINS}
+    for v in permits:
+        for lo, hi in BINS:
+            if lo <= v < hi:
+                bins[f"{lo}-{'' if hi == float('inf') else hi}"] += 1
+                break
+    y = {"year": year, "title": re.sub(r"\s+", " ", title).strip(), "producer_rows": len(units),
+         "producer_rows_with_a_permit_total": len(permits), "months_with_production": sum(1 for m in months if m > 0),
+         "printed": {"permitted_af_per_year": printed.get("permitted"), "pumped_af": printed.get("pumped"),
+                     "exported_af": printed.get("exported"), "pumped_share_of_permitted": printed.get("share")},
+         "from_every_producer_row": {"permitted_af_per_year": round(sum(permits), 3)},
+         "checks": {k: f"{v} of {len(units)}" for k, v in ok.items()},
+         "size_distribution_of_permit_totals_af": bins}
+    if len(units) >= MIN_ROWS:
+        y["from_every_producer_row"]["pumped_af"] = round(af_all, 3)
+    f = formulas or {}
+    pc = where.get("pumped")
+    src = re.search(r"O(\d+)", str(f.get(f"O{pc[0] + 1}") or "")) if pc and pc[1] == 14 else None
+    summed = _refs(f.get(f"O{src.group(1)}"), "O") if src else set()
+    if summed:
+        left = [i for i in units if i + 1 not in summed]
+        y["printed_pumped_total_adds"] = f"{len(units) - len(left)} of {len(units)} producer rows"
+        y["producer_rows_left_out_of_printed_pumped_total"] = len(left)
+        if len(units) - len(left) < MIN_ROWS or 0 < len(left) < MIN_ROWS:
+            y["from_every_producer_row"].pop("pumped_af", None)     # the difference would be fewer than three producers' sum
+        pt = where.get("permitted")
+        psum = _refs(f.get(f"A{pt[0] + 1}"), "A") if pt else set()
+        if psum:
+            y["printed_permit_total_adds"] = f"{sum(1 for i in units if i + 1 in psum and _n(rows[i][0]))} of {len(permits)} permit totals"
+    else:
+        y["printed_pumped_total_adds"] = "not checked: the workbook keeps no formula for it"
+    return y
+
+
+def read_producer_sheet(path: str) -> dict:
+    """One workbook's year (producer_year), read twice: its cached values and its formulas."""
+    import openpyxl
+    p = _xlsx(path)
+    vals = [list(r) for r in openpyxl.load_workbook(p, read_only=True, data_only=True).worksheets[0].iter_rows(values_only=True)]
+    fws = openpyxl.load_workbook(p, data_only=False).worksheets[0]
+    forms = {c.coordinate: c.value for r in fws.iter_rows() for c in r if isinstance(c.value, str) and c.value.startswith("=")}
+    with open(path, "rb") as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    return {**producer_year(vals, forms), "source_file": os.path.basename(path), "source_sha256": sha}
+
+
+def build_producer_sheets(district: str, years: list[dict], received: str, request_ref: str | None) -> dict:
+    return {"meta": {
+        "version": "district-producer-sheets-1", "district": district, "received": received, "retrieved": received,
+        "request_ref": request_ref,
+        "imported": _dt.date.today().isoformat(), "years": sorted(y["year"] for y in years),
+        "layout": "one workbook a year: per producer its permit total (acre-feet a year) beside its monthly production "
+                  "(thousands of gallons) and the year in acre-feet, and the sheet's own totals at the foot",
+        "units": "acre-feet; the sheets' months are thousands of gallons, converted at 325,851 gallons an acre-foot as the "
+                 "sheets themselves convert",
+        "kept_apart": ["the sheet's printed totals vs the same sums over every producer row (they differ where the printed "
+                       "pumped total leaves rows out; printed_pumped_total_adds says how many it adds)",
+                       "permitted (what the permits allow) vs pumped (what the producers reported) vs exported (the part "
+                       "the sheet counts as moved out of the District)"],
+        "what_is_not_here": "no holder, permit number, well or per-producer figure — no label is read, and a sum over fewer "
+                            "than three producer rows is not carried; exempt wells' use is not on the sheets",
+        "is_not": "not any parcel's share, not water available to a buyer, not sustainable yield; a permitted volume is not a "
+                  "pumped one, and pumping under the permitted total is a fact about permits and reports, not unused water",
+    }, "years": {str(y["year"]): y for y in sorted(years, key=lambda y: y["year"])}}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="a district's permit register, imported as aggregates only")
     ap.add_argument("--district", required=True)
-    ap.add_argument("--file", required=True)
+    ap.add_argument("--file", help="a permit register (CSV or XLSX)")
+    ap.add_argument("--producer-sheets", nargs="+", metavar="FILE",
+                    help="instead of --file: a district's producer sheets, one workbook a year (.xls or .xlsx)")
     ap.add_argument("--sheet")
     ap.add_argument("--received", required=True, help="YYYY-MM-DD the list was received or downloaded")
     ap.add_argument("--request-ref")
@@ -215,6 +379,24 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.received):
         raise SystemExit("--received must be YYYY-MM-DD")
+    if a.producer_sheets:
+        ys = [read_producer_sheet(f) for f in a.producer_sheets]
+        if len({y["year"] for y in ys}) != len(ys):
+            raise SystemExit("two workbooks name the same year")
+        d = build_producer_sheets(a.district, ys, a.received, a.request_ref)
+        out = a.out or os.path.join(OUT_DIR, _slug(a.district) + ".json")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, indent=1)
+        for y in d["years"].values():
+            pr = y["printed"]
+            print(f"{y['year']}: {y['producer_rows']} producer rows; printed: permits {pr['permitted_af_per_year']:,.0f} af/yr, "
+                  f"pumped {pr['pumped_af']:,.1f} af, exported {pr['exported_af']:,.1f} af; the printed pumped total adds "
+                  f"{y['printed_pumped_total_adds']}")
+        print(f"wrote {out}")
+        return 0
+    if not a.file:
+        raise SystemExit("--file or --producer-sheets is needed")
     explicit = dict(kv.split("=", 1) for kv in a.map.split(",")) if a.map else {}
     header, rows = read_rows(a.file, a.sheet)
     with open(a.file, "rb") as fh:

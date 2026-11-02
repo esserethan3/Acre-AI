@@ -122,6 +122,39 @@ counts, sums, a size distribution and the largest permit's *share* — never its
 volume, because a single volume would name its holder. It carries nothing
 about actual production and says so.
 
+**The first register received: Lost Pines GCD's producer sheets (2026-11-02).**
+The District answered its records request with one workbook a year for
+2021-2025, each producer's permit total beside its monthly production, and
+the sheet's own totals at the foot. `--producer-sheets FILE...` reads that
+layout: each year enters as the sheet's printed totals (the permits' total,
+acre-feet pumped, acre-feet exported) beside the same sums over every
+producer row, with how many producer rows the printed pumped total adds and a
+size distribution of the permit totals. No label is read, and no sum over
+fewer than three producer rows is carried. → `district_permit_registers/
+lost_pines_groundwater_conservation_district.json`.
+
+| Year | Producer rows | Permitted, af/yr (printed) | Pumped, af (printed) | Its pumped total adds | Every producer row, af | Exported, af (printed) |
+|---|---|---|---|---|---|---|
+| 2021 | 23 | 118,274 | 20,622 | 17 of 23 | 27,845 | 5,470 |
+| 2022 | 23 | 118,273 | 30,374 | 20 of 23 | 31,923 | 5,839 |
+| 2023 | 23 | 136,773 | 32,357 | 20 of 23 | 33,478 | 5,338 |
+| 2024 | 25 | 153,735 | 32,672 | 21 of 25 | 33,829 | 4,969 |
+| 2025 | 25 | 156,790 | 34,445 | 21 of 25 | 35,828 | 5,092 |
+
+- Each year's printed permit total is the sum of its producers' permit totals.
+  Every producer row's months add to its year, and its year converts to its
+  acre-feet, except one producer's row each year. That row carries acre-feet
+  but no year in thousands of gallons, and the printed pumped total leaves it
+  out every year.
+- The sheets do not say why the printed pumped total leaves rows out, or
+  whether exported water is counted inside it. Both figures are kept, side by
+  side; neither is corrected.
+- No row reads the store yet. The workbooks themselves stay in the git-ignored
+  `records_requests/water/replies/frac24_23/`. Two other files came with them
+  and are not imported: the District's registered wells list, dated
+  2026-04-13 (5,106 wells; the public layer already read holds 5,239), and its
+  water-level measurements (6,303 at 1,260 wells).
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE

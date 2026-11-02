@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 142 declarations naming 155 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 143 declarations naming 156 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 31 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 92 | rechecked inside its interval |
+| FRESH | 93 | rechecked inside its interval |
 | ONE_OFF | 11 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
@@ -75,7 +75,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_production_units.json` | FRESH | edited as units are formed, joined or retired; the service states no data-last-edited date | observed | — | 2026-11-02 | 0 | 180 |
 | `district_rainfall.json` | FRESH | monthly — the District adds the month's figure to the table | observed | — | 2026-09-22 | 41 | 60 |
 | `district_registry.json` | FRESH | continuous (TCEQ updates a district's record as filings arrive) | observed | — | 2026-09-30 | 33 | 90 |
-| `district_request_queue.json` | FRESH | derived | derived | — | 2026-11-01 | 1 | 180 |
+| `district_request_queue.json` | FRESH | derived | derived | — | 2026-11-02 | 0 | 180 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 46 | 180 |
 | `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 46 | 180 |
 | `district_water_quality.json` | FRESH | a two-year sampling round (Panhandle; the 2025–2026 round was in progress at the first pull, 35 wells not yet sampled); a table in each annual report (Evergreen; the 2025 report prints its study as figures) | observed | — | 2026-09-22 | 41 | 180 |
@@ -147,6 +147,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `usgs_gwlevels.json` | FRESH | continuous for recorder sites, per visit for field measurements | source states | — | 2026-09-16 | 47 | 90 |
 | `usgs_spring_measurements.json.gz` | FRESH | per visit; a reading is added when USGS processes it and provisional readings are revised on approval | observed | — | 2026-09-22 | 41 | 90 |
 | `wam.json` | FRESH | irregular. Every deck held carries a run date of 10/1/2023, so the suite is restated together rather than basin by basin; several decks say in their own title lines that revisions are pending — Cypress states the period of record is being extended and a revised version will be posted, and two say they are subject to revision as new permits and amendments are added | source states | — | 2026-09-18 | 45 | 180 |
+| `water/district_permit_registers/lost_pines_groundwater_conservation_district.json` | FRESH | on request | a district's answer to a records request, received 2026-11-02; a later year comes only by asking again | — | 2026-11-02 | 0 | 365 |
 | `water_loss.json` | FRESH | audits are filed on a statutory cycle; the published set grows each year | source states | — | 2026-09-16 | 47 | 180 |
 | `water_rights_use.json` | FRESH | closed | source states | — | 2026-09-18 | 45 | 365 |
 | `water_use.json` | FRESH | annual | observed | — | 2026-11-01 | 1 | 45 |
@@ -184,7 +185,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-33 of 142. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+33 of 143. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -354,6 +355,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `usgs_gwlevels.json` | `python3 platform/bulk/build_usgs_gwlevels.py` |
 | `usgs_spring_measurements.json.gz` | `python3 platform/bulk/build_usgs_spring_measurements.py` |
 | `wam.json` | `python3 platform/bulk/build_wam.py` |
+| `water/district_permit_registers/lost_pines_groundwater_conservation_district.json` | `python3 platform/bulk/import_district_permit_register.py --district "Lost Pines Groundwater Conservation District" --received 2026-11-02 --request-ref "frac24 n=23" --producer-sheets records_requests/water/replies/frac24_23/LPGCD_WProd2021-2025.xls` |
 | `water_loss.json` | `python3 platform/bulk/build_water_loss.py` |
 | `water_rights_use.json` | `python3 platform/bulk/build_water_rights_use.py` |
 | `water_use.json` | `python3 platform/bulk/build_water_use.py` |

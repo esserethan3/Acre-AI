@@ -37,7 +37,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-11-01",
+   "inventory_built": "2026-11-02",
    "stores": [],
    "overlays": [
     "districts",
@@ -502,7 +502,7 @@
    "label": "a district's own allocation units as a public layer (North Plains GCD's Groundwater Production Units)",
    "store": "district_production_units.json",
    "counties": 8,
-   "records": 5674,
+   "records": 5652,
    "state": "PARTIAL",
    "gap": "acquisition",
    "why": "Only North Plains GCD publishes its allocation units as a public layer: 5,707 Groundwater Production Units (5,675 with a shape) over 3.07 million acres in its eight counties, the tracts its VERIFIED 1.5 acre-feet-per-acre rule (Rule 8.3) attaches to. Most districts allocate by permit rather than by mapped unit, and none of the other twenty-two Halff-hosted services carries a unit or permit layer with a public page behind it; the rest of the state has no equivalent public layer to acquire, which is a finding about publication, not about allocation. Headwaters GCD (Kerr County) is the tenth district: 23 years of permits, permitted and pumped (2003\u20132025) from the chart on its own Water Data page, and its 2025 annual report's split by aquifer with TWDB's exempt estimate.\n",
@@ -520,10 +520,10 @@
    "label": "a district's own drilling-permit register as a public layer (North Plains GCD, 1950 to date)",
    "store": "district_drilling_permits.json",
    "counties": 9,
-   "records": 19997,
+   "records": 20035,
    "state": "PARTIAL",
    "gap": "acquisition",
-   "why": "One district's drilling-permit register is public as a layer: North Plains GCD's 20,006 permits (1950 to date, status and years, the position expected at application, no volume). The other districts' permit lists are the request queue's subject (district_permit_registers.json says which publish one as a document and which must be asked); a permit list read as a document enters through import_district_permit_register.py as aggregates, not through this store.\n",
+   "why": "One district's drilling-permit register is public as a layer: North Plains GCD's 20,006 permits (1950 to date, status and years, the position expected at application, no volume). The other districts' permit lists are the request queue's subject (district_permit_registers.json says which publish one as a document and which must be asked); a permit list read as a document enters through import_district_permit_register.py as aggregates, not through this store. The first answer came on 2026-11-02: Lost Pines GCD sent its producer sheets for 2021-2025, each producer's permit total beside its monthly production, imported as each year's totals (district_permit_registers/lost_pines_groundwater_conservation_district.json): 156,790 acre-feet a year permitted in 2025 and 34,445 acre-feet pumped by the sheet's own total, which adds 21 of its 25 producer rows. No row reads the store yet.\n",
    "next": "Keep the request queue moving for the districts with no public register; read any district's permit layer the moment a public page loads it, dropping number, applicant and driller at the row.\n",
    "rendered_by": [
     "districtunits.py"
@@ -964,7 +964,7 @@
    "label": "groundwater contamination cases",
    "store": "gw_contamination.json",
    "counties": 229,
-   "records": 4719,
+   "records": 4721,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a contamination case exists where one was opened; 25 counties have none on TCEQ's list",

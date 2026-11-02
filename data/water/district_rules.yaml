@@ -823,6 +823,12 @@ districts:
         note: none for one owner's contiguous property straddling the line, a retail utility whose service area straddles it, or an arrangement in place before March 2, 1997 (Rule 6.1.B), and water transported out pays an export fee (Rule 2.3)
       term_or_temporary_permit:
         value: SILENT
+      responses:
+        - received: '2026-11-02'
+          kind: no_records
+          request: frac24 n=23, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a19cc74433d1ff8, the reply's own text (its attachment, the District's data, is in reply_attachments.csv)
+          says: "Apart from the LPGCD Rules, there are no other documents referring to Oil/Gas wells, to my knowledge."
   "Brazos Valley GCD":
     production_limit_afy_per_acre: null
     basis: "no district-wide per-acre cap in the rules read; Rule (d): new Simsboro wells may not exceed 3,300 gpm; historic-use irrigation permits are not granted above 2 acre-feet per irrigated acre without production evidence; spacing of new non-exempt wells is one foot per gpm of average annual production rate from the property perimeter"

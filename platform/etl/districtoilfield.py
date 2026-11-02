@@ -25,6 +25,13 @@ left out of the clause altogether: unread is not silent. The candidate passages 
 pulled from each rulebook by platform/bulk/read_oilfield_rules.py; each block names the document it was read from, its
 hash and the date it was read. The encoding is a reading of the rules by hand, never a verification by the district.
 Nothing is stamped.
+
+WHAT A DISTRICT'S OFFICE ANSWERED. The 2026-10-31 records requests asked each district silent on frac water for its own
+records on such wells. An answer that is not rule text goes in the block's `responses:` list, apart from the rule values
+(records_requests/water/REPLIES.md): the date received, its kind (log_reply.py's kinds), the record it rests on (the
+attachment's sha256 in reply_attachments.csv, or the Gmail message whose own text answers) and `says`, the office's own
+words. The clause quotes it, dated, after the rules; it never changes a rule value, so an office saying it holds nothing
+more leaves a SILENT question SILENT.
 """
 from __future__ import annotations
 
@@ -86,8 +93,16 @@ def record(district) -> tuple[str, dict] | None:
     return (k, ds[k]) if k else None
 
 
+def responses(o: dict) -> list[dict]:
+    """The block's answers from the district's office, oldest first: each with received, kind, record and says."""
+    rs = o.get("responses") if isinstance(o, dict) else None
+    return sorted((r for r in (rs or []) if isinstance(r, dict) and r.get("says") and r.get("received")),
+                  key=lambda r: str(r["received"]))
+
+
 def clause(district) -> str:
-    """"<district>'s own rules on oilfield water (...): ..." or ''."""
+    """"<district>'s own rules on oilfield water (...): ...; the board decides each application" or ''. Where the
+    district's office has answered the records request, its answer is quoted, dated, before the board's part."""
     hit = record(district)
     if not hit:
         return ""
@@ -116,4 +131,7 @@ def clause(district) -> str:
               + " — the rules say nothing either way, which is not an exemption")
         if "rig_supply_exempt" in silent:
             s += f" ({STATUTE})"
+    for r in responses(o):
+        s += (f"; asked for its records on such wells, the District's office answered on {r['received']}: "
+              f"\u201c{str(r['says']).strip().rstrip('.')}\u201d")
     return s + "; the board decides each application"

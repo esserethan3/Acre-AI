@@ -2286,6 +2286,32 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - The four attachments are in `reply_attachments.csv` with their sizes and sha256, and the files are in the
     git-ignored `replies/`. `log_reply.py` now keeps each log's own line ending (the frac24 log is CRLF), so a reply
     changes only its own row; its self-test checks that.
+- *The check-in of 2026-11-02:* four more offices answered, all on 2026-11-02. Nothing was sent, and no draft was
+  needed: none named a charge or asked a question.
+  - *Lost Pines GCD* (`frac24` n=23, logged `records`) sent a zip of the District's own data: one workbook a year for
+    2021-2025 of its producers' permit totals and monthly production, its registered wells list (dated 2026-04-13) and
+    its water-level measurements. On frac-supply wells it wrote: "Apart from the LPGCD Rules, there are no other
+    documents referring to Oil/Gas wells, to my knowledge."
+    - That answer is the first in an `oilfield:` block's `responses:` list. `districtoilfield.py`'s clause now quotes it,
+      dated, after the rules, with a test. The rule values do not change: frac water stays SILENT. No golden parcel lies
+      in the District, so no golden row moves.
+    - The producer sheets came in through the importer's new `--producer-sheets` reader as each year's totals
+      (`groundwater-permits.md` has the table). In 2025 the permits total 156,790 acre-feet a year, and the sheet's
+      own pumped total is 34,445 acre-feet. That total adds 21 of the 25 producer rows; all 25 rows come to 35,828.
+      Both figures are kept, and no row reads the store yet.
+    - The registered wells list and the water levels are held, not imported. The register already read from the
+      District's public layer is newer (5,239 wells against the list's 5,106). The water levels have no route yet,
+      so a plan round decides.
+  - *Coastal Bend GCD* (`frac24` n=13), *Irion County WCD* (`oil_set` n=7) and *TCEQ* (n=1) acknowledged the requests.
+    These are logged under a new kind, `acknowledged`. An acknowledgement is not an answer: `reply_received` stays
+    empty, so each request still gets its follow-up if nothing more comes by 2026-11-17.
+    - Coastal Bend's office passed the request to its general manager.
+    - Irion's office said it will begin processing the request.
+    - TCEQ assigned PIR 27-122177, in a new thread, and said it would respond within ten business days. Its intake
+      record gives the due date as 2026-11-17, the same as the log's. TCEQ invoices a charge of $40 or less. Above $40
+      it sends an estimate to accept in writing, and above $100 it asks a 50% deposit.
+  - The other 28 district requests have had no reply. The two new attachments (the zip and TCEQ's intake record) are
+    in `reply_attachments.csv`, and the files are in the git-ignored `replies/`.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:

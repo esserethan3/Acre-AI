@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "district-request-queue-1",
-  "built": "2026-11-01",
+  "built": "2026-11-02",
   "requests": 64,
   "by_readiness": {
    "NARROWED": 17,
@@ -1024,10 +1024,10 @@
    ],
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/23_lost_pines_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "records"
   },
   {
    "district": "Lower Trinity Groundwater Conservation District",
@@ -1301,10 +1301,10 @@
    ],
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/28_north_texas_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "clarification"
   },
   {
    "district": "Pecan Valley Groundwater Conservation District",
@@ -1952,7 +1952,7 @@
    "reply_received": null,
    "sent_copy": "records_requests/water/sent/2026-10-31/13_coastal_bend_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "acknowledged"
   },
   {
    "district": "Coastal Plains Groundwater Conservation District",
@@ -2088,7 +2088,7 @@
    "reply_received": null,
    "sent_copy": "records_requests/water/sent/2026-10-31/07_irion_county_water_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "acknowledged"
   },
   {
    "district": "Jeff Davis County Underground Water Conservation District",
@@ -2170,10 +2170,10 @@
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/23_lost_pines_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "records"
   },
   {
    "district": "Lower Trinity Groundwater Conservation District",
@@ -2289,10 +2289,10 @@
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/28_north_texas_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "clarification"
   },
   {
    "district": "Panhandle Groundwater Conservation District",
@@ -2391,10 +2391,10 @@
    "joined_to_permit_register_letter": false,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/32_southeast_texas_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "partial"
   },
   {
    "district": "Sutton County Underground Water Conservation District",

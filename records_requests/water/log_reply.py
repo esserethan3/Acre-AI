@@ -13,7 +13,10 @@ the records (the routes are in REPLIES.md).
 LOGS: oil_set (oil_set_reply_log.csv), frac24 (frac24_reply_log.csv), tceq (tceq_reclaimed_request_log.csv); --n is the
 row's n.
 KINDS: records, partial, estimate, clarification, no_records, ag_ruling (the office asked the Attorney General for a
-ruling). A second reply to the same request adds its kind and note after the first, never over it.
+ruling), and acknowledged (the office confirmed receipt and nothing more). A second reply to the same request adds its
+kind and note after the first, never over it. An acknowledgement is noted with its date but does not fill
+reply_received, which is the first ANSWER's date: a request that has only been acknowledged by its due date still gets
+the follow-up (REPLIES.md).
 
 NO PERSON'S NAME OR PERSONAL ADDRESS is stored: a note names the office ("the District's office"), not who signed, and a
 note or an attachment name holding an e-mail address is refused, to be renamed or reworded first.
@@ -33,7 +36,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGS = {"oil_set": "oil_set_reply_log.csv", "frac24": "frac24_reply_log.csv", "tceq": "tceq_reclaimed_request_log.csv"}
-KINDS = ("records", "partial", "estimate", "clarification", "no_records", "ag_ruling")
+KINDS = ("records", "partial", "estimate", "clarification", "no_records", "ag_ruling", "acknowledged")
 ATTACH = "reply_attachments.csv"
 ATTACH_COLS = ["log", "n", "office", "received", "kind", "attachment", "bytes", "sha256", "saved_under"]
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
@@ -93,12 +96,12 @@ def log_reply(base: str, log: str, n: int, received: str, kind: str, fee: str | 
         raise SystemExit(f"no row n={n} in {LOGS[log]}")
     if not (row.get("sent") or "").strip():
         raise SystemExit(f"row n={n} of {LOGS[log]} was never sent; nothing to log a reply to")
-    if not (row.get("reply_received") or "").strip():
-        row["reply_received"] = received
+    if kind != "acknowledged" and not (row.get("reply_received") or "").strip():
+        row["reply_received"] = received        # the first answer's date; an acknowledgement is not one
     row["reply_kind"] = "; ".join(x for x in ((row.get("reply_kind") or "").strip(), kind) if x)
     if fee:
         row["fee_quoted"] = "; ".join(x for x in ((row.get("fee_quoted") or "").strip(), fee) if x)
-    add = f"reply {received} ({kind})" + (f": {note}" if note else "") + (f"; {len(files)} attachment(s) logged in {ATTACH}" if files else "")
+    add = (f"acknowledged {received}" if kind == "acknowledged" else f"reply {received} ({kind})") + (f": {note}" if note else "") + (f"; {len(files)} attachment(s) logged in {ATTACH}" if files else "")
     row["notes"] = "; ".join(x for x in ((row.get("notes") or "").strip(), add) if x)
     _write(path, cols, rows)
     apath = os.path.join(base, ATTACH)
@@ -117,7 +120,11 @@ def self_test() -> int:
     t = tempfile.mkdtemp(prefix="log_reply_")
     try:
         shutil.copy(os.path.join(HERE, LOGS["frac24"]), os.path.join(t, LOGS["frac24"]))
-        n = int(_rows(os.path.join(t, LOGS["frac24"]))[1][0]["n"])      # the log's first request
+        cols, rows = _rows(os.path.join(t, LOGS["frac24"]))
+        n, m = int(rows[0]["n"]), int(rows[1]["n"])                     # the log's first two requests
+        for r in rows[:2]:                                              # as if neither had a reply yet, whatever the real log holds
+            r.update(reply_received="", reply_kind="", fee_quoted="")
+        _write(os.path.join(t, LOGS["frac24"]), cols, rows)
         os.makedirs(os.path.join(t, "replies", f"frac24_{n}"))
         f = os.path.join(t, "replies", f"frac24_{n}", "estimate.pdf")
         with open(f, "wb") as fh:
@@ -129,10 +136,15 @@ def self_test() -> int:
               and a[0]["saved_under"] == os.path.join("replies", f"frac24_{n}"))
         row2 = log_reply(t, "frac24", n, "2026-11-20", "records", None, "the records", [])
         ok = ok and row2["reply_received"] == "2026-11-12" and row2["reply_kind"] == "estimate; records"
+        # an acknowledgement is noted but is not an answer: reply_received stays empty until one comes
+        ack = log_reply(t, "frac24", m, "2026-11-02", "acknowledged", None, "the District's office confirmed receipt", [])
+        ok = ok and ack["reply_received"] == "" and ack["reply_kind"] == "acknowledged" and "acknowledged 2026-11-02" in ack["notes"]
+        ack2 = log_reply(t, "frac24", m, "2026-11-10", "records", None, "the records", [])
+        ok = ok and ack2["reply_received"] == "2026-11-10" and ack2["reply_kind"] == "acknowledged; records"
         # the log keeps its own line ending and changes in that one row only (frac24's is CRLF)
         before = open(os.path.join(HERE, LOGS["frac24"]), "rb").read().splitlines(keepends=True)
         after = open(os.path.join(t, LOGS["frac24"]), "rb").read().splitlines(keepends=True)
-        ok = ok and len(before) == len(after) and sum(x != y for x, y in zip(before, after)) == 1 and all(
+        ok = ok and len(before) == len(after) and sum(x != y for x, y in zip(before, after)) == 2 and all(
             x.endswith(b"\r\n") == before[0].endswith(b"\r\n") for x in after)
         for bad in (dict(kind="maybe"), dict(note="from someone@example.org"), dict(files=[os.path.join(t, "elsewhere.pdf")])):
             try:

@@ -2268,6 +2268,24 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   nothing from any of the offices. One record was wrong: Llano Estacado's thread holds a second bounce, from one of the
   two Gmail addresses (no such account), so the request reached the District at the other only. Its log row and sent
   file now say so. The other address did not bounce, so the request stands, and nothing is sent again.
+- *The mail check of 2026-11-02 (in the session):* two offices replied, both on 2026-11-02. Each answer is drafted in
+  the office's own thread for Ethan, and nothing was sent.
+  - *Southeast Texas GCD* (`frac24` n=32, logged `partial`). It sent three documents as the only ones that govern a
+    well used for fracking: its rules as amended 2023-11-09 (the edition already read), its exempt well registration
+    form (revised 2026-02) and Water Code chapter 36. It asked what the request's § 36.117(b)(2) portion means. The
+    form registers a well for "Oil and Gas" use, notes exceptions for wells associated with oil and gas, and asks "Will
+    well be used for Fracking?" and the estimated amount to be pumped. The draft explains the portion in two sentences.
+  - *Not yet in the `oilfield:` block, and why:* the District asked its question about the very point the block
+    records, whether the exemption reaches a frac-supply well. The form goes into the block's `responses:`, with
+    `districtoilfield.py`'s clause and its test, when the District answers, so the block takes the whole reply once.
+  - *North Texas GCD* (`frac24` n=28, logged `clarification`) sent its open records request form, to be completed and
+    returned before it starts. The form says the District accepts a written request in any legible format. The draft
+    gives the form's fields and points to the request quoted below it.
+  - The other 31 district requests and TCEQ's have no reply. Llano Estacado's thread holds only the two bounces
+    already recorded.
+  - The four attachments are in `reply_attachments.csv` with their sizes and sha256, and the files are in the
+    git-ignored `replies/`. `log_reply.py` now keeps each log's own line ending (the frac24 log is CRLF), so a reply
+    changes only its own row; its self-test checks that.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:

@@ -54,8 +54,14 @@ def _rows(path: str) -> tuple[list[str], list[dict]]:
 
 
 def _write(path: str, cols: list[str], rows: list[dict]) -> None:
+    """Rewrite the log keeping the line ending it already has: frac24_reply_log.csv was written with CRLF and the
+    others with LF, so a reply changes only its own row."""
+    eol = "\n"
+    if os.path.exists(path):
+        with open(path, "rb") as fh:
+            eol = "\r\n" if b"\r\n" in fh.readline() else "\n"
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=cols, lineterminator="\n")
+    w = csv.DictWriter(buf, fieldnames=cols, lineterminator=eol)
     w.writeheader()
     w.writerows(rows)
     with open(path + ".tmp", "w", encoding="utf-8", newline="") as fh:
@@ -123,6 +129,11 @@ def self_test() -> int:
               and a[0]["saved_under"] == os.path.join("replies", f"frac24_{n}"))
         row2 = log_reply(t, "frac24", n, "2026-11-20", "records", None, "the records", [])
         ok = ok and row2["reply_received"] == "2026-11-12" and row2["reply_kind"] == "estimate; records"
+        # the log keeps its own line ending and changes in that one row only (frac24's is CRLF)
+        before = open(os.path.join(HERE, LOGS["frac24"]), "rb").read().splitlines(keepends=True)
+        after = open(os.path.join(t, LOGS["frac24"]), "rb").read().splitlines(keepends=True)
+        ok = ok and len(before) == len(after) and sum(x != y for x, y in zip(before, after)) == 1 and all(
+            x.endswith(b"\r\n") == before[0].endswith(b"\r\n") for x in after)
         for bad in (dict(kind="maybe"), dict(note="from someone@example.org"), dict(files=[os.path.join(t, "elsewhere.pdf")])):
             try:
                 log_reply(t, "frac24", n, "2026-11-21", bad.get("kind", "records"), None, bad.get("note"), bad.get("files", []))

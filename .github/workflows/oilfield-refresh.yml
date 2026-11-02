@@ -23,7 +23,8 @@ name: oilfield refresh
 on:
   schedule:
     - cron: "17 11 * * *"           # daily: earthquakes (USGS ComCat, TexNet's located events among them)
-    - cron: "41 12 3 * *"           # monthly, the 3rd: TexNet daily injection (rolls the twelve-month window)
+    - cron: "41 12 20 * *"          # monthly, the 20th: TexNet daily injection, its window the last twelve months
+                                    # TexNet holds in full (on the 3rd the month just past was barely reported; round 8, step 72)
     - cron: "29 13 6 * *"           # monthly, the 6th: RRC open-data UIC and wellbore sets, the injection points and the orphan list
     - cron: "53 14 * * 2"           # weekly, Tuesday: TCEQ pending TPDES applications
     - cron: "11 15 9 * *"           # monthly, the 9th: TWDB pumpage and water-use survey (within their 45-day recheck)
@@ -74,7 +75,7 @@ jobs:
         run: |
           case "$SCHEDULE" in
             "17 11 * * *")         s=earthquakes ;;
-            "41 12 3 * *")         s=texnet ;;
+            "41 12 20 * *")        s=texnet ;;
             "29 13 6 * *")         s=rrc ;;
             "53 14 * * 2")         s=tceq ;;
             "11 15 9 * *")         s=twdb ;;

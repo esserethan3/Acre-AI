@@ -3207,8 +3207,14 @@ record cites by hash is on `main`.
 - *Carrying on:* the session's branch was moved up to `main`'s head and carries on from there, with pull requests into
   `main`.
 
-**The nightly suites (79.5).** The merge's own push started the full suites on `main`; the first nightly run is at
-09:23 UTC on 2026-11-03, and the check-in of 11-03 confirms both.
+**The suites on main (79.5).** The merge's own push ran the full suites on `main` (run 41511887828):
+- Every suite passed. The Pyright step failed on one type error: the oilfield lens passed a site payload's APN, which
+  can be missing, to `index_row`, whose `apn` is a `str` (`platform/portal/app.py`, from the lens's first commit,
+  dc2ab711). The suites had never run on the branch's code, since they run on `main` only.
+- The lens now skips a missing APN, which found no row before either. Pyright 1.1.408 over the step's files gives
+  0 errors; the five warnings are the optional PDF packages, as on the runner.
+- The push that merges the fix runs the suites again, and the first nightly run is at 09:23 UTC on 2026-11-03. The
+  check-in of 11-03 confirms both.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

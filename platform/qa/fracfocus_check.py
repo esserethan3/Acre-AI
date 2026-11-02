@@ -19,7 +19,8 @@ import gzip
 from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
 _GEOD = _Geod(ellps="GRS80")
 _sc = json.load(gzip.open(RRC, "rt", encoding="utf-8"))
-RRCPT = {f"{a:08d}": (y / 1e5, x / 1e5) for a, y, x in zip(_sc["api"], _sc["lat"], _sc["lon"]) if a > 0}
+_ss = float((_sc.get("meta") or {}).get("position_scale") or 1e5)   # the casing store's own unit (10^5 unless it says)
+RRCPT = {f"{a:08d}": (y / _ss, x / _ss) for a, y, x in zip(_sc["api"], _sc["lat"], _sc["lon"]) if a > 0}
 RECOVERED = {}
 P = {"orla": (31.82, -103.93), "gardendale": (32.02, -102.37), "fort_stockton": (30.89, -102.88), "tilden": (28.46, -98.55),
      "stanton": (32.13, -101.79), "kendall": (29.95, -98.85), "yoakum": (33.05, -102.75), "reagan": (31.30, -101.55)}

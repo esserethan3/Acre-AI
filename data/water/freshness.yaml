@@ -493,6 +493,13 @@ stores:
     basis: observed
     recheck_days: 365
     builder: "python3 platform/bulk/build_usgs_doy_stats.py (delete data/water/raw/usgs_daily/ first, so every site is fetched again)"
+  usgs_waterservices_p90.json:
+    source: "USGS WaterServices' daily statistics (statTypeCd=all, discharge), read 2026-11-02: its own 90th percentile, kept at the two gauges where the 90th computed from USGS's daily values does not match it on every day (08088000, 08158860; round 8, step 74)"
+    one_off: true
+    superseded_by: "the computed 90th at those two gauges, once a rebuild of usgs_doy_stats.json.gz matches WaterServices there, or once WaterServices retires in 2027"
+    basis: observed
+    basis_note: "written by platform/qa/usgs_p90_compare.py --keep, by hand, while the service answers; build_gauge_conditions.py uses it in place of the computed 90th at the sites it holds"
+    builder: "python3 platform/qa/usgs_p90_compare.py OUT.json --keep data/water/usgs_waterservices_p90.json"
   usgs_statistics_periods.json:
     source: "USGS's statistics period per Texas gauge and spring, as the legacy statistics service gave it to build_flow_stats.py on 2026-09-16 (read from flow_stats.json)"
     one_off: true

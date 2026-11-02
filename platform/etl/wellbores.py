@@ -40,11 +40,13 @@ def _load():
     import numpy as np
     with gzip.open(PATH, "rt", encoding="utf-8") as fh:
         d = json.load(fh) or {}
-    # narrow types keep 1.4 million wellbores near 25 MB in a long-running process; float32 degrees resolve well under a metre
-    width = {"api": np.int32, "lat": np.int32, "lon": np.int32, "w3": np.int16, "csg": np.int16, "toc": np.int16, "td": np.int32}
+    # narrow types keep 1.4 million wellbores near 35 MB in a long-running process. The degrees are float64: the store
+    # keeps RRC's eight decimals (round 8, step 73), which float32 would round to about 0.7 m again at a Texas longitude
+    width = {"api": np.int32, "w3": np.int16, "csg": np.int16, "toc": np.int16, "td": np.int32}
     cols = {k: np.asarray(d.get(k) or [], dtype=t) for k, t in width.items()}
-    cols["lat_deg"] = (cols["lat"] / 1e5).astype(np.float32)
-    cols["lon_deg"] = (cols["lon"] / 1e5).astype(np.float32)
+    scale = float((d.get("meta") or {}).get("position_scale") or 100_000)     # degrees × scale; 100,000 before round 8
+    cols["lat_deg"] = np.asarray(d.get("lat") or [], dtype=np.int64) / scale
+    cols["lon_deg"] = np.asarray(d.get("lon") or [], dtype=np.int64) / scale
     return d.get("meta") or {}, cols
 
 

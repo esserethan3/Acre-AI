@@ -92,7 +92,8 @@ def bottom_spots(apis: set[str], path: str | None = None) -> dict[str, tuple[flo
         return {}
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         d = json.load(fh)
-    return {f"{a:08d}": (y / 1e5, x / 1e5) for a, y, x in zip(d["api"], d["lat"], d["lon"])
+    s = float((d.get("meta") or {}).get("position_scale") or 1e5)        # 10^8 since round 8, step 73; 10^5 before
+    return {f"{a:08d}": (y / s, x / s) for a, y, x in zip(d["api"], d["lat"], d["lon"])
             if a and a > 0 and y is not None and x is not None and f"{a:08d}" in apis}
 
 

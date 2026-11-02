@@ -10,14 +10,14 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 141 declarations naming 154 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 142 declarations naming 155 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 31 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 92 | rechecked inside its interval |
-| ONE_OFF | 10 | a closed archive; never stale, only superseded |
+| ONE_OFF | 11 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
 
@@ -94,9 +94,9 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 46 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 47 | 180 |
 | `gam_properties.json` | FRESH | these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer | observed | — | 2026-09-17 | 46 | 365 |
-| `gaps.json` | FRESH | derived | derived | — | 2026-11-01 | 1 | 180 |
-| `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-01 | 1 | 7 |
-| `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-01 | 1 | 7 |
+| `gaps.json` | FRESH | derived | derived | — | 2026-11-02 | 0 | 180 |
+| `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-02 | 0 | 7 |
+| `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-02 | 0 | 7 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-10-31 | 2 | 180 |
 | `gcd_counties.json` | FRESH | derived | derived | — | 2026-09-18 | 45 | 365 |
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-18 | 45 | 180 |
@@ -129,7 +129,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-11-01 | 1 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-11-01 | 1 | 7 |
 | `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-01 | 1 | 45 |
-| `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-01 | 1 | 90 |
+| `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-02 | 0 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 1 | 90 |
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-01 | 1 | 30 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 2 | 90 |
@@ -162,6 +162,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `swp_2022.json` | ONE_OFF | — | source states | — | 2026-09-16 | 47 | — |
 | `ucmr.json` | ONE_OFF | — | source states | — | 2026-09-16 | 47 | — |
 | `usgs_statistics_periods.json` | ONE_OFF | — | observed | — | 2026-11-01 | 1 | — |
+| `usgs_waterservices_p90.json` | ONE_OFF | — | observed | — | — | — | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 47 | — |
 | `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-02 | 0 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 33 | — |
@@ -178,11 +179,12 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `swp_2022.json` — already superseded as the current plan by the 2027 cycle; kept because the two cycles are not interchangeable
 - `ucmr.json` — UCMR 6, when EPA publishes its occurrence data; a closed cycle's archive is not revised
 - `usgs_statistics_periods.json` — the Water Data Statistics API publishing each site's statistics period; until then the service's last periods stand
+- `usgs_waterservices_p90.json` — the computed 90th at those two gauges, once a rebuild of usgs_doy_stats.json.gz matches WaterServices there, or once WaterServices retires in 2027
 - `water_plan.json` — the 2027 cycle's statewide tables
 
 ## Cadences still to establish
 
-33 of 141. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+33 of 142. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -367,6 +369,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `swp_2022.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2022` |
 | `ucmr.json` | `python3 platform/bulk/build_ucmr.py` |
 | `usgs_statistics_periods.json` | `python3 platform/bulk/build_usgs_statistics_periods.py` |
+| `usgs_waterservices_p90.json` | `python3 platform/qa/usgs_p90_compare.py OUT.json --keep data/water/usgs_waterservices_p90.json` |
 | `water_plan.json` | `python3 platform/bulk/build_water_plan.py` |
 | `county_coverage.json` | `python3 platform/bulk/build_water_county_coverage.py` |
 | `provider_links.json` | `python3 platform/bulk/build_provider_links.py` |

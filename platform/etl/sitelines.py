@@ -2208,7 +2208,11 @@ def gauge_line(r: dict) -> str | None:
     as build_usgs_statistics_periods.py kept it from the retired statistics
     service), day-of-year statistics of USGS's approved daily flows for normal
     and dry years (flowstats.py), and the latest daily mean set against them with the last
-    thirty days and the water year so far (gaugeconditions.py). The river's
+    thirty days and the water year so far (gaugeconditions.py): USGS WaterWatch's
+    five classes, the top one above the 90th percentile since round 8, step 74,
+    every percentile computed from USGS's daily values over USGS's statistics
+    period, but WaterServices' own 90th, as read, at the two gauges
+    usgs_waterservices_p90.json holds. The river's
     measured flow at the gauge, which may not be
     the parcel's stream and is already appropriated to the rights TCEQ
     lists; never water available to this parcel."""

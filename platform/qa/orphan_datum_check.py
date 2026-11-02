@@ -11,7 +11,8 @@ col = lambda c: [r[0] for r in ws.iter_rows(min_row=2, min_col=c, max_col=c, val
 api, lat, lon = col(2), col(11), col(12)
 o = {a: (float(y), float(x)) for a, y, x in zip(api, lat, lon) if y and x}
 d = json.load(gzip.open(sys.argv[2]))
-b = {f"{a:08d}": (y / 1e5, x / 1e5) for a, y, x in zip(d["api"], d["lat"], d["lon"]) if a > 0 and f"{a:08d}" in o}
+s = float((d.get("meta") or {}).get("position_scale") or 1e5)    # the wellbore store's unit: 10^8 since round 8, step 73
+b = {f"{a:08d}": (y / s, x / s) for a, y, x in zip(d["api"], d["lat"], d["lon"]) if a > 0 and f"{a:08d}" in o}
 def stats(conv, label):
     dist, dy, dx = [], [], []
     for a, (y2, x2) in b.items():

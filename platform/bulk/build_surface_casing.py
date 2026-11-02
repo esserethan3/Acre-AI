@@ -197,7 +197,8 @@ def _bottoms() -> dict:
         raise SystemExit(f"{os.path.relpath(WELLBORES, ROOT)} is needed (build_rrc_wellbores.py) for the vertical wells")
     with gzip.open(WELLBORES, "rt", encoding="utf-8") as fh:
         d = json.load(fh)
-    return {a: (la / 1e5, lo / 1e5) for a, la, lo in zip(d["api"], d["lat"], d["lon"]) if a > 0}
+    s = float((d.get("meta") or {}).get("position_scale") or 1e5)        # 10^8 since round 8, step 73; 10^5 before
+    return {a: (la / s, lo / s) for a, la, lo in zip(d["api"], d["lat"], d["lon"]) if a > 0}
 
 
 def build(out_path: str = OUT) -> dict:

@@ -61,20 +61,24 @@ RAW = os.path.join(ROOT, "data", "water", "raw", "gauge_conditions")
 GAUGES = os.path.join(ROOT, "data", "water", "gauges.json")
 FLOW_STATS = os.path.join(ROOT, "data", "water", "flow_stats.json")
 DOY = os.path.join(ROOT, "data", "water", "usgs_doy_stats.json.gz")   # round 7, step 63: the tables, computed
+# Round 8, step 74: WaterServices' own 90th, as read, at the sites where the computed one does not match it on every day
+# (platform/qa/usgs_p90_compare.py --keep): used there in place of the computed 90th, and named in the store
+KEPT_P90 = os.path.join(ROOT, "data", "water", "usgs_waterservices_p90.json")
 API = uw.OGC
 # The current water year's first day: the latest 1 October, worked out from the build date. It was written down by hand,
 # and a rebuild on 2026-10-29 still read the water year from 1 October 2025, a year and four weeks long.
 _BUILT = dt.date.today()
 WY_START = f"{_BUILT.year if _BUILT.month >= 10 else _BUILT.year - 1}-10-01"
 PARAM, STAT_MEAN = "00060", "00003"
-PCTS = ("p05", "p10", "p25", "p50", "p75", "p95")   # the six WaterServices published for these sites (its 90th was blank everywhere); usgs_doy_stats.json.gz holds the 20th, 80th and 90th too, not read here (round 7, step 63)
+# WaterWatch's four bounds and the 5th and 95th. The 90th since round 8, step 74: WaterServices fills its own only when
+# asked for every statistic, which is why round 7 read it as blank; the computed 90th matches it at 543 of 545 sites
+PCTS = ("p05", "p10", "p25", "p50", "p75", "p90", "p95")
 WINDOW_DAYS = 30
 VERSION = "gauge-conditions-2"
-# USGS WaterWatch's classes of a day's flow against the day-of-year percentiles, in its words — except that WaterWatch splits the top at the 90th
-# percentile and the tables read here carry none (WaterServices published none), so everything above the 75th is 'above normal' and the 95th is named where exceeded
-CLASSES = (("much below normal", None, 10), ("below normal", 10, 25), ("normal", 25, 75), ("above normal", 75, None))
-CLASSES_SOURCE = ("USGS WaterWatch: below the 10th percentile much below normal, 10th to under the 25th below normal, 25th to 75th normal, above the 75th above normal; WaterWatch's "
-                  "'much above normal' (above the 90th) is not assigned: the tables carry no 90th percentile, as WaterServices published none")
+# USGS WaterWatch's five classes of a day's flow against the day-of-year percentiles, in its words; the 5th and 95th are named where passed
+CLASSES = (("much below normal", None, 10), ("below normal", 10, 25), ("normal", 25, 75), ("above normal", 75, 90), ("much above normal", 90, None))
+CLASSES_SOURCE = ("USGS WaterWatch: below the 10th percentile much below normal, 10th to under the 25th below normal, 25th to 75th normal, "
+                  "above the 75th to the 90th above normal, above the 90th much above normal (the 90th split made since round 8, step 74)")
 
 
 def daily_url(wy_start: str = WY_START) -> str:
@@ -159,8 +163,13 @@ def classify(value: float, day: dict) -> dict:
             cls, lo, hi = "below normal", "p10", "p25"
     elif value <= p75:
         cls, lo, hi = "normal", "p25", "p75"
-    else:
+    elif p["p90"] is None:
         cls, lo, hi = "above normal", "p75", None
+        out["p90_unpublished"] = True                      # no 90th for this day (fewer than 9 years behind it), so 'much above normal' cannot be told from 'above normal'
+    elif value > p["p90"]:
+        cls, lo, hi = "much above normal", "p90", None
+    else:
+        cls, lo, hi = "above normal", "p75", "p90"
     out.update({"class": cls, "between": [lo, hi]})
     p05, p95 = p["p05"], p["p95"]
     if p05 is not None and value < p05:
@@ -227,13 +236,19 @@ def summarise(no: str, daily: dict | None, table: dict | None, as_of: str, wy_st
     return facts
 
 
-def doy_tables(site_nos: list[str], path: str = DOY) -> tuple[dict, dict, str]:
+def doy_tables(site_nos: list[str], path: str = DOY, kept_path: str = KEPT_P90) -> tuple[dict, dict, str]:
     """({site: {"MM-DD": {"p05" … "p95", "mean", "years"}}}, {site: series facts}, the date they were computed) from
     usgs_doy_stats.json.gz (round 7, step 63): the day-of-year statistics of USGS's approved daily means over each
     site's statistics period, by the method of WaterServices' statistics service. Without that store the build fails,
-    and the stores on disk are kept."""
+    and the stores on disk are kept. At a site usgs_waterservices_p90.json holds, the 90th is WaterServices' own, as
+    read, and the site's series facts say so (round 8, step 74)."""
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         d = json.load(fh)
+    kept, kept_read = {}, None
+    if kept_path and os.path.exists(kept_path):
+        with open(kept_path, encoding="utf-8") as fh:
+            k = json.load(fh)
+        kept, kept_read = k.get("sites") or {}, (k.get("meta") or {}).get("read")
     F = d["meta"]["fields"]
     tables, metas = {}, {}
     for no in site_nos:
@@ -245,6 +260,11 @@ def doy_tables(site_nos: list[str], path: str = DOY) -> tuple[dict, dict, str]:
         metas[no] = {"series_at_site": s.get("series_at_site", 1), "series_kept": s.get("series"),
                      "begin": min(r["begin_wy"] for r in rows.values()), "end": max(r["end_wy"] for r in rows.values()),
                      "approved_through": s.get("approved_through")}
+        if no in kept:
+            ws = kept[no].get("p90") or {}
+            for md, day in tables[no].items():
+                day["p90"] = ws.get(md)
+            metas[no]["p90_from"] = f"WaterServices, read {kept_read}"
     return tables, metas, d["meta"]["built"]
 
 
@@ -311,19 +331,23 @@ def build(download: bool = True, log=print, rows_path: str = ROWS_OUT) -> tuple[
               "latest_provisional": sum(1 for s in sites if s["latest"] and s["latest"]["approval"] == "P"), "latest_zero": sum(1 for s in sites if s["latest"] and s["latest"]["cfs"] == 0),
               "daily_values": sum(len(r["daily"]["dates"]) for r in rows if r["daily"]), "percentile_days": sum(len(r["percentiles_by_day"]) for r in rows if r["percentiles_by_day"]),
               "sites_with_a_second_daily_series": sum(1 for s in sites if s["daily_series"] and s["daily_series"]["series_at_site"] > 1),
-              "window_days_below_p10_total": sum(s["window"]["days_below_p10"] for s in sites if s["window"]), "window_days_compared_total": sum(s["window"]["days_compared"] for s in sites if s["window"])}
+              "window_days_below_p10_total": sum(s["window"]["days_below_p10"] for s in sites if s["window"]), "window_days_above_p90_total": sum(s["window"]["days_above_p90"] for s in sites if s["window"]),
+              "window_days_compared_total": sum(s["window"]["days_compared"] for s in sites if s["window"]),
+              "p90_from_waterservices": sorted(s["no"] for s in sites if (s["percentile_series"] or {}).get("p90_from"))}
     dates = [s["latest"]["date"] for s in sites if s["latest"]]
     meta = {
         "version": VERSION, "built": dt.date.today().isoformat(), "retrieved": as_of, "water_year_start": WY_START, "window_days": WINDOW_DAYS,
         "percentiles_read": percentiles_read,
-        "percentiles": (f"computed {percentiles_read} from USGS's approved daily means over each site's statistics period, by the method of "
-                        "WaterServices' statistics service (data/water/usgs_doy_stats.json.gz, build_usgs_doy_stats.py; round 7, step 63)"),
+        "percentiles": (f"computed {percentiles_read} from USGS's daily values (its approved daily means) over USGS's statistics period for each site, "
+                        "by the method of WaterServices' statistics service (data/water/usgs_doy_stats.json.gz, build_usgs_doy_stats.py; round 7, step 63); "
+                        "the 90th too since round 8, step 74, but WaterServices' own, as read, at the sites usgs_waterservices_p90.json holds, where the "
+                        "computed one does not match it on every day"),
         "publisher": "U.S. Geological Survey — Water Data OGC API (daily, latest-daily); the day-of-year statistics computed from its approved daily means by the method of WaterServices' statistics service",
         "urls": {"daily": daily_url(), "latest": LATEST_URL, "statistics": os.path.relpath(DOY, ROOT)},
         "public_evidence": "USGS's own services, read without a key; the daily query names Texas, discharge, the daily mean and the water year's first day, and every page is followed by the API's own next link",
         "sites": "the gauge store's flow sites (build_gauges.py: active Texas stream gauges with a complete water year of daily flow) — the gauges the gauge line can name",
         "counts": counts, "latest_dates": [min(dates), max(dates)] if dates else None,
-        "classes": {"source": CLASSES_SOURCE, "rule": "the latest daily mean against the percentiles of USGS's approved daily means for that day of the year over the site's statistics period: much below normal under the 10th, below normal to under the 25th, normal to the 75th, above normal beyond, with the 5th and 95th named where the value passes them; where a day's 10th percentile is unpublished a value under the 25th is 'below normal' and says so", "percentiles_unpublished": "a day's 5th and 95th percentiles are blank where fewer than 19 years stand behind it, its 10th and 90th under 9 and its 25th and 75th under 3, as WaterServices left them; the 90th is not carried here"},
+        "classes": {"source": CLASSES_SOURCE, "rule": "the latest daily mean against the percentiles of USGS's approved daily means for that day of the year over the site's statistics period: much below normal under the 10th, below normal to under the 25th, normal to the 75th, above normal to the 90th, much above normal beyond, with the 5th and 95th named where the value passes them; where a day's 10th percentile is unpublished a value under the 25th is 'below normal' and says so, and where its 90th is unpublished a value over the 75th is 'above normal' and says so", "percentiles_unpublished": "a day's 5th and 95th percentiles are blank where fewer than 19 years stand behind it, its 10th and 90th under 9 and its 25th and 75th under 3, as WaterServices left them"},
         "checks": {**checks, "rule": "the latest-daily collection's day for a site equals the newest day pulled (or is later, named per site); one daily-mean series per site, the one with most days then the latest; the percentile series is the one usgs_doy_stats.json.gz kept (the most approved days), which flow_stats.json reads too; a value in another unit is refused"},
         "what_a_value_is": "USGS's daily mean discharge at the gauge for one day, in cubic feet per second, approved or provisional as USGS marks it; a day-of-year percentile is the statistic of that calendar day's approved daily means over the site's statistics period, computed by the method of WaterServices' statistics service",
         "what_is_derived": {"class": "USGS WaterWatch's five classes applied to the latest day", "window": f"the last {WINDOW_DAYS} days ending on the latest day: their mean, the mean of the same dates' medians (a typical figure for these dates), how many fell below the date's 10th percentile or above its 90th, days of no flow, the lowest and highest day",

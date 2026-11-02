@@ -175,6 +175,7 @@ def datum_check(recs: list[dict], cols: dict, path: str | None = None) -> dict |
         return None
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         d = json.load(fh)
+    s = float((d.get("meta") or {}).get("position_scale") or 1e5)        # 10^8 since round 8, step 73; 10^5 before
     listed = {str(a).strip(): (_num(y), _num(x)) for a, y, x in zip(cols["api"], cols["lat"], cols["lon"])}
     want = {r["api"]: r for r in recs if r["lat"] is not None}
     near_listed, near_moved = [], []
@@ -183,7 +184,7 @@ def datum_check(recs: list[dict], cols: dict, path: str | None = None) -> dict |
         r = want.get(k)
         if r is None:
             continue
-        by, bx = y / 1e5, x / 1e5
+        by, bx = y / s, x / s
         ly, lx = listed[k]
         near_listed.append(_metres(ly, lx, by, bx))
         near_moved.append(_metres(r["lat"], r["lon"], by, bx))

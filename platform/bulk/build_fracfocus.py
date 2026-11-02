@@ -82,6 +82,7 @@ from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "fracfocus")
+PLACES = 8                 # decimals kept of a position (round 8, step 73; five before)
 OUT = os.path.join(ROOT, "data", "water", "fracfocus_tx.json.gz")
 SOURCE_URL = "https://www.fracfocus.org/data-download"
 CREDIT = ("FracFocus Chemical Disclosure Registry (Ground Water Protection Council and Interstate Oil and Gas Compact "
@@ -272,7 +273,7 @@ def read_zip(path: str) -> tuple[dict, Counter, list, str | None]:
                 found.setdefault((api10, start, end), []).append({
                     "id": str(g("DisclosureId") or "").strip(), "ver": _ver(g("FFVersion")),
                     "api10": api10, "api14": api14, "job_start": start, "job_end": end,
-                    "lat": round(lat, 5) if lat is not None else None, "lon": round(lon, 5) if lon is not None else None,
+                    "lat": round(lat, PLACES) if lat is not None else None, "lon": round(lon, PLACES) if lon is not None else None,
                     "county": re.sub(r"(?i)\s+county$", "", str(g("CountyName") or "").strip()).title() or None,
                     "water": _num(g("TotalBaseWaterVolume")), "nonwater": _num(g("TotalBaseNonWaterVolume")),
                     "ff_version": str(g("FFVersion") or "").strip() or None})
@@ -356,13 +357,15 @@ def place_by_api(jobs: dict, path: str | None = None, locations: str | None = No
         return c, by, {"store": os.path.relpath(path, ROOT), "held": False}
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         d = json.load(fh)
-    pts = {f"{a:08d}": (y / 1e5, x / 1e5) for a, y, x in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [])
+    sc = float((d.get("meta") or {}).get("position_scale") or 1e5)        # the RRC stores' own unit: 10^5 unless they say
+    pts = {f"{a:08d}": (y / sc, x / sc) for a, y, x in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [])
            if a and a > 0 and y is not None and x is not None}
     more, more_read = {}, {"store": os.path.relpath(locations, ROOT), "held": os.path.exists(locations)}
     if more_read["held"]:
         with open(locations, encoding="utf-8") as fh:
             lo = json.load(fh)
-        more = {a: (y / 1e5, x / 1e5) for a, y, x in zip(lo.get("api") or [], lo.get("lat") or [], lo.get("lon") or [])
+        sl = float((lo.get("meta") or {}).get("position_scale") or 1e5)
+        more = {a: (y / sl, x / sl) for a, y, x in zip(lo.get("api") or [], lo.get("lat") or [], lo.get("lon") or [])
                 if a not in pts and y is not None and x is not None}
         more_read.update({"sha256": _sha(locations)[:16], "wells": len(more), "retrieved": (lo.get("meta") or {}).get("retrieved")})
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -386,7 +389,7 @@ def place_by_api(jobs: dict, path: str | None = None, locations: str | None = No
             c["rrc_location_outside_too"] += 1
             continue
         j["ff_lat"], j["ff_lon"] = j["lat"], j["lon"]
-        j["lat"], j["lon"] = round(p[0], 5), round(p[1], 5)
+        j["lat"], j["lon"] = round(p[0], PLACES), round(p[1], PLACES)
         j["placed_by"] = "rrc_api"
         c["placed_by_rrc_location"] += 1
         c[f"placed_from_{held_in}"] += 1
@@ -407,7 +410,7 @@ def build(zip_path: str, downloaded: str | None = None, rrc_points: str | None =
         got = _dt.datetime.fromtimestamp(os.path.getmtime(zip_path), _dt.timezone.utc).date().isoformat()
         got_from = "the download's file modification date"
     meta = {
-        "version": "fracfocus-tx-4",
+        "version": "fracfocus-tx-5",
         "credit": CREDIT,
         "source_url": SOURCE_URL,
         "source_of_record": {"file": os.path.relpath(zip_path, ROOT), "bytes": os.path.getsize(zip_path),
@@ -443,6 +446,10 @@ def build(zip_path: str, downloaded: str | None = None, rrc_points: str | None =
                            f"nearer of the two"),
         "datum_rule": ("positions in NAD83: NAD27 moved by pyproj's EPSG:4267 to 4269 transform; NAD83 and WGS84 taken as "
                        "filed (WGS84 within about 1-1.5 m of NAD83 in Texas)"),
+        "precision_rule": (f"each job's own point kept to {PLACES} decimals, as FracFocus gives it (a NAD27 point after its "
+                           f"move). Five, until round 8, step 73, put a Stanton job 0.03 m inside a 5-mile ring that its "
+                           f"own point lies 0.31 m outside. A job placed by API number carries the RRC store's own "
+                           f"precision: five decimals in surface_casing.json.gz and rrc_api_locations.json"),
         "sources_rule": ("FracFocus 4.0's WaterSource table: each category a disclosure names, in FracFocus's own words, "
                          "with its percent of the job's water, as filed; a list that does not total 100% is kept as filed"),
         "not_read": "operator, well name, the TVD, and the ingredient registry (suppliers, trade names and ingredients)",

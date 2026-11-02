@@ -102,7 +102,8 @@ def clause(no) -> str:
                 where = f"above the {names[lo]} percentile ({_cfs(p[lo])})"
             else:
                 where = "against the day's percentiles"
-        note = " (no 10th percentile for the date: too few years stand behind it, so 'much below normal' cannot be told apart)" if lt.get("p10_unpublished") else ""
+        note = (" (no 10th percentile for the date: too few years stand behind it, so 'much below normal' cannot be told apart)" if lt.get("p10_unpublished")
+                else " (no 90th percentile for the date: too few years stand behind it, so 'much above normal' cannot be told apart)" if lt.get("p90_unpublished") else "")
         bits.append(f"{lt['class']} for the date by USGS WaterWatch's classes{note} — {where}, the median for the date {_cfs(p['p50'])} ({ref})" if p.get("p50") is not None
                     else f"{lt['class']} for the date by USGS WaterWatch's classes{note} — {where} ({ref})")
     elif lt.get("why"):
@@ -122,6 +123,8 @@ def clause(no) -> str:
         bits.append(f"the water year since {_date(wy['from'])} ({wy['days_with_a_value']} of {wy['days_elapsed']} days with a value) averaged {_cfs(wy['mean_cfs'])}, "
                     f"lowest {_cfs(wy['low']['cfs'])} ({_date(wy['low']['date'])}) and highest {_cfs(wy['high']['cfs'])} ({_date(wy['high']['date'])})"
                     + (f", {_n(wy['zero_days'], 'day')} of no flow" if wy.get("zero_days") else ""))
+    p90_from = (s.get("percentile_series") or {}).get("p90_from")
     return (head + ": " + "; ".join(bits)
             + " — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel"
-            + f" (USGS daily values, read {rd}; day-of-year statistics computed from its approved daily means)")
+            + f" (USGS daily values, read {rd}; day-of-year statistics computed from its approved daily means over USGS's statistics period"
+            + (f", the 90th percentile {p90_from.replace('WaterServices, read', 'as WaterServices published it, read')}" if p90_from else "") + ")")

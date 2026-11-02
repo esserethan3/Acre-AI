@@ -44,6 +44,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
 from collections import Counter
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
@@ -52,6 +53,8 @@ BOTTOM, PLUG, CASING = "uumf-5r4y", "wfzn-9fje", "u9m4-xnh6"
 PAGE = 50_000
 UA = "ACRE AI (reading the Railroad Commission's open data)"
 TX = (25.5, 36.8, -106.9, -93.3)          # a bottom spot outside this box is a mapping error, counted and dropped
+SCALE = 100_000_000                       # lat and lon in degrees × 10^8: the eight decimals RRC publishes, kept whole
+                                          # (round 8, step 73; five, 10^5, until then, which put spots up to 0.7 m off)
 
 
 def soda(dataset: str, params: dict, tries: int = 5) -> list:
@@ -107,6 +110,22 @@ def _num(v):
         return None
 
 
+def _fixed(v) -> int | None:
+    """A coordinate as RRC publishes it, in units of 10^-8 degree, exactly: read from the decimal string itself, so no
+    binary rounding comes between RRC's digits and the store. A ninth decimal (none was published on 2026-11-02) is
+    rounded half to even."""
+    try:
+        return int(Decimal(str(v).strip()).scaleb(8).to_integral_value(ROUND_HALF_EVEN))
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+
+
+def _places(v) -> int:
+    """How many decimals RRC published for a coordinate."""
+    s = str(v or "").strip()
+    return len(s.split(".", 1)[1]) if "." in s else 0
+
+
 def build(out_path: str = OUT) -> dict:
     sha = hashlib.sha256()
     sources = {k: view_meta(k) for k in (BOTTOM, PLUG, CASING)}
@@ -128,10 +147,12 @@ def build(out_path: str = OUT) -> dict:
             c[a] = (int(r.get("n") or 0), int(r.get("toc") or 0), _num(r.get("deep")), _num(r.get("td")))
     cols = {"api": [], "lat": [], "lon": [], "w3": [], "csg": [], "toc": [], "td": []}
     seen, dup, outside, bad = set(), 0, 0, 0
+    places = {"lat": Counter(), "lon": Counter()}
     for r in bottoms:
         a = _api(r.get("api"))
         la, lo = _num(r.get("gis_lat83")), _num(r.get("gis_long83"))
-        if a is None or la is None or lo is None:
+        fla, flo = _fixed(r.get("gis_lat83")), _fixed(r.get("gis_long83"))
+        if a is None or la is None or lo is None or fla is None or flo is None:
             bad += 1
             continue
         if not (TX[0] <= la <= TX[1] and TX[2] <= lo <= TX[3]):
@@ -145,8 +166,10 @@ def build(out_path: str = OUT) -> dict:
         n, toc, _deep, td_c = c.get(a, (0, 0, None, None))
         td = max([x for x in (td_w3, td_c) if x], default=0)
         cols["api"].append(a)
-        cols["lat"].append(round(la * 1e5))
-        cols["lon"].append(round(lo * 1e5))
+        cols["lat"].append(fla)
+        cols["lon"].append(flo)
+        places["lat"][_places(r.get("gis_lat83"))] += 1
+        places["lon"][_places(r.get("gis_long83"))] += 1
         cols["w3"].append(w3)
         cols["csg"].append(min(n, 99))
         cols["toc"].append(min(toc, 99))
@@ -157,7 +180,7 @@ def build(out_path: str = OUT) -> dict:
     with_csg = sum(1 for k in cols["csg"] if k)
     neither = sum(1 for y, k in zip(cols["w3"], cols["csg"]) if not y and not k)
     meta = {
-        "version": "rrc-wellbores-1",
+        "version": "rrc-wellbores-2",
         "source": "Railroad Commission of Texas on the Texas Open Data Portal: RRC-Well Bottom Location, RRC-Wellbore Plugging (W-3), RRC-Wellbore Casing (G-1/W-2)",
         "datasets": {BOTTOM: sources[BOTTOM], PLUG: sources[PLUG], CASING: sources[CASING]},
         "retrieved": _dt.date.today().isoformat(),
@@ -172,9 +195,12 @@ def build(out_path: str = OUT) -> dict:
         "plug_records_not_mapped": sum(1 for a in p if a not in seen),
         "casing_records_not_mapped": sum(1 for a in c if a not in seen),
         "by_county_code": dict(Counter(f"{(a // 100000) if a > 0 else -a:03d}" for a in cols["api"]).most_common()),
+        "position_scale": SCALE,
+        "decimals_published": {k: {str(n): c for n, c in sorted(v.items(), reverse=True)} for k, v in places.items()},
         "layout": ("columns, one position per wellbore: api (8-digit, county code and well number; minus the county code "
                    "for a well mapped with no API number), lat and lon (NAD83 "
-                   "degrees × 100,000), w3 (year of the latest W-3 plugging record, 0 for none), csg (casing strings on the "
+                   "degrees × 100,000,000, position_scale: RRC's published decimals, up to eight, kept whole; "
+                   "decimals_published counts them), w3 (year of the latest W-3 plugging record, 0 for none), csg (casing strings on the "
                    "current G-1/W-2, capped at 99), toc (of those, strings with a top of cement recorded), td (total depth ft "
                    "as the W-3 or G-1/W-2 states it, 0 where neither does)"),
         "bottom_spot": ("RRC's GIS bottom spot: for a vertical well where it was drilled, for a directional or horizontal one "

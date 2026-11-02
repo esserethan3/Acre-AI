@@ -8854,12 +8854,12 @@ try:
     _gcn63 = False
 except FileNotFoundError:
     _gcn63 = True
-check(set(_t63) == {"1"} and _t63["1"]["10-01"] == {"p05": None, "p10": None, "p25": 1.0, "p50": 1.0, "p75": 3.0, "p95": None, "mean": 1.7, "years": 3}
+check(set(_t63) == {"1"} and _t63["1"]["10-01"] == {"p05": None, "p10": None, "p25": 1.0, "p50": 1.0, "p75": 3.0, "p90": None, "p95": None, "mean": 1.7, "years": 3}
       and _m63["1"] == {"series_at_site": 3, "series_kept": "A", "begin": 2001, "end": 2004, "approved_through": "2004-02-29"} and _b63 == _st63["meta"]["built"]
       and _bb63 and _st63["meta"]["sites"] == 1 and _st63["sites"]["1"]["kind"] == "stream" and _gcn63
       and _bud63.why_missing(os.path.join(_T63, "1.csv.gz"), 2030) == "39 daily means 1960-03-01 to 2020-02-01, 28 approved, 0 of them from water year 2030 on"
       and _bud63.why_missing(os.path.join(_T63, "none.csv.gz"), 2001) == "not fetched",
-      "doy_tables: the gauge conditions read the computed tables' six percentiles, the mean and the years (the 20th, 80th and 90th are not carried), the series and span and the date computed; "
+      "doy_tables: the gauge conditions read the computed tables' seven percentiles (the 90th since round 8, step 74; the 20th and 80th are not carried), the mean and the years, the series and span and the date computed; "
       "a statistics build with more than a tenth of its sites uncached fails and writes nothing, and without the computed store the conditions build fails")
 try:
     _bgc52._page(b"<html>Error report</html>")
@@ -11439,7 +11439,7 @@ if os.path.exists(_dlh):
     _gcrd = _gcm.get("retrieved") or "undated"
     _gckc = _gcd.clause("08166200")
     check(_gckc.startswith("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026 (provisional): normal for the date by USGS WaterWatch's classes — between the 25th (35 cfs) and 75th (113 cfs) percentiles, the median for the date 73 cfs (the percentiles of USGS's approved daily means for 29 October over 40 years); the 29 days to 29 October averaged 79.1 cfs against 64.5 cfs for the same dates' medians; 0 of 29 below the date's 10th percentile; the water year since 1 October 2026 (29 of 29 days with a value) averaged 79.1 cfs, lowest 30.5 cfs (18 October 2026) and highest 387 cfs (1 October 2026) — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel")
-          and _gckc.endswith(f"(USGS daily values, read {_gcrd}; day-of-year statistics computed from its approved daily means)")
+          and _gckc.endswith(f"(USGS daily values, read {_gcrd}; day-of-year statistics computed from its approved daily means over USGS's statistics period)")
           and _gcd.clause(next(x["no"] for x in _gcS if not x["latest"])).startswith("; no daily mean published at this gauge since the water year began on 1 October 2026 — its last daily value ")
           and "much below normal for the date by USGS WaterWatch's classes — below the 10th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("class") == "much below normal" and not x["latest"].get("below_p05")))
           and "much below normal for the date by USGS WaterWatch's classes — below the 5th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("below_p05")))
@@ -11458,6 +11458,51 @@ if os.path.exists(_dlh):
           and _bgc.classify(3.0, {"p25": 4.0, "p75": 8.0}) == {"p10_unpublished": True, "class": "below normal", "between": [None, "p25"]} and _bgc.classify(5.0, {"p25": 4.0, "p75": 8.0})["class"] == "normal"
           and _bgc.classify(5.0, {"p10": 2.0, "p75": 8.0})["class"] is None and "not both published" in _bgc.classify(5.0, {})["why"],
           "classify: WaterWatch's boundaries (under the 10th, to under the 25th, to the 75th, beyond), the 5th and 95th marked where passed, a day without a published 10th classed 'below normal' and marked, a day without the 25th or 75th unclassed")
+    # Round 8, step 74: WaterWatch's top class at the 90th, which the computed tables carry (WaterServices fills its own
+    # only when asked for every statistic, so round 7 read it as blank); WaterServices' own kept where they differ.
+    _gcday9 = {**_gcday, "p90": 12.0}
+    check([(_bgc.classify(v, _gcday9)["class"], _bgc.classify(v, _gcday9)["between"]) for v in (8.0, 8.01, 12.0, 12.01, 25.0)]
+          == [("normal", ["p25", "p75"]), ("above normal", ["p75", "p90"]), ("above normal", ["p75", "p90"]), ("much above normal", ["p90", None]), ("much above normal", ["p90", None])]
+          and _bgc.classify(25.0, _gcday9).get("above_p95") is True and "p90_unpublished" not in _bgc.classify(9.0, _gcday9)
+          and _bgc.classify(9.0, _gcday) == {"p90_unpublished": True, "class": "above normal", "between": ["p75", None]}
+          and [c[0] for c in _bgc.CLASSES] == ["much below normal", "below normal", "normal", "above normal", "much above normal"] and "p90" in _bgc.PCTS,
+          "classify, round 8: WaterWatch's top split at the 90th (above normal to it, much above normal beyond), and a day without a published 90th classed 'above normal' and marked")
+    import tempfile as _tf74
+    _d74 = _tf74.mkdtemp()
+    _kp74 = os.path.join(_d74, "usgs_waterservices_p90.json")
+    with open(_kp74, "w", encoding="utf-8") as _fh74:
+        json.dump({"meta": {"read": "2026-11-02"}, "sites": {"08088000": {"p90": {"04-06": 530.0, "04-07": 541.0}}}}, _fh74)
+    _t74, _m74, _ = _bgc.doy_tables(["08088000", "08158000"], kept_path=_kp74)
+    _t74c = _bgc.doy_tables(["08088000"], kept_path=None)[0]
+    check(_t74["08088000"]["04-06"]["p90"] == 530.0 and _t74["08088000"]["04-07"]["p90"] == 541.0 and _t74["08088000"]["01-01"]["p90"] is None
+          and _m74["08088000"]["p90_from"] == "WaterServices, read 2026-11-02" and "p90_from" not in _m74["08158000"]
+          and _t74["08158000"]["01-01"]["p90"] is not None and _t74c["08088000"]["04-06"]["p90"] == 531.0
+          and all(_t74c["08088000"][md][k] == _t74["08088000"][md][k] for md in _t74c["08088000"] for k in _bgc.PCTS if k != "p90"),
+          "  at a site the kept file holds, the 90th is WaterServices' table, as read, and the site says so; elsewhere, and for every other percentile, the computed one (08088000 on 6 April: 531 computed, 530 at WaterServices)")
+    _gc74 = os.path.join(_d74, "gauge_conditions.json.gz")
+    _pc74 = {"p05": 1.0, "p10": 2.0, "p25": 4.0, "p50": 6.0, "p75": 8.0, "p90": 12.0, "p95": 20.0}
+    def _l74(cfs, cls, between, **kw):
+        return {"date": "2026-11-01", "cfs": cfs, "approval": "P", "days_before_retrieval": 1, "percentiles": {**_pc74, **kw.pop("pct", {})},
+                "years_behind_the_day": 40, "class": cls, "between": between, **kw}
+    with _gz33.open(_gc74, "wt", encoding="utf-8") as _fh74:
+        json.dump({"meta": {"retrieved": "2026-11-02", "water_year_start": "2026-10-01"},
+                   "sites": [{"no": "1", "latest": _l74(30.0, "much above normal", ["p90", None], above_p95=True)},
+                             {"no": "2", "latest": _l74(15.0, "much above normal", ["p90", None]), "percentile_series": {"p90_from": "WaterServices, read 2026-11-02"}},
+                             {"no": "3", "latest": _l74(9.0, "above normal", ["p75", None], p90_unpublished=True, pct={"p90": None})},
+                             {"no": "4", "latest": _l74(10.0, "above normal", ["p75", "p90"])}]}, _fh74)
+    _gcd74 = (_gcd.PATH, _gcd._load)
+    _gcd.PATH = _gc74
+    _gcd.reload()
+    _c74 = {n: _gcd.clause(n) for n in "1234"}
+    _gcd.PATH = _gcd74[0]
+    _gcd.reload()
+    check("much above normal for the date by USGS WaterWatch's classes — above the 95th percentile (20 cfs)" in _c74["1"]
+          and "much above normal for the date by USGS WaterWatch's classes — above the 90th percentile (12 cfs)" in _c74["2"]
+          and _c74["2"].endswith("; day-of-year statistics computed from its approved daily means over USGS's statistics period, the 90th percentile as WaterServices published it, read 2026-11-02)")
+          and "above normal for the date by USGS WaterWatch's classes (no 90th percentile for the date: too few years stand behind it, so 'much above normal' cannot be told apart) — above the 75th percentile (8 cfs)" in _c74["3"]
+          and "above normal for the date by USGS WaterWatch's classes — between the 75th (8 cfs) and 90th (12 cfs) percentiles" in _c74["4"]
+          and all(_c74[n].endswith("over USGS's statistics period)") for n in "134"),
+          "  the clause: much above normal above the 90th (or the 95th, named where passed); above normal between the 75th and 90th; a day without a 90th says so; a kept 90th is credited to WaterServices with its date; every percentile said to be computed over USGS's period")
     def _gcf(no, ts, t, v, appr="Provisional", unit="ft^3/s", stat="00003"):
         return {"properties": {"monitoring_location_id": f"USGS-{no}", "time_series_id": ts, "time": t, "value": str(v), "approval_status": appr, "unit_of_measure": unit, "parameter_code": "00060", "statistic_id": stat, "qualifier": None}}
     _gcfold = _bgc.fold_daily([_gcf("1", "X", "2026-09-03", 3), _gcf("1", "X", "2026-09-01", 1, "Approved"), _gcf("1", "X", "2026-09-01", 1.5), _gcf("1", "X", "2026-09-02", 2), _gcf("1", "Y", "2026-09-04", 9), _gcf("2", "Q", "2026-09-01", 7), _gcf("2", "Q", "2026-09-02", 8, stat="00001")])
@@ -11471,7 +11516,7 @@ if os.path.exists(_dlh):
         _gcerr = True
     _gctab = {"09-21": {"p05": 0.5, "p10": 5.0, "p25": 10.0, "p50": 20.0, "p75": 40.0, "p95": 100.0, "mean": 25.0, "years": 30}}
     _gcsum = _bgc.summarise("1", {"dates": ["2025-10-01", "2026-09-20", "2026-09-21"], "cfs": [0.0, 3.0, 4.0], "approval": ["A", "P", "P"], "qualifier": [None, None, None]}, _gctab, "2026-09-22", "2025-10-01")
-    check(_gcerr and _gcsum["latest"] == {"date": "2026-09-21", "cfs": 4.0, "approval": "P", "days_before_retrieval": 1, "percentiles": {"p05": 0.5, "p10": 5.0, "p25": 10.0, "p50": 20.0, "p75": 40.0, "p95": 100.0}, "years_behind_the_day": 30, "class": "much below normal", "between": [None, "p10"]}
+    check(_gcerr and _gcsum["latest"] == {"date": "2026-09-21", "cfs": 4.0, "approval": "P", "days_before_retrieval": 1, "percentiles": {"p05": 0.5, "p10": 5.0, "p25": 10.0, "p50": 20.0, "p75": 40.0, "p90": None, "p95": 100.0}, "years_behind_the_day": 30, "class": "much below normal", "between": [None, "p10"]}
           and _gcsum["window"] == {"from": "2026-08-23", "to": "2026-09-21", "days_with_a_value": 2, "mean_cfs": 3.5, "typical_mean_of_daily_medians_cfs": 20.0, "days_below_p10": 1, "days_above_p90": 0, "days_compared": 1, "zero_days": 0,
                                    "low": {"cfs": 3.0, "date": "2026-09-20"}, "high": {"cfs": 4.0, "date": "2026-09-21"}, "provisional_days": 2}
           and _gcsum["water_year"] == {"from": "2025-10-01", "to": "2026-09-21", "days_with_a_value": 3, "days_elapsed": 356, "mean_cfs": 2.333, "zero_days": 1, "low": {"cfs": 0.0, "date": "2025-10-01"}, "high": {"cfs": 4.0, "date": "2026-09-21"}}
@@ -14826,7 +14871,7 @@ with open(os.path.join(_wtmp, "flow_stats.json"), "w", encoding="utf-8") as fh:
                         "09999999": {"kind": "stream", "name": "no stats", "days": 0, "p50_low_cfs": None}}}, fh)
 _fs.PATH = os.path.join(_wtmp, "flow_stats.json"); _fs.reload()
 _fsc = _fs.clause("08158000", "the gauge")
-check(_fsc == ("; over 1899–2026, 127 years behind a typical day, day-of-year discharge statistics computed from USGS's approved daily flows for the gauge say a normal year runs from a median of 41 cfs around August 15 to 357 cfs around January 1; "
+check(_fsc == ("; over 1899–2026 (USGS's statistics period), 127 years behind a typical day, day-of-year discharge statistics computed from USGS's approved daily flows for the gauge say a normal year runs from a median of 41 cfs around August 15 to 357 cfs around January 1; "
                "a dry year's typical day is 53 cfs (the median of the day-by-day tenth percentiles); on 1 day of the year the tenth percentile is zero, so a dry year can leave it dry; "
                "the lowest daily flow on record is no flow (1956) — a climatology over the record, not a forecast, not today's flow and not water available to this parcel"),
       f"the gauge clause reads the normal-year span with its days, the dry-year typical day, the dry days and the record low: {_fsc}")
@@ -25458,12 +25503,50 @@ check(_cbn == ["Coastal Bend Groundwater Conservation District"],
 print("oil and gas wellbores")
 import wellbores as _wlb                                                  # noqa: E402
 _wbm, _wbc = _wlb._load()
-check(_wbm.get("version") == "rrc-wellbores-1" and _wbm.get("wellbores") == len(_wbc["api"]) > 1_000_000
+check(_wbm.get("version") == "rrc-wellbores-2" and _wbm.get("wellbores") == len(_wbc["api"]) > 1_000_000
       and _wbm.get("with_no_api_number") == int((_wbc["api"] < 0).sum()) > 100_000,
       f"{len(_wbc['api']):,} mapped wellbores, {_wbm.get('with_no_api_number'):,} of them kept with no API number")
 check(_wbm.get("with_neither") == int(((_wbc["w3"] == 0) & (_wbc["csg"] == 0)).sum())
       and not (((_wbc["api"] < 0) & ((_wbc["w3"] > 0) | (_wbc["csg"] > 0))).any()),
       "  the record counts match the columns, and nothing joins to a well with no API number")
+# Round 8, step 73: RRC's own eight decimals kept, exactly, and every reader of the store taking its scale from the meta.
+import build_rrc_wellbores as _brw73                                      # noqa: E402
+_dp73 = (_wbm.get("decimals_published") or {}).get("lat") or {}
+check(_wbm.get("position_scale") == 100_000_000 and _wbc["lat_deg"].dtype.name == "float64" and _wbc["lon_deg"].dtype.name == "float64"
+      and sum(_dp73.values()) == _wbm.get("wellbores") and max(int(k) for k in _dp73) == 8
+      and _brw73._fixed("36.18061157") == 3618061157 and _brw73._fixed("-101.3577973") == -10135779730 and _brw73._fixed("31.5") == 3150000000
+      and _brw73._fixed(" -102.76333412 ") == -10276333412 and _brw73._fixed("36.180611575") == 3618061158 and _brw73._fixed("36.180611565") == 3618061156
+      and _brw73._fixed(None) is None and _brw73._fixed("") is None and _brw73._fixed("n/a") is None
+      and _brw73._places("36.18061157") == 8 and _brw73._places("-101.3577973") == 7 and _brw73._places("31") == 0,
+      f"  the store keeps RRC's published decimals ({dict(sorted(_dp73.items(), reverse=True))} by count for latitude), read from the decimal string itself, a ninth rounded half to even, and the reader holds them as float64")
+import tempfile as _tf73, gzip as _gz73                                   # noqa: E402
+from pyproj import Geod as _Geod73                                        # noqa: E402
+_g73 = _Geod73(ellps="GRS80")
+_r73 = 2 * 1609.344
+_in73 = _g73.fwd(-102.0, 31.0, 90.0, _r73 - 0.05)                          # 5 cm inside the 2-mile ring, and 5 cm outside
+_out73 = _g73.fwd(-102.0, 31.0, 90.0, _r73 + 0.05)
+_d73 = _tf73.mkdtemp()
+_wp73 = os.path.join(_d73, "rrc_wellbores.json.gz")
+with _gz73.open(_wp73, "wt", encoding="utf-8") as _fh73:
+    json.dump({"meta": {"version": "rrc-wellbores-2", "position_scale": 100_000_000},
+               "api": [10100001, 10100002], "lat": [round(_in73[1] * 1e8), round(_out73[1] * 1e8)], "lon": [round(_in73[0] * 1e8), round(_out73[0] * 1e8)],
+               "w3": [0, 0], "csg": [0, 0], "toc": [0, 0], "td": [0, 0]}, _fh73)
+_wp0 = _wlb.PATH
+_wlb.PATH = _wp73
+_wlb.reload()
+_hit73 = _wlb.within(31.0, -102.0, _r73)
+_wlb.PATH = _wp0
+_wlb.reload()
+import build_surface_casing as _bsc73, build_rrc_api_locations as _bral73, build_protection_depths as _bpd73   # noqa: E402
+_sc0, _pd0 = _bsc73.WELLBORES, (_bpd73.CASING, _bpd73.WELLBORES)
+_bsc73.WELLBORES, _bpd73.CASING, _bpd73.WELLBORES = _wp73, os.path.join(_d73, "no_casing.json.gz"), _wp73
+_bot73, _pos73 = _bsc73._bottoms(), _bpd73.positions()[1]
+_bsc73.WELLBORES, (_bpd73.CASING, _bpd73.WELLBORES) = _sc0, _pd0
+_bs73 = _bral73.bottom_spots({"10100001"}, path=_wp73)
+check(_hit73 is not None and len(_hit73[0]) == 1 and abs(_hit73[1][0] - (_r73 - 0.05)) < 0.002
+      and _bot73[10100001] == (round(_in73[1] * 1e8) / 1e8, round(_in73[0] * 1e8) / 1e8) and _pos73["10100001"] == _bot73[10100001]
+      and _bs73["10100001"] == _bot73[10100001],
+      "  with RRC's eight decimals a spot 5 cm inside a ring counts and one 5 cm outside does not; the casing, location and protection-depth builders read the store's scale too")
 _wbr = _wlb.rings(31.90, -102.30)
 check(_wbr and _wbr["outer"]["n"] >= _wbr["inner"]["n"] > 0
       and _wbr["outer"]["neither"] <= _wbr["outer"]["n"] and _wbr["nearest"]["m"] < 0.5 * 1609.344,
@@ -26043,6 +26126,9 @@ check(_ffj["4238912346"]["water_gal"] is None and _ffm["jobs_with_water"] == 5,
 check(_ffj["4238912346"]["lat"] != 31.85 and abs(_ffj["4238912346"]["lat"] - 31.85) < 0.001
       and abs(_ffj["4238912346"]["lon"] + 103.95) < 0.001,
       f"  a NAD27 point is moved to NAD83 ({_ffj['4238912346']['lat']}, {_ffj['4238912346']['lon']}), by metres, not miles")
+check(round(_ffj["4238912346"]["lat"], 8) == _ffj["4238912346"]["lat"] and round(_ffj["4238912346"]["lat"], 5) != _ffj["4238912346"]["lat"]
+      and round(_ffj["4238912346"]["lon"], 5) != _ffj["4238912346"]["lon"] and _bff.PLACES == 8,
+      "  and kept to eight decimals, not five (round 8, step 73)")
 check(_ffj["4238912347"]["off_county_mi"] > 1 and _ffm["placement"].get("outside_by_more_than_a_mile") == 1
       and _ffj["4238912345"]["off_county_mi"] == 0.0,
       f"  a job filed as Reeves, its API number coding Reeves, with its point in Ector is kept and flagged, "
@@ -26193,7 +26279,7 @@ check(_fffr.get("basis") == "source states" and "5 days a week" in (_fffr.get("b
       "the store is declared with FracFocus's own cadence, so its absence reads MISSING rather than nothing")
 if os.path.exists(_ffpath):
     _ffrm = _ffr.meta()
-    check(_ffrm.get("version") == "fracfocus-tx-4" and _re.fullmatch(r"[0-9a-f]{64}", (_ffrm.get("source_of_record") or {}).get("sha256") or "")
+    check(_ffrm.get("version") == "fracfocus-tx-5" and _re.fullmatch(r"[0-9a-f]{64}", (_ffrm.get("source_of_record") or {}).get("sha256") or "")
           and "FracFocus" in (_ffrm.get("credit") or ""),
           f"  and the store built from the real download carries its source of record ({(_ffrm.get('counts') or {}).get('jobs')} jobs)")
 else:

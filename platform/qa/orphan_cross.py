@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import county_shapes
 from build_tx_map import FIPS_NAME
 d = json.load(gzip.open(os.path.join(ROOT, "data/water/orphan_wells.json.gz")))
+_os = float((d.get("meta") or {}).get("position_scale") or 1e5)   # the orphan store's own unit (10^5 unless it says)
 shapes = county_shapes.shapes()
 key = lambda s: "".join(ch for ch in s.upper() if ch.isalpha())
 names = {key(n): n for n in shapes}
@@ -24,7 +25,7 @@ for a, la, lo, cty in zip(d["api"], d["lat"], d["lon"], d["county"]):
         mism += 1
     if la is None or n is None:
         continue
-    m = county_shapes.distance_m(n, lo / 1e5, la / 1e5)
+    m = county_shapes.distance_m(n, lo / _os, la / _os)
     if m > 1609.344:
         outside["more than a mile outside the listed county"] += 1
         far.append((round(m / 1609.344, 1), a[:3], n))

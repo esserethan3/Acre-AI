@@ -166,9 +166,10 @@ def positions() -> tuple[dict, dict]:
     if os.path.exists(WELLBORES):
         with gzip.open(WELLBORES, "rt", encoding="utf-8") as fh:
             w = json.load(fh)
+        s = float((w.get("meta") or {}).get("position_scale") or 1e5)    # 10^8 since round 8, step 73; 10^5 before
         for a, la, lo in zip(w["api"], w["lat"], w["lon"]):
             if a and a > 0:
-                bottom.setdefault(f"{int(a):08d}", (la / 1e5, lo / 1e5))
+                bottom.setdefault(f"{int(a):08d}", (la / s, lo / s))
     return surface, bottom
 
 

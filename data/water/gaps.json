@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-01",
+  "built": "2026-11-02",
   "datasets": 137,
   "by_state": {
    "NOT_APPLICABLE": 52,
@@ -9,7 +9,7 @@
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 142,
+  "stores_on_disk": 143,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -37,7 +37,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-10-31",
+   "inventory_built": "2026-11-01",
    "stores": [],
    "overlays": [
     "districts",
@@ -260,7 +260,7 @@
    "label": "driller-report wells with a level, test or strata record",
    "store": "sdr_tech.json",
    "counties": 254,
-   "records": 713663,
+   "records": 713820,
    "state": "COMPLETE",
    "gap": null,
    "why": "submitted drillers reports in all 254",
@@ -686,7 +686,7 @@
    "label": "TCEQ outfalls",
    "store": "outfalls.json",
    "counties": 215,
-   "records": 4626,
+   "records": 4650,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger",
@@ -707,8 +707,8 @@
    "key": "dmr_outfalls",
    "label": "outfalls with FY reported flow",
    "store": "dmr_flows.json via outfalls",
-   "counties": 203,
-   "records": 3165,
+   "counties": 202,
+   "records": 3163,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "discharge monitoring reports follow the outfalls that exist",
@@ -727,7 +727,7 @@
    "label": "outfalls with a design flow",
    "store": "npdes_permits.json via outfalls",
    "counties": 213,
-   "records": 3798,
+   "records": 3801,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a permitted flow limit exists on the outfalls that have one",
@@ -1004,10 +1004,10 @@
    "label": "drillers' reports filed for oilfield water (TWDB ProposedUse Rig Supply or Fracking Supply, the digitised record from 2000)",
    "store": "oilfield_supply_wells.json.gz",
    "counties": 206,
-   "records": 40978,
+   "records": 40982,
    "state": "MEASURE",
    "gap": null,
-   "why": "40,978 drillers' reports in 206 counties say where water was sought for rigs and fracs (TWDB ProposedUse Rig Supply and Fracking Supply), 2000 on. The count is the finding \u2014 where oilfield water was drawn \u2014 not coverage: a county without one had no such well reported, and the digitised record begins in 2000. Rendered on the oilfield supply wells line (oilfieldsupply.py)",
+   "why": "40,982 drillers' reports in 206 counties say where water was sought for rigs and fracs (TWDB ProposedUse Rig Supply and Fracking Supply), 2000 on. The count is the finding \u2014 where oilfield water was drawn \u2014 not coverage: a county without one had no such well reported, and the digitised record begins in 2000. Rendered on the oilfield supply wells line (oilfieldsupply.py)",
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
@@ -1376,10 +1376,10 @@
    "label": "of those, reporting a day in the store's twelve-month window",
    "store": "texnet_injection.json.gz",
    "counties": 36,
-   "records": 833,
+   "records": 841,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "833 of them reported a day in the store's twelve-month window (October 2025 to September 2026), in 36 counties, 739 with a volume; a listed well not reporting is plugged, inactive, not yet injecting or late, which the line says of the nearest, and no report is never a zero",
+   "why": "841 of them reported a day in the store's twelve-month window (August 2025 to July 2026, the twelve months to the last that holds 95% of the month before's wells; round 8, step 72), in 36 counties, 741 with a volume; a listed well not reporting is plugged, inactive, not yet injecting or late, which the line says of the nearest, and no report is never a zero",
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
@@ -1536,7 +1536,7 @@
    "label": "RRC disposal wells",
    "store": "disposal_wells.json",
    "counties": 207,
-   "records": 48663,
+   "records": 48662,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "injection wells follow oil and gas activity; a county without production has none",
@@ -2254,7 +2254,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "ghcn_cocorahs_gauges",
@@ -2722,6 +2722,10 @@
   "usgs_statistics_periods.json": {
    "state": "NOT_APPLICABLE",
    "why": "USGS's statistics period for 564 Texas gauges and springs, as the legacy statistics service gave it on 2026-09-16 (build_usgs_statistics_periods.py from flow_stats.json; round 6, step 52): the first and last water year a site's day-of-year statistics stand on, which at a regulated river starts once the dam closed. No row reads it: build_gauges.py counts a gauge's annual means from the period's first water year, as the service did, because the Water Data Statistics API that replaces the service publishes no period. The gauges row reports what gauges.json holds.\n"
+  },
+  "usgs_waterservices_p90.json": {
+   "state": "NOT_APPLICABLE",
+   "why": "WaterServices' own daily 90th percentile at the two gauges (08088000, 08158860) where the one computed from USGS's daily values differs from it on a day, each a day at the edge of a gap the daily collection does not hold (platform/qa/usgs_p90_compare.py, read 2026-11-02; round 8, step 74). No row reads it directly: build_gauge_conditions.py takes the 90th from it at those two gauges, and the gauge_conditions row reports what that store holds.\n"
   },
   "usgs_doy_stats.json.gz": {
    "state": "NOT_APPLICABLE",

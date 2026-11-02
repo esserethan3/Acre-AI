@@ -2802,6 +2802,105 @@ October 2026. Only the first 18, to 2026-05-20, have had five months since, so t
 **Confirmed:** pending the next refresh pull request after this push. Plan reviews, at 13:31 UTC on 2026-11-02, should
 start no `tests` run.
 
+## Round 8, step 73: the sources' full precision (2026-11-02)
+
+**Why.** Three golden rows read one off their sources at a ring's edge, all from positions rounded to five decimals
+(about 1 m):
+- Pecos's nearest bottom spot read 0.79 mi, against RRC's 0.80. It lay 0.42 m across the rounding line.
+- Yoakum's 2-mile ring held 1,272, against RRC's 1,273. One bottom spot lay 0.06 m inside the ring.
+- Stanton's 5-mile ring held 539 frac jobs, against FracFocus's own 538. One job lay 0.03 m inside at five decimals
+  and 0.31 m outside at its own point.
+
+**The wellbore store** (`build_rrc_wellbores.py` → `rrc_wellbores.json.gz`, version 2):
+- Each bottom spot is kept as RRC publishes it, read from the decimal string itself with no binary rounding between.
+  It is stored in degrees × 10⁸ (`position_scale` in the meta); a ninth decimal, which none had, would round half to
+  even.
+- RRC publishes eight decimals for 1,239,692 of the 1,380,544 latitudes (89.8%), seven for 123,778, and fewer for the
+  rest. The store counts them (`decimals_published`).
+- Rebuilt 2026-11-02 from the same table versions as the runner's build of 11-01: no record changed. 1,017,434 API
+  wells keep the same five-decimal position, and 113 move by a rounding unit. The store grew from 13.0 MB to 17.7 MB.
+- Its readers take the scale from the meta, and 10⁵ where a store predates it:
+  - `wellbores.py`, now in float64 (float32 would round a Texas longitude to about 0.7 m again);
+  - the casing, API-location, protection-depth and orphan builders;
+  - the QA tools `orphan_datum_check.py`, `fracfocus_check.py` and `orphan_cross.py`.
+  The other position stores keep their own 10⁵ unit, and their readers take it the same way.
+
+**FracFocus** (`build_fracfocus.py` → `fracfocus_tx.json.gz`, version 5):
+- Each job's own point is kept to eight decimals (a NAD27 point after its move), rebuilt from the same download (sha256
+  `ce944d6e…`, downloaded 2026-10-29).
+- All 122,084 jobs are as before but for their positions. No position moved more than half a unit at the fifth decimal,
+  and 18 jobs' distance outside their county moved with the finer point.
+- A job placed by API number keeps its RRC store's precision: five decimals in the casing and API-location stores. The
+  store says so (`precision_rule`).
+
+**The golden rows.** Ten moved:
+- Pecos's nearest spot now reads 0.80 mi, Yoakum's 2-mile ring 1,273, and Stanton's 5-mile ring 538. Each agrees with
+  its source, and each fact is rewritten with a dated note, its recorded difference gone.
+- The wellbore rows at the eight parcels changed their read date only.
+
+Every stale row was re-read at source:
+- `wellbores_check.py`: 8 of 8 agree.
+- `swd_screen_check.py`: 8 of 8 agree.
+- `fracfocus_check.py`: every count and figure agrees at the seven parcels with jobs, and Kendall has none.
+- `orphan_golden_check.py`: Yoakum's and Reagan's rows agree.
+
+`goldenparcels.py --check`: 136 rows as checked by hand, none stale. No golden fact now carries a recorded difference.
+
+**Tests:**
+- The builder keeps RRC's digits exactly.
+- With eight decimals, a spot 5 cm inside a ring counts and one 5 cm outside does not.
+- The casing, location and protection-depth builders read the store's scale.
+- FracFocus's NAD27 point keeps eight decimals.
+
+## Round 8, step 74: the gauge conditions' top class (2026-11-02)
+
+**What WaterServices publishes.** Round 7 read WaterServices' daily 90th percentile as blank at every site. That is a
+quirk of the request:
+- Asked for `p90` by name, as the old conditions build asked for each percentile, the service returns the column
+  blank.
+- Asked for every statistic (`statTypeCd=all`), it fills it. Checked 2026-11-02 at six gauges both ways.
+
+**The comparison** (`platform/qa/usgs_p90_compare.py`, new). WaterServices' full daily statistics at the conditions'
+545 gauges, read 2026-11-02, ten sites a request. They are cached under `data/water/raw/waterservices_stats/`
+(git-ignored). Each site is paired with the series the computed store reproduces; eight have more than one.
+- *The 90th:* 179,289 figures equal and 5,067 one unit apart in the last place (a half at the rounding place). 18 stand
+  on one more approved year here, and 2 on one fewer. None is further apart.
+- *The 20th and 80th* match as closely: 777 and 938 at the last place, and nothing else beyond a year's difference.
+- *The six percentiles and the mean round 7 compared* match as they did then.
+- *By site:* the 90th matches at 543 of the 545. At 08088000 (6 April: 531 here, 530 at WaterServices) and 08158860
+  (27 July: 1.5 against 1.3), one day stands on one fewer year here. These are the same two gap-edge days round 7
+  found for every percentile.
+
+**The switch** (`build_gauge_conditions.py`):
+- WaterWatch's five classes: above normal from the 75th to the 90th, and much above normal beyond. A day with no 90th
+  (fewer than 9 years behind it) above the 75th is "above normal" and says so.
+- The 90th is the computed one at 543 gauges.
+- At the two others it is WaterServices' own, as read: `data/water/usgs_waterservices_p90.json`, written by the
+  comparison's `--keep`, 15.5 KB. Each site says so (`p90_from`), and the line credits WaterServices with the date.
+  Nothing on the refresh schedule calls WaterServices; the comparison is run by hand while the service answers.
+- The window counts its days above the 90th as well as below the 10th.
+- Rebuilt 2026-11-02 from a fresh daily pull. 510 gauges are classed: 40 much below normal, 93 below, 318 normal, 40
+  above and 19 much above. The four classes before would have put 59 in "above normal". Three latest days have no 90th,
+  and six are above the 95th. The window holds 792 days above the 90th and 1,147 below the 10th, of 14,237 compared.
+
+**The labels.**
+- The conditions clause cites "day-of-year statistics computed from its approved daily means over USGS's statistics
+  period", adding "the 90th percentile as WaterServices published it, read 2026-11-02" at the two gauges.
+- The flow-statistics clause says its span is USGS's statistics period.
+- The store's meta says the same.
+
+**Tests:**
+- WaterWatch's top split, and a day without a 90th.
+- The kept table at a listed site against the computed one elsewhere.
+- The clause's words for each case.
+
+**Bookkeeping.**
+- The new store has its freshness (one-off), gaps, data-rights and site-fields entries.
+- RUN.md, the QA README and the coverage page are updated.
+- The frozen conditions copy that the ETL suite pins is unchanged.
+
+**Done.** The gauge conditions need WaterServices at two gauges only, recorded with the date read.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -2827,13 +2926,15 @@ start no `tests` run.
   bracs's re-runs on their fixes, and #8, which the earthquake run of 11-02 rebuilds; and the weekly merge task's first
   batch of its own (Monday 2026-11-02, confirmed by the Tuesday check-in). TexNet's window is settled (round 8, step
   72, above).
-- **Distances on the ellipsoid**: done in round 7, step 62 (above). Left for Ethan: keeping the sources' eight digits
-  in the FracFocus and RRC wellbore stores, which would settle the three golden rows that read one off their sources at
-  a ring's edge. FracFocus's costs nothing at its next build; the wellbore store's changes its unit for six modules.
+- **Distances on the ellipsoid**: done in round 7, step 62 (above). The sources' eight digits are kept in the FracFocus
+  and RRC wellbore stores since round 8, step 73 (above), which settled the three golden rows that read one off their
+  sources at a ring's edge. The casing, API-location, orphan and protection-depth stores keep five decimals; their
+  readers take each store's own scale.
 - **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31; the reply is due 2026-11-17. A list goes in
   with `import_reclaimed_auth.py`; the volume reports and production facilities, if sent, are read by hand first.
-- **USGS's statistics service**: done in round 7, step 63 (above). Nothing calls WaterServices. Left for Ethan: whether
-  the gauge conditions use the computed 90th percentile for WaterWatch's top class.
+- **USGS's statistics service**: done in round 7, step 63 (above). The gauge conditions assign WaterWatch's top class
+  from the computed 90th since round 8, step 74 (above), with WaterServices' own 90th, as read on 2026-11-02, at the two
+  gauges where they differ. Nothing on the schedule calls WaterServices; the comparison is run by hand while it answers.
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
   dates are built, and says so in its own not-held line.
 

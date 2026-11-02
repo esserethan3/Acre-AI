@@ -79,5 +79,5 @@ def clause(no, what: str = "the gauge") -> str:
         yr = f" ({s['record_min_year']})" if s.get("record_min_year") else ""
         bits.append(f"the lowest daily flow on record is {_cfs(s['record_min_cfs'])}{yr}")
     yrs = f", {s['years_typical']} years behind a typical day" if s.get("years_typical") else ""
-    return (f"; over {span}{yrs}, day-of-year discharge statistics computed from USGS's approved daily flows for {what} say " + "; ".join(bits)
+    return (f"; over {span} (USGS's statistics period){yrs}, day-of-year discharge statistics computed from USGS's approved daily flows for {what} say " + "; ".join(bits)
             + " — a climatology over the record, not a forecast, not today's flow and not water available to this parcel")

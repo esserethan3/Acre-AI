@@ -2974,6 +2974,32 @@ two sources at a time, with strace. At this commit seven had finished:
   fetchers write nowhere under `data/water/raw` would have failed the same way on the runner, so this went in before
   the push.
 
+- *RRC passed* (12.6 min): its nine builders read 13 tracked files and 54 they downloaded themselves, and no
+  git-ignored input. *TCEQ's quality stores passed.*
+- *Rulebooks failed* the same way as SDR, before that fix.
+- *Levels failed upstream:* Water Data for Texas answered 503 for one reservoir series (Graham). The reservoir builder
+  stops and keeps its store, as built to, so the run ended before the inputs check. It is re-run below.
+- *Climate failed on a real gap, the kind this step is for.* The ten climate divisions' names come from
+  `data/water/raw/nclimdiv/texas_divisions.json`: the Texas rows of NCEI's climate-division shapefile table. That file
+  is git-ignored, and no builder fetched it. Without it the builder carried on and named no division.
+  - The build of 2026-09-22 named all ten.
+  - The runner's refresh of 2026-11-01 (383bffaf, merged in the first batch) named none, and the committed store still
+    names none.
+  - `build_nclimdiv_county.py` now fetches the table where the file is absent: NCEI's 35.5 MB zip, under the network
+    rule, keeping the ten Texas rows and no geometry. The names come back as they were, from HIGH PLAINS to LOWER
+    VALLEY.
+
+**The first gwdb run on the runner** (run 25, dispatched 03:57 UTC after the workflow merged into `main` as #29):
+- It built the four tables in 70 s: 143,291 wells, 2,395,671 levels, 2,911,371 quality results and 7,863 well tests.
+- It rebuilt the coverage's GWDB rows: 143,291 wells, and 58,655 with chemistry, in all 254 counties.
+- Then the inputs check failed it, on "module: pandas" at `build_gwdb.py`. That was the hook's error, not the builder's:
+  - pyarrow's compiled code imports pandas lazily, and leaves no Python frame of its own;
+  - so the finder pinned the import on the builder line that called pyarrow;
+  - no builder imports pandas.
+- The finder now counts a missing module only where its line imports it. The test holds both cases, and a builder
+  that writes parquet through pyarrow.
+- The run failed before saving the cache. Its failure step opened issue #30, which stays open until a gwdb run passes.
+
 The table follows when the run ends.
 
 **GWDB on the runner** (`refresh.sh`'s `gwdb` source; the workflow's part, `.github/workflows/oilfield-refresh.yml`, goes into

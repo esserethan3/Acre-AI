@@ -27394,6 +27394,54 @@ _bwc75.carry_absent(_t75, _nn75, os.path.join(_T75, "cov.json"), {"gwdb_wells": 
 check(_t75["Travis"]["gwdb_wells"] == 3 and _nn75["gwdb_wells"].startswith(_bwc75.CARRIED_NOTE + " 2026-11-08, whose rows were counted from")
       and "Sun, 08 Nov 2026" in _nn75["gwdb_wells"],
       "the county coverage's carried GWDB rows name the table the carried build counted them from")
+# A compiled library's own optional import has no Python frame of its own and was pinned on the builder line that called
+# the library: pyarrow's of pandas failed the first gwdb run on the runner. Only a line that imports the module counts.
+_spa75 = _ilu65.spec_from_file_location("refresh_audit_hook", os.path.join(_REPO, "platform", "refresh_audit", "sitecustomize.py"))
+_ha75 = _ilu65.module_from_spec(_spa75)
+_spa75.loader.exec_module(_ha75)
+with open(os.path.join(_T75, "lines.py"), "w", encoding="utf-8") as _fh:
+    _fh.write("import pandas as pd\nt = pa.table(cols, schema=schema)\nfrom pandas.api import types\nm = importlib.import_module(name)\n"
+              "import numpy, pandasql\n")
+_lp75 = os.path.join(_T75, "lines.py")
+check(_ha75._imports(_lp75, 1, "pandas") and not _ha75._imports(_lp75, 2, "pandas") and _ha75._imports(_lp75, 3, "pandas.api")
+      and _ha75._imports(_lp75, 4, "anything") and not _ha75._imports(_lp75, 5, "pandas"),
+      "the audit counts a missing module against the repository only where the line imports it: not pyarrow's own lazy "
+      "import of pandas, which no line of the builder makes")
+with open(os.path.join(_T75, "build_pa.py"), "w", encoding="utf-8") as _fh:
+    _fh.write("import pyarrow as pa\nimport pyarrow.parquet as pq\n"
+              "pq.write_table(pa.table({'a': pa.array([1, 2], type=pa.int64())}, schema=pa.schema([('a', pa.int64())])), 'x.parquet')\n")
+open(_log75, "w").close()
+_run75c = _sp75.run([sys.executable, "build_pa.py"], cwd=_T75, env=_env75, capture_output=True, text=True)
+_b75c = _ri75.summarize(_ri75.read_log(_log75), root=_T75)
+check(_run75c.returncode == 0 and not _b75c["required_missing"]
+      and [m["path"] for m in (_b75c["builders"].get("build_pa.py") or {}).get("made") or []] == []
+      and "x.parquet" in ((_b75c["builders"].get("build_pa.py") or {}).get("wrote") or []),
+      f"  and a builder writing parquet through pyarrow lacks nothing, and its table is recorded as written ({_run75c.stderr[-200:]})")
+# The climate divisions' names, fetched where the run lacks them (the runner's refresh of 2026-11-01 named none of ten)
+import build_nclimdiv_county as _bnc75, io as _io75, zipfile as _zf75, shapefile as _shp75   # noqa: E402
+_dbf75, _shx75, _shpb75 = _io75.BytesIO(), _io75.BytesIO(), _io75.BytesIO()
+_wr75 = _shp75.Writer(shp=_shpb75, shx=_shx75, dbf=_dbf75, shapeType=_shp75.NULL)
+for _f in (("STATE", "C", 20), ("STATE_CODE", "N", 3), ("CLIMDIV", "N", 5), ("NAME", "C", 40)):
+    _wr75.field(*_f)
+for _i, _n in enumerate(["HIGH PLAINS", "LOW ROLLING PLAINS", "NORTH CENTRAL", "EAST TEXAS", "TRANS PECOS", "EDWARDS PLATEAU",
+                         "SOUTH CENTRAL", "UPPER COAST", "SOUTHERN", "LOWER VALLEY"], start=1):
+    _wr75.null(); _wr75.record("Texas", 41, 4100 + _i, _n)
+_wr75.null(); _wr75.record("Oklahoma", 34, 3401, "PANHANDLE")
+_wr75.close()
+_zb75 = _io75.BytesIO()
+with _zf75.ZipFile(_zb75, "w") as _z:
+    _z.writestr("GIS.OFFICIAL_CLIM_DIVISIONS.dbf", _dbf75.getvalue())
+_get_was75 = _bnc75._get
+_bnc75._get = lambda url, timeout=120: _zb75.getvalue()
+try:
+    _dn75 = _bnc75.fetch_division_names(os.path.join(_T75, "raw", "texas_divisions.json"), log=lambda *_: None)
+finally:
+    _bnc75._get = _get_was75
+_dr75 = json.load(open(os.path.join(_T75, "raw", "texas_divisions.json"), encoding="utf-8"))
+check([d["CLIMDIV"] for d in _dr75["divisions"]] == [str(4100 + i) for i in range(1, 11)] and _dr75["divisions"][8]["NAME"] == "SOUTHERN"
+      and _dr75["source"] == _bnc75.DIVISIONS_ZIP_URL and _dr75["member"].endswith(".dbf"),
+      "the climate divisions' names are read from NCEI's own shapefile table where the run lacks them, Texas's ten and "
+      "nothing else (the runner's refresh of 2026-11-01 named none of them)")
 _shutil.rmtree(_T75, ignore_errors=True)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

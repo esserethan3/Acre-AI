@@ -81,6 +81,7 @@ DIVISION_ELEMENTS = {
 }
 COUNTY_TO_DIVISIONS_URL = BASE_URL + "county-to-climdivs.txt"
 DIVISION_NAMES_FILE = "texas_divisions.json"    # the Texas rows of the attribute table of NCEI's CONUS_CLIMATE_DIVISIONS shapefile, saved beside the raw files
+DIVISIONS_ZIP_URL = BASE_URL + "CONUS_CLIMATE_DIVISIONS.shp.zip"   # that shapefile, 35.5 MB; its attribute table is 54 KB of it
 SPI_DRY_AT = -1.0                                # McKee's 'moderately dry' boundary — spells and shares for an SPI count from here
 SPI_CLASSES = [(-2.0, "extremely dry"), (-1.5, "severely dry"), (-1.0, "moderately dry"), (1.0, "near normal"), (1.5, "moderately wet"), (2.0, "very wet")]
 SPI_CLASSES_SOURCE = "McKee, Doesken and Kleist (1993), the classes NDMC and NCEI's drought monitoring use; NCEI's readme gives no class table for the SPI"
@@ -112,6 +113,35 @@ def _get(url: str, timeout: int = 120) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "acre-ai water/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
+
+
+def fetch_division_names(path: str, log=print) -> dict:
+    """The Texas rows (CLIMDIV, NAME) of the attribute table of NCEI's CONUS_CLIMATE_DIVISIONS shapefile, from the zip in
+    the same directory, saved at path beside the raw files; no geometry is kept. Nothing else put the file there: the
+    refresh of 2026-11-01 on GitHub's runner, whose checkout has no raw files, named none of the ten divisions (round 8,
+    step 75), where the build of 2026-09-22 had named all ten."""
+    import io
+    import zipfile
+    import shapefile                                                     # pyshp, in requirements.txt
+    data = netrule.retry(lambda: _get(DIVISIONS_ZIP_URL, timeout=300), "NCEI's climate-division shapefile")
+    z = zipfile.ZipFile(io.BytesIO(data))
+    member = next(n for n in z.namelist() if n.lower().endswith(".dbf"))
+    r = shapefile.Reader(dbf=io.BytesIO(z.read(member)))
+    fields = [f[0] for f in r.fields[1:]]
+    rows = [dict(zip(fields, rec)) for rec in r.records()]
+    tx = sorted(({"CLIMDIV": str(x["CLIMDIV"]), "NAME": str(x.get("NAME") or "").strip()} for x in rows
+                 if str(x.get("STATE_CODE")) == "41"), key=lambda x: x["CLIMDIV"])
+    if len(tx) != 10 or not all(x["NAME"] for x in tx):
+        raise RuntimeError(f"NCEI's climate-division table names {sum(1 for x in tx if x['NAME'])} of {len(tx)} Texas "
+                           "divisions, not all ten; nothing is written")
+    rec = {"source": DIVISIONS_ZIP_URL, "member": member, "read": dt.date.today().isoformat(), "zip_bytes": len(data),
+           "member_crc32": f"{z.getinfo(member).CRC:08x}", "divisions": tx}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(rec, fh, indent=1)
+    os.replace(path + ".tmp", path)
+    log(f"division names: {len(tx)} Texas divisions from {member} in {DIVISIONS_ZIP_URL} ({len(data):,} bytes)")
+    return rec
 
 
 def latest_files(html: str) -> dict[str, dict]:
@@ -342,6 +372,8 @@ def build(download: bool = True, log=print) -> tuple[dict, dict]:
     county_division = county_to_divisions(c2d_text)
     names_path = os.path.join(RAW, DIVISION_NAMES_FILE)
     div_names: dict[str, str] = {}
+    if not os.path.exists(names_path) and download:
+        fetch_division_names(names_path, log)
     if os.path.exists(names_path):
         with open(names_path, encoding="utf-8") as fh:
             for r in json.load(fh).get("divisions", []):

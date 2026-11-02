@@ -174,7 +174,10 @@ class _ParquetFinder:
 
 class _MissingModule:
     """Last on sys.meta_path, so it is asked only when every finder before it found nothing. It asks any finder added
-    after it, and logs the module only if none finds it and the import came from the repository's own code."""
+    after it, and logs the module only if none finds it and the import came from the repository's own code: the
+    nearest Python frame is under the repository AND its line imports the module. A compiled library's own optional
+    import (pyarrow's of pandas, from Cython) leaves no frame of its own, so without the second test it was pinned on the
+    builder line that called the library, and failed the first gwdb run on the runner (round 8, step 75)."""
 
     def find_spec(self, name, path=None, target=None):
         try:
@@ -187,11 +190,21 @@ class _MissingModule:
             while fr is not None and ("importlib" in fr.f_code.co_filename or fr.f_code.co_filename.startswith("<")):
                 fr = fr.f_back
             fn = os.path.abspath(fr.f_code.co_filename) if fr is not None else ""
-            if fn.startswith(_ROOT + os.sep) and "refresh_audit" not in fn:
+            if fn.startswith(_ROOT + os.sep) and "refresh_audit" not in fn and _imports(fn, fr.f_lineno, name):
                 _w({"ev": "import", "module": name, "found": False, "from": os.path.relpath(fn, _ROOT)})
         except Exception:                               # noqa: BLE001
             pass
         return None
+
+
+def _imports(path: str, line_no: int, name: str) -> bool:
+    """Whether the source line imports the module by name: `import x`, `from x import`, or import_module/__import__."""
+    import linecache
+    import re
+    line = linecache.getline(path, line_no)
+    top = re.escape(name.split(".")[0])
+    return bool(re.search(rf"\b(import|from)\s+[\w., ]*\b{top}\b", line) or "import_module(" in line
+                or "__import__(" in line)
 
 
 _chain()

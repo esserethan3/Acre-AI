@@ -51,6 +51,7 @@ import urllib.parse
 import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
+from positions import SCALE, Tally, keep  # noqa: E402  (round 9, step 80: the source's published precision)
 from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -213,6 +214,7 @@ def build(out_path: str = OUT) -> dict:
     pts, layer_count = surface_points(sha)
     bottoms = _bottoms()
     cols = {"api": [], "lat": [], "lon": [], "shoe": [], "year": [], "surface_point": []}
+    tally = Tally()
     dropped, unlocated = Counter(), 0
     for a, strings in sorted(by.items()):
         year = max(int(y) for y in (str(r.get("completion_date") or "")[:4] for r in strings) if y.isdigit())
@@ -231,14 +233,17 @@ def build(out_path: str = OUT) -> dict:
             unlocated += 1
             continue
         cols["api"].append(a)
-        cols["lat"].append(round(la * 1e5))
-        cols["lon"].append(round(lo * 1e5))
+        cols["lat"].append(round(keep(la) * SCALE))
+        cols["lon"].append(round(keep(lo) * SCALE))
+        tally.add(la, lo)
         cols["shoe"].append(int(round(_num(s0["csg_depth"]))))
         cols["year"].append(year)
         cols["surface_point"].append(sp)
     n = len(cols["api"])
     meta = {
-        "version": "surface-casing-1",
+        "version": "surface-casing-2",
+        "position_scale": SCALE,
+        "decimals_published": tally.meta(),
         "source": ("Railroad Commission of Texas: RRC-Wellbore Casing on the Texas Open Data Portal; Horiz/Dir Surface "
                    "Locations of the RRC GIS viewer's public map service; RRC-Well Bottom Location for vertical wells"),
         "datasets": {CASING: src, "rrc_gis_layer_9": {"url": LAYER, "features": layer_count}},
@@ -258,7 +263,7 @@ def build(out_path: str = OUT) -> dict:
                       f"with cement topping out more than {TOC_SURFACE_FT} ft down, and sits above total depth and no deeper "
                       f"than {MAX_SHOE_FT:,} ft"),
         "layout": ("columns, one position per well: api (8-digit, county code and well number), lat and lon (NAD83 degrees "
-                   "× 100,000 — the surface hole for a horizontal or directional well, the bottom spot for a vertical one), "
+                   "× position_scale, 10^8 since round 9, step 80: every decimal the source gives, up to eight — the surface hole for a horizontal or directional well, the bottom spot for a vertical one), "
                    "shoe (ft, as reported), year (completion), surface_point (1 from layer 9, 0 from the bottom spot)"),
         "is_not": ("a depth an operator reported for one well: not a Groundwater Advisory Unit protection depth, not the base of "
                    "fresh water, not a measurement of the aquifer. No operator or lease is read"),

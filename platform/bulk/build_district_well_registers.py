@@ -92,6 +92,9 @@ import urllib.request
 from collections import Counter
 from statistics import median
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import keep as keep_place  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 OUT = os.path.join(ROOT, "data", "water", "district_well_registers.json.gz")
@@ -380,8 +383,8 @@ def mpgcd(spec: dict) -> tuple[list[dict], dict]:
 
         r = {"district": spec["district"], "kind": "registered well",
              "state_well_number": swn, "state_grid_cell": a.get("StateGridCell") or None,
-             "lat": round(g["y"], 6) if g.get("y") is not None else _num(a.get("Latitude")),
-             "lon": round(g["x"], 6) if g.get("x") is not None else _num(a.get("Longitude")),
+             "lat": keep_place(g["y"]) if g.get("y") is not None else _num(a.get("Latitude")),
+             "lon": keep_place(g["x"]) if g.get("x") is not None else _num(a.get("Longitude")),
              "county": counties.get(a["CountyId"]) if a.get("CountyId") is not None else None,
              "aquifer": _code("Aquifer", learned["Aquifer"]), "use": _code("WellUse", use_map), "exempt": _code("Exempt", exempt_map),
              "status": _code("WellStatus", learned["WellStatus"]), "well_type": (use_words.get(a["Id"]) or {}).get("WellType"),
@@ -423,8 +426,8 @@ def prairielands(spec: dict) -> tuple[list[dict], dict]:
         test = (a.get("Construc") or "").strip()
         rows.append({"district": spec["district"], "kind": "registered well (consultant-published subset)",
                      "state_well_number": swn, "state_grid_cell": a.get("StateGri") or None,
-                     "lat": round(g["y"], 6) if g.get("y") is not None else _num(a.get("Latitude")),
-                     "lon": round(g["x"], 6) if g.get("x") is not None else _num(a.get("Longitud")),
+                     "lat": keep_place(g["y"]) if g.get("y") is not None else _num(a.get("Latitude")),
+                     "lon": keep_place(g["x"]) if g.get("x") is not None else _num(a.get("Longitud")),
                      "county": a.get("County") or None, "aquifer": (a.get("Aquifer") or None) if a.get("Aquifer") not in ("0", "Unknown") else None,
                      "use": a.get("WellUse") or None, "exempt": a.get("Exempt") or None, "status": a.get("WellStat") or None, "approval": a.get("Approval") or None,
                      "elevation_ft": _num(a.get("Elevatio")), "depth_ft": _pos(a.get("Depth")), "casing_size_in": _pos(a.get("CasingSi")),
@@ -457,8 +460,8 @@ def kinney(spec: dict) -> tuple[list[dict], dict]:
         aq = (a.get("Aquifer__Edwards_") or "").strip()
         rows.append({"district": spec["district"], "kind": "rain gauge" if kind == "Rain Gauge" else "monitoring point",
                      "monitoring_type": kind, "state_well_number": swn,
-                     "lat": round(g["y"], 6) if g.get("y") is not None else _num(a.get("Lat__DD_")),
-                     "lon": round(g["x"], 6) if g.get("x") is not None else _num(a.get("Long__DD_")),
+                     "lat": keep_place(g["y"]) if g.get("y") is not None else _num(a.get("Lat__DD_")),
+                     "lon": keep_place(g["x"]) if g.get("x") is not None else _num(a.get("Long__DD_")),
                      "county": "Kinney", "aquifer": aq if aq and aq != "TBD" else None, "aquifer_as_printed": a.get("Aquifer__Edwards_"),
                      "permitted": {1: True, 0: False}.get(a.get("Permitted")),
                      "casing_size_in": _pos(a.get("NominalCasingDia_in")), "depth_ft": _pos(a.get("Well_Depth_ft")),
@@ -560,7 +563,7 @@ def halff_gms(spec: dict) -> tuple[list[dict], dict]:
                 t = str(v).strip() if v not in (None, "") else None
                 r[dst] = t if t and t not in ("0", "None", "Not Set") else None
         if g.get("y") is not None:
-            r["lat"], r["lon"] = round(g["y"], 6), round(g["x"], 6)
+            r["lat"], r["lon"] = keep_place(g["y"]), keep_place(g["x"])
         if r.get("monitoring") in ("Yes", "No"):
             r["monitoring"] = r["monitoring"] == "Yes"
         elif r.get("monitoring") not in (True, False):
@@ -634,7 +637,7 @@ def halff_gms_coded(spec: dict) -> tuple[list[dict], dict]:
         if note:
             swn_notes[note] += 1
         r: dict = {"district": spec["district"], "kind": "registered well", "state_well_number": swn, "state_grid_cell": a.get("StateGridCell") or None,
-                   "lat": round(g["y"], 6) if g.get("y") is not None else _num(a.get("Latitude")), "lon": round(g["x"], 6) if g.get("x") is not None else _num(a.get("Longitude")),
+                   "lat": keep_place(g["y"]) if g.get("y") is not None else _num(a.get("Latitude")), "lon": keep_place(g["x"]) if g.get("x") is not None else _num(a.get("Longitude")),
                    "county": counties.get(a["CountyId"]) if a.get("CountyId") is not None else None,
                    "aquifer": _code(a, "AquiferId", learned.get("AquiferId", {})), "use": _code(a, "WellUseId", learned.get("WellUseId", {})),
                    "exempt": _code(a, "Exempt", learned.get("Exempt", {})), "status": _code(a, "WellStatusId", learned.get("WellStatusId", {})),
@@ -690,7 +693,7 @@ def hpwd_register(spec: dict) -> tuple[list[dict], dict]:
                         swn_notes[note] += 1
                 elif dst in ("lat", "lon"):
                     nv = _num(v)
-                    r[dst] = round(nv, 6) if nv is not None else None
+                    r[dst] = keep_place(nv)
                 elif dst.endswith("_ft"):
                     r[dst] = _pos(v)
                 else:
@@ -737,7 +740,7 @@ def agol_register(spec: dict) -> tuple[list[dict], dict]:
                     swn_notes[note] += 1
             elif dst in ("lat", "lon"):
                 nv = _num(v)
-                r[dst] = round(nv, 6) if nv is not None else None
+                r[dst] = keep_place(nv)
             elif dst.endswith("_year"):
                 r[dst] = _year(v) if isinstance(v, (int, float)) else (int(str(v)[:4]) if v and str(v)[:4].isdigit() and 1800 < int(str(v)[:4]) <= 2100 else None)
             elif dst.endswith(("_ft", "_in", "_gpm", "_gpm_as_filed")):
@@ -815,7 +818,7 @@ def shapefile_register(spec: dict) -> tuple[list[dict], dict]:
                 v = v.item()
             if dst in ("lat", "lon"):
                 nv = _num(v)
-                r[dst] = round(nv, 6) if nv is not None else None
+                r[dst] = keep_place(nv)
             elif dst.endswith("_year"):
                 t = str(v) if v not in (None, "") else ""
                 r[dst] = int(t[:4]) if t[:4].isdigit() and 1800 < int(t[:4]) <= 2100 else None

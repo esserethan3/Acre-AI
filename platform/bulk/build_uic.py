@@ -47,6 +47,7 @@ import urllib.parse
 import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
+from positions import SCALE, Tally, keep  # noqa: E402  (round 9, step 80: the source's published precision)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "uic_wells.json.gz")
@@ -163,7 +164,7 @@ def build(out_path: str = OUT) -> dict:
     in_window = {r["uic_no"]: r for r in agg}
     ever = {r["uic_no"]: r for r in latest}
     wells = paged(WELLS, {"$select": ",".join(WELL_FIELDS)}, "uic_number")
-    rows, sha = [], hashlib.sha256()
+    rows, sha, tally = [], hashlib.sha256(), Tally()
     for w in wells:
         u = str(w.get("uic_number") or "").strip()
         if not u:
@@ -171,6 +172,7 @@ def build(out_path: str = OUT) -> dict:
         sha.update(json.dumps(w, sort_keys=True).encode("utf-8"))
         try:
             lat, lon = float(w.get("latitude_nad83")), float(w.get("longitude_nad83"))
+            tally.add(w.get("latitude_nad83"), w.get("longitude_nad83"))
             if not (25.0 < lat < 37.0 and -107.0 < lon < -93.0):
                 lat = lon = None
         except (TypeError, ValueError):
@@ -181,7 +183,7 @@ def build(out_path: str = OUT) -> dict:
                      1 if w.get("activated_flag") in (True, "true", "True", "1") else 0,
                      _day(w.get("w14_date")), _day(w.get("h1_date")), _day(w.get("w3_plugged_date")), _day(w.get("permit_canceled_date")),
                      _num(w.get("bbl_vol_inj")), _num(w.get("max_liq_inj_pressure")), _num(w.get("top_inj_zone")), _num(w.get("bot_inj_zone")),
-                     round(lat, 5) if lat is not None else None, round(lon, 5) if lon is not None else None,
+                     keep(lat), keep(lon),
                      (1 if com else 0) if com is not None else None,
                      int(h["months"]) if h.get("months") else 0, _num(h.get("bbl")) if h else None, _num(h.get("psi")) if h else None,
                      (e.get("latest") or "")[:7] or None])
@@ -191,7 +193,9 @@ def build(out_path: str = OUT) -> dict:
     for r in rows:
         by_type[str(r[2])] = by_type.get(str(r[2]), 0) + 1
     meta = {
-        "version": "uic-wells-1",
+        "version": "uic-wells-2",
+        "positions": "latitude_nad83 and longitude_nad83 as published, to eight decimals at most (round 9, step 80; five before)",
+        "decimals_published": tally.meta(),
         "source": "Railroad Commission of Texas — RRC-UIC well location (givw-z9t4) and RRC-UIC H10 Injection Monitoring (qq2j-f2zm), Texas Open Data Portal",
         "source_urls": {"wells": f"{HOST}/resource/{WELLS}.json", "h10": f"{HOST}/resource/{H10}.json"},
         "datasets": {WELLS: view_meta(WELLS), H10: view_meta(H10)},

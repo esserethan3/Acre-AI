@@ -5,13 +5,16 @@ TexNet's public map service (maps.texnet.beg.utexas.edu …/injection/Injection/
 of the centroid, measured here from their surface points, and every daily row (table 1) of each in the window the row
 names, recomputed here — days reported, days with a volume, barrels, the median and largest day, the daily maximum
 pressure's median and largest and its median in each half of the window; a day at 32,767, 32,768 or 65,535 bbl (a 16-bit
-field's edge) is counted apart and left out of the largest day. The permit is the Railroad Commission's UIC record
+field's edge) is counted apart and left out of the largest day. Since round 9, step 81, only the rows TexNet held on the
+row's read date are counted (those it stamped, DateRowAdded, before the next day), as the builder counts them, and the
+months after the window are re-read with them exactly. The permit is the Railroad Commission's UIC record
 (data.texas.gov givw-z9t4) by the UIC number TexNet gives. TLS verifies against certifi's Mozilla roots (TexNet's chain
 ends at emSign Root CA - G1) and the proxy's CA. No operator, lease or well name is read.
 
     python3 platform/qa/daily_injection_check.py platform/etl/golden/oilfield_parcels.json OUT.json
 """
 import datetime as dt
+import json
 import re
 import statistics
 import sys
@@ -64,8 +67,18 @@ def half_text(a: dt.date, b: dt.date) -> tuple[str, str]:
     return mid, t1, t2
 
 
+# Round 9, step 81: the rows TexNet held on the day the row was read — those it stamped (DateRowAdded) before the day after
+# the read date the row gives — as the builder counts them. Set for each parcel from its row; None reads every row.
+ADDED_BEFORE: dt.date | None = None
+READ = re.compile(r"summarized on TexNet's server, read (\d{4}-\d{2}-\d{2})")
+
+
+def _added(where: str) -> str:
+    return where + (f" AND DateRowAdded < DATE '{ADDED_BEFORE.isoformat()}'" if ADDED_BEFORE else "")
+
+
 def rows(ctx, wid: int, a: dt.date, b: dt.date) -> list[tuple]:
-    where = f"WellId = {int(wid)} AND InjectionDate >= DATE '{a.isoformat()}' AND InjectionDate < DATE '{b.isoformat()}'"
+    where = _added(f"WellId = {int(wid)} AND InjectionDate >= DATE '{a.isoformat()}' AND InjectionDate < DATE '{b.isoformat()}'")
     out = []
     for r in query(1, ctx, where=where, outFields="InjectionDate,VolumeInjectedBBL,InjectionPressureMaxPSIG", orderByFields="InjectionDate"):
         day = dt.datetime.fromtimestamp(r["InjectionDate"] / 1000, dt.timezone.utc).date()
@@ -73,8 +86,43 @@ def rows(ctx, wid: int, a: dt.date, b: dt.date) -> list[tuple]:
     return out
 
 
+SO_FAR = re.compile(r"for the months since, reported so far, not complete and in no total: (.*?)(?:; [a-z]| \(TexNet|$)")
+SO_FAR_ITEM = re.compile(r"(\w+) (\d{4}) ([\d,]+) bbl \(([\d.]+)% of TexNet's wells in\)")
+
+
+def _month_wells(ctx, a: dt.date, e: dt.date) -> set:
+    rows_ = query(1, ctx, where=_added(f"InjectionDate >= DATE '{a.isoformat()}' AND InjectionDate < DATE '{e.isoformat()}'"),
+                  groupByFieldsForStatistics="WellId", orderByFields="WellId",
+                  outStatistics=json.dumps([{"statisticType": "count", "onStatisticField": "Id", "outStatisticFieldName": "n"}]))
+    return {int(r["WellId"]) for r in rows_ if r.get("WellId") is not None}
+
+
+def so_far(line: str, near: list, b: dt.date, ctx) -> str | None:
+    """The row's months after the window, re-read (round 9, step 81): each month's barrels from the wells within 5 mi, and
+    the share of the wells that reported in the window's last month that have reported for it, both from the rows TexNet
+    held on the row's read date (ADDED_BEFORE), so the phrase is given exactly as read. (Before that cut-off, a figure at
+    or above the row's was given as the row gave it, since reports only arrive; a row whose months all read 0 bbl, as the
+    first build of step 81 gave them with the wells' figures dropped, would have passed.)"""
+    m = SO_FAR.search(line or "")
+    if not m:
+        return None
+    last = (b - dt.timedelta(days=1)).replace(day=1)
+    ref = _month_wells(ctx, last, b)
+    parts = []
+    for mon, yr, bbl_t, pct_t in SO_FAR_ITEM.findall(m.group(1)):
+        a = dt.date(int(yr), MONTHS.index(mon) + 1, 1)
+        e = (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+        live = sum(r[1] for _d, x in near for r in rows(ctx, x["Id"], a, e) if r[1] > 0)
+        share = len(_month_wells(ctx, a, e) & ref) / len(ref) if ref else 0.0
+        parts.append(f"{mon} {yr} {hu(live)} bbl ({pct(share)} of TexNet's wells in)")
+    return "for the months since, reported so far, not complete and in no total: " + ", ".join(parts)
+
+
 def phrases(lat: float, lon: float, line: str, ctx) -> list[str]:
+    global ADDED_BEFORE
     a, b, wtext = window(line)
+    rd = READ.search(line or "")
+    ADDED_BEFORE = dt.date.fromisoformat(rd.group(1)) + dt.timedelta(days=1) if rd else None
     s, w, n, e = qa.box(lat, lon, 5.0)
     wells = query(0, ctx, where="1=1", geometry=f"{w},{s},{e},{n}", geometryType="esriGeometryEnvelope", inSR="4326",
                   spatialRel="esriSpatialRelIntersects", outFields="Id,UICNumber,APINumber,SurfaceLatitude,SurfaceLongitude", returnGeometry="false")
@@ -89,6 +137,9 @@ def phrases(lat: float, lon: float, line: str, ctx) -> list[str]:
     k = len(near)
     out = [f"{k} disposal well{'s' if k != 1 else ''} within 5 mi of the centroid report{'s' if k == 1 else ''} daily volume and pressure to the Railroad Commission through TexNet",
            f"for {wtext}, {rep} reported, {vol} with a volume, {hu(total)} bbl in all"]
+    sf = so_far(line, near, b, ctx)                # the months since the window (round 9, step 81)
+    if sf:
+        out.append(sf)
     d, x = near[0]
     r = days[x["Id"]]
     api = str(x.get("APINumber") or "")

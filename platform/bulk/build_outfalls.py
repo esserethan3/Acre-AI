@@ -66,7 +66,7 @@ def normalize(feats: list[dict]) -> list[dict]:
 
 def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = True) -> dict:
     from collections import Counter
-    pts = normalize(AP.pull(LAYER, raw_dir, do_download, page=1000))
+    pts = normalize(AP.pull(LAYER, raw_dir, do_download, page=1000, precision=8))
     meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "source": LAYER, "outfalls": len(pts),
             "permits": len({p["permit"] for p in pts if p["permit"]}), "status_codes": dict(Counter(p["status"] for p in pts).most_common(8)),
             "dtype_codes": dict(Counter(p["dtype"] for p in pts).most_common(10)), "dtype_names": DTYPE,

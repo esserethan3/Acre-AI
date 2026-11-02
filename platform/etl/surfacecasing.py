@@ -47,10 +47,12 @@ def _load():
     import numpy as np
     with gzip.open(PATH, "rt", encoding="utf-8") as fh:
         d = json.load(fh) or {}
-    width = {"api": np.int32, "lat": np.int32, "lon": np.int32, "shoe": np.int32, "year": np.int16, "surface_point": np.int8}
+    # lat and lon are degrees x position_scale: 10^8 since round 9, step 80 (beyond int32), 10^5 before
+    width = {"api": np.int32, "lat": np.int64, "lon": np.int64, "shoe": np.int32, "year": np.int16, "surface_point": np.int8}
     cols = {k: np.asarray(d.get(k) or [], dtype=t) for k, t in width.items()}
-    cols["lat_deg"] = (cols["lat"] / 1e5).astype(np.float32)
-    cols["lon_deg"] = (cols["lon"] / 1e5).astype(np.float32)
+    s = float((d.get("meta") or {}).get("position_scale") or 1e5)
+    cols["lat_deg"] = cols["lat"] / s                                     # float64: float32 would lose the eighth decimal
+    cols["lon_deg"] = cols["lon"] / s
     return d.get("meta") or {}, cols
 
 

@@ -90,6 +90,15 @@ def fetch() -> tuple[dict, str]:
     return item, path
 
 
+def _coord(v):
+    """A coordinate as the workbook holds it, to eight decimals (round 9, step 80): _num's four decimals would move a
+    point by up to about 11 m."""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return round(float(v), 8)
+    f = _num(v)
+    return None if f is None else round(float(f), 8)
+
+
 def _num(v):
     if v is None or isinstance(v, bool):
         return None
@@ -162,7 +171,7 @@ def build(out_path: str = OUT) -> dict:
         if apx not in LOC:
             unknown_loc[apx] += 1
         loc = LOC.get(apx, "approx")
-        lat, lon = _num(r[ix["LATITUDE"]]), _num(r[ix["LONGITUDE"]])
+        lat, lon = _coord(r[ix["LATITUDE"]]), _coord(r[ix["LONGITUDE"]])
         county = (r[ix["COUNTY"]] or "").strip() or None
         miles = off(county, lat, lon) if loc in PLACED and lat is not None and lon is not None and county else None
         api = re.sub(r"\D", "", str(r[ix["API"]] or "")) or None

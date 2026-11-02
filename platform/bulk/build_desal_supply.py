@@ -39,6 +39,7 @@ import urllib.parse
 import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
+from positions import keep  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 
 VERSION = "desal-supply-1"
 UA = "Mozilla/5.0 (ACRE AI; TWDB desalination plants by source water and capacity)"
@@ -109,7 +110,7 @@ def normalize(feats: list[dict]) -> tuple[list[dict], dict]:
             dropped["no Texas position"] += 1
             continue
         mgd = _num(a.get("PlantProduction"))
-        p = {"lat": round(lat, 5), "lon": round(lon, 5), "county": (a.get("County") or "").strip() or None,
+        p = {"lat": keep(lat), "lon": keep(lon), "county": (a.get("County") or "").strip() or None,
              "water_source": (a.get("WaterSource") or "").strip() or None, "status": (a.get("OperationalStatus") or "").strip() or None,
              "process": (a.get("ProcessTypes") or "").strip() or None, "raw_water_tds": _tds(a.get("TotalDissolvedSolids")),
              "mgd_as_published": mgd, "mgd_text": str(a.get("PlantProduction")).strip() if a.get("PlantProduction") is not None else None,

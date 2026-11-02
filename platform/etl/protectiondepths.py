@@ -41,7 +41,8 @@ def _load():
         return {}, []
     with gzip.open(PATH, "rt", encoding="utf-8") as fh:
         d = json.load(fh) or {}
-    rows = [(la / 1e5, lo / 1e5, int(a), iv) for a, la, lo, iv in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [],
+    s = float((d.get("meta") or {}).get("position_scale") or 1e5)        # the store's own unit: 10^5 unless it says
+    rows = [(la / s, lo / s, int(a), iv) for a, la, lo, iv in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [],
                                                                       d.get("intervals") or []) if iv]
     return d.get("meta") or {}, rows
 

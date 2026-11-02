@@ -11,6 +11,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from positions import keep  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 
 UA = "Mozilla/5.0 (ACRE AI; water layers)"
 
@@ -82,5 +83,5 @@ def point(f: dict) -> tuple | None:
     for lat, lon in ((g.get("y"), g.get("x")), (a.get("LAT_DD"), a.get("LONG_DD")), (a.get("LATITUDE"), a.get("LONGITUDE")),
                      (a.get("LatitudeDD"), a.get("LongitudeDD")), (a.get("CoordDDLat"), a.get("CoordDDLong"))):
         if in_texas(lat, lon):
-            return round(float(lat), 5), round(float(lon), 5)
+            return keep(lat), keep(lon)          # eight decimals since round 9, step 80 (five before)
     return None

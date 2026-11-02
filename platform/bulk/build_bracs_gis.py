@@ -61,11 +61,14 @@ IDENTIFIERS ARE NOT UNIQUE. 120 BRACS_IDs appear on more than one row of the
 well file. The first is kept, the rest counted, and the count published.
 
 WHAT IS NOT EXTRACTED. OWNER, REMARKS, INITIALS and COMMENTS are dropped — the
-same rule the Access builder follows. Coordinates keep five decimals, TWDB's own
-(round 7, step 62).
+same rule the Access builder follows. Coordinates keep the decimals TWDB's files
+give, up to eight (round 9, step 80; five, from round 7's step 62, until then).
 """
 from __future__ import annotations
 import argparse, json, os, sys, time, urllib.request, zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import keep as keep_place  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, "data", "water", "raw", "bracs_gis")
@@ -312,8 +315,8 @@ def build() -> dict:
         lon = None if lon is None else float(lon)
         wells[bid] = {
             "id": bid,
-            "lat": round(lat, 5) if lat is not None else None,
-            "lon": round(lon, 5) if lon is not None and lon > -180 else None,
+            "lat": keep_place(lat),
+            "lon": keep_place(lon) if lon is not None and lon > -180 else None,
             "county": _county(w["COUNTY"][i]),
             # Two different depths, never merged: see the module docstring.
             "hole_depth_ft": _depth(w["DEPTHTOTAL"][i], ref, "DEPTHTOTAL"),
@@ -480,7 +483,7 @@ def build() -> dict:
             "release": _release_dates(),
             "page": PAGE,
             "source_urls": {n: f"{BASE}/{n}.zip" for n in SETS},
-            "crs": "EPSG:4269 (NAD83); coordinates kept to 5 decimals, TWDB's own",
+            "crs": "EPSG:4269 (NAD83); coordinates kept as TWDB's files give them, to eight decimals (round 9, step 80)",
             "units": "depths in feet below land surface; TDS and ions in mg/L; elevation in feet",
             "wells": len(wells),
             "non_texas_rows_dropped": non_tx,

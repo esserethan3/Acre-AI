@@ -57,6 +57,7 @@ from statistics import median
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import keep as keep_place  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 from build_district_well_registers import _county_of, _edit, _get, _num  # noqa: E402
 
 OUT = os.path.join(ROOT, "data", "water", "district_aquifer_atlas.json")
@@ -120,14 +121,14 @@ def read(spec: dict) -> tuple[list[dict], list[dict], list[dict], dict]:
         lat, lon, gpm = _num(a.get("Latitude")), _num(a.get("Longitude")), _num(a.get("GPM"))
         if lat is None or lon is None or gpm is None:
             continue
-        tests.append({"district": spec["district"], "lat": round(lat, 6), "lon": round(lon, 6), "rate_gpm": gpm, "county": _county_of(lon, lat), "aquifer": "Dockum"})
+        tests.append({"district": spec["district"], "lat": keep_place(lat), "lon": keep_place(lon), "rate_gpm": gpm, "county": _county_of(lon, lat), "aquifer": "Dockum"})
     feats, info_s, exp_s = _all(spec["grab_samples"], geometry=False)
     for f in feats:
         a = f["attributes"]
         lat, lon, tds = _num(a.get("Latitude")), _num(a.get("Longitude")), _num(a.get("TDS"))
         if lat is None or lon is None or tds is None:
             continue
-        samples.append({"district": spec["district"], "lat": round(lat, 6), "lon": round(lon, 6), "tds_mg_l": tds, "aquifer": a.get("Aquifer"), "county": a.get("County") or _county_of(lon, lat)})
+        samples.append({"district": spec["district"], "lat": keep_place(lat), "lon": keep_place(lon), "tds_mg_l": tds, "aquifer": a.get("Aquifer"), "county": a.get("County") or _county_of(lon, lat)})
     tests.sort(key=lambda r: (r.get("county") or "~", r["lat"], r["lon"]))
     samples.sort(key=lambda r: (r.get("county") or "~", r["lat"], r["lon"]))
     meta = {"contours": meta_c, "public_evidence": spec["evidence"], "publisher": "the District itself, from its own ArcGIS server",

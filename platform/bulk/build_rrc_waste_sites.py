@@ -37,8 +37,9 @@ import urllib.parse
 import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
+from positions import SCALE, Tally, keep  # noqa: E402  (round 9, step 80: the source's published precision)
 
-VERSION = "rrc-waste-sites-1"
+VERSION = "rrc-waste-sites-2"
 UA = "Mozilla/5.0 (ACRE AI; RRC commercial waste sites by type)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "rrc_waste_sites.json")
@@ -84,7 +85,7 @@ def pull() -> list[dict]:
 
 
 def normalize(feats: list[dict]) -> tuple[list[dict], dict]:
-    """One record a site: RRC's permit type, its county and district, its point (five decimals). Off-Texas or unplaced
+    """One record a site: RRC's permit type, its county and district, its point (LATITUDE and LONGITUDE as published, to eight decimals at most: round 9, step 80). Off-Texas or unplaced
     points are counted and left out."""
     sites, dropped = [], collections.Counter()
     for f in feats:
@@ -104,7 +105,7 @@ def normalize(feats: list[dict]) -> tuple[list[dict], dict]:
         if not kind:
             dropped["no permit type"] += 1
             continue
-        s = {"type": kind, "lat": round(lat, 5), "lon": round(lon, 5),
+        s = {"type": kind, "lat": keep(lat), "lon": keep(lon),
              "county": (a.get("COUNTY") or "").strip().upper() or None, "district": (a.get("RRC_DISTRICT_OFFICE") or "").strip() or None}
         for col, key in (("DISCHARGE_TYPE", "discharge"), ("PERMIT_EXPIRATION", "expires")):
             v = (str(a.get(col)).strip() if a.get(col) is not None else "")

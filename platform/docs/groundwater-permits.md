@@ -618,6 +618,11 @@ into `data/water/district_production_units.json` and
 | GPU | 5,707 served, 5,675 with a shape, 3,069,519 acres | the District's Groundwater Production Units — the tracts its per-acre allowance attaches to (Rule 8.3: 1.5 acre-feet per acre per year per unit, a unit being up to 1,600 acres; `district_rules.yaml`, VERIFIED) | the polygon, its acreage and type (Non-Reporting 2,149; Single Unit 1,813; Joined 1,133; Dormant 528; City Unit Property 38; Rig Supply 13), a CBE flag kept as printed because the service does not say what it stands for (233 Yes), county by centroid | unit number, name, and the note field, which carries a person's telephone number and e-mail |
 | Permits by Status | 20,006 | the drilling-permit register (vw_PermitListing), 1950 to date: Complete 19,264; Cancelled 501; Administrative 153; Post-Drill Inspection 82; Permit 4; Pre-Drill Inspection 2 | status, application, approval and expiration years (the service's 1900-01-01 placeholder read as no date: 10,175 approvals, 1,108 applications, 63 expirations), the position EXPECTED at application, county by that position | permit number, applicant, driller, unit number |
 
+The counts above are the first read, 2026-09-22. Both layers were read again on 2026-11-02, when the permits' positions
+began keeping every decimal the service gives (oilfield-water round 9, step 80): 5,685 units served, 5,653 with a shape,
+3,073,268 acres; 20,044 permits — Complete 19,287; Cancelled 501; Administrative 150; Post-Drill Inspection 75; Board 25,
+a status the register did not carry in September; Permit 5; Pre-Drill Inspection 1.
+
 What a parcel is now told, on the district line: the unit its centroid
 falls in, the unit's acreage and type, and the unit's allowable annual
 production under the rule as adopted — "a 425-acre unit the District types

@@ -60,6 +60,7 @@ from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import keep as keep_place  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 from build_district_well_registers import _county_of, _edit, _num, _rows  # noqa: E402
 
 OUT_UNITS = os.path.join(ROOT, "data", "water", "district_production_units.json")
@@ -158,7 +159,7 @@ def read_permits(spec: dict) -> tuple[list[dict], dict]:
         if r["application_year"] is None:
             undated += 1
         if lat is not None and lon is not None:
-            r["lat"], r["lon"] = round(lat, 6), round(lon, 6)
+            r["lat"], r["lon"] = keep_place(lat), keep_place(lon)
             r["county"] = _county_of(lon, lat)
         rows.append(r)
     rows.sort(key=lambda r: (r.get("county") or "~", r.get("application_year") or 0, r.get("lat") or 0, r.get("lon") or 0))

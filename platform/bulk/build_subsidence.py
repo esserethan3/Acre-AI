@@ -44,6 +44,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcgis_pull                                                        # noqa: E402
+from positions import keep as keep_place  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "subsidence")
@@ -144,12 +145,15 @@ def areas(do_download: bool) -> tuple[list[dict], list[str]]:
 def stations(do_download: bool) -> tuple[list[dict], dict]:
     """GNSS stations with a period of record, a total displacement and an
     annual rate. Rows without coordinates or without a rate are dropped."""
-    feats = arcgis_pull.pull(f"{BASE}/{RATES}", os.path.join(RAW, "rates"), do_download, geometry=False)
+    feats = arcgis_pull.pull(f"{BASE}/{RATES}", os.path.join(RAW, "rates"), do_download, precision=8)   # the geometry: 5 decimals; Lat/Long hold 3
     out, drop = [], {"no_coords": 0, "no_rate": 0}
     seen = set()
     for f in feats:
         a = f.get("attributes") or {}
-        lat, lon = _f(a.get("Lat")), _f(a.get("Long"))
+        g = f.get("geometry") or {}
+        # the layer's geometry gives each station to five decimals, its Lat and Long fields to three (about 110 m):
+        # the geometry is read, the fields only where it is missing (round 9, step 80)
+        lat, lon = (_f(g.get("y")), _f(g.get("x"))) if g.get("x") is not None and g.get("y") is not None else (_f(a.get("Lat")), _f(a.get("Long")))
         rate = _f(a.get(RATE_FIELD))
         if lat is None or lon is None:
             drop["no_coords"] += 1
@@ -161,7 +165,7 @@ def stations(do_download: bool) -> tuple[list[dict], dict]:
         if nm in seen:
             continue
         seen.add(nm)
-        out.append({"name": nm, "lat": round(lat, 5), "lon": round(lon, 5),
+        out.append({"name": nm, "lat": keep_place(lat), "lon": keep_place(lon),
                     "start_year": _f(a.get("StartYr")), "end_year": _f(a.get("EndYr")),
                     "years": _f(a.get("History")), "total_displacement_cm": _f(a.get("TotDisp")),
                     "rate_cm_yr": rate, "rate_class": (a.get("RateLabel") or "").strip() or None,

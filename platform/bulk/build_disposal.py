@@ -33,8 +33,10 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import SCALE, Tally, keep  # noqa: E402  (round 9, step 80: the source's published precision)
 
-VERSION = "disposal-1"
+VERSION = "disposal-2"
 UA = "Mozilla/5.0 (ACRE AI; disposal wells)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "disposal_wells.json")
@@ -62,7 +64,7 @@ def pull(layer: int, raw_dir: str, do_download: bool) -> list[dict]:
                 d = json.load(fh)
         elif do_download:
             q = {"where": "1=1", "outFields": "OBJECTID,API", "returnGeometry": "true", "outSR": "4326", "orderByFields": "OBJECTID",
-                 "resultOffset": str(offset), "resultRecordCount": str(PAGE), "geometryPrecision": "5", "f": "json"}
+                 "resultOffset": str(offset), "resultRecordCount": str(PAGE), "geometryPrecision": "8", "f": "json"}   # eight decimals since round 9, step 80 (five before)
             d = None
             for attempt in range(4):                     # three retries at most (round 6's network rule)
                 try:
@@ -104,7 +106,7 @@ def normalize(feats: list[dict], kind: str) -> list[dict]:
         if key in seen:
             continue
         seen.add(key)
-        out.append({"api": api, "kind": kind, "lat": round(lat, 5), "lon": round(lon, 5)})
+        out.append({"api": api, "kind": kind, "lat": keep(lat), "lon": keep(lon)})   # the key above, at 5 decimals, only finds repeats
     return out
 
 
@@ -118,6 +120,7 @@ def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = 
     wells.sort(key=lambda w: (w["kind"], w["api"], w["lat"], w["lon"]))
     meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "sources": {kind: BASE.format(layer=layer).rsplit("/query", 1)[0] for layer, kind in LAYERS},
             "wells": len(wells), "per_layer": per_layer, "fields": "API number and mapped location only; no status, interval or volumes",
+            "positions": "the map service's geometry, to eight decimals at most (round 9, step 80; five before)",
             "note": "a well the Commission lists under an injection or disposal permit, at the coordinates it maps; the UIC permit record says the rest"}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:

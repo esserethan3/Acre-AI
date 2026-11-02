@@ -34,6 +34,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import SCALE, Tally, keep  # noqa: E402  (round 9, step 80: the source's published precision)
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "rrc_api_locations.json")
 FRACFOCUS = os.path.join(ROOT, "data", "water", "fracfocus_tx.json.gz")
@@ -149,10 +152,13 @@ def build(download: bool = True, out_path: str = OUT_PATH) -> dict:
     for a, (lat, lon) in bottom_spots({a for a in apis if a not in found}).items():
         found[a] = (lat, lon, "bottom", None)
     rows = sorted(found.items())
+    tally = Tally()
+    for _a, v in rows:
+        tally.add(v[0], v[1])
     by = {k: sum(1 for _a, v in rows if v[2] == k) for _l, k, _n in LAYERS}
     by["bottom"] = sum(1 for _a, v in rows if v[2] == "bottom")
     meta = {
-        "version": "rrc-api-locations-1",
+        "version": "rrc-api-locations-2",
         "retrieved": _dt.date.today().isoformat(),
         "source": "Railroad Commission of Texas: the public GIS viewer's well layers, and its bottom spots held in rrc_wellbores.json.gz",
         "layers": {key: {"layer": layer, "name": name, "url": VIEWER.format(layer=layer).rsplit("/query", 1)[0]}
@@ -162,11 +168,14 @@ def build(download: bool = True, out_path: str = OUT_PATH) -> dict:
         "order": ("layer 9's surface hole for a horizontal or directional well, else layer 1's surface location, else the "
                   "held bottom spot of a well neither layer answers for, taken as vertical"),
         "read": "the API number, the NAD83 position and the layer's location-source code; never a well number or symbol",
-        "datum": "NAD83 degrees x 100,000 (the layers' GIS_LAT83 and GIS_LONG83; the bottom spots are NAD83 too)",
+        "datum": "NAD83 (the layers' GIS_LAT83 and GIS_LONG83; the bottom spots are NAD83 too)",
+        "position_scale": SCALE,
+        "positions": "degrees x position_scale: every decimal the viewer and the bottom-spot store give, up to eight (round 9, step 80; five before)",
+        "decimals_published": tally.meta(),
         "is_not": "a position on RRC's map for an API number: not a survey, and not the well's status",
     }
-    out = {"meta": meta, "api": [a for a, _v in rows], "lat": [round(v[0] * 1e5) for _a, v in rows],
-           "lon": [round(v[1] * 1e5) for _a, v in rows], "from": [v[2] for _a, v in rows],
+    out = {"meta": meta, "api": [a for a, _v in rows], "lat": [round(keep(v[0]) * SCALE) for _a, v in rows],
+           "lon": [round(keep(v[1]) * SCALE) for _a, v in rows], "from": [v[2] for _a, v in rows],
            "location_source": [v[3] for _a, v in rows],
            "wanted_by": ["both" if a in ff and a in orphans else "fracfocus" if a in ff else "orphans" for a, _v in rows]}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -183,7 +192,8 @@ def held_points(path: str | None = None) -> dict[str, tuple[float, float, str]]:
         return {}
     with open(path, encoding="utf-8") as fh:
         d = json.load(fh)
-    return {a: (y / 1e5, x / 1e5, f) for a, y, x, f in zip(d["api"], d["lat"], d["lon"], d["from"])}
+    s = float((d.get("meta") or {}).get("position_scale") or 1e5)       # 10^8 since round 9, step 80; 10^5 before
+    return {a: (y / s, x / s, f) for a, y, x, f in zip(d["api"], d["lat"], d["lon"], d["from"])}
 
 
 def main(argv=None) -> int:

@@ -72,6 +72,8 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import keep  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "texnet_injection.json.gz")
@@ -91,7 +93,7 @@ FIELDS = ["well_id", "uic", "api10", "uic_type", "county", "district", "lat", "l
           "days", "days_with_volume", "bbl", "bbl_median", "bbl_max", "psi_median", "psi_max", "psi_median_first_half",
           "psi_median_last_half", "window_last_day", "off_county_mi", "psi_days", "permit_match", "permit_active",
           "permit_bbl_day", "permit_psi", "days_over_permit_bbl", "days_over_permit_psi", "days_at_capped_values",
-          "bbl_max_uncapped", "capped_values_seen"]
+          "bbl_max_uncapped", "capped_values_seen", "so_far_bbl"]   # so_far_bbl since round 9, step 81
 # The largest a signed 16-bit field holds, the next value (2^15) and the largest an unsigned one holds: possible caps.
 CAPPED = (32767, 32768, 65535)
 NOT_CAPPED = f"VolumeInjectedBBL NOT IN ({', '.join(str(v) for v in CAPPED)})"
@@ -205,8 +207,15 @@ def last_complete(today: _dt.date, wells_in, lookback: int = LOOKBACK_MONTHS,
                      "and the store on disk is kept")
 
 
+# Round 9, step 81: every daily row a build counts was added to TexNet before this day (its own DateRowAdded, a date that
+# TexNet stamps on each day's batch), set by build() to the day after the read. A re-read with the same cut-off gets the
+# same figures whenever it runs; without it the months still filling could not be re-read at all.
+_ADDED_BEFORE: _dt.date | None = None
+
+
 def _where(a: _dt.date, b: _dt.date, extra: str = "") -> str:
-    return f"InjectionDate >= DATE '{a.isoformat()}' AND InjectionDate < DATE '{b.isoformat()}'" + (f" AND {extra}" if extra else "")
+    return (f"InjectionDate >= DATE '{a.isoformat()}' AND InjectionDate < DATE '{b.isoformat()}'" + (f" AND {extra}" if extra else "")
+            + (f" AND DateRowAdded < DATE '{_ADDED_BEFORE.isoformat()}'" if _ADDED_BEFORE else ""))
 
 
 def _stats(ctx, where: str, stats: list[tuple]) -> dict[int, dict]:
@@ -275,8 +284,10 @@ def place(wells: list[dict]) -> dict:
 
 
 def build(months: int = 12, today: _dt.date | None = None) -> dict:
+    global _ADDED_BEFORE
     ctx = _context()
     today = today or _dt.date.today()
+    _ADDED_BEFORE = today + _dt.timedelta(days=1)          # the rows added by the day of the read, and no later batch
     last, months_read = last_complete(today, lambda first: month_wells(ctx, first))
     b = add_months(last, 1)                                # the day after the window's last
     a = add_months(b, -months)
@@ -300,6 +311,26 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
         if r.get("WellId") is not None and r.get("days"):
             w_cap.setdefault(int(r["WellId"]), []).append([int(_num(r.get("VolumeInjectedBBL")) or 0), int(r["days"])])
     w_unc = _stats(ctx, _where(a, b, f"VolumeInjectedBBL > 0 AND {NOT_CAPPED}"), [("max", "VolumeInjectedBBL", "bbl_max")])
+    # Round 9, step 81: the full months after the window, as TexNet holds them so far: each month's wells set against
+    # the window's last month, and each well's barrels. Not complete, and in no total and no comparison with a permit.
+    this, after, k = today.replace(day=1), [], 0
+    while add_months(b, k) < this:
+        after.append(add_months(b, k))
+        k += 1
+    ref = month_wells(ctx, last) if after else set()
+    listed = {int(r["Id"]) for r in wells_raw}
+    so_far, after_meta = {}, []
+    for j, m0 in enumerate(after):
+        wm = month_wells(ctx, m0)
+        st = _stats(ctx, _where(m0, add_months(m0, 1), "VolumeInjectedBBL > 0"), [("count", "Id", "days"), ("sum", "VolumeInjectedBBL", "bbl")])
+        for wid, v in st.items():
+            so_far.setdefault(wid, [0.0] * len(after))[j] = _num(v.get("bbl")) or 0.0
+        # the barrels of the wells the store lists, as the window's total counts them; rows for wells TexNet's well layer
+        # does not list are counted apart (the window counts them in rows_for_unlisted_wells)
+        after_meta.append({"month": m0.strftime("%Y-%m"), "wells": len(wm), "of_last_complete_month": len(wm & ref),
+                           "share": round(len(wm & ref) / len(ref), 4) if ref else None,
+                           "bbl": round(sum((_num(v.get("bbl")) or 0.0) for w, v in st.items() if w in listed)),
+                           "bbl_of_wells_not_listed": round(sum((_num(v.get("bbl")) or 0.0) for w, v in st.items() if w not in listed))})
     wells = []
     for r in wells_raw:
         i = int(r["Id"])
@@ -309,7 +340,7 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
             "well_id": i, "uic": str(r.get("UICNumber") or "").strip() or None, "api10": _api10(r.get("APINumber")),
             "uic_type": r.get("UICType"), "county": (r.get("CountyName") or "").strip().title() or None,
             "district": (str(r.get("RRCDistrict") or "").strip() or None),
-            "lat": round(lat, 6) if lat is not None else None, "lon": round(lon, 6) if lon is not None else None,
+            "lat": keep(lat), "lon": keep(lon),
             "top_ft": _num(r.get("InjectionTopInterval")), "base_ft": _num(r.get("InjectionBottomInterval")),
             "msip_psig": _num(r.get("MSIP")), "total_bpd_max": _num(r.get("TotalBPDMax")),
             "formation": str(r.get("FormationName") or "").strip() or None,
@@ -324,15 +355,20 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
             "window_last_day": _day(al.get("last_day")),
             "days_at_capped_values": sum(n for _v, n in w_cap.get(i, [])),
             "bbl_max_uncapped": _num((w_unc.get(i) or {}).get("bbl_max")),
-            "capped_values_seen": sorted(w_cap[i]) if i in w_cap else None})
+            "capped_values_seen": sorted(w_cap[i]) if i in w_cap else None,
+            "so_far_bbl": so_far.get(i)})
     placed = place(wells)
     joined = permits(wells, ctx, a, b)
     unmatched = sorted(set(w_all) - {w["well_id"] for w in wells})
     meta = {
-        "version": "texnet-injection-2",
+        "version": "texnet-injection-3",
         "source": "TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission)",
         "tool": TOOL, "service": SERVICE,
         "retrieved": today.isoformat(), "built": _dt.date.today().isoformat(),
+        "rows_added_before": _ADDED_BEFORE.isoformat(),
+        "rows_added_rule": ("every daily row counted here was added to TexNet before this day, by the date TexNet stamps on "
+                            "each row it adds (DateRowAdded): the rows TexNet held on the day of the read. A re-read with "
+                            "the same cut-off gets the same figures however much TexNet has added since (round 9, step 81)"),
         "window": [a.isoformat(), (b - _dt.timedelta(days=1)).isoformat()], "window_months": months,
         "window_rule": {"rule": (f"the {months} months ending with the last complete one; a month is complete when at least "
                                  f"{COMPLETE_SHARE:.0%} of the wells that reported in the month before it have reported "
@@ -345,6 +381,14 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
                                       "built held 93.2 to 95.7% of the volume TexNet holds for it five months on and more "
                                       "(round 8, step 72)")},
         "half_split": mid.isoformat(),
+        "after_window": {"months": [m0.strftime("%Y-%m") for m0 in after], "by_month": after_meta,
+                         "reference_month": last.strftime("%Y-%m"),
+                         "rule": ("each full month after the window to the build, as TexNet holds it so far: share is the "
+                                  "wells that have reported for it of those that reported in the window's last month; "
+                                  "each well's so_far_bbl is its barrels reported for it so far, and a month's bbl the sum "
+                                  "of its listed wells' (round 9, step 81)"),
+                         "not_complete": ("reported so far, and still filling: kept out of every total, the window's "
+                                          "statistics and the comparison with the permit")},
         "wells": len(wells), "wells_reporting_in_window": sum(1 for w in wells if w["days"]),
         "wells_injecting_in_window": sum(1 for w in wells if w["days_with_volume"]),
         "bbl_in_window": round(sum(w["bbl"] for w in wells)),

@@ -45,8 +45,9 @@ import urllib.request
 import zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
+from positions import SCALE, Tally, keep  # noqa: E402  (round 9, step 80: the source's published precision)
 
-VERSION = "orphan-1"
+VERSION = "orphan-2"
 UA = "ACRE AI (oilfield water: the Railroad Commission's orphan well list)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "orphan_wells.json.gz")
@@ -204,7 +205,8 @@ def place_by_api(recs: list[dict], path: str | None = None) -> dict:
         return {"store": os.path.relpath(path, ROOT), "held": False, "placed_by_api": 0, "not_found": len(want)}
     with open(path, encoding="utf-8") as fh:
         d = json.load(fh)
-    pts = {a: (y / 1e5, x / 1e5, f) for a, y, x, f in zip(d["api"], d["lat"], d["lon"], d["from"])}
+    s = float((d.get("meta") or {}).get("position_scale") or 1e5)        # 10^8 since round 9, step 80; 10^5 before
+    pts = {a: (y / s, x / s, f) for a, y, x, f in zip(d["api"], d["lat"], d["lon"], d["from"])}
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import county_shapes                                                   # noqa: E402  (platform/bulk)
     from build_tx_map import FIPS_NAME                                     # noqa: E402  (Texas API county codes are FIPS's)
@@ -255,6 +257,7 @@ def build(src: dict, out_path: str = OUT_PATH) -> dict:
     months = sorted(r["months"] for r in recs if r["months"] is not None)
     meta = {
         "version": VERSION,
+        "position_scale": SCALE,
         "retrieved": src.get("fetched") or _dt.date.today().isoformat(),   # the day the list was fetched, not rebuilt
         "source": "Railroad Commission of Texas: Orphan Wells with Delinquent P-5 Greater Than 12 Months",
         "page_url": PAGE_URL,
@@ -278,7 +281,7 @@ def build(src: dict, out_path: str = OUT_PATH) -> dict:
                   "the Commission's NAD83 bottom spots for the same API numbers (rrc_wellbores.json.gz)"),
         "datum_check": check,
         "layout": ("columns, one position per well: api (8-digit, county code and well number), lat and lon (NAD83 "
-                   "degrees x 100,000; null where neither the list nor RRC's map gives one), placed_by (null where the "
+                   "degrees x position_scale, 10^8 since round 9, step 80: every decimal kept, up to eight; null where neither the list nor RRC's map gives one), placed_by (null where the "
                    "list gives the position, 'rrc_api' where RRC's GIS viewer gives it for the API number), months "
                    "(CALC_MONTHS_P5_INACT, the months RRC counts, 12 or more), county and district (as listed)"),
         "note": ("a well the Commission lists as orphaned: inactive, with its operator's P-5 delinquent; not a well found "
@@ -286,8 +289,8 @@ def build(src: dict, out_path: str = OUT_PATH) -> dict:
                  "names on the list are never read"),
     }
     cols_out = {"api": [r["api"] for r in recs],
-                "lat": [None if r["lat"] is None else round(r["lat"] * 1e5) for r in recs],
-                "lon": [None if r["lon"] is None else round(r["lon"] * 1e5) for r in recs],
+                "lat": [None if r["lat"] is None else round(keep(r["lat"]) * SCALE) for r in recs],
+                "lon": [None if r["lon"] is None else round(keep(r["lon"]) * SCALE) for r in recs],
                 "placed_by": [r.get("placed_by") for r in recs],
                 "months": [r["months"] for r in recs],
                 "county": [r["county"] for r in recs],

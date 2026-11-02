@@ -117,7 +117,11 @@ def collect(feats: list[dict]) -> tuple[list, dict]:
     for f in feats:
         a = f.get("attributes") or {}
         name = _s(a.get("PlantName"))
-        pt = AP.point(f)
+        # the layer gives each plant's geometry to two decimals (about 1 km) and its Latitude and Longitude fields to
+        # six: the fields are read, the geometry only where they are missing (round 9, step 80)
+        _a = f.get("attributes") or {}
+        pt = ((round(float(_a["Latitude"]), 8), round(float(_a["Longitude"]), 8))
+              if AP.in_texas(_a.get("Latitude"), _a.get("Longitude")) else AP.point(f))
         raw_county = _s(a.get("County"))
         county = canon.get(raw_county.lower())
         if raw_county and county is None:
@@ -146,7 +150,7 @@ def collect(feats: list[dict]) -> tuple[list, dict]:
 
 
 def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = True) -> dict:
-    feats = AP.pull(LAYER, raw_dir, do_download, page=200, precision=5)
+    feats = AP.pull(LAYER, raw_dir, do_download, page=200, precision=8)
     plants, notes = collect(feats)
     today = _dt.date.today().isoformat()
     by_status, by_source, by_process, by_county = {}, {}, {}, {}

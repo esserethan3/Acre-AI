@@ -30,6 +30,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcgis_pull as AP  # noqa: E402
+from positions import keep  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 
 VERSION = "swqm-stations-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -59,7 +60,7 @@ def normalize(feats: list[dict]) -> list[dict]:
         seen.add(sid)
         e = {"station": sid, "desc": _s(a.get("SHORT_DESC")).title(), "kind": _s(a.get("EPA_TYPE1")), "ambient": _s(a.get("EPA_TYPE2")) == "AMBNT",
              "usgs_gauge": _s(a.get("USGS_GAUGE")) or None, "segment": _s(a.get("SEG_ID")) or None, "on_segment": _s(a.get("ON_SEG_FLG")) == "Y",
-             "basin": _s(a.get("BASIN_ID")), "county": _s(a.get("CNTY_NME")).title(), "active": _s(a.get("ACTIVE_IND")) == "Y", "lat": round(lat, 5), "lon": round(lon, 5)}
+             "basin": _s(a.get("BASIN_ID")), "county": _s(a.get("CNTY_NME")).title(), "active": _s(a.get("ACTIVE_IND")) == "Y", "lat": keep(lat), "lon": keep(lon)}
         e["kind_name"] = TYPE_WORDS.get(e["kind"], e["kind"].lower() if e["kind"] else "")
         out.append(e)
     out.sort(key=lambda e: e["station"])
@@ -67,7 +68,7 @@ def normalize(feats: list[dict]) -> list[dict]:
 
 
 def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = True) -> dict:
-    st = normalize(AP.pull(LAYER, raw_dir, do_download, page=1000, precision=5))
+    st = normalize(AP.pull(LAYER, raw_dir, do_download, page=1000, precision=8))
     today = _dt.date.today().isoformat()
     meta = {"version": VERSION, "retrieved": today, "source_url": LAYER, "stations": len(st), "active": sum(1 for e in st if e["active"]),
             "ambient": sum(1 for e in st if e["ambient"]), "with_usgs_gauge": sum(1 for e in st if e["usgs_gauge"]), "on_segment": sum(1 for e in st if e["on_segment"]),

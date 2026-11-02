@@ -118,8 +118,8 @@
    "checked": {
     "oilfield_supply_wells": [
      {
-      "text": "nearest 815 m, fracking supply, completed 2019-05-01",
-      "source": "TWDB Public/WellReports, report 513920: Fracking Supply, Reeves, 31.814222 -103.924694, completed 2019-05-01, 510 ft, no plugging report"
+      "text": "nearest 814 m, fracking supply, completed 2019-05-01",
+      "source": "TWDB Public/WellReports, report 513920: Fracking Supply, Reeves, 31.814222 -103.924694, completed 2019-05-01, 510 ft, no plugging report Re-read 2026-11-02 (round 9, step 80), the store now keeping TWDB's six decimals: the report's position 31.814222 -103.924694 lies 814.16 m from the centroid along the GRS80 ellipsoid, and 814.57 m at the five decimals the store kept before, which the row gave as 815 m (TWDB Public/WellReports queried 2026-11-02; the next nearest, a rig-supply report completed 2019-10-18, 910.08 m)"
      },
      {
       "text": "most in 2016 and 2019 (22 each)",

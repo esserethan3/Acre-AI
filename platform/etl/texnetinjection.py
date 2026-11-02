@@ -80,7 +80,9 @@ def nearby(lat, lon) -> dict | None:
         return None
     hits = within(placed, g, lat, lon, RADIUS_M)
     ws = [placed[i] for i, _d in hits]
-    return {"n": len(ws), "reported": sum(1 for w in ws if w.get("days")),
+    k = len((m.get("after_window") or {}).get("months") or [])
+    return {"so_far": [sum((w.get("so_far_bbl") or [0.0] * k)[j] or 0.0 for w in ws) for j in range(k)],
+            "n": len(ws), "reported": sum(1 for w in ws if w.get("days")),
             "injected": sum(1 for w in ws if w.get("days_with_volume")),
             "bbl": sum(w.get("bbl") or 0 for w in ws),
             "nearest": ({**placed[hits[0][0]], "m": hits[0][1]} if hits else None)}
@@ -89,6 +91,24 @@ def nearby(lat, lon) -> dict | None:
 def _n(v) -> str:
     """A whole number, halves rounded up (a median of 24,624.5 bbl reads 24,625)."""
     return f"{int(Decimal(str(v)).quantize(Decimal(1), rounding=ROUND_HALF_UP)):,}"
+
+
+def _share_pct(x) -> str:
+    """A share as the reader gives it (platform/qa/daily_injection_check.py): whole percent, halves up, and one decimal
+    where a whole 100% would overstate it."""
+    v = int(Decimal(str(x * 100)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    return f"{x * 100:.1f}%" if v == 100 and abs(x - 1) > 1e-9 else f"{v}%"
+
+
+def so_far_clause(m: dict, sums: list) -> str:
+    """The months after the window, as TexNet holds them so far (round 9, step 81): each month, the barrels the wells
+    within 5 mi have reported for it, and the share of TexNet's wells in. '' when the store holds none."""
+    by = (m.get("after_window") or {}).get("by_month") or []
+    if not by or len(sums) != len(by):
+        return ""
+    parts = [f"{_month(x['month'] + '-01')} {_n(v)} bbl ({_share_pct(x['share'])} of TexNet's wells in)" for x, v in zip(by, sums)
+             if x.get("share") is not None]
+    return ("; for the months since, reported so far, not complete and in no total: " + ", ".join(parts)) if parts else ""
 
 
 def _dist(m) -> str:
@@ -203,7 +223,7 @@ def clause(lat, lon) -> str | None:
     bits = [f"{s['n']:,} disposal well{'s' if s['n'] != 1 else ''} within 5 mi of the centroid report{'s' if s['n'] == 1 else ''} "
             "daily volume and pressure to the Railroad Commission through TexNet"
             + (f"; for {win}, {s['reported']:,} reported, {s['injected']:,} with a volume, {_n(s['bbl'])} bbl in all"
-               if s["reported"] else f"; none reported for {win}")]
+               if s["reported"] else f"; none reported for {win}") + so_far_clause(m, s["so_far"])]
     w = s["nearest"]
     nb = f"the nearest, UIC {w['uic']}" + (f" (API {_api(w['api10'])})" if w.get("api10") else "") + f", {_dist(w['m'])}"
     if not w.get("days"):
@@ -237,6 +257,8 @@ def clause(lat, lon) -> str | None:
         n, share = m.get("window_months") or 12, (m["window_rule"].get("share") or 0.95)
         src += (f", the {_WORDS.get(n, str(n))} months to the last that holds {share:.0%} of the month before's wells, "
                 "though later reports can still add to them")
+        if (m.get("after_window") or {}).get("by_month"):
+            src += ", and the months since as reported so far, kept out of every total and the comparison with the permit"
     if lim:
         src += f"; the permit from the Railroad Commission's UIC records, read {(m.get('permits') or {}).get('uic_read') or 'undated'}"
     return ("daily injection (TexNet): " + "; ".join(bits) + f" ({src})"

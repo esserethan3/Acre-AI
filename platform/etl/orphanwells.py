@@ -47,10 +47,11 @@ def _load():
         d = json.load(fh) or {}
     wells, counties = [], {}
     by = d.get("placed_by") or [None] * len(d.get("api") or [])
+    s = float((d.get("meta") or {}).get("position_scale") or 1e5)        # degrees x 10^8 since round 9, step 80; 10^5 before
     for api, la, lo, mo, cty, dist, pb in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [], d.get("months") or [],
                                               d.get("county") or [], d.get("district") or [], by):
         placed = la is not None and lo is not None
-        wells.append({"api": api, "lat": la / 1e5 if placed else None, "lon": lo / 1e5 if placed else None,
+        wells.append({"api": api, "lat": la / s if placed else None, "lon": lo / s if placed else None,
                       "months": mo, "county": cty, "district": dist, "placed_by": pb if placed else None})
         c = counties.setdefault((cty or "").upper(), [0, 0, 0])
         c[0] += 1

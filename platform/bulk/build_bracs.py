@@ -32,8 +32,9 @@ for every Texas well with at least one of these:
             estimated from a geophysical log by a stated method.
 
 Owner names, addresses, directions to the site, remarks and initials are
-not extracted. Coordinates keep five decimals, TWDB's own (about a metre;
-round 7, step 62).
+not extracted. Coordinates keep the decimals TWDB's table gives, up to
+eight (about a millimetre): six for most wells, more where a position was
+converted (round 9, step 80; five, from round 7's step 62, until then).
 
 What it is not. A BRACS record is TWDB's evidence and interpretation at
 that well: not a measurement of water under any other parcel, not a
@@ -65,6 +66,9 @@ import os
 import re
 import sys
 import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import keep as keep_place  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 
 VERSION = "bracs-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -278,7 +282,7 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
             continue
         if not (TX_BOX[0] <= lat <= TX_BOX[1] and TX_BOX[2] <= lon <= TX_BOX[3]):
             continue
-        wells[wid] = {"id": wid, "lat": round(lat, 5), "lon": round(lon, 5), "county": (r.get("COUNTY_NAME") or "").strip().title() or None,
+        wells[wid] = {"id": wid, "lat": keep_place(lat), "lon": keep_place(lon), "county": (r.get("COUNTY_NAME") or "").strip().title() or None,
                       "depth_ft": _i(r.get("DEPTH_WELL")) or _i(r.get("DEPTH_TOTAL")), "type": (r.get("WELL_TYPE") or "").strip() or None,
                       "use": (r.get("WELL_USE") or "").strip() or None, "source": (r.get("SOURCE_WELL_DATA") or "").strip() or None}
     # The marks name the table they came from by the download it was built from (round 8, step 75). A table that cannot be
@@ -338,7 +342,7 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
             if lat is None or lon is None or not (TX_BOX[0] <= lat <= TX_BOX[1] and TX_BOX[2] <= lon <= TX_BOX[3]):
                 continue
             swn = str(r.get("STATE_WELL_NUMBER") or "").strip()
-            w = {"id": extra_id, "lat": round(lat, 5), "lon": round(lon, 5), "county": None, "depth_ft": _i(r.get("DEPTH_WELL")), "type": None, "use": None,
+            w = {"id": extra_id, "lat": keep_place(lat), "lon": keep_place(lon), "county": None, "depth_ft": _i(r.get("DEPTH_WELL")), "type": None, "use": None,
                  "source": "Gulf Coast salinity-zone determination"}
             if swn and swn not in ("0", "-99999"):
                 w["state_well"] = swn.zfill(7)

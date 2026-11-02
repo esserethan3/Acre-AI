@@ -35,6 +35,10 @@ run "golden parcels (CI's smoke job; the ETL suite runs the same check)" \
 # Not in CI's workflow: the refresh driver's ten cases on a stand-in repository, its input audit and inputs check among
 # them (round 8, step 75). A refresh job's own failures reach only its own run, so the driver is tested here.
 run "refresh driver cases"    sh platform/qa/driver_cases.sh
+run "runner parity mapping"   python3 platform/qa/parity_changed.py --self-test
+# Round 9, step 82: the sources a change reaches since the last push, run as GitHub's runner runs them. A change that
+# reaches no builder, builder module, refresh driver or requirements.txt returns at once.
+run "runner parity for the sources a change reaches" python3 platform/qa/parity_changed.py
 run "map build suite"         python3 platform/bulk/test_tx_map.py
 run "presentation suite"      python3 platform/portal/test_present.py
 run "app smoke"               python3 platform/bulk/smoke_app.py

@@ -138,10 +138,30 @@ def normalize_intakes(feats: list[dict]) -> list[dict]:
     return out
 
 
+# TCEQ's status codes as the readers take them (platform/etl/pwswells.py counts "O" as operational, and
+# build_pws_source_wells.py glosses "A" as abandoned). When the round-9 rebuild (step 80, 2026-11-02) read the layer
+# again it had changed: 26,134 wells under 10,169 systems coded A 14,286, I 11,331, P 452 and 64 blank, with no "O" left,
+# and the layer publishes no domain saying what the codes mean. Read with the old meanings every active well would count
+# as abandoned and no well as operational, so a build stops on a code outside these until the new meanings are confirmed
+# and the readers take them; the store on disk is kept.
+STATUS_CODES = {"O", "P", "A", "E", "C", "T", "D", None, ""}
+
+
+def check_status_codes(wells: list[dict]) -> None:
+    from collections import Counter
+    new = Counter(w["status"] for w in wells if w["status"] not in STATUS_CODES)
+    if new or (wells and not any(w["status"] == "O" for w in wells)):
+        raise SystemExit(f"TCEQ's well status codes have changed ({dict(Counter(w['status'] for w in wells).most_common(8))}; "
+                         f"not read before: {dict(new)}): the readers' meanings (O operational, A abandoned) no longer hold. "
+                         f"Confirm the codes' meanings and teach pwswells.py and build_pws_source_wells.py them before "
+                         f"rebuilding; the store on disk is kept")
+
+
 def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = True) -> dict:
     names = aquifer_names_from_gwdb()
-    wells = normalize_wells(AP.pull(WELLS, os.path.join(raw_dir, "wells"), do_download, page=2000), names)
-    intakes = normalize_intakes(AP.pull(INTAKES, os.path.join(raw_dir, "intakes"), do_download, page=2000))
+    wells = normalize_wells(AP.pull(WELLS, os.path.join(raw_dir, "wells"), do_download, page=2000, precision=8), names)
+    intakes = normalize_intakes(AP.pull(INTAKES, os.path.join(raw_dir, "intakes"), do_download, page=2000, precision=8))
+    check_status_codes(wells)
     from collections import Counter
     meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "sources": {"wells": WELLS, "intakes": INTAKES},
             "wells": len(wells), "intakes": len(intakes), "systems": len({w["pws_id"] for w in wells} | {i["pws_id"] for i in intakes}),

@@ -12394,8 +12394,10 @@ if os.path.exists(_dup) and os.path.exists(_ddp):
         _ddd = json.load(_fh)
     _dus, _dds = _dud["meta"]["sources"]["npgcd"], _ddd["meta"]["sources"]["npgcd"]
     _duu, _ddr = _dud["units"], _ddd["permits"]
-    check(_dus["rows_read"] == _dus["service_count"] == 5707 and len(_duu) == _dus["units_carried"] == 5707 - _dus["units_without_a_shape"] and _dud["meta"]["units"] == len(_duu)
-          and _dds["rows_read"] == _dds["service_count"] == 20006 == len(_ddr) and "Map/Public" in _dus["public_evidence"] and "Map/Public" in _dds["public_evidence"],
+    # Unpinned in round 9, step 80, when the eight-decimal rebuild read the layers again: 5,707 units and 20,006 permits on
+    # 2026-09-22, 5,685 and 20,044 on 2026-11-02. Each count is held to the layer's own, as the store read it.
+    check(_dus["rows_read"] == _dus["service_count"] > 5000 and len(_duu) == _dus["units_carried"] == _dus["service_count"] - _dus["units_without_a_shape"] and _dud["meta"]["units"] == len(_duu)
+          and _dds["rows_read"] == _dds["service_count"] == len(_ddr) > 19000 and "Map/Public" in _dus["public_evidence"] and "Map/Public" in _dds["public_evidence"],
           f"{len(_duu):,} units carried of the layer's {_dus['service_count']:,} ({_dus['units_without_a_shape']} without a shape, counted) and {len(_ddr):,} permits equal to the layer's count, both from the service the District's public page loads")
     check(3_000_000 < _dud["meta"]["acres_total"] < 3_200_000 and _dus["acres_max"] <= 1600 and all((u.get("acres") or 0) <= 1600 for u in _duu)
           and _dus["rule"]["production_limit_afy_per_acre"] == 1.5 and _dus["rule"]["status"] == "VERIFIED" and "Rule 8.3" in _dus["rule"]["basis"]
@@ -12422,7 +12424,7 @@ if os.path.exists(_dup) and os.path.exists(_ddp):
           and _ddrr and _ddrr["permits"] > 3000 and _ddrr["first_year"] and _ddrr["last_year"] == 2026 and sum(_ddrr["by_decade"].values()) <= _ddrr["permits"] and sum(_ddrr["by_status"].values()) == _ddrr["permits"],
           f"Sherman County's roll-ups: {_dur['units'] if _dur else 0:,} units over {_dur['acres'] if _dur else 0:,.0f} acres; {_ddrr['permits'] if _ddrr else 0:,} permits by status and decade")
     _duc = _dun.unit_clause("North Plains GCD", 36.25, -101.85)
-    check("the centroid falls in one of North Plains GCD's 5,707 Groundwater Production Units" in _duc and "-acre unit the District types '" in _duc
+    check(f"the centroid falls in one of North Plains GCD's {_dus['service_count']:,} Groundwater Production Units" in _duc and "-acre unit the District types '" in _duc
           and "at the District's own 1.5 acre-feet per acre per year (Rule 8.3" in _duc and "verified)" in _duc and "for the unit as a whole, before any management-zone reduction (Rule 8.4)" in _duc
           and "never water available to a new project" in _duc and "Sherman County holds" in _duc,
           "  a rural Sherman County point: the unit under it, its acreage and type, the unit's ceiling under the verified rule, what that is not, and the county's units")
@@ -13771,7 +13773,7 @@ check(_bb._zones_of([_bzr(122, 358, "Glen Rose Formation, Upper"), _bzr(358, 549
       "  well 24056's four slightly saline picks merge into 122-695 ft carrying its top and bottom units, not the top piece's name alone; "
       "one unit throughout stays one unit; a top piece that names none no longer borrows the name of the piece below it")
 check(_bw[-1]["gc_zones"] == [[0, 322, "Slightly Saline"], [322, 738, "Moderately Saline"], [738, 1969, "Very Saline"], [1969, None, "Brine"]] and _bw[-1]["state_well"] == "8710901"
-      and _bw[-1]["lat"] == 26.78417 and _bw[-1]["gc_zone_at_screen"] == "B",     # five decimals, TWDB's own (round 7, step 62)
+      and _bw[-1]["lat"] == 26.78417 and _bw[-1]["gc_zone_at_screen"] == "B",     # as TWDB's table gives it (round 9, step 80)
       f"a Gulf Coast determination without a BRACS well id becomes its own point with zone tops and bottoms ({_bw[-1]})")
 check(_bw[4]["log_tds"] == [{"depth_ft": 870, "thickness_ft": 40, "tds_mgl": 1250, "class": "Slightly Saline", "method": "SP Method", "unit": "Carrizo Sand"}],
       f"a log-interpreted TDS keeps its depth, thickness, method and unit ({_bw[4].get('log_tds')})")
@@ -25746,7 +25748,7 @@ check(_owfr.get("basis") == "source states" and _owfr.get("recheck_days") == 45
       "  the store is declared with RRC's monthly cadence, and its county count as a finding, not coverage")
 if os.path.exists(_owp0):
     _owreal = _oww.meta()
-    check(_owreal.get("version") == "orphan-1" and _owreal["placed"] + _owreal["unplaced"] == _owreal["wells"] > 10_000
+    check(_owreal.get("version") == "orphan-2" and _owreal["placed"] + _owreal["unplaced"] == _owreal["wells"] > 10_000
           and _owreal["columns_stepped_over"] == sorted(["OPERATOR_NAME", "LEASE_NAME", "OPERATOR_NO", "LEASE_ID", "WELL_NO", "FIELD_NAME"])
           and (_owreal.get("datum_check") or {}).get("median_m_moved", 99) < 10 < (_owreal.get("datum_check") or {}).get("median_m_as_listed", 0),
           f"the held list: {_owreal.get('wells'):,} wells, {_owreal.get('unplaced'):,} without a position, its positions "
@@ -25762,7 +25764,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import build_surface_casing as _bsc                                       # noqa: E402
 _scm, _scc = _scg._load()
 _scn = len(_scc["api"])
-check(_scm.get("version") == "surface-casing-1" and _scm.get("wells_with_a_surface_string") == _scn > 100_000
+check(_scm.get("version") == "surface-casing-2" and _scm.get("wells_with_a_surface_string") == _scn > 100_000
       and _scm.get("placed_at_surface_point") == int(_scc["surface_point"].sum())
       and _scm.get("placed_at_surface_point") + _scm.get("placed_at_bottom_spot") == _scn
       and _scn + sum((_scm.get("left_out") or {}).values()) + _scm.get("unlocated") == _scm.get("wells_read"),
@@ -26294,7 +26296,7 @@ import texnetinjection as _tni                                            # noqa
 import datetime as _tndt                                                   # noqa: E402  (_dt is rebound earlier in the file)
 _tnm = _tni.meta()
 _tnw = _tni._load()[1]
-check(_tnm.get("version") == "texnet-injection-2" and _tnm.get("wells") == len(_tnw) > 1000 and len(_tnm.get("window") or []) == 2
+check(_tnm.get("version") == "texnet-injection-3" and _tnm.get("wells") == len(_tnw) > 1000 and len(_tnm.get("window") or []) == 2
       and 0 < _tnm.get("wells_injecting_in_window", 0) <= _tnm.get("wells_reporting_in_window", 0) <= len(_tnw),
       f"the store holds TexNet's {len(_tnw):,} wells, {_tnm.get('wells_reporting_in_window')} reporting in {_tnm.get('window')}")
 check({"LeaseName", "LeaseNumber", "WellNumber", "OperatorId"} <= set(_tnm.get("not_read") or [])
@@ -27206,9 +27208,9 @@ _dm55 = _bds55.build(_dpath55, feats=_dfe55)
 _dd55 = json.load(open(_dpath55, encoding="utf-8"))
 check(_dm55["plants"] == 2 and _dm55["dropped"] == {"no Texas position": 1} and "A PLANT" not in json.dumps(_dd55)
       and "PlantName" not in _bds55.FIELDS and _dm55["fields_not_read"] == ["PlantName"]
-      and _dd55["plants"][1]["lat"] == 30.88123 and _dd55["plants"][1]["raw_water_tds"] == {"as_published": "1,500 - 3,000", "low": 1500.0, "high": 3000.0}
+      and _dd55["plants"][1]["lat"] == 30.88123456 and _dd55["plants"][1]["lon"] == -102.87987654 and _dd55["plants"][1]["raw_water_tds"] == {"as_published": "1,500 - 3,000", "low": 1500.0, "high": 3000.0}
       and _dd55["plants"][0]["raw_water_tds"] == {"as_published": "No Data"} and _dd55["plants"][1]["af_yr_converted"] == 1344,
-      f"the desalination builder reads no plant name, takes the position from TWDB's six-decimal fields, and keeps TDS as published ({_dd55['plants'][1]})")
+      f"the desalination builder reads no plant name, keeps the position as TWDB's fields give it (eight decimals kept since round 9, step 80), and keeps TDS as published ({_dd55['plants'][1]})")
 _dsp55_path = _dsp55.PATH
 _dsp55.PATH = _dpath55; _dsp55.reload()
 try:
@@ -27459,6 +27461,93 @@ check(len(_g75) == 2 and {"folder": "many", "files": _ri75.GROUP_AT + 3} == {k: 
       and _g75[0]["path"] == "data/in/tracked.json" and len(_g75[1]["sha256"]) == 16,
       "  and a folder holding more files than the record lists one by one is one entry, its count and a digest over them")
 _shutil.rmtree(_T75, ignore_errors=True)
+
+
+# ---------------------------------------------------------------- round 9, steps 80 and 81: a source's published precision, and
+# TexNet's months since the window as reported so far
+import positions as _pos9                                                  # noqa: E402  (platform/bulk)
+import gzip as _gz9                                                        # noqa: E402
+import tempfile as _tf9                                                    # noqa: E402
+check(_pos9.keep(31.123456789012) == 31.12345679 and _pos9.keep(None) is None and _pos9.places("31.120000") == 6
+      and _pos9.places(31.5) == 1 and _pos9.places("32") == 0 and _pos9.SCALE == 100_000_000,
+      "step 80: a coordinate keeps every published decimal up to eight, and a text value's trailing zeros count as published")
+_t9 = _pos9.Tally()
+_t9.add("31.123456", -101.5)
+_t9.add("31.12", None)
+check(_t9.meta() == {"lat": {"6": 1, "2": 1}, "lon": {"1": 1}}, f"  the tally records the decimals published per coordinate: {_t9.meta()}")
+_d9 = _tf9.mkdtemp(prefix="r9_")
+_ow9 = os.path.join(_d9, "orphan_wells.json.gz")
+with _gz9.open(_ow9, "wt", encoding="utf-8") as _fh9:
+    json.dump({"meta": {"position_scale": 100_000_000}, "api": ["00312345"], "lat": [3212345678], "lon": [-10212345678],
+               "placed_by": [None], "months": [14], "county": ["ANDREWS"], "district": ["8A"]}, _fh9)
+_owp9 = _oww.PATH
+_oww.PATH = _ow9
+_oww.reload()
+_w9 = _oww._load()[1]
+check(len(_w9) == 1 and abs(_w9[0]["lat"] - 32.12345678) < 1e-12 and abs(_w9[0]["lon"] + 102.12345678) < 1e-12,
+      f"  the orphan reader reads a store at its own position_scale (10^8): {_w9[:1]}")
+_oww.PATH = _owp9
+_oww.reload()
+_sc9 = os.path.join(_d9, "surface_casing.json.gz")
+with _gz9.open(_sc9, "wt", encoding="utf-8") as _fh9:
+    json.dump({"meta": {"position_scale": 100_000_000}, "api": [312345], "lat": [3212345678], "lon": [-10212345678],
+               "shoe": [450], "year": [2014], "surface_point": [1]}, _fh9)
+_scp9 = _scg.PATH
+_scg.PATH = _sc9
+_scg._load.cache_clear()
+_c9 = _scg._load()[1]
+check(abs(float(_c9["lat_deg"][0]) - 32.12345678) < 1e-9 and str(_c9["lat"].dtype) == "int64",
+      f"  the casing reader keeps 10^8 positions whole (int64) and their eighth decimal (float64): {float(_c9['lat_deg'][0])!r}")
+_scg.PATH = _scp9
+_scg._load.cache_clear()
+_m9 = {"after_window": {"by_month": [{"month": "2026-08", "share": 0.9312}, {"month": "2026-09", "share": 0.996}]}}
+check(_tni.so_far_clause(_m9, [1234.5, 0.0]) == ("; for the months since, reported so far, not complete and in no total: "
+                                                  "August 2026 1,235 bbl (93% of TexNet's wells in), September 2026 0 bbl "
+                                                  "(99.6% of TexNet's wells in)")
+      and _tni.so_far_clause({}, []) == "" and _tni.so_far_clause(_m9, [1.0]) == "",
+      "step 81: the months since the window read as reported so far, each with its share of TexNet's wells in, as the reader "
+      "phrases them; nothing without them")
+_tnm9 = _tni.meta()
+_aw9 = _tnm9.get("after_window") or {}
+check(isinstance(_aw9.get("months"), list) and all(0 < (x.get("share") or 0) <= 1 for x in _aw9.get("by_month") or [])
+      and (not _aw9.get("months") or _aw9["months"][0] > (_tnm9.get("window") or ["", ""])[1][:7])
+      and "kept out of every total" in (_aw9.get("not_complete") or ""),
+      f"  the store gives the months after its window ({_aw9.get('months')}) with their shares, after the window and out of its totals")
+# The first build of step 81 summed each well's barrels and then dropped them, so_far_bbl not being among the store's
+# fields: every golden parcel's months read 0 bbl. The re-read of the moved rows caught it; the reader, which then took
+# a live figure at or above the row's as the row's, would have passed them. Each month's total is now held to its
+# wells', and every daily row the builder counts to the rows TexNet held on the day of the read, which is how the reader
+# re-reads them exactly.
+_tnd9 = json.load(_gz9.open(_tni.PATH, "rt", encoding="utf-8")) if os.path.exists(_tni.PATH) else {"meta": {}, "wells": []}
+_tnf9 = _tnd9["meta"].get("fields") or []
+_tnk9 = len(_aw9.get("months") or [])
+_tns9 = ([round(sum(((r[_tnf9.index("so_far_bbl")] or [0.0] * _tnk9)[j] or 0.0) for r in _tnd9["wells"])) for j in range(_tnk9)]
+         if "so_far_bbl" in _tnf9 else None)
+check("so_far_bbl" in _btn.FIELDS and "so_far_bbl" in _tnf9 and _tns9 == [x["bbl"] for x in _aw9.get("by_month") or []]
+      and all("bbl_of_wells_not_listed" in x for x in _aw9.get("by_month") or []),
+      f"  each well's barrels for the months since are in the store, and each month's total is its wells' ({_tns9}); "
+      "the rows of wells TexNet's layer does not list counted apart")
+import build_pws_sources as _bps9                                          # noqa: E402  (_bps is reused above)
+_pw9 = [{"status": s} for s in ("O", "O", "A", "P", None)]
+try:
+    _bps9.check_status_codes(_pw9)
+    _pwok9 = True
+except SystemExit:
+    _pwok9 = False
+try:
+    _bps9.check_status_codes([{"status": s} for s in ("A", "A", "I", "P", "")])
+    _pwstop9 = None
+except SystemExit as _e9:
+    _pwstop9 = str(_e9)
+check(_pwok9 and bool(_pwstop9) and "'I': 1" in _pwstop9 and "store on disk is kept" in _pwstop9,
+      "step 80: the PWS builder stops when TCEQ's well status codes are not the ones its readers know (the layer of "
+      "2026-11-02 codes A, I and P with no O), keeping the store on disk")
+_tnw9 = [w for _l, w, _s in _tnasked if _l == 1]
+check(_tnd["meta"].get("rows_added_before") == "2026-10-30" and _tnw9
+      and all(w.endswith(" AND DateRowAdded < DATE '2026-10-30'") for w in _tnw9)
+      and _tnm9.get("rows_added_before") and _tnm9["rows_added_before"] > _tnm9.get("retrieved", "9"),
+      f"  every daily-row query of a build read 2026-10-29 counts the rows TexNet added before 2026-10-30 ({len(_tnw9)} queries), "
+      f"and the store says its cut-off ({_tnm9.get('rows_added_before')}, the day after its read)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

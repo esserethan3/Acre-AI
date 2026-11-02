@@ -115,6 +115,20 @@ def _sha(path: str) -> str:
     return h.hexdigest()
 
 
+def _held_download(zip_path: str, out: str = OUT) -> tuple[str, str] | None:
+    """(the download date, where it came from) as the store of record gives them, when that store was built from these
+    very bytes (its source_of_record sha256); else None."""
+    try:
+        with gzip.open(out, "rt", encoding="utf-8") as fh:
+            meta = json.load(fh).get("meta") or {}
+    except (OSError, ValueError):
+        return None
+    rec = meta.get("source_of_record") or {}
+    if meta.get("retrieved") and rec.get("sha256") == _sha(zip_path):
+        return meta["retrieved"], meta.get("retrieved_from") or "the store this one replaced"
+    return None
+
+
 _FORMATS = ("%m/%d/%Y %I:%M:%S %p", "%m/%d/%Y %H:%M:%S", "%m/%d/%Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d")
 
 
@@ -404,8 +418,14 @@ def build(zip_path: str, downloaded: str | None = None, rrc_points: str | None =
     by_api, by_api_county, rrc_read = place_by_api(jobs, rrc_points, rrc_locations)
     rows = sorted(jobs.values(), key=lambda j: (j["county"] or "", j["api10"], j["job_end"] or ""))
     ends = [j["job_end"] for j in rows if j["job_end"]]
+    held = _held_download(zip_path)
     if downloaded:
         got, got_from = downloaded, "stated when the store was built (--downloaded)"
+    elif held:
+        # Round 9, step 80: a rebuild from the same bytes keeps the date the store already gives the download. Without
+        # this, the rebuild that took the eight-decimal positions read the zip's file time in UTC (02:43 on 10-30)
+        # and moved every row's "as downloaded" date off the stated 2026-10-29.
+        got, got_from = held
     else:
         got = _dt.datetime.fromtimestamp(os.path.getmtime(zip_path), _dt.timezone.utc).date().isoformat()
         got_from = "the download's file modification date"
@@ -449,7 +469,8 @@ def build(zip_path: str, downloaded: str | None = None, rrc_points: str | None =
         "precision_rule": (f"each job's own point kept to {PLACES} decimals, as FracFocus gives it (a NAD27 point after its "
                            f"move). Five, until round 8, step 73, put a Stanton job 0.03 m inside a 5-mile ring that its "
                            f"own point lies 0.31 m outside. A job placed by API number carries the RRC store's own "
-                           f"precision: five decimals in surface_casing.json.gz and rrc_api_locations.json"),
+                           f"precision: eight decimals in surface_casing.json.gz and rrc_api_locations.json since "
+                           f"round 9, step 80 (five before)"),
         "sources_rule": ("FracFocus 4.0's WaterSource table: each category a disclosure names, in FracFocus's own words, "
                          "with its percent of the job's water, as filed; a list that does not total 100% is kept as filed"),
         "not_read": "operator, well name, the TVD, and the ingredient registry (suppliers, trade names and ingredients)",

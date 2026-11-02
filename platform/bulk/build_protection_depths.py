@@ -161,8 +161,9 @@ def positions() -> tuple[dict, dict]:
     if os.path.exists(CASING):
         with gzip.open(CASING, "rt", encoding="utf-8") as fh:
             c = json.load(fh)
+        cs = float((c.get("meta") or {}).get("position_scale") or 1e5)   # 10^8 since round 9, step 80; 10^5 before
         for a, la, lo, sp in zip(c["api"], c["lat"], c["lon"], c.get("surface_point") or [0] * len(c["api"])):
-            (surface if sp else bottom).setdefault(f"{int(a):08d}", (la / 1e5, lo / 1e5))
+            (surface if sp else bottom).setdefault(f"{int(a):08d}", (la / cs, lo / cs))
     if os.path.exists(WELLBORES):
         with gzip.open(WELLBORES, "rt", encoding="utf-8") as fh:
             w = json.load(fh)

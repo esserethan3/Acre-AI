@@ -38,6 +38,9 @@ import urllib.parse
 import urllib.request
 from collections import Counter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import keep as keep_place  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
@@ -136,7 +139,7 @@ def pull(name: str, spec: dict) -> tuple[list[dict], dict]:
                     r[dst] = _num(v)
             # The feature's own geometry where the printed coordinates are blank.
             if r.get("lat") is None and g.get("y") is not None:
-                r["lat"], r["lon"] = round(g["y"], 6), round(g["x"], 6)
+                r["lat"], r["lon"] = keep_place(g["y"]), keep_place(g["x"])
             for k in ("total_depth_ft", "depth_first_screen_ft", "diameter_in"):
                 # A printed 0 is the register's blank (no well is 0 ft deep or 0 in across), kept apart from a value.
                 if r.get(k) is not None and r[k] <= 0:

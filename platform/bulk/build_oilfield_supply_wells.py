@@ -37,6 +37,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from positions import keep  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 import restpull                                                            # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -97,7 +98,7 @@ def record(a: dict) -> list | None:
         lat = lon = None
     depth = a.get("BoreholeDepthFt")
     depth = float(depth) if isinstance(depth, (int, float)) and depth > 0 else None
-    return [tn, use, round(lat, 5) if lat is not None else None, round(lon, 5) if lon is not None else None,
+    return [tn, use, keep(lat), keep(lon),
             str(a.get("County") or "").strip() or None, _day(a.get("DateOfWellCompletion")),
             round(depth, 1) if depth is not None else None, 1 if str(a.get("PluggingReportTrackingNumber") or "").strip() else 0]
 

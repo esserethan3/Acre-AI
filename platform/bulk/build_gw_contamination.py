@@ -90,8 +90,8 @@ def normalize(feats: list[dict], active: bool) -> list[dict]:
 
 def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = True) -> dict:
     from collections import Counter
-    cases = normalize(AP.pull(ACTIVE, os.path.join(raw_dir, "active"), do_download, page=2000), True)
-    cases += normalize(AP.pull(INACTIVE, os.path.join(raw_dir, "inactive"), do_download, page=2000), False)
+    cases = normalize(AP.pull(ACTIVE, os.path.join(raw_dir, "active"), do_download, page=2000, precision=8), True)
+    cases += normalize(AP.pull(INACTIVE, os.path.join(raw_dir, "inactive"), do_download, page=2000, precision=8), False)
     meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "sources": {"active": ACTIVE, "inactive": INACTIVE},
             "active_as_of": ACTIVE_AS_OF, "inactive_as_of": INACTIVE_AS_OF, "active": sum(1 for c in cases if c["active"]),
             "inactive": sum(1 for c in cases if not c["active"]), "agencies": dict(Counter(c["agency"] for c in cases).most_common(6)),

@@ -30,10 +30,10 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `pws_source_wells.json` | NO_DATE | derived | rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own | — | — | — | 180 |
-| `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 46 | 180 |
-| `desal_supply.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-01 | 1 | 180 |
+| `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 0 | 180 |
+| `desal_supply.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 0 | 180 |
 | `dfc_district_tracking.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 41 | 400 |
-| `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-01 | 1 | 180 |
+| `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 0 | 180 |
 | `district_agol_probe.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 41 | 180 |
 | `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 46 | 180 |
 | `district_fees.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 46 | 180 |
@@ -47,14 +47,14 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gwdb_construction.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 47 | 180 |
 | `gwdb_lithology.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 45 | 180 |
 | `gwdb_welltest.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 47 | 180 |
-| `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-01 | 1 | 180 |
+| `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 0 | 180 |
 | `production_report_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 41 | 180 |
 | `puc_water_utilities.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 46 | 180 |
 | `pws_sources.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 45 | 180 |
-| `rrc_waste_sites.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-01 | 1 | 45 |
+| `rrc_waste_sites.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 0 | 45 |
 | `soil_water.json` | UNDECLARED | SSURGO survey areas are refreshed on an annual NRCS cycle | undeclared | — | 2026-09-18 | 45 | 365 |
 | `springs.json` | UNDECLARED | undeclared | undeclared | — | 2026-10-31 | 2 | 365 |
-| `swqm_stations.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 47 | 180 |
+| `swqm_stations.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 0 | 180 |
 | `ters.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 47 | 365 |
 | `water_conservation.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 46 | 180 |
 | `water_districts.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 46 | 180 |
@@ -65,14 +65,14 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-10-30 | 3 | 365 |
 | `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-10-30 | 3 | 90 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 47 | 365 |
-| `district_aquifer_atlas.json` | FRESH | the atlas is redrawn yearly from the winter measurements; the study is a one-off | observed | — | 2026-09-22 | 41 | 200 |
-| `district_drilling_permits.json` | FRESH | edited as permits are filed; the service states no data-last-edited date | observed | — | 2026-09-22 | 41 | 180 |
+| `district_aquifer_atlas.json` | FRESH | the atlas is redrawn yearly from the winter measurements; the study is a one-off | observed | — | 2026-11-02 | 0 | 200 |
+| `district_drilling_permits.json` | FRESH | edited as permits are filed; the service states no data-last-edited date | observed | — | 2026-11-02 | 0 | 180 |
 | `district_fee_schedules.json` | FRESH | a fee schedule is usually adopted for a fiscal year, so a district that publishes one replaces it annually; several of those held state their own effective and expiry dates, and one expires 2027-09-30 | source states | — | 2026-09-18 | 45 | 120 |
 | `district_mgmt_plans.json` | FRESH | Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives | observed | — | 2026-09-18 | 45 | 180 |
 | `district_oilfield_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-10-29 | 4 | 180 |
 | `district_orders.json` | FRESH | boards act between rulemakings; there is no feed and no schedule | source states | — | 2026-09-18 | 45 | 60 |
 | `district_plan_ocr.json` | FRESH | it turns over when a district files a new plan, which Texas Water Code 36.1072 puts on a five-year readoption cycle; a re-run is only needed when fetch_district_mgmt_plans.py holds a plan it could not read | observed | — | 2026-09-18 | 45 | 180 |
-| `district_production_units.json` | FRESH | edited as units are formed, joined or retired; the service states no data-last-edited date | observed | — | 2026-09-22 | 41 | 180 |
+| `district_production_units.json` | FRESH | edited as units are formed, joined or retired; the service states no data-last-edited date | observed | — | 2026-11-02 | 0 | 180 |
 | `district_rainfall.json` | FRESH | monthly — the District adds the month's figure to the table | observed | — | 2026-09-22 | 41 | 60 |
 | `district_registry.json` | FRESH | continuous (TCEQ updates a district's record as filings arrive) | observed | — | 2026-09-30 | 33 | 90 |
 | `district_request_queue.json` | FRESH | derived | derived | — | 2026-11-01 | 1 | 180 |
@@ -102,7 +102,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-18 | 45 | 180 |
 | `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-11-01 | 1 | 30 |
 | `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-11-01 | 1 | 30 |
-| `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-01 | 1 | 180 |
+| `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-02 | 0 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-11-01 | 2026-11-01 | 1 | 45 |
 | `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-10-27 | 6 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 48 | 365 |
@@ -111,11 +111,11 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `nclimdiv_county_rows.json.gz` | FRESH | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-11-01 | 1 | 35 |
 | `npdes_permits.json` | FRESH | weekly | source states | — | 2026-11-01 | 1 | 30 |
 | `npdes_sics.json` | FRESH | weekly | source states | — | 2026-11-01 | 1 | 30 |
-| `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-11-01 | 1 | 90 |
-| `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-11-01 | 1 | 45 |
+| `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-11-02 | 0 | 90 |
+| `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-11-02 | 0 | 45 |
 | `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-11-01 | 1 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 42 | 365 |
-| `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-10-29 | 4 | 365 |
+| `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-11-02 | 0 | 365 |
 | `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-10-29 | 4 | 30 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 33 | 120 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 45 | 120 |
@@ -128,20 +128,20 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 45 | 120 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-11-01 | 1 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-11-01 | 1 | 7 |
-| `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-01 | 1 | 45 |
+| `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-02 | 0 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-02 | 0 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 1 | 90 |
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-01 | 1 | 30 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 2 | 90 |
 | `sso.json` | FRESH | undeclared | incident start date | — | 2026-09-17 | 46 | 90 |
-| `subsidence.json` | FRESH | the GNSS rate layer is republished as each measurement period closes; the regulatory areas change by district order | observed | — | 2026-09-16 | 47 | 180 |
-| `subsidence_wells.json` | FRESH | edited as permits are filed; each layer's own data-last-edited date is read from the service (HGSD 2026-04-24, FBSD 2025-08-07 at the first pull) | observed | — | 2026-09-22 | 41 | 180 |
-| `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-11-01 | 1 | 90 |
+| `subsidence.json` | FRESH | the GNSS rate layer is republished as each measurement period closes; the regulatory areas change by district order | observed | — | 2026-11-02 | 0 | 180 |
+| `subsidence_wells.json` | FRESH | edited as permits are filed; each layer's own data-last-edited date is read from the service (HGSD 2026-04-24, FBSD 2025-08-07 at the first pull) | observed | — | 2026-11-02 | 0 | 180 |
+| `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-11-02 | 0 | 90 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-11-01 | 1 | 120 |
 | `texnet_injection.json.gz` | FRESH | monthly: operators report each month's daily rows through the tool | observed | — | 2026-11-02 | 0 | 30 |
 | `twdb_recorder_wells.json.gz` | FRESH | hourly readings posted daily; TWDB approves readings later (status R → approved:final) | observed | — | 2026-11-01 | 1 | 30 |
-| `uic_tests.json` | FRESH | the portal's copies are refreshed as the UIC section receives reports; both were updated in October 2026 | observed | — | 2026-11-01 | 1 | 90 |
-| `uic_wells.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year | observed | — | 2026-11-01 | 1 | 90 |
+| `uic_tests.json` | FRESH | the portal's copies are refreshed as the UIC section receives reports; both were updated in October 2026 | observed | — | 2026-11-02 | 0 | 90 |
+| `uic_wells.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year | observed | — | 2026-11-02 | 0 | 90 |
 | `usgs_aquifer_codes.json` | FRESH | a code list; changes rarely | observed | — | 2026-09-16 | 47 | 365 |
 | `usgs_doy_stats.json.gz` | FRESH | USGS approves a water year's daily values in the months after it ends on 30 September, so the tables gain a year once a year | observed | — | 2026-11-01 | 1 | 365 |
 | `usgs_gwlevels.json` | FRESH | continuous for recorder sites, per visit for field measurements | source states | — | 2026-09-16 | 47 | 90 |

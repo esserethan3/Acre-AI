@@ -3129,6 +3129,203 @@ earthquakes job reads it.
 - `reclaimed_auth.json`'s said TCEQ's request had not been sent. It was sent on 2026-10-31, due 2026-11-17.
 - RUN.md and the QA README are updated.
 
+## Round 9, step 80: every point store at its source's precision (2026-11-02)
+
+**The rule** (round 9's standing rule): every point store that a ring or a nearest distance is measured on keeps its
+source's published precision. `platform/bulk/positions.py` holds it:
+- `keep()` keeps a coordinate's decimals up to eight (about a millimetre); a ninth, which only a converted or computed
+  coordinate carries, rounds at the eighth.
+- Integer stores keep degrees × 10⁸, and say so in the meta (`position_scale`). Their readers take the scale from the
+  meta, and 10⁵ where a store predates it, in int64 and float64.
+- `Tally` counts the decimals each coordinate came with (`decimals_published` in the meta).
+
+**The list.** Every point store a ring or a nearest distance is measured on, found by scanning every store's
+coordinates (`data/water`, the well-point store and the GWDB tables) and every builder's rounding:
+
+| Store | Builder (refresh job) | What the source gives | Before | Now |
+|---|---|---|---|---|
+| `rrc_api_locations.json` | `build_rrc_api_locations.py` (rrc) | RRC's GIS viewer, layers 9 and 1: eight decimals for 871 of 998 latitudes | 10⁵ | 10⁸, version 2 |
+| `surface_casing.json.gz` | `build_surface_casing.py` (rrc) | the wellbore store's and the viewer's points | 10⁵ | 10⁸, version 2 |
+| `orphan_wells.json.gz` | `build_orphan_wells.py` (rrc) | the list's points moved from NAD27, or RRC's for the 312 placed by API number | 10⁵ | 10⁸, version 2 |
+| `uic_wells.json.gz` | `build_uic.py` (rrc) | RRC-UIC (givw-z9t4): eight decimals for 100,157 of 119,856 located | five | as published, version 2 |
+| `disposal_wells.json` | `build_disposal.py` (rrc) | RRC's viewer, layers 4 and 3, asked for eight decimals | five | eight, version 2 |
+| `rrc_waste_sites.json` | `build_rrc_waste_sites.py` (rrc) | RRC's viewer, layer 36 | five | eight, version 2 |
+| `fracfocus_tx.json.gz` | `build_fracfocus.py` (by hand) | its own points were already kept to eight (round 8); a job placed by API number takes the API stores' points | five for placed jobs | eight |
+| `texnet_injection.json.gz` | `build_texnet_injection.py` (texnet) | TexNet's well layer: six decimals for 342 wells, seven or eight for 704 | six | as published |
+| `desal_plants.json` | `build_desal_plants.py` (by hand) | TWDB's desalination layer: the geometry two decimals, its Latitude and Longitude fields six | two (the geometry) | six (the fields) |
+| `desal_supply.json` | `build_desal_supply.py` (swp) | the same fields | five | six |
+| `swqm_stations.json` | `build_swqm_stations.py` (by hand) | TCEQ's monitoring stations, asked for eight | five | eight |
+| `subsidence.json`, stations | `build_subsidence.py` (by hand) | the stations layer: the geometry five decimals (eight at three stations), its attributes three | three (the attributes) | five (the geometry) |
+| `gw_contamination.json` | `build_gw_contamination.py` (tceq-quality) | TCEQ's two case layers, asked for eight | five | as given: six to eight for most |
+| `outfalls.json` | `build_outfalls.py` (tceq-quality) | TCEQ's outfalls layer, asked for eight | five | eight |
+| `oilfield_supply_wells.json.gz` | `build_oilfield_supply_wells.py` (sdr) | TWDB WellReports' LatitudeDD and LongitudeDD: six decimals for 35,778 of 40,982 reports | five | six |
+| `district_aquifer_atlas.json`, points | `build_district_aquifer_atlas.py` (by hand) | the districts' layers | six | as given (six) |
+| `district_drilling_permits.json` | `build_district_production_units.py` (by hand) | North Plains GCD's permit layer | six | as given (to eight) |
+| `produced_water_chem.json.gz` | `build_produced_water_chem.py` (by hand) | USGS's NPWGD v3.0 workbook: three decimals for 7,525 of 18,844 samples, four for 6,467, longer for 2,569 | four (rounded with every number) | as published, to eight |
+| `subsidence_wells.json` | `build_subsidence_wells.py` (by hand) | the two districts' printed coordinates, as published; the geometry where a row prints none | six for the geometry | eight (3 of 17,980 moved) |
+| `bracs.json`, `bracs_geology.json` | `build_bracs.py`, `build_bracs_gis.py` (bracs) | TWDB's BRACS tables: six decimals for 80,818 of the location table's 188,982 coordinates and more for 74,421; the GIS files' fields carry eleven | five | to eight from the next build: this week's bracs refresh (PR #26) was built before the change, so the stores are rebuilt and their eight rows re-read once it merges (step 78) |
+
+Already at their sources' precision before this step: the wellbore store and FracFocus's own points (round 8, step
+73), the earthquakes (round 7, step 62), the GWDB tables (six or seven decimals, as TWDB's export gives them) and the
+well-point store (six, as WellReports publishes them). The gauges, springs and their statistics, the reservoirs and the
+Water Quality Portal's stations carry their sources' coordinates unrounded. The district water levels convert positions
+their sources print in seconds to the hundredth (0.01″, about 0.3 m) and keep six decimals, finer than that.
+
+**Still on fewer decimals, each with its reason:**
+- **GHCN's precipitation stations, four decimals.** The station file publishes four (its F9.4 columns); the store
+  keeps them as published.
+- **TCEQ's public water system sources (`pws_sources.json`, `pws_source_wells.json`), five decimals, the build of
+  2026-09-18 kept.** The rebuild asked for eight decimals and found the layer changed since September: 26,134 wells
+  under 10,169 systems (18,595 under 6,207 then), its status codes A 14,286, I 11,331, P 452 and 64 blank, with no `O`
+  left (O, P, A, E, C, T and D before). The layer publishes no domain saying what the codes mean. The readers count `O`
+  as operational (`pwswells.py`) and gloss `A` as abandoned (`build_pws_source_wells.py`), so with the new layer every
+  active well would read as abandoned and none as operational. Both stores were put back as committed, and
+  `build_pws_sources.py` now stops on a status code outside the ones its readers know, keeping the store on disk (test
+  added). The codes' meanings are a question for TCEQ or the layer's documentation before the next build; the stores are
+  next due on 2027-03-17.
+- **The district well registers (`district_well_registers.json.gz`), six decimals, within about 5.5 cm of the
+  source's point.** The builder rounded each layer's geometry to six; it now keeps eight. The rebuild stopped before
+  writing: Prairielands GCD's consultant-published layer on ArcGIS Online, public when the registers were read on
+  2026-09-22, now answers "Token Required" (its register on Halff's server still answers, 3,518 rows). A layer behind a
+  token isn't worked around, so the store of 2026-09-22 stays, and whether to read Prairielands from the Halff layer
+  alone is a question for the next build.
+- **Not point stores, so outside the rule:** the impaired waters (lines and areas TCEQ's service gives at four decimals
+  and generalised by up to 0.0005°, about 50 m, before a distance is measured to them: its own question), the
+  evaporation quadrangles, the district atlas's contours, the production units' polygons and the subsidence areas.
+
+**Outside the water data.** The platform's other point layers round in their own builders: bridges, crossings, dams,
+enforcement sites, freight, interchanges and obstacles at six decimals; generators, traffic counts, mineral sites and historic
+places at five; severe-weather reports at three; and the map tiles at five. The rule here is the water work's; they are
+left for a round that takes them up.
+
+**Other changes the rebuilds brought:**
+- North Plains GCD's layers, read again: 5,685 production units (5,707 on 2026-09-22) and 20,044 permits (20,006), a
+  status "Board" new among them. The ETL suite held the September counts; it now holds each to the layer's own.
+- FracFocus's rebuild left out `--downloaded` and dated the download by the zip's file time in UTC, 2026-10-30 02:43. It
+  was rebuilt with the stated 2026-10-29, and the builder now keeps the date the store gives when the bytes are the same
+  ones (the sha256 in its meta).
+- A builder that names a local `keep` (the BRACS and district builders) imports the helper as `keep_place`; the BRACS
+  builder had crashed on it in the ETL suite.
+
+**The golden rows.** The rebuilds made 104 rows stale, eight each of thirteen rows. Each was re-read at its source with
+its reader, against the rows as the new stores render them:
+
+| Row | Reader | Result |
+|---|---|---|
+| `usable_water_bound` | `casing_check.py` | every count, median, range and nearest shoe agrees at the six parcels with wells; Pecos and Kendall silent |
+| `disposal_wells` | `viewer_check.py` | every nearest point, API number and ring count agrees; Yoakum's 138 and 440 hold with 22 wells near a ring's edge |
+| `orphan_wells` | `orphan_golden_check.py` | the nearest well, its months, the rings, the W-3s and the county counts agree |
+| `oil_gas_wellbores` | `wellbores_check.py` | 8 of 8 |
+| `frac_activity` | `fracfocus_check.py`, `rrc_loc_check.py` | every figure agrees at the seven parcels with jobs; the 78 jobs placed by API number lie 0.00 m from RRC's positions |
+| `commercial_waste_sites` | `waste_sites_check.py` | 8 of 8 |
+| `swd_screen` | `swd_screen_check.py` | 8 of 8 |
+| `produced_water_chemistry` | `pw_chemistry_check.py` | 8 of 8 |
+| `daily_injection` | `daily_injection_check.py` | 8 of 8, the months since the window among them (step 81) |
+| `desal_plant` | `desal_check.py` | 8 of 8 |
+| `oilfield_water_quality` | `water_quality_check.py` | 8 of 8 |
+| `oilfield_demand` | `demand_check.py` | 8 of 8 |
+| `oilfield_supply_wells` | `sdr_check.py`, and TWDB's layer read for the nearest | every SDR figure agrees; Orla's nearest report moved from 815 m to 814 m |
+
+- **One fact moved:** Orla's nearest oilfield supply report lies 814.16 m from the centroid at the six decimals TWDB
+  publishes, and 814.57 m at the five the store kept, which the row gave as 815 m. The fact is rewritten with a dated note.
+- The other rows changed their read dates and, for the TexNet rows, gained step 81's months.
+- All 256 hand-checked facts in those rows are still in them. Every stale row rendered exactly as the text its reader
+  agreed with, and `goldenparcels.py --write` then `--check` give 136 rows as checked by hand, none stale.
+
+**How the readers were run.** A reader compares its phrases with the row text the golden file holds, which is the text
+as last written. Run on the golden file itself, the readers matched the old text; the TexNet rows' new months went
+unread at first, and so did a fault in them (step 81). Each reader was therefore run again on a copy of the golden file
+holding the rows as the new stores render them, and that is the run the table records.
+
+## Round 9, step 81: TexNet's months since the window (2026-11-02)
+
+**What the row says now.** Beside the twelve complete months, the full months since, each marked incomplete with its
+share of TexNet's wells in. At Orla:
+
+> for August 2025 to July 2026, 11 reported, 10 with a volume, 30,606,647 bbl in all; for the months since, reported so
+> far, not complete and in no total: August 2026 3,639,810 bbl (94% of TexNet's wells in), September 2026 3,030,530 bbl
+> (87% of TexNet's wells in), October 2026 0 bbl (10% of TexNet's wells in)
+
+The source note adds "and the months since as reported so far, kept out of every total and the comparison with the
+permit". The window's statistics, the nearest well's and the comparison with the permit read only the window.
+
+**The store** (`texnet_injection.json.gz`, version 3), read 2026-11-02:
+- `after_window` gives each month: the wells reporting, how many of them also reported in July (the window's last
+  month), that share, and the barrels of the wells the store lists, with the rows of wells TexNet's layer doesn't list
+  counted apart.
+- Each well carries `so_far_bbl`, its barrels for each month.
+
+| Month | Share of July's wells in | Barrels, listed wells | Barrels, wells not listed |
+|---|---:|---:|---:|
+| August 2026 | 94.0% | 154,792,077 | 2,229,908 |
+| September 2026 | 86.9% | 141,916,859 | 5,216,182 |
+| October 2026 | 10.1% | 15,024,378 | 0 |
+
+**Re-read exactly: TexNet's own row dates.**
+- TexNet stamps each daily row with the date it was added (`DateRowAdded`, a date: each weekday's batch carries its
+  day; 1,798 rows were added on 2026-11-02, none in the window).
+- The builder counts only the rows added before the day after its read (`rows_added_before` in the meta) on every
+  daily-row query.
+- The reader takes the read date from the row ("summarized on TexNet's server, read 2026-11-02") and counts the same
+  rows, so a re-read gets the row's figures exactly whenever it runs.
+- Until then the reader gave a live figure at or above the row's as the row's, since reports only arrive. That would
+  have passed the fault below; fed that row now, the reader disagrees.
+
+**The fault the re-read caught.** The first build summed each well's barrels and then dropped them: `so_far_bbl` was
+not among the store's fields. Every golden parcel's months read 0 bbl. The fix:
+- the field is in the store;
+- each month's total is the sum of its listed wells', and the ETL suite holds the two equal;
+- the suite also holds every daily-row query of a build to the cut-off.
+
+The golden check and the reader phrase the months identically (the ETL suite tests the clause word for word), and the
+reader agrees at all eight parcels.
+
+## Round 9, step 82: two checks that keep things from slipping (2026-11-02)
+
+**`flow_stats.json` calls nothing of WaterServices.**
+- `build_flow_stats.py` makes no network call. It reads `usgs_doy_stats.json.gz`, built by `build_usgs_doy_stats.py`
+  from the Water Data OGC API's daily values through `usgs_waterdata.py` (round 7, step 63), plus the gauge and
+  spring stores and its own previous build.
+- Its site list, `usgs_statistics_periods.json`, is a record of the statistics periods WaterServices published while it
+  answered. Its builder reads only the frozen copies the service built, and refuses any other.
+- The store's meta names no WaterServices address, and the ETL suite checks that.
+- Nothing has to move before 2027-01-15. The store is rebuilt by hand after `usgs_doy_stats.json.gz`, once a year as
+  USGS approves a water year (`freshness.yaml`).
+
+**The parity test on every change.**
+- `platform/qa/parity_changed.py` finds the refresh sources a change reaches: the files changed since the branch's
+  last push, committed or not, mapped to each source's builders as `refresh.sh` names them and followed import by
+  import. `requirements.txt`, `refresh.sh`, `refresh_audit/` and `refresh_inputs.py` reach every source.
+- It runs `runner_parity.run()` for each source reached, on a commit of the working tree made in a scratch index, with a
+  virtualenv of `requirements.txt` alone and strace.
+- A change that reaches only the derived step runs one quick source (earthquakes). One that reaches no builder returns
+  at once.
+- `checks.sh` runs its self-test and then the parity run, so it runs before every push.
+- A source that passes is kept, with a hash of every file its run depends on (its builders and the modules they import,
+  the derived step's, `requirements.txt`, the driver and its audit), in `~/.cache/acre-parity-passes.json`. A later run
+  skips a source whose files hash the same and says so: the six sources here take 50 minutes, and a push of data alone,
+  or of a change that leaves a source's files as they passed, needn't repeat them. `--seed` keeps the passes of an
+  earlier run's results, hashed at the commit it tested.
+- The full run, every source, is the daily check-in's on the 1st of each month (its item 6), with `--all`, which runs
+  every source whatever is kept.
+
+This round's change reached six sources. Each ran as round 8's table did (a sparse cone-mode worktree, a virtualenv of
+`requirements.txt` alone, strace), on 2026-11-02:
+
+| Source | Result | Minutes | Inputs held here, not on the runner (declared optional) |
+|---|---|---:|---|
+| bracs | pass (2nd) | 5.0 | the GWDB wells table |
+| rrc | pass | 13.4 | the GWDB wells table |
+| sdr | pass | 24.8 | the GWDB wells table, `data/water/raw` |
+| swp | pass | 1.3 | the GWDB wells table |
+| tceq-quality | pass | 0.9 | the GWDB wells table |
+| texnet | pass | 2.7 | the GWDB wells table, `data/water/raw` |
+
+No source started a program the runner lacks, and strace found nothing read that the inputs record doesn't name. The
+first bracs run failed where the ETL suite had: the BRACS builder names a local `keep` (the wells it keeps), so its call
+of the position helper read that name before it was set. It imports the helper as `keep_place` now, and the second run
+passed. The six passes are kept, so `checks.sh` before this round's push ran none of them again.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -3157,9 +3354,9 @@ earthquakes job reads it.
   tables reach the runner through the workflow's cache (#29). Waiting for the weekly merge: #26 (bracs, eight
   brackish-band rows to re-read), #31 (gwdb), #32 (climate) and #33 (levels), with #8 and #20.
 - **Distances on the ellipsoid**: done in round 7, step 62 (above). The sources' eight digits are kept in the FracFocus
-  and RRC wellbore stores since round 8, step 73 (above), which settled the three golden rows that read one off their
-  sources at a ring's edge. The casing, API-location, orphan and protection-depth stores keep five decimals; their
-  readers take each store's own scale.
+  and RRC wellbore stores since round 8, step 73, and in every water point store a ring or a nearest distance is
+  measured on since round 9, step 80 (above), which lists the stores still on fewer decimals with the reason for each.
+  Readers take each store's own scale.
 - **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31; the reply is due 2026-11-17. A list goes in
   with `import_reclaimed_auth.py`; the volume reports and production facilities, if sent, are read by hand first.
 - **USGS's statistics service**: done in round 7, step 63 (above). The gauge conditions assign WaterWatch's top class

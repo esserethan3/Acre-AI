@@ -19,6 +19,12 @@ source gives it, at a ring's edge, is written as the row gives it with the diffe
 note (three such, each under a metre). Each reader takes the golden file (`platform/etl/golden/oilfield_parcels.json`) for
 the parcel records, and writes what it read to `OUT.json`.
 
+A reader holds its phrases to the row text the golden file keeps, which is the text as last written, not the row as the
+refreshed stores now render it. When a row's words moved, run the reader on a copy of the golden file whose `lines` hold
+the rows as rendered now (`goldenparcels.render()` over the parcel records), and keep that run's result: on 2026-11-02 the
+readers run on the golden file itself matched the old TexNet rows and never read the months new to them (round 9,
+step 81).
+
 | Row | Reader | What it reads | Run |
 |---|---|---|---|
 | `oilfield_supply_wells` | `sdr_check.py` | TWDB's WellReports layer within 5 mi of each parcel; `WellLevels.txt` and `WellTest.txt` in TWDB's `SDRDownload.zip` (the table with names is never opened) | `python3 platform/qa/sdr_check.py platform/etl/golden/oilfield_parcels.json data/sdr/raw/SDRDownload.zip OUT.json` |
@@ -31,7 +37,7 @@ the parcel records, and writes what it read to `OUT.json`.
 | `oil_gas_wellbores` | `wellbores_check.py` | RRC's bottom locations (`uumf-5r4y`), W-3 plugging (`wfzn-9fje`) and casing (`u9m4-xnh6`) on the Texas Open Data Portal, live, by `qa_wells.py` | `python3 platform/qa/wellbores_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
 | `swd_screen` | `swd_screen_check.py` | the county's RRC district and the disposal wells within 5 mi (`givw-z9t4`), their H-10 months (`qq2j-f2zm`) over the row's window, their latest bottom-hole pressure gradients (`qxfy-wcfs`), and the ½- and 2-mi wellbores (`qa_wells.py`); the row's earthquakes and response area are `seismicity_check.py`'s and `sra_check.py`'s | `python3 platform/qa/swd_screen_check.py platform/etl/golden/oilfield_parcels.json data/boundaries/tx_counties.geojson OUT.json` |
 | `seismic_response_area` | `sra_check.py` | RRC's three Seismic Response Area zips, read with pyshp, each ring closed in EPSG:3083 | `python3 platform/qa/sra_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
-| `daily_injection` | `daily_injection_check.py` | TexNet's wells (layer 0) within 5 mi and every daily row (table 1) of each in the row's window, recomputed apart from the server's summaries; the permit from `givw-z9t4` | `python3 platform/qa/daily_injection_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `daily_injection` | `daily_injection_check.py` | TexNet's wells (layer 0) within 5 mi and every daily row (table 1) of each in the row's window and the months since, recomputed apart from the server's summaries, from the rows TexNet held on the row's read date (`DateRowAdded`, round 9, step 81); the permit from `givw-z9t4` | `python3 platform/qa/daily_injection_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
 | `oilfield_demand` | `demand_check.py` | TWDB's pumpage and water-use-survey reports, exported from its SSRS viewer a year at a time; the 2027 plan workbook's demand and need sheets; TWDB's WellReports count of rig and fracking supply reports | `python3 platform/qa/demand_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
 | `oilfield_water_quality` | `water_quality_check.py` | TCEQ's contamination viewer (layers 23 and 4, RRC's cases), TCEQ's outfalls layer, and EPA ECHO's detailed facility report for each permit's SIC codes | `python3 platform/qa/water_quality_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
 | `produced_water_chemistry` | `pw_chemistry_check.py` | USGS's NPWGD v3.0 workbook as downloaded, its Texas samples; the county polygons for the one-mile conflict rule | `python3 platform/qa/pw_chemistry_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/pwgd/USGS_NPWGDv3_excel.xlsx data/boundaries/tx_counties.geojson OUT.json` |
@@ -84,6 +90,17 @@ neither tracked nor made.
 
     python3 -m venv VENV && VENV/bin/pip install -r requirements.txt
     python3 platform/qa/runner_parity.py OUT.json SOURCE [SOURCE ...] --python VENV/bin/python [--strace] [--ref REF]
+
+`parity_changed.py` (round 9, step 82) runs it for the sources a change reaches, and `checks.sh` calls it before each
+push: the files changed since the branch's last push, committed or not, mapped to the builders `refresh.sh` names for
+each source and followed import by import; `requirements.txt`, `refresh.sh`, `refresh_audit/` and `refresh_inputs.py`
+reach every source. It makes the virtualenv itself (`~/.cache/acre-parity-venv`, remade when `requirements.txt` changes),
+runs on a commit of the working tree made in a scratch index, and keeps each pass with a hash of the files the source's
+run depends on (`~/.cache/acre-parity-passes.json`), so a source whose files are unchanged since it passed is skipped.
+
+    python3 platform/qa/parity_changed.py [--list] [--all] [--out FILE] [--seed RESULTS] [--self-test]
+
+`--all` runs every source whatever is kept (the monthly run); `--seed` keeps the passes in an earlier run's results.
 
 ## The refresh driver's cases
 

@@ -16,6 +16,14 @@
 # and starts that branch's own pull request's smoke job. Settings → Actions → General → "Allow GitHub Actions to create
 # and approve pull requests" must be on for the pull request step.
 #
+# The GWDB tables (round 8, step 75). TWDB's Groundwater Database lands as four parquet tables that git ignores, so no
+# checkout holds them: the county coverage carried its two GWDB rows, BRACS its GWDB marks and the recorder wells lacked
+# their GWDB count. The gwdb job builds them weekly and saves them to this workflow's cache; every other job restores the
+# newest copy before it builds. Caches saved by scheduled and dispatched runs belong to main and are read by both. A cache
+# unused for seven days is evicted, and the daily earthquakes job reads it; without one, the readers carry their GWDB
+# rows from the stores as built, and say so. Each run's inputs record names the tables it read by their sha256, and each
+# table names the TWDB download it was built from.
+#
 # By hand, on Ethan's computer, not here: RRC drilling permits, Full Wellbore and W-10/G-10 (round 5, step 47), and
 # FracFocus (step 48) — RRC's bulk server and FracFocus's file host refuse automated clients.
 name: oilfield refresh
@@ -42,13 +50,15 @@ on:
     - cron: "43 13 4 * *"           # monthly, the 4th: TWDB recorder wells and reservoir history
     - cron: "13 14 10 * *"          # monthly, the 10th: the nClimDiv county series and GHCN-Daily precipitation
     - cron: "53 15 24 * *"          # monthly, the 24th: EPA ECHO's ICIS-NPDES permits (the Texas rows)
+    # Round 8, step 75
+    - cron: "37 9 * * 0"            # weekly, Sunday: TWDB's GWDB download, the tables the other jobs restore from the cache
   workflow_dispatch:
     inputs:
       source:
         description: which source to refresh
         type: choice
         options: [earthquakes, texnet, rrc, tceq, twdb, bracs, sra, rulebooks, sdr, epa, tceq-quality, swp,
-                  conditions, pws, plan-reviews, levels, climate, npdes]
+                  conditions, pws, plan-reviews, levels, climate, npdes, gwdb]
 
 permissions:
   contents: write
@@ -92,6 +102,7 @@ jobs:
             "43 13 4 * *")         s=levels ;;
             "13 14 10 * *")        s=climate ;;
             "53 15 24 * *")        s=npdes ;;
+            "37 9 * * 0")          s=gwdb ;;
             *)                     s="$CHOSEN" ;;
           esac
           [ -n "$s" ] || { echo "no source for schedule '$SCHEDULE'" >&2; exit 1; }
@@ -128,12 +139,36 @@ jobs:
       - name: Install the pinned stack
         if: steps.stack.outputs.cache-hit != 'true'
         run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      # The newest GWDB tables the gwdb job saved, for the county coverage every job rebuilds, BRACS's GWDB marks and the
+      # recorder wells' GWDB count. The key never exists, so the newest cache under the prefix is the one restored.
+      - name: Restore the GWDB tables
+        if: steps.which.outputs.source != 'gwdb'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/gwdb/wells.parquet
+            data/gwdb/levels.parquet
+            data/gwdb/quality.parquet
+            data/gwdb/tests.parquet
+          key: gwdb-tables-restore
+          restore-keys: gwdb-tables-
       - name: Refresh ${{ steps.which.outputs.source }}
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHON: python
           SOURCE: ${{ steps.which.outputs.source }}
         run: sh platform/refresh.sh "$SOURCE"
+      # Saved only by a gwdb run that passed, under a key of its own (a cache key cannot be overwritten).
+      - name: Save the GWDB tables for the other jobs
+        if: success() && steps.which.outputs.source == 'gwdb'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/gwdb/wells.parquet
+            data/gwdb/levels.parquet
+            data/gwdb/quality.parquet
+            data/gwdb/tests.parquet
+          key: gwdb-tables-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Say so in an issue when a refresh fails
         if: failure()
         env:

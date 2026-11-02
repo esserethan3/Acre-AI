@@ -2363,6 +2363,9 @@ load. So the daily check-in moves from 11:47 to 17:47 UTC, six and a half hours 
 day it looks at every slot from 11:47 UTC the day before to 11:47 UTC that day. Where no run of the slot's source has
 started since the slot, it dispatches that source on `main` (`workflow_dispatch`) and records it here. A slot later than
 11:47 UTC is looked at the next day.
+- *2026-11-02:* the earthquake slot of 11:17 UTC had no run when the check-in looked (17:57). The check-in dispatched it
+  on `main` at 18:02 as run 31 (id 41496752102), which replaced `refresh/earthquakes` (#8 updated at 18:05). Every other
+  slot since 11:47 the day before had a run, the PWS slot by the push to `refresh/pws` at 18:29 on 11-01.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3155,6 +3158,24 @@ earthquakes job reads it.
 - `reclaimed_auth.json`'s said TCEQ's request had not been sent. It was sent on 2026-10-31, due 2026-11-17.
 - RUN.md and the QA README are updated.
 
+## Round 9, step 78: Monday's merge, done here (2026-11-02)
+
+The weekly task ("Weekly oilfield refresh merge") fired at 18:30 UTC. Its session ended 26 seconds later with no
+repository attached, and it pushed nothing: the working branch was still at e05e31e3 and the six refresh pull requests
+were open. Its only earlier run, on 2026-10-31, also ended within 20 seconds; the task's stored configuration names no
+repository, so each run had to attach one itself. Step 78.5's fallback applied, and this session merged the batch the
+same evening by the weekly task's procedure (the entry under "Weekly refresh merges", at the end of this file).
+- **78.1, the merge:** four of the six merged (#26 bracs, #31 gwdb, #32 climate, #33 levels), and the derived files
+  were rebuilt after the last merge. Two were held back: #20 tceq, whose store lacked a note the checks require, and #8
+  earthquakes, one of whose rows ComCat had moved past after the run's read.
+- **78.2, the climate store:** it names all ten climate divisions (`divisions_named` 10, none unnamed), the first
+  refresh to carry the fix.
+- **78.3, #26's eight brackish rows:** re-read at source on step 80's eight-decimal rebuild; both readers agree 8 of 8.
+- **78.4, the TCEQ run:** the run of 2026-11-03 (14:53 UTC) is the first with `pdftotext` on the runner and with the
+  builder's own package note; the check-in of 11-03 confirms its store is full.
+- **78.5, from now on:** the daily check-in does Monday's merge every Tuesday, and the weekly task is retired: disabled,
+  not deleted, so its record stays. Nothing needs recreating.
+
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
 **The rule** (round 9's standing rule): every point store that a ring or a nearest distance is measured on keeps its
@@ -3189,7 +3210,7 @@ coordinates (`data/water`, the well-point store and the GWDB tables) and every b
 | `district_drilling_permits.json` | `build_district_production_units.py` (by hand) | North Plains GCD's permit layer | six | as given (to eight) |
 | `produced_water_chem.json.gz` | `build_produced_water_chem.py` (by hand) | USGS's NPWGD v3.0 workbook: three decimals for 7,525 of 18,844 samples, four for 6,467, longer for 2,569 | four (rounded with every number) | as published, to eight |
 | `subsidence_wells.json` | `build_subsidence_wells.py` (by hand) | the two districts' printed coordinates, as published; the geometry where a row prints none | six for the geometry | eight (3 of 17,980 moved) |
-| `bracs.json`, `bracs_geology.json` | `build_bracs.py`, `build_bracs_gis.py` (bracs) | TWDB's BRACS tables: six decimals for 80,818 of the location table's 188,982 coordinates and more for 74,421; the GIS files' fields carry eleven | five | to eight from the next build: this week's bracs refresh (PR #26) was built before the change, so the stores are rebuilt and their eight rows re-read once it merges (step 78) |
+| `bracs.json`, `bracs_geology.json` | `build_bracs.py`, `build_bracs_gis.py` (bracs) | TWDB's BRACS tables: six decimals for 80,818 of the location table's 188,982 coordinates and more for 74,421; the GIS files' fields carry eleven | five | to eight: rebuilt on 2026-11-02 once this week's bracs refresh (PR #26), built before the change, had merged; the eight rows re-read (below) |
 
 Already at their sources' precision before this step: the wellbore store and FracFocus's own points (round 8, step
 73), the earthquakes (round 7, step 62), the GWDB tables (six or seven decimals, as TWDB's export gives them) and the
@@ -3262,6 +3283,21 @@ its reader, against the rows as the new stores render them:
 as last written. Run on the golden file itself, the readers matched the old text; the TexNet rows' new months went
 unread at first, and so did a fault in them (step 81). Each reader was therefore run again on a copy of the golden file
 holding the rows as the new stores render them, and that is the run the table records.
+
+**BRACS, after the weekly batch (2026-11-02, evening).** Once #26 had merged (step 78), the bracs job's builds ran here
+on the eight-decimal builders, as `platform/refresh.sh` runs them, from a fresh download of TWDB's release (the same
+2025-01-27 database, 126,941,515 bytes) and of the GIS files:
+- `bracs.json` holds the same 8,269 wells, with all 1,435 GWDB marks read from the GWDB table, which was rebuilt here
+  from TWDB's download of 2026-10-31 first, the one #31 brings. Its positions are TWDB's own, to eight decimals.
+- `bracs_geology.json` holds the same 86,724 wells, 106,959 stratigraphic and 456,126 lithologic picks, 49,101
+  calculated and 4,173 measured analyses, and its meta now says the coordinates are kept as TWDB's files give them.
+- `bgpz.json` came out byte for byte #26's: the zones are polygons, outside this step.
+- The builders need `access-parser`, an sdist that Debian's system setuptools cannot build. It ran in the virtualenv
+  made from `requirements.txt` alone for the parity runs, as on the runner.
+- The eight brackish-band rows, re-read on a copy of the golden file holding the rows as the rebuilt stores render them:
+  `brackish_check.py` (the GIS release) and `brackish_zones_check.py` (the Access database) each agree 8 of 8. Five
+  rows' words moved, in their read date only (2026-10-30 to 2026-11-02): no distance, count or zone moved with the
+  eighth decimal.
 
 ## Round 9, step 81: TexNet's months since the window (2026-11-02)
 
@@ -3373,12 +3409,15 @@ passed. The six passes are kept, so `checks.sh` before this round's push ran non
   to Ethan's computer with the other RRC queries (step 47.4), as do the 23 FracFocus jobs and 197 orphan wells that
   RRC's public map gives no position (step 47.5).
 - **The refreshes** (round 6, step 51; the check-in of 2026-11-01): the setting is on, all 18 jobs have run, and the
-  first batch of 15 pull requests is merged ("Weekly refresh merges", at the end of this file). Left: tceq's and
-  bracs's re-runs on their fixes, and #8, which the earthquake run of 11-02 rebuilds; and the weekly merge task's first
-  batch of its own (Monday 2026-11-02, confirmed by the Tuesday check-in). TexNet's window is settled (round 8, step
-  72, above). Every refresh records its inputs and fails on a missing one since round 8, step 75 (above), and the GWDB
-  tables reach the runner through the workflow's cache (#29). Waiting for the weekly merge: #26 (bracs, eight
-  brackish-band rows to re-read), #31 (gwdb), #32 (climate) and #33 (levels), with #8 and #20.
+  first batch of 15 pull requests is merged ("Weekly refresh merges", at the end of this file). The second batch
+  (#26, #31, #32 and #33) was merged here on 2026-11-02, as the weekly task never reached the repository; the check-in
+  merges each Tuesday from now on (round 9, step 78). Held for their runs of 2026-11-03: #8 and #20. TexNet's window is
+  settled (round 8, step 72, above). Every refresh records its inputs and fails on a missing one since round 8, step 75
+  (above), and the GWDB tables reach the runner through the workflow's cache (#29).
+- **The seismicity reader and a same-day re-read:** it counts ComCat's events to the end of a row's read day, so an
+  event ComCat posts after a store's read, the same day, reads as a difference (Orla's row, 2026-11-02). If the store
+  recorded its read time, the reader could set aside the events ComCat updated after it; until then such a row is held
+  back and re-read with the next run.
 - **Distances on the ellipsoid**: done in round 7, step 62 (above). The sources' eight digits are kept in the FracFocus
   and RRC wellbore stores since round 8, step 73, and in every water point store a ring or a nearest distance is
   measured on since round 9, step 80 (above), which lists the stores still on fewer decimals with the reason for each.
@@ -3483,3 +3522,41 @@ the monthly run to the 20th. Neither is done without his word, since it changes 
 *Decided in round 8: both, with the window's rule measured (step 72, above).*
 
 **Pushed once,** after `checks.sh` passed: the merges, the fixes above and the check-in's records.
+
+### 2026-11-02: the second batch (this session, by hand; the weekly task did not reach the repository)
+
+**Merged (4):** #26 bracs, #31 gwdb, #32 climate and #33 levels, oldest first, each as a merge commit. Their 13 store
+and inputs files are byte for byte the pull requests'.
+- *bracs:* the same release (2025-01-27), read on 11-02, its 1,435 GWDB marks read from the GWDB table on the runner
+  rather than carried. Then rebuilt here on step 80's eight-decimal builders (round 9, step 80).
+- *gwdb:* TWDB's download of 2026-10-31: one well and 24 quality rows more. Its tables were rebuilt here from the same
+  zip (sha256 33a93dfb…), which the BRACS rebuild reads for its marks.
+- *climate:* the nClimDiv county store names all ten divisions (round 9, step 78.2); GHCN precipitation rebuilt.
+- *levels:* the recorder wells' readings to 11-02, and their GWDB overlap read: 408 wells, "not read" before.
+- The derived files were rebuilt after the last merge: the gap inventory (carried from the committed one, as this
+  checkout lacks three gitignored overlays), the county coverage, then the freshness page.
+
+**Held back (2):**
+- *#20 tceq:* its seven permits are the committed store's exactly, but the store lacks the note on how a package is
+  kept (by kind, bytes and sha256, never its URL), which had been written into the store by hand and which the checks
+  require. The builder now writes it, with a test. The tceq run of 11-03 rebuilds the store with it.
+- *#8 earthquakes:* 42,597 events, 29 more. Re-read at ComCat, all eight SWD-screen rows and seven of the eight
+  seismicity rows agreed. Orla's did not:
+  - the row (the store read at 18:02 UTC by run 31) gives 3,963 earthquakes within 25 km, the latest an M2.4 on
+    2026-10-31;
+  - ComCat now gives 3,964, the latest an M1.6 on 2026-11-02, TexNet's, its origin 10:53:30 UTC and its record updated
+    at 18:19:48 UTC, after the run's read.
+
+  The store is right as of its read, but the merge rule writes nothing for a row whose figure differs, so #8 stays out
+  of the batch. The earthquake run of 11-03 rebuilds it for the next merge ("Still to do" has the reader's side).
+
+**Golden rows:** 15 stale after the merges, all re-read:
+- the eight brackish-band rows: `brackish_check.py` and `brackish_zones_check.py`, 8 of 8 each, on the rows as the
+  rebuilt stores render them; five rows' words moved, in their read date only;
+- seven oilfield-supply-wells rows, stale only because `district_rules.yaml` changed. Its one change is Lost Pines GCD's
+  first answer (the check-in of 2026-11-02, round 6, step 55's section), and no golden parcel lies in that district.
+  The seven rows' words are unchanged.
+
+`goldenparcels.py --write`, then `--check`: 136 rows as checked by hand, none stale.
+
+**Checks:** `checks.sh` passed, with the runner-parity run for tceq, whose builder changed.

@@ -16,3 +16,5 @@ access-parser==0.0.6      # BRACS's Access database (build_bracs.py): the bracs 
                           # pip's isolated build (the runners, any venv) builds it. Debian's patched system setuptools does not
 construct==2.10.70        # access-parser's two needs, pinned here so the runners' stack is the one the store was built on
 tabulate==0.10.0
+pyarrow==25.0.1           # the GWDB tables (build_gwdb.py, the county coverage, BRACS's GWDB marks, the recorder wells'
+                          # GWDB count): the levels refresh wrote "not read: No module named 'pyarrow'" without it (round 8, step 75)

@@ -302,17 +302,42 @@ def series(days: dict[str, list]) -> dict:
             "months": months, "water_years": water_years}
 
 
-def overlap_by_state_well_number(swns: list[str]) -> dict:
-    """How many of the recorders' state well numbers the other level stores also hold — by identifier only, never by name or position."""
+GWDB_WELLS = os.path.join(ROOT, "data", "gwdb", "wells.parquet")
+GWDB_CARRIED = "carried from twdb_recorder_wells.json.gz as built"
+
+
+def overlap_by_state_well_number(swns: list[str], previous_path: str = OUT, gwdb_path: str = GWDB_WELLS) -> dict:
+    """How many of the recorders' state well numbers the other level stores also hold — by identifier only, never by name
+    or position. The GWDB count names the table it came from; without the table (it is git-ignored, and a refresh job
+    restores it from the workflow's cache), or when it cannot be read, the count is carried from the store as built and
+    says so (round 8, step 75). Until then such a build wrote "not read: ..." in place of the count."""
     out: dict = {"rule": "matched on the seven-digit state well number the site prints; no name or position matching"}
     want = set(swns)
     try:
         import pyarrow.parquet as pq  # noqa: PLC0415
-        t = pq.read_table(os.path.join(ROOT, "data", "gwdb", "wells.parquet"), columns=["well"])
+        import build_gwdb             # noqa: PLC0415
+        t = pq.read_table(gwdb_path, columns=["well"])
         gw = {str(x).zfill(7) for x in t.column("well").to_pylist()}
         out["gwdb_wells"] = len(want & gw)
+        out["gwdb_read"] = build_gwdb.described(gwdb_path)
     except Exception as e:                                    # noqa: BLE001
-        out["gwdb_wells"] = f"not read: {e}"[:120]
+        why = ("the GWDB parquet is not in this checkout (gitignored)" if not os.path.exists(gwdb_path)
+               else f"the GWDB parquet could not be read ({type(e).__name__}: {e})"[:160])
+        prev = {}
+        try:
+            with gzip.open(previous_path, "rt", encoding="utf-8") as fh:
+                prev = (json.load(fh).get("meta") or {})
+        except (OSError, ValueError):
+            pass
+        po = prev.get("overlap_by_state_well_number") or {}
+        if isinstance(po.get("gwdb_wells"), int):
+            out["gwdb_wells"] = po["gwdb_wells"]
+            was = str(po.get("gwdb_carried") or "")
+            out["gwdb_carried"] = was if was.startswith(GWDB_CARRIED) else (
+                f"{GWDB_CARRIED} {prev.get('built')}: {why}" + (f"; that build read {po['gwdb_read']}" if po.get("gwdb_read") else ""))
+        else:
+            out["gwdb_wells"] = None
+            out["gwdb_not_read"] = f"{why}, and the store on disk holds no count to carry"
     for name, path, field in (("district_water_levels", "district_water_levels.json", "state_well_number"), ("eaa_wells", "eaa_wells.json", "state_well_number"), ("usgs_gwlevels", "usgs_gwlevels.json", "swn")):
         p = os.path.join(ROOT, "data", "water", path)
         if not os.path.exists(p):

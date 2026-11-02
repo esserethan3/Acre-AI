@@ -1,8 +1,9 @@
 #!/bin/sh
-# driver_cases.sh — platform/refresh.sh, as it is in this checkout, run through nine cases on a stand-in repository with
+# driver_cases.sh — platform/refresh.sh, as it is in this checkout, run through ten cases on a stand-in repository with
 # stub builders and checks and a stand-in for gh (gh_standin.py); each runs on a fresh shallow single-branch clone, as
 # actions/checkout leaves the workflow's. Cases 1-8 were round 3's, step 26; case 9 (the derived steps' order) and this
-# file are round 5's, steps 42 and 43.
+# file are round 5's, steps 42 and 43; case 10 (a builder that lacks an input and carries on) is round 8's, step 75, and
+# runs the real input audit and inputs check, which the seed carries.
 #
 #     sh platform/qa/driver_cases.sh          # prints each case and its result; exits 1 if any case is not as expected
 #
@@ -22,10 +23,15 @@ q() { git -c user.name=stand-in -c user.email="${WHO:-seed@example.invalid}" "$@
 
 # The seed: the driver under test, and stubs that do what the real builders and checks do to the files it looks at.
 cd "$T/seed" && git init -q && git checkout -q -b "$W"
-mkdir -p platform/bulk platform/etl platform/docs data/water
+mkdir -p platform/bulk platform/etl platform/docs platform/refresh_audit data/water
 cp "$REPO/platform/refresh.sh" platform/refresh.sh
+cp "$REPO/platform/bulk/refresh_inputs.py" platform/bulk/refresh_inputs.py
+cp "$REPO/platform/refresh_audit/sitecustomize.py" platform/refresh_audit/sitecustomize.py
+# SIM_NEED_INPUT=1: the builder looks for a git-ignored index, does not find it, and carries on, as the sdr job's did.
 cat > platform/bulk/build_seismicity.py <<'PY'
 import gzip, json, os
+if os.environ.get("SIM_NEED_INPUT") == "1":
+    os.path.exists("data/water/raw/needed_index.json")
 with open("data/water/seismicity.json.gz", "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as fh:
     fh.write(json.dumps({"events": int(os.environ.get("SIM_QUAKE", "0"))}).encode())
 PY
@@ -72,7 +78,7 @@ expect() {  # expect NAME CODE AUTHOR PRS [TEXT]: the exit code, the refresh bra
   else echo "  [FAIL] $1: exit $CODE (want $2), branch by $BY (want $3), pull requests $PRS (want $4)${5:+, log wants '$5'}"; sed 's/^/      /' "$T/$1.log"; FAILS=$((FAILS + 1)); fi
 }
 
-echo "refresh.sh through nine cases on a stand-in repository"
+echo "refresh.sh through ten cases on a stand-in repository"
 run s1-first SIM_QUAKE=1
 expect s1-first 0 "$BOT" "#1:open:0"
 # 9. The freshness page dates every store, the county coverage among them, so it is written after the coverage: the
@@ -102,5 +108,14 @@ run s7-no-change SIM_QUAKE=2
 expect s7-no-change 0 "$BOT" "#1:merged:1 #2:open:2" "no store changed"
 run s8-github-api-down SIM_QUAKE=8 SIM_GH_FAIL=1
 expect s8-github-api-down 1 "$BOT" "#1:merged:1 #2:open:2"
+# 10. A builder that lacks an input and carries on: the inputs check fails the run before anything is pushed or proposed,
+# and the store goes back to what the checkout held (round 8, step 75).
+run s10-input-missing SIM_QUAKE=10 SIM_NEED_INPUT=1
+expect s10-input-missing 1 "$BOT" "#1:merged:1 #2:open:2" "a required input was missing"
+KEPT=$(cd "$T/runner" && git diff --quiet -- data/water/seismicity.json.gz && echo kept || echo changed)
+REC=$(python3 -c "import json; r=json.load(open('$T/runner/data/water/inputs/earthquakes.json')); print(r['required_missing'][0]['input'])" 2>/dev/null)
+if [ "$KEPT" = kept ] && [ "$REC" = "data/water/raw/needed_index.json" ]; then
+  echo "  [PASS] s10-input-missing: the store is kept as the checkout held it, and the inputs record names the missing index"
+else echo "  [FAIL] s10-input-missing: the store was $KEPT, the record named '$REC'"; FAILS=$((FAILS + 1)); fi
 if [ "$FAILS" -gt 0 ]; then echo "$FAILS case(s) not as expected"; exit 1; fi
-echo "all nine cases as expected"
+echo "all ten cases as expected"

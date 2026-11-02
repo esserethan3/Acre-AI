@@ -2901,6 +2901,121 @@ quirk of the request:
 
 **Done.** The gauge conditions need WaterServices at two gauges only, recorded with the date read.
 
+## Round 8, step 75: runner parity, and the GWDB tables on the runner (2026-11-02)
+
+**Why.** Four of the five faults in the first scheduled runs came from inputs GitHub's runner lacks (the check-in of
+2026-11-01):
+- git-ignored files: the GWDB parquet and the SDR occupied-cell index;
+- a system tool: `pdftotext`;
+- Python packages: `requests` and `access-parser`, added to `requirements.txt` after their jobs failed.
+
+A builder that looks for a file, does not find it and carries on writes a store that reads as complete. Nothing
+checked every builder for this.
+
+**The audit** (`platform/refresh_audit/sitecustomize.py`, new). `refresh.sh` puts its folder first on `PYTHONPATH`
+around the builders and the derived step. Every Python they start then logs, one JSON line each:
+- each file opened under the repository, with whether it was there;
+- each path looked for and not found (`os.stat` and `os.lstat` are wrapped, since no audit event fires for a stat);
+- each directory listed that is not there;
+- each file written, renamed into place or removed;
+- each program started, with whether it is on `PATH`;
+- each module the repository's own code imports that Python lacks (a finder placed last on `sys.meta_path`);
+- pyarrow's parquet reads and writes, which open files in C++, where no audit event fires.
+
+It does nothing without `REFRESH_AUDIT_LOG`, never raises, and runs the `sitecustomize` it shadows (the clock shim of
+`as_of.sh` among them).
+
+**The inputs record** (`platform/bulk/refresh_inputs.py`, new) → `data/water/inputs/SOURCE.json`, per builder:
+- the files it read, classed: tracked (the checkout's own), made in the run (a download, or a store an earlier
+  builder wrote; a file the shell's `curl` wrote counts when it changed after the run began), untracked (present and
+  never written: on a runner, only a restored cache), and missing;
+- each program, and each module lacked;
+- what it wrote, and each store with the builders that wrote it.
+
+A missing input not declared optional fails the run. `refresh.sh` then puts the source's stores and the derived files
+back as the checkout held them, and stops before any commit or pull request. The optional ones are declared in the
+file, each with what its builder does without it. The record goes into the refresh pull request with the stores it
+describes. The freshness page walks past `data/water/inputs/`, which holds records, not stores.
+
+**System tools.** Each source names the programs the runner lacks (`TOOLS="program:package"`), and `refresh.sh`
+installs them there first. Only `tceq`'s `pdftotext` (poppler-utils) is needed. GitHub's published Ubuntu 24.04 image
+list (image 20261026.354.1) has no poppler-utils, mdbtools or strace.
+
+**Python packages.** `pyarrow` was missing from `requirements.txt`. On the runner:
+- the recorder wells wrote "not read: No module named 'pyarrow'" in place of their GWDB count (the store merged on
+  2026-11-01 still holds that string);
+- BRACS would have dropped every GWDB mark had the parquet been there, since it caught the import error;
+- `build_gwdb.py` could not run at all.
+
+It is pinned at 25.0.1.
+
+**The test** (`platform/qa/runner_parity.py`, new). Each source runs the way the runner runs it:
+- in a fresh worktree, sparse in cone mode to the workflow's folders, so no git-ignored file is in it. Cone mode, as
+  actions/checkout uses, also holds the root's files: the first try used plain patterns, and the golden check failed
+  on `import landtax`, which the runner has;
+- on a virtualenv of `requirements.txt` alone;
+- with `GITHUB_ACTIONS` unset, so `refresh.sh` stops before any commit.
+
+It reads back the inputs record, checks each program against the runner image, and traces every process with strace
+for files looked for that the record does not name.
+
+**Results.** The first run over all 19 sources started at 03:13 UTC on 2026-11-02, on the commit before this one,
+two sources at a time, with strace. At this commit seven had finished:
+- *Passed:* plan reviews (6.9 min), TWDB (10.5), BRACS (4.0), the State Water Plan (1.1), conditions (1.2) and PWS
+  (0.9), each built without a git-ignored file. BRACS carried its GWDB marks, as the parquet was absent.
+- *Missing everywhere:* each run found only the GWDB parquet missing, at the county coverage, which carries its two
+  rows, and the two declared stores that exist nowhere yet, at the freshness page, which marks them MISSING.
+- *The trace:* it found one kind of lookup the audit had missed, glob's `lstat` of a fetcher's manifest. The hook now
+  wraps `lstat` too, and the manifests are declared optional.
+- *SDR failed:* its 23.5 minutes of builders reproduced the committed stores byte for byte, and then the inputs check
+  failed the run. Its fetchers write under `data/sdr/raw`, so no `data/water/raw` exists in its run, and the
+  freshness page's scan of that folder for manifests counted as a missing input. The folder is now declared optional,
+  with what the page does without it: it carries each store's recorded failures from `freshness.json`. A job whose
+  fetchers write nowhere under `data/water/raw` would have failed the same way on the runner, so this went in before
+  the push.
+
+The table follows when the run ends.
+
+**GWDB on the runner** (`refresh.sh`'s `gwdb` source; the workflow's part, `.github/workflows/oilfield-refresh.yml`, goes into
+`main` in a workflow-only pull request after this push):
+- a `gwdb` job, weekly on Sundays at 09:37 UTC, runs `build_gwdb.py`: TWDB's 83 MB download into the four parquet
+  tables, then the county coverage, whose two GWDB rows it rebuilds;
+- it saves the tables to the workflow's cache, under a key of its own each run;
+- every other job restores the newest copy before it builds, so the coverage rows, BRACS's marks and the recorder
+  wells' count are rebuilt rather than carried.
+
+Caches belong to `main`, where schedules and dispatches both run. One unused for seven days is evicted, and the daily
+earthquakes job reads it.
+
+**Each store names the GWDB it read.**
+- Each table records the download it came from in its parquet metadata (`gwdb_built_from`: retrieved, Last-Modified,
+  sha256, version).
+- The coverage's two GWDB notes, BRACS's `gwdb_marks` and the recorder wells' `gwdb_read` name the table by that
+  download.
+- Without the table, or when it cannot be read, each carries from the store as built and says so, naming the table that
+  build read:
+  - BRACS used to drop every mark when pyarrow was missing;
+  - the recorder wells wrote "not read: ...";
+  - the coverage carried already.
+
+**Tests.**
+- The ETL suite: the hook and the record on a fixture builder that catches every lack. The tracked file it read, the
+  store it made, the optional index and GWDB table, and the required module and program are each recorded. A required
+  input exits 2. No log is written without the variable.
+- The GWDB stamp's round trip, and the three readers' carries.
+- The freshness walk skips the records.
+- The driver commits the record.
+- The harness reads `refresh.sh`'s stores and tools.
+- Every committed inputs record names no required input missing.
+- `driver_cases.sh` gains case 10: a builder that lacks an input and carries on fails the run before anything is pushed,
+  its store is kept as the checkout held it, and the record names the input. Its seed carries the real hook and check.
+  The driver cases now run in `checks.sh`.
+
+**Bookkeeping.**
+- The freshness declaration of the GWDB says it is re-pulled weekly on the runner.
+- `reclaimed_auth.json`'s said TCEQ's request had not been sent. It was sent on 2026-10-31, due 2026-11-17.
+- RUN.md and the QA README are updated.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -2925,7 +3040,8 @@ quirk of the request:
   first batch of 15 pull requests is merged ("Weekly refresh merges", at the end of this file). Left: tceq's and
   bracs's re-runs on their fixes, and #8, which the earthquake run of 11-02 rebuilds; and the weekly merge task's first
   batch of its own (Monday 2026-11-02, confirmed by the Tuesday check-in). TexNet's window is settled (round 8, step
-  72, above).
+  72, above). Every refresh records its inputs and fails on a missing one since round 8, step 75 (above), and the GWDB
+  tables reach the runner through the workflow's cache once the gwdb job is on `main`.
 - **Distances on the ellipsoid**: done in round 7, step 62 (above). The sources' eight digits are kept in the FracFocus
   and RRC wellbore stores since round 8, step 73 (above), which settled the three golden rows that read one off their
   sources at a ring's edge. The casing, API-location, orphan and protection-depth stores keep five decimals; their

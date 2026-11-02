@@ -250,19 +250,20 @@ def _gc_zones_of(r: dict) -> list[list]:
 CARRIED_MARKS = "carried from bracs.json as built"
 
 
-def carried_gwdb_marks(previous_path: str) -> tuple[set, str]:
+def carried_gwdb_marks(previous_path: str, why: str = "the GWDB parquet is not in this checkout (gitignored)") -> tuple[set, str]:
     """(the state well numbers the store at previous_path marks as also in the GWDB, the note the meta keeps), for a build
-    without the GWDB parquet; a carried store's note is kept, so its date stays the full build's."""
+    without the GWDB parquet, or one that could not read it; a carried store's note is kept, so its date stays the full
+    build's, and the table that full build read is named when it said."""
     try:
         with open(previous_path, encoding="utf-8") as fh:
             prev = json.load(fh)
     except (OSError, ValueError):
-        return set(), "none: the GWDB parquet is not in this checkout and no earlier store was on disk to carry from"
+        return set(), f"none: {why}, and no earlier store was on disk to carry from"
     ids = {w["state_well"] for w in prev.get("wells") or [] if w.get("in_gwdb") and w.get("state_well")}
     pm = prev.get("meta") or {}
     was = str(pm.get("gwdb_marks") or "")
-    note = was if was.startswith(CARRIED_MARKS) else (f"{CARRIED_MARKS} {pm.get('retrieved')}: the GWDB parquet is not in "
-                                                      "this checkout (gitignored)")
+    note = was if was.startswith(CARRIED_MARKS) else (f"{CARRIED_MARKS} {pm.get('retrieved')}: {why}"
+                                                      + (f"; that build read {was}" if was.startswith("the GWDB wells table") and "built from" in was else ""))
     return ids, note
 
 
@@ -280,13 +281,16 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
         wells[wid] = {"id": wid, "lat": round(lat, 5), "lon": round(lon, 5), "county": (r.get("COUNTY_NAME") or "").strip().title() or None,
                       "depth_ft": _i(r.get("DEPTH_WELL")) or _i(r.get("DEPTH_TOTAL")), "type": (r.get("WELL_TYPE") or "").strip() or None,
                       "use": (r.get("WELL_USE") or "").strip() or None, "source": (r.get("SOURCE_WELL_DATA") or "").strip() or None}
-    gwdb_ids, gwdb_marks = set(), "the GWDB wells table (data/gwdb/wells.parquet)"
+    # The marks name the table they came from by the download it was built from (round 8, step 75). A table that cannot be
+    # read (pyarrow missing, say) is carried as an absent one is: until round 8 such a build dropped every mark.
     if os.path.exists(GWDB_WELLS):
         try:
             import pyarrow.parquet as pq
+            import build_gwdb                                           # noqa: PLC0415
             gwdb_ids = {str(w).strip().zfill(7) for w in pq.read_table(GWDB_WELLS, columns=["well"]).column("well").to_pylist() if w}
-        except Exception:  # noqa: BLE001 — the GWDB store is optional context
-            gwdb_ids = set()
+            gwdb_marks = build_gwdb.described(GWDB_WELLS) + " (data/gwdb/wells.parquet)"
+        except Exception as e:  # noqa: BLE001 — the GWDB store is optional context, carried when it cannot be read
+            gwdb_ids, gwdb_marks = carried_gwdb_marks(out_path, f"the GWDB parquet could not be read ({type(e).__name__}: {e})"[:200])
     else:
         gwdb_ids, gwdb_marks = carried_gwdb_marks(out_path)
     # samples

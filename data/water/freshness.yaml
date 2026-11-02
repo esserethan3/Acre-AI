@@ -237,8 +237,9 @@ stores:
     basis: source states
     basis_note: >-
       TWDB's own download page states the database is rebuilt nightly. That is the
-      source's cadence, not this project's: the zip is 83 MB and is re-pulled on
-      the recheck interval below, not nightly.
+      source's cadence, not this project's: the zip is 83 MB, and since round 8,
+      step 75 the refresh workflow's gwdb job re-pulls it weekly on GitHub's runner,
+      where the other jobs restore its tables from the workflow's cache.
     recheck_days: 90
     builder: "python3 platform/bulk/build_gwdb.py"
     also_files:
@@ -1150,8 +1151,8 @@ stores:
     source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
       answered to the records request in platform/docs/reclaimed-water-request.md
     source_cadence: on request
-    basis: "the store does not exist until TCEQ answers a records request that has NOT been sent;
-      MISSING here is the honest state, and the import path is built so the answer drops in"
+    basis: "the store does not exist until TCEQ answers the records request sent 2026-10-31 (due
+      2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in"
     recheck_days: 365
     builder: "python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>"
   evaporation.json:

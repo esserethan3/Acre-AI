@@ -6,6 +6,7 @@
 #
 #     sh platform/refresh.sh earthquakes|texnet|rrc|tceq|twdb|bracs|sra|rulebooks|sdr|epa|tceq-quality|swp
 #     sh platform/refresh.sh conditions|pws|plan-reviews|levels|climate|npdes      (round 5, step 41)
+#     sh platform/refresh.sh gwdb                                                   (round 8, step 75)
 #
 # It runs SOURCE's builders, regenerates what is derived from the stores (freshness, county coverage), then checks two
 # things:
@@ -14,6 +15,11 @@
 #     store outside the oilfield work, must not fail every scheduled refresh.
 #   - the golden parcels, only when a store changed: a row whose store moved is listed to re-read by hand. A row that
 #     differs with its stores unchanged, loses a fact it must always carry, or stops being silent fails the run.
+# Every builder runs under an input audit (platform/refresh_audit/sitecustomize.py; round 8, step 75): each file it reads
+# or looks for under the repository, each program it starts and each module it lacks goes into the source's inputs
+# record, data/water/inputs/SOURCE.json (platform/bulk/refresh_inputs.py). A required input the run lacked fails it
+# before anything is proposed, with SOURCE's stores put back as they were; an optional one is named with what the
+# builder does without it, and says in its store. The record goes into the pull request with the stores it describes.
 # If SOURCE's stores changed it commits them to the branch refresh/SOURCE and opens a pull request against the working
 # branch, or rebuilds that branch and updates the one already open. A refresh branch carrying anyone else's commits is
 # left alone until its pull request merges. The pull request is opened before a failed check fails the run, so what
@@ -26,6 +32,10 @@ PY="${PYTHON:-python3}"
 BOT="acre-refresh@users.noreply.github.com"
 OUT="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/refresh-$SOURCE"
 mkdir -p "$OUT"
+# Per source, below: TOOLS, the programs GitHub's runner lacks, as program:package, installed there first (anywhere else
+# a missing one fails the inputs check). The inputs a source may lack, each with what its builder does then, are
+# declared in platform/bulk/refresh_inputs.py.
+TOOLS=""
 
 case "$SOURCE" in
   earthquakes) STORES="data/water/seismicity.json.gz"
@@ -45,10 +55,8 @@ case "$SOURCE" in
                # read none and wrote an empty store (the check-in of 2026-11-01). On a runner it is installed first;
                # anywhere else the builder stops, saying so, when it is missing.
                STORES="data/water/produced_water_permits.json"
-               build() { if ! command -v pdftotext >/dev/null 2>&1 && [ -n "${GITHUB_ACTIONS:-}" ]; then
-                           sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq poppler-utils
-                         fi
-                         $PY platform/bulk/build_produced_water_permits.py; } ;;
+               TOOLS="pdftotext:poppler-utils"
+               build() { $PY platform/bulk/build_produced_water_permits.py; } ;;
   twdb)        # water_use.json since round 5: TWDB's survey and projections, on a 45-day recheck and on no schedule before
                STORES="data/water/gw_pumpage.json data/water/water_use_sources.json data/water/water_use.json"
                build() { $PY platform/bulk/build_gw_pumpage.py --fetch && $PY platform/bulk/build_gw_pumpage.py --build && \
@@ -100,10 +108,34 @@ case "$SOURCE" in
                build() { $PY platform/bulk/build_nclimdiv_county.py && $PY platform/bulk/build_ghcn_precip.py; } ;;
   npdes)       STORES="data/water/npdes_permits.json"        # the Texas rows of ECHO's ICIS_PERMITS.csv, read by range requests
                build() { $PY platform/bulk/build_npdes_permits.py --fetch; } ;;
+  # Round 8, step 75: TWDB's GWDB download, on a schedule of its own. Its four tables are git-ignored (137 MB with the
+  # zip), so a runner's checkout has none: the county coverage carried its two GWDB rows, BRACS its GWDB marks and the
+  # recorder wells lacked their GWDB count. This job builds them, the workflow saves them to its cache, and every other
+  # job restores the newest copy before it builds; each table names the download it came from.
+  gwdb)        STORES="data/gwdb/gwdb.meta.json data/gwdb/parameters.json"
+               build() { $PY platform/bulk/build_gwdb.py; } ;;
   *) echo "unknown source: $SOURCE" >&2; exit 2 ;;
 esac
 
+# The programs a runner lacks, installed there first.
+if [ -n "$TOOLS" ] && [ -n "${GITHUB_ACTIONS:-}" ]; then
+  NEED=""
+  for t in $TOOLS; do command -v "${t%%:*}" >/dev/null 2>&1 || NEED="$NEED ${t#*:}"; done
+  if [ -n "$NEED" ]; then
+    echo "=== installing:$NEED"
+    sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq $NEED
+  fi
+fi
+
+# The input audit: every Python the builders and the derived step start logs what it reads, looks for and starts.
+AUDIT="$OUT/audit.jsonl"
+: > "$AUDIT"
+RUN_START=$(date +%s)
+PYTHONPATH_WAS="${PYTHONPATH-}"
+
 echo "=== $SOURCE: builders"
+export REFRESH_AUDIT_LOG="$AUDIT" REFRESH_AUDIT_ROOT="$(pwd)"
+export PYTHONPATH="$(pwd)/platform/refresh_audit${PYTHONPATH:+:$PYTHONPATH}"
 build
 echo "=== derived: county coverage and freshness"
 # Coverage first: the freshness page dates every store, the coverage store among them. Run the other way round, the page
@@ -111,6 +143,21 @@ echo "=== derived: county coverage and freshness"
 # step 42; held by case 9 of platform/qa/driver_cases.sh).
 $PY platform/bulk/build_water_county_coverage.py
 $PY platform/bulk/water_freshness.py
+unset REFRESH_AUDIT_LOG REFRESH_AUDIT_ROOT
+if [ -n "$PYTHONPATH_WAS" ]; then export PYTHONPATH="$PYTHONPATH_WAS"; else unset PYTHONPATH; fi
+
+echo "=== inputs"
+DERIVED="data/water/freshness.json platform/docs/water-freshness.md data/water/county_coverage.json platform/docs/water-county-coverage.md"
+set +e
+$PY platform/bulk/refresh_inputs.py "$SOURCE" "$AUDIT" --since "$RUN_START" --stores $STORES
+INPUTS=$?
+set -e
+if [ "$INPUTS" -ne 0 ]; then
+  # Built without an input it needs: the stores go back to what the checkout held, and nothing is proposed.
+  for f in $STORES $DERIVED; do git checkout -q -- "$f" 2>/dev/null || true; done
+  echo "=== $SOURCE: failed: a required input was missing (above); the stores on disk are kept as they were" >&2
+  exit 1
+fi
 
 echo "=== checks"
 FAILED=""
@@ -161,7 +208,7 @@ fi
 git config user.name "acre-refresh"
 git config user.email "$BOT"
 git checkout -B "$BR"
-for f in $STORES data/water/freshness.json platform/docs/water-freshness.md data/water/county_coverage.json platform/docs/water-county-coverage.md; do
+for f in $STORES $DERIVED "data/water/inputs/$SOURCE.json"; do
   [ -e "$f" ] && git add -- "$f"
 done
 git commit -q -m "Refresh $SOURCE ($(date -u +%Y-%m-%d))" -m "Scheduled by .github/workflows/oilfield-refresh.yml. The golden rows the refresh leaves to re-read are listed in the pull request."

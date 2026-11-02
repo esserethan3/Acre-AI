@@ -26,7 +26,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Store | Status | Source cadence | Basis | Published | Retrieved | Age (d) | Recheck (d) |
 |---|---|---|---|---|---|---:|---:|
 | `protection_depths.json.gz` | MISSING | weekly | source states | — | — | — | 35 |
-| `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers a records request that has NOT been sent; MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
+| `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers the records request sent 2026-10-31 (due 2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `pws_source_wells.json` | NO_DATE | derived | rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own | — | — | — | 180 |

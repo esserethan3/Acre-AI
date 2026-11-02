@@ -27278,6 +27278,124 @@ with open(os.path.join(_REPO, ".gitignore"), encoding="utf-8") as _fh:
 check(_ra65 == ",".join(_lr65.ATTACH_COLS) and "records_requests/water/replies/" in _gi65,
       "  the attachments log starts from its header, and the replies folder is kept out of git")
 
+# ---------------------------------------------------------------- round 8, step 75: runner parity, the inputs record, the GWDB tables
+import subprocess as _sp75, tempfile as _tf75, importlib as _il75       # noqa: E402
+import refresh_inputs as _ri75                                           # noqa: E402
+_T75 = _tf75.mkdtemp()
+_sp75.run(["git", "init", "-q", _T75], check=True)
+os.makedirs(os.path.join(_T75, "data", "in"))
+with open(os.path.join(_T75, "data", "in", "tracked.json"), "w", encoding="utf-8") as _fh:
+    _fh.write('{"a": 1}')
+_sp75.run(["git", "-C", _T75, "add", "data/in/tracked.json"], check=True)
+_sp75.run(["git", "-C", _T75, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "fixture"], check=True)
+with open(os.path.join(_T75, "build_fx.py"), "w", encoding="utf-8") as _fh:
+    _fh.write("import json, os, subprocess\n"
+              "json.load(open('data/in/tracked.json'))\n"
+              "os.path.exists('data/in/ignored_index.json')\n"
+              "try:\n    import pyarrow.parquet as pq; pq.read_table('data/gwdb/wells.parquet')\nexcept Exception: pass\n"
+              "try:\n    import no_such_module_75\nexcept ImportError: pass\n"
+              "try:\n    subprocess.run(['no-such-program-75'])\nexcept OSError: pass\n"
+              "os.makedirs('data/out', exist_ok=True)\n"
+              "open('data/out/s.json.tmp', 'w').write('{}'); os.replace('data/out/s.json.tmp', 'data/out/s.json')\n"
+              "json.load(open('data/out/s.json'))\n")
+_log75 = os.path.join(_T75, "audit.jsonl")
+_env75 = {**os.environ, "REFRESH_AUDIT_LOG": _log75, "REFRESH_AUDIT_ROOT": _T75,
+          "PYTHONPATH": os.path.join(_REPO, "platform", "refresh_audit")}
+_run75 = _sp75.run([sys.executable, "build_fx.py"], cwd=_T75, env=_env75, capture_output=True, text=True)
+_b75 = _ri75.summarize(_ri75.read_log(_log75), root=_T75, stores=["data/out/s.json"],
+                       optional={"data/in/ignored_index.json": "rebuilt on first use"})
+_fx75 = _b75["builders"].get("build_fx.py") or {}
+check(_run75.returncode == 0 and _fx75.get("tracked") == ["data/in/tracked.json"]
+      and [m["path"] for m in _fx75.get("made") or []] == ["data/out/s.json"]
+      and {m["input"] for m in _fx75.get("missing_optional") or []} == {"data/gwdb/wells.parquet", "data/in/ignored_index.json"}
+      and sorted(_fx75.get("missing_required") or []) == ["module: no_such_module_75", "program: no-such-program-75"]
+      and _b75["stores"]["data/out/s.json"]["written_by"] == ["build_fx.py"] and _fx75.get("code_files_read") == 1,
+      "a builder run under the refresh's audit hook is recorded as the runner would see it: the tracked file it read, the "
+      "store it made and read back, the git-ignored index and GWDB table it looked for and lacked (optional, each with what "
+      "it does then), and the module and program it lacked (required), even though it caught every one of them "
+      f"({_run75.stderr[-300:]})")
+_out75 = os.path.join(_T75, "inputs")
+_rc75 = _ri75.main(["fx", _log75, "--root", _T75, "--stores", "data/out/s.json", "--out-dir", _out75,
+                    "--optional", "data/in/ignored_index.json=rebuilt on first use"])
+_rec75 = json.load(open(os.path.join(_out75, "fx.json"), encoding="utf-8")) if os.path.exists(os.path.join(_out75, "fx.json")) else {}
+check(_rc75 == 2 and _rec75.get("source") == "fx" and _rec75.get("commit")
+      and sorted(m["input"] for m in _rec75.get("required_missing") or []) == ["module: no_such_module_75", "program: no-such-program-75"],
+      "  and a required input missing fails the inputs check (exit 2), with the record written to say which")
+_run75b = _sp75.run([sys.executable, "-c", "import json; json.load(open('data/in/tracked.json'))"], cwd=_T75,
+                    env={k: v for k, v in _env75.items() if k != "REFRESH_AUDIT_LOG"}, capture_output=True, text=True)
+check(_run75b.returncode == 0 and os.path.getsize(_log75) == sum(len(l) for l in open(_log75, "rb")),
+      "  without REFRESH_AUDIT_LOG the hook logs nothing and changes nothing")
+# the record is not a store, and the driver commits it with the stores
+import water_freshness as _wf75                                          # noqa: E402
+check("inputs" in _wf75.NOT_STORES and not any(f.startswith("inputs/") for f in _wf75.on_disk()),
+      "the inputs records under data/water/inputs/ are not water stores: the freshness page walks past them")
+with open(os.path.join(_REPO, "platform", "refresh.sh"), encoding="utf-8") as _fh:
+    _rs75 = _fh.read()
+check('"data/water/inputs/$SOURCE.json"' in _rs75 and "refresh_inputs.py" in _rs75 and "refresh_audit" in _rs75
+      and "gwdb)" in _rs75 and 'TOOLS="pdftotext:poppler-utils"' in _rs75,
+      "the refresh driver runs its builders under the audit, checks their inputs before proposing anything, commits the record "
+      "with the stores, installs pdftotext where the runner lacks it, and refreshes the GWDB tables as a source of its own")
+for _ir75 in sorted(os.listdir(os.path.join(_REPO, "data", "water", "inputs"))) if os.path.isdir(os.path.join(_REPO, "data", "water", "inputs")) else []:
+    with open(os.path.join(_REPO, "data", "water", "inputs", _ir75), encoding="utf-8") as _fh:
+        _ir = json.load(_fh)
+    check(not _ir.get("required_missing"),
+          f"  the committed inputs record {_ir75} names no required input missing")
+_sp75q = _ilu65.spec_from_file_location("runner_parity", os.path.join(_REPO, "platform", "qa", "runner_parity.py"))
+_rp75 = _ilu65.module_from_spec(_sp75q)
+_sp75q.loader.exec_module(_rp75)
+check(_rp75.tools_of("tceq") == {"pdftotext": "poppler-utils"} and "data/water/produced_water_permits.json" in _rp75.stores_of("tceq")
+      and _rp75.stores_of("gwdb") == ["data/gwdb/gwdb.meta.json", "data/gwdb/parameters.json"] and "pdftotext" not in _rp75.RUNNER_PROGRAMS,
+      "the parity harness reads each source's stores and the programs refresh.sh installs from the driver itself")
+# the GWDB tables name the download they came from, and the three readers name the table or carry from the store
+import build_gwdb as _bg75, pyarrow as _pa75                             # noqa: E402
+_pq75 = os.path.join(_T75, "wells.parquet")
+_or75 = {"retrieved": "2026-11-08T09:40Z", "zip_last_modified": "Sun, 08 Nov 2026 02:02:00 GMT", "zip_sha256": "f" * 64,
+         "transformation_version": _bg75.VERSION}
+_w75 = _bg75.Writer(_pq75, _pa75.schema([("well", _pa75.string()), ("county", _pa75.string()), ("quality_available", _pa75.string())]
+                                        ).with_metadata({_bg75.BUILT_FROM: json.dumps(_or75)}))
+for _i in range(3):
+    _w75.add({"well": f"273760{_i}", "county": "Travis", "quality_available": "Y"})
+_w75.close()
+check(_bg75.built_from(_pq75) == _or75 and "Sun, 08 Nov 2026 02:02:00 GMT" in _bg75.described(_pq75)
+      and _bg75.described(os.path.join(_T75, "none.parquet")) == "no GWDB wells table in this checkout",
+      "a GWDB table records the download it was built from, and says so to the stores that read it")
+import build_twdb_recorder_wells as _btr75                               # noqa: E402
+import gzip as _gz75                                                     # noqa: E402
+_prev75 = os.path.join(_T75, "rec.json.gz")
+with _gz75.open(_prev75, "wt", encoding="utf-8") as _fh:
+    json.dump({"meta": {"built": "2026-11-04", "overlap_by_state_well_number": {"gwdb_wells": 406, "gwdb_read": "the GWDB wells table built from X"}}}, _fh)
+_prev75b = os.path.join(_T75, "rec2.json.gz")
+with _gz75.open(_prev75b, "wt", encoding="utf-8") as _fh:
+    json.dump({"meta": {"built": "2026-11-01", "overlap_by_state_well_number": {"gwdb_wells": "not read: No module named 'pyarrow'"}}}, _fh)
+_o75a = _btr75.overlap_by_state_well_number(["2737601", "9999999"], previous_path=_prev75, gwdb_path=_pq75)
+_o75b = _btr75.overlap_by_state_well_number(["2737601"], previous_path=_prev75, gwdb_path=os.path.join(_T75, "none.parquet"))
+_o75c = _btr75.overlap_by_state_well_number(["2737601"], previous_path=_prev75b, gwdb_path=os.path.join(_T75, "none.parquet"))
+check(_o75a["gwdb_wells"] == 1 and "Sun, 08 Nov 2026" in _o75a["gwdb_read"]
+      and _o75b["gwdb_wells"] == 406 and _o75b["gwdb_carried"].startswith(_btr75.GWDB_CARRIED + " 2026-11-04: the GWDB parquet is not in this checkout")
+      and "that build read the GWDB wells table built from X" in _o75b["gwdb_carried"]
+      and _o75c["gwdb_wells"] is None and "holds no count to carry" in _o75c["gwdb_not_read"],
+      "the recorder wells count their GWDB wells from the table and name it; without it they carry the count from the store "
+      "as built, saying so, and where the store holds none they say that, never 'not read: ...' in the count's place")
+import build_bracs as _bb75                                              # noqa: E402
+with open(os.path.join(_T75, "bracs.json"), "w", encoding="utf-8") as _fh:
+    json.dump({"meta": {"retrieved": "2027-01-12", "gwdb_marks": _bg75.described(_pq75) + " (data/gwdb/wells.parquet)"},
+               "wells": [{"state_well": "2737601", "in_gwdb": True}]}, _fh)
+_m75, _n75 = _bb75.carried_gwdb_marks(os.path.join(_T75, "bracs.json"), "the GWDB parquet could not be read (ImportError: x)")
+check(_m75 == {"2737601"} and _n75.startswith(_bb75.CARRIED_MARKS + " 2027-01-12: the GWDB parquet could not be read")
+      and "that build read the GWDB wells table built from TWDB's download of Sun, 08 Nov 2026" in _n75,
+      "BRACS carries its GWDB marks when the table cannot be read as when it is absent (such a build dropped every mark "
+      "until round 8), and names the table the carried build read")
+import build_water_county_coverage as _bwc75                             # noqa: E402
+with open(os.path.join(_T75, "cov.json"), "w", encoding="utf-8") as _fh:
+    json.dump({"meta": {"built": "2026-11-08", "notes": {"gwdb_wells": "counted from " + _bg75.described(_pq75)}},
+               "counties": {"Travis": {"gwdb_wells": 3}}}, _fh)
+_t75, _nn75 = {"Travis": {"gwdb_wells": 0}}, {}
+_bwc75.carry_absent(_t75, _nn75, os.path.join(_T75, "cov.json"), {"gwdb_wells": os.path.join(_T75, "none.parquet")})
+check(_t75["Travis"]["gwdb_wells"] == 3 and _nn75["gwdb_wells"].startswith(_bwc75.CARRIED_NOTE + " 2026-11-08, whose rows were counted from")
+      and "Sun, 08 Nov 2026" in _nn75["gwdb_wells"],
+      "the county coverage's carried GWDB rows name the table the carried build counted them from")
+_shutil.rmtree(_T75, ignore_errors=True)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

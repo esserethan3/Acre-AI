@@ -399,9 +399,11 @@ def count(cs: Counties) -> tuple[dict, dict]:
         if county in tally:
             tally[county][ds] += n
 
-    # GWDB
+    # GWDB. The rows name the table they were counted from by the download it was built from, so a refresh job that
+    # restored the table from the workflow's cache says which GWDB it read (round 8, step 75).
     if os.path.exists(GWDB_WELLS):
         import pyarrow.parquet as pq
+        import build_gwdb                                               # noqa: PLC0415
         t = pq.read_table(GWDB_WELLS, columns=["county", "quality_available"])
         for c, q in zip(t.column("county").to_pylist(), t.column("quality_available").to_pylist()):
             n = cs.named(c)
@@ -409,6 +411,7 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("gwdb_wells", n)
                 if str(q).lower().startswith("y"):
                     add("gwdb_quality", n)
+        notes["gwdb_wells"] = notes["gwdb_quality"] = "counted from " + build_gwdb.described(GWDB_WELLS)
     else:
         notes["gwdb_wells"] = "store absent"
     # Water levels, from the county summary rather than the parquet, so the
@@ -1234,7 +1237,8 @@ def carry_absent(tally: dict, notes: dict, previous_path: str, inputs: dict | No
         for n in tally:
             tally[n][k] = int((pc.get(n) or {}).get(k) or 0)
         was = str((pm.get("notes") or {}).get(k) or "")
-        notes[k] = was if was.startswith(CARRIED_NOTE) else f"{CARRIED_NOTE} {pm.get('built')}"
+        notes[k] = was if was.startswith(CARRIED_NOTE) else (f"{CARRIED_NOTE} {pm.get('built')}"
+                                                             + (f", whose rows were {was}" if was.startswith("counted from") else ""))
         carried.append(k)
     return carried
 

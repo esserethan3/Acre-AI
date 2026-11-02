@@ -54,6 +54,8 @@ PAGE = "https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp"
 VERSION = "gwdb-2"                      # bump when a column's meaning or a normalisation changes
                                         # gwdb-2: QUOTE_NONE — see _rows. Same columns, 142,955 more records.
 CHUNK = 200_000
+BUILT_FROM = "gwdb_built_from"          # the parquet metadata key each table records its download under (round 8, step 75)
+BUILT_FROM_KEYS = ("retrieved", "zip_last_modified", "zip_sha256", "transformation_version")
 csv.field_size_limit(sys.maxsize)       # a Remarks field runs past the csv module's 128 KB default
 
 LEVEL_TABLES = ("WaterLevelsMajor", "WaterLevelsMinor", "WaterLevelsCombination", "WaterLevelsOtherUnassigned")
@@ -234,13 +236,17 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
                   "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
                   "not_kept": ["Owner", "Driller", "OwnerWellNumber", "OtherWellNumber", "Remarks", "Comments"],
                   "tables": {}}
+    # Each table records the download it was built from, so a refresh job that restores the tables from the workflow's
+    # cache can say which GWDB it read, whatever gwdb.meta.json its checkout holds (round 8, step 75).
+    origin = json.dumps({k: meta[k] for k in BUILT_FROM_KEYS})
+    stamp = lambda schema: schema.with_metadata({BUILT_FROM: origin})        # noqa: E731
 
     # ---- wells --------------------------------------------------------------
-    wells = Writer(os.path.join(out, "wells.parquet"), pa.schema([
+    wells = Writer(os.path.join(out, "wells.parquet"), stamp(pa.schema([
         ("well", S), ("county", S), ("gma", S), ("gcd", S), ("aquifer", S), ("aquifer_code", S), ("classification", S),
         ("lat", F), ("lon", F), ("coordinate_source", S), ("well_depth_ft", F), ("land_elev_ft", F), ("land_elev_method", S),
         ("well_type", S), ("well_use", S), ("water_level_obs", S), ("current_level_well", B), ("quality_available", S),
-        ("current_quality_well", B), ("pws_id", S), ("usgs_site", S), ("drilled", S)]))
+        ("current_quality_well", B), ("pws_id", S), ("usgs_site", S), ("drilled", S)])))
     aquifers: dict = {}
     for r in _rows(z, "WellMain"):
         aq = (r.get("Aquifer") or "").strip()
@@ -263,9 +269,9 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
     print(f"  wells   {meta['tables']['wells']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
 
     # ---- water levels -------------------------------------------------------
-    levels = Writer(os.path.join(out, "levels.parquet"), pa.schema([
+    levels = Writer(os.path.join(out, "levels.parquet"), stamp(pa.schema([
         ("well", S), ("table", S), ("aquifer", S), ("date", S), ("depth_ft", F), ("water_elev_ft", F), ("land_elev_ft", F),
-        ("land_elev_method", S), ("publishable", B), ("status", S), ("method", S), ("questionable", B), ("agency", S)]))
+        ("land_elev_method", S), ("publishable", B), ("status", S), ("method", S), ("questionable", B), ("agency", S)])))
     lo = hi = None; statuses: dict = {}
     for table in LEVEL_TABLES:
         for r in _rows(z, table):
@@ -291,9 +297,9 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
     print(f"  levels  {meta['tables']['levels']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
 
     # ---- water quality ------------------------------------------------------
-    quality = Writer(os.path.join(out, "quality.parquet"), pa.schema([
+    quality = Writer(os.path.join(out, "quality.parquet"), stamp(pa.schema([
         ("well", S), ("table", S), ("aquifer", S), ("sampled_aquifer", S), ("date", S), ("sample_no", S), ("reliability", S),
-        ("code", S), ("unit", S), ("flag", S), ("value", F), ("plus_minus", F)]))
+        ("code", S), ("unit", S), ("flag", S), ("value", F), ("plus_minus", F)])))
     params: dict = {}; lo = hi = None; flags: dict = {}
     for table in QUALITY_TABLES:
         for r in _rows(z, table):
@@ -325,8 +331,8 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
     print(f"  quality {meta['tables']['quality']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
 
     # ---- well tests ---------------------------------------------------------
-    tests = Writer(os.path.join(out, "tests.parquet"), pa.schema([
-        ("well", S), ("aquifer", S), ("date", S), ("test_type", S), ("yield_gpm", F), ("yield_at_least", B), ("drawdown_ft", F), ("hours", F)]))
+    tests = Writer(os.path.join(out, "tests.parquet"), stamp(pa.schema([
+        ("well", S), ("aquifer", S), ("date", S), ("test_type", S), ("yield_gpm", F), ("yield_at_least", B), ("drawdown_ft", F), ("hours", F)])))
     for r in _rows(z, "WellTest"):
         d = _day(r.get("WellTestDate"))
         if d is None:
@@ -345,6 +351,29 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
     with open(os.path.join(out, "gwdb.meta.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=1)
     return meta
+
+
+def built_from(path: str = os.path.join(OUT, "wells.parquet")) -> dict | None:
+    """The download a GWDB table was built from, as the table records it (round 8, step 75): retrieved, zip_last_modified,
+    zip_sha256 and transformation_version. None for a table built before the tables recorded it, or one that cannot be
+    read."""
+    try:
+        import pyarrow.parquet as pq
+        md = pq.read_schema(path).metadata or {}
+        return json.loads(md[BUILT_FROM.encode()]) if BUILT_FROM.encode() in md else None
+    except Exception:  # noqa: BLE001 — the caller says what it read either way
+        return None
+
+
+def described(path: str = os.path.join(OUT, "wells.parquet")) -> str:
+    """How a store that read the GWDB wells table names it: by the download it was built from, when the table says."""
+    if not os.path.exists(path):
+        return "no GWDB wells table in this checkout"
+    b = built_from(path)
+    if not b:
+        return "the GWDB wells table on disk, built before the tables recorded their download (see gwdb.meta.json)"
+    return (f"the GWDB wells table built from TWDB's download of {b.get('zip_last_modified') or 'an unstated date'} "
+            f"(retrieved {b.get('retrieved')}, sha256 {str(b.get('zip_sha256') or '')[:12]})")
 
 
 def main() -> None:

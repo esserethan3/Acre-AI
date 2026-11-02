@@ -165,13 +165,16 @@ ESTATE_DIRS = ("gwdb", "mag", "pws", "wells")
 ESTATE_EXT = (".json", ".csv", ".parquet")
 # Written BY this page, so not a store it tracks.
 ITS_OWN = ("freshness.json",)
+# Not stores: raw/ is the fetchers' download cache, and inputs/ holds each refresh's record of what its builders read
+# (platform/bulk/refresh_inputs.py; round 8, step 75), dated by the refresh that wrote it.
+NOT_STORES = ("raw", "inputs")
 
 
 def on_disk() -> list[str]:
     """Every store file in the water estate, named as a declaration would name it."""
     out = []
     for dirpath, dirs, files in os.walk(WATER):
-        if "raw" in os.path.relpath(dirpath, WATER).split(os.sep):
+        if set(NOT_STORES) & set(os.path.relpath(dirpath, WATER).split(os.sep)):
             continue
         for f in files:
             if f.endswith(ESTATE_EXT):

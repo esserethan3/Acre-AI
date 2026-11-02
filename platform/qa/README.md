@@ -71,9 +71,23 @@ the sources' data, not the distance model (round 6, step 54, and round 7, step 6
 | The day-of-year statistics computed from USGS's approved daily means against WaterServices' own tables, as the gauge-condition and flow-statistics stores held them before the switch (round 7, step 63): each difference with its cause (rounding, a year approved since, a tie in the record-low year) | `usgs_doy_compare.py` | `git show bcd729b9:data/water/gauge_conditions_rows.json.gz > WS_ROWS.json.gz` (the last build on WaterServices' tables, read 2026-10-31), then `python3 platform/qa/usgs_doy_compare.py data/water/usgs_doy_stats.json.gz WS_ROWS.json.gz platform/etl/frozen/flow_stats.json OUT.json [data/water/raw/usgs_daily]` |
 | The 90th percentile computed from USGS's daily values against WaterServices' own, while the service answers (round 8, step 74): WaterServices fills its daily 90th only for `statTypeCd=all`; every 90th classed like the other percentiles, and WaterServices' table kept for each site that does not match | `usgs_p90_compare.py` | `python3 platform/qa/usgs_p90_compare.py OUT.json [--raw data/water/raw/waterservices_stats] [--keep data/water/usgs_waterservices_p90.json]` (fetches the 545 gauges' statistics ten a request, or reads them from the raw folder; 2026-11-02: the 90th matched at 543, and 08088000 and 08158860 kept) |
 
+## Runner parity
+
+`runner_parity.py` runs refresh sources the way GitHub's runner does (round 8, step 75): a fresh worktree, sparse in cone
+mode to the folders the workflow checks out, so no git-ignored file is in it; a Python whose packages are
+`requirements.txt` alone (give it a virtualenv made from that file); and `GITHUB_ACTIONS` unset, so `refresh.sh` stops
+before any commit. It reads back the inputs record the driver writes, checks each program a builder started against the
+runner image's software list (GitHub's Ubuntu 24.04 readme, image 20261026.354.1) and the programs `refresh.sh` installs,
+and with `--strace` names any file a process looked for that the record does not. A source passes when the driver exits
+0, no required input is missing, every program is on the runner or installed there, and nothing was read that the run
+neither tracked nor made.
+
+    python3 -m venv VENV && VENV/bin/pip install -r requirements.txt
+    python3 platform/qa/runner_parity.py OUT.json SOURCE [SOURCE ...] --python VENV/bin/python [--strace] [--ref REF]
+
 ## The refresh driver's cases
 
-`driver_cases.sh` runs `platform/refresh.sh`, as it is in this checkout, through nine cases on a stand-in repository. The
+`driver_cases.sh` runs `platform/refresh.sh`, as it is in this checkout, through ten cases on a stand-in repository. The
 builders and checks are stubs, `gh_standin.py` stands in for `gh`, and each case gets a fresh shallow single-branch clone,
 as the workflow's checkout leaves it. The cases:
 1. a first run;
@@ -85,7 +99,10 @@ as the workflow's checkout leaves it. The cases:
 7. nothing changed;
 8. GitHub's API down;
 9. the derived steps' order: the freshness page is written after the county coverage it dates (round 5,
-   step 42).
+   step 42);
+10. a builder that looks for an input, lacks it and carries on: the inputs check fails the run before anything is
+   pushed, the store is kept as the checkout held it, and the inputs record names the input (round 8, step 75). The
+   seed carries the real audit hook and inputs check for it.
 
 It exits 1 if any case comes out otherwise. Nothing touches the repository or GitHub.
 

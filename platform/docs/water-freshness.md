@@ -61,9 +61,9 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 48 | 180 |
 | `watershed_plans.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 46 | 180 |
 | `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-11-01 | 1 | 120 |
-| `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-09-21 | 42 | 180 |
-| `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-10-30 | 3 | 365 |
-| `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-10-30 | 3 | 90 |
+| `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-11-02 | 0 | 180 |
+| `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-11-02 | 0 | 365 |
+| `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-11-02 | 0 | 90 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 47 | 365 |
 | `district_aquifer_atlas.json` | FRESH | the atlas is redrawn yearly from the winter measurements; the study is a one-off | observed | — | 2026-09-22 | 41 | 200 |
 | `district_drilling_permits.json` | FRESH | edited as permits are filed; the service states no data-last-edited date | observed | — | 2026-09-22 | 41 | 180 |

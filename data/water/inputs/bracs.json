@@ -1,0 +1,457 @@
+{
+ "source": "bracs",
+ "version": "refresh-inputs-1",
+ "built": "2026-11-02",
+ "commit": "d9f95b9d6d7541cecb33b4c727f9d3588d6cabf9",
+ "where": "GitHub's runner",
+ "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
+ "stores": {
+  "data/water/bracs.json": {
+   "written_by": [
+    "platform/bulk/build_bracs.py --zip"
+   ],
+   "sha256": "8f6331135f71136d"
+  },
+  "data/water/bracs_geology.json": {
+   "written_by": [
+    "platform/bulk/build_bracs_gis.py --fetch"
+   ],
+   "sha256": "9ec4e74bba73f267"
+  },
+  "data/water/bgpz.json": {
+   "written_by": [
+    "platform/bulk/build_bgpz.py --fetch"
+   ],
+   "sha256": "dbd822403154c7cd"
+  }
+ },
+ "builders": {
+  "platform/bulk/build_bgpz.py --fetch": {
+   "tracked": [],
+   "made": [
+    {
+     "path": "data/water/raw/bgpz/BGPZ_20190328_GIS.zip",
+     "sha256": "b9b3241a44e4449a"
+    },
+    {
+     "path": "data/water/raw/bgpz/BGPZ_20260910_GIS.zip",
+     "sha256": "42a9a03a663777b5"
+    }
+   ],
+   "untracked": [],
+   "missing_optional": [],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 2,
+   "wrote": [
+    "data/water/bgpz.json",
+    "data/water/raw/bgpz/BGPZ_20190328_GIS.zip",
+    "data/water/raw/bgpz/BGPZ_20260910_GIS.zip"
+   ],
+   "removed": []
+  },
+  "platform/bulk/build_bracs.py --zip": {
+   "tracked": [],
+   "made": [
+    {
+     "path": "data/water/raw/bracs/dbBracs_Public_01272025.zip",
+     "sha256": "8d7b20fc4d2c56b6"
+    },
+    {
+     "path": "data/water/raw/bracs/tables/extract.json",
+     "sha256": "3466a42791deeb15"
+    },
+    {
+     "path": "data/water/raw/bracs/tables/tblBracsWaterQuality.csv",
+     "sha256": "199a22b7072b4a21"
+    },
+    {
+     "path": "data/water/raw/bracs/tables/tblGeophysicalLog_WQ.csv",
+     "sha256": "297d8296ff38120a"
+    },
+    {
+     "path": "data/water/raw/bracs/tables/tblLkSourceWellData.csv",
+     "sha256": "636e713f96c41d1d"
+    },
+    {
+     "path": "data/water/raw/bracs/tables/tblLkTDS_Range.csv",
+     "sha256": "212977833f061f06"
+    },
+    {
+     "path": "data/water/raw/bracs/tables/tblSalinityZoneDetermination_GulfCoast.csv",
+     "sha256": "5b79eeb5bec4cc1b"
+    },
+    {
+     "path": "data/water/raw/bracs/tables/tblWell_Geology.csv",
+     "sha256": "e61550f00812fda3"
+    },
+    {
+     "path": "data/water/raw/bracs/tables/tblWell_Location.csv",
+     "sha256": "b2de4fe8deb8074d"
+    }
+   ],
+   "untracked": [
+    {
+     "path": "data/gwdb/wells.parquet",
+     "sha256": "41ac3a1dd8740006"
+    }
+   ],
+   "missing_optional": [],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 2,
+   "wrote": [
+    "data/water/bracs.json",
+    "data/water/raw/bracs/tables/extract.json",
+    "data/water/raw/bracs/tables/tblBracsWaterQuality.csv",
+    "data/water/raw/bracs/tables/tblGeophysicalLog_WQ.csv",
+    "data/water/raw/bracs/tables/tblLkSourceWellData.csv",
+    "data/water/raw/bracs/tables/tblLkTDS_Range.csv",
+    "data/water/raw/bracs/tables/tblSalinityZoneDetermination_GulfCoast.csv",
+    "data/water/raw/bracs/tables/tblWell_Geology.csv",
+    "data/water/raw/bracs/tables/tblWell_Location.csv"
+   ],
+   "removed": []
+  },
+  "platform/bulk/build_bracs_gis.py --fetch": {
+   "tracked": [],
+   "made": [
+    {
+     "path": "data/water/raw/bracs_gis/BRACS_geophysical_logs.zip",
+     "sha256": "c2eebd295a64da64"
+    },
+    {
+     "path": "data/water/raw/bracs_gis/BRACS_lithologic_picks.zip",
+     "sha256": "df07308817249c5b"
+    },
+    {
+     "path": "data/water/raw/bracs_gis/BRACS_measured_water_quality.zip",
+     "sha256": "7e7b680ae3d411f4"
+    },
+    {
+     "path": "data/water/raw/bracs_gis/BRACS_stratigraphic_picks.zip",
+     "sha256": "cf815502f03900de"
+    },
+    {
+     "path": "data/water/raw/bracs_gis/BRACS_water_quality_calculations.zip",
+     "sha256": "9e69de3c6ef0059f"
+    },
+    {
+     "path": "data/water/raw/bracs_gis/BRACS_well_locations.zip",
+     "sha256": "18edc8c5bbedbea4"
+    }
+   ],
+   "untracked": [],
+   "missing_optional": [],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 1,
+   "wrote": [
+    "data/water/bracs_geology.json",
+    "data/water/raw/bracs_gis/BRACS_geophysical_logs.zip",
+    "data/water/raw/bracs_gis/BRACS_lithologic_picks.zip",
+    "data/water/raw/bracs_gis/BRACS_measured_water_quality.zip",
+    "data/water/raw/bracs_gis/BRACS_stratigraphic_picks.zip",
+    "data/water/raw/bracs_gis/BRACS_water_quality_calculations.zip",
+    "data/water/raw/bracs_gis/BRACS_well_locations.zip"
+   ],
+   "removed": []
+  },
+  "platform/bulk/build_water_county_coverage.py": {
+   "tracked": [
+    "data/boundaries/tx_counties.geojson",
+    "data/overlays/capture_zones.geojson",
+    "data/pws/facilities.json",
+    "data/water/bracs.json",
+    "data/water/bracs_geology.json",
+    "data/water/desal_plants.json",
+    "data/water/dfc_2021.json",
+    "data/water/dfc_county_conditions.json",
+    "data/water/dfc_district_tracking.json",
+    "data/water/disposal_wells.json",
+    "data/water/district_aquifer_atlas.json",
+    "data/water/district_drilling_permits.json",
+    "data/water/district_fee_schedules.json",
+    "data/water/district_fees.json",
+    "data/water/district_mgmt_plans.json",
+    "data/water/district_plan_ocr.json",
+    "data/water/district_production_units.json",
+    "data/water/district_rainfall.json",
+    "data/water/district_rules.yaml",
+    "data/water/district_water_levels.json",
+    "data/water/district_water_quality.json",
+    "data/water/district_well_registers.json.gz",
+    "data/water/dmr_flows.json",
+    "data/water/drought_history.json",
+    "data/water/eaa_permits.json",
+    "data/water/eaa_program.json",
+    "data/water/eaa_wells.json",
+    "data/water/entity_pumpage.json",
+    "data/water/flood_stages.json",
+    "data/water/flow_stats.json",
+    "data/water/fracfocus_tx.json.gz",
+    "data/water/gam_county_properties.json",
+    "data/water/gam_grids.json",
+    "data/water/gauge_conditions.json.gz",
+    "data/water/gauges.json",
+    "data/water/gcd_directory.json",
+    "data/water/ghcn_precip.json.gz",
+    "data/water/gw_contamination.json",
+    "data/water/gw_levels_county.json",
+    "data/water/gw_pumpage.json",
+    "data/water/gwdb_chemistry.json",
+    "data/water/gwdb_construction.json",
+    "data/water/gwdb_lithology.json",
+    "data/water/gwdb_welltest.json",
+    "data/water/municipal_intake.json",
+    "data/water/nclimdiv_county.json.gz",
+    "data/water/npdes_permits.json",
+    "data/water/npdes_sics.json",
+    "data/water/oilfield_supply_wells.json.gz",
+    "data/water/orphan_wells.json.gz",
+    "data/water/outfalls.json",
+    "data/water/produced_water_chem.json.gz",
+    "data/water/produced_water_permits.json",
+    "data/water/puc_water_utilities.json",
+    "data/water/pws_compliance.json",
+    "data/water/pws_connections.json",
+    "data/water/pws_enforcement.json",
+    "data/water/pws_lcr.json",
+    "data/water/pws_restrictions.json",
+    "data/water/pws_site_visits.json",
+    "data/water/pws_sources.json",
+    "data/water/reservoirs.json",
+    "data/water/rrc_waste_sites.json",
+    "data/water/rrc_wellbores.json.gz",
+    "data/water/sdr_tech.json",
+    "data/water/seismicity.json.gz",
+    "data/water/soil_water.json",
+    "data/water/spring_flow.json.gz",
+    "data/water/springs.json",
+    "data/water/sso.json",
+    "data/water/subsidence.json",
+    "data/water/surface_casing.json.gz",
+    "data/water/swqm_stations.json",
+    "data/water/ters.json",
+    "data/water/texnet_injection.json.gz",
+    "data/water/twdb_recorder_wells.json.gz",
+    "data/water/uic_tests.json",
+    "data/water/uic_wells.json.gz",
+    "data/water/usgs_gwlevels.json",
+    "data/water/usgs_spring_measurements.json.gz",
+    "data/water/water_conservation.json",
+    "data/water/water_districts.json",
+    "data/water/water_loss.json",
+    "data/water/watershed_plans.json",
+    "data/water/wqp_results.json",
+    "data/water/wqp_stations.json"
+   ],
+   "made": [],
+   "untracked": [
+    {
+     "path": "data/gwdb/wells.parquet",
+     "sha256": "41ac3a1dd8740006"
+    }
+   ],
+   "missing_optional": [],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 1,
+   "wrote": [
+    "data/water/county_coverage.json",
+    "platform/docs/water-county-coverage.md"
+   ],
+   "removed": []
+  },
+  "platform/bulk/water_freshness.py": {
+   "tracked": [
+    "data/gwdb/gwdb.meta.json",
+    "data/mag/mag.meta.json",
+    "data/overlays/eagleford_aus.meta.json",
+    "data/overlays/permian_aus.meta.json",
+    "data/pws/facilities.json",
+    "data/pws/pws.meta.json",
+    "data/water/bgpz.json",
+    "data/water/bracs.json",
+    "data/water/bracs_geology.json",
+    "data/water/ccn_release.json",
+    "data/water/county_coverage.json",
+    "data/water/desal_plants.json",
+    "data/water/desal_supply.json",
+    "data/water/designstorm.meta.json",
+    "data/water/dfc_2021.json",
+    "data/water/dfc_county_conditions.json",
+    "data/water/dfc_district_tracking.json",
+    "data/water/dfc_reports.json",
+    "data/water/disposal_wells.json",
+    "data/water/district_agol_probe.json",
+    "data/water/district_aquifer_atlas.json",
+    "data/water/district_drilling_permits.json",
+    "data/water/district_fee_docs.json",
+    "data/water/district_fee_requests.json",
+    "data/water/district_fee_schedules.json",
+    "data/water/district_fees.json",
+    "data/water/district_mgmt_plans.json",
+    "data/water/district_oilfield_passages.json",
+    "data/water/district_orders.json",
+    "data/water/district_permit_registers.json",
+    "data/water/district_plan_ocr.json",
+    "data/water/district_production.json",
+    "data/water/district_production_units.json",
+    "data/water/district_rainfall.json",
+    "data/water/district_registry.json",
+    "data/water/district_request_queue.json",
+    "data/water/district_rule_docs.json",
+    "data/water/district_rule_passages.json",
+    "data/water/district_water_levels.json",
+    "data/water/district_water_quality.json",
+    "data/water/district_well_registers.json.gz",
+    "data/water/dmr_flows.json",
+    "data/water/drought.json",
+    "data/water/drought_history.json",
+    "data/water/eaa_permits.json",
+    "data/water/eaa_program.json",
+    "data/water/eaa_wells.json",
+    "data/water/eaa_withdrawals.json",
+    "data/water/entity_pumpage.json",
+    "data/water/evaporation.json",
+    "data/water/flood_stages.json",
+    "data/water/flow_stats.json",
+    "data/water/fracfocus_tx.json.gz",
+    "data/water/freshness.json",
+    "data/water/freshness.yaml",
+    "data/water/gam_county_properties.json",
+    "data/water/gam_grids.json",
+    "data/water/gam_models.json",
+    "data/water/gam_properties.json",
+    "data/water/gaps.json",
+    "data/water/gauge_conditions.json.gz",
+    "data/water/gauge_conditions_rows.json.gz",
+    "data/water/gauges.json",
+    "data/water/gcd_counties.json",
+    "data/water/gcd_directory.json",
+    "data/water/ghcn_precip.json.gz",
+    "data/water/ghcn_precip_rows.json.gz",
+    "data/water/gw_contamination.json",
+    "data/water/gw_levels_county.json",
+    "data/water/gw_pumpage.json",
+    "data/water/gwdb_chemistry.json",
+    "data/water/gwdb_construction.json",
+    "data/water/gwdb_lithology.json",
+    "data/water/gwdb_welltest.json",
+    "data/water/impaired.json",
+    "data/water/municipal_intake.json",
+    "data/water/nclimdiv_county.json.gz",
+    "data/water/nclimdiv_county_rows.json.gz",
+    "data/water/npdes_permits.json",
+    "data/water/npdes_sics.json",
+    "data/water/oilfield_supply_wells.json.gz",
+    "data/water/orphan_wells.json.gz",
+    "data/water/outfalls.json",
+    "data/water/plan_reviews.json",
+    "data/water/prism_normals.json",
+    "data/water/produced_water_chem.json.gz",
+    "data/water/produced_water_permits.json",
+    "data/water/production_report_docs.json",
+    "data/water/provider_costs.json",
+    "data/water/provider_links.json",
+    "data/water/puc_water_utilities.json",
+    "data/water/pws_compliance.json",
+    "data/water/pws_connections.json",
+    "data/water/pws_enforcement.json",
+    "data/water/pws_lcr.json",
+    "data/water/pws_restrictions.json",
+    "data/water/pws_site_visits.json",
+    "data/water/pws_source_wells.json",
+    "data/water/pws_sources.json",
+    "data/water/reservoir_history.json",
+    "data/water/reservoirs.json",
+    "data/water/rrc_api_locations.json",
+    "data/water/rrc_waste_sites.json",
+    "data/water/rrc_wellbores.json.gz",
+    "data/water/sdr_tech.json",
+    "data/water/seismicity.json.gz",
+    "data/water/soil_water.json",
+    "data/water/source_checks.json",
+    "data/water/spring_flow.json.gz",
+    "data/water/springs.json",
+    "data/water/sso.json",
+    "data/water/subsidence.json",
+    "data/water/subsidence_wells.json",
+    "data/water/surface_casing.json.gz",
+    "data/water/swp_2022.json",
+    "data/water/swp_2027.json",
+    "data/water/swqm_stations.json",
+    "data/water/ters.json",
+    "data/water/texnet_injection.json.gz",
+    "data/water/twdb_recorder_wells.json.gz",
+    "data/water/ucmr.json",
+    "data/water/uic_tests.json",
+    "data/water/uic_wells.json.gz",
+    "data/water/usgs_aquifer_codes.json",
+    "data/water/usgs_doy_stats.json.gz",
+    "data/water/usgs_gwlevels.json",
+    "data/water/usgs_spring_measurements.json.gz",
+    "data/water/usgs_statistics_periods.json",
+    "data/water/usgs_waterservices_p90.json",
+    "data/water/wam.json",
+    "data/water/water_conservation.json",
+    "data/water/water_districts.json",
+    "data/water/water_loss.json",
+    "data/water/water_plan.json",
+    "data/water/water_rights.json",
+    "data/water/water_rights_use.json",
+    "data/water/water_use.json",
+    "data/water/water_use_sources.json",
+    "data/water/watershed_plans.json",
+    "data/water/wqp_results.json",
+    "data/water/wqp_stations.json",
+    "data/wells/wells.meta.json"
+   ],
+   "made": [],
+   "untracked": [],
+   "missing_optional": [
+    {
+     "input": "data/water/protection_depths.json.gz",
+     "then": "declared before it is built (RRC's Full Wellbore, through Ethan's download): the freshness page marks it MISSING, as in every checkout"
+    },
+    {
+     "input": "data/water/raw/bgpz/manifest.json",
+     "then": "a fetcher's manifest, git-ignored: the freshness page carries each store's recorded failures from freshness.json as committed, and the coverage reads none"
+    },
+    {
+     "input": "data/water/raw/bracs/manifest.json",
+     "then": "a fetcher's manifest, git-ignored: the freshness page carries each store's recorded failures from freshness.json as committed, and the coverage reads none"
+    },
+    {
+     "input": "data/water/raw/bracs_gis/manifest.json",
+     "then": "a fetcher's manifest, git-ignored: the freshness page carries each store's recorded failures from freshness.json as committed, and the coverage reads none"
+    },
+    {
+     "input": "data/water/reclaimed_auth.json",
+     "then": "declared before TCEQ answers the reclaimed-water request: the freshness page marks it MISSING, as in every checkout"
+    }
+   ],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 2,
+   "wrote": [
+    "data/water/freshness.json",
+    "platform/docs/water-freshness.md"
+   ],
+   "removed": []
+  },
+  "python -c (refresh.sh)": {
+   "tracked": [],
+   "made": [],
+   "untracked": [],
+   "missing_optional": [],
+   "missing_required": [],
+   "programs": [],
+   "code_files_read": 1,
+   "wrote": [],
+   "removed": []
+  }
+ },
+ "required_missing": []
+}

@@ -26044,6 +26044,10 @@ check(_ppd and not any("url" in doc for doc in _ppd) and not any("url" in u for 
       and all(doc.get("package") and doc.get("bytes") and _re.fullmatch(r"[0-9a-f]{64}", doc.get("sha256") or "") for doc in _ppd)
       and "file name carries" in _ppm.get("documents_kept_as", ""),
       "  nor a package's URL, whose file name carries both: each package is kept by its kind, bytes and sha256")
+with open(os.path.join(_REPO, "platform", "bulk", "build_produced_water_permits.py"), encoding="utf-8") as _fh:
+    check('"documents_kept_as": (' in _fh.read(),
+          "  and the builder writes that note itself, so a refresh keeps it (the tceq refresh of 2026-11-01 rebuilt the store "
+          "without the note, which had been written in by hand)")
 _bpw_spec = _ilu4.spec_from_file_location("bpw", os.path.join(_REPO, "platform", "bulk", "build_produced_water_permits.py"))
 _bpw = _ilu4.module_from_spec(_bpw_spec)
 _bpw_spec.loader.exec_module(_bpw)

@@ -245,6 +245,11 @@ def build(pause: float = 0.5, out_path: str = OUT) -> dict:
                          "of an oil and gas word, a disposal word or 40 CFR Part 435, and not of 'seawater'"),
         "status_dates": "first_notice is TCEQ's administrative completeness, second_notice its technical completeness, as the page prints them",
         "not_kept": "the applicant, the facility name and every address: no operator is carried",
+        # Written by hand into the store in step 8 and dropped by the first refresh (2026-11-01), which the checks caught:
+        # the builder writes it now, so every rebuild keeps it.
+        "documents_kept_as": ("each package by its kind, bytes and sha256; it is found again beside its authorization number "
+                              "on the pending-applications page, and its URL is not kept because TCEQ's file name carries the "
+                              "applicant's and facility's names"),
         "is_not": ("an application is not a permit, a pending permit is not a discharge, and neither is a volume of water available "
                    "to anyone; issued oil and gas discharge permits reach the oilfield water quality line through the O&G-coded outfalls"),
     }

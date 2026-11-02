@@ -39,6 +39,10 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 VERSION = "refresh-inputs-1"
 WRITE_MODES = set("wax+")
+# A folder from which a builder made, read untracked or wrote more files than this is one entry: the folder, its file
+# count and a digest over its files' names and digests. The climate job reads some 2,800 GHCN station files it
+# downloads, and listed one by one they made its first record 14,476 lines (round 8, step 75).
+GROUP_AT = 25
 # Paths any refresh may look for and lack, each with what the builder does then (and says, in its store). A source's own
 # come from refresh.sh (--optional).
 OPTIONAL = {
@@ -79,6 +83,25 @@ def _sha(path: str) -> str | None:
         return h.hexdigest()[:16]
     except OSError:
         return None
+
+
+def _files(paths, root: str, digests: bool = True) -> list:
+    """Files as recorded: each with its sha256 (or its path alone, digests=False), and a folder holding more than GROUP_AT
+    of them as one entry with the count and a digest over its files' names and digests."""
+    by_dir: dict = {}
+    for p in sorted(paths):
+        if os.path.isfile(os.path.join(root, p)):
+            by_dir.setdefault(os.path.dirname(p), []).append(p)
+    out = []
+    for d, members in sorted(by_dir.items()):
+        if len(members) > GROUP_AT:
+            h = hashlib.sha256()
+            for p in members:
+                h.update(p.encode() + b"\0" + (_sha(os.path.join(root, p)) or "").encode() + b"\n")
+            out.append({"folder": d, "files": len(members), "sha256": h.hexdigest()[:16]})
+        else:
+            out += [{"path": p, "sha256": _sha(os.path.join(root, p))} if digests else p for p in members]
+    return out
 
 
 def tracked_files(root: str = ROOT) -> set[str]:
@@ -173,16 +196,15 @@ def summarize(recs: list[dict], root: str = ROOT, tracked: set[str] | None = Non
                 key = f"{kind}: {n}"
                 (opt.append({"input": key, "then": _optional(key, optional)}) if _optional(key, optional) else req.append(key))
         required += [{"builder": by, "input": p} for p in req]
-        files = lambda ps: [{"path": p, "sha256": _sha(os.path.join(root, p))} for p in sorted(ps)  # noqa: E731
-                            if os.path.isfile(os.path.join(root, p))]
-        builders[by] = {"tracked": sorted(b["tracked"]), "made": files(b["made"]), "untracked": files(b["untracked"]),
+        builders[by] = {"tracked": sorted(b["tracked"]), "made": _files(b["made"], root), "untracked": _files(b["untracked"], root),
                         "missing_optional": opt, "missing_required": req, "programs": progs,
                         "code_files_read": len(b["code"]),
-                        "wrote": sorted(p for p in b["wrote"] if os.path.isfile(os.path.join(root, p))),
+                        "wrote": _files(b["wrote"], root, digests=False),
                         "removed": sorted(b["removed"])}
     st = {}
     for s in stores or []:
-        by = sorted(k for k, b in builders.items() if any(w == s or w.startswith(s.rstrip("/") + "/") for w in b["wrote"]))
+        by = sorted(k for k, b in b_of.items() if any(w == s or w.startswith(s.rstrip("/") + "/") for w in b["wrote"]
+                                                      if os.path.isfile(os.path.join(root, w))))
         st[s] = {"written_by": by, "sha256": _sha(os.path.join(root, s))}
     return {"stores": st, "builders": builders, "required_missing": required}
 
@@ -226,7 +248,8 @@ def main(argv=None) -> int:
         json.dump(rec, fh, indent=1)
         fh.write("\n")
     os.replace(path + ".tmp", path)
-    n = {k: sum(len(b[k]) for b in body["builders"].values()) for k in ("tracked", "made", "untracked", "missing_optional", "missing_required")}
+    count = lambda xs: sum(x.get("files", 1) if isinstance(x, dict) else 1 for x in xs)    # noqa: E731  (a folder entry counts its files)
+    n = {k: sum(count(b[k]) for b in body["builders"].values()) for k in ("tracked", "made", "untracked", "missing_optional", "missing_required")}
     print(f"{a.source}: inputs of {len(body['builders'])} builder(s): {n['tracked']} tracked, {n['made']} made in the run, "
           f"{n['untracked']} untracked, {n['missing_optional']} optional and missing, {n['missing_required']} required "
           f"and missing → {os.path.relpath(path, root)}")

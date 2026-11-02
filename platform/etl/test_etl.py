@@ -27449,6 +27449,15 @@ check(_bgz75.linked_releases('<a href="/groundwater/bracs/doc/BGPZ_20190328_GIS.
       and "build_bgpz.py --fetch" in _rs75 and _bgz75.RETRIEVED_HELD == "2026-09-21",
       "the bracs job rebuilds the production zones from both of TWDB's releases, fetched, and the build reads the page's "
       "links for a release it does not read")
+# A folder of many files is one entry: the climate job's first record listed some 2,800 GHCN station files in 14,476 lines
+os.makedirs(os.path.join(_T75, "many"))
+for _i in range(_ri75.GROUP_AT + 3):
+    with open(os.path.join(_T75, "many", f"s{_i:03d}.csv"), "w") as _fh:
+        _fh.write(str(_i))
+_g75 = _ri75._files({f"many/s{_i:03d}.csv" for _i in range(_ri75.GROUP_AT + 3)} | {"data/in/tracked.json"}, _T75)
+check(len(_g75) == 2 and {"folder": "many", "files": _ri75.GROUP_AT + 3} == {k: _g75[1][k] for k in ("folder", "files")}
+      and _g75[0]["path"] == "data/in/tracked.json" and len(_g75[1]["sha256"]) == 16,
+      "  and a folder holding more files than the record lists one by one is one entry, its count and a digest over them")
 _shutil.rmtree(_T75, ignore_errors=True)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

@@ -142,10 +142,12 @@ def run(source: str, ref: str, python: str, use_strace: bool, keep: bool, log=pr
                               if os.path.exists(os.path.join(ROOT, m["input"]))})
         named = {m["input"] for by, b in ((rec or {}).get("builders") or {}).items()
                  for m in (b.get("missing_optional") or [])} | {m["input"] for m in (rec or {}).get("required_missing") or []}
-        named |= {u["path"] for u in untracked}
-        made = {m["path"] for b in ((rec or {}).get("builders") or {}).values() for m in b.get("made") or []}
+        named |= {u.get("path") or u.get("folder") for u in untracked}
+        made = {m.get("path") or m.get("folder") for b in ((rec or {}).get("builders") or {}).values() for m in b.get("made") or []}
+        # a file the run downloaded, read and removed (TCEQ's package PDFs, whose text and digest are kept) is the run's own
+        made |= {x for b in ((rec or {}).get("builders") or {}).values() for x in b.get("removed") or []}
         blind = sorted(x for x in strace_misses(trace_dir, wt) if x not in named and x not in made
-                       and not os.path.exists(os.path.join(wt, x))) if use_strace else None
+                       and os.path.dirname(x) not in made and not os.path.exists(os.path.join(wt, x))) if use_strace else None
         stores = {s: {"built": os.path.exists(os.path.join(wt, s)),
                       "same_as_main_checkout": _sha(os.path.join(wt, s)) == _sha(os.path.join(ROOT, s))} for s in stores_of(source)}
         res = {"source": source, "commit": head, "exit": p.returncode, "seconds": secs, "inputs_record": rec is not None,

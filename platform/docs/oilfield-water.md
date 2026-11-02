@@ -3018,10 +3018,61 @@ two sources at a time, with strace. At this commit seven had finished:
     store by that read, and records any release the page links that it does not read.
   - The job runs it. Rebuilt so here, the 35 zones are identical and only `retrieved` moves.
 
-The table follows when the run ends.
+- *Levels (run 28) passed.* The recorder wells count 408 of their wells in the GWDB, from the same cached table and
+  naming it, where the store merged on 2026-11-01 reads "not read: No module named 'pyarrow'".
+- *Climate (run 29) passed, on the names fix.* The runner's store names all ten divisions again (`divisions_named` 10),
+  its builder having fetched NCEI's table. Its record lists every GHCN station file it read. Those are some 2,800
+  downloads in 14,476 lines, so a folder of more than 25 files is now one entry: the folder, its count and a digest
+  over its files.
+- PRs #26 (bracs), #31 (gwdb), #32 (climate) and #33 (levels) wait for the weekly merge task, with #8 and #20. None
+  started a `tests` run.
 
-**GWDB on the runner** (`refresh.sh`'s `gwdb` source; the workflow's part, `.github/workflows/oilfield-refresh.yml`, goes into
-`main` in a workflow-only pull request after this push):
+**The test's result: every source passes.** The first pass ran on the commit before 506dee49, starting at 03:13 UTC.
+The eight sources it failed were run again on 21da81ff, from 04:23, after the fixes above. Each source ran in a fresh
+cone-mode worktree, on a virtualenv of `requirements.txt` alone, with strace. The minutes are this machine's, with
+strace.
+
+| Source | Result | Minutes | Files read: tracked / made in the run | Git-ignored inputs looked for | Programs |
+|---|---|---:|---:|---|---|
+| earthquakes | pass (2nd) | 1.5 | 1 / 0 | none | none |
+| texnet | pass (2nd) | 4.0 | 3 / 0 | none | none |
+| rrc | pass | 12.6 | 13 / 54 | none | none |
+| tceq | pass | 12.1 | 1 / 92 | none | `pdftotext`, installed on the runner |
+| twdb | pass | 10.5 | 3 / 72 | none | none |
+| bracs | pass | 4.0 | 1 / 15 | the GWDB wells table (optional) | none |
+| sra | pass | 1.0 | 2 / 3 | none | none |
+| rulebooks | pass (2nd) | 1.3 | 4 / 0 | none | none |
+| sdr | pass (2nd) | 24.0 | 256 / 2 | none | none |
+| epa | pass (2nd) | 0.9 | 2 / 0 | none | none |
+| tceq-quality | pass | 1.0 | 0 / 8 | none | none |
+| swp | pass | 1.1 | 0 / 1 | none | none |
+| conditions | pass | 1.2 | 4 / 7 | none | none |
+| pws | pass | 0.9 | 0 / 0 | none | none |
+| plan-reviews | pass | 6.9 | 3 / 120 | none | none |
+| levels | pass (2nd) | 28.1 | 5 / 536 | the GWDB wells table (optional) | none |
+| climate | pass (2nd) | 11.7 | 2 / 2,825 | none (the division names fetched) | none |
+| npdes | pass | 1.2 | 0 / 1 | none | none |
+| gwdb | pass (2nd) | 2.6 | 0 / 1 | none | none |
+
+How to read the table:
+- The source's own builders only. The derived step read some 86 stores (coverage) and 142 (freshness) in each run.
+- *Held here, not on the runner:* only the GWDB tables, which the runner restores from the cache (declared optional,
+  and read from the cache by BRACS, levels and the coverage since #29), and the raw folder itself (declared optional).
+- *What the trace saw beyond the record:*
+  - fetchers' manifests looked for by glob in the first pass, before the hook wrapped `lstat`; none in the second;
+  - TCEQ's package PDFs, each downloaded, read and deleted once its text and digest were kept. The harness now counts a
+    file the run removed as the run's own.
+
+**Done.** Every builder passes the test, and no store is built from an input the runner lacks:
+- *The GWDB tables* reach the runner through the cache.
+- *The climate divisions' names and the production-zone releases* are fetched.
+- *`pdftotext`* is installed.
+- *The two declared stores no checkout holds* are marked MISSING on the freshness page, as everywhere.
+
+Each refresh records its inputs, and fails, keeping its stores, when a required one is missing.
+
+**GWDB on the runner** (`refresh.sh`'s `gwdb` source; the workflow's part, `.github/workflows/oilfield-refresh.yml`, in the
+workflow-only #29, merged into `main` as a966dfdf):
 - a `gwdb` job, weekly on Sundays at 09:37 UTC, runs `build_gwdb.py`: TWDB's 83 MB download into the four parquet
   tables, then the county coverage, whose two GWDB rows it rebuilds;
 - it saves the tables to the workflow's cache, under a key of its own each run;
@@ -3085,7 +3136,8 @@ earthquakes job reads it.
   bracs's re-runs on their fixes, and #8, which the earthquake run of 11-02 rebuilds; and the weekly merge task's first
   batch of its own (Monday 2026-11-02, confirmed by the Tuesday check-in). TexNet's window is settled (round 8, step
   72, above). Every refresh records its inputs and fails on a missing one since round 8, step 75 (above), and the GWDB
-  tables reach the runner through the workflow's cache once the gwdb job is on `main`.
+  tables reach the runner through the workflow's cache (#29). Waiting for the weekly merge: #26 (bracs, eight
+  brackish-band rows to re-read), #31 (gwdb), #32 (climate) and #33 (levels), with #8 and #20.
 - **Distances on the ellipsoid**: done in round 7, step 62 (above). The sources' eight digits are kept in the FracFocus
   and RRC wellbore stores since round 8, step 73 (above), which settled the three golden rows that read one off their
   sources at a ring's edge. The casing, API-location, orphan and protection-depth stores keep five decimals; their

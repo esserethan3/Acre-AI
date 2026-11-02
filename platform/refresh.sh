@@ -62,13 +62,16 @@ case "$SOURCE" in
                build() { $PY platform/bulk/build_gw_pumpage.py --fetch && $PY platform/bulk/build_gw_pumpage.py --build && \
                          $PY platform/bulk/build_water_use_sources.py --fetch && $PY platform/bulk/build_water_use_sources.py --build && \
                          $PY platform/bulk/build_water_use.py; } ;;
-  bracs)       STORES="data/water/bracs.json data/water/bracs_geology.json data/water/bgpz.json"
+  bracs)       # bgpz.json was listed here and never rebuilt: its builder fetched nothing, and the runner holds no raw files.
+               # It fetches both of TWDB's releases since round 8, step 75, when the job's first inputs record named no writer.
+               STORES="data/water/bracs.json data/water/bracs_geology.json data/water/bgpz.json"
                # The zip keeps TWDB's own name (dbBracs_Public_MMDDYYYY.zip): the builder reads the release date from it,
                # and the first run, which saved it as bracs.zip, wrote no release date (the check-in of 2026-11-01).
                build() { mkdir -p data/water/raw/bracs && \
                          u="$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_bracs; print(build_bracs.SOURCE_URL)')" && \
                          curl -fsSL -o "data/water/raw/bracs/${u##*/}" "$u" && \
-                         $PY platform/bulk/build_bracs.py --zip "data/water/raw/bracs/${u##*/}" && $PY platform/bulk/build_bracs_gis.py --fetch; } ;;
+                         $PY platform/bulk/build_bracs.py --zip "data/water/raw/bracs/${u##*/}" && $PY platform/bulk/build_bracs_gis.py --fetch && \
+                         $PY platform/bulk/build_bgpz.py --fetch; } ;;
   sra)         STORES="data/overlays/sra.geojson data/overlays/sra.meta.json data/water/source_checks.json"
                build() { $PY platform/bulk/build_sra.py && $PY platform/bulk/source_check.py rrc; } ;;
   rulebooks)   # With them, quarterly, TWDB's MAGs: a MAG document the 2026 joint-planning page adds is the next cycle's,

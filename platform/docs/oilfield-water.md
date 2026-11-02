@@ -2799,8 +2799,10 @@ October 2026. Only the first 18, to 2026-05-20, have had five months since, so t
 - A refresh pull request's stores are checked when its batch merges: by `checks.sh` before the push, and by PR #2's own
   run on that push.
 
-**Confirmed:** pending the next refresh pull request after this push. Plan reviews, at 13:31 UTC on 2026-11-02, should
-start no `tests` run.
+**Confirmed** 2026-11-02:
+- PR #31 (refresh/gwdb), opened by the dispatched gwdb run at 04:25 UTC, started no `tests` run.
+- The last refresh pull request to queue one was #20 (refresh/tceq): run 3208, at 21:25 UTC on 2026-11-01.
+- PR #2's runs go on: 3210 to 3213, one for each push since, all green.
 
 ## Round 8, step 73: the sources' full precision (2026-11-02)
 
@@ -2999,6 +3001,22 @@ two sources at a time, with strace. At this commit seven had finished:
 - The finder now counts a missing module only where its line imports it. The test holds both cases, and a builder
   that writes parquet through pyarrow.
 - The run failed before saving the cache. Its failure step opened issue #30, which stays open until a gwdb run passes.
+
+**The cache, read by the other jobs** (dispatched 04:26 UTC on 21da81ff):
+- *BRACS (run 27) passed.* It restored `gwdb-tables-41388071688-1`, and its marks were rebuilt rather than carried:
+  "the GWDB wells table built from TWDB's download of Sat, 31 Oct 2026 02:02:49 GMT (retrieved 2026-11-02T04:23Z)".
+  That gives 1,435 sample wells also in the GWDB, the full build's count, against the 1,428 the runner had carried.
+- *Its inputs record* (`data/water/inputs/bracs.json`, in PR #26 with the stores):
+  - BRACS and the coverage each read the restored wells table as untracked, with its sha256;
+  - nothing required is missing;
+  - the freshness page lacks only the declared optional files.
+- *The golden check* lists the eight brackish-band rows to re-read when #26 merges, since the store changed.
+- *The record found one more gap.* `bgpz.json` was one of the job's stores, and no builder wrote it: `build_bgpz.py`
+  read two named TWDB releases from the git-ignored raw folder and fetched nothing. So the job had never refreshed the
+  production zones.
+  - `build_bgpz.py --fetch` now downloads both releases from TWDB's `doc/` folder under the network rule. It dates the
+    store by that read, and records any release the page links that it does not read.
+  - The job runs it. Rebuilt so here, the 35 zones are identical and only `retrieved` moves.
 
 The table follows when the run ends.
 

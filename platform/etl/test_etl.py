@@ -27442,6 +27442,13 @@ check([d["CLIMDIV"] for d in _dr75["divisions"]] == [str(4100 + i) for i in rang
       and _dr75["source"] == _bnc75.DIVISIONS_ZIP_URL and _dr75["member"].endswith(".dbf"),
       "the climate divisions' names are read from NCEI's own shapefile table where the run lacks them, Texas's ten and "
       "nothing else (the runner's refresh of 2026-11-01 named none of them)")
+# BGPZ: the bracs job listed bgpz.json among its stores and never rebuilt it (its first inputs record named no writer)
+import build_bgpz as _bgz75                                              # noqa: E402
+check(_bgz75.linked_releases('<a href="/groundwater/bracs/doc/BGPZ_20190328_GIS.zip">2019</a> <a href="doc/bgpz_20270115_GIS.zip">'
+                             'x</a> <img src="img/BGPZs.jpg">') == ["BGPZ_20190328_GIS.zip", "bgpz_20270115_GIS.zip"]
+      and "build_bgpz.py --fetch" in _rs75 and _bgz75.RETRIEVED_HELD == "2026-09-21",
+      "the bracs job rebuilds the production zones from both of TWDB's releases, fetched, and the build reads the page's "
+      "links for a release it does not read")
 _shutil.rmtree(_T75, ignore_errors=True)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

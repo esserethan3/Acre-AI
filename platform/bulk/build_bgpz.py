@@ -5,6 +5,7 @@ each carrying the date it was designated.
 
     python3 platform/bulk/build_bgpz.py
     python3 platform/bulk/build_bgpz.py --out data/water/bgpz.json
+    python3 platform/bulk/build_bgpz.py --fetch     # download both releases first (the bracs refresh job, round 8)
 
 WHAT A BGPZ IS, AND THE FOUR THINGS IT IS NOT. House Bill 30 (84th Legislature,
 2015) directed TWDB to identify and designate brackish groundwater production
@@ -73,6 +74,9 @@ except ImportError as e:                                                # pragma
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "bgpz")
+# Where TWDB serves both releases: the page links the 2019 one there, and the 2026 one is served beside it unlinked.
+DOC = "https://www.twdb.texas.gov/groundwater/bracs/doc/"
+RETRIEVED_HELD = "2026-09-21"           # the day the held copies were read, until a build fetches them again
 OUT = os.path.join(ROOT, "data", "water", "bgpz.json")
 
 PAGE = "https://www.twdb.texas.gov/groundwater/bracs/GISdata.asp"
@@ -171,7 +175,7 @@ def read_release(tag: str) -> list:
     fn, stem = RELEASES[tag]
     path = os.path.join(RAW, fn)
     if not os.path.exists(path):
-        raise SystemExit(f"{path} missing — this builder reads what is already held, it fetches nothing")
+        raise SystemExit(f"{path} missing — this builder reads what is held; --fetch downloads both releases first")
     zf = zipfile.ZipFile(path)
     m = _members(zf, stem)
     if "shp" not in m or "dbf" not in m:
@@ -206,7 +210,38 @@ def _key(z: dict) -> tuple:
     return (z["bgpz"], z["aquifer"], z["geo_unit"], z["designated"])
 
 
-def build() -> dict:
+def linked_releases(html: str) -> list[str]:
+    """The BGPZ release files a page links, by file name (BGPZ_YYYYMMDD_GIS.zip)."""
+    import re
+    return sorted(set(re.findall(r"BGPZ_\d{8}_GIS\.zip", html, re.I)))
+
+
+def fetch(log=print) -> dict:
+    """Download both releases into RAW, under the network rule, and read the page's links (round 8, step 75: the bracs
+    refresh job listed bgpz.json among its stores and never rebuilt it, because this builder fetched nothing and the
+    runner holds no raw files). Returns {"retrieved": date, "linked": [file names the page links]}."""
+    import datetime as _dt
+    import sys
+    import urllib.request
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import netrule                                                      # noqa: PLC0415
+
+    def _get(url: str) -> bytes:
+        req = urllib.request.Request(url, headers={"User-Agent": "acre-ai water/1.0"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return r.read()
+    os.makedirs(RAW, exist_ok=True)
+    for tag, (fn, _stem) in RELEASES.items():
+        data = netrule.retry(lambda: _get(DOC + fn), f"TWDB's BGPZ release {fn}")
+        with open(os.path.join(RAW, fn + ".tmp"), "wb") as fh:
+            fh.write(data)
+        os.replace(os.path.join(RAW, fn + ".tmp"), os.path.join(RAW, fn))
+        log(f"fetched {fn} ({len(data):,} bytes)")
+    html = netrule.retry(lambda: _get(PAGE), "TWDB's BRACS GIS page").decode("utf-8", "replace")
+    return {"retrieved": _dt.date.today().isoformat(), "linked": linked_releases(html)}
+
+
+def build(fetched: dict | None = None) -> dict:
     old = read_release("2019-03-28")
     new = read_release(PUBLISHED)
 
@@ -236,7 +271,7 @@ def build() -> dict:
         # with it.
         "published": PUBLISHED,
         "published_release": PUBLISHED,
-        "retrieved": "2026-09-21",
+        "retrieved": (fetched or {}).get("retrieved") or RETRIEVED_HELD,
         "page": PAGE,
         "authority": AUTHORITY,
         "crs": "EPSG:4326 (WGS84 lon/lat); TWDB ships these in its GAM Albers (feet) and every ring is "
@@ -268,14 +303,23 @@ def build() -> dict:
         "by_aquifer": dict(sorted(by_aquifer.items(), key=lambda kv: -kv[1])),
         "is_not": IS_NOT,
     }
+    if fetched is not None:
+        # A release the page links that this builder does not read is a new designation's file: said, never skipped.
+        unread = [f for f in fetched.get("linked") or [] if f not in {fn for fn, _ in RELEASES.values()}]
+        if unread:
+            meta["releases_linked_not_read"] = unread
     return {"meta": meta, "zones": new}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--fetch", action="store_true", help="download both releases from TWDB first, and read the page's links")
     a = ap.parse_args()
-    d = build()
+    fetched = fetch() if a.fetch else None
+    d = build(fetched)
+    if (d["meta"].get("releases_linked_not_read")):
+        print(f"  TWDB's page links a release this builder does not read: {d['meta']['releases_linked_not_read']}")
     m = d["meta"]
     with open(a.out, "w", encoding="utf-8") as fh:
         json.dump(d, fh)

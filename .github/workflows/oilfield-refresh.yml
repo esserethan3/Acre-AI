@@ -8,9 +8,9 @@
 # "Oilfield refresh failing: SOURCE" (or comments on the open one), which reaches Ethan as the repository's owner
 # whoever GitHub counts as the schedule's author. Refresh jobs never run the full suites.
 #
-# GitHub runs a schedule only from the default branch's copy of this file, so it fires once this file is on main. This
-# file alone is on main (route (a), approved 2026-10-30): each run checks out WORKING_BRANCH, runs platform/refresh.sh
-# from there, and opens its pull requests against it. Once PR #2 merges, WORKING_BRANCH becomes main.
+# GitHub runs a schedule only from the default branch's copy of this file, so it fires once this file is on main. Each
+# run checks out WORKING_BRANCH, runs platform/refresh.sh from there, and opens its pull requests against it. Until PR #2
+# merged (2026-11-02, round 9, step 79) that was the working branch; it is main now.
 # Pull requests opened with the workflow's own token start no other workflow, so CI's smoke job does not run on them;
 # the job itself runs the two checks that matter for a store. Merging one into the working branch is an ordinary push,
 # and starts that branch's own pull request's smoke job. Settings → Actions → General → "Allow GitHub Actions to create
@@ -70,7 +70,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  WORKING_BRANCH: claude/real-estate-scoring-platform-ncahlg
+  WORKING_BRANCH: main
 
 jobs:
   refresh:

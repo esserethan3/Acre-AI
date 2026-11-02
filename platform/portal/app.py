@@ -2655,7 +2655,8 @@ def _present_extras(out: dict, county: str) -> dict:
     out["checklist"] = present.checklist(out)
     out["lot_scenarios"] = present.lot_scenarios(out)
     if present.OILFIELD:                # the lens the tract page and the fact memo open on, built from the rows the page shows
-        out["oilfield_lens"] = oilfieldlens.lens(index_row(c, out.get("apn")) or {}, lines=out.get("lines"))
+        apn = out.get("apn")
+        out["oilfield_lens"] = oilfieldlens.lens((index_row(c, apn) if apn else None) or {}, lines=out.get("lines"))
         present.lead_with_oilfield(out)
     return out
 

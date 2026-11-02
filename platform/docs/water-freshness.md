@@ -104,7 +104,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-11-01 | 1 | 30 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-01 | 1 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-11-01 | 2026-11-01 | 1 | 45 |
-| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-10-27 | 6 | 90 |
+| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-11-02 | 0 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 48 | 365 |
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 45 | 180 |
 | `nclimdiv_county.json.gz` | FRESH | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-11-01 | 1 | 35 |

@@ -1846,7 +1846,7 @@
    "version":"gw-pumpage-1"
   },
   {
-   "age_days":6,
+   "age_days":0,
    "also_files":[
     "gwdb/wells.parquet",
     "gwdb/levels.parquet",
@@ -1866,8 +1866,8 @@
    "present":true,
    "published":"",
    "recheck_days":90,
-   "refreshed":"2026-10-27",
-   "retrieved":"2026-10-27",
+   "refreshed":"2026-11-02",
+   "retrieved":"2026-11-02",
    "source":"TWDB Groundwater Database, Full GWDB Database Download (GWDBDownload.zip)",
    "source_cadence":"nightly",
    "status":"FRESH",
@@ -3249,7 +3249,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":949698,
+   "bytes":950019,
    "derived":true,
    "failures":{},
    "note":"",

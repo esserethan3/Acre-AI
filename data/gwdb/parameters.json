@@ -44,9 +44,9 @@
  "00400": {
   "description": "PH (STANDARD UNITS), FIELD",
   "units": {
-   "SU": 100883
+   "SU": 100885
   },
-  "rows": 100883
+  "rows": 100885
  },
  "00931": {
   "description": "SODIUM ADSORPTION RATIO, CALCULATED (SAR)",
@@ -72,9 +72,9 @@
  "00094": {
   "description": "SPECIFIC CONDUCTANCE, FIELD (UMHOS/CM AT 25C)",
   "units": {
-   "MICR": 98221
+   "MICR": 98223
   },
-  "rows": 98221
+  "rows": 98223
  },
  "71851": {
   "description": "NITRATE NITROGEN, DISSOLVED, CALCULATED (MG/L AS NO3)",
@@ -135,9 +135,9 @@
  "00010": {
   "description": "TEMPERATURE, WATER (CELSIUS)",
   "units": {
-   "C": 59583
+   "C": 59585
   },
-  "rows": 59583
+  "rows": 59585
  },
  "00915": {
   "description": "CALCIUM, DISSOLVED (MG/L AS CA)",
@@ -401,9 +401,9 @@
  "01503": {
   "description": "ALPHA, DISSOLVED (PC/L)",
   "units": {
-   "PC/L": 8906
+   "PC/L": 8912
   },
-  "rows": 8906
+  "rows": 8912
  },
  "22703": {
   "description": "URANIUM, NATURAL, DISSOLVED (UG/L AS U)",
@@ -457,9 +457,9 @@
  "81366": {
   "description": "RADIUM 228, DISSOLVED (PC/L AS RA-228)",
   "units": {
-   "PC/L": 4039
+   "PC/L": 4045
   },
-  "rows": 4039
+  "rows": 4045
  },
  "00425": {
   "description": "ALKALINITY, BICARBONATE DISSOLVED (MG/L), LAB",
@@ -562,9 +562,9 @@
  "09503": {
   "description": "RADIUM 226, DISSOLVED, PC/L",
   "units": {
-   "PC/L": 2019
+   "PC/L": 2025
   },
-  "rows": 2019
+  "rows": 2025
  },
  "01051": {
   "description": "LEAD, TOTAL (UG/L AS PB)",

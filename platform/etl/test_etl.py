@@ -26260,9 +26260,29 @@ finally:
     _btn._query = _tnq
 _tnb = {r[0]: dict(zip(_tnd["meta"]["fields"], r)) for r in _tnd["wells"]}
 check(_tnd["meta"]["window"] == ["2025-10-01", "2026-09-30"] and _tnd["meta"]["half_split"] == "2026-04-01"
+      and _tnd["meta"]["window_rule"]["last_complete_month"] == "2026-09" and len(_tnd["meta"]["window_rule"]["months_read"]) == 1
       and _tnb[7]["api10"] == "4213540441" and _tnb[7]["uic"] == "000126970" and _tnb[7]["formation"] == "SAN ANDRES"
       and _tnb[7]["window_last_day"] == "2026-09-30" and _tnb[7]["first_day"] == "2025-01-01",
-      "the builder's window is the last twelve full months, the API number gains Texas's 42, a day stored at local midnight is its own day")
+      "the builder's window is the twelve months to the last complete one (here the month before the build), the API number "
+      "gains Texas's 42, a day stored at local midnight is its own day")
+# Round 8, step 72: TexNet's window ends at the last month complete by the store's rule. Read 2026-11-02, October held 18 of
+# September's 678 wells and September 91.8% of August's, and the window that ran to the month before the build ended on
+# a month no operator near the golden parcels had reported.
+_tnmonths = {_tndt.date(2026, 10, 1): {1}, _tndt.date(2026, 9, 1): set(range(1, 93)),
+             _tndt.date(2026, 8, 1): set(range(1, 101)), _tndt.date(2026, 7, 1): set(range(1, 101))}
+_tnlast, _tnread = _btn.last_complete(_tndt.date(2026, 11, 2), lambda f: _tnmonths.get(f, set()))
+check(_tnlast == _tndt.date(2026, 8, 1) and [r["month"] for r in _tnread] == ["2026-10", "2026-09", "2026-08"]
+      and [r["complete"] for r in _tnread] == [False, False, True] and _tnread[1]["share"] == 0.92
+      and _btn.add_months(_tnlast, 1) == _tndt.date(2026, 9, 1) and _btn.add_months(_tndt.date(2026, 9, 1), -12) == _tndt.date(2025, 9, 1),
+      "  a month is complete when it holds 95% of the month before's wells: with October at 1 of 92 and September at 92 of 100, "
+      "the window ends with August")
+try:
+    _btn.last_complete(_tndt.date(2026, 11, 2), lambda f: {1} if f.month % 2 else {2})
+    _tnstop = None
+except SystemExit as _e:
+    _tnstop = str(_e)
+check(bool(_tnstop) and "none of the last 6 full months is complete" in _tnstop and "store on disk is kept" in _tnstop,
+      "  and with no complete month in the last six the build stops, keeping the store on disk")
 check(_tnb[7]["days"] == 365 and _tnb[7]["days_with_volume"] == 157 and _tnb[7]["bbl"] == 214953.0 and _tnb[7]["bbl_median"] == 1377.0
       and _tnb[7]["psi_max"] == 1180.0 and _tnb[7]["psi_median_first_half"] == 1040.5 and _tnb[7]["psi_median_last_half"] == 450.0
       and _tnb[9]["days"] == 0 and _tnb[9]["bbl"] == 0.0 and _tnb[9]["bbl_median"] is None,

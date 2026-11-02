@@ -1,8 +1,26 @@
 #!/usr/bin/env python3
 """TexNet's Injection Volume Reporting Tool → data/water/texnet_injection.json.gz: the disposal wells that report daily
-volume and pressure to the Railroad Commission through TexNet, each with its last twelve full months summarized.
+volume and pressure to the Railroad Commission through TexNet, each with the twelve months to the last one complete by
+the rule below summarized.
 
     python3 platform/bulk/build_texnet_injection.py [--months 12]
+
+THE WINDOW. Operators report a month's daily rows after it ends, and RRC's notice sets no day of the month for it, so the
+month just past is still coming in for weeks. Read 2026-11-02, October held 18 of the 678 wells that reported September,
+and September 91.8% of August's. So the window ends at the last complete month, by a rule the store records: a month is
+complete when at least 95% of the wells that reported in the month before it have reported in it (from 2025-07 to
+2026-07 each month held 96.4 to 99.6% of the one before, but for July 2025's 93.8%). Until 2026-11-02 the window was the
+twelve calendar months before the month of the build, and run early in a month it ended on one no operator near the
+golden parcels had reported (oilfield-water round 8, step 72).
+
+Complete is the rule's word, not TexNet's: no month is ever closed. TexNet dates each row it adds (DateRowAdded), and
+read back that way to the 18 build days from 2025-09-03 to 2026-05-20 (the 3rd and the 20th, each month), the rule
+ended the window two to five months before the build, at a month that then held a median 95.1% of the wells it holds
+now, of the wells TexNet already held (85.9% at the lowest, in the spring of 2026). Some operators report several months
+at once, months late, and the same wells missing from two months running is what a month-to-month rule cannot see.
+Wells that join TexNet later also load their back months. So the window's volume as built was 93.2 to 95.7% of what
+TexNet holds for it now. A 96% share did not raise the lowest, and 97% left 7 of the 18 builds with no month to end
+on; a fixed lag of five or six months raised the lowest to about 91% only by holding the window that far behind.
 
 SOURCE. The tool (injection.texnet.beg.utexas.edu, run by the Bureau of Economic Geology's TexNet for the Railroad
 Commission) holds the daily volume and surface pressure operators report under RRC's notice of December 19, 2023: new and
@@ -140,13 +158,51 @@ def _num(v):
     return None if v is None else float(v)
 
 
-def window(today: _dt.date, months: int) -> tuple[_dt.date, _dt.date]:
-    """[first day, day after the last] of the last `months` full calendar months before today's month."""
-    end = today.replace(day=1)
-    y, m = end.year, end.month - months
+COMPLETE_SHARE = 0.95       # of the month before's wells, for a month to be complete (round 8, step 72)
+LOOKBACK_MONTHS = 6         # months read back from the last full one before the rule gives up
+
+
+def add_months(first: _dt.date, k: int) -> _dt.date:
+    """The first day of the month `k` months from the month of `first`."""
+    y, m = first.year, first.month + k
+    while m > 12:
+        y, m = y + 1, m - 12
     while m < 1:
         y, m = y - 1, m + 12
-    return _dt.date(y, m, 1), end
+    return _dt.date(y, m, 1)
+
+
+def month_wells(ctx, first: _dt.date) -> set[int]:
+    """The wells with a daily row in the month that starts on `first`, grouped on TexNet's server."""
+    rows = _pages(1, ctx, where=_where(first, add_months(first, 1)), groupByFieldsForStatistics="WellId",
+                  outStatistics=json.dumps([{"statisticType": "count", "onStatisticField": "Id", "outStatisticFieldName": "days"}]),
+                  orderByFields="WellId")
+    return {int(r["WellId"]) for r in rows if r.get("WellId") is not None}
+
+
+def last_complete(today: _dt.date, wells_in, lookback: int = LOOKBACK_MONTHS,
+                  share: float = COMPLETE_SHARE) -> tuple[_dt.date, list[dict]]:
+    """(the first day of the last complete month, the months read to find it, latest first). A month is complete when at
+    least `share` of the wells that reported in the month before it have reported in it; `wells_in(first)` gives a
+    month's wells. Stops, writing nothing, when none of the last `lookback` full months is complete."""
+    this, seen, read = today.replace(day=1), {}, []
+
+    def got(first):
+        if first not in seen:
+            seen[first] = set(wells_in(first))
+        return seen[first]
+    for k in range(1, lookback + 1):
+        m = add_months(this, -k)
+        cur, before = got(m), got(add_months(m, -1))
+        kept = len(cur & before)
+        ok = bool(before) and kept >= share * len(before)
+        read.append({"month": m.strftime("%Y-%m"), "wells": len(cur), "of_the_month_before": kept,
+                     "the_month_before": len(before), "share": round(kept / len(before), 4) if before else None,
+                     "complete": ok})
+        if ok:
+            return m, read
+    raise SystemExit(f"none of the last {lookback} full months is complete by the rule ({read}); nothing is written, "
+                     "and the store on disk is kept")
 
 
 def _where(a: _dt.date, b: _dt.date, extra: str = "") -> str:
@@ -221,8 +277,10 @@ def place(wells: list[dict]) -> dict:
 def build(months: int = 12, today: _dt.date | None = None) -> dict:
     ctx = _context()
     today = today or _dt.date.today()
-    a, b = window(today, months)
-    mid = window(b, months // 2)[0] if months >= 2 else a
+    last, months_read = last_complete(today, lambda first: month_wells(ctx, first))
+    b = add_months(last, 1)                                # the day after the window's last
+    a = add_months(b, -months)
+    mid = add_months(b, -(months // 2)) if months >= 2 else a
     wells_raw = _pages(0, ctx, where="1=1", outFields=",".join(WELL_FIELDS), returnGeometry="false", orderByFields="Id")
     w_all = _stats(ctx, _where(a, b), [("count", "Id", "days"), ("max", "InjectionDate", "last_day")])
     w_vol = _stats(ctx, _where(a, b, "VolumeInjectedBBL > 0"),
@@ -276,6 +334,16 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
         "tool": TOOL, "service": SERVICE,
         "retrieved": today.isoformat(), "built": _dt.date.today().isoformat(),
         "window": [a.isoformat(), (b - _dt.timedelta(days=1)).isoformat()], "window_months": months,
+        "window_rule": {"rule": (f"the {months} months ending with the last complete one; a month is complete when at least "
+                                 f"{COMPLETE_SHARE:.0%} of the wells that reported in the month before it have reported "
+                                 "in it, counted on TexNet's server"),
+                        "share": COMPLETE_SHARE, "last_complete_month": last.strftime("%Y-%m"),
+                        "months_read": months_read,
+                        "not_final": ("complete is the rule's word: TexNet keeps adding rows to a month for six months and "
+                                      "more (late reports, and wells that join with their back months), so a window's "
+                                      "totals grow after it is built; read back on TexNet's own row dates, a window as "
+                                      "built held 93.2 to 95.7% of the volume TexNet holds for it five months on and more "
+                                      "(round 8, step 72)")},
         "half_split": mid.isoformat(),
         "wells": len(wells), "wells_reporting_in_window": sum(1 for w in wells if w["days"]),
         "wells_injecting_in_window": sum(1 for w in wells if w["days_with_volume"]),

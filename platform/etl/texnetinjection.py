@@ -101,6 +101,9 @@ def _month(iso: str) -> str:
     return f"{MONTHS[d.month - 1]} {d.year}"
 
 
+_WORDS = {6: "six", 12: "twelve", 24: "twenty-four"}
+
+
 def _api(a) -> str:
     a = str(a or "")
     return f"42-{a[2:5]}-{a[5:10]}" if len(a) == 10 else a
@@ -207,6 +210,10 @@ def clause(lat, lon) -> str | None:
         nb += f", reported nothing for {win}" + (f" (its last report {w['last_day']})" if w.get("last_day") else "")
     else:
         nb += f", reported {w['days']:,} day{'s' if w['days'] != 1 else ''}"
+        # A well that began reporting inside the window says from when, as one that stopped says to when (round 8,
+        # step 72): read 2026-11-02, 97 of the 841 reporting wells began inside the window and 101 stopped before its end.
+        if w.get("first_day") and w["first_day"] > m["window"][0]:
+            nb += f" from {w['first_day']}"
         if w.get("window_last_day") and w["window_last_day"] < m["window"][1]:
             nb += f" to {w['window_last_day']}"
         if not w.get("days_with_volume"):
@@ -226,6 +233,10 @@ def clause(lat, lon) -> str | None:
         nb += "; " + lim
     bits.append(nb)
     src = f"TexNet Injection Volume Reporting Tool, summarized on TexNet's server, read {m.get('retrieved') or 'undated'}"
+    if m.get("window_rule"):                  # the window ends at the last month complete by the store's rule (round 8, step 72)
+        n, share = m.get("window_months") or 12, (m["window_rule"].get("share") or 0.95)
+        src += (f", the {_WORDS.get(n, str(n))} months to the last that holds {share:.0%} of the month before's wells, "
+                "though later reports can still add to them")
     if lim:
         src += f"; the permit from the Railroad Commission's UIC records, read {(m.get('permits') or {}).get('uic_read') or 'undated'}"
     return ("daily injection (TexNet): " + "; ".join(bits) + f" ({src})"

@@ -13,7 +13,8 @@
 # stores. A pull request is filtered on its whole diff from the base branch,
 # not on its latest push, so once it touches code every push to it starts the
 # smoke job, a docs-only push included. A newer push to the same pull request
-# cancels the run still going.
+# cancels the run still going. Only pull requests into main start it: a refresh pull
+# request, into the working branch, starts nothing (oilfield round 8, step 76).
 # Both jobs run on GitHub's ubuntu-24.04 runners, within Ethan's Actions budget.
 # The self-hosted runner once planned for the acre-work VM was dropped on
 # 2026-10-30 (oilfield round 3: no Google Cloud), and with it the TESTS_RUNNER
@@ -25,6 +26,10 @@ on:
     branches: [main]
     paths-ignore: ["**/*.md", "docs/**"]
   pull_request:
+    # Pull requests into main only (PR #2 among them). The refresh pull requests, into the working branch, each queued
+    # a run GitHub held for an approval nobody gave: it never started, and read "failure" once the pull request merged
+    # (oilfield round 8, step 76). Their stores are checked when a batch merges, by checks.sh and PR #2's own run.
+    branches: [main]
     paths-ignore: ["**/*.md", "docs/**"]
   schedule:
     - cron: "23 9 * * *"

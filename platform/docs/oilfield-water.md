@@ -2691,6 +2691,117 @@ catalog host failing certificate checks then. The OCD's image server refused wit
 Then the session runs `part B handoff` with `mode=handoff` and builds (steps 67 and 68). Under route A, the same files
 go into `data/water/raw/` on Ethan's computer instead.
 
+## Round 8, step 72: TexNet's window, complete months (2026-11-02)
+
+**Why.** The job ran on the 3rd, before operators had reported the month just past. So each nearby well read 334 days,
+and the window's statewide total read about a twelfth low (the check-in of 2026-11-01, "Weekly refresh merges" below).
+
+**The months, from TexNet's own data.** Table 1 of TexNet's map service, read 2026-11-02: the wells with any daily row
+in each month, and the share of the month before's wells that reported again.
+
+| Month | Wells reporting | Of the month before's wells |
+|---|---:|---:|
+| 2025-06 | 772 |  |
+| 2025-07 | 740 | 93.8% |
+| 2025-08 | 737 | 97.4% |
+| 2025-09 | 726 | 97.4% |
+| 2025-10 | 746 | 99.6% |
+| 2025-11 | 742 | 97.6% |
+| 2025-12 | 746 | 99.2% |
+| 2026-01 | 762 | 98.1% |
+| 2026-02 | 756 | 98.2% |
+| 2026-03 | 766 | 98.9% |
+| 2026-04 | 768 | 98.0% |
+| 2026-05 | 770 | 99.2% |
+| 2026-06 | 749 | 96.4% |
+| 2026-07 | 753 | 98.7% |
+| 2026-08 | 719 | 94.0% |
+| 2026-09 | 678 | 91.8% |
+| 2026-10 | 18 | 2.7% |
+
+By volume, July to September look nearly in (5.03, 5.07 and 4.90 million bbl a day statewide, against 4.75 to 5.19 in
+the six months before), and October does not (0.29 million). The wells August and September lack inject little.
+
+**The rule** (`build_texnet_injection.py`, `last_complete()`):
+- A month is complete when at least 95% of the wells that reported in the month before it have reported in it, counted
+  on TexNet's server.
+- The window is the twelve months ending with the last complete month, read back at most six months. With none
+  complete, the build stops and the store on disk is kept.
+- The store records the rule, the share, the last complete month and every month read (`window_rule`), and says that
+  "complete" is the rule's word, not TexNet's (`not_final`, below).
+- Read 2026-11-02: October 2.7%, September 91.8%, August 94.0%, July 98.7%. So the window is August 2025 to July 2026:
+  1,097 wells, 841 reporting, 741 with a volume, 1,729,395,545 bbl (the old window read 1,639 million).
+
+**What the rule is worth, measured on TexNet's own row dates.** TexNet dates each row it adds (`DateRowAdded`). Read
+back that way, the rule was applied as of 28 past build days, the 3rd and the 20th of each month from September 2025 to
+October 2026. Only the first 18, to 2026-05-20, have had five months since, so the figures below are theirs:
+- The rule ended the window two to five months before the build.
+- The month it ended on then held a median 95.1% of the wells it holds now, among the wells TexNet already held then.
+  The lowest was 85.9%. Seven builds, from 2026-02-20 to 2026-05-20, ended on December 2025 or February 2026 below 90%.
+- The window's volume as built was 93.2 to 95.7% of what TexNet holds for it now (median 94.4%).
+- *Why.* Two things keep adding to a month for six months and more. Of the 45 wells whose June 2025 rows came after
+  2026-01-01 (1,295 rows, 5.6% of the month's), none was a correction (no `OriginalInjId`):
+  - 28 had no row in TexNet before 2026, and their rows reach back to 1 January 2023, 2024 or 2025: wells that joined
+    TexNet late and loaded their back months. No rule at build time can see them.
+  - 17 were wells TexNet already held, reporting months late. Some operators send several months at once, and the
+    same wells missing from two months running is what a month-to-month rule cannot see.
+- *The alternatives, on the same data:*
+  - A 96% share left the lowest unchanged. At 97%, 7 of the 18 builds found no month to end on.
+  - A fixed lag of three or four months did worse at the lowest: 81% and 84%, against the rule's 87% counted the same
+    way (from the rows of July 2024 on). Five or six months raised it to about 91%, by holding the window that far
+    behind.
+  - Counting, of the wells active in the six months before a month, those that have reported it or a later one does
+    not separate a late well from a stopped one. Settled months reach only 89 to 93% that way, because 7 to 11% of wells
+    stop reporting for good.
+  - Grouping wells by operator would separate them, but no operator is read.
+- *So the rule stands, and says what it is.* The store's `not_final` says a window's totals grow after it is built. The
+  line's source clause now reads "the twelve months to the last that holds 95% of the month before's wells, though
+  later reports can still add to them".
+
+**The schedule.** The monthly TexNet run moved from the 3rd to the 20th, by PR #28 into `main`.
+- The pull request was workflow-only: the cron, `41 12 3 * *` → `41 12 20 * *`, and its `case` line. There are still
+  18 schedules, none repeated.
+- It was squash-merged as `b056e8e9`, and `main`'s copy is byte for byte the one prepared (blob `74bea657`).
+- On the 20th the rule still decides; the later day gives operators three more weeks.
+- No TexNet run comes on 2026-11-03, so there was nothing to hold back (step 72.6). The next is 2026-11-20.
+
+**The row** names its months ("for August 2025 to July 2026"), and a well that reported every day reads 365 days.
+- A well that starts or stops inside the window says so: "reported 120 days from 2026-01-01 to 2026-04-30". Of the 841
+  reporting wells, 97 begin inside the window and 101 stop before its end.
+- The QA reader (`daily_injection_check.py`) phrases the same way. It also gained the volume's "on N of M days above
+  it", which it had only for the pressure.
+
+**Golden rows.**
+- The window moved 16 daily-injection facts. Each was re-read at source and rewritten with a dated note.
+- The six lines were then re-rendered for the source clause's new words, with no figure moved.
+- The reader agreed at all eight parcels both times. `goldenparcels.py --check`: 136 rows as checked by hand, none
+  stale.
+
+**Tests** (`test_etl.py`):
+- With October at 1 of 92 wells and September at 92 of 100, the window ends with August.
+- With no complete month in six, the build stops and keeps the store.
+- The store carries its rule.
+
+**Bookkeeping.** Coverage and freshness rebuilt: 92 FRESH. The freshness entry is unchanged, still monthly.
+
+## Round 8, step 76: the tests workflow, on pull requests into main only (2026-11-02)
+
+**Why.** Each refresh pull request is opened by the workflow's own token, into the working branch. Each one queued a
+`tests` run that GitHub held for an approval nobody gave (`action_required`).
+- The run never started.
+- Once the pull request merged, GitHub showed it as a failure.
+- On 2026-11-01 there were 20 such runs, 3182 to 3208, and none started. The 15 whose pull requests merged at 21:18
+  UTC read "failure". The five on the three still open (#8, #20, #26) read `action_required`.
+
+**The change.** `tests.yml`'s `pull_request` trigger takes `branches: [main]`.
+- PR #2's runs, from the working branch into `main`, go on as before.
+- The push trigger (main only) and the daily schedule are unchanged.
+- A refresh pull request's stores are checked when its batch merges: by `checks.sh` before the push, and by PR #2's own
+  run on that push.
+
+**Confirmed:** pending the next refresh pull request after this push. Plan reviews, at 13:31 UTC on 2026-11-02, should
+start no `tests` run.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -2713,8 +2824,9 @@ go into `data/water/raw/` on Ethan's computer instead.
   RRC's public map gives no position (step 47.5).
 - **The refreshes** (round 6, step 51; the check-in of 2026-11-01): the setting is on, all 18 jobs have run, and the
   first batch of 15 pull requests is merged ("Weekly refresh merges", at the end of this file). Left: tceq's and
-  bracs's re-runs on their fixes, and #8, which the earthquake run of 11-02 rebuilds; the weekly merge task's first
-  batch of its own (Monday 2026-11-02, confirmed by the Tuesday check-in); and Ethan's word on TexNet's window.
+  bracs's re-runs on their fixes, and #8, which the earthquake run of 11-02 rebuilds; and the weekly merge task's first
+  batch of its own (Monday 2026-11-02, confirmed by the Tuesday check-in). TexNet's window is settled (round 8, step
+  72, above).
 - **Distances on the ellipsoid**: done in round 7, step 62 (above). Left for Ethan: keeping the sources' eight digits
   in the FracFocus and RRC wellbore stores, which would settle the three golden rows that read one off their sources at
   a ring's edge. FracFocus's costs nothing at its next build; the wellbore store's changes its unit for six modules.
@@ -2814,5 +2926,6 @@ golden parcels has reported yet. So each row now counts 334 days, to 2026-09-30,
 about a twelfth short: 1,639 million bbl, against 1,772 million for October 2025 to September 2026. The rows say so
 ("reported 334 days to 2026-09-30"). It could close two ways: end the window at the last month TexNet holds, or move
 the monthly run to the 20th. Neither is done without his word, since it changes what the row measures.
+*Decided in round 8: both, with the window's rule measured (step 72, above).*
 
 **Pushed once,** after `checks.sh` passed: the merges, the fixes above and the check-in's records.

@@ -93,6 +93,8 @@ def phrases(lat: float, lon: float, line: str, ctx) -> list[str]:
     r = days[x["Id"]]
     api = str(x.get("APINumber") or "")
     s0 = f"the nearest, UIC {x['UICNumber']} (API 42-{api[:3]}-{api[3:]}), {d / qa.MILE:.1f} mi away, reported {len(r)} days"
+    if r and r[0][0] > a:                          # a well that began reporting inside the window (round 8, step 72)
+        s0 += f" from {r[0][0].isoformat()}"
     if r and r[-1][0] < b - dt.timedelta(days=1):
         s0 += f" to {r[-1][0].isoformat()}"
     v = [q[1] for q in r if q[1] > 0]
@@ -122,20 +124,22 @@ def phrases(lat: float, lon: float, line: str, ctx) -> list[str]:
         pb, pp = float(permit[0].get("bbl_vol_inj") or 0), float(permit[0].get("max_liq_inj_pressure") or 0)
         head = f"set against its UIC permit in the Commission's records — {hu(pb)} bbl a day, {hu(pp)} psi at the surface — "
         bits = []
+
+        def above(n, of):
+            # the days over a limit, as the row words them: a day at a possible capped value is never one (round 8, step
+            # 72, the first window to put a nearest well's volume above its permit)
+            return "" if not n else (f", the only day of {of:,} above it" if n == 1 else f", on {n:,} of {of:,} days above it")
         if v and pb:
-            bits.append(f"the median day's volume is {pct(statistics.median(v) / pb)} of the permitted volume and the largest day's {pct(max(uncapped) / pb)}")
+            bits.append(f"the median day's volume is {pct(statistics.median(v) / pb)} of the permitted volume and the largest day's {pct(max(uncapped) / pb)}"
+                        + above(sum(1 for q in uncapped if q > pb), len(v))
+                        + (f", leaving out the {len(capped)} day{'s' if len(capped) != 1 else ''} at a possible capped value" if capped else ""))
         if p and pp:
             if min(p) == max(p):
                 bits.append(f"the daily maximum pressure is {pct(p[0] / pp)} of the permitted pressure on every day it gave one")
             else:
-                over = sum(1 for q in p if q > pp)
-                t = f"the median daily maximum pressure is {pct(statistics.median(p) / pp)} of the permitted pressure and the largest {pct(max(p) / pp)}"
-                if over == 1:
-                    t += f", the only day of {len(p)} above it"
-                elif over:
-                    t += f", {over} days of {len(p)} above it"
-                bits.append(t)
-        out.append(head + ", and ".join(bits) + (f", leaving out the {len(capped)} day{'s' if len(capped) != 1 else ''} at a possible capped value" if capped else ""))
+                bits.append(f"the median daily maximum pressure is {pct(statistics.median(p) / pp)} of the permitted pressure and the largest {pct(max(p) / pp)}"
+                            + above(sum(1 for q in p if q > pp), len(p)))
+        out.append(head + ", and ".join(bits))
     return out
 
 

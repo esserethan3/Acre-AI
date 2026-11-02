@@ -3,10 +3,10 @@
  "source_url": "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip",
  "source_page": "https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp",
  "update_cadence": "nightly (the page's own statement)",
- "retrieved": "2026-10-27T17:50Z",
- "zip_last_modified": "Tue, 27 Oct 2026 02:02:49 GMT",
- "zip_sha256": "269fea811faec55648b7f3b86af807b206c006f23d21e0447ea3face81541c2a",
- "zip_bytes": 83388139,
+ "retrieved": "2026-11-02T04:23Z",
+ "zip_last_modified": "Sat, 31 Oct 2026 02:02:49 GMT",
+ "zip_sha256": "33a93dfbdb771e7496b50ece8a921448fcee0d3ccee71d0ad7bf30e5e43ccac0",
+ "zip_bytes": 83392902,
  "transformation_version": "gwdb-2",
  "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
  "not_kept": [
@@ -19,14 +19,14 @@
  ],
  "tables": {
   "wells": {
-   "rows": 143290,
-   "source_lines": 143290,
+   "rows": 143291,
+   "source_lines": 143291,
    "aquifers": {
     "Gulf Coast": 25324,
     "Ogallala": 21095,
     "Trinity": 14298,
     "Other": 12922,
-    "Edwards-Trinity Plateau": 12580,
+    "Edwards-Trinity Plateau": 12581,
     "Carrizo-Wilcox": 10201,
     "Unassigned": 9932,
     "Seymour": 4786,
@@ -115,13 +115,13 @@
    "questionable": "true where the source's Remarks column explains a reading that may not be the static level"
   },
   "quality": {
-   "rows": 2911347,
-   "source_lines": 2911347,
+   "rows": 2911371,
+   "source_lines": 2911371,
    "date_min": "1896-03-14",
    "date_max": "2026-10-21",
    "parameters": 688,
    "flags": {
-    "<": 480255,
+    "<": 480269,
     "calculated": 10406,
     ">": 129,
     "present": 12,
@@ -137,5 +137,5 @@
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 71
+ "seconds": 56
 }

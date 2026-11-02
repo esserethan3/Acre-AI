@@ -3176,6 +3176,40 @@ same evening by the weekly task's procedure (the entry under "Weekly refresh mer
 - **78.5, from now on:** the daily check-in does Monday's merge every Tuesday, and the weekly task is retired: disabled,
   not deleted, so its record stays. Nothing needs recreating.
 
+## Round 9, step 79: PR #2 merged into main (2026-11-02)
+
+**The guard (79.1).** After the merge `main` has three workflows, and none deploys or publishes:
+- `tests.yml` runs the smoke job on a pull request into `main` and the full suites on a push to `main`, nightly at
+  09:23 UTC and by dispatch;
+- `oilfield-refresh.yml` runs on its schedules and by dispatch; it pushes `refresh/*` branches and opens pull requests;
+- `partb-handoff.yml` runs by dispatch only, on a private draft release.
+
+No workflow builds Pages or deploys to an environment.
+
+**The conditions (79.2).** On the head, `ad7da7b8`:
+- `checks.sh` passed, with the tceq source's runner-parity run;
+- CI's smoke job was green (run 41510999512, 19:33 to 19:37 UTC);
+- no refresh pull request was mid-merge: the weekly batch was pushed at 19:33, and #8 and #20 were held back.
+
+**The merge (79.3).** PR #2 merged with a merge commit at 19:38 UTC as `a9a2e1d5`: 2,219 commits, so every commit this
+record cites by hash is on `main`.
+
+**Then (79.4):**
+- *Refresh pull requests go into `main`:* the refresh workflow's `WORKING_BRANCH` is `main` (the pull request
+  that carries this record). #8 and #20, held back on 11-02, were retargeted to `main`, so their next runs update them
+  rather than open a second pull request for the same branch.
+- *They queue no `tests` runs:* `tests.yml`, on `main` now, skips a pull request whose changes are only `data/`,
+  `docs/` and Markdown, which is all a refresh pull request changes (its stores, its inputs record, the freshness and
+  coverage pages). A pull request the workflow opens with its own token starts no workflow anyway. Merging one into
+  `main` is a push, which runs the full suites.
+- *The instructions:* the daily check-in's prompt now names `main`. The weekly task is retired (step 78): the check-in
+  merges each Tuesday.
+- *Carrying on:* the session's branch was moved up to `main`'s head and carries on from there, with pull requests into
+  `main`.
+
+**The nightly suites (79.5).** The merge's own push started the full suites on `main`; the first nightly run is at
+09:23 UTC on 2026-11-03, and the check-in of 11-03 confirms both.
+
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
 **The rule** (round 9's standing rule): every point store that a ring or a nearest distance is measured on keeps its
@@ -3414,6 +3448,10 @@ passed. The six passes are kept, so `checks.sh` before this round's push ran non
   merges each Tuesday from now on (round 9, step 78). Held for their runs of 2026-11-03: #8 and #20. TexNet's window is
   settled (round 8, step 72, above). Every refresh records its inputs and fails on a missing one since round 8, step 75
   (above), and the GWDB tables reach the runner through the workflow's cache (#29).
+- **Two lines that still name the old working branch:** `platform/refresh.sh`'s default base when it runs locally
+  without `WORKING_BRANCH`, and the sentence its pull request body ends with ("Merging this into the working branch
+  starts the smoke job on that branch's own pull request"). Both change with the next change to `refresh.sh`, which
+  reaches every source's runner-parity run (round 9, step 82).
 - **The seismicity reader and a same-day re-read:** it counts ComCat's events to the end of a row's read day, so an
   event ComCat posts after a store's read, the same day, reads as a difference (Orla's row, 2026-11-02). If the store
   recorded its read time, the reader could set aside the events ComCat updated after it; until then such a row is held

@@ -2342,8 +2342,9 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     the answers complete the request is drafted; whether to call instead is Ethan's.
   - *Colorado County GCD* (n=15, `partial`, 11-02, in a new thread): its 2025 summary and one sample permit sheet, the
     permittees blacked out by the District. The summary, as of 2026-05-14: 363 permits (158 Class A, 66 Class B, 139
-    Class C) permitting 295,129.3 acre-feet over their three-year terms (6,350.2, 27,925.9 and 260,853.2), 28,011.9
-    acre-feet reported produced in 2025 (1,167.1, 2,566.0 and 24,278.8), and 6,420 registered wells. It offered the
+    Class C); what it calls the "3 Year Total Permitted Amount", 295,129.3 acre-feet (6,350.2, 27,925.9 and 260,853.2),
+    set out by the permits' expiration years, without saying whether that is a year's permitted volume or three
+    years'; 28,011.9 acre-feet reported produced in 2025 (1,167.1, 2,566.0 and 24,278.8); and 6,420 registered wells. It offered the
     sheets for five years, about 45, and asked whether that is what is wanted; a "yes, as they are" is drafted. It has
     no such summary before 2025, and one frac water well, under permit.
     - The summary is the District's own totals, not a register, so neither of the importer's routes reads it. Both
@@ -3680,8 +3681,8 @@ coverage, then the freshness page.
   - Two hand-checked facts moved with their rows and were rewritten with dated notes of the re-read: Orla's latest (now
     M1.6 on 11-02) and Stanton's (now M2.3 on 11-03).
 - *#20 tceq:* the dispatched run of 11-03 (step 78.4): the same seven applications, all 92 packages read, the package
-  note written by the builder. `pw_permits_check.py` read TCEQ's page and the 33 candidate applications within 100 mi
-  of a golden parcel live, confirmed 6 as produced water (the seventh, Maverick County's, lies beyond that reach) and
+  note written by the builder. `pw_permits_check.py` read TCEQ's page and the 33 candidate applications in counties within
+  100 mi of a golden parcel live, confirmed 6 as produced water (the seventh, Maverick County's, lies beyond that reach) and
   agrees 8 of 8; four rows' words moved, in their read date only.
 - *#35 plan-reviews:* the 13:31 slot of 11-02, run late: 16 systems as before, 921 documents (920), 92 read (91), 859
   chains (858) and 335 pending statewide (342). No golden row reads it.

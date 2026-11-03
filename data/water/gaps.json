@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-02",
+  "built": "2026-11-03",
   "datasets": 137,
   "by_state": {
    "NOT_APPLICABLE": 52,
@@ -59,7 +59,7 @@
    "label": "GWDB observation wells",
    "store": "gwdb/wells.parquet",
    "counties": 254,
-   "records": 143290,
+   "records": 143291,
    "state": "COMPLETE",
    "gap": null,
    "why": "TWDB assigns every inventoried well a county; all 254 carry some",
@@ -77,7 +77,7 @@
    "label": "GWDB wells with chemistry",
    "store": "gwdb/wells.parquet",
    "counties": 254,
-   "records": 58653,
+   "records": 58655,
    "state": "COMPLETE",
    "gap": null,
    "why": "sampled wells in all 254",
@@ -1250,7 +1250,7 @@
    "label": "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
    "store": "seismicity.json.gz",
    "counties": 110,
-   "records": 41484,
+   "records": 41551,
    "state": "MEASURE",
    "gap": null,
    "why": "41,441 earthquakes located inside Texas counties (42,520 within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding \u2014 Culberson 16,820, Reeves 5,586 and Martin 5,292, then Frio, Karnes and Howard \u2014 not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)",

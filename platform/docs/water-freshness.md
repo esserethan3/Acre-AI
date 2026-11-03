@@ -75,7 +75,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_production_units.json` | FRESH | edited as units are formed, joined or retired; the service states no data-last-edited date | observed | — | 2026-11-02 | 1 | 180 |
 | `district_rainfall.json` | FRESH | monthly — the District adds the month's figure to the table | observed | — | 2026-09-22 | 42 | 60 |
 | `district_registry.json` | FRESH | continuous (TCEQ updates a district's record as filings arrive) | observed | — | 2026-09-30 | 34 | 90 |
-| `district_request_queue.json` | FRESH | derived | derived | — | 2026-11-02 | 1 | 180 |
+| `district_request_queue.json` | FRESH | derived | derived | — | 2026-11-03 | 0 | 180 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 47 | 180 |
 | `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 47 | 180 |
 | `district_water_quality.json` | FRESH | a two-year sampling round (Panhandle; the 2025–2026 round was in progress at the first pull, 35 wells not yet sampled); a table in each annual report (Evergreen; the 2025 report prints its study as figures) | observed | — | 2026-09-22 | 42 | 180 |
@@ -94,7 +94,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 47 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 48 | 180 |
 | `gam_properties.json` | FRESH | these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer | observed | — | 2026-09-17 | 47 | 365 |
-| `gaps.json` | FRESH | derived | derived | — | 2026-11-02 | 1 | 180 |
+| `gaps.json` | FRESH | derived | derived | — | 2026-11-03 | 0 | 180 |
 | `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-02 | 1 | 7 |
 | `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-02 | 1 | 7 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-10-31 | 3 | 180 |
@@ -113,10 +113,10 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `npdes_sics.json` | FRESH | weekly | source states | — | 2026-11-01 | 2 | 30 |
 | `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-11-02 | 1 | 90 |
 | `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-11-02 | 1 | 45 |
-| `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-11-01 | 2 | 30 |
+| `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-11-02 | 1 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 43 | 365 |
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-11-02 | 1 | 365 |
-| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-10-29 | 5 | 30 |
+| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-03 | 0 | 30 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 34 | 120 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 46 | 120 |
 | `pws/pws.meta.json` | FRESH | quarterly | source states | — | 2026-09-09 | 55 | 120 |

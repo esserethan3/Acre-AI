@@ -310,6 +310,12 @@ districts:
         value: SILENT
       term_or_temporary_permit:
         value: SILENT
+      responses:
+        - received: '2026-11-02'
+          kind: no_records
+          request: frac24 n=18, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a19e695c68420bc, the reply's own text
+          says: "My query for ‘fracking supply’ returns zero records in the database."
   "Sandy Land UWCD":
     production_limit_afy_per_acre: 4.00
     basis: "Rule 6.0(c): 'no well shall be operated such that the total annual production exceeds the following, which are all equivalent: (1) four (4) acre-feet of water per year per contiguous acre owned; (2) 31,033 barrels of water per year per contiguous acre owned; or (3) 1,303,404 gallons of water per year per contiguous acre owned'"
@@ -569,6 +575,12 @@ districts:
         value: a Notice to Proceed from the General Manager, a temporary instrument for emergencies such as a failed well, until the Board acts on the drilling permit
         rule: Rule 4.3
         quote: A Notice to Proceed from the General Manager is intended solely as a temporary permitting instrument
+      responses:
+        - received: '2026-11-03'
+          kind: no_records
+          request: frac24 n=29, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a1a2988604e1b54, the reply's own text
+          says: "No record outside of the rules exists. Water Code 36.117(b)(2) would not apply to the well you're describing, and our rules reflect that."
   "Evergreen UWCD":
     production_limit_afy_per_acre: 2.00
     basis: "Rule 7.9(b)(1): up to 652,000 gallons per acre per year (approximately 2 acre-feet/acre/year) for the Carrizo, Wilcox, Sparta, Queen City and Edwards aquifers; 7.9(d): the cumulative permitted production may in no case exceed 652,000 gallons per surface acre per year for all aquifers combined; 7.9(b)(2): not more than 75% of the well's annual production capability"
@@ -1126,6 +1138,12 @@ districts:
         note: a transport permit, issued only on top of an operating permit, and an exempt well's water may not leave the district unless the well holds an operating permit (3.6.9(a))
       term_or_temporary_permit:
         value: SILENT
+      responses:
+        - received: '2026-11-02'
+          kind: partial
+          request: frac24 n=15, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a19e594f159f2c2, the reply's own text (its two attachments, the 2025 summary of permitted and produced acre-feet and a sample permit sheet, are in reply_attachments.csv)
+          says: "We only have one frac water well in the district."
   "Brewster County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules were read and set no per-acre production cap. Production is capped in aggregate per aquifer against the desired future condition: § 5.102(a) the aggregate annual volume from the Capitan Reef, Edwards-Trinity, Igneous and Marathon Aquifers, from exempt wells and from non-exempt wells under production permits, 'shall be no greater than the amount necessary to achieve the DFC for each of the aquifers'; § 5.102(d) the volume for non-exempt wells 'shall not exceed the volume necessary to achieve the DFC for each aquifer less the estimated volume of groundwater from each aquifer allotted for production from exempt wells'"
@@ -1314,6 +1332,12 @@ districts:
         note: except a transfer begun before these rules, water for an emergency and occasional trucked water for county or state roadwork (11.4)
       term_or_temporary_permit:
         value: SILENT
+      responses:
+        - received: '2026-11-03'
+          kind: no_records
+          request: frac24 n=33, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a1a23f239c57c34, the reply's own text
+          says: "District is not in possession of any information responsive to your request. While the District has not issued permits specifically for the purpose of hydraulic fracturing, the District has permitted production for the sale of water, which may ultimately be used for oil and gas drilling operations."
   "Medina County Groundwater Conservation District":
     production_limit_afy_per_acre: 0.50
     basis: "§ 5.9(b)(5): 'for wells capable of withdrawing water from aquifers other than the Carrizo-Wilcox, Trinity, or Leona Gravel, the maximum annual quantity of groundwater that may be withdrawn shall be no greater than one-half acre-foot multiplied by the number of contiguous acres of land within the District upon which the well is located that are owned or controlled by the well owner and that are assigned to the well.' § 5.9(c) sets a separate water allocation by aquifer: '(1) for a well that is capable of producing groundwater solely from the Carrizo-Wilcox Aquifer, the water allocation shall be two acre-feet per acre; (2) for a well that is capable of producing groundwater from the Trinity Aquifer, the water allocation shall be one acre-foot per acre, regardless of whether the well is also capable of producing groundwater from a source or sources other than the Trinity Aquifer.'"
@@ -1463,6 +1487,12 @@ districts:
         value: a temporary water-well permit to drill, at the applicant's own risk, before the Board decides the permit
         rule: Rule 8.1
         quote: the temporary well permit application may be issued and the applicant may proceed at his own risk to drill the permitted well.
+      responses:
+        - received: '2026-11-03'
+          kind: no_records
+          request: frac24 n=31, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a1a1beaf3f08a6b, the reply's own text
+          says: "To the best of my knowledge, Terry County does not have any frac-supply wells and, therefore, does not have any data to provide."
   "Mid-East Texas Groundwater Conservation District":
     production_limit_afy_per_acre: 3.00
     basis: "Rule 6.3 Setting Production Limits, C: 'In no event may the annual production amount exceed three acre feet per year per acre of surface area designated in the application as production area for the well.' The designated production area 'must be owned by the applicant or must be area in which the applicant has acquired groundwater' rights"
@@ -1915,6 +1945,12 @@ districts:
         value: a temporary emergency permit, against an immediate and serious threat to life or health or severe property damage or economic loss, lasting only until the Board decides the full permit application
         rule: §3.22
         quote: The term of any temporary emergency permit issued by the General Manager under this rule shall extend only until the Board makes a final decision on the application for the permit under Section 3.14.
+      responses:
+        - received: '2026-11-02'
+          kind: no_records
+          request: frac24 n=13, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a19de1f00872e10, the reply's own text
+          says: "The Coastal Bend GCD of Wharton County, TX has had no such record of any water wells used for hydraulic fracturing of an oil or gas well."
   "Hemphill County Underground Water Conservation District":
     production_limit_afy_per_acre: null
     basis: "§5.107(a) sets a permit at the LESSER of five bounds, none of which is a general per-acre cap: (1) the amount beneficially usable without waste for the permitted purpose — and for irrigators, the crop water duty in Table 1; (2) what the spacing requirements in §5.407 allow; (3) a maximum production allowance of 2,000 gpm for a well; (4) production such that the aquifer's water level does not decline more than 1% per calendar year of the saturated thickness where the well penetrates it; (5) any Sub-Critical Decline Area production allowance in effect. §5.107(c) applies (1) and (3)-(5) to an existing well"

@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "district-request-queue-1",
-  "built": "2026-11-02",
+  "built": "2026-11-03",
   "requests": 64,
   "by_readiness": {
    "NARROWED": 17,
@@ -280,10 +280,10 @@
    ],
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/15_colorado_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "partial"
   },
   {
    "district": "Comal Trinity Groundwater Conservation District",
@@ -761,10 +761,10 @@
    ],
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/18_high_plains_underground_water_conservation_district_no_1.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "no_records"
   },
   {
    "district": "Hill Country Underground Water Conservation District",
@@ -1304,7 +1304,7 @@
    "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/28_north_texas_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": "clarification"
+   "response": "clarification; clarification"
   },
   {
    "district": "Pecan Valley Groundwater Conservation District",
@@ -1696,10 +1696,10 @@
    ],
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-03",
    "sent_copy": "records_requests/water/sent/2026-10-31/31_south_plains_underground_water_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "no_records"
   },
   {
    "district": "Southern Trinity Groundwater Conservation District",
@@ -1949,10 +1949,10 @@
    "joined_to_permit_register_letter": false,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/13_coastal_bend_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": "acknowledged"
+   "response": "acknowledged; no_records"
   },
   {
    "district": "Coastal Plains Groundwater Conservation District",
@@ -1983,10 +1983,10 @@
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/15_colorado_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "partial"
   },
   {
    "district": "Crockett County Groundwater Conservation District",
@@ -2068,10 +2068,10 @@
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/18_high_plains_underground_water_conservation_district_no_1.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "no_records"
   },
   {
    "district": "Irion County Water Conservation District",
@@ -2292,7 +2292,7 @@
    "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/28_north_texas_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": "clarification"
+   "response": "clarification; clarification"
   },
   {
    "district": "Panhandle Groundwater Conservation District",
@@ -2306,10 +2306,10 @@
    "joined_to_permit_register_letter": false,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-03",
    "sent_copy": "records_requests/water/sent/2026-10-31/29_panhandle_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "no_records"
   },
   {
    "district": "Pecan Valley Groundwater Conservation District",
@@ -2374,10 +2374,10 @@
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-03",
    "sent_copy": "records_requests/water/sent/2026-10-31/31_south_plains_underground_water_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "no_records"
   },
   {
    "district": "Southeast Texas Groundwater Conservation District",
@@ -2394,7 +2394,7 @@
    "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/32_southeast_texas_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": "partial"
+   "response": "partial; no_records"
   },
   {
    "district": "Sutton County Underground Water Conservation District",
@@ -2408,10 +2408,10 @@
    "joined_to_permit_register_letter": false,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-03",
    "sent_copy": "records_requests/water/sent/2026-10-31/33_sutton_county_underground_water_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "no_records"
   },
   {
    "district": "Terrell County Groundwater Conservation District",

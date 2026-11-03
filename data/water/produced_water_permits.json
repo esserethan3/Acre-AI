@@ -3,8 +3,8 @@
   "version": "produced-water-permits-1",
   "source": "TCEQ, Pending TPDES Applications (the page's one table), and each confirmed application's notice packages",
   "source_url": "https://www.tceq.texas.gov/permitting/wastewater/pending-permits/tpdes-applications",
-  "retrieved": "2026-10-29",
-  "page_sha256": "bb7d789ee879fc51b86f98c85f62d5d06c1527d2c6ee109a163f4ca93b8e14f0",
+  "retrieved": "2026-11-03",
+  "page_sha256": "8a4856aa8d32b7448242c0134d07ce1dac4378cd46f41deb6a8a89ccfef3bdc0",
   "page_modified": "2026-10-21",
   "applications_listed": 1314,
   "industrial": 313,
@@ -16,8 +16,8 @@
   "confirm_rule": "the application's own package says 'produced water' or 'produced wastewater' within 300 characters of an oil and gas word, a disposal word or 40 CFR Part 435, and not of 'seawater'",
   "status_dates": "first_notice is TCEQ's administrative completeness, second_notice its technical completeness, as the page prints them",
   "not_kept": "the applicant, the facility name and every address: no operator is carried",
-  "is_not": "an application is not a permit, a pending permit is not a discharge, and neither is a volume of water available to anyone; issued oil and gas discharge permits reach the oilfield water quality line through the O&G-coded outfalls",
-  "documents_kept_as": "each package by its kind, bytes and sha256; it is found again beside its authorization number on the pending-applications page, and its URL is not kept because TCEQ's file name carries the applicant's and facility's names"
+  "documents_kept_as": "each package by its kind, bytes and sha256; it is found again beside its authorization number on the pending-applications page, and its URL is not kept because TCEQ's file name carries the applicant's and facility's names",
+  "is_not": "an application is not a permit, a pending permit is not a discharge, and neither is a volume of water available to anyone; issued oil and gas discharge permits reach the oilfield water quality line through the O&G-coded outfalls"
  },
  "permits": {
   "WQ0005372000": {

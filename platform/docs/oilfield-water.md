@@ -2359,7 +2359,8 @@ other 24 now too". They went from his Gmail the same way as the oil set.
 - *The check-in of 2026-11-04:* three offices wrote, one late on 11-03 and two on 11-04. One answer asks a question and
   one comes with an invoice. Two replies are drafted in the offices' own threads for Ethan; nothing was sent.
   - *How the mail was read:* each of the 34 request threads by its Gmail id, and the two replies that came in new
-    threads (Colorado County GCD's and TCEQ's PIR). No new bounce: Llano Estacado's two are the ones of 2026-11-01.
+    threads (Colorado County GCD's and TCEQ's PIR); then the recipients' domains, four to a search, from 11-03 on,
+    which found no thread beyond those. No new bounce: Llano Estacado's two are the ones of 2026-11-01.
   - *Irion County WCD* (`oil_set` n=7, `clarification`, 11-03 at 21:50 UTC, after its acknowledgement): "The Irion
     County Water Conservation District does not have any existing rule, order, resolution, or written policy
     pertaining specifically to water wells supplying water for hydraulic fracturing." It pointed to its rules on its

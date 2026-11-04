@@ -2862,6 +2862,14 @@ districts:
         note: exporting from a non-exempt well is within the district's one permit
       term_or_temporary_permit:
         value: SILENT
+      # Check-in of 2026-11-04: the office's answer (no officer's name kept). It asked whether the request is for copies
+      # of the industrial-use permits it names; that answer is drafted for Ethan, and nothing here changes a rule value.
+      responses:
+        - received: '2026-11-03'
+          kind: clarification
+          request: oil_set n=7, records_requests/water/oil_set_reply_log.csv
+          record: Gmail message 1a1a3642e02dcbd3, the reply's own text
+          says: "The Irion County Water Conservation District does not have any existing rule, order, resolution, or written policy pertaining specifically to water wells supplying water for hydraulic fracturing. ... The District has issued production permits for industrial use, which includes off-lease oil and gas use for hydraulic fracturing."
   "Southwestern Travis County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules originally adopted 23 September 2020 and amended through 10 September 2025 set no per-acre production figure, no absolute volume and no formula. Production is set permit by permit against the Desired Future Conditions and the Modeled Available Groundwater for the relevant aquifer management zone. What this district has instead, and what makes it the most operationally useful drought record in this store, is a mandatory curtailment ladder tied to a published external index"
@@ -3256,6 +3264,13 @@ districts:
         value: a temporary permit for a well unable to make more than 25,000 gallons a day, or an emergency permit, each granted by the general manager without a hearing and lasting only until the Board decides the full permit application
         rule: Rule 5.5
         quote: The term of any Temporary or Emergency Permit granted by the General Manager under this Rule extends only until the Board makes a final decision on the application for the permit under Rule 5.2.
+      # Check-in of 2026-11-04: the office's answer (no officer's name kept); the records it sent are held, not read here
+      responses:
+        - received: '2026-11-04'
+          kind: records
+          request: frac24 n=19, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a1a75fe62d13a1e, the reply's own text, its seven attachments logged in reply_attachments.csv
+          says: "The district does not have any fracking wells"
   # Rolling Plains GCD was first read from the copy of its rules inside the
   # 2020 management plan TWDB publishes, because the district's own site
   # answered this crawler HTTP 406. On 2026-10-29 the site answered a plain

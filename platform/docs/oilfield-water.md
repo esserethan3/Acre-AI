@@ -2356,6 +2356,49 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     for word as before.
   - The request queue (`district_request_queue.json`) is regenerated from the logs. Of the 33 district requests, 9 are
     answered, Irion County WCD's is acknowledged only, and 23 have had no reply; TCEQ's is acknowledged.
+- *The check-in of 2026-11-04:* three offices wrote, one late on 11-03 and two on 11-04. One answer asks a question and
+  one comes with an invoice. Two replies are drafted in the offices' own threads for Ethan; nothing was sent.
+  - *How the mail was read:* each of the 34 request threads by its Gmail id, and the two replies that came in new
+    threads (Colorado County GCD's and TCEQ's PIR). No new bounce: Llano Estacado's two are the ones of 2026-11-01.
+  - *Irion County WCD* (`oil_set` n=7, `clarification`, 11-03 at 21:50 UTC, after its acknowledgement): "The Irion
+    County Water Conservation District does not have any existing rule, order, resolution, or written policy
+    pertaining specifically to water wells supplying water for hydraulic fracturing." It pointed to its rules on its
+    site, and added that "The District has issued production permits for industrial use, which includes off-lease oil
+    and gas use for hydraulic fracturing", asking whether the request is for copies of those. A reply asking for them,
+    as the District keeps them, is drafted. Both sentences are the first entry in its block's `responses:`, and frac
+    water stays SILENT in its rules.
+  - *Jeff Davis County UWCD* (`frac24` n=19, `records`, 11-04): its list of all production wells, its production
+    meter-reading workbooks for 2021 to 2025, and "The district does not have any fracking wells", now the first entry
+    in its block's `responses:`.
+    - *An invoice for $36.00* came with it: two hours at $15.00 and a 20% overhead charge of $6.00, dated 2026-11-04,
+      payable by check to the Jeff Davis County Underground Water Conservation District, P.O. Box 1203, Fort Davis,
+      Texas 79734. It names no due date. Paying is Ethan's, so nothing is drafted.
+    - The well list: 59 production wells, 13 marked not active, with the date each term starts; no volume, use,
+      county or aquifer.
+    - The workbooks are the District's billing sheets, a row per meter with gallons, acre-feet and the bill, and a
+      total at each sheet's foot: 1,455.46 acre-feet billed for 2021, 1,653.35 for 2022, 1,567.70 for 2023, 1,634.50
+      for 2024 and 1,347.36 for 2025. Within a sheet the gallons and the acre-feet don't always agree row by row, so
+      these are the District's own totals as billed.
+  - *Neches and Trinity Valleys GCD* (`frac24` n=26, `partial`, 11-04): its register of operating permits issued and its
+    production workbooks for 2022 to 2026, sent as "the responsive information".
+    - The register: 610 permits, issued from 2019 and expiring from 2024 to 2031 (14 before 11-04), 73,466.0
+      acre-feet a year in all. That is the sheet's own total at its foot and the sum of its rows, whose gallons and
+      acre-feet agree. It gives no use, county or aquifer.
+    - The production workbooks: a row per well with its quarters and its year, and a totals row. They report
+      7,950,243,298 gallons produced in 2022 (24,398.4 acre-feet), 7,489,199,423 in 2023 (22,983.5), 7,345,001,012
+      in 2024 (22,541.0), 7,469,956,709 in 2025 (22,924.5) and 5,703,482,638 in 2026's first three quarters
+      (17,503.3). The same rows total what the wells are permitted: 16,465,960,000 gallons in 2022 (50,532.2
+      acre-feet) and 17,534,190,000 in 2026 (53,810.5).
+    - It said nothing of records on frac-supply wells, so a two-line question is drafted in its thread.
+  - *Nothing of these records is imported.* The register importer (REPLIES.md, section 3) reads a header in the first
+    row and counts every row that has a volume. Neches and Trinity Valleys' register puts a title above its header and
+    its total at the foot, which the importer would count as a 611th permit; Jeff Davis's list carries no volume. The
+    two districts' production and billing sheets fit neither of its routes. All thirteen files are hashed in
+    `reply_attachments.csv` and held in the git-ignored `replies/`; the figures above are the workbooks' own; the
+    readers are in "Still to do".
+  - No golden parcel lies in any of the three districts: the seven supply-well rows that read the rules file went stale
+    by its hash and render word for word as before, and were written again. The request queue is regenerated from the
+    logs. Of the 33 district requests, 12 are answered and 21 have had no reply; TCEQ's is acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2418,6 +2461,14 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   Tuesday's merge needed its rebuild. A second earthquake run (36, id 41690022897) followed at 18:02 for the merge's
   re-read ("Weekly refresh merges", 2026-11-03). GitHub's schedules ran hours late that day: the tests workflow's
   nightly run, due at 09:23, started at 17:10.
+- *2026-11-04:* GitHub ran both of 11-03's slots late: the 11:17 earthquake slot at 18:27 UTC (run 37, 7 h 10 min
+  late), which updated #8, and the 14:53 tceq slot at 20:40 (run 38, 5 h 47 min late), which opened #37 (run 35 had
+  rebuilt it at 17:52 as well). The 11:17 earthquake slot of 11-04 had no run when the check-in looked (17:48); the
+  check-in dispatched it on `main` at 17:48 as run 39 (id 41880718734), which finished at 17:51 and updated #8. No
+  other slot falls between 11:47 on 11-03 and 11:47 on 11-04 (the 13:43 levels slot of the 4th is tomorrow's to look
+  at). The tests workflow's nightly run, due at 09:23, started at 17:21. `water_freshness.py --check --as-of
+  2026-11-11` finds nothing STALE: drought, the reservoirs and the two gauge-conditions stores fall due, and Friday's
+  conditions run (11-06) refreshes them.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3270,6 +3321,8 @@ record cites by hash is on `main`.
 - *Confirmed 2026-11-03:* the push that merged the fix (#34) ran the full suites (run 3222, id 41518041527, 20:18 to
   20:34 UTC on 11-02), and every suite and Pyright passed. The first nightly run (run 3223, id 41681560904), due at
   09:23 UTC, started at 17:10, 7 h 47 min late, and passed every suite and Pyright (17:10 to 17:38). Step 79 is done.
+- *2026-11-04:* the nightly run (run 3227, id 41876890046) started at 17:21, 7 h 58 min late, and passed every suite
+  and Pyright (17:21 to 17:47), on `3faf9a34`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -3740,6 +3793,13 @@ round 10's list, so it stays as it is.
 - **What two districts sent:** Southeast Texas GCD's whole reply, its exempt well registration form named and its
   question quoted, is in its block since round 10, step 88. Colorado County GCD's own summary of permitted and
   produced acre-feet still has no import route; that waits for a plan round.
+- **What three more sent (the check-in of 2026-11-04, step 55):** Neches and Trinity Valleys GCD's register needs the
+  importer to take a header below a title and to keep a sheet's own foot total apart from its permits; its production
+  workbooks and Jeff Davis County UWCD's billing sheets, a district's own production by well, have no route, like
+  Colorado County's summary. All are held in `replies/`; a plan round decides.
+- **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above),
+  and two reply drafts: Irion County WCD's (yes to copies of its industrial-use permits) and Neches and Trinity Valleys
+  GCD's (its records on frac-supply wells).
 - **Round 10's letters and questions, waiting for Ethan:**
   - the 36 permit-register letters in `records_requests/water/to_send/2026-11-04/` (step 88), each logged with
     `pia_due.py` once sent;
@@ -3918,3 +3978,6 @@ the 8 produced-water-permit rows (#20), and 7 supply-well rows stale by the rule
 gauge-conditions stores fall due, and Friday's conditions run refreshes them.
 
 **Checks:** `checks.sh` passed before the push.
+
+**Main's suites on the merge (confirmed 2026-11-04).** The push that merged #36 (`3faf9a34`, 19:08 UTC) ran the full
+suites on `main` (run 3226, id 41700460985, 19:08 to 19:26), and every suite and Pyright passed.

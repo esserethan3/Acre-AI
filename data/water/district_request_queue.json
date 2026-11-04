@@ -846,10 +846,10 @@
    ],
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-10-31/19_jeff_davis_county_underground_water_conservation_district.txt",
-   "fee_quoted": null,
-   "response": null
+   "fee_quoted": "36.00",
+   "response": "records"
   },
   {
    "district": "Kenedy County Groundwater Conservation District",
@@ -1271,10 +1271,10 @@
    ],
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-10-31/26_neches_and_trinity_valleys_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "partial"
   },
   {
    "district": "North Texas Groundwater Conservation District",
@@ -2086,10 +2086,10 @@
    "joined_to_permit_register_letter": false,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-03",
    "sent_copy": "records_requests/water/sent/2026-10-31/07_irion_county_water_conservation_district.txt",
    "fee_quoted": null,
-   "response": "acknowledged"
+   "response": "acknowledged; clarification"
   },
   {
    "district": "Jeff Davis County Underground Water Conservation District",
@@ -2103,10 +2103,10 @@
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-10-31/19_jeff_davis_county_underground_water_conservation_district.txt",
-   "fee_quoted": null,
-   "response": null
+   "fee_quoted": "36.00",
+   "response": "records"
   },
   {
    "district": "Lipan-Kickapoo Water Conservation District",
@@ -2256,10 +2256,10 @@
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-10-31/26_neches_and_trinity_valleys_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "partial"
   },
   {
    "district": "North Plains Groundwater Conservation District",

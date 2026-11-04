@@ -31,7 +31,10 @@ records on such wells. An answer that is not rule text goes in the block's `resp
 (records_requests/water/REPLIES.md): the date received, its kind (log_reply.py's kinds), the record it rests on (the
 attachment's sha256 in reply_attachments.csv, or the Gmail message whose own text answers) and `says`, the office's own
 words. The clause quotes it, dated, after the rules; it never changes a rule value, so an office saying it holds nothing
-more leaves a SILENT question SILENT.
+more leaves a SILENT question SILENT. Since round 10, step 88, an answer can also list the `documents` the office sent,
+each with its sha256 in reply_attachments.csv and, where it carries one, the question it asks of such a well (Southeast
+Texas GCD's exempt well registration form asks an oil and gas applicant "Will well be used for Fracking?"); the clause
+names each document and quotes only that question.
 """
 from __future__ import annotations
 
@@ -131,7 +134,19 @@ def clause(district) -> str:
               + " — the rules say nothing either way, which is not an exemption")
         if "rig_supply_exempt" in silent:
             s += f" ({STATUTE})"
-    for r in responses(o):
-        s += (f"; asked for its records on such wells, the District's office answered on {r['received']}: "
-              f"\u201c{str(r['says']).strip().rstrip('.')}\u201d")
+    for i, r in enumerate(responses(o)):
+        s += (f"; {'asked for its records on such wells, ' if i == 0 else 'then '}the District's office answered on {r['received']}: "
+              f"\u201c{str(r['says']).strip().rstrip('.')}\u201d" + _documents(r))
     return s + "; the board decides each application"
+
+
+def _documents(r: dict) -> str:
+    """', with N documents: <name>, whose <where> asks "<question>"; ...' for the documents an answer sent (round 10, step 88):
+    each named as the office sent it, with the question or words it carries on such a well, never more of it."""
+    docs = [d for d in (r.get("documents") or []) if isinstance(d, dict) and d.get("name")]
+    if not docs:
+        return ""
+    words = {1: "one document", 2: "two documents", 3: "three documents", 4: "four documents"}.get(len(docs), f"{len(docs)} documents")
+    said = [d["name"] + (f", whose {d['where']} asks \u201c{d['asks']}\u201d" if d.get("asks") and d.get("where")
+                         else f", which asks \u201c{d['asks']}\u201d" if d.get("asks") else "") for d in docs]
+    return f", with {words}: " + (said[0] if len(said) == 1 else ", ".join(said[:-1]) + " and " + said[-1])

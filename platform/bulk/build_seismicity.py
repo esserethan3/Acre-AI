@@ -15,6 +15,12 @@ status. Only eventtype=earthquake is asked for (quarry blasts and explosions are
 within 25 km of the state — an event across the line in New Mexico's Delaware Basin is as near to a Reeves County tract
 as one inside Texas. Nothing else is read.
 
+THE READ TIME (round 10, step 85). ComCat posts an event minutes to hours after its origin, and revises events long after
+(a 2025 event's record was updated on 2026-11-03). So the store's meta says when it was read, in UTC to the second:
+`read_at`, the moment the first window was asked for, and `read_ended`. An event ComCat updated at or after `read_at` may
+be missing from the store or held in an older form than ComCat's record now; the golden reader
+(platform/qa/seismicity_check.py) sets those apart and lists them, rather than counting them as differences.
+
 WHAT A RECORD IS NOT. A catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution
 of any event to injection or to anything else. Completeness changes with time — before TexNet (2017) the catalogue
 holds mostly the larger events — so a count before and after 2017 is not a trend, and no event is not no earthquake.
@@ -122,9 +128,18 @@ def row(r: dict) -> list | None:
             (r.get("net") or None), (r.get("status") or None)]
 
 
+def _utc_now() -> _dt.datetime:
+    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0)
+
+
+def _stamp(t: _dt.datetime) -> str:
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def build(out_path: str = OUT) -> dict:
-    today = _dt.date.today()
     inside = near_texas()
+    read_at = _utc_now()                   # before the first window is asked for: anything ComCat updates later may be absent
+    today = read_at.date()
     events, read, sha = [], 0, hashlib.sha256()
     per_window = []
     for a, b in windows(today):
@@ -139,6 +154,7 @@ def build(out_path: str = OUT) -> dict:
         events += kept
         per_window.append({"from": a, "to": b, "read": len(rows), "kept": len(kept)})
         time.sleep(1.0)
+    read_ended = _utc_now()
     events.sort(key=lambda e: (e[1], e[0] or ""))
     mags = [e[5] for e in events if e[5] is not None]
     by_net = Counter(e[7] for e in events)
@@ -149,6 +165,11 @@ def build(out_path: str = OUT) -> dict:
         "source_url": SERVICE,
         "query": {**BBOX, "eventtype": "earthquake", "windows": len(per_window)},
         "retrieved": today.isoformat(),
+        "read_at": _stamp(read_at),
+        "read_ended": _stamp(read_ended),
+        "read_at_is": ("when the first window was asked for, UTC to the second (round 10, step 85): an event ComCat "
+                       "updated at or after it may be missing here or held in an older form than ComCat's record now, and "
+                       "the golden reader sets such events apart rather than counting them as differences"),
         "pull_sha256": sha.hexdigest(),
         "read": read,
         "events": len(events),

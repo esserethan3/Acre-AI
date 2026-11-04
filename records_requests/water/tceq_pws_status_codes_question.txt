@@ -1,0 +1,46 @@
+TCEQ: what the OPSTAT codes in the PWS map service mean (oilfield-water round 10, step 86)
+
+Drafted 2026-11-04 as a Gmail draft for Ethan to send (draft r-538247264614640473, thread 1a1a7442e376f8b3).
+Not sent. To: PDWS@tceq.texas.gov, the address TCEQ's Drinking Water Watch glossary gives for questions about
+the drinking-water data it presents (glossary PDF, sha256 e6af1a863bfd8a06..., 12 pages, 2021-12-14).
+
+Why. build_pws_sources.py stopped on 2026-11-02 when the layer's status codes changed (round 9, step 80): the
+readers count O as operational and gloss A as abandoned, so with the new codes every active well would read as
+abandoned. The stores of 2026-09-18 are kept; they are next due 2027-03-17. The rebuild waits on the answer.
+
+What TCEQ's own material says (read 2026-11-04):
+- The layer (gisweb.tceq.texas.gov .../Public/PWS/MapServer/2 and /1) publishes no domain and no description for
+  OPSTAT. TCEQ's metadata for the same layers (as mirrored by HARC) defines it only as "Operational Status.
+  Unique code defining the use status of every water source."
+- The Drinking Water Watch glossary shows each facility's "Status/Reason" and "Availability" columns without
+  defining the codes. Drinking Water Watch has been decommissioned and replaced by the Drinking Water Viewer
+  (dwv.tceq.texas.gov), whose facility search lists status as Active (A), Inactive (I) and Proposed (P), the same
+  list it uses for water systems, and availability as Emergency, Interim, Other, Permanent and Seasonal.
+- So A, I and P probably mean active, inactive and proposed, but nothing ties the map layer's OPSTAT to the
+  viewer's status, so the question asks.
+- Today's counts: Wells A 14,287, I 11,331, P 452, blank 64 (26,134); Surface Intakes A 446, I 115 (561).
+
+The text drafted:
+
+Subject: Meaning of the OPSTAT codes in TCEQ's PWS map service
+
+Hello,
+
+A short question about TCEQ's public map service for public water system sources,
+https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/PWS/MapServer (layer 2, Wells, and layer 1, Surface
+Intakes).
+
+The OPSTAT field, which the layer's metadata describes as "Operational Status", now holds A, I, P or a blank.
+Today the Wells layer has 14,287 A, 11,331 I, 452 P and 64 blank. When we read it in September 2026 it held O, P,
+A, E, C, T and D. The layer itself does not list what the codes mean.
+
+1. Do A, I and P now mean Active, Inactive and Proposed, as the Drinking Water Viewer lists a facility's status?
+   What does a blank mean?
+2. What did the earlier codes O, P, A, E, C, T and D mean?
+
+If these layers have a data dictionary, a link to it would answer both.
+
+Thank you for your time.
+
+Ethan Esser
+esserethan3@gmail.com

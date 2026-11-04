@@ -12,7 +12,7 @@ set -u
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 T=$(mktemp -d "${TMPDIR:-/tmp}/driver-cases.XXXXXX")
 trap 'rm -rf "$T"' EXIT
-W=claude/real-estate-scoring-platform-ncahlg
+W=main                      # the stand-in's base branch, as the workflow's WORKING_BRANCH and refresh.sh's default (round 10, step 86)
 BOT=acre-refresh@users.noreply.github.com
 FAILS=0
 # A push to a local file:// remote prints "push negotiation failed" noise when push.negotiate is on; it is off here.

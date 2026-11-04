@@ -11,9 +11,10 @@
 # GitHub runs a schedule only from the default branch's copy of this file, so it fires once this file is on main. Each
 # run checks out WORKING_BRANCH, runs platform/refresh.sh from there, and opens its pull requests against it. Until PR #2
 # merged (2026-11-02, round 9, step 79) that was the working branch; it is main now.
-# Pull requests opened with the workflow's own token start no other workflow, so CI's smoke job does not run on them;
-# the job itself runs the two checks that matter for a store. Merging one into the working branch is an ordinary push,
-# and starts that branch's own pull request's smoke job. Settings → Actions → General → "Allow GitHub Actions to create
+# Pull requests opened with the workflow's own token start no other workflow, so CI's smoke job does not run on them
+# (and a diff of data and Markdown alone would start none anyway); the job itself runs the two checks that matter for a
+# store. Their stores reach main with the Tuesday batch: merged into the session's branch, then one pull request into
+# main, whose merge is a push to main and runs the full suites (round 10, step 86). Settings → Actions → General → "Allow GitHub Actions to create
 # and approve pull requests" must be on for the pull request step.
 #
 # The GWDB tables (round 8, step 75). TWDB's Groundwater Database lands as four parquet tables that git ignores, so no

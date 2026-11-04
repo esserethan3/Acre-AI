@@ -1,0 +1,59 @@
+To send: prepared 2026-11-04 (oilfield-water round 10, step 88). NOT SENT: it goes only at Ethan's word, by him or by Claude Code in a session he is present in
+To: a named staff mailbox at prairielandsgcd.org
+Address from: TCEQ's GCD contact list, which gives only a named staff mailbox (the District's site shows none)
+Subject: Public Information Act request: permitted volumes and reported production
+Letter file: districts/prairielands_groundwater_conservation_district_permit_register_request.txt
+Readiness as prepared: NARROWED (hand-prepared in round 10, step 88; the register read on 2026-09-22 is kept)
+-------------------------------------------------------------------------------
+
+To the Public Information Officer:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting electronic copies of two existing records the District keeps in
+the course of administering Chapter 36 of the Water Code, in their existing
+native electronic format — a database export, CSV, XLSX or delimited text,
+whatever the District's system already produces:
+
+  1. THE PERMIT REGISTER: the District's current list of operating, production,
+     historic-use and transport permits, with, for each permit, the use class,
+     the county, the aquifer or formation, the permitted annual volume and its
+     unit, the permit status, and the term or expiration date, where the
+     District maintains those fields.
+
+  2. REPORTED PRODUCTION: the annual production the District's permittees have
+     reported under its metering and reporting rules, for the most recent five
+     reporting years, at whatever level the District already summarises it —
+     by permit, by use class, by aquifer or for the District as a whole — with
+     the unit and the reporting year.
+
+WHAT THIS REQUEST DOES NOT COVER. The following is already published by the
+District and has been read; no copy is needed: the District's well register
+(3,482 wells, read 2026-09-22) from the public well layer it publishes through
+its dashboard vendor (loaded by the District's public map page
+prairielandsgcd.halff.com/Map/Public, which the District's website links). This
+request is for the remainder: the permit register with permitted annual volume
+where the District keeps one, and reported production if any is collected —
+neither is on the public layer.
+
+I am requesting EXISTING RECORDS. I am not asking the District to create a new
+report, perform analysis, or answer questions about the data. If either record
+is kept only on paper, a scan is sufficient. Please send copies of the records
+themselves, even where the District also posts them on its website.
+
+The purpose is to state, for land in the District, how much groundwater is
+already permitted from the aquifer under it and how much was actually
+produced — two different figures, kept apart. Individual permit holders are
+not the object of the request: the records will be reduced to counts, sums
+and a size distribution by use, county and aquifer, and no holder's name,
+permit number or individual volume will be published.
+
+Before any work is done, please provide an ITEMISED ESTIMATE OF CHARGES under
+§ 552.2615 if the charge will exceed $40, and confirm the format the District
+can supply. I would prefer to receive the records as attachments to an e-mail.
+If any portion is withheld, please identify the portion and the exception
+relied on, as § 552.301 requires.
+
+Thank you for your time.
+
+Ethan Esser
+esserethan3@gmail.com

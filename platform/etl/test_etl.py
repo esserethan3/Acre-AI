@@ -25478,6 +25478,18 @@ _drbad = [k for k, b in _dob.items() for r in (b.get("responses") or [])
                   and (str(r.get("record") or "") in _dsha or _re.match(r"Gmail message [0-9a-f]{16}\b", str(r.get("record") or ""))))]
 check(not _drbad, f"  every office's answer is dated, an answer's kind (not an acknowledgement), rests on a logged attachment or "
                   f"a Gmail message, and carries no semicolon ({_drbad[:3]})")
+# round 10, step 88: an answer can list the documents the office sent, each resting on a logged attachment
+_ddocs = [(k, d) for k, b in _dob.items() for r in (b.get("responses") or []) for d in (r.get("documents") or [])]
+check(_ddocs and all(isinstance(d, dict) and d.get("name") and d.get("sha256") in _dsha for _k, d in _ddocs),
+      f"  every document an office sent is named and rests on an attachment logged in reply_attachments.csv ({len(_ddocs)})")
+_dse = _dof.clause("Southeast Texas GCD")
+check(("answered on 2026-11-02: \u201cthe only documents that apply to the governing of the wells used for fracking are attached\u201d, "
+       "with three documents: its exempt well registration form (February 2026), whose section for oil and gas companies asks "
+       "\u201cWill well be used for Fracking?\u201d") in _dse
+      and "; then the District's office answered on 2026-11-03: \u201cThose are all of the docs we have related to your request\u201d" in _dse
+      and "silent on water for hydraulic fracturing" in _dse and _dse.endswith("the board decides each application"),
+      "Southeast Texas GCD's whole reply: its first answer with the three documents it sent, the form's own question quoted, then "
+      "its second; frac water stays SILENT in the rules, since a registration form is not a permit")
 _dresp = {k for k, b in _dob.items() if _dof.responses(b)}
 check(all(_dof.clause(next(iter(_dshort[k]))).count("the District's office answered on") == len(_dof.responses(_dob[k])) for k in _dresp)
       and all("the District's office answered" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dob) - _dresp),

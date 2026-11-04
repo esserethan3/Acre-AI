@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "district-request-queue-1",
-  "built": "2026-11-03",
+  "built": "2026-11-04",
   "requests": 64,
   "by_readiness": {
    "NARROWED": 17,
@@ -12,7 +12,8 @@
   "sent": 21,
   "send_logs": [
    "records_requests/water/oil_set_reply_log.csv",
-   "records_requests/water/frac24_reply_log.csv"
+   "records_requests/water/frac24_reply_log.csv",
+   "records_requests/water/registers_reply_log.csv"
   ],
   "template": "records_requests/water/district_permit_register_request_TEMPLATE.txt",
   "letters": "records_requests/water/districts",

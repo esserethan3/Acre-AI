@@ -753,7 +753,7 @@ def check_suites(quick: bool) -> None:
     ok, tail, secs = _run([sys.executable, os.path.join(PORTAL, "smoke_portal.py")], 1800)
     report("browser smoke over every page", CRITICAL, ok, tail if not ok else "", secs)
     ok, tail, secs = _run(["sh", "-c", "python3 -m pip install -q pyright==1.1.408 >/dev/null 2>&1 && "
-                                       "pyright $(sed -n 's/.*pyright==1.1.408 && pyright //p' .github/workflows/tests.yml)"], 1800)
+                                       "sh platform/pyright.sh"], 1800)
     report("type check", ADVISORY, ok, tail if not ok else "", secs)
 
 

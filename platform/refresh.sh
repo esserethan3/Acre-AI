@@ -27,7 +27,9 @@
 # fails here, and is moved to the by-hand list rather than worked around.
 set -eu
 SOURCE="${1:?which source}"
-BASE="${WORKING_BRANCH:-claude/real-estate-scoring-platform-ncahlg}"
+# The branch its pull requests go into: main since PR #2 merged (round 9, step 79), as the workflow sets it; run by hand
+# without WORKING_BRANCH it is main too (round 10, step 86).
+BASE="${WORKING_BRANCH:-main}"
 PY="${PYTHON:-python3}"
 BOT="acre-refresh@users.noreply.github.com"
 OUT="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/refresh-$SOURCE"
@@ -233,7 +235,7 @@ echo "=== $SOURCE: pushed $BR in $(( $(date +%s) - T_PUSH )) s ($([ -n "$OLD" ] 
   [ -z "$FAILED" ] || printf '**Failed:%s.** The run is marked failed; see below.\n\n' "$FAILED"
   printf 'Freshness:\n```\n%s\n```\nGolden parcels after the refresh:\n```\n%s\n```\n' "$(cat "$OUT/freshness.txt")" "$(cat "$OUT/golden.txt")"
   printf 'A stale row is re-read against its source by hand, then `python3 platform/etl/goldenparcels.py --write`. '
-  printf 'Merging this into the working branch starts the smoke job on that branch'"'"'s own pull request. Nothing here merges by itself.\n'
+  printf 'Its diff is data and Markdown, so it starts no tests run; its stores reach main with the Tuesday batch, whose merge, a push to main, runs the full suites. Nothing here merges by itself.\n'
 } > "$OUT/body.md"
 PR=$(gh pr list --head "$BR" --base "$BASE" --state open --json number --jq '.[0].number // empty')
 if [ -n "$PR" ]; then

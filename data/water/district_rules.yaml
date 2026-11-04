@@ -2605,6 +2605,30 @@ districts:
         value: none, beyond emergency authorizations to drill and operate a replacement well or to withdraw water no permit covers in a disaster, the first of which the rule says is not a permit
         rule: Rule 5.12
         quote: The authorization does not constitute a Permit as required above and does not relieve the person from applying for and obtaining one.
+      # Round 10, step 88: the office's whole reply, both messages, with the documents it sent (no officer's name kept)
+      responses:
+        - received: '2026-11-02'
+          kind: partial
+          request: frac24 n=32, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a19c3ce2c6c87a2, the reply's own text, its three attachments logged in reply_attachments.csv
+          says: "the only documents that apply to the governing of the wells used for fracking are attached."
+          documents:
+            - name: its exempt well registration form (February 2026)
+              sha256: 9f4f05ffd09b068bcbc1f4833704ee1467f9e8e4d3c71edc0416614af1402e62
+              where: section for oil and gas companies
+              asks: Will well be used for Fracking?
+              note: one page, to be completed and submitted before drilling; it covers wells capable of less than 100,000 gallons per day, with exceptions it names for wells associated with hydrocarbon exploration or oil and gas, and asks an oil and gas applicant for the Railroad Commission API number and the estimated amount to be pumped. A registration form, not a permit, so frac_supply_requires_permit stays SILENT
+            - name: its District Rules as amended November 9, 2023
+              sha256: 527618a818e0beb0943e5c578c49cfef7ef79fd57b1c86cc4e63e12fbcca7fd5
+              note: the rules already read by hand (from the copy on the District's site, sha256 ea4f46a5...); this copy's hash differs and was not re-read
+            - name: Chapter 36 of the Water Code (April 2026)
+              sha256: 480555760b56e3d33acf307e336ef175fe0749b7c7269876a7cef13af1f64220
+              note: the statute, not a District record
+        - received: '2026-11-03'
+          kind: no_records
+          request: frac24 n=32, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a1a1802f0b5eca1, the reply's own text, after Ethan's clarification of 2026-11-02
+          says: "Those are all of the docs we have related to your request."
   "Blanco-Pedernales Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules published 18 January 2024 set no per-acre production limit, no absolute volume and no formula. Rule 1.1 records that the Board 'is authorized to make and enforce rules limiting groundwater production based on tract size or the spacing of wells' — a power the rules exercise through spacing, not through a per-acre figure. What the Board weighs on an application is whether the proposed amount 'is reasonable for the intended place of use and purpose of use', whether it unreasonably affects existing resources or permit holders, and whether it is consistent with the management plan, the modeled available groundwater and the Desired Future Condition"

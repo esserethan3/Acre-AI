@@ -10,8 +10,8 @@ THE RECORDS stay in Gmail, and in the git-ignored folder records_requests/water/
 each attachment there first, under replies/<log>_<n>/). The repository keeps only this log and the stores built from
 the records (the routes are in REPLIES.md).
 
-LOGS: oil_set (oil_set_reply_log.csv), frac24 (frac24_reply_log.csv), tceq (tceq_reclaimed_request_log.csv); --n is the
-row's n.
+LOGS: oil_set (oil_set_reply_log.csv), frac24 (frac24_reply_log.csv), tceq (tceq_reclaimed_request_log.csv),
+registers (registers_reply_log.csv); --n is the row's n.
 KINDS: records, partial, estimate, clarification, no_records, ag_ruling (the office asked the Attorney General for a
 ruling), and acknowledged (the office confirmed receipt and nothing more). A second reply to the same request adds its
 kind and note after the first, never over it. An acknowledgement is noted with its date but does not fill
@@ -35,7 +35,8 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOGS = {"oil_set": "oil_set_reply_log.csv", "frac24": "frac24_reply_log.csv", "tceq": "tceq_reclaimed_request_log.csv"}
+LOGS = {"oil_set": "oil_set_reply_log.csv", "frac24": "frac24_reply_log.csv", "tceq": "tceq_reclaimed_request_log.csv",
+        "registers": "registers_reply_log.csv"}                    # round 10, step 88: the permit-register letters, n 35 to 70
 KINDS = ("records", "partial", "estimate", "clarification", "no_records", "ag_ruling", "acknowledged")
 ATTACH = "reply_attachments.csv"
 ATTACH_COLS = ["log", "n", "office", "received", "kind", "attachment", "bytes", "sha256", "saved_under"]

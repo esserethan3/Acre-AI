@@ -3663,7 +3663,10 @@ production.
 - *A type error fails it.* On a copy of the commit's Python files, a function planted in `platform/portal/app.py` that
   returns a string where it declares `int` made `pyright.sh` report 1 error and exit 1, which fails the smoke job's step
   and so the pull request. The copy without it: 0 errors, exit 0.
-- The first pull request to run it is this round's (below).
+- The first pull request to run it was this round's, #38 (below). Its smoke job (tests run 41889797052, on
+  `e6cf5cbf`) ran it at 18:46 UTC on 2026-11-04: 0 errors and 5 warnings, all of them imports of the optional PDF
+  readers (`pypdf`, and PyMuPDF as `fitz` and `pymupdf`), which the smoke job doesn't install. The step passed in 23 s
+  with Pyright's install, and the job with it.
 
 ## Round 10, step 88: letters, replies and Lost Pines (2026-11-04)
 
@@ -3837,6 +3840,13 @@ machine's four cores, the land records suite failed four of its five OCR checks 
 and the pages took longer ("not read: the page took longer than the reader allows"). Run alone, the suite passed in
 3 s, all five OCR checks among them, and nothing heavy ran beside `checks.sh`.
 
+**The pull request.** #38 took round 10 and the check-in of 2026-11-04 into `main`: six commits, ending at `e6cf5cbf`.
+A pull request into `main` runs the smoke job alone; the full job is for pushes to `main`, the nightly run and
+dispatches. The smoke job, tests run 41889797052, passed every step from 18:42 to 18:46 UTC. That included the golden
+check (136 rows as checked by hand, none with a store refreshed since, none different) and Pyright, its first run on a
+pull request (step 87, above). #38 merged with a merge commit, `938aad36`, at 18:48 UTC, and the session's branch
+restarted from it. The push that merged it started the full job on `main`, run 3229.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -3867,7 +3877,8 @@ and the pages took longer ("not read: the page took longer than the reader allow
 - **Two lines that still named the old working branch:** fixed in round 10, step 86 (above).
 - **The seismicity reader and a same-day re-read:** settled in round 10, step 85 (above). The store records its read
   time, and the reader sets aside, and lists, every event ComCat updated after it. The first committed store with a
-  read time comes with the next earthquake refresh; #8 goes with the Tuesday batch of 2026-11-10.
+  read time comes with the first earthquake refresh on `main` after #38 merged (2026-11-04, 18:48 UTC); #8 goes with
+  the Tuesday batch of 2026-11-10.
 - **What two districts sent:** Southeast Texas GCD's whole reply, its exempt well registration form named and its
   question quoted, is in its block since round 10, step 88. Colorado County GCD's own summary of permitted and
   produced acre-feet still has no import route; that waits for a plan round.

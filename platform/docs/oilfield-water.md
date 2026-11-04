@@ -3793,6 +3793,50 @@ check-in's procedure now says coverage, gaps, freshness. A second pass of gaps a
 **Kinney County GCD's** hand-written request for its monitor-well readings (2026-09-23) is also unsent. It is not on
 round 10's list, so it stays as it is.
 
+## Round 10: parity, checks and the pull request (2026-11-04)
+
+**Parity.** Step 86's change to `refresh.sh` reaches every source, so `parity_changed.py` ran all 19 before the push,
+each as GitHub's runner runs it: a fresh cone-mode worktree of a commit of the working tree, no git-ignored file, a
+virtualenv of `requirements.txt` alone, and strace.
+- The first run (from 16:14 UTC, on `cde553d1`) passed 18 sources. At 18:14 the session's two-hour limit on a
+  background command stopped it during twdb.
+- Run again at 18:15 (on `a382748e`), it skipped the 18 kept passes and passed twdb in 640 s.
+- Neither commit differs from `b9b63a66` in a builder, the driver or the requirements: only in records, data, the
+  golden file and the ETL suite.
+
+| Source | Result | Minutes | Inputs held here, not on the runner (declared optional) |
+|---|---|---:|---|
+| bracs | pass | 4.3 | the GWDB wells table |
+| climate | pass | 12.1 | the GWDB wells table |
+| conditions | pass | 1.3 | the GWDB wells table |
+| earthquakes | pass | 1.6 | the GWDB wells table, `data/water/raw` |
+| epa | pass | 1.0 | the GWDB wells table, `data/water/raw` |
+| gwdb | pass | 2.4 | `data/water/raw` |
+| levels | pass | 19.7 | the GWDB wells table |
+| npdes | pass | 1.3 | the GWDB wells table |
+| plan-reviews | pass | 7.0 | the GWDB wells table |
+| pws | pass | 0.9 | the GWDB wells table |
+| rrc | pass | 12.6 | the GWDB wells table |
+| rulebooks | pass | 1.4 | the GWDB wells table, `data/water/raw` |
+| sdr | pass | 20.4 | the GWDB wells table, `data/water/raw` |
+| sra | pass | 1.1 | the GWDB wells table |
+| swp | pass | 1.2 | the GWDB wells table |
+| tceq | pass | 12.1 | the GWDB wells table |
+| tceq-quality | pass | 1.0 | the GWDB wells table |
+| texnet | pass | 3.5 | the GWDB wells table, `data/water/raw` |
+| twdb | pass | 10.7 | the GWDB wells table |
+
+19 sources, 115.4 minutes in all.
+
+No source started a program the runner lacks (tceq's `pdftotext` is on it), and strace found nothing read that the
+inputs record doesn't name. No required input was missing, and nothing untracked was read. The 19 passes are kept, so
+`checks.sh` before the push ran none of them again.
+
+**Checks.** `checks.sh` passed before the push. Run while parity, the ETL suite and the other suites shared the
+machine's four cores, the land records suite failed four of its five OCR checks on time: tesseract gets 120 s a page,
+and the pages took longer ("not read: the page took longer than the reader allows"). Run alone, the suite passed in
+3 s, all five OCR checks among them, and nothing heavy ran beside `checks.sh`.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

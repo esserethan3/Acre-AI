@@ -1,7 +1,10 @@
 TCEQ: what the OPSTAT codes in the PWS map service mean (oilfield-water round 10, step 86)
 
 Drafted 2026-11-04 as a Gmail draft for Ethan to send (draft r-538247264614640473, thread 1a1a7442e376f8b3).
-Not sent. To: PDWS@tceq.texas.gov, the address TCEQ's Drinking Water Watch glossary gives for questions about
+Sent 2026-11-04 at 18:16 UTC at Ethan's word ("send whatever needs to be sent"), Gmail message 1a1a7c6ef0897a3f.
+One change before sending: the Gmail tool rewrote the map service's address as a Google redirect link, so the
+question names the service in words instead ("the REST service Public/PWS/MapServer on TCEQ's gisweb server").
+To: PDWS@tceq.texas.gov, the address TCEQ's Drinking Water Watch glossary gives for questions about
 the drinking-water data it presents (glossary PDF, sha256 e6af1a863bfd8a06..., 12 pages, 2021-12-14).
 
 Why. build_pws_sources.py stopped on 2026-11-02 when the layer's status codes changed (round 9, step 80): the

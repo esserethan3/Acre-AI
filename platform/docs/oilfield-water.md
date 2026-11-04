@@ -3628,7 +3628,8 @@ now and says so (`read_at`: null). The reader also checks the disposal-well scre
 - *Today's counts:* Wells A 14,287, I 11,331, P 452 and 64 blank (26,134); Surface Intakes A 446 and I 115 (561).
 - *The question:* asks what A, I, P and a blank mean now, and what the old codes meant. It is a Gmail draft to
   PDWS@tceq.texas.gov (`r-538247264614640473`) for Ethan to send; its text and the reasoning are in
-  `records_requests/water/tceq_pws_status_codes_question.txt`.
+  `records_requests/water/tceq_pws_status_codes_question.txt`. Sent at his word on 2026-11-04, 18:16 UTC (Gmail
+  `1a1a7c6ef0897a3f`), naming the map service in words (step 88, "Sent on 2026-11-04").
 - *Until it is answered:* the stores of 2026-09-18 stand, and `build_pws_sources.py` still refuses unknown codes. The
   rebuild, with the readers' glosses, follows the answer, before 2027-03-17.
 - *Not read:* a "drinking water operational status codes" sheet on a General Land Office test host turned up in the
@@ -3726,6 +3727,38 @@ production.
   - Red Sands GCD's listed contact is a mailbox at a law firm.
 - *Sending:* nothing is sent. Once Ethan says so, each goes and is logged, and `pia_due.py --log` fills the due dates.
 
+**Sent on 2026-11-04, at Ethan's word.** In the session that afternoon, Ethan wrote "send whatever needs to be sent".
+What went, from his Gmail, by Claude Code:
+- *The 36 permit-register letters,* 18:18 to 18:22 UTC. Gmail held no earlier thread with any of the 36, searched by
+  each one's address just before sending, and none bounced.
+  - Each copy as sent, with its Gmail message id, is in `records_requests/water/sent/2026-11-04/`; the README there has
+    every id.
+  - Each row of `registers_reply_log.csv` has its sent date, its id and its due date. `pia_due.py` gives 2026-11-19:
+    ten business days, with Veterans Day not counted. The district letters say they were sent, and the request queue
+    counts 56 of its 64 letters sent (Prairielands', hand-prepared, is outside it).
+  - Two texts were tidied first, without changing what they ask for:
+    - Blanco-Pedernales's read "no copy is needed: nothing: the well database's data route redirects to a login". It
+      now says plainly that the viewer could not be read, and asks for the database export.
+    - Prairielands' named its map page's address. The Gmail tool sends a link as a Google redirect, so the letter names
+      the page in words.
+- *TCEQ's question on the PWS status codes* (step 86), 18:16 UTC, Gmail `1a1a7c6ef0897a3f`. Its draft held the map
+  service's address as a Google redirect link, which the tool wrote back however the body was given. So the question
+  names the service in words: "the REST service Public/PWS/MapServer on TCEQ's gisweb server".
+- *Five replies,* each in its office's thread:
+  - Colorado County GCD (frac24 n=15): yes to its permit sheets for the years it has them, as they are.
+  - High Plains UWCD No. 1 (n=18): its answers complete the request, and no call is needed.
+  - South Plains UWCD (n=31): whether its answer covers the permit list and the reported production too.
+  - Irion County WCD (oil_set n=7): yes to copies of the industrial-use permits it named.
+  - Neches and Trinity Valleys GCD (frac24 n=26): whether it holds any record on frac-supply wells.
+  Each is noted in its log with its Gmail id.
+- *Not sent:*
+  - North Texas GCD's reply of 11-03. It needs the filled form attached, and the Gmail tool takes an attachment only as
+    its full contents, about 150,000 characters of encoding that one wrong character would spoil. The draft stays for
+    Ethan, with its note to attach the PDF he has.
+  - An older draft of Ethan's to a personal address (2026-10-28) that is not part of this work, left as it was.
+  - Kinney County GCD's hand-written request, which round 10 keeps unsent.
+  - No deed-records draft was pending. The county clerks' campaign stays in its quoting phase.
+
 **Lost Pines' water levels, a district store.**
 - *The source:* `build_district_water_levels.py --only lpgcd` reads `LPGCD_Water_Levels.csv` from the District's reply
   zip (frac24 n=23). The zip stays outside git, and is read only when its sha256 is the logged one. A checkout without it
@@ -3798,16 +3831,16 @@ round 10's list, so it stays as it is.
   importer to take a header below a title and to keep a sheet's own foot total apart from its permits; its production
   workbooks and Jeff Davis County UWCD's billing sheets, a district's own production by well, have no route, like
   Colorado County's summary. All are held in `replies/`; a plan round decides.
-- **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above),
-  and two reply drafts: Irion County WCD's (yes to copies of its industrial-use permits) and Neches and Trinity Valleys
-  GCD's (its records on frac-supply wells).
-- **Round 10's letters and questions, waiting for Ethan:**
-  - the 36 permit-register letters in `records_requests/water/to_send/2026-11-04/` (step 88), each logged with
-    `pia_due.py` once sent;
-  - TCEQ's question on its public water system status codes, a Gmail draft (step 86); the rebuild follows the answer,
-    before 2027-03-17;
-  - the four reply drafts of 2026-11-03 (North Texas GCD with its form, Colorado County, High Plains, South Plains).
-  - Kinney County GCD's hand-written request stays unsent; it is not on round 10's list.
+- **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
+  The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
+- **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):
+  - the 36 permit-register letters, now in `records_requests/water/sent/2026-11-04/`, every reply due 2026-11-19, so
+    their follow-ups are drafted from 2026-11-20;
+  - TCEQ's question on its public water system status codes (step 86); the rebuild follows the answer, before
+    2027-03-17;
+  - the replies to Colorado County, High Plains, South Plains, Irion County and Neches and Trinity Valleys.
+  - Still Ethan's: North Texas GCD's reply, with the filled form attached (the Gmail tool can't attach a local file
+    safely). Kinney County GCD's hand-written request stays unsent; it is not on round 10's list.
 - **Distances on the ellipsoid**: done in round 7, step 62 (above). The sources' eight digits are kept in the FracFocus
   and RRC wellbore stores since round 8, step 73, and in every water point store a ring or a nearest distance is
   measured on since round 9, step 80 (above), which lists the stores still on fewer decimals with the reason for each.

@@ -9,7 +9,7 @@
    "NEEDS_HUMAN_LOOK_FIRST": 15,
    "READY_TO_SEND": 26
   },
-  "sent": 21,
+  "sent": 56,
   "send_logs": [
    "records_requests/water/oil_set_reply_log.csv",
    "records_requests/water/frac24_reply_log.csv",
@@ -50,10 +50,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/58_bandera_county_river_authority_and_groundwater_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -107,10 +107,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/51_blanco_pedernales_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -194,10 +194,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/35_central_texas_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -223,10 +223,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/54_clear_fork_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -252,10 +252,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/55_coke_county_underground_water_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -307,10 +307,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/52_comal_trinity_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -452,10 +452,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/36_garza_county_underground_water_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -489,10 +489,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/37_gateway_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -544,10 +544,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/59_goliad_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -600,10 +600,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/38_guadalupe_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -656,10 +656,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/60_hays_trinity_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -683,10 +683,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/39_hemphill_county_underground_water_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -789,10 +789,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/61_hill_country_underground_water_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -814,10 +814,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/56_hudspeth_county_underground_water_conservation_district_no_1.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -875,10 +875,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/40_kenedy_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -935,10 +935,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/41_live_oak_underground_water_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -963,10 +963,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/62_lone_star_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1082,10 +1082,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/63_mcmullen_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1110,10 +1110,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/42_medina_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1136,10 +1136,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/57_menard_county_underground_water_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1194,10 +1194,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/64_mesquite_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1388,10 +1388,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/43_plateau_underground_water_conservation_and_supply_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1414,10 +1414,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/65_plum_creek_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1441,10 +1441,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/44_presidio_county_underground_water_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1472,10 +1472,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/45_real_edwards_conservation_and_reclamation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1502,10 +1502,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/66_red_river_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1527,10 +1527,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/67_red_sands_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1557,10 +1557,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/68_rolling_plains_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1614,10 +1614,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/46_san_patricio_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1668,10 +1668,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/47_saratoga_underground_water_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1725,10 +1725,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/48_southern_trinity_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1751,10 +1751,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/69_southwestern_travis_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1842,10 +1842,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/70_upper_trinity_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1869,10 +1869,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/49_uvalde_county_underground_water_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   },
@@ -1895,10 +1895,10 @@
     "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
     "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15"
    ],
-   "sent": false,
-   "reply_due": null,
+   "sent": "2026-11-04",
+   "reply_due": "2026-11-19",
    "reply_received": null,
-   "sent_copy": null,
+   "sent_copy": "records_requests/water/sent/2026-11-04/50_wes_tex_groundwater_conservation_district.txt",
    "fee_quoted": null,
    "response": null
   }

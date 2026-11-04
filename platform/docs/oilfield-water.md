@@ -3605,6 +3605,9 @@ production.
   `main` unseen (round 9, run 3219).
 - A refresh pull request, data and Markdown alone, starts no run and so no type check.
 - Run here: 0 errors, 5 warnings (unresolved optional imports).
+- *A type error fails it.* On a copy of the commit's Python files, a function planted in `platform/portal/app.py` that
+  returns a string where it declares `int` made `pyright.sh` report 1 error and exit 1, which fails the smoke job's step
+  and so the pull request. The copy without it: 0 errors, exit 0.
 - The first pull request to run it is this round's (below).
 
 ## Round 10, step 88: letters, replies and Lost Pines (2026-11-04)

@@ -10800,14 +10800,17 @@ if os.path.exists(_dlh):
           and _bvp[1][2]["layout"] == "2024" and _bvp[1][2]["method"] == "air line" and _bvp[1][2]["depth"] == "348.63" and _bvp[1][3]["method"] == "electric line" and _bvp[2] == "1 2"
           and "Name" not in json.dumps(_bvp[1]) and "Some One" not in json.dumps(_bvp[1]) and _bdwl._bv_date("13/40/2020") is None and _bdwl._bv_date("2/23/2022") == "2022-02-23",
           "  the screenshot parser on fixture text: both dashboard layouts, a status with '< 24 hrs', the edit-icon glyph before a row, the method words, the staff name dropped, the pager, an impossible date refused")
-    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 7917 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 164 and "Brazos Valley" in _dlhd["meta"]["series_note"]
+    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 9147 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 185 and "Brazos Valley" in _dlhd["meta"]["series_note"]
+          and "Lost Pines GCD's rows are year medians of the dated readings in the water-level file the District sent" in _dlhd["meta"]["series_note"]
+          and "Lost Pines's wells under the District's own ids, each reading's note kept only as the source class it names" in _dlhd["meta"]["retention"]
+          and sum(1 for w in _dlhd["wells"] if w["district"].startswith("Lost Pines")) == _dlhd["meta"]["sources"]["lpgcd_water_levels"]["wells"] == 1230
           and "Coastal Plains" in _dlhd["meta"]["series_note"] and "Clearwater" in _dlhd["meta"]["series_note"] and "monitors continuously" in _dlhd["meta"]["series_note"] and "Panola County GCD" in _dlhd["meta"]["series_note"] and "Southeast Texas GCD" in _dlhd["meta"]["series_note"]
           and "Post Oak Savannah GCD's rows are the one 2023 reading per well" in _dlhd["meta"]["series_note"] and "Post Oak Savannah's wells under the District's own ids" in _dlhd["meta"]["retention"]
           and "Sutton County UWCD's rows are year medians of the monthly depths" in _dlhd["meta"]["series_note"] and "Sutton County's wells under their state well numbers, the table's OWNER column never read" in _dlhd["meta"]["retention"]
           and "Sandy Land UWCD's rows are one winter reading a year" in _dlhd["meta"]["series_note"] and "Sandy Land's sheets print no name" in _dlhd["meta"]["retention"]
           and "Evergreen UWCD's rows are year medians of the monthly readings" in _dlhd["meta"]["series_note"] and "Evergreen's wells under the District's own IDs" in _dlhd["meta"]["retention"]
-          and "opaque keys" in _dlhd["meta"]["retention"] and "Clearwater" in _dlhd["meta"]["retention"] and "Panola County's wells under the District's own well ids" in _dlhd["meta"]["retention"] and "technician column dropped" in _dlhd["meta"]["retention"] and len(_dlhd["meta"]["districts"]) == 16,
-          f"  the levels store: 7,917 wells across sixteen districts (batch 34 adds Clearwater's 117, batch 35 its Lower Trinity table's 29, batch 36 Panola County's 26, batch 37 Southeast Texas's 54, batch 38 Post Oak Savannah's 403, batch 39 Sutton County's 30, batch 40 Sandy Land's 89, batch 41 Evergreen's 48), {_dlhd['meta']['readings']:,} year rows, 164 roll-ups (a one-year well joins none); the series note and retention name the new sources")
+          and "opaque keys" in _dlhd["meta"]["retention"] and "Clearwater" in _dlhd["meta"]["retention"] and "Panola County's wells under the District's own well ids" in _dlhd["meta"]["retention"] and "technician column dropped" in _dlhd["meta"]["retention"] and len(_dlhd["meta"]["districts"]) == 17,
+          f"  the levels store: 9,147 wells across seventeen districts (batch 34 adds Clearwater's 117, batch 35 its Lower Trinity table's 29, batch 36 Panola County's 26, batch 37 Southeast Texas's 54, batch 38 Post Oak Savannah's 403, batch 39 Sutton County's 30, batch 40 Sandy Land's 89, batch 41 Evergreen's 48, round 10 Lost Pines' 1,230 from the file it sent), {_dlhd['meta']['readings']:,} year rows, 185 roll-ups (a one-year well joins none); the series note and retention name the new sources")
     # Batch 22: Coastal Plains GCD's monitor-well report — the PDF its Well Data page links: monthly depths since 2005 with the report's positions.
     _cps = _dlhd["meta"]["sources"].get("cpgcd_monitor_wells") or {}
     _cpw = [w for w in _dlhd["wells"] if w["district"].startswith("Coastal Plains")]
@@ -11810,12 +11813,14 @@ if os.path.exists(_dlh):
     check(_dlv.nearest(_po1["lat"] + 0.005, _po1["lon"]) is None and (_dlv.nearest_single(_po1["lat"] + 0.005, _po1["lon"]) or {}).get("well", {}).get("key") == "posgcd-PO-000020"
           and _poc.startswith("; Post Oak Savannah GCD's own network well PO-000020 (Simsboro), 0.3 mi away, read depth to water 104.0 ft on 2023-03-29 (the District's reading by Electrical Line) — its only reading in the District's table, so no change is read at that well (district network read ")
           and _poc.endswith("). A reading is one measured depth on one day at that well — not the water table under this parcel, not a yield and not a pumping figure") and "across the District's" not in _poc and "rose" not in _poc and "fell" not in _poc
-          and _dlv.clause(_pob["posgcd-PO-006218"]["lat"], _pob["posgcd-PO-006218"]["lon"]).startswith("; Post Oak Savannah GCD's own network well PO-006218, 0.0 mi away, read depth to water 25.3 ft on 2023-04-04 (the District's reading by Electrical Line)")
+          and _dlv.single_clause(_pob["posgcd-PO-006218"]["lat"], _pob["posgcd-PO-006218"]["lon"]).startswith("; Post Oak Savannah GCD's own network well PO-006218, 0.0 mi away, read depth to water 25.3 ft on 2023-04-04 (the District's reading by Electrical Line)")
+          # round 10: Lost Pines' two-year well LP-001730 is 2.0 mi from PO-006218, so the line there reads it first (a well with two years within the radius comes before a single reading)
+          and _dlv.clause(_pob["posgcd-PO-006218"]["lat"], _pob["posgcd-PO-006218"]["lon"]).startswith("; Lost Pines GCD's own measured well LP-001730 (Queen City), 2.0 mi away, read depth to water 187.7 ft in 2023")
           and _dlv.clause(29.76, -95.37) == "" and _dlv.nearest_single(None, None) is None and _dlv.nearest_single("x", "y") is None and _dlv.single_clause(29.76, -95.37) == ""
           and _dlv._ident({"state_well_number": "5806301", "label": "x", "key": "cuwcd-1"}) == "5806301" and _dlv._ident({"state_well_number": None, "label": "the District's own well id PO-000020 (…)", "key": "posgcd-PO-000020"}) == "PO-000020" and _dlv._ident({"key": "bvgcd-abc123"}) == "abc123" and _dlv._ident({}) == "(unnumbered)"
           and {w["district"].split(" Groundwater")[0].split(" Underground")[0]: 0 for w in []} == {} and __import__("collections").Counter(w["district"].split(" Groundwater")[0].split(" Underground")[0] for w in _dlhd["wells"] if w.get("lat") is not None and sum(1 for x in w["series"] if x.get("depth_to_water_ft") is not None) == 1)
-          == {"Mid-East Texas": 4328, "Post Oak Savannah": 403, "Headwaters": 22, "Evergreen": 17, "Panhandle": 17, "Clearwater": 8, "High Plains": 7, "Hickory": 6, "Sandy Land": 2, "Panola County": 1},
-          "  the single-year path: a point 0.3 mi from PO-000020 finds no two-year well within 10 km and renders the District's one reading with its date and method, no change and no roll-up claimed; the TBD well without an aquifer; a Houston point, no coordinates or bad coordinates get nothing; the identifier rule; the positioned single-year wells the path can now reach, by district (batch 40 adds Sandy Land's wells measured in one winter only, batch 41 Evergreen's wells in one table only)")
+          == {"Mid-East Texas": 4328, "Lost Pines": 1079, "Post Oak Savannah": 403, "Headwaters": 22, "Evergreen": 17, "Panhandle": 17, "Clearwater": 8, "High Plains": 7, "Hickory": 6, "Sandy Land": 2, "Panola County": 1},
+          "  the single-year path: a point 0.3 mi from PO-000020 finds no two-year well within 10 km and renders the District's one reading with its date and method, no change and no roll-up claimed; the TBD well without an aquifer on the single-year path (the line there now reads Lost Pines' two-year well LP-001730, 2.0 mi away, which comes first); a Houston point, no coordinates or bad coordinates get nothing; the identifier rule; the positioned single-year wells the path can now reach, by district (batch 40 adds Sandy Land's wells measured in one winter only, batch 41 Evergreen's wells in one table only, round 10 Lost Pines' 1,079 wells read in one year only)")
     _pcs = _dlv.clause(32.232222, -94.473889)
     check(_pcs.startswith("; Panola County GCD's own one-year well 3553105, 0.0 mi away, read depth to water 24.2 ft in 2017 (the median of its 12 readings that year) — one year only, so no change is read at that well (district network read ")
           and "across the District's" not in _pcs and "A year's median is the middle of that well's readings that year, not a measurement on a named day — not the water table under this parcel, not a yield and not a pumping figure" in _pcs
@@ -12618,7 +12623,7 @@ if os.path.exists(_drq):
     # Round 7, step 64: what went is what the send logs record, and nothing else; each sent letter's copy as sent exists.
     import csv as _csv64                                                  # noqa: E402
     _sl64 = {}
-    for _lg64 in ("oil_set_reply_log.csv", "frac24_reply_log.csv"):
+    for _lg64 in ("oil_set_reply_log.csv", "frac24_reply_log.csv", "registers_reply_log.csv"):     # round 10, step 88: the third log
         with open(os.path.join(_REPO, "records_requests", "water", _lg64), encoding="utf-8", newline="") as _fh:
             for _r64 in _csv64.DictReader(_fh):
                 if _r64["sent"].strip():
@@ -12626,7 +12631,8 @@ if os.path.exists(_drq):
     check(_drm["requests"] == len(_drr) == len(_ask) and {r["district"] for r in _drr} == _ask
           and all(r["sent"] == _sl64.get(r["letter"], False) for r in _drr) and _drm["sent"] == sum(1 for r in _drr if r["sent"])
           and all(os.path.exists(os.path.join(_REPO, r["sent_copy"])) and r["reply_due"] for r in _drr if r["sent"])
-          and _drm["send_logs"] == ["records_requests/water/oil_set_reply_log.csv", "records_requests/water/frac24_reply_log.csv"],
+          and _drm["send_logs"] == ["records_requests/water/oil_set_reply_log.csv", "records_requests/water/frac24_reply_log.csv",
+                                    "records_requests/water/registers_reply_log.csv"],
           f"{_drm['requests']} letters, one per authority the locator could not read a record from; {_drm['sent']} sent, each as its "
           f"send log records, with its copy as sent and the reply's due date, and no other")
     import gzip as _gz

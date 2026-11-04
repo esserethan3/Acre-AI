@@ -3845,7 +3845,8 @@ A pull request into `main` runs the smoke job alone; the full job is for pushes 
 dispatches. The smoke job, tests run 41889797052, passed every step from 18:42 to 18:46 UTC. That included the golden
 check (136 rows as checked by hand, none with a store refreshed since, none different) and Pyright, its first run on a
 pull request (step 87, above). #38 merged with a merge commit, `938aad36`, at 18:48 UTC, and the session's branch
-restarted from it. The push that merged it started the full job on `main`, run 3229.
+restarted from it. The push that merged it ran the full job on `main`, run 3229, which passed every suite and
+Pyright (18:48 to 19:04 UTC).
 
 ## Still to do
 

@@ -126,7 +126,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_lcr.json` | FRESH | quarterly | source states | — | 2026-09-18 | 47 | 120 |
 | `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-11-01 | 3 | 14 |
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 47 | 120 |
-| `reservoir_history.json` | FRESH | daily | source states | — | 2026-11-02 | 2 | 30 |
+| `reservoir_history.json` | FRESH | daily | source states | — | 2026-11-04 | 0 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-11-01 | 3 | 7 |
 | `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-02 | 2 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-02 | 2 | 90 |
@@ -139,7 +139,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-11-02 | 2 | 90 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-11-01 | 3 | 120 |
 | `texnet_injection.json.gz` | FRESH | monthly: operators report each month's daily rows through the tool | observed | — | 2026-11-02 | 2 | 30 |
-| `twdb_recorder_wells.json.gz` | FRESH | hourly readings posted daily; TWDB approves readings later (status R → approved:final) | observed | — | 2026-11-02 | 2 | 30 |
+| `twdb_recorder_wells.json.gz` | FRESH | hourly readings posted daily; TWDB approves readings later (status R → approved:final) | observed | — | 2026-11-04 | 0 | 30 |
 | `uic_tests.json` | FRESH | the portal's copies are refreshed as the UIC section receives reports; both were updated in October 2026 | observed | — | 2026-11-02 | 2 | 90 |
 | `uic_wells.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year | observed | — | 2026-11-02 | 2 | 90 |
 | `usgs_aquifer_codes.json` | FRESH | a code list; changes rarely | observed | — | 2026-09-16 | 49 | 365 |

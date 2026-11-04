@@ -2356,6 +2356,50 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     for word as before.
   - The request queue (`district_request_queue.json`) is regenerated from the logs. Of the 33 district requests, 9 are
     answered, Irion County WCD's is acknowledged only, and 23 have had no reply; TCEQ's is acknowledged.
+- *The check-in of 2026-11-04:* three offices wrote, one late on 11-03 and two on 11-04. One answer asks a question and
+  one comes with an invoice. Two replies are drafted in the offices' own threads for Ethan; nothing was sent.
+  - *How the mail was read:* each of the 34 request threads by its Gmail id, and the two replies that came in new
+    threads (Colorado County GCD's and TCEQ's PIR); then the recipients' domains, four to a search, from 11-03 on,
+    which found no thread beyond those. No new bounce: Llano Estacado's two are the ones of 2026-11-01.
+  - *Irion County WCD* (`oil_set` n=7, `clarification`, 11-03 at 21:50 UTC, after its acknowledgement): "The Irion
+    County Water Conservation District does not have any existing rule, order, resolution, or written policy
+    pertaining specifically to water wells supplying water for hydraulic fracturing." It pointed to its rules on its
+    site, and added that "The District has issued production permits for industrial use, which includes off-lease oil
+    and gas use for hydraulic fracturing", asking whether the request is for copies of those. A reply asking for them,
+    as the District keeps them, is drafted. Both sentences are the first entry in its block's `responses:`, and frac
+    water stays SILENT in its rules.
+  - *Jeff Davis County UWCD* (`frac24` n=19, `records`, 11-04): its list of all production wells, its production
+    meter-reading workbooks for 2021 to 2025, and "The district does not have any fracking wells", now the first entry
+    in its block's `responses:`.
+    - *An invoice for $36.00* came with it: two hours at $15.00 and a 20% overhead charge of $6.00, dated 2026-11-04,
+      payable by check to the Jeff Davis County Underground Water Conservation District, P.O. Box 1203, Fort Davis,
+      Texas 79734. It names no due date. Paying is Ethan's, so nothing is drafted.
+    - The well list: 59 production wells, 13 marked not active, with the date each term starts; no volume, use,
+      county or aquifer.
+    - The workbooks are the District's billing sheets, a row per meter with gallons, acre-feet and the bill, and a
+      total at each sheet's foot: 1,455.46 acre-feet billed for 2021, 1,653.35 for 2022, 1,567.70 for 2023, 1,634.50
+      for 2024 and 1,347.36 for 2025. Within a sheet the gallons and the acre-feet don't always agree row by row, so
+      these are the District's own totals as billed.
+  - *Neches and Trinity Valleys GCD* (`frac24` n=26, `partial`, 11-04): its register of operating permits issued and its
+    production workbooks for 2022 to 2026, sent as "the responsive information".
+    - The register: 610 permits, issued from 2019 and expiring from 2024 to 2031 (14 before 11-04), 73,466.0
+      acre-feet a year in all. That is the sheet's own total at its foot and the sum of its rows, whose gallons and
+      acre-feet agree. It gives no use, county or aquifer.
+    - The production workbooks: a row per well with its quarters and its year, and a totals row. They report
+      7,950,243,298 gallons produced in 2022 (24,398.4 acre-feet), 7,489,199,423 in 2023 (22,983.5), 7,345,001,012
+      in 2024 (22,541.0), 7,469,956,709 in 2025 (22,924.5) and 5,703,482,638 in 2026's first three quarters
+      (17,503.3). The same rows total what the wells are permitted: 16,465,960,000 gallons in 2022 (50,532.2
+      acre-feet) and 17,534,190,000 in 2026 (53,810.5).
+    - It said nothing of records on frac-supply wells, so a two-line question is drafted in its thread.
+  - *Nothing of these records is imported.* The register importer (REPLIES.md, section 3) reads a header in the first
+    row and counts every row that has a volume. Neches and Trinity Valleys' register puts a title above its header and
+    its total at the foot, which the importer would count as a 611th permit; Jeff Davis's list carries no volume. The
+    two districts' production and billing sheets fit neither of its routes. All thirteen files are hashed in
+    `reply_attachments.csv` and held in the git-ignored `replies/`; the figures above are the workbooks' own; the
+    readers are in "Still to do".
+  - No golden parcel lies in any of the three districts: the seven supply-well rows that read the rules file went stale
+    by its hash and render word for word as before, and were written again. The request queue is regenerated from the
+    logs. Of the 33 district requests, 12 are answered and 21 have had no reply; TCEQ's is acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2418,6 +2462,14 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   Tuesday's merge needed its rebuild. A second earthquake run (36, id 41690022897) followed at 18:02 for the merge's
   re-read ("Weekly refresh merges", 2026-11-03). GitHub's schedules ran hours late that day: the tests workflow's
   nightly run, due at 09:23, started at 17:10.
+- *2026-11-04:* GitHub ran both of 11-03's slots late: the 11:17 earthquake slot at 18:27 UTC (run 37, 7 h 10 min
+  late), which updated #8, and the 14:53 tceq slot at 20:40 (run 38, 5 h 47 min late), which opened #37 (run 35 had
+  rebuilt it at 17:52 as well). The 11:17 earthquake slot of 11-04 had no run when the check-in looked (17:48); the
+  check-in dispatched it on `main` at 17:48 as run 39 (id 41880718734), which finished at 17:51 and updated #8. No
+  other slot falls between 11:47 on 11-03 and 11:47 on 11-04 (the 13:43 levels slot of the 4th is tomorrow's to look
+  at). The tests workflow's nightly run, due at 09:23, started at 17:21. `water_freshness.py --check --as-of
+  2026-11-11` finds nothing STALE: drought, the reservoirs and the two gauge-conditions stores fall due, and Friday's
+  conditions run (11-06) refreshes them.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3270,6 +3322,8 @@ record cites by hash is on `main`.
 - *Confirmed 2026-11-03:* the push that merged the fix (#34) ran the full suites (run 3222, id 41518041527, 20:18 to
   20:34 UTC on 11-02), and every suite and Pyright passed. The first nightly run (run 3223, id 41681560904), due at
   09:23 UTC, started at 17:10, 7 h 47 min late, and passed every suite and Pyright (17:10 to 17:38). Step 79 is done.
+- *2026-11-04:* the nightly run (run 3227, id 41876890046) started at 17:21, 7 h 58 min late, and passed every suite
+  and Pyright (17:21 to 17:47), on `3faf9a34`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -3483,6 +3537,306 @@ first bracs run failed where the ETL suite had: the BRACS builder names a local 
 of the position helper read that name before it was set. It imports the helper as `keep_place` now, and the second run
 passed. The six passes are kept, so `checks.sh` before this round's push ran none of them again.
 
+## Round 10: the plan's decisions (approved 2026-11-02, run from 2026-11-04)
+
+The round-10 plan (`oilfield-water-next-steps-10`) keeps rounds 5 to 9's approvals and adds:
+- **The earthquake store's read time:** the reader sets aside events ComCat updated after it (step 85).
+- **TCEQ's public water system status codes:** find their meaning in TCEQ's documentation, else draft a question for Ethan
+  to send, and rebuild before 2027-03-17 (step 86).
+- **Prairielands GCD:** keep the register of 2026-09-22 and write to the District with the other letters (steps 86 and 88).
+- **The remaining permit-register letters:** send them, skipping any district whose register is read from a public source
+  or that has answered. Ethan, or a session he is present in, sends (step 88).
+- **The two water drafts (Southeast Texas GCD, North Texas GCD):** send them on the same terms (step 88).
+- **Lost Pines' water levels:** a district store, dated and sourced, with no names (step 88).
+- **Pyright on pull requests into main**, data-only refresh pull requests still skipping (step 87).
+- **`refresh.sh`'s two old-branch lines:** fix them, and let the full parity run go (step 86).
+- *Unchanged:* the deed quotes and orders, paying any bill, Martin County and the title tracer stay Ethan's.
+
+## Round 10, step 84: Tuesday's check-in (done on 2026-11-03)
+
+The plan's step 84 is the check-in of 2026-11-03, recorded in its own entries:
+- run 3222 and the first nightly run (3223) under step 79 (item 5);
+- #20 merged with its documents note, and #8 merged on run 36's store re-read within a minute ("Weekly refresh merges",
+  2026-11-03);
+- the Tuesday merge itself (#8, #20 and #35, through #36 into `main`);
+- the mail (step 55's section, "The check-in of 2026-11-03").
+
+#8 stayed open after that merge: GitHub's late run 37 (18:27 UTC) replaced its head, so it carries a store not yet re-read.
+It goes with the next Tuesday batch (2026-11-10), read under step 85's rule.
+
+## Round 10, step 85: the earthquake store's read time (2026-11-04)
+
+**Why.** ComCat posts an event minutes to hours after its origin, and revises old events long after. A probe of ComCat's
+`updatedafter` on 2026-11-04 found seven events within 110 km of Stanton updated in the two days before. One was a
+2025 event (origin 2025-05-02) whose record was updated at 22:46 UTC on 2026-11-03, hours after run 36's store was read.
+A re-read of a row against ComCat as it is now therefore met events the store could not have held. Under the merge rule
+that held #8 back twice (Orla on 11-02, Stanton on 11-03).
+
+**The store** (`build_seismicity.py`) now records in its meta:
+- `read_at`: when its first window was asked for, in UTC to the second;
+- `read_ended`: when its last window was read.
+
+An event ComCat updated at or after `read_at` may be missing from the store, or held in an older form than ComCat's record
+now. The store's `retrieved` date is `read_at`'s day in UTC.
+
+**The reader** (`platform/qa/seismicity_check.py`) reads each row as of the store's read. After its two usual queries
+(within 25 km, and M3 or more within 100 km), it asks ComCat for every event within 110 km updated since `read_at`,
+deleted ones included (`updatedafter`, `includedeleted`, held to ComCat's own count like the others). Then:
+- an event not updated since the read is counted as ComCat gives it now: nothing has changed it since;
+- an event updated since that the store lacks is set aside. It was posted after the read, or (ComCat's record can't tell
+  the two apart) revised then while the store missed it;
+- an event updated since that the store holds is counted as the store holds it. That copy is the only record of what
+  ComCat said at the read. It is listed beside ComCat's record now, as revised, deleted or unchanged.
+
+Every event set aside or taken as held is listed under `after_read` in the reader's output, never counted as a difference.
+A store without `read_at` (built before round 10), or a row rendered from a store read on another day, is read as ComCat is
+now and says so (`read_at`: null). The reader also checks the disposal-well screen's earthquake clause (the count within
+25 km and the largest) the same way, since that row reads the same store.
+
+**The golden check and the merge rule** read it the same way:
+- the re-read of stale earthquake rows is this reader, run whenever. The rule to re-read "within a minute of the build"
+  is retired;
+- the merge rule takes the reader's result as it stands: a row that agrees as of the read merges, and what `after_read`
+  lists goes in the batch's entry as a note;
+- `platform/qa/README.md` says so, and the daily check-in's procedure was changed to match.
+
+**Shown by a test and a live run.**
+- `seismicity_check.py --self-test`, now in `checks.sh`, runs the split on made-up events:
+  - a late posting, a revision and a deletion after the read leave a row that was right at its read agreeing;
+  - an event the store missed before the read still differs;
+  - without a read time, the late posting differs, as at Stanton on 2026-11-03.
+- Live, 2026-11-04: a store built here (not committed) was read from 15:44:51 to 15:45:28 UTC, 42,672 events. The rows
+  were rendered from it on a copy of the golden file, and the reader at 15:46 found 14 of 14 rows agreeing (eight
+  seismicity rows and six screen clauses), none listed.
+- The first committed store with a read time comes with the next earthquake refresh, which runs on `main`'s builder.
+
+## Round 10, step 86: two blocked stores, and refresh.sh (2026-11-04)
+
+**TCEQ's public water system status codes: a question drafted for Ethan.**
+- *What the layer says:* nothing. Its `OPSTAT` field carries no domain or description, and TCEQ's metadata for the same
+  layers (as HARC mirrors it) defines it only as "Operational Status. Unique code defining the use status of every water
+  source."
+- *What TCEQ's other material says:*
+  - The Drinking Water Watch glossary (a 12-page PDF of 2021-12-14, sha256 `e6af1a863bfd8a06…`) shows a facility's
+    "Status/Reason" and "Availability" columns without defining the codes. It names PDWS@tceq.texas.gov for questions.
+  - Drinking Water Watch has since been decommissioned in favour of the Drinking Water Viewer (`dwv.tceq.texas.gov`).
+    The viewer's facility search lists status as Active (A), Inactive (I) and Proposed (P), the list it uses for water
+    systems, and availability as Emergency, Interim, Other, Permanent and Seasonal.
+  - The viewer's data service was not read.
+- *So:* A, I and P probably mean active, inactive and proposed, but nothing ties the map layer's field to the viewer's
+  status, and the old codes (O, P, A, E, C, T, D) were never documented either.
+- *Today's counts:* Wells A 14,287, I 11,331, P 452 and 64 blank (26,134); Surface Intakes A 446 and I 115 (561).
+- *The question:* asks what A, I, P and a blank mean now, and what the old codes meant. It is a Gmail draft to
+  PDWS@tceq.texas.gov (`r-538247264614640473`) for Ethan to send; its text and the reasoning are in
+  `records_requests/water/tceq_pws_status_codes_question.txt`. Sent at his word on 2026-11-04, 18:16 UTC (Gmail
+  `1a1a7c6ef0897a3f`), naming the map service in words (step 88, "Sent on 2026-11-04").
+- *Until it is answered:* the stores of 2026-09-18 stand, and `build_pws_sources.py` still refuses unknown codes. The
+  rebuild, with the readers' glosses, follows the answer, before 2027-03-17.
+- *Not read:* a "drinking water operational status codes" sheet on a General Land Office test host turned up in the
+  search. It is not TCEQ's, and the proxy answered 502; it was not tried again.
+
+**Prairielands GCD.** The register of 2026-09-22 is kept. The plan's reason holds only in part. What answers "Token
+Required" is a consultant's 105-point subset on ArcGIS Online; the District's own register on Halff's server, 3,482
+wells when read, still answers. Its letter (step 88) is narrowed to what neither layer carries: permitted volumes and
+production.
+
+**`refresh.sh`'s two lines.**
+- Its default base, run by hand without `WORKING_BRANCH`, is `main`, as the workflow sets it.
+- Its pull request body now says the diff is data and Markdown and starts no tests run, and that the stores reach `main`
+  with the Tuesday batch, whose merge runs the full suites.
+- The workflow's comment on how a refresh's stores reach CI says the same.
+- `platform/qa/driver_cases.sh` relied on the old default, so its stand-in base branch is `main` too. All ten cases pass.
+- *The full parity run:* the change reaches every source, so `parity_changed.py` ran all 19 (below, "Parity").
+
+## Round 10, step 87: Pyright before the merge (2026-11-04)
+
+- The type check's file list lives once, in `platform/pyright.sh` (45 files, `pyrightconfig.json`'s settings). Four
+  callers run it:
+  - `tests.yml`'s full job, on pushes to `main`, nightly and on demand;
+  - its smoke job, on every pull request into `main` whose diff touches code (new);
+  - `sh platform/checks.sh --pyright`;
+  - the launch check.
+- Until now the full job ran Pyright only on pushes to `main`, which is how the lens's type error from `dc2ab711` reached
+  `main` unseen (round 9, run 3219).
+- A refresh pull request, data and Markdown alone, starts no run and so no type check.
+- Run here: 0 errors, 5 warnings (unresolved optional imports).
+- *A type error fails it.* On a copy of the commit's Python files, a function planted in `platform/portal/app.py` that
+  returns a string where it declares `int` made `pyright.sh` report 1 error and exit 1, which fails the smoke job's step
+  and so the pull request. The copy without it: 0 errors, exit 0.
+- The first pull request to run it is this round's (below).
+
+## Round 10, step 88: letters, replies and Lost Pines (2026-11-04)
+
+**The two water drafts.**
+- *Southeast Texas GCD:* overtaken. Ethan answered the office's question himself on 2026-11-02 (23:20 UTC), and on 11-03
+  it wrote that the three documents of 11-02 "are all of the docs we have related to your request". Nothing is left to
+  send.
+- *North Texas GCD:* Ethan sent the details on 11-02. On 11-03 the office asked for them on its own form. The form is
+  filled, and the reply drafted in its thread (with a note to attach the PDF) was still unsent on 11-04.
+- Both drafts were checked in Gmail on 11-04. The other three replies drafted on 11-03 (Colorado County, High Plains,
+  South Plains) also wait for Ethan.
+
+**Southeast Texas GCD's whole reply, in its block.**
+- A block's `responses:` can now list the `documents` an office sent. Each is named as sent, rests on its sha256 in
+  `reply_attachments.csv`, and keeps only the question it asks of such a well.
+- The block carries both messages:
+  - the answer of 11-02, "the only documents that apply to the governing of the wells used for fracking are attached",
+    with its three documents;
+  - the answer of 11-03, after Ethan's clarification.
+- The three documents:
+  - its exempt well registration form (February 2026), whose section for oil and gas companies asks "Will well be used
+    for Fracking?";
+  - its rules as amended November 9, 2023 (a copy whose hash differs from the one read by hand, not re-read);
+  - Chapter 36 of the Water Code.
+- The clause names them and quotes the form's question. Frac water stays SILENT in the rules, since a registration form
+  is not a permit.
+- The ETL suite holds both:
+  - every document an office sent rests on a logged attachment;
+  - the clause reads as above.
+- No golden parcel lies in the District. The seven supply-well rows that read the rules file went stale by its hash and
+  render word for word as before; `goldenparcels.py --write`, then `--check`: 136 rows, none stale.
+
+**The permit-register letters: 36 ready, waiting for Ethan's word.**
+- *Where they are:* `records_requests/water/to_send/2026-11-04/` holds each as it would go (n 35 to 70), with a README
+  naming every recipient, the address's source and the letter's readiness.
+- *Their log:* `registers_reply_log.csv` is ready, its sent dates empty. It is wired into:
+  - `prepare_district_requests.py`, so a row counts once its sent date is filled;
+  - `log_reply.py --log registers`.
+- *Who:* round 6's count left 43 of the 64 drafted letters unsent.
+  - Skipped, register held (8): Brush Country, Fort Bend Subsidence, Gonzales County, Harris-Galveston Subsidence,
+    Hickory, Middle Trinity, Rusk County and Starr County. Each one's well register is read from its public layer.
+  - Answered: none. Gmail holds no earlier thread with any of the 36, searched by each one's domain or address.
+  - Added: Prairielands GCD, hand-prepared from the template's narrowed form.
+  - As prepared: 16 ready, 3 narrowed, 4 without a website (TCEQ's list is the route), and 13 whose site refused or did
+    not answer the reader in September. The queue's rule is that a person opens those once before sending; the letters
+    ask for copies even where records are posted.
+- *The texts:* each carries the three changes the 10-31 letters carried:
+  - copies of the records themselves, even where posted;
+  - delivery as e-mail attachments;
+  - the sign-off filled in.
+  None carries the frac-water item, since those districts were asked on 10-31.
+- *Addresses:*
+  - The sources are TCEQ's GCD contact list of 2026-06-12 (sha256 `153be4a7c670e2f4…`) and the districts' own sites,
+    which were read for a general address where TCEQ's list gives a named person's.
+  - Where only a named staff mailbox is published, the folder records only its domain. The full addresses stay outside
+    the repository until the send.
+  - San Patricio County GCD's own address is used, since TCEQ's list gives Live Oak UWCD's for it.
+  - Medina County GCD's two general-manager addresses are To and Cc.
+  - Garza County UWCD and Wes-Tex GCD are reached at county mailboxes, not the county clerks the deed-records campaign
+    wrote to.
+  - Red Sands GCD's listed contact is a mailbox at a law firm.
+- *Sending:* nothing is sent. Once Ethan says so, each goes and is logged, and `pia_due.py --log` fills the due dates.
+
+**Sent on 2026-11-04, at Ethan's word.** In the session that afternoon, Ethan wrote "send whatever needs to be sent".
+What went, from his Gmail, by Claude Code:
+- *The 36 permit-register letters,* 18:18 to 18:22 UTC. Gmail held no earlier thread with any of the 36, searched by
+  each one's address just before sending, and none bounced.
+  - Each copy as sent, with its Gmail message id, is in `records_requests/water/sent/2026-11-04/`; the README there has
+    every id.
+  - Each row of `registers_reply_log.csv` has its sent date, its id and its due date. `pia_due.py` gives 2026-11-19:
+    ten business days, with Veterans Day not counted. The district letters say they were sent, and the request queue
+    counts 56 of its 64 letters sent (Prairielands', hand-prepared, is outside it).
+  - Two texts were tidied first, without changing what they ask for:
+    - Blanco-Pedernales's read "no copy is needed: nothing: the well database's data route redirects to a login". It
+      now says plainly that the viewer could not be read, and asks for the database export.
+    - Prairielands' named its map page's address. The Gmail tool sends a link as a Google redirect, so the letter names
+      the page in words.
+- *TCEQ's question on the PWS status codes* (step 86), 18:16 UTC, Gmail `1a1a7c6ef0897a3f`. Its draft held the map
+  service's address as a Google redirect link, which the tool wrote back however the body was given. So the question
+  names the service in words: "the REST service Public/PWS/MapServer on TCEQ's gisweb server".
+- *Five replies,* each in its office's thread:
+  - Colorado County GCD (frac24 n=15): yes to its permit sheets for the years it has them, as they are.
+  - High Plains UWCD No. 1 (n=18): its answers complete the request, and no call is needed.
+  - South Plains UWCD (n=31): whether its answer covers the permit list and the reported production too.
+  - Irion County WCD (oil_set n=7): yes to copies of the industrial-use permits it named.
+  - Neches and Trinity Valleys GCD (frac24 n=26): whether it holds any record on frac-supply wells.
+  Each is noted in its log with its Gmail id.
+- *Not sent:*
+  - North Texas GCD's reply of 11-03. It needs the filled form attached, and the Gmail tool takes an attachment only as
+    its full contents, about 150,000 characters of encoding that one wrong character would spoil. The draft stays for
+    Ethan, with its note to attach the PDF he has.
+  - An older draft of Ethan's to a personal address (2026-10-28) that is not part of this work, left as it was.
+  - Kinney County GCD's hand-written request, which round 10 keeps unsent.
+  - No deed-records draft was pending. The county clerks' campaign stays in its quoting phase.
+
+**Lost Pines' water levels, a district store.**
+- *The source:* `build_district_water_levels.py --only lpgcd` reads `LPGCD_Water_Levels.csv` from the District's reply
+  zip (frac24 n=23). The zip stays outside git, and is read only when its sha256 is the logged one. A checkout without it
+  carries the committed rows.
+- *What is kept:* every dated reading, with the source its note names as a class:
+  - the District's own measurement, TWDB's, a well owner's, a water supply corporation's, a monitoring vendor's or a
+    driller's report;
+  - the note's own words are dropped, and so is the legacy well id, except its TWDB grid quadrangle.
+- *The counts:*
+  - The file's 6,303 rows give 4,742 readings at 1,230 wells, 1939–2026, in Bastrop, Burleson, Lee and Williamson.
+  - 34 placeholder dates of 1900-01-01 are dropped, and 1,519 same-day repeats; 8 same-day conflicts keep the first.
+  - 151 wells have two or more years. 3,585 readings name no source.
+- *Every other district's rows are unchanged.* An `--only` rebuild now leaves the store's read date as the other sources'
+  (2026-09-22) and records the rebuilt source under `rebuilt_alone`.
+- *The district water-level line* reads it as field readings: "Lost Pines GCD's own measured well LP-…, … (the
+  District's own file, received 2026-11-02)", with the wording that the readings come from the District's own, TWDB's,
+  well owners' and others' measurements.
+- *The registered-wells list* in the same reply is left alone, since the public layer is newer.
+- *The gap inventory's district water-level row* reads 9,074 wells (7,844 before) in the same 57 counties.
+
+**Derived files: the coverage comes before the gap inventory.** `build_water_gaps.py` reads `county_coverage.json`. So
+the order after a store changes is:
+1. the county coverage;
+2. the gap inventory;
+3. the freshness page.
+
+Gaps first, as the merge procedure said, leaves the inventory a build behind; it did so here until it was run again. The
+check-in's procedure now says coverage, gaps, freshness. A second pass of gaps and freshness changes nothing.
+
+**The replies (step 65)** are read by the daily check-in, as before. Follow-ups are drafted from 2026-11-18.
+
+**Kinney County GCD's** hand-written request for its monitor-well readings (2026-09-23) is also unsent. It is not on
+round 10's list, so it stays as it is.
+
+## Round 10: parity, checks and the pull request (2026-11-04)
+
+**Parity.** Step 86's change to `refresh.sh` reaches every source, so `parity_changed.py` ran all 19 before the push,
+each as GitHub's runner runs it: a fresh cone-mode worktree of a commit of the working tree, no git-ignored file, a
+virtualenv of `requirements.txt` alone, and strace.
+- The first run (from 16:14 UTC, on `cde553d1`) passed 18 sources. At 18:14 the session's two-hour limit on a
+  background command stopped it during twdb.
+- Run again at 18:15 (on `a382748e`), it skipped the 18 kept passes and passed twdb in 640 s.
+- Neither commit differs from `b9b63a66` in a builder, the driver or the requirements: only in records, data, the
+  golden file and the ETL suite.
+
+| Source | Result | Minutes | Inputs held here, not on the runner (declared optional) |
+|---|---|---:|---|
+| bracs | pass | 4.3 | the GWDB wells table |
+| climate | pass | 12.1 | the GWDB wells table |
+| conditions | pass | 1.3 | the GWDB wells table |
+| earthquakes | pass | 1.6 | the GWDB wells table, `data/water/raw` |
+| epa | pass | 1.0 | the GWDB wells table, `data/water/raw` |
+| gwdb | pass | 2.4 | `data/water/raw` |
+| levels | pass | 19.7 | the GWDB wells table |
+| npdes | pass | 1.3 | the GWDB wells table |
+| plan-reviews | pass | 7.0 | the GWDB wells table |
+| pws | pass | 0.9 | the GWDB wells table |
+| rrc | pass | 12.6 | the GWDB wells table |
+| rulebooks | pass | 1.4 | the GWDB wells table, `data/water/raw` |
+| sdr | pass | 20.4 | the GWDB wells table, `data/water/raw` |
+| sra | pass | 1.1 | the GWDB wells table |
+| swp | pass | 1.2 | the GWDB wells table |
+| tceq | pass | 12.1 | the GWDB wells table |
+| tceq-quality | pass | 1.0 | the GWDB wells table |
+| texnet | pass | 3.5 | the GWDB wells table, `data/water/raw` |
+| twdb | pass | 10.7 | the GWDB wells table |
+
+19 sources, 115.4 minutes in all.
+
+No source started a program the runner lacks (tceq's `pdftotext` is on it), and strace found nothing read that the
+inputs record doesn't name. No required input was missing, and nothing untracked was read. The 19 passes are kept, so
+`checks.sh` before the push ran none of them again.
+
+**Checks.** `checks.sh` passed before the push. Run while parity, the ETL suite and the other suites shared the
+machine's four cores, the land records suite failed four of its five OCR checks on time: tesseract gets 120 s a page,
+and the pages took longer ("not read: the page took longer than the reader allows"). Run alone, the suite passed in
+3 s, all five OCR checks among them, and nothing heavy ran beside `checks.sh`.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -3510,20 +3864,27 @@ passed. The six passes are kept, so `checks.sh` before this round's push ran non
   first Tuesday merge (2026-11-03). TexNet's window is
   settled (round 8, step 72, above). Every refresh records its inputs and fails on a missing one since round 8, step 75
   (above), and the GWDB tables reach the runner through the workflow's cache (#29).
-- **Two lines that still name the old working branch:** `platform/refresh.sh`'s default base when it runs locally
-  without `WORKING_BRANCH`, and the sentence its pull request body ends with ("Merging this into the working branch
-  starts the smoke job on that branch's own pull request"). Both change with the next change to `refresh.sh`, which
-  reaches every source's runner-parity run (round 9, step 82).
-- **The seismicity reader and a same-day re-read:** it counts ComCat's events to the end of a row's read day, so an
-  event ComCat posts after a store's read, the same day, reads as a difference (Orla's row, 2026-11-02). If the store
-  recorded its read time, the reader could set aside the events ComCat updated after it; until then such a row is held
-  back and re-read with the next run. On 2026-11-03 the first re-read of #8 differed again, at Stanton, by an M2.3 that
-  ComCat posted at 17:56:12 UTC while run 34 was reading; a second run, re-read within a minute of its build, agreed at
-  all eight parcels. Each Tuesday merge can meet the same until the store records its read time.
-- **What two districts sent, not yet in a store:** Southeast Texas GCD's answer is its exempt well registration form,
-  and the clause can quote an office's words but cannot yet name a document it sends; Colorado County GCD's own summary
-  of permitted and produced acre-feet has no import route (the check-in of 2026-11-03, step 55's section). Both wait
-  for a plan round.
+- **Two lines that still named the old working branch:** fixed in round 10, step 86 (above).
+- **The seismicity reader and a same-day re-read:** settled in round 10, step 85 (above). The store records its read
+  time, and the reader sets aside, and lists, every event ComCat updated after it. The first committed store with a
+  read time comes with the next earthquake refresh; #8 goes with the Tuesday batch of 2026-11-10.
+- **What two districts sent:** Southeast Texas GCD's whole reply, its exempt well registration form named and its
+  question quoted, is in its block since round 10, step 88. Colorado County GCD's own summary of permitted and
+  produced acre-feet still has no import route; that waits for a plan round.
+- **What three more sent (the check-in of 2026-11-04, step 55):** Neches and Trinity Valleys GCD's register needs the
+  importer to take a header below a title and to keep a sheet's own foot total apart from its permits; its production
+  workbooks and Jeff Davis County UWCD's billing sheets, a district's own production by well, have no route, like
+  Colorado County's summary. All are held in `replies/`; a plan round decides.
+- **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
+  The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
+- **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):
+  - the 36 permit-register letters, now in `records_requests/water/sent/2026-11-04/`, every reply due 2026-11-19, so
+    their follow-ups are drafted from 2026-11-20;
+  - TCEQ's question on its public water system status codes (step 86); the rebuild follows the answer, before
+    2027-03-17;
+  - the replies to Colorado County, High Plains, South Plains, Irion County and Neches and Trinity Valleys.
+  - Still Ethan's: North Texas GCD's reply, with the filled form attached (the Gmail tool can't attach a local file
+    safely). Kinney County GCD's hand-written request stays unsent; it is not on round 10's list.
 - **Distances on the ellipsoid**: done in round 7, step 62 (above). The sources' eight digits are kept in the FracFocus
   and RRC wellbore stores since round 8, step 73, and in every water point store a ring or a nearest distance is
   measured on since round 9, step 80 (above), which lists the stores still on fewer decimals with the reason for each.
@@ -3695,3 +4056,6 @@ the 8 produced-water-permit rows (#20), and 7 supply-well rows stale by the rule
 gauge-conditions stores fall due, and Friday's conditions run refreshes them.
 
 **Checks:** `checks.sh` passed before the push.
+
+**Main's suites on the merge (confirmed 2026-11-04).** The push that merged #36 (`3faf9a34`, 19:08 UTC) ran the full
+suites on `main` (run 3226, id 41700460985, 19:08 to 19:26), and every suite and Pyright passed.

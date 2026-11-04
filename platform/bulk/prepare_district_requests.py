@@ -86,7 +86,8 @@ FRAC_ASK = ("the District's existing records that govern a water well supplying 
 OUT_DIR = os.path.join(ROOT, "records_requests", "water", "districts")
 OUT = os.path.join(W, "district_request_queue.json")
 REQ = os.path.join(ROOT, "records_requests", "water")
-SEND_LOGS = (os.path.join(REQ, "oil_set_reply_log.csv"), os.path.join(REQ, "frac24_reply_log.csv"))   # round 7, step 64
+SEND_LOGS = (os.path.join(REQ, "oil_set_reply_log.csv"), os.path.join(REQ, "frac24_reply_log.csv"),   # round 7, step 64
+             os.path.join(REQ, "registers_reply_log.csv"))   # round 10, step 88: a row counts once its sent date is filled
 TCEQ_CONTACTS = "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf"
 ASK_FINDINGS = ("REACHED_NO_PERMIT_RECORD", "SITE_REFUSED", "SITE_UNREACHABLE", "NO_WEBSITE", "DATABASE_APP_ONLY")
 

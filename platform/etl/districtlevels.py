@@ -193,7 +193,7 @@ def _short(dist: str) -> str:
             else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
             else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
             else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola")
-            else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else "Sandy Land UWCD" if dist.startswith("Sandy Land") else "Evergreen UWCD" if dist.startswith("Evergreen") else dist)
+            else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else "Sandy Land UWCD" if dist.startswith("Sandy Land") else "Evergreen UWCD" if dist.startswith("Evergreen") else "Lost Pines GCD" if dist.startswith("Lost Pines") else dist)
 
 
 def _ident(w: dict) -> str:
@@ -235,7 +235,8 @@ def single_clause(lat, lon) -> str:
     if r and r["wells"] >= 3 and not county_rollups(dist, w.get("county")):
         out += (f"; across the District's {r['wells']} {(r['aquifer'] + ' ') if r['aquifer'] and r['aquifer'] != 'not stated' else 'monitor '}wells in {r['county']} County with two or more years the median change {r['span']} "
                 f"is {'+' if r['median_change_in_depth_to_water_ft'] > 0 else ''}{r['median_change_in_depth_to_water_ft']:.1f} ft of depth to water ({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
-    out += (f" (district network read {meta().get('retrieved')}). "
+    sent = w.get("received_on")
+    out += ((f" (the District's own file, received {sent}). " if sent else f" (district network read {meta().get('retrieved')}). ")
             + ("A reading is one measured depth on one day at that well" if n_read == 1 else "A year's median is the middle of that well's readings that year, not a measurement on a named day")
             + " — not the water table under this parcel, not a yield and not a pumping figure")
     return out
@@ -252,7 +253,7 @@ def clause(lat, lon) -> str:
              else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
              else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
              else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola")
-             else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else "Sandy Land UWCD" if dist.startswith("Sandy Land") else "Evergreen UWCD" if dist.startswith("Evergreen") else dist)
+             else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else "Sandy Land UWCD" if dist.startswith("Sandy Land") else "Evergreen UWCD" if dist.startswith("Evergreen") else "Lost Pines GCD" if dist.startswith("Lost Pines") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]
@@ -301,7 +302,8 @@ def clause(lat, lon) -> str:
         out += (f"; across the District's {r['wells']} {(r['aquifer'] + ' ') if r['aquifer'] else 'monitor '}wells in {r['county']} County the median change {r['span']} "
                 f"is {'+' if r['median_change_in_depth_to_water_ft'] > 0 else ''}{r['median_change_in_depth_to_water_ft']:.1f} ft of depth to water "
                 f"({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
-    out += (f" (district network read {meta().get('retrieved')}). "
+    sent = w.get("received_on")      # a district's own file sent in answer to a records request (Lost Pines, round 10, step 88)
+    out += ((f" (the District's own file, received {sent}). " if sent else f" (district network read {meta().get('retrieved')}). ")
             + ("A year's median is the middle of the depths to water the District's annual report tabulates for that well (its quarterly measurements and, at the wells it or TWDB monitors continuously, daily rows), not a measurement on a named day — " if quarterly
                else "A year's median is the middle of that well's spring and fall static levels as the District's annual report prints them (depth below land surface from the measuring point and its height), not a measurement on a named day — " if seasonal
                else "A year's median is the middle of that well's monthly depths to water as the table in the District's annual report prints them (feet below ground level, the months it could not read left blank or marked), not a measurement on a named day — " if table_monthly
@@ -309,6 +311,7 @@ def clause(lat, lon) -> str:
                else "A year's median is the middle of that well's monthly depths to water as the District's report prints them, not a measurement on a named day — " if monthly and w.get("altitude_ft") is None
                else "A year's median is the middle of that well's monthly static levels as the District's sheet prints them (depth from the sheet's surface elevation), not a measurement on a named day — " if monthly
                else "A year's median is the middle of that well's telemetered readings, not a measurement on a named day — " if telemetry
+               else "A reading is one measured depth on one day at that well, from the District's own, TWDB's, well owners' and others' measurements where the District's file names its source — " if field and sent
                else "A reading is one measured depth on one day at that well, most of them filed by the driller at completion — " if field
                else "A reading is one measured depth on one day at that well — ")
             + "not the water table under this parcel, not a yield and not a pumping figure")

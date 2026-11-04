@@ -488,6 +488,144 @@ def hickory() -> tuple[list[dict], dict]:
     return wells, meta
 
 
+LPGCD_REPLY = os.path.join(ROOT, "records_requests", "water", "replies", "frac24_23")
+LPGCD_ZIP = os.path.join(LPGCD_REPLY, "LPGCD Data.zip")
+LPGCD_MEMBER = "LPGCD Data/LPGCD_Water_Levels.csv"
+LPGCD_ZIP_SHA256 = "3125ad54544c5bd561da9dbb22efdcce5f94a5f97eb1a69eb1e15bcec77d699b"   # reply_attachments.csv, frac24 n=23
+
+
+class NotHeldHere(RuntimeError):
+    """A source whose file is a records reply kept outside git: absent from this checkout, so its committed rows stand."""
+
+
+def _lp_source(note: str) -> str:
+    """The source a Lost Pines reading's note names, as a closed class; the note's own words are never kept (some carry
+    a number, probably an elevation, and any could carry a name)."""
+    t = re.sub(r"\(legacy well id:[^)]*\)", "", note or "").strip().lower()
+    if "twdb" in t:
+        return "TWDB's measurement"
+    if "lpgcd" in t or "district" in t:
+        return "the District's measurement"
+    if "homeowner" in t:
+        return "a well owner's measurement"
+    if "wsc" in t or "water supply" in t:
+        return "a water supply corporation's measurement"
+    if "well intel" in t:
+        return "a monitoring vendor's data"
+    if "sdr" in t or "driller" in t:
+        return "a driller's report"
+    return "source not stated"
+
+
+def lpgcd() -> tuple[list[dict], dict]:
+    """Lost Pines GCD's water-level measurements, as the District sent them (round 10, step 88): its answer of 2026-11-02
+    to the Public Information Act request of 2026-10-31 (frac24 n=23), a zip whose LPGCD_Water_Levels.csv carries one row
+    per reading — the District's own well id, aquifer, well depth, position, final depth to water in feet, the date and a
+    note. The zip is kept outside git (records_requests/water/replies/frac24_23/, its sha256 in reply_attachments.csv) and
+    is read only when its hash is the one logged. Kept per reading: the date, the depth and the source the note names, as
+    a class; the note's words and the legacy well id are dropped (only the legacy id's TWDB grid quadrangle is kept).
+    Placeholder dates of 1900-01-01 are dropped and counted; two rows for one well and date keep the first."""
+    import hashlib
+    import zipfile
+    if not os.path.exists(LPGCD_ZIP):
+        raise NotHeldHere(f"{os.path.relpath(LPGCD_ZIP, ROOT)} is not in this checkout (a records reply, kept outside git)")
+    with open(LPGCD_ZIP, "rb") as fh:
+        raw = fh.read()
+    if hashlib.sha256(raw).hexdigest() != LPGCD_ZIP_SHA256:
+        raise SystemExit(f"{os.path.relpath(LPGCD_ZIP, ROOT)} is not the file the District sent (sha256 differs from reply_attachments.csv); nothing is written")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        data = z.read(LPGCD_MEMBER)
+    rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
+    need = ("Well District Id", "Well Aquifer", "Well Depth", "Well Latitude", "Well Longitude",
+            "Well Water Level Final Depth To Water (ft)", "Well Water Level Measurement Date", "Well Water Level Notes")
+    if not rows or any(k not in rows[0] for k in need):
+        raise SystemExit(f"{LPGCD_MEMBER}: the columns are not the ones the District sent ({list(rows[0]) if rows else 'no rows'})")
+    per: dict[str, dict] = {}
+    placeholder = conflicting = repeated = 0
+    sources: dict[str, int] = {}
+    for r in rows:
+        wid = r["Well District Id"].strip()
+        try:
+            day = _dt.datetime.strptime(r["Well Water Level Measurement Date"].strip(), "%m/%d/%Y").date()
+            depth = float(r["Well Water Level Final Depth To Water (ft)"])
+        except ValueError as e:
+            raise SystemExit(f"{LPGCD_MEMBER}: an unreadable row for {wid}: {e}") from e
+        if day.year <= 1900:
+            placeholder += 1
+            continue
+        w = per.setdefault(wid, {"aquifer": r["Well Aquifer"].strip(), "depth": r["Well Depth"].strip(),
+                                 "lat": float(r["Well Latitude"]), "lon": float(r["Well Longitude"]),
+                                 "grid": None, "readings": {}})
+        g = re.search(r"legacy well id:\s*(\d{2}-\d{2}-\d)-", r["Well Water Level Notes"] or "")
+        if g and not w["grid"]:
+            w["grid"] = g.group(1)
+        src = _lp_source(r["Well Water Level Notes"])
+        k = day.isoformat()
+        if k in w["readings"]:
+            if w["readings"][k][0] != depth:
+                conflicting += 1
+            else:
+                repeated += 1
+                if w["readings"][k][1] == "source not stated" and src != "source not stated":
+                    sources["source not stated"] -= 1          # the same reading, repeated with its source named: keep the name
+                    sources[src] = sources.get(src, 0) + 1
+                    w["readings"][k] = (depth, src)
+            continue
+        w["readings"][k] = (depth, src)
+        sources[src] = sources.get(src, 0) + 1
+    wells = []
+    for wid, w in sorted(per.items()):
+        if not w["readings"]:
+            continue
+        by_year: dict[int, list] = {}
+        for k, (depth, src) in sorted(w["readings"].items()):
+            by_year.setdefault(int(k[:4]), []).append((k, depth, src))
+        series = []
+        for y, rs in sorted(by_year.items()):
+            ds = sorted(d for _k, d, _s in rs)
+            mid = ds[len(ds) // 2] if len(ds) % 2 else (ds[len(ds) // 2 - 1] + ds[len(ds) // 2]) / 2
+            named = sorted({s for _k, _d, s in rs}, key=lambda s: -sum(1 for _k, _d, x in rs if x == s))
+            series.append({"year": y, "depth_to_water_ft": round(mid, 2), "readings": len(rs), "first": rs[0][0], "last": rs[-1][0],
+                           "saturated_thickness_ft": None, "method": "; ".join(named), "water_use": None, "remark": None})
+        aq = w["aquifer"] if w["aquifer"] and w["aquifer"].lower() != "not set" else None
+        try:
+            depth_ft = float(w["depth"]) if w["depth"] else None
+        except ValueError:
+            depth_ft = None
+        wells.append({"district": "Lost Pines Groundwater Conservation District", "state_well_number": None,
+                      "key": f"lpgcd-{wid}", "label": f"the District's own well id {wid}",
+                      "county": _county_of_levels(w["lon"], w["lat"]), "county_from": "the county polygon the District's own position falls in",
+                      "aquifer": aq, "aquifer_from": "the District's file (its Well Aquifer field)" if aq else "not stated in the District's file",
+                      "lat": w["lat"], "lon": w["lon"], "coordinates": "the District's file (decimal degrees as sent)",
+                      "altitude_ft": None, "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": depth_ft,
+                      "twdb_grid": w["grid"], "received_on": "2026-11-02", "series_kind": "field readings", "series": series,
+                      "measurements": [{"date": k, "depth_to_water_ft": d, "source": s} for k, (d, s) in sorted(w["readings"].items())]})
+    years = sorted({x["year"] for w in wells for x in w["series"]})
+    meta = {"document": {"received": "2026-11-02", "from": "the District, answering the Public Information Act request of 2026-10-31 (records_requests/water/frac24_reply_log.csv, n=23)",
+                         "file": "LPGCD Data.zip, member " + LPGCD_MEMBER, "zip_sha256": LPGCD_ZIP_SHA256,
+                         "csv_sha256": hashlib.sha256(data).hexdigest(), "csv_bytes": len(data),
+                         "kept": "records_requests/water/replies/frac24_23/ (git-ignored); a checkout without it carries these rows as committed"},
+            "readings_in_file": len(rows), "readings_kept": sum(len(w["measurements"]) for w in wells),
+            "placeholder_1900_dates_dropped": placeholder, "same_date_repeats_dropped": repeated,
+            "same_date_conflicting_first_kept": conflicting,
+            "wells": len(wells), "wells_with_two_or_more_years": sum(1 for w in wells if len(w["series"]) >= 2),
+            "years": [years[0], years[-1]] if years else [], "counties": sorted({w["county"] for w in wells if w["county"]}),
+            "sources_named": dict(sorted(sources.items(), key=lambda t: -t[1])),
+            "measurement": "final depth to water in feet as the District's file gives it; a year row is the median of the year's dated readings with the count, the first and last dates and the sources the notes name",
+            "what_it_is": "the District's own record of measured water levels at the wells it tracks, from its own readings, TWDB's, well owners', a water supply corporation's, a monitoring vendor's and drillers' reports, each reading's source kept as a class",
+            "dropped_fields": ["each note's own words (kept only as the source class it names)", "the District's legacy well ids (only their TWDB grid quadrangle is kept)"],
+            "not_read_here": "the registered-wells list in the same reply (the District's public register layer is newer) and the producer workbooks (their own store, district_permit_registers/lost_pines_groundwater_conservation_district.json)"}
+    return wells, meta
+
+
+def _committed() -> dict:
+    """The store as it stands on disk, for a source whose file this checkout lacks."""
+    if not os.path.exists(OUT):
+        return {}
+    with open(OUT, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def _county_of_levels(lon, lat):
     try:
         import county_shapes  # noqa: E402  (platform/bulk)
@@ -3101,6 +3239,19 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Evergreen"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("euwcd")})
+    if not only or only == "lpgcd":
+        try:
+            w, m = lpgcd()
+        except NotHeldHere as e:
+            prior = held or _committed()
+            w = [x for x in prior.get("wells", []) if x["district"].startswith("Lost Pines")]
+            m = {**((prior.get("meta") or {}).get("sources") or {}).get("lpgcd_water_levels", {}), "carried_from_the_committed_store": str(e)} if w else None
+        wells.extend(w)
+        if m:
+            parts["lpgcd_water_levels"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Lost Pines"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("lpgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -3122,21 +3273,24 @@ def build(only: str | None = None) -> dict:
                        "wells_shallower": sum(1 for c in ch if c < 0), "span": f"{min(r['first_years'])}–{max(r['last_years'])}",
                        "sign": "positive = the water table fell (depth to water grew) over each well's own span"})
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
-    meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
+    # A rebuild of one source re-reads that source only: the store's read date stays the other sources' (round 10, step 88).
+    read = (held.get("meta") or {}).get("retrieved") if only and held else None
+    meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": read or _dt.date.today().isoformat(),
+            **({"rebuilt_alone": {only: _dt.date.today().isoformat()}} if read else {}),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept; Post Oak Savannah GCD's rows are the one 2023 reading per well its Well Monitoring Network Annual Summary prints (the District's own id, position, date, depth, method and aquifer), a snapshot of the network and not a history; Sutton County UWCD's rows are year medians of the monthly depths the water-level table in its annual reports prints (2016–2018 and 2020; feet below ground level, the District's own elevations), every month kept and dated to its month, a month without a reading kept as the mark printed; Sandy Land UWCD's rows are one winter reading a year from the Well Depth Measurement Sheets in its 2018–2025 annual reports (2017–2025; a year printed in two reports compared, the report of its own year kept); Evergreen UWCD's rows are year medians of the monthly readings the monitor-well tables in its 2023–2025 annual reports print under the District's own IDs (2023 as depth below ground, 2024 on as the water-surface elevation less the printed surface elevation), every month kept with its printed value and unit",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept; Post Oak Savannah GCD's rows are the one 2023 reading per well its Well Monitoring Network Annual Summary prints (the District's own id, position, date, depth, method and aquifer), a snapshot of the network and not a history; Sutton County UWCD's rows are year medians of the monthly depths the water-level table in its annual reports prints (2016–2018 and 2020; feet below ground level, the District's own elevations), every month kept and dated to its month, a month without a reading kept as the mark printed; Sandy Land UWCD's rows are one winter reading a year from the Well Depth Measurement Sheets in its 2018–2025 annual reports (2017–2025; a year printed in two reports compared, the report of its own year kept); Evergreen UWCD's rows are year medians of the monthly readings the monitor-well tables in its 2023–2025 annual reports print under the District's own IDs (2023 as depth below ground, 2024 on as the water-surface elevation less the printed surface elevation), every month kept with its printed value and unit; Lost Pines GCD's rows are year medians of the dated readings in the water-level file the District sent in answer to a records request (2026-11-02), from its own, TWDB's, well owners' and others' measurements, every dated reading kept with its source as a class",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
             "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners, measurers' names and comment "
-                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row; Post Oak Savannah's wells under the District's own ids, its summary printing no name — its 2024 and 2025 inventories, which print owners' names, are not read; Sutton County's wells under their state well numbers, the table's OWNER column never read; Sandy Land's sheets print no name — the state well number, the land-survey section and the depths; Evergreen's wells under the District's own IDs, the table's Well Name column never read)",
+                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row; Post Oak Savannah's wells under the District's own ids, its summary printing no name — its 2024 and 2025 inventories, which print owners' names, are not read; Sutton County's wells under their state well numbers, the table's OWNER column never read; Sandy Land's sheets print no name — the state well number, the land-survey section and the depths; Evergreen's wells under the District's own IDs, the table's Well Name column never read; Lost Pines's wells under the District's own ids, each reading's note kept only as the source class it names)",
             "access": "public ArcGIS REST services, a public item, and the PDFs, workbook and screenshot zips a district's own website links, read without login; counts checked against the service's own count where one is served"}
     return {"meta": meta, "rollup": rollup, "wells": wells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd", "posgcd", "scuwcd", "sluwcd", "euwcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd", "posgcd", "scuwcd", "sluwcd", "euwcd", "lpgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

@@ -36,6 +36,8 @@ run "golden parcels (CI's smoke job; the ETL suite runs the same check)" \
 # them (round 8, step 75). A refresh job's own failures reach only its own run, so the driver is tested here.
 run "refresh driver cases"    sh platform/qa/driver_cases.sh
 run "runner parity mapping"   python3 platform/qa/parity_changed.py --self-test
+# Round 10, step 85: the earthquake reader reads ComCat as of the store's read time; its split, on made-up events.
+run "earthquake reader, as of the read" python3 platform/qa/seismicity_check.py --self-test
 # Round 9, step 82: the sources a change reaches since the last push, run as GitHub's runner runs them. A change that
 # reaches no builder, builder module, refresh driver or requirements.txt returns at once.
 run "runner parity for the sources a change reaches" python3 platform/qa/parity_changed.py
@@ -54,8 +56,7 @@ run "land records suite"      python3 platform/portal/test_records.py
 run "portal browser smoke"    python3 platform/portal/smoke_portal.py
 
 if [ "$1" = "--pyright" ]; then
-    run "pyright" sh -c 'python3 -m pip install -q pyright==1.1.408 && \
-        pyright $(sed -n "s/.*pyright==1.1.408 \&\& pyright //p" .github/workflows/tests.yml)'
+    run "pyright" sh -c 'python3 -m pip install -q pyright==1.1.408 && sh platform/pyright.sh'
 fi
 
 printf '\nall checks passed\n'

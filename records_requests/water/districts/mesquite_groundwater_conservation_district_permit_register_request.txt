@@ -5,7 +5,8 @@ Contact: the District's website (http://mesquitegcd.org/), its TWDB directory en
           (https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) — a person confirms the officer and address from those before sending;
           this project stores no officer's name or address
 Prepared: 2026-09-22
-Prepared by ACRE AI for submission by a person. NOT SENT. A TEMPLATE: one copy
+Sent: 2026-11-04, at Ethan's instruction; the text as sent: records_requests/water/sent/2026-11-04/64_mesquite_groundwater_conservation_district.txt; a reply is due 2026-11-19 (records_requests/water/registers_reply_log.csv)
+Prepared by ACRE AI for submission by a person. SENT 2026-11-04. A TEMPLATE: one copy
 per district, filled from data/water/district_permit_registers.json, and only
 for a district whose finding there is REACHED_NO_PERMIT_RECORD, SITE_REFUSED,
 SITE_UNREACHABLE or NO_WEBSITE — a district that publishes its list is read,
@@ -22,7 +23,7 @@ Periods asked: the current register; the most recent five reporting years of pro
 Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published
 Reason stated in the letter: to state, for land in the District, how much is already permitted and how much was produced, kept apart; holders are not the object
 Retention on receipt: platform/bulk/import_district_permit_register.py keeps counts, sums and a size distribution by use, county and aquifer; holder name, permit number and per-permit volume are dropped at the row
-Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; nothing has been sent
+Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; sent 2026-11-04
 -----------------------------------------------------------
 
 ---

@@ -2406,7 +2406,8 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     replies in new threads), as metadata first, then every new message in full. No new bounce.
   - *Culberson County GCD* (`frac24` n=17, `clarification`): an acknowledgement promising an itemized estimate, then a
     question, "Can you please verify who you are with or that this is not an AI Bot." A reply is drafted for Ethan in
-    its thread, saying the request is his and that an AI assistant helps prepare it; who he is with is his to add.
+    its thread, saying the request is Ethan's and that an AI assistant helps prepare it; the organization is Ethan's to
+    add.
   - *Neches and Trinity Valleys GCD* (`frac24` n=26, now `records`): "For #3, please refer to our District Rules
     adopted October 19, 2026". The rules read on 10-29 were the July 2024 amendment, so the October 2026 rules are to be
     read for its block ("Still to do").
@@ -3375,6 +3376,11 @@ record cites by hash is on `main`.
   was written. The push was chained to the run without reading its exit status. Coverage, gaps and freshness were
   rebuilt in that order (`ac524776`, a second pass changing nothing), and `checks.sh` passed in full before the next
   push. Nothing reached `main` in between.
+- *2026-11-05, #40:* the pull request took the flood stores and the check-in of 2026-11-05 into `main`: seven
+  commits, ending at `d3f065b1`. Its smoke job, tests run 3231 (id 42088633649), passed every step from 18:53 to 18:57
+  UTC, the golden check and Pyright among them. #40 merged with a merge commit, `0cafd0a4`, at 19:00 UTC, and the
+  session's branch restarted from it. The push that merged it ran the full job on `main`, run 3232 (id 42089780308),
+  which passed every suite and Pyright (19:00 to 19:18 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -3941,9 +3947,9 @@ Pyright (18:48 to 19:04 UTC).
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
-  and who he is with: a reply is drafted in its thread, and who he is with is his to add. Red River GCD's open records
-  form, to fill in and return (saved in `replies/registers_66/`). Upper Trinity GCD asks for a phone call. (Step 55,
-  above.)
+  and which organization Ethan is with: a reply is drafted in its thread, and the organization is Ethan's to add. Red
+  River GCD's open records form, to fill in and return (saved in `replies/registers_66/`). Upper Trinity GCD asks for
+  a phone call. (Step 55, above.)
 - **To read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules adopted 2026-10-19,
   for its oilfield block; and San Patricio County GCD's first sheet (Water_Used.xlsx), to save and hash.
 - **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):

@@ -2362,9 +2362,14 @@ def flood_history_line(r: dict) -> str | None:
     then the USGS high-water marks surveyed within 1 mi (high_water_marks.json:
     Harvey, July 2025 and the March 2016 Sabine flood), the nearest with its
     flood, waterbody, water elevation and height above the ground where the
-    crew measured it. A report is where an NWS office says flooding was
-    observed and a mark where water once reached, not the flood's extent: not
-    a flood zone determination, and not a finding that this parcel flooded."""
+    crew measured it. Then FEMA's multiple-loss file (nfip_multiple_loss.json):
+    the structures with repeated NFIP flood claims FEMA places in the parcel's
+    census tract (parcel.tract_geoid) by geocoded address, how many are
+    flagged severe repetitive loss, mitigated or rated outside the Special
+    Flood Hazard Area, the latest loss, and the county's count. A report is
+    where an NWS office says flooding was observed, a mark where water once
+    reached and a count where claims were paid, not the flood's extent: not a
+    flood zone determination, and not a finding that this parcel flooded."""
     m_ = flood_events.meta()
     if not m_:
         return None
@@ -2411,8 +2416,39 @@ def flood_history_line(r: dict) -> str | None:
             which = "" if len(evs) == 1 else f" ({k.get('event') or 'event unnamed'})"
             parts.append(f"{len(mk):,} USGS high-water mark{'s' if len(mk) != 1 else ''} within 1 mi, {src_ev}; the nearest "
                          f"{_dist(k['m'])} away{on}{which}{elev}")
+    ml_part = _multiple_loss_part(r.get("parcel.tract_geoid"), county)
+    if ml_part:
+        parts.append(ml_part)
     return (f"flood history ({src}): " + "; ".join(parts) + " — reported positions and counts, not flood extents: "
             "not a flood zone determination and not a finding that this parcel flooded")
+
+
+def _multiple_loss_part(tract, county) -> str | None:
+    """FEMA's structures with repeated NFIP flood claims in the parcel's tract, and the county's count."""
+    mm = flood_events.multiple_loss_meta()
+    if not mm:
+        return None
+    ml = flood_events.multiple_loss(tract) if tract else None
+    mc = flood_events.multiple_loss_county(county) if county else None
+    cty = re.sub(r"\s+county$", "", str(county or "").strip(), flags=re.I)
+    head = f"FEMA's multiple-loss file (as of {mm.get('source_as_of') or 'undated'})"
+    in_cty = f"{mc['structures']:,} in {cty} County" if mc else ""
+    if ml:
+        n = ml["structures"]
+        bits = [f"{ml[k]:,} {label}" for k, label in (("nfip_srl", "flagged severe repetitive loss"),
+                                                     ("mitigated", "mitigated"),
+                                                     ("outside_sfha", "rated outside the Special Flood Hazard Area"))
+                if ml.get(k)]
+        inner = f" ({', '.join(bits)})" if bits else ""
+        last = f", the latest loss {ml['latest_loss']}" if ml.get("latest_loss") else ""
+        return (f"{head} places {n:,} structure{'s' if n != 1 else ''} with repeated NFIP flood claims in the parcel's "
+                f"census tract by geocoded address{inner}{last}" + (f"; {in_cty}" if in_cty else ""))
+    if tract:
+        return f"{head} places none in the parcel's census tract" + (f" and {in_cty}" if in_cty else
+                                                                     f" and none in {cty} County" if cty else "")
+    if mc:
+        return f"{head} holds {mc['structures']:,} structures with repeated NFIP flood claims in {cty} County"
+    return None
 
 
 def nfip_community_line(r: dict) -> str | None:
@@ -2428,8 +2464,12 @@ def nfip_community_line(r: dict) -> str | None:
     parts = nfip_communities.parcel_parts(county, r.get("parcel.in_city"))
     if not parts:
         return None
-    return (" · ".join(parts) + f" — FEMA's NFIP Community Status Book (OpenFEMA), read {m_.get('retrieved') or 'undated'}: "
-            "the community's standing in the program, not the parcel's flood zone")
+    take = nfip_communities.takeup_clause(county)
+    if take:
+        parts.append(take)
+    return (" · ".join(parts) + " — FEMA's NFIP Community Status Book, hazard mitigation plans and residential take-up "
+            f"(OpenFEMA), read {m_.get('retrieved') or 'undated'}: the community's standing in the program, not the parcel's "
+            "flood zone")
 
 
 def impaired_line(r: dict) -> str | None:

@@ -1084,12 +1084,19 @@ stores:
     recheck_days: 90
     builder: "python3 platform/bulk/build_high_water_marks.py"
   nfip_communities.json:
-    source: "FEMA OpenFEMA NFIP Community Status Book — every Texas community's standing in the National Flood Insurance Program, with its CRS class and sanctions; FEMA's NFIP Community Layer (December 2024) ties each community to a county or a city"
+    source: "FEMA OpenFEMA NFIP Community Status Book — every Texas community's standing in the National Flood Insurance Program, with its CRS class and sanctions, and its newest FEMA hazard mitigation plan (HazardMitigationPlanStatuses); FEMA's NFIP Community Layer (December 2024) ties each community to a county or a city"
     source_cadence: "OpenFEMA's dataset record carries a refresh of 2026-11-05 and its Texas rows were last changed between 2026-08-25 and 2026-09-18; FEMA states no schedule"
     basis: observed
     basis_note: "read off OpenFEMA's DataSets record (lastDataSetRefresh) and the rows' lastRefresh dates on 2026-11-05; standing changes when a community joins, is suspended or withdraws, or a new map takes effect"
     recheck_days: 30
     builder: "python3 platform/bulk/build_nfip_communities.py"
+  nfip_multiple_loss.json:
+    source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
+    source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"
+    basis: observed
+    basis_note: "read off the rows' asOfDate and OpenFEMA's DataSets record (lastDataSetRefresh) on 2026-11-05"
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_nfip_multiple_loss.py"
   impaired.json:
     source: TCEQ Texas Integrated Report — impaired water bodies
     source_cadence: "the Integrated Report is prepared every two years"

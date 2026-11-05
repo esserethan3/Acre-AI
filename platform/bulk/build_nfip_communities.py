@@ -14,7 +14,11 @@ Texas a county's community answers for the county outside the cities, and a city
 its limits. Each row: whether it participates, in the Regular or the Emergency Program and since when, its first flood
 hazard boundary map and first flood insurance rate map, the map in effect now and FEMA's note on it, its Community Rating
 System class and the premium discounts that class gives inside and outside the Special Flood Hazard Area, and whether
-FEMA has sanctioned it (suspended, withdrawn, or a flood-prone community that never joined), with the date.
+FEMA has sanctioned it (suspended, withdrawn, or a flood-prone community that never joined), with the date. Beside it,
+the community's newest FEMA hazard mitigation plan from OpenFEMA's HazardMitigationPlanStatuses: its title and type, the
+community's status in it, and the dates FEMA found it approvable, approved it and lets it expire (five years on).
+And for each county, FEMA's residential NFIP take-up (NfipResidentialPenetrationRates): the residential policy contracts
+in force and the residential structures, in the county's Special Flood Hazard Area and county-wide.
 
 WHICH COMMUNITY HOLDS A PARCEL. The status book names communities, not places. FEMA's NFIP Community Layer
 (Comprehensive, "as of December 2024", which FEMA says is a reference, not authoritative) ties each CID to a census code:
@@ -54,6 +58,12 @@ CITIES = os.path.join(ROOT, "data", "overlays", "cities.geojson")
 API = "https://www.fema.gov/api/open/v1/"
 BOOK = "NfipCommunityStatusBook"
 LAYER = "NfipCommunityLayerComprehensive"
+PLANS = "HazardMitigationPlanStatuses"
+PLAN_FIELDS = ("planId", "communityIdNumber", "planTitle", "planType", "planStatus", "jurisdictionStatus", "apaDate",
+               "planApprovalDate", "planExpirationDate", "jurisdictionApprovalDate", "adoptionDate")
+PLAN_COLUMNS = ["plan_id", "title", "type", "status", "apa", "approved", "expires", "adopted"]
+TAKEUP = "NfipResidentialPenetrationRates"
+TAKEUP_COLUMNS = ["insured_sfha", "structures_sfha", "insured", "structures", "as_of"]
 LAYER_FIELDS = ("id", "communityIdNumber", "stateCode", "countyCode", "censusGeoid", "county", "communityName",
                 "communityNameShort", "layerTypeCode")
 PAGE = 1000
@@ -186,6 +196,38 @@ def row(r: dict) -> list:
             bool(r.get("sanction")), sanction_date, SANCTION_KINDS[s_code], bool(r.get("tribal"))]
 
 
+def latest_plans(rows: list[dict]) -> dict[str, list]:
+    """CID -> its newest hazard mitigation plan (the highest plan id, FEMA's number for each new or updated version):
+    [plan_id, title, type, the community's status in it, approvable-pending-adoption date, FEMA's approval, expiry,
+    the community's adoption]. Rows with no CID (school districts, utilities) are not kept."""
+    best: dict[str, dict] = {}
+    for r in rows:
+        cid = str(r.get("communityIdNumber") or "")
+        if not cid:
+            continue
+        if cid not in best or int(r.get("planId") or 0) > int(best[cid].get("planId") or 0):
+            best[cid] = r
+    return {cid: [int(r.get("planId") or 0), (r.get("planTitle") or "").strip() or None, r.get("planType") or None,
+                  r.get("jurisdictionStatus") or r.get("planStatus") or None, _day(r.get("apaDate")),
+                  _day(r.get("planApprovalDate")), _day(r.get("planExpirationDate")), _day(r.get("adoptionDate"))]
+            for cid, r in sorted(best.items())}
+
+
+def takeup(rows: list[dict]) -> dict[str, list]:
+    """County FIPS -> [residential policy contracts in force in the SFHA, residential structures in the SFHA, contracts
+    in force county-wide, residential structures county-wide, FEMA's as-of date]. FEMA's own rates are these quotients."""
+    out: dict[str, list] = {}
+    for r in rows:
+        f = str(r.get("fipsCode") or "")
+        if not re.fullmatch(r"48\d{3}", f):
+            continue                                    # a row with no county code (FEMA's "Unknown Counties")
+        if f in out:
+            raise RuntimeError(f"county {f} appears twice in FEMA's penetration rates; nothing is written")
+        out[f] = [r.get("resContractsInForceSfha"), r.get("totalResStructuresSfha"), r.get("resContractsInForce"),
+                  r.get("totalResStructures"), _day(r.get("asOfDate"))]
+    return dict(sorted(out.items()))
+
+
 def norm_name(s) -> str:
     s = str(s or "").upper().replace("’", "'")
     s = re.sub(r",?\s*(CITY|TOWN|VILLAGE)\s+OF\s*$", "", s)
@@ -283,6 +325,12 @@ def build(raw: str | None = None, out_path: str = OUT, cities_path: str = CITIES
               if r.get("layerTypeCode") in ("Place", "Place (multi-county)") and r.get("communityIdNumber")}
     no_cid = sorted({str(r["censusGeoid"]) for r in layer
                      if r.get("layerTypeCode") in ("Place", "Place (multi-county)") and not r.get("communityIdNumber")})
+    plan_rows = read_all(PLANS, "stateAbbreviation eq 'TX'", "planId", PLAN_FIELDS, raw)
+    takeup_rows = read_all(TAKEUP, "state eq 'Texas'", "fipsCode", None, raw)
+    rates = takeup(takeup_rows)
+    if len(rates) != 254:
+        raise RuntimeError(f"FEMA's penetration rates hold {len(rates)} Texas counties, not 254; nothing is written")
+    plans = latest_plans(plan_rows)
     with open(cities_path, encoding="utf-8") as fh:
         city_features = json.load(fh)["features"]
     cities = match_cities(city_features, layer, communities)
@@ -296,6 +344,8 @@ def build(raw: str | None = None, out_path: str = OUT, cities_path: str = CITIES
                   "Comprehensive (NfipCommunityLayerComprehensive v1), public domain",
         "url": API + BOOK,
         "layer_url": API + LAYER,
+        "plans_url": API + PLANS,
+        "takeup_url": API + TAKEUP,
         "layer_as_of": "December 2024 (FEMA: no updates planned; a reference, not authoritative)",
         "cities_layer": os.path.relpath(cities_path, ROOT),
         "retrieved": read_at[:10],
@@ -312,6 +362,9 @@ def build(raw: str | None = None, out_path: str = OUT, cities_path: str = CITIES
             "county_communities_not_in_book": len(absent_counties),
             "cities": len(cities),
             "cities_by_rule": dict(sorted(hows.items())),
+            "plan_rows": len(plan_rows),
+            "communities_with_a_plan": len(plans),
+            "communities_with_an_approved_plan": sum(1 for p in plans.values() if p[3] == "Approved"),
         },
         "county_communities_not_in_book": absent_counties,
         "places_without_community": no_cid,
@@ -326,7 +379,8 @@ def build(raw: str | None = None, out_path: str = OUT, cities_path: str = CITIES
         ],
     }
     doc = {"meta": meta, "columns": COLUMNS, "communities": communities, "counties": counties, "places": places,
-           "cities": cities}
+           "cities": cities, "plan_columns": PLAN_COLUMNS, "plans": plans, "takeup_columns": TAKEUP_COLUMNS,
+           "takeup": rates}
     tmp = out_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, separators=(",", ":"), sort_keys=True)

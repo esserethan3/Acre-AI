@@ -515,6 +515,35 @@ The `flood_history` line adds the marks within 1 mi of the centroid: "14 USGS hi
 water's, never compared here with the parcel's ground; the height above the ground is given where the crew measured
 it. Declared in `freshness.yaml` (recheck 90 days) and counted in the county coverage (`high_water_marks`).
 
+### FEMA's multiple-loss structures on the same line (added 2026-11-05)
+
+`build_nfip_multiple_loss.py` reads FEMA's NFIP Multiple Loss Properties file from OpenFEMA
+(`NfipMultipleLossProperties` v1, `stateAbbreviation eq 'TX'`, as of 2026-10-21): 39,286 Texas structures that
+have had more than one NFIP flood claim and fall in one of the four repetitive-loss categories FEMA tracks. 34,476
+are flagged NFIP repetitive loss now (two or more claims of more than $1,000 in any ten years) and 6,933 severe
+repetitive loss (four or more claims over $5,000 each and over $20,000 together, or two or more building claims together
+above the building's value). 2,055 are mitigated, and a mitigated structure's flags may have been cleared.
+16,094 are insured by the NFIP now, and 16,867 were rated outside the Special Flood Hazard Area
+(zones B, C and X). Only counts are written, per 2020 census tract (3,300 tracts) and per county
+(157). The builder never asks FEMA for a structure's redacted coordinates, ZIP code, reported city, construction or
+policy dates, or occupancy. It reads each structure's block group, to find its tract, and its latest loss date, for the
+tract's latest loss, and keeps neither.
+
+FEMA places each structure by geocoding its reported address to a block group, and says the placement can be wrong.
+A tract counts the structures whose block group lies in it. A county counts every structure filed under its county code.
+So 691 structures with no block group count in their county and in no tract, and 195 whose block
+group lies in another county (mostly Harris and its neighbours) count in their filed county and their geocoded tract.
+8 Texas rows filed under another state's county code or "Unknown" take their block group's county
+where it is in Texas, and 6 are in no county.
+
+The `flood_history` line adds the parcel's tract (`parcel.tract_geoid`) and the county. For Kerr County's tract
+48265960800, the one holding the most: "FEMA's multiple-loss file (as of 2026-10-21) places 6 structures with repeated
+NFIP flood claims in the parcel's census tract by geocoded address (1 flagged severe repetitive loss), the latest loss
+2026-07-16; 27 in Kerr County". Where the tract has none it says so, and with no tract on the record the county's count
+stands alone. It is a count of where claims were paid, under the line's own caveat: not a flood extent, a flood zone
+determination or a finding that this parcel flooded. Declared in `freshness.yaml` (observed, recheck 45 days) and
+counted in the county coverage (`nfip_multiple_loss`).
+
 ## Flood insurance standing (FEMA NFIP Community Status Book) — the parcel's community (added 2026-11-05)
 
 `build_nfip_communities.py` reads FEMA's NFIP Community Status Book from OpenFEMA (`NfipCommunityStatusBook` v1,
@@ -541,8 +570,8 @@ book's own names, so a city that joins after the layer's date is still found.
 The `nfip_community` line names the city whose limits hold the centroid, else the county's community, which answers for
 the county outside its cities: "Houston (CID 480296), whose limits hold the centroid: in the NFIP's Regular Program since
 1979-12-11; flood map 2021-01-29; first rate map 1979-12-11; Community Rating System class 4 since 2026-10-01: NFIP
-premiums 30% lower inside the Special Flood Hazard Area, 10% outside". Where city limits were not checked for a parcel
-it says so. A city the store cannot tie to a community gets no standing, and the county's community is added for
+premiums 30% lower inside the Special Flood Hazard Area, 10% outside; FEMA hazard mitigation plan Houston,
+single jurisdiction: approved 2023-11-16, expires 2028-11-15". Where city limits were not checked for a parcel it says so. A city the store cannot tie to a community gets no standing, and the county's community is added for
 reference. The line ends by saying it gives the community's standing in the program, not the parcel's flood zone. The
 flood zone is FEMA's map, on the `floodzones` line.
 
@@ -558,6 +587,22 @@ same question here: OpenFEMA's `NfipPolicies` v3 has no county field.
 FEMA's web pages for the status book answered 403 from FEMA's own front end on 2026-11-05. Under the network rule they
 were not retried; the OpenFEMA API, which serves the same book, answered. Declared in `freshness.yaml` (observed basis,
 recheck 30 days) and in the gap inventory as a measure (224 of 254 counties' own communities listed). No score reads it.
+
+Beside each community's standing the store keeps its newest FEMA hazard mitigation plan, from OpenFEMA's
+`HazardMitigationPlanStatuses` (2,255 Texas rows; the newest plan for each community is the one with the highest plan
+id, FEMA's number for each new or updated version). 1,293 communities have one, 850 of them approved. The line adds it
+after the standing: "FEMA hazard mitigation plan Kerr County, multi-jurisdiction: approved 2025-06-06, expires
+2030-06-05". An expired plan, one approvable pending the community's adoption, and none in FEMA's list are each said as
+such. Rows with no community id (school districts, utilities, hospitals) are not kept. A plan is the community's, like
+its standing, and says nothing about the parcel.
+
+For the county the line adds FEMA's residential take-up, from OpenFEMA's `NfipResidentialPenetrationRates`: the
+residential policy contracts in force over the residential structures, inside the county's Special Flood Hazard Area and
+county-wide. Kerr County, as of 2026-08-03: 382 of 1,172 in the Special Flood Hazard Area, and 520 of 21,349
+county-wide. Where FEMA counts no residential structure in a Special Flood Hazard Area, as in Blanco County (84 policies
+county-wide on 5,901 structures), the line says that instead of a rate. FEMA's table gives that for 126 of the 254
+counties. The table does not say why. The flood zones line gives a parcel's zones only where FEMA's map covers it. It is
+a county's count, not the parcel's.
 
 ## Rainfall normals and planning areas (TWDB overlays) — read at render time
 

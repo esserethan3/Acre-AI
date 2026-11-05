@@ -9150,6 +9150,28 @@ check(_nm == {"Alpha": {"cid": "480001", "how": "census code"}, "Charlie": {"cid
               "Bravo": {"cid": "480003", "how": "name"}, "Lakeside (San Patricio)": {"cid": "480004", "how": "name"},
               "Delta": {"cid": "480009", "how": "book name"}, "Echo": {"cid": None, "how": "no match"}},
       f"a TxDOT city ties to a community by census code, then by name in the county it names, then by the book's name ({_nm})")
+_hp = _bnc.latest_plans([
+    {"planId": 100, "communityIdNumber": "480419", "planTitle": "Kerr County", "planType": "Multi-Jurisdiction",
+     "jurisdictionStatus": "Expired", "planApprovalDate": "2015-01-01T00:00:00.000Z", "planExpirationDate": "2020-01-01T00:00:00.000Z"},
+    {"planId": 110162, "communityIdNumber": "480419", "planTitle": "Kerr County", "planType": "Multi-Jurisdiction",
+     "jurisdictionStatus": "Approved", "planApprovalDate": "2025-06-06T00:00:00.000Z", "planExpirationDate": "2030-06-05T00:00:00.000Z",
+     "adoptionDate": "2025-04-28T00:00:00.000Z"},
+    {"planId": 111964, "communityIdNumber": None, "planTitle": "Collingsworth County", "jurisdictionStatus": "APA"}])
+check(list(_hp) == ["480419"] and _hp["480419"] == [110162, "Kerr County", "Multi-Jurisdiction", "Approved", None,
+                                                     "2025-06-06", "2030-06-05", "2025-04-28"],
+      f"a community keeps its newest plan by FEMA's plan id; a row with no community is not kept ({_hp})")
+check(_nfipc.plan_clause({"plan": dict(zip(_bnc.PLAN_COLUMNS, _hp["480419"]))})
+      == "FEMA hazard mitigation plan Kerr County, multi-jurisdiction: approved 2025-06-06, expires 2030-06-05"
+      and _nfipc.plan_clause({"plan": {"title": "Concho Valley Council of Governments", "type": "Multi-Jurisdiction",
+                                       "status": "Expired", "expires": "2018-02-27"}})
+      == "FEMA hazard mitigation plan Concho Valley Council of Governments, multi-jurisdiction: expired 2018-02-27"
+      and _nfipc.plan_clause({}) == "no hazard mitigation plan in FEMA's list for it",
+      "the plan clause says approved and expiring, expired, or none in FEMA's list")
+_tk = _bnc.takeup([{"fipsCode": "48265", "resContractsInForceSfha": 382, "totalResStructuresSfha": 1172,
+                     "resContractsInForce": 520, "totalResStructures": 21349, "asOfDate": "2026-08-03T00:00:00.000Z"},
+                    {"fipsCode": None, "county": "Unknown Counties", "resContractsInForce": 1}])
+check(_tk == {"48265": [382, 1172, 520, 21349, "2026-08-03"]},
+      f"a county's take-up keeps FEMA's counts and date; FEMA's row with no county code is not a county ({_tk})")
 _NTMP = tempfile.mkdtemp()
 _nc_path = _nfipc.PATH
 _nfipc.PATH = os.path.join(_NTMP, "nfip_communities.json")
@@ -9160,7 +9182,9 @@ _nstore = {"meta": {"retrieved": "2026-11-05"}, "columns": _ncols,
                                                "regularEmergencyProgramDate": "05/26/70", "currentlyEffectiveMapDate": "11/15/19(M)",
                                                "initialFloodInsuranceRateMap": "1970-05-26T00:00:00.000Z", "sanction": False})},
            "counties": {"48201": "480287", "48389": "480536"},
-           "cities": {"Houston": {"cid": "480296", "how": "census code"}, "Penitas": {"cid": None, "how": "census code, no community"}}}
+           "cities": {"Houston": {"cid": "480296", "how": "census code"}, "Penitas": {"cid": None, "how": "census code, no community"}},
+           "takeup_columns": _bnc.TAKEUP_COLUMNS,
+           "takeup": {"48201": [54764, 113215, 206279, 1245880, "2026-08-03"], "48389": [12, 0, 14, 4117, "2026-08-03"]}}
 with open(_nfipc.PATH, "w", encoding="utf-8") as fh:
     json.dump(_nstore, fh)
 _nfipc.reload()
@@ -9169,8 +9193,11 @@ check(_n1.startswith("Houston (CID 480296), whose limits hold the centroid: in t
                      "flood map 2021-01-29; first rate map 1979-12-11; Community Rating System class 4 since 2026-10-01: NFIP "
                      "premiums 30% lower inside the Special Flood Hazard Area, 10% outside")
       and _n1.endswith("read 2026-11-05: the community's standing in the program, not the parcel's flood zone")
-      and "Harris County" not in _n1,
-      f"inside a city that is its own community, the city's standing alone, with its CRS discounts: {_n1}")
+      and "Harris County (CID" not in _n1
+      and " · in Harris County, FEMA counts 54,764 of 113,215 (48.4%) residential structures in the Special Flood Hazard "
+          "Area with an NFIP policy, and 206,279 of 1,245,880 (16.6%) county-wide (as of 2026-08-03)" in _n1,
+      f"inside a city that is its own community, the city's standing alone, with its CRS discounts, and the county's "
+      f"take-up: {_n1}")
 _n2 = _slg.LINES["nfip_community"]({"parcel.county": "Harris County", "parcel.in_city": "NONE"})
 _n3 = _slg.LINES["nfip_community"]({"parcel.county": "Harris"})
 check(_n2.startswith("Harris County (CID 480287), the county's community, which answers outside city limits: in the NFIP's Regular "
@@ -9180,8 +9207,10 @@ check(_n2.startswith("Harris County (CID 480287), the county's community, which 
 _n4 = _slg.LINES["nfip_community"]({"parcel.county": "Reeves", "parcel.in_city": "NONE"})
 check(_n4.startswith("Reeves County (CID 480536), the county's community, which answers outside city limits, has no entry in FEMA's "
                      "NFIP Community Status Book, which lists every participating community and every one FEMA has sanctioned: "
-                     "not in the program, so no NFIP policy is sold there"),
-      f"a county community the book does not list is said to be outside the program: {_n4}")
+                     "not in the program, so no NFIP policy is sold there")
+      and "in Reeves County, FEMA counts no residential structure in a Special Flood Hazard Area, and 14 of 4,117 (0.3%) "
+          "residential structures county-wide with an NFIP policy (as of 2026-08-03)" in _n4,
+      f"a county community the book does not list is said to be outside the program, beside FEMA's count: {_n4}")
 _n5 = _slg.LINES["nfip_community"]({"parcel.county": "Harris", "parcel.in_city": "Penitas"})
 check(_n5.startswith("Penitas, whose limits hold the centroid, is a census place FEMA's community layer ties to no NFIP community")
       and " · Harris County (CID 480287), for reference, the county's community" in _n5
@@ -9194,10 +9223,68 @@ if os.path.exists(_nfipc.PATH):
     _nhou, _nreeves = _nfipc.community("480296"), _nfipc.county("Reeves")
     check(_nmeta.get("counts", {}).get("communities", 0) >= 1_300 and _nmeta.get("counts", {}).get("participating", 0) >= 1_200
           and _nhou is not None and _nhou["participating"] and _nhou["crs_class"] is not None
+          and (_nhou.get("plan") or {}).get("status") is not None
+          and _nmeta.get("counts", {}).get("communities_with_a_plan", 0) >= 1_000
           and _nreeves is not None and _nfipc.community(_nreeves[0]) is None and len(_nfipc._load()[2]) == 254
           and _nmeta.get("counts", {}).get("cities", 0) >= 1_200,
           f"the committed store holds Texas's communities, every county's own, Houston's CRS class and Reeves County's absence "
           f"({_nmeta.get('counts')})")
+
+# ---------------------------------------------------------------- NFIP multiple-loss structures: a tract count, never the parcel's
+print("flood_history: FEMA's NFIP multiple-loss structures in the tract and the county")
+import build_nfip_multiple_loss as _bml                              # noqa: E402
+check(_bml.outside_sfha("X") is True and _bml.outside_sfha("B") is True and _bml.outside_sfha("C") is True
+      and _bml.outside_sfha("AE") is False and _bml.outside_sfha("VE") is False and _bml.outside_sfha("D") is None
+      and _bml.outside_sfha(None) is None,
+      "B, C and X are outside the Special Flood Hazard Area, A and V zones inside, D and a blank neither")
+_mlr = [{"id": "a", "fipsCountyCode": "48265", "censusBlockGroup": "482659601001", "nfipRl": True, "nfipSrl": True,
+         "mitigatedIndicator": False, "insuredIndicator": True, "floodZone": "AE",
+         "mostRecentDateofLoss": "2025-07-04T00:00:00.000Z"},
+        {"id": "b", "fipsCountyCode": "48265", "censusBlockGroup": "482659601002", "nfipRl": True, "nfipSrl": False,
+         "mitigatedIndicator": True, "insuredIndicator": False, "floodZone": "X",
+         "mostRecentDateofLoss": "2016-05-01T00:00:00.000Z"},
+        {"id": "c", "fipsCountyCode": "48265", "censusBlockGroup": None, "nfipRl": True, "floodZone": "A"},
+        {"id": "d", "fipsCountyCode": "Unknown", "censusBlockGroup": "482019601001", "nfipRl": True, "floodZone": "X"},
+        {"id": "e", "fipsCountyCode": "48201", "censusBlockGroup": "481679601001", "nfipRl": True, "floodZone": "AE"}]
+_mlt, _mlc, _mln = _bml.tally(_mlr)
+check(_mlt["48265960100"] == [2, 2, 1, 1, 1, 1, "2025-07-04"] and _mlc["48265"][0] == 3 and _mlc["48201"][0] == 2
+      and "48167960100" in _mlt and _mln["no_block_group"] == 1 and _mln["county_code_not_texas"] == 1
+      and _mln["block_group_in_another_county"] == 1 and _mln["in_no_county"] == 0,
+      f"a tract counts by FEMA's geocoded block group, a county by its filed code, and the odd rows are counted ({_mln})")
+try:
+    _bml.tally(_mlr + [_mlr[0]])
+    _mlbad = False
+except RuntimeError:
+    _mlbad = True
+check(_mlbad, "a structure listed twice stops the build")
+check(set(_bml.FIELDS) == {"id", "fipsCountyCode", "censusBlockGroup", "nfipRl", "nfipSrl", "fmaRl", "fmaSrl",
+                           "mitigatedIndicator", "insuredIndicator", "mostRecentDateofLoss", "floodZone", "asOfDate"},
+      "the builder asks FEMA for no redacted coordinate, ZIP code, city or construction date")
+_ml_path = _fe.MULTI
+_fe.MULTI = os.path.join(_FTMP, "nfip_multiple_loss.json")
+with open(_fe.MULTI, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"source_as_of": "2026-10-21"}, "columns": _bml.COLUMNS, "tracts": _mlt, "counties": _mlc}, fh)
+_fe.reload()
+_mlL = _slg.LINES["flood_history"]({"location.lat": 30.06, "location.lon": -99.45, "parcel.county": "Kerr",
+                                    "parcel.tract_geoid": "48265960100"})
+check("FEMA's multiple-loss file (as of 2026-10-21) places 2 structures with repeated NFIP flood claims in the parcel's "
+      "census tract by geocoded address (1 flagged severe repetitive loss, 1 mitigated, 1 rated outside the Special Flood "
+      "Hazard Area), the latest loss 2025-07-04; 3 in Kerr County" in _mlL
+      and _mlL.endswith("not a flood zone determination and not a finding that this parcel flooded"),
+      f"the tract's structures with repeated claims, their flags and the county's count, before the caveat: {_mlL}")
+_mlL2 = _slg.LINES["flood_history"]({"location.lat": 31.0, "location.lon": -101.0, "parcel.county": "Loving",
+                                     "parcel.tract_geoid": "48301950100"})
+_mlL3 = _slg.LINES["flood_history"]({"parcel.county": "Harris"})
+check("FEMA's multiple-loss file (as of 2026-10-21) places none in the parcel's census tract and none in Loving County" in _mlL2
+      and "FEMA's multiple-loss file (as of 2026-10-21) holds 2 structures with repeated NFIP flood claims in Harris County" in _mlL3,
+      f"none in the tract or county is said; with no tract the county's count alone: {_mlL2} | {_mlL3}")
+_fe.MULTI = _ml_path
+_fe.reload()
+if os.path.exists(_fe.MULTI):
+    _mlm, _mlh = _fe.multiple_loss_meta(), _fe.multiple_loss_county("Harris")
+    check(_mlm.get("counts", {}).get("structures", 0) >= 35_000 and _mlm.get("counts", {}).get("tracts", 0) >= 3_000
+          and _mlh is not None and _mlh["structures"] >= 15_000,
+          f"the committed counts hold Texas's structures, Harris County's among them ({_mlm.get('counts')})")
 
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")

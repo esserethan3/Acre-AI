@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-05",
-  "datasets": 140,
+  "datasets": 141,
   "by_state": {
-   "NOT_APPLICABLE": 53,
+   "NOT_APPLICABLE": 54,
    "MEASURE": 45,
    "COMPLETE": 24,
    "PARTIAL": 18
   },
-  "stores_on_disk": 146,
+  "stores_on_disk": 147,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -953,6 +953,25 @@
    "next": null,
    "rendered_by": [
     "nfip_communities.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "nfip_multiple_loss",
+   "label": "FEMA NFIP structures with repeated flood claims (multiple-loss file)",
+   "store": "nfip_multiple_loss.json",
+   "counties": 157,
+   "records": 39280,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "FEMA's multiple-loss file lists 39,286 Texas structures with repeated NFIP flood claims, filed under 157 counties (6 under none). A county without one has no structure in the four repetitive-loss categories FEMA tracks, so it has nothing to record",
+   "next": null,
+   "rendered_by": [
+    "flood_events.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

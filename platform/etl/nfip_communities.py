@@ -50,11 +50,49 @@ def _load():
             names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
     counties = {county_key(names[f]): (cid, f"{names[f]} County") for f, cid in (d.get("counties") or {}).items()
                 if f in names}
+    pcols = d.get("plan_columns") or []
+    for cid, row in (d.get("plans") or {}).items():
+        if cid in communities:
+            communities[cid]["plan"] = dict(zip(pcols, row))
     return d.get("meta") or {}, communities, counties, d.get("cities") or {}
+
+
+@functools.lru_cache(maxsize=1)
+def _takeup():
+    """County key -> FEMA's residential take-up row as a dict; empty without the store or the table."""
+    if not os.path.exists(PATH):
+        return {}
+    with open(PATH, encoding="utf-8") as fh:
+        d = json.load(fh)
+    names = {}
+    if os.path.exists(COUNTIES):
+        with open(COUNTIES, encoding="utf-8") as fh:
+            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
+    cols = d.get("takeup_columns") or []
+    return {county_key(names[f]): dict(zip(cols, row), name=f"{names[f]} County")
+            for f, row in (d.get("takeup") or {}).items() if f in names}
+
+
+def takeup_clause(county_name) -> str | None:
+    """How many of the county's residential structures carry an NFIP policy, in its SFHA and county-wide (FEMA)."""
+    t = _takeup().get(county_key(county_name))
+    if not t or t.get("structures") is None:
+        return None
+    def share(n, d):
+        return f"{n:,} of {d:,} ({100 * n / d:.1f}%)" if d else f"{n:,}"
+    head = f"in {t['name']}, FEMA counts"
+    if t.get("structures_sfha"):
+        body = (f"{share(t.get('insured_sfha') or 0, t['structures_sfha'])} residential structures in the Special Flood "
+                f"Hazard Area with an NFIP policy, and {share(t.get('insured') or 0, t['structures'])} county-wide")
+    else:
+        body = (f"no residential structure in a Special Flood Hazard Area, and {share(t.get('insured') or 0, t['structures'])} "
+                "residential structures county-wide with an NFIP policy")
+    return f"{head} {body}" + (f" (as of {t['as_of']})" if t.get("as_of") else "")
 
 
 def reload() -> None:
     _load.cache_clear()
+    _takeup.cache_clear()
 
 
 def meta() -> dict:
@@ -107,6 +145,26 @@ def standing(c: dict) -> str:
     return "; ".join(bits)
 
 
+def plan_clause(c: dict) -> str:
+    """The community's newest FEMA hazard mitigation plan, or that FEMA's list holds none for it."""
+    p = c.get("plan")
+    if not p:
+        return "no hazard mitigation plan in FEMA's list for it"
+    kind = f", {str(p['type']).lower()}" if p.get("type") else ""
+    title = f"{p['title']}{kind}" if p.get("title") else (p.get("type") or "unnamed")
+    st = str(p.get("status") or "status not given")
+    if st == "Approved":
+        bits = [f"approved {p['approved']}" if p.get("approved") else "approved"]
+        if p.get("expires"):
+            bits.append(f"expires {p['expires']}")
+        return f"FEMA hazard mitigation plan {title}: " + ", ".join(bits)
+    if st == "Expired":
+        return f"FEMA hazard mitigation plan {title}: expired" + (f" {p['expires']}" if p.get("expires") else "")
+    if st in ("APA", "Approvable Pending Adoption"):
+        return f"FEMA hazard mitigation plan {title}: approvable pending adoption" + (f" since {p['apa']}" if p.get("apa") else "")
+    return f"FEMA hazard mitigation plan {title}: {st.lower()}"
+
+
 def parcel_parts(county_name, in_city) -> list[str]:
     """One clause per community that answers for the centroid: each city whose limits hold it, else the county's. A
     city the store cannot tie to a community adds the county's community, for reference."""
@@ -122,7 +180,7 @@ def parcel_parts(county_name, in_city) -> list[str]:
             continue
         c = community(hit.get("cid"))
         if c is not None:
-            parts.append(f"{name} (CID {c['cid']}), whose limits hold the centroid: {standing(c)}")
+            parts.append(f"{name} (CID {c['cid']}), whose limits hold the centroid: {standing(c)}; {plan_clause(c)}")
         elif hit.get("cid"):
             parts.append(f"{name} (CID {hit['cid']}), whose limits hold the centroid, {NOT_IN_BOOK}")
         elif hit.get("how") == "census code, no community":
@@ -144,6 +202,6 @@ def parcel_parts(county_name, in_city) -> list[str]:
         else:
             scope = "the county's community, which answers outside city limits"
         c = community(cid)
-        parts.append(f"{name} (CID {cid}), {scope}: {standing(c)}" if c is not None else
+        parts.append(f"{name} (CID {cid}), {scope}: {standing(c)}; {plan_clause(c)}" if c is not None else
                      f"{name} (CID {cid}), {scope}, {NOT_IN_BOOK}")
     return parts

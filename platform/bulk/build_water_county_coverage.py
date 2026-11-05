@@ -117,6 +117,9 @@ DATASETS = (   # key, label, store file, how the county is found
     # county-to-community tie is FEMA's community layer. A county without one has not joined and is not sanctioned.
     ("nfip_communities", "FEMA NFIP Community Status Book: the county's own community listed", "nfip_communities.json",
      "county code"),
+    # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
+    ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
+     "county code"),
     ("springs", "USGS springs", "springs.json", "county code"),
     ("swqm", "TCEQ SWQM stations", "swqm_stations.json", "county field"),
     ("reservoirs", "monitored reservoirs", "reservoirs.json", "point"),
@@ -608,6 +611,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
         for f, cid in (d.get("counties") or {}).items():
             if cid in listed:
                 add("nfip_communities", cs.by_code.get(str(f)[-3:]))
+    d = _load("nfip_multiple_loss.json")
+    for f, row in ((d or {}).get("counties") or {}).items():
+        add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])
     d = _load("springs.json")
     for s in (d or {}).get("springs", []):
         add("springs", cs.by_code.get(str(s.get("county_cd") or "").zfill(3)) or cs.at(s.get("lat"), s.get("lon")))

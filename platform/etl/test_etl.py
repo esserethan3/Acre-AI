@@ -8969,6 +8969,139 @@ if os.path.exists(_im.PATH):
     _imm = _im.meta()
     check(_imm.get("streams", 0) >= 450 and _imm.get("reservoirs", 0) >= 100 and 2026 in (_imm.get("report_years") or []), f"the committed file holds the current report's segments ({_imm.get('streams')}, {_imm.get('reservoirs')}, {_imm.get('report_years')})")
 
+# ---------------------------------------------------------------- flood history: NOAA Storm Events flood reports, said as reports
+print("build_flood_events / flood_events: NOAA Storm Events flood reports near the centroid and in the county")
+import build_flood_events as _bfe                                    # noqa: E402
+import flood_events as _fe                                           # noqa: E402
+import gzip as _fgzip, io as _fio, csv as _fcsv                      # noqa: E402
+check(_bfe.dollars("1.50M") == 1_500_000 and _bfe.dollars("0.00K") == 0 and _bfe.dollars("") is None
+      and _bfe.dollars("2.5B") == 2_500_000_000 and _bfe.dollars("750") == 750,
+      "damage as entered becomes whole nominal dollars; a blank is not given, 0.00K is given as none")
+_FZ = {"name": "Inland Harris", "counties": ["48201"]}
+_FC = {"48201": "Harris", "48167": "Galveston", "48361": "Orange"}
+check(_bfe.place_zone("INLAND HARRIS", _FZ, _FC) == (["48201"], "zone_same_name")
+      and _bfe.place_zone("HARRIS", _FZ, _FC) == (["48201"], "zone_renamed")
+      and _bfe.place_zone("ORANGE", None, _FC) == (["48361"], "zone_gone_county_named")
+      and _bfe.place_zone("COASTAL SAN PATRICO COUNTY", None, _FC) == ([], "zone_unplaced")
+      and _bfe.place_zone("UPPER TEXAS COAST", {"name": "Somewhere", "counties": ["48167"]}, _FC) == ([], "zone_unplaced"),
+      "a zone row is placed by its current zone, by a renamed zone whose county the old name names, by the one county a "
+      "withdrawn zone names, or not at all")
+_FH = ["EVENT_ID", "EPISODE_ID", "STATE_FIPS", "EVENT_TYPE", "BEGIN_YEARMONTH", "BEGIN_DAY", "END_YEARMONTH", "END_DAY", "CZ_TYPE",
+       "CZ_FIPS", "CZ_NAME", "BEGIN_LAT", "BEGIN_LON", "END_LAT", "END_LON", "DEATHS_DIRECT", "DEATHS_INDIRECT", "INJURIES_DIRECT",
+       "INJURIES_INDIRECT", "DAMAGE_PROPERTY", "DAMAGE_CROPS", "FLOOD_CAUSE", "SOURCE", "BEGIN_LOCATION", "EVENT_NARRATIVE"]
+
+
+def _fgz(rows):
+    b = _fio.StringIO()
+    w = _fcsv.writer(b)
+    w.writerow(_FH)
+    w.writerows(rows)
+    return _fgzip.compress(b.getvalue().encode("latin-1"))
+
+
+_frows = [["1", "10", "48", "Flash Flood", "202507", "4", "202507", "4", "C", "265", "KERR", "30.0563", "-99.459", "30.057", "-99.4524",
+           "3", "1", "0", "0", "1.00M", "", "Heavy Rain", "Emergency Manager", "HUNT", "a narrative the store never keeps"],
+          ["2", "10", "48", "Heavy Rain", "202507", "4", "202507", "4", "C", "265", "KERR", "", "", "", "", "0", "0", "0", "0", "", "", "",
+           "Public", "", ""],
+          ["3", "11", "40", "Flash Flood", "202507", "4", "202507", "4", "C", "001", "ADAIR", "", "", "", "", "0", "0", "0", "0", "", "", "",
+           "Public", "", ""],
+          ["4", "12", "48", "Storm Surge/Tide", "201708", "25", "201708", "27", "Z", "238", "GALVESTON", "", "", "", "", "0", "0", "0", "0",
+           "5.00B", "0.00K", "", "NWS Storm Survey", "", ""]]
+_ft = {k: 0 for k in _bfe.KEEP.values()} | {"no_position": 0, "zone_same_name": 0, "zone_renamed": 0, "zone_gone_county_named": 0,
+                                              "zone_unplaced": 0}
+_fr = _bfe.rows_of(_fgz(_frows), {"48265": "Kerr", "48167": "Galveston"}, {238: {"name": "Inland Galveston", "counties": ["48167"]}}, _ft)
+_fd = [dict(zip(_bfe.COLUMNS, e)) for e in _fr]
+check(len(_fd) == 2 and _fd[0]["event_id"] == 1 and _fd[0]["type"] == "flash_flood" and _fd[0]["begin"] == "2025-07-04"
+      and _fd[0]["counties"] == ["48265"] and _fd[0]["zone"] is None and _fd[0]["lat"] == 30.0563 and _fd[0]["deaths_direct"] == 3
+      and _fd[0]["deaths_indirect"] == 1 and _fd[0]["damage_property"] == 1_000_000 and _fd[0]["damage_crops"] is None
+      and _fd[0]["place"] == "HUNT" and "narrative" not in json.dumps(_fr),
+      f"a Texas flash flood keeps its county, position, counts and damage, never its narrative ({_fd[:1]})")
+check(_fd[1]["type"] == "storm_surge" and _fd[1]["zone"] == "TXZ238" and _fd[1]["counties"] == ["48167"] and _fd[1]["lat"] is None
+      and _fd[1]["damage_property"] == 5_000_000_000 and _ft["zone_renamed"] == 1 and _ft["no_position"] == 1
+      and _ft["flash_flood"] == 1 and _ft["storm_surge"] == 1,
+      f"heavy rain and another state's floods are left out; a surge filed by a renamed zone takes that zone's county ({_ft})")
+try:
+    _bfe.rows_of(_fgz([["5", "13", "48", "Flood", "202001", "1", "202001", "1", "C", "999", "NOWHERE", "", "", "", "", "0", "0", "0", "0",
+                        "", "", "", "Public", "", ""]]), {"48265": "Kerr"}, {}, dict(_ft))
+    _fbad = False
+except RuntimeError:
+    _fbad = True
+check(_fbad, "a county code that is not a Texas county stops the build rather than filing the event nowhere")
+_FTMP = tempfile.mkdtemp()
+_fpath = os.path.join(_FTMP, "flood_events.json")
+_fev = [[1, 10, "flash_flood", "2025-07-04", "2025-07-04", ["48265"], None, 30.0563, -99.459, 30.057, -99.4524, 3, 1, 0, 0, 1_000_000, None,
+         "Heavy Rain", "Emergency Manager", "HUNT"],
+        [2, 11, "flood", "2016-06-01", "2016-06-02", ["48265"], None, None, None, None, None, 0, 0, 0, 0, None, None, None, "Public", None],
+        [3, 12, "flash_flood", "2010-05-01", "2010-05-01", ["48265"], None, 30.40, -99.20, None, None, 0, 0, 0, 0, 0, 0, None, "Public",
+         "INGRAM"]]
+with open(_fpath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-05", "period": ["1996-01-26", "2026-07-23"]}, "columns": _bfe.COLUMNS, "events": _fev}, fh)
+_fe_path, _fe_marks = _fe.PATH, _fe.MARKS
+_fe.PATH, _fe.MARKS = _fpath, os.path.join(_FTMP, "no_marks.json")
+_fe.reload()
+_fn = _fe.near(30.06, -99.45)
+check([e["event_id"] for e in _fn] == [1] and 500 < _fn[0]["m"] < 1500,
+      f"only the report inside 2 mi is near, with its distance ({[(e['event_id'], round(e['m'])) for e in _fn]})")
+_fs = _fe.summary(_fe.in_county("Kerr County"))
+check(_fs["events"] == 3 and _fs["episodes"] == 3 and _fs["deaths"] == 4 and _fs["by_type"] == {"flash_flood": 2, "flood": 1}
+      and _fs["latest"]["event_id"] == 1,
+      f"the county's record counts every event, storm and death, by name with or without 'County' ({_fs['by_type']}, {_fs['deaths']})")
+_fl = _slg.LINES["flood_history"]({"location.lat": 30.06, "location.lon": -99.45, "parcel.county": "Kerr"})
+check(_fl.startswith("flood history (NOAA Storm Events, 1996 to 2026-07, read 2026-11-05): 1 flood report within 2 mi of the centroid "
+                     "(1 flash flood, 4 deaths recorded with them), the latest a flash flood on 2025-07-04 near Hunt,")
+      and "Kerr County's record: 3 events in 3 storms (2 flash floods, 1 flood), 4 deaths, the latest a flash flood on 2025-07-04" in _fl
+      and _fl.endswith("not a flood zone determination and not a finding that this parcel flooded"),
+      f"the line says the reports near, the county's record and what a report is not: {_fl}")
+_fl2 = _slg.LINES["flood_history"]({"location.lat": 31.0, "location.lon": -101.0, "parcel.county": "Loving"})
+check("no flood report within 2 mi of the centroid" in _fl2 and "Loving County's record holds no flood event" in _fl2
+      and _slg.LINES["flood_history"]({}) is None,
+      f"none near and none in the county are said; nothing to place is no line: {_fl2}")
+import build_high_water_marks as _bhw                                 # noqa: E402
+_hw = [{"id": 1, "stateName": "Texas", "countyName": "Kerr County", "latitude_dd": 30.06, "longitude_dd": -99.452, "waterbody": "Guadalupe River",
+        "hwmTypeName": "Debris", "hwmQualityName": "Good: +/- 0.10 ft", "environment": "Riverine", "verticalDatumName": "NAVD88",
+        "flagMemberName": "A Person", "notes": "crew names here"},
+       {"id": 2, "stateName": "Louisiana", "countyName": "Calcasieu Parish", "latitude_dd": 30.2, "longitude_dd": -93.2}]
+_hr = [{"id": 1, "elev_ft": "1854.80", "height_above_ground": "8.5", "uncertainty": "0.1", "stillwater": False,
+        "flag_date": "2025-07-07T05:00:00Z", "survey_date": None, "flag_member": 99},
+       {"id": 2, "elev_ft": "10.0"}]
+_hj = [dict(zip(_bhw.COLUMNS, m)) for m in _bhw.join(357, _hw, _hr)]
+check(len(_hj) == 1 and _hj[0]["county"] == "Kerr" and _hj[0]["elev_ft"] == 1854.8 and _hj[0]["height_above_ground_ft"] == 8.5
+      and _hj[0]["datum"] == "NAVD88" and _hj[0]["flagged"] == "2025-07-07" and _hj[0]["surveyed"] is None
+      and "Person" not in json.dumps(_hj) and "crew" not in json.dumps(_hj),
+      f"a Texas mark keeps its place, water elevation and height, never a crew member's name or the notes ({_hj})")
+try:
+    _bhw.join(357, _hw, [_hr[1]])
+    _hbad = False
+except RuntimeError:
+    _hbad = True
+check(_hbad, "a Texas mark the raw table lacks stops the build rather than losing its elevation")
+_hpath = os.path.join(_FTMP, "high_water_marks.json")
+with open(_hpath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-05"}, "events": {"357": {"name": "2025 July TX Flood"}}, "columns": _bhw.COLUMNS,
+               "marks": _bhw.join(357, _hw, _hr)}, fh)
+_fe.MARKS = _hpath
+_fe.reload()
+_mk = _fe.marks_near(30.06, -99.45)
+check(len(_mk) == 1 and _mk[0]["event"] == "2025 July TX Flood" and 150 < _mk[0]["m"] < 250,
+      f"the mark inside 1 mi is near, with its flood's name and distance ({[(x['id'], round(x['m'])) for x in _mk]})")
+_fl3 = _slg.LINES["flood_history"]({"location.lat": 30.06, "location.lon": -99.45, "parcel.county": "Kerr"})
+check("1 USGS high-water mark within 1 mi, from 2025 July TX Flood; the nearest " in _fl3
+      and "away on Guadalupe River: water reached 1,854.8 ft NAVD88, 8.5 ft above the ground" in _fl3,
+      f"the line gives the nearest mark's flood, waterbody, water elevation and height above the ground: {_fl3}")
+_fe.PATH, _fe.MARKS = _fe_path, _fe_marks
+_fe.reload()
+if os.path.exists(_fe.MARKS):
+    _hm = _fe.marks_meta()
+    check(_hm.get("counts", {}).get("marks", 0) >= 2_900 and _hm.get("counts", {}).get("events", 0) >= 3,
+          f"the committed marks hold Harvey's and July 2025's ({_hm.get('counts')})")
+if os.path.exists(_fe.PATH):
+    _fm = _fe.meta()
+    _kerr = [e for e in _fe.in_county("Kerr") if "2025-07-01" <= e["begin"] <= "2025-07-31"]
+    check(_fm.get("counts", {}).get("events", 0) >= 15_000 and (_fm.get("period") or ["9999"])[0] <= "1996-12-31"
+          and sum(e["deaths_direct"] for e in _kerr) >= 100,
+          f"the committed store holds the record from 1996, July 2025's Kerr County flood among it "
+          f"({_fm.get('counts', {}).get('events')}, {sum(e['deaths_direct'] for e in _kerr)} direct deaths)")
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402

@@ -1071,6 +1071,18 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_disposal.py"
+  flood_events.json:
+    source: "NOAA NCEI Storm Events Database — every Texas flood, flash flood, coastal flood and storm surge event from 1996, from the yearly bulk details files"
+    source_cadence: "NCEI updates the current year's file each month and may correct earlier years, each shown by a new creation date in the file name (the directory README)"
+    basis: source states
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_flood_events.py"
+  high_water_marks.json:
+    source: "USGS Short-Term Network (STN) data services — every high-water mark USGS has surveyed in Texas (Harvey 2017, the July 2025 Texas flood, the March 2016 Sabine River flood)"
+    source_cadence: "a mark is added when USGS crews flag and survey a new flood; STN states no schedule"
+    basis: undeclared
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_high_water_marks.py"
   impaired.json:
     source: TCEQ Texas Integrated Report — impaired water bodies
     source_cadence: "the Integrated Report is prepared every two years"

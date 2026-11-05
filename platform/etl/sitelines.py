@@ -29,6 +29,7 @@ import reservoirhist                                                       # noq
 import drought                                                             # noqa: E402
 import droughthistory                                                      # noqa: E402
 import impaired                                                            # noqa: E402
+import flood_events                                                        # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -2347,6 +2348,72 @@ def drought_line(r: dict) -> str | None:
             + nclimdiv.clause_drought(county))
 
 
+def _deaths(n: int) -> str:
+    return f"{n:,} death{'s' if n != 1 else ''}"
+
+
+def flood_history_line(r: dict) -> str | None:
+    """Flood history from NOAA's Storm Events Database (flood_events.py,
+    read at render time from location.lat, location.lon and parcel.county):
+    the flood, flash flood, coastal flood and storm surge reports whose
+    position lies within 2 mi of the centroid, the latest of them, and the
+    county's whole record since 1996 — events, storms, deaths and the latest;
+    then the USGS high-water marks surveyed within 1 mi (high_water_marks.json:
+    Harvey, July 2025 and the March 2016 Sabine flood), the nearest with its
+    flood, waterbody, water elevation and height above the ground where the
+    crew measured it. A report is where an NWS office says flooding was
+    observed and a mark where water once reached, not the flood's extent: not
+    a flood zone determination, and not a finding that this parcel flooded."""
+    m_ = flood_events.meta()
+    if not m_:
+        return None
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    county = r.get("parcel.county")
+    if (lat is None or lon is None) and not county:
+        return None
+    per = m_.get("period") or ["1996", "?"]
+    src = f"NOAA Storm Events, {str(per[0])[:4]} to {str(per[1])[:7]}, read {m_.get('retrieved') or 'undated'}"
+    parts = []
+    if lat is not None and lon is not None:
+        near = flood_events.near(lat, lon)
+        if near:
+            s_ = flood_events.summary(near)
+            la = s_["latest"]
+            place = f" near {str(la['place']).title()}" if la.get("place") else ""
+            dead = f", {_deaths(s_['deaths'])} recorded with them" if s_["deaths"] else ""
+            parts.append(f"{s_['events']:,} flood report{'s' if s_['events'] != 1 else ''} within 2 mi of the centroid "
+                         f"({flood_events.kinds(s_['by_type'])}{dead}), the latest a {flood_events.LABEL[la['type']]} on "
+                         f"{la['begin']}{place}, {_dist(la['m'])} away")
+        else:
+            parts.append("no flood report within 2 mi of the centroid")
+    if county:
+        cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
+        rows = flood_events.in_county(county)
+        if rows:
+            s_ = flood_events.summary(rows)
+            la = s_["latest"]
+            parts.append(f"{cty} County's record: {s_['events']:,} events in {s_['episodes']:,} storms "
+                         f"({flood_events.kinds(s_['by_type'])}), {_deaths(s_['deaths']) if s_['deaths'] else 'no deaths'}, the latest a "
+                         f"{flood_events.LABEL[la['type']]} on {la['begin']}")
+        else:
+            parts.append(f"{cty} County's record holds no flood event")
+    if lat is not None and lon is not None and flood_events.marks_meta():
+        mk = flood_events.marks_near(lat, lon)
+        if mk:
+            k = mk[0]
+            evs = sorted({x["event"] for x in mk if x.get("event")})
+            hgt = f", {k['height_above_ground_ft']:,.1f} ft above the ground" if k.get("height_above_ground_ft") is not None else ""
+            elev = (f": water reached {k['elev_ft']:,.1f} ft {k.get('datum') or 'on the filed datum'}{hgt}"
+                    if k.get("elev_ft") is not None else "")
+            on = f" on {k['waterbody']}" if k.get("waterbody") else ""
+            src_ev = f"from {evs[0]}" if len(evs) == 1 else f"from {', '.join(evs)}"
+            which = "" if len(evs) == 1 else f" ({k.get('event') or 'event unnamed'})"
+            parts.append(f"{len(mk):,} USGS high-water mark{'s' if len(mk) != 1 else ''} within 1 mi, {src_ev}; the nearest "
+                         f"{_dist(k['m'])} away{on}{which}{elev}")
+    return (f"flood history ({src}): " + "; ".join(parts) + " — reported positions and counts, not flood extents: "
+            "not a flood zone determination and not a finding that this parcel flooded")
+
+
 def impaired_line(r: dict) -> str | None:
     """The nearest water body TCEQ's current Integrated Report lists as
     impaired (impaired.py, read at render time from location.lat,
@@ -3778,6 +3845,7 @@ LINES = {
     "reservoir": reservoir_line,
     "drought": drought_line,
     "impaired": impaired_line,
+    "flood_history": flood_history_line,
     "rainfall": rainfall_line,
     "springs": springs_line,
     "watershed": watershed_line,

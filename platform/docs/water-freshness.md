@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 148 declarations naming 161 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 149 declarations naming 162 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 32 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 96 | rechecked inside its interval |
+| FRESH | 97 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
@@ -89,6 +89,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 50 | 90 |
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 50 | 90 |
 | `flood_events.json` | FRESH | NCEI updates the current year's file each month and may correct earlier years, each shown by a new creation date in the file name (the directory README) | source states | 2026-10-26 | 2026-11-05 | 0 | 45 |
+| `flood_funding.json` | FRESH | the workbook states its own update ('Data last updated September 30, 2026'; the file of 2026-10-06); TWDB states no schedule, and its Board commits FIF money at its meetings | observed | — | 2026-11-05 | 0 | 45 |
 | `flood_stages.json` | FRESH | changed when a gauge's categories are revised, not on a schedule | observed | — | 2026-09-16 | 50 | 180 |
 | `flow_stats.json` | FRESH | with usgs_doy_stats.json.gz, as approved years are added to the record | observed | — | 2026-11-01 | 4 | 365 |
 | `fracfocus_tx.json.gz` | FRESH | five days a week | source states | 2026-10-29 | 2026-10-29 | 7 | 30 |
@@ -191,7 +192,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-34 of 148. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+34 of 149. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -304,6 +305,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
 | `flood_events.json` | `python3 platform/bulk/build_flood_events.py` |
+| `flood_funding.json` | `python3 platform/bulk/build_flood_funding.py` |
 | `flood_stages.json` | `python3 platform/bulk/build_floodstages.py` |
 | `flow_stats.json` | `python3 platform/bulk/build_flow_stats.py --build` |
 | `fracfocus_tx.json.gz` | `python3 platform/bulk/build_fracfocus.py` |

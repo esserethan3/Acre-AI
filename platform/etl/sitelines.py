@@ -32,6 +32,7 @@ import impaired                                                            # noq
 import flood_events                                                        # noqa: E402
 import nfip_communities                                                    # noqa: E402
 import flood_plan                                                          # noqa: E402
+import flood_funding                                                       # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -2477,8 +2478,11 @@ def flood_plan_line(r: dict) -> str | None:
     """What the amended 2023 regional flood plans list for the parcel's county (flood_plan.py, read at render time from
     TWDB's compiled list, keyed by parcel.county): the flood mitigation projects with their estimated cost, types, the
     largest and the plans' funding field; the flood management evaluations and strategies with their cost. A plan's
-    recommendations, not funded or built works, and the county's list, never a finding about the parcel. Silent
-    without the store or a county."""
+    recommendations, not funded or built works, and the county's list, never a finding about the parcel. Then what
+    TWDB's Flood Infrastructure Fund has committed in the county (flood_funding.py, read at render time from the data
+    behind TWDB's FIF Project Reporting Dashboard): the total by grant and loan, the projects, the largest and how many
+    commitments have not yet closed, said as money committed to an authority's project, not a finished work. Silent
+    without the plans' store or a county."""
     county = r.get("parcel.county")
     m_ = flood_plan.meta()
     if not county or not m_:
@@ -2486,8 +2490,9 @@ def flood_plan_line(r: dict) -> str | None:
     c = flood_plan.county(county)
     cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
     body = flood_plan.summary(c) if c else f"{cty} County: no project, evaluation or strategy in the plans' list"
+    ff = flood_funding.clause(county)
     return (f"regional flood plans (TWDB's compiled list from the amended 2023 plans, read {m_.get('retrieved') or 'undated'}): "
-            f"{body} — the plans' recommendations and estimated costs, not funded or built works")
+            f"{body} — the plans' recommendations and estimated costs, not funded or built works" + (f"; {ff}" if ff else ""))
 
 
 def impaired_line(r: dict) -> str | None:

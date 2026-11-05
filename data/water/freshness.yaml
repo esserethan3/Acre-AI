@@ -1097,6 +1097,13 @@ stores:
     one_off: true
     superseded_by: "TWDB's compiled list from the second planning cycle's regional flood plans (the plans run in five-year cycles)"
     builder: "python3 platform/bulk/build_flood_plan_projects.py"
+  flood_funding.json:
+    source: "TWDB — Flood Infrastructure Fund commitments, the data behind the FIF Project Reporting Dashboard"
+    source_cadence: "the workbook states its own update ('Data last updated September 30, 2026'; the file of 2026-10-06); TWDB states no schedule, and its Board commits FIF money at its meetings"
+    basis: observed
+    basis_note: "read off the workbook's Read Me sheet and the file's Last-Modified on 2026-11-05"
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_flood_funding.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

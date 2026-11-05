@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-05",
-  "datasets": 142,
+  "datasets": 143,
   "by_state": {
-   "NOT_APPLICABLE": 55,
+   "NOT_APPLICABLE": 56,
    "MEASURE": 45,
    "COMPLETE": 24,
    "PARTIAL": 18
   },
-  "stores_on_disk": 148,
+  "stores_on_disk": 149,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -976,6 +976,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "ONE_OFF"
+  },
+  {
+   "key": "flood_funding",
+   "label": "TWDB Flood Infrastructure Fund commitments (projects)",
+   "store": "flood_funding.json",
+   "counties": 63,
+   "records": 157,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "TWDB's Flood Infrastructure Fund has committed money to projects in 63 counties since December 2020; a county with no commitment has nothing to record, and the line says it has none",
+   "next": null,
+   "rendered_by": [
+    "flood_funding.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
   },
   {
    "key": "nfip_multiple_loss",

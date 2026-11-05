@@ -120,6 +120,8 @@ DATASETS = (   # key, label, store file, how the county is found
     # Flood mitigation projects, evaluations and strategies the amended 2023 regional flood plans name for the county.
     ("flood_plan_projects", "TWDB regional flood plan projects, evaluations and strategies (2023 plans)", "flood_plan_projects.json",
      "county field"),
+    # The projects TWDB's Flood Infrastructure Fund has committed money to in the county.
+    ("flood_funding", "TWDB Flood Infrastructure Fund commitments (projects)", "flood_funding.json", "county field"),
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
@@ -617,6 +619,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("flood_plan_projects.json")
     for f, v in ((d or {}).get("counties") or {}).items():
         add("flood_plan_projects", cs.by_code.get(str(f)[-3:]), len(v.get("fmp") or []) + (v.get("fme") or [0])[0] + (v.get("fms") or [0])[0])
+    d = _load("flood_funding.json")
+    for f, v in ((d or {}).get("counties") or {}).items():
+        add("flood_funding", cs.by_code.get(str(f)[-3:]), len(v or []))
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])

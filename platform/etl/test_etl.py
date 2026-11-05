@@ -9313,6 +9313,10 @@ _fpl.PATH = os.path.join(_FPT, "flood_plan_projects.json")
 with open(_fpl.PATH, "w", encoding="utf-8") as fh:
     json.dump({"meta": {"retrieved": "2026-11-05"}, "fmp_columns": _bfp.FMP_COLUMNS, "counties": _fpc}, fh)
 _fpl.reload()
+import flood_funding as _ffu                                          # noqa: E402
+_ffu_path = _ffu.PATH
+_ffu.PATH = os.path.join(_FPT, "no-such-flood-funding.json")
+_ffu.reload()
 _fp1 = _slg.LINES["flood_plan"]({"parcel.county": "Kerr"})
 check(_fp1 == "regional flood plans (TWDB's compiled list from the amended 2023 plans, read 2026-11-05): Kerr County: 2 flood "
       "mitigation projects ($23.8M in all; types: detention pond 1, low-water crossing upgrade 1), the largest Cypress Creek "
@@ -9324,8 +9328,70 @@ check(_slg.LINES["flood_plan"]({"parcel.county": "Loving"}).startswith("regional
       "amended 2023 plans, read 2026-11-05): Loving County: no project, evaluation or strategy in the plans' list")
       and _slg.LINES["flood_plan"]({}) is None,
       "a county with nothing in the plans says so; no county, no line")
+# ---------------------------------------------------------------- the Flood Infrastructure Fund: money committed, not works finished
+print("flood_funding: TWDB's Flood Infrastructure Fund commitments in the county")
+import build_flood_funding as _bff                                    # noqa: E402
+from datetime import datetime as _dtff                                # noqa: E402
+_ffn = {"kerr": "48265", "dewitt": "48123", "dallas": "48113"}
+_ffrows = [
+    {"County": "Kerr ", "Responsible Authority": "Kerrville", "Project Name": "Town Creek Drainage", "FIF Category": "FIF - Category 2",
+     "Project Identifier": "40001", "Commitment_Code": "G1", "Commitment_Amount": 1000000, "Commitment_Type": "Grant",
+     "Commitment Date": _dtff(2021, 5, 6), "Closing Date": _dtff(2021, 10, 12)},
+    {"County": "Kerr", "Responsible Authority": "Kerrville", "Project Name": "Town Creek Drainage",
+     "FIF Category": "Flood Management Project (FMP)", "Project Identifier": "40001", "Commitment_Code": "L1",
+     "Commitment_Amount": 500000, "Commitment_Type": "Loan", "Commitment Date": _dtff(2023, 7, 25), "Closing Date": "OPEN"},
+    {"County": "De Witt", "Responsible Authority": "Cuero", "Project Name": "Flood Study", "FIF Category": "FIF - Category 1",
+     "Project Identifier": "40002", "Commitment_Code": "G2", "Commitment_Amount": 7500, "Commitment_Type": "Grant",
+     "Commitment Date": _dtff(2022, 1, 4), "Closing Date": _dtff(2022, 3, 1)}]
+_ffbody, _fftot = _bff.split_total(_ffrows + [{"County": None, "Commitment_Amount": 1507500, "Closing Date": 3}])
+check(len(_ffbody) == 3 and _fftot["Commitment_Amount"] == 1507500,
+      "the sheet's own total row is set apart from the commitments when it carries their sum and count")
+for _ffbad in (_ffrows, _ffrows + [{"County": None, "Commitment_Amount": 1, "Closing Date": 3}],
+               _ffrows + [{"County": None, "Commitment_Amount": 1507500, "Closing Date": 2}]):
+    try:
+        _bff.split_total(_ffbad)
+        check(False, "a missing or wrong total row must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a missing total row, or one that is not the rows' sum and count, stops the build")
+_ffc, _ffk = _bff.tally(_ffbody, _ffn)
+check(_ffc["48265"] == [["40001", "Town Creek Drainage", "Kerrville", ["FIF - Category 2", "Flood Management Project (FMP)"],
+                         1500000.0, 1000000.0, 500000.0, "2021-05-06", "2023-07-25", 1]]
+      and _ffc["48123"][0][0] == "40002" and _ffk["commitments"] == 3 and _ffk["projects"] == 2 and _ffk["open"] == 1,
+      f"commitments group by project within a county, grant and loan apart, categories in date order, OPEN counted ({_ffk})")
+for _ffbad in ([dict(_ffrows[0], County="Greenville")], [_ffrows[0], dict(_ffrows[0])],
+               [dict(_ffrows[0], Commitment_Type="Bond")]):
+    try:
+        _bff.tally(_ffbad, _ffn)
+        check(False, "an unplaced row, a repeated code or an unknown type must stop the build")
+    except RuntimeError:
+        pass
+check(_bff.as_of([("Data last updated September 30, 2026",)]) == "2026-09-30" and _bff.as_of([("x",)]) is None,
+      "  the workbook's own update date is read from its Read Me sheet")
+_ffu.PATH = os.path.join(_FPT, "flood_funding.json")
+with open(_ffu.PATH, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"data_as_of": "2026-09-30", "retrieved": "2026-11-05"}, "project_columns": _bff.PROJECT_COLUMNS,
+               "counties": _ffc}, fh)
+_ffu.reload()
+_ff1 = _slg.LINES["flood_plan"]({"parcel.county": "Kerr"})
+check(_ff1.endswith("not funded or built works; TWDB's Flood Infrastructure Fund (its project data of 2026-09-30) has "
+                    "committed $1.5M to 1 project in Kerr County since 2021 ($1.0M in grants and $500,000 in loans; 1 of the "
+                    "commitments not yet closed): Town Creek Drainage for Kerrville ($1.5M, FIF - Category 2 then Flood "
+                    "Management Project (FMP)) — money committed to the authority's project, not a finished work"),
+      f"the line adds what the fund has committed in the county, after the plans' caveat and with its own: {_ff1[-330:]}")
+check(_slg.LINES["flood_plan"]({"parcel.county": "Loving"}).endswith(
+          "; TWDB's Flood Infrastructure Fund has committed nothing in Loving County (its project data of 2026-09-30)"),
+      "  and says so where the fund has committed nothing")
+_ffu.PATH = _ffu_path
+_ffu.reload()
 _fpl.PATH = _fpl_path
 _fpl.reload()
+if os.path.exists(_ffu.PATH):
+    _ffm = _ffu.meta()
+    check(_ffm.get("counts", {}).get("commitments", 0) >= 200 and _ffm.get("counts", {}).get("counties", 0) >= 50
+          and abs(_ffm.get("sheet_total", {}).get("amount", 0) - _ffm["counts"].get("total", -1)) < 0.01
+          and (_ffu.county("Dallas") or {}).get("projects", [{}])[0].get("total", 0) >= 50_000_000,
+          f"the committed store holds the fund's commitments and its sheet total ({_ffm.get('counts', {}).get('commitments')})")
 if os.path.exists(_fpl.PATH):
     _fpm = _fpl.meta()
     check(_fpm.get("counts", {}).get("fmp", 0) >= 600 and _fpm.get("counts", {}).get("fme", 0) >= 3_000

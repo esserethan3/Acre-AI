@@ -627,6 +627,34 @@ recommendation with its estimated cost, never a funded or a built work, and the 
 planning cycle's and closed, so it is declared in `freshness.yaml` as a one-off, superseded by the second cycle's list.
 It is counted in the county coverage (`flood_plan_projects`). No score reads it.
 
+## Flood Infrastructure Fund (TWDB) — what the fund has committed in the county, on the same line (added 2026-11-05)
+
+`build_flood_funding.py` reads the workbook behind TWDB's FIF Project Reporting Dashboard
+(`FIFProjectReportingDashboardData.xlsx`, whose Read Me says "Data last updated September 30, 2026") into
+`data/water/flood_funding.json`. It
+lists 231 commitments to 157 projects in 63 counties from 2020-12-03 to 2026-09-10:
+$851.5M in all, $302.1M in grants and $549.5M in loans, 12 of them not yet closed ("OPEN",
+which the workbook's note reads as "the project has not yet closed"). The categories are the fund's own: FIF Category 1
+to 4 for the first cycles (48, 141, 13 and
+8 commitments), and a flood management evaluation, project or strategy from the state flood plan
+for the latest (14, 5 and
+2). The responsible authority is a city, county or district; no person is named.
+
+The sheet's last row names no county: it is the sheet's own total, $851.5M over a count of
+231 closing dates. The builder drops it and writes nothing unless it is the sum and the count of the
+rows it read. Every other row names one county, matched as the flood plan builder matches them ("De Witt" is DeWitt); a
+row naming no county, a repeated commitment code or a type other than grant or loan stops the build. Commitments are
+grouped by project within a county, largest first.
+
+The `flood_plan` line adds the fund's clause after the plans' own caveat: "TWDB's Flood Infrastructure Fund (its project data of 2026-09-30) has committed $253.3M to 5 projects in Dallas County since 2020 ($59.1M in grants and $194.2M in loans), the largest West Irving Creek Channel Improvements for Irving ($115.0M, FIF - Category 2 then Flood Management Project (FMP)) — money committed to the authority's project, not a finished work". Where the fund has committed
+nothing, it says so: "TWDB's Flood Infrastructure Fund has committed nothing in Kerr County (its project data of 2026-09-30)". A commitment is money TWDB has committed to the authority's project, never a finished
+work, and the clause says so. It is declared in `freshness.yaml` (rechecked every 45 days against the workbook's own
+date) and in the gap inventory, and counted in the county coverage (`flood_funding`). No score reads it.
+
+TWDB's all-programs workbook behind its Financial Assistance Project Details dashboard (6,532 commitments from 1958 to 2026-09-10,
+SWIFT, the state revolving funds, EDAP and the rest) was read too and is not built: it names the authority and no county,
+so placing it needs the provider links, not a county field.
+
 ## Rainfall normals and planning areas (TWDB overlays) — read at render time
 
 `build_overlays.py` now also converts TWDB's precipitation shapefile (the

@@ -9102,6 +9102,103 @@ if os.path.exists(_fe.PATH):
           f"the committed store holds the record from 1996, July 2025's Kerr County flood among it "
           f"({_fm.get('counts', {}).get('events')}, {sum(e['deaths_direct'] for e in _kerr)} direct deaths)")
 
+# ---------------------------------------------------------------- NFIP community standing: the community's, never the parcel's zone
+print("nfip_community: FEMA's NFIP Community Status Book, the parcel's community")
+import build_nfip_communities as _bnc                                # noqa: E402
+import nfip_communities as _nfipc                                       # noqa: E402
+check(_bnc.coded_date("05/01/92") == ("1992-05-01", "") and _bnc.coded_date("01/04/01(E)") == ("2001-01-04", "E")
+      and _bnc.coded_date("01/22/27(>)") == ("2027-01-22", ">") and _bnc.coded_date("12/13/89(W)") == ("1989-12-13", "W")
+      and _bnc.coded_date("NSFHA") == (None, "NSFHA") and _bnc.coded_date(None) == (None, ""),
+      "the book's MM/DD/YY dates read with 68-99 as 19YY and 00-67 as 20YY, the code after them kept")
+_nb = {"communityIdNumber": "480296", "communityName": "HOUSTON, CITY OF", "county": "HARRIS COUNTY", "participatingInNFIP": True,
+       "regularEmergencyProgramDate": "12/11/79", "initialFloodHazardBoundaryMap": "1974-12-27T00:00:00.000Z",
+       "initialFloodInsuranceRateMap": "1979-12-11T00:00:00.000Z", "currentlyEffectiveMapDate": "01/29/21", "classRating": "4",
+       "classRatingEffectiveDate": "2026-10-01T00:00:00.000Z", "originalEntryDate": "2002-05-01T00:00:00.000Z",
+       "sfhaDiscount": "30%", "nonSfhaDiscount": "10%", "sanction": False, "sanctionDate": None, "tribal": False}
+_nr = dict(zip(_bnc.COLUMNS, _bnc.row(_nb)))
+check(_nr["name"] == "HOUSTON, CITY OF" and _nr["kind"] == "city" and _nr["program"] == "regular" and _nr["joined"] == "1979-12-11"
+      and _nr["map_date"] == "2021-01-29" and _nr["crs_class"] == 4 and _nr["sfha_discount_pct"] == 30
+      and _nr["non_sfha_discount_pct"] == 10 and _nr["first_firm"] == "1979-12-11",
+      f"a status-book row keeps its program, dates, CRS class and discounts ({_nr})")
+_ne = dict(zip(_bnc.COLUMNS, _bnc.row({"communityIdNumber": "480198", "communityName": "DICKENS COUNTY*", "participatingInNFIP": True,
+                                        "regularEmergencyProgramDate": "01/04/01(E)", "sanction": False})))
+_nw = dict(zip(_bnc.COLUMNS, _bnc.row({"communityIdNumber": "480003", "communityName": "FRANKSTON, CITY OF", "participatingInNFIP": False,
+                                        "currentlyEffectiveMapDate": "04/05/10", "sanction": True, "sanctionDate": "12/13/89(W)"})))
+check(_ne["program"] == "emergency" and _ne["name"] == "DICKENS COUNTY" and _ne["kind"] == "county"
+      and _nw["participating"] is False and _nw["sanction_kind"] == "withdrawn" and _nw["sanction_date"] == "1989-12-13",
+      f"the Emergency Program, a county's asterisk and a withdrawal are read ({_ne['program']}, {_nw['sanction_kind']})")
+try:
+    _bnc.row(dict(_nb, currentlyEffectiveMapDate="01/29/21(Q)"))
+    _nbad = False
+except RuntimeError:
+    _nbad = True
+check(_nbad, "a map-date code FEMA does not document stops the build rather than being read as nothing")
+_nlay = [{"layerTypeCode": "Place", "censusGeoid": "4800001", "communityIdNumber": "480001", "communityName": "ALPHA, CITY OF",
+          "communityNameShort": "ALPHA", "county": "Kerr"},
+         {"layerTypeCode": "Place", "censusGeoid": "4800002", "communityIdNumber": None, "county": "Kerr"},
+         {"layerTypeCode": "Place", "censusGeoid": "4800003", "communityIdNumber": "480003", "communityName": "BRAVO, TOWN OF",
+          "communityNameShort": "BRAVO", "county": "Bexar"},
+         {"layerTypeCode": "Place", "censusGeoid": "4800004", "communityIdNumber": "480004", "communityName": "LAKESIDE, CITY OF",
+          "communityNameShort": "LAKESIDE", "county": "San Patricio"},
+         {"layerTypeCode": "Place", "censusGeoid": "4800005", "communityIdNumber": "480005", "communityName": "LAKESIDE, TOWN OF",
+          "communityNameShort": "LAKESIDE", "county": "Tarrant"}]
+_nbook = {"480009": ["DELTA, CITY OF", "KERR COUNTY", "city"] + [None] * 16}
+_nfe = lambda n, f: {"properties": {"NAME": n, "FIPS": f}}
+_nm = _bnc.match_cities([_nfe("Alpha", "4800001"), _nfe("Charlie", "4800002"), _nfe("Bravo", "480003"),
+                         _nfe("Lakeside (San Patricio)", "4899999"), _nfe("Delta", "0"), _nfe("Echo", "4899998")], _nlay, _nbook)
+check(_nm == {"Alpha": {"cid": "480001", "how": "census code"}, "Charlie": {"cid": None, "how": "census code, no community"},
+              "Bravo": {"cid": "480003", "how": "name"}, "Lakeside (San Patricio)": {"cid": "480004", "how": "name"},
+              "Delta": {"cid": "480009", "how": "book name"}, "Echo": {"cid": None, "how": "no match"}},
+      f"a TxDOT city ties to a community by census code, then by name in the county it names, then by the book's name ({_nm})")
+_NTMP = tempfile.mkdtemp()
+_nc_path = _nfipc.PATH
+_nfipc.PATH = os.path.join(_NTMP, "nfip_communities.json")
+_ncols = _bnc.COLUMNS
+_nstore = {"meta": {"retrieved": "2026-11-05"}, "columns": _ncols,
+           "communities": {"480296": _bnc.row(_nb),
+                           "480287": _bnc.row({"communityIdNumber": "480287", "communityName": "HARRIS COUNTY*", "participatingInNFIP": True,
+                                               "regularEmergencyProgramDate": "05/26/70", "currentlyEffectiveMapDate": "11/15/19(M)",
+                                               "initialFloodInsuranceRateMap": "1970-05-26T00:00:00.000Z", "sanction": False})},
+           "counties": {"48201": "480287", "48389": "480536"},
+           "cities": {"Houston": {"cid": "480296", "how": "census code"}, "Penitas": {"cid": None, "how": "census code, no community"}}}
+with open(_nfipc.PATH, "w", encoding="utf-8") as fh:
+    json.dump(_nstore, fh)
+_nfipc.reload()
+_n1 = _slg.LINES["nfip_community"]({"parcel.county": "Harris", "parcel.in_city": "Houston"})
+check(_n1.startswith("Houston (CID 480296), whose limits hold the centroid: in the NFIP's Regular Program since 1979-12-11; "
+                     "flood map 2021-01-29; first rate map 1979-12-11; Community Rating System class 4 since 2026-10-01: NFIP "
+                     "premiums 30% lower inside the Special Flood Hazard Area, 10% outside")
+      and _n1.endswith("read 2026-11-05: the community's standing in the program, not the parcel's flood zone")
+      and "Harris County" not in _n1,
+      f"inside a city that is its own community, the city's standing alone, with its CRS discounts: {_n1}")
+_n2 = _slg.LINES["nfip_community"]({"parcel.county": "Harris County", "parcel.in_city": "NONE"})
+_n3 = _slg.LINES["nfip_community"]({"parcel.county": "Harris"})
+check(_n2.startswith("Harris County (CID 480287), the county's community, which answers outside city limits: in the NFIP's Regular "
+                     "Program since 1970-05-26; flood map 2019-11-15 (no elevation determined — all Zone A, C and X)")
+      and "(city limits not checked for this parcel)" in _n3 and "(city limits not checked" not in _n2,
+      f"outside every city the county's community answers, and an unchecked city field is said: {_n2} | {_n3}")
+_n4 = _slg.LINES["nfip_community"]({"parcel.county": "Reeves", "parcel.in_city": "NONE"})
+check(_n4.startswith("Reeves County (CID 480536), the county's community, which answers outside city limits, has no entry in FEMA's "
+                     "NFIP Community Status Book, which lists every participating community and every one FEMA has sanctioned: "
+                     "not in the program, so no NFIP policy is sold there"),
+      f"a county community the book does not list is said to be outside the program: {_n4}")
+_n5 = _slg.LINES["nfip_community"]({"parcel.county": "Harris", "parcel.in_city": "Penitas"})
+check(_n5.startswith("Penitas, whose limits hold the centroid, is a census place FEMA's community layer ties to no NFIP community")
+      and " · Harris County (CID 480287), for reference, the county's community" in _n5
+      and _slg.LINES["nfip_community"]({}) is None and _slg.LINES["nfip_community"]({"parcel.in_city": "Houston"}) is None,
+      f"a city with no community gets no standing and the county's is added for reference; no county, no line: {_n5}")
+_nfipc.PATH = _nc_path
+_nfipc.reload()
+if os.path.exists(_nfipc.PATH):
+    _nmeta = _nfipc.meta()
+    _nhou, _nreeves = _nfipc.community("480296"), _nfipc.county("Reeves")
+    check(_nmeta.get("counts", {}).get("communities", 0) >= 1_300 and _nmeta.get("counts", {}).get("participating", 0) >= 1_200
+          and _nhou is not None and _nhou["participating"] and _nhou["crs_class"] is not None
+          and _nreeves is not None and _nfipc.community(_nreeves[0]) is None and len(_nfipc._load()[2]) == 254
+          and _nmeta.get("counts", {}).get("cities", 0) >= 1_200,
+          f"the committed store holds Texas's communities, every county's own, Houston's CRS class and Reeves County's absence "
+          f"({_nmeta.get('counts')})")
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402

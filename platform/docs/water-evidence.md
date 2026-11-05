@@ -515,6 +515,50 @@ The `flood_history` line adds the marks within 1 mi of the centroid: "14 USGS hi
 water's, never compared here with the parcel's ground; the height above the ground is given where the crew measured
 it. Declared in `freshness.yaml` (recheck 90 days) and counted in the county coverage (`high_water_marks`).
 
+## Flood insurance standing (FEMA NFIP Community Status Book) — the parcel's community (added 2026-11-05)
+
+`build_nfip_communities.py` reads FEMA's NFIP Community Status Book from OpenFEMA (`NfipCommunityStatusBook` v1,
+`state eq 'TX'`) into `data/water/nfip_communities.json`: 1,399 Texas communities, 1,262 participating (67 of them in
+the Emergency Program, with its limited coverage) and 137 not, all of those sanctioned. Each row keeps whether the
+community participates and in which program since when, its first flood hazard boundary map and first flood insurance
+rate map, the map in effect now with FEMA's note on it ("no elevation determined — all Zone A, C and X", "original
+FIRM by letter", "no Special Flood Hazard Area — all Zone C"), its Community Rating System class with the premium
+discounts that class gives inside and outside the Special Flood Hazard Area (81 communities hold a class; Houston's is 4
+since 2026-10-01, 30% and 10%), and its sanction with its date and kind (4 suspended, 1 withdrawn). The book writes its
+dates as MM/DD/YY; years 68 and above are read as 19YY and the rest as 20YY (the program began in 1968, and the book holds
+map dates up to 2027). A date code the builder does not know stops the build.
+
+Which community holds a parcel: the status book names communities, not places. FEMA's NFIP Community Layer
+(`NfipCommunityLayerComprehensive` v1, as of December 2024; FEMA calls it a reference, not authoritative) ties each CID to
+a census code, a county FIPS for a county's own community and a census place GEOID for a city's. The TxDOT city limits the
+platform reads (`parcel.in_city`) are matched to those places: 1,146 of the 1,227 by TxDOT's FIPS field, 56 by name
+where TxDOT's code is not the census place's (Denton, Allen and Victoria among them; "Lakeside (San Patricio)" by the
+county TxDOT names, and "Spring Valley" by a checked alias for FEMA's Spring Valley Village), 18 to census places the
+layer ties to no community (Penitas, Sandy Oaks and Escobares among them), and 7 to nothing by code or name (Starbase,
+Poetry and Brock among them). None of those 25 appears in the status book under its name. The builder also tries the
+book's own names, so a city that joins after the layer's date is still found.
+
+The `nfip_community` line names the city whose limits hold the centroid, else the county's community, which answers for
+the county outside its cities: "Houston (CID 480296), whose limits hold the centroid: in the NFIP's Regular Program since
+1979-12-11; flood map 2021-01-29; first rate map 1979-12-11; Community Rating System class 4 since 2026-10-01: NFIP
+premiums 30% lower inside the Special Flood Hazard Area, 10% outside". Where city limits were not checked for a parcel
+it says so. A city the store cannot tie to a community gets no standing, and the county's community is added for
+reference. The line ends by saying it gives the community's standing in the program, not the parcel's flood zone. The
+flood zone is FEMA's map, on the `floodzones` line.
+
+Thirty counties' own communities are not in the book: Andrews, Armstrong, Briscoe, Camp, Carson, Cottle, Dallam, Deaf
+Smith, Delta, Donley, Falls, Fisher, Hamilton, Hardeman, Hartley, Hemphill, Knox, Lipscomb, Lynn, McCulloch, Moore,
+Ochiltree, Pecos, Red River, Reeves, Roberts, Sherman, Wheeler, Winkler and Yoakum. The book lists every participating
+community and every one FEMA has sanctioned, so these have not joined and are not sanctioned. Outside their cities the
+line says no NFIP policy is sold there. FEMA's redacted claims bear this out. Of those counties' 72 NFIP claims since
+1978 (OpenFEMA `NfipClaims`, read 2026-11-05), every one sits under a city (Denver City, Hereford, Clarendon, Dalhart
+and others) or another county's community, and none under the county's own. The policy table could not be asked the
+same question here: OpenFEMA's `NfipPolicies` v3 has no county field.
+
+FEMA's web pages for the status book answered 403 from FEMA's own front end on 2026-11-05. Under the network rule they
+were not retried; the OpenFEMA API, which serves the same book, answered. Declared in `freshness.yaml` (observed basis,
+recheck 30 days) and in the gap inventory as a measure (224 of 254 counties' own communities listed). No score reads it.
+
 ## Rainfall normals and planning areas (TWDB overlays) — read at render time
 
 `build_overlays.py` now also converts TWDB's precipitation shapefile (the

@@ -30,6 +30,7 @@ import drought                                                             # noq
 import droughthistory                                                      # noqa: E402
 import impaired                                                            # noqa: E402
 import flood_events                                                        # noqa: E402
+import nfip_communities                                                    # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -2414,6 +2415,23 @@ def flood_history_line(r: dict) -> str | None:
             "not a flood zone determination and not a finding that this parcel flooded")
 
 
+def nfip_community_line(r: dict) -> str | None:
+    """The NFIP standing of the community the parcel lies in (nfip_communities.py, read at render time from FEMA's NFIP
+    Community Status Book): the city whose limits hold the centroid (parcel.in_city), else the county's community —
+    whether it participates and in which program, its flood map's date, its Community Rating System class and the
+    premium discounts that class gives, or its sanction. The community's standing, never the parcel's flood zone.
+    Silent without the store or a county."""
+    county = r.get("parcel.county")
+    m_ = nfip_communities.meta()
+    if not county or not m_:
+        return None
+    parts = nfip_communities.parcel_parts(county, r.get("parcel.in_city"))
+    if not parts:
+        return None
+    return (" · ".join(parts) + f" — FEMA's NFIP Community Status Book (OpenFEMA), read {m_.get('retrieved') or 'undated'}: "
+            "the community's standing in the program, not the parcel's flood zone")
+
+
 def impaired_line(r: dict) -> str | None:
     """The nearest water body TCEQ's current Integrated Report lists as
     impaired (impaired.py, read at render time from location.lat,
@@ -3846,6 +3864,7 @@ LINES = {
     "drought": drought_line,
     "impaired": impaired_line,
     "flood_history": flood_history_line,
+    "nfip_community": nfip_community_line,
     "rainfall": rainfall_line,
     "springs": springs_line,
     "watershed": watershed_line,

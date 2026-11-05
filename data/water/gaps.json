@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-05",
-  "datasets": 139,
+  "datasets": 140,
   "by_state": {
    "NOT_APPLICABLE": 53,
-   "MEASURE": 44,
+   "MEASURE": 45,
    "COMPLETE": 24,
    "PARTIAL": 18
   },
-  "stores_on_disk": 145,
+  "stores_on_disk": 146,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -37,7 +37,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-11-04",
+   "inventory_built": "2026-11-05",
    "stores": [],
    "overlays": [
     "districts",
@@ -940,6 +940,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "UNDECLARED"
+  },
+  {
+   "key": "nfip_communities",
+   "label": "FEMA NFIP Community Status Book: the county's own community listed",
+   "store": "nfip_communities.json",
+   "counties": 224,
+   "records": 224,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "224 of the 254 counties' own NFIP communities (the county outside its cities) have a row in FEMA's Community Status Book: 1,399 Texas communities in all, 1,262 participating and 137 sanctioned. The other 30 counties have not joined and FEMA has not sanctioned them, so the book lists neither: Andrews, Armstrong, Briscoe, Camp, Carson, Cottle, Dallam, Deaf Smith, Delta, Donley, Falls, Fisher, Hamilton, Hardeman, Hartley, Hemphill, Knox, Lipscomb, Lynn, McCulloch, Moore, Ochiltree, Pecos, Red River, Reeves, Roberts, Sherman, Wheeler, Winkler and Yoakum. Their 72 NFIP claims since 1978 all sit under a city or another community, none under the county's own (OpenFEMA NfipClaims, read 2026-11-05). FEMA's community layer ties all 254 counties to a community, so the count is the finding, not missing data.",
+   "next": null,
+   "rendered_by": [
+    "nfip_communities.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
   },
   {
    "key": "springs",

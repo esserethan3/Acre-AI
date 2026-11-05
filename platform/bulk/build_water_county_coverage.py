@@ -113,6 +113,10 @@ DATASETS = (   # key, label, store file, how the county is found
     ("flood_events", "NOAA Storm Events flood, flash flood, coastal flood and surge events (1996 on)", "flood_events.json",
      "county code"),
     ("high_water_marks", "USGS high-water marks surveyed after a flood (STN)", "high_water_marks.json", "county field"),
+    # A county's own NFIP community (the county outside its cities) with a row in FEMA's Community Status Book; the
+    # county-to-community tie is FEMA's community layer. A county without one has not joined and is not sanctioned.
+    ("nfip_communities", "FEMA NFIP Community Status Book: the county's own community listed", "nfip_communities.json",
+     "county code"),
     ("springs", "USGS springs", "springs.json", "county code"),
     ("swqm", "TCEQ SWQM stations", "swqm_stations.json", "county field"),
     ("reservoirs", "monitored reservoirs", "reservoirs.json", "point"),
@@ -598,6 +602,12 @@ def count(cs: Counties) -> tuple[dict, dict]:
         ci, la, lo = (d["columns"].index(c) for c in ("county", "lat", "lon"))
         for m in d.get("marks", []):
             add("high_water_marks", cs.named(m[ci]) or cs.at(m[la], m[lo]))
+    d = _load("nfip_communities.json")
+    if d:
+        listed = d.get("communities") or {}
+        for f, cid in (d.get("counties") or {}).items():
+            if cid in listed:
+                add("nfip_communities", cs.by_code.get(str(f)[-3:]))
     d = _load("springs.json")
     for s in (d or {}).get("springs", []):
         add("springs", cs.by_code.get(str(s.get("county_cd") or "").zfill(3)) or cs.at(s.get("lat"), s.get("lon")))

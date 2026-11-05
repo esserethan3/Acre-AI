@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "district-request-queue-1",
-  "built": "2026-11-04",
+  "built": "2026-11-05",
   "requests": 64,
   "by_readiness": {
    "NARROWED": 17,
@@ -366,10 +366,10 @@
    ],
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-10-31/17_culberson_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "clarification"
   },
   {
    "district": "Duval County Groundwater Conservation District",
@@ -658,10 +658,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-11-04/60_hays_trinity_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "partial"
   },
   {
    "district": "Hemphill County Underground Water Conservation District",
@@ -968,7 +968,7 @@
    "reply_received": null,
    "sent_copy": "records_requests/water/sent/2026-11-04/62_lone_star_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "acknowledged"
   },
   {
    "district": "Lone Wolf Groundwater Conservation District",
@@ -1084,10 +1084,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-11-04/63_mcmullen_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "no_records"
   },
   {
    "district": "Medina County Groundwater Conservation District",
@@ -1274,7 +1274,7 @@
    "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-10-31/26_neches_and_trinity_valleys_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": "partial"
+   "response": "partial; records"
   },
   {
    "district": "North Texas Groundwater Conservation District",
@@ -1504,10 +1504,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-11-04/66_red_river_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "clarification"
   },
   {
    "district": "Red Sands Groundwater Conservation District",
@@ -1559,10 +1559,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-11-04/68_rolling_plains_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "records"
   },
   {
    "district": "Rusk County Groundwater Conservation District",
@@ -1616,10 +1616,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-11-04/46_san_patricio_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "records"
   },
   {
    "district": "Santa Rita Underground Water Conservation District",
@@ -1700,7 +1700,7 @@
    "reply_received": "2026-11-03",
    "sent_copy": "records_requests/water/sent/2026-10-31/31_south_plains_underground_water_conservation_district.txt",
    "fee_quoted": null,
-   "response": "no_records"
+   "response": "no_records; no_records"
   },
   {
    "district": "Southern Trinity Groundwater Conservation District",
@@ -1727,10 +1727,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-05",
    "sent_copy": "records_requests/water/sent/2026-11-04/48_southern_trinity_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "partial"
   },
   {
    "district": "Southwestern Travis County Groundwater Conservation District",
@@ -1844,10 +1844,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-11-04/70_upper_trinity_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "clarification"
   },
   {
    "district": "Uvalde County Underground Water Conservation District",
@@ -2018,10 +2018,10 @@
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",
    "reply_due": "2026-11-17",
-   "reply_received": null,
+   "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-10-31/17_culberson_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "clarification"
   },
   {
    "district": "Evergreen Underground Water Conservation District",
@@ -2259,7 +2259,7 @@
    "reply_received": "2026-11-04",
    "sent_copy": "records_requests/water/sent/2026-10-31/26_neches_and_trinity_valleys_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": "partial"
+   "response": "partial; records"
   },
   {
    "district": "North Plains Groundwater Conservation District",
@@ -2378,7 +2378,7 @@
    "reply_received": "2026-11-03",
    "sent_copy": "records_requests/water/sent/2026-10-31/31_south_plains_underground_water_conservation_district.txt",
    "fee_quoted": null,
-   "response": "no_records"
+   "response": "no_records; no_records"
   },
   {
    "district": "Southeast Texas Groundwater Conservation District",

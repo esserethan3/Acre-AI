@@ -71,13 +71,15 @@ def _get_json(path: str, raw: str | None, none_is_empty: bool = False):
             if n is not None and int(n) != len(body):
                 raise ValueError(f"{path}: {len(body):,} bytes against a stated {int(n):,}")
             return json.loads(body)
-    data = retry(once, API + path)
+    answer = retry(once, API + path)
     time.sleep(PAUSE)
-    if raw:
+    if raw:                                         # the cache is written whole or not at all
         os.makedirs(raw, exist_ok=True)
-        with open(os.path.join(raw, name), "w", encoding="utf-8") as fh:
-            json.dump(data, fh)
-    return data
+        target = os.path.join(raw, name)
+        with open(target + ".tmp", "w", encoding="utf-8") as fh:
+            json.dump(answer, fh)
+        os.replace(target + ".tmp", target)
+    return answer
 
 
 def _f(v):

@@ -822,6 +822,12 @@ available-capacity figure and not a tap; the system's own capacity
 statement is the record to request; the utilities line's water CCN (…)
 is the right to serve, which this map does not settle". Outside every
 area the line says so and says it is not evidence that none could serve.
+Since 2026-11-05 it also says how many active community systems have no
+boundary on the layer at all: "(4,590 provisional boundaries, read
+2026-09-16; 172 of the 4,749 systems SDWIS lists as active community water
+systems have none on it)". `pwsarea.community_coverage` counts it at render
+time from the two stores, so it moves with either; a boundary is a system's
+own submission, and an outside can be an unmapped system's area.
 A boundary is the utility's own drawing on a date; the CCN is the legal
 right; neither is capacity. No score reads it.
 

@@ -2680,8 +2680,13 @@ def water_system_line(r: dict) -> str | None:
               + waterinfra.desal_clause(r.get("parcel.county"), lat, lon))
     _infra = ("." + _infra) if _infra else ""
     if not areas:
+        # HOW MANY SYSTEMS HAVE NO BOUNDARY AT ALL (gap pws_areas). A boundary is the system's own submission, and some
+        # active community systems have made none, so an outside here can be an unmapped system's area.
+        cov = pwsarea.community_coverage()
+        unm = (f"; {cov['unmapped']:,} of the {cov['active_community']:,} systems SDWIS lists as active community water "
+               f"systems {'has' if cov['unmapped'] == 1 else 'have'} none on it" if cov.get("unmapped") else "")
         return (f"water system: the centroid lies outside every mapped public water system service area TWDB holds "
-                f"({m.get('features', 0):,} provisional boundar{'y' if m.get('features', 0) == 1 else 'ies'}, read {vint}) — no utility reports serving here on its own map; "
+                f"({m.get('features', 0):,} provisional boundar{'y' if m.get('features', 0) == 1 else 'ies'}, read {vint}{unm}) — no utility reports serving here on its own map; "
                 f"not evidence that none could{ccn_note}"
                 + pwsfacilities.county_clause(r.get("parcel.county")) + pwslcr.county_clause(r.get("parcel.county")) + pwssitevisits.county_clause(r.get("parcel.county")) + pwscompliance.county_clause(r.get("parcel.county")) + pwsenforcement.county_clause(r.get("parcel.county")) + _infra)
     parts = []

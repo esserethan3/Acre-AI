@@ -9647,11 +9647,28 @@ if _cv0.requirement("TX0220001") or _cv0.reported("TX0220001"):
 _pwl2 = _slg.LINES["water_system"]({"location.lat": 31.0, "location.lon": -97.5})
 check(_pwl2.startswith("water system: the centroid lies outside every mapped public water system service area TWDB holds (1 provisional boundary, read 2026-09-16)") and "not evidence that none could" in _pwl2
       and "whether any water CCN covers the centroid" in _pwl2 and _slg.LINES["water_system"]({}) is None, f"outside every area is said as outside, never as unserved: {_pwl2}")
+check(_pa.community_coverage() == {"active_community": 1, "mapped": 1, "unmapped": 0}
+      and "systems SDWIS lists as active community water systems" not in _pwl2,
+      "with every active community system mapped, the outside line adds no count")
+_pasys_u = dict(_pasys, TX9990001={"type": "CWS", "activity": "A"}, TX9990002={"type": "NTNCWS", "activity": "A"},
+                TX9990003={"type": "CWS", "activity": "I"})
+with open(os.path.join(_patmp, "systems.json"), "w", encoding="utf-8") as fh:
+    _jpa.dump({"meta": {"retrieved": "2026-09-16"}, "systems": _pasys_u}, fh)
+_pa._systems.cache_clear()
+_pwl2u = _slg.LINES["water_system"]({"location.lat": 31.0, "location.lon": -97.5})
+check(_pa.community_coverage() == {"active_community": 2, "mapped": 1, "unmapped": 1}
+      and "(1 provisional boundary, read 2026-09-16; 1 of the 2 systems SDWIS lists as active community water systems has none on it) "
+          "— no utility reports serving here on its own map" in _pwl2u,
+      "an active community system with no boundary is counted on the outside line (only community systems, only active ones), "
+      f"so an outside can be an unmapped system's area: {_pwl2u[:260]}")
 _pa._ov = _pa_ov; _pa.SYSTEMS = _pa_sys; _pa._systems.cache_clear(); _pa._ov.cache_clear() if hasattr(_pa._ov, "cache_clear") else None
 if _pa.has_layer() and os.path.exists(_pa_sys):
     _paau = _pa.areas_at(30.27, -97.74) or []
     check(_pa.meta().get("features", 0) >= 4000 and any(a["pwsid"] == "TX2270001" for a in _paau) and (_pa.system("TX2270001") or {}).get("type") == "CWS",
           f"the committed layer puts downtown Austin in TX2270001's area and SDWIS knows it as a community system: {[a['pwsid'] for a in _paau]}")
+    _pacv = _pa.community_coverage()
+    check(_pacv.get("active_community", 0) >= 4000 and 0 < _pacv.get("unmapped", 0) < _pacv["active_community"] // 10,
+          f"  of the active community systems SDWIS lists, most have a boundary on the committed layer and some have none ({_pacv})")
 
 # ---------------------------------------------------------------- state water plan: the county's projections, said as projections
 print("waterplan.county / water-plan line")

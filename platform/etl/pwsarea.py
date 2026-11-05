@@ -42,6 +42,7 @@ def _systems() -> dict:
 def reload() -> None:
     _ov.cache_clear()
     _systems.cache_clear()
+    _COVERAGE.clear()
 
 
 def has_layer() -> bool:
@@ -74,6 +75,31 @@ def areas_at(lat, lon) -> list[dict] | None:
                     "source": str(h.get("SOURCE") or "").strip(), "updated": h.get("UPDATED")})
     out.sort(key=lambda a: (not a["active"], a["pwsid"]))
     return out
+
+
+# (systems, layer, result) for the stores last counted: holding the two objects keeps their ids from being reused, so a
+# store swapped in (a test's fixture, a reload) is counted afresh rather than read from a stale entry.
+_COVERAGE: dict = {}
+
+
+def community_coverage() -> dict:
+    """How many of the systems SDWIS lists as active community water systems have a service area on TWDB's layer:
+    {"active_community", "mapped", "unmapped"}, or {} without either store or with no such system. A community system
+    with no polygon has not submitted one; it is not a system that serves nobody, and a parcel outside every boundary
+    may still lie in an unmapped system's area."""
+    if not has_layer():
+        return {}
+    systems = _systems().get("systems") or {}
+    layer = _ov()._layer(LAYER)
+    key = (id(systems), id(layer))
+    if key not in _COVERAGE:
+        ids = {str((f.get("properties") or {}).get("PWSID") or "").strip().upper() for f in layer.get("features") or []}
+        act = [k for k, v in systems.items() if isinstance(v, dict) and v.get("type") == "CWS" and v.get("activity") == "A"]
+        mapped = sum(1 for k in act if str(k).strip().upper() in ids)
+        _COVERAGE.clear()
+        _COVERAGE[key] = (systems, layer, {"active_community": len(act), "mapped": mapped, "unmapped": len(act) - mapped}
+                          if act else {})
+    return _COVERAGE[key][2]
 
 
 def system(pwsid) -> dict | None:

@@ -1764,7 +1764,7 @@ overlays:
         TWDB's groundwater conservation district layer, 101 districts, vintage November 2019. Districts change
         by creation election and annexation, so a 2019 boundary can be out of date in either direction, and the
         district's own rules govern regardless of what this polygon says.
-      next: "check whether TWDB has republished the GCD shapefile since November 2019 and, if so, re-pull and re-run build_gcd_counties.py, which reads this layer"
+      next: "check whether TWDB has republished the GCD shapefile since November 2019 and, if so, re-pull and re-run build_gcd_counties.py, which reads this layer. Checked 2026-11-05: TWDB's GIS data page still says 'Dataset current as of November 2019', so there is nothing newer to pull"
     gma:
       state: COMPLETE
       why: "The 16 groundwater management areas. Joint planning, desired future conditions and modeled available groundwater are all organised by this unit."
@@ -1826,8 +1826,13 @@ overlays:
       why: >
         TWDB's Water Service Boundary Viewer service areas, published as provisional and as submitted by the
         systems themselves. Not every system has submitted one, and a submitted boundary is the system's own
-        statement rather than a survey.
-      next: "count the active SDWIS systems in data/pws/pws.json that have no polygon here, and publish that count beside the layer so a missing boundary reads as unsubmitted rather than as unserved"
+        statement rather than a survey. Counted on 2026-11-05 against SDWIS (data/pws/systems.json, read
+        2026-09-16): 4,577 of the 4,749 systems SDWIS lists as active community water systems have a boundary on the
+        layer and 172 have none; one active non-transient and one active transient non-community system have one, and
+        11 boundaries belong to systems SDWIS codes N (no longer public). Since then the water_system line says the
+        count wherever the centroid falls outside every boundary, so a missing boundary reads as unsubmitted rather
+        than as unserved (pwsarea.community_coverage, counted at render time from the two stores).
+      next: "nothing to acquire from here: the 172 systems' boundaries are theirs to submit to TWDB. The count moves with either store's refresh"
     districts:
       state: COMPLETE
       why: "TCEQ's Water Districts register — the municipal utility, water control and improvement and other districts the agency supervises, fourteen kinds."

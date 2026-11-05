@@ -3369,6 +3369,12 @@ record cites by hash is on `main`.
 - *2026-11-05:* the push that merged #38 ran the full suites (run 3229, 18:48 to 19:04 UTC on 11-04) and passed every
   suite and Pyright. The nightly run (run 3230, id 42075041067) started at 17:29, 8 h 6 min late, and passed every
   suite and Pyright (17:29 to 17:44), on `938aad36`.
+- *A push before its checks passed (2026-11-05):* the session branch's push of `fb675c13` (the flood stores, the
+  check-in's records and the map suite's two fixes) went out while that `checks.sh` run had failed. The ETL suite
+  found `water-freshness.md` older than the stores, because the check-in regenerated the request queue after the page
+  was written. The push was chained to the run without reading its exit status. Coverage, gaps and freshness were
+  rebuilt in that order (`ac524776`, a second pass changing nothing), and `checks.sh` passed in full before the next
+  push. Nothing reached `main` in between.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

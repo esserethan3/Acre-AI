@@ -469,6 +469,52 @@ listed for contact recreation (TCEQ Integrated Report 2026, 303(d), read
 as not meeting a use; nearness to it is not a finding about this parcel's
 water, well or runoff". No score reads it.
 
+## Flood history (NOAA NCEI Storm Events) — flood reports near the centroid and the county's record (added 2026-11-05)
+
+`build_flood_events.py` reads NCEI's Storm Events Database bulk files, one per year from 1996 (the first year the
+database holds every event type; before it, only tornado, wind and hail), and keeps every Texas Flash Flood, Flood,
+Coastal Flood and Storm Surge/Tide event into `data/water/flood_events.json`: 16,126 events in 5,181 storms,
+1996-01-26 to 2026-07-23 (14,026 flash floods, 1,854 floods, 112 coastal floods, 134 storm surges). Each row keeps
+the county it was filed under (zone-filed rows take the zone's counties from NWS's current zone-county correlation
+file, by the ordered rule in the builder; 5 rows under a renamed zone whose old name names no county stay unplaced),
+the begin and end positions the NWS office gave (10,302 rows; 5,824 have none and are counted by county only), the
+direct and indirect deaths and injuries, property and crop damage in nominal dollars as entered, the flood cause, the
+report's source and the place name. Heavy Rain reports, the narratives and NCEI's per-person fatality table are not
+kept. Every year's file is re-read on each run, because NCEI re-issues the current year monthly and corrects earlier
+years (2012's file was re-issued on 2026-10-26).
+
+The `flood_history` site line (flood_events.py, read at render time) gives the reports whose position lies within
+2 mi of the centroid, with the deaths recorded with them and the latest, then the county's whole record: "flood
+history (NOAA Storm Events, 1996 to 2026-07, read 2026-11-05): 6 flood reports within 2 mi of the centroid (6 flash
+floods, 1 death recorded with them), the latest a flash flood on 2025-07-04 near Hunt, 0.9 mi away; Kerr County's
+record: 124 events in 89 storms (113 flash floods, 11 floods), 121 deaths, the latest a flash flood on 2026-07-16 —
+reported positions and counts, not flood extents: not a flood zone determination and not a finding that this parcel
+flooded". A report is where an office says flooding was observed; a county's count also depends on how many people
+there were to report it. No score reads it.
+
+Checked against three floods the record should hold: Kerr County in July 2025 (13 events, 116 direct and 1 indirect
+deaths), Hays County at Memorial Day 2015 (5 flash floods, 10 deaths) and Harris County in Harvey (14 flash floods,
+36 direct and 2 indirect deaths). Declared in `freshness.yaml` (recheck 45 days, by hand until it joins the refresh
+schedule) and counted in the county coverage (`flood_events`, 254 of 254 counties).
+
+### USGS high-water marks on the same line (added 2026-11-05)
+
+`build_high_water_marks.py` reads USGS's Short-Term Network data services (`api.waterdata.usgs.gov/stnservices/`, the
+service the Flood Event Viewer reads, which answers its event mark lists without a key) and keeps every Texas
+high-water mark into `data/water/high_water_marks.json`: 2,987 marks from three floods — Harvey (2017, 2,298), the
+July 2025 Texas flood (681, in Kerr, Kendall, Tom Green and Kimble counties) and the March 2016 Sabine River flood
+(8). STN's Ike and Beryl events list no marks, and Rita's and Laura's are all in Louisiana. Each mark keeps its
+position, county, waterbody, type, quality class, environment, the water's elevation in feet on its filed datum
+(NAVD88), the height of the water above the ground where the crew measured it (2,342 marks), the uncertainty and the
+flag and survey dates. The crew members' names and the free-text notes are not kept. Every event's mark list is read
+to find the Texas ones; one event's list (2016 Aug LA Flood) answers 500 every time, and its site list shows no
+Texas site, so it is passed over and recorded in the meta.
+
+The `flood_history` line adds the marks within 1 mi of the centroid: "14 USGS high-water marks within 1 mi, from
+2025 July TX Flood; the nearest 248 m away on Guadalupe River: water reached 1,854.8 ft NAVD88". An elevation is the
+water's, never compared here with the parcel's ground; the height above the ground is given where the crew measured
+it. Declared in `freshness.yaml` (recheck 90 days) and counted in the county coverage (`high_water_marks`).
+
 ## Rainfall normals and planning areas (TWDB overlays) — read at render time
 
 `build_overlays.py` now also converts TWDB's precipitation shapefile (the

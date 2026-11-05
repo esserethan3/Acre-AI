@@ -2400,6 +2400,41 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - No golden parcel lies in any of the three districts: the seven supply-well rows that read the rules file went stale
     by its hash and render word for word as before, and were written again. The request queue is regenerated from the
     logs. Of the 33 district requests, 12 are answered and 21 have had no reply; TCEQ's is acknowledged.
+- *The check-in of 2026-11-05:* eleven offices wrote between 18:28 UTC on 11-04 and 17:20 on 11-05, three on the
+  requests of 10-31 and eight on the permit-register letters of 11-04. Nothing was sent; one reply is drafted for Ethan.
+  - *How the mail was read:* each request thread by its Gmail id (the 34 of 10-31, the 36 of 11-04 and the three
+    replies in new threads), as metadata first, then every new message in full. No new bounce.
+  - *Culberson County GCD* (`frac24` n=17, `clarification`): an acknowledgement promising an itemized estimate, then a
+    question, "Can you please verify who you are with or that this is not an AI Bot." A reply is drafted for Ethan in
+    its thread, saying the request is his and that an AI assistant helps prepare it; who he is with is his to add.
+  - *Neches and Trinity Valleys GCD* (`frac24` n=26, now `records`): "For #3, please refer to our District Rules
+    adopted October 19, 2026". The rules read on 10-29 were the July 2024 amendment, so the October 2026 rules are to be
+    read for its block ("Still to do").
+  - *South Plains UWCD* (`frac24` n=31, `no_records`): "We do not maintain a permit list with permitted volumes and/or
+    reported production." With its answer of 11-03 the request is complete.
+  - *San Patricio County GCD* (`registers` n=46, `records`): its permitted wells and the approximate use by the
+    district, in two messages. The second message's sheet is saved and hashed; the first message's (Water_Used.xlsx) is
+    not yet, as its raw read came back inline rather than to a file, and is for the next check-in.
+  - *Southern Trinity GCD* (`registers` n=48, `partial`): its permits are on its website one by one, and "The district's
+    MAG is 20,649 acre-feet". Its production as the reply states it, in gallons: 4,497,502,000 in 2025 (13,802.3
+    acre-feet), 4,680,076,000 in 2024, 7,794,746,000 in 2023 (23,921.2 acre-feet, above the MAG), 4,908,251,000 in 2022,
+    4,095,218,000 in 2021 and 3,886,573,000 in 2026 to October, with 4,287,059,000 under a second "2022" where 2020
+    would fall. It also sent its list of Non-Historic Use Production Permits issued this year, a scan.
+  - *Hays Trinity GCD* (`registers` n=60, `partial`): points to the Use table of its 2025 Annual Report, production by
+    group and not by permit, in place of the records; no permit register.
+  - *Lone Star GCD* (`registers` n=62): acknowledged.
+  - *McMullen GCD* (`registers` n=63, `no_records`): "The District does not have a permit register or any other form
+    of information about the wells other than the paper copy of the wells that were drilled. The district does not
+    require pumping …"
+  - *Red River GCD* (`registers` n=66, `clarification`): asks for its open records request form, filled in and
+    returned. The form is saved; filling it in is Ethan's.
+  - *Rolling Plains GCD* (`registers` n=68, `records`): its meter database ("groundwater production data") and no
+    other responsive record.
+  - *Upper Trinity GCD* (`registers` n=70, `clarification`): will start on the request and asks for a phone call to
+    confirm what is wanted. The call is Ethan's.
+  - *Nothing is imported yet.* The four saved files are hashed in `reply_attachments.csv` and held in the git-ignored
+    `replies/`. No rules file changed, so no golden row moved. The request queue is regenerated from the logs: of the 33
+    frac-water and oil-set requests 13 are answered, and of the 36 register letters 7 are answered and one acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2470,6 +2505,13 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   at). The tests workflow's nightly run, due at 09:23, started at 17:21. `water_freshness.py --check --as-of
   2026-11-11` finds nothing STALE: drought, the reservoirs and the two gauge-conditions stores fall due, and Friday's
   conditions run (11-06) refreshes them.
+- *2026-11-05:* GitHub ran 11-04's two slots late: the 11:17 earthquake slot at 18:39 UTC (run 40, 7 h 22 min late,
+  after the check-in's run 39), which updated #8, and the 13:43 levels slot of the 4th at 20:32 (run 41, 6 h 49 min
+  late), which opened #39. The 11:17 earthquake slot of 11-05 had no run when the check-in looked (18:03); the check-in
+  dispatched it on `main` as run 42 (id 42080570701), 18:03 to 18:06 on `938aad36`, which updated #8: its store is
+  the first built since round 10's read time reached `main`. No other slot falls between 11:47 on 11-04 and 11:47 on
+  11-05. The tests workflow's nightly run, due at 09:23, started at 17:29. `water_freshness.py --check --as-of
+  2026-11-12` finds nothing STALE; four stores fall due within the week.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3324,6 +3366,15 @@ record cites by hash is on `main`.
   09:23 UTC, started at 17:10, 7 h 47 min late, and passed every suite and Pyright (17:10 to 17:38). Step 79 is done.
 - *2026-11-04:* the nightly run (run 3227, id 41876890046) started at 17:21, 7 h 58 min late, and passed every suite
   and Pyright (17:21 to 17:47), on `3faf9a34`.
+- *2026-11-05:* the push that merged #38 ran the full suites (run 3229, 18:48 to 19:04 UTC on 11-04) and passed every
+  suite and Pyright. The nightly run (run 3230, id 42075041067) started at 17:29, 8 h 6 min late, and passed every
+  suite and Pyright (17:29 to 17:44), on `938aad36`.
+- *A push before its checks passed (2026-11-05):* the session branch's push of `fb675c13` (the flood stores, the
+  check-in's records and the map suite's two fixes) went out while that `checks.sh` run had failed. The ETL suite
+  found `water-freshness.md` older than the stores, because the check-in regenerated the request queue after the page
+  was written. The push was chained to the run without reading its exit status. Coverage, gaps and freshness were
+  rebuilt in that order (`ac524776`, a second pass changing nothing), and `checks.sh` passed in full before the next
+  push. Nothing reached `main` in between.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -3663,7 +3714,10 @@ production.
 - *A type error fails it.* On a copy of the commit's Python files, a function planted in `platform/portal/app.py` that
   returns a string where it declares `int` made `pyright.sh` report 1 error and exit 1, which fails the smoke job's step
   and so the pull request. The copy without it: 0 errors, exit 0.
-- The first pull request to run it is this round's (below).
+- The first pull request to run it was this round's, #38 (below). Its smoke job (tests run 41889797052, on
+  `e6cf5cbf`) ran it at 18:46 UTC on 2026-11-04: 0 errors and 5 warnings, all of them imports of the optional PDF
+  readers (`pypdf`, and PyMuPDF as `fitz` and `pymupdf`), which the smoke job doesn't install. The step passed in 23 s
+  with Pyright's install, and the job with it.
 
 ## Round 10, step 88: letters, replies and Lost Pines (2026-11-04)
 
@@ -3837,6 +3891,14 @@ machine's four cores, the land records suite failed four of its five OCR checks 
 and the pages took longer ("not read: the page took longer than the reader allows"). Run alone, the suite passed in
 3 s, all five OCR checks among them, and nothing heavy ran beside `checks.sh`.
 
+**The pull request.** #38 took round 10 and the check-in of 2026-11-04 into `main`: six commits, ending at `e6cf5cbf`.
+A pull request into `main` runs the smoke job alone; the full job is for pushes to `main`, the nightly run and
+dispatches. The smoke job, tests run 41889797052, passed every step from 18:42 to 18:46 UTC. That included the golden
+check (136 rows as checked by hand, none with a store refreshed since, none different) and Pyright, its first run on a
+pull request (step 87, above). #38 merged with a merge commit, `938aad36`, at 18:48 UTC, and the session's branch
+restarted from it. The push that merged it ran the full job on `main`, run 3229, which passed every suite and
+Pyright (18:48 to 19:04 UTC).
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -3867,7 +3929,8 @@ and the pages took longer ("not read: the page took longer than the reader allow
 - **Two lines that still named the old working branch:** fixed in round 10, step 86 (above).
 - **The seismicity reader and a same-day re-read:** settled in round 10, step 85 (above). The store records its read
   time, and the reader sets aside, and lists, every event ComCat updated after it. The first committed store with a
-  read time comes with the next earthquake refresh; #8 goes with the Tuesday batch of 2026-11-10.
+  read time comes with the first earthquake refresh on `main` after #38 merged (2026-11-04, 18:48 UTC); #8 goes with
+  the Tuesday batch of 2026-11-10.
 - **What two districts sent:** Southeast Texas GCD's whole reply, its exempt well registration form named and its
   question quoted, is in its block since round 10, step 88. Colorado County GCD's own summary of permitted and
   produced acre-feet still has no import route; that waits for a plan round.
@@ -3877,6 +3940,12 @@ and the pages took longer ("not read: the page took longer than the reader allow
   Colorado County's summary. All are held in `replies/`; a plan round decides.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
+- **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
+  and who he is with: a reply is drafted in its thread, and who he is with is his to add. Red River GCD's open records
+  form, to fill in and return (saved in `replies/registers_66/`). Upper Trinity GCD asks for a phone call. (Step 55,
+  above.)
+- **To read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules adopted 2026-10-19,
+  for its oilfield block; and San Patricio County GCD's first sheet (Water_Used.xlsx), to save and hash.
 - **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):
   - the 36 permit-register letters, now in `records_requests/water/sent/2026-11-04/`, every reply due 2026-11-19, so
     their follow-ups are drafted from 2026-11-20;

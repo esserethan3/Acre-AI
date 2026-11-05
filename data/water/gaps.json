@@ -1,15 +1,15 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-04",
-  "datasets": 137,
+  "built": "2026-11-05",
+  "datasets": 139,
   "by_state": {
-   "NOT_APPLICABLE": 52,
+   "NOT_APPLICABLE": 53,
    "MEASURE": 44,
-   "COMPLETE": 23,
+   "COMPLETE": 24,
    "PARTIAL": 18
   },
-  "stores_on_disk": 143,
+  "stores_on_disk": 145,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -903,6 +903,43 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "flood_events",
+   "label": "NOAA Storm Events flood, flash flood, coastal flood and surge events (1996 on)",
+   "store": "flood_events.json",
+   "counties": 254,
+   "records": 16121,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "NOAA's Storm Events record holds a flood, flash flood, coastal flood or storm surge event for all 254 counties since 1996 (16,126 events in 5,181 storms; 5 zone-filed rows unplaced because NWS has renamed the zone and the old name names no county). A count is what NWS offices entered, not a measure of flood risk: a quiet county may simply have fewer people to report. Rendered on the flood_history line since 2026-11-05",
+   "next": null,
+   "rendered_by": [
+    "flood_events.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "high_water_marks",
+   "label": "USGS high-water marks surveyed after a flood (STN)",
+   "store": "high_water_marks.json",
+   "counties": 38,
+   "records": 2987,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "USGS surveys high-water marks after the floods it deploys crews for; STN holds Texas marks for three: Harvey (2017, 2,298 marks), the July 2025 Texas flood (681) and the March 2016 Sabine River flood (8). Its Ike and Beryl events list no marks. A county without one had no surveyed flood, which says nothing about whether it floods. Rendered on the flood_history line since 2026-11-05",
+   "next": null,
+   "rendered_by": [
+    "flood_events.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "UNDECLARED"
   },
   {
    "key": "springs",

@@ -108,6 +108,11 @@ DATASETS = (   # key, label, store file, how the county is found
     ("gauges_trend_fitted", "gauges holding enough record to fit a flow trend", "gauges.json", "point"),
     ("gauges_trend_detectable", "gauges whose flow direction is detectable after FDR", "gauges.json", "point"),
     ("flood_gauges", "NWS flood-stage gauges", "flood_stages.json", "county field"),
+    # A county's flood record (NOAA Storm Events, 1996 on): events filed under the county, or under a forecast zone the
+    # NWS correlation file places in it. A report is where flooding was observed, not its extent.
+    ("flood_events", "NOAA Storm Events flood, flash flood, coastal flood and surge events (1996 on)", "flood_events.json",
+     "county code"),
+    ("high_water_marks", "USGS high-water marks surveyed after a flood (STN)", "high_water_marks.json", "county field"),
     ("springs", "USGS springs", "springs.json", "county code"),
     ("swqm", "TCEQ SWQM stations", "swqm_stations.json", "county field"),
     ("reservoirs", "monitored reservoirs", "reservoirs.json", "point"),
@@ -582,6 +587,17 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("flood_stages.json")
     for g in (d or {}).get("gauges", []):
         add("flood_gauges", cs.named(g.get("county")) or cs.at(g.get("lat"), g.get("lon")))
+    d = _load("flood_events.json")
+    if d and "counties" in (d.get("columns") or []):
+        ci = d["columns"].index("counties")
+        for e in d.get("events", []):
+            for f in e[ci] or []:
+                add("flood_events", cs.by_code.get(str(f)[-3:]))
+    d = _load("high_water_marks.json")
+    if d and "county" in (d.get("columns") or []):
+        ci, la, lo = (d["columns"].index(c) for c in ("county", "lat", "lon"))
+        for m in d.get("marks", []):
+            add("high_water_marks", cs.named(m[ci]) or cs.at(m[la], m[lo]))
     d = _load("springs.json")
     for s in (d or {}).get("springs", []):
         add("springs", cs.by_code.get(str(s.get("county_cd") or "").zfill(3)) or cs.at(s.get("lat"), s.get("lon")))

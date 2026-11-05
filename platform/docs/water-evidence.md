@@ -604,6 +604,29 @@ county-wide on 5,901 structures), the line says that instead of a rate. FEMA's t
 counties. The table does not say why. The flood zones line gives a parcel's zones only where FEMA's map covers it. It is
 a county's count, not the parcel's.
 
+## Regional flood plans (TWDB) — the projects, evaluations and strategies listed for the county (added 2026-11-05)
+
+`build_flood_plan_projects.py` reads TWDB's compiled list of what the fifteen regional flood planning groups put in
+their amended 2023 regional flood plans (`FMX_Amended_postRFI_2024_02_02.xlsx`, in the zip on TWDB's flood planning data
+page, file of 2024-02-20) into `data/water/flood_plan_projects.json`. The list holds 615 flood mitigation projects
+($49.06B in estimated cost), 3,097 flood management evaluations and 897 flood management
+strategies, in 237 counties. A project keeps its id, name, type, estimated cost, the plans' funding field and how
+many counties it names. Evaluations and strategies are counted with their cost. The plans' funding field reads yes for
+311 of the projects; only some of those name a source or an amount, so the line repeats the field and does not
+call a project funded.
+
+Each row names its counties in one text field, which the builder splits on commas. It drops a trailing "County" and
+Excel's carriage-return code, reads "De Witt" as DeWitt, and splits a space-joined pair whose parts are both counties
+("Taylor Terry"). 11 rows naming a whole region ("All", "All of Region 14") are counted for the region, and
+12 rows whose field names no county (a city, a blank, a fragment) are
+kept in the meta and placed nowhere. A project naming several counties is listed under each. The spreadsheet's watershed
+codes are not read: Excel turned its multi-code cells into floating-point numbers.
+
+The `flood_plan` line reads the parcel's county: "regional flood plans (TWDB's compiled list from the amended 2023 plans, read 2026-11-05): Kerr County: 5 flood mitigation projects ($30.0M in all; types: low-water crossing upgrade 2, preparedness 2, detention pond 1), the largest Kendall County Cypress Creek Detention ($14.3M, shared with 1 other county); the plans' funding field reads yes for none of them; 35 flood management evaluations ($63.3M); 8 flood management strategies ($33.8M) — the plans' recommendations and estimated costs, not funded or built works". A county with no project says so: "regional flood plans (TWDB's compiled list from the amended 2023 plans, read 2026-11-05): Uvalde County: no flood mitigation project; 14 flood management evaluations ($56.1M); 2 flood management strategies ($200,000) — the plans' recommendations and estimated costs, not funded or built works". A project is a plan's
+recommendation with its estimated cost, never a funded or a built work, and the line says so. The list is the first
+planning cycle's and closed, so it is declared in `freshness.yaml` as a one-off, superseded by the second cycle's list.
+It is counted in the county coverage (`flood_plan_projects`). No score reads it.
+
 ## Rainfall normals and planning areas (TWDB overlays) — read at render time
 
 `build_overlays.py` now also converts TWDB's precipitation shapefile (the

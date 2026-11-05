@@ -9286,6 +9286,52 @@ if os.path.exists(_fe.MULTI):
           and _mlh is not None and _mlh["structures"] >= 15_000,
           f"the committed counts hold Texas's structures, Harris County's among them ({_mlm.get('counts')})")
 
+# ---------------------------------------------------------------- regional flood plans: the county's list, never the parcel's
+print("flood_plan: TWDB's regional flood plan projects in the county")
+import build_flood_plan_projects as _bfp                             # noqa: E402
+import flood_plan as _fpl                                            # noqa: E402
+_fpn = {"kerr": "48265", "kendall": "48259", "taylor": "48441", "terry": "48445", "dewitt": "48123"}
+check(_bfp.place("Kerr,Kendall", _fpn) == (["48259", "48265"], "county") and _bfp.place("Kerr County", _fpn) == (["48265"], "county")
+      and _bfp.place("De Witt", _fpn) == (["48123"], "county") and _bfp.place("Taylor Terry", _fpn) == (["48441", "48445"], "county")
+      and _bfp.place("Kerr_x000D_", _fpn) == (["48265"], "county") and _bfp.place("All of Region 14", _fpn) == ([], "region")
+      and _bfp.place("Greenville", _fpn) == ([], "none") and _bfp.place("<Null>", _fpn) == ([], "none"),
+      "a county field splits on commas, drops 'County' and Excel's return code, reads De Witt and a space-joined pair, "
+      "and a region-wide or unknown row is placed in no county")
+_fpc, _fpr, _fpu = _bfp.tally(
+    [{"FMP_ID": "1", "FMP_NAME": "Cypress Creek Detention", "FMP_TYPE": "Detention Pond", "FMP_COST": 14350000, "FUND": "No",
+      "COUNTY": "Kendall, Kerr", "RFPG_NUM": 11},
+     {"FMP_ID": "2", "FMP_NAME": "First Street Low Water Crossing", "FMP_TYPE": "LWC upgrade", "FMP_COST": 9467000, "FUND": "Yes",
+      "COUNTY": "Kerr", "RFPG_NUM": 11}],
+    [{"FME_ID": "9", "FME_COST": 2000, "COUNTY": "Kerr"}, {"FME_ID": "10", "FME_COST": 5, "COUNTY": "Greenville"}],
+    [{"FMS_ID": "7", "FMS_COST": 100000, "COUNTY": "All", "RFPG_NUM": 3}], _fpn)
+check([p[0] for p in _fpc["48265"]["fmp"]] == ["1", "2"] and _fpc["48265"]["fme"] == [1, 2000.0] and _fpc["48259"]["fmp"][0][5] == 2
+      and _fpr == {"3": {"fmp": 0, "fme": 0, "fms": 1}} and _fpu["fme"] == [["10", "Greenville"]],
+      f"projects list under every county they name, largest first; region-wide and unplaced rows are counted apart ({_fpu})")
+_FPT = tempfile.mkdtemp()
+_fpl_path = _fpl.PATH
+_fpl.PATH = os.path.join(_FPT, "flood_plan_projects.json")
+with open(_fpl.PATH, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-05"}, "fmp_columns": _bfp.FMP_COLUMNS, "counties": _fpc}, fh)
+_fpl.reload()
+_fp1 = _slg.LINES["flood_plan"]({"parcel.county": "Kerr"})
+check(_fp1 == "regional flood plans (TWDB's compiled list from the amended 2023 plans, read 2026-11-05): Kerr County: 2 flood "
+      "mitigation projects ($23.8M in all; types: detention pond 1, low-water crossing upgrade 1), the largest Cypress Creek "
+      "Detention ($14.3M, shared with 1 other county); the plans' funding field reads yes for 1; 1 flood management "
+      "evaluation ($2,000); no flood management strategy — the plans' recommendations and estimated costs, not funded or "
+      "built works",
+      f"the county's projects, their cost and types, the largest and the funding field, then evaluations and strategies: {_fp1}")
+check(_slg.LINES["flood_plan"]({"parcel.county": "Loving"}).startswith("regional flood plans (TWDB's compiled list from the "
+      "amended 2023 plans, read 2026-11-05): Loving County: no project, evaluation or strategy in the plans' list")
+      and _slg.LINES["flood_plan"]({}) is None,
+      "a county with nothing in the plans says so; no county, no line")
+_fpl.PATH = _fpl_path
+_fpl.reload()
+if os.path.exists(_fpl.PATH):
+    _fpm = _fpl.meta()
+    check(_fpm.get("counts", {}).get("fmp", 0) >= 600 and _fpm.get("counts", {}).get("fme", 0) >= 3_000
+          and _fpl.county("Harris") is not None and len(_fpl.county("Harris")["fmp"]) >= 40,
+          f"the committed list holds the 2023 plans' projects, Harris County's among them ({_fpm.get('counts', {}).get('fmp')})")
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402

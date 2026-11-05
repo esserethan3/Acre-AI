@@ -1090,6 +1090,13 @@ stores:
     basis_note: "read off OpenFEMA's DataSets record (lastDataSetRefresh) and the rows' lastRefresh dates on 2026-11-05; standing changes when a community joins, is suspended or withdraws, or a new map takes effect"
     recheck_days: 30
     builder: "python3 platform/bulk/build_nfip_communities.py"
+  flood_plan_projects.json:
+    source: "TWDB — flood mitigation projects, evaluations and strategies in the amended 2023 regional flood plans, as compiled after TWDB's requests for information (file of 2024-02-20)"
+    basis: source states
+    basis_note: "TWDB's flood planning data page calls it the comprehensive list of FMEs, FMPs and FMSs from the 1st planning cycle, 2020 - 2023"
+    one_off: true
+    superseded_by: "TWDB's compiled list from the second planning cycle's regional flood plans (the plans run in five-year cycles)"
+    builder: "python3 platform/bulk/build_flood_plan_projects.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

@@ -17832,62 +17832,46 @@ check("no transport, export or out-of-district transfer provision" in _bp.get("e
       "the missing export rule is recorded as an absence found, and not turned into permission")
 check(_bp.get("as_of") == "2024-01-18", "Blanco-Pedernales is recorded at the 18 January 2024 publication date")
 
-# ---------------------------------------------------------------- Neches and Trinity Valleys: a 36,000 gal/day permit line, which is 25 gpm exactly
+# ---------------------------------------------------------------- Neches and Trinity Valleys: its rules of 15 October 2026 (the 2024 rules' 36,000 gal/day line is gone)
 _nt = _ruls.get("Neches and Trinity Valleys Groundwater Conservation District") or {}
-check(_nt.get("status") == "NO_CAP" and _nt.get("production_limit_afy_per_acre") is None,
-      "Neches and Trinity Valleys is NO_CAP — the rules reserve the power to limit wells rather than exercise it")
-check(_nt.get("exempt_gpd") == 36000,
-      "and its permit threshold is 36,000 gal/day, not the statutory 25,000")
-_nt_gpm = _nt["exempt_gpd"] / 1440.0
-_stat_gpm = 25000 / 1440.0
-check(_nt_gpm == 25.0 and abs(_stat_gpm - 17.3611) < 1e-4,
-      f"36,000 gal/day is exactly {_nt_gpm:.0f} gpm against the {_stat_gpm:.3f} gpm of 25,000 gal/day — a round pump rate, not a round volume")
-check(abs(_nt["exempt_gpd"] / 25000.0 - 1.44) < 1e-9
-      and "1.44 times" in _nt.get("the_permit_line_is_36000_not_25000", ""),
-      "the ratio to the statutory figure is 1.44, and the entry states it")
-# The use/capacity tension is left open rather than resolved in the district's favour.
-_ten = _nt.get("the_use_condition_and_the_capacity_condition_do_not_plainly_agree", "")
-check("this store does not decide it" in _ten
-      and "should be confirmed with the District rather than assumed from the 36,000 figure" in _ten,
-      "and a project well's exemption is recorded as unresolved, not assumed from the headline number")
-# A metering band is not an authorised volume.
-_band = _nt.get("metering_band_gpd") or []
-check(_band == [36000, 100000] and _band[0] == _nt["exempt_gpd"],
-      "the metering band runs from the permit threshold to 100,000 gal/day")
-check("a reporting duty, not a volume the district has authorised" in _nt.get("metering_note", ""),
-      "and it is recorded as a reporting duty rather than an entitlement")
-_nm_af = _nt["non_metered_permit_gal_per_year"] / 325851.0
-check(_nt["non_metered_permit_gal_per_year"] == 3000000 and abs(_nm_af - 9.21) < 0.01,
-      f"the non-metered permit ceiling of 3,000,000 gal/yr is {_nm_af:.2f} acre-feet a year")
-# The fee arithmetic: the "greater of" test can only ever pick the 20 cent limb here.
-_pf = _nt.get("production_fee_per_1000_gal")
-check(_pf == 0.03, "the production fee is stated in the rules themselves at $0.03 per 1,000 gallons")
-_half_pf, _cents = _pf * 0.5, 0.20
-check(_half_pf < _cents and abs(_half_pf - 0.015) < 1e-9,
-      f"half the production fee is ${_half_pf:.3f} per 1,000 gallons, far below the {int(_cents*100)} cent alternative")
-_breakeven = _cents / 0.5
-check(abs(_breakeven - 0.40) < 1e-9
-      and "above 40 cents per 1,000 gallons" in _nt.get("the_greater_of_test_resolves_to_the_20_cent_limb", ""),
-      f"so the second limb does no work until the production fee passes ${_breakeven:.2f} per 1,000 gallons")
-check("a CEILING the rule permits, not a rate shown here to be in force"
-      in _nt.get("the_greater_of_test_resolves_to_the_20_cent_limb", ""),
-      "and the 20 cent figure is kept as a ceiling, not a charged rate")
-_pf_af = _pf * 325851.0 / 1000.0
-check(abs(_pf_af - 9.78) < 0.01,
-      f"the production fee works out to ${_pf_af:.2f} per acre-foot at 325,851 gallons to the acre-foot")
-# One setback, and no well-to-well distance at all.
-check("states one distance and only one" in _nt.get("spacing", "")
-      and "No well-to-well separation is set" in _nt["spacing"],
-      "the spacing rule is recorded as a 50-foot property-line setback with no well-to-well distance")
-check("forfeit the confiscation argument" in _nt.get("voluntary_subdivision_rule", ""),
-      "and the voluntary-subdivision rule is recorded as capable of forfeiting the exception argument")
-check(_nt.get("moratorium") and "a filing requirement and not a district curtailment regime" in _nt["moratorium"],
-      "a drought contingency plan here is recorded as an application item, not a curtailment regime")
-check(_nt.get("as_of") == "2024-07-18", "Neches and Trinity Valleys is recorded at its 18 July 2024 amendment")
-# Three districts now carry a district-set permit threshold above the statutory 25,000.
+check(_nt.get("status") == "NO_CAP" and _nt.get("production_limit_afy_per_acre") is None
+      and "shall be no greater than the amount necessary to achieve the DFC" in _nt.get("basis", ""),
+      "Neches and Trinity Valleys is NO_CAP: its rules cap aggregate production at the DFC, not production per acre")
+check(_nt.get("as_of") == "2026-10-15" and str(_nt.get("source_url", "")).endswith("District_Rules__as_of_October_15__2026_.pdf")
+      and len(str(_nt.get("source_sha256") or "")) == 64 and "October 19, 2026" in _nt.get("the_adoption_date_differs_by_a_few_days", ""),
+      "  recorded at its rules of 15 October 2026, from the document named and hashed, with the office's 19 October noted")
+check(_nt.get("exempt_gpd") == 25000 and _nt.get("min_tract_acres") == 10
+      and "'10,000 gallons of groundwater a day" in _nt.get("the_permit_line_returned_to_the_statutory_figure", "")
+      and "36,000 gallons a day with no tract condition; that figure is gone" in _nt["the_permit_line_returned_to_the_statutory_figure"],
+      "its permit line is the statutory 25,000 gal/day on ten acres or more and 10,000 under ten, and the 2024 line of 36,000 is gone")
+_lpp = _nt.get("limited_production_permit_gal_per_year") or 0
+check(_lpp == 9125000 == 25000 * 365 and abs(_lpp / 325851.0 - 28.0) < 0.01
+      and "not an exemption from metering, reporting or fees" in _nt.get("the_limited_production_permit", ""),
+      f"the limited production permit of {_lpp:,} gal/yr is 25,000 gal/day for a year ({_lpp / 325851.0:.2f} acre-feet), "
+      f"authorized by registration and still metered and charged")
+check(_nt.get("production_fee_per_1000_gal") is None and "the rules state no rate" in _nt.get("production_fee_note", "")
+      and "on authorization, not on metered use" in _nt["production_fee_note"],
+      "no production fee rate is carried: the Board sets it by resolution, and from 2027 it is charged on the authorized amount")
+check(_nt.get("metering_band_gpd") is None and _nt.get("non_metered_permit_gal_per_year") is None
+      and "a reporting duty, not a volume the District has authorized" in _nt.get("metering_note", ""),
+      "  the 2024 metering band and non-metered permit are not carried over, and a meter is a duty, not an entitlement")
+check("'20 cents for each thousand gallons" in _nt.get("export", "") and "three years" in _nt["export"] and "thirty years" in _nt["export"]
+      and "not computed here" in _nt.get("the_export_fee_is_no_longer_a_greater_of_test", ""),
+      "the export fee and the export permit's three- and thirty-year terms are recorded, the escalated cents not computed")
+check("one foot per gallon a minute" in _nt.get("spacing", "") and "two feet per gallon a minute" in _nt["spacing"]
+      and "500 feet to the property line and 1,000 feet" in _nt["spacing"],
+      "spacing scales with capacity: the greater of 50 ft or 1 ft/gpm to the line, 2 ft/gpm to a well in the same aquifer")
+check(_nt.get("voluntary_subdivision_rule") is None and "no counterpart in these rules" in _nt.get("the_voluntary_subdivision_clause_is_gone", ""),
+      "  and the 2024 voluntary-subdivision clause is recorded as gone, not carried")
+check("has expired" in _nt.get("moratorium", "") and "2026-001" in _nt["moratorium"] and "fill or refill ponds" in _nt["moratorium"],
+      "the moratorium of 2026 is recorded as expired, and the drought chapter's one stated restriction is kept")
+# Two districts in the store now set a permit threshold above the statutory 25,000; Neches and Trinity Valleys no longer does.
 _above = {n: r.get("exempt_gpd") for n, r in _ruls.items()
           if isinstance(r.get("exempt_gpd"), (int, float)) and r["exempt_gpd"] > 25000}
-check("Neches and Trinity Valleys Groundwater Conservation District" in _above,
+check("Neches and Trinity Valleys Groundwater Conservation District" not in _above
+      and "Bee Groundwater Conservation District" in _above
+      and "until its rules of 15 October 2026" in (_ruls.get("Bee Groundwater Conservation District") or {}).get(
+          "the_threshold_is_well_above_the_statutory_figure", ""),
       f"{len(_above)} district(s) in the store set a permit threshold above 25,000 gal/day: "
       + ", ".join(f"{n.split(' Groundwater')[0]} at {int(v):,}" for n, v in sorted(_above.items())))
 
@@ -18163,10 +18147,12 @@ check(abs(_be_gpd_exact - 40003.2) < 0.1
 _stat_gpm2 = 25000 / 1440.0
 check(abs(_be["exempt_gpm"] / _stat_gpm2 - 1.6) < 0.01,
       f"and {_be['exempt_gpm']} gpm is 1.6x the {_stat_gpm2:.2f} gpm that 25,000 gal/day works out to")
-# Now four districts sit above the statutory threshold; the entry claims three at the time of writing plus itself.
+# Two districts sit above the statutory threshold since Neches and Trinity Valleys' rules of 15 October 2026 returned
+# its line to 25,000; Bee's entry says so (one of two, with Hemphill).
 _above2 = {n for n, r in _ruls.items()
            if isinstance(r.get("exempt_gpd"), (int, float)) and r["exempt_gpd"] > 25000}
-check("Bee Groundwater Conservation District" in _above2 and len(_above2) >= 3,
+check("Bee Groundwater Conservation District" in _above2 and len(_above2) >= 2
+      and "one of two districts" in (_ruls.get("Bee Groundwater Conservation District") or {}).get("the_threshold_is_well_above_the_statutory_figure", ""),
       f"{len(_above2)} districts now set a permit threshold above 25,000 gal/day: "
       + ", ".join(sorted(n.split(" Groundwater")[0].split(" County Under")[0] for n in _above2)))
 # Bee's clean wording corroborates the reading chosen for Presidio — and is marked as corroboration only.
@@ -25859,6 +25845,18 @@ check(("answered on 2026-11-02: \u201cthe only documents that apply to the gover
       and "silent on water for hydraulic fracturing" in _dse and _dse.endswith("the board decides each application"),
       "Southeast Texas GCD's whole reply: its first answer with the three documents it sent, the form's own question quoted, then "
       "its second; frac water stays SILENT in the rules, since a registration form is not a permit")
+# 2026-11-05: Neches and Trinity Valleys GCD's block, read from its rules of 15 October 2026, with its office's answer
+_dnt = _dof.clause("Neches and Trinity Valleys Groundwater Conservation District")
+_dntb = _dob["Neches and Trinity Valleys Groundwater Conservation District"]
+check(_dntb.get("source_sha256") == "6134c7b2d05a495bc79da7bb63e2aba45e5a60c595c5c21c36f6e881b69c62c4" and str(_dntb.get("read_on")) == "2026-11-05"
+      and "a well supplying a drilling rig is exempt on conditions (§ 5.401(a)(2); § 6.202(3); § 7.009)" in _dnt
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well" in _dnt
+      and ("asked for its records on such wells, the District's office answered on 2026-11-04: “please refer to our District "
+           "Rules adopted October 19, 2026 located on our website”") in _dnt
+      and _dnt.endswith("the board decides each application"),
+      "Neches and Trinity Valleys' block is read from its October 2026 rules: the rig-supply well exempt on conditions, frac "
+      "and production water silent (the 2024 rules' 'certain wells for hydrocarbon production' is gone), and its office's "
+      "answer, which points to those rules, quoted after them")
 _dresp = {k for k, b in _dob.items() if _dof.responses(b)}
 check(all(_dof.clause(next(iter(_dshort[k]))).count("the District's office answered on") == len(_dof.responses(_dob[k])) for k in _dresp)
       and all("the District's office answered" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dob) - _dresp),

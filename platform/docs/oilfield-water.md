@@ -2409,8 +2409,8 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     its thread, saying the request is Ethan's and that an AI assistant helps prepare it; the organization is Ethan's to
     add.
   - *Neches and Trinity Valleys GCD* (`frac24` n=26, now `records`): "For #3, please refer to our District Rules
-    adopted October 19, 2026". The rules read on 10-29 were the July 2024 amendment, so the October 2026 rules are to be
-    read for its block ("Still to do").
+    adopted October 19, 2026". The rules read on 10-29 were the July 2024 amendment; the October 2026 rules were read
+    for its entry and block on 2026-11-05 ("Neches and Trinity Valleys GCD's rules of 15 October 2026", below).
   - *South Plains UWCD* (`frac24` n=31, `no_records`): "We do not maintain a permit list with permitted volumes and/or
     reported production." With its answer of 11-03 the request is complete.
   - *San Patricio County GCD* (`registers` n=46, `records`): its permitted wells and the approximate use by the
@@ -3905,6 +3905,46 @@ pull request (step 87, above). #38 merged with a merge commit, `938aad36`, at 18
 restarted from it. The push that merged it ran the full job on `main`, run 3229, which passed every suite and
 Pyright (18:48 to 19:04 UTC).
 
+## Neches and Trinity Valleys GCD's rules of 15 October 2026 (read 2026-11-05)
+
+The District's office answered the records request's third part (records on frac-supply wells) on 2026-11-04 by
+pointing to its new rules. They were read on 2026-11-05 from the District's rules page: "District Rules (as of October
+15, 2026)", 99 pages (`District_Rules__as_of_October_15__2026_.pdf`, sha256 `6134c7b2…62c4`), with Resolution and Order
+2026-001 (sha256 `2e81aa3e…9aea`) and the District's notice of 2026-10-16: "The Board adopted new District Rules as of
+October 15, 2026 … The moratorium (Board Resolution 2026-1) has expired." The rules give themselves 15 October and the
+office's e-mail says 19 October; the entry is recorded at 15 October.
+
+- *The entry* in `district_rules.yaml` is re-encoded from them. The permit line is the statutory 25,000 gallons a day
+  on ten acres or more, and 10,000 under ten with the spacing condition, where the 2024 rules had 36,000 with no tract
+  condition. A new limited production permit lets a well on ten acres or more take 9,125,000 gallons a year (28.0
+  acre-feet, 25,000 gallons a day for a year) on its registration, metered, reported and charged. Permits issued before
+  15 October become Historic, and a cut to hold a desired future condition falls on the newer permits first. The
+  production fee is set by Board resolution, no longer $0.03 in the rules, and from 2027 it is charged on the
+  authorized amount rather than the metered one. Spacing scales with capacity: the greater of 50 feet or 1 foot per gpm
+  to the property line, 2 feet per gpm to a well in the same aquifer. The voluntary-subdivision clause is gone, the
+  moratorium of May 2026 has expired, and a drought chapter is new. The tests that pinned the 2024 figures are
+  replaced by tests of these.
+- *Its oilfield block* is read from the same document: the rig-supply well exempt on conditions (§ 5.401(a)(2), with
+  three business days' notice of drilling under § 6.212), registration required, metering and reports for a well under
+  an operating or a limited production permit, an exportation permit outside the cases § 5.301(b) excepts, and no
+  short-term permit beyond the emergency authorization of § 5.601. Frac water stays SILENT, and water used in producing
+  an oil or gas well is now SILENT too: the 2024 rules' "certain wells for hydrocarbon production" is gone. The office's
+  answer of 11-04 is quoted after the rules in the clause (`responses:`).
+- *Two other entries cited it:* Bee GCD's (the districts with a permit line above 25,000 are now Hemphill and Bee) and
+  Glasscock GCD's (the voluntary-subdivision clause). Both are corrected.
+- *How the change went unseen:* `source_check.py rulebooks` found the 2024 file unchanged (`same` in
+  `source_checks.json`), because it still answers at its old address; the new rules came under a new file name. Only
+  the office's reply showed them. The check hashes the file a block was read from and does not list the documents a
+  district's rules page links, which is where the new file appeared.
+- *Not changed here:* the rules crawler's stores (`district_rule_docs.json`, `district_rule_passages.json`,
+  `district_oilfield_passages.json`) still hold the 2024 document and the June 2026 draft, so `district_fees.json` still
+  reads $0.03 per 1,000 gallons from the 2024 rules, and `build_district_fees.py`'s hand-read note and its test name
+  that document. They move with the crawler's next run, which needs the hand-read note rewritten from the new rules.
+  Henderson County's record in `county_rules.yaml` still carries the 2024 rules, the June draft and the gate
+  `NTVGCD_NONEXEMPT_MORATORIUM` (IN_FLUX, read 2026-09-04): the moratorium has ended, and the adopted small-tract
+  exemption (10,000 gallons a day under ten acres) is not the 1,500 that record gives for the draft. That record feeds
+  the scoring and is for the county-rules pass.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -3950,8 +3990,11 @@ Pyright (18:48 to 19:04 UTC).
   and which organization Ethan is with: a reply is drafted in its thread, and the organization is Ethan's to add. Red
   River GCD's open records form, to fill in and return (saved in `replies/registers_66/`). Upper Trinity GCD asks for
   a phone call. (Step 55, above.)
-- **To read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules adopted 2026-10-19,
-  for its oilfield block; and San Patricio County GCD's first sheet (Water_Used.xlsx), to save and hash.
+- **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
+  wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
+  2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
+  crawler's next run, and Henderson County's `county_rules.yaml` record, in the county-rules pass. **Still to read:**
+  San Patricio County GCD's first sheet (Water_Used.xlsx), to save and hash.
 - **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):
   - the 36 permit-register letters, now in `records_requests/water/sent/2026-11-04/`, every reply due 2026-11-19, so
     their follow-ups are drafted from 2026-11-20;

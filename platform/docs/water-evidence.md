@@ -655,6 +655,26 @@ TWDB's all-programs workbook behind its Financial Assistance Project Details das
 SWIFT, the state revolving funds, EDAP and the rest) was read too and is not built: it names the authority and no county,
 so placing it needs the provider links, not a county field.
 
+## Flood Mitigation Assistance (FEMA, through TWDB) — on the same line (added 2026-11-06)
+
+`build_flood_fma.py` reads the FEMA Flood Mitigation Assistance projects TWDB maps on its grants service, the layer TWDB
+names for its "2015-2022 Applications", into `data/water/flood_fma.json`: 102 projects in 25
+counties, FY2015 to FY2022 (39 elevations, 27
+acquisitions, 19 drainage projects, 17 planning grants; 12 complete,
+46 in progress, 44 applications under review), $451.2M federal of $526.1M. Each project is placed in the
+county holding the point TWDB maps for it, a community-level point, by its geometry rather than its two-decimal LAT/LON
+fields. The projects' summaries are not kept. TWDB's Structures_Mitigated field counts the 1,132 homes the elevations and acquisitions treat, and on the drainage projects and planning grants the 128,275 structures in their areas; the line gives only the first.
+
+TWDB's FMA page: the program "provides federal funding to help states and communities pay for cost-effective ways to
+reduce or eliminate the long-term risk of flood damage to repetitive-loss and severe repetitive-loss structures that are
+insured under the National Flood Insurance Program (NFIP)", TWDB "administers the FMA grant program for the State of
+Texas on behalf of FEMA", and "Property owners cannot apply directly to the TWDB or FEMA for an FMA grant".
+
+The flood plan line adds, after the Flood Infrastructure Fund's clause, the county's projects: their kinds, structures,
+money and statuses and the largest. In Guadalupe County it reads: "FEMA's Flood Mitigation Assistance, which TWDB administers for Texas (TWDB's map of the 2015–2022 applications, read 2026-11-06), lists 1 project in Guadalupe County (1 elevation; 27 structures to elevate or acquire; $6.6M federal of $7.4M; 1 complete): Guadalupe County Elevations for Guadalupe County (FY2015) — FEMA grants a city, county or district applies for (an owner cannot apply directly) to reduce flood damage to NFIP-insured repetitive-loss structures; an application under review is not a grant". Where TWDB's map holds no project the line
+adds nothing. The store is declared in `freshness.yaml` (rechecked every 180 days), counted in the county coverage and in
+the gap inventory.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

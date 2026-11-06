@@ -9742,6 +9742,69 @@ if os.path.exists(_ffm.STORE):
           f"the committed store holds TWDB's grid for SB 3's 30 counties, its pieces add up to the layer's count, Kerrville "
           f"has a cell and Houston none ({_ffd['meta']['grid_cells']:,} cells, {_ffd['meta']['pieces']:,} pieces)")
 
+# ---------------------------------------------------------------- FEMA Flood Mitigation Assistance (TWDB): grants a community applies for, on the flood plan line
+print("flood_fma: FEMA Flood Mitigation Assistance projects TWDB maps, per county")
+import build_flood_fma as _bfm                                        # noqa: E402
+import flood_fma as _fma                                              # noqa: E402
+_fmcs = _bfm.counties()
+
+
+def _fmf(name, x, y, typ="Elevation", status="Complete", fed=100.0, loc=10.0, tot=110.0, st=3, fy=2016):
+    return {"attributes": {"PROJECT_NAME": name, "SUBAPPLICANT": "City of Kerrville", "TYPE": typ, "FY": fy,
+                           "Structures_Mitigated": st, "STATUS": status, "FEDERAL": fed, "LOCAL": loc, "TOTAL": tot},
+            "geometry": {"x": x, "y": y}}
+
+
+_fmby = _bfm.rows([_fmf("Small", -99.14, 30.05), _fmf("Big", -99.13, 30.04, "Drainage", "In Progress", 900.0, 100.0, 1000.0, 0, 2022)],
+                  _fmcs)
+check(list(_fmby) == ["48265"] and [r[0] for r in _fmby["48265"]] == ["Big", "Small"]
+      and _fmby["48265"][1] == ["Small", "City of Kerrville", "Elevation", 2016, 3, "Complete", 100.0, 10.0, 110.0],
+      "a project lands in the county holding its point, largest first, with its applicant, type, year, structures, status and amounts")
+for _fmbad in ([_fmf("Out", -80.0, 30.0)], [_fmf("Odd", -99.14, 30.05, typ="Dredging")],
+               [_fmf("Odd", -99.14, 30.05, status="Withdrawn")], [_fmf("Nil", -99.14, 30.05, fed=None)]):
+    try:
+        _bfm.rows(_fmbad, _fmcs)
+        check(False, "a point in no Texas county, an unread type or status, or a missing amount must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a point in no Texas county, an unread type or status, or a missing amount stops it")
+_FMT = tempfile.mkdtemp()
+with open(os.path.join(_FMT, "flood_fma.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"read_at": "2026-11-06T16:00:00Z"}, "columns": _bfm.COLUMNS,
+               "counties": {"48265": [["Town Creek Buyout", "City of Kerrville", "Acquisition", 2019, 12, "In Progress",
+                                       2500000.0, 250000.0, 2750000.0],
+                                      ["Kerr Plan", "Kerr County", "Planning", 2022, 0, "Application Under Review",
+                                       90000.0, 10000.0, 100000.0]],
+                            "48325": [["Medina Drainage", "Medina County", "Drainage", 2022, 0, "Application Under Review",
+                                       900000.0, 100000.0, 1000000.0]]}}, fh)
+_fma_path = _fma.PATH
+_fma.PATH = os.path.join(_FMT, "flood_fma.json")
+_fma.reload()
+_fm1 = _fma.clause("Kerr")
+check(_fm1 == ("FEMA's Flood Mitigation Assistance, which TWDB administers for Texas (TWDB's map of the 2015–2022 "
+               "applications, read 2026-11-06), lists 2 projects in Kerr County (1 acquisition and 1 planning grant; 12 "
+               "structures to elevate or acquire; $2.6M federal of $2.9M; 1 in progress and 1 under review), the largest "
+               "Town Creek Buyout for "
+               "City of Kerrville ($2.8M, FY2019, in progress) — FEMA grants a city, county or district applies for (an "
+               "owner cannot apply directly) to reduce flood damage to NFIP-insured repetitive-loss structures; an "
+               "application under review is not a grant"),
+      f"a county's projects: the kinds, structures, money and statuses, the largest, and what the program is: {_fm1}")
+check("(1 drainage project; $900,000 federal of $1.0M; 1 under review): Medina Drainage for Medina County (FY2022)"
+      in _fma.clause("Medina") and _fma.clause("Loving") == "" and _fma.clause(None) == "",
+      "  a single project is named whole, a drainage project's area count is not given as structures treated; a county "
+      "without one, or no county, adds nothing")
+_fmfp = _slg.LINES["flood_plan"]({"parcel.county": "Kerr"})
+check(_fmfp.endswith("; " + _fm1) and _slg.LINES["flood_plan"]({"parcel.county": "Loving"}).find("Flood Mitigation") < 0,
+      "the flood plan line carries the clause after the fund's, and nothing where the county has no project")
+_fma.PATH = _fma_path
+_fma.reload()
+if os.path.exists(_fma.PATH):
+    _fmm = _fma.meta()
+    check(_fmm.get("projects", 0) >= 100 and _fmm.get("counties", 0) >= 20 and len(_fma.projects("Harris")) > 0
+          and set(_fmm.get("by_type", {})) == set(_bfm.TYPES),
+          f"the committed store holds TWDB's FMA projects by county, Harris County's among them ({_fmm.get('projects')} "
+          f"projects in {_fmm.get('counties')} counties)")
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402

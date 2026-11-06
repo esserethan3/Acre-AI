@@ -9916,6 +9916,75 @@ if os.path.exists(_fqp.PATH):
           f"{sum((_fqmm.get('cities_joined') or {}).values())} of TxDOT's city limits, and names the four county rows that "
           f"carry their seat's NFIP number")
 
+# ---------------------------------------------------------------- low water crossings (2023 regional flood plans): a planning group's inventory, near the parcel
+print("low_water_crossings: the crossings the plans' existing-condition flood hazard reaches, near the centroid")
+import build_low_water_crossings as _blw                              # noqa: E402
+import low_water_crossings as _lwc                                    # noqa: E402
+import pointgrid as _pglw                                             # noqa: E402
+
+
+def _lwf(rid, lat, lon, typ="Roadway Stream Crossing", freq="1", lwc="Yes", desc=None, **k):
+    a = {"EXPORIG_ID": rid, "COUNTY": "Kerr", "RFPG_NUM": "10", "EXP_TYPE": typ, "EXP_DESC": desc, "EXP_LWC": lwc,
+         "FLOOD_FREQ": freq, "INUN_DEPTH": None, "VELOCITY": None, "FLD_TP_RIV": "Yes", "FLD_TP_CST": "No",
+         "FLD_TP_LOC": "No", "FLD_TP_PLY": "No", "FLD_TP_OTH": "No"}
+    a.update(k)
+    return {"attributes": a, "geometry": {"x": lon, "y": lat}}
+
+
+_lwr = _blw.row(_lwf("100000001", 30.123456789, -99.123456789, desc=" LWC -  FM 1 ", FLD_TP_LOC="Yes"))
+check(_lwr == ["100000001", 30.12345679, -99.12345679, "Kerr", "roadway stream crossing", "LWC - FM 1", 1.0,
+               ["riverine", "urban or local"], None, None, 10]
+      and _blw.row(_lwf("2", 30.0, -99.0, freq="Unknown", RFPG_NUM="0"))[6:] == [None, ["riverine"], None, None, None],
+      f"a crossing: its position to eight decimals, its kind, description, annual chance and risk types; Unknown chance "
+      f"and region 0 as none ({_lwr})")
+for _lwbad in (_lwf("3", 40.0, -99.0), _lwf("4", 30.0, -99.0, lwc="No"), _lwf("5", 30.0, -99.0, typ="Residential Bldg"),
+               _lwf("6", 30.0, -99.0, freq="2"), _lwf("7", 30.0, -99.0, FLD_TP_RIV="Maybe")):
+    try:
+        _blw.row(_lwbad)
+        check(False, "a position outside Texas, a row not marked a low water crossing, an unread type, chance or risk "
+                     "value must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a position outside Texas, a row not marked a crossing, or an unread type, chance or risk value stops it")
+_LWT = tempfile.mkdtemp()
+_lwpts = [["c1", 30.005, -99.0, "Kerr", "roadway stream crossing", "LWC - FM 1", 1.0, ["riverine"], None, None, 10],
+          ["c2", 30.01, -99.0, "Kerr", "roadway segment", None, 0.2, ["riverine", "urban or local"], None, None, 10],
+          ["c3", 30.03, -99.0, "Kerr", "roadway stream crossing", None, None, [], None, None, 10],
+          ["c4", 30.1, -99.0, "Kerr", "other", "Bridge", 1.0, ["playa"], None, None, 10]]
+with open(os.path.join(_LWT, "low_water_crossings.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-06"}, "columns": _blw.COLUMNS, "crossings": _lwpts}, fh)
+_lwc_path = _lwc.PATH
+_lwc.PATH = os.path.join(_LWT, "low_water_crossings.json")
+_lwc.reload()
+_lwmi = lambda la: f"{_pglw.distance_m(30.0, -99.0, la, -99.0) / _pglw.MILE_M:,.1f} mi"
+_lw1 = _lwc.clause(30.0, -99.0)
+check(_lw1 == ("low water crossings the 2023 regional flood plans map (TWDB's State Flood Plan viewer, read 2026-11-06): 3 "
+               f"within 3 mi of the centroid, the nearest {_lwmi(30.005)} away, a roadway stream crossing (“LWC - FM 1”) in "
+               f"the plans' 1 percent annual chance flood (riverine flooding); the next {_lwmi(30.01)} and {_lwmi(30.03)} "
+               "away — a planning group's inventory of the crossings its existing-condition flood hazard reaches, not a "
+               "closure record, and a road it misses is not shown to stay dry"),
+      f"the crossings within 3 mi, the nearest with its kind, chance and risk types, and the next two: {_lw1}")
+_lw2 = _lwc.clause(30.16, -99.0)     # the nearest, c4, about 4 mi north: none inside 3 mi
+check("none within 3 mi of the centroid; the nearest" in _lw2 and "a crossing the group typed other (“Bridge”) in the plans' 1 percent annual chance flood "
+      "(playa flooding)" in _lw2 and "none within 10 mi of the centroid" in _lwc.clause(31.0, -99.0)
+      and "a roadway segment in the plans' 0.2 percent annual chance flood (riverine and urban or local flooding)"
+      in _lwc.clause(30.0101, -99.0) and "its flood chance recorded as unknown" in _lwc.clause(30.0301, -99.0)
+      and _lwc.clause(None, -99.0) == "",
+      "  none within 3 mi names the nearest within 10, none within 10 says so; the 0.2 percent chance, several risk types "
+      "and an unknown chance are said as recorded; no position adds nothing")
+check(_slg.LINES["low_water_crossings"]({"location.lat": 30.0, "location.lon": -99.0}) == _lw1
+      and _slg.LINES["low_water_crossings"]({}) is None,
+      "the low water crossings line is the clause, and silent without a position")
+_lwc.PATH = _lwc_path
+_lwc.reload()
+if os.path.exists(_lwc.PATH):
+    _lwm = _lwc.meta()
+    check(_lwm.get("crossings", 0) >= 9000 and _lwm.get("counties", 0) >= 240
+          and set(_lwm.get("by_type") or {}) <= set(_blw.TYPES.values()) and _lwm.get("duplicate_ids") == 0
+          and len(_lwc.near(30.0474, -99.1403)) > 0,
+          f"the committed store holds the plans' low water crossings statewide, Kerrville's among them "
+          f"({_lwm.get('crossings'):,} in {_lwm.get('counties')} counties)")
+
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
 import build_gcd_overlay as _bgo                                      # noqa: E402

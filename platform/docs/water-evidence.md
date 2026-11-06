@@ -727,6 +727,43 @@ Eleven of TxDOT's 1,227 city limits have no entry: Bloomington, Brazos Bend, Bro
 Hidalgo, Kingsbury, Peaster, Poetry and Starbase. The store is declared in `freshness.yaml` (rechecked every 180 days)
 and the gap inventory (COMPLETE), and counted in the county coverage. No score reads it.
 
+## Low water crossings (2023 regional flood plans) — a line of their own (added 2026-11-06)
+
+`build_low_water_crossings.py` reads the low water crossings of the 2023 regional flood plans from TWDB's State Flood
+Plan viewer (`OOP_FP_SFPV/Existing_Flood_Risk_Map`, layer 5) into `data/water/low_water_crossings.json`. There are
+9,322 crossings in 247 counties:
+- by kind: 8,675 roadway stream crossings, 236 roadway segments and 411 typed other;
+- by flood: 8,810 in the plans' 1 percent annual chance flood, 333 in the 0.2 percent one, and 179 whose chance is
+  recorded as unknown.
+
+Each is a point of a planning group's existing-condition flood exposure that the group marked a low water crossing.
+Exhibit D (April 2021, section 3.5.3, Table 14) defines the fields: the exposure type, FLOOD_FREQ ("Lowest annual
+probability of occurrence"), inundation depth in feet and velocity in feet per second, and the flood risk types. No row
+carries a depth or a velocity. The population, critical-facility and vulnerability fields are not kept. Exhibit D asks
+for one county on an exposure, but 15 crossings list several, and the county coverage counts each one in every county it
+lists.
+
+The `low_water_crossings` line counts those within 3 mi of the centroid and names the nearest: its kind, the group's
+description where it gave one, the flood the plans put it in, and the risk types. It gives the next two distances. With
+none inside 3 mi it names the nearest within 10. In Johnson City it reads: "7 within 3 mi of the centroid, the nearest
+151 m away, a roadway stream crossing (“25 FT W OF AVENUE I AT TOWN CREEK”) in the plans' 1 percent annual chance flood
+(riverine flooding); the next 0.1 mi and 0.3 mi away". It says it is a planning group's inventory, not a closure record,
+and that a road the inventory misses is not shown to stay dry. The line sits in the portal's water section, in the
+memo's flooding section and in the lead export. The store is declared in `freshness.yaml` (rechecked every 180 days) and
+the gap inventory, and counted in the county coverage.
+
+Not built: the same viewer's Existing Flood Mapping Gaps (layer 11). That is 6,399 polygons, each tied to a HUC12
+watershed and given one of seven reasons:
+- no available floodplain data (2,755);
+- data that lacks analytical rigor, Fathom (1,015);
+- effective data more than 10 years old (764);
+- approximate data (745);
+- incomplete coverage (566);
+- an Atlas 14 update required (414);
+- data that lacks analytical rigor, BLE (140).
+
+A parcel carries no HUC12 code, so the layer would need its polygons stored as an overlay.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

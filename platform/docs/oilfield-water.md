@@ -3431,6 +3431,11 @@ record cites by hash is on `main`.
   them. #42 merged with a merge commit, `c2db723c`, at 19:52 UTC, and the session's branch restarted from it. The push
   that merged it ran the full job on `main`, run 3237 (id 42283509910), which passed every suite and Pyright (19:52 to
   20:07 UTC).
+- *2026-11-06, #45:* the pull request took the floodplain management practices into `main`: one commit, `06429584`.
+  Its smoke job, tests run 3238 (id 42307473829), passed every step from 22:48 to 22:52 UTC, the golden check and
+  Pyright among them. #45 merged with a merge commit, `3c4be0b0`, at 22:53 UTC, and the session's branch restarted
+  from it. The push that merged it ran the full job on `main`, run 3239 (id 42308016569), which passed every suite and
+  Pyright (22:53 to 23:09 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

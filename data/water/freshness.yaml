@@ -1145,6 +1145,13 @@ stores:
     basis_note: "the layer's name and description read on 2026-11-06"
     recheck_days: 180
     builder: "python3 platform/bulk/build_flood_fma.py"
+  floodplain_practices.json:
+    source: "TWDB — the 2024 State Flood Plan viewer's Floodplain Management Map: the 2023 regional flood plans' Existing Floodplain Management Practices table, by county and by city"
+    source_cadence: "the planning groups' entries in the 2023 regional flood plans, compiled in the 2024 State Flood Plan; the next regional plans are the 2028 cycle's (TWDB's planning documents 2024-2028), and the service states no data date"
+    basis: observed
+    basis_note: "the service's county, city and fee layers and Exhibit D's Table 20 read on 2026-11-06"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_floodplain_practices.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

@@ -3426,6 +3426,11 @@ record cites by hash is on `main`.
   18:31 UTC, the golden check and Pyright among them. #41 merged with a merge commit, `38d79d16`, at 18:31 UTC, and the
   session's branch restarted from it. The push that merged it ran the full job on `main`, run 3235 (id 42271534522),
   which passed every suite and Pyright (18:31 to 18:50 UTC).
+- *2026-11-06, #42:* the pull request took the district boundary refresh into `main`: one commit, `77c8c38e`. Its smoke
+  job, tests run 3236 (id 42282586211), passed every step from 19:46 to 19:50 UTC, the golden check and Pyright among
+  them. #42 merged with a merge commit, `c2db723c`, at 19:52 UTC, and the session's branch restarted from it. The push
+  that merged it ran the full job on `main`, run 3237 (id 42283509910), which passed every suite and Pyright (19:52 to
+  20:07 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -4037,6 +4042,15 @@ The file is 23.4 MB (9.6 MB before): High Plains UWCD's boundary alone is 574,25
   draws it on its own.
 - *Two numbers filled:* Prairielands GCD (7146775) and Reeves County GCD (7239500) had none on the 2019 file. Terrell
   County GCD and Comal Trinity GCD have none on TCEQ's either.
+- *TCEQ's home pages are unchecked.* TCEQ's GCD_HOME is kept as GCD_HOME_1, and nothing reads it. It names a site for 93
+  districts, and two of those sites are another authority's:
+  - Garza County Underground & Fresh Water CD → evergreenuwcd.org (Evergreen UWCD's);
+  - Headwaters UWCD → hgsubsidence.org (the Harris-Galveston Subsidence District's).
+
+  Where it does help, the directory and the rules file already use the districts' own sites. Crockett's rules page
+  (crockettcountygcd.com) still posts only the rules of 2017-02-06, which are held. Culberson's (ccgwcd.org) posts the
+  rules as amended through 2026-04-22, also held. Mid-East Texas GCD's address on the layer (mideasttexasgcd.com) did not
+  answer. Corpus Christi ASRCD's (cctexas.com) redirects to the city's home page. Read 2026-11-06.
 
 **What moved since 2019.** Measured polygon against polygon in Texas Albers, by district (87 of 101 moved less than
 0.5 km² in all, which is vertex-level difference, not a boundary change):

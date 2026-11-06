@@ -11,8 +11,9 @@ authorities that are not groundwater conservation districts — the Edwards
 Aquifer Authority and the two subsidence districts.
 
 What this is for: rules research has to start at the district's own site, and
-nothing in the parcel data holds one — the GCD overlay's GCD_HOME_1 column is
-empty for all 101 features. This store supplies the entry point, the enabling
+nothing in the parcel data holds one — the GCD overlay's GCD_HOME_1 column was
+empty for all 101 features of TWDB's 2019 file (TCEQ's layer, read since
+2026-11-06, fills most of it, and is not checked here). This store supplies the entry point, the enabling
 act and the management-plan history so the rules backlog can name a document
 to read for every authority in the state.
 
@@ -242,7 +243,9 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
     by_norm, by_name = {}, {}
     for f in feats:
         p = f["properties"]
-        for k in (p.get("SHORTNAM"), p.get("DISTNAME")):
+        # the row's names, and any it had on the file the layer replaced (build_gcd_overlay.py's FORMER_NAMES), so a
+        # TWDB page still printing an earlier name finds its district; a SUCCEEDS name never does
+        for k in (p.get("SHORTNAM"), p.get("DISTNAME"), *(p.get("FORMER_NAMES") or [])):
             if k:
                 by_norm.setdefault(_norm(k), p)
                 by_name.setdefault(k, p)
@@ -259,6 +262,8 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
                             "tceq_registry": p.get("TCEQ_REGIS"), "enabling_act": p.get("ENABLACT"),
                             "established": p.get("EST_DATE"), "square_miles": round(p.get("SQMILES") or 0, 1),
                             "counties": c.get("counties", []), "boundary_slivers": c.get("boundary_slivers", [])}
+            if isinstance(p.get("SUCCEEDS"), dict):
+                d["overlay"]["succeeds"] = p["SUCCEEDS"]
         else:
             d["overlay"] = None
     unmapped = sorted({f["properties"]["SHORTNAM"] for f in feats} - matched)
@@ -273,6 +278,7 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
         key = rule_norm.get(_norm(d["name"])) or rule_norm.get(_norm((d.get("overlay") or {}).get("short_name") or ""))
         d["rules_status"] = (rules[key].get("status") if key else "NOT_RESEARCHED")
         d["rules_key"] = key or ""
+        _predecessor(d, rules, rule_norm)
 
     districts.sort(key=lambda d: (d["kind"] != "groundwater conservation district", d["name"]))
     meta = {"version": VERSION, "built": _dt.date.today().isoformat(),
@@ -305,6 +311,23 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
     return meta
 
 
+def _predecessor(d: dict, rules: dict, rule_norm: dict) -> None:
+    """A district an enabling act created in place of another (the overlay's SUCCEEDS, build_gcd_overlay.py) keeps
+    the rules read under the dissolved district's name as its PREDECESSOR'S: predecessor_rules_key and its status,
+    beside a rules_status of its own that stays NOT_RESEARCHED until the successor's own rules are read. The rule is
+    held, and not by an authority that no longer exists."""
+    d.pop("predecessor_rules_key", None)
+    d.pop("predecessor_rules_status", None)
+    sc = (d.get("overlay") or {}).get("succeeds")
+    if d.get("rules_key") or not isinstance(sc, dict):
+        return
+    for n in sc.get("names") or []:
+        k = rule_norm.get(_norm(n))
+        if k:
+            d["predecessor_rules_key"], d["predecessor_rules_status"] = k, rules[k].get("status")
+            return
+
+
 def restamp(out_path: str = OUT) -> dict:
     """Re-read district_rules.yaml and refresh only rules_status / rules_key.
 
@@ -331,6 +354,7 @@ def restamp(out_path: str = OUT) -> dict:
         if now != was:
             moved.append(f"{d['name']}: {was} → {now}")
         d["rules_status"], d["rules_key"] = now, key or ""
+        _predecessor(d, rules, rule_norm)
     # SOURCE_INCOMPLETE means a document was read and could not answer the
     # question. Counting it as held would inflate coverage with a district whose
     # rules nobody has actually got hold of.
@@ -341,7 +365,8 @@ def restamp(out_path: str = OUT) -> dict:
     doc["meta"]["rules_restamped"] = _dt.date.today().isoformat()
     # A rule encoded under a name the directory does not carry would otherwise
     # be silently held by nobody.
-    used = {d["rules_key"] for d in doc["districts"] if d["rules_key"]}
+    used = ({d["rules_key"] for d in doc["districts"] if d["rules_key"]}
+            | {d["predecessor_rules_key"] for d in doc["districts"] if d.get("predecessor_rules_key")})
     orphans = sorted(set(rules) - used)
     doc["meta"]["rules_matching_no_authority"] = orphans
     storeio.write_json(out_path, doc, indent=1, sort_keys=True)

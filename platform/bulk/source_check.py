@@ -153,7 +153,9 @@ def _page(url: str, seen: list | None, only: "re.Pattern | None" = None) -> dict
 
 
 # District documents the oilfield rows lean on that no rulebook block records: TWDB's district map, the 2019-11 edition
-# behind data/overlays/gcd.geojson, watched so that a new edition is noticed (round 4, step 31).
+# that was behind data/overlays/gcd.geojson until 2026-11-06, watched so that a new edition is noticed (round 4, step 31).
+# The overlay is TCEQ's own layer now (build_gcd_overlay.py, re-read on freshness.yaml's schedule); a new TWDB edition
+# is still worth a look, as TWDB republishes TCEQ's boundaries.
 WATCH = {"TWDB groundwater conservation district shapefiles": ("https://www.twdb.texas.gov/mapping/gisdata/doc/GCD_Shapefiles.zip",
                                                               "2026-09-23")}
 

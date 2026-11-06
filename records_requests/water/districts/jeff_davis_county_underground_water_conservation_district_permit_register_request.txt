@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NEEDS_CONTACT_ROUTE — no website on record at TWDB; the contact is TCEQ's GCD contact list
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Brewster, Culberson, Jeff Davis, Pecos, Presidio, Reeves
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Culberson, Jeff Davis, Pecos, Presidio
 Website on record: (none on record)
 Locator finding: NO_WEBSITE (read 2026-09-22); pages read: none
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Rules of the Jeff Davis County UWCD bound into the district's 2024 management plan, TWDB's copy, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

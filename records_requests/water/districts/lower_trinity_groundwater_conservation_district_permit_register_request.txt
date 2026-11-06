@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 8 pages
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Angelina, Liberty, Montgomery, Polk, San Jacinto, Trinity, Tyler, Walker
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Angelina, Liberty, Polk, San Jacinto, Tyler, Walker
 Website on record: https://www.waterwells.info/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.waterwells.info/, https://www.waterwells.info/, https://www.waterwells.info/accessibility-statement, https://www.waterwells.info/calendar
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Lower Trinity GCD District Rules, adopted January 23, 2026, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

@@ -14,7 +14,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Brooks, Hidalgo, Jim Hogg, Jim Wells, Nueces, San Patricio
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Brooks, Duval, Hidalgo, Jim Hogg, Jim Wells, Nueces
 Website on record: https://brushcountrygcd.com/
 Locator finding: SITE_REFUSED (read 2026-09-22); pages read: none
 Already held, NOT asked for: the District's well register (3,701 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (BrushCountryGCD_Wells_Prod_Public), loaded by brushcountrygcd.halff.com/Map/Public)

@@ -17662,7 +17662,8 @@ counties:
         41,528 of 41,664 parcels — and was read while encoding Austin, where its
         rules were found not to move the floor: registration and drilling
         approval but no operating permit for a domestic well, and no minimum
-        tract size. Harris-Galveston Coastal Subsidence District touches 126
+        tract size. Harris-Galveston Subsidence District (the 2019 boundary
+        file's Harris-Galveston Coastal Subsidence District) touches 126
         parcels on the Harris line.
 
   completeness:
@@ -31503,7 +31504,7 @@ counties:
   name: "Galveston"
   primary_aquifers: ["Gulf_Coast"]
   etj_cities: ["League City", "Galveston", "Texas City", "Friendswood", "La Marque", "Dickinson", "Santa Fe", "Hitchcock", "Kemah", "Jamaica Beach"]
-  groundwater_district_names: ["Harris-Galveston Coastal Subsidence District"]
+  groundwater_district_names: ["Harris-Galveston Subsidence District"]
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic
@@ -31662,7 +31663,7 @@ counties:
   name: "Garza"
   primary_aquifers: ["Ogallala"]
   etj_cities: ["Post"]
-  groundwater_district_names: ["Garza County UWCD"]
+  groundwater_district_names: ["Garza County Underground & Fresh Water CD"]
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic
@@ -39898,7 +39899,7 @@ counties:
   name: "Starr"
   primary_aquifers: ["Gulf_Coast"]
   etj_cities: ["Rio Grande City", "Roma", "La Grulla", "Escobares", "Sullivan City"]
-  groundwater_district_names: ["Starr County GCD"]
+  groundwater_district_names: ["Starr County Drainage GCD"]
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic

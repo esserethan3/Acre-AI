@@ -1761,13 +1761,12 @@ overlays:
       state: COMPLETE
       why: "TWDB's major Groundwater Availability Model boundaries: which model's active area a point falls in, and therefore whose modelled properties apply."
     gcd:
-      state: PARTIAL
-      gap: acquisition
+      state: COMPLETE
       why: >
-        TWDB's groundwater conservation district layer, 101 districts, vintage November 2019. Districts change
-        by creation election and annexation, so a 2019 boundary can be out of date in either direction, and the
-        district's own rules govern regardless of what this polygon says.
-      next: "check whether TWDB has republished the GCD shapefile since November 2019 and, if so, re-pull and re-run build_gcd_counties.py, which reads this layer. Checked 2026-11-05: TWDB's GIS data page still says 'Dataset current as of November 2019', so there is nothing newer to pull"
+        TCEQ's own groundwater conservation district layer, 101 districts, read live on 2026-11-06 (its newest
+        boundary change 2025-12-17) by build_gcd_overlay.py, in place of TWDB's November 2019 copy. Districts
+        change by creation election, annexation and statute, so the layer is re-read on the schedule
+        freshness.yaml sets; the district's own rules govern regardless of what this polygon says.
     gma:
       state: COMPLETE
       why: "The 16 groundwater management areas. Joint planning, desired future conditions and modeled available groundwater are all organised by this unit."

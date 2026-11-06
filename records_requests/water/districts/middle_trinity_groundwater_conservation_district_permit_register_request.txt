@@ -14,7 +14,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Bell, Bosque, Brown, Comanche, Coryell, Eastland, Erath, Hamilton, Hill, Hood, Johnson, Lampasas, McLennan, Mills, Somervell
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Bell, Bosque, Comanche, Coryell, Eastland, Erath, Hamilton, Hill, Hood, Lampasas, McLennan, Mills, Somervell
 Website on record: https://www.middletrinitygcd.org/
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.middletrinitygcd.org/, https://www.middletrinitygcd.org/forms, https://www.middletrinitygcd.org/annual-management-report, https://www.middletrinitygcd.org/monitoring-wells
 Already held, NOT asked for: the District's well register (31,226 wells, 7 confidential rows counted) from the public well layer its own map page loads on its dashboard vendor's server, and aquifer reference layers

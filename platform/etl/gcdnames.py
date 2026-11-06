@@ -1,4 +1,4 @@
-"""A groundwater district's names as TWDB's GCD layer pairs them (data/overlays/gcd.geojson).
+"""A groundwater district's names as the GCD layer pairs them (data/overlays/gcd.geojson, TCEQ's layer since 2026-11-06).
 
 TWO NAMES FOR ONE DISTRICT, AND THE READERS WERE COMPARING THE WRONG ONE. designations_bulk stamps parcel.gcd from the
 layer's SHORTNAM ("McMullen GCD", "Barton Springs/Edwards Aquifer CD"; two districts as "A / B"). The district stores
@@ -16,6 +16,13 @@ TWO RULES, BOTH EXACT.
      documents name them differently from the layer's DISTNAME ("Panola County Groundwater Conservation District"
      beside the layer's "PANOLA COUNTY UNDERGROUND WATER CONSERVATION DISTRICT", with SHORTNAM "Panola County GCD").
 A name that differs in any other word pairs with nothing: nothing here drops a word, takes a prefix or guesses.
+
+EARLIER NAMES, AND A SUCCESSOR (build_gcd_overlay.py). A district TCEQ now writes differently from the file the layer
+replaced keeps its earlier names in FORMER_NAMES, and they pair as the row's own names do: "Garza County UWCD" in
+district_rules.yaml still finds the district TCEQ calls "Garza County Underground & Fresh Water CD". A district whose
+enabling act was replaced is not the same district: the one it replaced is in SUCCEEDS, which never pairs, so Starr
+County GCD's rules (dissolved by HB 5320, 2025) are not read as the Starr County Drainage and Groundwater Conservation
+District's. succeeds() returns that record for the line to say.
 """
 from __future__ import annotations
 
@@ -27,6 +34,8 @@ import re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 FIELDS = ("SHORTNAM", "DISTNAME")
+FORMER = "FORMER_NAMES"                                     # build_gcd_overlay.py: earlier names of the same district
+SUCCEEDS = "SUCCEEDS"                                      # ...and the district an enabling act replaced: never paired
 _SUFFIX = ((re.compile(r"\bunderground water conservation district\b"), "uwcd"),
            (re.compile(r"\bgroundwater conservation district\b"), "gcd"),
            (re.compile(r"\bconservation and reclamation district\b"), "c and r district"))
@@ -46,23 +55,54 @@ def canon(s) -> str:
 
 
 @functools.lru_cache(maxsize=1)
-def _pairs() -> dict:
-    """{comparison key: every name the layer gives that district}, keyed under each of its names."""
+def _rows() -> list[dict]:
     if not os.path.exists(PATH):
-        return {}
+        return []
     with open(PATH, encoding="utf-8") as fh:
-        feats = (json.load(fh) or {}).get("features") or []
+        return [f.get("properties") or {} for f in (json.load(fh) or {}).get("features") or []]
+
+
+@functools.lru_cache(maxsize=1)
+def _pairs() -> dict:
+    """{comparison key: every name the layer gives that district}, keyed under each of its names: the row's SHORTNAM
+    and DISTNAME and any FORMER_NAMES, never a SUCCEEDS name."""
     out: dict = {}
-    for f in feats:
-        p = f.get("properties") or {}
-        names = {str(p.get(k) or "").strip() for k in FIELDS} - {""}
+    for p in _rows():
+        names = ({str(p.get(k) or "").strip() for k in FIELDS} | {str(n).strip() for n in (p.get(FORMER) or [])}) - {""}
         for n in names:
             out.setdefault(canon(n), set()).update(names)
     return out
 
 
 def reload() -> None:
+    _rows.cache_clear()
     _pairs.cache_clear()
+
+
+def succeeds(district) -> dict | None:
+    """The district this one succeeded where an enabling act replaced it — {names, enabling_act, established} with the
+    successor's own SHORTNAM, DISTNAME, ENABLACT and EST_DATE — or None."""
+    keys = {canon(n) for n in names(district)}
+    for p in _rows():
+        s = p.get(SUCCEEDS)
+        if isinstance(s, dict) and keys & {canon(p.get(k)) for k in FIELDS}:
+            return dict(s, successor=p.get("SHORTNAM"), successor_name=p.get("DISTNAME"),
+                        successor_act=p.get("ENABLACT"), successor_established=p.get("EST_DATE"))
+    return None
+
+
+def succeeded_by(district) -> dict | None:
+    """For a district an enabling act replaced (a name only in a SUCCEEDS record, as a parcel stamped before the change
+    carries it): the same record as succeeds() gives its successor, or None."""
+    key = canon(district)
+    if not key or any(key == canon(p.get(k)) for p in _rows() for k in FIELDS):
+        return None
+    for p in _rows():
+        s = p.get(SUCCEEDS)
+        if isinstance(s, dict) and key in {canon(n) for n in s.get("names") or []}:
+            return dict(s, successor=p.get("SHORTNAM"), successor_name=p.get("DISTNAME"),
+                        successor_act=p.get("ENABLACT"), successor_established=p.get("EST_DATE"))
+    return None
 
 
 def names(district) -> list[str]:

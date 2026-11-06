@@ -35,6 +35,14 @@ more leaves a SILENT question SILENT. Since round 10, step 88, an answer can als
 each with its sha256 in reply_attachments.csv and, where it carries one, the question it asks of such a well (Southeast
 Texas GCD's exempt well registration form asks an oil and gas applicant "Will well be used for Fracking?"); the clause
 names each document and quotes only that question.
+
+A DISSOLVED DISTRICT'S BLOCK. Starr County GCD's block is kept (its rules as amended 2020-12-17, read 2026-09-17), but
+HB 5320 (2025) dissolved the district, and TCEQ's district layer carries its successor, the Starr County Drainage and
+Groundwater Conservation District (SUCCEEDS on data/overlays/gcd.geojson, gcdnames.succeeded_by()). The act says nothing
+of the dissolved district's rules, so they are not read as the successor's: record() finds no block for a district
+gcdnames says was dissolved, and none for its successor, whose names never pair with it. A parcel still stamped with the
+dissolved district's name gets no clause here; its groundwater line says the district was dissolved and who succeeded
+it. render() draws any block on its own.
 """
 from __future__ import annotations
 
@@ -90,10 +98,13 @@ def blocks() -> dict:
 
 
 def record(district) -> tuple[str, dict] | None:
-    """(the rules file's name for the district, its oilfield block), or None where none is encoded."""
+    """(the rules file's name for the district, its oilfield block), or None where none is encoded or the district was
+    dissolved (gcdnames.succeeded_by): a dissolved district's rules are not the rules of the land it covered."""
     ds = blocks()
     k = gcdnames.match(district, ds) if ds else None
-    return (k, ds[k]) if k else None
+    if not k or gcdnames.succeeded_by(district) or gcdnames.succeeded_by(k):
+        return None
+    return k, ds[k]
 
 
 def responses(o: dict) -> list[dict]:
@@ -107,9 +118,11 @@ def clause(district) -> str:
     """"<district>'s own rules on oilfield water (...): ...; the board decides each application" or ''. Where the
     district's office has answered the records request, its answer is quoted, dated, before the board's part."""
     hit = record(district)
-    if not hit:
-        return ""
-    name, o = hit
+    return render(*hit) if hit else ""
+
+
+def render(name: str, o: dict) -> str:
+    """The clause for one block under the rules file's name for its district, or '' where it answers nothing."""
     said, silent = [], []
     for key, label, verbs in QUESTIONS:
         a = o.get(key)

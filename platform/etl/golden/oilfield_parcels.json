@@ -38,10 +38,10 @@
    },
    "stores": {
     "oilfield_supply_wells": {
-     "data/overlays/gcd.geojson": "effe54d6bcd6c77f",
+     "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
-     "data/water/district_rules.yaml": "d83aa916fc6c27f9",
+     "data/water/district_rules.yaml": "bd7c9c22061eafc5",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Loving.json.gz": "804a2a6bbd2af65c",
@@ -395,7 +395,7 @@
     "oilfield_supply_wells": {
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
-     "data/water/district_rules.yaml": "d83aa916fc6c27f9",
+     "data/water/district_rules.yaml": "bd7c9c22061eafc5",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Ector.json.gz": "12bdc42bde6cb98c",
@@ -691,10 +691,10 @@
    },
    "stores": {
     "oilfield_supply_wells": {
-     "data/overlays/gcd.geojson": "effe54d6bcd6c77f",
+     "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
-     "data/water/district_rules.yaml": "d83aa916fc6c27f9",
+     "data/water/district_rules.yaml": "bd7c9c22061eafc5",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Pecos.json.gz": "9a3cef596c19ca58"
@@ -970,10 +970,10 @@
    },
    "stores": {
     "oilfield_supply_wells": {
-     "data/overlays/gcd.geojson": "effe54d6bcd6c77f",
+     "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
-     "data/water/district_rules.yaml": "d83aa916fc6c27f9",
+     "data/water/district_rules.yaml": "bd7c9c22061eafc5",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/McMullen.json.gz": "0737aacba790cf1b"
@@ -1255,10 +1255,10 @@
    },
    "stores": {
     "oilfield_supply_wells": {
-     "data/overlays/gcd.geojson": "effe54d6bcd6c77f",
+     "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
-     "data/water/district_rules.yaml": "d83aa916fc6c27f9",
+     "data/water/district_rules.yaml": "bd7c9c22061eafc5",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Glasscock.json.gz": "b82b33bb2aebb9cb",
@@ -1747,10 +1747,10 @@
    },
    "stores": {
     "oilfield_supply_wells": {
-     "data/overlays/gcd.geojson": "effe54d6bcd6c77f",
+     "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
-     "data/water/district_rules.yaml": "d83aa916fc6c27f9",
+     "data/water/district_rules.yaml": "bd7c9c22061eafc5",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech/Yoakum.json.gz": "9b344885af464ff6"
     },
@@ -2059,10 +2059,10 @@
    },
    "stores": {
     "oilfield_supply_wells": {
-     "data/overlays/gcd.geojson": "effe54d6bcd6c77f",
+     "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
-     "data/water/district_rules.yaml": "d83aa916fc6c27f9",
+     "data/water/district_rules.yaml": "bd7c9c22061eafc5",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Reagan.json.gz": "2e867be350698b11",

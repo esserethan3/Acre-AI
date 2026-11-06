@@ -1,14 +1,14 @@
 {
  "meta": {
   "version": "gcd-counties-2",
-  "built": "2026-09-18",
+  "built": "2026-11-06",
   "districts": 101,
-  "source_boundaries": "TWDB groundwater conservation district boundaries (data/overlays/gcd.geojson)",
+  "source_boundaries": "TCEQ's groundwater conservation district layer (data/overlays/gcd.geojson, build_gcd_overlay.py; TWDB's November 2019 file until 2026-11-06)",
   "source_counties": "US Census TIGER county boundaries (data/boundaries/tx_counties.geojson)",
   "the_extent_is_the_polygon_not_the_name": "A district's counties come from intersecting ITS OWN published boundary with county boundaries. Nothing is read from the district's name. 'Brewster County GCD' is the temptation this rule exists for: a district named after a county is not thereby confined to it, and TWDB flags 33 of its 101 districts Delimitation rather than Coextensive precisely because their boundaries do not follow county lines.",
-  "twdb_checks_this": "Every district carries CNTIESNUM, TWDB's own count of the counties it covers. Where our intersect disagrees with that count the district is listed under disagreements rather than quietly published \u2014 a silent disagreement with the publisher is how a crosswalk goes wrong without anybody noticing.",
-  "agree": 79,
-  "disagree": 22,
+  "twdb_checks_this": "Every district carries CNTIESNUM, the boundary publisher's own count of the counties it covers (TCEQ's layer now; the record's keys keep the 'twdb' names they had on TWDB's file). Where our intersect disagrees with that count the district is listed under disagreements rather than quietly published \u2014 a silent disagreement with the publisher is how a crosswalk goes wrong without anybody noticing.",
+  "agree": 80,
+  "disagree": 21,
   "disagreements": [
    {
     "district": "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT",
@@ -189,8 +189,8 @@
     "boundary_type": "Delimitation",
     "counties": [
      "Gray",
-     "Donley",
      "Roberts",
+     "Donley",
      "Carson",
      "Wheeler",
      "Potter",
@@ -230,15 +230,6 @@
     ]
    },
    {
-    "district": "SOUTHWESTERN TRAVIS COUNTY GROUNDWATER CONSERVATION DISTRICT",
-    "twdb_says": 0,
-    "we_find": 1,
-    "boundary_type": "Coextensive",
-    "counties": [
-     "Travis"
-    ]
-   },
-   {
     "district": "SUTTON COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
     "twdb_says": 1,
     "we_find": 2,
@@ -259,20 +250,21 @@
     ]
    }
   ],
-  "a_sliver_is_not_coverage": "Two polygons digitised from different sources overlap along a shared edge, so a county counts only where the overlap reaches 0.5% of the district's area or 5 km2. 533 county touches were rejected on that floor and each is named on its district.",
+  "a_sliver_is_not_coverage": "Two polygons digitised from different sources overlap along a shared edge, so a county counts only where the overlap reaches 0.5% of the district's area or 5 km2. 542 county touches were rejected on that floor and each is named on its district.",
   "min_share": 0.005,
   "min_km2": 5.0,
-  "do_not_tune_the_threshold_to_close_the_disagreements": "The 22 disagreements were examined and they have TWO causes that no area threshold can separate. Some extra counties are digitising artifacts along a shared edge -- Hudspeth 0.21%, Atascosa 0.13%, Zavala 0.13%, Frio 0.11%, Eastland 0.07%. Others are REAL multi-county districts whose CNTIESNUM understates them: Mid-East Texas GCD covers Freestone at 36.5% and Madison at 19.2% and TWDB's count says 1; Middle Trinity covers Bosque at 24.4% and Comanche at 23.1% and the count says 2. And in the other direction the floor REJECTED real extensions the publisher counts -- Barton Springs/Edwards reaches into Bastrop, which TWDB includes in its 4. A genuine small extension and a boundary artifact are the same SIZE, so size cannot tell them apart, and moving MIN_SHARE trades one error for the other. CNTIESNUM is therefore not a reliable statement of extent either -- which is exactly why the resolution uses only the districts where the two INDEPENDENT sources agree. Settling the rest needs each district's own enabling act or management plan, which is document work, not a parameter.",
+  "do_not_tune_the_threshold_to_close_the_disagreements": "The 22 disagreements on TWDB's 2019 file were examined and they have TWO causes that no area threshold can separate. Some extra counties are digitising artifacts along a shared edge -- Hudspeth 0.21%, Atascosa 0.13%, Zavala 0.13%, Frio 0.11%, Eastland 0.07%. Others are REAL multi-county districts whose CNTIESNUM understates them: Mid-East Texas GCD covers Freestone at 36.5% and Madison at 19.2% and TWDB's count says 1; Middle Trinity covers Bosque at 24.4% and Comanche at 23.1% and the count says 2. And in the other direction the floor REJECTED real extensions the publisher counts -- Barton Springs/Edwards reaches into Bastrop, which TWDB includes in its 4. A genuine small extension and a boundary artifact are the same SIZE, so size cannot tell them apart, and moving MIN_SHARE trades one error for the other. CNTIESNUM is therefore not a reliable statement of extent either -- which is exactly why the resolution uses only the districts where the two INDEPENDENT sources agree. Settling the rest needs each district's own enabling act or management plan, which is document work, not a parameter.",
   "boundary_types": {
-   "Coextensive": 67,
+   "Coextensive": 66,
    "Delimitation": 33,
+   "(none)": 1,
    "Shared": 1
   }
  },
  "districts": {
-  "BANDERA COUNTY RIVER AUTHORITY": {
-   "name": "BANDERA COUNTY RIVER AUTHORITY",
-   "normalised": "BANDERA COUNTY RIVER AUTHORITY",
+  "BANDERA COUNTY RIVER AUTHORITY AND GROUNDWATER DISTRICT": {
+   "name": "BANDERA COUNTY RIVER AUTHORITY AND GROUNDWATER DISTRICT",
+   "normalised": "BANDERA COUNTY RIVER AUTHORITY AND GROUNDWATER DISTRICT",
    "counties": [
     "Bandera"
    ],
@@ -280,7 +272,7 @@
     {
      "county": "Bandera",
      "share_of_district": 0.9992,
-     "km2": 2002.1
+     "km2": 2003.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -288,13 +280,26 @@
    "counties_found": 1,
    "agrees_with_twdb": true,
    "slivers_rejected": [
+    "Bexar",
     "Kendall",
     "Kerr",
     "Medina",
     "Real",
     "Uvalde"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "earlier_names": [
+    {
+     "name": "Bandera County River Authority & Ground Water District",
+     "normalised": "BANDERA COUNTY RIVER AUTHORITY GROUND WATER DISTRICT",
+     "as": "former"
+    },
+    {
+     "name": "BANDERA COUNTY RIVER AUTHORITY",
+     "normalised": "BANDERA COUNTY RIVER AUTHORITY",
+     "as": "former"
+    }
+   ]
   },
   "BARTON SPRINGS EDWARDS AQUIFER CD": {
    "name": "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT",
@@ -307,18 +312,18 @@
    "overlap": [
     {
      "county": "Hays",
-     "share_of_district": 0.6687,
-     "km2": 725.9
+     "share_of_district": 0.6591,
+     "km2": 694.5
     },
     {
      "county": "Travis",
-     "share_of_district": 0.273,
-     "km2": 296.3
+     "share_of_district": 0.2811,
+     "km2": 296.2
     },
     {
      "county": "Caldwell",
-     "share_of_district": 0.0581,
-     "km2": 63.1
+     "share_of_district": 0.0596,
+     "km2": 62.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -341,8 +346,8 @@
    "overlap": [
     {
      "county": "Bee",
-     "share_of_district": 0.9982,
-     "km2": 2166.6
+     "share_of_district": 0.9993,
+     "km2": 2166.5
     }
    ],
    "boundary_type": "Delimitation",
@@ -367,8 +372,8 @@
    "overlap": [
     {
      "county": "Blanco",
-     "share_of_district": 0.998,
-     "km2": 1802.4
+     "share_of_district": 0.9976,
+     "km2": 1802.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -381,7 +386,8 @@
     "Gillespie",
     "Hays",
     "Kendall",
-    "Llano"
+    "Llano",
+    "Travis"
    ],
    "polygons": 1
   },
@@ -398,22 +404,22 @@
     {
      "county": "Walker",
      "share_of_district": 0.2893,
-     "km2": 2031.9
+     "km2": 2032.3
     },
     {
      "county": "Grimes",
-     "share_of_district": 0.2887,
-     "km2": 2027.6
+     "share_of_district": 0.2888,
+     "km2": 2028.4
     },
     {
      "county": "Austin",
      "share_of_district": 0.2349,
-     "km2": 1649.5
+     "km2": 1650.2
     },
     {
      "county": "Waller",
-     "share_of_district": 0.1853,
-     "km2": 1301.3
+     "share_of_district": 0.1854,
+     "km2": 1302.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -445,8 +451,8 @@
    "overlap": [
     {
      "county": "Brazoria",
-     "share_of_district": 0.9994,
-     "km2": 3712.2
+     "share_of_district": 0.9995,
+     "km2": 3713.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -472,13 +478,13 @@
    "overlap": [
     {
      "county": "Robertson",
-     "share_of_district": 0.5944,
-     "km2": 2201.2
+     "share_of_district": 0.5946,
+     "km2": 2201.5
     },
     {
      "county": "Brazos",
-     "share_of_district": 0.4034,
-     "km2": 1493.9
+     "share_of_district": 0.4037,
+     "km2": 1494.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -487,10 +493,8 @@
    "agrees_with_twdb": true,
    "slivers_rejected": [
     "Burleson",
-    "Falls",
     "Grimes",
     "Leon",
-    "Limestone",
     "Madison",
     "Milam",
     "Washington"
@@ -507,7 +511,7 @@
     {
      "county": "Brewster",
      "share_of_district": 0.9995,
-     "km2": 15571.6
+     "km2": 15574.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -534,23 +538,23 @@
    "overlap": [
     {
      "county": "Jim Hogg",
-     "share_of_district": 0.4279,
-     "km2": 2785.2
+     "share_of_district": 0.428,
+     "km2": 2785.5
     },
     {
      "county": "Jim Wells",
-     "share_of_district": 0.3075,
-     "km2": 2001.5
+     "share_of_district": 0.3076,
+     "km2": 2001.8
     },
     {
      "county": "Brooks",
-     "share_of_district": 0.2547,
-     "km2": 1657.4
+     "share_of_district": 0.2546,
+     "km2": 1656.7
     },
     {
      "county": "Hidalgo",
      "share_of_district": 0.0096,
-     "km2": 62.8
+     "km2": 62.5
     }
    ],
    "boundary_type": "Delimitation",
@@ -579,8 +583,8 @@
    "overlap": [
     {
      "county": "Calhoun",
-     "share_of_district": 0.9861,
-     "km2": 2268.1
+     "share_of_district": 0.9862,
+     "km2": 2267.0
     },
     {
      "county": "Refugio",
@@ -609,8 +613,8 @@
    "overlap": [
     {
      "county": "Burnet",
-     "share_of_district": 0.9988,
-     "km2": 2588.2
+     "share_of_district": 0.9994,
+     "km2": 2588.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -619,6 +623,7 @@
    "agrees_with_twdb": true,
    "slivers_rejected": [
     "Bell",
+    "Blanco",
     "Lampasas",
     "Llano",
     "San Saba",
@@ -636,8 +641,8 @@
    "overlap": [
     {
      "county": "Fisher",
-     "share_of_district": 0.999,
-     "km2": 2337.6
+     "share_of_district": 0.9991,
+     "km2": 2337.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -662,8 +667,8 @@
    "overlap": [
     {
      "county": "Bell",
-     "share_of_district": 0.9992,
-     "km2": 2766.2
+     "share_of_district": 0.9994,
+     "km2": 2766.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -690,8 +695,8 @@
    "overlap": [
     {
      "county": "Wharton",
-     "share_of_district": 0.9979,
-     "km2": 2736.5
+     "share_of_district": 0.9981,
+     "km2": 2737.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -717,8 +722,8 @@
    "overlap": [
     {
      "county": "Matagorda",
-     "share_of_district": 0.9994,
-     "km2": 3454.6
+     "share_of_district": 0.9995,
+     "km2": 3455.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -742,7 +747,7 @@
     {
      "county": "Coke",
      "share_of_district": 0.9978,
-     "km2": 2383.4
+     "km2": 2383.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -758,17 +763,17 @@
    ],
    "polygons": 1
   },
-  "COLORADO COUNTY UWCD": {
-   "name": "COLORADO COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
-   "normalised": "COLORADO COUNTY UWCD",
+  "COLORADO COUNTY GCD": {
+   "name": "COLORADO COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "COLORADO COUNTY GCD",
    "counties": [
     "Colorado"
    ],
    "overlap": [
     {
      "county": "Colorado",
-     "share_of_district": 0.9991,
-     "km2": 2441.5
+     "share_of_district": 0.999,
+     "km2": 2442.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -781,7 +786,14 @@
     "Lavaca",
     "Wharton"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "earlier_names": [
+    {
+     "name": "COLORADO COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+     "normalised": "COLORADO COUNTY UWCD",
+     "as": "former"
+    }
+   ]
   },
   "COMAL TRINITY GCD": {
    "name": "COMAL TRINITY GROUNDWATER CONSERVATION DISTRICT",
@@ -792,8 +804,8 @@
    "overlap": [
     {
      "county": "Comal",
-     "share_of_district": 0.9983,
-     "km2": 1440.1
+     "share_of_district": 0.999,
+     "km2": 1440.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -821,22 +833,22 @@
    "overlap": [
     {
      "county": "Nueces",
-     "share_of_district": 0.8705,
-     "km2": 1113.0
+     "share_of_district": 0.8726,
+     "km2": 1133.3
     },
     {
      "county": "Kleberg",
-     "share_of_district": 0.0579,
-     "km2": 74.1
+     "share_of_district": 0.0571,
+     "km2": 74.2
     },
     {
      "county": "San Patricio",
-     "share_of_district": 0.0412,
-     "km2": 52.6
+     "share_of_district": 0.0404,
+     "km2": 52.5
     },
     {
      "county": "Aransas",
-     "share_of_district": 0.0303,
+     "share_of_district": 0.0298,
      "km2": 38.7
     }
    ],
@@ -856,11 +868,11 @@
    "overlap": [
     {
      "county": "Kendall",
-     "share_of_district": 0.9993,
-     "km2": 1660.5
+     "share_of_district": 0.9996,
+     "km2": 1659.7
     }
    ],
-   "boundary_type": "Coextensive",
+   "boundary_type": "Delimitation",
    "twdb_county_count": 1,
    "counties_found": 1,
    "agrees_with_twdb": true,
@@ -883,8 +895,8 @@
    "overlap": [
     {
      "county": "Crockett",
-     "share_of_district": 0.9988,
-     "km2": 7117.9
+     "share_of_district": 0.9992,
+     "km2": 7118.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -892,7 +904,6 @@
    "counties_found": 1,
    "agrees_with_twdb": true,
    "slivers_rejected": [
-    "Irion",
     "Pecos",
     "Reagan",
     "Schleicher",
@@ -913,13 +924,13 @@
    "overlap": [
     {
      "county": "Culberson",
-     "share_of_district": 0.9978,
-     "km2": 4406.0
+     "share_of_district": 0.9979,
+     "km2": 4407.9
     },
     {
      "county": "Hudspeth",
      "share_of_district": 0.0021,
-     "km2": 9.5
+     "km2": 9.2
     }
    ],
    "boundary_type": "Delimitation",
@@ -940,8 +951,8 @@
    "overlap": [
     {
      "county": "Duval",
-     "share_of_district": 0.999,
-     "km2": 4427.4
+     "share_of_district": 0.9996,
+     "km2": 4427.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -976,53 +987,53 @@
    "overlap": [
     {
      "county": "Uvalde",
-     "share_of_district": 0.3007,
-     "km2": 3900.1
+     "share_of_district": 0.3009,
+     "km2": 3901.7
     },
     {
      "county": "Medina",
-     "share_of_district": 0.2577,
-     "km2": 3342.6
+     "share_of_district": 0.2578,
+     "km2": 3342.5
     },
     {
      "county": "Bexar",
-     "share_of_district": 0.2426,
+     "share_of_district": 0.2427,
      "km2": 3147.2
     },
     {
      "county": "Guadalupe",
      "share_of_district": 0.074,
-     "km2": 960.5
+     "km2": 960.1
     },
     {
      "county": "Comal",
      "share_of_district": 0.0455,
-     "km2": 589.9
+     "km2": 589.4
     },
     {
      "county": "Caldwell",
      "share_of_district": 0.0395,
-     "km2": 512.4
+     "km2": 512.6
     },
     {
      "county": "Hays",
      "share_of_district": 0.0358,
-     "km2": 464.2
+     "km2": 464.1
     },
     {
      "county": "Atascosa",
      "share_of_district": 0.0013,
-     "km2": 17.3
+     "km2": 17.2
     },
     {
      "county": "Zavala",
-     "share_of_district": 0.0013,
-     "km2": 16.9
+     "share_of_district": 0.0011,
+     "km2": 14.5
     },
     {
      "county": "Frio",
-     "share_of_district": 0.0011,
-     "km2": 14.4
+     "share_of_district": 0.001,
+     "km2": 12.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -1052,22 +1063,22 @@
     {
      "county": "Atascosa",
      "share_of_district": 0.3117,
-     "km2": 3040.7
+     "km2": 3040.1
     },
     {
      "county": "Frio",
-     "share_of_district": 0.2883,
-     "km2": 2811.6
+     "share_of_district": 0.2884,
+     "km2": 2813.2
     },
     {
      "county": "Wilson",
-     "share_of_district": 0.2068,
-     "km2": 2017.1
+     "share_of_district": 0.2069,
+     "km2": 2017.8
     },
     {
      "county": "Karnes",
      "share_of_district": 0.1926,
-     "km2": 1878.6
+     "km2": 1878.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -1099,8 +1110,8 @@
    "overlap": [
     {
      "county": "Fayette",
-     "share_of_district": 0.9989,
-     "km2": 2415.6
+     "share_of_district": 0.9993,
+     "km2": 2415.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -1127,8 +1138,8 @@
    "overlap": [
     {
      "county": "Fort Bend",
-     "share_of_district": 0.9985,
-     "km2": 2218.3
+     "share_of_district": 0.9986,
+     "km2": 2219.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -1154,7 +1165,7 @@
     {
      "county": "Garza",
      "share_of_district": 0.9982,
-     "km2": 2333.8
+     "km2": 2335.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -1170,7 +1181,14 @@
     "Lynn",
     "Scurry"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "earlier_names": [
+    {
+     "name": "Garza County UWCD",
+     "normalised": "GARZA COUNTY UWCD",
+     "as": "former"
+    }
+   ]
   },
   "GATEWAY GCD": {
    "name": "GATEWAY GROUNDWATER CONSERVATION DISTRICT",
@@ -1186,36 +1204,36 @@
    "overlap": [
     {
      "county": "Motley",
-     "share_of_district": 0.2026,
-     "km2": 2602.0
+     "share_of_district": 0.2028,
+     "km2": 2604.2
     },
     {
      "county": "King",
-     "share_of_district": 0.1863,
+     "share_of_district": 0.1862,
      "km2": 2391.8
     },
     {
      "county": "Cottle",
      "share_of_district": 0.1848,
-     "km2": 2373.4
+     "km2": 2373.6
     },
     {
      "county": "Foard",
-     "share_of_district": 0.1448,
-     "km2": 1859.9
+     "share_of_district": 0.1449,
+     "km2": 1860.5
     },
     {
      "county": "Hardeman",
      "share_of_district": 0.1424,
-     "km2": 1829.3
+     "km2": 1829.5
     },
     {
      "county": "Childress",
      "share_of_district": 0.1383,
-     "km2": 1775.8
+     "km2": 1775.9
     }
    ],
-   "boundary_type": "Delimitation",
+   "boundary_type": null,
    "twdb_county_count": 6,
    "counties_found": 6,
    "agrees_with_twdb": true,
@@ -1243,13 +1261,13 @@
    "overlap": [
     {
      "county": "Glasscock",
-     "share_of_district": 0.9026,
-     "km2": 2311.3
+     "share_of_district": 0.9027,
+     "km2": 2312.7
     },
     {
      "county": "Reagan",
      "share_of_district": 0.0967,
-     "km2": 247.6
+     "km2": 247.7
     }
    ],
    "boundary_type": "Delimitation",
@@ -1257,6 +1275,8 @@
    "counties_found": 2,
    "agrees_with_twdb": true,
    "slivers_rejected": [
+    "Martin",
+    "Midland",
     "Sterling"
    ],
    "polygons": 1
@@ -1270,8 +1290,8 @@
    "overlap": [
     {
      "county": "Goliad",
-     "share_of_district": 0.9991,
-     "km2": 2135.9
+     "share_of_district": 0.9992,
+     "km2": 2137.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -1281,6 +1301,7 @@
    "slivers_rejected": [
     "Bee",
     "DeWitt",
+    "Karnes",
     "Refugio",
     "Victoria"
    ],
@@ -1296,13 +1317,13 @@
    "overlap": [
     {
      "county": "Gonzales",
-     "share_of_district": 0.8877,
-     "km2": 2268.8
+     "share_of_district": 0.8878,
+     "km2": 2268.7
     },
     {
      "county": "Caldwell",
      "share_of_district": 0.1113,
-     "km2": 284.4
+     "km2": 284.5
     }
    ],
    "boundary_type": "Delimitation",
@@ -1329,8 +1350,8 @@
    "overlap": [
     {
      "county": "Guadalupe",
-     "share_of_district": 0.9991,
-     "km2": 1088.6
+     "share_of_district": 0.9993,
+     "km2": 1090.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -1340,13 +1361,14 @@
    "slivers_rejected": [
     "Bexar",
     "Caldwell",
+    "Gonzales",
     "Wilson"
    ],
    "polygons": 1
   },
-  "HARRIS GALVESTON COASTAL SD": {
-   "name": "HARRIS-GALVESTON COASTAL SUBSIDENCE DISTRICT",
-   "normalised": "HARRIS GALVESTON COASTAL SD",
+  "HARRIS GALVESTON SD": {
+   "name": "HARRIS-GALVESTON SUBSIDENCE DISTRICT",
+   "normalised": "HARRIS GALVESTON SD",
    "counties": [
     "Harris",
     "Galveston"
@@ -1354,13 +1376,13 @@
    "overlap": [
     {
      "county": "Harris",
-     "share_of_district": 0.7271,
-     "km2": 4469.3
+     "share_of_district": 0.7275,
+     "km2": 4469.9
     },
     {
      "county": "Galveston",
-     "share_of_district": 0.2718,
-     "km2": 1670.7
+     "share_of_district": 0.2717,
+     "km2": 1669.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -1375,7 +1397,19 @@
     "Montgomery",
     "Waller"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "earlier_names": [
+    {
+     "name": "Harris-Galveston Coastal Subsidence District",
+     "normalised": "HARRIS GALVESTON COASTAL SD",
+     "as": "former"
+    },
+    {
+     "name": "HARRIS-GALVESTON COASTAL SUBSIDENCE DISTRICT",
+     "normalised": "HARRIS GALVESTON COASTAL SD",
+     "as": "former"
+    }
+   ]
   },
   "HAYS TRINITY GCD": {
    "name": "HAYS TRINITY GROUNDWATER CONSERVATION DISTRICT",
@@ -1386,8 +1420,8 @@
    "overlap": [
     {
      "county": "Hays",
-     "share_of_district": 0.9997,
-     "km2": 940.1
+     "share_of_district": 0.9998,
+     "km2": 940.3
     }
    ],
    "boundary_type": "Delimitation",
@@ -1410,8 +1444,8 @@
    "overlap": [
     {
      "county": "Kerr",
-     "share_of_district": 0.9993,
-     "km2": 2792.4
+     "share_of_district": 0.9997,
+     "km2": 2791.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -1419,7 +1453,6 @@
    "counties_found": 1,
    "agrees_with_twdb": true,
    "slivers_rejected": [
-    "Bandera",
     "Edwards",
     "Gillespie",
     "Kendall",
@@ -1437,8 +1470,8 @@
    "overlap": [
     {
      "county": "Hemphill",
-     "share_of_district": 0.9982,
-     "km2": 2451.8
+     "share_of_district": 0.9988,
+     "km2": 2452.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -1466,18 +1499,18 @@
    "overlap": [
     {
      "county": "Mason",
-     "share_of_district": 0.3549,
-     "km2": 2365.2
+     "share_of_district": 0.3548,
+     "km2": 2365.1
     },
     {
      "county": "McCulloch",
      "share_of_district": 0.2999,
-     "km2": 1999.2
+     "km2": 1999.3
     },
     {
      "county": "San Saba",
      "share_of_district": 0.2425,
-     "km2": 1616.1
+     "km2": 1616.4
     },
     {
      "county": "Menard",
@@ -1487,7 +1520,7 @@
     {
      "county": "Concho",
      "share_of_district": 0.0435,
-     "km2": 289.9
+     "km2": 290.0
     },
     {
      "county": "Kimble",
@@ -1511,11 +1544,11 @@
    "counties": [
     "Lamb",
     "Hale",
-    "Floyd",
+    "Deaf Smith",
     "Swisher",
     "Lubbock",
+    "Floyd",
     "Parmer",
-    "Deaf Smith",
     "Lynn",
     "Castro",
     "Hockley",
@@ -1529,83 +1562,83 @@
    "overlap": [
     {
      "county": "Lamb",
-     "share_of_district": 0.0851,
+     "share_of_district": 0.086,
      "km2": 2679.9
     },
     {
      "county": "Hale",
-     "share_of_district": 0.084,
+     "share_of_district": 0.0849,
      "km2": 2645.3
     },
     {
-     "county": "Floyd",
-     "share_of_district": 0.0773,
-     "km2": 2434.1
+     "county": "Deaf Smith",
+     "share_of_district": 0.0766,
+     "km2": 2387.3
     },
     {
      "county": "Swisher",
-     "share_of_district": 0.0757,
-     "km2": 2384.0
+     "share_of_district": 0.0765,
+     "km2": 2384.2
     },
     {
      "county": "Lubbock",
-     "share_of_district": 0.0749,
+     "share_of_district": 0.0757,
      "km2": 2359.2
     },
     {
-     "county": "Parmer",
-     "share_of_district": 0.0743,
-     "km2": 2339.4
+     "county": "Floyd",
+     "share_of_district": 0.0752,
+     "km2": 2343.0
     },
     {
-     "county": "Deaf Smith",
-     "share_of_district": 0.0742,
-     "km2": 2337.3
+     "county": "Parmer",
+     "share_of_district": 0.0752,
+     "km2": 2343.1
     },
     {
      "county": "Lynn",
-     "share_of_district": 0.0739,
-     "km2": 2327.6
+     "share_of_district": 0.0748,
+     "km2": 2329.0
     },
     {
      "county": "Castro",
-     "share_of_district": 0.0728,
-     "km2": 2293.4
+     "share_of_district": 0.0736,
+     "km2": 2293.2
     },
     {
      "county": "Hockley",
-     "share_of_district": 0.0707,
-     "km2": 2225.8
+     "share_of_district": 0.0714,
+     "km2": 2225.4
     },
     {
      "county": "Bailey",
-     "share_of_district": 0.0691,
-     "km2": 2175.4
+     "share_of_district": 0.07,
+     "km2": 2179.1
     },
     {
      "county": "Cochran",
-     "share_of_district": 0.0644,
-     "km2": 2027.7
+     "share_of_district": 0.0651,
+     "km2": 2029.2
     },
     {
      "county": "Crosby",
-     "share_of_district": 0.0561,
-     "km2": 1768.4
+     "share_of_district": 0.0487,
+     "km2": 1516.8
     },
     {
      "county": "Randall",
-     "share_of_district": 0.0369,
-     "km2": 1162.0
+     "share_of_district": 0.0368,
+     "km2": 1147.1
     },
     {
      "county": "Armstrong",
-     "share_of_district": 0.0059,
-     "km2": 186.9
+     "share_of_district": 0.0053,
+     "km2": 166.5
     },
     {
      "county": "Potter",
-     "share_of_district": 0.0046,
-     "km2": 144.7
+     "share_of_district": 0.0034,
+     "km2": 107.3
     }
    ],
    "boundary_type": "Delimitation",
@@ -1634,8 +1667,8 @@
    "overlap": [
     {
      "county": "Gillespie",
-     "share_of_district": 0.9985,
-     "km2": 2680.3
+     "share_of_district": 0.9989,
+     "km2": 2680.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -1661,8 +1694,8 @@
    "overlap": [
     {
      "county": "Hudspeth",
-     "share_of_district": 0.9994,
-     "km2": 2306.5
+     "share_of_district": 1.0,
+     "km2": 2306.1
     }
    ],
    "boundary_type": "Delimitation",
@@ -1682,13 +1715,13 @@
    "overlap": [
     {
      "county": "Irion",
-     "share_of_district": 0.9531,
-     "km2": 2683.3
+     "share_of_district": 0.953,
+     "km2": 2685.5
     },
     {
      "county": "Tom Green",
      "share_of_district": 0.0467,
-     "km2": 131.4
+     "km2": 131.5
     }
    ],
    "boundary_type": "Delimitation",
@@ -1711,8 +1744,8 @@
    "overlap": [
     {
      "county": "Jeff Davis",
-     "share_of_district": 0.9994,
-     "km2": 5745.7
+     "share_of_district": 0.9997,
+     "km2": 5746.3
     }
    ],
    "boundary_type": "Delimitation",
@@ -1743,28 +1776,28 @@
    "overlap": [
     {
      "county": "Kenedy",
-     "share_of_district": 0.594,
-     "km2": 4362.1
+     "share_of_district": 0.5938,
+     "km2": 4359.7
     },
     {
      "county": "Kleberg",
-     "share_of_district": 0.2299,
-     "km2": 1688.1
+     "share_of_district": 0.23,
+     "km2": 1688.4
     },
     {
      "county": "Brooks",
-     "share_of_district": 0.088,
-     "km2": 646.0
+     "share_of_district": 0.0881,
+     "km2": 646.6
     },
     {
      "county": "Hidalgo",
-     "share_of_district": 0.039,
-     "km2": 286.7
+     "share_of_district": 0.0391,
+     "km2": 286.9
     },
     {
      "county": "Willacy",
-     "share_of_district": 0.0226,
-     "km2": 165.6
+     "share_of_district": 0.0225,
+     "km2": 165.4
     },
     {
      "county": "Jim Wells",
@@ -1793,8 +1826,8 @@
    "overlap": [
     {
      "county": "Kimble",
-     "share_of_district": 0.9998,
-     "km2": 3083.9
+     "share_of_district": 0.9995,
+     "km2": 3083.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -1819,8 +1852,8 @@
    "overlap": [
     {
      "county": "Kinney",
-     "share_of_district": 0.999,
-     "km2": 3410.8
+     "share_of_district": 0.9992,
+     "km2": 3411.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -1847,18 +1880,18 @@
    "overlap": [
     {
      "county": "Tom Green",
-     "share_of_district": 0.3596,
-     "km2": 2770.9
+     "share_of_district": 0.3595,
+     "km2": 2770.2
     },
     {
      "county": "Runnels",
      "share_of_district": 0.349,
-     "km2": 2689.2
+     "km2": 2689.4
     },
     {
      "county": "Concho",
-     "share_of_district": 0.291,
-     "km2": 2242.4
+     "share_of_district": 0.2911,
+     "km2": 2243.2
     }
    ],
    "boundary_type": "Delimitation",
@@ -1871,6 +1904,7 @@
     "Irion",
     "McCulloch",
     "Menard",
+    "Nolan",
     "Schleicher",
     "Taylor"
    ],
@@ -1885,8 +1919,8 @@
    "overlap": [
     {
      "county": "Live Oak",
-     "share_of_district": 0.9991,
-     "km2": 2674.5
+     "share_of_district": 0.9992,
+     "km2": 2676.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -1913,8 +1947,8 @@
    "overlap": [
     {
      "county": "Gaines",
-     "share_of_district": 0.999,
-     "km2": 3896.8
+     "share_of_district": 0.9991,
+     "km2": 3893.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -1939,8 +1973,8 @@
    "overlap": [
     {
      "county": "Montgomery",
-     "share_of_district": 0.9987,
-     "km2": 2720.2
+     "share_of_district": 0.999,
+     "km2": 2720.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -1952,7 +1986,8 @@
     "Harris",
     "Liberty",
     "San Jacinto",
-    "Walker"
+    "Walker",
+    "Waller"
    ],
    "polygons": 1
   },
@@ -1965,8 +2000,8 @@
    "overlap": [
     {
      "county": "Mitchell",
-     "share_of_district": 0.9982,
-     "km2": 2361.9
+     "share_of_district": 0.9986,
+     "km2": 2362.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -1993,13 +2028,13 @@
    "overlap": [
     {
      "county": "Bastrop",
-     "share_of_district": 0.5845,
-     "km2": 2255.9
+     "share_of_district": 0.5846,
+     "km2": 2256.7
     },
     {
      "county": "Lee",
      "share_of_district": 0.4149,
-     "km2": 1601.3
+     "km2": 1601.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -2026,13 +2061,13 @@
    "overlap": [
     {
      "county": "Polk",
-     "share_of_district": 0.6381,
-     "km2": 2816.9
+     "share_of_district": 0.6383,
+     "km2": 2818.8
     },
     {
      "county": "San Jacinto",
-     "share_of_district": 0.36,
-     "km2": 1589.4
+     "share_of_district": 0.3602,
+     "km2": 1590.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -2061,18 +2096,18 @@
    "overlap": [
     {
      "county": "McMullen",
-     "share_of_district": 0.996,
-     "km2": 2865.8
+     "share_of_district": 0.9962,
+     "km2": 2869.5
     },
     {
      "county": "Atascosa",
-     "share_of_district": 0.0022,
-     "km2": 6.2
+     "share_of_district": 0.002,
+     "km2": 5.6
     },
     {
      "county": "La Salle",
-     "share_of_district": 0.0019,
-     "km2": 5.4
+     "share_of_district": 0.0018,
+     "km2": 5.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -2081,6 +2116,7 @@
    "agrees_with_twdb": false,
    "slivers_rejected": [
     "Duval",
+    "Live Oak",
     "Webb"
    ],
    "polygons": 1
@@ -2095,13 +2131,13 @@
    "overlap": [
     {
      "county": "Medina",
-     "share_of_district": 0.9945,
-     "km2": 3339.4
+     "share_of_district": 0.9954,
+     "km2": 3341.2
     },
     {
      "county": "Frio",
-     "share_of_district": 0.0043,
-     "km2": 14.4
+     "share_of_district": 0.0038,
+     "km2": 12.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -2109,6 +2145,7 @@
    "counties_found": 2,
    "agrees_with_twdb": false,
    "slivers_rejected": [
+    "Atascosa",
     "Bandera",
     "Bexar",
     "Uvalde",
@@ -2125,8 +2162,8 @@
    "overlap": [
     {
      "county": "Menard",
-     "share_of_district": 0.9992,
-     "km2": 1984.2
+     "share_of_district": 0.9991,
+     "km2": 1983.3
     }
    ],
    "boundary_type": "Delimitation",
@@ -2135,7 +2172,6 @@
    "agrees_with_twdb": true,
    "slivers_rejected": [
     "Concho",
-    "Kimble",
     "Schleicher",
     "Tom Green"
    ],
@@ -2151,7 +2187,7 @@
     {
      "county": "Dawson",
      "share_of_district": 0.9996,
-     "km2": 2339.3
+     "km2": 2338.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -2179,23 +2215,23 @@
    "overlap": [
     {
      "county": "Collingsworth",
-     "share_of_district": 0.4927,
-     "km2": 2440.9
+     "share_of_district": 0.4929,
+     "km2": 2442.6
     },
     {
      "county": "Hall",
-     "share_of_district": 0.4819,
-     "km2": 2387.6
+     "share_of_district": 0.4818,
+     "km2": 2387.3
     },
     {
      "county": "Childress",
      "share_of_district": 0.0231,
-     "km2": 114.3
+     "km2": 114.2
     },
     {
      "county": "Briscoe",
      "share_of_district": 0.0015,
-     "km2": 7.5
+     "km2": 7.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -2221,18 +2257,18 @@
    "overlap": [
     {
      "county": "Leon",
-     "share_of_district": 0.441,
-     "km2": 2757.3
+     "share_of_district": 0.4412,
+     "km2": 2758.2
     },
     {
      "county": "Freestone",
-     "share_of_district": 0.3654,
-     "km2": 2284.3
+     "share_of_district": 0.3657,
+     "km2": 2286.5
     },
     {
      "county": "Madison",
      "share_of_district": 0.192,
-     "km2": 1200.1
+     "km2": 1200.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -2246,6 +2282,7 @@
     "Henderson",
     "Houston",
     "Limestone",
+    "Navarro",
     "Robertson",
     "Walker"
    ],
@@ -2260,8 +2297,8 @@
    "overlap": [
     {
      "county": "Pecos",
-     "share_of_district": 0.9994,
-     "km2": 12095.8
+     "share_of_district": 0.9997,
+     "km2": 12096.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -2272,7 +2309,6 @@
     "Brewster",
     "Crane",
     "Crockett",
-    "Jeff Davis",
     "Reeves",
     "Terrell",
     "Ward"
@@ -2292,28 +2328,28 @@
    "overlap": [
     {
      "county": "Erath",
-     "share_of_district": 0.2666,
-     "km2": 2808.4
+     "share_of_district": 0.2668,
+     "km2": 2809.5
     },
     {
      "county": "Coryell",
      "share_of_district": 0.2564,
-     "km2": 2700.7
+     "km2": 2700.2
     },
     {
      "county": "Bosque",
-     "share_of_district": 0.2443,
-     "km2": 2574.0
+     "share_of_district": 0.2445,
+     "km2": 2574.8
     },
     {
      "county": "Comanche",
      "share_of_district": 0.2313,
-     "km2": 2436.6
+     "km2": 2435.9
     },
     {
      "county": "Eastland",
-     "share_of_district": 0.0007,
-     "km2": 7.7
+     "share_of_district": 0.0006,
+     "km2": 6.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -2346,18 +2382,18 @@
    "overlap": [
     {
      "county": "Anderson",
-     "share_of_district": 0.3481,
-     "km2": 2766.0
+     "share_of_district": 0.3483,
+     "km2": 2766.9
     },
     {
      "county": "Cherokee",
-     "share_of_district": 0.3431,
-     "km2": 2725.7
+     "share_of_district": 0.3432,
+     "km2": 2726.0
     },
     {
      "county": "Henderson",
-     "share_of_district": 0.3075,
-     "km2": 2443.6
+     "share_of_district": 0.3077,
+     "km2": 2444.2
     }
    ],
    "boundary_type": "Delimitation",
@@ -2395,23 +2431,23 @@
    "overlap": [
     {
      "county": "Dallam",
-     "share_of_district": 0.2038,
-     "km2": 4069.0
+     "share_of_district": 0.2039,
+     "km2": 4069.1
     },
     {
      "county": "Hartley",
      "share_of_district": 0.1647,
-     "km2": 3287.9
+     "km2": 3287.8
     },
     {
      "county": "Lipscomb",
-     "share_of_district": 0.1262,
-     "km2": 2520.7
+     "share_of_district": 0.1263,
+     "km2": 2520.8
     },
     {
      "county": "Sherman",
      "share_of_district": 0.125,
-     "km2": 2495.4
+     "km2": 2495.2
     },
     {
      "county": "Hansford",
@@ -2420,17 +2456,17 @@
     },
     {
      "county": "Ochiltree",
-     "share_of_district": 0.1243,
-     "km2": 2483.0
+     "share_of_district": 0.1244,
+     "km2": 2482.8
     },
     {
      "county": "Moore",
      "share_of_district": 0.0938,
-     "km2": 1872.9
+     "km2": 1872.7
     },
     {
      "county": "Hutchinson",
-     "share_of_district": 0.0368,
+     "share_of_district": 0.0369,
      "km2": 735.6
     }
    ],
@@ -2459,22 +2495,22 @@
     {
      "county": "Denton",
      "share_of_district": 0.346,
-     "km2": 2479.1
+     "km2": 2479.2
     },
     {
      "county": "Cooke",
      "share_of_district": 0.3279,
-     "km2": 2349.4
+     "km2": 2349.5
     },
     {
      "county": "Collin",
-     "share_of_district": 0.3221,
-     "km2": 2307.5
+     "share_of_district": 0.3222,
+     "km2": 2308.6
     },
     {
      "county": "Tarrant",
-     "share_of_district": 0.0018,
-     "km2": 13.0
+     "share_of_district": 0.0017,
+     "km2": 12.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -2501,8 +2537,8 @@
    "overlap": [
     {
      "county": "Tarrant",
-     "share_of_district": 0.9986,
-     "km2": 2329.1
+     "share_of_district": 0.9995,
+     "km2": 2330.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -2523,8 +2559,8 @@
    "normalised": "PANHANDLE GCD",
    "counties": [
     "Gray",
-    "Donley",
     "Roberts",
+    "Donley",
     "Carson",
     "Wheeler",
     "Potter",
@@ -2534,43 +2570,43 @@
    "overlap": [
     {
      "county": "Gray",
-     "share_of_district": 0.1459,
+     "share_of_district": 0.1454,
      "km2": 2486.3
     },
     {
-     "county": "Donley",
-     "share_of_district": 0.1457,
-     "km2": 2483.1
+     "county": "Roberts",
+     "share_of_district": 0.1453,
+     "km2": 2484.3
     },
     {
-     "county": "Roberts",
-     "share_of_district": 0.1457,
-     "km2": 2483.6
+     "county": "Donley",
+     "share_of_district": 0.1452,
+     "km2": 2481.9
     },
     {
      "county": "Carson",
-     "share_of_district": 0.145,
-     "km2": 2471.5
+     "share_of_district": 0.1446,
+     "km2": 2471.9
     },
     {
      "county": "Wheeler",
-     "share_of_district": 0.1435,
-     "km2": 2444.9
+     "share_of_district": 0.143,
+     "km2": 2445.4
     },
     {
      "county": "Potter",
-     "share_of_district": 0.1362,
-     "km2": 2320.5
+     "share_of_district": 0.1379,
+     "km2": 2358.2
     },
     {
      "county": "Armstrong",
-     "share_of_district": 0.1315,
-     "km2": 2241.5
+     "share_of_district": 0.1323,
+     "km2": 2261.6
     },
     {
      "county": "Hutchinson",
      "share_of_district": 0.006,
-     "km2": 102.2
+     "km2": 102.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -2590,9 +2626,9 @@
    ],
    "polygons": 1
   },
-  "PANOLA COUNTY UWCD": {
-   "name": "PANOLA COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
-   "normalised": "PANOLA COUNTY UWCD",
+  "PANOLA COUNTY GCD": {
+   "name": "PANOLA COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "PANOLA COUNTY GCD",
    "counties": [
     "Panola"
    ],
@@ -2600,7 +2636,7 @@
     {
      "county": "Panola",
      "share_of_district": 0.9994,
-     "km2": 2113.7
+     "km2": 2114.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -2612,7 +2648,14 @@
     "Rusk",
     "Shelby"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "earlier_names": [
+    {
+     "name": "PANOLA COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+     "normalised": "PANOLA COUNTY UWCD",
+     "as": "former"
+    }
+   ]
   },
   "PECAN VALLEY GCD": {
    "name": "PECAN VALLEY GROUNDWATER CONSERVATION DISTRICT",
@@ -2624,7 +2667,7 @@
     {
      "county": "DeWitt",
      "share_of_district": 0.9991,
-     "km2": 2271.0
+     "km2": 2272.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -2650,13 +2693,13 @@
    "overlap": [
     {
      "county": "Martin",
-     "share_of_district": 0.5164,
-     "km2": 2362.2
+     "share_of_district": 0.5163,
+     "km2": 2363.0
     },
     {
      "county": "Howard",
-     "share_of_district": 0.4833,
-     "km2": 2211.0
+     "share_of_district": 0.483,
+     "km2": 2210.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -2668,6 +2711,7 @@
     "Borden",
     "Dawson",
     "Glasscock",
+    "Midland",
     "Mitchell"
    ],
    "polygons": 1
@@ -2682,13 +2726,13 @@
    "overlap": [
     {
      "county": "Nacogdoches",
-     "share_of_district": 0.5316,
-     "km2": 2511.1
+     "share_of_district": 0.5317,
+     "km2": 2512.1
     },
     {
      "county": "Angelina",
-     "share_of_district": 0.4668,
-     "km2": 2204.9
+     "share_of_district": 0.467,
+     "km2": 2206.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -2718,7 +2762,7 @@
     {
      "county": "Schleicher",
      "share_of_district": 0.9989,
-     "km2": 3326.7
+     "km2": 3323.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -2744,20 +2788,22 @@
    "overlap": [
     {
      "county": "Caldwell",
-     "share_of_district": 0.8142,
-     "km2": 683.0
+     "share_of_district": 0.814,
+     "km2": 682.4
     },
     {
      "county": "Hays",
-     "share_of_district": 0.1858,
-     "km2": 155.8
+     "share_of_district": 0.186,
+     "km2": 156.0
     }
    ],
    "boundary_type": "Shared",
    "twdb_county_count": 3,
    "counties_found": 2,
    "agrees_with_twdb": false,
-   "slivers_rejected": null,
+   "slivers_rejected": [
+    "Travis"
+   ],
    "polygons": 1
   },
   "POST OAK SAVANNAH GCD": {
@@ -2770,13 +2816,13 @@
    "overlap": [
     {
      "county": "Milam",
-     "share_of_district": 0.6007,
-     "km2": 2591.2
+     "share_of_district": 0.601,
+     "km2": 2592.2
     },
     {
      "county": "Burleson",
-     "share_of_district": 0.3966,
-     "km2": 1710.5
+     "share_of_district": 0.3968,
+     "km2": 1711.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -2807,17 +2853,17 @@
     {
      "county": "Hill",
      "share_of_district": 0.3431,
-     "km2": 2532.1
+     "km2": 2532.3
     },
     {
      "county": "Ellis",
      "share_of_district": 0.3328,
-     "km2": 2456.0
+     "km2": 2456.1
     },
     {
      "county": "Johnson",
-     "share_of_district": 0.2568,
-     "km2": 1895.4
+     "share_of_district": 0.2569,
+     "km2": 1896.0
     },
     {
      "county": "Somervell",
@@ -2851,8 +2897,8 @@
    "overlap": [
     {
      "county": "Presidio",
-     "share_of_district": 0.9993,
-     "km2": 9713.6
+     "share_of_district": 0.9995,
+     "km2": 9715.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -2876,18 +2922,18 @@
    "overlap": [
     {
      "county": "Edwards",
-     "share_of_district": 0.751,
-     "km2": 5339.8
+     "share_of_district": 0.7508,
+     "km2": 5341.9
     },
     {
      "county": "Real",
      "share_of_district": 0.2476,
-     "km2": 1760.3
+     "km2": 1761.4
     },
     {
      "county": "Kinney",
-     "share_of_district": 0.0008,
-     "km2": 5.9
+     "share_of_district": 0.0007,
+     "km2": 5.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -2914,13 +2960,13 @@
    "overlap": [
     {
      "county": "Grayson",
-     "share_of_district": 0.5202,
-     "km2": 2560.8
+     "share_of_district": 0.5203,
+     "km2": 2561.2
     },
     {
      "county": "Fannin",
-     "share_of_district": 0.4776,
-     "km2": 2351.1
+     "share_of_district": 0.4777,
+     "km2": 2351.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -2947,7 +2993,7 @@
     {
      "county": "Hidalgo",
      "share_of_district": 0.9998,
-     "km2": 277.2
+     "km2": 277.9
     }
    ],
    "boundary_type": "Delimitation",
@@ -2969,8 +3015,8 @@
    "overlap": [
     {
      "county": "Reeves",
-     "share_of_district": 0.9988,
-     "km2": 6743.7
+     "share_of_district": 0.9991,
+     "km2": 6746.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -2995,8 +3041,8 @@
    "overlap": [
     {
      "county": "Refugio",
-     "share_of_district": 0.9983,
-     "km2": 1996.3
+     "share_of_district": 0.9988,
+     "km2": 1997.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -3007,6 +3053,7 @@
     "Aransas",
     "Bee",
     "Calhoun",
+    "Goliad",
     "San Patricio",
     "Victoria"
    ],
@@ -3023,18 +3070,18 @@
    "overlap": [
     {
      "county": "Haskell",
-     "share_of_district": 0.3401,
-     "km2": 2370.8
+     "share_of_district": 0.3402,
+     "km2": 2372.1
     },
     {
      "county": "Baylor",
-     "share_of_district": 0.3384,
-     "km2": 2358.9
+     "share_of_district": 0.3383,
+     "km2": 2359.3
     },
     {
      "county": "Knox",
-     "share_of_district": 0.3212,
-     "km2": 2239.5
+     "share_of_district": 0.3213,
+     "km2": 2240.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -3062,8 +3109,8 @@
    "overlap": [
     {
      "county": "Rusk",
-     "share_of_district": 0.9982,
-     "km2": 2414.7
+     "share_of_district": 0.9983,
+     "km2": 2414.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -3089,8 +3136,8 @@
    "overlap": [
     {
      "county": "San Patricio",
-     "share_of_district": 0.9968,
-     "km2": 1745.8
+     "share_of_district": 0.9976,
+     "km2": 1747.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -3116,8 +3163,8 @@
    "overlap": [
     {
      "county": "Yoakum",
-     "share_of_district": 0.9998,
-     "km2": 2081.8
+     "share_of_district": 0.9997,
+     "km2": 2082.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -3140,8 +3187,8 @@
    "overlap": [
     {
      "county": "Reagan",
-     "share_of_district": 0.9987,
-     "km2": 2755.6
+     "share_of_district": 0.9988,
+     "km2": 2755.5
     }
    ],
    "boundary_type": "Delimitation",
@@ -3166,8 +3213,8 @@
    "overlap": [
     {
      "county": "Lampasas",
-     "share_of_district": 0.9993,
-     "km2": 1817.7
+     "share_of_district": 0.999,
+     "km2": 1819.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -3194,13 +3241,13 @@
    "overlap": [
     {
      "county": "Terry",
-     "share_of_district": 0.982,
-     "km2": 2319.0
+     "share_of_district": 0.9815,
+     "km2": 2319.4
     },
     {
      "county": "Hockley",
-     "share_of_district": 0.0174,
-     "km2": 41.1
+     "share_of_district": 0.0173,
+     "km2": 41.0
     }
    ],
    "boundary_type": "Delimitation",
@@ -3209,8 +3256,8 @@
    "agrees_with_twdb": true,
    "slivers_rejected": [
     "Dawson",
-    "Lynn",
-    "Yoakum"
+    "Gaines",
+    "Lynn"
    ],
    "polygons": 1
   },
@@ -3227,22 +3274,22 @@
     {
      "county": "Jasper",
      "share_of_district": 0.2593,
-     "km2": 2461.7
+     "km2": 2461.9
     },
     {
      "county": "Newton",
      "share_of_district": 0.251,
-     "km2": 2382.6
+     "km2": 2383.8
     },
     {
      "county": "Tyler",
-     "share_of_district": 0.2501,
-     "km2": 2374.4
+     "share_of_district": 0.2502,
+     "km2": 2375.8
     },
     {
      "county": "Hardin",
-     "share_of_district": 0.2388,
-     "km2": 2267.2
+     "share_of_district": 0.2389,
+     "km2": 2268.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -3269,8 +3316,8 @@
    "overlap": [
     {
      "county": "McLennan",
-     "share_of_district": 0.9978,
-     "km2": 2714.1
+     "share_of_district": 0.9981,
+     "km2": 2714.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -3296,32 +3343,8 @@
    "overlap": [
     {
      "county": "Travis",
-     "share_of_district": 0.9988,
-     "km2": 539.4
-    }
-   ],
-   "boundary_type": "Coextensive",
-   "twdb_county_count": 0,
-   "counties_found": 1,
-   "agrees_with_twdb": false,
-   "slivers_rejected": [
-    "Blanco",
-    "Burnet",
-    "Hays"
-   ],
-   "polygons": 1
-  },
-  "STARR COUNTY GCD": {
-   "name": "STARR COUNTY GROUNDWATER CONSERVATION DISTRICT",
-   "normalised": "STARR COUNTY GCD",
-   "counties": [
-    "Starr"
-   ],
-   "overlap": [
-    {
-     "county": "Starr",
-     "share_of_district": 0.9991,
-     "km2": 2999.5
+     "share_of_district": 0.9999,
+     "km2": 540.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -3329,11 +3352,56 @@
    "counties_found": 1,
    "agrees_with_twdb": true,
    "slivers_rejected": [
+    "Blanco",
+    "Burnet",
+    "Hays"
+   ],
+   "polygons": 1
+  },
+  "STARR COUNTY DRAINAGE AND GCD": {
+   "name": "STARR COUNTY DRAINAGE AND GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "STARR COUNTY DRAINAGE AND GCD",
+   "counties": [
+    "Starr"
+   ],
+   "overlap": [
+    {
+     "county": "Starr",
+     "share_of_district": 0.9993,
+     "km2": 3000.9
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Brooks",
     "Hidalgo",
     "Jim Hogg",
     "Zapata"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "earlier_names": [
+    {
+     "name": "Starr County GCD",
+     "normalised": "STARR COUNTY GCD",
+     "as": "succeeded",
+     "enabling_act": "SB 1848",
+     "established": "2007-11-06",
+     "successor_act": "HB 5320",
+     "successor_established": "2025-09-01"
+    },
+    {
+     "name": "STARR COUNTY GROUNDWATER CONSERVATION DISTRICT",
+     "normalised": "STARR COUNTY GCD",
+     "as": "succeeded",
+     "enabling_act": "SB 1848",
+     "established": "2007-11-06",
+     "successor_act": "HB 5320",
+     "successor_established": "2025-09-01"
+    }
+   ]
   },
   "STERLING COUNTY UWCD": {
    "name": "STERLING COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
@@ -3345,13 +3413,13 @@
    "overlap": [
     {
      "county": "Sterling",
-     "share_of_district": 0.9858,
-     "km2": 2369.0
+     "share_of_district": 0.9857,
+     "km2": 2369.5
     },
     {
      "county": "Tom Green",
-     "share_of_district": 0.014,
-     "km2": 33.8
+     "share_of_district": 0.0139,
+     "km2": 33.4
     }
    ],
    "boundary_type": "Delimitation",
@@ -3359,8 +3427,7 @@
    "counties_found": 2,
    "agrees_with_twdb": true,
    "slivers_rejected": [
-    "Coke",
-    "Reagan"
+    "Coke"
    ],
    "polygons": 1
   },
@@ -3374,13 +3441,13 @@
    "overlap": [
     {
      "county": "Sutton",
-     "share_of_district": 0.9978,
-     "km2": 3675.0
+     "share_of_district": 0.9973,
+     "km2": 3680.5
     },
     {
      "county": "Schleicher",
-     "share_of_district": 0.0015,
-     "km2": 5.6
+     "share_of_district": 0.002,
+     "km2": 7.3
     }
    ],
    "boundary_type": "Delimitation",
@@ -3405,8 +3472,8 @@
    "overlap": [
     {
      "county": "Terrell",
-     "share_of_district": 0.9991,
-     "km2": 5953.6
+     "share_of_district": 0.9993,
+     "km2": 5953.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -3430,8 +3497,8 @@
    "overlap": [
     {
      "county": "Jackson",
-     "share_of_district": 0.9976,
-     "km2": 2134.3
+     "share_of_district": 0.9985,
+     "km2": 2135.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -3459,18 +3526,18 @@
    "overlap": [
     {
      "county": "Bexar",
-     "share_of_district": 0.9819,
-     "km2": 768.1
+     "share_of_district": 0.9812,
+     "km2": 768.7
     },
     {
      "county": "Kendall",
-     "share_of_district": 0.0104,
-     "km2": 8.1
+     "share_of_district": 0.0123,
+     "km2": 9.6
     },
     {
      "county": "Comal",
-     "share_of_district": 0.0072,
-     "km2": 5.6
+     "share_of_district": 0.0059,
+     "km2": 4.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -3495,23 +3562,23 @@
    "overlap": [
     {
      "county": "Montague",
-     "share_of_district": 0.2936,
-     "km2": 2457.7
+     "share_of_district": 0.2937,
+     "km2": 2457.8
     },
     {
      "county": "Wise",
-     "share_of_district": 0.2874,
-     "km2": 2406.0
+     "share_of_district": 0.2875,
+     "km2": 2405.4
     },
     {
      "county": "Parker",
-     "share_of_district": 0.2821,
+     "share_of_district": 0.2822,
      "km2": 2361.4
     },
     {
      "county": "Hood",
      "share_of_district": 0.1348,
-     "km2": 1128.3
+     "km2": 1128.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -3541,13 +3608,13 @@
    "overlap": [
     {
      "county": "Uvalde",
-     "share_of_district": 0.9955,
-     "km2": 3898.6
+     "share_of_district": 0.996,
+     "km2": 3900.1
     },
     {
      "county": "Zavala",
-     "share_of_district": 0.0043,
-     "km2": 16.9
+     "share_of_district": 0.0037,
+     "km2": 14.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -3571,8 +3638,8 @@
    "overlap": [
     {
      "county": "Victoria",
-     "share_of_district": 0.9988,
-     "km2": 2211.0
+     "share_of_district": 0.9993,
+     "km2": 2212.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -3597,8 +3664,8 @@
    "overlap": [
     {
      "county": "Nolan",
-     "share_of_district": 0.9992,
-     "km2": 2355.4
+     "share_of_district": 0.9989,
+     "km2": 2355.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -3625,18 +3692,18 @@
    "overlap": [
     {
      "county": "La Salle",
-     "share_of_district": 0.3612,
+     "share_of_district": 0.3611,
      "km2": 3700.0
     },
     {
      "county": "Dimmit",
-     "share_of_district": 0.3233,
-     "km2": 3311.5
+     "share_of_district": 0.3232,
+     "km2": 3311.9
     },
     {
      "county": "Zavala",
-     "share_of_district": 0.3151,
-     "km2": 3227.8
+     "share_of_district": 0.3152,
+     "km2": 3230.1
     }
    ],
    "boundary_type": "Coextensive",

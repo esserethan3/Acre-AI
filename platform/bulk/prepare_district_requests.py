@@ -61,7 +61,8 @@ SUBS_WELLS = os.path.join(W, "subsidence_wells.json")
 TEMPLATE = os.path.join(ROOT, "records_requests", "water", "district_permit_register_request_TEMPLATE.txt")
 OILFIELD_TEMPLATE = os.path.join(ROOT, "records_requests", "water", "district_oilfield_question_TEMPLATE.txt")
 RULES = os.path.join(W, "district_rules.yaml")
-# A district whose rulebook could not be read as adopted law is asked for it inside its permit-register letter.
+# A district whose rulebook could not be read as adopted law, or that publishes none, is asked for it inside its
+# permit-register letter.
 RULES_ASKS = {
     "Duval County Groundwater Conservation District": {
         "ask": ("THE DISTRICT'S RULES AS ADOPTED: a complete copy of the District's rules as amended by the Board on July 29, "
@@ -74,6 +75,22 @@ RULES_ASKS = {
                 "2026, and ends at printed page 75, before Rule 13 on water wells associated with oil, gas and mining "
                 "activities; the rules held are the 2018 text, which predates the 2025 and 2026 amendments"),
         "read_on": "2026-10-29"},
+    # 2026-11-06, the district boundary refresh: HB 5320 (2025) dissolved Starr County GCD, whose rules are the ones held,
+    # and its successor publishes none under its own name (platform/docs/oilfield-water.md, "The district boundaries from
+    # TCEQ"). Records, never a question: the rules it applies, or the board's record of continuing the old ones.
+    "Starr County Drainage and Groundwater Conservation District": {
+        "ask": ("THE DISTRICT'S RULES: a complete copy of the rules the District applies to water wells as a groundwater "
+                "conservation district, showing the date they were adopted or took effect; or, if the District applies the "
+                "rules of the dissolved Starr County Groundwater Conservation District (most recently amended effective "
+                "December 17, 2020), the board order, resolution or notice by which it adopted or continued them. No rules "
+                "under the District's own name are published that this request could find."),
+        "why": ("HB 5320 (89th Legislature, effective September 1, 2025) dissolved the Starr County Groundwater Conservation "
+                "District and transferred its assets, liabilities, contracts and records to this District, and says nothing "
+                "of its rules; TWDB's directory lists no website for this District and no management plan newer than the "
+                "dissolved district's of 2021, and a web search on 2026-11-06 found only the statute; the rules held are the "
+                "dissolved district's, as amended effective December 17, 2020, read 2026-09-17, and are not read as this "
+                "District's"),
+        "read_on": "2026-11-06"},
 }
 NUMBER_WORDS = {2: "two", 3: "three", 4: "four"}
 # Records, never a question: the Public Information Act reaches records that exist and does not require a district to
@@ -234,7 +251,7 @@ def letter(name: str, rec: dict, d: dict, held: dict, ready: tuple[str, str], te
     # District-specific block, before the letter body.
     lines = ["", "--- PREPARED FOR THIS DISTRICT (not part of the letter) ---",
              f"Readiness: {ready[0]} — {ready[1]}",
-             f"Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): {', '.join(counties) or '(none mapped)'}",
+             f"Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): {', '.join(counties) or '(none mapped)'}",
              f"Website on record: {site}",
              f"Locator finding: {rec['finding']} (read {rec.get('read_on')}); pages read: {', '.join(pages) if pages else 'none'}"]
     if held.get("held"):
@@ -440,7 +457,8 @@ def build() -> dict:
     meta["rules_questions"] = len(rules_questions)
     meta["rules_questions_sent"] = sum(1 for q in rules_questions if q["sent"])
     meta["rules_who"] = ("a district whose posted rulebook could not be read as adopted law (no effective date, or not the whole "
-                         "document) is asked for it inside its permit-register letter")
+                         "document), or that publishes no rules under its own name (the successor HB 5320 made in Starr "
+                         "County), is asked for them inside its permit-register letter")
     return {"meta": meta, "requests": rows, "oilfield_questions": questions, "rules_questions": rules_questions}
 
 

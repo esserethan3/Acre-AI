@@ -105,7 +105,7 @@ stores:
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_gaps.py"
   gcd_counties.json:
-    source: derived from TWDB district boundaries and US Census TIGER county boundaries
+    source: derived from TCEQ's district boundaries (data/overlays/gcd.geojson) and US Census TIGER county boundaries
     source_cadence: derived
     basis: derived
     recheck_days: 365
@@ -263,6 +263,15 @@ stores:
     builder: "python3 platform/bulk/build_cbrs.py"
     also_files:
       - overlays/cbrs.geojson
+  overlays/gcd.meta.json:
+    source: "TCEQ groundwater conservation district boundaries, from TCEQ's Public/GCDs map service (build_gcd_overlay.py), in place of TWDB's November 2019 GCD_Shapefiles"
+    source_cadence: "TCEQ edits a district's boundary as an annexation, exclusion, creation or statute is recorded; the layer dates each district's last boundary change (BNDCHGDT), and states no edition"
+    basis: observed
+    basis_note: "the layer read on 2026-11-06; its newest boundary change is of 2025-12-17 (Cow Creek GCD and Trinity Glen Rose GCD at Fair Oaks Ranch)"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_gcd_overlay.py"
+    also_files:
+      - overlays/gcd.geojson
   overlays/sole_source_aquifers.meta.json:
     source: "USEPA national Sole Source Aquifer layer as EPA's NEPAssist map service serves it: the mapped zones of the two Texas designations, Edwards Aquifer I (San Antonio Area, 1975) and II (Austin Area, 1988)"
     source_cadence: "a designation is made or changed by notice in the Federal Register; the service states no data date, and EPA's metadata for the national layer is of 2009"

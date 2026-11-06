@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Crockett, Menard, Schleicher
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Crockett, Menard, Schleicher
 Website on record: http://plateauuwcsd.com/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.plateauuwcsd.com/, https://www.plateauuwcsd.com/fileDownloads/index/general, https://www.plateauuwcsd.com/fileDownloads/index/minutes-agendas, https://www.plateauuwcsd.com/fileDownloads/index/important-news
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit

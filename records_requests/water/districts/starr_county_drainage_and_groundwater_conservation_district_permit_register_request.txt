@@ -14,11 +14,12 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Hidalgo, Jim Hogg, Starr
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Hidalgo, Starr
 Website on record: (none on record)
 Locator finding: NO_WEBSITE (read 2026-09-22); pages read: none
 Already held, NOT asked for: the District's well register (1,649 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (StarrCountyGCD_Wells_Prod_Public); no public map page of the District's was found (the District lists no website))
 The ask, narrowed: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer
+Also asked, as item 3: the District's rules as adopted, with their effective date — HB 5320 (89th Legislature, effective September 1, 2025) dissolved the Starr County Groundwater Conservation District and transferred its assets, liabilities, contracts and records to this District, and says nothing of its rules; TWDB's directory lists no website for this District and no management plan newer than the dissolved district's of 2021, and a web search on 2026-11-06 found only the statute; the rules held are the dissolved district's, as amended effective December 17, 2020, read 2026-09-17, and are not read as this District's
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
 Periods asked: the current register; the most recent five reporting years of production
 Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published
@@ -32,10 +33,10 @@ Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed 
 To the Public Information Officer:
 
 Under the Texas Public Information Act, Chapter 552 of the Government Code, I
-am requesting electronic copies of two existing records the District keeps in
-the course of administering Chapter 36 of the Water Code, in their existing
-native electronic format — a database export, CSV, XLSX or delimited text,
-whatever the District's system already produces:
+am requesting copies of three existing records the District keeps in the course
+of administering Chapter 36 of the Water Code, in their existing native
+electronic format — a database export, CSV, XLSX or delimited text, whatever
+the District's system already produces:
 
   1. THE PERMIT REGISTER: the District's current list of operating, production,
      historic-use and transport permits, with, for each permit, the use class,
@@ -49,13 +50,21 @@ whatever the District's system already produces:
      by permit, by use class, by aquifer or for the District as a whole — with
      the unit and the reporting year.
 
+  3. THE DISTRICT'S RULES: a complete copy of the rules the District applies to
+     water wells as a groundwater conservation district, showing the date they
+     were adopted or took effect; or, if the District applies the rules of the
+     dissolved Starr County Groundwater Conservation District (most recently
+     amended effective December 17, 2020), the board order, resolution or
+     notice by which it adopted or continued them. No rules under the
+     District's own name are published that this request could find.
+
 WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: the District's well register (1,649 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (StarrCountyGCD_Wells_Prod_Public); no public map page of the District's was found (the District lists no website)). This request is for the remainder: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer.
 
 I am requesting EXISTING RECORDS. I am not asking the District to create a new
-report, perform analysis, or answer questions about the data. If either record
-is kept only on paper, a scan is sufficient. If the District already publishes
-either record on its website, a link is a complete response and no copy is
-needed.
+report, perform analysis, or answer questions about the data. If any of these
+records is kept only on paper, a scan is sufficient. If the District already
+publishes any of these records on its website, a link is a complete response
+and no copy is needed.
 
 The purpose is to state, for land in the District, how much groundwater is
 already permitted from the aquifer under it and how much was actually

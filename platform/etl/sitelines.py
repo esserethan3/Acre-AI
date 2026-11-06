@@ -57,6 +57,7 @@ import gwdbchem                                                            # noq
 import waterinfra                                                          # noqa: E402
 import soilwater                                                           # noqa: E402
 import districtorders                                                      # noqa: E402
+import gcdnames                                                            # noqa: E402
 import districtfees                                                        # noqa: E402
 import eaaprogram                                                          # noqa: E402
 import pwsfacilities                                                       # noqa: E402
@@ -942,8 +943,24 @@ def groundwater_line(r: dict) -> str | None:
     if gcd is None and aq is None:
         return None
     bits = []
-    if gcd and str(gcd).upper() != "NONE":
+    # A DISTRICT AN ENABLING ACT REPLACED (gcdnames: SUCCEEDS on TCEQ's layer). A parcel stamped before the change
+    # names the dissolved district, whose rules are not its successor's; the successor's line says what it took over
+    # from and that whatever was read under the earlier name is not read as its own.
+    _gone = gcdnames.succeeded_by(gcd) if gcd and str(gcd).upper() != "NONE" else None
+    if _gone:
+        bits.append(f"{gcd} was dissolved under {_gone.get('successor_act') or 'a later act'} "
+                    f"({_gone.get('successor_established') or 'undated'}), and {_gone.get('successor')} succeeded it and "
+                    f"permits wells (TCEQ's district layer) — the parcel's district was stamped before the change, and "
+                    f"the dissolved district's rules are not read as its successor's")
+    elif gcd and str(gcd).upper() != "NONE":
         bits.append(f"{gcd} permits wells")
+        _suc = gcdnames.succeeds(gcd)
+        if _suc:
+            _old = (_suc.get("names") or ["an earlier district"])[0]
+            bits.append(f"it succeeded {_old} ({_suc.get('enabling_act') or 'its act unrecorded'}, "
+                        f"{_suc.get('established') or 'undated'}) under {_suc.get('successor_act') or 'a later act'} "
+                        f"({_suc.get('successor_established') or 'undated'}), as TCEQ's district layer records; rules read "
+                        f"under {_old}'s name are not read as {gcd}'s, whose own rules have not been read here")
         # WHETHER YOU CAN APPLY AT ALL, before any question of how much. A
         # district's per-acre rules answer "how much"; a temporary board order
         # can close the application window entirely while those rules still

@@ -1118,11 +1118,15 @@ check(not _ovx.hits(30.659, -98.440, "cities"), "cities overlay: Kingsland (unin
 # The district layer is stored at full precision: simplified per feature, two districts' shared line
 # moved apart and left a sliver no district covered — a Kendall parcel 8 m inside Comal Trinity GCD
 # read "no district". Nothing here reaches for a nearest district; the boundary itself is right.
+# TCEQ's layer (2026-11-06, build_gcd_overlay.py) draws the Comal Trinity / Cow Creek line about 16 m from
+# where TWDB's 2019 file drew it here, so the parcel, a Kendall County account on the Comal County line,
+# lies 5.6 m inside Cow Creek GCD: in one district still, and the one its county has.
 if "gcd" in _ovx.layer_names():
     _gm = json.load(open(os.path.join(_ovx.directory, "gcd.meta.json")))
     check(not _gm.get("simplify_tolerance_m"), f"gcd overlay: stored unsimplified (tolerance {_gm.get('simplify_tolerance_m')})")
     _kd = sorted(str(h.get("SHORTNAM") or "").strip() for h in _ovx.hits(29.930263, -98.422602, "gcd"))
-    check(_kd == ["Comal Trinity GCD"], f"gcd overlay: the Kendall parcel on the Comal Trinity line is inside Comal Trinity GCD ({_kd})")
+    check(_kd == ["Cow Creek GCD"],
+          f"gcd overlay: the Kendall parcel on the Comal Trinity line is inside exactly one district, Cow Creek GCD on TCEQ's line ({_kd})")
 _ff = [h.get("UTILITY") for h in _ovx.hits(31.7246, -96.1652, "ccn_water")]
 check("CITY OF FAIRFIELD" in _ff, f"ccn_water overlay: Fairfield square is in the City of Fairfield water CCN ({_ff})")
 _fs = [h.get("UTILITY") for h in _ovx.hits(31.7246, -96.1652, "ccn_sewer")]
@@ -9805,6 +9809,100 @@ if os.path.exists(_fma.PATH):
           f"the committed store holds TWDB's FMA projects by county, Harris County's among them ({_fmm.get('projects')} "
           f"projects in {_fmm.get('counties')} counties)")
 
+# ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
+print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
+import build_gcd_overlay as _bgo                                      # noqa: E402
+import gcdnames as _gcn6                                              # noqa: E402
+_gp6 = _bgo.props({"OBJECTID": 7, "SHORTNAM": " Kenedy County GCD ", "DISTNAME": "KENEDY COUNTY GROUNDWATER CONSERVATION DISTRICT",
+                   "TCEQ_REGISTRY": "http://r", "ORIGIN_DESCRIPTION": "http://o", "ALPHAAUG2016": "44", "GCD_HOME": "http://h",
+                   "EST_DATE": 1099353600000, "BNDCHGDT": None, "TRANS": 1, "SHAPE.AREA": 1.0, "SHAPE.LEN": 2.0, "WDDLINK": "http://w"})
+check(_gp6 == {"SHORTNAM": "Kenedy County GCD", "DISTNAME": "KENEDY COUNTY GROUNDWATER CONSERVATION DISTRICT", "TCEQ_REGIS": "http://r",
+               "ORIGIN_DES": "http://o", "ALPHAAUG20": "44", "GCD_HOME_1": "http://h", "EST_DATE": "2004-11-02", "BNDCHGDT": None,
+               "WDDLINK": "http://w"},
+      f"TCEQ's attributes are written under the 2019 file's names, strings stripped, dates as YYYY-MM-DD, OBJECTID, TRANS and "
+      f"the projected areas dropped ({_gp6})")
+_old6 = [{"DIST_NUM": "3389000", "SHORTNAM": "Garza County UWCD", "DISTNAME": "GARZA COUNTY UNDERGROUND CONSERVATION DISTRICT",
+          "ENABLACT": "HB 0846", "EST_DATE": "1996-11-05"},
+         {"DIST_NUM": "7597000", "SHORTNAM": "Starr County GCD", "DISTNAME": "STARR COUNTY GROUNDWATER CONSERVATION DISTRICT",
+          "ENABLACT": "SB 1848", "EST_DATE": "2007-11-06"},
+         {"DIST_NUM": "5448660", "SHORTNAM": "Lost Pines GCD", "DISTNAME": "LOST PINES GROUNDWATER CONSERVATION DISTRICT",
+          "ENABLACT": "HB 1784"},
+         {"DIST_NUM": "5448660", "SHORTNAM": "High Plains UWCD No.1", "DISTNAME": "HIGH PLAINS UNDERGROUND WATER CONSERVATION DISTRICT NO. 1",
+          "ENABLACT": "None"}]
+_fn6, _sc6 = _bgo.lineage({"DIST_NUM": "3389000", "SHORTNAM": "Garza County Underground & Fresh Water CD",
+                           "DISTNAME": "GARZA COUNTY UNDERGROUND CONSERVATION DISTRICT", "ENABLACT": "HB 0846"}, _old6)
+check(_fn6 == ["Garza County UWCD"] and _sc6 is None,
+      "a district TCEQ writes another way keeps the earlier name in FORMER_NAMES, matched by its district number")
+_fn6, _sc6 = _bgo.lineage({"DIST_NUM": "7597000", "SHORTNAM": "Starr County Drainage GCD",
+                           "DISTNAME": "STARR COUNTY DRAINAGE AND GROUNDWATER CONSERVATION DISTRICT", "ENABLACT": "HB 5320",
+                           "EST_DATE": "2025-09-01"}, _old6)
+check(_fn6 == [] and _sc6 == {"names": ["Starr County GCD", "STARR COUNTY GROUNDWATER CONSERVATION DISTRICT"],
+                              "enabling_act": "SB 1848", "established": "2007-11-06"},
+      "  a different enabling act under the same number is another district: the one it replaced goes in SUCCEEDS, never FORMER_NAMES")
+_fn6, _sc6 = _bgo.lineage({"DIST_NUM": "5448660", "SHORTNAM": "Lost Pines GCD", "DISTNAME": "LOST PINES GROUNDWATER CONSERVATION DISTRICT",
+                           "ENABLACT": "HB 1784"}, _old6)
+check(_fn6 == [] and _sc6 is None, "  a district number two districts share is matched by short name instead")
+_fn6, _sc6 = _bgo.lineage({"DIST_NUM": "3389000", "SHORTNAM": "Garza County Underground & Fresh Water CD",
+                           "DISTNAME": "GARZA COUNTY UNDERGROUND CONSERVATION DISTRICT", "ENABLACT": "HB 0846"},
+                          [{"DIST_NUM": "3389000", "SHORTNAM": "Garza County Underground & Fresh Water CD",
+                            "DISTNAME": "GARZA COUNTY UNDERGROUND CONSERVATION DISTRICT", "ENABLACT": "HB 0846",
+                            "FORMER_NAMES": ["Garza County UWCD"]}])
+check(_fn6 == ["Garza County UWCD"], "  and an earlier name is carried forward by the next build")
+_sq6 = {"type": "Polygon", "coordinates": [[[-99.0, 30.0], [-98.9, 30.0], [-98.9, 30.1], [-99.0, 30.0]]]}
+for _bad6 in ([{"properties": {"SHORTNAM": "X GCD", "DISTNAME": ""}, "geometry": _sq6}],
+              [{"properties": {"SHORTNAM": "X GCD", "DISTNAME": "X GROUNDWATER CONSERVATION DISTRICT"},
+                "geometry": {"type": "Point", "coordinates": [-99.0, 30.0]}}]):
+    try:
+        _bgo.features(_bad6, [])
+        check(False, "a district with no long name, or a geometry that is not a polygon, must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a district with no long name, or a geometry that is not a polygon, stops the build")
+_f6 = _bgo.features([{"properties": {"SHORTNAM": "X GCD", "DISTNAME": "X GROUNDWATER CONSERVATION DISTRICT", "EST_DATE": None},
+                      "geometry": {"type": "Polygon", "coordinates": [[[-99.0000012, 30.0], [-98.9, 30.0], [-98.9, 30.1],
+                                                                       [-99.0000012, 30.0]]]}}], [])
+check(_f6[0]["geometry"]["coordinates"][0][0] == [-99.0, 30.0] and _f6[0]["bbox"] == [-99.0, 30.0, -98.9, 30.1],
+      "  coordinates are rounded to 5 decimals and never simplified, with the feature's bbox")
+_gcn6.reload()
+check("Garza County UWCD" in _gcn6.names("Garza County Underground & Fresh Water CD")
+      and _gcn6.match("Harris-Galveston Subsidence District", ["Harris-Galveston Coastal Subsidence District"])
+      == "Harris-Galveston Coastal Subsidence District",
+      "gcdnames: an earlier name on the file TCEQ's layer replaced pairs with the current one, so a store keyed on it still finds the district")
+check(_gcn6.names("Starr County Drainage GCD") == ["Starr County Drainage GCD",
+                                                   "STARR COUNTY DRAINAGE AND GROUNDWATER CONSERVATION DISTRICT"]
+      and _gcn6.match("Starr County Drainage GCD", ["Starr County GCD"]) is None,
+      "  a dissolved district's names never pair with its successor's, so its rules are not read as the successor's")
+_sc6 = _gcn6.succeeds("Starr County Drainage GCD") or {}
+_sb6 = _gcn6.succeeded_by("Starr County GCD") or {}
+check(_sc6.get("names", [None])[0] == "Starr County GCD" and _sc6.get("enabling_act") == "SB 1848" and _sc6.get("successor_act") == "HB 5320"
+      and _sb6.get("successor") == "Starr County Drainage GCD" and _gcn6.succeeds("Garza County UWCD") is None
+      and _gcn6.succeeded_by("Starr County Drainage GCD") is None,
+      "  succeeds() and succeeded_by() give the lineage TCEQ's layer records, from either side")
+_gw6 = _slg.groundwater_line({"parcel.gcd": "Starr County Drainage GCD", "parcel.major_aquifer": "GULF COAST"})
+check(_gw6.startswith("Starr County Drainage GCD permits wells · it succeeded Starr County GCD (SB 1848, 2007-11-06) under HB 5320 "
+                      "(2025-09-01), as TCEQ's district layer records; rules read under Starr County GCD's name are not read as "
+                      "Starr County Drainage GCD's, whose own rules have not been read here"),
+      f"the groundwater line names the successor, what it succeeded and that the dissolved district's rules are not its own: {_gw6}")
+_gw6 = _slg.groundwater_line({"parcel.gcd": "Starr County GCD", "parcel.major_aquifer": "GULF COAST"})
+check(_gw6.startswith("Starr County GCD was dissolved under HB 5320 (2025-09-01), and Starr County Drainage GCD succeeded it and "
+                      "permits wells (TCEQ's district layer) — the parcel's district was stamped before the change")
+      and "permits wells ·" not in _gw6.split(" — ")[0][:30],
+      f"  and a parcel stamped before the change says its district was dissolved, and by whom it was succeeded: {_gw6}")
+_gm6 = json.load(open(os.path.join(_REPO, "data", "overlays", "gcd.meta.json"), encoding="utf-8"))
+_gf6 = [f["properties"] for f in json.load(open(os.path.join(_REPO, "data", "overlays", "gcd.geojson"), encoding="utf-8"))["features"]]
+check(_gm6.get("source_url") == _bgo.LAYER and _gm6.get("features") == len(_gf6) >= 100 and not _gm6.get("simplify_tolerance_m")
+      and "Starr County Drainage GCD" in (_gm6.get("succeeded") or {}) and "Garza County Underground & Fresh Water CD" in (_gm6.get("renamed") or {})
+      and all(str(p.get("SHORTNAM") or "").strip() and str(p.get("DISTNAME") or "").strip() for p in _gf6)
+      and not any(k in p for p in _gf6 for k in ("TWDB_Label", "SHAPE_AREA", "OBJECTID")),
+      f"the committed overlay is TCEQ's layer, unsimplified, every district named, the renamed and the succeeded recorded "
+      f"({_gm6.get('features')} districts, {_gm6.get('vintage')})")
+_gd6 = {d["name"]: d for d in json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8"))["districts"]}
+_st6 = next((d for n, d in _gd6.items() if n.startswith("Starr County")), {})
+check(_st6.get("rules_status") == "NOT_RESEARCHED" and _st6.get("predecessor_rules_key") == "Starr County GCD"
+      and (_st6.get("overlay") or {}).get("succeeds", {}).get("enabling_act") == "SB 1848",
+      "the directory keeps the dissolved district's rules as the successor's predecessor's, its own status NOT_RESEARCHED")
+
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402
@@ -17324,9 +17422,14 @@ with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="
 _dnorm = lambda _t: _re.sub(r"[^a-z0-9]+", "", (_t or "").lower())
 _rule_by_norm = {_dnorm(_k): _k for _k in _ruls}
 _stale = []
+# TCEQ's layer (2026-11-06) writes five districts' names otherwise than the 2019 file did; the earlier names pair with the
+# current short name (gcdnames, FORMER_NAMES), as in the directory's own match, and a dissolved district's never do.
+import gcdnames as _gcn_rs                                                  # noqa: E402
 for _a in _dir["districts"]:
+    _sn_rs = (_a.get("overlay") or {}).get("short_name") or ""
     _k = (_rule_by_norm.get(_dnorm(_a["name"]))
-          or _rule_by_norm.get(_dnorm((_a.get("overlay") or {}).get("short_name") or "")))
+          or next((_rule_by_norm[_dnorm(_n)] for _n in ([_sn_rs] + _gcn_rs.names(_sn_rs) if _sn_rs else [])
+                   if _dnorm(_n) in _rule_by_norm), None))
     _want = _ruls[_k].get("status") if _k else "NOT_RESEARCHED"
     if _a.get("rules_status") != _want:
         _stale.append(f"{_a['name']}: directory says {_a.get('rules_status')}, rules file says {_want}")
@@ -18989,8 +19092,13 @@ _n_auth = len(_dir["districts"])
 _n_encoded = _n_auth - _dstat.get("NOT_RESEARCHED", 0)
 _n_incomplete = _dstat.get("SOURCE_INCOMPLETE", 0)
 _n_held = _n_encoded - _n_incomplete
-check(len(_ruls) == _n_encoded,
-      f"every encoded authority has a district_rules.yaml entry ({len(_ruls)} == {_n_encoded})")
+# Since the boundary refresh (2026-11-06) one entry is no authority's: Starr County GCD's, the rules of a district HB 5320
+# dissolved, which the directory keeps as its successor's predecessor_rules_key and no parcel reads as the successor's.
+_pred = {_x["predecessor_rules_key"] for _x in _dir["districts"] if _x.get("predecessor_rules_key")}
+check(len(_ruls) == _n_encoded + len(_pred) and _pred <= set(_ruls)
+      and not _pred & {_x.get("rules_key") for _x in _dir["districts"]},
+      f"every encoded authority has a district_rules.yaml entry, and the only others are dissolved districts' rules, kept "
+      f"as their successors' predecessors ({len(_ruls)} == {_n_encoded} + {len(_pred)}: {sorted(_pred)})")
 check(_n_held + _dstat.get("NOT_RESEARCHED", 0) + _n_incomplete == _n_auth,
       f"held + not researched + incomplete = {_n_auth}, the whole directory")
 check(_n_held <= _n_encoded,
@@ -21701,9 +21809,15 @@ if os.path.exists(_dirp):
     _unread = {d.get("name") for d in _dirds if d.get("rules_status") == "NOT_RESEARCHED"}
     check(len(_dirds) == 101,
           f"the registry still holds 101 authorities — the denominator does not move ({len(_dirds)})")
-    check(_unread <= _REFUSALS,
-          f"every authority still unread is a documented source refusal, not an unworked lead "
-          f"(unexpected: {sorted(_unread - _REFUSALS)})")
+    # The district boundary refresh (2026-11-06) added one: the Starr County Drainage and Groundwater Conservation
+    # District, which HB 5320 made the successor of a district whose rules are held. It publishes none under its own
+    # name, so its permit-register letter asks for them (prepare_district_requests.py RULES_ASKS); that is the lead worked.
+    _qp = os.path.join(_REPO, "data", "water", "district_request_queue.json")
+    _asked_rules = ({q.get("district") for q in (json.load(open(_qp, encoding="utf-8")).get("rules_questions") or [])}
+                    if os.path.exists(_qp) else set())
+    check(_unread <= _REFUSALS | _asked_rules,
+          f"every authority still unread is a documented source refusal, or publishes no rules and its letter asks for "
+          f"them — not an unworked lead (unexpected: {sorted(_unread - _REFUSALS - _asked_rules)})")
 
 # ================================================================ WAM: model inputs, and nothing that says water is available
 # TCEQ publishes WRAP model INPUT decks. Unappropriated flow is what WRAP
@@ -23316,16 +23430,25 @@ check(all("rule number read by a person" in
           r["rules_seen_in_the_ocr_text"]["nothing_here_encodes_a_rule"] for r in _od.values()),
       "  nothing found in OCR text may reach district_rules.yaml")
 
-# The matrix counts it apart and does not add it to the held column.
-_ocr_cty = sum(1 for v in _cov.values() if v.get("district_mgmt_plan_read_by_ocr"))
-_held_cty = sum(1 for v in _cov.values() if v.get("district_mgmt_plan_held"))
-check(_ocr_cty == 30 and _held_cty == 217,
-      f"  30 counties reached by an OCR'd plan, 217 by a plan whose text layer was read "
-      f"({_ocr_cty}, {_held_cty})")
-_only = [c for c, v in _cov.items()
-         if v.get("district_mgmt_plan_read_by_ocr") and not v.get("district_mgmt_plan_held")]
-check(sorted(_only) == ["Edwards", "Fisher", "Jones", "Real", "Starr", "Taylor"],
-      f"  and six counties had no searchable plan from any district before this: {sorted(_only)}")
+# The matrix counts it apart and does not add it to the held column. Both columns take a district's counties from the
+# district directory, whose lists follow the district layer: a county counts once the district's polygon covers a
+# tenth of a square mile of it. The boundary refresh of 2026-11-06 (TCEQ's layer in place of TWDB's 2019 file) moved 94
+# of those touches along shared edges, none more than 1.4 km², so these were 30 and 217 with Real among the OCR-only
+# counties, and are 29 and 213 without it: Headwaters GCD, whose plan's text was read, now reaches Real by a sliver just
+# over that floor. No plan changed. So the counts are held to the directory and the two plan stores, not pinned.
+_dirc = {d["name"]: set((d.get("overlay") or {}).get("counties") or [])
+         for d in json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8"))["districts"]}
+_want_ocr = set().union(set(), *(_dirc.get(n, set()) for n, r in _od.items() if r.get("read_by_ocr")))
+_want_held = set().union(set(), *(_dirc.get(n, set()) for n, r in (_mp.get("districts") or {}).items() if r.get("read")))
+_ocr_set = {c for c, v in _cov.items() if v.get("district_mgmt_plan_read_by_ocr")}
+_held_set = {c for c, v in _cov.items() if v.get("district_mgmt_plan_held")}
+check(_ocr_set == _want_ocr and _held_set == _want_held and len(_ocr_set) >= 25 and len(_held_set) >= 200,
+      f"  {len(_ocr_set)} counties reached by an OCR'd plan, {len(_held_set)} by a plan whose text layer was read, each "
+      f"exactly the counties the directory gives those districts ({len(_want_ocr)}, {len(_want_held)})")
+_only = sorted(_ocr_set - _held_set)
+check(_only and _only == sorted(_want_ocr - _want_held),
+      f"  and {len(_only)} counties had no searchable plan from any district before OCR, none of them added to the held "
+      f"column: {_only}")
 
 # ---------------------------------------------------------------- "no register is published" is a search, not a failure to find
 import wateruse as _wu                                                   # noqa: E402
@@ -26275,17 +26398,24 @@ check(all(b.get("read_from") and b.get("source_url") and b.get("read_on")
       "  each block names the document it was read from, its URL and hash, and the date it was read")
 check(not [1 for b in _dob.values() for a in b.values() if isinstance(a, dict) and ";" in str(a.get("note") or "")],
       "  and no note carries a semicolon, which the line spends between answers")
-_ddir = {d.get("rules_key") for d in json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"),
-                                                    encoding="utf-8"))["districts"]}
-check(set(_dob) <= _ddir, "every encoded district is one the district directory lists under its rules key")
+_dirx = json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8"))["districts"]
+_ddir = {d.get("rules_key") for d in _dirx}
+_dgone = {d.get("predecessor_rules_key") for d in _dirx if d.get("predecessor_rules_key")}
+check(set(_dob) <= _ddir | _dgone,
+      "every encoded district is one the district directory lists under its rules key, or as the predecessor of the "
+      "district that succeeded it")
 _dshort = {}
 for _f in json.load(open(os.path.join(_REPO, "data", "overlays", "gcd.geojson"), encoding="utf-8"))["features"]:
     _sn = (_f.get("properties") or {}).get("SHORTNAM")
     _r = _dof.record(_sn) if _sn else None
     if _r:
         _dshort.setdefault(_r[0], set()).add(_sn)
-check(set(_dshort) == set(_dob) and all(len(v) == 1 for v in _dshort.values()),
+check(set(_dshort) == set(_dob) - _dgone and all(len(v) == 1 for v in _dshort.values()),
       "  and each is reached from the GCD layer's short name a parcel carries, one to one")
+check(_dgone == {"Starr County GCD"} and _dof.record("Starr County GCD") is None and _dof.clause("Starr County GCD") == ""
+      and _dof.clause("STARR COUNTY GROUNDWATER CONSERVATION DISTRICT") == "" and _dof.clause("Starr County Drainage GCD") == "",
+      "  and a dissolved district's block (Starr County GCD, HB 5320) reaches no parcel: not one still stamped with its "
+      "name, nor one in its successor, whose own rules have not been read")
 _dre = _dof.clause(next(iter(_dshort.get("Reeves County Groundwater Conservation District") or {""})))
 check("water for hydraulic fracturing needs no permit (Rule 15.A.2.b)" in _dre and "read by hand 2026-10-29" in _dre
       and _dre.endswith("the board decides each application"),
@@ -26293,12 +26423,12 @@ check("water for hydraulic fracturing needs no permit (Rule 15.A.2.b)" in _dre a
 _djd = _dof.clause("Jeff Davis County UWCD")
 check("silent on a well supplying a drilling rig" in _djd and "which is not an exemption" in _djd and "§36.117(b)(2)" in _djd,
       "  a district silent on the rig-supply well is called silent, not exempt, and the statute's own exemption is named")
-_dst = _dof.clause("Starr County GCD")
+_dst = _dof.render("Starr County GCD", _dob["Starr County GCD"])     # the block drawn on its own: the district is dissolved
 check("water for hydraulic fracturing needs a permit (Rule 3.2(E)(4))" in _dst and "metering" not in _dst
       and "silent" not in _dst,
       "  Starr's frac water is permitted water, and a question its reading did not cover is left out, not called silent")
 _dsil = [k for k, b in _dob.items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() == "SILENT"]
-check(_dsil and all("water for hydraulic fracturing needs" not in _dof.clause(next(iter(_dshort[k]))) for k in _dsil),
+check(_dsil and all("water for hydraulic fracturing needs" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dsil) - _dgone),
       f"  a district SILENT on frac water ({len(_dsil)} of them) is never rendered as answering it")
 check(_dof.clause("Blanco-Pedernales GCD") == "" and _dof.clause(None) == "" and _dof.clause("NONE") == "",
       "  a district with no block, or no district, adds nothing")
@@ -26348,8 +26478,8 @@ check(_dntb.get("source_sha256") == "6134c7b2d05a495bc79da7bb63e2aba45e5a60c595c
       "and production water silent (the 2024 rules' 'certain wells for hydrocarbon production' is gone), and its office's "
       "answer, which points to those rules, quoted after them")
 _dresp = {k for k, b in _dob.items() if _dof.responses(b)}
-check(all(_dof.clause(next(iter(_dshort[k]))).count("the District's office answered on") == len(_dof.responses(_dob[k])) for k in _dresp)
-      and all("the District's office answered" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dob) - _dresp),
+check(all(_dof.clause(next(iter(_dshort[k]))).count("the District's office answered on") == len(_dof.responses(_dob[k])) for k in _dresp - _dgone)
+      and all("the District's office answered" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dob) - _dresp - _dgone),
       f"  only a district whose office has answered ({len(_dresp)}) says so, once per answer")
 _dol = _slg.LINES["oilfield_supply_wells"]({"location.lat": 31.42, "location.lon": -103.49, "parcel.county": "Reeves",
                                              "parcel.gcd": "Reeves County GCD"})

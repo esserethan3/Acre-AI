@@ -13,7 +13,9 @@ precisely the temptation: a district named for a county is not thereby confined
 to it. TWDB flags 33 of its 101 districts "Delimitation" rather than
 "Coextensive" exactly because their boundaries do not follow county lines.
 
-    boundaries  data/overlays/gcd.geojson       TWDB, 101 districts, with the
+    boundaries  data/overlays/gcd.geojson       TCEQ's layer since 2026-11-06
+                                                (TWDB's 2019 file before it),
+                                                101 districts, with the
                                                 publisher's own BNDTYPE and
                                                 CNTIESNUM
     counties    data/boundaries/tx_counties.geojson  US Census TIGER, 254
@@ -116,6 +118,15 @@ def build(out: str = OUT) -> dict:
                 slivers += 1
         hits.sort(key=lambda h: -h["share_of_district"])
         published = p.get("CNTIESNUM")
+        # A district's names on the file the layer replaced (build_gcd_overlay.py): FORMER_NAMES are the same
+        # district written another way; SUCCEEDS is the district an enabling act replaced, over the territory the
+        # successor's boundary now draws. A condition adopted under either name finds this record by it, and says how.
+        earlier = [{"name": n, "normalised": norm(n), "as": "former"} for n in (p.get("FORMER_NAMES") or [])]
+        sc = p.get("SUCCEEDS") if isinstance(p.get("SUCCEEDS"), dict) else None
+        if sc:
+            earlier += [{"name": n, "normalised": norm(n), "as": "succeeded", "enabling_act": sc.get("enabling_act"),
+                         "established": sc.get("established"), "successor_act": p.get("ENABLACT"),
+                         "successor_established": p.get("EST_DATE")} for n in sc.get("names") or []]
         rec = {
             "name": name, "normalised": key,
             "counties": [h["county"] for h in hits],
@@ -127,6 +138,8 @@ def build(out: str = OUT) -> dict:
             "slivers_rejected": rejected or None,
             "polygons": len(parts),
         }
+        if earlier:
+            rec["earlier_names"] = earlier
         districts[key] = rec
         if not rec["agrees_with_twdb"]:
             disagree.append({"district": name, "twdb_says": published, "we_find": len(hits),
@@ -137,7 +150,8 @@ def build(out: str = OUT) -> dict:
         "version": VERSION,
         "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
         "districts": len(districts),
-        "source_boundaries": "TWDB groundwater conservation district boundaries (data/overlays/gcd.geojson)",
+        "source_boundaries": ("TCEQ's groundwater conservation district layer (data/overlays/gcd.geojson, "
+                              "build_gcd_overlay.py; TWDB's November 2019 file until 2026-11-06)"),
         "source_counties": "US Census TIGER county boundaries (data/boundaries/tx_counties.geojson)",
         "the_extent_is_the_polygon_not_the_name": (
             "A district's counties come from intersecting ITS OWN published boundary with county boundaries. "
@@ -146,7 +160,8 @@ def build(out: str = OUT) -> dict:
             "districts Delimitation rather than Coextensive precisely because their boundaries do not follow "
             "county lines."),
         "twdb_checks_this": (
-            "Every district carries CNTIESNUM, TWDB's own count of the counties it covers. Where our intersect "
+            "Every district carries CNTIESNUM, the boundary publisher's own count of the counties it covers (TCEQ's "
+            "layer now; the record's keys keep the 'twdb' names they had on TWDB's file). Where our intersect "
             "disagrees with that count the district is listed under disagreements rather than quietly published — "
             "a silent disagreement with the publisher is how a crosswalk goes wrong without anybody noticing."),
         "agree": sum(1 for d in districts.values() if d["agrees_with_twdb"]),
@@ -158,7 +173,7 @@ def build(out: str = OUT) -> dict:
             f"{slivers} county touches were rejected on that floor and each is named on its district."),
         "min_share": MIN_SHARE, "min_km2": MIN_KM2,
         "do_not_tune_the_threshold_to_close_the_disagreements": (
-            "The 22 disagreements were examined and they have TWO causes that no area threshold can separate. "
+            "The 22 disagreements on TWDB's 2019 file were examined and they have TWO causes that no area threshold can separate. "
             "Some extra counties are digitising artifacts along a shared edge -- Hudspeth 0.21%, Atascosa 0.13%, "
             "Zavala 0.13%, Frio 0.11%, Eastland 0.07%. Others are REAL multi-county districts whose CNTIESNUM "
             "understates them: Mid-East Texas GCD covers Freestone at 36.5% and Madison at 19.2% and TWDB's count "
@@ -179,7 +194,7 @@ def build(out: str = OUT) -> dict:
     with open(out, "w", encoding="utf-8") as fh:
         json.dump({"meta": meta, "districts": districts}, fh, indent=1)
     print(f"{len(districts)} districts → {out}")
-    print(f"  agree with TWDB's own county count: {meta['agree']}; disagree: {meta['disagree']}")
+    print(f"  agree with the publisher's own county count: {meta['agree']}; disagree: {meta['disagree']}")
     print(f"  slivers rejected: {slivers}")
     for d in disagree[:8]:
         print(f"    DISAGREE {d['district']}: TWDB {d['twdb_says']}, we find {d['we_find']} ({d['boundary_type']}) {d['counties']}")
@@ -295,13 +310,28 @@ def resolve_dfc(cross: str = OUT, dfc: str = DFC) -> dict:
             r.pop(stale, None)
         key = norm(r["gcd"])
         d = ds.get(key)
+        via = None
+        if d is None:
+            # the condition names the district as the file the layer replaced had it: a former name of the same
+            # district, or the district an enabling act replaced, whose territory its successor's boundary draws
+            hits = {x["normalised"]: (x, e) for x in ds.values() for e in (x.get("earlier_names") or [])
+                    if e.get("normalised") == key}                  # one district may match by two earlier names
+            if len(hits) == 1:
+                d, via = next(iter(hits.values()))
         p = plans.get(key)
         if d and d.get("agrees_with_twdb") and d.get("counties"):
             r["counties_from_district"] = list(d["counties"])
             r["county_keys_from_district"] = [c.lower() for c in d["counties"]]
             r["how_the_counties_were_resolved"] = (
                 f"{d['name']}'s own published boundary intersected with county boundaries; "
-                f"TWDB's own count for it ({d['twdb_county_count']}) agrees")
+                f"the publisher's own count for it ({d['twdb_county_count']}) agrees")
+            if via and via.get("as") == "succeeded":
+                r["how_the_counties_were_resolved"] += (
+                    f"; the condition was adopted for {r['gcd']}, which {d['name']} succeeded under "
+                    f"{via.get('successor_act') or 'a later act'} ({via.get('successor_established') or 'undated'}), as "
+                    f"TCEQ's district layer records, so the territory is the successor's boundary")
+            elif via:
+                r["how_the_counties_were_resolved"] += f"; {r['gcd']} is the district's earlier name on the boundary file"
             done += 1
         elif p:
             # The polygon and the publisher's count disagree, and the district's
@@ -316,7 +346,7 @@ def resolve_dfc(cross: str = OUT, dfc: str = DFC) -> dict:
             r["what_the_other_two_sources_said"] = (
                 {"our_intersect": list(d["counties"]), "twdb_county_count": d["twdb_county_count"]}
                 if d else {"our_intersect": None,
-                           "why": "no district of that name in TWDB's boundary layer"})
+                           "why": "no district of that name, or of that earlier name, in the boundary layer"})
             r["the_plan_is_not_a_boundary"] = (
                 "this answers which counties the district reaches, which is what an adopted condition "
                 "needs to land; a county named in part is reached in part and the plan's own wording "
@@ -327,7 +357,7 @@ def resolve_dfc(cross: str = OUT, dfc: str = DFC) -> dict:
                 "plan_url": p["plan_url"], "quote_checked": p["quote_checked"]})
         else:
             skipped += 1
-            why = ("no district of that name in TWDB's boundary layer" if not d else
+            why = ("no district of that name, or of that earlier name, in the boundary layer" if not d else
                    f"our intersect finds {d['counties_found']} counties and TWDB's own count says "
                    f"{d['twdb_county_count']}")
             r["counties_unresolved_because"] = why

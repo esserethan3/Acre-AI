@@ -1,9 +1,39 @@
 {
- "source": "Texas Water Development Board \u2014 Groundwater Conservation Districts",
- "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/GCD_Shapefiles.zip",
- "vintage": "2019-11",
- "note": "TWDB's published GCD layer. VINTAGE MATTERS: districts change by annexation/creation elections; the Nov 2019 file predates any later changes. It is used here to test ABSENCE claims (Williamson, Llano) made independently by 2024-2026 sources, so staleness is corroborating rather than load-bearing. Re-pull when TWDB publishes an update.",
- "retrieved": "2026-09-23",
+ "source": "Texas Commission on Environmental Quality \u2014 Groundwater Conservation Districts (TCEQ's GIS map service, Public/GCDs)",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0",
+ "read_at": "2026-11-06T18:33:48Z",
+ "vintage": "TCEQ's layer as read 2026-11-06; newest boundary change recorded on it 2025-12-17",
+ "note": "TCEQ's own layer of the districts' boundaries, read live. Districts change by election and by statute; the layer is read again on the schedule freshness.yaml sets. Replaces TWDB's GCD_Shapefiles (TWDB_GCD_NOV2019), whose page still says the dataset is current as of November 2019. Property names are the 2019 file's; FORMER_NAMES keeps a district's earlier names where TCEQ writes them differently, and SUCCEEDS the district an enabling act replaced. Coordinates as TCEQ's server returns them in WGS 84, rounded to 5 decimals, never simplified.",
+ "retrieved": "2026-11-06",
  "features": 101,
- "simplify_tolerance_m": 0
+ "simplify_tolerance_m": 0,
+ "renamed": {
+  "Bandera County River Authority & Groundwater District": [
+   "Bandera County River Authority & Ground Water District",
+   "BANDERA COUNTY RIVER AUTHORITY"
+  ],
+  "Colorado County GCD": [
+   "COLORADO COUNTY UNDERGROUND WATER CONSERVATION DISTRICT"
+  ],
+  "Garza County Underground & Fresh Water CD": [
+   "Garza County UWCD"
+  ],
+  "Harris-Galveston Subsidence District": [
+   "Harris-Galveston Coastal Subsidence District",
+   "HARRIS-GALVESTON COASTAL SUBSIDENCE DISTRICT"
+  ],
+  "Panola County GCD": [
+   "PANOLA COUNTY UNDERGROUND WATER CONSERVATION DISTRICT"
+  ]
+ },
+ "succeeded": {
+  "Starr County Drainage GCD": {
+   "names": [
+    "Starr County GCD",
+    "STARR COUNTY GROUNDWATER CONSERVATION DISTRICT"
+   ],
+   "enabling_act": "SB 1848",
+   "established": "2007-11-06"
+  }
+ }
 }

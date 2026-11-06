@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Aransas, Nueces, Refugio, San Patricio
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Bee, Nueces, Refugio, San Patricio
 Website on record: http://www.spcgcd.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: http://www.spcgcd.org/, http://www.spcgcd.org/home.html
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit

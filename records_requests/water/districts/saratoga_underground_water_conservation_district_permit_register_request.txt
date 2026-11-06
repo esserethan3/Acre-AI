@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Coryell, Lampasas, San Saba
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Coryell, Lampasas, Mills, San Saba
 Website on record: https://www.saratogauwcd.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.saratogauwcd.org/, https://www.saratogauwcd.org/new-well-information.html, https://www.saratogauwcd.org/resources.html, https://www.saratogauwcd.org/rules--meetings.html
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit

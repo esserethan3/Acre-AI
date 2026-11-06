@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NEEDS_HUMAN_LOOK_FIRST — the site refused this crawler (the site answered HTTP 202 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Hays
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Hays
 Website on record: https://haysgroundwater.com/
 Locator finding: SITE_REFUSED (read 2026-09-22); pages read: none
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit

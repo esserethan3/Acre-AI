@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Coke, Coleman, Concho, Irion, Runnels, Schleicher, Tom Green
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Coke, Coleman, Concho, McCulloch, Menard, Runnels, Schleicher, Tom Green
 Website on record: http://lipan-kickapoo.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://lipan-kickapoo.org/
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Rules of the Lipan-Kickapoo WCD, adopted August 4, 2004 and amended November 1, 2006 and September 5, 2007, the full text the District's site links, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

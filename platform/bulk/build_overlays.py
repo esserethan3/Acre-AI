@@ -62,22 +62,10 @@ LAYERS = {
         "source_url": "https://www.twdb.texas.gov/groundwater/bracs/doc/Texas_brackish_aquifers_polygons.zip",
         "vintage": "Texas_brackish_aquifers_2024_nad83 (server Last-Modified 2024-08-20)",
         "note": "TWDB_AQ names the aquifer the BRACS program maps as holding brackish (1,000–10,000 mg/L TDS) groundwater somewhere in the polygon; the salinity at a point is the nearest measured TDS (gwdb_bulk), not this extent. Feeds parcel.brackish_aquifer (gwcontext_bulk)."}),
-    # Full precision (tolerance 0; coordinates rounded to 5 decimals, ~1 m, identically on both sides of a shared
-    # edge). This layer ATTRIBUTES a parcel to a district by point-in-polygon, and simplifying each district on its
-    # own at 100 m opened slivers between neighbours: Kendall 1-0472-0026-0020 sat in a 16 m gap between Comal
-    # Trinity and Cow Creek and was stamped "no district". Districts overlap (the EAA over others), so a shared-edge
-    # (coverage) simplification does not apply either.
-    "gcd": ("GCD_Shapefiles/TWDB_GCD_NOV2019.shp", 0, {
-        "source": "Texas Water Development Board — Groundwater Conservation Districts",
-        "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/GCD_Shapefiles.zip",
-        "vintage": "2019-11",
-        "note": ("TWDB's published GCD layer. VINTAGE MATTERS: districts change by "
-                 "annexation/creation elections; the Nov 2019 file predates any later "
-                 "changes. It is used here to test ABSENCE claims (Williamson, Llano) "
-                 "made independently by 2024-2026 sources, so staleness is corroborating "
-                 "rather than load-bearing. Re-pull when TWDB publishes an update."),
-    }),
-    # Full precision, as the districts above. At 200 m, measured 2026-09-23 (precision_audit.py):
+    # The groundwater conservation districts are no longer converted here: build_gcd_overlay.py reads TCEQ's own layer
+    # (2026-11-06), keeping the full precision this layer had (tolerance 0, 5 decimals) and the 2019 file's property names.
+    # Running this converter over TWDB's 2019 shapefile would put the November 2019 boundaries back.
+    # Full precision, as the districts are (build_gcd_overlay.py). At 200 m, measured 2026-09-23 (precision_audit.py):
     # 22,621 parcels in 179 counties took a different major aquifer (all within 200 m of an edge)
     # and 5 aquifer polygons simplified to nothing. Aquifers legitimately stack, so a point can
     # carry two; the designations pass stamps every one.

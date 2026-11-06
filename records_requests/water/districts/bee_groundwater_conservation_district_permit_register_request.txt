@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NEEDS_HUMAN_LOOK_FIRST — the site did not answer this crawler (ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Bee, Goliad, Live Oak
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Bee, Goliad, Live Oak, Refugio
 Website on record: https://www.beegcd.com/
 Locator finding: SITE_UNREACHABLE (read 2026-09-22); pages read: none
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Bee GCD Rules of the District, amended October 18, 2012, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

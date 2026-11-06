@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Borden, Dawson, Gaines
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Borden, Dawson, Gaines, Lynn
 Website on record: https://www.mesauwcd.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.mesauwcd.org/, https://www.mesauwcd.org/transport-permits, https://www.mesauwcd.org/water-well-permits, https://www.mesauwcd.org/resources-links
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Rules of Mesa UWCD, effective December 17, 2014, amended and republished November 29, 2023, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

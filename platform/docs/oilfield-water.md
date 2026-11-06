@@ -3421,6 +3421,11 @@ record cites by hash is on `main`.
   which passed every suite and Pyright (19:00 to 19:18 UTC).
 - *2026-11-06:* the nightly run (run 3233, id 42255997702) started at 16:49, 7 h 26 min late, and passed every suite
   and Pyright (16:49 to 17:03), on `0cafd0a4`.
+- *2026-11-06, #41:* the pull request took the water data added since #40 and the check-in of 2026-11-06 into `main`:
+  twelve commits, ending at `497b454e`. Its smoke job, tests run 3234 (id 42270949344), passed every step from 18:28 to
+  18:31 UTC, the golden check and Pyright among them. #41 merged with a merge commit, `38d79d16`, at 18:31 UTC, and the
+  session's branch restarted from it. The push that merged it ran the full job on `main`, run 3235 (id 42271534522),
+  which passed every suite and Pyright (18:31 to 18:50 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -3984,6 +3989,117 @@ office's e-mail says 19 October; the entry is recorded at 15 October.
   `NTVGCD_NONEXEMPT_MORATORIUM` (IN_FLUX, read 2026-09-04): the moratorium has ended, and the adopted small-tract
   exemption (10,000 gallons a day under ten acres) is not the 1,500 that record gives for the draft. That record feeds
   the scoring and is for the county-rules pass.
+
+## The district boundaries from TCEQ (2026-11-06)
+
+At Ethan's word in the session ("yes do the district boundary refresh"), `data/overlays/gcd.geojson` is TCEQ's own
+groundwater conservation district layer, read live, in place of TWDB's November 2019 shapefile. TWDB's GIS page still
+says its file is "current as of November 2019", and its source is TCEQ; TCEQ's layer
+(`gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0`) records boundary changes to December 2025.
+
+**The builder.** `platform/bulk/build_gcd_overlay.py` reads the layer under the network rule (`arcgis_pull.query`) in
+pages of 25, checked against the layer's own count (101). The polygons are TCEQ's server's, in WGS 84, rounded to 5
+decimals and never simplified, as the district layer has been stored since round 4. The property names are the 2019
+file's, so no reader changes: TCEQ's `TCEQ_REGISTRY`, `ORIGIN_DESCRIPTION`, `ALPHAAUG2016` and `GCD_HOME` are written
+as the DBF columns cut them, the two dates as YYYY-MM-DD, `WDDLINK` is kept, and OBJECTID, TRANS and the projected
+areas are not. `build_overlays.py` no longer converts the 2019 shapefile, which would put the old boundaries back.
+The file is 23.4 MB (9.6 MB before): High Plains UWCD's boundary alone is 574,255 vertices, a median 1.4 m apart over
+2,239 km. A point test against it takes about 0.06 s.
+
+**Names, and one successor.** Each district is matched to its 2019 record by district number, else by short name
+(Lost Pines GCD and High Plains UWCD No. 1 share number 5448660 on both files).
+- *Written differently, the same district:* Bandera County River Authority & Groundwater District (was "Ground Water"),
+  Garza County Underground & Fresh Water CD (was Garza County UWCD), Harris-Galveston Subsidence District (was
+  "Coastal"), and the long names of Colorado County GCD and Panola County GCD (now "Groundwater", as their own documents
+  write them). Their 2019 names go in `FORMER_NAMES`, and `gcdnames.py` pairs them with the current ones, so a store
+  keyed on an earlier name still finds the district.
+- *A successor:* HB 5320 (89th Legislature, effective 2025-09-01) dissolved Starr County GCD, transferred its assets,
+  liabilities and contracts to the Starr County Drainage District, renamed the Starr County Drainage and Groundwater
+  Conservation District with the powers of Water Code chapter 36, and repealed its chapter of the Special District Local
+  Laws Code (chapter 8803) but for two sections it moved to the successor's. TCEQ's layer carries the successor under the
+  same district number, with a new enabling act and establishment date. A different enabling act is read as a different
+  district: the dissolved one's names go in `SUCCEEDS` and never pair, so Starr County GCD's rules (read 2026-09-17,
+  `district_rules.yaml`, now noting the dissolution) are not read as the successor's. The act says nothing of those
+  rules. The successor publishes none under its own name: TWDB's directory lists no website for it and no plan newer
+  than the dissolved district's of 2021 (the 2026 plan was due 2026-08-17), and a web search on 2026-11-06 found only the
+  statute. Its permit-register letter, never sent (its well register is held from the public layer), now asks for them
+  as item 3: the rules it applies, with their date, or the board's record of continuing the old ones
+  (`prepare_district_requests.py` `RULES_ASKS`). Sending it is Ethan's decision. The rules entry's own note, which had
+  read the two names as one authority, is corrected.
+- *The groundwater line* says so: a Starr parcel reads "Starr County Drainage GCD permits wells · it succeeded Starr
+  County GCD (SB 1848, 2007-11-06) under HB 5320 (2025-09-01), as TCEQ's district layer records; rules read under Starr
+  County GCD's name are not read as Starr County Drainage GCD's, whose own rules have not been read here", and a parcel
+  stamped before the change says its district was dissolved and who succeeded it, with none of the old district's
+  clauses.
+- *The oilfield clause* follows: `districtoilfield.record()` finds no block for a district `gcdnames` says was
+  dissolved, so neither a parcel still stamped "Starr County GCD" nor one in the successor is told the dissolved
+  district's oilfield rules, in the supply-wells line or the lens. The block stays in the rules file, and `render()`
+  draws it on its own.
+- *Two numbers filled:* Prairielands GCD (7146775) and Reeves County GCD (7239500) had none on the 2019 file. Terrell
+  County GCD and Comal Trinity GCD have none on TCEQ's either.
+
+**What moved since 2019.** Measured polygon against polygon in Texas Albers, by district (87 of 101 moved less than
+0.5 km² in all, which is vertex-level difference, not a boundary change):
+
+| District | Change (km²) | Where | TCEQ's boundary note |
+|---|---|---|---|
+| High Plains UWCD No. 1 | +118.9 / −463.9 | Crosby −252.5, Floyd −89.9, Potter +7.4/−43.6, Deaf Smith +79.9/−31.4, Armstrong −21.0, Randall +5.6/−19.7 | 2022-11-02, "See Court Order Agreement No 110705-E-CV" |
+| Panhandle GCD | +65.0 / −8.3 | Potter +43.6/−7.2, Armstrong +21.1 | the same court order agreement |
+| Barton Springs/Edwards Aquifer CD | +0.1 / −32.3 | Hays | 2015-06-21, "See Hays Co. added by HB 3405" |
+| Corpus Christi ASRCD | +21.4 / −0.1 | Nueces | 2025-11-06, "Added areas recorded motion dated Nov 6, 2025" |
+| Sutton County UWCD | +7.2 / −0.1 | Sutton +6.4, Schleicher +0.7 | 2019-09-01 |
+| Trinity Glen Rose GCD | +1.8 / −0.8 | Kendall +1.6, Comal −0.7 | 2025-12-17, "Added area in Fair Oaks Ranch, Comal & Kendall Co." |
+| Cow Creek GCD | +0.5 / −1.6 | Kendall −1.6 | 2025-12-17, "Exclude City Fair Oaks" |
+| Comal Trinity GCD | +0.8 / −1.3 | Comal | "Enclaved areas in Trinity-Glen Rose" |
+| Blanco-Pedernales GCD | +1.0 | — | 2015-05-31 |
+
+Five more moved 0.5 to 0.6 km² each, all of it along their edges: Gateway GCD, North Plains GCD, the Edwards Aquifer
+Authority, Kenedy County GCD and Plum Creek CD. No county gained or lost half a square kilometre of any of them.
+
+**What was rebuilt from it.**
+- `gcd_counties.json`: every district's counties as before; the five renamed keys follow TCEQ's long names, each
+  record names its earlier names, and 80 districts agree with the publisher's own county count (79 on the 2019 file).
+  `dfc_2021.json`: the condition GMA 16 adopted for Starr County GCD lands on Starr County through its successor, said
+  so; 38 district-only conditions from the crosswalk and 15 from the districts' plans, none unresolved, 146 counties.
+- `gcd_directory.json` (TWDB's district pages, fetched again): every authority matched to the overlay, the earlier
+  names helping; the Starr successor's own rules status is NOT_RESEARCHED and the dissolved district's rules are its
+  `predecessor_rules_key`, so no rule is held by an authority that no longer exists. Rules are held for 95 of 101 (96
+  before). The directory's own county lists changed for 59 districts, and the counties it reaches went from 225 to
+  220. It had last been built on 2026-09-18, over the simplified layer of the time. A county counts there once the
+  district's polygon covers a tenth of a square mile of it. All 94 touches that moved lie along shared edges, and none
+  covers more than 1.4 km² or 0.04% of its district. At that floor, district and county lines a few metres apart decide them. Headwaters GCD
+  now reaches Real and Kimble counties by slivers just over it. The crosswalk's floor (0.5% of the district or 5 km²)
+  is not met by any of them, and its county sets did not move. The coverage page's district rows follow the
+  directory's lists, so they moved without any plan or rule changing:
+  - counties under an oilfield block, 173 → 168: ten out and five in. Starr and Hidalgo are among the ten because the
+    dissolved district's block no longer counts for its successor; the rest are edge slivers.
+  - counties under a read plan, 217 → 213;
+  - counties under an OCR'd plan, 30 → 29.
+
+  Real County dropped out of the OCR-only list. The suite's check on those two plan rows now holds them to the
+  directory and the plan stores rather than to pinned numbers. `groundwater-districts.md` is regenerated from the
+  directory.
+- `county_rules.yaml`: the three county records that name the districts carry TCEQ's names.
+- *The parcel stamps.* `parcel.gcd` comes from the designations pass, point in polygon. Of the 983 parcels in the local
+  county stores (Blanco, Burnet, Gillespie, Real, Travis; Martin left alone), none changes district. The stores
+  statewide restamp at their next designations pass wherever they are held; until then a Starr parcel stamped with the
+  old name reads as dissolved, and a parcel in one of the moved areas keeps its 2019 district.
+- *The request letters:* `prepare_district_requests.py` regenerated the 64 drafts. Each draft's prepared note (not
+  part of the letter) now names TCEQ's layer as the boundary and lists the counties it touches. The copies as sent, in
+  `records_requests/water/sent/`, are unchanged. Starr's unsent letter gains the rules item.
+- *Declared:* `freshness.yaml` (rechecked every 90 days), the gap inventory's `gcd` item (now COMPLETE),
+  `data-rights.md`, `water-coverage.md` (95 held + 6 unread + 0 incomplete = 101, the sixth named), `RUN.md` and the
+  portal's evidence entry.
+- *Golden parcels.* Seven supply-well rows read the rules file and the district layer, so their store hashes moved.
+  Each renders word for word as before. `goldenparcels.py --write`, then `--check`: 136 rows, none stale.
+- *The checks.* The full-precision check's Kendall parcel (29.930263, −98.422602), on the Comal County line, was 10.9
+  m inside Comal Trinity GCD on the 2019 file. On TCEQ's layer it is 5.6 m inside Cow Creek GCD. TCEQ draws the
+  shared line about 16 m away there, and the parcel still falls in exactly one district, which is what the check is
+  for. New checks cover the builder's attribute names, the lineage rule and its refusals, name pairing and succession,
+  both Starr groundwater lines, the committed layer and the directory's Starr record. Some older checks were
+  changed too. The rules-status check pairs earlier names. The encoded count, the unread remainder and the
+  oilfield-block checks count the dissolved district's rules separately, as its successor's predecessor. The unread
+  remainder also accepts a district whose letter asks for its rules.
 
 ## Still to do
 

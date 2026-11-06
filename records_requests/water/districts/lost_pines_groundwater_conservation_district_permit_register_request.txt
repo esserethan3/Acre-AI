@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Bastrop, Burleson, Caldwell, Lee, Washington, Williamson
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Bastrop, Burleson, Caldwell, Fayette, Lee, Williamson
 Website on record: http://www.lostpineswater.org/
 Locator finding: SITE_REFUSED (read 2026-09-22); pages read: none
 Already held, NOT asked for: the District's well register (5,239 wells, 13 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page lostpinesgcd.halff.com/Map/Public, which the District's website links)

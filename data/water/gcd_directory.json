@@ -68,21 +68,22 @@
    "name":"Bandera County River Authority and Groundwater District",
    "overlay":{
     "boundary_slivers":[
+     "Bexar",
+     "Kendall",
      "Medina",
-     "Real",
-     "Uvalde"
+     "Real"
     ],
     "counties":[
      "Bandera",
-     "Kendall",
-     "Kerr"
+     "Kerr",
+     "Uvalde"
     ],
     "district_number":"1195500",
     "enabling_act":"SB 1636",
     "established":"1989-11-07",
     "gwpacode":711106,
-    "legal_name":"BANDERA COUNTY RIVER AUTHORITY",
-    "short_name":"Bandera County River Authority & Ground Water District",
+    "legal_name":"BANDERA COUNTY RIVER AUTHORITY AND GROUNDWATER DISTRICT",
+    "short_name":"Bandera County River Authority & Groundwater District",
     "square_miles":794.7,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=366613932004272&rn=RN104403100&return=regent&re_id=357613922004272"
    },
@@ -186,7 +187,7 @@
     "gwpacode":700887,
     "legal_name":"BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT",
     "short_name":"Barton Springs/Edwards Aquifer CD",
-    "square_miles":428.5,
+    "square_miles":416.3,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=594580812002008&rn=RN101259570&return=regent&re_id=582580802002008"
    },
    "rules_key":"Barton Springs/Edwards Aquifer Conservation District",
@@ -261,13 +262,13 @@
    "overlay":{
     "boundary_slivers":[
      "Karnes",
-     "Refugio",
      "San Patricio"
     ],
     "counties":[
      "Bee",
      "Goliad",
-     "Live Oak"
+     "Live Oak",
+     "Refugio"
     ],
     "district_number":"1216500",
     "enabling_act":"SB 16",
@@ -329,7 +330,8 @@
    "name":"Blanco-Pedernales Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Comal"
+     "Comal",
+     "Travis"
     ],
     "counties":[
      "Blanco",
@@ -415,6 +417,7 @@
      "Harris",
      "Houston",
      "San Jacinto",
+     "Trinity",
      "Wharton"
     ],
     "counties":[
@@ -425,7 +428,6 @@
      "Grimes",
      "Madison",
      "Montgomery",
-     "Trinity",
      "Walker",
      "Waller",
      "Washington"
@@ -586,10 +588,7 @@
    ],
    "name":"Brazos Valley Groundwater Conservation District",
    "overlay":{
-    "boundary_slivers":[
-     "Falls",
-     "Limestone"
-    ],
+    "boundary_slivers":[],
     "counties":[
      "Brazos",
      "Burleson",
@@ -730,20 +729,20 @@
    "name":"Brush Country Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Duval",
      "Kleberg",
      "Live Oak",
+     "San Patricio",
      "Starr",
      "Webb",
      "Zapata"
     ],
     "counties":[
      "Brooks",
+     "Duval",
      "Hidalgo",
      "Jim Hogg",
      "Jim Wells",
-     "Nueces",
-     "San Patricio"
+     "Nueces"
     ],
     "district_number":"1730500",
     "enabling_act":"SB 2456",
@@ -900,14 +899,15 @@
    "overlay":{
     "boundary_slivers":[
      "Bell",
+     "Blanco",
      "San Saba",
+     "Travis",
      "Williamson"
     ],
     "counties":[
      "Burnet",
      "Lampasas",
-     "Llano",
-     "Travis"
+     "Llano"
     ],
     "district_number":"2260375",
     "enabling_act":"SB 0967",
@@ -1087,8 +1087,6 @@
    "name":"Clearwater Underground Water Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Coryell",
-     "Falls",
      "Lampasas",
      "McLennan",
      "Williamson"
@@ -1096,6 +1094,8 @@
     "counties":[
      "Bell",
      "Burnet",
+     "Coryell",
+     "Falls",
      "Milam"
     ],
     "district_number":"2306500",
@@ -1181,14 +1181,14 @@
    "name":"Coastal Bend Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Austin",
      "Brazoria",
-     "Jackson",
-     "Matagorda"
+     "Jackson"
     ],
     "counties":[
-     "Austin",
      "Colorado",
      "Fort Bend",
+     "Matagorda",
      "Wharton"
     ],
     "district_number":"2308700",
@@ -1445,19 +1445,19 @@
    "name":"Colorado County Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Fayette",
-     "Lavaca"
+     "Fayette"
     ],
     "counties":[
      "Austin",
      "Colorado",
+     "Lavaca",
      "Wharton"
     ],
     "district_number":"2345000",
     "enabling_act":"HB 4032",
     "established":"2007-11-06",
     "gwpacode":800606,
-    "legal_name":"COLORADO COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+    "legal_name":"COLORADO COUNTY GROUNDWATER CONSERVATION DISTRICT",
     "short_name":"Colorado County GCD",
     "square_miles":970.2,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=903324072007318&rn=RN105371686"
@@ -1505,22 +1505,22 @@
    "overlay":{
     "boundary_slivers":[
      "Blanco",
-     "Hays"
+     "Kendall"
     ],
     "counties":[
      "Bexar",
      "Comal",
      "Guadalupe",
-     "Kendall"
+     "Hays"
     ],
-    "district_number":"",
+    "district_number":null,
     "enabling_act":"HB 2407",
     "established":"2015-06-17",
     "gwpacode":840602,
     "legal_name":"COMAL TRINITY GROUNDWATER CONSERVATION DISTRICT",
     "short_name":"Comal Trinity GCD",
     "square_miles":571.4,
-    "tceq_registry":""
+    "tceq_registry":null
    },
    "rules_key":"Comal Trinity Groundwater Conservation District",
    "rules_status":"NO_CAP",
@@ -1660,11 +1660,11 @@
      "Bandera",
      "Blanco",
      "Comal",
+     "Gillespie",
      "Kerr"
     ],
     "counties":[
      "Bexar",
-     "Gillespie",
      "Kendall"
     ],
     "district_number":"2404600",
@@ -1750,7 +1750,6 @@
    "name":"Crockett County Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Irion",
      "Reagan",
      "Upton"
     ],
@@ -1826,11 +1825,12 @@
    ],
    "name":"Culberson County Groundwater Conservation District",
    "overlay":{
-    "boundary_slivers":[],
+    "boundary_slivers":[
+     "Jeff Davis"
+    ],
     "counties":[
      "Culberson",
-     "Hudspeth",
-     "Jeff Davis"
+     "Hudspeth"
     ],
     "district_number":"2412200",
     "enabling_act":"SB 1942",
@@ -1899,13 +1899,13 @@
    "overlay":{
     "boundary_slivers":[
      "Brooks",
-     "Live Oak"
+     "Jim Hogg",
+     "Live Oak",
+     "McMullen"
     ],
     "counties":[
      "Duval",
-     "Jim Hogg",
      "Jim Wells",
-     "McMullen",
      "Webb"
     ],
     "district_number":"2760000",
@@ -1994,23 +1994,23 @@
    "name":"Evergreen Underground Water Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Bexar",
-     "DeWitt",
+     "Bee",
      "Dimmit",
+     "Goliad",
      "Gonzales",
      "Live Oak",
+     "McMullen",
      "Medina",
      "Zavala"
     ],
     "counties":[
      "Atascosa",
-     "Bee",
+     "Bexar",
+     "DeWitt",
      "Frio",
-     "Goliad",
      "Guadalupe",
      "Karnes",
      "La Salle",
-     "McMullen",
      "Wilson"
     ],
     "district_number":"2892000",
@@ -2089,16 +2089,16 @@
    "name":"Fayette County Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Bastrop",
      "Gonzales",
+     "Lavaca",
      "Lee",
      "Washington"
     ],
     "counties":[
      "Austin",
-     "Bastrop",
      "Colorado",
-     "Fayette",
-     "Lavaca"
+     "Fayette"
     ],
     "district_number":"3030500",
     "enabling_act":"HB 1081",
@@ -2179,11 +2179,11 @@
    "name":"Garza County Underground Water Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Borden",
      "Dickens",
      "Lubbock"
     ],
     "counties":[
-     "Borden",
      "Crosby",
      "Garza",
      "Kent",
@@ -2195,7 +2195,7 @@
     "established":"1996-11-05",
     "gwpacode":740105,
     "legal_name":"GARZA COUNTY UNDERGROUND CONSERVATION DISTRICT",
-    "short_name":"Garza County UWCD",
+    "short_name":"Garza County Underground & Fresh Water CD",
     "square_miles":894.7,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=998730182002007&rn=RN101240679"
    },
@@ -2259,16 +2259,16 @@
    "name":"Gateway Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Baylor",
      "Briscoe",
+     "Dickens",
      "Floyd",
      "Kent"
     ],
     "counties":[
-     "Baylor",
      "Childress",
      "Collingsworth",
      "Cottle",
-     "Dickens",
      "Foard",
      "Hall",
      "Hardeman",
@@ -2284,7 +2284,7 @@
     "gwpacode":780501,
     "legal_name":"GATEWAY GROUNDWATER CONSERVATION DISTRICT",
     "short_name":"Gateway GCD",
-    "square_miles":3969.8,
+    "square_miles":4869.5,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=276520602002007&rn=RN101233724"
    },
    "rules_key":"Gateway GCD",
@@ -2349,7 +2349,10 @@
    ],
    "name":"Glasscock Groundwater Conservation District",
    "overlay":{
-    "boundary_slivers":[],
+    "boundary_slivers":[
+     "Martin",
+     "Midland"
+    ],
     "counties":[
      "Glasscock",
      "Reagan",
@@ -2431,12 +2434,13 @@
    "name":"Goliad County Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Refugio"
+     "Karnes"
     ],
     "counties":[
      "Bee",
      "DeWitt",
      "Goliad",
+     "Refugio",
      "Victoria"
     ],
     "district_number":"3398850",
@@ -2529,14 +2533,14 @@
      "Bastrop",
      "DeWitt",
      "Fayette",
-     "Lavaca"
+     "Lavaca",
+     "Wilson"
     ],
     "counties":[
      "Caldwell",
      "Gonzales",
      "Guadalupe",
-     "Karnes",
-     "Wilson"
+     "Karnes"
     ],
     "district_number":"3399000",
     "enabling_act":"P-TWC",
@@ -2545,7 +2549,7 @@
     "legal_name":"GONZALES COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
     "short_name":"Gonzales County UWCD",
     "square_miles":1015.2,
-    "tceq_registry":""
+    "tceq_registry":null
    },
    "rules_key":"Gonzales County UWCD",
    "rules_status":"NO_CAP",
@@ -2614,6 +2618,7 @@
    "name":"Guadalupe County Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Gonzales",
      "Wilson"
     ],
     "counties":[
@@ -2792,13 +2797,12 @@
     "boundary_slivers":[
      "Edwards",
      "Gillespie",
-     "Kimble",
-     "Real"
+     "Kendall"
     ],
     "counties":[
-     "Bandera",
-     "Kendall",
-     "Kerr"
+     "Kerr",
+     "Kimble",
+     "Real"
     ],
     "district_number":"4421005",
     "enabling_act":"HB 1463",
@@ -3058,18 +3062,19 @@
    "name":"High Plains Underground Water Conservation District No. 1",
    "overlay":{
     "boundary_slivers":[
-     "Borden",
-     "Dawson",
      "Dickens",
+     "Motley",
      "Yoakum"
     ],
     "counties":[
      "Armstrong",
      "Bailey",
+     "Borden",
      "Briscoe",
      "Castro",
      "Cochran",
      "Crosby",
+     "Dawson",
      "Deaf Smith",
      "Floyd",
      "Garza",
@@ -3078,7 +3083,6 @@
      "Lamb",
      "Lubbock",
      "Lynn",
-     "Motley",
      "Oldham",
      "Parmer",
      "Potter",
@@ -3160,11 +3164,11 @@
    "overlay":{
     "boundary_slivers":[
      "Blanco",
-     "Kendall"
+     "Kerr"
     ],
     "counties":[
      "Gillespie",
-     "Kerr",
+     "Kendall",
      "Kimble",
      "Llano",
      "Mason"
@@ -3329,10 +3333,10 @@
    "name":"Irion County Water Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Crockett",
      "Schleicher"
     ],
     "counties":[
+     "Crockett",
      "Irion",
      "Reagan",
      "Tom Green"
@@ -3415,14 +3419,15 @@
    ],
    "name":"Jeff Davis County Underground Water Conservation District",
    "overlay":{
-    "boundary_slivers":[],
-    "counties":[
+    "boundary_slivers":[
      "Brewster",
+     "Reeves"
+    ],
+    "counties":[
      "Culberson",
      "Jeff Davis",
      "Pecos",
-     "Presidio",
-     "Reeves"
+     "Presidio"
     ],
     "district_number":"4905000",
     "enabling_act":"HB 2866",
@@ -3663,11 +3668,11 @@
    "overlay":{
     "boundary_slivers":[
      "Edwards",
+     "Maverick",
      "Zavala"
     ],
     "counties":[
      "Kinney",
-     "Maverick",
      "Uvalde",
      "Val Verde"
     ],
@@ -3747,15 +3752,16 @@
    "name":"Lipan-Kickapoo Water Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "McCulloch",
-     "Menard",
+     "Irion",
+     "Nolan",
      "Taylor"
     ],
     "counties":[
      "Coke",
      "Coleman",
      "Concho",
-     "Irion",
+     "McCulloch",
+     "Menard",
      "Runnels",
      "Schleicher",
      "Tom Green"
@@ -3864,16 +3870,16 @@
    "name":"Live Oak Underground Water Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Bee",
      "Duval",
-     "Karnes"
+     "Jim Wells",
+     "Karnes",
+     "San Patricio"
     ],
     "counties":[
      "Atascosa",
-     "Jim Wells",
+     "Bee",
      "Live Oak",
-     "McMullen",
-     "San Patricio"
+     "McMullen"
     ],
     "district_number":"5443600",
     "enabling_act":"SB 1675",
@@ -3961,10 +3967,10 @@
    "name":"Llano Estacado Underground Water Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Andrews",
      "Martin"
     ],
     "counties":[
-     "Andrews",
      "Dawson",
      "Gaines",
      "Terry",
@@ -4050,7 +4056,8 @@
    "overlay":{
     "boundary_slivers":[
      "Liberty",
-     "Walker"
+     "Walker",
+     "Waller"
     ],
     "counties":[
      "Grimes",
@@ -4212,15 +4219,15 @@
    "name":"Lost Pines Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Fayette",
-     "Travis"
+     "Travis",
+     "Washington"
     ],
     "counties":[
      "Bastrop",
      "Burleson",
      "Caldwell",
+     "Fayette",
      "Lee",
-     "Washington",
      "Williamson"
     ],
     "district_number":"5448660",
@@ -4295,15 +4302,15 @@
    "name":"Lower Trinity Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Hardin"
+     "Hardin",
+     "Montgomery",
+     "Trinity"
     ],
     "counties":[
      "Angelina",
      "Liberty",
-     "Montgomery",
      "Polk",
      "San Jacinto",
-     "Trinity",
      "Tyler",
      "Walker"
     ],
@@ -4384,6 +4391,7 @@
    "overlay":{
     "boundary_slivers":[
      "Duval",
+     "Live Oak",
      "Webb"
     ],
     "counties":[
@@ -4463,6 +4471,7 @@
    "name":"Medina County Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Atascosa",
      "Bexar",
      "Zavala"
     ],
@@ -4544,7 +4553,6 @@
    "name":"Menard County Underground Water District",
    "overlay":{
     "boundary_slivers":[
-     "Kimble",
      "Schleicher",
      "Tom Green"
     ],
@@ -4638,14 +4646,14 @@
    "name":"Mesa Underground Water Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Lynn",
      "Martin",
      "Terry"
     ],
     "counties":[
      "Borden",
      "Dawson",
-     "Gaines"
+     "Gaines",
+     "Lynn"
     ],
     "district_number":"5825000",
     "enabling_act":"SB 1727",
@@ -4729,9 +4737,7 @@
    ],
    "name":"Mesquite Groundwater Conservation District",
    "overlay":{
-    "boundary_slivers":[
-     "Wheeler"
-    ],
+    "boundary_slivers":[],
     "counties":[
      "Briscoe",
      "Childress",
@@ -4739,7 +4745,8 @@
      "Cottle",
      "Donley",
      "Hall",
-     "Motley"
+     "Motley",
+     "Wheeler"
     ],
     "district_number":"2326900",
     "enabling_act":"HB 1148",
@@ -4748,7 +4755,7 @@
     "legal_name":"MESQUITE GROUNDWATER CONSERVATION DISTRICT",
     "short_name":"Mesquite GCD",
     "square_miles":1866.3,
-    "tceq_registry":""
+    "tceq_registry":null
    },
    "rules_key":"Mesquite GCD",
    "rules_status":"NO_CAP",
@@ -4814,7 +4821,10 @@
    "overlay":{
     "boundary_slivers":[
      "Grimes",
-     "Henderson"
+     "Henderson",
+     "Navarro",
+     "Robertson",
+     "Walker"
     ],
     "counties":[
      "Anderson",
@@ -4823,9 +4833,7 @@
      "Houston",
      "Leon",
      "Limestone",
-     "Madison",
-     "Robertson",
-     "Walker"
+     "Madison"
     ],
     "district_number":"5834500",
     "enabling_act":"HB 1784",
@@ -4903,11 +4911,10 @@
    "name":"Middle Pecos Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Jeff Davis",
+     "Brewster",
      "Reeves"
     ],
     "counties":[
-     "Brewster",
      "Crane",
      "Crockett",
      "Pecos",
@@ -5004,12 +5011,13 @@
    "name":"Middle Trinity Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Brown",
+     "Johnson",
      "Palo Pinto"
     ],
     "counties":[
      "Bell",
      "Bosque",
-     "Brown",
      "Comanche",
      "Coryell",
      "Eastland",
@@ -5017,7 +5025,6 @@
      "Hamilton",
      "Hill",
      "Hood",
-     "Johnson",
      "Lampasas",
      "McLennan",
      "Mills",
@@ -5107,7 +5114,8 @@
    "overlay":{
     "boundary_slivers":[
      "Angelina",
-     "Ellis"
+     "Ellis",
+     "Leon"
     ],
     "counties":[
      "Anderson",
@@ -5116,7 +5124,6 @@
      "Henderson",
      "Houston",
      "Kaufman",
-     "Leon",
      "Nacogdoches",
      "Navarro",
      "Rusk",
@@ -5285,6 +5292,7 @@
      "Fannin",
      "Hunt",
      "Montague",
+     "Rockwall",
      "Wise"
     ],
     "counties":[
@@ -5293,7 +5301,6 @@
      "Dallas",
      "Denton",
      "Grayson",
-     "Rockwall",
      "Tarrant"
     ],
     "district_number":"6007500",
@@ -5372,12 +5379,12 @@
    "name":"Northern Trinity Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Dallas",
      "Ellis",
      "Parker",
      "Wise"
     ],
     "counties":[
+     "Dallas",
      "Johnson",
      "Tarrant"
     ],
@@ -5470,6 +5477,7 @@
    "overlay":{
     "boundary_slivers":[
      "Briscoe",
+     "Hall",
      "Hansford",
      "Ochiltree"
     ],
@@ -5479,7 +5487,6 @@
      "Collingsworth",
      "Donley",
      "Gray",
-     "Hall",
      "Hemphill",
      "Hutchinson",
      "Moore",
@@ -5565,7 +5572,7 @@
     "enabling_act":"HB 1498",
     "established":"2007-11-06",
     "gwpacode":800605,
-    "legal_name":"PANOLA COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+    "legal_name":"PANOLA COUNTY GROUNDWATER CONSERVATION DISTRICT",
     "short_name":"Panola County GCD",
     "square_miles":817.7,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=653425832007289&rn=RN105362461"
@@ -5637,12 +5644,12 @@
    "name":"Pecan Valley Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Goliad",
      "Karnes",
      "Lavaca"
     ],
     "counties":[
      "DeWitt",
-     "Goliad",
      "Gonzales",
      "Victoria"
     ],
@@ -5730,11 +5737,12 @@
    "overlay":{
     "boundary_slivers":[
      "Andrews",
-     "Borden",
-     "Dawson",
-     "Glasscock"
+     "Glasscock",
+     "Midland"
     ],
     "counties":[
+     "Borden",
+     "Dawson",
      "Howard",
      "Martin",
      "Mitchell"
@@ -5826,6 +5834,7 @@
    "overlay":{
     "boundary_slivers":[
      "Houston",
+     "Polk",
      "Tyler"
     ],
     "counties":[
@@ -5833,7 +5842,6 @@
      "Cherokee",
      "Jasper",
      "Nacogdoches",
-     "Polk",
      "Rusk",
      "San Augustine",
      "Shelby",
@@ -6016,7 +6024,9 @@
    ],
    "name":"Plum Creek Conservation District",
    "overlay":{
-    "boundary_slivers":[],
+    "boundary_slivers":[
+     "Travis"
+    ],
     "counties":[
      "Caldwell",
      "Hays"
@@ -6190,7 +6200,7 @@
     "boundary_slivers":[
      "Erath",
      "Henderson",
-     "Tarrant"
+     "Kaufman"
     ],
     "counties":[
      "Bosque",
@@ -6199,19 +6209,19 @@
      "Hill",
      "Hood",
      "Johnson",
-     "Kaufman",
      "McLennan",
      "Navarro",
-     "Somervell"
+     "Somervell",
+     "Tarrant"
     ],
-    "district_number":"",
+    "district_number":"7146775",
     "enabling_act":"SB 0726",
     "established":"2009-09-01",
     "gwpacode":810405,
     "legal_name":"PRAIRIELANDS GROUNDWATER CONSERVATION DISTRICT",
     "short_name":"Prairielands GCD",
     "square_miles":2849.9,
-    "tceq_registry":""
+    "tceq_registry":"https://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=regent.showSingleRN&re_id=577497362014036"
    },
    "rules_key":"Prairielands GCD",
    "rules_status":"VERIFIED",
@@ -6364,16 +6374,16 @@
    "name":"Real-Edwards Conservation and Reclamation District",
    "overlay":{
     "boundary_slivers":[
-     "Kimble",
-     "Uvalde"
+     "Kerr"
     ],
     "counties":[
      "Bandera",
      "Edwards",
-     "Kerr",
+     "Kimble",
      "Kinney",
      "Real",
      "Sutton",
+     "Uvalde",
      "Val Verde"
     ],
     "district_number":"7210000",
@@ -6441,11 +6451,11 @@
    "name":"Red River Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Collin",
      "Delta",
      "Denton"
     ],
     "counties":[
-     "Collin",
      "Cooke",
      "Fannin",
      "Grayson",
@@ -6583,7 +6593,7 @@
      "Reeves",
      "Ward"
     ],
-    "district_number":"",
+    "district_number":"7239500",
     "enabling_act":"SB 890",
     "established":"2015-11-02",
     "gwpacode":830602,
@@ -6662,7 +6672,8 @@
    "name":"Refugio Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Bee"
+     "Bee",
+     "Goliad"
     ],
     "counties":[
      "Aransas",
@@ -6765,14 +6776,14 @@
      "Jones",
      "King",
      "Shackelford",
-     "Stonewall"
+     "Throckmorton"
     ],
     "counties":[
      "Baylor",
      "Foard",
      "Haskell",
      "Knox",
-     "Throckmorton",
+     "Stonewall",
      "Wilbarger"
     ],
     "district_number":"7317695",
@@ -6781,7 +6792,7 @@
     "gwpacode":730208,
     "legal_name":"ROLLING PLAINS GROUNDWATER CONSERVATION DISTRICT",
     "short_name":"Rolling Plains GCD",
-    "square_miles":2660.0,
+    "square_miles":2659.6,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=753625852002142&rn=RN102316510"
    },
    "rules_key":"Rolling Plains GCD",
@@ -6848,13 +6859,13 @@
    "overlay":{
     "boundary_slivers":[
      "Cherokee",
-     "Harrison"
+     "Harrison",
+     "Shelby"
     ],
     "counties":[
      "Gregg",
      "Panola",
      "Rusk",
-     "Shelby",
      "Smith"
     ],
     "district_number":"7371500",
@@ -6929,12 +6940,12 @@
    "name":"San Patricio County Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Bee",
+     "Aransas",
      "Jim Wells",
      "Live Oak"
     ],
     "counties":[
-     "Aransas",
+     "Bee",
      "Nueces",
      "Refugio",
      "San Patricio"
@@ -7102,13 +7113,13 @@
    "overlay":{
     "boundary_slivers":[
      "Glasscock",
-     "Sterling",
      "Tom Green"
     ],
     "counties":[
      "Crockett",
      "Irion",
-     "Reagan"
+     "Reagan",
+     "Sterling"
     ],
     "district_number":"7541000",
     "enabling_act":"SB 1634",
@@ -7191,12 +7202,12 @@
     "boundary_slivers":[
      "Bell",
      "Burnet",
-     "Hamilton",
-     "Mills"
+     "Hamilton"
     ],
     "counties":[
      "Coryell",
      "Lampasas",
+     "Mills",
      "San Saba"
     ],
     "district_number":"7544800",
@@ -7285,10 +7296,10 @@
    "name":"South Plains Underground Water Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Dawson",
-     "Yoakum"
+     "Dawson"
     ],
     "counties":[
+     "Gaines",
      "Hockley",
      "Lynn",
      "Terry"
@@ -7365,6 +7376,7 @@
    "name":"Southeast Texas Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Angelina",
      "Liberty",
      "Orange",
      "Polk",
@@ -7372,7 +7384,6 @@
      "San Augustine"
     ],
     "counties":[
-     "Angelina",
      "Hardin",
      "Jasper",
      "Jefferson",
@@ -7462,7 +7473,7 @@
     "legal_name":"SOUTHERN TRINITY GROUNDWATER CONSERVATION DISTRICT",
     "short_name":"Southern Trinity GCD",
     "square_miles":1057.5,
-    "tceq_registry":""
+    "tceq_registry":null
    },
    "rules_key":"Southern Trinity Groundwater Conservation District",
    "rules_status":"PARTIAL",
@@ -7507,10 +7518,10 @@
    "overlay":{
     "boundary_slivers":[
      "Blanco",
-     "Burnet"
+     "Burnet",
+     "Hays"
     ],
     "counties":[
-     "Hays",
      "Travis"
     ],
     "district_number":"7586998",
@@ -7564,24 +7575,35 @@
    "name":"Starr County Drainage and Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Brooks",
+     "Jim Hogg",
      "Zapata"
     ],
     "counties":[
      "Hidalgo",
-     "Jim Hogg",
      "Starr"
     ],
     "district_number":"7597000",
-    "enabling_act":"SB 1848",
-    "established":"2007-11-06",
+    "enabling_act":"HB 5320",
+    "established":"2025-09-01",
     "gwpacode":790501,
-    "legal_name":"STARR COUNTY GROUNDWATER CONSERVATION DISTRICT",
-    "short_name":"Starr County GCD",
+    "legal_name":"STARR COUNTY DRAINAGE AND GROUNDWATER CONSERVATION DISTRICT",
+    "short_name":"Starr County Drainage GCD",
     "square_miles":1232.3,
-    "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=395502882005210&rn=RN104707898"
+    "succeeds":{
+     "enabling_act":"SB 1848",
+     "established":"2007-11-06",
+     "names":[
+      "Starr County GCD",
+      "STARR COUNTY GROUNDWATER CONSERVATION DISTRICT"
+     ]
+    },
+    "tceq_registry":"https://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=507294932014192&rn=RN107523466&return=regent&re_id=499294932014192"
    },
-   "rules_key":"Starr County GCD",
-   "rules_status":"NO_CAP",
+   "predecessor_rules_key":"Starr County GCD",
+   "predecessor_rules_status":"NO_CAP",
+   "rules_key":"",
+   "rules_status":"NOT_RESEARCHED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":""
@@ -7656,9 +7678,7 @@
    ],
    "name":"Sterling County Underground Water Conservation District",
    "overlay":{
-    "boundary_slivers":[
-     "Reagan"
-    ],
+    "boundary_slivers":[],
     "counties":[
      "Coke",
      "Sterling",
@@ -7763,8 +7783,8 @@
     "gwpacode":698510,
     "legal_name":"SUTTON COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
     "short_name":"Sutton County UWCD",
-    "square_miles":1448.1,
-    "tceq_registry":""
+    "square_miles":1450.8,
+    "tceq_registry":"https://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=117511892002008&rn=RN101257103&return=regent&re_id=129511892002008"
    },
    "rules_key":"Sutton County Underground Water Conservation District",
    "rules_status":"VERIFIED",
@@ -7815,15 +7835,15 @@
    "name":"Terrell County Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
-     "Brewster"
+     "Brewster",
+     "Val Verde"
     ],
     "counties":[
      "Crockett",
      "Pecos",
-     "Terrell",
-     "Val Verde"
+     "Terrell"
     ],
-    "district_number":"",
+    "district_number":null,
     "enabling_act":"SB 2859",
     "established":"2012-11-06",
     "gwpacode":820501,
@@ -7906,12 +7926,12 @@
    "name":"Texana Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Colorado",
      "Lavaca",
      "Matagorda"
     ],
     "counties":[
      "Calhoun",
-     "Colorado",
      "Jackson",
      "Victoria",
      "Wharton"
@@ -8075,9 +8095,7 @@
    ],
    "name":"Upper Trinity Groundwater Conservation District",
    "overlay":{
-    "boundary_slivers":[
-     "Palo Pinto"
-    ],
+    "boundary_slivers":[],
     "counties":[
      "Clay",
      "Cooke",
@@ -8087,6 +8105,7 @@
      "Jack",
      "Johnson",
      "Montague",
+     "Palo Pinto",
      "Parker",
      "Somervell",
      "Tarrant",
@@ -8244,13 +8263,14 @@
    ],
    "name":"Victoria County Groundwater Conservation District",
    "overlay":{
-    "boundary_slivers":[],
-    "counties":[
+    "boundary_slivers":[
      "Calhoun",
-     "DeWitt",
      "Goliad",
+     "Refugio"
+    ],
+    "counties":[
+     "DeWitt",
      "Jackson",
-     "Refugio",
      "Victoria"
     ],
     "district_number":"8297500",
@@ -8326,11 +8346,11 @@
    "overlay":{
     "boundary_slivers":[
      "Coke",
-     "Fisher",
      "Jones",
      "Mitchell"
     ],
     "counties":[
+     "Fisher",
      "Nolan",
      "Taylor"
     ],
@@ -8516,7 +8536,7 @@
     "gwpacode":730308,
     "legal_name":"EDWARDS AQUIFER AUTHORITY",
     "short_name":"Edwards Aquifer Authority",
-    "square_miles":5154.3,
+    "square_miles":5154.4,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=639520302002009&rn=RN108731910"
    },
    "rules_key":"Edwards Aquifer Authority",
@@ -8562,13 +8582,12 @@
    ],
    "name":"Fort Bend Subsidence District",
    "overlay":{
-    "boundary_slivers":[
-     "Harris"
-    ],
+    "boundary_slivers":[],
     "counties":[
      "Austin",
      "Brazoria",
      "Fort Bend",
+     "Harris",
      "Waller",
      "Wharton"
     ],
@@ -8640,8 +8659,8 @@
     "enabling_act":"HB 0552",
     "established":"1975-04-23",
     "gwpacode":100404,
-    "legal_name":"HARRIS-GALVESTON COASTAL SUBSIDENCE DISTRICT",
-    "short_name":"Harris-Galveston Coastal Subsidence District",
+    "legal_name":"HARRIS-GALVESTON SUBSIDENCE DISTRICT",
+    "short_name":"Harris-Galveston Subsidence District",
     "square_miles":2435.0,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=572270512002008&rn=RN101247690"
    },
@@ -8653,21 +8672,23 @@
   }
  ],
  "meta":{
-  "built":"2026-09-18",
+  "built":"2026-11-06",
   "conservation_districts":98,
   "counties_note":"`overlay.counties` is the set of counties the district's own mapped boundary covers by polygon intersection, slivers under about a tenth of a square mile listed separately. It is a boundary fact, not a statement about where the district's rules apply.",
   "districts":101,
   "fetched":{
-   "A-G":"2026-09-18T11:20Z",
-   "H-N":"2026-09-18T11:20Z",
-   "O-Z and Subsidence Districts":"2026-09-18T11:20Z"
+   "A-G":"2026-11-06T18:46Z",
+   "H-N":"2026-11-06T18:46Z",
+   "O-Z and Subsidence Districts":"2026-11-06T18:46Z"
   },
   "matched_to_overlay":101,
   "note":"A directory, not a rules compilation. Websites, enabling acts and management plans only; no production limit, spacing distance, permit threshold or fee is stated here. A management plan is not a district's rules.",
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":96,
+  "rules_held":95,
+  "rules_matching_no_authority":[],
+  "rules_restamped":"2026-11-06",
   "rules_source_incomplete":0,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{

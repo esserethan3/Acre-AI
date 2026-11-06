@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Duval, Jim Hogg, Jim Wells, McMullen, Webb
+Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Duval, Jim Wells, Webb
 Website on record: http://www.duvalgcd.com/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: http://www.duvalgcd.com/, http://www.duvalgcd.com/images/newspaper.jpg
 Already held, NOT asked for: the District's well register (965 wells) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page duvalgcd.halff.com/Map/Public, which the District's website links)

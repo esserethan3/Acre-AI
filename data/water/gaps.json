@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-06",
-  "datasets": 146,
+  "datasets": 147,
   "by_state": {
-   "NOT_APPLICABLE": 58,
+   "NOT_APPLICABLE": 59,
    "MEASURE": 45,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 152,
+  "stores_on_disk": 153,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1044,6 +1044,25 @@
    "next": null,
    "rendered_by": [
     "floodplain_practices.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "low_water_crossings",
+   "label": "low water crossings the 2023 regional flood plans map",
+   "store": "low_water_crossings.json",
+   "counties": 247,
+   "records": 9383,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "the 2023 regional flood plans map 9,322 low water crossings in 247 counties; a county with none on the planning groups' inventories has nothing to record, which does not show its roads stay dry",
+   "next": null,
+   "rendered_by": [
+    "low_water_crossings.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

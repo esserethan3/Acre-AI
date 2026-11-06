@@ -36,6 +36,7 @@ import flood_funding                                                       # noq
 import flood_fma                                                           # noqa: E402
 import floodplain_practices                                               # noqa: E402
 import flashflood                                                          # noqa: E402
+import low_water_crossings                                                 # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
@@ -2557,6 +2558,20 @@ def flash_flood_risk_line(r: dict) -> str | None:
     return flashflood.describe(c) if c else None
 
 
+def low_water_crossings_line(r: dict) -> str | None:
+    """The low water crossings the 2023 regional flood plans map near the parcel (low_water_crossings.py over
+    data/water/low_water_crossings.json, TWDB's State Flood Plan viewer, read at render time from location.lat and
+    location.lon): how many lie within 3 mi of the centroid and the nearest, its kind (a roadway stream crossing, a
+    roadway segment or other, with the planning group's description where it gave one), the annual chance of the flood
+    the plans put it in and the flood risk types recorded; with none inside 3 mi, the nearest within 10. A planning
+    group's inventory of the crossings its existing-condition flood hazard reaches, not a closure record, and a road it
+    misses is not shown to stay dry. Silent without the store or a position."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return low_water_crossings.clause(lat, lon) or None
+
+
 def impaired_line(r: dict) -> str | None:
     """The nearest water body TCEQ's current Integrated Report lists as
     impaired (impaired.py, read at render time from location.lat,
@@ -4015,6 +4030,7 @@ LINES = {
     "coastal_barrier": coastal_barrier_line,
     "flood_plan": flood_plan_line,
     "flash_flood_risk": flash_flood_risk_line,
+    "low_water_crossings": low_water_crossings_line,
     "rainfall": rainfall_line,
     "springs": springs_line,
     "watershed": watershed_line,

@@ -133,6 +133,9 @@ DATASETS = (   # key, label, store file, how the county is found
     # county count does not add).
     ("floodplain_practices", "counties whose floodplain management practices the 2023 regional flood plans recorded",
      "floodplain_practices.json", "county name, joined to its code"),
+    # The low water crossings of the 2023 regional flood plans' existing-condition flood exposure, by the county each names.
+    ("low_water_crossings", "low water crossings the 2023 regional flood plans map", "low_water_crossings.json",
+     "county field"),
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
@@ -642,6 +645,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("floodplain_practices.json")
     for f in ((d or {}).get("counties") or {}):
         add("floodplain_practices", cs.by_code.get(str(f)[-3:]), 1)
+    d = _load("low_water_crossings.json")
+    if d:
+        ci = (d.get("columns") or []).index("county")
+        for row in d.get("crossings") or []:
+            # Exhibit D asks for one county on an exposure; 15 crossings list several, and each listed county counts.
+            for name in str(row[ci] or "").split(","):
+                add("low_water_crossings", cs.named(name.strip()), 1)
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])

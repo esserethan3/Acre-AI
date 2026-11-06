@@ -27,6 +27,7 @@ Texas units are those whose numbers start with T (the 1982 units T01 to T12 and 
 the service's units layer. Geometry is kept to 0.5 m and six decimals, well inside the 20-foot buffer. A date that is
 not a UTC midnight, a polygon whose unit has no record, a type outside the two, a missing flood insurance date, a System
 Unit without its establishment date, or fewer than 60 polygons or 30 units (67 and 35 on 2026-11-06) stops the build.
+Queries follow the network rule (arcgis_pull.query): a 403 or 407 stops the build at once and is never retried.
 Public domain (U.S. Government work).
 """
 from __future__ import annotations
@@ -36,7 +37,8 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_facilities import _get, _write, _feature, OVERLAYS     # noqa: E402
+from arcgis_pull import query                                      # noqa: E402
+from build_facilities import _write, _feature, OVERLAYS            # noqa: E402
 from build_geology import more                                     # noqa: E402
 
 SERVICE = "https://gis1.wim.usgs.gov/server/rest/services/CBRSMapper/CoastalBarrierResourcesSystem/MapServer"
@@ -76,7 +78,7 @@ def _pages(layer: int, fields: str, geometry: bool = True) -> list[dict]:
             params.update({"outSR": "4326", "f": "geojson"})
         else:
             params.update({"returnGeometry": "false", "f": "json"})
-        d = _get(f"{SERVICE}/{layer}/query", params, timeout=300)
+        d = query(f"{SERVICE}/{layer}", params)
         got = d.get("features")
         if got is None:
             raise SystemExit(f"CBRS layer {layer}: no features — {str(d)[:160]}")

@@ -1274,6 +1274,45 @@ reservoir's supply", or that the centroid is outside every delineated
 watershed. Drainage-area and storage figures the service publishes without
 units are not read. Nothing scores it.
 
+## Sole source aquifers (EPA) — the federal review area over the Edwards (added 2026-11-06)
+
+`build_sole_source_aquifers.py` reads EPA's national Sole Source Aquifer layer, as EPA's NEPAssist map service serves
+it, within Texas's bounding box into `data/overlays/sole_source_aquifers.geojson`. Texas has two designations, both of
+the Edwards, in 5 polygons. Edwards Aquifer I (San Antonio Area), 40 FR 58344 (1975), is mapped as its recharge
+zone and its streamflow source area, in Bandera, Bexar, Blanco, Comal, Edwards, Gillespie, Hays, Kendall, Kerr, Kinney, Medina, Real and Uvalde counties. Edwards Aquifer II (Austin Area), 53 FR 20897 (1988), is
+mapped as its streamflow source, recharge and artesian zones, in Blanco, Hays and Travis counties. Four polygons of three
+neighbouring designations reach the box and are left out: Arbuckle-Simpson (Oklahoma), Chicot (Louisiana, whose edge on
+the Sabine overlaps Texas counties by a digitizing sliver) and Española (New Mexico). Geometry is kept to 0.5 m. Only the
+identifier, the name and the citation are read, not the layer's coordinator, phone and e-mail fields.
+
+What a designation does, in the sources' words. Section 1424(e) of the Safe Drinking Water Act: after the notice, "no
+commitment for federal financial assistance (through a grant, contract, loan guarantee, or otherwise) may be entered into
+for any project which the Administrator determines may contaminate such aquifer through a recharge zone so as to create
+a significant hazard to public health". EPA's project review page: projects "are not subject to EPA review if they
+either: Lie outside the SSA project review area; Do not receive federal financial assistance"; "If negotiations are not
+successful, federal funding can be denied"; a project funded "Entirely by state, local or private entities" is excluded;
+and among the projects EPA has reviewed are "Housing subdivisions and other building construction projects not served by
+public water, sewer and storm water drainage systems", financed through HUD and USDA Rural Development. For the San
+Antonio area, 40 CFR part 149 subpart B: the Regional Administrator reviews "all projects located in the recharge or
+streamflow source zone of the aquifer for which a draft or final EIS is submitted which may have an impact on ground
+water quality and which involve Federal financial assistance" (§ 149.105(a)), and "a loan to a developer by a lending
+institution which in turn receives Federal assistance not specifically related to the project in question is not
+Federal financial assistance" (§ 149.101(g)).
+
+The `sole_source_aquifer` line reads the centroid at render time. At Kerrville it reads: "sole source aquifer: the centroid lies in the streamflow source area of EPA's Edwards Aquifer I (San Antonio Area) sole source aquifer, designated in 1975 (40 FR 58344): a project in the area that receives federal financial assistance (through a grant, contract, loan guarantee or otherwise) is subject to EPA review under Safe Drinking Water Act section 1424(e), and if EPA finds it may contaminate the aquifer and the project is not changed, the federal funding can be denied; a project funded entirely by state, local or private money is not reviewed, and under 40 CFR 149.101 a loan to a developer from a lender whose own federal assistance is not tied to the project is not federal financial assistance; EPA names among the projects it has reviewed housing subdivisions not served by public water, sewer and storm drainage, financed through HUD or USDA Rural Development (EPA's national sole source aquifer layer, read 2026-11-06; EPA gives its positional accuracy as unknown) — a federal review area, not TCEQ's Edwards rules (the groundwater line gives those), not a permit and nothing about the water under the parcel". When the area's
+mapped edge lies within the parcel's reach (1 km, or half the diagonal of a square of the parcel's gross acreage, as on
+the coastal barrier line) it says part of the parcel may lie outside the area; outside every area it names the nearest
+within that reach; elsewhere it says nothing. No score reads it.
+
+EPA's map is not TCEQ's (30 TAC ch. 213, on the groundwater line). Measured on 2026-11-06 against
+`edwards_zones.geojson`: 77% of EPA's San Antonio recharge zone lies in TCEQ's recharge zone and
+20% in its contributing zone; 80% of the San Antonio streamflow source area (about
+13,000 km²) lies outside every TCEQ Edwards zone, Kerrville, Bandera and Boerne among it; and
+35% of the Austin artesian zone lies outside every TCEQ zone. EPA's Austin-area polygons lie between
+29.99° and 30.25° N and do not reach Barton Springs. EPA's 2009 metadata for the national layer gives its
+horizontal positional accuracy as unknown and states no access or use constraints. The overlay is declared in
+`freshness.yaml` (rechecked every 365 days) and among the gap inventory's water overlays.
+
 ## Wastewater outfalls (TCEQ outfalls viewer) — where permits discharge
 
 `build_outfalls.py` reads TCEQ's mapped TPDES outfalls: 4,626 points under

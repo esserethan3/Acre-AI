@@ -9486,6 +9486,177 @@ if _cbr.has_layer():
           f"the committed layer holds Texas's units with their dates; a point on Matagorda Peninsula is inside T07, downtown "
           f"Houston is in none ({len(_cbg)} polygons)")
 
+# ---------------------------------------------------------------- sole source aquifers: EPA's federal review area, never TCEQ's Edwards rules
+print("sole_source_aquifer: EPA's designated sole source aquifers in Texas")
+import arcgis_pull as _apss                                           # noqa: E402
+import build_sole_source_aquifers as _bss                             # noqa: E402
+import netrule as _nrss                                               # noqa: E402
+import solesource as _sss                                             # noqa: E402
+
+
+class _SSResp:
+    def __init__(self, body: bytes):
+        self.body, self.headers = body, {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self) -> bytes:
+        return self.body
+
+
+_ss_calls: list = []
+
+
+def _ss_fake(bodies: list):
+    def f(req, timeout=None, context=None):
+        _ss_calls.append(req.full_url)
+        return _SSResp(bodies[min(len(_ss_calls), len(bodies)) - 1])
+    return f
+
+
+_ss_urlopen = _apss.urllib.request.urlopen
+_ssr1 = _ssr3 = None
+try:
+    _apss.urllib.request.urlopen = _ss_fake([b'{"error": {"code": 403, "message": "Forbidden"}}'])
+    try:
+        _apss.query("https://x/MapServer/6", {"where": "1=1"}, pause=0)
+    except RuntimeError as e:
+        _ssr1 = e
+    _ssn1 = len(_ss_calls)
+    _ss_calls.clear()
+    _apss.urllib.request.urlopen = _ss_fake([b'{"error": {"code": 500, "message": "busy"}}', b'{"features": []}'])
+    _ssr2 = _apss.query("https://x/MapServer/6", {"where": "1=1"}, pause=0)
+    _ssn2 = len(_ss_calls)
+    _ss_calls.clear()
+    _apss.urllib.request.urlopen = _ss_fake([b'{"error": {"code": 400, "message": "bad where"}}'])
+    try:
+        _apss.query("https://x/MapServer/6", {"where": "x"}, pause=0)
+    except RuntimeError as e:
+        _ssr3 = e
+    _ssn3 = len(_ss_calls)
+    _ss_calls.clear()
+finally:
+    _apss.urllib.request.urlopen = _ss_urlopen
+check(isinstance(_ssr1, _nrss.Refused) and _ssn1 == 1 and _ssr2 == {"features": []} and _ssn2 == 2
+      and _ssr3 is not None and not isinstance(_ssr3, _nrss.Refused) and _ssn3 == 1,
+      f"an ArcGIS query under the network rule: a 403 in the body is refused at the first call, a 500 is tried again, "
+      f"a 400 is raised at once ({_ssn1}, {_ssn2}, {_ssn3})")
+import build_facilities as _bfss                                     # noqa: E402
+import urllib.error as _uess                                          # noqa: E402
+
+
+def _ss_403(req, timeout=None, context=None):
+    _ss_calls.append(1)
+    raise _uess.HTTPError("https://x", 403, "Forbidden", {}, None)
+
+
+_ssr4 = None
+try:
+    _apss.urllib.request.urlopen = _ss_403
+    try:
+        _bfss._get("https://x/query", {"f": "json"})
+    except _uess.HTTPError as e:
+        _ssr4 = e
+finally:
+    _apss.urllib.request.urlopen = _ss_urlopen
+check(_ssr4 is not None and _ssr4.code == 403 and len(_ss_calls) == 1,
+      f"  and the facilities pulls' shared fetch raises a 403 at once, never retried ({len(_ss_calls)} call)")
+_ss_calls.clear()
+check(_bss.split_name("Edwards Aquifer II (Austin Area) SSA -Recharge Zone") == ("Edwards Aquifer II (Austin Area)", "Recharge Zone")
+      and _bss.split_name("Edwards Aquifer I (San Antonio Area) SSA - Streamflow Source Area")
+      == ("Edwards Aquifer I (San Antonio Area)", "Streamflow Source Area")
+      and _bss.split_name("Chicot Aquifer System SSA") == ("Chicot Aquifer System", None),
+      "a layer name splits into the designation and its zone, the missing space before a zone included")
+_sssq = {"type": "Polygon", "coordinates": [[[-98.60, 29.60], [-98.50, 29.60], [-98.50, 29.70], [-98.60, 29.70], [-98.60, 29.60]]]}
+_sssq2 = {"type": "Polygon", "coordinates": [[[-97.90, 30.20], [-97.80, 30.20], [-97.80, 30.30], [-97.90, 30.30], [-97.90, 30.20]]]}
+_ssf, _ssleft = _bss.features([
+    {"geometry": _sssq, "properties": {"SSA_ID": "SSA47b", "SSA_NAME": "Edwards Aquifer I (San Antonio Area) SSA - Recharge Zone",
+                                        "FR_ID": "40 FR 58344 (1975)"}},
+    {"geometry": _sssq2, "properties": {"SSA_ID": "SSA46b", "SSA_NAME": "Edwards Aquifer II (Austin Area) SSA -Recharge Zone",
+                                         "FR_ID": "53 FR 20897 (1988)"}},
+    {"geometry": _sssq, "properties": {"SSA_ID": "SSA45", "SSA_NAME": "Chicot Aquifer System SSA", "FR_ID": "53 FR 20893 (1988)"}}])
+check([f["properties"] for f in _ssf] == [
+          {"SSA_ID": "SSA47b", "AQUIFER": "Edwards Aquifer I (San Antonio Area)", "ZONE": "Recharge Zone", "FR": "40 FR 58344 (1975)"},
+          {"SSA_ID": "SSA46b", "AQUIFER": "Edwards Aquifer II (Austin Area)", "ZONE": "Recharge Zone", "FR": "53 FR 20897 (1988)"}]
+      and _ssleft == ["Chicot Aquifer System SSA"],
+      "an Edwards polygon keeps its designation, zone and notice; a neighbour's whose edge reaches Texas is left out and named")
+for _ssbad in ([{"geometry": _sssq, "properties": {"SSA_ID": "SSA99", "SSA_NAME": "Trinity Aquifer SSA", "FR_ID": "99 FR 1 (2030)"}}],
+               [{"geometry": _sssq, "properties": {"SSA_ID": "SSA47b", "SSA_NAME": "", "FR_ID": "40 FR 58344 (1975)"}}],
+               [{"geometry": _sssq, "properties": {"SSA_ID": "SSA47b", "SSA_NAME": "Edwards Aquifer I (San Antonio Area) SSA - Recharge Zone",
+                                                   "FR_ID": ""}}],
+               [{"geometry": _sssq, "properties": {"SSA_ID": "SSA47c", "SSA_NAME": "Edwards Aquifer I (San Antonio Area) SSA - Transition Zone",
+                                                   "FR_ID": "40 FR 58344 (1975)"}}]):
+    try:
+        _bss.features(_ssbad)
+        check(False, "a new designation, an unnamed polygon, a missing citation or an unread zone must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a new designation in Texas's box, an unnamed polygon, a missing citation or an unread zone stops it")
+_SST = tempfile.mkdtemp()
+with open(os.path.join(_SST, "sole_source_aquifers.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": _ssf}, fh)
+with open(os.path.join(_SST, "sole_source_aquifers.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"retrieved": "2026-11-06"}, fh)
+_sss_ov = _sss._ov
+_sss._ov = _ftcb.lru_cache(maxsize=1)(lambda: _locb.Overlays(_SST))
+_ss1 = _slg.LINES["sole_source_aquifer"]({"location.lat": 29.65, "location.lon": -98.55})
+check(_ss1 == ("sole source aquifer: the centroid lies in the recharge zone of EPA's Edwards Aquifer I (San Antonio Area) sole "
+               "source aquifer, designated in 1975 (40 FR 58344): a project in the area that receives federal financial "
+               "assistance (through a grant, contract, loan guarantee or otherwise) is subject to EPA review under Safe "
+               "Drinking Water Act section 1424(e), and if EPA finds it may contaminate the aquifer and the project is not "
+               "changed, the federal funding can be denied; a project funded entirely by state, local or private money is "
+               "not reviewed, and under 40 CFR 149.101 a loan to a developer from a lender whose own federal assistance is "
+               "not tied to the project is not federal financial assistance; EPA names among the projects it has reviewed "
+               "housing subdivisions not served by public water, sewer and storm drainage, financed through HUD or USDA "
+               "Rural Development (EPA's national sole source aquifer layer, read 2026-11-06; EPA gives its positional "
+               "accuracy as unknown) — a federal review area, not TCEQ's Edwards rules (the groundwater line gives those), "
+               "not a permit and nothing about the water under the parcel"),
+      f"inside the San Antonio designation: the zone, the notice, what the review does in EPA's words and the subpart's "
+      f"reading of a lender's loan: {_ss1}")
+_ss2 = _slg.LINES["sole_source_aquifer"]({"location.lat": 30.25, "location.lon": -97.85})
+_ss3 = _slg.LINES["sole_source_aquifer"]({"location.lat": 29.602695, "location.lon": -98.55})
+check(_ss2.startswith("sole source aquifer: the centroid lies in the recharge zone of EPA's Edwards Aquifer II (Austin Area) "
+                      "sole source aquifer, designated in 1988 (53 FR 20897): a project in the area")
+      and "40 CFR 149" not in _ss2
+      and "; the area's mapped edge is 300 m from the centroid, within the parcel's reach (1.0 km), so part of the parcel may "
+          "lie outside it: " in _ss3,
+      "the Austin designation is read without the San Antonio subpart; an edge within the parcel's reach is said")
+_ss4 = _slg.LINES["sole_source_aquifer"]({"location.lat": 29.595, "location.lon": -98.55})
+check(_ss4.startswith("sole source aquifer: no EPA sole source aquifer area holds the centroid; the nearest, the recharge "
+                      "zone of EPA's Edwards Aquifer I (San Antonio Area) sole source aquifer, designated in 1975 "
+                      "(40 FR 58344), is 557 m away, within the parcel's reach (1.0 km), so the parcel may extend into it: "
+                      "a project in the area")
+      and _slg.LINES["sole_source_aquifer"]({"location.lat": 29.55, "location.lon": -98.55}) is None
+      and _slg.LINES["sole_source_aquifer"]({"location.lat": 29.55, "location.lon": -98.55, "parcel.gross_acres": 20000}) is not None
+      and _slg.LINES["sole_source_aquifer"]({}) is None,
+      "outside every area the nearest within the parcel's reach is named; beyond it, or without coordinates, no line")
+_sss._ov = _sss_ov
+_sss.reload()
+if _sss.has_layer():
+    _ssg = json.load(open(os.path.join(_sss._ov().directory, "sole_source_aquifers.geojson"), encoding="utf-8"))["features"]
+    _ssrz = next((f for f in _ssg if f["properties"]["AQUIFER"].startswith("Edwards Aquifer I (")
+                  and f["properties"]["ZONE"] == "Recharge Zone"), None)
+    _ssin = None
+    if _ssrz:
+        _bb = _ssrz["bbox"]
+        for _i in range(1, 60):
+            for _j in range(1, 60):
+                _lo, _la = _bb[0] + (_bb[2] - _bb[0]) * _i / 60, _bb[1] + (_bb[3] - _bb[1]) * _j / 60
+                if _ssin is None and _locb._in_geom(_lo, _la, _ssrz["geometry"]) and _cbr.edge_m(_la, _lo, _ssrz["geometry"]) > 1500:
+                    _ssin = (_la, _lo)
+    _ssw = _sss.where(*_ssin) if _ssin else None
+    check(len(_ssg) >= 5 and {f["properties"]["AQUIFER"] for f in _ssg}
+          == {"Edwards Aquifer I (San Antonio Area)", "Edwards Aquifer II (Austin Area)"}
+          and all(f["properties"]["FR"] and f["properties"]["ZONE"] for f in _ssg)
+          and bool(_ssw and _ssw["inside"] and _ssw["inside"][0]["ZONE"] == "Recharge Zone")
+          and _sss.where(29.7604, -95.3698) == {"inside": [], "nearest": None, "reach_m": 1000},
+          f"the committed layer holds the two Edwards designations' zones with their notices; a point well inside the San "
+          f"Antonio recharge zone reads as in it, downtown Houston is in none ({len(_ssg)} polygons)")
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402

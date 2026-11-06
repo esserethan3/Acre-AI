@@ -7,11 +7,13 @@ from __future__ import annotations
 
 import json
 import os
+import ssl
 import sys
 import time
 import urllib.parse
 import urllib.request
 from positions import keep  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
+from netrule import Refused, retry  # noqa: E402  (round 6's network rule, for query())
 
 UA = "Mozilla/5.0 (ACRE AI; water layers)"
 
@@ -20,6 +22,37 @@ def get_json(url: str, timeout: int = 180) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8", "replace"))
+
+
+_CA = "/root/.ccr/ca-bundle.crt"
+
+
+def query(layer_url: str, params: dict, timeout: int = 300, pause: float = 2.0) -> dict:
+    """One query of an ArcGIS REST layer (.../MapServer/N) under the network rule (netrule.py). A 403 or 407 is a
+    refusal, raised at once and never retried, whether it comes as the HTTP status or in a 200 body, where ArcGIS also
+    reports its errors; a reset, a timeout, a 429 or a server error is tried three more times; any other error is
+    raised at once. A body short of its stated length is a dropped request."""
+    url = f"{layer_url}/query?{urllib.parse.urlencode(params)}"
+    ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
+
+    def once() -> dict:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+            body = resp.read()
+            n = resp.headers.get("Content-Length")
+        if n is not None and int(n) != len(body):
+            raise ValueError(f"{len(body):,} bytes against a stated {int(n):,}")
+        d = json.loads(body.decode("utf-8", "replace"))
+        err = d.get("error") if isinstance(d, dict) else None
+        if err:
+            code = err.get("code")
+            if code in (403, 407):
+                raise Refused(f"{layer_url}: refused ({code}), not retried")
+            if code == 429 or (isinstance(code, int) and code >= 500):
+                raise ValueError(f"the service answered {code}: {err.get('message')}")
+            raise RuntimeError(f"{layer_url}: the service answered {code}: {err.get('message')}")
+        return d
+    return retry(once, layer_url, pause=pause)
 
 
 def pull(layer_url: str, raw_dir: str, do_download: bool, *, out_fields: str = "*", page: int = 1000,

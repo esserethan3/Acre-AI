@@ -34,6 +34,7 @@ import nfip_communities                                                    # noq
 import flood_plan                                                          # noqa: E402
 import flood_funding                                                       # noqa: E402
 import coastalbarrier                                                      # noqa: E402
+import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -3154,6 +3155,23 @@ def source_water_protection_line(r: dict) -> str | None:
     return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail + wtail + ptail
 
 
+def sole_source_aquifer_line(r: dict) -> str | None:
+    """Whether the parcel lies in a sole source aquifer area EPA has designated (solesource.py over
+    data/overlays/sole_source_aquifers.geojson, EPA's national layer for the two Texas designations of the Edwards, read
+    at render time from location.lat, location.lon and parcel.gross_acres): the designation, the mapped zone and the
+    Federal Register notice, and what the designation does in EPA's words — a project in the area that receives federal
+    financial assistance is subject to EPA review and the funding can be denied, while one funded entirely by state,
+    local or private money is not reviewed; in the San Antonio designation 40 CFR 149 adds that a loan from a lender
+    whose own federal assistance is not tied to the project is not federal financial assistance. The area's mapped edge
+    is named when it lies within the parcel's reach; outside every area, the nearest within that reach. A federal review
+    area, not TCEQ's Edwards rules, not a permit and nothing about the water. Silent elsewhere and without the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    w = solesource.where(lat, lon, r.get("parcel.gross_acres"))
+    return solesource.describe(w) if w else None
+
+
 def aquifer_geology_line(r: dict) -> str | None:
     """What rock lies under the area and what the water in it was measured or
     interpreted to be, from TWDB's BRACS GIS point release read at render time
@@ -3962,6 +3980,7 @@ LINES = {
     "daily_injection": daily_injection_line,
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,
+    "sole_source_aquifer": sole_source_aquifer_line,
     "water_quality_monitoring": water_quality_monitoring_line,
     "wastewater_capacity": wastewater_capacity_line,
     "outfalls": outfalls_line,

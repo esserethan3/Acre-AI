@@ -3,7 +3,7 @@
   "built":"2026-11-06",
   "by_status":{
    "DERIVED":3,
-   "FRESH":98,
+   "FRESH":99,
    "MISSING":2,
    "NO_DATE":3,
    "ONE_OFF":12,
@@ -11,9 +11,9 @@
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":164,
+  "files_the_declarations_name":166,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":150,
+  "stores":151,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -1681,7 +1681,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":195596,
+   "bytes":196132,
    "derived":false,
    "failures":{},
    "note":"",
@@ -2196,6 +2196,31 @@
    "source_cadence":"FWS revises the CBRS when Congress adopts new maps and by administrative updates; the service states no data date (its metadata record was created 2025-04-08), and FWS's prohibitions metadata is of 2023-08-16",
    "status":"FRESH",
    "store":"overlays/cbrs.meta.json",
+   "superseded_by":"",
+   "version":""
+  },
+  {
+   "age_days":0,
+   "also_files":[
+    "overlays/sole_source_aquifers.geojson"
+   ],
+   "basis":"observed",
+   "basis_note":"the service's layer read on 2026-11-06; the two Texas designations' notices are of 1975 and 1988",
+   "builder":"python3 platform/bulk/build_sole_source_aquifers.py",
+   "bytes":2078,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":365,
+   "refreshed":"2026-11-06",
+   "retrieved":"2026-11-06",
+   "source":"USEPA national Sole Source Aquifer layer as EPA's NEPAssist map service serves it: the mapped zones of the two Texas designations, Edwards Aquifer I (San Antonio Area, 1975) and II (Austin Area, 1988)",
+   "source_cadence":"a designation is made or changed by notice in the Federal Register; the service states no data date, and EPA's metadata for the national layer is of 2009",
+   "status":"FRESH",
+   "store":"overlays/sole_source_aquifers.meta.json",
    "superseded_by":"",
    "version":""
   },

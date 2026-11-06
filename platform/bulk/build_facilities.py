@@ -60,7 +60,8 @@ ACTIVE_NET = ("M", "O", "I", "S", "Y")
 def _get(url: str, params: dict, timeout: int = 180, retries: int = 4) -> dict:
     """GET JSON, retrying a dropped request with backoff (2, 4, 8, 16 s). The
     per-county pulls that build on this (geology, traffic, PAD-US, HIFLD) used
-    to fail a county on one hiccup of an ArcGIS host."""
+    to fail a county on one hiccup of an ArcGIS host. A 403 or 407 is a
+    refusal: raised at once and never retried (round 6's network rule)."""
     import time
     ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
     req = urllib.request.Request(f"{url}?{urllib.parse.urlencode(params)}",
@@ -69,7 +70,9 @@ def _get(url: str, params: dict, timeout: int = 180, retries: int = 4) -> dict:
         try:
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
                 return json.loads(r.read().decode("utf-8", "replace"))
-        except Exception:
+        except Exception as e:
+            if getattr(e, "code", None) in (403, 407):     # a refusal is never retried (round 6's network rule)
+                raise
             if attempt >= retries:
                 raise
             time.sleep(min(30.0, 2.0 * (2 ** attempt)))

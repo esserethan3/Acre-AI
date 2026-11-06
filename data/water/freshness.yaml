@@ -263,6 +263,15 @@ stores:
     builder: "python3 platform/bulk/build_cbrs.py"
     also_files:
       - overlays/cbrs.geojson
+  overlays/sole_source_aquifers.meta.json:
+    source: "USEPA national Sole Source Aquifer layer as EPA's NEPAssist map service serves it: the mapped zones of the two Texas designations, Edwards Aquifer I (San Antonio Area, 1975) and II (Austin Area, 1988)"
+    source_cadence: "a designation is made or changed by notice in the Federal Register; the service states no data date, and EPA's metadata for the national layer is of 2009"
+    basis: observed
+    basis_note: "the service's layer read on 2026-11-06; the two Texas designations' notices are of 1975 and 1988"
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_sole_source_aquifers.py"
+    also_files:
+      - overlays/sole_source_aquifers.geojson
   overlays/permian_aus.meta.json:
     source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016), Delaware Basin Wolfcamp Shale and Bone Spring (2018) and the whole province's 2008 assessment, ScienceBase data releases"
     one_off: true

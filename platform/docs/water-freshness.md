@@ -10,11 +10,11 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 151 declarations naming 166 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 152 declarations naming 167 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
-| NO_DATE | 3 | the store records no date to measure from |
+| NO_DATE | 4 | the store records no date to measure from |
 | UNDECLARED | 32 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 99 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
@@ -29,6 +29,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers the records request sent 2026-10-31 (due 2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
+| `flash_flood_risk.json` | NO_DATE | provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date | observed | — | — | — | 30 |
 | `pws_source_wells.json` | NO_DATE | derived | rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own | — | — | — | 180 |
 | `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 4 | 180 |
 | `desal_supply.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 4 | 180 |
@@ -194,7 +195,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-34 of 151. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+34 of 152. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -247,6 +248,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `reclaimed_auth.json` | `python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>` |
 | `ccn_release.json` | `see platform/RUN.md` |
 | `district_fee_requests.json` | `python3 platform/bulk/district_fee_requests.py` |
+| `flash_flood_risk.json` | `python3 platform/bulk/build_flash_flood_risk.py` |
 | `pws_source_wells.json` | `python3 platform/bulk/build_pws_source_wells.py` |
 | `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
 | `desal_supply.json` | `python3 platform/bulk/build_desal_supply.py` |

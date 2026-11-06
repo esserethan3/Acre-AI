@@ -9657,6 +9657,91 @@ if _sss.has_layer():
           f"the committed layer holds the two Edwards designations' zones with their notices; a point well inside the San "
           f"Antonio recharge zone reads as in it, downtown Houston is in none ({len(_ssg)} polygons)")
 
+# ---------------------------------------------------------------- flash flood risk: TWDB's SB 3 screening at the 1 km cell, never a parcel determination
+print("flash_flood_risk: TWDB's Senate Bill 3 flash flood hazard grid and provisional risk areas")
+import build_flash_flood_risk as _bff                                 # noqa: E402
+import flashflood as _ffm                                             # noqa: E402
+
+
+def _ffcell(uid, x, y, h, b=0, p=0, step=0.01):
+    return {"attributes": {"Unique_ID": uid, "Hazard_Index": h, "Building_Count_500_year": b, "Population_Total_500_year": p},
+            "geometry": {"rings": [[[x + step, y], [x, y], [x, y + step], [x + step, y + step], [x + step, y]]]}}
+
+
+_ffox, _ffoy, _ffids, _ffcells = _bff.lattice([_ffcell("kerr_1", -99.139785, 30.041276, 0.5752, 112, 1450),
+                                               _ffcell("kerr_2", -99.129785, 30.041276, 0.4401),
+                                               _ffcell("guad_9", -99.129785, 30.041276, 0.4401)])
+check((_ffox, _ffoy) == (0.000215, 0.001276) and _ffids == {"kerr_1": (-9914, 3004), "kerr_2": (-9913, 3004), "guad_9": (-9913, 3004)}
+      and _ffcells == {(-9914, 3004): [0.5752, 112, 1450], (-9913, 3004): [0.4401, 0, 0]},
+      "the grid's lattice is the first cell's; a location two subbasins share is kept once when their values agree")
+for _ffbad in ([_ffcell("a", -99.139785, 30.041276, 0.5), _ffcell("b", -99.134785, 30.041276, 0.5)],
+               [_ffcell("a", -99.139785, 30.041276, 0.5), _ffcell("b", -99.129785, 30.041276, 0.5, step=0.02)],
+               [_ffcell("a", -99.139785, 30.041276, 0.5), _ffcell("b", -99.139785, 30.041276, 0.6)],
+               [_ffcell("a", -99.139785, 30.041276, 0.5), _ffcell("a", -99.129785, 30.041276, 0.5)],
+               [_ffcell("a", -99.139785, 30.041276, None)]):
+    try:
+        _bff.lattice(_ffbad)
+        check(False, "a cell off the lattice, not a 0.01° square, a shared location that disagrees, a repeated id or a "
+                     "missing index must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a cell off the lattice, a cell not a 0.01° square, a shared location that disagrees, a repeated id or a "
+            "missing index stops it")
+_ffat, _ffco = _bff.pieces([{"FFRA_Grid": "kerr_1", "Visualization": "Contains a Camp, Campground, and or RV Park", "County_Name": "Kerr", "n": 2},
+                            {"FFRA_Grid": "kerr_1", "Visualization": "Moderate to High and Contains Buildings", "County_Name": "Kerr", "n": 3},
+                            {"FFRA_Grid": "kerr_2", "Visualization": "Contains a Park", "County_Name": "Kerr", "n": 1}], _ffids)
+check(_ffat == {(-9914, 3004): [3, 0, 2], (-9913, 3004): [0, 1, 0]}
+      and _ffco == {"Kerr": {"pieces": {"buildings": 3, "park": 1, "camp": 2}, "cells": 2}},
+      "the server's counts by cell, class and county land on the grid's cells and add up by county")
+for _ffbad2 in ([{"FFRA_Grid": "kerr_1", "Visualization": "Contains a School", "County_Name": "Kerr", "n": 1}],
+                [{"FFRA_Grid": "kerr_7", "Visualization": "Contains a Park", "County_Name": "Kerr", "n": 1}]):
+    try:
+        _bff.pieces(_ffbad2, _ffids)
+        check(False, "a class not read here or a cell the grid does not hold must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a class not read here or a piece naming a cell the grid does not hold stops it")
+_FFT = tempfile.mkdtemp()
+with open(os.path.join(_FFT, "flash_flood_risk.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"read_at": "2026-11-06T15:00:00Z"}, "grid": {"step": 0.01, "x0": 0.000215, "y0": 0.001276},
+               "cells": {"-9914,3004": [0.5752, 112, 1450, 3, 0, 2], "-9913,3004": [0.524996, 0, 0, 0, 0, 0],
+                         "-9912,3004": [0.55, 1, 1, 0, 0, 0]}}, fh)
+_ff_store = _ffm.STORE
+_ffm.STORE = os.path.join(_FFT, "flash_flood_risk.json")
+_ffm.reload()
+_ff1 = _slg.LINES["flash_flood_risk"]({"location.lat": 30.045, "location.lon": -99.135})
+check(_ff1 == ("flash flood risk: the parcel's 1 km cell scores 0.575 on TWDB's Flash Flood Hazard Index, TWDB's high class "
+               "(0.55 and up), and holds part of TWDB's provisional Flash Flood Risk Area, in the 0.2 percent (500-year) "
+               "floodplain: 3 pieces with buildings at moderate to high hazard, 2 pieces with a camp, campground or RV park; "
+               "TWDB counts 112 buildings and an estimated 1,450 people in the cell's 500-year floodplain (TWDB's Senate "
+               "Bill 3 provisional Flash Flood Risk Area map, read 2026-11-06) — a provisional 1 km screening of where "
+               "outdoor warning sirens may be warranted in the 30 counties of the July 2025 disaster declaration, which "
+               "TWDB says is not for site-specific or parcel-level determinations and whose absence is not absence of "
+               "risk; a required siren is the city's or the county's to install (Water Code §16.502(c)), not the "
+               "landowner's"),
+      f"a high cell with risk-area pieces: the index and its class, the kinds, the exposure TWDB counts, and what the map is: {_ff1}")
+_ff2 = _slg.LINES["flash_flood_risk"]({"location.lat": 30.045, "location.lon": -99.125})
+_ff3 = _slg.LINES["flash_flood_risk"]({"location.lat": 30.045, "location.lon": -99.115})
+check(_ff2.startswith("flash flood risk: the parcel's 1 km cell scores 0.524 on TWDB's Flash Flood Hazard Index, TWDB's low "
+                      "class (below 0.525), and holds no part of TWDB's provisional Flash Flood Risk Area; TWDB counts no "
+                      "building in the cell's 500-year floodplain")
+      and "scores 0.550 on TWDB's Flash Flood Hazard Index, TWDB's high class (0.55 and up)" in _ff3
+      and "1 building and an estimated 1 person" in _ff3,
+      "an index just under 0.525 reads 0.524 and low, never rounded up into the medium class; 0.55 is high")
+check(_slg.LINES["flash_flood_risk"]({"location.lat": 29.7604, "location.lon": -95.3698}) is None
+      and _slg.LINES["flash_flood_risk"]({}) is None,
+      "outside the grid, or without coordinates, no line")
+_ffm.STORE = _ff_store
+_ffm.reload()
+if os.path.exists(_ffm.STORE):
+    _ffd = json.load(open(_ffm.STORE, encoding="utf-8"))
+    _ffk = _ffm.cell(30.0436, -99.1409)
+    check(_ffd["meta"]["grid_cells"] >= 83000 and len(_ffd["counties"]) == 30 and _ffd["meta"]["pieces"] > 0
+          and sum(v[3] + v[4] + v[5] for v in _ffd["cells"].values()) == _ffd["meta"]["pieces"]
+          and _ffk is not None and _ffm.cell(29.7604, -95.3698) is None,
+          f"the committed store holds TWDB's grid for SB 3's 30 counties, its pieces add up to the layer's count, Kerrville "
+          f"has a cell and Houston none ({_ffd['meta']['grid_cells']:,} cells, {_ffd['meta']['pieces']:,} pieces)")
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402

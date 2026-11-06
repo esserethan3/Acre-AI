@@ -1122,6 +1122,13 @@ stores:
     basis_note: "read off the workbook's Read Me sheet and the file's Last-Modified on 2026-11-05"
     recheck_days: 45
     builder: "python3 platform/bulk/build_flood_funding.py"
+  flash_flood_risk.json:
+    source: "TWDB — Senate Bill 3 provisional Flash Flood Risk Area map: the 1 km Flash Flood Hazard Analysis Grid and the provisional Flash Flood Hazard Areas (2024 Flood Quilt), for the 30 counties of the July 2025 disaster declaration"
+    source_cadence: "provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date"
+    basis: observed
+    basis_note: "the service's two layers and the User Guide read on 2026-11-06"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_flash_flood_risk.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

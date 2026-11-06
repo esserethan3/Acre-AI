@@ -33,6 +33,7 @@ import flood_events                                                        # noq
 import nfip_communities                                                    # noqa: E402
 import flood_plan                                                          # noqa: E402
 import flood_funding                                                       # noqa: E402
+import flashflood                                                          # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
@@ -2512,6 +2513,22 @@ def flood_plan_line(r: dict) -> str | None:
             f"{body} — the plans' recommendations and estimated costs, not funded or built works" + (f"; {ff}" if ff else ""))
 
 
+def flash_flood_risk_line(r: dict) -> str | None:
+    """TWDB's Senate Bill 3 flash flood screening at the parcel's 1 km cell (flashflood.py over
+    data/water/flash_flood_risk.json, read at render time from location.lat and location.lon): the cell's Flash Flood
+    Hazard Index and TWDB's class for it, whether the cell holds part of TWDB's provisional Flash Flood Risk Area and of
+    which kinds (buildings at moderate to high hazard, a park, a camp, campground or RV park, in the 0.2 percent annual
+    chance floodplain), and the buildings and population TWDB counts in the cell's 500-year floodplain. A provisional
+    1 km screening of where outdoor warning sirens may be warranted in the 30 counties of the July 2025 disaster
+    declaration: TWDB says not for site-specific or parcel-level determinations, and absence is not absence of risk; a
+    required siren is the city's or the county's to install. Silent outside the grid and without the store."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    c = flashflood.cell(lat, lon)
+    return flashflood.describe(c) if c else None
+
+
 def impaired_line(r: dict) -> str | None:
     """The nearest water body TCEQ's current Integrated Report lists as
     impaired (impaired.py, read at render time from location.lat,
@@ -3969,6 +3986,7 @@ LINES = {
     "nfip_community": nfip_community_line,
     "coastal_barrier": coastal_barrier_line,
     "flood_plan": flood_plan_line,
+    "flash_flood_risk": flash_flood_risk_line,
     "rainfall": rainfall_line,
     "springs": springs_line,
     "watershed": watershed_line,

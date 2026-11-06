@@ -655,6 +655,43 @@ TWDB's all-programs workbook behind its Financial Assistance Project Details das
 SWIFT, the state revolving funds, EDAP and the rest) was read too and is not built: it names the authority and no county,
 so placing it needs the provider links, not a county field.
 
+## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
+
+`build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash
+Flood Hazard Analysis Grid, 83,551 cells of 0.01° (about 1 km) at 83,509 locations (a location
+two subbasins' grids share is kept once, their values agreeing), and the provisional Flash Flood Hazard Areas drawn from
+the 2024 Flood Quilt. The 12,149 pieces TWDB includes in the risk area (9,800 with buildings at
+moderate to high hazard, 1,833 over a park, 516 with a camp, campground or RV park) are counted on
+the server by cell, class and county; they fall in 6,994 cells across the 30 counties. By TWDB's
+classes, 63,421 locations are low, 11,274 medium and 8,814 high. The floodplain pieces TWDB
+leaves out of the risk area are not read.
+
+What the law says. Senate Bill 3 (89th Legislature, 2nd called session) added Water Code §§ 16.501–16.502. A "flash
+flood-prone area" is an area in the governor's disaster declaration for the July 2025 Hill Country floods. TWDB "shall
+identify each area in a flash flood-prone area that: (1) has a history of consistent or severe flooding; and (2) ...
+warrants the installation, maintenance, and operation of one or more outdoor warning sirens". Inside a city the city,
+and in a county's unincorporated area the county, "shall install, maintain, and operate" the siren. TWDB's
+identification "is final and binding", and TWDB "may not approve financial assistance, other than financial assistance
+for an outdoor warning siren, ... for a county or municipality until the county or municipality certifies to the board
+that it is in compliance".
+
+What the map is. TWDB's User Guide (version 2.0, effective October 2026): the Flash Flood Hazard Index combines 13
+weighted factors at 1 km, low below 0.525, medium from 0.525 and high from 0.55, the classes set against Base Level
+Engineering depth and velocity in 22 watersheds. The risk area is where an index of at least 0.525 meets exposure in the
+0.2 percent annual chance floodplain: within 500 m of a camp, campground or RV park, over a park, over a building, or a
+building within 500 m of a NOAA flash flood record, with waterbodies excluded. It is provisional: counties may request
+revisions and Siren Not Warranted determinations before TWDB finalizes it.
+
+The `flash_flood_risk` line reads the parcel's cell at render time. At Hunt, in Kerr County, it reads: "flash flood risk: the parcel's 1 km cell scores 0.556 on TWDB's Flash Flood Hazard Index, TWDB's high class (0.55 and up), and holds part of TWDB's provisional Flash Flood Risk Area, in the 0.2 percent (500-year) floodplain: 2 pieces with a camp, campground or RV park; TWDB counts 55 buildings and an estimated 116 people in the cell's 500-year floodplain (TWDB's Senate Bill 3 provisional Flash Flood Risk Area map, read 2026-11-06) — a provisional 1 km screening of where outdoor warning sirens may be warranted in the 30 counties of the July 2025 disaster declaration, which TWDB says is not for site-specific or parcel-level determinations and whose absence is not absence of risk; a required siren is the city's or the county's to install (Water Code §16.502(c)), not the landowner's". The
+index is cut, not rounded, to three decimals, so an index just under 0.525 never reads as the medium class. Outside the
+grid it says nothing. No score reads it.
+
+What it is not, in TWDB's words: "not intended for site-specific or parcel-level determinations"; "This product should
+not be used for regulatory determinations"; "Absence from the mapped areas should not be interpreted as absence of
+risk". It is not a FEMA flood zone (the floodzones line gives that) and not a forecast. The store is declared in
+`freshness.yaml` (rechecked every 30 days while the map is provisional), counted in the county coverage, and in the gap
+inventory as not applicable outside the 30 counties.
+
 ## Coastal Barrier Resources System (USFWS) — the unit, its type and its dates (added 2026-11-06)
 
 `build_cbrs.py` reads the CBRS Mapper's map service (USFWS's data, served by USGS) for Texas, the units whose numbers

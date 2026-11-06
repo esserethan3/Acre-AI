@@ -2406,10 +2406,11 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     replies in new threads), as metadata first, then every new message in full. No new bounce.
   - *Culberson County GCD* (`frac24` n=17, `clarification`): an acknowledgement promising an itemized estimate, then a
     question, "Can you please verify who you are with or that this is not an AI Bot." A reply is drafted for Ethan in
-    its thread, saying the request is his and that an AI assistant helps prepare it; who he is with is his to add.
+    its thread, saying the request is Ethan's and that an AI assistant helps prepare it; the organization is Ethan's to
+    add.
   - *Neches and Trinity Valleys GCD* (`frac24` n=26, now `records`): "For #3, please refer to our District Rules
-    adopted October 19, 2026". The rules read on 10-29 were the July 2024 amendment, so the October 2026 rules are to be
-    read for its block ("Still to do").
+    adopted October 19, 2026". The rules read on 10-29 were the July 2024 amendment; the October 2026 rules were read
+    for its entry and block on 2026-11-05 ("Neches and Trinity Valleys GCD's rules of 15 October 2026", below).
   - *South Plains UWCD* (`frac24` n=31, `no_records`): "We do not maintain a permit list with permitted volumes and/or
     reported production." With its answer of 11-03 the request is complete.
   - *San Patricio County GCD* (`registers` n=46, `records`): its permitted wells and the approximate use by the
@@ -2435,6 +2436,36 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *Nothing is imported yet.* The four saved files are hashed in `reply_attachments.csv` and held in the git-ignored
     `replies/`. No rules file changed, so no golden row moved. The request queue is regenerated from the logs: of the 33
     frac-water and oil-set requests 13 are answered, and of the 36 register letters 7 are answered and one acknowledged.
+- *The check-in of 2026-11-06:* five messages came between 17:20 UTC on 11-05 and 17:48 on 11-06, one on a request of
+  10-31 and four on the letters of 11-04. Nothing was sent; two answers are drafted for Ethan.
+  - *How the mail was read:* each request thread by its Gmail id (the 34 of 10-31, the 36 of 11-04 and the three
+    replies in new threads), as metadata first, then every new message in full, and then the mail since 11-05 for a
+    reply from an office in a new thread (none came).
+  - *Colorado County GCD* (`frac24` n=15, now `partial; clarification`): asks in writing whether the request wants "the
+    most recent five years or for the years the District has them", as the reply of 11-04 put it, since the answer
+    changes the time and the cost. It points to its published fee schedule; for open records the District's fees page
+    (read 2026-11-06) gives $0.10 a page, $25 an hour to locate, compile and reproduce, billed in quarter hours, and
+    postage at cost. It asked for an answer before noon Central the same day. The answer drafted in its thread: the
+    most recent five reporting years, as the request asked, any charge under the schedule accepted.
+  - *Mesquite GCD* (`registers` n=64, `clarification`): asks what the information will be used for, or the specific
+    scope wanted, saying an answer is voluntary and will not change its response. A two-sentence answer is drafted in
+    its thread.
+  - *Blanco-Pedernales GCD* (n=51) and *Presidio County UWCD* (n=44): acknowledged. Presidio's office begins next week
+    and will send an itemized estimate if the charges are to exceed $40.
+  - *Hudspeth County UWCD No. 1* (n=56): no reply, and not yet a bounce. Gmail's delay notice of 11-05, 19:09 UTC,
+    says the receiving host for `dellcity.com` refused connections, and it retries until 11-07, 18:20 UTC. The
+    District's own contact page (`hcuwcd1.org`, read 2026-11-06) gives a second address, on its own domain, now in
+    the log; it is for Ethan, and nothing goes to it unless the delivery fails for good and he says so. The same site
+    lists the District's permitted wells with a well-location download (`wells.hcuwcd1.org`), naming each well's
+    holder. Only its first page was read, and nothing of it is kept; a plan round decides whether its counts become a
+    store.
+  - *Real-Edwards C&RD* (n=45): its thread counts a second message that the Gmail tools cannot read (it is not in the
+    inbox, sent mail, drafts or trash as they see them). It may be in Spam; that is Ethan's to look at.
+  - *Nothing is imported.* No file came. San Patricio County GCD's first sheet (Water_Used.xlsx) is still not saved:
+    the tools return that message's raw form inline rather than to a file, so it stays in Gmail. The request queue is
+    regenerated from the logs: of the 33 frac-water and oil-set requests 13 are answered, and of the 36 register
+    letters 8 are answered and three acknowledged. Regenerating it also rewrote Neches and Trinity Valleys GCD's
+    letter file to cite the rules read on 11-05; the copy as sent, under `sent/2026-10-31/`, is unchanged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2512,6 +2543,14 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   the first built since round 10's read time reached `main`. No other slot falls between 11:47 on 11-04 and 11:47 on
   11-05. The tests workflow's nightly run, due at 09:23, started at 17:29. `water_freshness.py --check --as-of
   2026-11-12` finds nothing STALE; four stores fall due within the week.
+- *2026-11-06:* GitHub ran 11-05's 11:17 earthquake slot late, at 18:45 UTC (run 43, 7 h 28 min late, after the
+  check-in's run 42), which updated #8. The 11:17 earthquake slot of 11-06 had no run when the check-in looked
+  (17:48); the check-in dispatched it on `main` as run 44 (id 42265395842), 17:51 to 17:53 on `0cafd0a4`, which
+  updated #8. GitHub then ran the slot itself at 17:59 (run 45, 6 h 42 min late), which updated #8 again. No other
+  slot falls between 11:47 on 11-05 and 11:47 on 11-06: Friday's 13:07 conditions slot is tomorrow's to look at. The
+  tests workflow's nightly run, due at 09:23, started at 16:49. `water_freshness.py --check --as-of 2026-11-13` finds
+  nothing STALE: drought, the reservoirs and the two gauge-conditions stores fall due, and Friday's conditions run
+  refreshes them.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3375,6 +3414,13 @@ record cites by hash is on `main`.
   was written. The push was chained to the run without reading its exit status. Coverage, gaps and freshness were
   rebuilt in that order (`ac524776`, a second pass changing nothing), and `checks.sh` passed in full before the next
   push. Nothing reached `main` in between.
+- *2026-11-05, #40:* the pull request took the flood stores and the check-in of 2026-11-05 into `main`: seven
+  commits, ending at `d3f065b1`. Its smoke job, tests run 3231 (id 42088633649), passed every step from 18:53 to 18:57
+  UTC, the golden check and Pyright among them. #40 merged with a merge commit, `0cafd0a4`, at 19:00 UTC, and the
+  session's branch restarted from it. The push that merged it ran the full job on `main`, run 3232 (id 42089780308),
+  which passed every suite and Pyright (19:00 to 19:18 UTC).
+- *2026-11-06:* the nightly run (run 3233, id 42255997702) started at 16:49, 7 h 26 min late, and passed every suite
+  and Pyright (16:49 to 17:03), on `0cafd0a4`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -3899,6 +3945,46 @@ pull request (step 87, above). #38 merged with a merge commit, `938aad36`, at 18
 restarted from it. The push that merged it ran the full job on `main`, run 3229, which passed every suite and
 Pyright (18:48 to 19:04 UTC).
 
+## Neches and Trinity Valleys GCD's rules of 15 October 2026 (read 2026-11-05)
+
+The District's office answered the records request's third part (records on frac-supply wells) on 2026-11-04 by
+pointing to its new rules. They were read on 2026-11-05 from the District's rules page: "District Rules (as of October
+15, 2026)", 99 pages (`District_Rules__as_of_October_15__2026_.pdf`, sha256 `6134c7b2…62c4`), with Resolution and Order
+2026-001 (sha256 `2e81aa3e…9aea`) and the District's notice of 2026-10-16: "The Board adopted new District Rules as of
+October 15, 2026 … The moratorium (Board Resolution 2026-1) has expired." The rules give themselves 15 October and the
+office's e-mail says 19 October; the entry is recorded at 15 October.
+
+- *The entry* in `district_rules.yaml` is re-encoded from them. The permit line is the statutory 25,000 gallons a day
+  on ten acres or more, and 10,000 under ten with the spacing condition, where the 2024 rules had 36,000 with no tract
+  condition. A new limited production permit lets a well on ten acres or more take 9,125,000 gallons a year (28.0
+  acre-feet, 25,000 gallons a day for a year) on its registration, metered, reported and charged. Permits issued before
+  15 October become Historic, and a cut to hold a desired future condition falls on the newer permits first. The
+  production fee is set by Board resolution, no longer $0.03 in the rules, and from 2027 it is charged on the
+  authorized amount rather than the metered one. Spacing scales with capacity: the greater of 50 feet or 1 foot per gpm
+  to the property line, 2 feet per gpm to a well in the same aquifer. The voluntary-subdivision clause is gone, the
+  moratorium of May 2026 has expired, and a drought chapter is new. The tests that pinned the 2024 figures are
+  replaced by tests of these.
+- *Its oilfield block* is read from the same document: the rig-supply well exempt on conditions (§ 5.401(a)(2), with
+  three business days' notice of drilling under § 6.212), registration required, metering and reports for a well under
+  an operating or a limited production permit, an exportation permit outside the cases § 5.301(b) excepts, and no
+  short-term permit beyond the emergency authorization of § 5.601. Frac water stays SILENT, and water used in producing
+  an oil or gas well is now SILENT too: the 2024 rules' "certain wells for hydrocarbon production" is gone. The office's
+  answer of 11-04 is quoted after the rules in the clause (`responses:`).
+- *Two other entries cited it:* Bee GCD's (the districts with a permit line above 25,000 are now Hemphill and Bee) and
+  Glasscock GCD's (the voluntary-subdivision clause). Both are corrected.
+- *How the change went unseen:* `source_check.py rulebooks` found the 2024 file unchanged (`same` in
+  `source_checks.json`), because it still answers at its old address; the new rules came under a new file name. Only
+  the office's reply showed them. The check hashes the file a block was read from and does not list the documents a
+  district's rules page links, which is where the new file appeared.
+- *Not changed here:* the rules crawler's stores (`district_rule_docs.json`, `district_rule_passages.json`,
+  `district_oilfield_passages.json`) still hold the 2024 document and the June 2026 draft, so `district_fees.json` still
+  reads $0.03 per 1,000 gallons from the 2024 rules, and `build_district_fees.py`'s hand-read note and its test name
+  that document. They move with the crawler's next run, which needs the hand-read note rewritten from the new rules.
+  Henderson County's record in `county_rules.yaml` still carries the 2024 rules, the June draft and the gate
+  `NTVGCD_NONEXEMPT_MORATORIUM` (IN_FLUX, read 2026-09-04): the moratorium has ended, and the adopted small-tract
+  exemption (10,000 gallons a day under ten acres) is not the 1,500 that record gives for the draft. That record feeds
+  the scoring and is for the county-rules pass.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -3941,11 +4027,19 @@ Pyright (18:48 to 19:04 UTC).
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
-  and who he is with: a reply is drafted in its thread, and who he is with is his to add. Red River GCD's open records
-  form, to fill in and return (saved in `replies/registers_66/`). Upper Trinity GCD asks for a phone call. (Step 55,
-  above.)
-- **To read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules adopted 2026-10-19,
-  for its oilfield block; and San Patricio County GCD's first sheet (Water_Used.xlsx), to save and hash.
+  and which organization Ethan is with: a reply is drafted in its thread, and the organization is Ethan's to add. Red
+  River GCD's open records form, to fill in and return (saved in `replies/registers_66/`). Upper Trinity GCD asks for
+  a phone call. (Step 55, above.)
+- **For Ethan from the check-in of 2026-11-06:** Colorado County GCD's question, the last five years or only the years
+  it has sheets for, which it wanted answered before noon Central on 11-06: a reply is drafted in its thread (five
+  years, any charge under its schedule accepted). Mesquite GCD's voluntary question on what the records are for: a
+  reply is drafted. Hudspeth County UWCD No. 1's delivery is delayed, and the District's second address waits for his
+  word. Real-Edwards C&RD's thread holds a message the tools cannot read, perhaps in Spam. (Step 55, above.)
+- **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
+  wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
+  2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
+  crawler's next run, and Henderson County's `county_rules.yaml` record, in the county-rules pass. **Still to read:**
+  San Patricio County GCD's first sheet (Water_Used.xlsx), to save and hash.
 - **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):
   - the 36 permit-register letters, now in `records_requests/water/sent/2026-11-04/`, every reply due 2026-11-19, so
     their follow-ups are drafted from 2026-11-20;

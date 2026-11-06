@@ -1,0 +1,36 @@
+{
+ "source": "USEPA national Sole Source Aquifer layer as EPA's NEPAssist map service serves it \u2014 the designations in Texas (Edwards Aquifer I and II); public domain (U.S. Government work)",
+ "layer": "https://geopub.epa.gov/ArcGIS/rest/services/NEPAssist/Water/MapServer/6",
+ "bbox": "-106.65,25.83,-93.50,36.51",
+ "pages": [
+  "https://www.epa.gov/dwssa/overview-drinking-water-sole-source-aquifer-program",
+  "https://www.epa.gov/dwssa/sole-source-aquifer-project-review",
+  "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-149/subpart-B",
+  "https://edg.epa.gov/EPADataCommons/public/OW/Archive/ssa_national_Metadata%20Description.htm"
+ ],
+ "simplified_m": 0.5,
+ "fields": {
+  "SSA_ID": "EPA's identifier for the polygon (EPA: there are no official IDs for the SSAs)",
+  "AQUIFER": "the designation",
+  "ZONE": "the designation's mapped zone",
+  "FR": "the Federal Register notice of the designation"
+ },
+ "polygons": {
+  "Edwards Aquifer I (San Antonio Area) \u2014 Streamflow Source Area": "40 FR 58344 (1975)",
+  "Edwards Aquifer II (Austin Area) \u2014 Streamflow Source Zone": "53 FR 20897 (1988)",
+  "Edwards Aquifer II (Austin Area) \u2014 Recharge Zone": "53 FR 20897 (1988)",
+  "Edwards Aquifer II (Austin Area) \u2014 Artesian Zone": "53 FR 20897 (1988)",
+  "Edwards Aquifer I (San Antonio Area) \u2014 Recharge Zone": "40 FR 58344 (1975)"
+ },
+ "left_out": [
+  "Arbuckle-Simpson Aquifer SSA - Recharge Zone",
+  "Arbuckle-Simpson Aquifer SSA - Streamflow Source Area",
+  "Chicot Aquifer System SSA",
+  "Espanola Basin Aquifer System SSA"
+ ],
+ "positional_accuracy": "EPA's 2009 metadata for the national layer: positional accuracy varies for individual features, and actual horizontal positional accuracy is unknown",
+ "use_constraints": "none stated (EPA's metadata: Access_Constraints: None. Use_Constraints: None.)",
+ "note": "an area where EPA reviews projects that receive federal financial assistance; not TCEQ's Edwards rules, not a permit and not a finding about the water under a parcel",
+ "retrieved": "2026-11-06",
+ "features": 5
+}

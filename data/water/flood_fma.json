@@ -1,0 +1,1214 @@
+{
+"meta":{
+"source":"TWDB \u2014 FEMA Flood Mitigation Assistance projects, 2015-2022 applications (TWDB's grants map service)",
+"layer":"https://gis1.twdb.texas.gov/server/rest/services/WSC-FSCA-Grants/TWDB_FMA_Projects/MapServer/0",
+"page":"https://www.twdb.texas.gov/financial/programs/FMA/index.asp",
+"read_at":"2026-11-06T16:15:07Z",
+"projects":102,
+"counties":25,
+"by_type":{
+"Elevation":39,
+"Acquisition":27,
+"Drainage":19,
+"Planning":17
+},
+"by_status":{
+"Complete":12,
+"In Progress":46,
+"Application Under Review":44
+},
+"fiscal_years":[
+2015,
+2022
+],
+"federal":451155882.8,
+"total":526080457.71,
+"structures":129407,
+"placement":"the county holding the point TWDB maps for the project (a community-level point), by its geometry"
+},
+"columns":[
+"project",
+"applicant",
+"type",
+"fy",
+"structures",
+"status",
+"federal",
+"local",
+"total"
+],
+"counties":{
+"48039":[
+[
+"Brazoria Drainage District Number Four Hickory Slough Channel Improvements Localized Flood Risk Reductions Project FMA 2022",
+"Brazoria Drainage District No 4",
+"Drainage",
+2022,
+1668,
+"Application Under Review",
+29261763.0,
+9753921.0,
+39015684.0
+],
+[
+"Brazoria Draining District 4: Cannon Ditch Channel Localized Flood Risk Reductions Project Flood Control",
+"Brazoria Drainage District No 4",
+"Drainage",
+2022,
+430,
+"Application Under Review",
+21602443.5,
+7200814.5,
+28803258.0
+],
+[
+"Brazoria Drainage District 4 Cowart Creek Channel Modifications Localized Flood Risk Reductions Project Flood Control",
+"Brazoria Drainage District No 4",
+"Drainage",
+2022,
+465,
+"Application Under Review",
+19678460.25,
+6559486.75,
+26237947.0
+],
+[
+"Mykawa Cherry Drainage Project",
+"Brazoria Drainage District 4",
+"Drainage",
+2016,
+616,
+"In Progress",
+5093018.52,
+1697673.0,
+6790691.52
+],
+[
+"City of Pearland Flood Mitigation Assistance",
+"City of Pearland",
+"Elevation",
+2019,
+5,
+"In Progress",
+1073790.0,
+0.0,
+1073790.0
+],
+[
+"City of Pearland Hazard Mitigation Plan",
+"City of Pearland",
+"Elevation",
+2020,
+2,
+"In Progress",
+499760.0,
+0.0,
+499760.0
+]
+],
+"48041":[
+[
+"City of Bryan Stormwater Master Plan Project Scoping",
+"City of Bryan",
+"Planning",
+2022,
+null,
+"Application Under Review",
+585000.0,
+65000.0,
+650000.0
+]
+],
+"48061":[
+[
+"Cameron County Drainage District 3 / San Benito Drainage Master Plan - Project Scoping",
+"Cameron County Drainage District No. 3",
+"Planning",
+2022,
+null,
+"Application Under Review",
+367254.0,
+40806.0,
+408060.0
+]
+],
+"48091":[
+[
+"City of New Braunfels",
+"City of New Braunfels",
+"Acquisition",
+2016,
+3,
+"Complete",
+1038834.68,
+39381.16,
+1078215.84
+]
+],
+"48121":[
+[
+"City of Corinth Community Flood Mitigation Project",
+"City of Corinth",
+"Drainage",
+2019,
+100,
+"In Progress",
+2907633.14,
+969211.06,
+3876844.2
+],
+[
+"City of Lewisville Acquisition and Demolition",
+"City of Lewisville",
+"Acquisition",
+2015,
+9,
+"Complete",
+1046284.96,
+147593.84,
+1193878.8
+]
+],
+"48161":[
+[
+"City of Teague",
+"City of Teague",
+"Elevation",
+2017,
+1,
+"Complete",
+386067.31,
+42896.37,
+428963.68
+]
+],
+"48167":[
+[
+"Galveston County Elevations",
+"Galveston County",
+"Elevation",
+2015,
+39,
+"In Progress",
+8275496.19,
+0.0,
+8275496.19
+],
+[
+"Galveston County FMA Elevations",
+"Galveston County",
+"Elevation",
+2019,
+40,
+"In Progress",
+6606442.26,
+148100.64,
+6754542.9
+],
+[
+"City of Friendswood Buyout Plan",
+"City of Friendswood",
+"Acquisition",
+2018,
+4,
+"In Progress",
+2282567.0,
+0.0,
+2282567.0
+],
+[
+"The Strand Flood Study and Mitigation Study",
+"City of Galveston",
+"Planning",
+2019,
+200,
+"In Progress",
+146250.0,
+48750.0,
+195000.0
+],
+[
+"Friendswood Capability and Capacity Building Project Scoping for Flood Mitigation Projects",
+"Friendswood, City of",
+"Planning",
+2022,
+null,
+"Application Under Review",
+158256.0,
+17584.0,
+175840.0
+]
+],
+"48181":[
+[
+"City of Sherman Acquisition and Demolition",
+"City of Sherman",
+"Acquisition",
+2015,
+9,
+"Complete",
+650083.6,
+65728.49,
+715812.09
+]
+],
+"48183":[
+[
+"City of Longview",
+"City of Longview",
+"Elevation",
+2017,
+1,
+"In Progress",
+297536.3,
+20610.7,
+318147.0
+],
+[
+"City of Longview",
+"City of Longview",
+"Acquisition",
+2017,
+1,
+"In Progress",
+297536.3,
+20610.7,
+318147.0
+],
+[
+"City of Longview - Acquisition",
+"Longview, City of",
+"Acquisition",
+2022,
+1,
+"Application Under Review",
+165783.6,
+18420.4,
+184204.0
+]
+],
+"48187":[
+[
+"Guadalupe County Elevations",
+"Guadalupe County",
+"Elevation",
+2015,
+27,
+"Complete",
+6629963.87,
+797770.82,
+7427734.69
+]
+],
+"48199":[
+[
+"Localized Flood Risk Reduction Project - City of Silsbee - Hendricks Drainage Flood Control",
+"Silsbee, City of",
+"Drainage",
+2022,
+215,
+"Application Under Review",
+3075255.0,
+341695.0,
+3416950.0
+],
+[
+"Hardin County Acquisition",
+"Hardin County",
+"Acquisition",
+2017,
+12,
+"In Progress",
+2721501.96,
+0.0,
+2721501.96
+],
+[
+"Capability and Capacity Building - Project Scoping Jefferson County Drainage District 6 Pine Island",
+"Jefferson County Drainage District No. 6 (PIB)",
+"Planning",
+2022,
+1627,
+"Application Under Review",
+816613.8,
+226837.17,
+1043450.97
+],
+[
+"Localized Flood Risk Reduction Project for Timberlane Drainage - Flood Control",
+"Silsbee, City of",
+"Drainage",
+2022,
+205,
+"Application Under Review",
+641857.5,
+71317.5,
+713175.0
+],
+[
+"Hardin County Acquisition",
+"Hardin County",
+"Acquisition",
+2018,
+2,
+"In Progress",
+382567.78,
+0.0,
+382567.78
+]
+],
+"48201":[
+[
+"Harris County Flood Control District Buyout",
+"Harris County Flood Control District",
+"Acquisition",
+2020,
+61,
+"In Progress",
+14662361.31,
+2058366.38,
+16720727.69
+],
+[
+"Harris County - Acquisition of 49 Residential Properties",
+"Harris County Flood Control District",
+"Acquisition",
+2022,
+49,
+"Application Under Review",
+14850565.47,
+822484.1,
+15673049.57
+],
+[
+"City of Houston Elevation Project",
+"City of Houston",
+"Elevation",
+2015,
+42,
+"In Progress",
+14846975.92,
+426924.84,
+15273900.76
+],
+[
+"Harris County Flood Control District Severe Repetitive Loss Acquisition and Demo",
+"Harris County Flood Control District",
+"Acquisition",
+2016,
+89,
+"In Progress",
+13275226.78,
+1120311.3,
+14395538.08
+],
+[
+"City of Houston Elevations",
+"City of Houston",
+"Elevation",
+2016,
+40,
+"In Progress",
+12364111.5,
+556920.65,
+12921032.15
+],
+[
+"Harris County Precinct Four, Sherwood Oaks Flood Control Project",
+"Harris County",
+"Drainage",
+2022,
+700,
+"Application Under Review",
+8598833.0,
+2866277.67,
+11465110.67
+],
+[
+"City of Houston Mitigation Project",
+"City of Houston",
+"Elevation",
+2018,
+43,
+"In Progress",
+11147518.61,
+271694.99,
+11419213.6
+],
+[
+"Harris County Flood Control District Severe Repetitive Loss Buyout",
+"Harris County Flood Control District",
+"Acquisition",
+2017,
+51,
+"In Progress",
+10487076.34,
+416537.0,
+10903613.34
+],
+[
+"City of Houston Elevation Mitigation Project",
+"City of Houston",
+"Elevation",
+2019,
+29,
+"In Progress",
+7451910.25,
+298848.95,
+7750759.2
+],
+[
+"City of Houston Elevation Mitigation Project No. 3",
+"City of Houston",
+"Elevation",
+2019,
+26,
+"In Progress",
+7208149.93,
+248444.57,
+7456594.5
+],
+[
+"City of Houston Elevation Mitigation Project No. 2",
+"City of Houston",
+"Elevation",
+2019,
+36,
+"In Progress",
+5582171.94,
+646671.64,
+6228843.58
+],
+[
+"City of Nassau Bay",
+"City of Nassau Bay",
+"Elevation",
+2016,
+19,
+"Complete",
+4965129.6,
+887951.4,
+5853081.0
+],
+[
+"Nassau Bay - Elevation of 19 Residential Properties",
+"Nassau Bay, City of",
+"Elevation",
+2022,
+18,
+"Application Under Review",
+4952476.02,
+867323.98,
+5819800.0
+],
+[
+"Houston Hazard Mitigation Plan - Elevations",
+"City of Houston",
+"Elevation",
+2021,
+27,
+"Application Under Review",
+5122958.47,
+317300.01,
+5440258.48
+],
+[
+"City of Houston Mitigation Plan No. 2",
+"City of Houston",
+"Elevation",
+2018,
+38,
+"In Progress",
+5015377.35,
+339969.44,
+5355346.79
+],
+[
+"City of Jersey Village Elevations",
+"City of Jersey Village",
+"Elevation",
+2020,
+16,
+"In Progress",
+4536131.0,
+391639.0,
+4927770.0
+],
+[
+"Jersey Village Application Number Two - Elevation of 14 Homes",
+"Jersey Village, City of",
+"Elevation",
+2022,
+14,
+"Application Under Review",
+4639809.03,
+185101.97,
+4824911.0
+],
+[
+"Jersey Village Application Number One - Elevation of 14 Homes",
+"Jersey Village, City of",
+"Elevation",
+2022,
+14,
+"Application Under Review",
+4427150.0,
+237349.0,
+4664499.0
+],
+[
+"City of Houston Project Number Two - Elevation of 24 Flood Vulnerable Properties",
+"Houston, City of",
+"Elevation",
+2022,
+24,
+"Application Under Review",
+3696320.97,
+302580.82,
+3998901.79
+],
+[
+"City of Nassau Bay FMA Home Elevations",
+"City of Nassau Bay",
+"Elevation",
+2018,
+9,
+"In Progress",
+3653828.5,
+299161.5,
+3952990.0
+],
+[
+"Harris County All Hazard Mitigation Plan - Motel Buyout",
+"Harris County",
+"Acquisition",
+2020,
+3,
+"In Progress",
+3760150.0,
+0.0,
+3760150.0
+],
+[
+"City of Jersey Village Elevation Project",
+"City of Jersey Village",
+"Elevation",
+2017,
+18,
+"In Progress",
+3355447.63,
+276499.37,
+3631947.0
+],
+[
+"City of Nassau Bay Elevations",
+"City of Nassau Bay",
+"Elevation",
+2017,
+9,
+"In Progress",
+3118641.0,
+71619.0,
+3190260.0
+],
+[
+"Taylor Lake Village Elevation Project",
+"City of Taylor Lake Village",
+"Elevation",
+2020,
+9,
+"In Progress",
+2752920.69,
+24898.32,
+2777819.01
+],
+[
+"City of Nassau Bay Home Elevations",
+"City of Nassau Bay",
+"Elevation",
+2019,
+7,
+"In Progress",
+1785202.5,
+171643.5,
+1956846.0
+],
+[
+"City of Houston Project Number One - Elevation of Seven Flood Vulnerable Properties",
+"Houston, City of",
+"Elevation",
+2022,
+7,
+"Application Under Review",
+1837487.29,
+0.0,
+1837487.29
+],
+[
+"City of Houston Elevation Project Plan",
+"City of Houston",
+"Elevation",
+2020,
+5,
+"In Progress",
+1456947.39,
+0.0,
+1456947.39
+],
+[
+"City of Nassau Bay Property Acquisition",
+"City of Nassau Bay",
+"Acquisition",
+2017,
+6,
+"In Progress",
+1392247.2,
+0.0,
+1392247.2
+],
+[
+"City of Houston Acquisition Project",
+"City of Houston",
+"Acquisition",
+2018,
+5,
+"In Progress",
+1246648.3,
+0.0,
+1246648.3
+],
+[
+"City of Jersey Village Elevations",
+"City of Jersey Village",
+"Elevation",
+2018,
+4,
+"In Progress",
+782000.0,
+96047.0,
+878047.0
+],
+[
+"City of Baytown - Elevation",
+"Baytown, City of",
+"Elevation",
+2022,
+2,
+"Application Under Review",
+749700.0,
+0.0,
+749700.0
+],
+[
+"City of Jersey Village Advance Assistance",
+"City of Jersey Village",
+"Planning",
+2018,
+205,
+"In Progress",
+100000.0,
+500000.0,
+600000.0
+],
+[
+"Taylor Lake Village Capability and Capacity Building Project Scoping",
+"Taylor Lake Village, City of",
+"Planning",
+2022,
+51,
+"Application Under Review",
+420000.0,
+140000.0,
+560000.0
+],
+[
+"City of El Lago",
+"City of El Lago",
+"Acquisition",
+2017,
+1,
+"Complete",
+259376.0,
+0.0,
+259376.0
+],
+[
+"Nassau Bay Capability and Capacity Building Project Scoping",
+"Nassau Bay, City of",
+"Planning",
+2022,
+null,
+"Application Under Review",
+164625.0,
+54875.0,
+219500.0
+]
+],
+"48215":[
+[
+"City of McAllen Northgate Ln Drainage Improvements",
+"City of McAllen",
+"Drainage",
+2017,
+18,
+"In Progress",
+598651.95,
+349606.25,
+948258.2
+],
+[
+"City of Mission Spike and Jupiter Drainage Engineering Design Capability and Capacity Building, Project Scoping",
+"Mission, City of",
+"Planning",
+2022,
+null,
+"Application Under Review",
+288000.0,
+32000.0,
+320000.0
+]
+],
+"48239":[
+[
+"Cox and Keller Creeks Drainage Master Plan - Capability and Capacity Building, Project Scoping",
+"Jackson County",
+"Planning",
+2022,
+150,
+"Application Under Review",
+611621.31,
+67957.93,
+679579.24
+]
+],
+"48245":[
+[
+"Jefferson County Drainage District 6 Bayou Din Localized Flood Risk Reduction Project",
+"Jefferson County Drainage District No. 6",
+"Drainage",
+2022,
+1980,
+"Application Under Review",
+50000000.0,
+17572253.0,
+67572253.0
+],
+[
+"Jefferson County Drainage District No. 6 Delaware Detention Project",
+"Jefferson County Drainage District No. 6",
+"Drainage",
+2021,
+2491,
+"Application Under Review",
+9885942.86,
+3295314.29,
+13181257.15
+],
+[
+"Jefferson County Elevation of 37 Properties",
+"Jefferson County",
+"Elevation",
+2022,
+37,
+"Application Under Review",
+6520662.75,
+883054.73,
+7403717.48
+],
+[
+"City of Bevil Oaks",
+"City of Bevil Oaks",
+"Elevation",
+2017,
+29,
+"In Progress",
+4108561.0,
+1238203.0,
+5346764.0
+],
+[
+"Jefferson County Drainage District No. 6 Borley Heights",
+"Jefferson County Drainage District No. 6",
+"Drainage",
+2021,
+167,
+"Application Under Review",
+3432907.5,
+1114302.5,
+4547210.0
+],
+[
+"Jefferson County Drainage District No. 6 Amelia Cutoff",
+"Jefferson County Drainage District No. 6",
+"Drainage",
+2018,
+408,
+"In Progress",
+3184500.0,
+1061500.0,
+4246000.0
+],
+[
+"Jefferson County Drainage District No. 6 McLean Street Drainage",
+"Jefferson County Drainage District No. 6",
+"Drainage",
+2018,
+4200,
+"In Progress",
+3030435.0,
+1010145.0,
+4040580.0
+],
+[
+"Jefferson County Drainage District No. 6 East China Relief Project",
+"Jefferson County Drainage District No. 6",
+"Drainage",
+2020,
+273,
+"Application Under Review",
+2139870.0,
+713290.0,
+2853160.0
+],
+[
+"Jefferson County Drainage District No. 6 Elinor St.",
+"Jefferson County Drainage District No. 6",
+"Drainage",
+2018,
+71,
+"Complete",
+1119900.0,
+373300.0,
+1493200.0
+],
+[
+"Capability and Capacity Building Project Scoping Jefferson County Drainage District 6 For Hillebrandt Bayou",
+"Jefferson County Drainage District No. 6 (TB)",
+"Planning",
+2022,
+3095,
+"Application Under Review",
+816613.8,
+226837.17,
+1043450.97
+],
+[
+"Project Scoping Jefferson County Drainage District 6 for Taylors Bayou",
+"Jefferson County Drainage District No. 6 (HB)",
+"Planning",
+2022,
+9828,
+"Application Under Review",
+816613.8,
+226837.17,
+1043450.97
+],
+[
+"Bevil Oaks Acquisition",
+"City of Bevil Oaks",
+"Acquisition",
+2016,
+4,
+"Complete",
+821337.63,
+66372.09,
+887709.72
+],
+[
+"Jefferson County Drainage District No. 6 Byrd Gully",
+"Jefferson County Drainage District No. 6",
+"Drainage",
+2018,
+9,
+"Complete",
+533850.0,
+177950.0,
+711800.0
+],
+[
+"Capability and Capacity Building Hazard Mitigation Plan Update - Jefferson County Drainage District 7",
+"Jefferson County Drainage District No. 7",
+"Planning",
+2022,
+14148,
+"Application Under Review",
+25000.0,
+25000.0,
+50000.0
+]
+],
+"48277":[
+[
+"City of Paris FMA Acquisition",
+"City of Paris",
+"Acquisition",
+2018,
+1,
+"In Progress",
+189500.0,
+0.0,
+189500.0
+]
+],
+"48325":[
+[
+"Medina County Localized Flood Risk Reduction and Climate Resiliency Flood Control Project",
+"Medina County",
+"Drainage",
+2022,
+null,
+"Application Under Review",
+11240643.71,
+1248960.42,
+12489604.13
+],
+[
+"Project Scoping for Medina County - Climate Resiliency & Floodplain Management",
+"Medina County",
+"Planning",
+2022,
+null,
+"Application Under Review",
+488412.0,
+54268.0,
+542680.0
+]
+],
+"48339":[
+[
+"Montgomery County Acquisitions",
+"Montgomery County",
+"Acquisition",
+2021,
+32,
+"Application Under Review",
+13066320.27,
+655781.93,
+13722102.2
+],
+[
+"Montgomery County 2019 Acquisition",
+"Montgomery County",
+"Acquisition",
+2019,
+34,
+"In Progress",
+10076167.0,
+0.0,
+10076167.0
+],
+[
+"Montgomery County Acquisition",
+"Montgomery County",
+"Acquisition",
+2016,
+37,
+"In Progress",
+8801842.8,
+271537.17,
+9073379.97
+],
+[
+"City of Conroe Project Number Two - Acquisition",
+"Conroe, City of",
+"Acquisition",
+2022,
+3,
+"Application Under Review",
+1521076.0,
+0.0,
+1521076.0
+],
+[
+"City of Conroe TX Home Elevation Grant- Greater than 50% SRL ii",
+"City of Conroe",
+"Elevation",
+2021,
+7,
+"Application Under Review",
+1358125.5,
+80744.5,
+1438870.0
+],
+[
+"Project Scoping for the Montgomery County Precinct 4 Flood Mitigation Projects",
+"Montgomery County",
+"Planning",
+2022,
+80280,
+"Application Under Review",
+789075.0,
+87675.0,
+876750.0
+],
+[
+"City of Conroe Project Number One - Elevation",
+"Conroe, City of",
+"Elevation",
+2022,
+1,
+"Application Under Review",
+153640.0,
+0.0,
+153640.0
+]
+],
+"48355":[
+[
+"City of Port Aransas Mitigation Reconstruction",
+"City of Port Aransas",
+"Elevation",
+2016,
+1,
+"In Progress",
+173678.0,
+39679.79,
+213357.79
+]
+],
+"48361":[
+[
+"Orange County Elevations",
+"Orange County",
+"Elevation",
+2021,
+37,
+"Application Under Review",
+7125313.5,
+455976.5,
+7581290.0
+],
+[
+"Orange County - Elevation of Five Structures",
+"Orange County",
+"Elevation",
+2022,
+5,
+"Application Under Review",
+1014750.51,
+41036.49,
+1055787.0
+],
+[
+"Orange County Elevation Project",
+"Orange County",
+"Elevation",
+2019,
+6,
+"In Progress",
+1003984.04,
+34998.76,
+1038982.8
+],
+[
+"Bridge City - Elevation of Six Structures",
+"Bridge, City of",
+"Elevation",
+2022,
+6,
+"Application Under Review",
+943745.09,
+13184.91,
+956930.0
+],
+[
+"City of Vidor Acquisition",
+"City of Vidor",
+"Acquisition",
+2015,
+6,
+"Complete",
+581457.82,
+0.0,
+581457.82
+],
+[
+"City of Vidor Acquisition",
+"City of Vidor",
+"Acquisition",
+2019,
+4,
+"In Progress",
+429159.2,
+0.0,
+429159.2
+],
+[
+"City of Orange Acquisition",
+"City of Orange",
+"Acquisition",
+2017,
+1,
+"Complete",
+244696.0,
+0.0,
+244696.0
+]
+],
+"48363":[
+[
+"Mineral Wells Capability and Capacity Building Project Scoping",
+"Mineral Wells, City of",
+"Planning",
+2022,
+null,
+"Application Under Review",
+472500.0,
+52500.0,
+525000.0
+]
+],
+"48439":[
+[
+"City of Fort Worth Central Arlington Heights Property Acquisition",
+"City of Fort Worth",
+"Acquisition",
+2017,
+2,
+"In Progress",
+515500.0,
+34500.0,
+550000.0
+]
+],
+"48441":[
+[
+"City of Abilene Catclaw Creek Localized Flood Risk Reduction Flood Control",
+"City of Abilene",
+"Drainage",
+2022,
+125,
+"Application Under Review",
+726346.85,
+80705.21,
+807052.06
+]
+],
+"48481":[
+[
+"El Campo Drainage Master Plan - Project Scoping Capability and Capacity Building",
+"El Campo, City of",
+"Planning",
+2022,
+4550,
+"Application Under Review",
+541183.5,
+60131.5,
+601315.0
+]
+],
+"48491":[
+[
+"City of Cedar Park 2 Home Acquisition/Demolition",
+"City of Cedar Park",
+"Acquisition",
+2016,
+2,
+"In Progress",
+410802.9,
+87321.1,
+498124.0
+]
+]
+}
+}

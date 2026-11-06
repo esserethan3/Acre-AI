@@ -18,7 +18,7 @@ Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22
 Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Anderson, Cherokee, Freestone, Henderson, Houston, Kaufman, Leon, Nacogdoches, Navarro, Rusk, Smith, Van Zandt
 Website on record: https://www.ntvgcd.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.ntvgcd.org/, https://www.ntvgcd.org/monitor-wells, https://www.ntvgcd.org/rules-and-documents
-Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Neches and Trinity Valleys GCD Rules, effective June 11, 2003, last amended July 18, 2024, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)
+Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Neches and Trinity Valleys GCD District Rules, effective June 11, 2003, last amended October 15, 2026, read by hand 2026-11-05) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
 Periods asked: the current register; the most recent five reporting years of production
 Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published
@@ -56,9 +56,9 @@ the District's system already produces:
      well, including any such record that applies, or declines to apply, the
      exemption in Water Code § 36.117(b)(2) for a well supplying a rig drilling
      an oil or gas well. The District's rules (Neches and Trinity Valleys GCD
-     Rules, effective June 11, 2003, last amended July 18, 2024, read by hand
-     2026-10-29) were read and no provision on such a well was found; if no
-     such record exists, saying so is a complete answer.
+     District Rules, effective June 11, 2003, last amended October 15, 2026,
+     read by hand 2026-11-05) were read and no provision on such a well was
+     found; if no such record exists, saying so is a complete answer.
 
 I am requesting EXISTING RECORDS. I am not asking the District to create a new
 report, perform analysis, or answer questions about the data. If any of these

@@ -23,6 +23,7 @@ COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 RADIUS_M = 2 * pointgrid.MILE_M
 MARKS = os.path.join(ROOT, "data", "water", "high_water_marks.json")
 MARK_RADIUS_M = 1 * pointgrid.MILE_M
+MULTI = os.path.join(ROOT, "data", "water", "nfip_multiple_loss.json")
 LABEL = {"flash_flood": "flash flood", "flood": "flood", "coastal_flood": "coastal flood", "storm_surge": "storm surge"}
 
 
@@ -55,6 +56,7 @@ def _load():
 def reload() -> None:
     _load.cache_clear()
     _marks.cache_clear()
+    _multi.cache_clear()
 
 
 def meta() -> dict:
@@ -104,6 +106,36 @@ def marks_near(lat, lon, radius_m: float = MARK_RADIUS_M) -> list[dict]:
     """USGS high-water marks inside the radius, nearest first, each with its distance as m and its event's name."""
     _, evs, pts, g = _marks()
     return [dict(pts[i], m=d, event=(evs.get(str(pts[i]["event_id"])) or {}).get("name")) for i, d in pointgrid.within(pts, g, lat, lon, radius_m)]
+
+
+@functools.lru_cache(maxsize=1)
+def _multi():
+    """(meta, tract GEOID -> counts, county key -> counts) from build_nfip_multiple_loss.py; empty without the file."""
+    if not os.path.exists(MULTI):
+        return {}, {}, {}
+    with open(MULTI, encoding="utf-8") as fh:
+        d = json.load(fh)
+    cols = d.get("columns") or []
+    names = {}
+    if os.path.exists(COUNTIES):
+        with open(COUNTIES, encoding="utf-8") as fh:
+            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
+    tracts = {t: dict(zip(cols, row)) for t, row in (d.get("tracts") or {}).items()}
+    counties = {county_key(names[f]): dict(zip(cols, row)) for f, row in (d.get("counties") or {}).items() if f in names}
+    return d.get("meta") or {}, tracts, counties
+
+
+def multiple_loss_meta() -> dict:
+    return _multi()[0]
+
+
+def multiple_loss(tract) -> dict | None:
+    """FEMA's counts of structures with repeated NFIP claims placed in a 2020 tract; None for a tract with none."""
+    return _multi()[1].get(str(tract)) if tract else None
+
+
+def multiple_loss_county(name) -> dict | None:
+    return _multi()[2].get(county_key(name)) if name else None
 
 
 def kinds(by: dict) -> str:

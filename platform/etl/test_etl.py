@@ -9102,6 +9102,709 @@ if os.path.exists(_fe.PATH):
           f"the committed store holds the record from 1996, July 2025's Kerr County flood among it "
           f"({_fm.get('counts', {}).get('events')}, {sum(e['deaths_direct'] for e in _kerr)} direct deaths)")
 
+# ---------------------------------------------------------------- NFIP community standing: the community's, never the parcel's zone
+print("nfip_community: FEMA's NFIP Community Status Book, the parcel's community")
+import build_nfip_communities as _bnc                                # noqa: E402
+import nfip_communities as _nfipc                                       # noqa: E402
+check(_bnc.coded_date("05/01/92") == ("1992-05-01", "") and _bnc.coded_date("01/04/01(E)") == ("2001-01-04", "E")
+      and _bnc.coded_date("01/22/27(>)") == ("2027-01-22", ">") and _bnc.coded_date("12/13/89(W)") == ("1989-12-13", "W")
+      and _bnc.coded_date("NSFHA") == (None, "NSFHA") and _bnc.coded_date(None) == (None, ""),
+      "the book's MM/DD/YY dates read with 68-99 as 19YY and 00-67 as 20YY, the code after them kept")
+_nb = {"communityIdNumber": "480296", "communityName": "HOUSTON, CITY OF", "county": "HARRIS COUNTY", "participatingInNFIP": True,
+       "regularEmergencyProgramDate": "12/11/79", "initialFloodHazardBoundaryMap": "1974-12-27T00:00:00.000Z",
+       "initialFloodInsuranceRateMap": "1979-12-11T00:00:00.000Z", "currentlyEffectiveMapDate": "01/29/21", "classRating": "4",
+       "classRatingEffectiveDate": "2026-10-01T00:00:00.000Z", "originalEntryDate": "2002-05-01T00:00:00.000Z",
+       "sfhaDiscount": "30%", "nonSfhaDiscount": "10%", "sanction": False, "sanctionDate": None, "tribal": False}
+_nr = dict(zip(_bnc.COLUMNS, _bnc.row(_nb)))
+check(_nr["name"] == "HOUSTON, CITY OF" and _nr["kind"] == "city" and _nr["program"] == "regular" and _nr["joined"] == "1979-12-11"
+      and _nr["map_date"] == "2021-01-29" and _nr["crs_class"] == 4 and _nr["sfha_discount_pct"] == 30
+      and _nr["non_sfha_discount_pct"] == 10 and _nr["first_firm"] == "1979-12-11",
+      f"a status-book row keeps its program, dates, CRS class and discounts ({_nr})")
+_ne = dict(zip(_bnc.COLUMNS, _bnc.row({"communityIdNumber": "480198", "communityName": "DICKENS COUNTY*", "participatingInNFIP": True,
+                                        "regularEmergencyProgramDate": "01/04/01(E)", "sanction": False})))
+_nw = dict(zip(_bnc.COLUMNS, _bnc.row({"communityIdNumber": "480003", "communityName": "FRANKSTON, CITY OF", "participatingInNFIP": False,
+                                        "currentlyEffectiveMapDate": "04/05/10", "sanction": True, "sanctionDate": "12/13/89(W)"})))
+check(_ne["program"] == "emergency" and _ne["name"] == "DICKENS COUNTY" and _ne["kind"] == "county"
+      and _nw["participating"] is False and _nw["sanction_kind"] == "withdrawn" and _nw["sanction_date"] == "1989-12-13",
+      f"the Emergency Program, a county's asterisk and a withdrawal are read ({_ne['program']}, {_nw['sanction_kind']})")
+try:
+    _bnc.row(dict(_nb, currentlyEffectiveMapDate="01/29/21(Q)"))
+    _nbad = False
+except RuntimeError:
+    _nbad = True
+check(_nbad, "a map-date code FEMA does not document stops the build rather than being read as nothing")
+_nlay = [{"layerTypeCode": "Place", "censusGeoid": "4800001", "communityIdNumber": "480001", "communityName": "ALPHA, CITY OF",
+          "communityNameShort": "ALPHA", "county": "Kerr"},
+         {"layerTypeCode": "Place", "censusGeoid": "4800002", "communityIdNumber": None, "county": "Kerr"},
+         {"layerTypeCode": "Place", "censusGeoid": "4800003", "communityIdNumber": "480003", "communityName": "BRAVO, TOWN OF",
+          "communityNameShort": "BRAVO", "county": "Bexar"},
+         {"layerTypeCode": "Place", "censusGeoid": "4800004", "communityIdNumber": "480004", "communityName": "LAKESIDE, CITY OF",
+          "communityNameShort": "LAKESIDE", "county": "San Patricio"},
+         {"layerTypeCode": "Place", "censusGeoid": "4800005", "communityIdNumber": "480005", "communityName": "LAKESIDE, TOWN OF",
+          "communityNameShort": "LAKESIDE", "county": "Tarrant"}]
+_nbook = {"480009": ["DELTA, CITY OF", "KERR COUNTY", "city"] + [None] * 16}
+_nfe = lambda n, f: {"properties": {"NAME": n, "FIPS": f}}
+_nm = _bnc.match_cities([_nfe("Alpha", "4800001"), _nfe("Charlie", "4800002"), _nfe("Bravo", "480003"),
+                         _nfe("Lakeside (San Patricio)", "4899999"), _nfe("Delta", "0"), _nfe("Echo", "4899998")], _nlay, _nbook)
+check(_nm == {"Alpha": {"cid": "480001", "how": "census code"}, "Charlie": {"cid": None, "how": "census code, no community"},
+              "Bravo": {"cid": "480003", "how": "name"}, "Lakeside (San Patricio)": {"cid": "480004", "how": "name"},
+              "Delta": {"cid": "480009", "how": "book name"}, "Echo": {"cid": None, "how": "no match"}},
+      f"a TxDOT city ties to a community by census code, then by name in the county it names, then by the book's name ({_nm})")
+_hp = _bnc.latest_plans([
+    {"planId": 100, "communityIdNumber": "480419", "planTitle": "Kerr County", "planType": "Multi-Jurisdiction",
+     "jurisdictionStatus": "Expired", "planApprovalDate": "2015-01-01T00:00:00.000Z", "planExpirationDate": "2020-01-01T00:00:00.000Z"},
+    {"planId": 110162, "communityIdNumber": "480419", "planTitle": "Kerr County", "planType": "Multi-Jurisdiction",
+     "jurisdictionStatus": "Approved", "planApprovalDate": "2025-06-06T00:00:00.000Z", "planExpirationDate": "2030-06-05T00:00:00.000Z",
+     "adoptionDate": "2025-04-28T00:00:00.000Z"},
+    {"planId": 111964, "communityIdNumber": None, "planTitle": "Collingsworth County", "jurisdictionStatus": "APA"}])
+check(list(_hp) == ["480419"] and _hp["480419"] == [110162, "Kerr County", "Multi-Jurisdiction", "Approved", None,
+                                                     "2025-06-06", "2030-06-05", "2025-04-28"],
+      f"a community keeps its newest plan by FEMA's plan id; a row with no community is not kept ({_hp})")
+check(_nfipc.plan_clause({"plan": dict(zip(_bnc.PLAN_COLUMNS, _hp["480419"]))})
+      == "FEMA hazard mitigation plan Kerr County, multi-jurisdiction: approved 2025-06-06, expires 2030-06-05"
+      and _nfipc.plan_clause({"plan": {"title": "Concho Valley Council of Governments", "type": "Multi-Jurisdiction",
+                                       "status": "Expired", "expires": "2018-02-27"}})
+      == "FEMA hazard mitigation plan Concho Valley Council of Governments, multi-jurisdiction: expired 2018-02-27"
+      and _nfipc.plan_clause({}) == "no hazard mitigation plan in FEMA's list for it",
+      "the plan clause says approved and expiring, expired, or none in FEMA's list")
+_tk = _bnc.takeup([{"fipsCode": "48265", "resContractsInForceSfha": 382, "totalResStructuresSfha": 1172,
+                     "resContractsInForce": 520, "totalResStructures": 21349, "asOfDate": "2026-08-03T00:00:00.000Z"},
+                    {"fipsCode": None, "county": "Unknown Counties", "resContractsInForce": 1}])
+check(_tk == {"48265": [382, 1172, 520, 21349, "2026-08-03"]},
+      f"a county's take-up keeps FEMA's counts and date; FEMA's row with no county code is not a county ({_tk})")
+_NTMP = tempfile.mkdtemp()
+_nc_path = _nfipc.PATH
+_nfipc.PATH = os.path.join(_NTMP, "nfip_communities.json")
+_ncols = _bnc.COLUMNS
+_nstore = {"meta": {"retrieved": "2026-11-05"}, "columns": _ncols,
+           "communities": {"480296": _bnc.row(_nb),
+                           "480287": _bnc.row({"communityIdNumber": "480287", "communityName": "HARRIS COUNTY*", "participatingInNFIP": True,
+                                               "regularEmergencyProgramDate": "05/26/70", "currentlyEffectiveMapDate": "11/15/19(M)",
+                                               "initialFloodInsuranceRateMap": "1970-05-26T00:00:00.000Z", "sanction": False})},
+           "counties": {"48201": "480287", "48389": "480536"},
+           "cities": {"Houston": {"cid": "480296", "how": "census code"}, "Penitas": {"cid": None, "how": "census code, no community"}},
+           "takeup_columns": _bnc.TAKEUP_COLUMNS,
+           "takeup": {"48201": [54764, 113215, 206279, 1245880, "2026-08-03"], "48389": [12, 0, 14, 4117, "2026-08-03"]}}
+with open(_nfipc.PATH, "w", encoding="utf-8") as fh:
+    json.dump(_nstore, fh)
+_nfipc.reload()
+_n1 = _slg.LINES["nfip_community"]({"parcel.county": "Harris", "parcel.in_city": "Houston"})
+check(_n1.startswith("Houston (CID 480296), whose limits hold the centroid: in the NFIP's Regular Program since 1979-12-11; "
+                     "flood map 2021-01-29; first rate map 1979-12-11; Community Rating System class 4 since 2026-10-01: NFIP "
+                     "premiums 30% lower inside the Special Flood Hazard Area, 10% outside")
+      and _n1.endswith("read 2026-11-05: the community's standing in the program, not the parcel's flood zone")
+      and "Harris County (CID" not in _n1
+      and " · in Harris County, FEMA counts 54,764 of 113,215 (48.4%) residential structures in the Special Flood Hazard "
+          "Area with an NFIP policy, and 206,279 of 1,245,880 (16.6%) county-wide (as of 2026-08-03)" in _n1,
+      f"inside a city that is its own community, the city's standing alone, with its CRS discounts, and the county's "
+      f"take-up: {_n1}")
+_n2 = _slg.LINES["nfip_community"]({"parcel.county": "Harris County", "parcel.in_city": "NONE"})
+_n3 = _slg.LINES["nfip_community"]({"parcel.county": "Harris"})
+check(_n2.startswith("Harris County (CID 480287), the county's community, which answers outside city limits: in the NFIP's Regular "
+                     "Program since 1970-05-26; flood map 2019-11-15 (no elevation determined — all Zone A, C and X)")
+      and "(city limits not checked for this parcel)" in _n3 and "(city limits not checked" not in _n2,
+      f"outside every city the county's community answers, and an unchecked city field is said: {_n2} | {_n3}")
+_n4 = _slg.LINES["nfip_community"]({"parcel.county": "Reeves", "parcel.in_city": "NONE"})
+check(_n4.startswith("Reeves County (CID 480536), the county's community, which answers outside city limits, has no entry in FEMA's "
+                     "NFIP Community Status Book, which lists every participating community and every one FEMA has sanctioned: "
+                     "not in the program, so no NFIP policy is sold there")
+      and "in Reeves County, FEMA counts no residential structure in a Special Flood Hazard Area, and 14 of 4,117 (0.3%) "
+          "residential structures county-wide with an NFIP policy (as of 2026-08-03)" in _n4,
+      f"a county community the book does not list is said to be outside the program, beside FEMA's count: {_n4}")
+_n5 = _slg.LINES["nfip_community"]({"parcel.county": "Harris", "parcel.in_city": "Penitas"})
+check(_n5.startswith("Penitas, whose limits hold the centroid, is a census place FEMA's community layer ties to no NFIP community")
+      and " · Harris County (CID 480287), for reference, the county's community" in _n5
+      and _slg.LINES["nfip_community"]({}) is None and _slg.LINES["nfip_community"]({"parcel.in_city": "Houston"}) is None,
+      f"a city with no community gets no standing and the county's is added for reference; no county, no line: {_n5}")
+_nfipc.PATH = _nc_path
+_nfipc.reload()
+if os.path.exists(_nfipc.PATH):
+    _nmeta = _nfipc.meta()
+    _nhou, _nreeves = _nfipc.community("480296"), _nfipc.county("Reeves")
+    check(_nmeta.get("counts", {}).get("communities", 0) >= 1_300 and _nmeta.get("counts", {}).get("participating", 0) >= 1_200
+          and _nhou is not None and _nhou["participating"] and _nhou["crs_class"] is not None
+          and (_nhou.get("plan") or {}).get("status") is not None
+          and _nmeta.get("counts", {}).get("communities_with_a_plan", 0) >= 1_000
+          and _nreeves is not None and _nfipc.community(_nreeves[0]) is None and len(_nfipc._load()[2]) == 254
+          and _nmeta.get("counts", {}).get("cities", 0) >= 1_200,
+          f"the committed store holds Texas's communities, every county's own, Houston's CRS class and Reeves County's absence "
+          f"({_nmeta.get('counts')})")
+
+# ---------------------------------------------------------------- NFIP multiple-loss structures: a tract count, never the parcel's
+print("flood_history: FEMA's NFIP multiple-loss structures in the tract and the county")
+import build_nfip_multiple_loss as _bml                              # noqa: E402
+check(_bml.outside_sfha("X") is True and _bml.outside_sfha("B") is True and _bml.outside_sfha("C") is True
+      and _bml.outside_sfha("AE") is False and _bml.outside_sfha("VE") is False and _bml.outside_sfha("D") is None
+      and _bml.outside_sfha(None) is None,
+      "B, C and X are outside the Special Flood Hazard Area, A and V zones inside, D and a blank neither")
+_mlr = [{"id": "a", "fipsCountyCode": "48265", "censusBlockGroup": "482659601001", "nfipRl": True, "nfipSrl": True,
+         "mitigatedIndicator": False, "insuredIndicator": True, "floodZone": "AE",
+         "mostRecentDateofLoss": "2025-07-04T00:00:00.000Z"},
+        {"id": "b", "fipsCountyCode": "48265", "censusBlockGroup": "482659601002", "nfipRl": True, "nfipSrl": False,
+         "mitigatedIndicator": True, "insuredIndicator": False, "floodZone": "X",
+         "mostRecentDateofLoss": "2016-05-01T00:00:00.000Z"},
+        {"id": "c", "fipsCountyCode": "48265", "censusBlockGroup": None, "nfipRl": True, "floodZone": "A"},
+        {"id": "d", "fipsCountyCode": "Unknown", "censusBlockGroup": "482019601001", "nfipRl": True, "floodZone": "X"},
+        {"id": "e", "fipsCountyCode": "48201", "censusBlockGroup": "481679601001", "nfipRl": True, "floodZone": "AE"}]
+_mlt, _mlc, _mln = _bml.tally(_mlr)
+check(_mlt["48265960100"] == [2, 2, 1, 1, 1, 1, "2025-07-04"] and _mlc["48265"][0] == 3 and _mlc["48201"][0] == 2
+      and "48167960100" in _mlt and _mln["no_block_group"] == 1 and _mln["county_code_not_texas"] == 1
+      and _mln["block_group_in_another_county"] == 1 and _mln["in_no_county"] == 0,
+      f"a tract counts by FEMA's geocoded block group, a county by its filed code, and the odd rows are counted ({_mln})")
+try:
+    _bml.tally(_mlr + [_mlr[0]])
+    _mlbad = False
+except RuntimeError:
+    _mlbad = True
+check(_mlbad, "a structure listed twice stops the build")
+check(set(_bml.FIELDS) == {"id", "fipsCountyCode", "censusBlockGroup", "nfipRl", "nfipSrl", "fmaRl", "fmaSrl",
+                           "mitigatedIndicator", "insuredIndicator", "mostRecentDateofLoss", "floodZone", "asOfDate"},
+      "the builder asks FEMA for no redacted coordinate, ZIP code, city or construction date")
+_ml_path = _fe.MULTI
+_fe.MULTI = os.path.join(_FTMP, "nfip_multiple_loss.json")
+with open(_fe.MULTI, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"source_as_of": "2026-10-21"}, "columns": _bml.COLUMNS, "tracts": _mlt, "counties": _mlc}, fh)
+_fe.reload()
+_mlL = _slg.LINES["flood_history"]({"location.lat": 30.06, "location.lon": -99.45, "parcel.county": "Kerr",
+                                    "parcel.tract_geoid": "48265960100"})
+check("FEMA's multiple-loss file (as of 2026-10-21) places 2 structures with repeated NFIP flood claims in the parcel's "
+      "census tract by geocoded address (1 flagged severe repetitive loss, 1 mitigated, 1 rated outside the Special Flood "
+      "Hazard Area), the latest loss 2025-07-04; 3 in Kerr County" in _mlL
+      and _mlL.endswith("not a flood zone determination and not a finding that this parcel flooded"),
+      f"the tract's structures with repeated claims, their flags and the county's count, before the caveat: {_mlL}")
+_mlL2 = _slg.LINES["flood_history"]({"location.lat": 31.0, "location.lon": -101.0, "parcel.county": "Loving",
+                                     "parcel.tract_geoid": "48301950100"})
+_mlL3 = _slg.LINES["flood_history"]({"parcel.county": "Harris"})
+check("FEMA's multiple-loss file (as of 2026-10-21) places none in the parcel's census tract and none in Loving County" in _mlL2
+      and "FEMA's multiple-loss file (as of 2026-10-21) holds 2 structures with repeated NFIP flood claims in Harris County" in _mlL3,
+      f"none in the tract or county is said; with no tract the county's count alone: {_mlL2} | {_mlL3}")
+_fe.MULTI = _ml_path
+_fe.reload()
+if os.path.exists(_fe.MULTI):
+    _mlm, _mlh = _fe.multiple_loss_meta(), _fe.multiple_loss_county("Harris")
+    check(_mlm.get("counts", {}).get("structures", 0) >= 35_000 and _mlm.get("counts", {}).get("tracts", 0) >= 3_000
+          and _mlh is not None and _mlh["structures"] >= 15_000,
+          f"the committed counts hold Texas's structures, Harris County's among them ({_mlm.get('counts')})")
+
+# ---------------------------------------------------------------- regional flood plans: the county's list, never the parcel's
+print("flood_plan: TWDB's regional flood plan projects in the county")
+import build_flood_plan_projects as _bfp                             # noqa: E402
+import flood_plan as _fpl                                            # noqa: E402
+_fpn = {"kerr": "48265", "kendall": "48259", "taylor": "48441", "terry": "48445", "dewitt": "48123"}
+check(_bfp.place("Kerr,Kendall", _fpn) == (["48259", "48265"], "county") and _bfp.place("Kerr County", _fpn) == (["48265"], "county")
+      and _bfp.place("De Witt", _fpn) == (["48123"], "county") and _bfp.place("Taylor Terry", _fpn) == (["48441", "48445"], "county")
+      and _bfp.place("Kerr_x000D_", _fpn) == (["48265"], "county") and _bfp.place("All of Region 14", _fpn) == ([], "region")
+      and _bfp.place("Greenville", _fpn) == ([], "none") and _bfp.place("<Null>", _fpn) == ([], "none"),
+      "a county field splits on commas, drops 'County' and Excel's return code, reads De Witt and a space-joined pair, "
+      "and a region-wide or unknown row is placed in no county")
+_fpc, _fpr, _fpu = _bfp.tally(
+    [{"FMP_ID": "1", "FMP_NAME": "Cypress Creek Detention", "FMP_TYPE": "Detention Pond", "FMP_COST": 14350000, "FUND": "No",
+      "COUNTY": "Kendall, Kerr", "RFPG_NUM": 11},
+     {"FMP_ID": "2", "FMP_NAME": "First Street Low Water Crossing", "FMP_TYPE": "LWC upgrade", "FMP_COST": 9467000, "FUND": "Yes",
+      "COUNTY": "Kerr", "RFPG_NUM": 11}],
+    [{"FME_ID": "9", "FME_COST": 2000, "COUNTY": "Kerr"}, {"FME_ID": "10", "FME_COST": 5, "COUNTY": "Greenville"}],
+    [{"FMS_ID": "7", "FMS_COST": 100000, "COUNTY": "All", "RFPG_NUM": 3}], _fpn)
+check([p[0] for p in _fpc["48265"]["fmp"]] == ["1", "2"] and _fpc["48265"]["fme"] == [1, 2000.0] and _fpc["48259"]["fmp"][0][5] == 2
+      and _fpr == {"3": {"fmp": 0, "fme": 0, "fms": 1}} and _fpu["fme"] == [["10", "Greenville"]],
+      f"projects list under every county they name, largest first; region-wide and unplaced rows are counted apart ({_fpu})")
+_FPT = tempfile.mkdtemp()
+_fpl_path = _fpl.PATH
+_fpl.PATH = os.path.join(_FPT, "flood_plan_projects.json")
+with open(_fpl.PATH, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-05"}, "fmp_columns": _bfp.FMP_COLUMNS, "counties": _fpc}, fh)
+_fpl.reload()
+import flood_funding as _ffu                                          # noqa: E402
+_ffu_path = _ffu.PATH
+_ffu.PATH = os.path.join(_FPT, "no-such-flood-funding.json")
+_ffu.reload()
+_fp1 = _slg.LINES["flood_plan"]({"parcel.county": "Kerr"})
+check(_fp1 == "regional flood plans (TWDB's compiled list from the amended 2023 plans, read 2026-11-05): Kerr County: 2 flood "
+      "mitigation projects ($23.8M in all; types: detention pond 1, low-water crossing upgrade 1), the largest Cypress Creek "
+      "Detention ($14.3M, shared with 1 other county); the plans' funding field reads yes for 1; 1 flood management "
+      "evaluation ($2,000); no flood management strategy — the plans' recommendations and estimated costs, not funded or "
+      "built works",
+      f"the county's projects, their cost and types, the largest and the funding field, then evaluations and strategies: {_fp1}")
+check(_slg.LINES["flood_plan"]({"parcel.county": "Loving"}).startswith("regional flood plans (TWDB's compiled list from the "
+      "amended 2023 plans, read 2026-11-05): Loving County: no project, evaluation or strategy in the plans' list")
+      and _slg.LINES["flood_plan"]({}) is None,
+      "a county with nothing in the plans says so; no county, no line")
+# ---------------------------------------------------------------- the Flood Infrastructure Fund: money committed, not works finished
+print("flood_funding: TWDB's Flood Infrastructure Fund commitments in the county")
+import build_flood_funding as _bff                                    # noqa: E402
+from datetime import datetime as _dtff                                # noqa: E402
+_ffn = {"kerr": "48265", "dewitt": "48123", "dallas": "48113"}
+_ffrows = [
+    {"County": "Kerr ", "Responsible Authority": "Kerrville", "Project Name": "Town Creek Drainage", "FIF Category": "FIF - Category 2",
+     "Project Identifier": "40001", "Commitment_Code": "G1", "Commitment_Amount": 1000000, "Commitment_Type": "Grant",
+     "Commitment Date": _dtff(2021, 5, 6), "Closing Date": _dtff(2021, 10, 12)},
+    {"County": "Kerr", "Responsible Authority": "Kerrville", "Project Name": "Town Creek Drainage",
+     "FIF Category": "Flood Management Project (FMP)", "Project Identifier": "40001", "Commitment_Code": "L1",
+     "Commitment_Amount": 500000, "Commitment_Type": "Loan", "Commitment Date": _dtff(2023, 7, 25), "Closing Date": "OPEN"},
+    {"County": "De Witt", "Responsible Authority": "Cuero", "Project Name": "Flood Study", "FIF Category": "FIF - Category 1",
+     "Project Identifier": "40002", "Commitment_Code": "G2", "Commitment_Amount": 7500, "Commitment_Type": "Grant",
+     "Commitment Date": _dtff(2022, 1, 4), "Closing Date": _dtff(2022, 3, 1)}]
+_ffbody, _fftot = _bff.split_total(_ffrows + [{"County": None, "Commitment_Amount": 1507500, "Closing Date": 3}])
+check(len(_ffbody) == 3 and _fftot["Commitment_Amount"] == 1507500,
+      "the sheet's own total row is set apart from the commitments when it carries their sum and count")
+for _ffbad in (_ffrows, _ffrows + [{"County": None, "Commitment_Amount": 1, "Closing Date": 3}],
+               _ffrows + [{"County": None, "Commitment_Amount": 1507500, "Closing Date": 2}]):
+    try:
+        _bff.split_total(_ffbad)
+        check(False, "a missing or wrong total row must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a missing total row, or one that is not the rows' sum and count, stops the build")
+_ffc, _ffk = _bff.tally(_ffbody, _ffn)
+check(_ffc["48265"] == [["40001", "Town Creek Drainage", "Kerrville", ["FIF - Category 2", "Flood Management Project (FMP)"],
+                         1500000.0, 1000000.0, 500000.0, "2021-05-06", "2023-07-25", 1]]
+      and _ffc["48123"][0][0] == "40002" and _ffk["commitments"] == 3 and _ffk["projects"] == 2 and _ffk["open"] == 1,
+      f"commitments group by project within a county, grant and loan apart, categories in date order, OPEN counted ({_ffk})")
+for _ffbad in ([dict(_ffrows[0], County="Greenville")], [_ffrows[0], dict(_ffrows[0])],
+               [dict(_ffrows[0], Commitment_Type="Bond")]):
+    try:
+        _bff.tally(_ffbad, _ffn)
+        check(False, "an unplaced row, a repeated code or an unknown type must stop the build")
+    except RuntimeError:
+        pass
+check(_bff.as_of([("Data last updated September 30, 2026",)]) == "2026-09-30" and _bff.as_of([("x",)]) is None,
+      "  the workbook's own update date is read from its Read Me sheet")
+_ffu.PATH = os.path.join(_FPT, "flood_funding.json")
+with open(_ffu.PATH, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"data_as_of": "2026-09-30", "retrieved": "2026-11-05"}, "project_columns": _bff.PROJECT_COLUMNS,
+               "counties": _ffc}, fh)
+_ffu.reload()
+_ff1 = _slg.LINES["flood_plan"]({"parcel.county": "Kerr"})
+check(_ff1.endswith("not funded or built works; TWDB's Flood Infrastructure Fund (its project data of 2026-09-30) has "
+                    "committed $1.5M to 1 project in Kerr County since 2021 ($1.0M in grants and $500,000 in loans; 1 of the "
+                    "commitments not yet closed): Town Creek Drainage for Kerrville ($1.5M, FIF - Category 2 then Flood "
+                    "Management Project (FMP)) — money committed to the authority's project, not a finished work"),
+      f"the line adds what the fund has committed in the county, after the plans' caveat and with its own: {_ff1[-330:]}")
+check(_slg.LINES["flood_plan"]({"parcel.county": "Loving"}).endswith(
+          "; TWDB's Flood Infrastructure Fund has committed nothing in Loving County (its project data of 2026-09-30)"),
+      "  and says so where the fund has committed nothing")
+_ffu.PATH = _ffu_path
+_ffu.reload()
+_fpl.PATH = _fpl_path
+_fpl.reload()
+if os.path.exists(_ffu.PATH):
+    _ffm = _ffu.meta()
+    check(_ffm.get("counts", {}).get("commitments", 0) >= 200 and _ffm.get("counts", {}).get("counties", 0) >= 50
+          and abs(_ffm.get("sheet_total", {}).get("amount", 0) - _ffm["counts"].get("total", -1)) < 0.01
+          and (_ffu.county("Dallas") or {}).get("projects", [{}])[0].get("total", 0) >= 50_000_000,
+          f"the committed store holds the fund's commitments and its sheet total ({_ffm.get('counts', {}).get('commitments')})")
+if os.path.exists(_fpl.PATH):
+    _fpm = _fpl.meta()
+    check(_fpm.get("counts", {}).get("fmp", 0) >= 600 and _fpm.get("counts", {}).get("fme", 0) >= 3_000
+          and _fpl.county("Harris") is not None and len(_fpl.county("Harris")["fmp"]) >= 40,
+          f"the committed list holds the 2023 plans' projects, Harris County's among them ({_fpm.get('counts', {}).get('fmp')})")
+
+# ---------------------------------------------------------------- coastal barriers: the CBRS unit, its type and dates, never a flood zone
+print("coastal_barrier: USFWS Coastal Barrier Resources System units")
+import functools as _ftcb                                             # noqa: E402
+import math as _mcb                                                   # noqa: E402
+import build_cbrs as _bcb                                             # noqa: E402
+import coastalbarrier as _cbr                                         # noqa: E402
+import landoverlay as _locb                                           # noqa: E402
+check(_bcb.day(433814400000) == "1983-10-01" and _bcb.day(None) is None, "an ArcGIS date at UTC midnight reads as its day")
+try:
+    _bcb.day(433828800000)
+    check(False, "a date off midnight must stop the build")
+except RuntimeError:
+    check(True, "  and one off midnight stops the build")
+_cbsq = {"type": "Polygon", "coordinates": [[[-97.0, 27.0], [-96.99, 27.0], [-96.99, 27.01], [-97.0, 27.01], [-97.0, 27.0]]]}
+_cbsq2 = {"type": "Polygon", "coordinates": [[[-96.99, 27.0], [-96.98, 27.0], [-96.98, 27.01], [-96.99, 27.01], [-96.99, 27.0]]]}
+_cbf = _bcb.features(
+    [{"geometry": _cbsq, "properties": {"Unit": "T99", "CBRS_Type": "System Unit", "FI_Date": 433814400000, "SU_Date": 403747200000}},
+     {"geometry": _cbsq2, "properties": {"Unit": "T99P", "CBRS_Type": "Otherwise Protected Area", "FI_Date": 690249600000,
+                                         "SU_Date": None}}],
+    {"T99": "Test Island", "T99P": "Test Island"})
+check([f["properties"] for f in _cbf] == [
+          {"UNIT": "T99", "NAME": "Test Island", "TYPE": "System Unit", "FI_DATE": "1983-10-01", "SU_DATE": "1982-10-18"},
+          {"UNIT": "T99P", "NAME": "Test Island", "TYPE": "Otherwise Protected Area", "FI_DATE": "1991-11-16", "SU_DATE": None}],
+      "a prohibition polygon keeps its unit, name, type and dates")
+for _cbbad in ([{"geometry": _cbsq, "properties": {"Unit": "T98", "CBRS_Type": "System Unit", "FI_Date": 433814400000, "SU_Date": 403747200000}}],
+               [{"geometry": _cbsq, "properties": {"Unit": "T99", "CBRS_Type": "System Unit", "FI_Date": 433814400000, "SU_Date": None}}],
+               [{"geometry": _cbsq, "properties": {"Unit": "T99", "CBRS_Type": "Otherwise Protected Area", "FI_Date": None, "SU_Date": None}}],
+               [{"geometry": _cbsq, "properties": {"Unit": "T99", "CBRS_Type": "Zone", "FI_Date": 433814400000, "SU_Date": None}}]):
+    try:
+        _bcb.features(_cbbad, {"T99": "Test Island"})
+        check(False, "an unnamed unit, a System Unit without its date, a missing insurance date or an unknown type must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and an unnamed unit, a System Unit without its date, a missing insurance date or an unknown type stops it")
+check(abs(_cbr.edge_m(27.005, -96.995, _cbsq) - 0.005 * 111320.0 * _mcb.cos(_mcb.radians(27.005))) < 1.0,
+      "the distance to the boundary is the nearest edge's, on a plane about the point")
+check(_cbr.reach_m(None) == 1000.0 and round(_cbr.reach_m(5000)) == round(_mcb.sqrt(5000 * 4046.8564224) * _mcb.sqrt(2) / 2),
+      "  a parcel's reach is 1 km, or half the diagonal of a square of its acreage when that is larger")
+_CBT = tempfile.mkdtemp()
+with open(os.path.join(_CBT, "cbrs.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": _cbf}, fh)
+with open(os.path.join(_CBT, "cbrs.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"retrieved": "2026-11-06"}, fh)
+_cbr_ov = _cbr._ov
+_cbr._ov = _ftcb.lru_cache(maxsize=1)(lambda: _locb.Overlays(_CBT))
+_cb1 = _slg.LINES["coastal_barrier"]({"location.lat": 27.005, "location.lon": -96.995})
+check(_cb1 == ("coastal barrier: the centroid lies inside CBRS unit T99 Test Island, a System Unit, where most new federal "
+               "expenditures and financial assistance, including federal flood insurance, are prohibited: federal flood "
+               "insurance covers only a structure built (or permitted and under construction) before 1983-10-01, the area's "
+               "flood insurance prohibition date, and a policy cannot be renewed once the structure is substantially "
+               "improved or damaged; the other prohibitions (FWS names dredging and disaster assistance) took effect "
+               "1982-10-18; the centroid is 496 m inside the unit's mapped boundary (USFWS CBRS prohibition-date polygons, "
+               "read 2026-11-06) — the official CBRS maps control and FWS makes the official determination; not a flood zone"),
+      f"inside a System Unit: its name, type and dates, what it prohibits in FWS's words, and the distance to its edge: {_cb1}")
+_cb2 = _slg.LINES["coastal_barrier"]({"location.lat": 27.005, "location.lon": -96.98999})
+check(_cb2.startswith("coastal barrier: the centroid lies inside CBRS unit T99P Test Island, an Otherwise Protected Area, "
+                      "where the only federal spending prohibition is the one on federal flood insurance")
+      and "from the unit's mapped boundary, a boundary it shares with unit T99 Test Island (System Unit), inside FWS's "
+          "20-foot buffer zone, where its data are not to be used for an in/out determination" in _cb2,
+      "inside 20 feet of a boundary the line says FWS's data cannot settle in or out, and names the unit across it")
+_cb3 = _slg.LINES["coastal_barrier"]({"location.lat": 27.015, "location.lon": -96.995})
+check(_cb3.startswith("coastal barrier: no CBRS unit holds the centroid; the nearest, T99 Test Island, is 557 m away, within "
+                      "the parcel's reach (1.0 km), so the parcel may extend into it: a System Unit")
+      and _slg.LINES["coastal_barrier"]({"location.lat": 27.03, "location.lon": -96.995}) is None
+      and _slg.LINES["coastal_barrier"]({"location.lat": 27.03, "location.lon": -96.995, "parcel.gross_acres": 5000}) is not None
+      and _slg.LINES["coastal_barrier"]({}) is None,
+      "outside every unit the nearest within the parcel's reach is named; beyond it, or without coordinates, no line")
+_cbr._ov = _cbr_ov
+_cbr.reload()
+if _cbr.has_layer():
+    _cbg = json.load(open(os.path.join(_cbr._ov().directory, "cbrs.geojson"), encoding="utf-8"))["features"]
+    _cbt7 = next((f for f in _cbg if f["properties"]["UNIT"] == "T07"), None)
+    _cbin = None
+    if _cbt7:
+        _bb = _cbt7["bbox"]
+        for _i in range(1, 40):
+            for _j in range(1, 40):
+                _lo, _la = _bb[0] + (_bb[2] - _bb[0]) * _i / 40, _bb[1] + (_bb[3] - _bb[1]) * _j / 40
+                if _cbin is None and _locb._in_geom(_lo, _la, _cbt7["geometry"]) and _cbr.edge_m(_la, _lo, _cbt7["geometry"]) > 50:
+                    _cbin = (_la, _lo)
+    _cbw = _cbr.where(*_cbin) if _cbin else None
+    check(len(_cbg) >= 60 and {f["properties"]["TYPE"] for f in _cbg} == {"System Unit", "Otherwise Protected Area"}
+          and all(f["properties"]["FI_DATE"] for f in _cbg)
+          and bool(_cbw and _cbw["inside"] and _cbw["inside"][0]["UNIT"] == "T07")
+          and _cbr.where(29.7604, -95.3698) == {"inside": [], "nearest": None, "reach_m": 1000},
+          f"the committed layer holds Texas's units with their dates; a point on Matagorda Peninsula is inside T07, downtown "
+          f"Houston is in none ({len(_cbg)} polygons)")
+
+# ---------------------------------------------------------------- sole source aquifers: EPA's federal review area, never TCEQ's Edwards rules
+print("sole_source_aquifer: EPA's designated sole source aquifers in Texas")
+import arcgis_pull as _apss                                           # noqa: E402
+import build_sole_source_aquifers as _bss                             # noqa: E402
+import netrule as _nrss                                               # noqa: E402
+import solesource as _sss                                             # noqa: E402
+
+
+class _SSResp:
+    def __init__(self, body: bytes):
+        self.body, self.headers = body, {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self) -> bytes:
+        return self.body
+
+
+_ss_calls: list = []
+
+
+def _ss_fake(bodies: list):
+    def f(req, timeout=None, context=None):
+        _ss_calls.append(req.full_url)
+        return _SSResp(bodies[min(len(_ss_calls), len(bodies)) - 1])
+    return f
+
+
+_ss_urlopen = _apss.urllib.request.urlopen
+_ssr1 = _ssr3 = None
+try:
+    _apss.urllib.request.urlopen = _ss_fake([b'{"error": {"code": 403, "message": "Forbidden"}}'])
+    try:
+        _apss.query("https://x/MapServer/6", {"where": "1=1"}, pause=0)
+    except RuntimeError as e:
+        _ssr1 = e
+    _ssn1 = len(_ss_calls)
+    _ss_calls.clear()
+    _apss.urllib.request.urlopen = _ss_fake([b'{"error": {"code": 500, "message": "busy"}}', b'{"features": []}'])
+    _ssr2 = _apss.query("https://x/MapServer/6", {"where": "1=1"}, pause=0)
+    _ssn2 = len(_ss_calls)
+    _ss_calls.clear()
+    _apss.urllib.request.urlopen = _ss_fake([b'{"error": {"code": 400, "message": "bad where"}}'])
+    try:
+        _apss.query("https://x/MapServer/6", {"where": "x"}, pause=0)
+    except RuntimeError as e:
+        _ssr3 = e
+    _ssn3 = len(_ss_calls)
+    _ss_calls.clear()
+finally:
+    _apss.urllib.request.urlopen = _ss_urlopen
+check(isinstance(_ssr1, _nrss.Refused) and _ssn1 == 1 and _ssr2 == {"features": []} and _ssn2 == 2
+      and _ssr3 is not None and not isinstance(_ssr3, _nrss.Refused) and _ssn3 == 1,
+      f"an ArcGIS query under the network rule: a 403 in the body is refused at the first call, a 500 is tried again, "
+      f"a 400 is raised at once ({_ssn1}, {_ssn2}, {_ssn3})")
+import build_facilities as _bfss                                     # noqa: E402
+import urllib.error as _uess                                          # noqa: E402
+
+
+def _ss_403(req, timeout=None, context=None):
+    _ss_calls.append(1)
+    raise _uess.HTTPError("https://x", 403, "Forbidden", {}, None)
+
+
+_ssr4 = None
+try:
+    _apss.urllib.request.urlopen = _ss_403
+    try:
+        _bfss._get("https://x/query", {"f": "json"})
+    except _uess.HTTPError as e:
+        _ssr4 = e
+finally:
+    _apss.urllib.request.urlopen = _ss_urlopen
+check(_ssr4 is not None and _ssr4.code == 403 and len(_ss_calls) == 1,
+      f"  and the facilities pulls' shared fetch raises a 403 at once, never retried ({len(_ss_calls)} call)")
+_ss_calls.clear()
+check(_bss.split_name("Edwards Aquifer II (Austin Area) SSA -Recharge Zone") == ("Edwards Aquifer II (Austin Area)", "Recharge Zone")
+      and _bss.split_name("Edwards Aquifer I (San Antonio Area) SSA - Streamflow Source Area")
+      == ("Edwards Aquifer I (San Antonio Area)", "Streamflow Source Area")
+      and _bss.split_name("Chicot Aquifer System SSA") == ("Chicot Aquifer System", None),
+      "a layer name splits into the designation and its zone, the missing space before a zone included")
+_sssq = {"type": "Polygon", "coordinates": [[[-98.60, 29.60], [-98.50, 29.60], [-98.50, 29.70], [-98.60, 29.70], [-98.60, 29.60]]]}
+_sssq2 = {"type": "Polygon", "coordinates": [[[-97.90, 30.20], [-97.80, 30.20], [-97.80, 30.30], [-97.90, 30.30], [-97.90, 30.20]]]}
+_ssf, _ssleft = _bss.features([
+    {"geometry": _sssq, "properties": {"SSA_ID": "SSA47b", "SSA_NAME": "Edwards Aquifer I (San Antonio Area) SSA - Recharge Zone",
+                                        "FR_ID": "40 FR 58344 (1975)"}},
+    {"geometry": _sssq2, "properties": {"SSA_ID": "SSA46b", "SSA_NAME": "Edwards Aquifer II (Austin Area) SSA -Recharge Zone",
+                                         "FR_ID": "53 FR 20897 (1988)"}},
+    {"geometry": _sssq, "properties": {"SSA_ID": "SSA45", "SSA_NAME": "Chicot Aquifer System SSA", "FR_ID": "53 FR 20893 (1988)"}}])
+check([f["properties"] for f in _ssf] == [
+          {"SSA_ID": "SSA47b", "AQUIFER": "Edwards Aquifer I (San Antonio Area)", "ZONE": "Recharge Zone", "FR": "40 FR 58344 (1975)"},
+          {"SSA_ID": "SSA46b", "AQUIFER": "Edwards Aquifer II (Austin Area)", "ZONE": "Recharge Zone", "FR": "53 FR 20897 (1988)"}]
+      and _ssleft == ["Chicot Aquifer System SSA"],
+      "an Edwards polygon keeps its designation, zone and notice; a neighbour's whose edge reaches Texas is left out and named")
+for _ssbad in ([{"geometry": _sssq, "properties": {"SSA_ID": "SSA99", "SSA_NAME": "Trinity Aquifer SSA", "FR_ID": "99 FR 1 (2030)"}}],
+               [{"geometry": _sssq, "properties": {"SSA_ID": "SSA47b", "SSA_NAME": "", "FR_ID": "40 FR 58344 (1975)"}}],
+               [{"geometry": _sssq, "properties": {"SSA_ID": "SSA47b", "SSA_NAME": "Edwards Aquifer I (San Antonio Area) SSA - Recharge Zone",
+                                                   "FR_ID": ""}}],
+               [{"geometry": _sssq, "properties": {"SSA_ID": "SSA47c", "SSA_NAME": "Edwards Aquifer I (San Antonio Area) SSA - Transition Zone",
+                                                   "FR_ID": "40 FR 58344 (1975)"}}]):
+    try:
+        _bss.features(_ssbad)
+        check(False, "a new designation, an unnamed polygon, a missing citation or an unread zone must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a new designation in Texas's box, an unnamed polygon, a missing citation or an unread zone stops it")
+_SST = tempfile.mkdtemp()
+with open(os.path.join(_SST, "sole_source_aquifers.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": _ssf}, fh)
+with open(os.path.join(_SST, "sole_source_aquifers.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"retrieved": "2026-11-06"}, fh)
+_sss_ov = _sss._ov
+_sss._ov = _ftcb.lru_cache(maxsize=1)(lambda: _locb.Overlays(_SST))
+_ss1 = _slg.LINES["sole_source_aquifer"]({"location.lat": 29.65, "location.lon": -98.55})
+check(_ss1 == ("sole source aquifer: the centroid lies in the recharge zone of EPA's Edwards Aquifer I (San Antonio Area) sole "
+               "source aquifer, designated in 1975 (40 FR 58344): a project in the area that receives federal financial "
+               "assistance (through a grant, contract, loan guarantee or otherwise) is subject to EPA review under Safe "
+               "Drinking Water Act section 1424(e), and if EPA finds it may contaminate the aquifer and the project is not "
+               "changed, the federal funding can be denied; a project funded entirely by state, local or private money is "
+               "not reviewed, and under 40 CFR 149.101 a loan to a developer from a lender whose own federal assistance is "
+               "not tied to the project is not federal financial assistance; EPA names among the projects it has reviewed "
+               "housing subdivisions not served by public water, sewer and storm drainage, financed through HUD or USDA "
+               "Rural Development (EPA's national sole source aquifer layer, read 2026-11-06; EPA gives its positional "
+               "accuracy as unknown) — a federal review area, not TCEQ's Edwards rules (the groundwater line gives those), "
+               "not a permit and nothing about the water under the parcel"),
+      f"inside the San Antonio designation: the zone, the notice, what the review does in EPA's words and the subpart's "
+      f"reading of a lender's loan: {_ss1}")
+_ss2 = _slg.LINES["sole_source_aquifer"]({"location.lat": 30.25, "location.lon": -97.85})
+_ss3 = _slg.LINES["sole_source_aquifer"]({"location.lat": 29.602695, "location.lon": -98.55})
+check(_ss2.startswith("sole source aquifer: the centroid lies in the recharge zone of EPA's Edwards Aquifer II (Austin Area) "
+                      "sole source aquifer, designated in 1988 (53 FR 20897): a project in the area")
+      and "40 CFR 149" not in _ss2
+      and "; the area's mapped edge is 300 m from the centroid, within the parcel's reach (1.0 km), so part of the parcel may "
+          "lie outside it: " in _ss3,
+      "the Austin designation is read without the San Antonio subpart; an edge within the parcel's reach is said")
+_ss4 = _slg.LINES["sole_source_aquifer"]({"location.lat": 29.595, "location.lon": -98.55})
+check(_ss4.startswith("sole source aquifer: no EPA sole source aquifer area holds the centroid; the nearest, the recharge "
+                      "zone of EPA's Edwards Aquifer I (San Antonio Area) sole source aquifer, designated in 1975 "
+                      "(40 FR 58344), is 557 m away, within the parcel's reach (1.0 km), so the parcel may extend into it: "
+                      "a project in the area")
+      and _slg.LINES["sole_source_aquifer"]({"location.lat": 29.55, "location.lon": -98.55}) is None
+      and _slg.LINES["sole_source_aquifer"]({"location.lat": 29.55, "location.lon": -98.55, "parcel.gross_acres": 20000}) is not None
+      and _slg.LINES["sole_source_aquifer"]({}) is None,
+      "outside every area the nearest within the parcel's reach is named; beyond it, or without coordinates, no line")
+_sss._ov = _sss_ov
+_sss.reload()
+if _sss.has_layer():
+    _ssg = json.load(open(os.path.join(_sss._ov().directory, "sole_source_aquifers.geojson"), encoding="utf-8"))["features"]
+    _ssrz = next((f for f in _ssg if f["properties"]["AQUIFER"].startswith("Edwards Aquifer I (")
+                  and f["properties"]["ZONE"] == "Recharge Zone"), None)
+    _ssin = None
+    if _ssrz:
+        _bb = _ssrz["bbox"]
+        for _i in range(1, 60):
+            for _j in range(1, 60):
+                _lo, _la = _bb[0] + (_bb[2] - _bb[0]) * _i / 60, _bb[1] + (_bb[3] - _bb[1]) * _j / 60
+                if _ssin is None and _locb._in_geom(_lo, _la, _ssrz["geometry"]) and _cbr.edge_m(_la, _lo, _ssrz["geometry"]) > 1500:
+                    _ssin = (_la, _lo)
+    _ssw = _sss.where(*_ssin) if _ssin else None
+    check(len(_ssg) >= 5 and {f["properties"]["AQUIFER"] for f in _ssg}
+          == {"Edwards Aquifer I (San Antonio Area)", "Edwards Aquifer II (Austin Area)"}
+          and all(f["properties"]["FR"] and f["properties"]["ZONE"] for f in _ssg)
+          and bool(_ssw and _ssw["inside"] and _ssw["inside"][0]["ZONE"] == "Recharge Zone")
+          and _sss.where(29.7604, -95.3698) == {"inside": [], "nearest": None, "reach_m": 1000},
+          f"the committed layer holds the two Edwards designations' zones with their notices; a point well inside the San "
+          f"Antonio recharge zone reads as in it, downtown Houston is in none ({len(_ssg)} polygons)")
+
+# ---------------------------------------------------------------- flash flood risk: TWDB's SB 3 screening at the 1 km cell, never a parcel determination
+print("flash_flood_risk: TWDB's Senate Bill 3 flash flood hazard grid and provisional risk areas")
+import build_flash_flood_risk as _bff                                 # noqa: E402
+import flashflood as _ffm                                             # noqa: E402
+
+
+def _ffcell(uid, x, y, h, b=0, p=0, step=0.01):
+    return {"attributes": {"Unique_ID": uid, "Hazard_Index": h, "Building_Count_500_year": b, "Population_Total_500_year": p},
+            "geometry": {"rings": [[[x + step, y], [x, y], [x, y + step], [x + step, y + step], [x + step, y]]]}}
+
+
+_ffox, _ffoy, _ffids, _ffcells = _bff.lattice([_ffcell("kerr_1", -99.139785, 30.041276, 0.5752, 112, 1450),
+                                               _ffcell("kerr_2", -99.129785, 30.041276, 0.4401),
+                                               _ffcell("guad_9", -99.129785, 30.041276, 0.4401)])
+check((_ffox, _ffoy) == (0.000215, 0.001276) and _ffids == {"kerr_1": (-9914, 3004), "kerr_2": (-9913, 3004), "guad_9": (-9913, 3004)}
+      and _ffcells == {(-9914, 3004): [0.5752, 112, 1450], (-9913, 3004): [0.4401, 0, 0]},
+      "the grid's lattice is the first cell's; a location two subbasins share is kept once when their values agree")
+for _ffbad in ([_ffcell("a", -99.139785, 30.041276, 0.5), _ffcell("b", -99.134785, 30.041276, 0.5)],
+               [_ffcell("a", -99.139785, 30.041276, 0.5), _ffcell("b", -99.129785, 30.041276, 0.5, step=0.02)],
+               [_ffcell("a", -99.139785, 30.041276, 0.5), _ffcell("b", -99.139785, 30.041276, 0.6)],
+               [_ffcell("a", -99.139785, 30.041276, 0.5), _ffcell("a", -99.129785, 30.041276, 0.5)],
+               [_ffcell("a", -99.139785, 30.041276, None)]):
+    try:
+        _bff.lattice(_ffbad)
+        check(False, "a cell off the lattice, not a 0.01° square, a shared location that disagrees, a repeated id or a "
+                     "missing index must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a cell off the lattice, a cell not a 0.01° square, a shared location that disagrees, a repeated id or a "
+            "missing index stops it")
+_ffat, _ffco = _bff.pieces([{"FFRA_Grid": "kerr_1", "Visualization": "Contains a Camp, Campground, and or RV Park", "County_Name": "Kerr", "n": 2},
+                            {"FFRA_Grid": "kerr_1", "Visualization": "Moderate to High and Contains Buildings", "County_Name": "Kerr", "n": 3},
+                            {"FFRA_Grid": "kerr_2", "Visualization": "Contains a Park", "County_Name": "Kerr", "n": 1}], _ffids)
+check(_ffat == {(-9914, 3004): [3, 0, 2], (-9913, 3004): [0, 1, 0]}
+      and _ffco == {"Kerr": {"pieces": {"buildings": 3, "park": 1, "camp": 2}, "cells": 2}},
+      "the server's counts by cell, class and county land on the grid's cells and add up by county")
+for _ffbad2 in ([{"FFRA_Grid": "kerr_1", "Visualization": "Contains a School", "County_Name": "Kerr", "n": 1}],
+                [{"FFRA_Grid": "kerr_7", "Visualization": "Contains a Park", "County_Name": "Kerr", "n": 1}]):
+    try:
+        _bff.pieces(_ffbad2, _ffids)
+        check(False, "a class not read here or a cell the grid does not hold must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a class not read here or a piece naming a cell the grid does not hold stops it")
+_FFT = tempfile.mkdtemp()
+with open(os.path.join(_FFT, "flash_flood_risk.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"read_at": "2026-11-06T15:00:00Z"}, "grid": {"step": 0.01, "x0": 0.000215, "y0": 0.001276},
+               "cells": {"-9914,3004": [0.5752, 112, 1450, 3, 0, 2], "-9913,3004": [0.524996, 0, 0, 0, 0, 0],
+                         "-9912,3004": [0.55, 1, 1, 0, 0, 0]}}, fh)
+_ff_store = _ffm.STORE
+_ffm.STORE = os.path.join(_FFT, "flash_flood_risk.json")
+_ffm.reload()
+_ff1 = _slg.LINES["flash_flood_risk"]({"location.lat": 30.045, "location.lon": -99.135})
+check(_ff1 == ("flash flood risk: the parcel's 1 km cell scores 0.575 on TWDB's Flash Flood Hazard Index, TWDB's high class "
+               "(0.55 and up), and holds part of TWDB's provisional Flash Flood Risk Area, in the 0.2 percent (500-year) "
+               "floodplain: 3 pieces with buildings at moderate to high hazard, 2 pieces with a camp, campground or RV park; "
+               "TWDB counts 112 buildings and an estimated 1,450 people in the cell's 500-year floodplain (TWDB's Senate "
+               "Bill 3 provisional Flash Flood Risk Area map, read 2026-11-06) — a provisional 1 km screening of where "
+               "outdoor warning sirens may be warranted in the 30 counties of the July 2025 disaster declaration, which "
+               "TWDB says is not for site-specific or parcel-level determinations and whose absence is not absence of "
+               "risk; a required siren is the city's or the county's to install (Water Code §16.502(c)), not the "
+               "landowner's"),
+      f"a high cell with risk-area pieces: the index and its class, the kinds, the exposure TWDB counts, and what the map is: {_ff1}")
+_ff2 = _slg.LINES["flash_flood_risk"]({"location.lat": 30.045, "location.lon": -99.125})
+_ff3 = _slg.LINES["flash_flood_risk"]({"location.lat": 30.045, "location.lon": -99.115})
+check(_ff2.startswith("flash flood risk: the parcel's 1 km cell scores 0.524 on TWDB's Flash Flood Hazard Index, TWDB's low "
+                      "class (below 0.525), and holds no part of TWDB's provisional Flash Flood Risk Area; TWDB counts no "
+                      "building in the cell's 500-year floodplain")
+      and "scores 0.550 on TWDB's Flash Flood Hazard Index, TWDB's high class (0.55 and up)" in _ff3
+      and "1 building and an estimated 1 person" in _ff3,
+      "an index just under 0.525 reads 0.524 and low, never rounded up into the medium class; 0.55 is high")
+check(_slg.LINES["flash_flood_risk"]({"location.lat": 29.7604, "location.lon": -95.3698}) is None
+      and _slg.LINES["flash_flood_risk"]({}) is None,
+      "outside the grid, or without coordinates, no line")
+_ffm.STORE = _ff_store
+_ffm.reload()
+if os.path.exists(_ffm.STORE):
+    _ffd = json.load(open(_ffm.STORE, encoding="utf-8"))
+    _ffk = _ffm.cell(30.0436, -99.1409)
+    check(_ffd["meta"]["grid_cells"] >= 83000 and len(_ffd["counties"]) == 30 and _ffd["meta"]["pieces"] > 0
+          and sum(v[3] + v[4] + v[5] for v in _ffd["cells"].values()) == _ffd["meta"]["pieces"]
+          and _ffk is not None and _ffm.cell(29.7604, -95.3698) is None,
+          f"the committed store holds TWDB's grid for SB 3's 30 counties, its pieces add up to the layer's count, Kerrville "
+          f"has a cell and Houston none ({_ffd['meta']['grid_cells']:,} cells, {_ffd['meta']['pieces']:,} pieces)")
+
+# ---------------------------------------------------------------- FEMA Flood Mitigation Assistance (TWDB): grants a community applies for, on the flood plan line
+print("flood_fma: FEMA Flood Mitigation Assistance projects TWDB maps, per county")
+import build_flood_fma as _bfm                                        # noqa: E402
+import flood_fma as _fma                                              # noqa: E402
+_fmcs = _bfm.counties()
+
+
+def _fmf(name, x, y, typ="Elevation", status="Complete", fed=100.0, loc=10.0, tot=110.0, st=3, fy=2016):
+    return {"attributes": {"PROJECT_NAME": name, "SUBAPPLICANT": "City of Kerrville", "TYPE": typ, "FY": fy,
+                           "Structures_Mitigated": st, "STATUS": status, "FEDERAL": fed, "LOCAL": loc, "TOTAL": tot},
+            "geometry": {"x": x, "y": y}}
+
+
+_fmby = _bfm.rows([_fmf("Small", -99.14, 30.05), _fmf("Big", -99.13, 30.04, "Drainage", "In Progress", 900.0, 100.0, 1000.0, 0, 2022)],
+                  _fmcs)
+check(list(_fmby) == ["48265"] and [r[0] for r in _fmby["48265"]] == ["Big", "Small"]
+      and _fmby["48265"][1] == ["Small", "City of Kerrville", "Elevation", 2016, 3, "Complete", 100.0, 10.0, 110.0],
+      "a project lands in the county holding its point, largest first, with its applicant, type, year, structures, status and amounts")
+for _fmbad in ([_fmf("Out", -80.0, 30.0)], [_fmf("Odd", -99.14, 30.05, typ="Dredging")],
+               [_fmf("Odd", -99.14, 30.05, status="Withdrawn")], [_fmf("Nil", -99.14, 30.05, fed=None)]):
+    try:
+        _bfm.rows(_fmbad, _fmcs)
+        check(False, "a point in no Texas county, an unread type or status, or a missing amount must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a point in no Texas county, an unread type or status, or a missing amount stops it")
+_FMT = tempfile.mkdtemp()
+with open(os.path.join(_FMT, "flood_fma.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"read_at": "2026-11-06T16:00:00Z"}, "columns": _bfm.COLUMNS,
+               "counties": {"48265": [["Town Creek Buyout", "City of Kerrville", "Acquisition", 2019, 12, "In Progress",
+                                       2500000.0, 250000.0, 2750000.0],
+                                      ["Kerr Plan", "Kerr County", "Planning", 2022, 0, "Application Under Review",
+                                       90000.0, 10000.0, 100000.0]],
+                            "48325": [["Medina Drainage", "Medina County", "Drainage", 2022, 0, "Application Under Review",
+                                       900000.0, 100000.0, 1000000.0]]}}, fh)
+_fma_path = _fma.PATH
+_fma.PATH = os.path.join(_FMT, "flood_fma.json")
+_fma.reload()
+_fm1 = _fma.clause("Kerr")
+check(_fm1 == ("FEMA's Flood Mitigation Assistance, which TWDB administers for Texas (TWDB's map of the 2015–2022 "
+               "applications, read 2026-11-06), lists 2 projects in Kerr County (1 acquisition and 1 planning grant; 12 "
+               "structures to elevate or acquire; $2.6M federal of $2.9M; 1 in progress and 1 under review), the largest "
+               "Town Creek Buyout for "
+               "City of Kerrville ($2.8M, FY2019, in progress) — FEMA grants a city, county or district applies for (an "
+               "owner cannot apply directly) to reduce flood damage to NFIP-insured repetitive-loss structures; an "
+               "application under review is not a grant"),
+      f"a county's projects: the kinds, structures, money and statuses, the largest, and what the program is: {_fm1}")
+check("(1 drainage project; $900,000 federal of $1.0M; 1 under review): Medina Drainage for Medina County (FY2022)"
+      in _fma.clause("Medina") and _fma.clause("Loving") == "" and _fma.clause(None) == "",
+      "  a single project is named whole, a drainage project's area count is not given as structures treated; a county "
+      "without one, or no county, adds nothing")
+_fmfp = _slg.LINES["flood_plan"]({"parcel.county": "Kerr"})
+check(_fmfp.endswith("; " + _fm1) and _slg.LINES["flood_plan"]({"parcel.county": "Loving"}).find("Flood Mitigation") < 0,
+      "the flood plan line carries the clause after the fund's, and nothing where the county has no project")
+_fma.PATH = _fma_path
+_fma.reload()
+if os.path.exists(_fma.PATH):
+    _fmm = _fma.meta()
+    check(_fmm.get("projects", 0) >= 100 and _fmm.get("counties", 0) >= 20 and len(_fma.projects("Harris")) > 0
+          and set(_fmm.get("by_type", {})) == set(_bfm.TYPES),
+          f"the committed store holds TWDB's FMA projects by county, Harris County's among them ({_fmm.get('projects')} "
+          f"projects in {_fmm.get('counties')} counties)")
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402
@@ -9417,11 +10120,28 @@ if _cv0.requirement("TX0220001") or _cv0.reported("TX0220001"):
 _pwl2 = _slg.LINES["water_system"]({"location.lat": 31.0, "location.lon": -97.5})
 check(_pwl2.startswith("water system: the centroid lies outside every mapped public water system service area TWDB holds (1 provisional boundary, read 2026-09-16)") and "not evidence that none could" in _pwl2
       and "whether any water CCN covers the centroid" in _pwl2 and _slg.LINES["water_system"]({}) is None, f"outside every area is said as outside, never as unserved: {_pwl2}")
+check(_pa.community_coverage() == {"active_community": 1, "mapped": 1, "unmapped": 0}
+      and "systems SDWIS lists as active community water systems" not in _pwl2,
+      "with every active community system mapped, the outside line adds no count")
+_pasys_u = dict(_pasys, TX9990001={"type": "CWS", "activity": "A"}, TX9990002={"type": "NTNCWS", "activity": "A"},
+                TX9990003={"type": "CWS", "activity": "I"})
+with open(os.path.join(_patmp, "systems.json"), "w", encoding="utf-8") as fh:
+    _jpa.dump({"meta": {"retrieved": "2026-09-16"}, "systems": _pasys_u}, fh)
+_pa._systems.cache_clear()
+_pwl2u = _slg.LINES["water_system"]({"location.lat": 31.0, "location.lon": -97.5})
+check(_pa.community_coverage() == {"active_community": 2, "mapped": 1, "unmapped": 1}
+      and "(1 provisional boundary, read 2026-09-16; 1 of the 2 systems SDWIS lists as active community water systems has none on it) "
+          "— no utility reports serving here on its own map" in _pwl2u,
+      "an active community system with no boundary is counted on the outside line (only community systems, only active ones), "
+      f"so an outside can be an unmapped system's area: {_pwl2u[:260]}")
 _pa._ov = _pa_ov; _pa.SYSTEMS = _pa_sys; _pa._systems.cache_clear(); _pa._ov.cache_clear() if hasattr(_pa._ov, "cache_clear") else None
 if _pa.has_layer() and os.path.exists(_pa_sys):
     _paau = _pa.areas_at(30.27, -97.74) or []
     check(_pa.meta().get("features", 0) >= 4000 and any(a["pwsid"] == "TX2270001" for a in _paau) and (_pa.system("TX2270001") or {}).get("type") == "CWS",
           f"the committed layer puts downtown Austin in TX2270001's area and SDWIS knows it as a community system: {[a['pwsid'] for a in _paau]}")
+    _pacv = _pa.community_coverage()
+    check(_pacv.get("active_community", 0) >= 4000 and 0 < _pacv.get("unmapped", 0) < _pacv["active_community"] // 10,
+          f"  of the active community systems SDWIS lists, most have a boundary on the committed layer and some have none ({_pacv})")
 
 # ---------------------------------------------------------------- state water plan: the county's projections, said as projections
 print("waterplan.county / water-plan line")
@@ -17602,62 +18322,46 @@ check("no transport, export or out-of-district transfer provision" in _bp.get("e
       "the missing export rule is recorded as an absence found, and not turned into permission")
 check(_bp.get("as_of") == "2024-01-18", "Blanco-Pedernales is recorded at the 18 January 2024 publication date")
 
-# ---------------------------------------------------------------- Neches and Trinity Valleys: a 36,000 gal/day permit line, which is 25 gpm exactly
+# ---------------------------------------------------------------- Neches and Trinity Valleys: its rules of 15 October 2026 (the 2024 rules' 36,000 gal/day line is gone)
 _nt = _ruls.get("Neches and Trinity Valleys Groundwater Conservation District") or {}
-check(_nt.get("status") == "NO_CAP" and _nt.get("production_limit_afy_per_acre") is None,
-      "Neches and Trinity Valleys is NO_CAP — the rules reserve the power to limit wells rather than exercise it")
-check(_nt.get("exempt_gpd") == 36000,
-      "and its permit threshold is 36,000 gal/day, not the statutory 25,000")
-_nt_gpm = _nt["exempt_gpd"] / 1440.0
-_stat_gpm = 25000 / 1440.0
-check(_nt_gpm == 25.0 and abs(_stat_gpm - 17.3611) < 1e-4,
-      f"36,000 gal/day is exactly {_nt_gpm:.0f} gpm against the {_stat_gpm:.3f} gpm of 25,000 gal/day — a round pump rate, not a round volume")
-check(abs(_nt["exempt_gpd"] / 25000.0 - 1.44) < 1e-9
-      and "1.44 times" in _nt.get("the_permit_line_is_36000_not_25000", ""),
-      "the ratio to the statutory figure is 1.44, and the entry states it")
-# The use/capacity tension is left open rather than resolved in the district's favour.
-_ten = _nt.get("the_use_condition_and_the_capacity_condition_do_not_plainly_agree", "")
-check("this store does not decide it" in _ten
-      and "should be confirmed with the District rather than assumed from the 36,000 figure" in _ten,
-      "and a project well's exemption is recorded as unresolved, not assumed from the headline number")
-# A metering band is not an authorised volume.
-_band = _nt.get("metering_band_gpd") or []
-check(_band == [36000, 100000] and _band[0] == _nt["exempt_gpd"],
-      "the metering band runs from the permit threshold to 100,000 gal/day")
-check("a reporting duty, not a volume the district has authorised" in _nt.get("metering_note", ""),
-      "and it is recorded as a reporting duty rather than an entitlement")
-_nm_af = _nt["non_metered_permit_gal_per_year"] / 325851.0
-check(_nt["non_metered_permit_gal_per_year"] == 3000000 and abs(_nm_af - 9.21) < 0.01,
-      f"the non-metered permit ceiling of 3,000,000 gal/yr is {_nm_af:.2f} acre-feet a year")
-# The fee arithmetic: the "greater of" test can only ever pick the 20 cent limb here.
-_pf = _nt.get("production_fee_per_1000_gal")
-check(_pf == 0.03, "the production fee is stated in the rules themselves at $0.03 per 1,000 gallons")
-_half_pf, _cents = _pf * 0.5, 0.20
-check(_half_pf < _cents and abs(_half_pf - 0.015) < 1e-9,
-      f"half the production fee is ${_half_pf:.3f} per 1,000 gallons, far below the {int(_cents*100)} cent alternative")
-_breakeven = _cents / 0.5
-check(abs(_breakeven - 0.40) < 1e-9
-      and "above 40 cents per 1,000 gallons" in _nt.get("the_greater_of_test_resolves_to_the_20_cent_limb", ""),
-      f"so the second limb does no work until the production fee passes ${_breakeven:.2f} per 1,000 gallons")
-check("a CEILING the rule permits, not a rate shown here to be in force"
-      in _nt.get("the_greater_of_test_resolves_to_the_20_cent_limb", ""),
-      "and the 20 cent figure is kept as a ceiling, not a charged rate")
-_pf_af = _pf * 325851.0 / 1000.0
-check(abs(_pf_af - 9.78) < 0.01,
-      f"the production fee works out to ${_pf_af:.2f} per acre-foot at 325,851 gallons to the acre-foot")
-# One setback, and no well-to-well distance at all.
-check("states one distance and only one" in _nt.get("spacing", "")
-      and "No well-to-well separation is set" in _nt["spacing"],
-      "the spacing rule is recorded as a 50-foot property-line setback with no well-to-well distance")
-check("forfeit the confiscation argument" in _nt.get("voluntary_subdivision_rule", ""),
-      "and the voluntary-subdivision rule is recorded as capable of forfeiting the exception argument")
-check(_nt.get("moratorium") and "a filing requirement and not a district curtailment regime" in _nt["moratorium"],
-      "a drought contingency plan here is recorded as an application item, not a curtailment regime")
-check(_nt.get("as_of") == "2024-07-18", "Neches and Trinity Valleys is recorded at its 18 July 2024 amendment")
-# Three districts now carry a district-set permit threshold above the statutory 25,000.
+check(_nt.get("status") == "NO_CAP" and _nt.get("production_limit_afy_per_acre") is None
+      and "shall be no greater than the amount necessary to achieve the DFC" in _nt.get("basis", ""),
+      "Neches and Trinity Valleys is NO_CAP: its rules cap aggregate production at the DFC, not production per acre")
+check(_nt.get("as_of") == "2026-10-15" and str(_nt.get("source_url", "")).endswith("District_Rules__as_of_October_15__2026_.pdf")
+      and len(str(_nt.get("source_sha256") or "")) == 64 and "October 19, 2026" in _nt.get("the_adoption_date_differs_by_a_few_days", ""),
+      "  recorded at its rules of 15 October 2026, from the document named and hashed, with the office's 19 October noted")
+check(_nt.get("exempt_gpd") == 25000 and _nt.get("min_tract_acres") == 10
+      and "'10,000 gallons of groundwater a day" in _nt.get("the_permit_line_returned_to_the_statutory_figure", "")
+      and "36,000 gallons a day with no tract condition; that figure is gone" in _nt["the_permit_line_returned_to_the_statutory_figure"],
+      "its permit line is the statutory 25,000 gal/day on ten acres or more and 10,000 under ten, and the 2024 line of 36,000 is gone")
+_lpp = _nt.get("limited_production_permit_gal_per_year") or 0
+check(_lpp == 9125000 == 25000 * 365 and abs(_lpp / 325851.0 - 28.0) < 0.01
+      and "not an exemption from metering, reporting or fees" in _nt.get("the_limited_production_permit", ""),
+      f"the limited production permit of {_lpp:,} gal/yr is 25,000 gal/day for a year ({_lpp / 325851.0:.2f} acre-feet), "
+      f"authorized by registration and still metered and charged")
+check(_nt.get("production_fee_per_1000_gal") is None and "the rules state no rate" in _nt.get("production_fee_note", "")
+      and "on authorization, not on metered use" in _nt["production_fee_note"],
+      "no production fee rate is carried: the Board sets it by resolution, and from 2027 it is charged on the authorized amount")
+check(_nt.get("metering_band_gpd") is None and _nt.get("non_metered_permit_gal_per_year") is None
+      and "a reporting duty, not a volume the District has authorized" in _nt.get("metering_note", ""),
+      "  the 2024 metering band and non-metered permit are not carried over, and a meter is a duty, not an entitlement")
+check("'20 cents for each thousand gallons" in _nt.get("export", "") and "three years" in _nt["export"] and "thirty years" in _nt["export"]
+      and "not computed here" in _nt.get("the_export_fee_is_no_longer_a_greater_of_test", ""),
+      "the export fee and the export permit's three- and thirty-year terms are recorded, the escalated cents not computed")
+check("one foot per gallon a minute" in _nt.get("spacing", "") and "two feet per gallon a minute" in _nt["spacing"]
+      and "500 feet to the property line and 1,000 feet" in _nt["spacing"],
+      "spacing scales with capacity: the greater of 50 ft or 1 ft/gpm to the line, 2 ft/gpm to a well in the same aquifer")
+check(_nt.get("voluntary_subdivision_rule") is None and "no counterpart in these rules" in _nt.get("the_voluntary_subdivision_clause_is_gone", ""),
+      "  and the 2024 voluntary-subdivision clause is recorded as gone, not carried")
+check("has expired" in _nt.get("moratorium", "") and "2026-001" in _nt["moratorium"] and "fill or refill ponds" in _nt["moratorium"],
+      "the moratorium of 2026 is recorded as expired, and the drought chapter's one stated restriction is kept")
+# Two districts in the store now set a permit threshold above the statutory 25,000; Neches and Trinity Valleys no longer does.
 _above = {n: r.get("exempt_gpd") for n, r in _ruls.items()
           if isinstance(r.get("exempt_gpd"), (int, float)) and r["exempt_gpd"] > 25000}
-check("Neches and Trinity Valleys Groundwater Conservation District" in _above,
+check("Neches and Trinity Valleys Groundwater Conservation District" not in _above
+      and "Bee Groundwater Conservation District" in _above
+      and "until its rules of 15 October 2026" in (_ruls.get("Bee Groundwater Conservation District") or {}).get(
+          "the_threshold_is_well_above_the_statutory_figure", ""),
       f"{len(_above)} district(s) in the store set a permit threshold above 25,000 gal/day: "
       + ", ".join(f"{n.split(' Groundwater')[0]} at {int(v):,}" for n, v in sorted(_above.items())))
 
@@ -17933,10 +18637,12 @@ check(abs(_be_gpd_exact - 40003.2) < 0.1
 _stat_gpm2 = 25000 / 1440.0
 check(abs(_be["exempt_gpm"] / _stat_gpm2 - 1.6) < 0.01,
       f"and {_be['exempt_gpm']} gpm is 1.6x the {_stat_gpm2:.2f} gpm that 25,000 gal/day works out to")
-# Now four districts sit above the statutory threshold; the entry claims three at the time of writing plus itself.
+# Two districts sit above the statutory threshold since Neches and Trinity Valleys' rules of 15 October 2026 returned
+# its line to 25,000; Bee's entry says so (one of two, with Hemphill).
 _above2 = {n for n, r in _ruls.items()
            if isinstance(r.get("exempt_gpd"), (int, float)) and r["exempt_gpd"] > 25000}
-check("Bee Groundwater Conservation District" in _above2 and len(_above2) >= 3,
+check("Bee Groundwater Conservation District" in _above2 and len(_above2) >= 2
+      and "one of two districts" in (_ruls.get("Bee Groundwater Conservation District") or {}).get("the_threshold_is_well_above_the_statutory_figure", ""),
       f"{len(_above2)} districts now set a permit threshold above 25,000 gal/day: "
       + ", ".join(sorted(n.split(" Groundwater")[0].split(" County Under")[0] for n in _above2)))
 # Bee's clean wording corroborates the reading chosen for Presidio — and is marked as corroboration only.
@@ -25629,6 +26335,18 @@ check(("answered on 2026-11-02: \u201cthe only documents that apply to the gover
       and "silent on water for hydraulic fracturing" in _dse and _dse.endswith("the board decides each application"),
       "Southeast Texas GCD's whole reply: its first answer with the three documents it sent, the form's own question quoted, then "
       "its second; frac water stays SILENT in the rules, since a registration form is not a permit")
+# 2026-11-05: Neches and Trinity Valleys GCD's block, read from its rules of 15 October 2026, with its office's answer
+_dnt = _dof.clause("Neches and Trinity Valleys Groundwater Conservation District")
+_dntb = _dob["Neches and Trinity Valleys Groundwater Conservation District"]
+check(_dntb.get("source_sha256") == "6134c7b2d05a495bc79da7bb63e2aba45e5a60c595c5c21c36f6e881b69c62c4" and str(_dntb.get("read_on")) == "2026-11-05"
+      and "a well supplying a drilling rig is exempt on conditions (§ 5.401(a)(2); § 6.202(3); § 7.009)" in _dnt
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well" in _dnt
+      and ("asked for its records on such wells, the District's office answered on 2026-11-04: “please refer to our District "
+           "Rules adopted October 19, 2026 located on our website”") in _dnt
+      and _dnt.endswith("the board decides each application"),
+      "Neches and Trinity Valleys' block is read from its October 2026 rules: the rig-supply well exempt on conditions, frac "
+      "and production water silent (the 2024 rules' 'certain wells for hydrocarbon production' is gone), and its office's "
+      "answer, which points to those rules, quoted after them")
 _dresp = {k for k, b in _dob.items() if _dof.responses(b)}
 check(all(_dof.clause(next(iter(_dshort[k]))).count("the District's office answered on") == len(_dof.responses(_dob[k])) for k in _dresp)
       and all("the District's office answered" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dob) - _dresp),

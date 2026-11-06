@@ -113,6 +113,25 @@ DATASETS = (   # key, label, store file, how the county is found
     ("flood_events", "NOAA Storm Events flood, flash flood, coastal flood and surge events (1996 on)", "flood_events.json",
      "county code"),
     ("high_water_marks", "USGS high-water marks surveyed after a flood (STN)", "high_water_marks.json", "county field"),
+    # A county's own NFIP community (the county outside its cities) with a row in FEMA's Community Status Book; the
+    # county-to-community tie is FEMA's community layer. A county without one has not joined and is not sanctioned.
+    ("nfip_communities", "FEMA NFIP Community Status Book: the county's own community listed", "nfip_communities.json",
+     "county code"),
+    # Flood mitigation projects, evaluations and strategies the amended 2023 regional flood plans name for the county.
+    ("flood_plan_projects", "TWDB regional flood plan projects, evaluations and strategies (2023 plans)", "flood_plan_projects.json",
+     "county field"),
+    # The projects TWDB's Flood Infrastructure Fund has committed money to in the county.
+    ("flood_funding", "TWDB Flood Infrastructure Fund commitments (projects)", "flood_funding.json", "county field"),
+    # The pieces of TWDB's provisional Flash Flood Risk Area (Senate Bill 3) in the county: the law covers only the 30
+    # counties of the July 2025 disaster declaration.
+    ("flash_flood_risk", "TWDB SB 3 provisional flash flood risk area pieces (the July 2025 declaration's 30 counties)",
+     "flash_flood_risk.json", "county field"),
+    # FEMA Flood Mitigation Assistance projects TWDB maps (its 2015-2022 applications), by the county holding each point.
+    ("flood_fma", "FEMA Flood Mitigation Assistance projects TWDB maps (2015-2022 applications)", "flood_fma.json",
+     "county code"),
+    # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
+    ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
+     "county code"),
     ("springs", "USGS springs", "springs.json", "county code"),
     ("swqm", "TCEQ SWQM stations", "swqm_stations.json", "county field"),
     ("reservoirs", "monitored reservoirs", "reservoirs.json", "point"),
@@ -598,6 +617,27 @@ def count(cs: Counties) -> tuple[dict, dict]:
         ci, la, lo = (d["columns"].index(c) for c in ("county", "lat", "lon"))
         for m in d.get("marks", []):
             add("high_water_marks", cs.named(m[ci]) or cs.at(m[la], m[lo]))
+    d = _load("nfip_communities.json")
+    if d:
+        listed = d.get("communities") or {}
+        for f, cid in (d.get("counties") or {}).items():
+            if cid in listed:
+                add("nfip_communities", cs.by_code.get(str(f)[-3:]))
+    d = _load("flood_plan_projects.json")
+    for f, v in ((d or {}).get("counties") or {}).items():
+        add("flood_plan_projects", cs.by_code.get(str(f)[-3:]), len(v.get("fmp") or []) + (v.get("fme") or [0])[0] + (v.get("fms") or [0])[0])
+    d = _load("flood_funding.json")
+    for f, v in ((d or {}).get("counties") or {}).items():
+        add("flood_funding", cs.by_code.get(str(f)[-3:]), len(v or []))
+    d = _load("flash_flood_risk.json")
+    for name, v in ((d or {}).get("counties") or {}).items():
+        add("flash_flood_risk", cs.named(name), sum((v.get("pieces") or {}).values()))
+    d = _load("flood_fma.json")
+    for f, v in ((d or {}).get("counties") or {}).items():
+        add("flood_fma", cs.by_code.get(str(f)[-3:]), len(v or []))
+    d = _load("nfip_multiple_loss.json")
+    for f, row in ((d or {}).get("counties") or {}).items():
+        add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])
     d = _load("springs.json")
     for s in (d or {}).get("springs", []):
         add("springs", cs.by_code.get(str(s.get("county_cd") or "").zfill(3)) or cs.at(s.get("lat"), s.get("lon")))

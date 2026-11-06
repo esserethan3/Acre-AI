@@ -254,6 +254,24 @@ stores:
       database itself; parameters.json is the analyte dictionary the chemistry
       stores read their units and detection limits through, and well_summary.json
       is the per-well roll-up. Owner, driller and remark columns are never kept.
+  overlays/cbrs.meta.json:
+    source: "USFWS John H. Chafee Coastal Barrier Resources System: the prohibition-date polygons and unit names for Texas, from the CBRS Mapper's map service (served by USGS)"
+    source_cadence: "FWS revises the CBRS when Congress adopts new maps and by administrative updates; the service states no data date (its metadata record was created 2025-04-08), and FWS's prohibitions metadata is of 2023-08-16"
+    basis: observed
+    basis_note: "the service's prohibitions and units layers read on 2026-11-06"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_cbrs.py"
+    also_files:
+      - overlays/cbrs.geojson
+  overlays/sole_source_aquifers.meta.json:
+    source: "USEPA national Sole Source Aquifer layer as EPA's NEPAssist map service serves it: the mapped zones of the two Texas designations, Edwards Aquifer I (San Antonio Area, 1975) and II (Austin Area, 1988)"
+    source_cadence: "a designation is made or changed by notice in the Federal Register; the service states no data date, and EPA's metadata for the national layer is of 2009"
+    basis: observed
+    basis_note: "the service's layer read on 2026-11-06; the two Texas designations' notices are of 1975 and 1988"
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_sole_source_aquifers.py"
+    also_files:
+      - overlays/sole_source_aquifers.geojson
   overlays/permian_aus.meta.json:
     source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016), Delaware Basin Wolfcamp Shale and Bone Spring (2018) and the whole province's 2008 assessment, ScienceBase data releases"
     one_off: true
@@ -1083,6 +1101,48 @@ stores:
     basis: undeclared
     recheck_days: 90
     builder: "python3 platform/bulk/build_high_water_marks.py"
+  nfip_communities.json:
+    source: "FEMA OpenFEMA NFIP Community Status Book — every Texas community's standing in the National Flood Insurance Program, with its CRS class and sanctions, and its newest FEMA hazard mitigation plan (HazardMitigationPlanStatuses); FEMA's NFIP Community Layer (December 2024) ties each community to a county or a city"
+    source_cadence: "OpenFEMA's dataset record carries a refresh of 2026-11-05 and its Texas rows were last changed between 2026-08-25 and 2026-09-18; FEMA states no schedule"
+    basis: observed
+    basis_note: "read off OpenFEMA's DataSets record (lastDataSetRefresh) and the rows' lastRefresh dates on 2026-11-05; standing changes when a community joins, is suspended or withdraws, or a new map takes effect"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_nfip_communities.py"
+  flood_plan_projects.json:
+    source: "TWDB — flood mitigation projects, evaluations and strategies in the amended 2023 regional flood plans, as compiled after TWDB's requests for information (file of 2024-02-20)"
+    basis: source states
+    basis_note: "TWDB's flood planning data page calls it the comprehensive list of FMEs, FMPs and FMSs from the 1st planning cycle, 2020 - 2023"
+    one_off: true
+    superseded_by: "TWDB's compiled list from the second planning cycle's regional flood plans (the plans run in five-year cycles)"
+    builder: "python3 platform/bulk/build_flood_plan_projects.py"
+  flood_funding.json:
+    source: "TWDB — Flood Infrastructure Fund commitments, the data behind the FIF Project Reporting Dashboard"
+    source_cadence: "the workbook states its own update ('Data last updated September 30, 2026'; the file of 2026-10-06); TWDB states no schedule, and its Board commits FIF money at its meetings"
+    basis: observed
+    basis_note: "read off the workbook's Read Me sheet and the file's Last-Modified on 2026-11-05"
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_flood_funding.py"
+  flash_flood_risk.json:
+    source: "TWDB — Senate Bill 3 provisional Flash Flood Risk Area map: the 1 km Flash Flood Hazard Analysis Grid and the provisional Flash Flood Hazard Areas (2024 Flood Quilt), for the 30 counties of the July 2025 disaster declaration"
+    source_cadence: "provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date"
+    basis: observed
+    basis_note: "the service's two layers and the User Guide read on 2026-11-06"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_flash_flood_risk.py"
+  flood_fma.json:
+    source: "TWDB — the FEMA Flood Mitigation Assistance projects of the 2015-2022 applications, from TWDB's grants map service"
+    source_cadence: "the layer is named for the 2015-2022 applications and states no update schedule; FEMA's FMA application cycle is annual"
+    basis: observed
+    basis_note: "the layer's name and description read on 2026-11-06"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_flood_fma.py"
+  nfip_multiple_loss.json:
+    source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
+    source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"
+    basis: observed
+    basis_note: "read off the rows' asOfDate and OpenFEMA's DataSets record (lastDataSetRefresh) on 2026-11-05"
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_nfip_multiple_loss.py"
   impaired.json:
     source: TCEQ Texas Integrated Report — impaired water bodies
     source_cadence: "the Integrated Report is prepared every two years"

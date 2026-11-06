@@ -30,6 +30,13 @@ import drought                                                             # noq
 import droughthistory                                                      # noqa: E402
 import impaired                                                            # noqa: E402
 import flood_events                                                        # noqa: E402
+import nfip_communities                                                    # noqa: E402
+import flood_plan                                                          # noqa: E402
+import flood_funding                                                       # noqa: E402
+import flood_fma                                                           # noqa: E402
+import flashflood                                                          # noqa: E402
+import coastalbarrier                                                      # noqa: E402
+import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -2361,9 +2368,14 @@ def flood_history_line(r: dict) -> str | None:
     then the USGS high-water marks surveyed within 1 mi (high_water_marks.json:
     Harvey, July 2025 and the March 2016 Sabine flood), the nearest with its
     flood, waterbody, water elevation and height above the ground where the
-    crew measured it. A report is where an NWS office says flooding was
-    observed and a mark where water once reached, not the flood's extent: not
-    a flood zone determination, and not a finding that this parcel flooded."""
+    crew measured it. Then FEMA's multiple-loss file (nfip_multiple_loss.json):
+    the structures with repeated NFIP flood claims FEMA places in the parcel's
+    census tract (parcel.tract_geoid) by geocoded address, how many are
+    flagged severe repetitive loss, mitigated or rated outside the Special
+    Flood Hazard Area, the latest loss, and the county's count. A report is
+    where an NWS office says flooding was observed, a mark where water once
+    reached and a count where claims were paid, not the flood's extent: not a
+    flood zone determination, and not a finding that this parcel flooded."""
     m_ = flood_events.meta()
     if not m_:
         return None
@@ -2410,8 +2422,115 @@ def flood_history_line(r: dict) -> str | None:
             which = "" if len(evs) == 1 else f" ({k.get('event') or 'event unnamed'})"
             parts.append(f"{len(mk):,} USGS high-water mark{'s' if len(mk) != 1 else ''} within 1 mi, {src_ev}; the nearest "
                          f"{_dist(k['m'])} away{on}{which}{elev}")
+    ml_part = _multiple_loss_part(r.get("parcel.tract_geoid"), county)
+    if ml_part:
+        parts.append(ml_part)
     return (f"flood history ({src}): " + "; ".join(parts) + " — reported positions and counts, not flood extents: "
             "not a flood zone determination and not a finding that this parcel flooded")
+
+
+def _multiple_loss_part(tract, county) -> str | None:
+    """FEMA's structures with repeated NFIP flood claims in the parcel's tract, and the county's count."""
+    mm = flood_events.multiple_loss_meta()
+    if not mm:
+        return None
+    ml = flood_events.multiple_loss(tract) if tract else None
+    mc = flood_events.multiple_loss_county(county) if county else None
+    cty = re.sub(r"\s+county$", "", str(county or "").strip(), flags=re.I)
+    head = f"FEMA's multiple-loss file (as of {mm.get('source_as_of') or 'undated'})"
+    in_cty = f"{mc['structures']:,} in {cty} County" if mc else ""
+    if ml:
+        n = ml["structures"]
+        bits = [f"{ml[k]:,} {label}" for k, label in (("nfip_srl", "flagged severe repetitive loss"),
+                                                     ("mitigated", "mitigated"),
+                                                     ("outside_sfha", "rated outside the Special Flood Hazard Area"))
+                if ml.get(k)]
+        inner = f" ({', '.join(bits)})" if bits else ""
+        last = f", the latest loss {ml['latest_loss']}" if ml.get("latest_loss") else ""
+        return (f"{head} places {n:,} structure{'s' if n != 1 else ''} with repeated NFIP flood claims in the parcel's "
+                f"census tract by geocoded address{inner}{last}" + (f"; {in_cty}" if in_cty else ""))
+    if tract:
+        return f"{head} places none in the parcel's census tract" + (f" and {in_cty}" if in_cty else
+                                                                     f" and none in {cty} County" if cty else "")
+    if mc:
+        return f"{head} holds {mc['structures']:,} structures with repeated NFIP flood claims in {cty} County"
+    return None
+
+
+def nfip_community_line(r: dict) -> str | None:
+    """The NFIP standing of the community the parcel lies in (nfip_communities.py, read at render time from FEMA's NFIP
+    Community Status Book): the city whose limits hold the centroid (parcel.in_city), else the county's community —
+    whether it participates and in which program, its flood map's date, its Community Rating System class and the
+    premium discounts that class gives, or its sanction. The community's standing, never the parcel's flood zone.
+    Silent without the store or a county."""
+    county = r.get("parcel.county")
+    m_ = nfip_communities.meta()
+    if not county or not m_:
+        return None
+    parts = nfip_communities.parcel_parts(county, r.get("parcel.in_city"))
+    if not parts:
+        return None
+    take = nfip_communities.takeup_clause(county)
+    if take:
+        parts.append(take)
+    return (" · ".join(parts) + " — FEMA's NFIP Community Status Book, hazard mitigation plans and residential take-up "
+            f"(OpenFEMA), read {m_.get('retrieved') or 'undated'}: the community's standing in the program, not the parcel's "
+            "flood zone")
+
+
+def coastal_barrier_line(r: dict) -> str | None:
+    """Where the parcel stands to the John H. Chafee Coastal Barrier Resources System (coastalbarrier.py over
+    data/overlays/cbrs.geojson, USFWS's prohibition-date polygons, read at render time from location.lat, location.lon and
+    parcel.gross_acres): inside a unit, its number, name and type, the date federal flood insurance stopped covering new
+    construction there and, for a System Unit, the date the other federal spending prohibitions began, in FWS's words,
+    with the centroid's distance to the unit's mapped boundary (within 20 feet, FWS's buffer zone, its data are not for an
+    in/out determination); outside every unit, the nearest within the parcel's reach. The official CBRS maps control and
+    FWS makes the official determination; not a flood zone. Silent inland and without the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    w = coastalbarrier.where(lat, lon, r.get("parcel.gross_acres"))
+    return coastalbarrier.describe(w) if w else None
+
+
+def flood_plan_line(r: dict) -> str | None:
+    """What the amended 2023 regional flood plans list for the parcel's county (flood_plan.py, read at render time from
+    TWDB's compiled list, keyed by parcel.county): the flood mitigation projects with their estimated cost, types, the
+    largest and the plans' funding field; the flood management evaluations and strategies with their cost. A plan's
+    recommendations, not funded or built works, and the county's list, never a finding about the parcel. Then what
+    TWDB's Flood Infrastructure Fund has committed in the county (flood_funding.py, read at render time from the data
+    behind TWDB's FIF Project Reporting Dashboard): the total by grant and loan, the projects, the largest and how many
+    commitments have not yet closed, said as money committed to an authority's project, not a finished work. Then the
+    FEMA Flood Mitigation Assistance projects TWDB maps in the county (flood_fma.py, its 2015-2022 applications), said
+    as grants a community applies for, where there are any. Silent without the plans' store or a county."""
+    county = r.get("parcel.county")
+    m_ = flood_plan.meta()
+    if not county or not m_:
+        return None
+    c = flood_plan.county(county)
+    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
+    body = flood_plan.summary(c) if c else f"{cty} County: no project, evaluation or strategy in the plans' list"
+    ff = flood_funding.clause(county)
+    fm = flood_fma.clause(county)
+    return (f"regional flood plans (TWDB's compiled list from the amended 2023 plans, read {m_.get('retrieved') or 'undated'}): "
+            f"{body} — the plans' recommendations and estimated costs, not funded or built works" + (f"; {ff}" if ff else "")
+            + (f"; {fm}" if fm else ""))
+
+
+def flash_flood_risk_line(r: dict) -> str | None:
+    """TWDB's Senate Bill 3 flash flood screening at the parcel's 1 km cell (flashflood.py over
+    data/water/flash_flood_risk.json, read at render time from location.lat and location.lon): the cell's Flash Flood
+    Hazard Index and TWDB's class for it, whether the cell holds part of TWDB's provisional Flash Flood Risk Area and of
+    which kinds (buildings at moderate to high hazard, a park, a camp, campground or RV park, in the 0.2 percent annual
+    chance floodplain), and the buildings and population TWDB counts in the cell's 500-year floodplain. A provisional
+    1 km screening of where outdoor warning sirens may be warranted in the 30 counties of the July 2025 disaster
+    declaration: TWDB says not for site-specific or parcel-level determinations, and absence is not absence of risk; a
+    required siren is the city's or the county's to install. Silent outside the grid and without the store."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    c = flashflood.cell(lat, lon)
+    return flashflood.describe(c) if c else None
 
 
 def impaired_line(r: dict) -> str | None:
@@ -2604,8 +2723,13 @@ def water_system_line(r: dict) -> str | None:
               + waterinfra.desal_clause(r.get("parcel.county"), lat, lon))
     _infra = ("." + _infra) if _infra else ""
     if not areas:
+        # HOW MANY SYSTEMS HAVE NO BOUNDARY AT ALL (gap pws_areas). A boundary is the system's own submission, and some
+        # active community systems have made none, so an outside here can be an unmapped system's area.
+        cov = pwsarea.community_coverage()
+        unm = (f"; {cov['unmapped']:,} of the {cov['active_community']:,} systems SDWIS lists as active community water "
+               f"systems {'has' if cov['unmapped'] == 1 else 'have'} none on it" if cov.get("unmapped") else "")
         return (f"water system: the centroid lies outside every mapped public water system service area TWDB holds "
-                f"({m.get('features', 0):,} provisional boundar{'y' if m.get('features', 0) == 1 else 'ies'}, read {vint}) — no utility reports serving here on its own map; "
+                f"({m.get('features', 0):,} provisional boundar{'y' if m.get('features', 0) == 1 else 'ies'}, read {vint}{unm}) — no utility reports serving here on its own map; "
                 f"not evidence that none could{ccn_note}"
                 + pwsfacilities.county_clause(r.get("parcel.county")) + pwslcr.county_clause(r.get("parcel.county")) + pwssitevisits.county_clause(r.get("parcel.county")) + pwscompliance.county_clause(r.get("parcel.county")) + pwsenforcement.county_clause(r.get("parcel.county")) + _infra)
     parts = []
@@ -3050,6 +3174,23 @@ def source_water_protection_line(r: dict) -> str | None:
         parts.append(f"the {' and '.join(zs)} zone{'s' if len(zs) > 1 else ''} of well {label}")
     more = f" and {len(by_src) - 4} more sources" if len(by_src) > 4 else ""
     return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail + wtail + ptail
+
+
+def sole_source_aquifer_line(r: dict) -> str | None:
+    """Whether the parcel lies in a sole source aquifer area EPA has designated (solesource.py over
+    data/overlays/sole_source_aquifers.geojson, EPA's national layer for the two Texas designations of the Edwards, read
+    at render time from location.lat, location.lon and parcel.gross_acres): the designation, the mapped zone and the
+    Federal Register notice, and what the designation does in EPA's words — a project in the area that receives federal
+    financial assistance is subject to EPA review and the funding can be denied, while one funded entirely by state,
+    local or private money is not reviewed; in the San Antonio designation 40 CFR 149 adds that a loan from a lender
+    whose own federal assistance is not tied to the project is not federal financial assistance. The area's mapped edge
+    is named when it lies within the parcel's reach; outside every area, the nearest within that reach. A federal review
+    area, not TCEQ's Edwards rules, not a permit and nothing about the water. Silent elsewhere and without the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    w = solesource.where(lat, lon, r.get("parcel.gross_acres"))
+    return solesource.describe(w) if w else None
 
 
 def aquifer_geology_line(r: dict) -> str | None:
@@ -3846,6 +3987,10 @@ LINES = {
     "drought": drought_line,
     "impaired": impaired_line,
     "flood_history": flood_history_line,
+    "nfip_community": nfip_community_line,
+    "coastal_barrier": coastal_barrier_line,
+    "flood_plan": flood_plan_line,
+    "flash_flood_risk": flash_flood_risk_line,
     "rainfall": rainfall_line,
     "springs": springs_line,
     "watershed": watershed_line,
@@ -3857,6 +4002,7 @@ LINES = {
     "daily_injection": daily_injection_line,
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,
+    "sole_source_aquifer": sole_source_aquifer_line,
     "water_quality_monitoring": water_quality_monitoring_line,
     "wastewater_capacity": wastewater_capacity_line,
     "outfalls": outfalls_line,

@@ -1,0 +1,32 @@
+{
+ "source": "USFWS John H. Chafee Coastal Barrier Resources System \u2014 prohibition-date polygons in Texas, from the CBRS Mapper's map service (served by USGS); public domain (U.S. Government work)",
+ "layers": [
+  "https://gis1.wim.usgs.gov/server/rest/services/CBRSMapper/CoastalBarrierResourcesSystem/MapServer/1",
+  "https://gis1.wim.usgs.gov/server/rest/services/CBRSMapper/CoastalBarrierResourcesSystem/MapServer/3"
+ ],
+ "metadata": [
+  "https://www.fws.gov/sites/default/files/documents/20230816-CBRS-Prohibitions-Metadata.txt",
+  "https://www.fws.gov/sites/default/files/documents/20230816-CBRS-Polygons-Metadata.txt"
+ ],
+ "where": "Unit LIKE 'T%'",
+ "simplified_m": 0.5,
+ "fields": {
+  "UNIT": "CBRS unit number (a P suffix: an Otherwise Protected Area)",
+  "NAME": "unit name",
+  "TYPE": "System Unit / Otherwise Protected Area",
+  "FI_DATE": "the date the federal flood insurance prohibition first took effect for the area",
+  "SU_DATE": "for a System Unit, the date the other federal spending prohibitions took effect"
+ },
+ "units": 35,
+ "by_type_and_date": {
+  "Otherwise Protected Area, flood insurance from 1983-10-01": 2,
+  "Otherwise Protected Area, flood insurance from 1991-11-16": 20,
+  "System Unit, flood insurance from 1983-10-01": 15,
+  "System Unit, flood insurance from 1990-11-16": 29,
+  "System Unit, flood insurance from 1991-11-16": 1
+ },
+ "use_constraints": "User must read and fully comprehend the metadata prior to data use. User must acknowledge the U.S. Fish and Wildlife Service as the originator when using the data set as a source. User must share data products developed using this source data set with the U.S. Fish and Wildlife Service. Data should not be used beyond the limits of the source scale. The data set is NOT a survey document and should not be utilized as such. The data set is NOT to be used for definitive in/out determinations within 20 feet of a CBRS boundary (i.e., the area within the \u201cCBRS Buffer Zone\u201d available as a separate shapefile).",
+ "note": "the official CBRS maps control; FWS makes the official determination, and its data are not for an in/out determination within 20 feet of a boundary",
+ "retrieved": "2026-11-06",
+ "features": 67
+}

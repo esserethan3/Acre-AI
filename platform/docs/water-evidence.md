@@ -515,6 +515,230 @@ The `flood_history` line adds the marks within 1 mi of the centroid: "14 USGS hi
 water's, never compared here with the parcel's ground; the height above the ground is given where the crew measured
 it. Declared in `freshness.yaml` (recheck 90 days) and counted in the county coverage (`high_water_marks`).
 
+### FEMA's multiple-loss structures on the same line (added 2026-11-05)
+
+`build_nfip_multiple_loss.py` reads FEMA's NFIP Multiple Loss Properties file from OpenFEMA
+(`NfipMultipleLossProperties` v1, `stateAbbreviation eq 'TX'`, as of 2026-10-21): 39,286 Texas structures that
+have had more than one NFIP flood claim and fall in one of the four repetitive-loss categories FEMA tracks. 34,476
+are flagged NFIP repetitive loss now (two or more claims of more than $1,000 in any ten years) and 6,933 severe
+repetitive loss (four or more claims over $5,000 each and over $20,000 together, or two or more building claims together
+above the building's value). 2,055 are mitigated, and a mitigated structure's flags may have been cleared.
+16,094 are insured by the NFIP now, and 16,867 were rated outside the Special Flood Hazard Area
+(zones B, C and X). Only counts are written, per 2020 census tract (3,300 tracts) and per county
+(157). The builder never asks FEMA for a structure's redacted coordinates, ZIP code, reported city, construction or
+policy dates, or occupancy. It reads each structure's block group, to find its tract, and its latest loss date, for the
+tract's latest loss, and keeps neither.
+
+FEMA places each structure by geocoding its reported address to a block group, and says the placement can be wrong.
+A tract counts the structures whose block group lies in it. A county counts every structure filed under its county code.
+So 691 structures with no block group count in their county and in no tract, and 195 whose block
+group lies in another county (mostly Harris and its neighbours) count in their filed county and their geocoded tract.
+8 Texas rows filed under another state's county code or "Unknown" take their block group's county
+where it is in Texas, and 6 are in no county.
+
+The `flood_history` line adds the parcel's tract (`parcel.tract_geoid`) and the county. For Kerr County's tract
+48265960800, the one holding the most: "FEMA's multiple-loss file (as of 2026-10-21) places 6 structures with repeated
+NFIP flood claims in the parcel's census tract by geocoded address (1 flagged severe repetitive loss), the latest loss
+2026-07-16; 27 in Kerr County". Where the tract has none it says so, and with no tract on the record the county's count
+stands alone. It is a count of where claims were paid, under the line's own caveat: not a flood extent, a flood zone
+determination or a finding that this parcel flooded. Declared in `freshness.yaml` (observed, recheck 45 days) and
+counted in the county coverage (`nfip_multiple_loss`).
+
+## Flood insurance standing (FEMA NFIP Community Status Book) — the parcel's community (added 2026-11-05)
+
+`build_nfip_communities.py` reads FEMA's NFIP Community Status Book from OpenFEMA (`NfipCommunityStatusBook` v1,
+`state eq 'TX'`) into `data/water/nfip_communities.json`: 1,399 Texas communities, 1,262 participating (67 of them in
+the Emergency Program, with its limited coverage) and 137 not, all of those sanctioned. Each row keeps whether the
+community participates and in which program since when, its first flood hazard boundary map and first flood insurance
+rate map, the map in effect now with FEMA's note on it ("no elevation determined — all Zone A, C and X", "original
+FIRM by letter", "no Special Flood Hazard Area — all Zone C"), its Community Rating System class with the premium
+discounts that class gives inside and outside the Special Flood Hazard Area (81 communities hold a class; Houston's is 4
+since 2026-10-01, 30% and 10%), and its sanction with its date and kind (4 suspended, 1 withdrawn). The book writes its
+dates as MM/DD/YY; years 68 and above are read as 19YY and the rest as 20YY (the program began in 1968, and the book holds
+map dates up to 2027). A date code the builder does not know stops the build.
+
+Which community holds a parcel: the status book names communities, not places. FEMA's NFIP Community Layer
+(`NfipCommunityLayerComprehensive` v1, as of December 2024; FEMA calls it a reference, not authoritative) ties each CID to
+a census code, a county FIPS for a county's own community and a census place GEOID for a city's. The TxDOT city limits the
+platform reads (`parcel.in_city`) are matched to those places: 1,146 of the 1,227 by TxDOT's FIPS field, 56 by name
+where TxDOT's code is not the census place's (Denton, Allen and Victoria among them; "Lakeside (San Patricio)" by the
+county TxDOT names, and "Spring Valley" by a checked alias for FEMA's Spring Valley Village), 18 to census places the
+layer ties to no community (Penitas, Sandy Oaks and Escobares among them), and 7 to nothing by code or name (Starbase,
+Poetry and Brock among them). None of those 25 appears in the status book under its name. The builder also tries the
+book's own names, so a city that joins after the layer's date is still found.
+
+The `nfip_community` line names the city whose limits hold the centroid, else the county's community, which answers for
+the county outside its cities: "Houston (CID 480296), whose limits hold the centroid: in the NFIP's Regular Program since
+1979-12-11; flood map 2021-01-29; first rate map 1979-12-11; Community Rating System class 4 since 2026-10-01: NFIP
+premiums 30% lower inside the Special Flood Hazard Area, 10% outside; FEMA hazard mitigation plan Houston,
+single jurisdiction: approved 2023-11-16, expires 2028-11-15". Where city limits were not checked for a parcel it says so. A city the store cannot tie to a community gets no standing, and the county's community is added for
+reference. The line ends by saying it gives the community's standing in the program, not the parcel's flood zone. The
+flood zone is FEMA's map, on the `floodzones` line.
+
+Thirty counties' own communities are not in the book: Andrews, Armstrong, Briscoe, Camp, Carson, Cottle, Dallam, Deaf
+Smith, Delta, Donley, Falls, Fisher, Hamilton, Hardeman, Hartley, Hemphill, Knox, Lipscomb, Lynn, McCulloch, Moore,
+Ochiltree, Pecos, Red River, Reeves, Roberts, Sherman, Wheeler, Winkler and Yoakum. The book lists every participating
+community and every one FEMA has sanctioned, so these have not joined and are not sanctioned. Outside their cities the
+line says no NFIP policy is sold there. FEMA's redacted claims bear this out. Of those counties' 72 NFIP claims since
+1978 (OpenFEMA `NfipClaims`, read 2026-11-05), every one sits under a city (Denver City, Hereford, Clarendon, Dalhart
+and others) or another county's community, and none under the county's own. The policy table could not be asked the
+same question here: OpenFEMA's `NfipPolicies` v3 has no county field.
+
+FEMA's web pages for the status book answered 403 from FEMA's own front end on 2026-11-05. Under the network rule they
+were not retried; the OpenFEMA API, which serves the same book, answered. Declared in `freshness.yaml` (observed basis,
+recheck 30 days) and in the gap inventory as a measure (224 of 254 counties' own communities listed). No score reads it.
+
+Beside each community's standing the store keeps its newest FEMA hazard mitigation plan, from OpenFEMA's
+`HazardMitigationPlanStatuses` (2,255 Texas rows; the newest plan for each community is the one with the highest plan
+id, FEMA's number for each new or updated version). 1,293 communities have one, 850 of them approved. The line adds it
+after the standing: "FEMA hazard mitigation plan Kerr County, multi-jurisdiction: approved 2025-06-06, expires
+2030-06-05". An expired plan, one approvable pending the community's adoption, and none in FEMA's list are each said as
+such. Rows with no community id (school districts, utilities, hospitals) are not kept. A plan is the community's, like
+its standing, and says nothing about the parcel.
+
+For the county the line adds FEMA's residential take-up, from OpenFEMA's `NfipResidentialPenetrationRates`: the
+residential policy contracts in force over the residential structures, inside the county's Special Flood Hazard Area and
+county-wide. Kerr County, as of 2026-08-03: 382 of 1,172 in the Special Flood Hazard Area, and 520 of 21,349
+county-wide. Where FEMA counts no residential structure in a Special Flood Hazard Area, as in Blanco County (84 policies
+county-wide on 5,901 structures), the line says that instead of a rate. FEMA's table gives that for 126 of the 254
+counties. The table does not say why. The flood zones line gives a parcel's zones only where FEMA's map covers it. It is
+a county's count, not the parcel's.
+
+## Regional flood plans (TWDB) — the projects, evaluations and strategies listed for the county (added 2026-11-05)
+
+`build_flood_plan_projects.py` reads TWDB's compiled list of what the fifteen regional flood planning groups put in
+their amended 2023 regional flood plans (`FMX_Amended_postRFI_2024_02_02.xlsx`, in the zip on TWDB's flood planning data
+page, file of 2024-02-20) into `data/water/flood_plan_projects.json`. The list holds 615 flood mitigation projects
+($49.06B in estimated cost), 3,097 flood management evaluations and 897 flood management
+strategies, in 237 counties. A project keeps its id, name, type, estimated cost, the plans' funding field and how
+many counties it names. Evaluations and strategies are counted with their cost. The plans' funding field reads yes for
+311 of the projects; only some of those name a source or an amount, so the line repeats the field and does not
+call a project funded.
+
+Each row names its counties in one text field, which the builder splits on commas. It drops a trailing "County" and
+Excel's carriage-return code, reads "De Witt" as DeWitt, and splits a space-joined pair whose parts are both counties
+("Taylor Terry"). 11 rows naming a whole region ("All", "All of Region 14") are counted for the region, and
+12 rows whose field names no county (a city, a blank, a fragment) are
+kept in the meta and placed nowhere. A project naming several counties is listed under each. The spreadsheet's watershed
+codes are not read: Excel turned its multi-code cells into floating-point numbers.
+
+The `flood_plan` line reads the parcel's county: "regional flood plans (TWDB's compiled list from the amended 2023 plans, read 2026-11-05): Kerr County: 5 flood mitigation projects ($30.0M in all; types: low-water crossing upgrade 2, preparedness 2, detention pond 1), the largest Kendall County Cypress Creek Detention ($14.3M, shared with 1 other county); the plans' funding field reads yes for none of them; 35 flood management evaluations ($63.3M); 8 flood management strategies ($33.8M) — the plans' recommendations and estimated costs, not funded or built works". A county with no project says so: "regional flood plans (TWDB's compiled list from the amended 2023 plans, read 2026-11-05): Uvalde County: no flood mitigation project; 14 flood management evaluations ($56.1M); 2 flood management strategies ($200,000) — the plans' recommendations and estimated costs, not funded or built works". A project is a plan's
+recommendation with its estimated cost, never a funded or a built work, and the line says so. The list is the first
+planning cycle's and closed, so it is declared in `freshness.yaml` as a one-off, superseded by the second cycle's list.
+It is counted in the county coverage (`flood_plan_projects`). No score reads it.
+
+## Flood Infrastructure Fund (TWDB) — what the fund has committed in the county, on the same line (added 2026-11-05)
+
+`build_flood_funding.py` reads the workbook behind TWDB's FIF Project Reporting Dashboard
+(`FIFProjectReportingDashboardData.xlsx`, whose Read Me says "Data last updated September 30, 2026") into
+`data/water/flood_funding.json`. It
+lists 231 commitments to 157 projects in 63 counties from 2020-12-03 to 2026-09-10:
+$851.5M in all, $302.1M in grants and $549.5M in loans, 12 of them not yet closed ("OPEN",
+which the workbook's note reads as "the project has not yet closed"). The categories are the fund's own: FIF Category 1
+to 4 for the first cycles (48, 141, 13 and
+8 commitments), and a flood management evaluation, project or strategy from the state flood plan
+for the latest (14, 5 and
+2). The responsible authority is a city, county or district; no person is named.
+
+The sheet's last row names no county: it is the sheet's own total, $851.5M over a count of
+231 closing dates. The builder drops it and writes nothing unless it is the sum and the count of the
+rows it read. Every other row names one county, matched as the flood plan builder matches them ("De Witt" is DeWitt); a
+row naming no county, a repeated commitment code or a type other than grant or loan stops the build. Commitments are
+grouped by project within a county, largest first.
+
+The `flood_plan` line adds the fund's clause after the plans' own caveat: "TWDB's Flood Infrastructure Fund (its project data of 2026-09-30) has committed $253.3M to 5 projects in Dallas County since 2020 ($59.1M in grants and $194.2M in loans), the largest West Irving Creek Channel Improvements for Irving ($115.0M, FIF - Category 2 then Flood Management Project (FMP)) — money committed to the authority's project, not a finished work". Where the fund has committed
+nothing, it says so: "TWDB's Flood Infrastructure Fund has committed nothing in Kerr County (its project data of 2026-09-30)". A commitment is money TWDB has committed to the authority's project, never a finished
+work, and the clause says so. It is declared in `freshness.yaml` (rechecked every 45 days against the workbook's own
+date) and in the gap inventory, and counted in the county coverage (`flood_funding`). No score reads it.
+
+TWDB's all-programs workbook behind its Financial Assistance Project Details dashboard (6,532 commitments from 1958 to 2026-09-10,
+SWIFT, the state revolving funds, EDAP and the rest) was read too and is not built: it names the authority and no county,
+so placing it needs the provider links, not a county field.
+
+## Flood Mitigation Assistance (FEMA, through TWDB) — on the same line (added 2026-11-06)
+
+`build_flood_fma.py` reads the FEMA Flood Mitigation Assistance projects TWDB maps on its grants service, the layer TWDB
+names for its "2015-2022 Applications", into `data/water/flood_fma.json`: 102 projects in 25
+counties, FY2015 to FY2022 (39 elevations, 27
+acquisitions, 19 drainage projects, 17 planning grants; 12 complete,
+46 in progress, 44 applications under review), $451.2M federal of $526.1M. Each project is placed in the
+county holding the point TWDB maps for it, a community-level point, by its geometry rather than its two-decimal LAT/LON
+fields. The projects' summaries are not kept. TWDB's Structures_Mitigated field counts the 1,132 homes the elevations and acquisitions treat, and on the drainage projects and planning grants the 128,275 structures in their areas; the line gives only the first.
+
+TWDB's FMA page: the program "provides federal funding to help states and communities pay for cost-effective ways to
+reduce or eliminate the long-term risk of flood damage to repetitive-loss and severe repetitive-loss structures that are
+insured under the National Flood Insurance Program (NFIP)", TWDB "administers the FMA grant program for the State of
+Texas on behalf of FEMA", and "Property owners cannot apply directly to the TWDB or FEMA for an FMA grant".
+
+The flood plan line adds, after the Flood Infrastructure Fund's clause, the county's projects: their kinds, structures,
+money and statuses and the largest. In Guadalupe County it reads: "FEMA's Flood Mitigation Assistance, which TWDB administers for Texas (TWDB's map of the 2015–2022 applications, read 2026-11-06), lists 1 project in Guadalupe County (1 elevation; 27 structures to elevate or acquire; $6.6M federal of $7.4M; 1 complete): Guadalupe County Elevations for Guadalupe County (FY2015) — FEMA grants a city, county or district applies for (an owner cannot apply directly) to reduce flood damage to NFIP-insured repetitive-loss structures; an application under review is not a grant". Where TWDB's map holds no project the line
+adds nothing. The store is declared in `freshness.yaml` (rechecked every 180 days), counted in the county coverage and in
+the gap inventory.
+
+## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
+
+`build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash
+Flood Hazard Analysis Grid, 83,551 cells of 0.01° (about 1 km) at 83,509 locations (a location
+two subbasins' grids share is kept once, their values agreeing), and the provisional Flash Flood Hazard Areas drawn from
+the 2024 Flood Quilt. The 12,149 pieces TWDB includes in the risk area (9,800 with buildings at
+moderate to high hazard, 1,833 over a park, 516 with a camp, campground or RV park) are counted on
+the server by cell, class and county; they fall in 6,994 cells across the 30 counties. By TWDB's
+classes, 63,421 locations are low, 11,274 medium and 8,814 high. The floodplain pieces TWDB
+leaves out of the risk area are not read.
+
+What the law says. Senate Bill 3 (89th Legislature, 2nd called session) added Water Code §§ 16.501–16.502. A "flash
+flood-prone area" is an area in the governor's disaster declaration for the July 2025 Hill Country floods. TWDB "shall
+identify each area in a flash flood-prone area that: (1) has a history of consistent or severe flooding; and (2) ...
+warrants the installation, maintenance, and operation of one or more outdoor warning sirens". Inside a city the city,
+and in a county's unincorporated area the county, "shall install, maintain, and operate" the siren. TWDB's
+identification "is final and binding", and TWDB "may not approve financial assistance, other than financial assistance
+for an outdoor warning siren, ... for a county or municipality until the county or municipality certifies to the board
+that it is in compliance".
+
+What the map is. TWDB's User Guide (version 2.0, effective October 2026): the Flash Flood Hazard Index combines 13
+weighted factors at 1 km, low below 0.525, medium from 0.525 and high from 0.55, the classes set against Base Level
+Engineering depth and velocity in 22 watersheds. The risk area is where an index of at least 0.525 meets exposure in the
+0.2 percent annual chance floodplain: within 500 m of a camp, campground or RV park, over a park, over a building, or a
+building within 500 m of a NOAA flash flood record, with waterbodies excluded. It is provisional: counties may request
+revisions and Siren Not Warranted determinations before TWDB finalizes it.
+
+The `flash_flood_risk` line reads the parcel's cell at render time. At Hunt, in Kerr County, it reads: "flash flood risk: the parcel's 1 km cell scores 0.556 on TWDB's Flash Flood Hazard Index, TWDB's high class (0.55 and up), and holds part of TWDB's provisional Flash Flood Risk Area, in the 0.2 percent (500-year) floodplain: 2 pieces with a camp, campground or RV park; TWDB counts 55 buildings and an estimated 116 people in the cell's 500-year floodplain (TWDB's Senate Bill 3 provisional Flash Flood Risk Area map, read 2026-11-06) — a provisional 1 km screening of where outdoor warning sirens may be warranted in the 30 counties of the July 2025 disaster declaration, which TWDB says is not for site-specific or parcel-level determinations and whose absence is not absence of risk; a required siren is the city's or the county's to install (Water Code §16.502(c)), not the landowner's". The
+index is cut, not rounded, to three decimals, so an index just under 0.525 never reads as the medium class. Outside the
+grid it says nothing. No score reads it.
+
+What it is not, in TWDB's words: "not intended for site-specific or parcel-level determinations"; "This product should
+not be used for regulatory determinations"; "Absence from the mapped areas should not be interpreted as absence of
+risk". It is not a FEMA flood zone (the floodzones line gives that) and not a forecast. The store is declared in
+`freshness.yaml` (rechecked every 30 days while the map is provisional), counted in the county coverage, and in the gap
+inventory as not applicable outside the 30 counties.
+
+## Coastal Barrier Resources System (USFWS) — the unit, its type and its dates (added 2026-11-06)
+
+`build_cbrs.py` reads the CBRS Mapper's map service (USFWS's data, served by USGS) for Texas, the units whose numbers
+start with T: the prohibition-date polygons and the units' names, into `data/overlays/cbrs.geojson`. That is
+67 polygons in 35 units, 17 of them System Units and
+18 Otherwise Protected Areas, by type and flood insurance date: 2 Otherwise Protected Area, flood insurance from 1983-10-01; 20 Otherwise Protected Area, flood insurance from 1991-11-16; 15 System Unit, flood insurance from 1983-10-01; 29 System Unit, flood insurance from 1990-11-16; 1 System Unit, flood insurance from 1991-11-16. The
+1982 units' other prohibitions date from 1982-10-18. Geometry is kept to 0.5 m and six decimals.
+
+FWS's metadata gives the words the line uses. In a System Unit "most new Federal expenditures and financial
+assistance, including Federal flood insurance, are prohibited"; in an Otherwise Protected Area "the only Federal
+spending prohibition ... is the prohibition on Federal flood insurance". FI_Date is "the date on which the prohibition
+on Federal flood insurance first took effect for a given area": a structure built, or permitted and under construction,
+before it may be insured, and a policy cannot be renewed once the structure is substantially improved or damaged.
+SU_Date is when the other prohibitions ("dredging and disaster assistance") took effect.
+
+The `coastal_barrier` line reads the centroid at render time. On Matagorda Peninsula it reads: "coastal barrier: the centroid lies inside CBRS unit T07 Matagorda Peninsula, a System Unit, where most new federal expenditures and financial assistance, including federal flood insurance, are prohibited: federal flood insurance covers only a structure built (or permitted and under construction) before 1990-11-16, the area's flood insurance prohibition date, and a policy cannot be renewed once the structure is substantially improved or damaged; the other prohibitions (FWS names dredging and disaster assistance) took effect 1990-11-16; the centroid is 62 m inside the unit's mapped boundary (USFWS CBRS prohibition-date polygons, read 2026-11-06) — the official CBRS maps control and FWS makes the official determination; not a flood zone". Within 20
+feet of a unit's mapped boundary, FWS's buffer zone, the line says FWS's data are not to be used for an in/out
+determination, and names the unit across a shared boundary. Outside every unit it names the nearest within the
+parcel's reach (1 km, or half the diagonal of a square of the parcel's gross acreage when that is larger), since a
+parcel can reach into a unit its centroid misses. Inland it says nothing. The official CBRS maps control and FWS makes
+the official determination. It is not a flood zone, and no score reads it.
+
+FWS's use constraints are kept in the overlay's meta and in `platform/docs/data-rights.md`. One of them is "User must
+share data products developed using this source data set with the U.S. Fish and Wildlife Service". Whether a derived
+report goes to FWS is Ethan's decision. The overlay is declared in `freshness.yaml` (rechecked every 180 days) and among
+the gap inventory's water overlays.
+
 ## Rainfall normals and planning areas (TWDB overlays) — read at render time
 
 `build_overlays.py` now also converts TWDB's precipitation shapefile (the
@@ -710,6 +934,12 @@ available-capacity figure and not a tap; the system's own capacity
 statement is the record to request; the utilities line's water CCN (…)
 is the right to serve, which this map does not settle". Outside every
 area the line says so and says it is not evidence that none could serve.
+Since 2026-11-05 it also says how many active community systems have no
+boundary on the layer at all: "(4,590 provisional boundaries, read
+2026-09-16; 172 of the 4,749 systems SDWIS lists as active community water
+systems have none on it)". `pwsarea.community_coverage` counts it at render
+time from the two stores, so it moves with either; a boundary is a system's
+own submission, and an outside can be an unmapped system's area.
 A boundary is the utility's own drawing on a date; the CCN is the legal
 right; neither is capacity. No score reads it.
 
@@ -1100,6 +1330,45 @@ on this parcel, a finding about its runoff, or a statement about that
 reservoir's supply", or that the centroid is outside every delineated
 watershed. Drainage-area and storage figures the service publishes without
 units are not read. Nothing scores it.
+
+## Sole source aquifers (EPA) — the federal review area over the Edwards (added 2026-11-06)
+
+`build_sole_source_aquifers.py` reads EPA's national Sole Source Aquifer layer, as EPA's NEPAssist map service serves
+it, within Texas's bounding box into `data/overlays/sole_source_aquifers.geojson`. Texas has two designations, both of
+the Edwards, in 5 polygons. Edwards Aquifer I (San Antonio Area), 40 FR 58344 (1975), is mapped as its recharge
+zone and its streamflow source area, in Bandera, Bexar, Blanco, Comal, Edwards, Gillespie, Hays, Kendall, Kerr, Kinney, Medina, Real and Uvalde counties. Edwards Aquifer II (Austin Area), 53 FR 20897 (1988), is
+mapped as its streamflow source, recharge and artesian zones, in Blanco, Hays and Travis counties. Four polygons of three
+neighbouring designations reach the box and are left out: Arbuckle-Simpson (Oklahoma), Chicot (Louisiana, whose edge on
+the Sabine overlaps Texas counties by a digitizing sliver) and Española (New Mexico). Geometry is kept to 0.5 m. Only the
+identifier, the name and the citation are read, not the layer's coordinator, phone and e-mail fields.
+
+What a designation does, in the sources' words. Section 1424(e) of the Safe Drinking Water Act: after the notice, "no
+commitment for federal financial assistance (through a grant, contract, loan guarantee, or otherwise) may be entered into
+for any project which the Administrator determines may contaminate such aquifer through a recharge zone so as to create
+a significant hazard to public health". EPA's project review page: projects "are not subject to EPA review if they
+either: Lie outside the SSA project review area; Do not receive federal financial assistance"; "If negotiations are not
+successful, federal funding can be denied"; a project funded "Entirely by state, local or private entities" is excluded;
+and among the projects EPA has reviewed are "Housing subdivisions and other building construction projects not served by
+public water, sewer and storm water drainage systems", financed through HUD and USDA Rural Development. For the San
+Antonio area, 40 CFR part 149 subpart B: the Regional Administrator reviews "all projects located in the recharge or
+streamflow source zone of the aquifer for which a draft or final EIS is submitted which may have an impact on ground
+water quality and which involve Federal financial assistance" (§ 149.105(a)), and "a loan to a developer by a lending
+institution which in turn receives Federal assistance not specifically related to the project in question is not
+Federal financial assistance" (§ 149.101(g)).
+
+The `sole_source_aquifer` line reads the centroid at render time. At Kerrville it reads: "sole source aquifer: the centroid lies in the streamflow source area of EPA's Edwards Aquifer I (San Antonio Area) sole source aquifer, designated in 1975 (40 FR 58344): a project in the area that receives federal financial assistance (through a grant, contract, loan guarantee or otherwise) is subject to EPA review under Safe Drinking Water Act section 1424(e), and if EPA finds it may contaminate the aquifer and the project is not changed, the federal funding can be denied; a project funded entirely by state, local or private money is not reviewed, and under 40 CFR 149.101 a loan to a developer from a lender whose own federal assistance is not tied to the project is not federal financial assistance; EPA names among the projects it has reviewed housing subdivisions not served by public water, sewer and storm drainage, financed through HUD or USDA Rural Development (EPA's national sole source aquifer layer, read 2026-11-06; EPA gives its positional accuracy as unknown) — a federal review area, not TCEQ's Edwards rules (the groundwater line gives those), not a permit and nothing about the water under the parcel". When the area's
+mapped edge lies within the parcel's reach (1 km, or half the diagonal of a square of the parcel's gross acreage, as on
+the coastal barrier line) it says part of the parcel may lie outside the area; outside every area it names the nearest
+within that reach; elsewhere it says nothing. No score reads it.
+
+EPA's map is not TCEQ's (30 TAC ch. 213, on the groundwater line). Measured on 2026-11-06 against
+`edwards_zones.geojson`: 77% of EPA's San Antonio recharge zone lies in TCEQ's recharge zone and
+20% in its contributing zone; 80% of the San Antonio streamflow source area (about
+13,000 km²) lies outside every TCEQ Edwards zone, Kerrville, Bandera and Boerne among it; and
+35% of the Austin artesian zone lies outside every TCEQ zone. EPA's Austin-area polygons lie between
+29.99° and 30.25° N and do not reach Barton Springs. EPA's 2009 metadata for the national layer gives its
+horizontal positional accuracy as unknown and states no access or use constraints. The overlay is declared in
+`freshness.yaml` (rechecked every 365 days) and among the gap inventory's water overlays.
 
 ## Wastewater outfalls (TCEQ outfalls viewer) — where permits discharge
 

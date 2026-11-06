@@ -33,6 +33,7 @@ import flood_events                                                        # noq
 import nfip_communities                                                    # noqa: E402
 import flood_plan                                                          # noqa: E402
 import flood_funding                                                       # noqa: E402
+import coastalbarrier                                                      # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -2474,6 +2475,21 @@ def nfip_community_line(r: dict) -> str | None:
             "flood zone")
 
 
+def coastal_barrier_line(r: dict) -> str | None:
+    """Where the parcel stands to the John H. Chafee Coastal Barrier Resources System (coastalbarrier.py over
+    data/overlays/cbrs.geojson, USFWS's prohibition-date polygons, read at render time from location.lat, location.lon and
+    parcel.gross_acres): inside a unit, its number, name and type, the date federal flood insurance stopped covering new
+    construction there and, for a System Unit, the date the other federal spending prohibitions began, in FWS's words,
+    with the centroid's distance to the unit's mapped boundary (within 20 feet, FWS's buffer zone, its data are not for an
+    in/out determination); outside every unit, the nearest within the parcel's reach. The official CBRS maps control and
+    FWS makes the official determination; not a flood zone. Silent inland and without the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    w = coastalbarrier.where(lat, lon, r.get("parcel.gross_acres"))
+    return coastalbarrier.describe(w) if w else None
+
+
 def flood_plan_line(r: dict) -> str | None:
     """What the amended 2023 regional flood plans list for the parcel's county (flood_plan.py, read at render time from
     TWDB's compiled list, keyed by parcel.county): the flood mitigation projects with their estimated cost, types, the
@@ -3933,6 +3949,7 @@ LINES = {
     "impaired": impaired_line,
     "flood_history": flood_history_line,
     "nfip_community": nfip_community_line,
+    "coastal_barrier": coastal_barrier_line,
     "flood_plan": flood_plan_line,
     "rainfall": rainfall_line,
     "springs": springs_line,

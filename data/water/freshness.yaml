@@ -254,6 +254,15 @@ stores:
       database itself; parameters.json is the analyte dictionary the chemistry
       stores read their units and detection limits through, and well_summary.json
       is the per-well roll-up. Owner, driller and remark columns are never kept.
+  overlays/cbrs.meta.json:
+    source: "USFWS John H. Chafee Coastal Barrier Resources System: the prohibition-date polygons and unit names for Texas, from the CBRS Mapper's map service (served by USGS)"
+    source_cadence: "FWS revises the CBRS when Congress adopts new maps and by administrative updates; the service states no data date (its metadata record was created 2025-04-08), and FWS's prohibitions metadata is of 2023-08-16"
+    basis: observed
+    basis_note: "the service's prohibitions and units layers read on 2026-11-06"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_cbrs.py"
+    also_files:
+      - overlays/cbrs.geojson
   overlays/permian_aus.meta.json:
     source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016), Delaware Basin Wolfcamp Shale and Bone Spring (2018) and the whole province's 2008 assessment, ScienceBase data releases"
     one_off: true

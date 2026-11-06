@@ -655,6 +655,33 @@ TWDB's all-programs workbook behind its Financial Assistance Project Details das
 SWIFT, the state revolving funds, EDAP and the rest) was read too and is not built: it names the authority and no county,
 so placing it needs the provider links, not a county field.
 
+## Coastal Barrier Resources System (USFWS) — the unit, its type and its dates (added 2026-11-06)
+
+`build_cbrs.py` reads the CBRS Mapper's map service (USFWS's data, served by USGS) for Texas, the units whose numbers
+start with T: the prohibition-date polygons and the units' names, into `data/overlays/cbrs.geojson`. That is
+67 polygons in 35 units, 17 of them System Units and
+18 Otherwise Protected Areas, by type and flood insurance date: 2 Otherwise Protected Area, flood insurance from 1983-10-01; 20 Otherwise Protected Area, flood insurance from 1991-11-16; 15 System Unit, flood insurance from 1983-10-01; 29 System Unit, flood insurance from 1990-11-16; 1 System Unit, flood insurance from 1991-11-16. The
+1982 units' other prohibitions date from 1982-10-18. Geometry is kept to 0.5 m and six decimals.
+
+FWS's metadata gives the words the line uses. In a System Unit "most new Federal expenditures and financial
+assistance, including Federal flood insurance, are prohibited"; in an Otherwise Protected Area "the only Federal
+spending prohibition ... is the prohibition on Federal flood insurance". FI_Date is "the date on which the prohibition
+on Federal flood insurance first took effect for a given area": a structure built, or permitted and under construction,
+before it may be insured, and a policy cannot be renewed once the structure is substantially improved or damaged.
+SU_Date is when the other prohibitions ("dredging and disaster assistance") took effect.
+
+The `coastal_barrier` line reads the centroid at render time. On Matagorda Peninsula it reads: "coastal barrier: the centroid lies inside CBRS unit T07 Matagorda Peninsula, a System Unit, where most new federal expenditures and financial assistance, including federal flood insurance, are prohibited: federal flood insurance covers only a structure built (or permitted and under construction) before 1990-11-16, the area's flood insurance prohibition date, and a policy cannot be renewed once the structure is substantially improved or damaged; the other prohibitions (FWS names dredging and disaster assistance) took effect 1990-11-16; the centroid is 62 m inside the unit's mapped boundary (USFWS CBRS prohibition-date polygons, read 2026-11-06) — the official CBRS maps control and FWS makes the official determination; not a flood zone". Within 20
+feet of a unit's mapped boundary, FWS's buffer zone, the line says FWS's data are not to be used for an in/out
+determination, and names the unit across a shared boundary. Outside every unit it names the nearest within the
+parcel's reach (1 km, or half the diagonal of a square of the parcel's gross acreage when that is larger), since a
+parcel can reach into a unit its centroid misses. Inland it says nothing. The official CBRS maps control and FWS makes
+the official determination. It is not a flood zone, and no score reads it.
+
+FWS's use constraints are kept in the overlay's meta and in `platform/docs/data-rights.md`. One of them is "User must
+share data products developed using this source data set with the U.S. Fish and Wildlife Service". Whether a derived
+report goes to FWS is Ethan's decision. The overlay is declared in `freshness.yaml` (rechecked every 180 days) and among
+the gap inventory's water overlays.
+
 ## Rainfall normals and planning areas (TWDB overlays) — read at render time
 
 `build_overlays.py` now also converts TWDB's precipitation shapefile (the

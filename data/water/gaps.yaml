@@ -1775,6 +1775,9 @@ overlays:
     edwards_zones:
       state: COMPLETE
       why: "TCEQ's official Edwards Aquifer recharge, transition and contributing zones, which carry their own regulatory programme."
+    cbrs:
+      state: COMPLETE
+      why: "USFWS's John H. Chafee Coastal Barrier Resources System in Texas: 67 prohibition-date polygons in 35 units, System Units and Otherwise Protected Areas, where federal flood insurance covers only a structure built before the area's prohibition date. Read at render time by coastalbarrier.py for the coastal_barrier line, which says the official CBRS maps control."
     lcra_wqz:
       state: COMPLETE
       why: "The LCRA water-quality zone, where that authority's own ordinances apply."

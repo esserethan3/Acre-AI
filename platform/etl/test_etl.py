@@ -9398,6 +9398,94 @@ if os.path.exists(_fpl.PATH):
           and _fpl.county("Harris") is not None and len(_fpl.county("Harris")["fmp"]) >= 40,
           f"the committed list holds the 2023 plans' projects, Harris County's among them ({_fpm.get('counts', {}).get('fmp')})")
 
+# ---------------------------------------------------------------- coastal barriers: the CBRS unit, its type and dates, never a flood zone
+print("coastal_barrier: USFWS Coastal Barrier Resources System units")
+import functools as _ftcb                                             # noqa: E402
+import math as _mcb                                                   # noqa: E402
+import build_cbrs as _bcb                                             # noqa: E402
+import coastalbarrier as _cbr                                         # noqa: E402
+import landoverlay as _locb                                           # noqa: E402
+check(_bcb.day(433814400000) == "1983-10-01" and _bcb.day(None) is None, "an ArcGIS date at UTC midnight reads as its day")
+try:
+    _bcb.day(433828800000)
+    check(False, "a date off midnight must stop the build")
+except RuntimeError:
+    check(True, "  and one off midnight stops the build")
+_cbsq = {"type": "Polygon", "coordinates": [[[-97.0, 27.0], [-96.99, 27.0], [-96.99, 27.01], [-97.0, 27.01], [-97.0, 27.0]]]}
+_cbsq2 = {"type": "Polygon", "coordinates": [[[-96.99, 27.0], [-96.98, 27.0], [-96.98, 27.01], [-96.99, 27.01], [-96.99, 27.0]]]}
+_cbf = _bcb.features(
+    [{"geometry": _cbsq, "properties": {"Unit": "T99", "CBRS_Type": "System Unit", "FI_Date": 433814400000, "SU_Date": 403747200000}},
+     {"geometry": _cbsq2, "properties": {"Unit": "T99P", "CBRS_Type": "Otherwise Protected Area", "FI_Date": 690249600000,
+                                         "SU_Date": None}}],
+    {"T99": "Test Island", "T99P": "Test Island"})
+check([f["properties"] for f in _cbf] == [
+          {"UNIT": "T99", "NAME": "Test Island", "TYPE": "System Unit", "FI_DATE": "1983-10-01", "SU_DATE": "1982-10-18"},
+          {"UNIT": "T99P", "NAME": "Test Island", "TYPE": "Otherwise Protected Area", "FI_DATE": "1991-11-16", "SU_DATE": None}],
+      "a prohibition polygon keeps its unit, name, type and dates")
+for _cbbad in ([{"geometry": _cbsq, "properties": {"Unit": "T98", "CBRS_Type": "System Unit", "FI_Date": 433814400000, "SU_Date": 403747200000}}],
+               [{"geometry": _cbsq, "properties": {"Unit": "T99", "CBRS_Type": "System Unit", "FI_Date": 433814400000, "SU_Date": None}}],
+               [{"geometry": _cbsq, "properties": {"Unit": "T99", "CBRS_Type": "Otherwise Protected Area", "FI_Date": None, "SU_Date": None}}],
+               [{"geometry": _cbsq, "properties": {"Unit": "T99", "CBRS_Type": "Zone", "FI_Date": 433814400000, "SU_Date": None}}]):
+    try:
+        _bcb.features(_cbbad, {"T99": "Test Island"})
+        check(False, "an unnamed unit, a System Unit without its date, a missing insurance date or an unknown type must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and an unnamed unit, a System Unit without its date, a missing insurance date or an unknown type stops it")
+check(abs(_cbr.edge_m(27.005, -96.995, _cbsq) - 0.005 * 111320.0 * _mcb.cos(_mcb.radians(27.005))) < 1.0,
+      "the distance to the boundary is the nearest edge's, on a plane about the point")
+check(_cbr.reach_m(None) == 1000.0 and round(_cbr.reach_m(5000)) == round(_mcb.sqrt(5000 * 4046.8564224) * _mcb.sqrt(2) / 2),
+      "  a parcel's reach is 1 km, or half the diagonal of a square of its acreage when that is larger")
+_CBT = tempfile.mkdtemp()
+with open(os.path.join(_CBT, "cbrs.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": _cbf}, fh)
+with open(os.path.join(_CBT, "cbrs.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"retrieved": "2026-11-06"}, fh)
+_cbr_ov = _cbr._ov
+_cbr._ov = _ftcb.lru_cache(maxsize=1)(lambda: _locb.Overlays(_CBT))
+_cb1 = _slg.LINES["coastal_barrier"]({"location.lat": 27.005, "location.lon": -96.995})
+check(_cb1 == ("coastal barrier: the centroid lies inside CBRS unit T99 Test Island, a System Unit, where most new federal "
+               "expenditures and financial assistance, including federal flood insurance, are prohibited: federal flood "
+               "insurance covers only a structure built (or permitted and under construction) before 1983-10-01, the area's "
+               "flood insurance prohibition date, and a policy cannot be renewed once the structure is substantially "
+               "improved or damaged; the other prohibitions (FWS names dredging and disaster assistance) took effect "
+               "1982-10-18; the centroid is 496 m inside the unit's mapped boundary (USFWS CBRS prohibition-date polygons, "
+               "read 2026-11-06) — the official CBRS maps control and FWS makes the official determination; not a flood zone"),
+      f"inside a System Unit: its name, type and dates, what it prohibits in FWS's words, and the distance to its edge: {_cb1}")
+_cb2 = _slg.LINES["coastal_barrier"]({"location.lat": 27.005, "location.lon": -96.98999})
+check(_cb2.startswith("coastal barrier: the centroid lies inside CBRS unit T99P Test Island, an Otherwise Protected Area, "
+                      "where the only federal spending prohibition is the one on federal flood insurance")
+      and "from the unit's mapped boundary, a boundary it shares with unit T99 Test Island (System Unit), inside FWS's "
+          "20-foot buffer zone, where its data are not to be used for an in/out determination" in _cb2,
+      "inside 20 feet of a boundary the line says FWS's data cannot settle in or out, and names the unit across it")
+_cb3 = _slg.LINES["coastal_barrier"]({"location.lat": 27.015, "location.lon": -96.995})
+check(_cb3.startswith("coastal barrier: no CBRS unit holds the centroid; the nearest, T99 Test Island, is 557 m away, within "
+                      "the parcel's reach (1.0 km), so the parcel may extend into it: a System Unit")
+      and _slg.LINES["coastal_barrier"]({"location.lat": 27.03, "location.lon": -96.995}) is None
+      and _slg.LINES["coastal_barrier"]({"location.lat": 27.03, "location.lon": -96.995, "parcel.gross_acres": 5000}) is not None
+      and _slg.LINES["coastal_barrier"]({}) is None,
+      "outside every unit the nearest within the parcel's reach is named; beyond it, or without coordinates, no line")
+_cbr._ov = _cbr_ov
+_cbr.reload()
+if _cbr.has_layer():
+    _cbg = json.load(open(os.path.join(_cbr._ov().directory, "cbrs.geojson"), encoding="utf-8"))["features"]
+    _cbt7 = next((f for f in _cbg if f["properties"]["UNIT"] == "T07"), None)
+    _cbin = None
+    if _cbt7:
+        _bb = _cbt7["bbox"]
+        for _i in range(1, 40):
+            for _j in range(1, 40):
+                _lo, _la = _bb[0] + (_bb[2] - _bb[0]) * _i / 40, _bb[1] + (_bb[3] - _bb[1]) * _j / 40
+                if _cbin is None and _locb._in_geom(_lo, _la, _cbt7["geometry"]) and _cbr.edge_m(_la, _lo, _cbt7["geometry"]) > 50:
+                    _cbin = (_la, _lo)
+    _cbw = _cbr.where(*_cbin) if _cbin else None
+    check(len(_cbg) >= 60 and {f["properties"]["TYPE"] for f in _cbg} == {"System Unit", "Otherwise Protected Area"}
+          and all(f["properties"]["FI_DATE"] for f in _cbg)
+          and bool(_cbw and _cbw["inside"] and _cbw["inside"][0]["UNIT"] == "T07")
+          and _cbr.where(29.7604, -95.3698) == {"inside": [], "nearest": None, "reach_m": 1000},
+          f"the committed layer holds Texas's units with their dates; a point on Matagorda Peninsula is inside T07, downtown "
+          f"Houston is in none ({len(_cbg)} polygons)")
+
 # ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
 print("rainfall: precipitation normal band and planning area at render time")
 import rainfall as _rf                                               # noqa: E402

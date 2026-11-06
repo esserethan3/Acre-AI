@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "district-request-queue-1",
-  "built": "2026-11-05",
+  "built": "2026-11-06",
   "requests": 64,
   "by_readiness": {
    "NARROWED": 17,
@@ -112,7 +112,7 @@
    "reply_received": null,
    "sent_copy": "records_requests/water/sent/2026-11-04/51_blanco_pedernales_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "acknowledged"
   },
   {
    "district": "Brewster County Groundwater Conservation District",
@@ -284,7 +284,7 @@
    "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/15_colorado_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": "partial"
+   "response": "partial; clarification"
   },
   {
    "district": "Comal Trinity Groundwater Conservation District",
@@ -1196,10 +1196,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-06",
    "sent_copy": "records_requests/water/sent/2026-11-04/64_mesquite_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "clarification"
   },
   {
    "district": "Middle Trinity Groundwater Conservation District",
@@ -1446,7 +1446,7 @@
    "reply_received": null,
    "sent_copy": "records_requests/water/sent/2026-11-04/44_presidio_county_underground_water_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "acknowledged"
   },
   {
    "district": "Real-Edwards Conservation and Reclamation District",
@@ -1987,7 +1987,7 @@
    "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/15_colorado_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": "partial"
+   "response": "partial; clarification"
   },
   {
    "district": "Crockett County Groundwater Conservation District",
@@ -2249,9 +2249,9 @@
    "rules_key": "Neches and Trinity Valleys Groundwater Conservation District",
    "question": "frac_supply_requires_permit",
    "why": "the District's rules, read by hand, are SILENT on a well supplying water for hydraulic fracturing",
-   "rules_read_from": "Neches and Trinity Valleys GCD Rules, effective June 11, 2003, last amended July 18, 2024",
-   "rules_read_on": "2026-10-29",
-   "rules_source_url": "https://www.ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf",
+   "rules_read_from": "Neches and Trinity Valleys GCD District Rules, effective June 11, 2003, last amended October 15, 2026",
+   "rules_read_on": "2026-11-05",
+   "rules_source_url": "https://www.ntvgcd.org/documents/1966/District_Rules__as_of_October_15__2026_.pdf",
    "letter": "records_requests/water/districts/neches_and_trinity_valleys_groundwater_conservation_district_permit_register_request.txt",
    "joined_to_permit_register_letter": true,
    "sent": "2026-10-31",

@@ -34,6 +34,7 @@ import nfip_communities                                                    # noq
 import flood_plan                                                          # noqa: E402
 import flood_funding                                                       # noqa: E402
 import flood_fma                                                           # noqa: E402
+import floodplain_practices                                               # noqa: E402
 import flashflood                                                          # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
@@ -2519,7 +2520,12 @@ def flood_plan_line(r: dict) -> str | None:
     behind TWDB's FIF Project Reporting Dashboard): the total by grant and loan, the projects, the largest and how many
     commitments have not yet closed, said as money committed to an authority's project, not a finished work. Then the
     FEMA Flood Mitigation Assistance projects TWDB maps in the county (flood_fma.py, its 2015-2022 applications), said
-    as grants a community applies for, where there are any. Silent without the plans' store or a county."""
+    as grants a community applies for, where there are any. Then the floodplain management practices the plans' planning
+    group recorded for the parcel's community, the city whose limits hold the centroid (parcel.in_city) else the county
+    (floodplain_practices.py, from TWDB's State Flood Plan viewer): regulations, the minimum regulations Water Code
+    § 16.3145 asks for, NFIP participation set beside FEMA's Community Status Book, higher standards, the levels of
+    enforcement and of practices, and a stormwater or drainage fee, said as the group's entry, not a review of the
+    ordinance. Silent without the plans' store or a county."""
     county = r.get("parcel.county")
     m_ = flood_plan.meta()
     if not county or not m_:
@@ -2529,9 +2535,10 @@ def flood_plan_line(r: dict) -> str | None:
     body = flood_plan.summary(c) if c else f"{cty} County: no project, evaluation or strategy in the plans' list"
     ff = flood_funding.clause(county)
     fm = flood_fma.clause(county)
+    fp = floodplain_practices.clause(county, r.get("parcel.in_city"))
     return (f"regional flood plans (TWDB's compiled list from the amended 2023 plans, read {m_.get('retrieved') or 'undated'}): "
             f"{body} — the plans' recommendations and estimated costs, not funded or built works" + (f"; {ff}" if ff else "")
-            + (f"; {fm}" if fm else ""))
+            + (f"; {fm}" if fm else "") + (f"; {fp}" if fp else ""))
 
 
 def flash_flood_risk_line(r: dict) -> str | None:

@@ -675,6 +675,58 @@ money and statuses and the largest. In Guadalupe County it reads: "FEMA's Flood 
 adds nothing. The store is declared in `freshness.yaml` (rechecked every 180 days), counted in the county coverage and in
 the gap inventory.
 
+## Floodplain management practices (2023 regional flood plans) — on the same line (added 2026-11-06)
+
+`build_floodplain_practices.py` reads the 2023 regional flood plans' Existing Floodplain Management Practices table from
+TWDB's State Flood Plan viewer (`OOP_FP_SFPV/Floodplain_Management_Map`, its county and city layers) into
+`data/water/floodplain_practices.json`. That is an entry for all 254 counties and 1,219 cities. Each field is the
+planning group's answer to the question TWDB's Exhibit D asks (Data Submittal Guidelines, April 2021, section 3.7,
+Table 20; sha256 `54cf14ed168d4f71…`):
+- whether the entity has floodplain management regulations;
+- whether it has adopted minimum regulations under Water Code § 16.3145;
+- whether it is an NFIP participant;
+- whether it has adopted higher standards;
+- its level of enforcement (high, moderate, low, none);
+- its floodplain management practices (strong, moderate, low, none);
+- whether it has a stormwater or drainage fee.
+
+The served rows also carry Unknown, and the clause says unknown. TWDB's layer of entities with a drainage fee holds
+exactly the 87 cities whose own row says yes. No county row says yes.
+
+The flood plan line gives the entry for the parcel's community: the city whose limits hold the centroid, else the
+county, as on the NFIP community line. A city with no entry gives the county's, which answers outside city limits. The
+clause says it is a planning group's entry, not a review of the ordinance.
+
+**The NFIP answer is set beside FEMA's book.** The table's NFIP answer and FEMA's NFIP Community Status Book (the
+program's own record, `nfip_communities.json`) disagree for 12 counties and 24 cities:
+- *counties the table puts out that FEMA has in:* eleven. Cameron has been in the Regular Program since 1979. The other
+  ten (Bailey, Castro, Crosby, Dickens, Garza, Kent, Lamb, Parmer, Stonewall and Throckmorton) have been in the
+  Emergency Program since a date between 2000 and 2014.
+- *a county the table puts in that FEMA does not list:* Yoakum, which FEMA's book has no entry for.
+- *cities:* nineteen the table puts out that FEMA has in (Del Rio, Harlingen, Raymondville and Roma among them), and five
+  the other way.
+
+Sixteen joined cities have no NFIP community in FEMA's layer, so no comparison is made for them. Where the two
+disagree, the clause names what FEMA's book holds.
+
+**Joining.** Counties are joined by name, comparing without spaces or a trailing "County": the table writes "De Witt"
+and, once, "Hudspeth County". The table's own codes are not used for the join, because some are another entity's:
+- *a single other community's number:* the county rows for Hidalgo, Lampasas, Hamilton and Comanche carry their county
+  seat's NFIP community number, and Hidalgo's carries the city's census code too. For those four the clause says the row
+  may be the city's entry.
+- *lists that omit the county:* the rows for Galveston, Chambers and Harris carry 481080 and 481542, which FEMA's book
+  gives Jasper County and the Town of Browndell. Jefferson's and Trinity's carry longer lists, none of them the county's
+  own. Fourteen county rows list several numbers.
+
+Cities are joined in this order:
+- by the census place code TxDOT's city layer shares with the table (1,159);
+- else by the NFIP community that one row alone carries (45; never the placeholder 999999, which two rows share);
+- else by a name no other row has (12).
+
+Eleven of TxDOT's 1,227 city limits have no entry: Bloomington, Brazos Bend, Brock, Corral City, Dennis, Ellinger,
+Hidalgo, Kingsbury, Peaster, Poetry and Starbase. The store is declared in `freshness.yaml` (rechecked every 180 days)
+and the gap inventory (COMPLETE), and counted in the county coverage. No score reads it.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

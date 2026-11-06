@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-06",
-  "datasets": 145,
+  "datasets": 146,
   "by_state": {
    "NOT_APPLICABLE": 58,
    "MEASURE": 45,
-   "COMPLETE": 24,
+   "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 151,
+  "stores_on_disk": 152,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1031,6 +1031,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "NO_DATE"
+  },
+  {
+   "key": "floodplain_practices",
+   "label": "counties whose floodplain management practices the 2023 regional flood plans recorded",
+   "store": "floodplain_practices.json",
+   "counties": 254,
+   "records": 254,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "the 2023 regional flood plans' Existing Floodplain Management Practices table holds an entry for every one of the 254 counties and for 1,219 cities, 1,216 of TxDOT's city limits joined to one; the 11 cities with no entry are listed in the store's meta, and a parcel there gets the county's entry",
+   "next": null,
+   "rendered_by": [
+    "floodplain_practices.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
   },
   {
    "key": "nfip_multiple_loss",

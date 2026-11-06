@@ -9292,6 +9292,12 @@ if os.path.exists(_fe.MULTI):
 
 # ---------------------------------------------------------------- regional flood plans: the county's list, never the parcel's
 print("flood_plan: TWDB's regional flood plan projects in the county")
+# The flood plan line closes with the community's floodplain management practices (floodplain_practices.py), which have
+# checks of their own further on; until those, the store is set aside so these hold the line's earlier clauses as they end.
+import floodplain_practices as _fpp0                                  # noqa: E402
+_fpp0_path = _fpp0.PATH
+_fpp0.PATH = os.path.join(tempfile.mkdtemp(), "floodplain_practices.json")
+_fpp0.reload()
 import build_flood_plan_projects as _bfp                             # noqa: E402
 import flood_plan as _fpl                                            # noqa: E402
 _fpn = {"kerr": "48265", "kendall": "48259", "taylor": "48441", "terry": "48445", "dewitt": "48123"}
@@ -9808,6 +9814,107 @@ if os.path.exists(_fma.PATH):
           and set(_fmm.get("by_type", {})) == set(_bfm.TYPES),
           f"the committed store holds TWDB's FMA projects by county, Harris County's among them ({_fmm.get('projects')} "
           f"projects in {_fmm.get('counties')} counties)")
+
+# ---------------------------------------------------------------- floodplain management practices (2023 regional flood plans): on the flood plan line
+print("floodplain_practices: the planning groups' entries for each county and city, NFIP set beside FEMA's book")
+_fpp0.PATH = _fpp0_path
+_fpp0.reload()
+import build_floodplain_practices as _bfq                             # noqa: E402
+import floodplain_practices as _fqp                                   # noqa: E402
+_fqr = _bfq.row({"ENTITY_ID": "E1", "ENT_NAME": " Kerr ", "FLD_REG": "Yes", "MIN_CODE": "Yes", "NFIP": "No", "HIGHER": "Unknown ",
+                 "LEV_ENFRC": "Low", "LEV_FPMP": "Strong", "DRAIN_FEE": None, "ACTIVE": "Yes", "RFPG_NUM": "10",
+                 "RFPG_NAME": "Lower Colorado-Lavaca", "FIPS": "48265", "CID": "480419"})
+check(_fqr == ["E1", "Kerr", "yes", "yes", "no", "unknown", "low", "strong", "unknown", "yes", "Region 10, Lower Colorado-Lavaca",
+               "48265", "480419"]
+      and _bfq.row({"ENTITY_ID": "E2", "ENT_NAME": "X", "FLD_REG": "No", "MIN_CODE": "No", "NFIP": "No", "ACTIVE": "No",
+                    "RFPG_NUM": "0", "RFPG_NAME": "Neches"})[_bfq.COLUMNS.index("rfpg")] is None,
+      f"a row: values stripped and lowered, a blank optional field Unknown, the region named only for 1 to 15 ({_fqr})")
+for _fqbad in ({"ENT_NAME": "X", "FLD_REG": "Yes", "MIN_CODE": "Yes", "NFIP": "Yes", "LEV_ENFRC": "Very High", "ACTIVE": "Yes"},
+               {"ENT_NAME": "X", "FLD_REG": None, "MIN_CODE": "Yes", "NFIP": "Yes", "ACTIVE": "Yes"},
+               {"ENT_NAME": "", "FLD_REG": "Yes", "MIN_CODE": "Yes", "NFIP": "Yes", "ACTIVE": "Yes"}):
+    try:
+        _bfq.row(_fqbad)
+        check(False, "a value outside the Exhibit's domains, a blank required answer or no name must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a value outside the Exhibit's domains, a blank required answer or no name stops it")
+_fqa = lambda n, t="County", **k: dict({"ENTITY_ID": n, "ENT_NAME": n, "ENT_TYPE": t, "FLD_REG": "Yes", "MIN_CODE": "Yes",
+                                        "NFIP": "Yes", "ACTIVE": "Yes"}, **k)
+_fqc, _fqn = _bfq.county_rows([_fqa("De Witt"), _fqa("Hudspeth County"), _fqa("Lampasas", FIPS="48281", CID="480430")],
+                              {"48123": "DeWitt", "48229": "Hudspeth", "48281": "Lampasas"})
+check(sorted(_fqc) == ["48123", "48229", "48281"] and not _fqn,
+      "counties join by name, spaces and a trailing 'County' aside ('De Witt' is DeWitt; one row writes 'Hudspeth County')")
+for _fqbad in ([_fqa("Kerr"), _fqa("Kerr")], [_fqa("Kerr")], [_fqa("Kerrville", "Municipality")]):
+    try:
+        _bfq.county_rows(_fqbad, {"48265": "Kerr", "48229": "Hudspeth"} if len(_fqbad) == 1 and _fqbad[0]["ENT_NAME"] == "Kerr"
+                         else {"48265": "Kerr"})
+        check(False, "two rows for one county, a county with no row, or a city on the county layer must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and two rows for one county, a county with no row, or a city on the county layer stops it")
+_fqm, _fqj, _fqu = _bfq.city_rows(
+    [_fqa("C1", "Municipality", ENT_NAME="Kerrville", FIPS="4839040", CID="480420"),
+     _fqa("C2", "Municipality", ENT_NAME="Ingram", FIPS="9999999", CID="480421"),
+     _fqa("C3", "Municipality", ENT_NAME="Center Point", FIPS=None, CID="999999"),
+     _fqa("C4", "Municipality", ENT_NAME="Hawk Cove", FIPS=None, CID="999999")],
+    [{"NAME": "Kerrville", "FIPS": "4839040"}, {"NAME": "Ingram", "FIPS": "4836068"}, {"NAME": "Center Point", "FIPS": "4813552"},
+     {"NAME": "Starbase", "FIPS": "4870300"}],
+    {"Ingram": "480421", "Center Point": "999999"})
+check(_fqj == {"Kerrville": ["C1", "census code"], "Ingram": ["C2", "NFIP community"], "Center Point": ["C3", "name"]}
+      and _fqu == ["Starbase"],
+      f"a city joins by its census code, else the NFIP community one row alone carries (never 999999), else a name no other "
+      f"row has; a city none reaches is listed ({_fqj}, {_fqu})")
+_FQT = tempfile.mkdtemp()
+with open(os.path.join(_FQT, "floodplain_practices.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-06", "codes_not_the_entitys": [
+                   {"county": "Lampasas", "cid": "480430", "fema_name": "LAMPASAS, CITY OF"}]},
+               "columns": _bfq.COLUMNS,
+               "counties": {"48061": ["K1", "Cameron", "yes", "no", "no", "no", "none", "none", "no", "no", None, "48061", "480101"],
+                            "48281": ["K2", "Lampasas", "yes", "yes", "yes", "no", "low", "low", "no", "yes", "Region 10, Lower "
+                                      "Colorado-Lavaca", "48281", "480430"]},
+               "municipalities": {"M1": ["M1", "Austin", "yes", "yes", "yes", "yes", "high", "strong", "yes", "yes", None,
+                                         "4805000", "480624"]},
+               "cities": {"Austin": ["M1", "census code"]}}, fh)
+_fqp_path = _fqp.PATH
+_fqp.PATH = os.path.join(_FQT, "floodplain_practices.json")
+_fqp.reload()
+_fq1 = _fqp.clause("Cameron", "NONE")
+check(_fq1 == ("floodplain management as the regional flood planning groups recorded it in the 2023 plans (TWDB's State Flood "
+               "Plan viewer, read 2026-11-06): Cameron County: floodplain management regulations yes, minimum regulations "
+               "under Water Code § 16.3145 no, NFIP participant no (FEMA's NFIP Community Status Book, the program's own record, "
+               "has it in the Regular Program since 1979-06-15), higher standards no, enforcement none, floodplain management "
+               "practices none, stormwater or drainage fee no — a planning group's entry, not a review of the ordinance"),
+      f"a county's entry, every field the planning group answered, and FEMA's book where it says otherwise on the NFIP: {_fq1}")
+_fq2 = _fqp.clause("Travis", "Austin")
+check("Austin: floodplain management regulations yes" in _fq2 and "enforcement high, floodplain management practices strong, "
+      "stormwater or drainage fee yes —" in _fq2 and "Travis County" not in _fq2 and "FEMA's NFIP" not in _fq2,
+      "  a city's entry where the centroid lies in its limits, and no FEMA note where the two agree")
+_fq3 = _fqp.clause("Lampasas", "Kempner")
+check(_fq3.startswith("floodplain management as the regional flood planning groups recorded it in the 2023 plans (TWDB's State "
+                      "Flood Plan viewer, read 2026-11-06): Kempner, whose limits hold the centroid, has no entry in the plans' "
+                      "table; Lampasas County, whose entry answers outside city limits: ")
+      and "(the table's row for the county carries the NFIP community number FEMA's book gives “LAMPASAS, CITY OF”, so it may "
+          "be that community's entry)" in _fq3,
+      f"  a city with no entry falls back to the county's, and a county row carrying its seat's number says it may be the city's: {_fq3}")
+check("Cameron County (city limits not checked for this parcel): " in _fqp.clause("Cameron", None)
+      and _fqp.clause(None, "NONE") == "" and _fqp.clause("Loving", "NONE") == "",
+      "  no city stamp is said as not checked; no county, or a county the store does not hold, adds nothing")
+check(_slg.LINES["flood_plan"]({"parcel.county": "Cameron", "parcel.in_city": "NONE"}).endswith("; " + _fq1),
+      "the flood plan line closes with the practices clause")
+_fqp.PATH = _fqp_path
+_fqp.reload()
+if os.path.exists(_fqp.PATH):
+    _fqmm = _fqp.meta()
+    _fqo = {n["county"]: n.get("fema_name") for n in _fqmm.get("codes_not_the_entitys") or []}
+    check(_fqmm.get("counties") == 254 and _fqmm.get("municipalities", 0) >= 1200
+          and sum((_fqmm.get("cities_joined") or {}).values()) >= 1200
+          and {k: _fqo.get(k) for k in ("Hidalgo", "Lampasas", "Hamilton", "Comanche")}
+          == {"Hidalgo": "HIDALGO, CITY OF", "Lampasas": "LAMPASAS, CITY OF", "Hamilton": "HAMILTON, CITY OF",
+              "Comanche": "COMANCHE, CITY OF"}
+          and _fqp.county("Kerr") and _fqp.city("Austin"),
+          f"the committed store holds every county and {_fqmm.get('municipalities')} cities, joins "
+          f"{sum((_fqmm.get('cities_joined') or {}).values())} of TxDOT's city limits, and names the four county rows that "
+          f"carry their seat's NFIP number")
 
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")

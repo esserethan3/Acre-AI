@@ -9305,6 +9305,30 @@ _mlL3 = _slg.LINES["flood_history"]({"parcel.county": "Harris"})
 check("FEMA's multiple-loss file (as of 2026-10-21) places none in the parcel's census tract and none in Loving County" in _mlL2
       and "FEMA's multiple-loss file (as of 2026-10-21) holds 2 structures with repeated NFIP flood claims in Harris County" in _mlL3,
       f"none in the tract or county is said; with no tract the county's count alone: {_mlL2} | {_mlL3}")
+import tract_vintage as _tv                                            # noqa: E402
+_tvcw, _tvk = _tv.only10_crosswalk([("48265960101", "48265960100", 1.0), ("48265960102", "48265960100", 0.97),
+                                    ("48265960102", "48265960200", 0.03), ("48265960200", "48265960200", 1.0),
+                                    ("48201555501", "48201555500", 0.6), ("48201555501", "48201555400", 0.4)],
+                                   {"48265960100", "48265960200", "48201555400"})
+check(_tvcw == {"48265960101": [["48265960100", 1.0]], "48265960102": [["48265960100", 0.97]],
+                "48201555501": [["48201555400", 0.4]]}
+      and "48265960200" in _tvk["both"] and "48265960100" in _tvk["only_2010"] and "48265960101" in _tvk["only_2020"],
+      f"a 2020 tract keeps the 2010-only tracts holding 5% or more of its land where they hold records; a code both vintages "
+      f"share is the tract itself and kept for none ({_tvcw})")
+with open(_fe.MULTI, encoding="utf-8") as fh:
+    _mlj = json.load(fh)
+_mlj["tract20_to_10only"] = {"48265960101": [["48265960100", 1.0]], "48265960102": [["48265960100", 0.03]]}
+with open(_fe.MULTI, "w", encoding="utf-8") as fh:
+    json.dump(_mlj, fh)
+_fe.reload()
+_mlL4 = _slg.LINES["flood_history"]({"parcel.county": "Kerr", "parcel.tract_geoid": "48265960101"})
+_mlL5 = _slg.LINES["flood_history"]({"parcel.county": "Kerr", "parcel.tract_geoid": "48265960102"})
+check("FEMA's multiple-loss file (as of 2026-10-21) places none under the parcel's 2020 census tract, and 2 structures "
+      "filed under the 2010 census tract that covered it, counted over that whole older tract; 3 in Kerr County" in _mlL4
+      and "places none in the parcel's census tract and 3 in Kerr County" in _mlL5
+      and _fe.multiple_loss_2010("48265960101")["structures"] == 2 and _fe.multiple_loss_2010("48265960102") is None,
+      f"FEMA's structures filed under a 2010-only tract covering the parcel's 2020 tract come apart, as the old tract's "
+      f"whole count; a sliver below 5% is not read: {_mlL4} | {_mlL5}")
 _fe.MULTI = _ml_path
 _fe.reload()
 if os.path.exists(_fe.MULTI):
@@ -9428,12 +9452,12 @@ check(_fe.disaster_name({"title": "TROPICAL STORM IMELDA", "began": "2019-09-17"
 _fe.ASSIST = _fa_path
 _fe.reload()
 if os.path.exists(_fe.ASSIST):
-    _fam2, _fah = _fe.assistance_meta(), _fe.assistance("48201232301")
+    _fam2, _fah = _fe.assistance_meta(), _fe.assistance("48201232303")
     check(_fam2.get("registrations", 0) >= 250_000 and _fam2.get("tracts", 0) >= 3_500 and _fam2.get("disasters", 0) >= 13
           and _fah is not None
           and any(x["name"] == "Hurricane Harvey (2017)" and x["counts"]["flooded"] >= 1_500 for x in _fah["counted"]),
-          f"the committed store holds Texas's flood disasters since 2015, Harvey's registrations in Houston's tract "
-          f"48201232301 among them ({_fam2.get('registrations')}, {_fam2.get('tracts')})")
+          f"the committed store holds Texas's flood disasters since 2015, Harvey's registrations for Houston's 2020 tract "
+          f"48201232303, read on the 2010 tract covering it, among them ({_fam2.get('registrations')}, {_fam2.get('tracts')})")
 
 # ---------------------------------------------------------------- regional flood plans: the county's list, never the parcel's
 print("flood_plan: TWDB's regional flood plan projects in the county")
@@ -29465,6 +29489,12 @@ except RuntimeError as e:
 _n54d = len(_calls54)
 check(_r54a and "403" in _r54a and _n54a == 1 and _r54b and "404" in _r54b and _n54b == 1 and _r54c == "ok" and _n54c == 4 and _r54d and _n54d == 4,
       f"the rule: a 403 stops at the first call, a 404 at once, a reset is tried three more times and a fourth failure is raised ({_n54a}, {_n54b}, {_n54c}, {_n54d})")
+import http.client as _hc54                                               # noqa: E402
+_calls54.clear()
+_r54e = _nr54.retry(_raiser54(_hc54.IncompleteRead(b"partial"), then="ok", n=2), "x", pause=0)
+_n54e = len(_calls54)
+check(_r54e == "ok" and _n54e == 3,
+      f"a body cut short in a chunked transfer (IncompleteRead, OpenFEMA's answers come chunked) is a reset, tried again ({_n54e})")
 _q54 = []
 
 

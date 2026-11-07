@@ -121,7 +121,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `nclimdiv_county.json.gz` | FRESH | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-11-02 | 5 | 35 |
 | `nclimdiv_county_rows.json.gz` | FRESH | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-11-02 | 5 | 35 |
 | `nfip_communities.json` | FRESH | OpenFEMA's dataset record carries a refresh of 2026-11-05 and its Texas rows were last changed between 2026-08-25 and 2026-09-18; FEMA states no schedule | observed | 2026-09-18 | 2026-11-05 | 2 | 30 |
-| `nfip_multiple_loss.json` | FRESH | the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule | observed | 2026-10-21 | 2026-11-05 | 2 | 45 |
+| `nfip_multiple_loss.json` | FRESH | the file's rows carry an as-of date (2026-10-21 in the 2026-11-07 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule | observed | 2026-10-21 | 2026-11-07 | 0 | 45 |
 | `npdes_permits.json` | FRESH | weekly | source states | — | 2026-11-01 | 6 | 30 |
 | `npdes_sics.json` | FRESH | weekly | source states | — | 2026-11-01 | 6 | 30 |
 | `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-11-02 | 5 | 90 |

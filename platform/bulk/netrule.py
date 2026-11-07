@@ -1,7 +1,9 @@
 """Round 6's network rule, and the second completeness check for a download with no stated length (round 6, step 54).
 
-THE RULE. A reset, a timeout, a rate limit (429) or a server error is tried again, three more times at most. A 403 or 407
-is a refusal: raised at once, never retried and never worked around. Any other answer outside 200 is raised at once.
+THE RULE. A reset (a connection cut, or a body cut short mid-transfer: http.client's IncompleteRead, which OpenFEMA's
+chunked answers raise), a timeout, a rate limit (429) or a server error is tried again, three more times at most. A 403
+or 407 is a refusal: raised at once, never retried and never worked around. Any other answer outside 200 is raised at
+once.
 
 WHY A SECOND CHECK. A body short of its stated Content-Length is caught (round 5, step 42). But the Texas Open Data Portal
 and USGS's ComCat send their answers chunked, with no length (measured 2026-10-31). A dropped connection still raises, but
@@ -12,6 +14,7 @@ neither a length nor a count is fetched twice, the two required to agree on what
 """
 from __future__ import annotations
 
+import http.client
 import time
 import urllib.error
 
@@ -34,7 +37,7 @@ def retry(fetch, what: str, tries: int = RETRIES + 1, pause: float = 2.0):
             if e.code != 429 and e.code < 500:
                 raise RuntimeError(f"{what}: {e.code} {e.reason}") from e
             last = e
-        except (OSError, ValueError) as e:                   # a reset, a timeout, a short or unparseable body
+        except (OSError, ValueError, http.client.HTTPException) as e:   # a reset, a timeout, a short, cut or unparseable body
             last = e
         if i + 1 < tries:
             time.sleep(pause * 2 ** i)

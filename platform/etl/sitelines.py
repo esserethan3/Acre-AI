@@ -2632,6 +2632,11 @@ def _multiple_loss_part(tract, county) -> str | None:
     cty = re.sub(r"\s+county$", "", str(county or "").strip(), flags=re.I)
     head = f"FEMA's multiple-loss file (as of {mm.get('source_as_of') or 'undated'})"
     in_cty = f"{mc['structures']:,} in {cty} County" if mc else ""
+    old = flood_events.multiple_loss_2010(tract) if tract else None
+    old_part = (f"; and {old['structures']:,} structure{'s' if old['structures'] != 1 else ''} filed under the 2010 census "
+                f"tract{'s' if old['tracts'] != 1 else ''} that "
+                f"covered it, counted over {'that whole older tract' if old['tracts'] == 1 else 'those whole older tracts'}"
+                if old else "")
     if ml:
         n = ml["structures"]
         bits = [f"{ml[k]:,} {label}" for k, label in (("nfip_srl", "flagged severe repetitive loss"),
@@ -2641,7 +2646,10 @@ def _multiple_loss_part(tract, county) -> str | None:
         inner = f" ({', '.join(bits)})" if bits else ""
         last = f", the latest loss {ml['latest_loss']}" if ml.get("latest_loss") else ""
         return (f"{head} places {n:,} structure{'s' if n != 1 else ''} with repeated NFIP flood claims in the parcel's "
-                f"census tract by geocoded address{inner}{last}" + (f"; {in_cty}" if in_cty else ""))
+                f"census tract by geocoded address{inner}{last}" + old_part + (f"; {in_cty}" if in_cty else ""))
+    if tract and old:
+        return (f"{head} places none under the parcel's 2020 census tract{old_part.replace('; and ', ', and ', 1)}"
+                + (f"; {in_cty}" if in_cty else ""))
     if tract:
         return f"{head} places none in the parcel's census tract" + (f" and {in_cty}" if in_cty else
                                                                      f" and none in {cty} County" if cty else "")

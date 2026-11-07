@@ -28,6 +28,7 @@ RADIUS_M = 2 * pointgrid.MILE_M
 MARKS = os.path.join(ROOT, "data", "water", "high_water_marks.json")
 MARK_RADIUS_M = 1 * pointgrid.MILE_M
 MULTI = os.path.join(ROOT, "data", "water", "nfip_multiple_loss.json")
+MULTI_MIN_SHARE = 0.05       # a 2010-only tract holding less of the parcel's 2020 tract's land than this is not read
 ASSIST = os.path.join(ROOT, "data", "water", "flood_assistance.json")
 ASSIST_MIN_SHARE = 0.05      # a 2010 tract holding less of a 2020 tract's land than this is left out of its sum
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -119,9 +120,10 @@ def marks_near(lat, lon, radius_m: float = MARK_RADIUS_M) -> list[dict]:
 
 @functools.lru_cache(maxsize=1)
 def _multi():
-    """(meta, tract GEOID -> counts, county key -> counts) from build_nfip_multiple_loss.py; empty without the file."""
+    """(meta, tract GEOID -> counts, county key -> counts, 2020 tract -> [[2010-only tract, land share], ...]) from
+    build_nfip_multiple_loss.py; empty without the file."""
     if not os.path.exists(MULTI):
-        return {}, {}, {}
+        return {}, {}, {}, {}
     with open(MULTI, encoding="utf-8") as fh:
         d = json.load(fh)
     cols = d.get("columns") or []
@@ -131,7 +133,7 @@ def _multi():
             names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
     tracts = {t: dict(zip(cols, row)) for t, row in (d.get("tracts") or {}).items()}
     counties = {county_key(names[f]): dict(zip(cols, row)) for f, row in (d.get("counties") or {}).items() if f in names}
-    return d.get("meta") or {}, tracts, counties
+    return d.get("meta") or {}, tracts, counties, d.get("tract20_to_10only") or {}
 
 
 def multiple_loss_meta() -> dict:
@@ -141,6 +143,19 @@ def multiple_loss_meta() -> dict:
 def multiple_loss(tract) -> dict | None:
     """FEMA's counts of structures with repeated NFIP claims placed in a 2020 tract; None for a tract with none."""
     return _multi()[1].get(str(tract)) if tract else None
+
+
+def multiple_loss_2010(tract) -> dict | None:
+    """FEMA's structures filed under the 2010-only tracts holding 5% or more of a 2020 tract's land, summed, with how
+    many such tracts: the old tracts' whole counts. None where there are none."""
+    _m, tracts, _c, cw = _multi()
+    rows = [tracts[x] for x, s in cw.get(str(tract), []) if s >= MULTI_MIN_SHARE and x in tracts] if tract else []
+    if not rows:
+        return None
+    out: dict = {k: sum(r.get(k) or 0 for r in rows) for k in rows[0] if k != "latest_loss"}
+    out["latest_loss"] = max((r["latest_loss"] for r in rows if r.get("latest_loss")), default=None)
+    out["tracts"] = len(rows)
+    return out
 
 
 def multiple_loss_county(name) -> dict | None:

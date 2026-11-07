@@ -1166,6 +1166,13 @@ stores:
     basis_note: "the file's four layers, Water Code §§ 16.051, 16.143 and 16.144, the enrolled bills and the 2022 and 2027 plans read on 2026-11-07"
     recheck_days: 240
     builder: "python3 platform/bulk/build_unique_sites.py"
+  flood_map_changes.json:
+    source: "FEMA — the National Flood Hazard Layer's letters of map change for Texas communities: LOMAs and LOMR-Fs (layer 34) and LOMR areas (layer 1)"
+    source_cadence: "FEMA adds a letter to the layer as it is issued (Texas: 868 in 2022, 711 in 2023, 706 in 2024, 728 in 2025, 500 in 2026 to the read) and states no schedule; a LOMR area changes as maps are revised"
+    basis: observed
+    basis_note: "the two layers' counts, fields and values, and FEMA's October 2012 fact sheet on the Summary of Map Actions and Revalidation Letter, read on 2026-11-07"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_flood_map_changes.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

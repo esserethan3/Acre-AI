@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-07",
-  "datasets": 148,
+  "datasets": 149,
   "by_state": {
-   "NOT_APPLICABLE": 60,
+   "NOT_APPLICABLE": 61,
    "MEASURE": 45,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 154,
+  "stores_on_disk": 155,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -37,7 +37,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-11-06",
+   "inventory_built": "2026-11-07",
    "stores": [],
    "overlays": [
     "districts",
@@ -1082,6 +1082,25 @@
    "rendered_by": [
     "sitelines.py",
     "unique_sites.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "flood_map_changes",
+   "label": "FEMA letters of map amendment and revision based on fill (NFHL)",
+   "store": "flood_map_changes.json",
+   "counties": 195,
+   "records": 28572,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "FEMA's National Flood Hazard Layer holds 28,573 completed letters of map amendment and of map revision based on fill for Texas communities, in 195 counties (43 more with Texas community numbers lie outside the state and are set aside), and 2,089 LOMR areas; a county without a letter had none issued there, which says nothing about its flood risk",
+   "next": null,
+   "rendered_by": [
+    "flood_map_changes.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

@@ -38,6 +38,7 @@ import floodplain_practices                                               # noqa
 import flashflood                                                          # noqa: E402
 import low_water_crossings                                                 # noqa: E402
 import unique_sites                                                        # noqa: E402
+import flood_map_changes                                                   # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
@@ -839,6 +840,20 @@ def floodzones_line(r: dict) -> str | None:
     if not bits:
         bits.append("no floodway, velocity or 0.2% zone on the parcel")
     return (" · ".join(bits) + " — FEMA NFHL, inside FEMA's mapped area") + (f" · {extra}" if extra else "")
+
+
+def flood_map_changes_line(r: dict) -> str | None:
+    """FEMA's letters of map change near the parcel (flood_map_changes.py over data/water/flood_map_changes.json, from
+    FEMA's National Flood Hazard Layer; read at render time from location.lat, location.lon and parcel.gross_acres):
+    the letters of map amendment and of map revision based on fill within the parcel's reach (1 km, or half the diagonal
+    of a square of its gross acreage) counted by FEMA's outcome, the nearest named with its revalidation status, and a
+    LOMR area holding the centroid. Each letter is FEMA's determination for the structure or lot it names, never for
+    this parcel. Silent with no letter within a mile and no revision area."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return flood_map_changes.clause(lat, lon, r.get("parcel.gross_acres")) or None
+
 
 def project_line(r: dict) -> str | None:
     """The nearest TxDOT project and how far away it lies
@@ -4005,6 +4020,7 @@ LINES = {
     "radon": radon_line,
     "geology": geology_line,
     "floodzones": floodzones_line,
+    "flood_map_changes": flood_map_changes_line,
     "wetlands": wetlands_line,
     "project": project_line,
     "growth": growth_line,

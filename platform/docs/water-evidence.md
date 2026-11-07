@@ -1137,16 +1137,34 @@ vertex), and counted in the county coverage. No score reads it.
   moderate and major high tide flooding thresholds. The builder keeps the latest finished year the record covers to
   90%: 2025 at 8 stations, 2019 at Sabine Pass and 2021 at Corpus Christi. Eagle Point had 23 minor days in 2025,
   Galveston Pier 21 had 4.
+- **The sea level rise scenarios** (added the same day, from NOAA's `slr_projections` product). The 2022 Interagency Sea
+  Level Rise Technical Report's five scenarios of relative sea level (Low, Intermediate-Low, Intermediate,
+  Intermediate-High and High), in cm above each site's 2005 level, every decade from 2020 to 2150, each with NOAA's
+  range. NOAA projects 9 sites on the Texas coast:
+  - 5 of the 13 stations: Sabine Pass, Galveston Pier 21, Rockport, Corpus Christi and Port Isabel;
+  - the closed gauges at Galveston's Pleasure Pier and at Freeport;
+  - the PSMSL sites at Port Mansfield and Padre Island.
+
+  The report's 1-degree grid is left out: its points interpolate between sites. At Galveston Pier 21 the scenarios put
+  relative sea level 1.4 to 2.1 ft above its 2005 level by 2050, from the Low to the High (1.6 ft on the Intermediate),
+  and 2.7 to 8.1 ft by 2100 (4.8 ft on the Intermediate). The build stops on an answer short of NOAA's own count, on
+  projections in another unit or from another report, and on a site missing a scenario or not starting at zero.
 
 **The line.** The `tide_station` line names the nearest station within 50 km and its distance, then its trend, its 10%
-and 1% annual-chance levels with the 1% interval, its highest annual high, and its flooding days. It speaks only where
+and 1% annual-chance levels with the 1% interval, its highest annual high, and its flooding days. After the trend it
+gives the scenarios at the nearest site NOAA projects within 50 km, named where it is not the station: the Low to High
+range by 2050 and by 2100, and the Intermediate. It speaks only where
 NOAA's sea level rise mapping puts the centroid's pixel, or one beside it, under water at some rise through 10 ft, the
 parcels for which the station's water matters. It always says this is the water at the station, not on the parcel; that
-a trend is a past rate, not a projection; and that an extreme level is still water, without its waves.
+a trend is a past rate, and a scenario a possible future, not a forecast; and that an extreme level is still water,
+without its waves. The scenarios' feet are above the sea level of 2005, and the sea level line's above mean higher
+high water, a tidal datum: the two do not share a zero, so a scenario's foot is not the sea level line's.
 
 At 29.30° N, 94.80° W, beside Galveston Pier 21, it reads: "NOAA's nearest tide station, Galveston Pier 21 (8771450), 1.3 km from the centroid
 (NOAA CO-OPS, read 2026-11-07): relative sea level there rose 2.61 inches a decade (± 0.04 in) over 1904–2025, the
-land's sinking included; NOAA's extreme water levels there are 3.66 ft above mean higher high water with a 10% chance in
+land's sinking included; NOAA's 2022 interagency sea level rise scenarios there put relative sea level, above its 2005
+level, at 1.4 to 2.1 ft by 2050 from the Low to the High scenario (1.6 ft on the Intermediate) and 2.7 to 8.1 ft by 2100
+(4.8 ft on the Intermediate); NOAA's extreme water levels there are 3.66 ft above mean higher high water with a 10% chance in
 any year and 8.49 ft with a 1% chance (90% interval 6.35 to 12.44 ft), and the highest of its 118 annual highs,
 restated at the sea level of its 1997–2001 datum epoch as NOAA does, was 10.53 ft, in 2008; 4 days of minor high tide
 flooding in 2025 — the water at the station, in the bay or pass it stands in, not on the parcel …".

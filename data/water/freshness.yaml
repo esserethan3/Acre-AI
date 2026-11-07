@@ -1195,8 +1195,8 @@ stores:
     recheck_days: 90
     builder: "python3 platform/bulk/build_wave_action.py"
   tide_stations.json:
-    source: "NOAA CO-OPS Derived Product API — Texas tide stations' relative sea level trends, extreme water levels and high tide flooding days"
-    source_cadence: "a trend runs to its last full year of monthly means (2025-12 at most stations on 2026-11-07), a flooding year is kept once finished; the API states no schedule"
+    source: "NOAA CO-OPS Derived Product API — Texas tide stations' relative sea level trends, extreme water levels and high tide flooding days, and the 2022 interagency sea level rise scenarios at NOAA's Texas projection sites"
+    source_cadence: "a trend runs to its last full year of monthly means (2025-12 at most stations on 2026-11-07), a flooding year is kept once finished; the scenarios are the 2022 technical report's until the next one; the API states no schedule"
     basis: observed
     basis_note: "the three products' fields, units and datums, read on 2026-11-07"
     recheck_days: 180

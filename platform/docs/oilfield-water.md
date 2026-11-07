@@ -3481,8 +3481,13 @@ record cites by hash is on `main`.
 - *2026-11-07, #53:* the pull request took NOAA's tide stations into `main`, with #51's main result and #52's record:
   one commit, `d0bb3ff4`. Its smoke job, tests run 3254 (id 42342905214), passed every step from 05:29 to 05:32 UTC, the
   golden check and Pyright among them. #53 merged with a merge commit, `f7084f54`, at 05:33 UTC, and the session's
-  branch restarted from it. The push that merged it started the full job on `main`, run 3255 (id 42343210645), at 05:33
-  UTC; the next pull request records its result.
+  branch restarted from it. The push that merged it ran the full job on `main`, run 3255 (id 42343210645), which passed
+  every suite and Pyright (05:33 to 05:52 UTC).
+- *2026-11-07, #54:* the pull request took NOAA's storm surge risk maps into `main`, with #52's main result and #53's
+  record: one commit, `94650ed9`. Its smoke job, tests run 3256 (id 42345838242), passed every step from 06:10 to 06:14
+  UTC, the golden check and Pyright among them. #54 merged with a merge commit, `4bcaab4e`, at 06:15 UTC, and the
+  session's branch restarted from it. The push that merged it started the full job on `main`, run 3257 (id 42346204508),
+  at 06:15 UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

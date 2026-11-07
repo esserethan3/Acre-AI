@@ -10688,6 +10688,39 @@ check(_tfd == {"year": 2025, "minor": 4, "moderate": 0, "major": 0, "complete_pc
       and _tfd2 is not None and _tfd2["year"] == 2019 and _btide.flood_days(None, 2026) is None,
       "the flooding days of the latest finished calendar year the record covers to 90%, never the year in progress")
 
+
+def _tdp_rows(name, sid, psmsl, lat, lon, units="cm", scen=None, base=0):
+    vals = {"Low": (42, 81), "Intermediate-Low": (46, 100), "Intermediate": (50, 146), "Intermediate-High": (56, 196),
+            "High": (63, 246)}
+    return [{"stationId": sid, "stationName": name, "psmslId": psmsl, "latitude": lat, "longitude": lon, "units": units,
+             "reportYear": 2022, "scenario": k, "projectionYear": y, "projectionRsl": v, "projectionCiLow": v and v - 5,
+             "projectionCiHigh": v and v + 5}
+            for k in (scen or vals) for y, v in ((2005, base), (2050, vals[k][0]), (2100, vals[k][1]))]
+
+
+_tdp_ok = (_tdp_rows("PORT_MANSFIELD", None, 1038, 26.55, -97.42) + _tdp_rows("GALVESTON_II", "8771450", 161, 29.31, -94.7933)
+           + _tdp_rows("GALVESTON_I", "8771510", 828, 29.2853, -94.7894) + _tdp_rows("grid_29.0_265.0", None, 1006102650, 29.0, -95.0))
+_tdp_s = _btide.projection_sites({"count": len(_tdp_ok), "totalPages": 1, "SlrProjections": _tdp_ok},
+                                 {"8771450": "Galveston Pier 21", "md:8771510": "Galveston Pleasure Pier"})
+check([s["name"] for s in _tdp_s] == ["Galveston Pier 21", "Galveston Pleasure Pier (8771510)", "Port Mansfield (PSMSL 1038)"]
+      and all(s["baseline"] == 2005 and list(s["scenarios"]) == list(_btide.SCENARIOS) for s in _tdp_s)
+      and _tdp_s[0]["scenarios"]["Intermediate"] == [[2005, 0, 0, 0], [2050, 50, 45, 55], [2100, 146, 141, 151]],
+      "NOAA's sea level rise scenarios are kept for its gauges and PSMSL sites, not its 1-degree grid, named as our "
+      "stations or NOAA's metadata name them, north to south, each from its zero year")
+_tdp_bad = []
+for _tdp_ans in ({"count": len(_tdp_ok) + 75, "totalPages": 1, "SlrProjections": _tdp_ok},
+                 {"count": 15, "totalPages": 1, "SlrProjections": _tdp_rows("ROCKPORT", "8774770", 538, 28.02, -97.05, units="in")},
+                 {"count": 12, "totalPages": 1, "SlrProjections": _tdp_rows("ROCKPORT", "8774770", 538, 28.02, -97.05,
+                                                                           scen=["Low", "Intermediate", "High", "Intermediate-Low"])},
+                 {"count": 15, "totalPages": 1, "SlrProjections": _tdp_rows("ROCKPORT", "8774770", 538, 28.02, -97.05, base=3)}):
+    try:
+        _btide.projection_sites(_tdp_ans)
+        _tdp_bad.append(False)
+    except RuntimeError:
+        _tdp_bad.append(True)
+check(_tdp_bad == [True, True, True, True] and _btide.projection_sites(None) == [],
+      "  an answer short of NOAA's own count, in another unit, missing a scenario, or not starting at zero stops the build")
+
 # The reader, on a store of its own: two stations 40 km apart on a line of latitude.
 _TDT = tempfile.mkdtemp()
 with open(os.path.join(_TDT, "tide_stations.json"), "w", encoding="utf-8") as fh:
@@ -10715,6 +10748,29 @@ check("Eagle Point (8771013)" in _tide.clause(29.31, -95.15) and "no high tide f
       and _tide.clause(30.27, -97.74) == "" and _tide.clause(None, -95.0) == "" and _tide.clause("x", -95.0) == ""
       and _tide.flood_text({"year": 2024, "minor": 27, "moderate": 3, "major": 0}) == "27 days of minor high tide flooding in 2024 (3 moderate, 0 major)",
       "  the nearer station is named, without a fit where NOAA has none; past 50 km, or with no position, the line is silent")
+# The scenarios on the line: the same two stations, with NOAA's scenarios at Galveston Pier 21 only.
+with open(os.path.join(_TDT, "tide_stations.json"), encoding="utf-8") as fh:
+    _tdp_store = json.load(fh)
+_tdp_store["projection_sites"] = [s for s in _tdp_s if s["station"] == "8771450"]
+_tdp_store["projection_sites"][0]["lat"], _tdp_store["projection_sites"][0]["lon"] = 29.31, -94.79
+with open(os.path.join(_TDT, "tide_stations_proj.json"), "w", encoding="utf-8") as fh:
+    json.dump(_tdp_store, fh)
+_tide.PATH = os.path.join(_TDT, "tide_stations_proj.json")
+_tide.reload()
+_tdp1, _tdp2 = _tide.clause(29.30, -94.80), _tide.clause(29.31, -95.15)
+check("1.4 to 2.1 ft by 2050 from the Low to the High scenario (1.6 ft on the Intermediate) and 2.7 to 8.1 ft by 2100 (4.8 "
+      "ft on the Intermediate)" in _tdp1
+      and "; NOAA's 2022 interagency sea level rise scenarios there put relative sea level, above its 2005 level, at " in _tdp1
+      and "a trend is a past rate, a scenario a possible future, not a forecast, and an extreme level" in _tdp1
+      and _tdp1.replace("; NOAA's 2022 interagency sea level rise scenarios there put relative sea level, above its 2005 "
+                        "level, at 1.4 to 2.1 ft by 2050 from the Low to the High scenario (1.6 ft on the Intermediate) and "
+                        "2.7 to 8.1 ft by 2100 (4.8 ft on the Intermediate)", "").replace(
+                            "a scenario a possible future, not a forecast, ", "not a projection, ") == _td1
+      and "Eagle Point (8771013)" in _tdp2 and "scenarios at Galveston Pier 21, 35.0 km from the centroid, put relative" in _tdp2,
+      "NOAA's 2022 scenarios at the station, or at the nearest site NOAA projects within 50 km, by 2050 and 2100 from the "
+      "Low to the High scenario and on the Intermediate, said as scenarios rather than forecasts")
+_tide.PATH = os.path.join(_TDT, "tide_stations.json")
+_tide.reload()
 _tslr = _slg.levees.slr_at
 _slg.levees.slr_at = lambda la, lo, c: {"connected": 4, "low": None, "near": {"lowest_ft": 3}} if c == "Galveston" else None
 _tdl2 = _slg.LINES["tide_station"]({"location.lat": 29.30, "location.lon": -94.80, "parcel.county": "Galveston"})
@@ -10736,6 +10792,11 @@ if os.path.exists(_tide.PATH):
           and all(s["flood_days"]["complete_pct"] >= 90 for s in _tdss if s.get("flood_days")),
           f"the committed store holds NOAA's Texas stations, each with its trend ({len(_tdss)} stations, "
           f"{_tdm.get('with_extremes')} with extreme levels)")
+    _tdps = _tide._load().get("projection_sites") or []
+    check(len(_tdps) >= 5 and _tdm.get("projection_sites") == len(_tdps)
+          and any(s["station"] == "8771450" for s in _tdps)
+          and all(list(s["scenarios"]) == list(_btide.SCENARIOS) and s["baseline"] == 2005 for s in _tdps),
+          f"  and NOAA's five scenarios at {len(_tdps)} Texas sites, Galveston Pier 21 among them, each from 2005")
 
 # ---------------------------------------------------------------- NOAA's storm surge risk maps: the area around the parcel, Category 1 to 5
 print("stormsurge: NOAA's storm surge risk maps (NHC SLOSH MOMs) summed into cells, read over the parcel's reach")

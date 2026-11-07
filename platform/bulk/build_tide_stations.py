@@ -13,16 +13,24 @@ Product API, three records for its long-term water level stations:
   epoch before fitting, so an old peak is stated as if it came at the epoch's sea level.
 - THE HIGH TIDE FLOODING DAYS. How many days each calendar year the station's water reached NOAA's minor, moderate and
   major high tide flooding thresholds, with the share of the year the record covers.
+- THE SEA LEVEL RISE SCENARIOS. The 2022 Interagency Sea Level Rise Technical Report's five scenarios (Low,
+  Intermediate-Low, Intermediate, Intermediate-High, High) of relative sea level at a tide gauge, in cm above the level
+  of 2005 (the year NOAA's data start from, at zero), every decade from 2020 to 2150, each with NOAA's range. They are
+  kept for the gauges and PSMSL sites on the Texas coast, not for the report's 1-degree grid, whose points interpolate.
 
 Texas stations are those within a Texas county or 1 km of one. On 2026-11-07, 13 have a trend. 9 of those have an
 extreme water level fit (Port Mansfield is listed without one), and 10 have a year of flooding days covered to 90%, 8 of
-them for 2025: Sabine Pass's last such year is 2019 and Corpus Christi's 2021.
+them for 2025: Sabine Pass's last such year is 2019 and Corpus Christi's 2021. NOAA projects sea level at 9 sites on the
+Texas coast: 5 of the 13 (Sabine Pass, Galveston Pier 21, Rockport, Corpus Christi and Port Isabel), two closed gauges
+(Galveston's Pleasure Pier and Freeport) and two PSMSL sites (Port Mansfield and Padre Island).
 
 WHAT IT IS NOT. A station's record is the water at the station: the bay or the pass it stands in, not the parcel. A
-trend is a past rate, not a projection, and an exceedance level is still water, without the waves that ride on it.
-Neither compares any ground with the water. The sea level line and the flood zones line do that.
+trend is a past rate, not a projection, and an exceedance level is still water, without the waves that ride on it. A
+scenario is a possible future the report sets out, not a forecast. None of them compares any ground with the water. The
+sea level line and the flood zones line do that.
 
-Source: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/ (sealvltrends, extremewaterlevels, htf_annual).
+Source: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/ (sealvltrends, extremewaterlevels, htf_annual,
+slr_projections).
 U.S. government work, public domain. Reads under netrule.py: a 403 or 407 stops the build, never retried.
 
 Usage:
@@ -47,9 +55,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, "data", "water", "tide_stations.json")
 RAW = os.path.join(ROOT, "data", "water", "raw", "tides")
 API = "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/"
+MDAPI = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/"     # station metadata: a closed gauge's name
 UA = "Mozilla/5.0 (ACRE AI; tide stations)"
 LEVELS = (0.5, 0.1, 0.02, 0.01)            # the annual chances kept from NOAA's exceedance table
 FLOOD_YEAR_MIN_COMPLETE = 90.0             # a flooding year is said only when the record covers this share of it
+SCENARIOS = ("Low", "Intermediate-Low", "Intermediate", "Intermediate-High", "High")
+PROJECTION_REPORT = 2022                   # the Interagency Sea Level Rise Technical Report the projections come from
+PROJECTION_BOX = {"min_lat": 25.5, "max_lat": 30.5, "min_lon": -98.0, "max_lon": -93.4}   # the Texas coast, and a margin
 PAUSE = 0.3
 
 
@@ -63,15 +75,15 @@ def _get(url: str) -> dict:
     return json.loads(body.decode("utf-8"))
 
 
-def cached(name: str, path: str, params: dict, do_download: bool) -> dict | None:
-    """The cached answer, else one read of API + path under the network rule; None when not cached and not reading."""
+def cached(name: str, path: str, params: dict, do_download: bool, base: str = API) -> dict | None:
+    """The cached answer, else one read of base + path under the network rule; None when not cached and not reading."""
     p = os.path.join(RAW, name)
     if os.path.exists(p) and os.path.getsize(p) > 0:
         with open(p, encoding="utf-8") as fh:
             return json.load(fh)
     if not do_download:
         return None
-    url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
+    url = base + path + ("?" + urllib.parse.urlencode(params) if params else "")
     d = retry(lambda: _get(url), url)
     os.makedirs(RAW, exist_ok=True)
     with open(p + ".part", "w", encoding="utf-8") as fh:
@@ -137,6 +149,57 @@ def flood_days(htf: dict | None, this_year: int | None = None) -> dict | None:
             "complete_pct": r.get("percent_completeness")}
 
 
+def _site_name(r: dict, names: dict) -> str:
+    """Our name for a gauge we keep a trend for; a gauge's name in NOAA's metadata, with its id; else NOAA's label for a
+    PSMSL site in title case, with its PSMSL id."""
+    sid = r.get("stationId")
+    if sid and sid in names:
+        return names[sid]
+    words = str(r.get("stationName") or "").replace("_", " ").split()
+    base = " ".join(w if w in ("I", "II", "III") else w.capitalize() for w in words)
+    return f"{names.get('md:' + str(sid)) or base} ({sid})" if sid else f"{base} (PSMSL {r.get('psmslId')})"
+
+
+def projection_sites(p: dict | None, names: dict | None = None, in_tx=None) -> list[dict]:
+    """NOAA's scenarios at the gauges and PSMSL sites of the answer (not its 1-degree grid): [{"name", "station", "psmsl",
+    "lat", "lon", "baseline", "scenarios": {scenario: [[year, cm, low cm, high cm], ...]}}], north to south."""
+    rows = (p or {}).get("SlrProjections") or []
+    if not rows:
+        return []
+    if (p or {}).get("totalPages") not in (None, 1) or (p or {}).get("count") != len(rows):
+        raise RuntimeError(f"NOAA's projections answered {len(rows):,} rows of the {(p or {}).get('count')} it counts, on "
+                           f"page 1 of {(p or {}).get('totalPages')}; nothing is written")
+    by: dict = {}
+    for r in rows:
+        if str(r.get("stationName") or "").startswith("grid_"):
+            continue
+        if r.get("units") != "cm" or r.get("reportYear") != PROJECTION_REPORT:
+            raise RuntimeError(f"{r.get('stationName')}: projections in {r.get('units')!r} from report {r.get('reportYear')}, "
+                               f"not cm from {PROJECTION_REPORT}; nothing is written")
+        k = (r.get("stationId"), r.get("psmslId"))
+        site = by.setdefault(k, {"name": _site_name(r, names or {}), "station": r.get("stationId"), "psmsl": r.get("psmslId"),
+                                 "lat": r["latitude"], "lon": r["longitude"], "scenarios": {}})
+        site["scenarios"].setdefault(r["scenario"], []).append(
+            [r["projectionYear"], _num(r.get("projectionRsl")), _num(r.get("projectionCiLow")), _num(r.get("projectionCiHigh"))])
+    out = []
+    for site in by.values():
+        sc = site["scenarios"]
+        if set(sc) != set(SCENARIOS):
+            raise RuntimeError(f"{site['name']}: scenarios {sorted(sc)}, not the report's five; nothing is written")
+        for v in sc.values():
+            v.sort()
+        years = {tuple(y[0] for y in v) for v in sc.values()}
+        first = [v[0] for v in sc.values()]
+        if len(years) != 1 or any(f[1:] != [0, 0, 0] for f in first) or not {2050, 2100} <= set(next(iter(years))):
+            raise RuntimeError(f"{site['name']}: the scenarios do not share their years, start at zero, or reach 2050 and "
+                               "2100; nothing is written")
+        site["baseline"] = first[0][0]
+        site["scenarios"] = {k: sc[k] for k in SCENARIOS}
+        if in_tx is None or in_tx(site["lat"], site["lon"]):
+            out.append(site)
+    return sorted(out, key=lambda x: (-x["lat"], x["lon"]))
+
+
 def build(out_path: str = OUT, do_download: bool = True) -> dict:
     read = datetime.now(timezone.utc)
     t = cached("sealvltrends.json", "product/sealvltrends.json", {}, do_download) or {}
@@ -166,16 +229,29 @@ def build(out_path: str = OUT, do_download: bool = True) -> dict:
         if f:
             rec["flood_days"] = f
         stations.append(rec)
-    meta = {"source": "NOAA CO-OPS Derived Product API: sea level trends, extreme water levels, high tide flooding days",
+    proj = cached("slr_projections_tx.json", "product/slr_projections.json", PROJECTION_BOX, do_download)
+    names = {r["id"]: r["name"] for r in stations}
+    for sid in sorted({str(r["stationId"]) for r in (proj or {}).get("SlrProjections") or [] if r.get("stationId")} - set(names)):
+        md = cached(f"md_{sid}.json", f"stations/{sid}.json", {}, do_download, base=MDAPI) or {}
+        nm = " ".join(str(((md.get("stations") or [{}])[0]).get("name") or "").split())
+        if nm:
+            names["md:" + sid] = nm
+    sites = projection_sites(proj, names, in_tx)
+    meta = {"source": "NOAA CO-OPS Derived Product API: sea level trends, extreme water levels, high tide flooding days, "
+                      "sea level rise scenarios",
             "api": API, "retrieved": read.date().isoformat(), "read_at": read.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "stations": len(stations), "with_extremes": sum(1 for r in stations if r.get("extremes")),
             "with_flood_days": sum(1 for r in stations if r.get("flood_days")),
+            "projection_sites": len(sites),
+            "projections": (f"the {PROJECTION_REPORT} Interagency Sea Level Rise Technical Report's five scenarios of relative "
+                            "sea level at each site, cm above its level of the first year (2005), with NOAA's range; gauges "
+                            "and PSMSL sites only, not the report's 1-degree grid"),
             "levels_kept": list(LEVELS),
             "note": "relative sea level at the station, the land's sinking included; extreme levels are still water above "
                     "MHHW from NOAA's detrended annual highs; a station's record is the water at the station, not at a parcel"}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
-        json.dump({"meta": meta, "stations": stations}, fh, indent=1)
+        json.dump({"meta": meta, "stations": stations, "projection_sites": sites}, fh, indent=1)
     os.replace(out_path + ".tmp", out_path)
     return meta
 
@@ -186,7 +262,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     m = build(do_download=not a.no_download)
     print(f"{m['stations']} Texas tide stations ({m['with_extremes']} with extreme levels, {m['with_flood_days']} with "
-          f"flooding days) → {os.path.relpath(OUT, ROOT)}")
+          f"flooding days), {m['projection_sites']} sites with sea level rise scenarios → {os.path.relpath(OUT, ROOT)}")
     return 0
 
 

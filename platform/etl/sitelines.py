@@ -812,23 +812,27 @@ def disasters_clause(r: dict) -> str | None:
             "a county count, and the 2021 ice storm reached every county")
 
 
-def _loss_years(n: int, nyears: int, top: int, peak: list) -> str:
+def _loss_years(n: int, nyears: int, top: int, peak: list, storm: str | None = None) -> str:
     """The years of loss a tract's own claims came from: 'from floods in N
-    different years, the most in Y (k)', with the plainer forms for one year,
-    one claim a year and a tie at the top; '' for a row without them (an
-    older store, or no year on the claims)."""
+    different years, the most in Y (k, Hurricane X)', with the plainer forms
+    for one year, one claim a year and a tie at the top; the storm is the one
+    FEMA names for half or more of that year's claims, said only where one
+    year holds the most. '' for a row without years (an older store, or no
+    year on the claims)."""
     peak = [y for y in (peak or []) if y]
     if not nyears or not peak:
         return ""
+    named = storm if len(peak) == 1 and storm else ""
     if nyears == 1:
+        tag = f" ({named})" if named else ""
         if top >= n:
-            return f"from a flood in {peak[0]}" if n == 1 else f"all from floods in {peak[0]}"
-        return f"{top:,} of them from floods in {peak[0]}"
+            return (f"from a flood in {peak[0]}" if n == 1 else f"all from floods in {peak[0]}") + tag
+        return f"{top:,} of them from floods in {peak[0]}{tag}"
     head = f"from floods in {nyears:,} different years"
     if top < 2:
         return head
     if len(peak) == 1:
-        return f"{head}, the most in {peak[0]} ({top:,})"
+        return f"{head}, the most in {peak[0]} ({top:,}{', ' + named if named else ''})"
     if len(peak) <= 3:
         return f"{head}, the most in {', '.join(str(y) for y in peak[:-1])} and {peak[-1]} ({top:,} each)"
     return f"{head}, the most, {top:,} each, in {len(peak)} of them"
@@ -855,8 +859,8 @@ def nfip_clause(r: dict) -> str | None:
     if not (row and row[0]) and not old:
         return None
     if row and row[0]:
-        v = list(row) + [0] * (7 - len(row))
-        n, recent, paid, xzone, nyears, top, peak = v[:7]
+        v = list(row) + [0] * (8 - len(row))
+        n, recent, paid, xzone, nyears, top, peak, named = v[:8]
         bits = [f"NFIP claims in this census tract since 1978: {n:,}"]
         inner = []
         if recent:
@@ -867,7 +871,8 @@ def nfip_clause(r: dict) -> str | None:
             bits[0] += " (" + ", ".join(inner) + ")"
         if paid:
             bits.append(_paid(paid))
-        when = _loss_years(n, nyears or 0, top or 0, peak if isinstance(peak, list) else [])
+        when = _loss_years(n, nyears or 0, top or 0, peak if isinstance(peak, list) else [],
+                           named if isinstance(named, str) else None)
         if when:
             bits.append(when)
         head = ", ".join(bits)

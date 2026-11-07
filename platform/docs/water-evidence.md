@@ -746,13 +746,24 @@ tract codes), then 2015 (239), 2008 (194), 2016 (176) and 2001 (169).
 
 **The sentence.** The claims sentence on the `floodzones` row gives the years after the dollars, for the tract's own
 claims. For Houston's tract 48201232303: "NFIP claims in this census tract since 1978: 68 (66 since 2015, 90% outside
-the mapped SFHA), $5.8M paid, from floods in 6 different years, the most in 2017 (61); …". Harris County's 48201522500
-reads "150 (42 since 2015, 25% outside the mapped SFHA), $2.4M paid, from floods in 29 different years, the most in 2008
-(17)". A tract whose claims all fall in one year reads "all from floods in 2017" ("from a flood in 1994" for a single
-claim). Where every year holds one claim, no year is named. A tie names up to three years ("the most in 1997 and 2001 (7
-each)"); more than three are counted instead. The claims filed under the 2010 tracts that covered the parcel's keep
-their count alone, since two tract codes' different years cannot be added without the claims themselves. The sentence is
-still a tract count over the programme's history, never this parcel's.
+the mapped SFHA), $5.8M paid, from floods in 6 different years, the most in 2017 (61, Hurricane Harvey); …". Harris
+County's 48201522500 reads "150 (42 since 2015, 25% outside the mapped SFHA), $2.4M paid, from floods in 29 different
+years, the most in 2008 (17, Hurricane Ike)". A tract whose claims all fall in one year reads "all from floods in 2017"
+("from a flood in 1994" for a single claim). Where every year holds one claim, no year is named. A tie names up to three
+years ("the most in 1997 and 2001 (7 each)"); more than three are counted instead. The claims filed under the 2010
+tracts that covered the parcel's keep their count alone, since two tract codes' different years cannot be added without
+the claims themselves. The sentence is still a tract count over the programme's history, never this parcel's.
+
+**The storm.** Where one year holds the most, the store also keeps the tropical storm that FEMA's own flood event label
+(`floodEvent`, now one of the six fields asked of OpenFEMA) names for half or more of that year's claims in the tract.
+The sentence says it beside the peak year's count, as in the two tracts above, or after the year when every claim fell
+in it: Harris County's 48201321102 reads "61 (…), $5.3M paid, all from floods in 2017 (Hurricane Harvey)". FEMA labels
+317,550 of the 394,204 Texas claims (81%) with an event, and only a hurricane or tropical storm is said. FEMA's other
+labels name no storm: "Flooding" (53,342 claims), "Spring severe storms", "Early summer storms", "2025 July Central TX
+Flooding" and the rest. FEMA's coded forms ("June TS Alberto", "2026-06-Arthur-TS") read as "Tropical Storm Alberto" and
+"Tropical Storm Arthur", and its "Hurricane Chantel" as the National Hurricane Center's 1989 Chantal. Two storms holding
+half each, or years tied at the top, name none. Of the 5,825 tract codes, 1,950 name one: Hurricane Harvey for 1,219,
+then Tropical Storm Allison (148), Hurricane Ike (141) and Tropical Storm Imelda (100).
 
 ## Regional flood plans (TWDB) — the projects, evaluations and strategies listed for the county (added 2026-11-05)
 

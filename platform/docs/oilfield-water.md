@@ -2466,6 +2466,31 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     regenerated from the logs: of the 33 frac-water and oil-set requests 13 are answered, and of the 36 register
     letters 8 are answered and three acknowledged. Regenerating it also rewrote Neches and Trinity Valleys GCD's
     letter file to cite the rules read on 11-05; the copy as sent, under `sent/2026-10-31/`, is unchanged.
+- *The check-in of 2026-11-07:* two offices wrote after 17:48 UTC on 11-06, where the check-in of 11-06 stopped
+  reading, both later that day, and Gmail gave up on one delivery. Nothing was sent; one acceptance is drafted for
+  Ethan.
+  - *How the mail was read:* each request thread by its Gmail id (the 34 of 10-31, the 36 of 11-04 and the three
+    replies in new threads), as metadata, then every new message in full; then the 74 recipient addresses and
+    domains, four to a search, for mail since 11-06, and the delivery notices since 11-06. The search found Colorado
+    County GCD's second new thread, and Southwestern Travis County GCD's acknowledgement, which the thread-by-thread
+    pass had listed but the check-in had passed over.
+  - *Colorado County GCD* (`frac24` n=15, now `partial; clarification; estimate`, fee 50.00): at 18:36 UTC on 11-06,
+    36 minutes after the noon (Central) by which it had asked for an answer, the District's office sent, in a second
+    new thread, an invoice dated 2026-11-06 for "the two hours of document retrieval": $50.00, by check payable to
+    the District at the address the invoice gives. It asks to be told when Ethan is ready for it to proceed. That is a
+    quoted charge, so an acceptance is drafted in that thread: Ethan accepts the $50.00 and asks it to go ahead. It is
+    due within ten business days of the estimate, by 2026-11-23 (§ 552.2615(b); Veterans Day is not counted). The
+    invoice does not say which years it covers; the answer to the office's question of 11-06 (the most recent five
+    years, as the request asked) is still a draft in the first thread. The invoice is saved and hashed.
+  - *Southwestern Travis County GCD* (`registers` n=69): acknowledged on 11-06; the District will provide responsive
+    information under the Act.
+  - *Hudspeth County UWCD No. 1* (n=56): the delivery failed for good. After a further delay notice (11-06, 22:14
+    UTC), Gmail's notice of 11-07, 20:34 UTC ("Message not delivered", status 4.4.1) says the mail host for
+    `dellcity.com` still refused connections. The District's second address, from its own contact page (`hcuwcd1.org`,
+    read 2026-11-06), is in the log; nothing goes to it until Ethan says so.
+  - *Nothing is imported:* an invoice is not a record the request asked for. The request queue is regenerated from
+    the logs: of the 33 frac-water and oil-set requests 13 are answered, and of the 36 register letters 8 are answered
+    and four acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2551,6 +2576,13 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   tests workflow's nightly run, due at 09:23, started at 16:49. `water_freshness.py --check --as-of 2026-11-13` finds
   nothing STALE: drought, the reservoirs and the two gauge-conditions stores fall due, and Friday's conditions run
   refreshes them.
+- *2026-11-07:* GitHub ran 11-06's two later slots late: Friday's 13:07 conditions slot at 19:55 UTC (run 46, 6 h 48
+  min late), which opened #43, and the 6th's 13:29 rrc slot at 20:00 (run 47, 6 h 31 min late), which opened #44. It
+  ran the 11:17 earthquake slot of 11-07 at 16:50 (run 48, 5 h 33 min late), before the check-in looked, which updated
+  #8. So every slot between 11:47 on 11-06 and 11:47 on 11-07 had a run, and nothing was dispatched. The tests
+  workflow's nightly run, due at 09:23, started at 15:45 (run 3289). `water_freshness.py --check --as-of 2026-11-14`
+  finds nothing STALE: drought, the reservoirs and the two gauge-conditions stores fall due, and run 46's rebuild of
+  them, in #43, goes into `main` with Tuesday's batch.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3620,6 +3652,12 @@ record cites by hash is on `main`.
   at 20:02 UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run
   3301 (id 42409065934), which passed every suite and Pyright (20:02 to 20:16 UTC), its ETL suite in 6 minutes (20:04
   to 20:10 UTC).
+- *2026-11-07, #77:* the pull request placed each leaking-tank release at TCEQ's own LPST map point, with how TCEQ
+  obtained it, and measured none from where its county or the site's registered tank disagrees, with #76's record:
+  one commit, `46cce868`. Its smoke job, tests run 3302 (id 42412513051), passed every step from 20:44 to 20:48 UTC,
+  the golden check and Pyright among them. #77 merged with a merge commit, `1f453e56`, at 20:48 UTC, and the
+  session's branch restarted from it. The push that merged it started the full job on `main`, run 3303 (id
+  42412851327), at 20:48 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -4354,6 +4392,10 @@ Authority, Kenedy County GCD and Plum Creek CD. No county gained or lost half a 
   years, any charge under its schedule accepted). Mesquite GCD's voluntary question on what the records are for: a
   reply is drafted. Hudspeth County UWCD No. 1's delivery is delayed, and the District's second address waits for his
   word. Real-Edwards C&RD's thread holds a message the tools cannot read, perhaps in Spam. (Step 55, above.)
+- **For Ethan from the check-in of 2026-11-07:** Colorado County GCD's invoice, $50.00 by check payable to the
+  District, for two hours of document retrieval: an acceptance is drafted in its thread, due by 2026-11-23, and the
+  answer to its question of 11-06 is still a draft in the first thread. Hudspeth County UWCD No. 1's delivery failed
+  for good on 11-07; the District's second address, from its own contact page, waits for his word. (Step 55, above.)
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the

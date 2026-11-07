@@ -107,7 +107,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gwdb_levels_recent",
@@ -126,7 +126,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gwdb_levels_trendable",
@@ -145,7 +145,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gwdb_construction",
@@ -163,7 +163,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gwdb_lithology",
@@ -181,7 +181,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gwdb_chemistry",
@@ -199,7 +199,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gwdb_hardness",
@@ -217,7 +217,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gwdb_sulfate",
@@ -235,7 +235,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gwdb_welltest",
@@ -253,7 +253,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "sdr_tech_wells",
@@ -794,7 +794,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "soil_units_with_water_table",
@@ -812,7 +812,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "soil_units_water_table_60cm",
@@ -830,7 +830,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "gauges",
@@ -1823,7 +1823,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "district_oilfield_rules_read",
@@ -1904,7 +1904,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "dfc",
@@ -1969,14 +1969,14 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "water_districts",
    "label": "TCEQ water districts recorded in the county",
    "store": "water_districts.json",
    "counties": 179,
-   "records": 2765,
+   "records": 2793,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a district exists where one was created; 75 counties have created none. Rendered on the water-system line since 2026-09-18 as an AUTHORITY that may already have built infrastructure, never as a service commitment.",
@@ -1987,17 +1987,17 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "water_districts_active",
    "label": "of those, TCEQ status A",
    "store": "water_districts.json",
    "counties": 162,
-   "records": 1990,
+   "records": 2003,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "1,990 of the 2,765 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody",
+   "why": "2,003 of the 2,793 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody",
    "next": null,
    "rendered_by": [
     "waterinfra.py"
@@ -2005,7 +2005,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "watershed_plans",
@@ -2023,7 +2023,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "watershed_plans_accepted",
@@ -2041,7 +2041,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "conservation_reporting",
@@ -2096,7 +2096,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "desal_plants_operating",
@@ -2115,7 +2115,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "puc_rate_regulated_utilities",
@@ -2135,7 +2135,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "district_fee_finding",
@@ -2159,7 +2159,7 @@
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "district_fee_rate_in_rules",
@@ -2183,7 +2183,7 @@
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "district_export_rate_in_rules",
@@ -2207,7 +2207,7 @@
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "district_fee_schedule_published",
@@ -2480,7 +2480,7 @@
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "eaa_permits_in_the_register",
@@ -2500,7 +2500,7 @@
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "eaa_base_irrigation_held",
@@ -2520,7 +2520,7 @@
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "dfc_district_tracking",

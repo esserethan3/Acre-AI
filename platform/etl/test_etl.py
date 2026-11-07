@@ -24348,7 +24348,12 @@ if os.path.exists(_dry):
 import waterinfra as _wi                                                 # noqa: E402
 
 _wtrav = _wi.districts_clause("Travis")
-check("115 state-registered water district" in _wtrav and "80 of them active" in _wtrav,
+_wtrd = _wi.districts("Travis") or {}
+# The counts are read from the store, which follows TCEQ's layer (115 and 80 on 2026-09-17, 117 and 81 on
+# 2026-11-07), so a refresh does not fail this check; what is checked is that the clause says the store's figures.
+check(_wtrd.get("districts", 0) > 100 and 0 < _wtrd.get("active", 0) < _wtrd["districts"]
+      and f"{_wtrd['districts']:,} state-registered water district" in _wtrav
+      and f"{_wtrd['active']:,} of them active" in _wtrav,
       "the districts clause counts the districts and how many are active")
 check("municipal utility district" in _wtrav,
       "  and names the types in words, not in the state's abbreviations")

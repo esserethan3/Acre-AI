@@ -273,7 +273,7 @@ datasets:
       sampling programme for the results through the request queue.
   subsidence_gnss:       {state: NOT_APPLICABLE, why: "the GNSS network is operated inside the Houston-Galveston and Fort Bend subsidence districts; elsewhere nobody measures it"}
   water_districts:       {state: NOT_APPLICABLE, why: "a district exists where one was created; 75 counties have created none. Rendered on the water-system line since 2026-09-18 as an AUTHORITY that may already have built infrastructure, never as a service commitment."}
-  water_districts_active: {state: NOT_APPLICABLE, why: "1,990 of the 2,765 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}
+  water_districts_active: {state: NOT_APPLICABLE, why: "2,003 of the 2,793 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}
   puc_rate_regulated_utilities: {state: NOT_APPLICABLE, why: "the PUC rate-regulates investor-owned utilities only, so a county served entirely by municipal and district systems has none. Rendered on the water-system line since 2026-09-18, as who sets the TARIFF and never as who can serve."}
   outfalls:              {state: NOT_APPLICABLE, why: "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger"}
   dmr_outfalls:          {state: NOT_APPLICABLE, why: "discharge monitoring reports follow the outfalls that exist"}

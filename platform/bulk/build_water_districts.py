@@ -50,8 +50,9 @@ Two source-quality findings, recorded rather than cleaned away:
      code's own members carry a corroborating word in their NAME, which is
      evidence about the coding, not a licence to expand it.
 
-DISTRICT_ID is not unique per FEATURE: 2,809 features carry 2,765 distinct
-ids, because the layer repeats some districts and splits others into parts.
+DISTRICT_ID is not unique per FEATURE: on 2026-11-07, 2,838 features carried
+2,793 distinct ids (2,809 and 2,764 on 2026-09-17), because the layer repeats
+some districts and splits others into parts.
 Districts are therefore keyed by id with a feature count, and where the parts
 disagree on acreage every distinct value is kept rather than summed — summing
 would double-count a repeated row and understate nothing that is real.
@@ -59,7 +60,7 @@ would double-count a repeated row and understate nothing that is real.
 Two features carry no DISTRICT_ID at all. They cannot be attached by
 identifier and are listed separately instead of being given a made-up key.
 
-Source (read 2026-09-17):
+Source (read 2026-09-17 and 2026-11-07):
   https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/WaterDistricts/MapServer/0
 
 Usage:

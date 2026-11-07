@@ -3556,8 +3556,14 @@ record cites by hash is on `main`.
   followed TWDB's moved groundwater data page, with #65's main result and #66's record: one commit, `753baba3`.
   Its smoke job, tests run 3281 (id 42377253729), passed every step from 13:30 to 13:34 UTC, the golden check and
   Pyright among them. #67 merged with a merge commit, `8429f5ab`, at 13:34 UTC, and the session's branch restarted
-  from it. The push that merged it started the full job on `main`, run 3282 (id 42377604532), at 13:34 UTC; the next
-  pull request records its result.
+  from it. The push that merged it ran the full job on `main`, run 3282 (id 42377604532), which passed every suite
+  and Pyright (13:34 to 13:54 UTC).
+- *2026-11-07, #68:* the pull request read TCEQ's water rights and the Edwards Aquifer Authority's permit register
+  again where their sources had republished, with #66's main result and #67's record: one commit, `6ea87bfb`. Its
+  smoke job, tests run 3283 (id 42378854484), passed every step from 13:51 to 13:54 UTC, the golden check and
+  Pyright among them. #68 merged with a merge commit, `9cef5bf6`, at 13:55 UTC, and the session's branch restarted
+  from it. The push that merged it started the full job on `main`, run 3284 (id 42379154339), at 13:55 UTC; the
+  next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

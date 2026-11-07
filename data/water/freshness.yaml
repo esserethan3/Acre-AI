@@ -850,13 +850,11 @@ stores:
     builder: "python3 platform/bulk/build_pws_source_wells.py"
   water_districts.json:
     source: TCEQ water districts (the Water Districts Viewer's own map service)
-    source_cadence: undeclared
-    basis: undeclared
+    source_cadence: "continuous: districts are added, activated, dissolved and re-bounded as TCEQ records them"
+    basis: observed
+    basis_note: "the layer held 2,809 features on 2026-09-17 and 2,838 on 2026-11-07: 30 district ids new, 1 gone and 63 changed between the two reads; the map service, its layer and TCEQ's ArcGIS Online item state no schedule"
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_districts.py"
-    note: >-
-      Looked for on 2026-11-07 and not found: the map service, its layer and TCEQ's ArcGIS Online item for the
-      service state no update schedule and no edit date, so the cadence stays undeclared.
   sso.json:
     source: TCEQ sanitary sewer overflow reports, Texas open data portal (8kc5-95uk)
     source_cadence: undeclared

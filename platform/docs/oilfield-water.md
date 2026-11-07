@@ -3539,8 +3539,13 @@ record cites by hash is on `main`.
 - *2026-11-07, #64:* the pull request named the tropical storm behind a tract's worst year of NFIP claims, with #62's
   main result and #63's record: one commit, `3f48b953`. Its smoke job, tests run 3276 (id 42368426744), passed every
   step from 11:30 to 11:33 UTC, the golden check and Pyright among them. #64 merged with a merge commit, `9e25a253`, at
-  11:34 UTC, and the session's branch restarted from it. The push that merged it started the full job on `main`, run
-  3277 (id 42368730704), at 11:34 UTC; the next pull request records its result.
+  11:34 UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3277
+  (id 42368730704), which passed every suite and Pyright (11:34 to 11:53 UTC).
+- *2026-11-07, #65:* the pull request set the tract's NFIP policies in force against its housing units, with #63's main
+  result and #64's record: one commit, `fcff3d62`. Its smoke job, tests run 3278 (id 42370083199), passed every step
+  from 11:53 to 11:57 UTC, the golden check and Pyright among them. #65 merged with a merge commit, `884b3083`, at 11:57
+  UTC, and the session's branch restarted from it. The push that merged it started the full job on `main`, run 3279 (id
+  42370360247), at 11:57 UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

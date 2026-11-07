@@ -285,7 +285,7 @@ builder against the 2026 summaries, once published, is the refresh.
   Verify the statute at statutes.capitol.texas.gov before reliance.
 - **Surface-water rights — joined; WAM — research.** TCEQ's water-rights
   database (`wractive.xlsx`, 1.0 MB, and `wrinactive.xlsx`; TCEQ's
-  Last-Modified 2026-09-14) is read by `build_water_rights.py` into
+  Last-Modified 2026-11-02, read 2026-11-07) is read by `build_water_rights.py` into
   `data/water/water_rights.json`: one entry per water right number,
   aggregated from its authorization lines per the data dictionary (Seq
   numbers the lines; Divert Amt is the amount authorized for diversion per
@@ -296,9 +296,16 @@ builder against the 2026 summaries, once published, is the refresh.
   status and cancellation date. The owner column is never written. The
   points the environment pass already stamps (`parcel.water_right_m`,
   `parcel.water_right_id`, the viewer's WR_ID such as "P4288" or "C3795")
-  join by the number: of the 6,207 distinct ids on the 15,787 points, 6,199
-  are in the active workbook, 7 in the inactive one and 3 in neither (said
-  as "terms unread"). The `water_rights` site line reads the join at render
+  join by the number: of the 6,207 distinct ids on the 15,787 points, 6,197
+  are in the active workbook, 8 in the inactive one and 2 in neither (said
+  as "terms unread"). TCEQ's republication of 2026-11-02, 49 days after the
+  2026-09-14 version, moved 78 rights from the active workbook to the
+  inactive one (73 water supply contracts and 5 temporary permits, 77
+  marked expired and one cancelled, between 2014 and 2026), added one (a
+  temporary permit that expired in 2017, whose point had read as "terms
+  unread") and changed the lines, uses, amounts, basin or priority of 18
+  active ones, 16 of them at stamped points. The `water_rights` site line
+  reads the join at render
   time and words every rendering as a neighbour's right that confers nothing
   on the parcel; availability to appropriate or buy is left to TCEQ and the
   Water Availability Models. WAM availability per control point is not

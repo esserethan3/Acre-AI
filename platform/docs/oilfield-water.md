@@ -3550,8 +3550,14 @@ record cites by hash is on `main`.
   the rainfall tables gap, with #64's main result and #65's record: one commit, `1d78f2c3`. Its whole diff is data and
   Markdown, so `tests.yml` started no smoke job, as its `paths-ignore` intends; `platform/checks.sh` had passed in full
   on the commit before the push. #66 merged with a merge commit, `d5c9d2c6`, at 12:13 UTC, and the session's branch
-  restarted from it. The push that merged it started the full job on `main`, run 3280 (id 42371546793), at 12:13 UTC;
-  the next pull request records its result.
+  restarted from it. The push that merged it ran the full job on `main`, run 3280 (id 42371546793), which passed
+  every suite and Pyright (12:13 to 12:31 UTC).
+- *2026-11-07, #67:* the pull request established sixteen more sources' cadences from the sources themselves and
+  followed TWDB's moved groundwater data page, with #65's main result and #66's record: one commit, `753baba3`.
+  Its smoke job, tests run 3281 (id 42377253729), passed every step from 13:30 to 13:34 UTC, the golden check and
+  Pyright among them. #67 merged with a merge commit, `8429f5ab`, at 13:34 UTC, and the session's branch restarted
+  from it. The push that merged it started the full job on `main`, run 3282 (id 42377604532), at 13:34 UTC; the next
+  pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

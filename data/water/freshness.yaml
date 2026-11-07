@@ -168,8 +168,9 @@ stores:
     builder: "python3 platform/bulk/read_eaa_program.py"
   eaa_permits.json:
     source: "Edwards Aquifer Authority Permit Holders List (the Authority's own CSV export)"
-    source_cadence: continuous
-    basis: undeclared
+    source_cadence: "continuous: the register changes as permits are amended, transferred and severed"
+    basis: observed
+    basis_note: "the export read on 2026-11-07 differs, by sha256, from the 2026-09-18 read: 1,999 permits against 1,988"
     recheck_days: 90
     builder: "python3 platform/bulk/read_eaa_permits.py --fetch"
     note: >-
@@ -1095,7 +1096,7 @@ stores:
     source: TCEQ water rights database
     source_cadence: "republished on no stated schedule"
     basis: observed
-    basis_note: "TCEQ's Water Rights and Water Use Data page states no schedule. Both workbooks were last modified on 2026-09-14 when this store read them on 2026-09-15, and on 2026-11-02 when looked at on 2026-11-07, so TCEQ has republished them since the store's read"
+    basis_note: "TCEQ's Water Rights and Water Use Data page states no schedule. Both workbooks were last modified on 2026-09-14 when first read on 2026-09-15, and on 2026-11-02 when read again on 2026-11-07, which moved 78 expired or cancelled contracts and temporary permits to the inactive workbook"
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_rights.py"
   water_rights_use.json:

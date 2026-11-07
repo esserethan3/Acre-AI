@@ -7,7 +7,8 @@ the Authority's own Hydrologic Data Report, read beside its permit register
     python3 platform/bulk/build_eaa_withdrawals.py --fetch    # downloads the report first
 
 WHY. data/water/eaa_permits.json says how much of the Edwards pool is ISSUED:
-571,599.5 acre-feet a year under 1,988 permits, 400 acre-feet under the cap.
+571,299.5 acre-feet a year under 1,999 permits, 700.5 acre-feet under the cap (read
+2026-11-07).
 An issued volume is not a pumped one. The Authority's annual Hydrologic Data
 Report (Appendix C of its annual report) states what came out — measured well
 discharge by county and by use, the estimated discharge of the wells that need

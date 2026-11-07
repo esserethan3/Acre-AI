@@ -13,6 +13,7 @@ from __future__ import annotations
 import functools
 import json
 import os
+import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "outfalls.json")
@@ -33,6 +34,19 @@ def _load():
 
 def reload() -> None:
     _load.cache_clear()
+    permit_keys.cache_clear()
+
+
+@functools.lru_cache(maxsize=1)
+def permit_keys() -> frozenset:
+    """The TCEQ permit numbers the mapped outfalls carry, as integers (10027-005 → 10027005), the key the water
+    quality permits list (wqpermits.py) shares, which writes the same permit WQ0010027005."""
+    out = set()
+    for p in _load()[1]:
+        d = re.sub(r"\D", "", str(p.get("permit") or ""))
+        if d:
+            out.add(int(d))
+    return frozenset(out)
 
 
 def meta() -> dict:

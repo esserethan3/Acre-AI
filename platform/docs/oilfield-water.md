@@ -3593,6 +3593,13 @@ record cites by hash is on `main`.
   `4d1b0f0c`, at 16:34 UTC, and the session's branch restarted from it. The push that merged it ran the full job on
   `main`, run 3293 (id 42391979409), which passed every suite and Pyright (16:34 to 16:50 UTC). Its ETL suite ran in 6
   minutes (16:36 to 16:42 UTC), against 9 on runs 3286 and 3291 and 10 on the nightly run 3289.
+- *2026-11-07, #73:* the pull request drew TCEQ's water district boundaries as an overlay, on a `water_district` line
+  at the parcel, with each district's status from TCEQ's Water Districts Database, and #72's record and main result:
+  one commit, `c1c28424`. Its smoke job, tests run 3294 (id 42397370870), passed every step from 17:39 to 17:43 UTC,
+  the golden check and Pyright among them. #73 merged with a merge commit, `0be663da`, at 17:44 UTC, and the session's
+  branch restarted from it. The push that merged it ran the full job on `main`, run 3295 (id 42397797235), which
+  passed every suite and Pyright (17:44 to 18:00 UTC), its ETL suite in 6 minutes (17:46 to 17:52 UTC) with the
+  overlay's eighteen checks in it.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

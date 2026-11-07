@@ -836,6 +836,17 @@ stores:
       Looked for on 2026-11-07 and not found: the viewer's map service and its layer state no update schedule and no
       edit date, and nor does TCEQ's ArcGIS Online item for its public Wastewater Outfalls service, so the cadence
       stays undeclared.
+  wq_permits.json:
+    source: TCEQ Water Quality Individual Permits Active/Pending, Texas open data portal (7fq8-wig2)
+    source_cadence: daily
+    basis: source states
+    basis_note: "the Texas Open Data Portal's record for the dataset (7fq8-wig2, read 2026-11-07), under Publishing Information: 'Update Frequency: Daily'; its rows were last updated 2026-11-07, the day this store was read"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_wq_permits.py"
+    note: >-
+      A permit's status moves when TCEQ acts on an application or an authorization ends, so the daily list is
+      re-read monthly. The outfalls line joins it to outfalls.json by TCEQ's permit number when it renders, so a
+      refresh of either needs no rebuild of the other.
   gw_contamination.json:
     source: TCEQ groundwater contamination viewer
     source_cadence: "the Groundwater Protection Committee reports annually"

@@ -12507,6 +12507,72 @@ check(_ol.startswith("wastewater outfalls: nearest TCEQ-mapped permitted outfall
       and "carries no flow" in _ol and "not a sewer connection" in _ol and "the permit (NPDES" not in _ol, f"the outfall line names the permit and says what the layer lacks; an id the permit store lacks adds nothing: {_ol}")
 check(_slg.LINES["outfalls"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("wastewater outfalls: no TCEQ-mapped permitted outfall within 5 mi of the centroid") and _ofl.dtype_name("W") == "wastewater" and _ofl.dtype_name("ZZ") == "discharge type code ZZ" and _ofl.dtype_name("") == "discharge type not coded",
       "none within the radius is said so; an unknown code stays the code")
+# TCEQ's water quality permits list: the permits near a parcel that no mapped outfall carries, matched to the outfall
+# map by TCEQ's own permit number (WQ0010495090 there is 10495-090 here), never a Phase I MS4 at its nominal point.
+import build_wq_permits as _bwqp                                      # noqa: E402
+import wqpermits as _wqp                                              # noqa: E402
+_wqrows = [{"permit_number": "WQ0010495090", "authorization_type": "PUB DOM WW", "authorization_status": "ACTIVE",
+            "date_coverage_began": "1985-03-01T00:00:00.000", "cn": "CN600000001", "permittee_name": "A PERSON",
+            "rn": "rn100000001", "facility_county": "HARRIS", "latitude": "29.7660", "longitude": "-95.3698",
+            "nearest_city": "HOUSTON", "site_address": "1 FIXTURE RD"},
+           {"permit_number": "WQ0016000001", "authorization_type": "PRIV DOM WW", "authorization_status": "ACTIVE",
+            "date_coverage_began": "1800-01-01T00:00:00.000", "rn": "RN100000002", "facility_county": "HARRIS",
+            "latitude": "29.7700", "longitude": "-95.3600"},
+           {"permit_number": "WQ0016000002", "authorization_type": "PUB DOM WW", "authorization_status": "PENDING",
+            "rn": "RN100000003", "facility_county": "HARRIS", "latitude": "29.7900", "longitude": "-95.3698"},
+           {"permit_number": "WQ0004000000", "authorization_type": "MS4 PHI", "authorization_status": "ACTIVE",
+            "rn": "RN100000004", "facility_county": "HARRIS", "latitude": "29.7605", "longitude": "-95.3699"},
+           {"permit_number": "WQ0016000003", "authorization_type": "IND WW", "authorization_status": "ACTIVE",
+            "rn": "RN100000005", "facility_county": "HARRIS", "latitude": "0", "longitude": "0"},
+           {"permit_number": "WQ0016000004", "authorization_type": "PRIV DOM WW", "authorization_status": "ACTIVE",
+            "rn": "RN100000006", "facility_county": "TOM GREEN", "latitude": "31.01", "longitude": "-100.0"}]
+_wqr = [_bwqp.record(r) for r in _wqrows]
+check(_wqr[0] == {"permit": "WQ0010495090", "type": "PUB DOM WW", "status": "ACTIVE", "began": "1985-03-01",
+                  "rn": "RN100000001", "county": "Harris", "lat": 29.766, "lon": -95.3698, "city": "Houston"}
+      and _wqr[1]["began"] is None and _wqr[4]["lat"] is None and _wqr[4]["lon"] is None,
+      "a permit keeps its number, type, status, coverage date, RN, county, place and city, never its permittee, "
+      "customer number or address; the 1800-01-01 placeholder is no date and a 0, 0 point is no place")
+try:
+    _bwqp.record({"permit_number": "10495-090"})
+    check(False, "a permit number that is not WQ and ten digits must stop the build")
+except RuntimeError:
+    check(True, "  and a permit number that is not WQ and ten digits stops it")
+with open(os.path.join(_wtmp, "wq_permits.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-11-07", "type_words": _bwqp.TYPE_WORDS}, "permits": _wqr}, fh)
+_wqp_path = _wqp.PATH; _wqp.PATH = os.path.join(_wtmp, "wq_permits.json"); _wqp.reload()
+check(_wqp.key("WQ0010495090") == _wqp.key("10495-090") == 10495090 and _wqp.key("") is None
+      and _ofl.permit_keys() == frozenset({10495090}) and _wqp.permit("10495-090")["type"] == "PUB DOM WW",
+      "one key for both spellings of TCEQ's permit number, and the outfall map's permits as that key")
+_olw = _slg.LINES["outfalls"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
+check(_olw.endswith("; TCEQ's water quality individual permits list (read 2026-11-07) has 2 more permits within 5 mi "
+                    "that no mapped outfall carries (1 active, 1 pending application): the nearest, 1.4 km away, is an "
+                    "active private domestic wastewater permit (WQ0016000001); the nearest pending application, 3.3 km "
+                    "away, is for a public domestic wastewater permit (WQ0016000002) — a permit with no mapped outfall "
+                    "may apply its effluent to land or not yet be granted, and a pending one is an application TCEQ has "
+                    "not yet acted on, for a new permit, an amendment or a renewal")
+      and "WQ0010495090" not in _olw and "WQ0004000000" not in _olw and "WQ0016000003" not in _olw
+      and _olw.startswith("wastewater outfalls: nearest TCEQ-mapped permitted outfall 621 m"),
+      f"the outfall line ends with the permits no mapped outfall carries: the outfall's own permit, the city-wide "
+      f"stormwater permit and the one with no place are not among them: {_olw[-700:]}")
+_olf = _slg.LINES["outfalls"]({"location.lat": 31.0, "location.lon": -100.0})
+check(_olf.startswith("wastewater outfalls: no TCEQ-mapped permitted outfall within 5 mi of the centroid")
+      and _olf.endswith("has 1 permit within 5 mi that no mapped outfall carries (1 active): the nearest, 1.1 km away, "
+                        "is an active private domestic wastewater permit (WQ0016000004) — a permit with no mapped "
+                        "outfall may apply its effluent to land or not yet be granted"),
+      f"  with no outfall near, the permits are not 'more', and with none pending nothing is said of pending: {_olf[-300:]}")
+check(_wqp.kind({"type": "XYZ", "status": "ACTIVE"}) == "an active type XYZ permit"
+      and _wqp.kind({"type": "RO WT", "status": "PENDING"}) == "a pending application for a reverse osmosis water treatment permit",
+      "  a type the dataset does not describe is given as its code; a pending one is an application")
+_wqp.PATH = _wqp_path; _wqp.reload()
+if os.path.exists(_wqp_path):
+    _wqm = _wqp.meta()
+    _wqall = json.load(open(_wqp_path, encoding="utf-8"))["permits"]
+    check(_wqm.get("permits") == len(_wqall) >= 4000 and not _wqm.get("types_the_dataset_does_not_describe")
+          and all(_bwqp._PERMIT.match(r["permit"]) for r in _wqall)
+          and not any(k in r for r in _wqall for k in ("permittee", "permittee_name", "cn", "site_name", "address")),
+          f"the committed list holds every permit the portal counts ({len(_wqall):,}), each WQ and ten digits, every "
+          f"type described, no permittee, customer number, site name or address")
+    del _wqall
 _ofl.PATH = _ofl_path; _ofl.reload()
 _cr = _bgc.normalize([{"attributes": {"AGENCY": "TCEQ", "COUNTY": "HARRIS", "FILE_OR_SITE_NAME": "FIXTURE FACILITY", "FILE_NUMBER": "221", "CONTAMINATION_DESCRIPTION": "VOCS", "DATE_": "06/15/1996", "ENFORCEMENT_STATUS": "3", "ACTIVITY_STATUS": "5", "GEO_ACC_CONF_LVL": "High"}, "geometry": {"x": -95.3698, "y": 29.7660}}], True) + \
       _bgc.normalize([{"attributes": {"AGENCY": "RRC", "COUNTY": "HARRIS", "FILE_NAME": "OLD FIXTURE", "FILE_NUMBER": "9", "CONTAMINANTS": "CRUDE", "YEAR_DELETED": "2019"}, "geometry": {"x": -95.40, "y": 29.7660}}], False)

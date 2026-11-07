@@ -317,6 +317,15 @@ stores:
     builder: "python3 platform/bulk/build_aquifer_exemptions.py"
     also_files:
       - overlays/aquifer_exemptions.geojson
+  overlays/npl_sites.meta.json:
+    source: "EPA's National NPL Superfund Site Boundaries, U.S. EPA (Public) layer (services.arcgis.com, FAC_Superfund_Site_Boundaries_EPA_Public, layer 0), Texas sites"
+    source_cadence: "'Data are harvested from regional datasets on a weekly basis' (the layer's description); the newest change to a Texas boundary on 2026-11-07 was of 2024-04-01"
+    basis: source states
+    basis_note: "the layer's own description, read 2026-11-07, states the weekly harvest; LAST_CHANGE_DATE gives each boundary's own last change"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_npl_sites.py"
+    also_files:
+      - overlays/npl_sites.geojson
   overlays/permian_aus.meta.json:
     source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016), Delaware Basin Wolfcamp Shale and Bone Spring (2018) and the whole province's 2008 assessment, ScienceBase data releases"
     one_off: true

@@ -2195,7 +2195,7 @@ Outside every boundary it names the nearest within a quarter mile, the radius of
 disposal or recovery well, or within the parcel's reach where that is larger. It says an exemption covers the named
 formation inside the boundary, not the aquifers above or below it, and that the approval, not EPA's drawing, defines
 it. At Kingsville Dome in Kleberg County it reads: "aquifer exemption: the centroid lies inside the boundaries EPA draws
-for 2 aquifer exemptions, shallowest first: AE 6_73 ("Kingsville Dome Ext"), uranium mining (Class III solution
+for 2 aquifer exemptions: AE 6_73 ("Kingsville Dome Ext"), uranium mining (Class III solution
 mining), exempting the Goliad, its top at 420 ft below sea level, approved 1994-07-01; AE 6_72 ("Kingsville Dome"), …".
 In downtown Austin and in Midland it says nothing. No score reads it. The overlay is declared in `freshness.yaml` (EPA
 updates the data annually) and among the gap inventory's water overlays.

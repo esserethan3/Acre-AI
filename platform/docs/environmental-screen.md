@@ -287,6 +287,46 @@ nearest IOP 554, 1.2 km away (…) …". VCP 2362, IHWCA T3489 and IOP 207 were 
 again at the layers by id; each layer gave the RN, county, point and method the
 store holds.
 
+## The superfund site line
+
+The environment line names the nearest listed Superfund site from TCEQ's Superfund points (168 of them), at a
+distance. It cannot say whether a parcel lies inside a site. `build_npl_sites.py` reads EPA's own boundaries of the
+sites on the National Priorities List: EPA's *National NPL Superfund Site Boundaries, U.S. EPA (Public)* layer
+(FAC_Superfund_Site_Boundaries_EPA_Public), the Texas sites, into `data/overlays/npl_sites.geojson`. In the layer's
+words, "Boundaries represent the footprint of a whole site, defined for purposes of this effort as the sum of all of
+the Operable Units (OUs) and the current understanding of the full Extent of Contamination", and "As site
+investigation and remediation progress, OUs may be added, modified or refined, and the total site polygon is updated
+accordingly". Regional teams maintain them, and the layer is "harvested from regional datasets on a weekly basis".
+
+On 2026-11-07 it held 70 Texas sites, one boundary each:
+
+| NPL status, in the layer's own domain | Sites |
+|---|---:|
+| Currently on the Final NPL | 55 |
+| Deleted from the Final NPL | 14 |
+| Proposed for NPL | 1 |
+
+Four are federal facilities. EPA drew 34 as a comprehensive site area, 19 as a current ground boundary, 9 as a total
+site polygon or aggregation of operable units, 7 as an extent of contamination and 1 as an aggregation of operable
+unit boundaries. They cover 41,984 acres, and the newest change to any of them is of 2024-04-01. Each keeps EPA's id,
+the site's name, the status and federal-facility words of the layer's own domains, the kind of boundary, the date EPA
+last changed it and its own acreage. The layer also carries the site's street address and an EPA contact's name,
+telephone number and e-mail address; none of them is requested.
+
+The `superfund_site` line reads the centroid at render time:
+- Inside a boundary, it names the site, its EPA id and NPL status, a federal facility as one, the kind of boundary,
+  its acreage and the date EPA last changed it.
+- Outside every boundary, it names the nearest within 1 km, the environment screen's count radius, or within the
+  parcel's reach where that is larger.
+- It says the boundary is EPA's footprint of the site, not a measurement on the parcel.
+- Where it names a site deleted from the final NPL, it says what deletion means in the National Contingency Plan's
+  words: "Releases may be deleted from or recategorized on the NPL where no further response is appropriate", and
+  "All releases deleted from the NPL are eligible for further Fund-financed remedial actions should future conditions
+  warrant such action" (40 CFR 300.425(e)).
+
+EPA's Superfund Institutional Control Boundaries layer, the land and resource use restrictions at sites, holds no
+Texas feature on 2026-11-07, so no line reads it.
+
 ## Blocked
 
 **A better position for most leaking-tank releases.** Since 2026-11-07 the
@@ -364,3 +404,15 @@ Block `cleanup programs`:
   printed set aside, so any other "owner" still fails them
 - the committed store holds each program's sites once, no site name or address,
   every point inside Texas, and its placed counts as the meta gives them
+
+Block `superfund site boundaries`:
+
+- the layer's NPL status and federal-facility domains are the ones read on 2026-11-07, and a changed domain stops the
+  build
+- a site keeps EPA's id, its name, its status in EPA's words, a federal facility as one, the kind of boundary, the date
+  EPA last changed it and its own acreage; an id that is not EPA's, a code outside the domains, an address or contact
+  field, or a site drawn twice stops the build
+- inside a boundary the line names the site and what its boundary is; outside every boundary it names the nearest
+  within 1 km or a large parcel's reach, says what a deletion from the NPL means in the NCP's words, and is silent
+  beyond reach or without a position
+- the committed layer holds each Texas NPL site once, with EPA's status words and no address or contact

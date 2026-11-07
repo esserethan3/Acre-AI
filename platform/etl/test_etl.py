@@ -28132,6 +28132,121 @@ if _rmd.meta():
           f"counts as the meta gives them ({ {k: v['placed'] for k, v in _rmby.items()} }); Dallas City Hall has VCP "
           f"sites within 2 km")
 
+# ---- EPA's Superfund NPL site boundaries: whether the centroid lies inside a site's own boundary ----
+print("superfund site boundaries")
+import functools as _ftnp                                             # noqa: E402
+import build_npl_sites as _bnp                                        # noqa: E402
+import superfundmap as _sfm                                           # noqa: E402
+import landoverlay as _lonp                                           # noqa: E402
+from shapely.geometry import shape as _npshape                        # noqa: E402
+_npinfo = {"fields": [{"name": "NPL_STATUS_CODE", "domain": {"codedValues": [
+               {"code": k, "name": v + "   "} for k, v in _bnp.STATUS.items()]}},
+           {"name": "FEDERAL_FACILITY_DETER_CODE", "domain": {"codedValues": [
+               {"code": k, "name": v.replace("Not a ", "Not a  ")} for k, v in _bnp.FEDERAL.items()]}}]}
+_bnp.domains(_npinfo)
+try:
+    _bnp.domains({"fields": [dict(_npinfo["fields"][0], domain={"codedValues": [{"code": "F", "name": "Final"}]}),
+                             _npinfo["fields"][1]]})
+    check(False, "a changed NPL status domain must stop the build")
+except RuntimeError:
+    check(True, "the layer's NPL status and federal-facility domains are the ones read on 2026-11-07, its padding aside, "
+                "and a changed domain stops the build")
+_npsq = lambda x0, y0, d: {"type": "Polygon", "coordinates": [[[x0, y0], [x0 + d, y0], [x0 + d, y0 + d], [x0, y0 + d],  # noqa: E731
+                                                              [x0, y0]]]}
+_npraw = [
+    {"geometry": _npsq(-95.20, 29.60, 0.004), "properties": {
+        "OBJECTID": 1, "EPA_ID": "txd000000001", "SITE_NAME": "FIXTURE REFINING CO.",
+        "SITE_FEATURE_TYPE": "Comprehensive Site Area", "NPL_STATUS_CODE": "F", "FEDERAL_FACILITY_DETER_CODE": "N",
+        "LAST_CHANGE_DATE": 1627776000000, "COUNTY": "HARRIS"}},
+    {"geometry": _npsq(-95.19, 29.60, 0.002), "properties": {
+        "OBJECTID": 2, "EPA_ID": "TXD000000002", "SITE_NAME": "FIXTURE PITS", "SITE_FEATURE_TYPE": "Extent of Contamination",
+        "NPL_STATUS_CODE": "D", "FEDERAL_FACILITY_DETER_CODE": "N", "LAST_CHANGE_DATE": 1627344000000, "COUNTY": "HARRIS"}},
+    {"geometry": _npsq(-97.40, 32.70, 0.01), "properties": {
+        "OBJECTID": 3, "EPA_ID": "TX0000000003", "SITE_NAME": "FIXTURE ARMY PLANT",
+        "SITE_FEATURE_TYPE": "Total Site Polygon/OU Aggregation", "NPL_STATUS_CODE": "F",
+        "FEDERAL_FACILITY_DETER_CODE": "Y", "LAST_CHANGE_DATE": 1630454400000, "COUNTY": "TARRANT"}}]
+_npf = _bnp.features(_npraw)
+check([f["properties"] for f in _npf] == [
+          {"EPA_ID": "TXD000000001", "NAME": "FIXTURE REFINING CO.", "STATUS": "Currently on the Final NPL",
+           "FEDERAL": False, "FEATURE": "Comprehensive Site Area", "CHANGED": "2021-08-01", "COUNTY": "Harris",
+           "ACRES": 42.5},
+          {"EPA_ID": "TXD000000002", "NAME": "FIXTURE PITS", "STATUS": "Deleted from the Final NPL", "FEDERAL": False,
+           "FEATURE": "Extent of Contamination", "CHANGED": "2021-07-27", "COUNTY": "Harris", "ACRES": 10.6},
+          {"EPA_ID": "TX0000000003", "NAME": "FIXTURE ARMY PLANT", "STATUS": "Currently on the Final NPL",
+           "FEDERAL": True, "FEATURE": "Total Site Polygon/OU Aggregation", "CHANGED": "2021-09-01",
+           "COUNTY": "Tarrant", "ACRES": 256.9}],
+      "a site keeps EPA's id, its name, its NPL status in EPA's words, whether it is a federal facility, the kind of "
+      "boundary, the date EPA last changed it and its own acreage")
+_npbad = []
+for _mut in ({"EPA_ID": "TX-1"}, {"NPL_STATUS_CODE": "Z"}, {"FEDERAL_FACILITY_DETER_CODE": "X"},
+             {"SITE_CONTACT_NAME": "A PERSON"}, {"STREET_ADDR_TXT": "1 FIXTURE RD"}):
+    try:
+        _bnp.features([{"geometry": _npraw[0]["geometry"], "properties": dict(_npraw[0]["properties"], **_mut)}])
+        _npbad.append(False)
+    except RuntimeError:
+        _npbad.append(True)
+try:
+    _bnp.features([_npraw[0], _npraw[0]])
+    _npbad.append(False)
+except RuntimeError:
+    _npbad.append(True)
+check(all(_npbad), "  and an id that is not EPA's, a code outside the domains, an address or contact field, or a site "
+                   "drawn twice stops the build")
+_NPT = tempfile.mkdtemp()
+with open(os.path.join(_NPT, "npl_sites.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": _npf}, fh)
+with open(os.path.join(_NPT, "npl_sites.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"retrieved": "2026-11-07"}, fh)
+_sfm_ov = _sfm._ov
+_sfm._ov = _ftnp.lru_cache(maxsize=1)(lambda: _lonp.Overlays(_NPT))
+_npread = " (EPA's NPL Superfund site boundaries, read 2026-11-07)"
+_nptail = (" — EPA's boundary is the site's footprint, the sum of its operable units and EPA's current understanding of "
+           "the full extent of contamination, updated as investigation and remediation progress; it is not a measurement "
+           "on this parcel")
+_npdel = ("; a site deleted from the final NPL is one where, in the National Contingency Plan's words, \"no further "
+          "response is appropriate\" (40 CFR 300.425(e)), and it stays eligible for further remedial action should future "
+          "conditions warrant it")
+_np1 = _slg.LINES["superfund_site"]({"location.lat": 29.602, "location.lon": -95.198})
+_np2 = _slg.LINES["superfund_site"]({"location.lat": 32.705, "location.lon": -97.395})
+check(_np1 == ("superfund site: the centroid lies inside the boundary EPA draws for the FIXTURE REFINING CO. Superfund "
+               "site (TXD000000001), currently on the final NPL, its comprehensive site area covering 42.5 acres, last "
+               "changed by EPA 2021-08-01" + _npread + _nptail)
+      and _np2 == ("superfund site: the centroid lies inside the boundary EPA draws for the FIXTURE ARMY PLANT Superfund "
+                   "site (TX0000000003), currently on the final NPL, a federal facility, its total site polygon/OU "
+                   "aggregation covering 256.9 acres, last changed by EPA 2021-09-01" + _npread + _nptail),
+      f"inside a site's boundary: its name, id, NPL status, a federal facility as one, the boundary's kind, acreage and "
+      f"date, and that it is not a measurement on the parcel: {_np1[:150]}")
+_np3 = _slg.LINES["superfund_site"]({"location.lat": 29.601, "location.lon": -95.1875})
+_np4 = _slg.LINES["superfund_site"]({"location.lat": 29.602, "location.lon": -95.17, "parcel.gross_acres": 2000})
+check(_np3 == ("superfund site: no NPL site boundary holds the centroid; 2 lie within the 1 km the environment screen "
+               "counts sites within: the nearest, the FIXTURE PITS Superfund site (TXD000000002), deleted from the final "
+               "NPL, its extent of contamination covering 10.6 acres, last changed by EPA 2021-07-27, 48 m away"
+               + _npread + _nptail + _npdel)
+      and _np4.startswith("superfund site: no NPL site boundary holds the centroid; one lies within the parcel's reach "
+                          "(2.0 km), so the parcel may extend into one: the FIXTURE PITS Superfund site (TXD000000002)")
+      and _np4.endswith("1.7 km away" + _npread + _nptail + _npdel),
+      "  outside every boundary: the nearest within 1 km, or a large parcel's reach, and what a deletion from the NPL "
+      "means in the NCP's words")
+check(_slg.LINES["superfund_site"]({"location.lat": 29.602, "location.lon": -95.17}) is None
+      and _slg.LINES["superfund_site"]({}) is None,
+      "  beyond 1 km, or without coordinates, no line")
+_sfm._ov = _sfm_ov
+_sfm.reload()
+if _sfm.has_layer():
+    _npg = json.load(open(os.path.join(_sfm._ov().directory, "npl_sites.geojson"), encoding="utf-8"))["features"]
+    _npm = _sfm.meta()
+    _npids = [f["properties"].get("EPA_ID") for f in _npg]
+    _npfin = next((f for f in _npg if f["properties"].get("STATUS") == "Currently on the Final NPL"), None)
+    _nppt = _npshape(_npfin["geometry"]).representative_point() if _npfin else None
+    _npl1 = (_slg.LINES["superfund_site"]({"location.lat": _nppt.y, "location.lon": _nppt.x}) if _nppt else None)
+    check(len(_npg) == _npm.get("sites") >= _bnp.MIN and len(set(_npids)) == len(_npids)
+          and all(f["properties"].get("STATUS") in _bnp.STATUS.values() for f in _npg)
+          and not any(k in f["properties"] for f in _npg for k in _bnp.NEVER + ("SITE_CONTACT_NAME", "STREET_ADDR_TXT"))
+          and bool(_npl1 and f"({_npfin['properties']['EPA_ID']}), currently on the final NPL" in _npl1)
+          and _slg.LINES["superfund_site"]({"location.lat": 30.2672, "location.lon": -97.7431}) is None,
+          f"the committed layer holds each Texas NPL site once, with EPA's status words and no address or contact "
+          f"({len(_npg)} sites); a final NPL site reads as one from inside it, downtown Austin as none")
+
 # ---- oilgas: twelve stamped fields that no row had ever shown ---------------
 print("oilgas")
 import oilgas as _og                                                       # noqa: E402

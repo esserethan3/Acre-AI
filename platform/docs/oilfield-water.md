@@ -3675,7 +3675,13 @@ record cites by hash is on `main`.
   program sites on a `cleanup_programs` line, with #78's main result and #79's record: one commit, `ab605348`. Its
   smoke job, tests run 3308 (id 42421458622), passed every step from 22:37 to 22:41 UTC, the golden check and
   Pyright among them. #80 merged with a merge commit, `800392fc`, at 22:42 UTC, and the session's branch restarted
-  from it. The push that merged it started the full job on `main`, run 3309 (id 42421879904), at 22:42 UTC.
+  from it. The push that merged it ran the full job on `main`, run 3309 (id 42421879904), which passed every suite
+  and Pyright (22:42 to 23:01 UTC), its ETL suite in 6 minutes (22:44 to 22:50 UTC).
+- *2026-11-07, #81:* the pull request put EPA's aquifer exemptions in Texas on an `aquifer_exemption` line, with
+  #80's record: one commit, `ce68835d`. Its smoke job, tests run 3310 (id 42424143332), passed every step from 23:12
+  to 23:16 UTC, the golden check and Pyright among them. #81 merged with a merge commit, `a5f2ce53`, at 23:22 UTC,
+  and the session's branch restarted from it. The push that merged it started the full job on `main`, run 3311 (id
+  42424993523), at 23:22 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

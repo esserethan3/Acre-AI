@@ -45,6 +45,7 @@ import flood_elevations                                                    # noq
 import wave_action                                                         # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
+import waterdistrictmap                                                   # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -3503,6 +3504,23 @@ def source_water_protection_line(r: dict) -> str | None:
     return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail + wtail + ptail
 
 
+def water_district_line(r: dict) -> str | None:
+    """Which of the water districts TCEQ maps hold the parcel (waterdistrictmap.py over
+    data/overlays/water_districts.geojson, TCEQ's Water Districts layer with its polygons, read at render time from
+    location.lat, location.lon and parcel.gross_acres): each district whose mapped boundary holds the centroid, the
+    active first and each group in districts_bulk.py's order (the tightest taxing body first), with TCEQ's district
+    number, its type in the words TCEQ's own viewer uses and its status; when the first one's edge lies within the
+    parcel's reach, that part of the parcel may lie outside it; an active district of a tighter kind within that
+    reach that the centroid misses, since the parcel may extend into it; outside every district, the nearest within
+    the reach. TCEQ's layer gives "only the approximate relative location of property boundaries", and a district is
+    an authority over the land, never a service commitment. Silent elsewhere and without the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    w = waterdistrictmap.where(lat, lon, r.get("parcel.gross_acres"))
+    return waterdistrictmap.describe(w) if w else None
+
+
 def sole_source_aquifer_line(r: dict) -> str | None:
     """Whether the parcel lies in a sole source aquifer area EPA has designated (solesource.py over
     data/overlays/sole_source_aquifers.geojson, EPA's national layer for the two Texas designations of the Edwards, read
@@ -4339,6 +4357,7 @@ LINES = {
     "watermaster": watermaster_line,
     "ccn_release": ccn_release_line,
     "water_system": water_system_line,
+    "water_district": water_district_line,
     "water_use": water_use_line,
     "groundwater_pumpage": groundwater_pumpage_line,
     "entity_pumpage": entity_pumpage_line,

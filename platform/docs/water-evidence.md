@@ -2106,6 +2106,55 @@ EPA's map is not TCEQ's (30 TAC ch. 213, on the groundwater line). Measured on 2
 horizontal positional accuracy as unknown and states no access or use constraints. The overlay is declared in
 `freshness.yaml` (rechecked every 365 days) and among the gap inventory's water overlays.
 
+## TCEQ water districts at the parcel — the boundaries (added 2026-11-07)
+
+`build_water_district_overlay.py` reads TCEQ's Water Districts layer, the one the registry (`water_districts.json`)
+is built from, with its polygons, into `data/overlays/water_districts.geojson`: 2,838 features of 2,793
+districts, at full precision (5 decimals, about 1 m, never simplified, so a shared edge is the same on both sides). Each
+keeps TCEQ's district number, the registry's key, its name, its type and status codes and its boundary-change date;
+the acreages, the county and a staff member's initials are not kept. The newest boundary change on the layer is of
+2026-08-20.
+
+**The status the line gives is the Water Districts Database's, not the map's.** Each feature carries the layer's own
+STATUS letter, and the letters are the activity-status codes of TCEQ's Water Districts Database (its District
+Information Report form names them: A active, I inactive, P proposed, U unknown, meaning no activity or
+non-responsive, and six more). But the layer is not kept in step with the database. On 2026-11-07 the two disagreed
+for 366 of the 2,793 districts, 278 of them coded I on the map and active in the database; six of those, checked one
+by one on the database's own pages, were each ACTIVE there. So the registry now carries the database's status as
+`activity_status`, keyed by the same district number, and the line reads that. It comes from TCEQ's own Texas Water
+Districts dataset on the Texas Open Data Portal for 2,704 districts (only the number, the name and the status are
+read; the dataset's business-contact columns never are) and from the database's own list of districts for 75 more
+that the dataset omits or lists with two statuses. The 14 whose numbers the database does not hold are left without one, never
+matched by name, and for them the line gives the map's code and says it is the map's. By the database, 2,213 of the
+2,793 are active, 491 inactive, 58 of unknown status, 12 deleted or dissolved and 5 merged or annexed; the county
+district clause and the coverage counts now count the active by the database too, and a district it holds no status
+for is not counted active (165 counties have one, 162 by the map's code).
+
+TCEQ's terms, on the service's ArcGIS Online item: "This product is for informational purposes and may not have been
+prepared for or be suitable for legal, engineering, or surveying purposes. It does not represent an on-the-ground
+survey and represents only the approximate relative location of property boundaries." A district's legal boundary is
+the one in its creating order or act and its annexations.
+
+The `water_district` line reads the centroid at render time. It names every district that holds it, the active ones
+first, each group in the order `districts_bulk.py` uses for `parcel.district` (the tightest taxing body first: a
+municipal utility district before the levee district, water authority or river authority around it), then the smaller,
+with TCEQ's number, the type in the words TCEQ's own viewer uses, and the database's status. `districts_bulk.py`
+does not look at status; the line does, since an inactive district is not a provider. In Sienna, in Fort Bend County, it reads: "water districts: the centroid lies inside 4: Sienna MUD 3 (TCEQ district 7573650, a municipal utility district, active); Sienna Plantation LID (TCEQ district 7573000, a levee improvement district, active); Brazos River Authority (TCEQ district 1685000, a river authority, active); Brazos Bend Water Authority (TCEQ district 1665000, a district TCEQ's viewer lists as Other, status unknown to TCEQ: no activity, or non-responsive); the first's mapped boundary is 165 m from the centroid, within the parcel's reach (1.0 km), so part of the parcel may lie outside it (TCEQ's Water Districts layer, read 2026-11-07, which TCEQ says "represents only the approximate relative location of property boundaries"; each status is the one TCEQ's Water Districts Database records; a district's legal boundary is the one in its creating order or act) — a district is an authority over the land, not a service commitment: whether it will serve this tract, and with what capacity, is the district's to say". When the first district's mapped edge lies
+within the parcel's reach (1 km, or half the diagonal of a square of its gross acreage), the line says part of the
+parcel may lie outside it. An active district within that reach whose boundary does not hold the centroid is named too
+when it is of a tighter kind than every active district that does: at 30.10° N, 97.30° W, east of Bastrop, only the
+Lower Colorado River Authority holds the centroid, and the line adds that Bastrop County WCID 2 is 810 m away and
+the parcel may extend into it. Outside every district it names the nearest within that reach; with none it says
+nothing. A district is an authority over the land, not a service commitment: whether it will serve the tract, and with
+what capacity, is the district's to say. No score reads it. The overlay is declared in `freshness.yaml` (rechecked
+every 180 days) and among the gap inventory's water overlays.
+
+The other district layer: `build_districts.py` draws the same districts from the viewer's own service
+(iwud/WaterDistricts_PRD) into `data/overlays/districts.geojson`, simplified to 25 m and kept out of git, for
+`districts_bulk.py`, which stamps `parcel.district` and its fields into the county stores. It is not on a fresh
+checkout, so no line reads it. This layer is the one a line reads; the ETL suite checks that its kind order is
+`districts_bulk.py`'s.
+
 ## Wastewater outfalls (TCEQ outfalls viewer) — where permits discharge
 
 `build_outfalls.py` reads TCEQ's mapped TPDES outfalls: 4,626 points under

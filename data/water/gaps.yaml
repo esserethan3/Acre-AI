@@ -273,7 +273,7 @@ datasets:
       sampling programme for the results through the request queue.
   subsidence_gnss:       {state: NOT_APPLICABLE, why: "the GNSS network is operated inside the Houston-Galveston and Fort Bend subsidence districts; elsewhere nobody measures it"}
   water_districts:       {state: NOT_APPLICABLE, why: "a district exists where one was created; 75 counties have created none. Rendered on the water-system line since 2026-09-18 as an AUTHORITY that may already have built infrastructure, never as a service commitment."}
-  water_districts_active: {state: NOT_APPLICABLE, why: "2,003 of the 2,793 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}
+  water_districts_active: {state: NOT_APPLICABLE, why: "2,213 of the 2,793 districts are active in TCEQ's Water Districts Database (2,215 county records, a district counted in each county TCEQ records it in; the layer's own code, which is not kept in step with the database, counted 2,003), and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}
   puc_rate_regulated_utilities: {state: NOT_APPLICABLE, why: "the PUC rate-regulates investor-owned utilities only, so a county served entirely by municipal and district systems has none. Rendered on the water-system line since 2026-09-18, as who sets the TARIFF and never as who can serve."}
   outfalls:              {state: NOT_APPLICABLE, why: "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger"}
   dmr_outfalls:          {state: NOT_APPLICABLE, why: "discharge monitoring reports follow the outfalls that exist"}
@@ -1796,6 +1796,9 @@ overlays:
     cbrs:
       state: COMPLETE
       why: "USFWS's John H. Chafee Coastal Barrier Resources System in Texas: 67 prohibition-date polygons in 35 units, System Units and Otherwise Protected Areas, where federal flood insurance covers only a structure built before the area's prohibition date. Read at render time by coastalbarrier.py for the coastal_barrier line, which says the official CBRS maps control."
+    water_districts:
+      state: COMPLETE
+      why: "TCEQ's water district boundaries: the 2,838 features of the Water Districts layer, the registry's own source, read on 2026-11-07 with their polygons, every MUD, WCID, SUD, FWSD, river authority and the rest TCEQ maps. Read at render time by waterdistrictmap.py for the water_district line, which names the districts that hold the centroid and says a district is an authority over the land, not a service commitment."
     sole_source_aquifers:
       state: COMPLETE
       why: "EPA's designated sole source aquifers in Texas, both of the Edwards: the mapped zones of the San Antonio (1975) and Austin (1988) designations, where a project that receives federal financial assistance is subject to EPA review under section 1424(e) of the Safe Drinking Water Act. Read at render time by solesource.py for the sole_source_aquifer line, which says it is a federal review area and not TCEQ's Edwards rules."

@@ -238,7 +238,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("ters", "TERS county rows", "ters.json", "county key"),
     ("water_districts", "TCEQ water districts recorded in the county", "water_districts.json",
      "the county TCEQ recorded on the district"),
-    ("water_districts_active", "of those, TCEQ status A", "water_districts.json",
+    ("water_districts_active", "of those, active in TCEQ's Water Districts Database", "water_districts.json",
      "the county TCEQ recorded on the district"),
     ("watershed_plans", "§319 watershed protection plans over the county", "watershed_plans.json",
      "measured overlap of the plan's own polygon with the county boundary"),
@@ -951,13 +951,16 @@ def count(cs: Counties) -> tuple[dict, dict]:
     # against the county TCEQ recorded on it — districts cross county lines, so
     # this undercounts extent rather than guessing at it.
     d = _load("water_districts.json")
+    db_read = bool((((d or {}).get("meta") or {}).get("activity_status") or {}).get("read"))
     for r in ((d or {}).get("districts") or {}).values():
         for c in r.get("counties_resolved") or []:
             n = cs.named(c)
             if not n:
                 continue
             add("water_districts", n)
-            if r.get("status") == "A":
+            # Active as TCEQ's Water Districts Database records it (the registry's activity_status). The layer's own
+            # code, which is not kept in step with the database, counts only in a registry built without the database.
+            if (r.get("activity_status") == "ACTIVE") if db_read else (r.get("status") == "A"):
                 add("water_districts_active", n)
     if not d:
         notes["water_districts"] = "store absent"

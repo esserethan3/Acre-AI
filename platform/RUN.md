@@ -148,7 +148,7 @@ python3 platform/etl/industrial_sensitivity.py      # weight sensitivity of the 
 python3 platform/etl/lead_clusters.py --county X    # Moran's I and Gi* on a county's value-screen discounts
 python3 platform/etl/well_depth_surface.py --county X  # IDW borehole depth at the targets; leave-one-out CV picks
                                                     # the power AND the comparable rule (docs/well-depth.md)
-python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per census tract, Texas
+python3 platform/bulk/build_nfip.py [--raw DIR]     # OpenFEMA NFIP claims per census tract, Texas (NfipClaims v3; the v2 FimaNfipClaims endpoint answers 404 since FEMA's September 2026 move), each claim under the tract code FEMA files it in, 2010 or 2020, with the Census Bureau's 2020-to-2010 tract relationship file for the 2010-only tracts → data/facilities/nfip_claims.json; the flood zones row reads the parcel's tract and, apart, the 2010 tracts covering it
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
 python3 platform/bulk/build_spc_severe.py [--raw DIR]   # NOAA SPC tornado tracks (1950 on), hail and damaging-wind reports (1955 on) around Texas → data/hazards/spc_severe.json.gz; the severe_weather line (hazards.py) counts reports within 10 mi at render time — history, never a damage forecast, never a score input
 python3 platform/bulk/build_nri.py                  # FEMA National Risk Index (release named in the data) for Texas tracts and counties, from FEMA's own feature services → data/hazards/nri_tx.json.gz; the hazard_index line — an area model for planning, not this parcel's loss, not scored

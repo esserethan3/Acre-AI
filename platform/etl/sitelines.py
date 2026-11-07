@@ -762,17 +762,24 @@ _NFIP: dict | None = None
 NFIP_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "facilities", "nfip_claims.json")
 
 
+NFIP_MIN_SHARE = 0.05       # a 2010 tract holding less of the parcel's 2020 tract's land than this is not read for it
+
+
 def _nfip() -> dict:
-    """Tract -> [claims, since 2015, dollars paid, rated outside the SFHA],
-    from build_nfip.py; {} when the table is not built."""
+    """build_nfip.py's store: {"tracts": tract code -> [claims, since 2015, dollars paid, rated outside the SFHA], as
+    FEMA files them, "tract20_to_10only": 2020 tract -> [[2010-only tract, land share], ...]}; {} when not built."""
     global _NFIP
     if _NFIP is None:
         try:
             with open(NFIP_TABLE, encoding="utf-8") as fh:
-                _NFIP = json.load(fh).get("tracts") or {}
+                _NFIP = json.load(fh)
         except (OSError, ValueError):
             _NFIP = {}
     return _NFIP
+
+
+def _paid(v) -> str:
+    return f"${v / 1e6:,.1f}M paid" if v >= 1e6 else f"${v:,.0f} paid"
 
 
 _DISASTERS: dict | None = None
@@ -806,23 +813,43 @@ def disasters_clause(r: dict) -> str | None:
 
 def nfip_clause(r: dict) -> str | None:
     """The tract's NFIP claim history (OpenFEMA): the empirical complement to
-    the flood map, said as a tract count and never as this parcel's."""
+    the flood map, said as a tract count and never as this parcel's. FEMA
+    files a claim under the tract code of its own geocoding, 2010 or 2020, so
+    after the claims under the parcel's 2020 tract come, apart, those filed
+    under the 2010-only tracts holding 5% or more of its land: a split 2010
+    tract's claims are the whole old tract's, and said so."""
     t = r.get("parcel.tract_geoid")
-    row = _nfip().get(str(t)) if t else None
-    if not row or not row[0]:
+    st = _nfip()
+    tracts = st.get("tracts") or {}
+    if not t:
         return None
-    n, recent, paid, xzone = (list(row) + [0, 0, 0])[:4]
-    bits = [f"NFIP claims in this census tract since 1978: {n:,}"]
-    inner = []
-    if recent:
-        inner.append(f"{recent:,} since 2015")
-    if n and xzone:
-        inner.append(f"{100 * xzone / n:.0f}% outside the mapped SFHA")
-    if inner:
-        bits[0] += " (" + ", ".join(inner) + ")"
-    if paid:
-        bits.append(f"${paid / 1e6:,.1f}M paid" if paid >= 1e6 else f"${paid:,.0f} paid")
-    return ", ".join(bits) + " — OpenFEMA; a tract count over the programme's history, not this parcel's"
+    row = tracts.get(str(t))
+    old = [tracts[x] for x, s in (st.get("tract20_to_10only") or {}).get(str(t), [])
+           if s >= NFIP_MIN_SHARE and (tracts.get(x) or [0])[0]]
+    if not (row and row[0]) and not old:
+        return None
+    if row and row[0]:
+        n, recent, paid, xzone = (list(row) + [0, 0, 0])[:4]
+        bits = [f"NFIP claims in this census tract since 1978: {n:,}"]
+        inner = []
+        if recent:
+            inner.append(f"{recent:,} since 2015")
+        if n and xzone:
+            inner.append(f"{100 * xzone / n:.0f}% outside the mapped SFHA")
+        if inner:
+            bits[0] += " (" + ", ".join(inner) + ")"
+        if paid:
+            bits.append(_paid(paid))
+        head = ", ".join(bits)
+    else:
+        head = "NFIP claims in this census tract since 1978: none filed under its 2020 code"
+    if not old:
+        return head + " — OpenFEMA; a tract count over the programme's history, not this parcel's"
+    m, mpaid = sum(x[0] for x in old), sum(x[2] for x in old)
+    many = "s" if len(old) != 1 else ""
+    more = (f"; and {m:,} filed under the 2010 census tract{many} that covered it" + (f", {_paid(mpaid)}" if mpaid else "")
+            + (", counted over that whole older tract" if len(old) == 1 else ", counted over those whole older tracts"))
+    return head + more + " — OpenFEMA; tract counts over the programme's history, not this parcel's"
 
 
 def floodzones_line(r: dict) -> str | None:

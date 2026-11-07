@@ -21,8 +21,8 @@ parcel's own water is present, absent, safe, unsafe or treatable.
 ## Groundwater observation evidence (`gwdb_bulk`, fields `parcel.gw_*`)
 
 **Source.** The Texas Water Development Board's Groundwater Database (GWDB),
-"Full GWDB Database Download" at
-https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp — pipe-delimited
+"Full GWDB Database Download" on its Groundwater Data and Well Reports page,
+https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp (gwdbrpt.asp until TWDB moved it) — pipe-delimited
 tables updated nightly, with a column-description workbook in the zip. The
 tables read: WellMain (143,249 wells), the four WaterLevels tables
 (2,387,050 measurements), the four WaterQuality tables (2,908,930 analyte

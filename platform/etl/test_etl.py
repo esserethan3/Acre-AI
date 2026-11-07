@@ -18457,6 +18457,39 @@ if os.path.exists(_fresh_decl):
     check(all(r["status"] in ("UNDECLARED", "NO_DATE", "MISSING") for r in _undec),
           f"a source whose cadence nobody established is never labelled FRESH "
           f"({len(_undec)} undeclared: {sorted({r['status'] for r in _undec})})")
+    # The cadences established on 2026-11-07. A store built from TWDB's full GWDB download has that download's
+    # cadence, so each of them declares what gwdb/gwdb.meta.json declares; and a declaration that says what a source
+    # states says where and when it was read.
+    _fzrow = {r["store"]: r for r in _frs}
+    _fzgw = ("gwdb_construction.json", "gwdb_lithology.json", "gwdb_chemistry.json", "gwdb_welltest.json",
+             "gw_levels_county.json")
+    _fzgwm = _fzrow.get("gwdb/gwdb.meta.json") or {}
+    check(all(_fzrow[_k]["source_cadence"] == _fzgwm.get("source_cadence") == "nightly"
+              and _fzrow[_k]["basis"] == _fzgwm.get("basis") == "source states" for _k in _fzgw),
+          "every store built from TWDB's full GWDB download declares the download's own cadence, nightly as TWDB "
+          f"states it ({[(_k, _fzrow[_k]['source_cadence'], _fzrow[_k]['basis']) for _k in _fzgw]})")
+    _fzest = ("puc_water_utilities.json", "disposal_wells.json", "rrc_waste_sites.json", "soil_water.json",
+              "watershed_plans.json", "desal_plants.json", "desal_supply.json", "ters.json") + _fzgw
+    check(all(_fzrow[_k]["basis"] == "source states" and "read 2026-11-07" in _fzrow[_k]["basis_note"] for _k in _fzest),
+          f"  and each of the {len(_fzest)} cadences established from a source's own statement on 2026-11-07 names "
+          "the page or record it was read from, and the date")
+    check(all(_fzrow[_k]["basis"] == "observed" and "2026-11-07" in _fzrow[_k]["basis_note"]
+              for _k in ("water_rights.json", "eaa_program.json", "wells/wells.meta.json")),
+          "  and the three read off the source itself (the workbooks' modified dates, the rules file's hash, the "
+          "service's count) say what was observed and when")
+    check("recoverable storage" in _fzrow["ters.json"]["source"].lower() and "Stewards" not in _fzrow["ters.json"]["source"],
+          f"ters.json is named for what it holds, TWDB's total estimated recoverable storage ({_fzrow['ters.json']['source']})")
+    # TWDB moved its GWDB and SDR pages to one Groundwater Data and Well Reports page; the old addresses now say only
+    # that the page has moved, so nothing points a reader at them.
+    import evidence as _evtw                                      # noqa: E402
+    _tw_old = ("groundwater/data/gwdbrpt.asp", "groundwater/data/drillersdb.asp")
+    _tw_src = {_n: open(os.path.join(_REPO, "platform", "bulk", _n), encoding="utf-8").read()
+               for _n in ("build_gwdb.py", "build_sdr_tech.py")}
+    check(not [_k for _k, _v in _evtw.SOURCES.items() if any(_o in (_v.get("url") or "") for _o in _tw_old)]
+          and all('PAGE = "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp"' in _v
+                  for _v in _tw_src.values()),
+          "the GWDB and SDR evidence links and both builders' source pages name TWDB's Groundwater Data and Well "
+          "Reports page, not the two pages it replaced")
     _doc = os.path.join(_REPO, "platform", "docs", "water-freshness.md")
     if os.path.exists(_doc):
         with open(_doc, encoding="utf-8") as _fh:

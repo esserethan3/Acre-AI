@@ -1,8 +1,10 @@
-"""NWS flood categories and record crests for the gauge the gauge line
-names, looked up at render time from data/water/flood_stages.json
-(build_floodstages.py) by USGS site number. A category is the stage at
-which the forecast office expects impacts near the gauge; a crest is one
-day at that gauge. Neither is a finding about a parcel. Nothing is stamped.
+"""NWS flood categories, record crests and impact statements for the gauge
+the gauge line names, looked up at render time from
+data/water/flood_stages.json (build_floodstages.py) by USGS site number. A
+category is the stage at which the forecast office expects impacts near
+the gauge; a crest is one day at that gauge; an impact statement is the
+office's own description of what floods near the gauge at a stage, quoted
+in its words. None is a finding about a parcel. Nothing is stamped.
 """
 from __future__ import annotations
 
@@ -60,8 +62,44 @@ def describe(g: dict) -> str | None:
     if crests:
         c = crests[0]
         parts.append(f"record crest {c['stage_ft']:g} {unit} on {c['date']}{' (preliminary)' if c.get('preliminary') else ''}")
+    said = impacts(g)
+    if said:
+        parts.append(said)
     if not parts:
         return None
     if not g.get("in_service", True):
         parts.append("gauge listed out of service")
     return "; ".join(parts)
+
+
+def first_flooding(g: dict) -> dict | None:
+    """The gauge's lowest impact statement at or above its minor flood stage, where the forecast office's own
+    categories say flooding begins: {"stage_ft", "statement"}, or None with no minor stage or none at or above it."""
+    minor = (((g or {}).get("categories") or {}).get("minor") or {}).get("stage_ft")
+    if minor is None:
+        return None
+    return next((i for i in (g.get("impacts") or []) if i["stage_ft"] >= minor), None)
+
+
+def impacts(g: dict) -> str | None:
+    """'6 NWS impact statements from 12 to 20 ft, the lowest at or above minor flood stage, at 13 ft: “…”' — how many
+    statements the forecast office wrote for the gauge, the stages they span, and first_flooding() quoted in the
+    office's words. With no minor stage, or every statement below it, only the count and span are said. None without
+    statements."""
+    imps = (g or {}).get("impacts") or []
+    if not imps:
+        return None
+    unit = g.get("stage_unit") or "ft"
+    n = len(imps)
+    lo, hi = imps[0]["stage_ft"], imps[-1]["stage_ft"]
+    head = f"{n} NWS impact statement{'s' if n != 1 else ''}"
+    span = f"at {lo:g} {unit}" if lo == hi else f"from {lo:g} to {hi:g} {unit}"
+    minor = ((g.get("categories") or {}).get("minor") or {}).get("stage_ft")
+    first = first_flooding(g)
+    if first is None:
+        tail = "" if minor is None else (", below minor flood stage" if n == 1 else ", all below minor flood stage")
+        return f"{head} {span}{tail}"
+    if n == 1:
+        where = "the minor flood stage" if first["stage_ft"] == minor else "above minor flood stage"
+        return f"{head} {span}, {where}: “{first['statement']}”"
+    return f"{head} {span}, the lowest at or above minor flood stage, at {first['stage_ft']:g} {unit}: “{first['statement']}”"

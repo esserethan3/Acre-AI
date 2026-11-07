@@ -57,7 +57,7 @@ WELLS = os.path.join(ROOT, "data", "wells", "wells.json")
 OUT = os.path.join(ROOT, "data", "water", "sdr_tech.json")
 SHARDS = os.path.join(ROOT, "data", "water", "sdr_tech")
 URL = "https://www.twdb.texas.gov/groundwater/data/SDRDownload.zip"
-PAGE = "https://www.twdb.texas.gov/groundwater/data/drillersdb.asp"
+PAGE = "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp"   # drillersdb.asp until TWDB moved it (read 2026-11-07)
 VERSION = "sdr-tech-1"
 
 csv.field_size_limit(sys.maxsize)

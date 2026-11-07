@@ -15,8 +15,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
-| UNDECLARED | 32 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 114 | rechecked inside its interval |
+| UNDECLARED | 15 | no cadence established for the source yet — the interval is a default, not a finding |
+| FRESH | 131 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
@@ -28,47 +28,34 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `protection_depths.json.gz` | MISSING | weekly | source states | — | — | — | 35 |
 | `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers the records request sent 2026-10-31 (due 2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
-| `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
+| `district_fee_requests.json` | NO_DATE | derived | derived | — | — | — | 180 |
 | `pws_source_wells.json` | NO_DATE | derived | rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own | — | — | — | 180 |
-| `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 5 | 180 |
-| `desal_supply.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 5 | 180 |
 | `dfc_district_tracking.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 46 | 400 |
-| `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 5 | 180 |
 | `district_agol_probe.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 46 | 180 |
 | `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 51 | 180 |
-| `district_fees.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 51 | 180 |
 | `district_permit_registers.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 46 | 180 |
 | `district_production.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 46 | 400 |
 | `district_water_levels.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 46 | 200 |
 | `eaa_permits.json` | UNDECLARED | continuous | undeclared | — | 2026-09-18 | 50 | 90 |
-| `eaa_program.json` | UNDECLARED | irregular | undeclared | — | 2026-09-18 | 50 | 180 |
-| `gw_levels_county.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 50 | 180 |
-| `gwdb_chemistry.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 50 | 180 |
-| `gwdb_construction.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 52 | 180 |
-| `gwdb_lithology.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 50 | 180 |
-| `gwdb_welltest.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 52 | 180 |
 | `high_water_marks.json` | UNDECLARED | a mark is added when USGS crews flag and survey a new flood; STN states no schedule | undeclared | — | 2026-11-05 | 2 | 90 |
 | `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 5 | 180 |
 | `production_report_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 46 | 180 |
-| `puc_water_utilities.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 51 | 180 |
 | `pws_sources.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 50 | 180 |
-| `rrc_waste_sites.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 5 | 45 |
-| `soil_water.json` | UNDECLARED | SSURGO survey areas are refreshed on an annual NRCS cycle | undeclared | — | 2026-09-18 | 50 | 365 |
 | `springs.json` | UNDECLARED | undeclared | undeclared | — | 2026-10-31 | 7 | 365 |
 | `swqm_stations.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 5 | 180 |
-| `ters.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 52 | 365 |
 | `water_conservation.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 51 | 180 |
 | `water_districts.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 51 | 180 |
-| `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 53 | 180 |
-| `watershed_plans.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 51 | 180 |
-| `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-11-01 | 6 | 120 |
 | `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-11-02 | 5 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-11-02 | 5 | 365 |
 | `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-11-02 | 5 | 90 |
+| `desal_plants.json` | FRESH | every four to five years: built in 2005, updated in 2010, 2015, 2020 and 2024 | source states | — | 2026-11-02 | 5 | 180 |
+| `desal_supply.json` | FRESH | every four to five years: built in 2005, updated in 2010, 2015, 2020 and 2024 | source states | — | 2026-11-02 | 5 | 180 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 52 | 365 |
+| `disposal_wells.json` | FRESH | nightly | source states | — | 2026-11-02 | 5 | 180 |
 | `district_aquifer_atlas.json` | FRESH | the atlas is redrawn yearly from the winter measurements; the study is a one-off | observed | — | 2026-11-02 | 5 | 200 |
 | `district_drilling_permits.json` | FRESH | edited as permits are filed; the service states no data-last-edited date | observed | — | 2026-11-02 | 5 | 180 |
 | `district_fee_schedules.json` | FRESH | a fee schedule is usually adopted for a fiscal year, so a district that publishes one replaces it annually; several of those held state their own effective and expiry dates, and one expires 2027-09-30 | source states | — | 2026-09-18 | 50 | 120 |
+| `district_fees.json` | FRESH | derived | derived | — | 2026-09-17 | 51 | 180 |
 | `district_mgmt_plans.json` | FRESH | Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives | observed | — | 2026-09-18 | 50 | 180 |
 | `district_oilfield_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-10-29 | 9 | 180 |
 | `district_orders.json` | FRESH | boards act between rulemakings; there is no feed and no schedule | source states | — | 2026-09-18 | 50 | 60 |
@@ -84,6 +71,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 52 | 90 |
 | `drought.json` | FRESH | weekly | source states | — | 2026-11-01 | 6 | 7 |
 | `drought_history.json` | FRESH | one new map a week | source states | — | 2026-09-18 | 50 | 90 |
+| `eaa_program.json` | FRESH | the Authority republishes its rules when its Board amends them, on no schedule | observed | — | 2026-09-18 | 50 | 180 |
 | `eaa_wells.json` | FRESH | the portal updates every site daily by 6:00 AM Central with the days before the current day | observed | — | 2026-09-22 | 46 | 60 |
 | `eaa_withdrawals.json` | FRESH | annual | source states | 2025-02-06 | 2026-09-22 | 46 | 400 |
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 52 | 90 |
@@ -114,8 +102,13 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-11-02 | 5 | 30 |
 | `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-11-02 | 5 | 30 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-02 | 5 | 180 |
+| `gw_levels_county.json` | FRESH | nightly | source states | — | 2026-09-18 | 50 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-11-01 | 2026-11-01 | 6 | 45 |
 | `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-11-02 | 5 | 90 |
+| `gwdb_chemistry.json` | FRESH | nightly | source states | — | 2026-09-18 | 50 | 180 |
+| `gwdb_construction.json` | FRESH | nightly | source states | — | 2026-09-16 | 52 | 180 |
+| `gwdb_lithology.json` | FRESH | nightly | source states | — | 2026-09-18 | 50 | 180 |
+| `gwdb_welltest.json` | FRESH | nightly | source states | — | 2026-09-16 | 52 | 180 |
 | `hma_mitigation.json` | FRESH | OpenFEMA refreshes the subapplications as FEMA's grant systems change and states no schedule (its DataSets record read 2026-11-06T12:08Z on 2026-11-07) | observed | 2026-11-06 | 2026-11-07 | 0 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 53 | 365 |
 | `low_water_crossings.json` | FRESH | the planning groups' inventories in the 2023 regional flood plans, compiled in the 2024 State Flood Plan; the next regional plans are the 2028 cycle's, and the service states no data date | observed | — | 2026-11-06 | 1 | 180 |
@@ -136,6 +129,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-11-02 | 5 | 365 |
 | `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-03 | 4 | 30 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 38 | 120 |
+| `puc_water_utilities.json` | FRESH | monthly | source states | — | 2026-09-17 | 51 | 180 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 50 | 120 |
 | `pws/pws.meta.json` | FRESH | quarterly | source states | — | 2026-09-09 | 59 | 120 |
 | `pws_compliance.json` | FRESH | quarterly | source states | — | 2026-09-18 | 50 | 120 |
@@ -147,9 +141,11 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-11-02 | 5 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-11-01 | 6 | 7 |
 | `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-02 | 5 | 45 |
+| `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-11-02 | 5 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-02 | 5 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 6 | 90 |
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-03 | 4 | 30 |
+| `soil_water.json` | FRESH | annual: NRCS's Annual Soils Refresh | source states | — | 2026-09-18 | 50 | 365 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 7 | 90 |
 | `sso.json` | FRESH | undeclared | incident start date | — | 2026-09-17 | 51 | 90 |
 | `storm_surge.json.gz` | FRESH | NHC updates the maps as new SLOSH grids and elevation data are processed, with no schedule; version 4 was reprocessed in June 2026 (the archive's Last-Modified 2026-06-18) | observed | — | 2026-11-07 | 0 | 365 |
@@ -157,6 +153,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `subsidence_wells.json` | FRESH | edited as permits are filed; each layer's own data-last-edited date is read from the service (HGSD 2026-04-24, FBSD 2025-08-07 at the first pull) | observed | — | 2026-11-02 | 5 | 180 |
 | `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-11-02 | 5 | 90 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-11-01 | 6 | 120 |
+| `ters.json` | FRESH | a report per management area, for its districts' vote on desired future conditions (Water Code §36.108(d)); none since 2016 | source states | — | 2026-09-16 | 52 | 365 |
 | `texnet_injection.json.gz` | FRESH | monthly: operators report each month's daily rows through the tool | observed | — | 2026-11-02 | 5 | 30 |
 | `tide_stations.json` | FRESH | a trend runs to its last full year of monthly means (2025-12 at most stations on 2026-11-07), a flooding year is kept once finished; the scenarios are the 2022 technical report's until the next one; the API states no schedule | observed | — | 2026-11-07 | 0 | 180 |
 | `twdb_recorder_wells.json.gz` | FRESH | hourly readings posted daily; TWDB approves readings later (status R → approved:final) | observed | — | 2026-11-02 | 5 | 30 |
@@ -170,10 +167,13 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `wam.json` | FRESH | irregular. Every deck held carries a run date of 10/1/2023, so the suite is restated together rather than basin by basin; several decks say in their own title lines that revisions are pending — Cypress states the period of record is being extended and a revised version will be posted, and two say they are subject to revision as new permits and amendments are added | source states | — | 2026-09-18 | 50 | 180 |
 | `water/district_permit_registers/lost_pines_groundwater_conservation_district.json` | FRESH | on request | a district's answer to a records request, received 2026-11-02; a later year comes only by asking again | — | 2026-11-02 | 5 | 365 |
 | `water_loss.json` | FRESH | audits are filed on a statutory cycle; the published set grows each year | source states | — | 2026-09-16 | 52 | 180 |
+| `water_rights.json` | FRESH | republished on no stated schedule | observed | 2026-09-14 | 2026-09-15 | 53 | 180 |
 | `water_rights_use.json` | FRESH | closed | source states | — | 2026-09-18 | 50 | 365 |
 | `water_use.json` | FRESH | annual | observed | — | 2026-11-01 | 6 | 45 |
 | `water_use_sources.json` | FRESH | annual | observed | — | 2026-11-01 | 6 | 45 |
+| `watershed_plans.json` | FRESH | quarterly | source states | — | 2026-09-17 | 51 | 180 |
 | `wave_action.json.gz` | FRESH | a line changes when a coastal map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule | observed | — | 2026-11-07 | 0 | 90 |
+| `wells/wells.meta.json` | FRESH | continuous: reports are added as drillers file them | observed | — | 2026-11-01 | 6 | 120 |
 | `wqp_results.json` | FRESH | continuous; agencies submit on their own schedules | source states | — | 2026-09-16 | 52 | 180 |
 | `wqp_stations.json` | FRESH | continuous | source states | — | 2026-09-16 | 52 | 180 |
 | `dfc_2021.json` | ONE_OFF | — | source states | — | 2026-09-16 | 52 | — |
@@ -209,42 +209,24 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-34 of 166. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+16 of 166. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
-- `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
-- `desal_plants.json` — TWDB desalination plants (Operational map service)
-- `desal_supply.json` — TWDB desalination plants (Operational map service), read without plant names
 - `dfc_district_tracking.json` — a district's own tracking of its desired future condition — Headwaters GCD's 'DFC and MAG Tracking Report' (one page, 2008 thru 2025: the DFC figures it applies to its Middle and Lower Trinity monitor wells, their yearly averages and drawdown from 2008, the MAG it applies and its permitted-plus-exempt demand), linked from its Water Data page (hgcd.org/water-data); North Plains GCD's Annual Management Plan Progress Reports (2014–2024, linked from its Annual Report page at northplainsgcd.org, the 2023 and 2024 editions from Google Drive links there — county by county, the average depth to water and average well decline in its select monitor wells under the labels printed, the five- and ten-year average declines, the estimated saturated thickness and the year's production against the 2020 MAG with the District's own percentage, from the 2017, 2018, 2019, 2021, 2022 and 2023 editions whose text layers print the tables); Clearwater UWCD's Trinity Aquifer Status Report (the one-page appendix of its FY annual reports, FY2015 and FY2018–FY2025 in the text layer — the DFC it applies by Trinity layer, its trend estimate, the MAG, permit totals, production and what it counts as available, with an Edwards spring-flow block in the January 2026 edition); Wintergarden GCD's drawdown tables (its 2024 and 2025 annual reports — its monitor wells' depths year over year and since the end of 2012 against the 49-foot Carrizo-Wilcox DFC); Panhandle GCD's 2025 District Hydrogeologic Report (linked from its Scientific Publications & Reports page at pgcd.us — county by county and aquifer by aquifer, the MAG it applies for each decade 2020–2080 (attributed by it to Anaya 2023, TWDB's GAM Run 21-007 MAG report), its Ogallala and Dockum production 2020–2024, its estimated 2025 Ogallala saturated thickness, and District-wide the average water-level change by aquifer 2021–2025, with its own statements of its 50/50 and Dockum DFCs)
-- `disposal_wells.json` — Railroad Commission injection and disposal wells
 - `district_agol_probe.json` — the public ArcGIS Online catalogue searched by each authority's own name, and every public service found described by its layer fields
 - `district_fee_docs.json` — the districts' own websites, searched for a published fee schedule or fee order
-- `district_fees.json` — derived from the district rules documents already held (fetch_district_rules.py)
 - `district_permit_registers.json` — the districts' own websites, searched for a published permit list or production report
 - `district_production.json` — the districts' own annual and water-usage reports, read from their text layers (one reader per district layout); Headwaters GCD's 'Historic Permit and Production Totals' chart (permits, permitted and pumped 2003–2025, the rows printed under its bars) and its Annual Groundwater Report for 2025 (by aquifer, with TWDB's exempt estimate), both linked from its Water Data page; North Plains GCD's Annual Management Plan Progress Reports (Table 1's five-year window of production reported to the District BY COUNTY, with the West and East management areas and the District total, and the 'Production compared to MAG' table's year — 2013–2023 from the 2017, 2019, 2021, 2022 and 2023 editions whose text layers print them, the rest printing the table as a picture); Panhandle GCD's 2025 District Hydrogeologic Report (Tables 3 and 5 — its Ogallala and Dockum production BY COUNTY 2020–2024 with each aquifer's District Total, read from the text layer; a county row is the District's part of that county and an aquifer's total is that aquifer's, never summed)
 - `district_water_levels.json` — High Plains UWCD's own ArcGIS server (observation wells; the 1976-to-date water-level history table behind its public map, merged by state well number; well inventory), South Plains UWCD's published water-levels item, Panhandle GCD's Public Map service, Middle Pecos GCD's dashboard route, Mid-East Texas GCD's water-level table on the map service its public dashboard loads, and Hickory UWCD's two water-level layers on its own ArcGIS Online account; Headwaters GCD's monitor-well history sheets (Edwards since 2006, Middle Trinity since 1966 — monthly static levels above sea level) and its monthly observation table (55 wells), the PDFs its own Water Data page links, folded to year medians — and Brazos Valley GCD's own water-level files from the file browser on its website (the 2020–21 measurements workbook and the 2022–2025 per-aquifer zips of dashboard screenshots, one per monitoring well, their tables read by OCR and checked against the workbook; no positions published) — and Coastal Plains GCD's monitor-well report (the PDF its Well Data page links — monthly depth to water at its monitor wells since 2005, with the report's positions, casing, depth and slotting) — and Clearwater UWCD's annual report (Appendix O — its Edwards BFZ, Upper, Middle and Lower Trinity monitor-well tables, quarterly readings since 1966, monthly at some wells and daily rows at the wells it or TWDB monitors continuously, read from the PDF's word boxes page by page; the Lower Trinity table's first six pages, 1952 to March 2023, refused whole because their rows stand on a grid displaced from the header) — and Panola County GCD's annual reports (the PDFs its own website publishes under /pdfs/reports/ — 'Tables 1 and 2 - Monitor Well Water Level Data', the wells it reads monthly across the report's year, read from the page's word boxes where the table is in the text layer — 2017, 2023 and 2024 — and refused where it is a picture, a scan or carries no well identifier) — and Southeast Texas GCD's annual reports (the PDFs its Reports page links, read from the text extracts the production-report fetcher cached — the 'SPRING YYYY' and 'FALL YYYY' static-level tables, 2019–2025, state well number, county, date, depth from the measuring point, its height, depth from land surface, method and remark; the technician's name dropped) — and Post Oak Savannah GCD's 2023 annual report (the PDF its Annual Reports page links — Appendix G, 'Well Monitoring Network Annual Summary', every well in the District's network under its own id with its position, the date and depth to water of the year's one reading, the method and the aquifer; a snapshot, not a history; the 2024 and 2025 reports print the network as an inventory with owners' names and no reading, not read) — and Sutton County UWCD's annual reports (the PDFs its Annual Reports page links, read from the extracts the production-report fetcher cached — the monthly water-level table under Management Objective 3.1 in the 2016, 2017, 2018 and 2020 reports — state well number, the District's elevation and the twelve months' depth to water; the OWNER column never read; the 2019 link Kimble County GCD's report, 2021–2023 without a table) — and Sandy Land UWCD's annual reports (the PDFs its own site serves from its media library, 2018–2025 — each year's 'Well Depth Measurement Sheet' comparing the winter depths of the year and the year before at the wells of its monitoring network, under state well numbers with the land-survey section; a year printed in two reports compared; the 2023 report a scan without a text layer, refused, its year in the 2024 report's first column) — and Evergreen UWCD's annual reports (the PDFs its own site publishes, read from the extracts the production-report fetcher cached — the monthly monitor-well table under the District's own IDs, 2023 as depth below ground, 2024 and 2025 as water-surface elevation with the well's position and surface elevation; the Well Name column never read; the 2022 tables, keyed by owners' names, refused) — and Lost Pines GCD's own water-level file, sent by the District on 2026-11-02 in answer to a Public Information Act request (round 10, step 88; kept outside git under records_requests/water/replies/frac24_23/, read only when its sha256 is the one logged; rebuilt alone with --only lpgcd, which leaves the store's read date as the other sources')
 - `eaa_permits.json` — Edwards Aquifer Authority Permit Holders List (the Authority's own CSV export)
-- `eaa_program.json` — Edwards Aquifer Authority Rules (the Authority's own rules document)
-- `gw_levels_county.json` — TWDB Groundwater Database water levels, summarised per county and aquifer
-- `gwdb_chemistry.json` — TWDB Groundwater Database, full download
-- `gwdb_construction.json` — TWDB Groundwater Database, full download
-- `gwdb_lithology.json` — TWDB Groundwater Database, full download
-- `gwdb_welltest.json` — TWDB Groundwater Database, WellTest table
 - `high_water_marks.json` — USGS Short-Term Network (STN) data services — every high-water mark USGS has surveyed in Texas (Harvey 2017, the July 2025 Texas flood, the March 2016 Sabine River flood)
 - `outfalls.json` — TCEQ outfalls viewer
 - `production_report_docs.json` — every production-report candidate the locator named, opened and its text layer cached
-- `puc_water_utilities.json` — PUC of Texas water and sewer investor-owned utilities register (Texas open data portal)
 - `pws_sources.json` — TCEQ public water system source wells and intakes
-- `rrc_waste_sites.json` — Railroad Commission of Texas — public GIS viewer, Commercial Waste Disposal Sites (layer 36), by permit type only
-- `soil_water.json` — USDA-NRCS Soil Data Access, muaggatt map-unit water table and drainage
 - `springs.json` — USGS Water Data OGC API — monitoring-locations, site type SP: every Texas spring USGS has registered (read from the NWIS site service until 2026-10-31)
 - `swqm_stations.json` — TCEQ surface water quality monitoring stations
-- `ters.json` — TWDB Texas Environmental Resource Stewards storage data
 - `water_conservation.json` — TWDB conservation information dashboard source workbooks (WCP annual reports, water use survey, reporting requirements)
 - `water_districts.json` — TCEQ water districts (the Water Districts Viewer's own map service)
-- `water_rights.json` — TCEQ water rights database
-- `watershed_plans.json` — TCEQ watershed protection plans (Clean Water Act 319 nonpoint source program)
-- `wells/wells.meta.json` — TWDB Submitted Driller's Reports — Public/WellReports and Public/PluggingReports
 
 ## Retrievals that failed
 
@@ -263,45 +245,32 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `ccn_release.json` | `see platform/RUN.md` |
 | `district_fee_requests.json` | `python3 platform/bulk/district_fee_requests.py` |
 | `pws_source_wells.json` | `python3 platform/bulk/build_pws_source_wells.py` |
-| `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
-| `desal_supply.json` | `python3 platform/bulk/build_desal_supply.py` |
 | `dfc_district_tracking.json` | `python3 platform/bulk/build_dfc_district_tracking.py` |
-| `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
 | `district_agol_probe.json` | `python3 platform/bulk/probe_district_agol.py` |
 | `district_fee_docs.json` | `python3 platform/bulk/fetch_district_fee_docs.py` |
-| `district_fees.json` | `python3 platform/bulk/build_district_fees.py` |
 | `district_permit_registers.json` | `python3 platform/bulk/fetch_district_permit_registers.py` |
 | `district_production.json` | `python3 platform/bulk/build_district_production.py` |
 | `district_water_levels.json` | `python3 platform/bulk/build_district_water_levels.py` |
 | `eaa_permits.json` | `python3 platform/bulk/read_eaa_permits.py --fetch` |
-| `eaa_program.json` | `python3 platform/bulk/read_eaa_program.py` |
-| `gw_levels_county.json` | `python3 platform/bulk/build_gw_levels_county.py` |
-| `gwdb_chemistry.json` | `python3 platform/bulk/build_gwdb_chemistry.py` |
-| `gwdb_construction.json` | `python3 platform/bulk/build_gwdb_construction.py` |
-| `gwdb_lithology.json` | `python3 platform/bulk/build_gwdb_lithology.py` |
-| `gwdb_welltest.json` | `python3 platform/bulk/build_gwdb_welltest.py` |
 | `high_water_marks.json` | `python3 platform/bulk/build_high_water_marks.py` |
 | `outfalls.json` | `python3 platform/bulk/build_outfalls.py` |
 | `production_report_docs.json` | `python3 platform/bulk/fetch_production_reports.py` |
-| `puc_water_utilities.json` | `python3 platform/bulk/build_puc_water_utilities.py` |
 | `pws_sources.json` | `python3 platform/bulk/build_pws_sources.py` |
-| `rrc_waste_sites.json` | `python3 platform/bulk/build_rrc_waste_sites.py` |
-| `soil_water.json` | `python3 platform/bulk/build_soil_water.py` |
 | `springs.json` | `python3 platform/bulk/build_springs.py` |
 | `swqm_stations.json` | `python3 platform/bulk/build_swqm_stations.py` |
-| `ters.json` | `python3 platform/bulk/build_ters.py` |
 | `water_conservation.json` | `python3 platform/bulk/build_water_conservation.py` |
 | `water_districts.json` | `python3 platform/bulk/build_water_districts.py` |
-| `water_rights.json` | `python3 platform/bulk/build_water_rights.py` |
-| `watershed_plans.json` | `python3 platform/bulk/build_watershed_plans.py` |
-| `wells/wells.meta.json` | `python3 platform/bulk/build_wells.py` |
 | `bgpz.json` | `python3 platform/bulk/build_bgpz.py` |
 | `bracs.json` | `python3 platform/bulk/build_bracs.py` |
 | `bracs_geology.json` | `python3 platform/bulk/build_bracs_gis.py --fetch` |
+| `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
+| `desal_supply.json` | `python3 platform/bulk/build_desal_supply.py` |
 | `designstorm.meta.json` | `python3 platform/bulk/build_designstorm.py` |
+| `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
 | `district_aquifer_atlas.json` | `python3 platform/bulk/build_district_aquifer_atlas.py` |
 | `district_drilling_permits.json` | `python3 platform/bulk/build_district_production_units.py` |
 | `district_fee_schedules.json` | `python3 platform/bulk/read_district_fee_docs.py --build` |
+| `district_fees.json` | `python3 platform/bulk/build_district_fees.py` |
 | `district_mgmt_plans.json` | `python3 platform/bulk/fetch_district_mgmt_plans.py --build` |
 | `district_oilfield_passages.json` | `python3 platform/bulk/read_oilfield_rules.py` |
 | `district_orders.json` | `hand-curated from the district's own document; see platform/docs/water-evidence.md` |
@@ -317,6 +286,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `dmr_flows.json` | `python3 platform/bulk/build_dmr_flows.py --fy <year>` |
 | `drought.json` | `python3 platform/bulk/build_drought.py` |
 | `drought_history.json` | `python3 platform/bulk/build_drought_history.py` |
+| `eaa_program.json` | `python3 platform/bulk/read_eaa_program.py` |
 | `eaa_wells.json` | `python3 platform/bulk/build_eaa_wells.py [--only J17WL] [--cache DIR]` |
 | `eaa_withdrawals.json` | `python3 platform/bulk/build_eaa_withdrawals.py --fetch` |
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |
@@ -347,8 +317,13 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `ghcn_precip.json.gz` | `python3 platform/bulk/build_ghcn_precip.py` |
 | `ghcn_precip_rows.json.gz` | `python3 platform/bulk/build_ghcn_precip.py` |
 | `gw_contamination.json` | `python3 platform/bulk/build_gw_contamination.py` |
+| `gw_levels_county.json` | `python3 platform/bulk/build_gw_levels_county.py` |
 | `gw_pumpage.json` | `python3 platform/bulk/build_gw_pumpage.py --fetch --build` |
 | `gwdb/gwdb.meta.json` | `python3 platform/bulk/build_gwdb.py` |
+| `gwdb_chemistry.json` | `python3 platform/bulk/build_gwdb_chemistry.py` |
+| `gwdb_construction.json` | `python3 platform/bulk/build_gwdb_construction.py` |
+| `gwdb_lithology.json` | `python3 platform/bulk/build_gwdb_lithology.py` |
+| `gwdb_welltest.json` | `python3 platform/bulk/build_gwdb_welltest.py` |
 | `hma_mitigation.json` | `python3 platform/bulk/build_hma_mitigation.py` |
 | `impaired.json` | `python3 platform/bulk/build_impaired.py` |
 | `low_water_crossings.json` | `python3 platform/bulk/build_low_water_crossings.py` |
@@ -369,6 +344,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `produced_water_chem.json.gz` | `python3 platform/bulk/build_produced_water_chem.py` |
 | `produced_water_permits.json` | `python3 platform/bulk/build_produced_water_permits.py` |
 | `provider_costs.json` | `python3 platform/bulk/build_provider_costs.py` |
+| `puc_water_utilities.json` | `python3 platform/bulk/build_puc_water_utilities.py` |
 | `pws/facilities.json` | `python3 platform/bulk/build_pws_facilities.py --force` |
 | `pws/pws.meta.json` | `python3 platform/bulk/build_pws.py` |
 | `pws_compliance.json` | `python3 platform/bulk/build_pws_compliance.py --force` |
@@ -380,9 +356,11 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `reservoir_history.json` | `python3 platform/bulk/build_reservoir_history.py` |
 | `reservoirs.json` | `python3 platform/bulk/build_reservoirs.py` |
 | `rrc_api_locations.json` | `python3 platform/bulk/build_rrc_api_locations.py` |
+| `rrc_waste_sites.json` | `python3 platform/bulk/build_rrc_waste_sites.py` |
 | `rrc_wellbores.json.gz` | `python3 platform/bulk/build_rrc_wellbores.py` |
 | `sdr_tech.json` | `curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py` |
 | `seismicity.json.gz` | `python3 platform/bulk/build_seismicity.py` |
+| `soil_water.json` | `python3 platform/bulk/build_soil_water.py` |
 | `spring_flow.json.gz` | `python3 platform/bulk/build_spring_flow.py` |
 | `sso.json` | `python3 platform/bulk/build_sso.py` |
 | `storm_surge.json.gz` | `python3 platform/bulk/build_storm_surge.py` |
@@ -390,6 +368,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `subsidence_wells.json` | `python3 platform/bulk/build_subsidence_wells.py` |
 | `surface_casing.json.gz` | `python3 platform/bulk/build_surface_casing.py` |
 | `swp_2027.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2027` |
+| `ters.json` | `python3 platform/bulk/build_ters.py` |
 | `texnet_injection.json.gz` | `python3 platform/bulk/build_texnet_injection.py` |
 | `tide_stations.json` | `python3 platform/bulk/build_tide_stations.py` |
 | `twdb_recorder_wells.json.gz` | `python3 platform/bulk/build_twdb_recorder_wells.py` |
@@ -403,10 +382,13 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `wam.json` | `python3 platform/bulk/build_wam.py` |
 | `water/district_permit_registers/lost_pines_groundwater_conservation_district.json` | `python3 platform/bulk/import_district_permit_register.py --district "Lost Pines Groundwater Conservation District" --received 2026-11-02 --request-ref "frac24 n=23" --producer-sheets records_requests/water/replies/frac24_23/LPGCD_WProd2021-2025.xls` |
 | `water_loss.json` | `python3 platform/bulk/build_water_loss.py` |
+| `water_rights.json` | `python3 platform/bulk/build_water_rights.py` |
 | `water_rights_use.json` | `python3 platform/bulk/build_water_rights_use.py` |
 | `water_use.json` | `python3 platform/bulk/build_water_use.py` |
 | `water_use_sources.json` | `python3 platform/bulk/build_water_use_sources.py --fetch --build` |
+| `watershed_plans.json` | `python3 platform/bulk/build_watershed_plans.py` |
 | `wave_action.json.gz` | `python3 platform/bulk/build_wave_action.py` |
+| `wells/wells.meta.json` | `python3 platform/bulk/build_wells.py` |
 | `wqp_results.json` | `python3 platform/bulk/build_wqp_results.py` |
 | `wqp_stations.json` | `python3 platform/bulk/build_wqp_stations.py` |
 | `dfc_2021.json` | `python3 platform/bulk/build_dfc.py` |

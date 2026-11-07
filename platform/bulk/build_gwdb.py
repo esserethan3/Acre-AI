@@ -14,9 +14,11 @@ samples and well tests, as compact local tables that a county pass can join.
     data/gwdb/tests.parquet          one row per well test (yield, drawdown, hours) — gitignored
     data/gwdb/gwdb.meta.json         provenance and counts — committed
 
-THE SOURCE. https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp publishes
-"Full GWDB Database Download": pipe-delimited text files of every data table,
-updated nightly, with a ReadMe folder holding GWDBDownloadColumnDescriptions.xlsx.
+THE SOURCE. TWDB's Groundwater Data and Well Reports page,
+https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp (where gwdbrpt.asp
+moved; read 2026-11-07), publishes "Full GWDB Database Download": pipe-delimited
+text files of every data table, "Updated: Nightly", with a ReadMe folder holding
+GWDBDownloadColumnDescriptions.xlsx.
 Wells are keyed by StateWellNumber. Water levels come in four tables split by
 the well's aquifer classification (Major, Minor, Combination, OtherUnassigned),
 each row a measurement: MeasurementDate, DepthFromLSD (feet below land
@@ -50,7 +52,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, "data", "gwdb")
 RAW = os.path.join(OUT, "raw", "GWDBDownload.zip")
 URL = "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip"
-PAGE = "https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp"
+PAGE = "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp"   # gwdbrpt.asp until TWDB moved it (read 2026-11-07)
 VERSION = "gwdb-2"                      # bump when a column's meaning or a normalisation changes
                                         # gwdb-2: QUOTE_NONE — see _rows. Same columns, 142,955 more records.
 CHUNK = 200_000

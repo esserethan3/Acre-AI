@@ -3544,8 +3544,14 @@ record cites by hash is on `main`.
 - *2026-11-07, #65:* the pull request set the tract's NFIP policies in force against its housing units, with #63's main
   result and #64's record: one commit, `fcff3d62`. Its smoke job, tests run 3278 (id 42370083199), passed every step
   from 11:53 to 11:57 UTC, the golden check and Pyright among them. #65 merged with a merge commit, `884b3083`, at 11:57
-  UTC, and the session's branch restarted from it. The push that merged it started the full job on `main`, run 3279 (id
-  42370360247), at 11:57 UTC; the next pull request records its result.
+  UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3279 (id
+  42370360247), which passed every suite and Pyright (11:57 to 12:13 UTC).
+- *2026-11-07, #66:* the pull request recorded the Edwards Aquifer Authority's rain gauges, as found on 2026-11-07, in
+  the rainfall tables gap, with #64's main result and #65's record: one commit, `1d78f2c3`. Its whole diff is data and
+  Markdown, so `tests.yml` started no smoke job, as its `paths-ignore` intends; `platform/checks.sh` had passed in full
+  on the commit before the push. #66 merged with a merge commit, `d5c9d2c6`, at 12:13 UTC, and the session's branch
+  restarted from it. The push that merged it started the full job on `main`, run 3280 (id 42371546793), at 12:13 UTC;
+  the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 162 declarations naming 178 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 163 declarations naming 179 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 5 | the store records no date to measure from |
 | UNDECLARED | 32 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 108 | rechecked inside its interval |
+| FRESH | 109 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
@@ -149,6 +149,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-03 | 4 | 30 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 7 | 90 |
 | `sso.json` | FRESH | undeclared | incident start date | — | 2026-09-17 | 51 | 90 |
+| `storm_surge.json.gz` | FRESH | NHC updates the maps as new SLOSH grids and elevation data are processed, with no schedule; version 4 was reprocessed in June 2026 (the archive's Last-Modified 2026-06-18) | observed | — | 2026-11-07 | 0 | 365 |
 | `subsidence.json` | FRESH | the GNSS rate layer is republished as each measurement period closes; the regulatory areas change by district order | observed | — | 2026-11-02 | 5 | 180 |
 | `subsidence_wells.json` | FRESH | edited as permits are filed; each layer's own data-last-edited date is read from the service (HGSD 2026-04-24, FBSD 2025-08-07 at the first pull) | observed | — | 2026-11-02 | 5 | 180 |
 | `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-11-02 | 5 | 90 |
@@ -205,7 +206,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-34 of 162. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+34 of 163. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -378,6 +379,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `seismicity.json.gz` | `python3 platform/bulk/build_seismicity.py` |
 | `spring_flow.json.gz` | `python3 platform/bulk/build_spring_flow.py` |
 | `sso.json` | `python3 platform/bulk/build_sso.py` |
+| `storm_surge.json.gz` | `python3 platform/bulk/build_storm_surge.py` |
 | `subsidence.json` | `python3 platform/bulk/build_subsidence.py` |
 | `subsidence_wells.json` | `python3 platform/bulk/build_subsidence_wells.py` |
 | `surface_casing.json.gz` | `python3 platform/bulk/build_surface_casing.py` |

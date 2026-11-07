@@ -10737,6 +10737,138 @@ if os.path.exists(_tide.PATH):
           f"the committed store holds NOAA's Texas stations, each with its trend ({len(_tdss)} stations, "
           f"{_tdm.get('with_extremes')} with extreme levels)")
 
+# ---------------------------------------------------------------- NOAA's storm surge risk maps: the area around the parcel, Category 1 to 5
+print("stormsurge: NOAA's storm surge risk maps (NHC SLOSH MOMs) summed into cells, read over the parcel's reach")
+import base64 as _srg_b64                                             # noqa: E402
+import gzip as _srg_gzip                                              # noqa: E402
+import zlib as _srg_zlib                                              # noqa: E402
+import build_storm_surge as _bsrg                                     # noqa: E402
+import stormsurge as _srg                                             # noqa: E402
+
+check(_bsrg.processed(b"<idinfo><citation><pubdate>20260614</pubdate></citation></idinfo>") == "2026-06-14"
+      and _bsrg.processed(b"<idinfo></idinfo>") is None and _bsrg.grid() == (2208, 2328),
+      "the metadata's publication date is read as a date, and the Texas window is 2,208 by 2,328 cells of 7.5 arc-seconds")
+
+# The builder's sums, on a raster of its own: a window of 3 by 3 cells, each 10 pixels a side, inside a 41-pixel raster.
+import numpy as _srg_np                                               # noqa: E402
+import rasterio as _srg_rio                                           # noqa: E402
+from rasterio.transform import Affine as _SrgAffine                   # noqa: E402
+_srg_keep = {k: getattr(_bsrg, k) for k in ("WEST", "EAST", "SOUTH", "NORTH", "CELL", "TILE")}
+_srg_px = _bsrg.PIXEL_DEG
+_bsrg.WEST, _bsrg.NORTH, _bsrg.CELL = -95.0, 29.5, 10 * _srg_px
+_bsrg.EAST, _bsrg.SOUTH = -95.0 + 3 * _bsrg.CELL, 29.5 - 3 * _bsrg.CELL
+_SRG_T = tempfile.mkdtemp()
+
+
+def _srg_tif(name, a):
+    p = os.path.join(_SRG_T, name)
+    with _srg_rio.open(p, "w", driver="GTiff", width=41, height=41, count=1, dtype="uint8", nodata=255, crs="EPSG:4269",
+                       transform=_SrgAffine(_srg_px, 0, -95.0 - 5.25 * _srg_px, 0, -_srg_px, 29.5 + 5.25 * _srg_px)) as ds:
+        ds.write(a, 1)
+    return p
+
+
+# raster pixel (row, col) has its centre in window cell (row - 5) // 10, (col - 5) // 10 (the raster starts 5.25 pixels
+# outside the window on the north and west)
+_srg_a = _srg_np.full((41, 41), 255, _srg_np.uint8)
+_srg_blk = _srg_a[15:25, 15:25].reshape(-1)                           # the middle cell's 100 pixels
+_srg_blk[:30], _srg_blk[30:50], _srg_blk[50:60], _srg_blk[60:65], _srg_blk[65:70] = 1, 4, 7, 10, 99
+_srg_a[15:25, 15:25] = _srg_blk.reshape(10, 10)
+_srg_a[16, 26] = 2                                                     # one pixel of the middle row's east cell
+_srg_s = _bsrg.summed(_srg_tif("ok.tif", _srg_a))
+check([int(_srg_s[b][4]) for b in ("flooded", "over3", "over6", "over9", "leveed", "total")] == [65, 35, 15, 5, 5, 100]
+      and int(_srg_s["flooded"][5]) == 1 and int(_srg_s["over3"][5]) == 0 and int(_srg_s["flooded"].sum()) == 66
+      and _srg_s["classes"] == {1: 30, 2: 1, 4: 20, 7: 10, 10: 5, 99: 5},
+      "each pixel is summed into the cell holding its centre: flooded (classes 1 to 21), more than 3, 6 and 9 ft deep "
+      "(classes 4, 7 and 10 up) and leveed (99), out of the cell's pixels")
+_srg_raised = []
+for _srg_name, (_srg_r, _srg_c), _srg_v in (("west.tif", (15, 6), 3), ("north.tif", (6, 15), 3), ("south.tif", (30, 15), 3),
+                                            ("odd.tif", (15, 15), 50)):
+    _srg_b = _srg_a.copy()
+    _srg_b[_srg_r, _srg_c] = _srg_v
+    try:
+        _bsrg.summed(_srg_tif(_srg_name, _srg_b))
+        _srg_raised.append(False)
+    except RuntimeError:
+        _srg_raised.append(True)
+check(_srg_raised == [True, True, True, True],
+      "  mapped ground in the window's west column of cells or its north or south row, or a class NHC does not use, stops "
+      "the build")
+_bsrg.TILE = 2
+_srg_planes = {}
+for _srg_k in _bsrg.CATEGORIES:
+    for _srg_ft, _srg_b in _bsrg.BANDS:
+        _srg_planes[f"{_srg_b}_{_srg_k}"] = (_srg_s[_srg_b] * 2).astype(_srg_np.uint8)   # 100 pixels a cell: 2 steps a pixel
+_srg_planes["leveed"] = (_srg_s["leveed"] * 2).astype(_srg_np.uint8)
+_srg_tiles = _bsrg.encode(_srg_planes, 3, 3, _srg_np.ones(9, bool))
+_srg_t11 = _srg_np.frombuffer(_srg_zlib.decompress(_srg_b64.b64decode(_srg_tiles["0_0"])), _srg_np.uint8)
+check(sorted(_srg_tiles) == ["0_0", "0_1"] and len(_srg_t11) == len(_bsrg.PLANES) * 4
+      and int(_srg_t11[0 * 4 + 3]) == 130 and int(_srg_t11[3 * 4 + 3]) == 10 and int(_srg_t11[-4 + 3]) == 10,
+      "tiles hold the planes one after another, and a tile with nothing flooded or leveed is not stored")
+for _srg_k2, _srg_v2 in _srg_keep.items():
+    setattr(_bsrg, _srg_k2, _srg_v2)
+
+# The reader, on a store of its own: 40 by 40 cells of 7.5 arc-seconds in tiles of 8. The north-west quarter has the
+# same shares in every cell, the north-east quarter is leveed, and the dry south half has one flooded cell, in its
+# south-west corner.
+_srg_ny = _srg_nx = 40
+_srg_shares = {1: (100, 40, 0, 0), 2: (150, 100, 20, 0), 3: (180, 150, 100, 50), 4: (200, 190, 160, 120), 5: (200, 200, 199, 150)}
+_srg_g = {p: _srg_np.zeros((_srg_ny, _srg_nx), _srg_np.uint8) for p in _bsrg.PLANES}
+for _srg_k, _srg_vals in _srg_shares.items():
+    for (_srg_ft, _srg_b), _srg_val in zip(_bsrg.BANDS, _srg_vals):
+        _srg_g[f"{_srg_b}_{_srg_k}"][:20, :20] = _srg_val                 # the north-west quarter is uniformly flooded
+_srg_g["leveed"][:20, 20:] = 200                                       # the north-east quarter is leveed
+_srg_g["flooded_2"][39, 0] = 7                                         # one flooded cell in the dry south
+_bsrg.TILE = 8
+_srg_store = {"meta": {"retrieved": "2026-11-07", "processed": "2026-06-14",
+                       "window": {"west": -95.0, "east": -95.0 + _srg_nx / 480, "south": 29.5 - _srg_ny / 480, "north": 29.5},
+                       "cell_arcsec": 7.5, "grid": [_srg_nx, _srg_ny], "tile": 8, "planes": _bsrg.PLANES, "share_steps": 200},
+              "tiles": _bsrg.encode({p: v.ravel() for p, v in _srg_g.items()}, _srg_nx, _srg_ny, _srg_np.ones(_srg_nx * _srg_ny, bool))}
+_bsrg.TILE = _srg_keep["TILE"]
+with _srg_gzip.open(os.path.join(_SRG_T, "storm_surge.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump(_srg_store, fh)
+_srg_path = _srg.PATH
+_srg.PATH = os.path.join(_SRG_T, "storm_surge.json.gz")
+_srg.reload()
+_srg_c = (29.5 - 10 / 480, -95.0 + 10 / 480)                           # the middle of the flooded quarter
+_srg_1 = _srg.clause(*_srg_c)
+check(_srg_1 == "NOAA's storm surge risk maps (National Hurricane Center, version 4, processed 2026-06-14; read 2026-11-07), "
+                "the share of the area within 1.0 km of the centroid that NHC maps as flooded ground, and as flooded more than 3, "
+                "6 and 9 ft deep: Category 1, 50%, 20%, 0%, 0%; Category 2, 75%, 50%, 10%, 0%; Category 3, 90%, 75%, 50%, 25%; "
+                "Category 4, 100%, 95%, 80%, 60%; Category 5, 100%, 100%, over 99%, 75% — each the near worst case for its "
+                "category at high tide, the highest water of thousands of modeled storms, not one storm and not a likelihood; "
+                "NHC gives the maps for awareness at a community level, the scale of the flooding rather than its exact place, "
+                "not as a parcel's assessment, and they are not the evacuation zones",
+      f"each category's flooded share of the area within the reach, and its shares deeper than 3, 6 and 9 ft: {_srg_1[:150]}…")
+_srg_lev = _srg.clause(29.5 - 10 / 480, -95.0 + 30 / 480)
+_srg_half = _srg.around(29.5 - 20 / 480, -95.0 + 10 / 480)             # on the flooded quarter's south edge
+_srg_dpt = (29.5 - 36.5 / 480, -95.0 + 8.5 / 480)                      # 1.76 km from the one flooded cell in the south
+_srg_dry = _srg.around(*_srg_dpt)
+check("NHC maps no flooded ground within 1.0 km of the centroid through Category 5 outside its levee areas; 100% of the "
+      "area lies inside a levee system NHC marks and does not assess" in _srg_lev
+      and 0.4 < _srg_half["share"][5][0] < 0.6 and _srg_half["cells"] > 50
+      and _srg_dry["nearest"]["category"] == 2 and 1700 < _srg_dry["nearest"]["m"] < 1800
+      and "the nearest it maps is 1.8 km away, from Category 2" in _srg.clause(*_srg_dpt)
+      and _srg.around(*_srg_c, gross_acres=5000)["reach_m"] > 3000,
+      "  a leveed area is said as NHC leaves it; a reach half on flooded cells reads about half; with nothing flooded "
+      "within the reach, the nearest flooded cell within 10 km and its lowest category; a large parcel's reach is wider")
+check(_srg.clause(30.27, -97.74) == "" and _srg.clause(None, -95.0) == "" and _srg.clause("x", -95.0) == ""
+      and _slg.LINES["storm_surge"]({"location.lat": _srg_c[0], "location.lon": _srg_c[1]}) == _srg_1
+      and _slg.LINES["storm_surge"]({}) is None,
+      "  outside the window, without a position, or (on the line) with neither, it says nothing")
+_srg.PATH = _srg_path
+_srg.reload()
+if os.path.exists(_srg.PATH):
+    _srg_m = _srg.meta()
+    _srg_gal = _srg.around(29.30, -94.80)
+    check(set(_srg_m.get("categories") or {}) == {"1", "2", "3", "4", "5"}
+          and all(v["flooded_cells"] > 0 for v in _srg_m["categories"].values())
+          and len(_srg_m.get("counties") or {}) >= 20 and "Galveston" in _srg_m["counties"]
+          and _srg_gal is not None and _srg_gal["share"][5][0] > 0.9 and _srg_gal["share"][1][0] < _srg_gal["share"][5][0]
+          and _srg.clause(30.27, -97.74) == "",
+          f"the committed store holds NHC's five categories for the Texas coast ({len(_srg_m['counties'])} counties, "
+          f"processed {_srg_m.get('processed')}), Galveston Island flooded in a Category 5 and Austin silent")
+
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
 import build_gcd_overlay as _bgo                                      # noqa: E402

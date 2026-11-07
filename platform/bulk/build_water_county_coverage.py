@@ -158,6 +158,10 @@ DATASETS = (   # key, label, store file, how the county is found
     ("wave_action", "FEMA Limit of Moderate Wave Action lines (NFHL)", "wave_action.json.gz", "point (each line's first vertex)"),
     # NOAA's long-term tide stations with a sea level trend (CO-OPS), by the county holding each station.
     ("tide_stations", "NOAA tide stations with a sea level trend (CO-OPS)", "tide_stations.json", "point (the station)"),
+    # NOAA's storm surge risk maps (NHC's SLOSH MOMs): 7.5 arc-second cells with flooded ground at some hurricane
+    # category, by the county holding each cell's centre (counted by the builder, read from the store's meta).
+    ("storm_surge", "NOAA storm surge risk map cells with flooded ground at some category (NHC SLOSH MOMs, v4)",
+     "storm_surge.json.gz", "cell (7.5 arc-seconds, by its centre)"),
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
@@ -708,6 +712,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("tide_stations.json")
     for st in (d or {}).get("stations") or []:
         add("tide_stations", cs.at(st["lat"], st["lon"]), 1)
+    d = _load("storm_surge.json.gz")
+    for name, v in (((d or {}).get("meta") or {}).get("counties") or {}).items():
+        add("storm_surge", cs.named(name), v.get("any", 0))
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])

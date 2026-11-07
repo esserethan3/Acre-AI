@@ -3562,8 +3562,16 @@ record cites by hash is on `main`.
   again where their sources had republished, with #66's main result and #67's record: one commit, `6ea87bfb`. Its
   smoke job, tests run 3283 (id 42378854484), passed every step from 13:51 to 13:54 UTC, the golden check and
   Pyright among them. #68 merged with a merge commit, `9cef5bf6`, at 13:55 UTC, and the session's branch restarted
-  from it. The push that merged it started the full job on `main`, run 3284 (id 42379154339), at 13:55 UTC; the
-  next pull request records its result.
+  from it. The push that merged it ran the full job on `main`, run 3284 (id 42379154339), which did not finish: its ETL
+  suite was still running at the job's 30-minute limit, and GitHub cancelled it at 14:30 UTC, keeping no log. The suite
+  had passed on the same tree in `platform/checks.sh` before #68's push, in under six minutes. Run 3286, queued behind
+  it by #69's merge, tests a tree that contains #68's.
+- *2026-11-07, #69:* the pull request read TCEQ's water districts again, with the county coverage, the freshness page
+  and the gap inventory rebuilt, and #67's main result and #68's record: one commit, `da64a9cc`. Its smoke job, tests
+  run 3285 (id 42380495395), passed every step from 14:12 to 14:18 UTC, the golden check and Pyright among them. #69
+  merged with a merge commit, `7964d974`, at 14:18 UTC, and the session's branch restarted from it. The push that merged
+  it queued the full job on `main`, run 3286 (id 42381018730), at 14:19 UTC, and it started at 14:30 UTC, when run 3284
+  ended; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

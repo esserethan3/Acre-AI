@@ -18444,17 +18444,19 @@ if os.path.exists(_fresh_decl):
     _wf2099 = {r["store"]: r["status"] for r in _wf.rows(today=_wdt.date(2099, 1, 1))[0]}
     check(_wfa == 0 and _wfb == 1 and [os.path.getmtime(p) for p in _wfout] == _wfm
           and "as of 2099-01-01" in _wfso.getvalue() and "STALE: " in _wfso.getvalue()
-          and all(_wf2099[r["store"]] == "STALE" for r in _frs if r["status"] in ("FRESH", "DUE") and r["recheck_days"]),
-          "--as-of reports the statuses on a later date without writing either output, every store now FRESH or DUE is "
-          "STALE by 2099, and --check fails on it")
+          and all(_wf2099[r["store"]] == "STALE" for r in _frs
+                  if r["status"] in ("FRESH", "DUE", "UNDECLARED") and r["recheck_days"]),
+          "--as-of reports the statuses on a later date without writing either output, every store now FRESH, DUE or "
+          "UNDECLARED is STALE by 2099 (an undeclared cadence does not stop a store coming due), and --check fails on it")
     _nodate = sorted(r["store"] for r in _frs if r["status"] == "NO_DATE")
     check(set(_nodate) <= {"ccn_release.json", "district_fee_requests.json", "pws_source_wells.json"},
           f"a store with no retrieval date the page can read never goes due or stale, so no new one may: a builder "
           f"stamps retrieved (or fetched, or built), not only read_at ({_nodate})")
     _undec = [r for r in _frs if r["basis"] == "undeclared"]
     # NO_DATE and MISSING are the more specific findings and win over the
-    # cadence label; FRESH is the one an undeclared source must never be.
-    check(all(r["status"] in ("UNDECLARED", "NO_DATE", "MISSING") for r in _undec),
+    # cadence label, and so do DUE and STALE, since age is a fact whatever the
+    # cadence; FRESH is the one an undeclared source must never be.
+    check(all(r["status"] in ("UNDECLARED", "NO_DATE", "MISSING", "DUE", "STALE") for r in _undec),
           f"a source whose cadence nobody established is never labelled FRESH "
           f"({len(_undec)} undeclared: {sorted({r['status'] for r in _undec})})")
     # The cadences established on 2026-11-07. A store built from TWDB's full GWDB download has that download's

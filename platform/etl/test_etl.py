@@ -3924,6 +3924,12 @@ print()
 print("NFIP policies in force")
 import build_nfip_policies as _bnp                                     # noqa: E402
 from datetime import date as _npdate                                   # noqa: E402
+import gzip as _npgz                                                   # noqa: E402
+import market as _npmk                                                 # noqa: E402
+# The policies checks read the sentence without the ACS store until the share's own checks below.
+_npmk_acs0 = _npmk.ACS_PATH
+_npmk.ACS_PATH = os.path.join(tempfile.mkdtemp(), "acs.json.gz")
+_npmk.reload()
 _npt, _npn = _bnp.tally([["482013110001", "AE", 1], ["482013110002", "X", 4], ["482013110003", "V", None],
                          ["", "A", 1], [None, None, None], ["472013110001", "AE", 1]])
 check(_npt == {"48201311000": [3, 5, 2]} and _npn == {"policies": 6, "no_block_group": 3}
@@ -3962,6 +3968,43 @@ check(_fzp.startswith("NFIP claims in this census tract since 1978: 240 (98 sinc
                       "$12.4M paid — OpenFEMA; a tract count over the programme's history, not this parcel's · NFIP "
                       "policies in force in this census tract on 2026-09-09: 412 covering 430 insured units"),
       "the flood zones row gives the tract's policies in force right after its claims: " + _fzp)
+_npacs = os.path.join(tempfile.mkdtemp(), "acs.json.gz")
+with _npgz.open(_npacs, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "counties": {},
+               "tracts": {"48201311000": {"B25003_001": [2000, 80], "B25004_001": [350, 60]},
+                          "48453001100": {"B25003_001": [1900, 70], "B25004_001": [69, 30]},
+                          "48167726101": {"B25003_001": [25, 10], "B25004_001": [5, 4]},
+                          "48113013700": {"B25003_001": [100, 90], "B25004_001": [10, 40]},
+                          "48355006205": {"B25003_001": [2000, 90], "B25004_001": [577, 80]},
+                          "48201311002": {"B25003_001": [900, 50], "B25004_001": [100, 30]},
+                          "48201311003": {"B25003_001": [500, 40], "B25004_001": [-666666666, -222222222]}}}, fh)
+_npmk.ACS_PATH = _npacs
+_npmk.reload()
+_sl._NFIP_POLICIES["tracts"].update({"48355006205": [2418, 4256, 1883], "48201311002": [12, 12, 0], "48201311003": [5, 5, 0]})
+check(_npmk.housing_units("48201311000") == (2350.0, 100.0) and _npmk.housing_units("48201311003") is None
+      and _npmk.housing_units("48999999999") is None and _npmk.housing_units(None) is None,
+      "a tract's housing units are its occupied and vacant units, with the margin of a sum; an annotated estimate gives none")
+_nps = {t: _sl.nfip_policies_clause({"parcel.tract_geoid": t}) for t in _sl._NFIP_POLICIES["tracts"]}
+_npo = " — OpenFEMA; the tract's insured buildings, not this parcel's insurance"
+check(_nps["48201311000"] == ("NFIP policies in force in this census tract on 2026-09-09: 412 covering 430 insured units, 120 "
+                              "of them rated in the Special Flood Hazard Area, about 18 insured units for every 100 of the "
+                              "tract's 2,350 housing units (ACS 2020–2024 5-year)" + _npo)
+      and _nps["48453001100"].endswith(", rated outside the Special Flood Hazard Area, fewer than 1 insured unit for every "
+                                        "100 of the tract's 1,969 housing units (ACS 2020–2024 5-year)" + _npo)
+      and _nps["48201311002"].endswith(", about 1 insured unit for every 100 of the tract's 1,000 housing units (ACS "
+                                        "2020–2024 5-year)" + _npo)
+      and _nps["48355006205"].endswith(", insured units outnumbering the tract's 2,577 housing units (ACS 2020–2024 "
+                                        "5-year)" + _npo)
+      and _nps["48167726101"].endswith(": 3, none of them rated in the Special Flood Hazard Area" + _npo)
+      and _nps["48113013700"].endswith(": 1, rated in the Special Flood Hazard Area" + _npo)
+      and _nps["48201311003"].endswith(": 5, none of them rated in the Special Flood Hazard Area" + _npo),
+      f"the tract's insured units read against its housing units, singular at one and said as outnumbering past them; "
+      f"under 50 housing units, a low-reliability estimate or none adds nothing: {_nps}")
+check("about 18 insured units for every 100 of the tract's 2,350 housing units" in
+      (_sl.floodzones_line({"parcel.tract_geoid": "48201311000"}) or ""),
+      "the flood zones row carries the share with the policies")
+_npmk.ACS_PATH = _npmk_acs0
+_npmk.reload()
 _sl._NFIP = None
 _sl._NFIP_POLICIES = None
 _npst = _sl._nfip_policies()

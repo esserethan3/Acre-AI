@@ -728,6 +728,17 @@ where they differ from the policies, as where a condominium's master policy insu
 never this parcel's insurance. Beside the claims, it shows whether a tract that has flooded is insured now. Take-up
 outside the mapped floodplain is low, so a tract with few policies may still flood.
 
+**Against the tract's housing units (added 2026-11-07).** The sentence also sets the tract's insured units against its
+housing units, occupied and vacant, from the 2020–2024 ACS that the housing market line reads
+(`data/market/acs5_2024_tx.json.gz`). Galveston's 48167726101 reads "about 74 insured units for every 100 of the tract's
+3,014 housing units (ACS 2020–2024 5-year)", Houston's 48201232303 about 14 of 1,994, and Kerr County's 48265960800
+about 3 of 1,969. Of the 6,316 tracts with a policy, 6,294 carry the figure: half are under 1 for every 100, three in
+four under 5, and one in twenty above 24. The other 22 hold fewer than 50 housing units or an estimate of low
+reliability (its margin over 30% of it), and say the policies alone. Insured units count every policy, a business's
+included, so in 8 coastal tracts (6 of them in Nueces County) they outnumber the housing units, and the sentence says so
+in place of a figure. It is the tract's share, never this parcel's insurance; FEMA's own take-up rate, residential
+policies over residential buildings, stays on the community line for the county.
+
 **Hand check.** OpenFEMA's own count for the same day, asked by block group prefix with no effective-date slices, gave
 2,218 in force (2,218 rated in an A or V zone) for Galveston's 48167726101 and 58 (43) for Kerr County's 48265960800,
 as the store holds. Declared in `freshness.yaml` (observed, recheck 45 days). It lies outside `data/water/`, beside the

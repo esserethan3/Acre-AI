@@ -137,6 +137,22 @@ def _rate(num, parts: list) -> tuple[float, float] | None:
     return p, math.sqrt(rad) / den
 
 
+def housing_units(tract) -> tuple[float, float] | None:
+    """(estimate, 90% margin) of the tract's housing units, occupied plus vacant (B25003_001 + B25004_001), from the
+    2020-2024 ACS; the margin is the Census Bureau's approximation for a sum, an annotated margin counting as none.
+    None without the store, the tract, or a published estimate for both."""
+    d = _acs()
+    t = str(tract or "").strip()
+    row = ((d or {}).get("tracts") or {}).get(t) if len(t) == 11 else None
+    if not row:
+        return None
+    occ, vac = row.get("B25003_001"), row.get("B25004_001")
+    if not occ or not vac or not _ok(occ[0]) or not _ok(vac[0]):
+        return None
+    moe = math.sqrt(sum((c[1] if _ok(c[1]) else 0) ** 2 for c in (occ, vac)))
+    return float(occ[0] + vac[0]), moe
+
+
 def acs_for(tract, county) -> dict | None:
     d = _acs()
     if d is None:

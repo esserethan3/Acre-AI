@@ -9521,6 +9521,12 @@ import floodplain_practices as _fpp0                                  # noqa: E4
 _fpp0_path = _fpp0.PATH
 _fpp0.PATH = os.path.join(tempfile.mkdtemp(), "floodplain_practices.json")
 _fpp0.reload()
+# Likewise the flood work FEMA's Hazard Mitigation Assistance funded (hma_mitigation.py), which follows the FMA clause and
+# has its own checks after FMA's.
+import hma_mitigation as _hmm0                                        # noqa: E402
+_hmm0_path = _hmm0.PATH
+_hmm0.PATH = os.path.join(tempfile.mkdtemp(), "hma_mitigation.json")
+_hmm0.reload()
 import build_flood_plan_projects as _bfp                             # noqa: E402
 import flood_plan as _fpl                                            # noqa: E402
 _fpn = {"kerr": "48265", "kendall": "48259", "taylor": "48441", "terry": "48445", "dewitt": "48123"}
@@ -10037,6 +10043,71 @@ if os.path.exists(_fma.PATH):
           and set(_fmm.get("by_type", {})) == set(_bfm.TYPES),
           f"the committed store holds TWDB's FMA projects by county, Harris County's among them ({_fmm.get('projects')} "
           f"projects in {_fmm.get('counties')} counties)")
+
+# ---------------------------------------------------------------- FEMA Hazard Mitigation Assistance: what it funded naming the county, on the flood plan line
+print("hma_mitigation: the flood work FEMA's Hazard Mitigation Assistance funded, per county")
+import build_hma_mitigation as _bhm                                   # noqa: E402
+_hmn = {"kerr": "48265", "harris": "48201", "dewitt": "48123", "fort bend": "48157"}
+check(_bhm.place("Kerr", _hmn) == (["48265"], "county")
+      and _bhm.place("HARRIS COUNTY; FORT BEND COUNTY", _hmn) == (["48157", "48201"], "county")
+      and _bhm.place("Statewide; Kerr", _hmn) == (["48265"], "county") and _bhm.place("Statewide", _hmn) == ([], "statewide")
+      and _bhm.place("TEXAS", _hmn) == ([], "statewide") and _bhm.place("Harris; Riverside", _hmn) == ([], "unplaced")
+      and _bhm.place("De Witt", _hmn) == (["48123"], "county") and _bhm.place(None, _hmn) == ([], "none"),
+      "benefiting counties split on semicolons, drop 'County' and read De Witt; Statewide and Texas name no county, and a "
+      "list naming a county outside Texas is not placed")
+
+
+def _hmr(fy, status, counties, act, b, ob):
+    return {"fiscalYear": fy, "status": status, "benefitingCounties": counties, "primaryActivity": act,
+            "numberBuildingLocations": b, "totalObligatedAmount": ob}
+
+
+_hmc, _hmk = _bhm.tally([_hmr(2001, "Closed", "Kerr", "Acquisition", 12, 1000.0),
+                         _hmr(2017, "Approved", "Kerr; Harris", "Acquisition", 3, 500.0),
+                         _hmr(2019, "Pending", "Kerr", "Elevation", 5, 0),
+                         _hmr(2020, "Obligated", "Harris; Riverside", "Elevation", 9, 90.0),
+                         _hmr(2021, "Closed", "Kerr", "Generator", 1, 5.0),
+                         _hmr(2022, "Closeout Initiated", "Harris", "Flood control", None, 2500000.0)], _hmn)
+check(_hmc == {"48201": {"acquisition": [1, 0, 3, 500.0, 2017, 2017], "flood_control": [1, 1, 0, 2500000.0, 2022, 2022]},
+               "48265": {"acquisition": [2, 1, 15, 1500.0, 2001, 2017]}}
+      and _hmk["flood_work"] == 5 and _hmk["placed_by_county"] == {"county": 4, "statewide": 0, "unplaced": 1, "none": 0}
+      and _hmk["funded"] == {"acquisition": 2, "elevation": 1, "floodproofing": 0, "flood_control": 1}
+      and _hmk["funded_placed_by_county"] == {"county": 3, "statewide": 0, "unplaced": 1, "none": 0},
+      f"funded flood work counts in each county it names, completed once closed or closing out; a pending one, another "
+      f"activity and an unplaced one count in none ({_hmc}, {_hmk})")
+_HMT = tempfile.mkdtemp()
+with open(os.path.join(_HMT, "hma_mitigation.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"source_as_of": "2026-11-06"}, "columns": _bhm.COLUMNS,
+               "activities": list(_bhm.ACTIVITIES.values()),
+               "counties": {"48265": {"acquisition": [2, 1, 15, 1500000.0, 2001, 2017],
+                                      "elevation": [1, 0, 1, 200000.0, 2019, 2019]},
+                            "48201": {"flood_control": [3, 3, 0, 25000000.0, 2005, 2022]}}}, fh)
+_hmm0.PATH = os.path.join(_HMT, "hma_mitigation.json")
+_hmm0.reload()
+_hm1 = _hmm0.clause("Kerr")
+check(_hm1 == ("FEMA's Hazard Mitigation Assistance (OpenFEMA's subapplications, as of 2026-11-06) has funded, naming Kerr "
+               "County since FY2001, 2 buyouts (15 building locations, 1 completed) and 1 elevation (1 building location), "
+               "$1.7M federal obligated — grants a city, county or district applied for across FEMA's mitigation programs, "
+               "counted where they name the county (one naming several counts in each), never a finding about the parcel; a "
+               "bought-out property's land stays open space for good (44 CFR 80.19)"),
+      f"a county's funded buyouts with their building locations and how many are done, its elevations, the money, and "
+      f"what a buyout leaves: {_hm1}")
+check("naming Harris County since FY2005, 3 flood control projects, $25.0M federal obligated — " in _hmm0.clause("Harris")
+      and "44 CFR" not in _hmm0.clause("Harris") and _hmm0.clause("Loving") == "" and _hmm0.clause(None) == "",
+      "  flood control alone carries no buyout caveat; a county with none, or no county, adds nothing")
+_hmfp = _slg.LINES["flood_plan"]({"parcel.county": "Kerr"})
+check(_hmfp.endswith("; " + _hm1) and "Hazard Mitigation Assistance" not in _slg.LINES["flood_plan"]({"parcel.county": "Loving"}),
+      "the flood plan line carries the clause after the FMA projects', and nothing where the county has none")
+_hmm0.PATH = _hmm0_path
+_hmm0.reload()
+if os.path.exists(_hmm0.PATH):
+    _hmmm = _hmm0.meta()
+    _hmh = _hmm0.county("Harris")
+    check(((_hmmm.get("counts") or {}).get("subapplications") or 0) >= _bhm.FLOOR
+          and (_hmh.get("acquisition") or {}).get("funded", 0) > 0 and "since FY" in _hmm0.clause("Harris")
+          and bool(_hmmm.get("retrieved")),
+          f"the committed store reads, Harris County's buyouts among it ({(_hmmm.get('counts') or {}).get('counties')} "
+          f"counties)")
 
 # ---------------------------------------------------------------- floodplain management practices (2023 regional flood plans): on the flood plan line
 print("floodplain_practices: the planning groups' entries for each county and city, NFIP set beside FEMA's book")

@@ -804,6 +804,48 @@ money and statuses and the largest. In Guadalupe County it reads: "FEMA's Flood 
 adds nothing. The store is declared in `freshness.yaml` (rechecked every 180 days), counted in the county coverage and in
 the gap inventory.
 
+## FEMA Hazard Mitigation Assistance — the flood work it funded naming the county, on the same line (added 2026-11-07)
+
+`build_hma_mitigation.py` reads OpenFEMA's `HmaSubapplications` v2 into `data/water/hma_mitigation.json`: every
+subapplication a Texas city, county, district or state agency filed (4,515, as of 2026-11-06). FEMA's Hazard Mitigation
+Assistance covers the Hazard Mitigation Grant Program after a disaster, Flood Mitigation Assistance, Pre-Disaster
+Mitigation, BRIC and the programs before them. Four flood activities are counted per county: acquisition (a buyout),
+elevation, floodproofing and flood control. A subapplication counts as funded once FEMA approved, obligated or awarded
+it or the subrecipient accepted the subaward: 710 of the 1,416 flood ones. It counts as completed once it is closed or
+its closeout has begun. Only the fiscal year, status, activity, benefiting counties, building locations and federal
+dollars obligated are read; nothing about the subapplicant, the owners or the addresses.
+
+| Activity | Funded | Completed | Building locations | Federal obligated | Fiscal years |
+|---|---|---|---|---|---|
+| Buyouts | 254 | 212 | 7,848 | $686.1M | 1997–2023 |
+| Elevations | 69 | 29 | 1,624 | $254.0M | 2003–2023 |
+| Floodproofing | 41 | 39 | 30 | $11.2M | 2001–2020 |
+| Flood control | 346 | 266 | 137 | $666.4M | 1999–2026 |
+
+**The counties.** FEMA lists a subapplication's benefiting counties as free text, separated by semicolons. A list naming
+only Texas counties counts in each county it names. "Statewide" and "Texas" name no county. A list that also names a
+county outside Texas is not placed at all, since its Texas names cannot be trusted either: Riverside, Chickasaw and
+Snohomish all appear on Texas subapplications. Of the 710 funded, 649 are placed in 82 counties, 51 are not placed, 5
+are statewide and 5 name no county. In Harris County, 7 funded buyouts are not placed because their lists also name
+Chickasaw, La Porte or Los Angeles; they hold 165 building locations. For FEMA's older systems (eGrants, NEMIS) a
+building location may be vacant land.
+
+**The line.** The flood plan line adds, after the FMA projects, the county's funded flood work. For Galveston County:
+"FEMA's Hazard Mitigation Assistance (OpenFEMA's subapplications, as of 2026-11-06) has funded, naming Galveston County
+since FY2008, 6 buyouts (641 building locations, all completed), 11 elevations (437 building locations), 3 floodproofing
+projects and 8 flood control projects, $152.9M federal obligated — grants a city, county or district applied for across
+FEMA's mitigation programs, counted where they name the county (one naming several counts in each), never a finding
+about the parcel; a bought-out property's land stays open space for good (44 CFR 80.19)". A bought-out property's land
+is kept as open space for good, so a buyout near a parcel is land that will not be built on. Where FEMA funded none
+naming the county, the line adds nothing. FMA is one of the programs counted here, so a funded FMA project can appear in
+both clauses.
+
+**Hand check.** OpenFEMA's own query for Texas acquisitions whose benefiting counties contain "Harris" or "HARRIS" (its
+filter is case-sensitive) returned 79 funded. Of those, 70 place in Harris County under the rule, with 4,391 building
+locations, as the store holds. The other 9 are two Harrison County subapplications and the 7 lists naming a county
+outside Texas. Declared in `freshness.yaml` (observed, recheck 90 days), counted in the county coverage
+(`hma_mitigation`) and in the gap inventory.
+
 ## Floodplain management practices (2023 regional flood plans) — on the same line (added 2026-11-06)
 
 `build_floodplain_practices.py` reads the 2023 regional flood plans' Existing Floodplain Management Practices table from

@@ -20928,15 +20928,38 @@ check("GCD" in _types and any("Subsidence" in e for e in _types["GCD"]["examples
 check(_types["MUD"]["name_agrees"] is not None and 0.8 < _types["MUD"]["name_agrees"] <= 1.0,
       f"name agreement is measured, not assumed ({_types['MUD']['name_agrees']})")
 # TCEQ's own renderer groups MD with MMD; that grouping is applied and attributed.
+# Each code's name is the one TCEQ's own viewer gives it, read from the viewer's service, never typed here.
+_wtn = _wdm.get("type_names") or {}
+check(_wtn.get("source", "").endswith("/iwud/WaterDistricts_PRD/MapServer") and _wtn.get("named"),
+      f"the type names come from the Water Districts Viewer's own service ({len(_wtn.get('named') or [])} named)")
+check(_types["MUD"].get("tceq_name") == "Municipal Utility District"
+      and _types["RD"].get("tceq_name") == "Regional District",
+      "  MUD is TCEQ's Municipal Utility District and RD its Regional District, not a reclamation district")
+check(all(_types[c].get("tceq_name") is None for c in ("NYD", "GCD", "MD") if c in _types)
+      and {"NYD", "GCD"} <= set(_wtn.get("not_drawn") or []),
+      "  and a code the viewer does not draw (NYD, GCD, MD) carries no name rather than a guessed one")
+check(set(_wtn.get("named") or []) == {c for c, e in _types.items() if e.get("tceq_name")},
+      "  the codes listed as named are exactly the ones that carry a name")
+import build_districts as _bdis                                      # noqa: E402
+check({_l for _l, _k in _bdis.LAYERS.values()}
+      == {e["tceq_name"] for e in _types.values() if e.get("tceq_name")} | set(_wtn.get("sublayers_drawing_nothing") or []),
+      "  and they are the names build_districts.py gives the same service's sublayers by hand, the empty one included")
+check(not any("RD's" in _l for _l in _wdm["limitations"])
+      and any("none is guessed" in _l for _l in _wdm["limitations"]),
+      "  the limitations no longer call RD's two regional water authorities an error")
+check(any(f"{254 - _wdm['counties_with_a_district']} of the 254 counties have no district" in _l
+          for _l in _wdm["limitations"]),
+      "  and the count of counties without a district is the store's own (254 less those with one)")
 check(_types.get("MD", {}).get("render_group") == "MMD/MD",
       "MD is grouped with MMD because TCEQ's own renderer does")
-# No expansion is invented for codes TCEQ never expands. District NAMES do
+# No expansion is invented: a code's only name is the one TCEQ's own viewer
+# gives it (tceq_name, read from the viewer's service). District NAMES do
 # legitimately spell the type out ("... Municipal Utility District ..."), so
 # the check is on the code legend, which is where an invented expansion would
 # actually mislead — not on names TCEQ itself wrote.
 for _code, _entry in _types.items():
-    check(set(_entry) <= {"features", "render_group", "name_agrees", "examples"},
-          f"type code {_code} carries only counts and evidence, no invented expansion")
+    check(set(_entry) <= {"features", "render_group", "tceq_name", "name_agrees", "examples"},
+          f"type code {_code} carries only counts, evidence and TCEQ's own name, no invented expansion")
     check(not isinstance(_entry.get("render_group"), str) or " District" not in _entry["render_group"],
           f"  and its render group stays a code ({_entry.get('render_group')!r})")
 
@@ -24361,6 +24384,14 @@ check("municipal utility district" in _wtrav,
       "  and names the types in words, not in the state's abbreviations")
 check("AUTHORITY, not a connection" in _wtrav and "not a service commitment" in _wtrav,
       "  and says a district boundary is an authority, never a commitment to serve this tract")
+_wcald = _wi.districts_clause("Caldwell")
+check("navigation district" not in _wcald and "1 district TCEQ codes NYD" in _wcald,
+      "  Caldwell County MUD 8, coded NYD, is not called a navigation district: TCEQ's viewer names no NYD")
+check(_wi.type_phrase("RD", 2) == "2 regional districts" and _wi.type_phrase("RA", 3) == "3 river authorities"
+      and _wi.type_phrase("WCID", 1) == "1 water control and improvement district"
+      and _wi.type_phrase("OTH", 16) == "16 other districts" and _wi.type_phrase("MMD/MD", 2) ==
+      "2 municipal management districts",
+      "  types are named as TCEQ's viewer names them, in running text, plurals included")
 check(_wi.districts_clause("Nowhere") == "" and _wi.districts_clause(None) == "",
       "  a county with no districts adds nothing rather than asserting none exist")
 

@@ -53,16 +53,33 @@ DISTRICTS = os.path.join(WATER, "water_districts.json")
 PUC = os.path.join(WATER, "puc_water_utilities.json")
 DESAL = os.path.join(WATER, "desal_plants.json")
 
-# A district type's plain name. The abbreviations are the state's own.
-TYPE_NAMES = {
-    "MUD": "municipal utility district", "WCID": "water control and improvement district",
-    "FWSD": "fresh water supply district", "SUD": "special utility district",
-    "WSC": "water supply corporation", "ID": "irrigation district", "RA": "river authority",
-    "GCD": "groundwater conservation district", "UWCD": "underground water conservation district",
-    "MMD/MD": "municipal management district", "DD": "drainage district", "LID": "levee improvement district",
-    "WID": "water improvement district", "ND": "navigation district", "NYD": "navigation district",
-    "RD": "reclamation district", "SWCD": "soil and water conservation district", "OTH": "other district",
-}
+# A district type's name in running text is the name TCEQ's own Water Districts Viewer gives its code, as the store
+# records it (meta.type_codes[code].tceq_name), in lower case with "&" as "and". A type the viewer does not draw has
+# no name, and the clause gives its code instead of a guess: until 2026-11-07 a hand list here guessed NYD to be a
+# navigation district, though its one member is Caldwell County MUD 8, and RD a reclamation district, where TCEQ's
+# viewer says Regional District. TCEQ names OTH "Other", said "other district" so the count reads as districts.
+def type_name(group) -> str | None:
+    """The running-text name of a type group (a code, or MMD/MD, TCEQ's renderer's group), or None."""
+    codes = ((_districts().get("meta") or {}).get("type_codes") or {})
+    names = {e.get("tceq_name") for c, e in codes.items()
+             if (e.get("render_group") or c) == group and e.get("tceq_name")}
+    if len(names) != 1:
+        return None
+    name = " ".join(names.pop().replace("&", "and").split()).lower()
+    return "other district" if name == "other" else name
+
+
+def _plural(name: str, n: int) -> str:
+    if n == 1:
+        return name
+    return name[:-1] + "ies" if name.endswith("y") and name[-2:-1] not in "aeiou" else name + "s"
+
+
+def type_phrase(group, n: int) -> str:
+    """'3 river authorities', '16 municipal utility districts', or '1 district TCEQ codes NYD' for a type TCEQ's
+    viewer does not draw."""
+    name = type_name(group)
+    return f"{n:,} {_plural(name, n)}" if name else f"{n:,} {_plural('district', n)} TCEQ codes {group}"
 # Conductivity bands, in feet per day, as orders of magnitude rather than
 # thresholds anybody must meet. A well's actual yield depends on thickness,
 # completion and the water that is there; this says what kind of rock it is.
@@ -175,7 +192,7 @@ def districts_clause(county) -> str:
     total, active = int(d["districts"]), int(d.get("active") or 0)
     kinds = d.get("by_type") or {}
     top = sorted(kinds.items(), key=lambda kv: -kv[1])[:3]
-    named = "; ".join(f"{n} {TYPE_NAMES.get(t, t)}{'s' if n != 1 else ''}" for t, n in top)
+    named = "; ".join(type_phrase(t, n) for t, n in top)
     s = (f" {_county(county)} County holds {total:,} state-registered water district{'s' if total != 1 else ''}, "
          f"{active:,} of them active")
     if named:

@@ -31,6 +31,7 @@
    "MUD":{
     "features":1939,
     "render_group":"MUD",
+    "tceq_name":"Municipal Utility District",
     "name_agrees":0.932,
     "examples":[
      "Las Lomas MUD 3",
@@ -41,6 +42,7 @@
    "WCID":{
     "features":251,
     "render_group":"WCID",
+    "tceq_name":"Water Control & Improvement District",
     "name_agrees":0.793,
     "examples":[
      "Clear Creek Watershed Authority",
@@ -51,6 +53,7 @@
    "MMD":{
     "features":203,
     "render_group":"MMD/MD",
+    "tceq_name":"Municipal Management District",
     "name_agrees":0.616,
     "examples":[
      "Spring Branch Management District",
@@ -61,6 +64,7 @@
    "FWSD":{
     "features":84,
     "render_group":"FWSD",
+    "tceq_name":"Fresh Water Supply District",
     "name_agrees":0.869,
     "examples":[
      "Panola County FWSD 1",
@@ -71,6 +75,7 @@
    "SUD":{
     "features":83,
     "render_group":"SUD",
+    "tceq_name":"Special Utility District",
     "name_agrees":0.976,
     "examples":[
      "County Line SUD",
@@ -81,6 +86,7 @@
    "OTH":{
     "features":74,
     "render_group":"OTH",
+    "tceq_name":"Other",
     "name_agrees":null,
     "examples":[
      "Palo Duro River Authority",
@@ -91,6 +97,7 @@
    "DD":{
     "features":45,
     "render_group":"DD",
+    "tceq_name":"Drainage District",
     "name_agrees":1.0,
     "examples":[
      "Victoria County Drainage District 3",
@@ -101,6 +108,7 @@
    "WID":{
     "features":37,
     "render_group":"WID",
+    "tceq_name":"Water Improvement District",
     "name_agrees":0.73,
     "examples":[
      "Loving County Water Improvement District 1",
@@ -111,6 +119,7 @@
    "LID":{
     "features":35,
     "render_group":"LID",
+    "tceq_name":"Levee Improvement District",
     "name_agrees":0.829,
     "examples":[
      "Kaufman County LID 1",
@@ -121,6 +130,7 @@
    "RA":{
     "features":29,
     "render_group":"RA",
+    "tceq_name":"River Authority",
     "name_agrees":0.586,
     "examples":[
      "North Harris County Regional Water Authority",
@@ -131,6 +141,7 @@
    "ID":{
     "features":29,
     "render_group":"ID",
+    "tceq_name":"Irrigation District",
     "name_agrees":0.759,
     "examples":[
      "Delta Lake Irrigation District",
@@ -141,6 +152,7 @@
    "ND":{
     "features":23,
     "render_group":"ND",
+    "tceq_name":"Navigation District",
     "name_agrees":0.783,
     "examples":[
      "Galveston County Navigation District 1",
@@ -151,6 +163,7 @@
    "RD":{
     "features":2,
     "render_group":"RD",
+    "tceq_name":"Regional District",
     "name_agrees":null,
     "examples":[
      "Central Harris County Regional Water Authority",
@@ -160,6 +173,7 @@
    "SWCD":{
     "features":1,
     "render_group":"SWCD",
+    "tceq_name":"Soil & Water Conservation District",
     "name_agrees":null,
     "examples":[
      "Commerce Water District"
@@ -168,6 +182,7 @@
    "GCD":{
     "features":1,
     "render_group":"GCD",
+    "tceq_name":null,
     "name_agrees":null,
     "examples":[
      "Harris Galveston Subsidence District"
@@ -176,6 +191,7 @@
    "MD":{
     "features":1,
     "render_group":"MMD/MD",
+    "tceq_name":null,
     "name_agrees":null,
     "examples":[
      "Prairie Ridge MMD 1B"
@@ -184,11 +200,41 @@
    "NYD":{
     "features":1,
     "render_group":"NYD",
+    "tceq_name":null,
     "name_agrees":null,
     "examples":[
      "Caldwell County MUD 8"
     ]
    }
+  },
+  "type_names":{
+   "source":"https://gisweb.tceq.texas.gov/arcgis/rest/services/iwud/WaterDistricts_PRD/MapServer",
+   "web_map":"https://www.arcgis.com/home/item.html?id=21f5cc507d584ca6bb6b0adb9971f3cf",
+   "how":"TCEQ's Water Districts Viewer draws each type as a sublayer of its own map service, named in words; a code takes the name of the one sublayer that draws it",
+   "named":[
+    "DD",
+    "FWSD",
+    "ID",
+    "LID",
+    "MMD",
+    "MUD",
+    "ND",
+    "OTH",
+    "RA",
+    "RD",
+    "SUD",
+    "SWCD",
+    "WCID",
+    "WID"
+   ],
+   "not_drawn":[
+    "GCD",
+    "MD",
+    "NYD"
+   ],
+   "sublayers_drawing_nothing":[
+    "Storm Water Control District"
+   ]
   },
   "geometry":"not acquired in this pass \u2014 attributes only. The registry answers which districts exist and where TCEQ records them; deciding whether a PARCEL falls inside one needs the polygons, which is a separate and much larger acquisition",
   "identifier":"TCEQ DISTRICT_ID. Districts are keyed by it and never matched by name. It is unique per DISTRICT but not per FEATURE: the layer repeats some districts and splits others, so each district carries a feature count",
@@ -196,10 +242,10 @@
    "A district boundary is not a service commitment, and nothing here says a district will serve a site or has water to sell.",
    "No capacity figure of any kind is in this store. Permitted capacity, installed capacity, actual production, committed demand and available headroom are five different quantities and none of them is here.",
    "COUNTY is the single county TCEQ recorded on the feature; districts cross county lines and this is not a statement of full extent.",
-   "TCEQ publishes no expansion of the type abbreviations \u2014 the service legend labels each code with the code \u2014 so none is stored. MUD is recorded as MUD.",
-   "The type codes contain evident errors which are NOT corrected here: NYD's only member is named MUD 8, GCD's only member is a subsidence district, and both of RD's are named Water Authority. Each keeps the code the source gave it.",
+   "A type code's name is the one TCEQ's own Water Districts Viewer gives it (meta.type_names); this layer's legend labels each code with the code. A code the viewer does not draw has no name, and none is guessed.",
+   "The type codes contain evident errors which are NOT corrected here: NYD's only member is named MUD 8 and GCD's only member is a subsidence district, and the viewer draws neither code. Each keeps the code the source gave it.",
    "Acreage is the layer's COGO_ACRES boundary computation, not a service or developable area. Where a district's features disagree, every distinct value is kept and none is chosen.",
-   "68 of the 254 counties have no district in this layer. That is an answer \u2014 most of rural Texas has no special-purpose water district \u2014 not missing data."
+   "75 of the 254 counties have no district in this layer. That is an answer \u2014 most of rural Texas has no special-purpose water district \u2014 not missing data."
   ]
  },
  "districts":{

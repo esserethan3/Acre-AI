@@ -1156,6 +1156,45 @@ risk block, in the lead export and in the map popup. The store is declared in `f
 days) and in the gap inventory as a MEASURE, and counted in the county coverage by each station's position. No score
 reads it.
 
+## NOAA's storm surge risk maps — the area around the parcel, Category 1 to 5 (added 2026-11-07)
+
+`build_storm_surge.py` reads the National Hurricane Center's National Storm Surge Risk Maps, version 4 (Texas to Maine,
+reprocessed in June 2026), into `data/water/storm_surge.json.gz`:
+- **What NHC maps.** For each hurricane category, the Maximum of MEOWs (MOM): in each SLOSH model cell, the highest water
+  of tens of thousands of hypothetical hurricanes of that category (varying forward speed, radius of maximum winds,
+  landfall and direction), from a high tide initial water level. NHC merges the basins into one surface, subtracts the
+  ground (NOAA OCM's coastal DEMs, else USGS 3DEP, at about 10 m) and bins the depth in whole feet: class 1 is 0 to 1 ft,
+  21 is more than 20 ft, and 99 marks leveed areas NHC does not assess. Water bodies and dry ground are no data.
+- **What is kept.** The Texas window summed into cells of 7.5 arc-seconds (about 230 m by 200 m): per cell and category,
+  the share flooded, and flooded more than 3, 6 and 9 ft deep (the steps of NHC's Potential Storm Surge Flooding Map,
+  beside 1 ft); and the leveed share, the same at every category (checked). Only the five category GeoTIFFs and their
+  metadata are read from NHC's 1.65 GB archive, by byte range, each held to the archive's size and CRC-32. A class outside
+  1 to 21 and 99, or mapped ground on the window's west, north or south edge, stops the build.
+- **What it holds.** Of the cells whose centre lies in a Texas county, 145,840 hold flooded ground at Category 1 and
+  428,727 at Category 5, in 23 counties: the most in Brazoria (47,419 at Category 5), Jefferson (44,448) and Kenedy
+  (41,991). Fort Bend, Jasper and Newton have flooded ground only from Category 3. The 8,748 leveed cells lie in Brazoria
+  (Freeport), Galveston (Texas City), Jefferson (Port Arthur) and Matagorda counties.
+- **Checked by hand.** At Galveston Island, Baytown, downtown Corpus Christi, Beaumont and Rockport, the store's shares
+  within 1 km were set against the raw 10 m pixels within 1 km, category by category: within 1.8 points everywhere (at
+  Baytown in a Category 3, raw 48.7%, 30.4%, 19.2% and 13.1%; the store 49.0%, 31.4%, 19.8% and 13.4%). The differences
+  are the cells' edge on the 1 km circle.
+
+**The line.** The `storm_surge` line takes the cells whose centres lie within the parcel's reach of the centroid (1 km,
+or half the diagonal of a square of its acreage where that is more). For each category it gives the share of that area
+NHC maps as flooded ground, and as flooded more than 3, 6 and 9 ft deep, and then the share inside a levee system NHC does
+not assess. With nothing flooded within the reach, it gives the nearest flooded ground within 10 km and the lowest
+category there; farther than that it says nothing. At 29.30° N, 94.80° W, on Galveston Island, it reads "Category 1,
+59%, 14%, under 1%, 0%; Category 2, 99%, 69%, 27%, under 1%; Category 3, over 99%, 99%, 99%, 58%" and so on. In downtown
+Houston (29.76° N, 95.37° W) 1% of the area within 1 km is flooded in a Category 1 and 13% in a Category 5, all of it
+along Buffalo Bayou. Inside Texas City's levee the whole area within 1 km is leveed ground NHC does not assess.
+
+**Its limits.** It never reads one pixel. NHC gives the maps "for general education/awareness of the storm surge hazard
+at a city/community level (not for a parcel level or grid cell assessment)", showing "the scale of potential flooding,
+not the exact location". A MOM is the near worst case for its category, the highest water of thousands of modeled
+storms, not one storm and not a probability. The maps are not the evacuation zones, they do not account for erosion,
+subsidence, sea-level change or future construction, and surge can reach beyond the SLOSH grids. Open water counts in
+the area but is never mapped as flooded ground. No score reads it.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

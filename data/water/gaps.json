@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-07",
-  "datasets": 153,
+  "datasets": 154,
   "by_state": {
    "NOT_APPLICABLE": 61,
-   "MEASURE": 49,
+   "MEASURE": 50,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 159,
+  "stores_on_disk": 160,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1177,6 +1177,25 @@
    "rendered_by": [
     "sitelines.py",
     "tidestations.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "storm_surge",
+   "label": "NOAA storm surge risk map cells with flooded ground at some category (NHC SLOSH MOMs, v4)",
+   "store": "storm_surge.json.gz",
+   "counties": 23,
+   "records": 428736,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "NOAA's storm surge risk maps (NHC, version 4) map flooded ground at some hurricane category in 23 counties: 428,736 of the 7.5 arc-second cells whose centre lies in a Texas county, the most in Brazoria (47,419 at Category 5), Jefferson (44,448) and Kenedy (41,991); Fort Bend, Jasper and Newton only from Category 3. The count is the finding: surge reaches the coastal counties and the river valleys behind them, and an inland county has none to map. Leveed ground NHC does not assess lies in Brazoria, Galveston, Jefferson and Matagorda",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "stormsurge.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

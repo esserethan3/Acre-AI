@@ -49,6 +49,7 @@ import springs                                                             # noq
 import designstorm                                                          # noqa: E402
 import floodstages                                                          # noqa: E402
 import tidestations                                                         # noqa: E402
+import stormsurge                                                           # noqa: E402
 import disposal                                                             # noqa: E402
 import capturezones
 import watershedplans
@@ -4002,6 +4003,20 @@ def tide_station_line(r: dict) -> str | None:
     return tidestations.clause(lat, lon) or None
 
 
+def storm_surge_line(r: dict) -> str | None:
+    """NOAA's storm surge risk maps around the parcel (stormsurge.py over data/water/storm_surge.json.gz, from the
+    National Hurricane Center's SLOSH MOMs, version 4; read at render time from location.lat, location.lon and
+    parcel.gross_acres): for each hurricane category, the share of the area within the parcel's reach of the centroid
+    (1 km at least) that NHC maps as flooded ground, and as flooded more than 3, 6 and 9 ft deep, and the share inside a
+    levee system NHC does not assess; with nothing flooded within the reach, the nearest flooded ground within 10 km.
+    An area's reading, never a pixel's: NHC gives the maps for awareness at a community level, not a parcel's
+    assessment, and they are not the evacuation zones. Silent farther than 10 km from any flooded ground."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return stormsurge.clause(lat, lon, r.get("parcel.gross_acres")) or None
+
+
 def evacuation_line(r: dict) -> str | None:
     """TxDOT's designated hurricane evacuation routes near the centroid
     (levees.py over data/hazards/evacuation_routes_tx.json.gz, from
@@ -4078,6 +4093,7 @@ LINES = {
     "levees": levees_line,
     "sea_level": sea_level_line,
     "tide_station": tide_station_line,
+    "storm_surge": storm_surge_line,
     "radon": radon_line,
     "geology": geology_line,
     "floodzones": floodzones_line,

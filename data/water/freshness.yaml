@@ -1201,6 +1201,13 @@ stores:
     basis_note: "the three products' fields, units and datums, read on 2026-11-07"
     recheck_days: 180
     builder: "python3 platform/bulk/build_tide_stations.py"
+  storm_surge.json.gz:
+    source: "NOAA National Hurricane Center — National Storm Surge Risk Maps, version 4 (SLOSH MOMs, Category 1 to 5, high tide), the Texas window summed into 7.5 arc-second cells"
+    source_cadence: "NHC updates the maps as new SLOSH grids and elevation data are processed, with no schedule; version 4 was reprocessed in June 2026 (the archive's Last-Modified 2026-06-18)"
+    basis: observed
+    basis_note: "the archive's size and Last-Modified, and each GeoTIFF's CRC-32, grid and classes, read on 2026-11-07"
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_storm_surge.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

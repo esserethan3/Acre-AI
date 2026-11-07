@@ -773,7 +773,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     env = {k: dl[k] for k in ("environment", "air", "habitat", "protected", "historic", "mineral_sites", "wetlands", "wildfire", "landcover") if k in dl}
     fld = {k: dl[k] for k in ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes") if k in dl}
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
-    hz = {k: dl[k] for k in ("severe_weather", "hazard_index", "levees", "sea_level", "tide_station", "radon") if k in dl}
+    hz = {k: dl[k] for k in ("severe_weather", "hazard_index", "levees", "sea_level", "tide_station", "storm_surge", "radon") if k in dl}
     sewer = o.get("sewer_ccn")
 
     def _scored(k):

@@ -3476,7 +3476,12 @@ record cites by hash is on `main`.
 - *2026-11-07, #52:* the pull request took FEMA's Limit of Moderate Wave Action into `main`, with #51's record: one
   commit, `284d6f77`. Its smoke job, tests run 3252 (id 42340240492), passed every step from 04:51 to 04:55 UTC, the
   golden check and Pyright among them. #52 merged with a merge commit, `f77d0239`, at 04:57 UTC, and the session's
-  branch restarted from it. The push that merged it started the full job on `main`, run 3253 (id 42340632270), at 04:57
+  branch restarted from it. The push that merged it ran the full job on `main`, run 3253 (id 42340632270), which passed
+  every suite and Pyright (04:57 to 05:16 UTC).
+- *2026-11-07, #53:* the pull request took NOAA's tide stations into `main`, with #51's main result and #52's record:
+  one commit, `d0bb3ff4`. Its smoke job, tests run 3254 (id 42342905214), passed every step from 05:29 to 05:32 UTC, the
+  golden check and Pyright among them. #53 merged with a merge commit, `f7084f54`, at 05:33 UTC, and the session's
+  branch restarted from it. The push that merged it started the full job on `main`, run 3255 (id 42343210645), at 05:33
   UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)

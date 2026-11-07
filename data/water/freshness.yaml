@@ -1194,6 +1194,13 @@ stores:
     basis_note: "the layer's count and fields, and the zones' fields on the 11 maps that draw a line, read on 2026-11-07"
     recheck_days: 90
     builder: "python3 platform/bulk/build_wave_action.py"
+  tide_stations.json:
+    source: "NOAA CO-OPS Derived Product API — Texas tide stations' relative sea level trends, extreme water levels and high tide flooding days"
+    source_cadence: "a trend runs to its last full year of monthly means (2025-12 at most stations on 2026-11-07), a flooding year is kept once finished; the API states no schedule"
+    basis: observed
+    basis_note: "the three products' fields, units and datums, read on 2026-11-07"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_tide_stations.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

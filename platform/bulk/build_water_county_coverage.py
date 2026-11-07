@@ -156,6 +156,8 @@ DATASETS = (   # key, label, store file, how the county is found
     # FEMA's Limit of Moderate Wave Action on coastal maps (the NFHL's layer 19), by the county holding each line's
     # first vertex.
     ("wave_action", "FEMA Limit of Moderate Wave Action lines (NFHL)", "wave_action.json.gz", "point (each line's first vertex)"),
+    # NOAA's long-term tide stations with a sea level trend (CO-OPS), by the county holding each station.
+    ("tide_stations", "NOAA tide stations with a sea level trend (CO-OPS)", "tide_stations.json", "point (the station)"),
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
@@ -703,6 +705,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     for row in (d or {}).get("lines") or []:
         q = row["paths"][0][0]
         add("wave_action", cs.at(q[1], q[0]), 1)
+    d = _load("tide_stations.json")
+    for st in (d or {}).get("stations") or []:
+        add("tide_stations", cs.at(st["lat"], st["lon"]), 1)
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])

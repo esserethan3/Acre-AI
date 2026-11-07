@@ -48,6 +48,7 @@ import solesource                                                         # noqa
 import waterdistrictmap                                                   # noqa: E402
 import wqpermits                                                          # noqa: E402
 import wqgeneral                                                          # noqa: E402
+import lpst                                                               # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -1817,9 +1818,9 @@ def environment_line(r: dict) -> str | None:
     if t["found"]:
         pst = t["m"]
         pd = _m(pst) if pst < 1600 else f"{pst / MI:,.1f} mi"
-        bits.append(f"registered petroleum storage tank {pd} — {t['is_not']}")
+        bits.append(f"registered petroleum storage tank {pd} — {t['is_not']}; {t['layer']}")
     elif checked is not None:
-        bits.append(t["what"])
+        bits.append(f"{t['what']}; {t['layer']}")
     o = _num(r.get("parcel.outfall_m"))
     if o is not None:
         who = r.get("parcel.outfall_permittee") or "permitted"
@@ -1827,6 +1828,23 @@ def environment_line(r: dict) -> str | None:
     more = envscreen.clause(r)
     return (" · ".join(bits) + " — TCEQ registries, not a Phase I"
             + (f". {more}" if more else "."))
+
+
+def leaking_tanks_line(r: dict) -> str | None:
+    """TCEQ's leaking petroleum storage tank releases within the 2 km the
+    environment pass searches tanks at (lpst.py over TCEQ's LPST list, read at
+    render time from location.lat, location.lon; the county named from
+    parcel.county): how many releases are placed, how many are still open and
+    the nearest of each, with the dates TCEQ gives, and how many of the
+    county's releases no held site places. The list carries no position: a
+    release is placed only where its regulated-entity number matches a held
+    registered tank, permitted or waste site. A release is a case TCEQ opened,
+    not a measurement under the parcel, and a closed case is not a clean site."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    cty = r.get("parcel.county")
+    return lpst.describe(lat, lon, str(cty) if _named(cty) else None)
 
 
 def oil_gas_line(r: dict) -> str | None:
@@ -4448,6 +4466,7 @@ LINES = {
     "aviation": aviation_line,
     "oil_gas": oil_gas_line,
     "environment": environment_line,
+    "leaking_tanks": leaking_tanks_line,
     "enforcement": enforcement_line,
     "zoning": zoning_line,
     "schools": schools_line,

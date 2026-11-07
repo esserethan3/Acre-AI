@@ -27490,9 +27490,21 @@ check(_es.tanks({})["found"] is False and _es.tanks({})["m"] is None,
       "envscreen: an unmeasured tank distance is None, never 0.0")
 
 # What the registry is NOT. A registration is not a release, and the leaking-tank
-# record is a different TCEQ dataset that is not held here.
-check("not a release" in _efar and "LPST" in _efar and "not held here" in _efar,
-      "envscreen: a tank reported nearby says registered-and-active, not leaking")
+# record is a different TCEQ dataset, read on the leaking tanks line.
+check("not a release" in _efar and "LPST" in _efar and "leaking tanks line" in _efar and "not held here" not in _efar,
+      "envscreen: a tank reported nearby says registered-and-active, not leaking, and points to the leaking tanks line")
+# A quarter of the tank layer has no position, so a distance or an absence is among the rest, and the line says so.
+check("gives no position for 4,383 of its 19,405 registered facilities" in _efar
+      and "gives no position for 4,383 of its 19,405 registered facilities" in _none,
+      "envscreen: the tank row says how many registered facilities TCEQ's layer cannot place, found or not")
+_tsl = os.path.join(_REPO, "data", "facilities", "tceq_sites.geojson")
+if os.path.exists(_tsl):
+    with open(_tsl, encoding="utf-8") as _fh:
+        _tsf = [f for f in json.load(_fh)["features"] if (f.get("properties") or {}).get("KIND") == "pst"]
+    _tsz = sum(1 for f in _tsf if not (-107 < f["geometry"]["coordinates"][0] < -93 and 25 < f["geometry"]["coordinates"][1] < 37))
+    check(len(_tsf) == _es.TANK_LAYER["facilities"] and _tsz == _es.TANK_LAYER["without_a_position"],
+          f"envscreen: the tank layer's count and its unplaced facilities are the held layer's ({len(_tsf):,}, {_tsz:,})")
+    del _tsf
 check("geocoded address rather than a surveyed position" in _efar,
       "envscreen: the position caveat rides with every screened parcel")
 check("not a Phase I" in _efar and "absence is not a clean site" in _efar,
@@ -27522,6 +27534,103 @@ check(_es.listed({"parcel.env_site_kind": "some_new_kind"})["is_not"]
       "envscreen: a kind the table does not know still gets a 'this is not', never silence")
 
 check(_es.clause({}) == "", "envscreen: an unscreened parcel adds nothing")
+
+# ---- TCEQ's leaking petroleum storage tank list: a release placed only through a held site ----------------
+print("leaking petroleum storage tanks")
+import build_lpst as _blp                                                   # noqa: E402
+import lpst as _lpt                                                         # noqa: E402
+_lpr = _blp.record({"lpst_id": "100001", "ref_num": "rn100000001", "pst_reg": "0044355; 31431", "county": "TRAVIS",
+                    "reported_date": "2019-05-02T00:00:00.000", "tceq_region": "REGION 11 - AUSTIN",
+                    "site_name": "A PERSON", "site_address": "1 FIXTURE RD", "zip": "78701"}, "2026-11-07")
+check(_lpr == {"lpst": "100001", "rn": "RN100000001", "pst_ids": ["44355", "31431"], "county": "Travis",
+               "reported": "2019-05-02", "closed": None, "open": True, "region": "REGION 11 - AUSTIN",
+               "reported_after_read": False, "closed_before_reported": False, "lat": None, "lon": None,
+               "placed_from": None, "off_county_mi": None}
+      and _blp.record({"lpst_id": "100002", "ref_num": "12345", "reported_date": "2099-01-01",
+                       "closure_date": "2001-01-01"}, "2026-11-07")["rn"] is None
+      and _blp.record({"lpst_id": "100002", "reported_date": "2099-01-01", "closure_date": "2001-01-01"},
+                      "2026-11-07")["reported_after_read"] is True
+      and _blp.record({"lpst_id": "100002", "reported_date": "2009-01-01", "closure_date": "2001-01-01"},
+                      "2026-11-07")["closed_before_reported"] is True,
+      "a release keeps its id, RN, PST ids, county, dates and region, never the site's name, address or ZIP; a report "
+      "after the read and a closure before the report are flagged, not dropped")
+try:
+    _blp.record({"lpst_id": "91001"}, "2026-11-07")
+    check(False, "an LPST id that is not six digits must stop the build")
+except RuntimeError:
+    check(True, "  and an LPST id that is not six digits stops it")
+_lps = {"type": "FeatureCollection", "features": [
+    {"properties": {"KIND": "pst", "ID": "RN100000001"}, "geometry": {"type": "Point", "coordinates": [-97.74, 30.27]}},
+    {"properties": {"KIND": "pst", "ID": "RN100000002"}, "geometry": {"type": "Point", "coordinates": [0.0, 0.0]}},
+    {"properties": {"KIND": "ihw", "ID": "RN100000003"}, "geometry": {"type": "Point", "coordinates": [-97.74, 30.29]}},
+    {"properties": {"KIND": "pst", "ID": "RN100000004"}, "geometry": {"type": "Point", "coordinates": [-97.0, 32.0]}},
+    {"properties": {"KIND": "pst", "ID": "RN100000003"}, "geometry": {"type": "Point", "coordinates": [0.0, 0.0]}}]}
+with open(os.path.join(_wtmp, "lpst_sites.geojson"), "w", encoding="utf-8") as fh:
+    _jw.dump(_lps, fh)
+with open(os.path.join(_wtmp, "lpst_general.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-11-07"}, "permits": [{"permit": "TXG110001", "rn": "RN100000002",
+                                                                "lat": 30.27, "lon": -97.745, "off_county_mi": 0.0}]}, fh)
+with open(os.path.join(_wtmp, "lpst_individual.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-11-07"}, "permits": []}, fh)
+_lprows = [{"lpst_id": "100001", "ref_num": "RN100000001", "county": "TRAVIS", "reported_date": "2019-05-02T00:00:00.000"},
+           {"lpst_id": "100002", "ref_num": "RN100000002", "county": "TRAVIS", "reported_date": "1995-01-10T00:00:00.000",
+            "closure_date": "2001-03-01T00:00:00.000"},
+           {"lpst_id": "100003", "ref_num": "RN100000003", "county": "TRAVIS", "reported_date": "2099-01-01T00:00:00.000"},
+           {"lpst_id": "100004", "ref_num": "RN100000004", "county": "TRAVIS", "reported_date": "2005-06-01T00:00:00.000",
+            "closure_date": "2010-01-01T00:00:00.000"},
+           {"lpst_id": "100005", "ref_num": "RN100000009", "county": "TRAVIS"}]
+_lpkeep = (_blp.SITES, _blp.GENERAL, _blp.INDIVIDUAL, _blp.soda, _blp.MIN_RELEASES)
+_blp.SITES, _blp.GENERAL, _blp.INDIVIDUAL = (os.path.join(_wtmp, "lpst_sites.geojson"), os.path.join(_wtmp, "lpst_general.json"),
+                                             os.path.join(_wtmp, "lpst_individual.json"))
+_blp.MIN_RELEASES = 1
+_blp.soda = lambda ds, params: ([{"n": str(len(_lprows))}] if params.get("$select", "").startswith("count(")
+                                else [dict(r) for r in _lprows])
+_lpst = _blp.build()
+_lpby = {r["lpst"]: r for r in _lpst["releases"]}
+check(_lpst["meta"]["matched_by_source"] == {"pst": 2, "general_permit": 1, "ihw": 1}
+      and _lpby["100002"]["placed_from"] == "general_permit" and _lpby["100003"]["placed_from"] == "ihw"
+      and _lpby["100004"]["off_county_mi"] > 100 and _lpby["100005"]["lat"] is None
+      and _lpst["meta"]["placed"] == 3 and _lpst["meta"]["placed_open"] == 2
+      and _lpst["meta"]["outside_own_county_over_1mi"] == 1 and _lpst["meta"]["reported_after_read"] == 1,
+      "a release is placed by its RN from a registered tank first; a tank TCEQ puts at 0, 0 places nothing, so a "
+      "general permit or a waste site with the same RN does; a match 100 mi outside its own county and an RN no held "
+      "site carries stay unplaced")
+_blp.SITES, _blp.GENERAL, _blp.INDIVIDUAL, _blp.soda, _blp.MIN_RELEASES = _lpkeep
+with open(os.path.join(_wtmp, "lpst_sites.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_lpst, fh)
+_lpt_path = _lpt.PATH; _lpt.PATH = os.path.join(_wtmp, "lpst_sites.json"); _lpt.reload()
+_lpl = _slww.LINES["leaking_tanks"]({"location.lat": 30.27, "location.lon": -97.75, "parcel.county": "Travis"})
+check(_lpl.startswith("leaking petroleum storage tanks: TCEQ's leaking petroleum storage tank list (read "
+                      f"{_lpst['meta']['retrieved']}) places 2 reported releases within 2 km of the centroid in Travis "
+                      "County, 1 still open, 962 m away (LPST 100001, reported 2019-05-02); the nearest, 481 m away, is "
+                      "LPST 100002, reported 1995-01-10 and closed 2001-03-01; Travis County has 5 releases on the list "
+                      "(3 open), 2 of them (1 open) at sites no held layer places, which are counted, never measured "
+                      "from — a release is a case TCEQ opened on a reported leak, not a measurement under this parcel")
+      and "LPST 100003" not in _lpl and "LPST 100004" not in _lpl,
+      f"the leaking tanks line names the nearest open release and the nearest of all with TCEQ's dates, and counts the "
+      f"county's releases no held site places: {_lpl[:300]}")
+_lpe = _slww.LINES["leaking_tanks"]({"location.lat": 31.0, "location.lon": -101.0, "parcel.county": "Reagan"})
+check(_lpe.startswith("leaking petroleum storage tanks: TCEQ's leaking petroleum storage tank list (read "
+                      f"{_lpst['meta']['retrieved']}) places no reported release within 2 km of the centroid in Reagan "
+                      "County — ")
+      and _slww.LINES["leaking_tanks"]({}) is None
+      and _lpt._when(_lpby["100003"]) == "reported 2099-01-01 as the list gives it, a date after the read"
+      and _lpt._when(_lpby["100005"]) == "reported on no date the list gives",
+      f"  with none near it says so, without a position it is silent, and a report dated after the read is given as the "
+      f"list gives it: {_lpe[:200]}")
+_lpt.PATH = _lpt_path; _lpt.reload()
+if os.path.exists(_lpt_path):
+    _lpm = _lpt.meta()
+    _lpall = json.load(open(_lpt_path, encoding="utf-8"))["releases"]
+    check(_lpm.get("releases") == len(_lpall) >= 25000 and len({r["lpst"] for r in _lpall}) == len(_lpall)
+          and all(_blp._ID.match(r["lpst"]) for r in _lpall)
+          and sum(_lpm.get("matched_by_source", {}).values()) == _lpm.get("matched_a_held_site")
+          and _lpm.get("placed", 0) + _lpm.get("outside_own_county_over_1mi", 0) + _lpm.get("county_not_held", 0)
+          == _lpm.get("matched_a_held_site")
+          and not any(k in r for r in _lpall for k in ("site_name", "site_address", "site_addr_desc", "zip", "city")),
+          f"the committed list holds every release the portal counts ({len(_lpall):,}) once, each placed through a held "
+          f"site, over a mile out or unmatched, and no site name, address or ZIP")
+    del _lpall
 
 # ---- oilgas: twelve stamped fields that no row had ever shown ---------------
 print("oilgas")

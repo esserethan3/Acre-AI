@@ -2367,6 +2367,43 @@ a case is an agency file about a site on a date, not a measurement under
 the parcel, and that inactive means closed or no longer reported, not
 shown clean. No score reads it.
 
+## Leaking petroleum storage tanks (TCEQ LPST list) — reported releases near the parcel
+
+`build_lpst.py` reads TCEQ's own "Leaking Petroleum Storage Tank (LPST) Sites"
+dataset on the Texas Open Data Portal (hedz-nn4q) into `data/water/lpst_sites.json`:
+29,866 releases reported since the 1970s, in all 254 counties, 1,071 of them
+still open on 2026-11-07. Each keeps its LPST id, regulated-entity number, PST
+registration ids, county, the date the release was reported and the date TCEQ
+closed it. The site's name, address, city and ZIP are never requested. A
+release is groundwater evidence of a particular kind: a case TCEQ opened on a
+reported leak, which may or may not have reached groundwater, and a closed case
+is one TCEQ closed, not a finding that the ground is clean.
+
+The list carries no coordinates. A release is placed only where its RN matches
+a held site with a position: TCEQ's registered tank layer first, then the water
+quality general and individual permit stores, then the industrial and solid
+waste sites. 8,570 match. The county test then sets aside 92 that lie more than
+a mile outside the release's own county, leaving 8,478 placed (551 open). The
+tank layer itself has no position for 4,383 of its 19,405 facilities (0, 0 in
+TCEQ's own latitude and longitude), and those place nothing. The other 21,388
+releases are counted in their county, never measured from. The full account,
+with the environment line's matching change, is in
+`platform/docs/environmental-screen.md`.
+
+The `leaking_tanks` line gives, within the 2 km the environment pass searches
+tanks at, how many releases are placed, how many are still open and the nearest
+of each, with TCEQ's dates, and how many of the county's releases no held site
+places. At Marfa, Presidio County, it reads: "places 1 reported release within 2
+km of the centroid in Presidio County, 1 still open, 823 m away (LPST 122252,
+reported 2026-04-06); Presidio County has 16 releases on the list (1 open), 15
+of them (none open) at sites no held layer places, which are counted, never
+measured from — …". LPST 122252 and Austin's open LPST 121887 were read again at
+the portal by id on 2026-11-07, with the RN, county and reported date the store
+holds, and each sits at its own registered tank facility in that county. One
+release carries a reported date after the read (2027-07-05), and 87 were closed
+before the date they were reported; both are kept as the list gives them and
+counted. Nothing scores it.
+
 ## Brackish groundwater evidence (TWDB BRACS database) — salinity records at wells
 
 `build_bracs.py` reads TWDB's public BRACS database — an Access file,

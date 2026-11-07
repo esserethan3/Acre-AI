@@ -285,6 +285,20 @@ datasets:
   wq_general_cafo:       {state: NOT_APPLICABLE, why: "a feeding operation holds coverage where one operates: 484 under the general permit on 2026-11-07, in 92 counties, most of them in the Panhandle and Erath County; the 50 TCEQ permits individually are in wq_permits and the general permits line names both"}
   wq_general_concrete:   {state: NOT_APPLICABLE, why: "a concrete production facility holds coverage where one operates: 1,035 on 2026-11-07, in 177 counties"}
   wq_general_unplaced:   {state: MEASURE, why: "954 of the 15,800 authorizations on 2026-11-07 (841 of them industrial stormwater sites) lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
+  lpst_releases:         {state: NOT_APPLICABLE, why: "a release is on TCEQ's list where one was reported: 29,866 since the 1970s, in all 254 counties by the county each record names"}
+  lpst_open:             {state: NOT_APPLICABLE, why: "of the releases reported, these are the cases TCEQ has not closed: 1,071 on 2026-11-07. A county with none open has no open case, which is the finding"}
+  lpst_unplaced:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      TCEQ's list carries no position. A release is placed only where its regulated-entity number matches a held
+      site with one: 8,478 of the 29,866 on 2026-11-07 (551 of the 1,071 open). The other 21,388 have no match, or
+      a match more than a mile outside their own county (92), and TCEQ's tank layer itself gives no position for
+      4,383 of its 19,405 registered facilities. The unplaced are counted in their county and never measured from.
+    next: >
+      Place the rest from a TCEQ source that positions a regulated entity by its RN. The Central Registry files on
+      the portal carry addresses and no coordinates, and the tank layer's own latitude and longitude are 0 where its
+      geometry is; ask TCEQ, through the request queue, for the RN locations its Central Registry holds.
   sso_reported:          {state: NOT_APPLICABLE, why: "a sanitary sewer overflow is reported where one happened; 39 counties reported none, which is the finding"}
   sso_capacity_related:  {state: NOT_APPLICABLE, why: "of the overflows reported, these are the ones TCEQ attributes to capacity"}
   gw_contamination:      {state: NOT_APPLICABLE, why: "a contamination case exists where one was opened; 25 counties have none on TCEQ's list"}

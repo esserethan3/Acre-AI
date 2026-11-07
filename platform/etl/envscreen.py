@@ -42,8 +42,17 @@ is not a clean site. Two entries need more than that:
   A PETROLEUM STORAGE TANK RECORD IS A REGISTRATION, NOT A RELEASE. All 19,405
   tank records in the held layer carry STATUS "ACTIVE" and nothing else — this
   is TCEQ's register of active tanks. The leaking-tank record (LPST) is a
-  different TCEQ dataset and is NOT held here, so a tank reported nearby says a
-  tank is registered there, not that anything has leaked.
+  different TCEQ dataset. Until 2026-11-07 it was not held; it now is
+  (build_lpst.py, lpst.py), placed where a release's regulated-entity number
+  matches a held site, and the leaking_tanks line reads it. So the tank on this
+  line says a tank is registered there, and that line says where a release was
+  reported.
+
+  4,383 OF THE 19,405 TANK FACILITIES HAVE NO POSITION. TCEQ's layer puts them
+  at 0, 0, and its own LAT_D and LONG_D are 0 there too (read 2026-11-07). No
+  distance can find them, so the nearest tank here is the nearest of the 15,022
+  the layer places, and an absence within 2 km is an absence among those. The
+  line says so (TANK_LAYER), and the suite counts the held layer against it.
 
   POSITIONS MAY BE ADDRESSES. The layer carries a horizontal-accuracy field,
   ACC_M, and it is empty on every one of the 19,405 tank records. A tank's point
@@ -65,10 +74,14 @@ RADII = {
     "count_within_m": 1000.0,
 }
 
+# The held tank layer, counted: its facilities, and those TCEQ gives no position (0, 0).
+TANK_LAYER = {"facilities": 19405, "without_a_position": 4383}
+TANK_LAYER_NOTE = (f"TCEQ's tank layer gives no position for {TANK_LAYER['without_a_position']:,} of its "
+                   f"{TANK_LAYER['facilities']:,} registered facilities, which no distance here can find")
+
 REGISTRY_IS_NOT = {
-    "pst": "an ACTIVE REGISTERED tank, not a release — TCEQ's leaking petroleum storage tank (LPST) "
-           "record is a separate dataset and is not held here, so this says a tank is registered "
-           "there, not that anything has leaked",
+    "pst": "an ACTIVE REGISTERED tank, not a release — whether a release was reported is TCEQ's separate "
+           "leaking petroleum storage tank (LPST) list, which the leaking tanks line reads",
     "superfund": "a listed site, not a measurement on this parcel",
     "brownfield": "a site enrolled for assessment, not a finding about this parcel",
     "ihw": "a permitted industrial or hazardous waste facility, not a release",
@@ -112,11 +125,11 @@ def tanks(rec: dict) -> dict:
     if m is None:
         return {"found": False, "m": None, "searched_m": r,
                 "what": f"no registered petroleum storage tank within {r / 1000:g} km",
-                "is_not": REGISTRY_IS_NOT["pst"]}
+                "is_not": REGISTRY_IS_NOT["pst"], "layer": TANK_LAYER_NOTE}
     return {"found": True, "m": m, "searched_m": r,
             "what": (f"nearest registered petroleum storage tank {m:,.0f} m"
                      if m < 1000 else f"nearest registered petroleum storage tank {m / 1000:,.1f} km"),
-            "is_not": REGISTRY_IS_NOT["pst"]}
+            "is_not": REGISTRY_IS_NOT["pst"], "layer": TANK_LAYER_NOTE}
 
 
 def listed(rec: dict) -> dict:

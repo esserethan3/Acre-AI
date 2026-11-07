@@ -3604,8 +3604,15 @@ record cites by hash is on `main`.
   line, naming the ones no mapped outfall carries, with #73's record and main result: one commit, `8c9a96a0`. Its
   smoke job, tests run 3296 (id 42401204358), passed every step from 18:25 to 18:31 UTC, the golden check and Pyright
   among them. #74 merged with a merge commit, `d173e158`, at 18:32 UTC, and the session's branch restarted from it.
-  The push that merged it started the full job on `main`, run 3297 (id 42401826270), at 18:32 UTC; it was still
-  running when the next pull request's commit was made, and its result is recorded with the next pull request.
+  The push that merged it started the full job on `main`, run 3297 (id 42401826270), at 18:32 UTC. It was still
+  running when #75's commit was made, and passed every suite and Pyright (18:32 to 18:50 UTC), its ETL suite in 6
+  minutes (18:35 to 18:42 UTC).
+- *2026-11-07, #75:* the pull request put TCEQ's water quality general permits on a `general_permits` line and
+  measured both permit lists only from points inside their own county, with #74's record: one commit, `9cbfcd27`. Its
+  smoke job, tests run 3298 (id 42404474382), passed every step from 19:05 to 19:08 UTC, the golden check and Pyright
+  among them. #75 merged with a merge commit, `d96a07b0`, at 19:12 UTC, and the session's branch restarted from it.
+  The push that merged it started the full job on `main`, run 3299 (id 42405079929), at 19:12 UTC; its result is
+  recorded with the next pull request.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -3600,6 +3600,12 @@ record cites by hash is on `main`.
   branch restarted from it. The push that merged it ran the full job on `main`, run 3295 (id 42397797235), which
   passed every suite and Pyright (17:44 to 18:00 UTC), its ETL suite in 6 minutes (17:46 to 17:52 UTC) with the
   overlay's eighteen checks in it.
+- *2026-11-07, #74:* the pull request put TCEQ's water quality individual permits, active and pending, on the outfalls
+  line, naming the ones no mapped outfall carries, with #73's record and main result: one commit, `8c9a96a0`. Its
+  smoke job, tests run 3296 (id 42401204358), passed every step from 18:25 to 18:31 UTC, the golden check and Pyright
+  among them. #74 merged with a merge commit, `d173e158`, at 18:32 UTC, and the session's branch restarted from it.
+  The push that merged it started the full job on `main`, run 3297 (id 42401826270), at 18:32 UTC; it was still
+  running when the next pull request's commit was made, and its result is recorded with the next pull request.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

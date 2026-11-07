@@ -22,7 +22,8 @@ the line can tell which permits near a parcel no mapped outfall carries, and say
 
 KEPT: the permit number, the authorization type (the dataset's code and its words for it), the status, the date
 coverage began, the regulated-entity number (RN), the county, the coordinates as published (a row at 0, 0 has no
-location and is kept without one) and the nearest city.
+location and is kept without one), how far the point lies outside the county its own record names (countyplace.py: the
+reader never measures from a point more than a mile out, which disagrees with its own record) and the nearest city.
 NOT KEPT: the permittee's name and customer number, the site's name, address and location description. A private
 domestic plant's permittee can be a person, and no person's name is stored.
 
@@ -43,6 +44,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import countyplace                                                 # noqa: E402
 import netrule                                                     # noqa: E402
 import storeio                                                     # noqa: E402
 
@@ -103,7 +105,7 @@ def record(row: dict) -> dict:
             "status": _s(row.get("authorization_status")).upper(),
             "began": None if began in (None, "1800-01-01") else began,
             "rn": _s(row.get("rn")).upper() or None, "county": _s(row.get("facility_county")).title() or None,
-            "lat": lat, "lon": lon, "city": _s(row.get("nearest_city")).title() or None}
+            "lat": lat, "lon": lon, "off_county_mi": None, "city": _s(row.get("nearest_city")).title() or None}
 
 
 def build() -> dict:
@@ -114,6 +116,10 @@ def build() -> dict:
     recs = [record(r) for r in rows]
     if len({r["permit"] for r in recs}) != len(recs):
         raise RuntimeError("a permit number appears twice; nothing is written")
+    off = countyplace.miles_outside()
+    for r in recs:
+        if r["lat"] is not None and r["county"]:
+            r["off_county_mi"] = off(r["county"], r["lat"], r["lon"])
     by: dict[str, dict[str, int]] = {}
     for r in recs:
         by.setdefault(r["type"], {}).setdefault(r["status"], 0)
@@ -129,10 +135,15 @@ def build() -> dict:
             "permits": len(recs),
             "by_type_and_status": dict(sorted(by.items())),
             "without_a_location": sum(1 for r in recs if r["lat"] is None),
+            "outside_own_county_over_1mi": sum(1 for r in recs if r["off_county_mi"] is not None
+                                               and r["off_county_mi"] > countyplace.CONFLICT_MI),
+            "county_not_held": sum(1 for r in recs if r["lat"] is not None and r["off_county_mi"] is None),
+            "placed": sum(1 for r in recs if r["off_county_mi"] is not None
+                          and r["off_county_mi"] <= countyplace.CONFLICT_MI),
             "type_words": TYPE_WORDS,
             "types_the_dataset_does_not_describe": unnamed,
             "kept": "permit number, authorization type, status, coverage-began date, RN, county, coordinates, "
-                    "nearest city",
+                    "miles outside the record's own county, nearest city",
             "not_kept": "the permittee's name and customer number, the site's name, address and location "
                         "description: a private domestic plant's permittee can be a person",
             "note": "a permit is an authorization, not a measurement and not capacity; a pending one is an "
@@ -147,8 +158,9 @@ def main() -> int:
     store = build()
     storeio.write_json(OUT_PATH, store)
     m = store["meta"]
-    print(f"→ {OUT_PATH}: {m['permits']:,} permits, {m['without_a_location']} without a location; types the "
-          f"dataset does not describe: {m['types_the_dataset_does_not_describe'] or 'none'}")
+    print(f"→ {OUT_PATH}: {m['permits']:,} permits, {m['placed']:,} placed, {m['without_a_location']} without a "
+          f"location, {m['outside_own_county_over_1mi']} over a mile outside their own county; types the dataset does "
+          f"not describe: {m['types_the_dataset_does_not_describe'] or 'none'}")
     return 0
 
 

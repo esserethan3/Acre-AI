@@ -124,30 +124,10 @@ def _date(v) -> str | None:
 
 
 def _county_test():
-    """off(county, lat, lon) → miles outside that county (0.0 inside), or None for a county the boundaries do not hold.
-    Measured in EPSG:3083 (Texas Centric Albers Equal Area), so a mile is a mile anywhere in the state."""
-    from pyproj import Transformer
-    from shapely.geometry import Point, shape
-    from shapely.ops import transform
-    from shapely.prepared import prep
-    to_m = Transformer.from_crs(4326, 3083, always_xy=True).transform
-    with open(COUNTIES, encoding="utf-8") as fh:
-        feats = json.load(fh)["features"]
-    shapes = {}
-    for f in feats:
-        p = f.get("properties") or {}
-        n = p.get("NAME") or p.get("name")
-        if n:
-            g = transform(to_m, shape(f["geometry"]))
-            shapes[re.sub(r"[^a-z]", "", n.lower())] = (g, prep(g))
-
-    def off(county, lat, lon):
-        hit = shapes.get(re.sub(r"[^a-z]", "", str(county or "").lower()))
-        if hit is None:
-            return None
-        pt = Point(to_m(lon, lat))
-        return 0.0 if hit[1].contains(pt) else round(hit[0].distance(pt) / 1609.344, 1)
-    return off
+    """off(county, lat, lon) → miles outside that county (0.0 inside), or None for a county the boundaries do not hold
+    (countyplace.py, where this test now lives for the water quality permit builders too)."""
+    import countyplace
+    return countyplace.miles_outside(COUNTIES)
 
 
 def build(out_path: str = OUT) -> dict:

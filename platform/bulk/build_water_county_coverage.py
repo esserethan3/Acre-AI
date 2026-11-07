@@ -86,6 +86,12 @@ DATASETS = (   # key, label, store file, how the county is found
     ("wq_permits_unmapped", "of those, on no mapped outfall (MS4s apart)", "wq_permits.json via outfalls",
      "county field"),
     ("wq_permits_pending_unmapped", "of those, pending applications", "wq_permits.json via outfalls", "county field"),
+    ("wq_general_permits", "TCEQ water quality general permit authorizations, active or pending", "wq_general_permits.json",
+     "county field"),
+    ("wq_general_cafo", "of those, concentrated animal feeding operations", "wq_general_permits.json", "county field"),
+    ("wq_general_concrete", "of those, concrete production facilities", "wq_general_permits.json", "county field"),
+    ("wq_general_unplaced", "of those, over a mile outside their own record's county", "wq_general_permits.json",
+     "county field"),
     # RESEARCHED VERSUS FOUND. Every county has the full weekly record, so the
     # first column is a 254 that means only "the record was read". The second is
     # the finding: counties that have actually spent a quarter of the last
@@ -635,6 +641,18 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("wq_permits_unmapped", n)
             if p.get("status") == "PENDING":
                 add("wq_permits_pending_unmapped", n)
+    # TCEQ's water quality general permits list: each authorization in the county its own record names, the feeding
+    # operations and concrete plants apart, and the points that lie over a mile outside that county, which no line
+    # measures from (countyplace.py).
+    for p in (_load("wq_general_permits.json") or {}).get("permits", []):
+        n = cs.named(p.get("county")) or cs.at(p.get("lat"), p.get("lon"))
+        add("wq_general_permits", n)
+        if p.get("program") == "WW92":
+            add("wq_general_cafo", n)
+        elif p.get("program") == "WW11":
+            add("wq_general_concrete", n)
+        if p.get("off_county_mi") is not None and p["off_county_mi"] > 1.0:
+            add("wq_general_unplaced", n)
     d = _load("drought_history.json")
     for row in ((d or {}).get("counties") or {}).values():
         n = cs.named(row.get("county"))

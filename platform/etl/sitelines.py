@@ -47,6 +47,7 @@ import coastalbarrier                                                      # noq
 import solesource                                                         # noqa: E402
 import waterdistrictmap                                                   # noqa: E402
 import wqpermits                                                          # noqa: E402
+import wqgeneral                                                          # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -3717,6 +3718,28 @@ def outfalls_line(r: dict) -> str | None:
             + wqpermits.clause(lat, lon, hit["searched_m"], outfalls.permit_keys()))
 
 
+def general_permits_line(r: dict) -> str | None:
+    """TCEQ water quality general permit authorizations within five miles of
+    the centroid (wqgeneral.py over TCEQ's general permits list, read at
+    render time from location.lat, location.lon; the county named from
+    parcel.county): each class in the dataset's words -- concentrated animal
+    feeding operations, quarries in a water quality protection area, concrete
+    production facilities, oil and gas extraction facilities, petroleum bulk
+    stations or terminals, aquaculture, water treatment plants and industrial
+    sites under the multi-sector stormwater general permit -- with its count,
+    how many are pending and the nearest; then the feeding operations TCEQ
+    permits individually (wqpermits.py), which that list does not hold.
+    Coverage under a general permit is an authorization: no discharge, no
+    limit and no inspection is implied, and Phase II MS4 and pesticide
+    coverage is area-wide, never named as near."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    cty = r.get("parcel.county")
+    return wqgeneral.describe(lat, lon, str(cty) if _named(cty) else None,
+                              individual_cafos=wqpermits.of_type(lat, lon, wqgeneral.RADIUS_M, {"CAFO IP"}))
+
+
 def gw_contamination_line(r: dict) -> str | None:
     """Groundwater contamination cases near the centroid (gwcontam.py, read
     at render time from location.lat, location.lon; the county named from
@@ -4398,6 +4421,7 @@ LINES = {
     "water_quality_monitoring": water_quality_monitoring_line,
     "wastewater_capacity": wastewater_capacity_line,
     "outfalls": outfalls_line,
+    "general_permits": general_permits_line,
     "gw_contamination": gw_contamination_line,
     "oilfield_supply_wells": oilfield_supply_wells_line,
     "oilfield_demand": oilfield_demand_line,

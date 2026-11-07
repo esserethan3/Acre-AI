@@ -1,15 +1,15 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-06",
-  "datasets": 147,
+  "built": "2026-11-07",
+  "datasets": 148,
   "by_state": {
-   "NOT_APPLICABLE": 59,
+   "NOT_APPLICABLE": 60,
    "MEASURE": 45,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 153,
+  "stores_on_disk": 154,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1068,6 +1068,25 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "unique_sites",
+   "label": "unique reservoir sites and stream segments, designated or recommended (Water Code \u00a7 16.051)",
+   "store": "unique_sites.json",
+   "counties": 49,
+   "records": 68,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "the Legislature has designated 22 reservoir sites (18 of them under Water Code \u00a7 16.051(g-1), which ended their designation on 2015-09-01 unless a sponsor voted to spend) and 25 stream reaches, and the 2027 State Water Plan recommends 4 sites (one with no position) and 5 segments, reaching 49 counties; a county with none has no designation or recommendation to record",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "unique_sites.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "nfip_multiple_loss",

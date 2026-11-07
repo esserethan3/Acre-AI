@@ -764,6 +764,89 @@ watershed and given one of seven reasons:
 
 A parcel carries no HUC12 code, so the layer would need its polygons stored as an overlay.
 
+## Unique reservoir sites and stream segments (Water Code § 16.051) — a line of their own (added 2026-11-07)
+
+`build_unique_sites.py` reads TWDB's `Designated_Streams_Reservoirs_TWDB_2021.gdb` (ArcGIS Online item
+7d77974afaa1440ea24bfdf5631cd6f1, staged in TWDB's `twdb-gis-data` bucket on 2025-08-18, the only such file there)
+into `data/water/unique_sites.json`. The Legislature makes both designations; the state water plan recommends them.
+
+- **A designated reservoir site.** No state agency or political subdivision may obtain a fee title or an easement that
+  would significantly prevent the reservoir (§ 16.051(g)). Acquiring one to give property in the site retail utility
+  service, or allowing an owner there to improve or develop the property, is not such an impairment (§ 16.051(i)). A
+  former owner of farmland acquired for the reservoir may lease it back at its agricultural rental value until
+  construction (§ 16.143), and mitigation outside the site is first offered as an easement (§ 16.144).
+- **A designated stream segment.** It means only that no state agency or political subdivision may finance the
+  construction of a reservoir in it (§ 16.051(f)).
+
+**The file's stream layers are named the wrong way round.** The layer it calls designated holds five segments: Alamito
+Creek (TPWT), Black Cypress Bayou, Black Cypress Creek, Pecan Bayou and Terlingua Creek. Those are exactly the five the
+2022 and 2027 State Water Plans both ask the Legislature to designate (Legislative Recommendation 1). The layer it calls
+recommended holds the 25 designated reaches:
+- the five Region L rivers of H.B. 1016 (84th Legislature, effective 2015-09-01), whose text names them and whose notes
+  in the file read "Lege designation effective 9/1/15": the Nueces, Frio, Sabinal, San Marcos and Comal;
+- the twenty reaches of Regions E and H that S.B. 3 (80th Legislature, 2007) § 4.02 designated by reference to the 2007
+  State Water Plan. Both plans count nineteen segments from S.B. 3, and Armand Bayou here is in two reaches. The 2007
+  plan's Region H chapter endorses "the eight ecologically unique stream segments recommended in the 2006 Region H
+  Regional Water Plan", which are nine reaches here.
+
+So each status is set from the acts, by name, and the build stops if either layer stops holding exactly those names.
+
+**The reservoir sites.** There are 22 designated sites:
+- three before the 80th Legislature: Allens Creek (S.B. 1593, 76th), Post (H.B. 3096, 2001) and Lake Columbia
+  (S.B. 1362, 2003);
+- nineteen by S.B. 3 through § 16.051(g-1). That subsection ended their designation on 2015-09-01 "unless there is an
+  affirmative vote by a proposed project sponsor to make expenditures necessary in order to construct or file
+  applications for permits". The file records no such vote, so eighteen sites carry the rule and the line says so;
+- Lake Ringgold, one of the nineteen, which H.B. 1042 (84th Legislature, 2015) designated again under § 16.051(g).
+
+The 2027 State Water Plan (Phase I, adopted 2026-07-23; its proposed Amendment No. 1 says the same) recommends four
+sites. Three are in the file: Coryell County Off-Channel, Millers Creek Off-Channel (the file's "Millers Creek Reservoir
+Augmentation", also known as Lake Creek) and George Parkhouse II (North). The fourth, George Parkhouse I (South), is
+not; meta names it with no position.
+
+Each site is one point, its LAT and LONG, which its geometry reproduces exactly. A point is not the reservoir's pool, so
+the line never says whether a parcel lies in a future lake or in land taken to mitigate one. Two county details:
+- the file's "Sommervell" is Somervell County;
+- Allens Creek's point, which the file places in Austin County, lies 7 m over the Brazos in Fort Bend. So the line says
+  where the file places a site, and the build stops if a point lies more than 100 m outside every county named for it.
+
+A segment's counties are those it runs at least 100 m inside. The Frio and the Nueces stray 22 m and 30 m into Real
+County, Menard Creek 9 m into Hardin, and Oyster Bayou touches Galveston; none of those counts. The sites and segments
+reach 49 counties.
+
+Each site carries the projects in the 2027 plan's workbook (`swp_2027.json`, version 1) that are that reservoir. They
+are matched by a name pattern read by hand, never a conveyance, intake or treatment project, and the build stops if a
+pattern finds nothing. Recommended strategies:
+- Marvin Nichols: Upper Trinity Regional WD, North Texas MWD and Tarrant Regional WD, online 2070, $7.36 billion;
+- Lake Ringgold: Wichita Falls, 2040;
+- Lake Columbia: the Angelina and Neches River Authority, 2040;
+- Allens Creek: the Brazos River Authority, 2040;
+- Cedar Ridge: Abilene, 2040;
+- Tehuacana: Tarrant Regional WD, 2050;
+- Brushy Creek: Marlin, 2040;
+- Jim Bertram Lake 7: Lubbock, 2040;
+- Coryell County: Multi County WSC, 2050;
+- Lake Creek: the North Central Texas Municipal Water Authority, 2050.
+
+Post, the Brownsville weir and both Parkhouse sites are alternatives only. Ten sites have no project that is the
+reservoir, among them Lower Bois d'Arc, which is built. At render time, a reservoir that TWDB's Water Data for Texas
+monitors within 3 km of a site's point, under a shared name, is named: Bois d'Arc Lake, 0.3 mi from the site's point.
+
+The `unique_sites` line names the nearest site within 15 mi of the centroid and the nearest segment within 3 mi, and is
+silent with neither. In New Braunfels it reads: "Comal River, 128 m from the centroid, a stream segment of unique
+ecological value designated by H.B. 1016 (84th Legislature, effective 2015-09-01): designation means only that no state
+agency or political subdivision may finance the construction of a reservoir in it (§ 16.051(f)); the act adds that it
+does not reach a weir, a water diversion, flood control, drainage or water supply system, a low water crossing or a
+recreational facility, and does not alter any landowner's existing property right". Region D's three recommended
+segments carry its plan's condition: legislation affirming that the designation is unrelated to the federal wild and
+scenic program or any initiative that could bring buffer zones, and that landowners keep all existing private property
+rights.
+
+The line sits in the portal's water section, in the memo's flooding and surface water section, in the lead export and
+in the map popup. The store is declared in `freshness.yaml`, rechecked every 240 days so that the recheck falls after
+the 90th Legislature's 2027 session. It is also in the gap inventory (NOT_APPLICABLE) and counted in the county
+coverage. No score reads it.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

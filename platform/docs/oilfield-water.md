@@ -3436,6 +3436,16 @@ record cites by hash is on `main`.
   Pyright among them. #45 merged with a merge commit, `3c4be0b0`, at 22:53 UTC, and the session's branch restarted
   from it. The push that merged it ran the full job on `main`, run 3239 (id 42308016569), which passed every suite and
   Pyright (22:53 to 23:09 UTC).
+- *2026-11-06, #46:* the pull request took the low water crossings into `main`: one commit, `577d8564`. Its smoke job,
+  tests run 3240 (id 42313920588), passed every step from 23:44 to 23:48 UTC, the golden check and Pyright among them.
+  #46 merged with a merge commit, `814a742a`, at 23:49 UTC, and the session's branch restarted from it. The push that
+  merged it ran the full job on `main`, run 3241 (id 42314415288), which **failed** in the portal suite at 00:00:55 UTC
+  on 2026-11-07, on one check: "a window of days bounds the log and a bad date is refused". The check counted the audit
+  log's lines from the day the check ran. The suite had begun at 23:59:34 the day before, so the lines it wrote before
+  midnight fell outside the window and the totals differed. Every suite before the portal suite passed. The suites after
+  it, and Pyright, were skipped. The tree is the one `checks.sh` passed in full before the push, so it fails only when the
+  suite crosses UTC midnight. The check now takes its day from the suite's start (`SUITE_T0` in `test_portal.py`), in
+  the pull request that follows.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

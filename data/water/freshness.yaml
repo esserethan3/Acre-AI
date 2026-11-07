@@ -1159,6 +1159,13 @@ stores:
     basis_note: "the layer's count, fields and domains and Exhibit D's Table 14 read on 2026-11-06"
     recheck_days: 180
     builder: "python3 platform/bulk/build_low_water_crossings.py"
+  unique_sites.json:
+    source: "TWDB — Designated_Streams_Reservoirs_TWDB_2021.gdb: the unique reservoir sites and ecologically unique river and stream segments, designated and recommended, with each status set from the acts (S.B. 3, 2007; H.B. 1016 and H.B. 1042, 2015) and the 2027 State Water Plan, and each site's projects from the 2027 plan's workbook"
+    source_cadence: "a designation changes only by act of the Legislature, a recommendation with each state water plan; the 90th Legislature's regular session opens in January 2027 and the 2027 plan's Amendment No. 1 is before TWDB's Board in December 2026; TWDB staged the file on 2025-08-18 and states no schedule, so the recheck falls after that session and its veto period"
+    basis: observed
+    basis_note: "the file's four layers, Water Code §§ 16.051, 16.143 and 16.144, the enrolled bills and the 2022 and 2027 plans read on 2026-11-07"
+    recheck_days: 240
+    builder: "python3 platform/bulk/build_unique_sites.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

@@ -215,6 +215,78 @@ from …". Until the map was read, the same point found 19 releases, the nearest
 measurement under the parcel, and that a closed case is not a finding that the
 ground is clean.
 
+## The cleanup programs line
+
+`build_remediation_sites.py` reads three of TCEQ's Remediation Division
+program layers (`gisweb.tceq.texas.gov`, Public/VCP, Public/IHWCA and
+Public/IOP, layer 0 of each) into `data/water/remediation_sites.json`. On
+2026-11-07 they held:
+- 3,264 Voluntary Cleanup Program sites, in 149 counties;
+- 5,737 Industrial and Hazardous Waste Corrective Action sites, in 241;
+- 1,334 Innocent Owner/Operator Program sites, in 86.
+
+Each keeps its program's site id, the regulated-entity number, the county,
+TCEQ's point at the decimals the layer publishes, and TCEQ's code for how the
+point was obtained. The site's name, address, city and ZIP are never requested.
+651 regulated entities appear in more than one program. None of the three is
+among the registries the environment line searches: `build_tceq.py` reads TCEQ's
+permitted industrial and hazardous waste sites (IHW/IHW_PRD), a different layer
+from the corrective action sites here, and its brownfield, superfund and
+dry-cleaner layers are other programs.
+
+What each program is, in the layers' own descriptions:
+- **VCP**: "established by the Texas Legislature in 1995 ... to encourage the
+  cleanup of contaminated sites in Texas". Once TCEQ issues a VCP certificate of
+  completion, "all non-responsible parties, including future lenders and
+  landowners, receive protection from liability to the state of Texas for
+  cleanup of sites under the VCP".
+- **IOP**: "provides a certificate to an innocent owner or operator if their
+  property is contaminated as a result of a release or migration of
+  contaminants from a source or sources not located on the property", and
+  "unlike the VCP release of liability, IOCs are not transferable to future
+  owners/operators".
+- **IHWCA**: remediation at industrial and hazardous waste facilities "which
+  have released hazardous contaminants to the environmental media", under a
+  permit's compliance plan, a post-closure care order or an enforcement order.
+
+**The layers carry no status.** A site on a program's map may have finished its
+cleanup with a certificate, withdrawn, or still be in the program, and nothing on
+the layer says which. So the line names a site as one TCEQ took into the
+program. It never calls a site clean, or contaminated now.
+
+| How TCEQ obtained the point | VCP | IHWCA | IOP |
+|---|---:|---:|---:|
+| Address Matching - House Number (`ADDMAT_NUM`; 1 IOP spelled `ADDNAMT_NUM`) | 1,879 | 3,543 | 733 |
+| Digital Orthophoto Quarter Quads (`DOQ`): read off aerial photographs | 1,048 | 1,667 | 545 |
+| Method Unknown (`UNKNOWN`) | 254 | 358 | 44 |
+| Address Matching - Intersection (`ADDMAT_INT`) | 53 | 64 | 8 |
+| Codes the dictionary does not define (`ADDMAT`, `FUDS_GIS`, `LAT/LONG`, `DOD_GIS`, `GPS`, `ADD`) | 29 | 98 | 3 |
+| Address Matching - Center Line or Midpoint of Line, GPS - Differential Correction | 1 | 7 | 1 |
+
+1,005 of the VCP points and 158 of the IOP points were collected before 2000.
+1,835 IHWCA points count as undated: 1,834 carry TCEQ's placeholder date,
+1901-01-01, and one (IHWCA 30543) a date in the year 2921. The county test
+(`countyplace.py`) sets aside 111 sites more than a mile outside the county the
+layer gives them: 20 VCP, 77 IHWCA and 14 IOP. That leaves 3,244, 5,660 and
+1,320 placed. 69 sites sit on a point the layers give three or more regulated
+entities, which may mark a town or a street rather than the site, and the line
+says so when it names one.
+
+The `cleanup_programs` line gives, within the 2 km the leaking tanks line uses:
+- how many sites of each program are placed, and the nearest of each, with how
+  TCEQ obtained its point;
+- how many of the county's sites are counted but never measured from;
+- where a VCP or IOP site is near, what that program's certificate does.
+
+At Dallas City Hall (32.7767, -96.7970) it reads: "place 167 sites within 2 km
+of the centroid in Dallas County: 120 in the Voluntary Cleanup Program, the
+nearest VCP 2362, 55 m away (placed on TCEQ's map by address matching to a house
+number); 21 in Industrial and Hazardous Waste Corrective Action, the nearest
+IHWCA 38638, 207 m away (…); 26 in the Innocent Owner/Operator Program, the
+nearest IOP 554, 1.2 km away (…) …". VCP 2362, IHWCA T3489 and IOP 207 were read
+again at the layers by id; each layer gave the RN, county, point and method the
+store holds.
+
 ## Blocked
 
 **A better position for most leaking-tank releases.** Since 2026-11-07 the
@@ -227,6 +299,13 @@ method for each release it names. 506 releases are set aside by the county and
 tank tests and one has no point at all. Missing input: a surveyed or GPS
 position for each case, which neither the map nor the Central Registry files on
 the portal carry.
+
+**A status for each cleanup program site.** The VCP, IHWCA and IOP layers carry
+no status and no certificate date. So the cleanup programs line cannot say
+whether a site finished its cleanup, withdrawn or is still in the program.
+TCEQ's Remediation Division documents dataset on the portal (bssc-pq4k) logs
+five years of documents per program, and is not a status table. Missing input:
+each site's status and certificate date.
 
 ## Tests
 
@@ -266,3 +345,22 @@ Block `leaking petroleum storage tanks`:
 - the committed list holds every release once, every map point accounted for, no
   site name, address or description of the point, and its placement counts add
   up
+
+Block `cleanup programs`:
+
+- a site keeps its id, RN (none where it is not one), county, TCEQ's point at
+  the decimals the layer publishes and its method; a point outside Texas is no
+  position, and TCEQ's placeholder date counts as undated
+- a VCP id the layer gives as a number reads as its digits, and a site id listed
+  twice, or one that is not a site id, stops the build
+- a site more than a mile outside the county the layer gives it is kept and never
+  measured from, and a point three regulated entities share is marked
+- the line counts each program's sites within 2 km, names the nearest of each
+  with how TCEQ obtained its point, counts the county's sites never measured
+  from, says what a VCP or IOP certificate does when one of those is near, says
+  so when none is near and is silent without a position
+- the line says "owner" only in the program's own name, Innocent
+  Owner/Operator, which the suite's whole-export checks that no owner name is
+  printed set aside, so any other "owner" still fails them
+- the committed store holds each program's sites once, no site name or address,
+  every point inside Texas, and its placed counts as the meta gives them

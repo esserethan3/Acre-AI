@@ -50,6 +50,7 @@ import waterdistrictmap                                                   # noqa
 import wqpermits                                                          # noqa: E402
 import wqgeneral                                                          # noqa: E402
 import lpst                                                               # noqa: E402
+import remediation                                                        # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -1848,6 +1849,28 @@ def leaking_tanks_line(r: dict) -> str | None:
         return None
     cty = r.get("parcel.county")
     return lpst.describe(lat, lon, str(cty) if _named(cty) else None)
+
+
+def cleanup_programs_line(r: dict) -> str | None:
+    """The sites of three TCEQ Remediation Division programs within the 2 km
+    the leaking tanks line uses (remediation.py over TCEQ's Voluntary Cleanup
+    Program, Industrial and Hazardous Waste Corrective Action and Innocent
+    Owner/Operator Program layers, read at render time from location.lat,
+    location.lon; the county named from parcel.county): how many sites of each
+    program are placed and the nearest of each, with how TCEQ obtained its
+    point, and how many of the county's sites are never measured from. The
+    layers carry no status and no certificate: a site is one TCEQ took into
+    the program, never named as clean or as contaminated now, and not a
+    measurement on the parcel. Where TCEQ issued a certificate, the line says
+    what it does: a VCP certificate of completion protects parties not
+    responsible for the contamination from liability to the state, and an
+    innocent owner/operator certificate does not pass to a later buyer or
+    operator."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    cty = r.get("parcel.county")
+    return remediation.describe(lat, lon, str(cty) if _named(cty) else None)
 
 
 def oil_gas_line(r: dict) -> str | None:
@@ -4488,6 +4511,7 @@ LINES = {
     "oil_gas": oil_gas_line,
     "environment": environment_line,
     "leaking_tanks": leaking_tanks_line,
+    "cleanup_programs": cleanup_programs_line,
     "enforcement": enforcement_line,
     "zoning": zoning_line,
     "schools": schools_line,

@@ -96,6 +96,12 @@ DATASETS = (   # key, label, store file, how the county is found
     ("lpst_open", "of those, still open", "lpst_sites.json", "county field"),
     ("lpst_unplaced", "of those, never measured from (no point, or one over a mile out)", "lpst_sites.json",
      "county field"),
+    ("remediation_vcp", "TCEQ Voluntary Cleanup Program sites", "remediation_sites.json", "county field"),
+    ("remediation_ihwca", "TCEQ Industrial and Hazardous Waste Corrective Action sites", "remediation_sites.json",
+     "county field"),
+    ("remediation_iop", "TCEQ Innocent Owner/Operator Program sites", "remediation_sites.json", "county field"),
+    ("remediation_unplaced", "of those, never measured from (a point over a mile outside the county)",
+     "remediation_sites.json", "county field"),
     # RESEARCHED VERSUS FOUND. Every county has the full weekly record, so the
     # first column is a 254 that means only "the record was read". The second is
     # the finding: counties that have actually spent a quarter of the last
@@ -668,6 +674,14 @@ def count(cs: Counties) -> tuple[dict, dict]:
         if (r.get("off_county_mi") is None or r["off_county_mi"] > 1.0
                 or (r.get("tank_apart_m") is not None and r["tank_apart_m"] > 1609.344)):
             add("lpst_unplaced", n)
+    # TCEQ's Voluntary Cleanup, Corrective Action and Innocent Owner/Operator program layers, by the county each
+    # site's own record names, and those no line measures from (a point more than a mile outside that county).
+    for r in (_load("remediation_sites.json") or {}).get("sites", []):
+        n = cs.named(r.get("county"))
+        if r.get("program") in ("vcp", "ihwca", "iop"):
+            add("remediation_" + r["program"], n)
+        if r.get("off_county_mi") is None or r["off_county_mi"] > 1.0:
+            add("remediation_unplaced", n)
     d = _load("drought_history.json")
     for row in ((d or {}).get("counties") or {}).values():
         n = cs.named(row.get("county"))

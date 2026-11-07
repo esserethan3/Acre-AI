@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-07",
-  "datasets": 166,
+  "datasets": 170,
   "by_state": {
-   "NOT_APPLICABLE": 69,
-   "MEASURE": 53,
+   "NOT_APPLICABLE": 72,
+   "MEASURE": 54,
    "COMPLETE": 25,
    "PARTIAL": 19
   },
-  "stores_on_disk": 165,
+  "stores_on_disk": 166,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -921,6 +921,78 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "remediation_vcp",
+   "label": "TCEQ Voluntary Cleanup Program sites",
+   "store": "remediation_sites.json",
+   "counties": 149,
+   "records": 3264,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a site is on TCEQ's Voluntary Cleanup Program map where someone entered the program: 3,264 on 2026-11-07, in 149 counties; a county without one has none on the map, and the map carries no status",
+   "next": null,
+   "rendered_by": [
+    "remediation.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "remediation_ihwca",
+   "label": "TCEQ Industrial and Hazardous Waste Corrective Action sites",
+   "store": "remediation_sites.json",
+   "counties": 241,
+   "records": 5737,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a site is on TCEQ's Industrial and Hazardous Waste Corrective Action map where a facility's release came under a compliance plan, a post-closure care order or an enforcement order: 5,737 on 2026-11-07, in 241 counties",
+   "next": null,
+   "rendered_by": [
+    "remediation.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "remediation_iop",
+   "label": "TCEQ Innocent Owner/Operator Program sites",
+   "store": "remediation_sites.json",
+   "counties": 86,
+   "records": 1334,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a site is on TCEQ's Innocent Owner/Operator Program map where an owner or operator applied for a certificate for contamination that came from elsewhere: 1,334 on 2026-11-07, in 86 counties",
+   "next": null,
+   "rendered_by": [
+    "remediation.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "remediation_unplaced",
+   "label": "of those, never measured from (a point over a mile outside the county)",
+   "store": "remediation_sites.json",
+   "counties": 45,
+   "records": 111,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "111 of the 10,335 sites on 2026-11-07 (20 VCP, 77 IHWCA and 14 IOP) lie more than a mile outside the county the layer gives them, and nothing says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
+   "next": null,
+   "rendered_by": [
+    "remediation.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "drought_history_weeks",

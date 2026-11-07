@@ -301,6 +301,10 @@ datasets:
       Re-read the map on each refresh, which places the newest cases once TCEQ adds them. A surveyed or GPS position
       for each case is held by neither the map, whose points are mostly address matches collected before 2000, nor
       the Central Registry files on the portal, which carry addresses and no coordinates.
+  remediation_vcp:       {state: NOT_APPLICABLE, why: "a site is on TCEQ's Voluntary Cleanup Program map where someone entered the program: 3,264 on 2026-11-07, in 149 counties; a county without one has none on the map, and the map carries no status"}
+  remediation_ihwca:     {state: NOT_APPLICABLE, why: "a site is on TCEQ's Industrial and Hazardous Waste Corrective Action map where a facility's release came under a compliance plan, a post-closure care order or an enforcement order: 5,737 on 2026-11-07, in 241 counties"}
+  remediation_iop:       {state: NOT_APPLICABLE, why: "a site is on TCEQ's Innocent Owner/Operator Program map where an owner or operator applied for a certificate for contamination that came from elsewhere: 1,334 on 2026-11-07, in 86 counties"}
+  remediation_unplaced:  {state: MEASURE, why: "111 of the 10,335 sites on 2026-11-07 (20 VCP, 77 IHWCA and 14 IOP) lie more than a mile outside the county the layer gives them, and nothing says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
   sso_reported:          {state: NOT_APPLICABLE, why: "a sanitary sewer overflow is reported where one happened; 39 counties reported none, which is the finding"}
   sso_capacity_related:  {state: NOT_APPLICABLE, why: "of the overflows reported, these are the ones TCEQ attributes to capacity"}
   gw_contamination:      {state: NOT_APPLICABLE, why: "a contamination case exists where one was opened; 25 counties have none on TCEQ's list"}

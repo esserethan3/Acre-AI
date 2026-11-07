@@ -3662,7 +3662,15 @@ record cites by hash is on `main`.
 - *2026-11-07, #78:* the pull request took the check-in of 2026-11-07 into `main`, with #77's record: one commit,
   `526756ad`. Its smoke job, tests run 3304 (id 42414481867), passed every step from 21:09 to 21:13 UTC, the golden
   check and Pyright among them. #78 merged with a merge commit, `8bbca38f`, at 21:14 UTC, and the session's branch
-  restarted from it. The push that merged it started the full job on `main`, run 3305 (id 42414873598), at 21:14 UTC.
+  restarted from it. The push that merged it ran the full job on `main`, run 3305 (id 42414873598), which passed
+  every suite and Pyright (21:14 to 21:30 UTC), its ETL suite in 6 minutes (21:15 to 21:21 UTC).
+- *2026-11-07, #79:* the pull request put TCEQ's municipal setting designations on a `municipal_setting` line,
+  each boundary with the status TCEQ's certificate list gives it, with #77's main result and #78's record: one
+  commit, `8311266a`. Its smoke job, tests run 3306 (id 42416406168), passed every step from 21:33 to 21:37 UTC,
+  the golden check and Pyright among them. #79 merged with a merge commit, `c2bf2e6e`, at 21:38 UTC, and the
+  session's branch restarted from it. The push that merged it ran the full job on `main`, run 3307 (id
+  42416861350), which passed every suite and Pyright (21:39 to 21:55 UTC), its ETL suite in 6 minutes (21:40 to
+  21:47 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -764,6 +764,7 @@ NFIP_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."
 
 
 NFIP_MIN_SHARE = 0.05       # a 2010 tract holding less of the parcel's 2020 tract's land than this is not read for it
+NFIP_HU_FLOOR = 50          # a tract with fewer housing units than this has its policies said without the share
 
 
 def _nfip() -> dict:
@@ -905,11 +906,30 @@ def _nfip_policies() -> dict:
     return _NFIP_POLICIES or {}
 
 
+def _insured_share(units: int, tract: str) -> str:
+    """', about 18 insured units for every 100 of the tract's 2,350 housing units (ACS 2020–2024 5-year)': the tract's
+    insured units set against its housing units, occupied and vacant; '' without the ACS store or the tract, under
+    NFIP_HU_FLOOR housing units, or where the estimate is of low reliability."""
+    hu = housingmarket.housing_units(tract)
+    if not hu or hu[0] < NFIP_HU_FLOOR or (hu[1] / housingmarket.Z90) / hu[0] > housingmarket.LOW_RELIABILITY_CV:
+        return ""
+    est = f"{hu[0]:,.0f}"
+    src = " (ACS 2020–2024 5-year)"
+    r = 100 * units / hu[0]
+    if r >= 100:
+        return f", insured units outnumbering the tract's {est} housing units{src}"
+    if r < 1:
+        return f", fewer than 1 insured unit for every 100 of the tract's {est} housing units{src}"
+    k = round(r)
+    return f", about {k} insured unit{'s' if k != 1 else ''} for every 100 of the tract's {est} housing units{src}"
+
+
 def nfip_policies_clause(r: dict) -> str | None:
     """The NFIP policies in force in the parcel's tract on the day OpenFEMA last refreshed its policies file
     (OpenFEMA): the tract's insured buildings, beside its claims, said as a tract count and never as this parcel's
-    insurance. Every policy in force sits under a 2020 tract code, so the parcel's tract reads its own; a tract with
-    none says so."""
+    insurance, and set against the tract's housing units (ACS 2020–2024 5-year) as insured units for every 100 of
+    them. Every policy in force sits under a 2020 tract code, so the parcel's tract reads its own; a tract with none
+    says so."""
     t = str(r.get("parcel.tract_geoid") or "")
     st = _nfip_policies()
     tracts = st.get("tracts")
@@ -928,7 +948,7 @@ def nfip_policies_clause(r: dict) -> str | None:
     else:
         rated = (f", {sfha:,} of them rated in the Special Flood Hazard Area" if sfha
                  else ", none of them rated in the Special Flood Hazard Area")
-    return f"{head}: {n:,}{covering}{rated}{tail}"
+    return f"{head}: {n:,}{covering}{rated}{_insured_share(units or n, t)}{tail}"
 
 
 def floodzones_line(r: dict) -> str | None:
@@ -936,8 +956,8 @@ def floodzones_line(r: dict) -> str | None:
     share the flood row already carries. A floodway share is ground that
     cannot be filled; a 0.2% share is where a lender asks for insurance.
     After the zones come the tract's NFIP claims with the years of loss they
-    came from, the policies in force there and the county's disaster
-    declarations."""
+    came from, the policies in force there set against its housing units, and
+    the county's disaster declarations."""
     extra = " · ".join(x for x in (nfip_clause(r), nfip_policies_clause(r), disasters_clause(r)) if x)
     if r.get("parcel.flood_zones_checked") is None:
         return extra or None

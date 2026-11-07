@@ -3446,6 +3446,17 @@ record cites by hash is on `main`.
   it, and Pyright, were skipped. The tree is the one `checks.sh` passed in full before the push, so it fails only when the
   suite crosses UTC midnight. The check now takes its day from the suite's start (`SUITE_T0` in `test_portal.py`), in
   the pull request that follows.
+- *2026-11-07, #47:* the pull request took the unique reservoir sites and stream segments into `main`, with the portal
+  suite's midnight fix and #46's record: one commit, `4144e9bb`. Its smoke job, tests run 3242 (id 42321148896), passed
+  every step from 00:55 to 00:59 UTC, the golden check and Pyright among them. #47 merged with a merge commit,
+  `d0e452d3`, at 01:00 UTC, and the session's branch restarted from it. The push that merged it ran the full job on
+  `main`, run 3243 (id 42321622164), which passed every suite and Pyright (01:00 to 01:13 UTC), the portal suite with
+  its window check among them.
+- *2026-11-07, #48:* the pull request took FEMA's letters of map change into `main`: one commit, `639035f4`. Its smoke
+  job, tests run 3244 (id 42324661376), passed every step from 01:33 to 01:37 UTC, the golden check and Pyright among
+  them. #48 merged with a merge commit, `101bc008`, at 01:38 UTC, and the session's branch restarted from it. The push
+  that merged it ran the full job on `main`, run 3245 (id 42325187223), which passed every suite and Pyright (01:38 to
+  01:57 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

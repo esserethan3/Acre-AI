@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-07",
-  "datasets": 149,
+  "datasets": 150,
   "by_state": {
    "NOT_APPLICABLE": 61,
-   "MEASURE": 45,
+   "MEASURE": 46,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 155,
+  "stores_on_disk": 156,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1100,6 +1100,25 @@
    "next": null,
    "rendered_by": [
     "flood_map_changes.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "flood_map_status",
+   "label": "FEMA digital FIRM panels in effect (NFHL), by the county of each panel's map",
+   "store": "flood_map_status.json",
+   "counties": 138,
+   "records": 5445,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "FEMA's National Flood Hazard Layer holds digital FIRM panels in effect for 138 of the 254 counties: 136 countywide maps, Live Oak County's community-based map and the City of El Paso's, beside the City of Leona's 2002 panels, whose ground Leon County's 2013 countywide map also covers. The count is the finding: a county without one has no digital FIRM in the NFHL, so its flood map may be on paper only or it may have none, and the line says so at the parcel. FEMA also lists preliminary maps still open for 13 counties and pending maps for Trinity and Panola, whose would be their first digital maps; 2 preliminary and 3 pending listings already in effect are kept in meta and not said",
+   "next": null,
+   "rendered_by": [
+    "flood_map_status.py",
     "sitelines.py"
    ],
    "stamped_by": null,

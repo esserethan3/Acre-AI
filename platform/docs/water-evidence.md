@@ -903,6 +903,78 @@ soils, ground and hazards section, in the lead export and in the map popup. The 
 (NOT_APPLICABLE). The letters are counted in the county coverage by the county holding each point: 195 counties. No
 score reads it.
 
+## FEMA flood map status — the panel in effect and the maps coming (added 2026-11-07)
+
+`build_flood_map_status.py` reads five layers of FEMA's flood map services (`hazards.fema.gov`) for Texas maps, the DFIRM
+ids beginning 48, into `data/water/flood_map_status.json`:
+- **The effective panels (`public/NFHL` layer 3).** 5,445 FIRM panels on 139 maps: 136 countywide maps and three
+  community-based ones (Live Oak County's of 2003, the City of El Paso's of 2006 and the City of Leona's of 2002). Each
+  keeps its number, its map, its type, its effective date and scale, and the reason FEMA gives for a panel it did not
+  print: 337 were not printed, 135 of them as lying outside the county and 117 as holding no special flood hazard area.
+- **The preliminary maps (`PrelimPending/Prelim_NFHL` layers 0 and 3).** The areas of 17 maps issued from 2020-11-13 to
+  2026-06-10, and the panels issued with them.
+- **The pending maps (`PrelimPending/Pending_NFHL` layers 0 and 3).** The areas and dates of 5 maps, and their panels.
+
+800 of the effective panels took effect before 2010, 2,406 in 2010-2012 and 866 since 2020. Half the maps' latest
+panels date from 2014-08-18 or earlier.
+
+**New panels.** A preliminary or pending map lists every panel of its map, the unrevised ones with the date they
+already took effect. A new panel is one issued with the map and not already effective under its number: 495 for the
+open preliminary maps and 64 for the pending ones. 42 take the place of an effective panel under their number with an
+earlier letter, which the store keeps. 430 lie on the six countywide maps that would be their counties' first in the
+NFHL (El Paso 152, Morris 104, Camp 70, Falls 40, Trinity 34 and Panola 30). The other 87 are new numbers on mapped
+counties.
+
+**Where FEMA's layers lag.** A map can stay listed as preliminary or pending after it took effect. The store calls a map
+in effect when every new panel it lists is already in the effective layer under its number, keeps it in meta and does
+not say it:
+- the preliminary maps for Johnson (48251C, issued 2021-09-24) and Somervell (48425C, 2021-10-25), in effect since
+  2023-09-21;
+- the pending maps for Caldwell and Freestone (48055C and 48161C, 2026-06-10) and San Augustine (48405C, 2026-07-21),
+  in effect on their dates.
+
+Trinity's and Panola's preliminary maps of 2024 have reached the pending stage, and their pending maps speak for them.
+Tarrant's and Dallas's preliminary maps, issued 2020-11-13, list no panels. FEMA's submittal records for them
+(`Prelim_NFHL` layer 29, read for the two maps only, since a statewide query answered 500) name each a countywide
+physical map revision. Their maps' latest effective panels date from 2019-03-21, so none of the revision has taken
+effect. They are said as preliminary, with the note that FEMA's layer lists none of their panels.
+
+**A county's map.** FEMA's panels lie on one statewide grid, and a panel at a county line reaches into the next county:
+2,851 of the 5,445 hold a point that another map's panel also holds. So the store keeps each map's county: a countywide
+map's from its DFIRM id (48 and the county's FIPS code), a community-based map's from FEMA's NFIP Community Status Book.
+The reader names only the parcel's county's maps. In Daingerfield, Morris County, a panel of Cass County's map
+(48067C0325C) holds the point. Morris County has no digital map, so the line says no digital panel for Morris County
+holds the centroid, and then names Morris County's preliminary map. Where a county has both, the countywide map is
+the one named: Leon County's 2013 map covers Leona, whose own 2002 panels remain in the layer. FEMA's
+Community Status Book gives Leona's current map date as 2013-11-20.
+
+**The line.** The `flood_map_status` line:
+- names the effective panel of the county's map at the centroid, its map, its effective date and its age at the read,
+  with FEMA's reason where it did not print the panel;
+- where no panel of the county's maps holds the centroid, says so: the community's flood map may be on paper only, or
+  there may be none;
+- names a pending map of the county reaching the centroid, with the date its final maps take effect and its new panel
+  there;
+- names a preliminary map of the county reaching the centroid, with the date FEMA issued it, said as "a proposal, not
+  final and not in effect", and its new panel there.
+
+A map reaches the centroid where the area FEMA's layer marks for it holds the centroid, or where one of its new panels
+does. A panel's rectangle can reach past that area, and the line then says the area does not reach the centroid. A
+pending date that has passed since the read is said as passed. The line always ends "which map is in effect and since
+when, not the flood zone on the parcel".
+
+In Groveton, Trinity County, it reads: "no digital FIRM panel for Trinity County holds the centroid: the community's
+flood map may be on paper only, or there may be none; FEMA's final maps for map 48455C (Trinity County's countywide map)
+are pending and take effect on 2027-01-22: new panel 48455C0320B holds the centroid".
+
+The line sits beside the flood zones line: in the portal's development section, in the memo's Flood block and its
+soils, ground and hazards section, in the lead export and in the map popup. The store is declared in `freshness.yaml`,
+rechecked every 60 days so that each pending map is read before its date. It is in the gap inventory as a MEASURE: 138
+counties have a digital map. It is counted in the county coverage by each panel's map's county. No score reads it.
+
+**Not done.** The preliminary and pending flood hazard zones themselves (`Prelim_NFHL` layer 21, `Pending_NFHL` layer
+34), which would say what a new map proposes at the parcel, are not read.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

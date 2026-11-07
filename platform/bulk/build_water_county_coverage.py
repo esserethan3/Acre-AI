@@ -144,6 +144,11 @@ DATASETS = (   # key, label, store file, how the county is found
     # letter's point; the LOMR areas beside them are not counted here.
     ("flood_map_changes", "FEMA letters of map amendment and revision based on fill (NFHL)", "flood_map_changes.json",
      "point"),
+    # FEMA's effective FIRM panels (the NFHL's layer 3), by the county each panel's map is for: a countywide map's county
+    # from its DFIRM id, a community-based map's from the Community Status Book. A panel reaching past the county line
+    # counts for its map's county only; the preliminary and pending maps beside them are not counted here.
+    ("flood_map_status", "FEMA digital FIRM panels in effect (NFHL), by the county of each panel's map",
+     "flood_map_status.json", "county field (the map's county)"),
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
@@ -675,6 +680,12 @@ def count(cs: Counties) -> tuple[dict, dict]:
         la, lo = cols.index("lat"), cols.index("lon")
         for row in d.get("lomas") or []:
             add("flood_map_changes", cs.at(row[la], row[lo]), 1)
+    d = _load("flood_map_status.json")
+    if d:
+        mc = (d.get("meta") or {}).get("map_counties") or {}
+        di = (d.get("panel_columns") or []).index("dfirm")
+        for p in d.get("panels") or []:
+            add("flood_map_status", cs.named((mc.get(p["p"][di]) or {}).get("county")), 1)
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])

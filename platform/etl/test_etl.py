@@ -10128,6 +10128,116 @@ if os.path.exists(_usr.PATH):
           "in New Braunfels the line names the Comal River's H.B. 1016 designation; near the Sulphur River, Marvin Nichols; "
           "in Amarillo, nothing")
 
+# ---------------------------------------------------------------- FEMA letters of map change (NFHL): the letters near the parcel and the revision it lies in
+print("flood_map_changes: FEMA's letters of map amendment and revision near the centroid, and the LOMR area holding it")
+import build_flood_map_changes as _bfm                                 # noqa: E402
+import flood_map_changes as _fmc                                       # noqa: E402
+
+_FMS = 1262304000000            # 2010-01-01 in milliseconds
+
+
+def _fml(case, lat, lon, cat="LOMA", out="Structure removed-Property partially inundated", reval="Not incorporated",
+         ms=_FMS, **k):
+    a = {"OBJECTID": 1, "CASENUMBER": case, "STATUS": "Completed", "PROJECTCATEGORY": cat, "DATEENDED": ms,
+         "CID": "480001", "DETERMINATIONTYPE": "DetermLetter", "REVAL_STAT": reval, "LOTTYPE": "Single structure",
+         "OUTCOME": out, "PROJECTNAME": "Lot 7, Block 2, a property named by its owner"}
+    a.update(k)
+    return {"attributes": a, "geometry": {"x": lon, "y": lat}}
+
+
+_fmin = _bfm.InTexas()
+_fmr, _fmc_codes, _fmout, _fmafter = _bfm.lomas(
+    [_fml("10-06-0001A", 30.123456789, -99.123456789), _fml("10-06-0002A", 35.52, -97.83),      # Oklahoma City
+     _fml("10-06-0003A", 38.87, -97.37), _fml("10-06-0004A", 30.0, -99.0, ms=1893456000000)],   # Kansas; a 2030 date
+    "2026-11-07", _fmin)
+check(len(_fmr) == 2 and _fmr[0][:3] == ["10-06-0001A", "LOMA", "2010-01-01"] and _fmr[0][7:] == [30.12345679, -99.12345679]
+      and _fmc_codes["outcomes"][_fmr[0][3]] == "Structure removed-Property partially inundated"
+      and _fmc_codes["reval"][_fmr[0][5]] == "Not incorporated" and _fmr[1][2] is None
+      and [o["case"] for o in _fmout] == ["10-06-0002A", "10-06-0003A"] and _fmafter == [{"case": "10-06-0004A", "ended": "2030-01-01"}]
+      and not any("named by its owner" in str(v) for r in _fmr for v in r),
+      f"a letter keeps its case, category, date, coded outcome, lot and status and its point to eight decimals; one in "
+      f"Oklahoma or Kansas is set aside, one dated after the read keeps no date, and the property name is never kept ({_fmr[0]})")
+for _fmbad in (_fml("x", 30.0, -99.0, STATUS="Pending"), _fml("x", 30.0, -99.0, cat="CLOMA"),
+               _fml("x", 30.0, -99.0, DETERMINATIONTYPE="Other")):
+    try:
+        _bfm.lomas([_fmbad], "2026-11-07", _fmin)
+        check(False, "a letter not completed, of an unread category or another determination type must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  a letter not completed, of an unread category or of another determination type stops the build")
+_fmsq = [[[-99.01, 29.99], [-99.01, 30.01], [-98.99, 30.01], [-98.99, 29.99], [-99.01, 29.99]]]
+_fma = _bfm.lomrs([{"attributes": {"CASE_NO": "09-06-0001P", "LOMR_ID": "x", "EFF_DATE": _FMS, "STATUS": "Effective",
+                                   "DFIRM_ID": "48001C", "SCALE": "6000"}, "geometry": {"rings": _fmsq}}])
+check(_fma[0]["p"] == ["09-06-0001P", "x", "2010-01-01", "Effective", "48001C", "6000"] and len(_fma[0]["rings"][0]) == 5,
+      "a LOMR area keeps its case, effective date, status, map and rings")
+for _fmbad in ({"STATUS": "Pending"}, {"STATUS": "Effective", "ring": [[-90.0, 30.0], [-90.0, 30.1], [-89.9, 30.1]]}):
+    try:
+        _bfm.lomrs([{"attributes": {"CASE_NO": "y", "STATUS": _fmbad["STATUS"]},
+                     "geometry": {"rings": [_fmbad.get("ring") or _fmsq[0]]}}])
+        check(False, "a LOMR of an unread status, or with a vertex outside Texas, must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  a LOMR of an unread status, or with a vertex outside Texas, stops the build")
+
+# The reader, on a store of its own: three letters near the centroid, the nearest superseded, and a revision square
+# with a hole in its north-east corner.
+_FMT = tempfile.mkdtemp()
+_fmcodes = {"outcomes": ["Structure removed-Property partially inundated", "Structure denied", "Property out as shown"],
+            "lots": ["Single structure", "Multiple lot"], "reval": ["Superseded", "Not incorporated"]}
+_fmrows = [["11-06-0001A", "LOMA", "2011-05-01", 0, 0, 0, "480001", 30.003, -99.0],
+           ["12-06-0002A", "LOMR-F", "2012-05-01", 1, 1, 1, "480001", 30.005, -99.0],
+           ["13-06-0003A", "LOMA", None, 2, 0, 1, "480001", 30.0, -99.008],
+           ["14-06-0004A", "LOMA", "2014-05-01", 0, 0, 1, "480001", 30.30, -99.0]]
+_fmhole = [[-98.9995, 30.0095], [-98.9995, 30.0099], [-98.9905, 30.0099], [-98.9905, 30.0095], [-98.9995, 30.0095]]
+with open(os.path.join(_FMT, "flood_map_changes.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-07", "codes": _fmcodes}, "loma_columns": _bfm.LOMA_COLUMNS, "lomas": _fmrows,
+               "lomr_columns": _bfm.LOMR_COLUMNS,
+               "lomrs": [{"p": ["09-06-0001P", "x", "2010-01-01", "Superseded", "48001C", "6000"], "rings": _fmsq + [_fmhole]}]},
+              fh)
+_fmc_path = _fmc.PATH
+_fmc.PATH = os.path.join(_FMT, "flood_map_changes.json")
+_fmc.reload()
+_fm1 = _fmc.clause(30.0, -99.0)
+_fmm = lambda la, lo: f"{_pglw.distance_m(30.0, -99.0, la, lo):,.0f} m"
+check(_fm1.startswith("FEMA letters of map change (FEMA's National Flood Hazard Layer, read 2026-11-07): the centroid lies "
+                      "in an area FEMA revised by LOMR 09-06-0001P, effective 2010-01-01, which FEMA marks superseded by a "
+                      "later map; 3 letters within 1.0 km of the centroid, the parcel's reach — 1 removing a structure or "
+                      "property, or part of one, from the special flood hazard area, 1 finding it already outside as mapped "
+                      "and 1 denied")
+      and f"the nearest, {_fmm(30.003, -99.0)} away: LOMA 11-06-0001A, ended 2011-05-01, a single structure, “Structure "
+          "removed-Property partially inundated” (FEMA's revalidation status: Superseded — FEMA's account: a superseded "
+          "letter “is no longer valid and the property or structure is considered to be located within a Special Flood "
+          "Hazard Area” on the revised map)" in _fm1
+      and _fm1.endswith("not for this parcel; the effective FIRM and any later letter govern"),
+      f"the revision the centroid lies in, the letters in reach by outcome, the nearest superseded in FEMA's words: "
+      f"{_fm1[:150]}…")
+check(_fmc.revisions_at(30.0097, -98.995) == [] and len(_fmc.revisions_at(30.0, -99.0)) == 1
+      and "LOMA 13-06-0003A, undated, a single structure, “Property out as shown” (FEMA's revalidation status: Not "
+          "incorporated)" == _fmc.letter(dict(zip(_bfm.LOMA_COLUMNS, _fmrows[2]), outcome="Property out as shown",
+                                              lot="Single structure", reval="Not incorporated")),
+      "  a point in the revision's hole is outside it; an undated letter says so")
+_fm2 = _fmc.clause(30.29, -99.0)                    # the fourth letter 1.1 km north: none in a 1 km reach
+check(_fm2.startswith("FEMA letters of map change (FEMA's National Flood Hazard Layer, read 2026-11-07): no letter within "
+                      "1.0 km of the centroid, the parcel's reach; the nearest, 1.1 km away: LOMA 14-06-0004A")
+      and "1 letter within 1.1 km of the centroid" in _fmc.clause(30.29, -99.0, 640)
+      and _fmc.clause(30.6, -99.0) == "" and _fmc.clause(None, -99.0) == "",
+      "  none in reach names the nearest within a mile; a 640-acre parcel's reach reaches it; past a mile with no revision "
+      "the line is silent")
+check(_slg.LINES["flood_map_changes"]({"location.lat": 30.29, "location.lon": -99.0, "parcel.gross_acres": 640})
+      == _fmc.clause(30.29, -99.0, 640) and _slg.LINES["flood_map_changes"]({}) is None,
+      "the line is the clause at the parcel's reach, and silent without a position")
+_fmc.PATH = _fmc_path
+_fmc.reload()
+if os.path.exists(_fmc.PATH):
+    _fmmeta = _fmc.meta()
+    check(_fmmeta.get("lomas", 0) >= 28000 and _fmmeta.get("lomrs", 0) >= 2000
+          and _fmmeta.get("lomas_read") == _fmmeta["lomas"] + len(_fmmeta.get("set_aside_outside_texas") or [])
+          and _bfm.LOMA_COLUMNS == ["case", "category", "ended", "outcome", "lot", "reval", "cid", "lat", "lon"]
+          and "LOMR-F 08-06-0829A" in _fmc.clause(25.8710, -97.4092),
+          f"the committed store holds FEMA's Texas letters, every one read either kept or set aside, and no property name "
+          f"({_fmmeta.get('lomas'):,} letters, {len(_fmmeta.get('set_aside_outside_texas') or [])} set aside, "
+          f"{_fmmeta.get('lomrs'):,} revisions)")
+
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
 import build_gcd_overlay as _bgo                                      # noqa: E402

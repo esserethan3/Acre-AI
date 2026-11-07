@@ -140,6 +140,10 @@ DATASETS = (   # key, label, store file, how the county is found
     # Water Plan recommends: a site in each county TWDB's file names for it, a segment in each county it runs 100 m in.
     ("unique_sites", "unique reservoir sites and stream segments, designated or recommended (Water Code § 16.051)",
      "unique_sites.json", "county field (sites), counties crossed (segments)"),
+    # FEMA's letters of map amendment and of map revision based on fill (the NFHL's layer 34), by the county holding each
+    # letter's point; the LOMR areas beside them are not counted here.
+    ("flood_map_changes", "FEMA letters of map amendment and revision based on fill (NFHL)", "flood_map_changes.json",
+     "point"),
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
@@ -665,6 +669,12 @@ def count(cs: Counties) -> tuple[dict, dict]:
         for seg in d.get("segments") or []:
             for name in (seg.get("p") or [])[gi] or []:
                 add("unique_sites", cs.named(name), 1)
+    d = _load("flood_map_changes.json")
+    if d:
+        cols = d.get("loma_columns") or []
+        la, lo = cols.index("lat"), cols.index("lon")
+        for row in d.get("lomas") or []:
+            add("flood_map_changes", cs.at(row[la], row[lo]), 1)
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])

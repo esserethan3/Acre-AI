@@ -847,6 +847,62 @@ in the map popup. The store is declared in `freshness.yaml`, rechecked every 240
 the 90th Legislature's 2027 session. It is also in the gap inventory (NOT_APPLICABLE) and counted in the county
 coverage. No score reads it.
 
+## FEMA letters of map change — a line of their own (added 2026-11-07)
+
+`build_flood_map_changes.py` reads two layers of FEMA's National Flood Hazard Layer
+(`hazards.fema.gov`, `public/NFHL/MapServer`) for Texas communities into `data/water/flood_map_changes.json`:
+- **Layer 34, the letters.** FEMA's completed determinations on a structure or lot, kept as 28,573: 22,400 Letters
+  of Map Amendment and 5,533 LOMR-F, 636 LOMR-FW and 4 LOMR-VZ Letters of Map Revision based on Fill. Each has its case
+  number, the date the case ended (1975 to 2026), the kind of lot, FEMA's outcome and FEMA's revalidation status.
+- **Layer 1, the revisions.** 2,089 areas that a Letter of Map Revision revised: 1,993 Effective, 83 Superseded, 11
+  Incorporated and 2 Revalidated, effective from 1994-06-15 to 2026-11-06.
+
+By outcome, 22,010 letters removed a structure or property, or part of one, from the special flood hazard area; 3,461
+were denied (some with the floodway named); 2,180 found it already outside as mapped; and 922 carry another outcome
+(several on one case, unknown, an informational letter, or a case dropped or withdrawn). FEMA's revalidation status
+reads None on 13,783, Not incorporated on 12,028, Contact Community on 1,641, Superseded on 1,018, Reevaluated on 98
+and Incorporated on 5.
+
+**What is not kept.** The letters' PROJECTNAME names the property and can carry an owner's name or a street address,
+and the link to each letter's PDF leads to the letter, which does. Neither is stored. The status (every letter
+Completed) and the determination type (every one a determination letter) are checked and dropped.
+
+**What a letter means.** FEMA's fact sheet "Understanding FEMA's Summary of Map Actions and Revalidation Letter"
+(October 2012; read in the copy the City of Lake Jackson publishes) gives the rule. FEMA's longer guidance on the
+subject, "Summary of Map Actions and Revalidation Letters" (February 2019), answered 403 from FEMA's site and was not
+retried. The fact sheet's rule:
+- when a revised FIRM panel becomes effective, all earlier map changes for that panel are superseded;
+- FEMA's Summary of Map Actions sorts each earlier letter as incorporated, superseded or revalidated;
+- a superseded letter "is no longer valid and the property or structure is considered to be located within a Special
+  Flood Hazard Area" on the revised map;
+- the Revalidation Letter is the final, legally binding list of the letters that remain valid.
+
+So the line quotes FEMA where the status is Superseded and gives every other status as FEMA writes it. A letter is
+FEMA's determination for the structure or lot it names, never for a neighbour.
+
+**Set aside.** 43 letters carry a Texas community number but a point outside every Texas county (beyond 1 km, which
+allows for a point on the shore): 18 east of the Sabine, 14 north of the Red River, 10 farther north and 1 in New Mexico.
+They are listed in meta and not kept. One letter is dated 2028-05-31, after the read, and keeps no date.
+
+**The line.** The `flood_map_changes` line works from the parcel's reach: 1 km of the centroid, or half the diagonal
+of a square of its gross acreage, as on the coastal barrier line.
+- It counts the letters within reach by outcome and names the nearest, with its case, category, date, kind of lot,
+  outcome and revalidation status.
+- With none in reach it names the nearest within a mile.
+- It says when a LOMR area holds the centroid, with that revision's case, effective date and status.
+- It is silent with neither a letter within a mile nor a revision area.
+
+East of Austin it reads: "the centroid lies in an area FEMA revised by LOMR 07-06-0779P, effective 2007-08-30; 14
+letters within 1.0 km of the centroid, the parcel's reach — 12 removing a structure or property, or part of one, from
+the special flood hazard area and 2 denied; the nearest, 278 m away: LOMR-F 99-06-1942A, ended 1999-10-19, several
+lots, “Property removed” (FEMA's revalidation status: Not incorporated)".
+
+The line sits beside the flood zones line: in the portal's development section, in the memo's Flood block and its
+soils, ground and hazards section, in the lead export and in the map popup. The store is declared in `freshness.yaml`
+(rechecked every 90 days; FEMA adds letters as it issues them, 728 in Texas in 2025) and in the gap inventory
+(NOT_APPLICABLE). The letters are counted in the county coverage by the county holding each point: 195 counties. No
+score reads it.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

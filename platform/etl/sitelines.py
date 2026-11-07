@@ -40,6 +40,7 @@ import low_water_crossings                                                 # noq
 import unique_sites                                                        # noqa: E402
 import flood_map_changes                                                   # noqa: E402
 import flood_map_status                                                    # noqa: E402
+import flood_elevations                                                    # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
@@ -854,6 +855,19 @@ def flood_map_status_line(r: dict) -> str | None:
     if lat is None or lon is None:
         return None
     return flood_map_status.clause(lat, lon, r.get("parcel.county")) or None
+
+
+def flood_elevations_line(r: dict) -> str | None:
+    """FEMA's base flood elevations near the parcel (flood_elevations.py over data/water/flood_elevations.json.gz, from
+    FEMA's National Flood Hazard Layer; read at render time from location.lat, location.lon and parcel.gross_acres): the
+    base flood elevation lines within the parcel's reach (1 km, or half the diagonal of a square of its gross acreage)
+    with their range and the nearest, else the nearest within a mile, and the nearest cross-section carrying a regulatory
+    water surface elevation, each with its unit and vertical datum. The flood's water surface where FEMA draws it, never
+    the parcel's ground. Silent with neither within a mile."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return flood_elevations.clause(lat, lon, r.get("parcel.gross_acres")) or None
 
 
 def flood_map_changes_line(r: dict) -> str | None:
@@ -4035,6 +4049,7 @@ LINES = {
     "geology": geology_line,
     "floodzones": floodzones_line,
     "flood_map_status": flood_map_status_line,
+    "flood_elevations": flood_elevations_line,
     "flood_map_changes": flood_map_changes_line,
     "wetlands": wetlands_line,
     "project": project_line,

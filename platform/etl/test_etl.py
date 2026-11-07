@@ -10422,6 +10422,131 @@ if os.path.exists(_fms.PATH):
           f"the committed store holds FEMA's Texas panels with every map's county, and names the county's own map at a "
           f"county line ({_fsm.get('panels'):,} panels on {len(_fsmaps)} maps)")
 
+# ---------------------------------------------------------------- FEMA base flood elevations (NFHL): the lines and cross-sections near the parcel
+print("flood_elevations: FEMA's base flood elevation lines and cross-sections near the centroid, each with its unit and datum")
+import build_flood_elevations as _bfe                                  # noqa: E402
+import flood_elevations as _fe                                         # noqa: E402
+import gzip                                                            # noqa: E402
+
+_FEOH = [[-80.53, 40.36], [-80.54, 40.37]]                            # by East Liverpool, Ohio
+
+
+def _febfe(elev, unit="Feet", datum="NAVD88", path=None, dfirm="48001C", i="48001C_1"):
+    return {"attributes": {"DFIRM_ID": dfirm, "BFE_LN_ID": i, "ELEV": elev, "LEN_UNIT": unit, "V_DATUM": datum},
+            "geometry": {"paths": [path or [[-99.001, 30.0], [-98.999, 30.0]]]}}
+
+
+def _fexs(wsel, stn=1234.0, unit="Feet", typ="LETTERED, MAPPED", letter="A", path=None, datum="NAVD88", dfirm="48001C"):
+    return {"attributes": {"DFIRM_ID": dfirm, "XS_LN_ID": "x", "WTR_NM": "SANDY CREEK", "STREAM_STN": stn, "XS_LTR": letter,
+                           "XS_LN_TYP": typ, "WSEL_REG": wsel, "LEN_UNIT": unit, "V_DATUM": datum},
+            "geometry": {"paths": [path or [[-99.001, 30.0015], [-98.999, 30.0015]]]}}
+
+
+_fetx = lambda la, lo: la < 36.6 and lo < -93.4                      # a stand-in for the county polygons
+check(_bfe._surface(-8888) is None and _bfe._surface(0) is None and _bfe._surface(None) is None and _bfe._surface(512) == 512.0
+      and _bfe._coded(_bfe.UNITS, "FEET", "x") == "ft" and _bfe._coded(_bfe.UNITS, "U.S. Survey Feet", "x") == "US survey ft"
+      and _bfe._coded(_bfe.DATUMS, "NGVD29", "x") == "NGVD 29",
+      "FEMA's -8888 and 0 are no elevation; a unit and a datum are kept as FEMA writes them, in one spelling")
+_fer, _feout, _febad = _bfe.bfes([_febfe(512.0), _febfe(799.0, path=_FEOH), _febfe(-8888.0)], _fetx)
+check([r["p"] for r in _fer] == [[512.0, "ft", "NAVD 88", "48001C"]] and _fer[0]["lines"] == [[[-99.001, 30.0], [-98.999, 30.0]]]
+      and [o["lat"] for o in _feout] == [40.36] and len(_febad) == 1 and _febad[0]["elev"] == -8888.0,
+      "a base flood elevation line keeps its elevation, unit, datum, map and line; one with no vertex in Texas, or no "
+      "elevation, is set aside and listed")
+for _febad1 in ([_febfe(512.0, unit="Meters")], [_febfe(512.0, datum="NAD27")]):
+    try:
+        _bfe.bfes(_febad1, _fetx)
+        check(False, "an unread unit or datum must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  an unread unit or datum stops the build")
+_fex, _feaside, _fexout = _bfe.xss(
+    [_fexs(513.4, 10785.0), _fexs(-8888.0, typ="NOT LETTERED, MAPPED", letter=None), _fexs(722.4, 9.59, unit="Miles"),
+     _fexs(52518.0, None), _fexs(2646.0, 2646.0), _fexs(0.0), _fexs(500.0, path=_FEOH)], _fetx)
+check([r["p"] for r in _fex] == [["SANDY CREEK", "A", 10785.0, "ft", True, 513.4, "ft", "NAVD 88", "48001C"],
+                                 ["SANDY CREEK", None, 1234.0, "ft", False, None, None, "NAVD 88", "48001C"],
+                                 ["SANDY CREEK", "A", 9.59, "mi", True, None, None, "NAVD 88", "48001C"],
+                                 ["SANDY CREEK", "A", None, None, True, None, None, "NAVD 88", "48001C"],
+                                 ["SANDY CREEK", "A", None, None, True, None, None, "NAVD 88", "48001C"],
+                                 ["SANDY CREEK", "A", 1234.0, "ft", True, None, None, "NAVD 88", "48001C"]]
+      and [a["why"] for a in _feaside] == ["length unit Miles: the elevation's unit is unstated", "above Texas's highest ground",
+                                           "equal to its station, one copied into the other"]
+      and len(_fexout) == 1,
+      "a cross-section keeps its stream, letter, station and water surface; one in miles, above Texas's highest ground or "
+      "equal to its station loses its elevation, listed with the reason; FEMA's 0 is no value; one outside Texas is set "
+      "aside")
+try:
+    _bfe.xss([_fexs(513.4, typ="LETTERED, NOT MAPPED")], _fetx)
+    check(False, "an unread cross-section type must stop the build")
+except RuntimeError:
+    check(True, "  an unread cross-section type stops the build")
+_fexa = [{"p": ["SANDY CREEK", "A", 1.0, "ft", True, 750.0, "ft", "NAVD 88", "48001C"], "lines": [[[-99.001, 30.0015], [-98.999, 30.0015]]]},
+         {"p": ["SANDY CREEK", "B", 2.0, "ft", True, 603.0, "ft", "NAVD 88", "48001C"], "lines": [[[-99.001, 30.0016], [-98.999, 30.0016]]]},
+         {"p": ["SANDY CREEK", "C", 3.0, "ft", True, 750.0, "ft", "NAVD 88", "48002C"], "lines": [[[-99.001, 30.0017], [-98.999, 30.0017]]]}]
+_fedis, _fechk = _bfe.disagree(_fexa, [{"p": [600.0, "ft", "NAVD 88", "48001C"], "lines": [[[-99.001, 30.0], [-98.999, 30.0]]]}])
+check(len(_fedis) == 1 and _fedis[0]["wsel"] == 750.0 and _fedis[0]["lines_within_300_m"] == [600.0] and _fechk == 2
+      and _fexa[0]["p"][5] is None and _fexa[1]["p"][5] == 603.0 and _fexa[2]["p"][5] == 750.0,
+      "a water surface 150 ft from its map's only line, 166 m away, is set aside and listed; one 3 ft off is kept; another "
+      "map's cross-section is not checked against this map's line")
+
+# The reader, on a store of its own: four lines across a stream at 30.000, 30.003, 30.006 and 30.012 degrees north (the
+# third in U.S. survey feet), a lettered cross-section at 30.0015, and an unlettered one on NGVD 29 at 30.015.
+_FET = tempfile.mkdtemp()
+_fel = lambda la: [[[-99.001, la], [-98.999, la]]]
+with gzip.open(os.path.join(_FET, "flood_elevations.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-07"}, "bfe_columns": _bfe.BFE_COLUMNS, "bfes": [
+        {"p": [600.0, "ft", "NAVD 88", "48001C"], "lines": _fel(30.0)}, {"p": [603.0, "ft", "NAVD 88", "48001C"], "lines": _fel(30.003)},
+        {"p": [606.0, "US survey ft", "NAVD 88", "48001C"], "lines": _fel(30.006)}, {"p": [612.0, "ft", "NAVD 88", "48001C"], "lines": _fel(30.012)}],
+        "xs_columns": _bfe.XS_COLUMNS, "xss": [
+        {"p": ["SANDY CREEK", "A", 1234.0, "ft", True, 601.5, "ft", "NAVD 88", "48001C"], "lines": _fel(30.0015)},
+        {"p": ["D111-00-00 (POOR FARM DITCH)", None, None, None, False, 640.25, "ft", "NGVD 29", "48001C"], "lines": _fel(30.015)},
+        {"p": ["SANDY CREEK", "B", 2000.0, "ft", True, None, None, "NAVD 88", "48001C"], "lines": _fel(29.9999)}]}, fh)
+_fe_path = _fe.PATH
+_fe.PATH = os.path.join(_FET, "flood_elevations.json.gz")
+_fe.reload()
+_FEH = "FEMA's base flood elevations near the centroid (FEMA's National Flood Hazard Layer, read 2026-11-07): "
+_FEE = (" — the 1%-annual-chance flood's water surface where FEMA draws it, which a surveyor reads along the stream between "
+        "lines from FEMA's Flood Insurance Study; not the ground's height, which only an elevation certificate compares with it")
+_fe1 = _fe.clause(30.0, -99.0)
+_fexm = _fe.line_m(30.0, -99.0, _fel(30.0015))
+check(_fe1 == _FEH + "3 base flood elevation lines within 1.0 km of the centroid, the parcel's reach, from 600 to 603 ft "
+                     "(NAVD 88) and 606 US survey ft (NAVD 88), the nearest 0 m away at 600 ft; the nearest cross-section "
+                     f"with a regulatory water surface elevation, on Sandy Creek (cross-section A, station 1,234 ft), "
+                     f"{_fexm:,.0f} m away: 601.5 ft (NAVD 88)" + _FEE and 165 < _fexm < 167.5,
+      f"the lines in reach with their range in each unit and datum and the nearest, and the nearest cross-section with a "
+      f"water surface, never the one without: {_fe1[len(_FEH):len(_FEH) + 160]}…")
+_fe2 = _fe.clause(29.989, -99.0)
+check(_fe2.startswith(_FEH + "no base flood elevation line within 1.0 km of the centroid, the parcel's reach; the nearest, "
+                             "1.2 km away, at 600 ft (NAVD 88); the nearest cross-section with a regulatory water surface "
+                             "elevation, on Sandy Creek (cross-section A, station 1,234 ft), 1.4 km away: 601.5 ft (NAVD 88)")
+      and "1 base flood elevation line within 1.4 km of the centroid, the parcel's reach, 600 ft (NAVD 88), 1.2 km away"
+          in _fe.clause(29.989, -99.0, 1000),
+      "  none in reach names the nearest within a mile, and the cross-section within a mile; a 1,000-acre parcel's reach "
+      "takes in one line")
+check("on D111-00-00 (Poor Farm Ditch) (an unlettered cross-section), " in _fe.clause(30.0152, -99.0)
+      and ": 640.25 ft (NGVD 29)" in _fe.clause(30.0152, -99.0)
+      and _fe.clause(30.1, -99.0) == "" and _fe.clause(None, -99.0) == "" and _fe.clause("x", -99.0) == "",
+      "  an unlettered cross-section on NGVD 29 says both; past a mile the line is silent, and with no position")
+check(_fe.stream_name("SANDY CREEK") == "Sandy Creek" and _fe.stream_name("Stream BB-1") == "Stream BB-1"
+      and _fe.stream_name("UNNAMED TRIBUTARY 7 TO SYCAMORE CREEK") == "Unnamed Tributary 7 to Sycamore Creek"
+      and _fe._elev(6353.0) == "6,353" and _fe._elev(606.64) == "606.64" and _fe._elev(520.5) == "520.5",
+      "  FEMA's capitals become a name, a mixed-case name is kept; an elevation keeps the decimals FEMA gives")
+check(_slg.LINES["flood_elevations"]({"location.lat": 30.0, "location.lon": -99.0}) == _fe1
+      and _slg.LINES["flood_elevations"]({}) is None,
+      "the line is the clause at the parcel's reach, and silent without a position")
+_fe.PATH = _fe_path
+_fe.reload()
+if os.path.exists(_fe.PATH):
+    _fem = _fe.meta()
+    _feso = _fem.get("set_aside_outside_texas") or {}
+    check(_fem.get("bfe_lines", 0) >= 70000 and _fem.get("cross_sections", 0) >= 50000
+          and _fem.get("bfe_lines_read") == _fem["bfe_lines"] + len(_feso.get("bfe_lines") or [])
+          + len(_fem.get("bfe_set_aside_for_elevation") or [])
+          and _fem.get("cross_sections_read") == _fem["cross_sections"] + len(_feso.get("cross_sections") or [])
+          and _bfe.XS_COLUMNS == ["stream", "letter", "station", "station_unit", "lettered", "wsel", "unit", "datum", "dfirm"]
+          and "on Onion Creek" in _fe.clause(30.1830, -97.7240),
+          f"the committed store holds FEMA's Texas lines and cross-sections, every one read kept or set aside "
+          f"({_fem.get('bfe_lines'):,} lines, {_fem.get('cross_sections'):,} cross-sections)")
+
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
 import build_gcd_overlay as _bgo                                      # noqa: E402

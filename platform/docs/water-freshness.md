@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 159 declarations naming 175 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 160 declarations naming 176 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 5 | the store records no date to measure from |
 | UNDECLARED | 32 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 105 | rechecked inside its interval |
+| FRESH | 106 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
@@ -90,6 +90,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `eaa_withdrawals.json` | FRESH | annual | source states | 2025-02-06 | 2026-09-22 | 46 | 400 |
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 52 | 90 |
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 52 | 90 |
+| `flood_elevations.json.gz` | FRESH | a base flood elevation or a cross-section's water surface changes when a map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule | observed | — | 2026-11-07 | 0 | 90 |
 | `flood_events.json` | FRESH | NCEI updates the current year's file each month and may correct earlier years, each shown by a new creation date in the file name (the directory README) | source states | 2026-10-26 | 2026-11-05 | 2 | 45 |
 | `flood_funding.json` | FRESH | the workbook states its own update ('Data last updated September 30, 2026'; the file of 2026-10-06); TWDB states no schedule, and its Board commits FIF money at its meetings | observed | — | 2026-11-05 | 2 | 45 |
 | `flood_map_changes.json` | FRESH | FEMA adds a letter to the layer as it is issued (Texas: 868 in 2022, 711 in 2023, 706 in 2024, 728 in 2025, 500 in 2026 to the read) and states no schedule; a LOMR area changes as maps are revised | observed | — | 2026-11-07 | 0 | 90 |
@@ -202,7 +203,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-34 of 159. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+34 of 160. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -316,6 +317,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `eaa_withdrawals.json` | `python3 platform/bulk/build_eaa_withdrawals.py --fetch` |
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
+| `flood_elevations.json.gz` | `python3 platform/bulk/build_flood_elevations.py` |
 | `flood_events.json` | `python3 platform/bulk/build_flood_events.py` |
 | `flood_funding.json` | `python3 platform/bulk/build_flood_funding.py` |
 | `flood_map_changes.json` | `python3 platform/bulk/build_flood_map_changes.py` |

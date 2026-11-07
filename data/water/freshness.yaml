@@ -1180,6 +1180,13 @@ stores:
     basis_note: "the five layers' counts, fields and dates, read on 2026-11-07; Trinity's and Panola's pending maps take effect on 2027-01-22 and 2027-03-30, so a 60-day recheck reads each pending map before its date"
     recheck_days: 60
     builder: "python3 platform/bulk/build_flood_map_status.py"
+  flood_elevations.json.gz:
+    source: "FEMA — the National Flood Hazard Layer's base flood elevation lines (public/NFHL layer 16) and cross-sections (layer 14), Texas maps"
+    source_cadence: "a base flood elevation or a cross-section's water surface changes when a map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule"
+    basis: observed
+    basis_note: "the two layers' counts, fields, units and vertical datums, read on 2026-11-07"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_flood_elevations.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

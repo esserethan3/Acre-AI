@@ -10068,6 +10068,126 @@ if _sss.has_layer():
           f"the committed layer holds the two Edwards designations' zones with their notices; a point well inside the San "
           f"Antonio recharge zone reads as in it, downtown Houston is in none ({len(_ssg)} polygons)")
 
+# ---------------------------------------------------------------- municipal setting designations: groundwater barred from drinking use, by status
+print("municipal_setting: TCEQ municipal setting designations")
+import functools as _ftms                                             # noqa: E402
+import build_msd as _bms                                              # noqa: E402
+import msdmap as _msm                                                 # noqa: E402
+import landoverlay as _loms                                           # noqa: E402
+check(_bms.day("01/06/2026", "2026-11-07") == "2026-01-06" and _bms.day("12/14/15", "2026-11-07") == "2015-12-14"
+      and _bms.day("3/9/2021", "2026-11-07") == "2021-03-09" and _bms.day("No Data", "2026-11-07") is None,
+      "a certification date reads as its day, a two-digit year in this century, and 'No Data' as none")
+_msbad = []
+for _t in ("13/01/2020", "1/1/2002", "12/31/2026", "2021-03-09"):
+    try:
+        _bms.day(_t, "2026-11-07")
+        _msbad.append(False)
+    except RuntimeError:
+        _msbad.append(True)
+check(all(_msbad), "  and a date that is no date, before the program's first certificate, after the read or in another "
+                   "form stops the build")
+_mshead = "".join(f"<th>{h}</th>" for h in _bms.HEADER)
+_msrow = lambda *c: "<tr>" + "".join(f"<td>{x}</td>" for x in c) + "</tr>"  # noqa: E731
+_mspage = ("<html><table><tr>" + _mshead + "</tr>"
+           + _msrow('<a href="x">901</a>', "A PERSON", "Dallas", "Dallas", "1 FIXTURE RD", "4.0", "Certified", "05/01/12")
+           + _msrow("902", "A COMPANY LLC", "Dallas", "Dallas", "2 FIXTURE RD", "3.0", "Under Review", "No Data")
+           + _msrow("903R", "ANOTHER", "Dallas", "Dallas", "3 FIXTURE RD", "2.0", "Denied", "No Data")
+           + "</table></html>")
+_msl = _bms.listing(_mspage, "2026-11-07")
+check(_msl == {"901": {"status": "Certified", "certified": "2012-05-01"},
+               "902": {"status": "Under Review", "certified": None}, "903R": {"status": "Denied", "certified": None}},
+      "the certificate list: each application's number, status and date, never the applicant or the address")
+_msbad = []
+for _p in (_mspage.replace("Under Review", "Pending"), _mspage.replace("<th>Location</th>", "<th>Site</th>"),
+           _mspage.replace("903R", "901"), _mspage + "<table></table>"):
+    try:
+        _bms.listing(_p, "2026-11-07")
+        _msbad.append(False)
+    except RuntimeError:
+        _msbad.append(True)
+check(all(_msbad), "  and a status outside the four, a changed header, a number listed twice or a second table stops it")
+_mssq = lambda x0, y0, d: {"type": "Polygon", "coordinates": [[[x0, y0], [x0 + d, y0], [x0 + d, y0 + d], [x0, y0 + d],  # noqa: E731
+                                                              [x0, y0]]]}
+_msf = _bms.features([{"geometry": _mssq(-96.80, 32.78, 0.002), "properties": {"MSD_ID": "901", "POLY_TYPE": "Approximate Boundary"}},
+                      {"geometry": _mssq(-96.79, 32.78, 0.001), "properties": {"MSD_ID": "902"}},
+                      {"geometry": _mssq(-96.80, 32.790, 0.001), "properties": {"MSD_ID": "903R"}},
+                      {"geometry": _mssq(-96.78, 32.78, 0.001), "properties": {"MSD_ID": "904"}}], _msl)
+check([(f["properties"]["MSD"], f["properties"]["STATUS"], f["properties"]["CERTIFIED"]) for f in _msf]
+      == [("901", "Certified", "2012-05-01"), ("902", "Under Review", None), ("903R", "Denied", None),
+          ("904", "Not listed", None)]
+      and 10.2 < _msf[0]["properties"]["ACRES"] < 10.35,
+      "a boundary keeps its number and the list's status and date, 'Not listed' where the list has none, and its own "
+      "acreage measured in EPSG:3083")
+try:
+    _bms.features([{"geometry": _mssq(-96.80, 32.78, 0.002), "properties": {"MSD_ID": "901"}},
+                   {"geometry": _mssq(-96.79, 32.78, 0.002), "properties": {"MSD_ID": "901"}}], _msl)
+    check(False, "an MSD the map draws twice must stop the build")
+except RuntimeError:
+    check(True, "  and an MSD the map draws twice stops it")
+_MST = tempfile.mkdtemp()
+with open(os.path.join(_MST, "msd.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": _msf}, fh)
+with open(os.path.join(_MST, "msd.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"retrieved": "2026-11-07"}, fh)
+_msm_ov = _msm._ov
+_msm._ov = _ftms.lru_cache(maxsize=1)(lambda: _loms.Overlays(_MST))
+_ms1 = _slg.LINES["municipal_setting"]({"location.lat": 32.781, "location.lon": -96.799})
+_mstail = (" (TCEQ's municipal setting designations map and certificate list, read 2026-11-07) — a certified MSD certifies "
+           "that designated groundwater at the property is not used as potable water and is prohibited from future use as "
+           "potable water, because it is contaminated in excess of the applicable potable-water protective concentration "
+           "level, by a city ordinance or a restrictive covenant the city enforces, filed in the property records; it "
+           "removes the drinking-water use of that groundwater only, not any other exposure pathway, and the certificate "
+           "and the ordinance, not TCEQ's approximate boundary, define the designated groundwater")
+check(_ms1 == ("municipal setting designation: the centroid lies inside MSD 901, certified by TCEQ 2012-05-01, whose "
+               "approximate boundary covers 10.3 acres, the centroid 94 m inside it" + _mstail),
+      f"inside a certified MSD: its number, date, acreage and depth, and what a designation does and does not do: {_ms1}")
+_ms2 = _slg.LINES["municipal_setting"]({"location.lat": 32.7795, "location.lon": -96.7950})
+check(_ms2 == ("municipal setting designation: no MSD boundary holds the centroid; 2 lie, 1 of them certified, within half "
+               "a mile of it, the distance within which TCEQ's MSD page asks an applicant about potable wells that might "
+               "require assessment: the nearest, MSD 901, certified by TCEQ 2012-05-01, covering 10.3 acres, 286 m away"
+               + _mstail),
+      f"  outside every boundary: the count within half a mile, how many are certified, and the nearest: {_ms2[:200]}")
+_ms3 = _slg.LINES["municipal_setting"]({"location.lat": 32.7905, "location.lon": -96.7995})
+_ms4 = _slg.LINES["municipal_setting"]({"location.lat": 32.7795, "location.lon": -96.7700, "parcel.gross_acres": 3000})
+check(_ms3.startswith("municipal setting designation: the centroid lies inside MSD 903R, an application TCEQ's certificate "
+                      "list gives as denied, so no designation, whose approximate boundary covers 2.6 acres")
+      and _ms4.startswith("municipal setting designation: no MSD boundary holds the centroid; 2 lie, none of them "
+                          "certified, within the parcel's reach (2.5 km), so the parcel may extend into one: the nearest, "
+                          "MSD 904, an application on TCEQ's map that its certificate list does not carry yet")
+      and _msm.status({"STATUS": "Under Review"}) == ("an application TCEQ's certificate list gives as under review, not "
+                                                       "yet a designation")
+      and _msm.status({"STATUS": "Certified"}) == "certified by TCEQ on a date its certificate list does not give",
+      "  a denied, withdrawn or unlisted application is named as no designation and one under review as none yet; a "
+      "large parcel's reach looks further")
+check(_slg.LINES["municipal_setting"]({"location.lat": 32.70, "location.lon": -96.70}) is None
+      and _slg.LINES["municipal_setting"]({}) is None,
+      "  beyond half a mile, or without coordinates, no line")
+_msm._ov = _msm_ov
+_msm.reload()
+if _msm.has_layer():
+    _msg = json.load(open(os.path.join(_msm._ov().directory, "msd.geojson"), encoding="utf-8"))["features"]
+    _msmeta = _msm.meta()
+    _mscert = [f for f in _msg if f["properties"]["STATUS"] == "Certified"]
+    _msin = None
+    _ms46 = next((f for f in _msg if f["properties"]["MSD"] == "46"), None)
+    if _ms46:
+        _bb = _ms46["bbox"]
+        for _i in range(1, 40):
+            for _j in range(1, 40):
+                _lo, _la = _bb[0] + (_bb[2] - _bb[0]) * _i / 40, _bb[1] + (_bb[3] - _bb[1]) * _j / 40
+                if _msin is None and _loms._in_geom(_lo, _la, _ms46["geometry"]) and _msm.edge_m(_la, _lo, _ms46["geometry"]) > 50:
+                    _msin = (_la, _lo)
+    _msw = _msm.where(*_msin) if _msin else None
+    check(len(_msg) >= 500 and len({f["properties"]["MSD"] for f in _msg}) == len(_msg)
+          and {f["properties"]["STATUS"] for f in _msg} <= set(_bms.STATUSES) | {"Not listed"}
+          and sum(1 for f in _mscert if not f["properties"]["CERTIFIED"]) == _msmeta.get("certified_without_a_date")
+          and sum(_msmeta.get("by_status", {}).values()) == len(_msg) == _msmeta.get("boundaries")
+          and not any(k in f["properties"] for f in _msg for k in ("SITE_NAME", "PHYS_ADDR", "APPLICANT", "CITY", "ZIP_CODE"))
+          and bool(_msw and any(p["MSD"] == "46" for p in _msw["inside"]))
+          and _msm.where(30.2672, -97.7431) == {"inside": [], "near": [], "reach_m": 805},
+          f"the committed layer holds every boundary once with the list's status ({_msmeta.get('by_status')}), no "
+          f"applicant, site name or address; a point in Fort Worth's MSD 46 is inside it, downtown Austin is near none")
+
 # ---------------------------------------------------------------- water districts at the parcel: TCEQ's boundaries, an authority and never a service commitment
 print("water_district: TCEQ's water district boundaries at the parcel")
 import functools as _ftwd                                             # noqa: E402

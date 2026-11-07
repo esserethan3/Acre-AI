@@ -45,6 +45,7 @@ import flood_elevations                                                    # noq
 import wave_action                                                         # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
+import msdmap                                                             # noqa: E402
 import waterdistrictmap                                                   # noqa: E402
 import wqpermits                                                          # noqa: E402
 import wqgeneral                                                          # noqa: E402
@@ -3560,6 +3561,23 @@ def sole_source_aquifer_line(r: dict) -> str | None:
     return solesource.describe(w) if w else None
 
 
+def municipal_setting_line(r: dict) -> str | None:
+    """Whether the parcel lies in, or near, one of TCEQ's municipal setting designations (msdmap.py over
+    data/overlays/msd.geojson: TCEQ's MSD map, each boundary with the status TCEQ's certificate list gives it, read at
+    render time from location.lat, location.lon and parcel.gross_acres). Inside a boundary: the MSD's number, its
+    status and certification date, the boundary's acreage and the centroid's depth inside it. Outside every boundary:
+    how many lie within half a mile, or the parcel's reach where that is larger, how many of them are certified, and
+    the nearest. A certified MSD bars the designated groundwater from potable use by city ordinance or a restrictive
+    covenant the city enforces; an application under review is no designation yet, a denied or withdrawn one none.
+    The certificate and the ordinance, not TCEQ's approximate boundary, define the designated groundwater, and an MSD
+    removes its drinking-water use only. Silent elsewhere and without the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    w = msdmap.where(lat, lon, r.get("parcel.gross_acres"))
+    return msdmap.describe(w) if w else None
+
+
 def aquifer_geology_line(r: dict) -> str | None:
     """What rock lies under the area and what the water in it was measured or
     interpreted to be, from TWDB's BRACS GIS point release read at render time
@@ -4438,6 +4456,7 @@ LINES = {
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,
     "sole_source_aquifer": sole_source_aquifer_line,
+    "municipal_setting": municipal_setting_line,
     "water_quality_monitoring": water_quality_monitoring_line,
     "wastewater_capacity": wastewater_capacity_line,
     "outfalls": outfalls_line,

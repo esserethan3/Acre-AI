@@ -170,6 +170,7 @@ def build(out_path: str = OUT) -> dict:
         "layers": [f"{SERVICE}/{GRID}", f"{SERVICE}/{PIECES}"],
         "pages": list(PAGES),
         "user_guide": "User Guide for the Provisional Flash Flood Risk Area Mapping Tool, version 2.0, effective October 2026",
+        "retrieved": read_at[:10],             # the freshness page's date: it reads retrieved, fetched or built
         "read_at": read_at,
         "grid_cells": len(feats),
         "locations": len(cells),

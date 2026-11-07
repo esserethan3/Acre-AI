@@ -18238,6 +18238,10 @@ if os.path.exists(_fresh_decl):
           and all(_wf2099[r["store"]] == "STALE" for r in _frs if r["status"] in ("FRESH", "DUE") and r["recheck_days"]),
           "--as-of reports the statuses on a later date without writing either output, every store now FRESH or DUE is "
           "STALE by 2099, and --check fails on it")
+    _nodate = sorted(r["store"] for r in _frs if r["status"] == "NO_DATE")
+    check(set(_nodate) <= {"ccn_release.json", "district_fee_requests.json", "pws_source_wells.json"},
+          f"a store with no retrieval date the page can read never goes due or stale, so no new one may: a builder "
+          f"stamps retrieved (or fetched, or built), not only read_at ({_nodate})")
     _undec = [r for r in _frs if r["basis"] == "undeclared"]
     # NO_DATE and MISSING are the more specific findings and win over the
     # cadence label; FRESH is the one an undeclared source must never be.

@@ -25,7 +25,7 @@ Four facts, and each is a different kind of fact:
   above. Restrictions arrive faster than they leave.
 
   AND THE POOL IS ALREADY ISSUED. The Authority's own published Permit Holders
-  List accounts for 571,599.5 of the 572,000 acre-feet -- four hundred apart --
+  List accounts for 571,299.5 of the 572,000 acre-feet (read 2026-11-07) -- 700.5 apart --
   so "acquire existing rights" is not a theoretical route but the only one. That
   register also carries the split that decides the question on a tract with a
   history of irrigation: BASE irrigation groundwater must pass with the

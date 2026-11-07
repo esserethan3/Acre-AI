@@ -13,9 +13,10 @@ holds the cap -- 572,000 acre-feet a year under initial regular permits, fixed b
 rule 711.164 in BOTH directions -- and therefore says that new production here is
 obtained by acquiring existing rights rather than by applying for an allocation.
 The obvious next question is how much of that pool is already spoken for, and
-whether any of it is loose. The register answers it: 571,599.5 acre-feet of the
-572,000 are issued. Four hundred acre-feet, less than a tenth of one percent,
-separate the register from the statutory total.
+whether any of it is loose. The register answers it: when first read, on
+2026-09-18, 571,599.5 acre-feet of the 572,000 were issued, and on 2026-11-07
+571,299.5, so that 700.5 acre-feet, less than a fifth of one percent, separate the
+register from the statutory total.
 
 AND ONE DISTINCTION THE COLUMNS CARRY THAT A BUYER SHOULD NOT MISS. An
 irrigation permit's volume is split into base and unrestricted irrigation

@@ -2142,6 +2142,64 @@ map and certificate list, read 2026-11-07) — …". In downtown Austin (30.2672
 lies within half a mile. No score reads it. The overlay is declared in `freshness.yaml` (rechecked every 90 days) and
 among the gap inventory's water overlays.
 
+## Aquifer exemptions (EPA) — groundwater exempted from drinking-water protection (added 2026-11-07)
+
+`build_aquifer_exemptions.py` reads EPA's aquifer exemption data into `data/overlays/aquifer_exemptions.geojson`.
+Both files come from the links on EPA's *Aquifer Exemption Data* page: the 2025 Aquifer Exemptions Geodatabase and
+the Aquifer Exemption Public Spreadsheet. In the words of EPA's users guide (July 2025), "The Underground Injection
+Control regulations allow EPA to exempt aquifers or portions of an aquifer that do not currently serve as a source of
+drinking water and will not serve as a source of drinking water in the future, based on certain criteria. Aquifer
+exemptions allow these underground sources of water to be used by energy, mining and other companies for oil or
+mineral extraction or disposal purposes". An exempted aquifer is, by definition, not an underground source of drinking
+water (40 CFR 144.3). For a buyer, it is a formation under the land that the Safe Drinking Water Act no longer
+protects as drinking water, where injection or mining may be authorized.
+
+**Most of Texas's exemptions came with the Class II program.** The Railroad Commission's page: "On the date of
+primacy, EPA granted aquifer exemptions for all existing Class II injection wells and all existing hydrocarbon
+producing zones". That date, 1982-04-23, is the approval date of 2,702 of Texas's 2,816 exemptions on 2026-11-07:
+
+| Well class at approval | Exemptions | What EPA's records describe |
+|---|---:|---|
+| II | 2,313 | the hydrocarbon-producing zones of oil fields, each record named for the RRC field and its reservoir (2,312 "Class II activity", 1982), and one 2022 Carrizo recovery project |
+| II disposal (IID) | 410 | quarter-mile circles around single disposal wells, "wastewater disposal into a non-producing formation" or into the producing interval |
+| III (solution mining) | 56 | uranium mining in the Goliad, Oakville and Catahoula of South Texas, sulfur and sodium sulfate mining |
+| II enhanced recovery (IIR) | 35 | quarter-mile circles around single recovery wells |
+| I and V | 2 | an industrial waste disposal well in Navarro County's Woodbine, desalination concentrate in El Paso County |
+
+The boundaries cover 8.3 million acres where they do not overlap, in 147 counties: Duval holds 255, Pecos 162, Webb
+138, Live Oak 131. Most exempted zones lie deep, but 163 have their top 500 ft or less below ground. The formations
+named include aquifers that are drinking water elsewhere in the state: the Oakville in 17 records, the Catahoula in 14,
+the Goliad in 13, the Carrizo in 12, the Paluxy in 9. The 2022 exemption 6_2904 in Anderson County is of the Carrizo
+from 560 ft, for enhanced oil recovery. 6_1356 in Val Verde County (2024) is of the Paluxy Sandstones from 225 ft.
+
+**EPA's two files disagree, and the spreadsheet is the one its users guide counts.** On 2026-11-07:
+- The geodatabase rated 2,811 Texas exemptions "Precise location", where the spreadsheet rated 2,664.
+- The geodatabase gave a depth of 0 for 148 exemptions whose depth the spreadsheet leaves blank.
+- For 6_1356 the geodatabase kept a 1982 field record where the spreadsheet gives the 2024 approval.
+
+So the boundaries are the geodatabase's and the attributes the spreadsheet's, joined by EPA's id, and the meta counts
+each disagreement. The geodatabase drew 6_2904 twice, a 4,759-acre and a 6,128-acre boundary. The spreadsheet gives it
+6,131 acres, so the second is kept and the first is named in the meta. Nothing is dropped for privacy: EPA's
+"Injection Well ID" is the wells or "the name of a common area, such as a mine or oil field".
+
+The `aquifer_exemption` line reads the centroid at render time. Inside a boundary it names each exemption holding the
+centroid, shallowest first and up to three:
+- EPA's id and the name its record gives;
+- the activity and well class;
+- the formation, where EPA names it;
+- the depth to its top, or its elevation;
+- the approval date;
+- EPA's data quality, where it rates the location less precise.
+
+Outside every boundary it names the nearest within a quarter mile, the radius of the circle EPA draws around a single
+disposal or recovery well, or within the parcel's reach where that is larger. It says an exemption covers the named
+formation inside the boundary, not the aquifers above or below it, and that the approval, not EPA's drawing, defines
+it. At Kingsville Dome in Kleberg County it reads: "aquifer exemption: the centroid lies inside the boundaries EPA draws
+for 2 aquifer exemptions, shallowest first: AE 6_73 ("Kingsville Dome Ext"), uranium mining (Class III solution
+mining), exempting the Goliad, its top at 420 ft below sea level, approved 1994-07-01; AE 6_72 ("Kingsville Dome"), …".
+In downtown Austin and in Midland it says nothing. No score reads it. The overlay is declared in `freshness.yaml` (EPA
+updates the data annually) and among the gap inventory's water overlays.
+
 ## TCEQ water districts at the parcel — the boundaries (added 2026-11-07)
 
 `build_water_district_overlay.py` reads TCEQ's Water Districts layer, the one the registry (`water_districts.json`)

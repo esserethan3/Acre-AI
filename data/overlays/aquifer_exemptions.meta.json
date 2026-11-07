@@ -1,0 +1,80 @@
+{
+ "source": "U.S. EPA, Aquifer Exemption Data: the Aquifer Exemptions Geodatabase (the AquiferExemptions_polygons layer) and the Aquifer Exemption Public Spreadsheet, Texas records",
+ "page": "https://www.epa.gov/uic/aquifer-exemption-data",
+ "map": "https://www.epa.gov/uic/aquifer-exemptions-map",
+ "rrc_page": "https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/oil-and-gas-waste-disposal/injection-disposal-permit-procedures/aquifer-exemptions/",
+ "files": {
+  "geodatabase": {
+   "url": "https://www.epa.gov/system/files/other-files/2025-08/aquiferexemptions_geodatabase.zip",
+   "bytes": 12358003,
+   "sha256": "3cbc99bf45fa43155311b94d4c4f79cae01f894b992dbc36e0e8af41194160ed",
+   "last_modified": "Mon, 11 Aug 2025 13:12:36 GMT"
+  },
+  "spreadsheet": {
+   "url": "https://www.epa.gov/system/files/documents/2025-08/aquifer_exemptions_public_spreadsheet_2025.xlsx",
+   "bytes": 973355,
+   "sha256": "fb1ad7ab8f1c36860472bc33b2a812a820b07cbb855e002480d2bd15598c1b74",
+   "last_modified": "Mon, 11 Aug 2025 13:11:06 GMT"
+  }
+ },
+ "release": "2025",
+ "definition": "The Underground Injection Control regulations allow EPA to exempt aquifers or portions of an aquifer that do not currently serve as a source of drinking water and will not serve as a source of drinking water in the future, based on certain criteria. Aquifer exemptions allow these underground sources of water to be used by energy, mining and other companies for oil or mineral extraction or disposal purposes",
+ "regulation": "40 CFR 146.4 (the criteria for exempting an aquifer); 40 CFR 144.3 (an exempted aquifer is not an underground source of drinking water)",
+ "primacy": "1982-04-23",
+ "crs": "EPSG:4269 as EPA publishes it, read as longitude and latitude",
+ "simplified_m": 5.0,
+ "fields": {
+  "AE": "EPA's id (Region 6 and its record number)",
+  "CLASS": "the injection well class at approval: I, II, IID (disposal), IIR (enhanced recovery), III (solution mining) or V",
+  "ACTIVITY": "EPA's description of the activity",
+  "NAME": "EPA's Injection Well ID: the wells, or the mine or oil field the exemption names",
+  "ZONE": "the formation exempted, where EPA names it",
+  "TOP_FT": "the depth in feet to the top of the exempted aquifer, or its elevation",
+  "TOP_REF": "below ground, or sea level for an elevation; absent where EPA gives no units",
+  "THICK": "the exempted aquifer's thickness in feet, as EPA gives it",
+  "LITH": "EPA's lithology",
+  "INJECTATE": "EPA's description of the fluid injected",
+  "APPROVED": "the approval date",
+  "APPROVED_NOTE": "a note EPA's date carries (\"state permit\")",
+  "QUALITY": "EPA's data quality category",
+  "COUNTY": "EPA's county, where it gives one",
+  "ACRES": "the boundary's own area, measured in EPSG:3083"
+ },
+ "exemptions": 2816,
+ "by_class": {
+  "II": 2313,
+  "IID": 410,
+  "III": 56,
+  "IIR": 35,
+  "I": 1,
+  "V": 1
+ },
+ "by_quality": {
+  "Precise location": 2664,
+  "Less precise location and some attributes missing": 152
+ },
+ "approved_at_primacy": 2702,
+ "top_within_500_ft": 163,
+ "without_a_depth": 147,
+ "drawn_twice_set_aside": [
+  {
+   "ae": "6_2904",
+   "acres": 4758.5,
+   "kept_acres": 6128.1,
+   "spreadsheet_acres": 6131.0
+  }
+ ],
+ "on_the_map_not_in_the_spreadsheet": [],
+ "in_the_spreadsheet_not_on_the_map": [],
+ "geodatabase_and_spreadsheet_disagree": {
+  "Approval Date": 1,
+  "Data Quality Category": 146,
+  "Depth": 148,
+  "Injection Well ID": 1,
+  "Injection Zone": 1
+ },
+ "acres": 10750681.8,
+ "note": "a boundary is EPA's two-dimensional drawing of the exempted area, for information; the approval defines the exempted aquifer and its depth. An exemption covers the named formation inside the boundary, not the aquifers above or below it. The attributes are the spreadsheet's, which EPA's users guide counts",
+ "retrieved": "2026-11-07",
+ "features": 2816
+}

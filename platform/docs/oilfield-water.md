@@ -3671,6 +3671,11 @@ record cites by hash is on `main`.
   session's branch restarted from it. The push that merged it ran the full job on `main`, run 3307 (id
   42416861350), which passed every suite and Pyright (21:39 to 21:55 UTC), its ETL suite in 6 minutes (21:40 to
   21:47 UTC).
+- *2026-11-07, #80:* the pull request put TCEQ's Voluntary Cleanup, Corrective Action and Innocent Owner/Operator
+  program sites on a `cleanup_programs` line, with #78's main result and #79's record: one commit, `ab605348`. Its
+  smoke job, tests run 3308 (id 42421458622), passed every step from 22:37 to 22:41 UTC, the golden check and
+  Pyright among them. #80 merged with a merge commit, `800392fc`, at 22:42 UTC, and the session's branch restarted
+  from it. The push that merged it started the full job on `main`, run 3309 (id 42421879904), at 22:42 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -3,7 +3,7 @@
   "built":"2026-11-07",
   "by_status":{
    "DERIVED":3,
-   "FRESH":139,
+   "FRESH":140,
    "MISSING":2,
    "NO_DATE":3,
    "ONE_OFF":12,
@@ -11,9 +11,9 @@
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":190,
+  "files_the_declarations_name":192,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":172,
+  "stores":173,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -1564,7 +1564,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":218378,
+   "bytes":218930,
    "derived":false,
    "failures":{},
    "note":"",
@@ -2240,6 +2240,31 @@
    "store":"orphan_wells.json.gz",
    "superseded_by":"",
    "version":"orphan-2"
+  },
+  {
+   "age_days":0,
+   "also_files":[
+    "overlays/aquifer_exemptions.geojson"
+   ],
+   "basis":"source states",
+   "basis_note":"EPA's users guide (ae-data-users-guide-july2025.pdf) states the annual update; the data page's own date and the files' Last-Modified were read on 2026-11-07",
+   "builder":"python3 platform/bulk/build_aquifer_exemptions.py",
+   "bytes":3860,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":120,
+   "refreshed":"2026-11-07",
+   "retrieved":"2026-11-07",
+   "source":"EPA's Aquifer Exemption Data (epa.gov/uic/aquifer-exemption-data): the Aquifer Exemptions Geodatabase's polygons and the Aquifer Exemption Public Spreadsheet, Texas records, from the links the page gives",
+   "source_cadence":"EPA 'continues to update this dataset annually as new data is collected and/or new aquifer exemptions are approved' (users guide, July 2025); on 2026-11-07 the page, last updated 2026-07-23, still linked the 2025 files of 2025-08-11",
+   "status":"FRESH",
+   "store":"overlays/aquifer_exemptions.meta.json",
+   "superseded_by":"",
+   "version":""
   },
   {
    "age_days":1,

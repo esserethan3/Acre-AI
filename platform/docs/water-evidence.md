@@ -2379,30 +2379,39 @@ release is groundwater evidence of a particular kind: a case TCEQ opened on a
 reported leak, which may or may not have reached groundwater, and a closed case
 is one TCEQ closed, not a finding that the ground is clean.
 
-The list carries no coordinates. A release is placed only where its RN matches
-a held site with a position: TCEQ's registered tank layer first, then the water
-quality general and individual permit stores, then the industrial and solid
-waste sites. 8,570 match. The county test then sets aside 92 that lie more than
-a mile outside the release's own county, leaving 8,478 placed (551 open). The
-tank layer itself has no position for 4,383 of its 19,405 facilities (0, 0 in
-TCEQ's own latitude and longitude), and those place nothing. The other 21,388
-releases are counted in their county, never measured from. The full account,
-with the environment line's matching change, is in
+The list carries no coordinates, and nothing is geocoded here from its
+addresses. TCEQ's own map of the cases (gisweb.tceq.texas.gov, Public/LPST)
+gives a point for 29,851 of the 29,866 releases, keyed by the same LPST id, with
+TCEQ's code for how the point was obtained: 22,790 by address matching to a house
+number, 3,773 from digital orthophoto quarter quads (aerial photographs), 1,793
+by a method TCEQ records as unknown, and the rest by intersection or by codes its
+data dictionary does not define. 75% of the points were collected before 2000.
+The 15 newest releases are not on the map yet; 14 of them are placed at the
+registered tank facility with the same RN, and one has no point. Where the map
+and the registered tank facility both place a release (7,575), they agree within
+19 m at the median. A point is not measured from if it lies more than a mile
+outside the release's own county (318) or more than a mile from the site's
+registered tank facility (188 more), which leaves 29,359 placed, 1,060 of the
+1,071 open. Before the map was read, only the 8,478 placed through a held site
+could be measured from. The full account is in
 `platform/docs/environmental-screen.md`.
 
 The `leaking_tanks` line gives, within the 2 km the environment pass searches
 tanks at, how many releases are placed, how many are still open and the nearest
-of each, with TCEQ's dates, and how many of the county's releases no held site
-places. At Marfa, Presidio County, it reads: "places 1 reported release within 2
-km of the centroid in Presidio County, 1 still open, 823 m away (LPST 122252,
-reported 2026-04-06); Presidio County has 16 releases on the list (1 open), 15
-of them (none open) at sites no held layer places, which are counted, never
-measured from — …". LPST 122252 and Austin's open LPST 121887 were read again at
-the portal by id on 2026-11-07, with the RN, county and reported date the store
-holds, and each sits at its own registered tank facility in that county. One
-release carries a reported date after the read (2027-07-05), and 87 were closed
-before the date they were reported; both are kept as the list gives them and
-counted. Nothing scores it.
+of each, with TCEQ's dates and how TCEQ obtained each point, and how many of the
+county's releases are never measured from. At Marfa (30.3094, -104.0206),
+Presidio County, it reads: "places 8 reported releases within 2 km of the
+centroid in Presidio County, 1 still open, 821 m away (LPST 122252, reported
+2026-04-06, placed at a registered petroleum storage tank facility with its
+regulated-entity number, TCEQ's map not listing it); the nearest, 46 m away, is
+LPST 109784, reported 1995-05-07 and closed 1996-08-16, placed on TCEQ's map by
+address matching to a house number — …". Before the map, the same point found
+only the open release. LPST 109784, and Austin's open LPST 121887 and nearest
+LPST 118164, were read again at the map and the portal by id on 2026-11-07, with
+the RN, county, dates, point and method the store holds; LPST 122252 is still
+absent from the map. One release carries a reported date after the read
+(2027-07-05), and 87 were closed before the date they were reported; both are
+kept as the list gives them and counted. Nothing scores it.
 
 ## Brackish groundwater evidence (TWDB BRACS database) — salinity records at wells
 

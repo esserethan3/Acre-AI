@@ -157,38 +157,76 @@ dataset on the Texas Open Data Portal (hedz-nn4q) into `data/water/lpst_sites.js
 regulated-entity number, PST registration ids, county, reported and closure
 dates; the site's name and address are never requested.
 
-The list carries **no position**. A release is placed only where its RN matches
-a site held with one, in this order: a registered tank facility in the layer
-above, a placed water quality general or individual permit site, then an
-industrial or hazardous waste or solid waste site. 8,570 match: 7,589 tank
-facilities, 840 general permit sites, 124 individual permit sites and 17 waste
-sites. A matched point then takes the county test (`countyplace.py`), which 92
-of them fail by more than a mile, leaving **8,478 placed, 551 of them open**.
-The other 21,388 are counted in their county and never measured from. Nothing
-is geocoded from an address.
+The list carries **no position**, and nothing here is geocoded from an address.
+TCEQ's own map of the cases (`gisweb.tceq.texas.gov`, Public/LPST, layer 0)
+gives a point for each case it lists, keyed by the same LPST id. With it comes
+TCEQ's code for how the point was obtained, in the words of its Spatial Data
+Dictionary (Point). On 2026-11-07 the map listed 29,851 of the 29,866 releases:
+
+| How TCEQ obtained the point | Releases |
+|---|---:|
+| Address Matching - House Number (`ADDMAT_NUM`, and 9 spelled `ADDMT_NUM` or `ADDMATnUM`) | 22,790 |
+| Digital Orthophoto Quarter Quads (`DOQ`): read off aerial photographs | 3,773 |
+| Method Unknown (`UNKNOWN`) | 1,793 |
+| `ADDMAT`, a code the dictionary does not define (and 1 spelled `ADDNAT`) | 903 |
+| Address Matching - Intersection (`ADDMAT_INT`, and 3 spelled `ADMAT_INT`) | 584 |
+| `LAT/LONG` and `MAP`, codes the dictionary does not define | 8 |
+
+The map's point is a release's first. The 15 releases the map does not list
+are the newest cases, which the dataset carries before the map does. They are
+placed where their RN matches a site held with a position, in this order: a
+registered tank facility in the layer above, a placed water quality general or
+individual permit site, then an industrial or hazardous waste or solid waste
+site. 14 of the 15 match a registered tank facility; one has no point.
+
+Where the map and the site's registered tank facility are both held (7,575
+releases), the two points agree within 19 m at the median and 77 m at the 90th
+percentile. That agreement is the reason a disagreement is not used. Every
+placed point takes two tests and is kept, never measured from, if it fails
+either:
+- the county test (`countyplace.py`): more than a mile outside the county the
+  release's own record names (318, 228 of them address-matched to a house
+  number, some hundreds of miles out);
+- the tank test: more than a mile from the registered tank facility with the
+  same RN (188 more, a median 2.3 mi apart, both points inside the county in
+  175 of them). The two are TCEQ's points for one site, and nothing says which
+  is right.
+
+That leaves **29,359 placed, 1,060 of the 1,071 open**. The meta also measures
+the map against the permit and waste sites with the same RN, which agree far
+less (a median 194 m for the general permit sites), so no release is set aside
+on them. 133 releases sit on a point the map gives three or more regulated
+entities at once, which may mark a town or a street rather than the site. They
+are kept, and the line says so when it names one.
 
 The `leaking_tanks` line gives, within the 2 km the tanks are searched at:
-- how many releases are placed, how many are still open, and the nearest of each, with TCEQ's dates;
-- how many of the county's releases no held site places.
+- how many releases are placed, how many are still open, and the nearest of
+  each, with TCEQ's dates and how TCEQ obtained the point;
+- how many of the county's releases are counted but never measured from.
 
-In downtown Austin it reads: "places 19 reported releases within 2 km of the
+In downtown Austin it reads: "places 94 reported releases within 2 km of the
 centroid in Travis County, 1 still open, 1.2 km away (LPST 121887, reported
-2024-03-26); the nearest, 511 m away, is LPST 105043, reported 1992-09-14 and
-closed 1997-01-10; Travis County has 815 releases on the list (8 open), 578 of
-them (5 open) at sites no held layer places …". It says a release is a case TCEQ
-opened on a reported leak, not a measurement under the parcel, and that a closed
-case is not a finding that the ground is clean.
+2024-03-26, placed on TCEQ's map from aerial photographs); the nearest, 113 m
+away, is LPST 118164, reported 2009-09-18 and closed 2009-11-03, placed on
+TCEQ's map by address matching to a house number; Travis County has 815
+releases on the list (8 open), 3 of them (none open) counted but never measured
+from …". Until the map was read, the same point found 19 releases, the nearest
+511 m away. It says a release is a case TCEQ opened on a reported leak, not a
+measurement under the parcel, and that a closed case is not a finding that the
+ground is clean.
 
 ## Blocked
 
-**Positions for most leaking-tank releases.** The LPST record has been held
-since 2026-11-07, keyed by the RN that joins it to the held sites. It carries no
-coordinates of its own, so 21,388 of its 29,866 releases (520 of the 1,071 open)
-cannot be placed: no held site carries their RN, or the one that does lies more
-than a mile outside the release's own county. Missing input: a TCEQ source that
-positions a regulated entity by its RN. The Central Registry files on the portal
-carry addresses and no coordinates, and the tank layer's own latitude and
-longitude are 0 wherever its geometry is.
+**A better position for most leaking-tank releases.** Since 2026-11-07 the
+LPST record is placed from TCEQ's own map of the cases. 76% of those points were
+obtained by matching an address to a house number and 1,793 by a method TCEQ
+records as unknown, and 75% of all of them were collected before 2000 (the map's
+`HORZ_DATE`, counted in the meta). So a distance on the line is to
+TCEQ's point, not a surveyed position of the tanks, and the line names the
+method for each release it names. 506 releases are set aside by the county and
+tank tests and one has no point at all. Missing input: a surveyed or GPS
+position for each case, which neither the map nor the Central Registry files on
+the portal carry.
 
 ## Tests
 
@@ -211,11 +249,20 @@ Block `leaking petroleum storage tanks`:
 - a release keeps its id, RN, PST ids, county, dates and region, never the
   site's name or address; a report after the read and a closure before the
   report are flagged, and a malformed id stops the build
-- a release is placed from a registered tank first; a tank at 0, 0 places
-  nothing, so a permit or waste site with the same RN does; a match 100 mi
-  outside its own county and an RN no held site carries stay unplaced
+- TCEQ's map: an id listed twice or one that is not a number stops the build, a
+  five-digit id is padded to the list's six, a point keeps the decimals the map
+  publishes, and a point at 0, 0 is no position
+- a release is placed at TCEQ's map point first, with TCEQ's method; one the map
+  does not list, or lists at 0, 0, is placed by its RN from a registered tank, a
+  permit or a waste site, a tank at 0, 0 placing nothing; a point 100 mi outside
+  its own county, a map point 9 mi from the site's own registered tank and a
+  release with no point stay unplaced; a point the map gives three regulated
+  entities is marked
 - the line names the nearest open release and the nearest of all with TCEQ's
-  dates, counts the county's unplaced releases, says so when none is near and is
-  silent without a position
-- the committed list holds every release once, no site name or address, and its
-  placement counts add up
+  dates and where each point came from, counts the county's releases it never
+  measures from, says so when none is near and is silent without a position
+- each named release says how TCEQ obtained its point, an undefined code is named
+  as the code, and a shared point is said to be one
+- the committed list holds every release once, every map point accounted for, no
+  site name, address or description of the point, and its placement counts add
+  up

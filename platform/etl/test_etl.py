@@ -9985,6 +9985,149 @@ if os.path.exists(_lwc.PATH):
           f"the committed store holds the plans' low water crossings statewide, Kerrville's among them "
           f"({_lwm.get('crossings'):,} in {_lwm.get('counties')} counties)")
 
+# ---------------------------------------------------------------- unique reservoir sites and stream segments (Water Code § 16.051), designated or recommended
+print("unique_sites: the Legislature's reservoir sites and stream segments, and the 2027 plan's recommendations, near the centroid")
+import build_unique_sites as _bus                                      # noqa: E402
+import unique_sites as _usr                                            # noqa: E402
+from pyproj import Geod as _GeodUs                                     # noqa: E402
+_usgeod = _GeodUs(ellps="GRS80")
+
+# The file's stream layers are named the wrong way round: the build sets status from the acts, by name, and stops if
+# either layer stops holding exactly the names read on 2026-11-07.
+check(_bus.SEG_RECOMMENDED == {"Alamito Creek TPWT", "Black Cypress Bayou", "Black Cypress Creek", "Pecan Bayou",
+                               "Terlingua Creek"}
+      and len(_bus.SEG_SB3) == 20 and len(_bus.SEG_HB1016) == 5 and not (_bus.SEG_SB3 & _bus.SEG_HB1016)
+      and not (_bus.SEG_RECOMMENDED & (_bus.SEG_SB3 | _bus.SEG_HB1016))
+      and len(_bus.SITES_SB3) == 19 and _bus.RINGGOLD in _bus.SITES_SB3 and len(_bus.SITES_BEFORE_80TH) == 3
+      and not (set(_bus.SITES_BEFORE_80TH) & _bus.SITES_SB3) and set(_bus.SITES_RECOMMENDED).isdisjoint(_bus.SITES_SB3),
+      "the five segments the plans recommend, H.B. 1016's five and S.B. 3's twenty reaches are disjoint; S.B. 3's nineteen "
+      "sites include Ringgold, the three earlier ones are apart from them")
+for _usbad in ({"Pecan Bayou"}, set(_bus.SEG_RECOMMENDED) | {"Some Creek"}):
+    try:
+        _bus._check_names(_usbad, set(_bus.SEG_RECOMMENDED), "a stream layer")
+        check(False, "a stream layer holding other names than those read must stop the build")
+    except RuntimeError:
+        pass
+_bus._check_names(set(_bus.SEG_RECOMMENDED), set(_bus.SEG_RECOMMENDED), "a stream layer")
+check(True, "  a layer holding fewer or other names than those read stops the build; the same names pass")
+_uswb = {"meta": {"workbook_version": 1}, "projects": {
+    "835": {"name": "Marvin Nichols (328) - TRWD, NTMWD, UTRWD", "recommendation": "Recommended", "online": "2070",
+            "sponsors": ["Tarrant Regional WD"], "capital_cost": 7.0e9},
+    "949": {"name": "Marvin Nichols (328) Alternative for NTMWD", "recommendation": "Alternative", "online": "2070",
+            "sponsors": ["North Texas MWD"], "capital_cost": 6.9e9},
+    "2099": {"name": "Jacksonville - Supply from Lake Columbia (Conveyance)", "recommendation": "Recommended",
+             "online": "2050", "sponsors": ["Jacksonville"], "capital_cost": 6.7e7}}}
+_usp = _bus.projects_for("Marvin Nichols", _uswb)
+check([p[0] for p in _usp] == ["835", "949"] and _usp[0][2] == "Recommended" and _bus.projects_for("Bedias Reservoir", _uswb) == [],
+      "a site's projects are the workbook's that are the reservoir, the recommended strategy first; a site with no "
+      "pattern has none")
+try:
+    _bus.projects_for("Lake Columbia", _uswb)        # its pattern ends at the lake's name: a conveyance is not the reservoir
+    check(False, "a pattern that finds nothing in the workbook must stop the build")
+except RuntimeError:
+    check(True, "  a conveyance project that draws on the lake is not the reservoir, and a pattern finding nothing stops the build")
+_uscidx = _bus._county_index()
+_bus._check_site_counties("Allens Creek Reservoir", ["Austin"], 29.672, -96.054, _uscidx, _usgeod)
+for _usc in ((["Austin"], 29.60, -95.80), (["Nowhere"], 29.672, -96.054), ([], 29.672, -96.054)):
+    try:
+        _bus._check_site_counties("a site", _usc[0], _usc[1], _usc[2], _uscidx, _usgeod)
+        check(False, "a site's point far outside its counties, a county that is not one, or none must stop the build")
+    except RuntimeError:
+        pass
+check(True, "a site's point 7 m over its county line passes; one well outside its counties, a county that is not a "
+            "Texas county, or no county stops the build")
+check(_bus._counties_crossed([[[-98.50, 29.40], [-98.45, 29.45]]], _uscidx, _usgeod) == ["Bexar"]
+      and _bus.COUNTY_SPELLING.get("Sommervell") == "Somervell",
+      "a segment's counties are those it runs 100 m inside; the file's 'Sommervell' is Somervell County")
+
+# The reader, on a store of its own: a designated site under the 2015 rule, a recommended one under the plan's name, a
+# segment H.B. 1016 designated and one of Region D's recommended three.
+_UST = tempfile.mkdtemp()
+_usP = [["835", "Marvin Nichols (328)", "Recommended", "2070", ["Tarrant Regional WD"], 7.36e9],
+        ["949", "Marvin Nichols (328) Alternative", "Alternative", "2070", ["North Texas MWD"], 6.9e9]]
+_usS = [["Test Reservoir", None, "designated", _bus.ACT_SB3_SITE, True, ["Schleicher"], "F", 30.9, -100.6, _usP],
+        ["Plan Site", "Plan Site Off-Channel Reservoir", "recommended", _bus.ACT_PLAN_SITE, False, ["Sutton", "Edwards"],
+         "F", 30.6, -100.6, []]]
+_usG = [{"p": ["Comal River", "designated", _bus.ACT_HB1016, "L", ["Schleicher"], 1.0, None, None],
+         "lines": [[[-100.62, 30.95], [-100.58, 30.95]]]},
+        {"p": ["Pecan Bayou", "recommended", _bus.ACT_PLAN_SEG, "D", ["Sutton"], 1.0, None, None],
+         "lines": [[[-100.62, 30.55], [-100.58, 30.55]]]}]
+with open(os.path.join(_UST, "unique_sites.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-07", "workbook": {"version": 1}}, "site_columns": _bus.SITE_COLUMNS,
+               "project_columns": _bus.PROJECT_COLUMNS, "sites": _usS, "segment_columns": _bus.SEGMENT_COLUMNS,
+               "segments": _usG}, fh)
+_usr_path = _usr.PATH
+_usr.PATH = os.path.join(_UST, "unique_sites.json")
+_usr.reload()
+_usmi = lambda la, lo, la2, lo2: f"{_pglw.distance_m(la, lo, la2, lo2) / _pglw.MILE_M:,.1f} mi"
+check(_usr.built({"name": "Test Reservoir", "lat": 30.9, "lon": -100.6}) is None,
+      "  (no monitored reservoir lies within 3 km of the test site, so nothing is said built)")
+_us1 = _usr.clause(30.94, -100.6)
+check(_us1.startswith("unique reservoir sites and stream segments (Water Code § 16.051; TWDB's file of them, read 2026-11-07")
+      and "Test Reservoir, a site of unique value for a reservoir designated by S.B. 3 (80th Legislature, 2007), through Water "
+          "Code § 16.051(g-1), which ended that designation on 2015-09-01 unless a proposed project sponsor voted" in _us1
+      and f"TWDB's file places it in Schleicher County and gives its point {_usmi(30.94, -100.6, 30.9, -100.6)} from the centroid" in _us1
+      and "not the reservoir's pool" in _us1
+      and "carries it as a recommended strategy (Marvin Nichols (328): sponsor Tarrant Regional WD, online 2070, $7.36 billion), "
+          "and in 1 alternative" in _us1
+      and "(§ 16.051(i))" in _us1 and "(§ 16.143)" in _us1
+      and "Comal River, " in _us1 and "designated by H.B. 1016 (84th Legislature, effective 2015-09-01)" in _us1
+      and "does not alter any landowner's existing property right" in _us1
+      and _us1.endswith("not a survey of any reservoir's footprint"),
+      f"a designated site under § 16.051(g-1): its act, the 2015 end, where the file places it, its point not its pool, the "
+      f"plan's strategy and the designation's effect; with H.B. 1016's segment beside it: {_us1[:160]}…")
+_us2 = _usr.clause(30.56, -100.6)
+check("Plan Site Off-Channel Reservoir, “Plan Site” in TWDB's file, a site the 2027 State Water Plan recommends the "
+      "Legislature designate as of unique value for a reservoir — not designated" in _us2
+      and "in Sutton and Edwards counties" in _us2 and "carries no project that is this reservoir" in _us2
+      and "designation would bar a state agency or political subdivision" in _us2 and "(§ 16.143)" not in _us2
+      and "Pecan Bayou, " in _us2 and "recommends the Legislature designate as of unique ecological value — not designated" in _us2
+      and "unrelated to the federal wild and scenic program" in _us2,
+      "  a recommended site under the plan's name and the file's, with designation's effect said as what it would do; "
+      "Region D's segment with its plan's condition")
+_usg = _usr.nearest_segment(30.95 + 0.01, -100.60)
+check(_usg is not None and abs(_usg["m"] - _pglw.distance_m(30.96, -100.60, 30.95, -100.60)) < 1.0
+      and _usr.nearest_segment(31.2, -100.6) is None and _usr.nearest_site(32.0, -100.6) is None,
+      f"a segment's distance is to its nearest piece, to within a metre of the geodesic ({_usg and _usg['m']} m); "
+      "past 3 mi there is no segment and past 15 mi no site")
+check(_usr.clause(32.5, -100.6) == "" and _usr.clause(None, -100.6) == ""
+      and _slg.LINES["unique_sites"]({"location.lat": 30.94, "location.lon": -100.6}) == _us1
+      and _slg.LINES["unique_sites"]({}) is None,
+      "the unique sites line is the clause; silent with nothing in reach or no position")
+check(_usr.projects_clause({"projects": [{"name": "Alt A", "recommendation": "Alternative", "online": "2050",
+                                           "sponsors": ["X"], "capital_cost": 1.5e9},
+                                          {"name": "Alt B", "recommendation": "Alternative"}]})
+      == "the 2027 State Water Plan's workbook (version 1) carries it only as an alternative strategy (Alt A: sponsor X, "
+         "online 2050, $1.50 billion) and 1 more",
+      "a site only in alternatives says so, the first named")
+_usr.PATH = _usr_path
+_usr.reload()
+if os.path.exists(_usr.PATH):
+    _usm = _usr.meta()
+    _uss = {s["name"]: s for s in _usr._load()[1]}
+    _usg2 = {s["name"]: s for s in _usr._load()[2]}
+    check(_usm.get("site_counts") == {"designated": 22, "recommended": 3}
+          and _usm.get("segment_counts") == {"designated": 25, "recommended": 5} and _usm.get("lapse_rule_sites") == 18
+          and [u_["name"] for u_ in _usm.get("recommended_without_position") or []] == ["George Parkhouse Reservoir I (South)"]
+          and all(_usg2[n]["status"] == "recommended" for n in _bus.SEG_RECOMMENDED)
+          and _usg2["Comal River"]["act"] == _bus.ACT_HB1016 and _usg2["Armand Bayou, Tidal"]["act"] == _bus.ACT_SB3_SEG
+          and not _uss["Lake Ringgold"]["lapse_rule"] and "H.B. 1042" in _uss["Lake Ringgold"]["act"]
+          and _uss["Marvin Nichols"]["lapse_rule"] and _uss["Allens Creek Reservoir"]["act"].startswith("S.B. 1593")
+          and _uss["Wheeler Branch Reservoir"]["counties"] == ["Somervell"]
+          and _usg2["Frio River"]["counties"] == ["Uvalde"] and _usg2["Oyster Bayou"]["counties"] == ["Chambers"],
+          "the committed store: 22 designated sites and 3 recommended (Parkhouse I without a position), 25 designated "
+          "reaches and the plans' 5 recommended segments, 18 sites under § 16.051(g-1), Ringgold's 2015 act, Somervell "
+          "spelled as the county is, and no county counted for a touch")
+    _usbd = _usr.built(dict(_uss["Lower Bois d'Arc Reservoir"]))
+    check(_usbd is None if not os.path.exists(_usr.reservoirs.PATH) else
+          (_usbd is not None and "Bois d'Arc" in (_usbd["reservoir"].get("full_name") or "")),
+          "Lower Bois d'Arc's site is Bois d'Arc Lake, which TWDB's Water Data for Texas monitors within 3 km of its point")
+    _usnb = _usr.clause(29.70, -98.115)
+    check("Comal River, " in _usnb and "H.B. 1016" in _usnb and _usr.clause(35.2, -101.8) == ""
+          and "Marvin Nichols, a site of unique value" in _usr.clause(33.43, -94.90),
+          "in New Braunfels the line names the Comal River's H.B. 1016 designation; near the Sulphur River, Marvin Nichols; "
+          "in Amarillo, nothing")
+
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
 import build_gcd_overlay as _bgo                                      # noqa: E402

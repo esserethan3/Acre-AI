@@ -22,6 +22,9 @@ except (ImportError, RuntimeError) as e:          # starlette's client needs htt
     sys.exit(0)
 
 TMP = tempfile.mkdtemp(prefix="acre-portal-")
+# When the suite began, before it writes a line anywhere: a check of "every line since a day" takes its day from here, so
+# a run that crosses UTC midnight (main's run 3241, 2026-11-06 23:59:34 to 00:02:15) still counts its first lines.
+SUITE_T0 = time.time()
 # Removed when the process ends: every run of this suite left its root in
 # /tmp (453 of them, 1.2 GB, on 2026-09-16) and the disk stalled the chain.
 import atexit                                                                 # noqa: E402
@@ -1466,8 +1469,8 @@ def main() -> None:
     _ac_all = c.get("/api/activity?limit=5").json()
     check(_ac_all["total"] >= 20 and len(_ac_all["activity"]) == 5 and _ac_all["activity"][0]["id"] >= _ac_all["activity"][4]["id"]
           and c.get("/api/activity?limit=2&offset=2").json()["activity"][0]["id"] == c.get("/api/activity?limit=4").json()["activity"][2]["id"], "the log pages newest first")
-    _today = time.strftime("%Y-%m-%d", time.gmtime())
-    check(c.get(f"/api/activity?from={_today}").json()["total"] == _ac_all["total"] and c.get("/api/activity?to=2000-01-01").json()["total"] == 0
+    _day0 = time.strftime("%Y-%m-%d", time.gmtime(SUITE_T0))     # the suite's first day, not today's: a run may cross midnight
+    check(c.get(f"/api/activity?from={_day0}").json()["total"] == _ac_all["total"] and c.get("/api/activity?to=2000-01-01").json()["total"] == 0
           and c.get("/api/activity?from=2000-01-01&to=2000-01-02").json()["total"] == 0 and c.get("/api/activity?from=yesterday").status_code == 400,
           "a window of days bounds the log and a bad date is refused")
     _acu = c.get(f"/api/activity?user={_me_id}").json()

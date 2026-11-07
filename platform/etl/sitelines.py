@@ -37,6 +37,7 @@ import flood_fma                                                           # noq
 import floodplain_practices                                               # noqa: E402
 import flashflood                                                          # noqa: E402
 import low_water_crossings                                                 # noqa: E402
+import unique_sites                                                        # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
@@ -2328,6 +2329,20 @@ def reservoir_line(r: dict) -> str | None:
             "the reservoir's condition on that day, held under the operating authority's own rights; not water available to this parcel, and a supply contract is that authority's and TCEQ's to give")
 
 
+def unique_sites_line(r: dict) -> str | None:
+    """The nearest site the Legislature designated as of unique value for a reservoir, or the 2027 State Water Plan
+    recommends it designate, within 15 mi of the centroid, and the nearest river or stream segment of unique ecological
+    value, designated or recommended, within 3 mi (unique_sites.py over data/water/unique_sites.json, TWDB's file of
+    them with its stream statuses set from S.B. 3, H.B. 1016 and the plans; read at render time from location.lat and
+    location.lon). A site's point, never its pool: the line does not say whether the parcel lies in a future lake. A
+    site S.B. 3 designated carries § 16.051(g-1)'s end of 2015-09-01 unless a sponsor voted to spend, which the file
+    does not record. Silent where neither lies within reach."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return unique_sites.clause(lat, lon) or None
+
+
 def drought_line(r: dict) -> str | None:
     """The county's US Drought Monitor status on the latest weekly map
     (drought.py, read at render time by parcel.county): the deepest category
@@ -4023,6 +4038,7 @@ LINES = {
     "water_planning_area": water_planning_area_line,
     "gauge": gauge_line,
     "reservoir": reservoir_line,
+    "unique_sites": unique_sites_line,
     "drought": drought_line,
     "impaired": impaired_line,
     "flood_history": flood_history_line,

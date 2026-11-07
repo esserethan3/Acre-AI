@@ -136,6 +136,10 @@ DATASETS = (   # key, label, store file, how the county is found
     # The low water crossings of the 2023 regional flood plans' existing-condition flood exposure, by the county each names.
     ("low_water_crossings", "low water crossings the 2023 regional flood plans map", "low_water_crossings.json",
      "county field"),
+    # The reservoir sites and stream segments the Legislature designated under Water Code § 16.051, or the 2027 State
+    # Water Plan recommends: a site in each county TWDB's file names for it, a segment in each county it runs 100 m in.
+    ("unique_sites", "unique reservoir sites and stream segments, designated or recommended (Water Code § 16.051)",
+     "unique_sites.json", "county field (sites), counties crossed (segments)"),
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
@@ -652,6 +656,15 @@ def count(cs: Counties) -> tuple[dict, dict]:
             # Exhibit D asks for one county on an exposure; 15 crossings list several, and each listed county counts.
             for name in str(row[ci] or "").split(","):
                 add("low_water_crossings", cs.named(name.strip()), 1)
+    d = _load("unique_sites.json")
+    if d:
+        si, gi = (d.get("site_columns") or []).index("counties"), (d.get("segment_columns") or []).index("counties")
+        for row in d.get("sites") or []:
+            for name in row[si] or []:
+                add("unique_sites", cs.named(name), 1)
+        for seg in d.get("segments") or []:
+            for name in (seg.get("p") or [])[gi] or []:
+                add("unique_sites", cs.named(name), 1)
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])

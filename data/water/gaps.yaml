@@ -206,11 +206,17 @@ datasets:
       (1916 on, with traces and a year of no record) and Glasscock GCD's 1912–2018 table (a single unnamed record, then
       its own rain-gauge network's average from 1996). The PRISM normals cover every county at 4 km; this column is a
       district's own observed table beside them. The Edwards
-      Aquifer Authority's 85 rain gauges and 26 weather stations are the largest district-published rainfall records
-      found and their portal's CSV routes answered HTTP 500 on every request on 2026-09-22 (the builders wait).
+      Aquifer Authority's 85 rain gauges (65 active) and 26 weather stations are the largest district-published
+      rainfall records found. Their portal's CSV routes answered HTTP 500 on every request on 2026-09-22. On 2026-11-07
+      Bandera 061's daily-rain CSV answered: 4,476 days from 2014-02-12, every one marked provisional, beside 175 marked
+      as a data gap, and 2022 summing to 5.7 in over 365 days. Bexar 107's and Bexar 124's still answered HTTP 500. No
+      gauge is read: a provisional total no station has been checked against is not put on a rainfall line.
     next: >
-      Read the Authority's rain-gauge and weather-station CSVs the moment its portal answers (bounded probes are
-      running); look for a rainfall table or a RainGauges layer on each district's website and Halff GMS service as the
+      Read the Authority's gauges when their CSVs answer across the network and carry days it marks approved, each
+      gauge's complete years checked against the nearest GHCN-Daily station before any reaches the rainfall line (the
+      daily route is /RainGauges/DownloadRainGaugesCsv?siteId=<site>&sensorName=DLRAIN, and each site's page states the
+      series' period and count to hold a download to); look for a rainfall table or a RainGauges layer on each
+      district's website and Halff GMS service as the
       registers are read, and read any that a public page loads (the crawl of 101 district sites found rainfall links on
       four; all four are read). Not read: Glasscock's per-year rainfall calendars (observers named) and South Plains'
       scanned current-year totals.

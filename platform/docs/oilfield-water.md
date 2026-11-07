@@ -3656,8 +3656,13 @@ record cites by hash is on `main`.
   obtained it, and measured none from where its county or the site's registered tank disagrees, with #76's record:
   one commit, `46cce868`. Its smoke job, tests run 3302 (id 42412513051), passed every step from 20:44 to 20:48 UTC,
   the golden check and Pyright among them. #77 merged with a merge commit, `1f453e56`, at 20:48 UTC, and the
-  session's branch restarted from it. The push that merged it started the full job on `main`, run 3303 (id
-  42412851327), at 20:48 UTC.
+  session's branch restarted from it. The push that merged it ran the full job on `main`, run 3303 (id
+  42412851327), which passed every suite and Pyright (20:49 to 21:05 UTC), its ETL suite in 6 minutes (20:50 to 20:57
+  UTC).
+- *2026-11-07, #78:* the pull request took the check-in of 2026-11-07 into `main`, with #77's record: one commit,
+  `526756ad`. Its smoke job, tests run 3304 (id 42414481867), passed every step from 21:09 to 21:13 UTC, the golden
+  check and Pyright among them. #78 merged with a merge commit, `8bbca38f`, at 21:14 UTC, and the session's branch
+  restarted from it. The push that merged it started the full job on `main`, run 3305 (id 42414873598), at 21:14 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -1569,7 +1569,7 @@ def export_rows(rows: list, fmt: str, facts: bool = False) -> tuple[bytes, str, 
 # with no score, verdict, rank, tile, buyer fit or success probability, and no oil, gas or mineral subject. It
 # reads the site payload through present.scrub, so a field the presentation leaves out cannot reach it, and it
 # adds the evidence checklist — development readiness as statuses, never as a number.
-FACT_SECTIONS = (("Water", "water", ("water_system", "water_district", "pws_sources", "ccn_release", "source_water_protection", "sole_source_aquifer", "drillers_reports", "groundwater",
+FACT_SECTIONS = (("Water", "water", ("water_system", "water_district", "pws_sources", "ccn_release", "source_water_protection", "sole_source_aquifer", "municipal_setting", "drillers_reports", "groundwater",
                                      "aquifer_condition", "groundwater_planning", "desired_future_conditions", "groundwater_pumpage", "usgs_groundwater",
                                      "groundwater_model", "brackish_evidence", "brackish_band", "recoverable_storage", "water_plan", "water_planning_area", "water_use",
                                      "entity_pumpage", "watermaster")),

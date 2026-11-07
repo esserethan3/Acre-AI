@@ -3,7 +3,7 @@
   "built":"2026-11-07",
   "by_status":{
    "DERIVED":3,
-   "FRESH":137,
+   "FRESH":138,
    "MISSING":2,
    "NO_DATE":3,
    "ONE_OFF":12,
@@ -11,9 +11,9 @@
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":187,
+  "files_the_declarations_name":189,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":170,
+  "stores":171,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -1564,7 +1564,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":215280,
+   "bytes":215864,
    "derived":false,
    "failures":{},
    "note":"",
@@ -2288,6 +2288,31 @@
    "source_cadence":"TCEQ edits a district's boundary as an annexation, exclusion, creation or statute is recorded; the layer dates each district's last boundary change (BNDCHGDT), and states no edition",
    "status":"FRESH",
    "store":"overlays/gcd.meta.json",
+   "superseded_by":"",
+   "version":""
+  },
+  {
+   "age_days":0,
+   "also_files":[
+    "overlays/msd.geojson"
+   ],
+   "basis":"observed",
+   "basis_note":"the layer and the list read on 2026-11-07: the newest certification of 2026-01-07, and the 7 newest applications on the map not yet on the list",
+   "builder":"python3 platform/bulk/build_msd.py",
+   "bytes":2202,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":90,
+   "refreshed":"2026-11-07",
+   "retrieved":"2026-11-07",
+   "source":"TCEQ's Municipal Setting Designations map layer (gisweb.tceq.texas.gov, Public/MSD_Polys) and its Search for Municipal Setting Designation Certificates list: every application's approximate boundary, with the status and certification date the list gives it",
+   "source_cadence":"TCEQ maps an application before its list carries it, and certifies MSDs as it approves them: 16 to 21 a year from 2020 to 2024, 9 in 2025 and 3 in 2026 to the read; neither the layer nor the list states a schedule",
+   "status":"FRESH",
+   "store":"overlays/msd.meta.json",
    "superseded_by":"",
    "version":""
   },

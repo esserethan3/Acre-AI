@@ -1825,6 +1825,9 @@ overlays:
     sole_source_aquifers:
       state: COMPLETE
       why: "EPA's designated sole source aquifers in Texas, both of the Edwards: the mapped zones of the San Antonio (1975) and Austin (1988) designations, where a project that receives federal financial assistance is subject to EPA review under section 1424(e) of the Safe Drinking Water Act. Read at render time by solesource.py for the sole_source_aquifer line, which says it is a federal review area and not TCEQ's Edwards rules."
+    msd:
+      state: COMPLETE
+      why: "TCEQ's municipal setting designations: every application's approximate boundary on TCEQ's MSD map (550 on 2026-11-07), each with the status and certification date TCEQ's certificate list gives it (523 certified), where designated groundwater is prohibited from potable use by city ordinance or a restrictive covenant the city enforces. Read at render time by the municipal_setting line; the certificate and the ordinance, not the approximate boundary, define the designated groundwater."
     lcra_wqz:
       state: COMPLETE
       why: "The LCRA water-quality zone, where that authority's own ordinances apply."

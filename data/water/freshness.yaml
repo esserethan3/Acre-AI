@@ -299,6 +299,15 @@ stores:
     builder: "python3 platform/bulk/build_sole_source_aquifers.py"
     also_files:
       - overlays/sole_source_aquifers.geojson
+  overlays/msd.meta.json:
+    source: "TCEQ's Municipal Setting Designations map layer (gisweb.tceq.texas.gov, Public/MSD_Polys) and its Search for Municipal Setting Designation Certificates list: every application's approximate boundary, with the status and certification date the list gives it"
+    source_cadence: "TCEQ maps an application before its list carries it, and certifies MSDs as it approves them: 16 to 21 a year from 2020 to 2024, 9 in 2025 and 3 in 2026 to the read; neither the layer nor the list states a schedule"
+    basis: observed
+    basis_note: "the layer and the list read on 2026-11-07: the newest certification of 2026-01-07, and the 7 newest applications on the map not yet on the list"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_msd.py"
+    also_files:
+      - overlays/msd.geojson
   overlays/permian_aus.meta.json:
     source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016), Delaware Basin Wolfcamp Shale and Bone Spring (2018) and the whole province's 2008 assessment, ScienceBase data releases"
     one_off: true

@@ -1,0 +1,36 @@
+{
+ "source": "Texas Commission on Environmental Quality: the Municipal Setting Designations map layer (Public/MSD_Polys) and the Search for Municipal Setting Designation Certificates list",
+ "layer": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/MSD_Polys/MapServer/0",
+ "list": "https://www.tceq.texas.gov/remediation/msd-certificate",
+ "page": "https://www.tceq.texas.gov/remediation/msd.html",
+ "definition": "An MSD is an official state designation given to property within a municipality or its extraterritorial jurisdiction that certifies that designated groundwater at the property is not used as potable water, and is prohibited from future use as potable water because that groundwater is contaminated in excess of the applicable potable-water protective concentration level. The prohibition must be in the form of a city ordinance, or a restrictive covenant that is enforceable by the city and filed in the property records.",
+ "statute": "Texas Health and Safety Code \u00a7\u00a7361.801-808",
+ "simplified_m": 0.5,
+ "fields": {
+  "MSD": "the MSD application number, which is the certificate's for most",
+  "STATUS": "the certificate list's status: Certified, Under Review, Denied or Withdrawn, or Not listed",
+  "CERTIFIED": "the certificate list's certification date",
+  "ACRES": "the map boundary's own area, measured in EPSG:3083"
+ },
+ "boundaries": 550,
+ "by_status": {
+  "Certified": 523,
+  "Under Review": 14,
+  "Not listed": 7,
+  "Denied": 5,
+  "Withdrawn": 1
+ },
+ "certified_without_a_date": 3,
+ "listed": 545,
+ "listed_not_on_the_map": [
+  "440",
+  "441"
+ ],
+ "acres": 23468.4,
+ "acres_certified": 21632.3,
+ "not_read": "the applicant's name, the site's name and address, and the list's hand-typed city, county and size",
+ "note": "a boundary is TCEQ's approximate one; the certificate and the city's ordinance or restrictive covenant define the designated groundwater. The map is not a list of designations: the status is the certificate list's",
+ "acknowledgment": "Acknowledgment of the Texas Commission on Environmental Quality in products derived from this dataset would be appreciated (the layer's copyright text)",
+ "retrieved": "2026-11-07",
+ "features": 550
+}

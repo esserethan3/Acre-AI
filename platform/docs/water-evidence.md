@@ -2106,6 +2106,42 @@ EPA's map is not TCEQ's (30 TAC ch. 213, on the groundwater line). Measured on 2
 horizontal positional accuracy as unknown and states no access or use constraints. The overlay is declared in
 `freshness.yaml` (rechecked every 365 days) and among the gap inventory's water overlays.
 
+## Municipal setting designations (TCEQ) — groundwater barred from drinking use (added 2026-11-07)
+
+`build_msd.py` reads TCEQ's map of municipal setting designations (gisweb.tceq.texas.gov, Public/MSD_Polys) and TCEQ's
+own list of MSD certificates (*Search for Municipal Setting Designation Certificates*) into `data/overlays/msd.geojson`.
+In TCEQ's words, an MSD "certifies that designated groundwater at the property is not used as potable water, and is
+prohibited from future use as potable water because that groundwater is contaminated in excess of the applicable
+potable-water protective concentration level. The prohibition must be in the form of a city ordinance, or a restrictive
+covenant that is enforceable by the city and filed in the property records" (Texas Health and Safety Code
+§§361.801-808). For a buyer who means to drill a well, the parcel's groundwater may be barred from drinking use by
+ordinance.
+
+**The map is not a list of designations.** On 2026-11-07 it drew 550 approximate boundaries, keyed by the MSD
+application number. TCEQ's certificate list gives 523 of them as certified, 14 as under review, 5 as denied and 1 as
+withdrawn, and does not list 7, the newest (543 to 548 and 550); it lists 2 applications the map does not draw (440
+and 441), and neither carries a 549.
+Each boundary keeps the list's status and certification date; 3 certified MSDs carry no date there. TCEQ certified 16
+to 21 a year from 2020 to 2024, 9 in 2025 and 3 in 2026 by the read, the newest on 2026-01-07. The certified boundaries
+cover 21,632 acres in 36 counties: Dallas and Harris counties hold 341 of the 523, Dallas County 44% of the acreage,
+and Brazos County's one covers 1,285 acres. The applicant's name and the site's name and address are never read, nor
+are the list's hand-typed city, county and size columns, so the acreage is the map boundary's own, measured in
+EPSG:3083.
+
+The `municipal_setting` line reads the centroid at render time. Inside a boundary it names the MSD, its status and
+date, the boundary's acreage and the centroid's depth inside it; an application under review is named as no
+designation yet, a denied or withdrawn one as none. Outside every boundary it counts those within half a mile, the
+distance within which TCEQ's MSD page asks an applicant about potable wells that might require assessment (or within
+the parcel's reach, where that is larger), says how many of them are certified, and names the nearest. It says an MSD
+removes the drinking-water use of the designated groundwater only, not any other exposure pathway, and that the
+certificate and the ordinance, not TCEQ's approximate boundary, define it. At Dallas City Hall (32.7767, -96.7970) it
+reads: "municipal setting designation: no MSD boundary holds the centroid; 5 lie, all certified, within half a mile of
+it, the distance within which TCEQ's MSD page asks an applicant about potable wells that might require assessment: the
+nearest, MSD 211, certified by TCEQ 2012-12-05, covering 1.6 acres, 203 m away (TCEQ's municipal setting designations
+map and certificate list, read 2026-11-07) — …". In downtown Austin (30.2672, -97.7431) it says nothing: no boundary
+lies within half a mile. No score reads it. The overlay is declared in `freshness.yaml` (rechecked every 90 days) and
+among the gap inventory's water overlays.
+
 ## TCEQ water districts at the parcel — the boundaries (added 2026-11-07)
 
 `build_water_district_overlay.py` reads TCEQ's Water Districts layer, the one the registry (`water_districts.json`)

@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-07",
-  "datasets": 159,
+  "datasets": 163,
   "by_state": {
-   "NOT_APPLICABLE": 64,
-   "MEASURE": 52,
+   "NOT_APPLICABLE": 67,
+   "MEASURE": 53,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 163,
+  "stores_on_disk": 164,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -758,7 +758,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "wq_permits_unmapped",
@@ -776,7 +776,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "wq_permits_pending_unmapped",
@@ -790,6 +790,78 @@
    "next": null,
    "rendered_by": [
     "wqpermits.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "wq_general_permits",
+   "label": "TCEQ water quality general permit authorizations, active or pending",
+   "store": "wq_general_permits.json",
+   "counties": 245,
+   "records": 15800,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a general permit authorization exists where a facility of a covered class operates or a city's stormwater program is covered; a county without one has none on TCEQ's list",
+   "next": null,
+   "rendered_by": [
+    "wqgeneral.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "wq_general_cafo",
+   "label": "of those, concentrated animal feeding operations",
+   "store": "wq_general_permits.json",
+   "counties": 92,
+   "records": 484,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a feeding operation holds coverage where one operates: 484 under the general permit on 2026-11-07, in 92 counties, most of them in the Panhandle and Erath County; the 50 TCEQ permits individually are in wq_permits and the general permits line names both",
+   "next": null,
+   "rendered_by": [
+    "wqgeneral.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "wq_general_concrete",
+   "label": "of those, concrete production facilities",
+   "store": "wq_general_permits.json",
+   "counties": 177,
+   "records": 1035,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a concrete production facility holds coverage where one operates: 1,035 on 2026-11-07, in 177 counties",
+   "next": null,
+   "rendered_by": [
+    "wqgeneral.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "wq_general_unplaced",
+   "label": "of those, over a mile outside their own record's county",
+   "store": "wq_general_permits.json",
+   "counties": 141,
+   "records": 954,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "954 of the 15,800 authorizations on 2026-11-07 (841 of them industrial stormwater sites) lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
+   "next": null,
+   "rendered_by": [
+    "wqgeneral.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

@@ -2273,6 +2273,86 @@ authorization, not a capacity and not a sewer connection. The county
 coverage counts each county's permits, those on no mapped outfall and the
 pending applications among them. Nothing scores it.
 
+## Water quality general permits (TCEQ) — feeding operations, plants and industrial sites near the parcel
+
+`build_wq_general_permits.py` reads TCEQ's own "Water Quality General Permits
+Active/Pending" dataset on the Texas Open Data Portal (6pm5-am5m) into
+`data/water/wq_general_permits.json`. A general permit covers a class of
+facility, so a feeding operation, a concrete plant or an industrial yard can
+operate under one with no individual permit and, mostly, no mapped outfall:
+none of them reached the outfalls line. On 2026-11-07 the dataset held 15,954
+rows under ten general permits. 154 of them repeat an authorization exactly
+(121 numbers, 104 of them feeding operations) and are kept once, leaving
+15,800 authorizations:
+
+| Program | General permit | Active | Pending |
+|---|---|---:|---:|
+| Industrial stormwater, multi-sector: authorizations | TXR050000 | 9,212 | — |
+| Industrial stormwater, multi-sector: no exposure certifications | TXR050000 | 4,357 | — |
+| Concrete production facilities | TXG110000 | 1,035 | — |
+| Concentrated animal feeding operations | TXG920000 | 481 | 3 |
+| Phase II MS4s (authorizations and waivers) | TXR040000 | 439 | 114 |
+| Water treatment plants | TXG640000 | 51 | — |
+| Aquaculture production | TXG130000 | 34 | — |
+| Oil and gas extraction | TXG310000 | 26 | — |
+| Petroleum bulk stations and terminals | TXG340000 | 25 | — |
+| Pesticides | TXG870000 | 17 | — |
+| Quarries in water quality protection areas | TXG500000 | 6 | — |
+
+Each keeps its number, TCEQ's program code, the kind (an authorization, a no
+exposure certification or a waiver), the status, the date of initial
+approval, the regulated-entity number, the county and the coordinates. The
+permittee (the dataset's principal name) and customer number and the site's
+name and address are never requested.
+
+The points need a test the individual permits list hardly did. 954 of the
+15,800 lie more than a mile outside the county their own record names, 841
+of them industrial stormwater sites, some far out: a Galveston County concrete
+plant (TXG111259) sits in Medina County. Another 227 have no location.
+Nothing in a record says which half is wrong, so `countyplace.py` measures
+each point's distance outside its own county at build time, as
+`producedwater.py` does for the USGS samples, and the reader never measures
+from one more than a mile out: 14,619 are placed. The same test now runs on
+the individual permits list: 11 of its 4,107 lie over a mile out, 2 of them
+among the 617 the outfalls line can name.
+
+`wqgeneral.py` reads the store at render time for a new `general_permits`
+line. Within five miles of the centroid it gives each class in the dataset's
+words, with its count, how many are pending and the nearest: the feeding
+operations first, the industrial stormwater sites last. Phase II MS4 and
+pesticide coverage is area-wide at a nominal point, so it is never named as
+near. The general permits list does not hold the feeding operations TCEQ
+permits individually (50 on 2026-11-07, 34 of them in Erath County), so the
+line names those from the individual permits list after its own. At
+Stephenville, Erath County (32.2207, -98.2023), it reads:
+
+> general permits: TCEQ's water quality general permits list (read
+> 2026-11-07) has 23 authorizations within 5 mi of the centroid in Erath
+> County: 1 concentrated animal feeding operation, 5.9 km away (TXG921747); 4
+> concrete production facilities, the nearest 1.3 km away (TXG113566); 18
+> industrial sites under the multi-sector stormwater general permit (15
+> authorizations and 3 no exposure certifications, by which an operator states
+> that no industrial material or activity there is exposed to stormwater), the
+> nearest 135 m away (TXR05FO65); TCEQ's individual permits list has 2
+> concentrated animal feeding operations under individual permits within 5 mi,
+> the nearest 4.0 km away (WQ0004920000) — coverage under a general permit
+> says a facility of that class operates there under terms TCEQ set for the
+> whole class: it carries no discharge volume, no limit met or missed and no
+> inspection, the operator is not named here, and the list holds no
+> construction stormwater coverage; a point more than a mile outside the
+> county its own record names is not measured from
+
+At Hereford, Deaf Smith County, the line counts 12 feeding operations under
+the general permit within 5 mi, the nearest 2.7 km away (TXG920146). That
+authorization and the Stephenville concrete plant (TXG113566) were read again
+at the portal by number on 2026-11-07, with the program, status and
+coordinates the store holds. Coverage is an authorization. The list carries
+no discharge volume, no limit met or missed and no inspection, and it holds
+no construction stormwater coverage. The county coverage counts each
+county's authorizations, its feeding operations (92 counties) and concrete
+production facilities (177 counties), and the points over a mile outside their own
+record's county. Nothing scores it.
+
 ## Groundwater contamination cases (Texas Groundwater Protection Committee) — files near the parcel
 
 `build_gw_contamination.py` reads TCEQ's Groundwater Contamination Viewer:

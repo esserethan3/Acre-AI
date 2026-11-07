@@ -847,6 +847,17 @@ stores:
       A permit's status moves when TCEQ acts on an application or an authorization ends, so the daily list is
       re-read monthly. The outfalls line joins it to outfalls.json by TCEQ's permit number when it renders, so a
       refresh of either needs no rebuild of the other.
+  wq_general_permits.json:
+    source: TCEQ Water Quality General Permits Active/Pending, Texas open data portal (6pm5-am5m)
+    source_cadence: daily
+    basis: source states
+    basis_note: "the Texas Open Data Portal's record for the dataset (6pm5-am5m, read 2026-11-07), under Publishing Information: 'Update Frequency: Daily'; its rows were last updated 2026-11-07, the day this store was read"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_wq_general_permits.py"
+    note: >-
+      An authorization starts, ends or goes pending as TCEQ acts on notices of intent, so the daily list is re-read
+      monthly. The general permits line names the feeding operations in wq_permits.json beside it when it renders,
+      so a refresh of either needs no rebuild of the other.
   gw_contamination.json:
     source: TCEQ groundwater contamination viewer
     source_cadence: "the Groundwater Protection Committee reports annually"

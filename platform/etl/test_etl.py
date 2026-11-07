@@ -12528,7 +12528,8 @@ _wqrows = [{"permit_number": "WQ0010495090", "authorization_type": "PUB DOM WW",
             "rn": "RN100000006", "facility_county": "TOM GREEN", "latitude": "31.01", "longitude": "-100.0"}]
 _wqr = [_bwqp.record(r) for r in _wqrows]
 check(_wqr[0] == {"permit": "WQ0010495090", "type": "PUB DOM WW", "status": "ACTIVE", "began": "1985-03-01",
-                  "rn": "RN100000001", "county": "Harris", "lat": 29.766, "lon": -95.3698, "city": "Houston"}
+                  "rn": "RN100000001", "county": "Harris", "lat": 29.766, "lon": -95.3698, "off_county_mi": None,
+                  "city": "Houston"}
       and _wqr[1]["began"] is None and _wqr[4]["lat"] is None and _wqr[4]["lon"] is None,
       "a permit keeps its number, type, status, coverage date, RN, county, place and city, never its permittee, "
       "customer number or address; the 1800-01-01 placeholder is no date and a 0, 0 point is no place")
@@ -12537,6 +12538,13 @@ try:
     check(False, "a permit number that is not WQ and ten digits must stop the build")
 except RuntimeError:
     check(True, "  and a permit number that is not WQ and ten digits stops it")
+for _r in _wqr:
+    _r["off_county_mi"] = 0.0 if _r["lat"] is not None else None
+# A private plant 600 m from the centroid whose record names a county 42 mi away: the record disagrees with itself
+# and is never measured from.
+_wqr.append({**_bwqp.record({"permit_number": "WQ0016000005", "authorization_type": "PRIV DOM WW",
+                             "authorization_status": "ACTIVE", "rn": "RN100000007", "facility_county": "TERRY",
+                             "latitude": "29.7658", "longitude": "-95.3698"}), "off_county_mi": 42.1})
 with open(os.path.join(_wtmp, "wq_permits.json"), "w", encoding="utf-8") as fh:
     _jw.dump({"meta": {"retrieved": "2026-11-07", "type_words": _bwqp.TYPE_WORDS}, "permits": _wqr}, fh)
 _wqp_path = _wqp.PATH; _wqp.PATH = os.path.join(_wtmp, "wq_permits.json"); _wqp.reload()
@@ -12551,9 +12559,11 @@ check(_olw.endswith("; TCEQ's water quality individual permits list (read 2026-1
                     "may apply its effluent to land or not yet be granted, and a pending one is an application TCEQ has "
                     "not yet acted on, for a new permit, an amendment or a renewal")
       and "WQ0010495090" not in _olw and "WQ0004000000" not in _olw and "WQ0016000003" not in _olw
+      and "WQ0016000005" not in _olw
       and _olw.startswith("wastewater outfalls: nearest TCEQ-mapped permitted outfall 621 m"),
       f"the outfall line ends with the permits no mapped outfall carries: the outfall's own permit, the city-wide "
-      f"stormwater permit and the one with no place are not among them: {_olw[-700:]}")
+      f"stormwater permit, the one with no place and the one 42 mi outside its own county are not among them: "
+      f"{_olw[-700:]}")
 _olf = _slg.LINES["outfalls"]({"location.lat": 31.0, "location.lon": -100.0})
 check(_olf.startswith("wastewater outfalls: no TCEQ-mapped permitted outfall within 5 mi of the centroid")
       and _olf.endswith("has 1 permit within 5 mi that no mapped outfall carries (1 active): the nearest, 1.1 km away, "
@@ -12568,11 +12578,126 @@ if os.path.exists(_wqp_path):
     _wqm = _wqp.meta()
     _wqall = json.load(open(_wqp_path, encoding="utf-8"))["permits"]
     check(_wqm.get("permits") == len(_wqall) >= 4000 and not _wqm.get("types_the_dataset_does_not_describe")
-          and all(_bwqp._PERMIT.match(r["permit"]) for r in _wqall)
+          and all(_bwqp._PERMIT.match(r["permit"]) for r in _wqall) and all("off_county_mi" in r for r in _wqall)
+          and _wqm.get("placed", 0) + _wqm.get("outside_own_county_over_1mi", 0) + _wqm.get("county_not_held", 0)
+          + _wqm.get("without_a_location", 0) == len(_wqall)
           and not any(k in r for r in _wqall for k in ("permittee", "permittee_name", "cn", "site_name", "address")),
           f"the committed list holds every permit the portal counts ({len(_wqall):,}), each WQ and ten digits, every "
-          f"type described, no permittee, customer number, site name or address")
+          f"type described, each placed, over a mile out or without a place, no permittee, customer number, site name "
+          f"or address")
     del _wqall
+# TCEQ's water quality general permits list: each class near a parcel in the dataset's words, the nearest of each,
+# never an area-wide MS4 or pesticide authorization and never a point over a mile outside its own record's county; the
+# feeding operations TCEQ permits individually follow, from the individual permits list.
+import build_wq_general_permits as _bgp                               # noqa: E402
+import countyplace as _cpl                                            # noqa: E402
+import wqgeneral as _wqg                                              # noqa: E402
+_gpr = _bgp.record({"permit_no": "TXG920001", "program_area": "WW92", "permit_type": "GENERAL PERMIT AUTHORIZATION",
+                    "permit_status": "ACTIVE", "permit_start_dt": "2015-06-01T00:00:00.000", "cn": "CN600000101",
+                    "principal_name": "A PERSON", "rn": "rn100000101", "site_name": "A PERSON DAIRY",
+                    "physaddr_deliv_txt": "1 FIXTURE RD", "county_name": "ERATH", "physaddr_lat_coord": "32.229018",
+                    "physaddr_long_coord": "-98.2", "physaddr_near_city_name": "STEPHENVILLE"})
+check(_gpr == {"permit": "TXG920001", "program": "WW92", "general_permit": "TXG920000", "kind": "authorization",
+               "status": "ACTIVE", "began": "2015-06-01", "rn": "RN100000101", "county": "Erath", "lat": 32.229018,
+               "lon": -98.2, "off_county_mi": None, "city": "Stephenville"}
+      and _bgp.record({"permit_no": "TXRNEAA02", "program_area": "SWD", "permit_type": "GENERAL PERMIT NO EXPOSURE",
+                       "physaddr_lat_coord": "0", "physaddr_long_coord": "0"})["kind"] == "no exposure certification"
+      and _bgp.record({"permit_no": "TXRNEAA02", "physaddr_lat_coord": "0", "physaddr_long_coord": "0"})["lat"] is None
+      and _bgp.record({"permit_no": "TXG990001", "program_area": "WW99"})["general_permit"] is None,
+      "a general permit authorization keeps its number, program and general permit, kind, status, approval date, RN, "
+      "county, place and city, never its permittee, customer number, site name or address; a 0, 0 point is no place")
+try:
+    _bgp.record({"permit_no": "WQ0016000001"})
+    check(False, "an authorization number that is not TXG or TXR and six more must stop the build")
+except RuntimeError:
+    check(True, "  and an authorization number that is not TXG or TXR and six more stops it")
+_gprows = [{"permit_no": "TXG110001", "program_area": "WW11", "permit_type": "GENERAL PERMIT AUTHORIZATION",
+            "permit_status": "ACTIVE", "county_name": "ERATH", "physaddr_lat_coord": "32.224509",
+            "physaddr_long_coord": "-98.2"}]
+_gp_soda, _gp_min = _bgp.soda, _bgp.MIN_AUTHORIZATIONS
+_bgp.MIN_AUTHORIZATIONS = 1
+_bgp.soda = lambda ds, params: ([{"n": str(len(_gprows))}] if params.get("$select", "").startswith("count(")
+                                else [dict(r) for r in _gprows])
+_gprows = _gprows + [dict(_gprows[0])]
+_gpst = _bgp.build()
+check(len(_gpst["permits"]) == 1 and _gpst["meta"]["listed_more_than_once"] == {"numbers": 1, "extra_rows": 1}
+      and _gpst["permits"][0]["off_county_mi"] == 0.0 and _gpst["meta"]["placed"] == 1
+      and _cpl.miles_outside()("Erath", 32.224509, -98.2) == 0.0 and (_cpl.miles_outside()("Travis", 32.2245, -98.2) or 0) > 50,
+      "an authorization the dataset lists twice, identical, is kept once and counted; a point is tested against its own "
+      "record's county")
+_gprows[1]["permit_status"] = "PENDING"
+try:
+    _bgp.build()
+    check(False, "a number listed twice with different values must stop the build")
+except RuntimeError:
+    check(True, "  and a number listed twice with different values stops it")
+_bgp.soda, _bgp.MIN_AUTHORIZATIONS = _gp_soda, _gp_min
+
+
+def _gpf(num, prog, kind, lat, status="ACTIVE", off=0.0):
+    r = _bgp.record({"permit_no": num, "program_area": prog, "permit_type": kind, "permit_status": status,
+                     "county_name": "ERATH", "physaddr_lat_coord": str(lat), "physaddr_long_coord": "-98.2"})
+    r["off_county_mi"] = off if r["lat"] is not None else None
+    return r
+
+
+_GA, _GN = "GENERAL PERMIT AUTHORIZATION", "GENERAL PERMIT NO EXPOSURE"
+_gpfix = [_gpf("TXG920001", "WW92", _GA, 32.229018), _gpf("TXG920002", "WW92", _GA, 32.238036, "PENDING"),
+          _gpf("TXG920003", "WW92", _GA, 32.223607, off=30.0), _gpf("TXG110001", "WW11", _GA, 32.224509),
+          _gpf("TXR05AA01", "SWD", _GA, 32.222705), _gpf("TXRNEAA02", "SWD", _GN, 32.228116),
+          _gpf("TXR040001", "SWM", _GA, 32.220902), _gpf("TXG870001", "WW87", _GA, 32.220451),
+          _gpf("TXG990001", "WW99", _GA, 32.247054), _gpf("TXG110002", "WW11", _GA, 0)]
+with open(os.path.join(_wtmp, "wq_general_permits.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-11-07", "programs": {k: {"general_permit": v[0], "one": v[1], "many": v[2]}
+                                                               for k, v in _bgp.PROGRAMS.items()}},
+              "permits": _gpfix}, fh)
+with open(os.path.join(_wtmp, "wq_permits_cafo.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-11-07", "type_words": _bwqp.TYPE_WORDS},
+              "permits": [{**_bwqp.record({"permit_number": "WQ0003000001", "authorization_type": "CAFO IP",
+                                           "authorization_status": "ACTIVE", "facility_county": "ERATH",
+                                           "latitude": "32.233527", "longitude": "-98.2"}), "off_county_mi": 0.0}]}, fh)
+_wqg_path, _wqp_path2 = _wqg.PATH, _wqp.PATH
+_wqg.PATH = os.path.join(_wtmp, "wq_general_permits.json"); _wqg.reload()
+_wqp.PATH = os.path.join(_wtmp, "wq_permits_cafo.json"); _wqp.reload()
+_gpl = _slg.LINES["general_permits"]({"location.lat": 32.22, "location.lon": -98.2, "parcel.county": "Erath"})
+check(_gpl == ("general permits: TCEQ's water quality general permits list (read 2026-11-07) has 6 authorizations "
+               "within 5 mi of the centroid in Erath County: 2 concentrated animal feeding operations (1 pending), the "
+               "nearest 1.0 km away (TXG920001); 1 concrete production facility, 500 m away (TXG110001); 2 industrial "
+               "sites under the multi-sector stormwater general permit (1 authorization and 1 no exposure "
+               "certification, by which an operator states that no industrial material or activity there is exposed to "
+               "stormwater), the nearest 300 m away (TXR05AA01); 1 authorization under program WW99, 3.0 km away "
+               "(TXG990001); TCEQ's "
+               "individual permits list has 1 concentrated animal feeding operation under an individual permit within "
+               "5 mi, 1.5 km away (WQ0003000001) — coverage under a general permit says a facility of that class "
+               "operates there under terms TCEQ set for the whole class: it carries no discharge volume, no limit met "
+               "or missed and no inspection, the operator is not named here, and the list holds no construction "
+               "stormwater coverage; a point more than a mile outside the county its own record names is not measured "
+               "from"),
+      f"the general permits line names each class in the dataset's words with the nearest, never the area-wide MS4 or "
+      f"pesticide coverage nor a point 30 mi outside its own county, then the feeding operations permitted "
+      f"individually: {_gpl}")
+_gpe = _slg.LINES["general_permits"]({"location.lat": 31.0, "location.lon": -101.0})
+check(_gpe.startswith("general permits: TCEQ's water quality general permits list (read 2026-11-07) places no feeding "
+                      "operation, quarry, concrete plant, oil and gas or petroleum facility, aquaculture or water "
+                      "treatment plant, and no industrial stormwater site, under a general permit within 5 mi of the "
+                      "centroid — ")
+      and "individual permit" not in _gpe.split(" — ")[0]
+      and _slg.LINES["general_permits"]({}) is None and _wqg.words("WW50", 2) == "quarries in a water quality protection area",
+      f"  outside every authorization's reach it says the list places none there, and with no position it is silent: {_gpe[:200]}")
+_wqg.PATH = _wqg_path; _wqg.reload()
+_wqp.PATH = _wqp_path2; _wqp.reload()
+if os.path.exists(_wqg_path):
+    _gpm = _wqg.meta()
+    _gpall = json.load(open(_wqg_path, encoding="utf-8"))["permits"]
+    check(_gpm.get("authorizations") == len(_gpall) >= 15000 and not _gpm.get("programs_the_dataset_does_not_describe")
+          and all(_bgp._NUMBER.match(r["permit"]) for r in _gpall) and len({r["permit"] for r in _gpall}) == len(_gpall)
+          and _gpm.get("placed", 0) + _gpm.get("outside_own_county_over_1mi", 0) + _gpm.get("county_not_held", 0)
+          + _gpm.get("without_a_location", 0) == len(_gpall)
+          and not any(k in r for r in _gpall for k in ("principal_name", "cn", "site_name", "physaddr_deliv_txt", "address")),
+          f"the committed general permits list holds each authorization once ({len(_gpall):,}), every number TXG or TXR, "
+          f"every program described, each placed, over a mile out or without a place, no permittee, customer number, "
+          f"site name or address")
+    del _gpall
 _ofl.PATH = _ofl_path; _ofl.reload()
 _cr = _bgc.normalize([{"attributes": {"AGENCY": "TCEQ", "COUNTY": "HARRIS", "FILE_OR_SITE_NAME": "FIXTURE FACILITY", "FILE_NUMBER": "221", "CONTAMINATION_DESCRIPTION": "VOCS", "DATE_": "06/15/1996", "ENFORCEMENT_STATUS": "3", "ACTIVITY_STATUS": "5", "GEO_ACC_CONF_LVL": "High"}, "geometry": {"x": -95.3698, "y": 29.7660}}], True) + \
       _bgc.normalize([{"attributes": {"AGENCY": "RRC", "COUNTY": "HARRIS", "FILE_NAME": "OLD FIXTURE", "FILE_NUMBER": "9", "CONTAMINANTS": "CRUDE", "YEAR_DELETED": "2019"}, "geometry": {"x": -95.40, "y": 29.7660}}], False)

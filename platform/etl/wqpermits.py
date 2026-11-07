@@ -6,7 +6,8 @@ plant whose permit has no outfall on the map is invisible there: one that applie
 an application not yet granted. This reader names the permits near a parcel that no mapped outfall carries, matched to
 the outfall map by TCEQ's own permit number (WQ0010027005 here is outfall permit 10027-005 there), with the kind of
 authorization in the dataset's words and whether TCEQ lists it as active or pending. A Phase I municipal separate storm
-sewer system permit covers a city's whole stormwater system and its point is nominal, so it is never named as near. A
+sewer system permit covers a city's whole stormwater system and its point is nominal, so it is never named as near, and
+a point more than a mile outside the county its own record names is never measured from (countyplace.py). A
 permit is an authorization: no capacity, no flow and no sewer connection for the parcel is implied, and a pending one
 is an application TCEQ has not yet acted on, for a new permit, an amendment or a renewal (the dataset does not say
 which). No permittee is named: the store keeps none. Nothing is stamped.
@@ -25,6 +26,7 @@ PATH = os.path.join(ROOT, "data", "water", "wq_permits.json")
 from pointgrid import grid, within  # noqa: E402
 
 NOT_NEAR = {"MS4 PHI"}          # a whole city's stormwater system at a nominal point
+CONFLICT_MI = 1.0               # countyplace.CONFLICT_MI: a point further out than this disagrees with its record
 
 
 def key(number) -> int | None:
@@ -41,7 +43,8 @@ def _load():
     with open(PATH, encoding="utf-8") as fh:
         d = json.load(fh)
     recs = list(d.get("permits") or [])
-    placed = [r for r in recs if r.get("lat") is not None and r.get("lon") is not None]
+    placed = [r for r in recs if r.get("lat") is not None and r.get("lon") is not None
+              and r.get("off_county_mi") is not None and r["off_county_mi"] <= CONFLICT_MI]
     return d.get("meta") or {}, placed, grid(placed), {key(r["permit"]): r for r in recs}
 
 
@@ -80,6 +83,19 @@ def unmapped_within(lat, lon, radius_m: float, mapped_keys: set) -> list:
         return []
     return [(pts[i], d) for i, d in within(pts, g, lat, lon, radius_m)
             if pts[i].get("type") not in NOT_NEAR and key(pts[i].get("permit")) not in mapped_keys]
+
+
+def of_type(lat, lon, radius_m: float, types: set) -> list:
+    """[(permit record, metres)] for the placed permits of these types inside the radius, nearest first, mapped or
+    not: the general permits line names the feeding operations TCEQ permits individually beside its own."""
+    _m, pts, g, _by = _load()
+    if not pts or lat is None or lon is None:
+        return []
+    try:
+        float(lat), float(lon)
+    except (TypeError, ValueError):
+        return []
+    return [(pts[i], d) for i, d in within(pts, g, lat, lon, radius_m) if pts[i].get("type") in types]
 
 
 def _dist(m: float) -> str:

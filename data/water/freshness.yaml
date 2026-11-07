@@ -1173,6 +1173,13 @@ stores:
     basis_note: "the two layers' counts, fields and values, and FEMA's October 2012 fact sheet on the Summary of Map Actions and Revalidation Letter, read on 2026-11-07"
     recheck_days: 90
     builder: "python3 platform/bulk/build_flood_map_changes.py"
+  flood_map_status.json:
+    source: "FEMA — the National Flood Hazard Layer's effective FIRM panels (public/NFHL layer 3) and the preliminary and pending map areas and panels (PrelimPending/Prelim_NFHL and Pending_NFHL, layers 0 and 3), Texas maps"
+    source_cadence: "a panel changes when a map revision takes effect (Texas: 132 panels took effect in 2026 to the read, 72 in 2025, 70 in 2024); FEMA lists preliminary maps as it issues them (the layer lists 6 issued in 2025 and 3 in 2026 to the read) and listed each of the five pending maps 4 to 7 months before its date; it states no schedule"
+    basis: observed
+    basis_note: "the five layers' counts, fields and dates, read on 2026-11-07; Trinity's and Panola's pending maps take effect on 2027-01-22 and 2027-03-30, so a 60-day recheck reads each pending map before its date"
+    recheck_days: 60
+    builder: "python3 platform/bulk/build_flood_map_status.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

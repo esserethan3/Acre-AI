@@ -10238,6 +10238,190 @@ if os.path.exists(_fmc.PATH):
           f"({_fmmeta.get('lomas'):,} letters, {len(_fmmeta.get('set_aside_outside_texas') or [])} set aside, "
           f"{_fmmeta.get('lomrs'):,} revisions)")
 
+# ---------------------------------------------------------------- FEMA flood map status (NFHL): the panel in effect and the maps coming
+print("flood_map_status: the effective FIRM panel of the county's map at the centroid, and a pending or preliminary map reaching it")
+import build_flood_map_status as _bfs                                  # noqa: E402
+import flood_map_status as _fms                                        # noqa: E402
+from datetime import datetime as _fsdt, timezone as _fstz              # noqa: E402
+
+_FSQ = [[-96.0, 31.9], [-96.0, 32.0], [-95.9, 32.0], [-95.9, 31.9], [-96.0, 31.9]]
+_FSNO = 253392451200000           # FEMA's 9999 placeholder
+
+
+def _fsms(day):
+    return int(_fsdt.strptime(day, "%Y-%m-%d").replace(tzinfo=_fstz.utc).timestamp() * 1000) + 11 * 3600 * 1000
+
+
+def _fspan(pan, dfirm, eff, typ="Countywide, Panel Printed", pre=None, reason=None, ring=None, **k):
+    a = {"OBJECTID": 1, "DFIRM_ID": dfirm, "FIRM_PAN": pan, "PANEL_TYP": typ, "EFF_DATE": _fsms(eff) if eff else _FSNO,
+         "PRE_DATE": _fsms(pre) if pre else _FSNO, "SCALE": "24000", "PNP_REASON": reason}
+    a.update(k)
+    return {"attributes": a, "geometry": {"rings": [ring or _FSQ]}}
+
+
+def _fsarea(**a):
+    return {"attributes": a, "geometry": {"rings": [_FSQ]}}
+
+
+check(_bfs.community_name("EL PASO, CITY OF") == "City of El Paso" and _bfs.community_name("LIVE OAK COUNTY") == "Live Oak County"
+      and _bfs.community_name(" MCALLEN,  CITY OF ") == "City of McAllen" and _bfs.community_name(None) is None
+      and _bfs.map_counties(["48453C", "481179", "48XYZ"], {"48453": "Travis", "48297": "Live Oak"},
+                            {"481179": {"name": "LIVE OAK COUNTY", "county": "LIVE OAK COUNTY"}})
+      == {"48453C": ("Travis", "countywide", None), "481179": ("Live Oak", "community", "Live Oak County"),
+          "48XYZ": (None, "unknown", None)},
+      "a countywide map's county comes from its FIPS code, a community-based map's from the Community Status Book, "
+      "spelled as the county boundaries spell it")
+_fsp, _fslater, _fsnum = _bfs.effective_panels(
+    [_fspan("48001C0200D", "48001C", "2010-02-03"),
+     _fspan("48001C0225D", "48001C", "2010-02-03", typ="Countywide, Not Printed", reason=" NO  SPECIAL FLOOD HAZARD AREAS "),
+     _fspan("48001C0250D", "48001C", "2010-02-03", typ="Countywide, Not Printed", reason="NP"),
+     _fspan("48001C0275E", "48001C", "2030-01-01")], "2026-11-07")
+check(_fsp[0]["p"] == ["48001C0200D", "48001C", "Countywide, Panel Printed", "2010-02-03", "24000", None]
+      and _fsp[0]["rings"] == [_FSQ] and _fsp[1]["p"][5] == "NO SPECIAL FLOOD HAZARD AREAS" and _fsp[2]["p"][5] is None
+      and _fslater == [{"panel": "48001C0275E", "effective": "2030-01-01"}] and _fsnum["48001C0200D"] == "2010-02-03"
+      and _bfs._replaces("48001C0200F", {"48001C0200D": "x", "48001C0200E": "y", "48001C0225G": "z"}) == "48001C0200E"
+      and _bfs._replaces("48001C0060F", {"48001C0200D": "x"}) is None,
+      f"an effective panel keeps its number, map, type, date, scale and FEMA's reason, a bare NP being no reason; a "
+      f"panel dated after the read is listed; a new panel's predecessor is its number with an earlier letter ({_fsp[0]['p']})")
+for _fsbad in ([_fspan("x", "48001C", "2010-02-03", typ="Countywide, Other")],
+               [_fspan("x", "48001C", "2010-02-03"), _fspan("x", "48001C", "2010-02-03")],
+               [_fspan("x", "48001C", None)],
+               [_fspan("x", "48001C", "2010-02-03", ring=[[-90.0, 30.0], [-90.0, 30.1], [-89.9, 30.1], [-90.0, 30.0]])]):
+    try:
+        _bfs.effective_panels(_fsbad, "2026-11-07")
+        check(False, "a panel of an unread type, listed twice, undated or with a vertex outside Texas must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  a panel of an unread type, listed twice, undated or with a vertex outside Texas stops the build")
+_fseff = {"48001C0200D": "2010-02-03", "48001C0225D": "2010-02-03", "48161C0125C": "2019-03-21", "48251C0285K": "2023-09-21"}
+_fspr, _fspn, _fspm = _bfs.pending(
+    [_fsarea(DFIRM_ID="48455C", EFF_DATE=_fsms("2027-01-22"), CREATE_DATE=_fsms("2026-06-23"), PENDING_UID="u1"),
+     _fsarea(DFIRM_ID="48161C", EFF_DATE=_fsms("2019-03-21"), CREATE_DATE=_fsms("2018-10-01"), PENDING_UID="u2"),
+     _fsarea(DFIRM_ID="48001C", EFF_DATE=_fsms("2026-06-10"), CREATE_DATE=_fsms("2026-01-22"), PENDING_UID="u3")],
+    [_fspan("48455C0320B", "48455C", "2027-01-22", PENDING_UID="u1"), _fspan("48161C0125C", "48161C", "2019-03-21", PENDING_UID="u2"),
+     _fspan("48001C0200E", "48001C", "2026-06-10", PENDING_UID="u3"), _fspan("48001C0225D", "48001C", "2010-02-03", PENDING_UID="u3")],
+    _fseff, "2026-11-07")
+check([r["p"] for r in _fspr] == [["48455C", "2027-01-22", "pending", 1], ["48161C", "2019-03-21", "in_effect", 0],
+                                  ["48001C", "2026-06-10", "date_passed", 1]]
+      and [n["p"] for n in _fspn] == [["48455C0320B", "48455C", "pending", "2027-01-22", None],
+                                      ["48001C0200E", "48001C", "pending", "2026-06-10", "48001C0200D"]]
+      and [m["created"] for m in _fspm] == ["2026-06-23", "2018-10-01", "2026-01-22"],
+      "a pending map dated after the read is pending; one whose date passed is in effect once every panel it lists is "
+      "effective, and date_passed while one is not; only the panels not yet effective are new")
+_fsqr, _fsqn, _fsqm = _bfs.preliminary(
+    [_fsarea(DFIRM_ID="48001C", PRELM_CODE="48001C_20250829", PRELM_ISSUE_DATE=_fsms("2025-08-29"), PRELM_UID="p1"),
+     _fsarea(DFIRM_ID="48251C", PRELM_CODE="48251C_20210924", PRELM_ISSUE_DATE=_fsms("2021-09-24"), PRELM_UID="p2"),
+     _fsarea(DFIRM_ID="48113C", PRELM_CODE="48113C_20201113", PRELM_ISSUE_DATE=_fsms("2020-11-13"), PRELM_UID="p3"),
+     _fsarea(DFIRM_ID="48439C", PRELM_CODE="48439C_20201113", PRELM_ISSUE_DATE=_fsms("2020-11-13"), PRELM_UID="p4"),
+     _fsarea(DFIRM_ID="48455C", PRELM_CODE="48455C_20240828", PRELM_ISSUE_DATE=_fsms("2024-08-28"), PRELM_UID="p5")],
+    [_fspan("48001C0200E", "48001C", None, pre="2025-08-29", PRELM_UID="p1"),
+     _fspan("48001C0225D", "48001C", "2010-02-03", PRELM_UID="p1"),
+     _fspan("48251C0285K", "48251C", None, pre="2021-09-24", PRELM_UID="p2"),
+     _fspan("48455C0320A", "48455C", None, pre="2024-08-28", PRELM_UID="p5")],
+    _fseff, {"48455C": [{"created": "2026-06-23"}]}, {"48113C": "2019-03-21", "48439C": "2021-01-01"})
+check([r["p"] for r in _fsqr] == [["48001C", "48001C_20250829", "2025-08-29", "open", 1, None],
+                                  ["48251C", "48251C_20210924", "2021-09-24", "in_effect", 0, "2023-09-21"],
+                                  ["48113C", "48113C_20201113", "2020-11-13", "no_panels", 0, None],
+                                  ["48439C", "48439C_20201113", "2020-11-13", "unclear", 0, None],
+                                  ["48455C", "48455C_20240828", "2024-08-28", "pending", 1, None]]
+      and [n["p"] for n in _fsqn] == [["48001C0200E", "48001C", "preliminary", "2025-08-29", "48001C0200D"]],
+      "a preliminary map is open while a new panel is not yet effective, in effect once all are, at the pending stage once "
+      "FEMA lists a later pending map, and with no panels listed either no_panels or, once a panel of its map took "
+      "effect after the issue, unclear; only an open map keeps its new panels")
+
+# The reader, on a store of its own: Anderson's and Freestone's panels on one square at the county line; Anderson's
+# unprinted panel beside it; Live Oak County's community-based map; an open preliminary revision of Anderson's map whose
+# area is the square's western half and whose new panel is the whole square; Freestone's preliminary maps listing no
+# panels; its pending map already in effect; and Trinity's pending first map.
+_FST = tempfile.mkdtemp()
+_fsq = lambda x0, y0, x1, y1: [[[x0, y0], [x0, y1], [x1, y1], [x1, y0], [x0, y0]]]
+_fsmeta = {"retrieved": "2026-11-07", "map_counties": {
+    "48001C": {"county": "Anderson", "kind": "countywide", "community": None},
+    "48161C": {"county": "Freestone", "kind": "countywide", "community": None},
+    "481179": {"county": "Live Oak", "kind": "community", "community": "Live Oak County"},
+    "480214": {"county": "El Paso", "kind": "community", "community": "City of El Paso"},
+    "48455C": {"county": "Trinity", "kind": "countywide", "community": None}}}
+with open(os.path.join(_FST, "flood_map_status.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": _fsmeta, "panel_columns": _bfs.PANEL_COLUMNS, "panels": [
+        {"p": ["48001C0200D", "48001C", "Countywide, Panel Printed", "2010-02-03", "24000", None], "rings": _fsq(-96.0, 31.9, -95.9, 32.0)},
+        {"p": ["48001C0225D", "48001C", "Countywide, Not Printed", "2010-02-03", "24000", "NO SPECIAL FLOOD HAZARD AREAS"],
+         "rings": _fsq(-95.9, 31.9, -95.8, 32.0)},
+        {"p": ["48161C0125C", "48161C", "Countywide, Panel Printed", "2019-03-21", "24000", None], "rings": _fsq(-96.0, 31.9, -95.9, 32.0)},
+        {"p": ["4811790400A", "481179", "Community Based, Panel Printed", "2003-11-19", "24000", None],
+         "rings": _fsq(-98.2, 28.3, -98.1, 28.4)}],
+        "preliminary_columns": _bfs.PRELIM_COLUMNS, "preliminary": [
+        {"p": ["48001C", "48001C_20250829", "2025-08-29", "open", 1, None], "rings": _fsq(-96.0, 31.9, -95.95, 32.0)},
+        {"p": ["48161C", "48161C_20201113", "2020-11-13", "no_panels", 0, None], "rings": _fsq(-96.0, 31.9, -95.9, 32.0)}],
+        "pending_columns": _bfs.PENDING_COLUMNS, "pending": [
+        {"p": ["48161C", "2019-03-21", "in_effect", 0], "rings": _fsq(-96.0, 31.9, -95.9, 32.0)},
+        {"p": ["48455C", "2027-01-22", "pending", 1], "rings": _fsq(-95.2, 31.0, -95.1, 31.1)}],
+        "new_panel_columns": _bfs.NEW_PANEL_COLUMNS, "new_panels": [
+        {"p": ["48001C0200E", "48001C", "preliminary", "2025-08-29", "48001C0200D"], "rings": _fsq(-96.0, 31.9, -95.9, 32.0)},
+        {"p": ["48455C0320B", "48455C", "pending", "2027-01-22", None], "rings": _fsq(-95.2, 31.0, -95.1, 31.1)}]}, fh)
+_fms_path = _fms.PATH
+_fms.PATH = os.path.join(_FST, "flood_map_status.json")
+_fms.reload()
+_FSH = "FEMA's flood map at the centroid (FEMA's National Flood Hazard Layer, read 2026-11-07): "
+_FSE = " — which map is in effect and since when, not the flood zone on the parcel"
+_fsa = _fms.clause(31.95, -95.97, "Anderson", today="2026-11-07")
+check(_fsa == _FSH + "the effective FIRM panel at the centroid is 48001C0200D, on map 48001C (Anderson County's countywide "
+                     "map), in effect since 2010-02-03, 16.8 years at the read; FEMA issued a preliminary revision of this "
+                     "map on 2025-08-29, a proposal, not final and not in effect: new panel 48001C0200E holds the centroid, "
+                     "in place of 48001C0200D" + _FSE,
+      f"in Anderson County the line names Anderson's panel with its date and age, and the open preliminary revision's new "
+      f"panel there: {_fsa[len(_FSH):len(_FSH) + 140]}…")
+_fsf = _fms.clause(31.95, -95.97, "Freestone County", today="2026-11-07")
+check(_fsf == _FSH + "the effective FIRM panel at the centroid is 48161C0125C, on map 48161C (Freestone County's countywide "
+                     "map), in effect since 2019-03-21, 7.6 years at the read; FEMA issued a preliminary revision of this map "
+                     "on 2020-11-13, a proposal, not final and not in effect; FEMA's preliminary layer lists none of its "
+                     "panels" + _FSE,
+      "  at the same point in Freestone County, Freestone's panel, its preliminary maps with no panels listed, and nothing of "
+      "its pending map already in effect")
+_fsn = _fms.clause(31.95, -95.97, None, today="2026-11-07")
+check(_fsn.startswith(_FSH + "panels of 2 maps meet at the centroid: 48161C0125C, on map 48161C (Freestone County's "
+                             "countywide map), in effect since 2019-03-21, 7.6 years at the read; 48001C0200D, on map "
+                             "48001C (Anderson County's countywide map)")
+      and "; FEMA issued preliminary maps for map 48001C (Anderson County's countywide map) on 2025-08-29" in _fsn
+      and _fms.clause(31.95, -95.97, "Henderson", today="2026-11-07")
+      == _FSH + "no digital FIRM panel for Henderson County holds the centroid: the community's flood map may be on paper "
+                "only, or there may be none" + _FSE,
+      "  without a county both maps are named, and the map again in full; in a county with no map of its own, a "
+      "neighbour's panel reaching in is not named")
+check(_fms.clause(31.95, -95.92, "Anderson", today="2026-11-07").endswith(
+          "new panel 48001C0200E holds the centroid, in place of 48001C0200D, though the area FEMA's preliminary layer "
+          "marks for the map does not reach it" + _FSE)
+      and "a panel FEMA did not print (“NO SPECIAL FLOOD HAZARD AREAS”), in effect since 2010-02-03, 16.8 years at the read"
+          + _FSE in _fms.clause(31.95, -95.85, "Anderson", today="2026-11-07"),
+      "  a new panel reaching past the preliminary area is said with that; an unprinted panel carries FEMA's reason")
+check(_fms.clause(31.05, -95.15, "Trinity", today="2026-11-07")
+      == _FSH + "no digital FIRM panel for Trinity County holds the centroid: the community's flood map may be on paper only, "
+                "or there may be none; FEMA's final maps for map 48455C (Trinity County's countywide map) are pending and "
+                "take effect on 2027-01-22: new panel 48455C0320B holds the centroid" + _FSE
+      and "were to take effect on 2027-01-22, after the read, so they may now be in effect: new panel 48455C0320B"
+          in _fms.clause(31.05, -95.15, "Trinity", today="2027-02-01"),
+      "  a pending first map is said with its date and its panel at the centroid, and as passed once its date has")
+check("4811790400A, on map 481179 (Live Oak County's community-based map), in effect since 2003-11-19, 23.0 years"
+      in _fms.clause(28.35, -98.15, "Live Oak", today="2026-11-07")
+      and _fms.map_name("480214") == "map 480214 (the City of El Paso's community-based map)"
+      and _fms.clause(None, -95.97) == "" and _fms.clause("x", -95.97) == "",
+      "  a county with only a community-based map has it named; a city's community is the City of …; no position, no line")
+check(_slg.LINES["flood_map_status"]({"location.lat": 31.95, "location.lon": -95.97, "parcel.county": "Anderson"})
+      == _fms.clause(31.95, -95.97, "Anderson") and _slg.LINES["flood_map_status"]({}) is None,
+      "the line is the clause at the centroid for the parcel's county, and silent without a position")
+_fms.PATH = _fms_path
+_fms.reload()
+if os.path.exists(_fms.PATH):
+    _fsm = _fms.meta()
+    _fsmaps = _fsm.get("maps_by_dfirm") or {}
+    check(_fsm.get("panels", 0) >= 5000 and len(_fsmaps) >= 130 and all(v.get("county") for v in _fsmaps.values())
+          and all((_fsm.get("map_counties") or {}).get(p["dfirm"], {}).get("county") for p in _fsm.get("preliminary") or [])
+          and _bfs.PANEL_COLUMNS == ["panel", "dfirm", "type", "effective", "scale", "not_printed_reason"]
+          and "on map 48453C (Travis County's countywide map)" in _fms.clause(30.2672, -97.7431, "Travis")
+          and "on map 48001C (Anderson County's" in _fms.clause(31.9375056, -95.9375072, "Anderson")
+          and "on map 48161C (Freestone County's" in _fms.clause(31.9375056, -95.9375072, "Freestone"),
+          f"the committed store holds FEMA's Texas panels with every map's county, and names the county's own map at a "
+          f"county line ({_fsm.get('panels'):,} panels on {len(_fsmaps)} maps)")
+
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
 import build_gcd_overlay as _bgo                                      # noqa: E402

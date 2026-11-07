@@ -39,6 +39,7 @@ import flashflood                                                          # noq
 import low_water_crossings                                                 # noqa: E402
 import unique_sites                                                        # noqa: E402
 import flood_map_changes                                                   # noqa: E402
+import flood_map_status                                                    # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
@@ -840,6 +841,19 @@ def floodzones_line(r: dict) -> str | None:
     if not bits:
         bits.append("no floodway, velocity or 0.2% zone on the parcel")
     return (" · ".join(bits) + " — FEMA NFHL, inside FEMA's mapped area") + (f" · {extra}" if extra else "")
+
+
+def flood_map_status_line(r: dict) -> str | None:
+    """Where FEMA's flood map stands at the parcel (flood_map_status.py over data/water/flood_map_status.json, from
+    FEMA's National Flood Hazard Layer; read at render time from location.lat, location.lon and parcel.county): the
+    effective FIRM panel of the county's map holding the centroid, with its date and age at the read and FEMA's reason
+    where it did not print the panel, or that no digital panel holds it; and a pending or preliminary map of the county
+    reaching the centroid, with its date and its new panel there. Which map is in effect and since when, never the flood
+    zone on the parcel. Silent without a position or the store."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return flood_map_status.clause(lat, lon, r.get("parcel.county")) or None
 
 
 def flood_map_changes_line(r: dict) -> str | None:
@@ -4020,6 +4034,7 @@ LINES = {
     "radon": radon_line,
     "geology": geology_line,
     "floodzones": floodzones_line,
+    "flood_map_status": flood_map_status_line,
     "flood_map_changes": flood_map_changes_line,
     "wetlands": wetlands_line,
     "project": project_line,

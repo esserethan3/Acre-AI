@@ -550,16 +550,15 @@ it. Declared in `freshness.yaml` (recheck 90 days) and counted in the county cov
 ### FEMA's multiple-loss structures on the same line (added 2026-11-05)
 
 `build_nfip_multiple_loss.py` reads FEMA's NFIP Multiple Loss Properties file from OpenFEMA
-(`NfipMultipleLossProperties` v1, `stateAbbreviation eq 'TX'`, as of 2026-10-21): 39,286 Texas structures that
-have had more than one NFIP flood claim and fall in one of the four repetitive-loss categories FEMA tracks. 34,476
-are flagged NFIP repetitive loss now (two or more claims of more than $1,000 in any ten years) and 6,933 severe
-repetitive loss (four or more claims over $5,000 each and over $20,000 together, or two or more building claims together
-above the building's value). 2,055 are mitigated, and a mitigated structure's flags may have been cleared.
-16,094 are insured by the NFIP now, and 16,867 were rated outside the Special Flood Hazard Area
-(zones B, C and X). Only counts are written, per 2020 census tract (3,300 tracts) and per county
-(157). The builder never asks FEMA for a structure's redacted coordinates, ZIP code, reported city, construction or
-policy dates, or occupancy. It reads each structure's block group, to find its tract, and its latest loss date, for the
-tract's latest loss, and keeps neither.
+(`NfipMultipleLossProperties` v1, `stateAbbreviation eq 'TX'`, as of 2026-10-21): 39,286 Texas structures that have had
+more than one NFIP flood claim and fall in one of the four repetitive-loss categories FEMA tracks. 34,476 are flagged
+NFIP repetitive loss now (two or more claims of more than $1,000 in any ten years) and 6,933 severe repetitive loss
+(four or more claims over $5,000 each and over $20,000 together, or two or more building claims together above the
+building's value). 2,055 are mitigated, and a mitigated structure's flags may have been cleared. 16,094 are insured by
+the NFIP now, and 16,867 were rated outside the Special Flood Hazard Area (zones B, C and X). Only counts are written,
+per census tract code as FEMA files it (3,300 codes) and per county (157). The builder never asks FEMA for a structure's
+redacted coordinates, ZIP code, reported city, construction or policy dates, or occupancy. It reads each structure's
+block group, to find its tract, and its latest loss date, for the tract's latest loss, and keeps neither.
 
 FEMA places each structure by geocoding its reported address to a block group, and says the placement can be wrong.
 A tract counts the structures whose block group lies in it. A county counts every structure filed under its county code.
@@ -567,6 +566,16 @@ So 691 structures with no block group count in their county and in no tract, and
 group lies in another county (mostly Harris and its neighbours) count in their filed county and their geocoded tract.
 8 Texas rows filed under another state's county code or "Unknown" take their block group's county
 where it is in Texas, and 6 are in no county.
+
+The block group is of the vintage FEMA geocoded the record on, 2010 or 2020: 7,851 structures sit under tract codes that
+exist only in 2010 geography (6,870 under codes only in 2020), so a parcel's 2020 tract read none of them until
+2026-11-07. The store keeps, from the Census Bureau's 2020-to-2010 tract relationship file (`tract_vintage.py`), the
+2010-only tracts holding 5% or more of each 2020 tract's land wherever they hold structures (1,648 2020 tracts reach
+one), and the line gives those apart from the tract's own count, as the older tract's whole count. For Galveston's 2020
+tract 48167726101: "FEMA's multiple-loss file (as of 2026-10-21) places 25 structures with repeated NFIP flood claims in
+the parcel's census tract by geocoded address (3 flagged severe repetitive loss, 1 mitigated), the latest loss
+2024-07-08; and 120 structures filed under the 2010 census tract that covered it, counted over that whole older tract;
+3,278 in Galveston County".
 
 The `flood_history` line adds the parcel's tract (`parcel.tract_geoid`) and the county. For Kerr County's tract
 48265960800, the one holding the most: "FEMA's multiple-loss file (as of 2026-10-21) places 6 structures with repeated
@@ -608,25 +617,26 @@ The July 2026 floods (DR-4935, declared 2026-09-01, 20 counties) had 632 registr
 2026-11-07, none yet marked with flood damage or placed in a block group. A disaster with nothing recorded is kept as
 pending, and the line says it is not yet counted, never that a tract had none, until a rebuild finds its registrations.
 
-The `flood_history` line adds the parcel's tract after the multiple-loss part. For Houston's tract 48201232301: "FEMA
-disaster assistance registrations with flood damage recorded (OpenFEMA, read 2026-11-07; households that applied for
-help, not every flooded home) in the parcel's census tract: 3 after the May 2015 floods; 1 after the October 2015 floods;
-6 after the April 2016 floods, 1 of them with water 2 ft deep or more; 1,954 after Hurricane Harvey (2017),
-620 of them with water 2 ft deep or more and 2 destroyed; 7 after Tropical Storm Imelda (2019), 2 of
-them with water 2 ft deep or more; none after 3 other flood disasters that opened individual assistance in Harris County;
-the disasters FEMA filed on 2010 census tracts counted on the 2010 tract covering the parcel's tract". In Kerr County's
-tract 48265960301 it gives 196 after the July 2025 floods, 104 of them with water 2 ft deep or more and
-51 destroyed, and the July 2026 floods as not yet counted. The line names at most five disasters, those with the
-most registrations, in date order, and counts the rest together. Where the tract has none it names the county's disasters
-it had none after; where no flood disaster opened the program in the county it says so. A named storm keeps its name;
-any other disaster is named by the month it began.
+The `flood_history` line adds the parcel's tract after the multiple-loss part. For Houston's 2020 tract 48201232303, cut
+with 48201232304 from the 2010 tract 48201232301: "FEMA disaster assistance registrations with flood damage recorded
+(OpenFEMA, read 2026-11-07; households that applied for help, not every flooded home) in the parcel's census tract: 3
+after the May 2015 floods; 6 after the April 2016 floods, 1 of them with water 2 ft deep or more; 1,954 after Hurricane
+Harvey (2017), 620 of them with water 2 ft deep or more and 2 destroyed; 7 after Tropical Storm Imelda (2019), 2 of them
+with water 2 ft deep or more; 2 after the April 2024 floods, 1 of them with water 2 ft deep or more; 2 more after 2
+other disasters; none after the May 2016 floods, another flood disaster that opened individual assistance in Harris
+County; the disasters FEMA filed on 2010 census tracts counted on the 2010 tract covering the parcel's tract". In Kerr
+County's tract 48265960301 it gives 196 after the July 2025 floods, 104 of them with water 2 ft deep or more and 51
+destroyed, and the July 2026 floods as not yet counted. The line names at most five disasters, those with the most
+registrations, in date order, and counts the rest together. Where the tract has none it names the county's disasters it
+had none after; where no flood disaster opened the program in the county it says so. A named storm keeps its name; any
+other disaster is named by the month it began.
 
 A registration is a household that applied for help: renters and owners register alike, insured households often do not,
 and a tract holds thousands of homes. So the count is the tract's, never this parcel's, under the line's own caveat. A
 depth is the water FEMA recorded at the dwelling, not on the land. Hand check, against OpenFEMA's own count for the same
-block groups on 2026-11-07: tract 48201232301's Harvey registrations (1,954 with flood damage, 620 with
-24 inches of water or more, 2 destroyed) and tract 48265960301's July 2025 ones (196, 104
-and 51). Declared in `freshness.yaml` (observed, recheck 45 days) and counted in the county coverage (`flood_assistance`).
+block groups on 2026-11-07: the 2010 tract 48201232301's Harvey registrations (1,954 with flood damage, 620 with 24
+inches of water or more, 2 destroyed) and tract 48265960301's July 2025 ones (196, 104 and 51). Declared in
+`freshness.yaml` (observed, recheck 45 days) and counted in the county coverage (`flood_assistance`).
 
 ## Flood insurance standing (FEMA NFIP Community Status Book) — the parcel's community (added 2026-11-05)
 

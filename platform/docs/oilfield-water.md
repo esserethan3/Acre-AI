@@ -3501,8 +3501,14 @@ record cites by hash is on `main`.
 - *2026-11-07, #57:* the pull request took FEMA's disaster assistance registrations with flood damage onto the flood
   history line, with #55's main result and #56's record: one commit, `7bd02e19`. Its smoke job, tests run 3262 (id
   42352758084), passed every step from 07:47 to 07:51 UTC, the golden check and Pyright among them. #57 merged with a
-  merge commit, `f5f4bbd3`, at 07:51 UTC, and the session's branch restarted from it. The push that merged it started the
-  full job on `main`, run 3263 (id 42353027471), at 07:51 UTC; the next pull request records its result.
+  merge commit, `f5f4bbd3`, at 07:51 UTC, and the session's branch restarted from it. The push that merged it ran the
+  full job on `main`, run 3263 (id 42353027471), which passed every suite and Pyright (07:51 to 08:10 UTC).
+- *2026-11-07, #58:* the pull request moved the NFIP claims builder to OpenFEMA's v3 file and gave a 2020 tract's claims
+  filed under the 2010 tracts that covered it, with #56's main result and #57's record: one commit, `48b9af57`. Its
+  smoke job, tests run 3264 (id 42354106336), passed every step from 08:07 to 08:10 UTC, the golden check and Pyright
+  among them. #58 merged with a merge commit, `cd740f83`, at 08:12 UTC, and the session's branch restarted from it. The
+  push that merged it started the full job on `main`, run 3265 (id 42354470575), at 08:12 UTC; the next pull request
+  records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

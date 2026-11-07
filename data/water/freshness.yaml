@@ -1209,10 +1209,10 @@ stores:
     recheck_days: 365
     builder: "python3 platform/bulk/build_storm_surge.py"
   nfip_multiple_loss.json:
-    source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
-    source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"
+    source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per census tract code as FEMA files it (2010 or 2020) and per county; the Census Bureau's 2020-to-2010 tract relationship file for Texas"
+    source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-07 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"
     basis: observed
-    basis_note: "read off the rows' asOfDate and OpenFEMA's DataSets record (lastDataSetRefresh) on 2026-11-05"
+    basis_note: "read off the rows' asOfDate and OpenFEMA's DataSets record (lastDataSetRefresh) on 2026-11-07"
     recheck_days: 45
     builder: "python3 platform/bulk/build_nfip_multiple_loss.py"
   flood_assistance.json:

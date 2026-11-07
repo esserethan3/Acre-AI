@@ -5,8 +5,9 @@ from FEMA's NFIP Multiple Loss Properties file on OpenFEMA:
 
     python3 platform/bulk/build_nfip_multiple_loss.py [--raw DIR]
 
-    data/water/nfip_multiple_loss.json   {"meta": …, "columns": […], "tracts": {2020 tract GEOID: […]},
-                                          "counties": {county FIPS: […]}}
+    data/water/nfip_multiple_loss.json   {"meta": …, "columns": […], "tracts": {tract GEOID: […]},
+                                          "counties": {county FIPS: […]},
+                                          "tract20_to_10only": {2020 tract: [[2010-only tract, land share], ...]}}
 
 WHAT IS COUNTED. FEMA's file lists every NFIP-insured structure that has had more than one flood claim and falls in one
 of the four categories it tracks: NFIP repetitive loss (two or more claims of more than $1,000 in any ten years), NFIP
@@ -19,9 +20,13 @@ NFIP now, those rated outside the Special Flood Hazard Area (zones B, C and X), 
 WHAT IS LEFT OUT. Every structure-level field: the redacted coordinates, ZIP code, reported city, block group,
 construction and policy dates, occupancy. Only the tract counts are written.
 
-WHERE A STRUCTURE IS. FEMA places each by geocoding its reported address to a 2020 census block group, and says the
-placement can be wrong and statistics from the file may differ from FEMA's own. A tract counts the structures whose
-block group lies in it; a county counts every structure filed under its county code, so a structure with no block group
+WHERE A STRUCTURE IS. FEMA places each by geocoding its reported address to a census block group, and says the
+placement can be wrong and statistics from the file may differ from FEMA's own. The block group is of the vintage the
+record was geocoded on, 2010 or 2020: in the 2026-10-21 file 7,851 structures sit under tract codes that exist only in
+2010 geography (tract_vintage.py). A parcel's tract is a 2020 tract, so the store keeps, from the Census Bureau's
+relationship file, the 2010-only tracts holding 5% or more of each 2020 tract's land wherever they hold structures, and
+the flood history line gives those apart from the tract's own count. A tract counts the structures whose block group
+lies in it; a county counts every structure filed under its county code, so a structure with no block group
 is in its county and in no tract, and one whose block group lies in another county (195 in 2026, mostly Harris and its
 neighbours) is in its filed county and its geocoded tract. A Texas row filed under another state's county code or
 "Unknown" (8 in 2026) takes its block group's county where it has a Texas one, and is otherwise in no county. Each of
@@ -44,6 +49,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from netrule import counted, retry  # noqa: E402
+import tract_vintage  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "water", "nfip_multiple_loss.json")
@@ -142,7 +148,7 @@ def tally(rows: list[dict]) -> tuple[dict[str, list], dict[str, list], dict]:
         f = str(r.get("fipsCountyCode") or "")
         bg = str(r.get("censusBlockGroup") or "")
         if bg and not re.fullmatch(r"\d{12}", bg):
-            raise RuntimeError(f"structure {r.get('id')}: block group {bg!r} is not a 12-digit 2020 block group")
+            raise RuntimeError(f"structure {r.get('id')}: block group {bg!r} is not a 12-digit block group")
         texas_bg = bg if bg.startswith("48") else ""
         if not re.fullmatch(r"48\d{3}", f):            # filed under Texas with another state's county or "Unknown"
             not_texas_code += 1
@@ -173,6 +179,10 @@ def build(raw: str | None = None, out_path: str = OUT) -> dict:
         raise RuntimeError(f"FEMA's file lists {len(rows):,} Texas structures, fewer than in 2026 (39,286); nothing is written")
     as_of = sorted({str(r.get("asOfDate") or "")[:10] for r in rows if r.get("asOfDate")})
     tracts, counties, counts = tally(rows)
+    cw, kinds = tract_vintage.only10_crosswalk(tract_vintage.relation(raw), tracts)
+    counts["structures_on_2010_only_codes"] = sum(v[0] for t, v in tracts.items() if t in kinds["only_2010"])
+    counts["structures_on_2020_only_codes"] = sum(v[0] for t, v in tracts.items() if t in kinds["only_2020"])
+    counts["tracts_reaching_2010_only_codes"] = len(cw)
     meta = {
         "source": "FEMA OpenFEMA — NFIP Multiple Loss Properties (NfipMultipleLossProperties v1), Texas, public domain",
         "url": API + DATASET,
@@ -182,14 +192,15 @@ def build(raw: str | None = None, out_path: str = OUT) -> dict:
         "as_of_dates": as_of,
         "counts": counts,
         "notes": [
-            "Counts per 2020 census tract and per county only; no structure-level field is kept.",
+            "Counts per census tract code as FEMA files it (2010 or 2020) and per county only; no structure-level "
+            "field is kept. tract20_to_10only names the 2010-only tracts holding 5% or more of a 2020 tract's land.",
             "FEMA places each structure by geocoding its reported address and says the placement can be wrong.",
             "The file keeps structures since mitigated or demolished; a mitigated structure's repetitive-loss flags may "
             "have been cleared.",
             "Outside the SFHA means rated in zone B, C or X.",
         ],
     }
-    doc = {"meta": meta, "columns": COLUMNS, "tracts": tracts, "counties": counties}
+    doc = {"meta": meta, "columns": COLUMNS, "tracts": tracts, "counties": counties, "tract20_to_10only": cw}
     tmp = out_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, separators=(",", ":"), sort_keys=True)

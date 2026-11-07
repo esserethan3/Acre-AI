@@ -1,17 +1,17 @@
 {
  "meta":{
   "version":"water-districts-1",
-  "retrieved":"2026-09-17",
+  "retrieved":"2026-11-07",
   "source_url":"https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/WaterDistricts/MapServer/0",
   "service_description":"Local MXD used to publish map service for the ArcGIS Online Water Districts Viewer (TCEQ's own wording)",
-  "features":2809,
-  "districts":2764,
+  "features":2838,
+  "districts":2793,
   "unidentified_features":2,
   "counties_with_a_district":179,
   "counties_in_texas":254,
   "status_counts":{
-   "A":1989,
-   "I":721,
+   "A":2002,
+   "I":737,
    "P":1,
    "U":53
   },
@@ -24,12 +24,12 @@
     "'Hidalog' -> 'Hidalgo': the district's own name says Hidalgo",
     "'Mongomery' -> 'Montgomery': the district's own name says Montgomery",
     "'Montgomey' -> 'Montgomery': the district's own name says Montgomery",
-    "'Wallwe' -> 'Waller': the district's own name says Waller"
+    "'Wiliamson': nearest county is 'Williamson' (1 edit(s)) but the district's name does not corroborate it, so it is left unresolved"
    ]
   },
   "type_codes":{
    "MUD":{
-    "features":1916,
+    "features":1939,
     "render_group":"MUD",
     "name_agrees":0.932,
     "examples":[
@@ -39,9 +39,9 @@
     ]
    },
    "WCID":{
-    "features":250,
+    "features":251,
     "render_group":"WCID",
-    "name_agrees":0.792,
+    "name_agrees":0.793,
     "examples":[
      "Clear Creek Watershed Authority",
      "Bandera County River Authority",
@@ -49,9 +49,9 @@
     ]
    },
    "MMD":{
-    "features":201,
+    "features":203,
     "render_group":"MMD/MD",
-    "name_agrees":0.612,
+    "name_agrees":0.616,
     "examples":[
      "Spring Branch Management District",
      "Plum Creek MD 1B",
@@ -98,6 +98,16 @@
      "Jefferson County Drainage District 3"
     ]
    },
+   "WID":{
+    "features":37,
+    "render_group":"WID",
+    "name_agrees":0.73,
+    "examples":[
+     "Loving County Water Improvement District 1",
+     "Cameron County Water Improvement District 10",
+     "El Paso County Tornillo WID"
+    ]
+   },
    "LID":{
     "features":35,
     "render_group":"LID",
@@ -106,16 +116,6 @@
      "Kaufman County LID 1",
      "Upper San Marcos Watershed Reclamation & FCD",
      "Irving Flood Control District Section 1"
-    ]
-   },
-   "WID":{
-    "features":34,
-    "render_group":"WID",
-    "name_agrees":0.765,
-    "examples":[
-     "Loving County Water Improvement District 1",
-     "Cameron County Water Improvement District 10",
-     "El Paso County Tornillo WID"
     ]
    },
    "RA":{
@@ -243,19 +243,19 @@
     "P"
    ],
    "acres_distinct":[
-    264.86
+    265.85
    ],
    "features":1,
    "created":"2023-09-06",
-   "boundary_changed":"2026-04-01",
-   "updated":"2026-07-22",
+   "boundary_changed":"2026-07-13",
+   "updated":"2026-09-21",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":264.86
+   "acres":265.85
   },
   "0630202":{
    "district_id":"0630202",
@@ -1122,6 +1122,33 @@
    ],
    "acres":49.93
   },
+  "1171500":{
+   "district_id":"1171500",
+   "name":"Tivoli MUD",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Collin"
+   ],
+   "status":"A",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    239.73
+   ],
+   "features":1,
+   "created":"2025-03-21",
+   "boundary_changed":null,
+   "updated":"2026-09-11",
+   "fips":[
+    "085"
+   ],
+   "counties_resolved":[
+    "Collin"
+   ],
+   "acres":239.73
+  },
   "1173000":{
    "district_id":"1173000",
    "name":"Baker Road MUD",
@@ -1567,19 +1594,19 @@
     "P"
    ],
    "acres_distinct":[
-    306.5
+    633.89
    ],
    "features":1,
    "created":"2014-08-05",
-   "boundary_changed":null,
-   "updated":"2014-05-07",
+   "boundary_changed":"2023-05-10",
+   "updated":"2026-07-23",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":306.5
+   "acres":633.89
   },
   "1207901":{
    "district_id":"1207901",
@@ -2496,6 +2523,33 @@
     "Johnson"
    ],
    "acres":10277.28
+  },
+  "1274500":{
+   "district_id":"1274500",
+   "name":"Bexar County MUD 1",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Bexar"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    51.76
+   ],
+   "features":1,
+   "created":"2026-06-29",
+   "boundary_changed":null,
+   "updated":"2026-09-23",
+   "fips":[
+    "029"
+   ],
+   "counties_resolved":[
+    "Bexar"
+   ],
+   "acres":51.76
   },
   "1370000":{
    "district_id":"1370000",
@@ -3725,19 +3779,19 @@
     "P"
    ],
    "acres_distinct":[
-    397.82
+    407.06
    ],
    "features":1,
    "created":"2004-11-01",
-   "boundary_changed":null,
-   "updated":null,
+   "boundary_changed":"2026-07-20",
+   "updated":"2026-09-23",
    "fips":[
-    "39"
+    "039"
    ],
    "counties_resolved":[
     "Brazoria"
    ],
-   "acres":397.82
+   "acres":407.06
   },
   "1635594":{
    "district_id":"1635594",
@@ -4073,22 +4127,22 @@
    ],
    "status":"A",
    "accuracy":[
-    "NP"
+    "P"
    ],
    "acres_distinct":[
-    208.1
+    222.12
    ],
    "features":1,
    "created":"2013-06-14",
-   "boundary_changed":"2020-04-16",
-   "updated":"2021-07-09",
+   "boundary_changed":"2026-03-03",
+   "updated":"2026-09-23",
    "fips":[
     "039"
    ],
    "counties_resolved":[
     "Brazoria"
    ],
-   "acres":208.1
+   "acres":222.12
   },
   "1636375":{
    "district_id":"1636375",
@@ -4265,19 +4319,19 @@
     "P"
    ],
    "acres_distinct":[
-    1152.32
+    1168.64
    ],
    "features":1,
    "created":"2007-08-16",
-   "boundary_changed":"2020-02-13",
-   "updated":"2025-02-25",
+   "boundary_changed":"2026-06-29",
+   "updated":"2026-09-23",
    "fips":[
     "039"
    ],
    "counties_resolved":[
     "Brazoria"
    ],
-   "acres":1152.32
+   "acres":1168.64
   },
   "1636538":{
    "district_id":"1636538",
@@ -4319,19 +4373,19 @@
     "P"
    ],
    "acres_distinct":[
-    1399.14
+    1612.88
    ],
    "features":1,
    "created":"2007-08-16",
-   "boundary_changed":"2024-10-10",
-   "updated":"2024-12-06",
+   "boundary_changed":"2026-07-06",
+   "updated":"2026-09-24",
    "fips":[
     "039"
    ],
    "counties_resolved":[
     "Brazoria"
    ],
-   "acres":1399.14
+   "acres":1612.88
   },
   "1636550":{
    "district_id":"1636550",
@@ -5426,19 +5480,19 @@
     "NP"
    ],
    "acres_distinct":[
-    2379.14
+    2381.75
    ],
    "features":1,
    "created":"1976-07-29",
-   "boundary_changed":"2025-05-20",
-   "updated":"2025-07-02",
+   "boundary_changed":"2026-05-26",
+   "updated":"2026-09-24",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":2379.14
+   "acres":2381.75
   },
   "1703100":{
    "district_id":"1703100",
@@ -9553,19 +9607,19 @@
     "NP"
    ],
    "acres_distinct":[
-    710.89
+    1185.69
    ],
    "features":1,
    "created":"2018-08-20",
-   "boundary_changed":"2025-07-08",
-   "updated":"2025-09-05",
+   "boundary_changed":"2026-04-14",
+   "updated":"2026-07-24",
    "fips":[
     "085"
    ],
    "counties_resolved":[
     "Collin"
    ],
-   "acres":710.89
+   "acres":1185.69
   },
   "2326314":{
    "district_id":"2326314",
@@ -10118,24 +10172,24 @@
    "counties":[
     "Comal"
    ],
-   "status":"I",
+   "status":"A",
    "accuracy":[
     "P"
    ],
    "acres_distinct":[
-    488.19
+    596.37
    ],
    "features":1,
    "created":"2024-02-09",
-   "boundary_changed":null,
-   "updated":"2024-06-18",
+   "boundary_changed":"2026-06-23",
+   "updated":"2026-09-24",
    "fips":[
     "091"
    ],
    "counties_resolved":[
     "Comal"
    ],
-   "acres":488.19
+   "acres":596.37
   },
   "2391750":{
    "district_id":"2391750",
@@ -10177,19 +10231,46 @@
     "P"
    ],
    "acres_distinct":[
-    1271.22
+    636.12
    ],
    "features":1,
    "created":"2024-02-09",
-   "boundary_changed":"2026-05-06",
-   "updated":"2026-07-24",
+   "boundary_changed":"2026-08-13",
+   "updated":"2026-09-29",
    "fips":[
     "091"
    ],
    "counties_resolved":[
     "Comal"
    ],
-   "acres":1271.22
+   "acres":636.12
+  },
+  "2392118":{
+   "district_id":"2392118",
+   "name":"Comal County WID 3C",
+   "type":"WID",
+   "type_group":"WID",
+   "counties":[
+    "Comal"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    635.03
+   ],
+   "features":1,
+   "created":"2026-08-13",
+   "boundary_changed":null,
+   "updated":"2029-09-26",
+   "fips":[
+    "091"
+   ],
+   "counties_resolved":[
+    "Comal"
+   ],
+   "acres":635.03
   },
   "2392500":{
    "district_id":"2392500",
@@ -11475,8 +11556,8 @@
    ],
    "features":1,
    "created":"1971-06-01",
-   "boundary_changed":"2014-07-28",
-   "updated":"2018-08-22",
+   "boundary_changed":"2026-01-26",
+   "updated":"2026-09-24",
    "fips":[
     "201"
    ],
@@ -13310,19 +13391,19 @@
     "P"
    ],
    "acres_distinct":[
-    229.53
+    280.21
    ],
    "features":1,
    "created":"2021-06-15",
-   "boundary_changed":null,
-   "updated":"2022-11-02",
+   "boundary_changed":"2026-06-03",
+   "updated":"2026-10-08",
    "fips":[
-    "85"
+    "085"
    ],
    "counties_resolved":[
     "Collin"
    ],
-   "acres":229.53
+   "acres":280.21
   },
   "2799500":{
    "district_id":"2799500",
@@ -14924,7 +15005,7 @@
   },
   "2892250":{
    "district_id":"2892250",
-   "name":"Fairfields MUD",
+   "name":"Fairfields MUD 1A",
    "type":"MUD",
    "type_group":"MUD",
    "counties":[
@@ -14935,19 +15016,46 @@
     "P"
    ],
    "acres_distinct":[
-    2382.91
+    2280.06
    ],
    "features":1,
    "created":"2007-09-01",
-   "boundary_changed":"2025-04-24",
-   "updated":"2025-09-29",
+   "boundary_changed":"2025-11-13",
+   "updated":"2026-09-21",
    "fips":[
     "257"
    ],
    "counties_resolved":[
     "Kaufman"
    ],
-   "acres":2382.91
+   "acres":2280.06
+  },
+  "2892375":{
+   "district_id":"2892375",
+   "name":"Fairfields MUD 1B",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Kaufman"
+   ],
+   "status":"A",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    100.02
+   ],
+   "features":1,
+   "created":"2025-11-13",
+   "boundary_changed":null,
+   "updated":"2026-09-21",
+   "fips":[
+    "257"
+   ],
+   "counties_resolved":[
+    "Kaufman"
+   ],
+   "acres":100.02
   },
   "2892575":{
    "district_id":"2892575",
@@ -15340,19 +15448,19 @@
     "P"
    ],
    "acres_distinct":[
-    731.79
+    781.73
    ],
    "features":1,
    "created":"2017-01-12",
-   "boundary_changed":"2017-06-27",
-   "updated":"2020-06-09",
+   "boundary_changed":"2026-04-16",
+   "updated":"2026-07-27",
    "fips":[
     "497"
    ],
    "counties_resolved":[
     "Wise"
    ],
-   "acres":731.79
+   "acres":781.73
   },
   "3025000":{
    "district_id":"3025000",
@@ -15583,19 +15691,46 @@
     "P"
    ],
    "acres_distinct":[
-    1814.77
+    178.97
    ],
    "features":1,
    "created":"2025-01-29",
-   "boundary_changed":null,
-   "updated":"2025-06-17",
+   "boundary_changed":"2026-06-05",
+   "updated":"2026-10-01",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":1814.77
+   "acres":178.97
+  },
+  "3035969":{
+   "district_id":"3035969",
+   "name":"Firefly MUD 4",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Montgomery"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    1634.72
+   ],
+   "features":1,
+   "created":"2026-06-05",
+   "boundary_changed":null,
+   "updated":"2026-10-01",
+   "fips":[
+    "339"
+   ],
+   "counties_resolved":[
+    "Montgomery"
+   ],
+   "acres":1634.72
   },
   "3036000":{
    "district_id":"3036000",
@@ -15819,24 +15954,24 @@
    "counties":[
     "Grayson"
    ],
-   "status":"I",
+   "status":"A",
    "accuracy":[
     "P"
    ],
    "acres_distinct":[
-    275.87
+    331.07
    ],
    "features":1,
    "created":"2021-07-01",
-   "boundary_changed":"2024-03-07",
-   "updated":"2024-03-22",
+   "boundary_changed":"2026-02-09",
+   "updated":"2026-08-04",
    "fips":[
     "181"
    ],
    "counties_resolved":[
     "Grayson"
    ],
-   "acres":275.87
+   "acres":331.07
   },
   "3054000":{
    "district_id":"3054000",
@@ -17066,19 +17201,19 @@
     "P"
    ],
    "acres_distinct":[
-    1183.88
+    1202.68
    ],
    "features":1,
    "created":"2005-08-31",
-   "boundary_changed":"2022-07-07",
-   "updated":"2025-09-22",
+   "boundary_changed":"2026-04-16",
+   "updated":"2026-07-27",
    "fips":[
     "157"
    ],
    "counties_resolved":[
     "Fort Bend"
    ],
-   "acres":1183.88
+   "acres":1202.68
   },
   "3079326":{
    "district_id":"3079326",
@@ -17769,19 +17904,19 @@
     "P"
    ],
    "acres_distinct":[
-    351.97
+    381.11
    ],
    "features":1,
    "created":"2008-10-07",
-   "boundary_changed":"2024-03-11",
-   "updated":"2024-07-25",
+   "boundary_changed":"2026-01-12",
+   "updated":"2026-07-28",
    "fips":[
     "157"
    ],
    "counties_resolved":[
     "Fort Bend"
    ],
-   "acres":351.97
+   "acres":381.11
   },
   "3079494":{
    "district_id":"3079494",
@@ -18406,7 +18541,7 @@
   },
   "3079888":{
    "district_id":"3079888",
-   "name":"Austin Point MUD",
+   "name":"Austin Point MUD 1",
    "type":"MUD",
    "type_group":"MUD",
    "counties":[
@@ -19025,6 +19160,31 @@
     "Fort Bend"
    ],
    "acres":176.66
+  },
+  "3079944":{
+   "district_id":"3079944",
+   "name":"Fort Bend County MUD 287",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Fort Bend"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    1311.13
+   ],
+   "features":1,
+   "created":"2026-01-23",
+   "boundary_changed":"2026-07-28",
+   "updated":"2026-10-06",
+   "fips":[],
+   "counties_resolved":[
+    "Fort Bend"
+   ],
+   "acres":1311.13
   },
   "3079945":{
    "district_id":"3079945",
@@ -19876,19 +20036,19 @@
     "P"
    ],
    "acres_distinct":[
-    1340.03
+    1295.7
    ],
    "features":1,
    "created":"2019-06-10",
-   "boundary_changed":"2025-04-02",
-   "updated":"2025-06-09",
+   "boundary_changed":"2026-04-01",
+   "updated":"2026-07-28",
    "fips":[
     "157"
    ],
    "counties_resolved":[
     "Fort Bend"
    ],
-   "acres":1340.03
+   "acres":1295.7
   },
   "3080672":{
    "district_id":"3080672",
@@ -20916,6 +21076,33 @@
     "Fort Bend"
    ],
    "acres":1490.16
+  },
+  "3089688":{
+   "district_id":"3089688",
+   "name":"Fort Bend County WCID 13",
+   "type":"WCID",
+   "type_group":"WCID",
+   "counties":[
+    "Fort Bend"
+   ],
+   "status":"A",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    955.48
+   ],
+   "features":1,
+   "created":"2025-06-20",
+   "boundary_changed":"2026-05-11",
+   "updated":"2026-07-31",
+   "fips":[
+    "157"
+   ],
+   "counties_resolved":[
+    "Fort Bend"
+   ],
+   "acres":955.48
   },
   "3090000":{
    "district_id":"3090000",
@@ -24557,6 +24744,33 @@
    ],
    "acres":139.1
   },
+  "3423938":{
+   "district_id":"3423938",
+   "name":"Guadalupe County MUD 16",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Guadalupe"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    238.95
+   ],
+   "features":1,
+   "created":"2026-06-09",
+   "boundary_changed":null,
+   "updated":"2026-10-12",
+   "fips":[
+    "187"
+   ],
+   "counties_resolved":[
+    "Guadalupe"
+   ],
+   "acres":238.95
+  },
   "3424000":{
    "district_id":"3424000",
    "name":"Guadalupe County MUD 3",
@@ -24970,24 +25184,24 @@
    "counties":[
     "Grayson"
    ],
-   "status":"I",
+   "status":"A",
    "accuracy":[
     "P"
    ],
    "acres_distinct":[
-    48.98
+    50.98
    ],
    "features":1,
    "created":"2024-03-19",
-   "boundary_changed":null,
-   "updated":"2024-08-20",
+   "boundary_changed":"2026-06-16",
+   "updated":"2026-08-04",
    "fips":[
     "181"
    ],
    "counties_resolved":[
     "Grayson"
    ],
-   "acres":48.98
+   "acres":50.98
   },
   "3630000":{
    "district_id":"3630000",
@@ -25610,7 +25824,7 @@
   },
   "3736443":{
    "district_id":"3736443",
-   "name":"Southeast Regional Management District",
+   "name":"Harris-Montgomery Counties Management District",
    "type":"MMD",
    "type_group":"MMD/MD",
    "counties":[
@@ -25618,17 +25832,16 @@
    ],
    "status":"A",
    "accuracy":[
-    "P",
     "NP"
    ],
    "acres_distinct":[
     1244.88,
-    2966.53
+    3506.34
    ],
    "features":2,
    "created":"2009-06-19",
-   "boundary_changed":"2024-12-09",
-   "updated":"2025-06-04",
+   "boundary_changed":"2025-12-10",
+   "updated":"2026-09-09",
    "fips":[
     "201"
    ],
@@ -26300,12 +26513,12 @@
    ],
    "acres_distinct":[
     177.55,
-    383.54
+    412.7
    ],
    "features":2,
    "created":"2023-06-13",
-   "boundary_changed":"2020-11-12",
-   "updated":"2023-09-07",
+   "boundary_changed":"2025-08-27",
+   "updated":"2026-08-11",
    "fips":[
     "201"
    ],
@@ -26704,22 +26917,22 @@
    ],
    "status":"A",
    "accuracy":[
-    "NP"
+    "P"
    ],
    "acres_distinct":[
-    384.1
+    792.63
    ],
    "features":1,
-   "created":"2007-07-12",
-   "boundary_changed":"2017-02-16",
-   "updated":"2018-12-12",
+   "created":"2007-07-03",
+   "boundary_changed":"2026-04-02",
+   "updated":"2026-08-10",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":384.1
+   "acres":792.63
   },
   "3737109":{
    "district_id":"3737109",
@@ -28085,19 +28298,19 @@
     "P"
    ],
    "acres_distinct":[
-    575.25
+    577.18
    ],
    "features":1,
    "created":"2007-01-30",
-   "boundary_changed":"2025-08-27",
-   "updated":"2025-10-20",
+   "boundary_changed":"2025-08-25",
+   "updated":"2026-08-16",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":575.25
+   "acres":577.18
   },
   "3737176":{
    "district_id":"3737176",
@@ -28706,19 +28919,19 @@
     "P"
    ],
    "acres_distinct":[
-    827.97
+    831.89
    ],
    "features":1,
    "created":"1975-06-18",
-   "boundary_changed":"2016-06-27",
-   "updated":"2025-05-01",
+   "boundary_changed":"2026-03-23",
+   "updated":"2026-08-04",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":827.97
+   "acres":831.89
   },
   "3737254":{
    "district_id":"3737254",
@@ -32862,19 +33075,19 @@
     "P"
    ],
    "acres_distinct":[
-    350.24
+    352.56
    ],
    "features":1,
    "created":"2016-01-08",
-   "boundary_changed":"2023-07-26",
-   "updated":"2023-10-13",
+   "boundary_changed":"2025-09-24",
+   "updated":"2026-08-10",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":350.24
+   "acres":352.56
   },
   "3743500":{
    "district_id":"3743500",
@@ -34083,7 +34296,7 @@
    "features":1,
    "created":"2023-06-16",
    "boundary_changed":"2024-05-16",
-   "updated":"2025-01-30",
+   "updated":"2026-09-15",
    "fips":[
     "201"
    ],
@@ -34105,19 +34318,19 @@
     "P"
    ],
    "acres_distinct":[
-    611.72
+    361.02
    ],
    "features":1,
    "created":"2023-06-13",
-   "boundary_changed":null,
-   "updated":"2023-09-07",
+   "boundary_changed":"2026-08-13",
+   "updated":"2026-10-14",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":611.72
+   "acres":361.02
   },
   "4073891":{
    "district_id":"4073891",
@@ -35554,7 +35767,34 @@
   },
   "4429750":{
    "district_id":"4429750",
-   "name":"Hero Way West MUD",
+   "name":"Hero Way West MUD 1",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Travis"
+   ],
+   "status":"A",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    107.1
+   ],
+   "features":1,
+   "created":"2024-10-24",
+   "boundary_changed":"2026-07-24",
+   "updated":"2026-10-14",
+   "fips":[
+    "453"
+   ],
+   "counties_resolved":[
+    "Travis"
+   ],
+   "acres":107.1
+  },
+  "4430375":{
+   "district_id":"4430375",
+   "name":"Hero Way West MUD 1A",
    "type":"MUD",
    "type_group":"MUD",
    "counties":[
@@ -35565,19 +35805,46 @@
     "P"
    ],
    "acres_distinct":[
-    296.35
+    2.5
    ],
    "features":1,
-   "created":"2024-10-24",
-   "boundary_changed":"2025-02-03",
-   "updated":"2025-02-21",
+   "created":"2026-07-24",
+   "boundary_changed":null,
+   "updated":"2026-10-14",
    "fips":[
     "453"
    ],
    "counties_resolved":[
     "Travis"
    ],
-   "acres":296.35
+   "acres":2.5
+  },
+  "4430688":{
+   "district_id":"4430688",
+   "name":"Hero Way West MUD 1B",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Travis"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    1.8
+   ],
+   "features":1,
+   "created":"2026-07-24",
+   "boundary_changed":null,
+   "updated":"2026-10-14",
+   "fips":[
+    "453"
+   ],
+   "counties_resolved":[
+    "Travis"
+   ],
+   "acres":1.8
   },
   "4431000":{
    "district_id":"4431000",
@@ -36065,9 +36332,36 @@
    ],
    "acres":4190.8
   },
-  "4634750":{
-   "district_id":"4634750",
-   "name":"Highland Lakes MUD 1",
+  "4634875":{
+   "district_id":"4634875",
+   "name":"Highland Lakes MUD 1A",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Ellis"
+   ],
+   "status":"A",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    12.49
+   ],
+   "features":1,
+   "created":"2024-11-19",
+   "boundary_changed":null,
+   "updated":"2026-10-27",
+   "fips":[
+    "139"
+   ],
+   "counties_resolved":[
+    "Ellis"
+   ],
+   "acres":12.49
+  },
+  "4634907":{
+   "district_id":"4634907",
+   "name":"Highland Lakes MUD 1B",
    "type":"MUD",
    "type_group":"MUD",
    "counties":[
@@ -36078,19 +36372,46 @@
     "P"
    ],
    "acres_distinct":[
-    2153.6
+    1063.42
    ],
    "features":1,
-   "created":"2023-11-06",
+   "created":"2024-11-19",
    "boundary_changed":null,
-   "updated":"2024-08-01",
+   "updated":"2026-10-27",
    "fips":[
     "139"
    ],
    "counties_resolved":[
     "Ellis"
    ],
-   "acres":2153.6
+   "acres":1063.42
+  },
+  "4634938":{
+   "district_id":"4634938",
+   "name":"Highland Lakes MUD 1C",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Ellis"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    1077.74
+   ],
+   "features":1,
+   "created":"2024-11-19",
+   "boundary_changed":null,
+   "updated":"2026-10-27",
+   "fips":[
+    "139"
+   ],
+   "counties_resolved":[
+    "Ellis"
+   ],
+   "acres":1077.74
   },
   "4634975":{
    "district_id":"4634975",
@@ -36294,19 +36615,19 @@
     "P"
    ],
    "acres_distinct":[
-    301.92
+    428.59
    ],
    "features":1,
    "created":"2021-05-24",
-   "boundary_changed":"2021-11-08",
-   "updated":"2022-07-26",
+   "boundary_changed":"2026-05-27",
+   "updated":"2026-08-12",
    "fips":[
     "497"
    ],
    "counties_resolved":[
     "Wise"
    ],
-   "acres":301.92
+   "acres":428.59
   },
   "4639000":{
    "district_id":"4639000",
@@ -37131,19 +37452,19 @@
     "P"
    ],
    "acres_distinct":[
-    218.16
+    274.48
    ],
    "features":1,
    "created":"2015-04-27",
-   "boundary_changed":"2023-12-05",
-   "updated":"2024-03-08",
+   "boundary_changed":"2026-03-03",
+   "updated":"2026-08-12",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":218.16
+   "acres":274.48
   },
   "4711500":{
    "district_id":"4711500",
@@ -38306,6 +38627,33 @@
     "Johnson"
    ],
    "acres":333.23
+  },
+  "5090088":{
+   "district_id":"5090088",
+   "name":"Johnson County MUD 4",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Johnson"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    577.89
+   ],
+   "features":1,
+   "created":"2026-02-26",
+   "boundary_changed":null,
+   "updated":"2026-10-28",
+   "fips":[
+    "251"
+   ],
+   "counties_resolved":[
+    "Johnson"
+   ],
+   "acres":577.89
   },
   "5090100":{
    "district_id":"5090100",
@@ -39994,19 +40342,46 @@
     "P"
    ],
    "acres_distinct":[
-    1057.27
+    475.75
    ],
    "features":1,
    "created":"2026-02-02",
-   "boundary_changed":null,
-   "updated":"2026-05-11",
+   "boundary_changed":"2026-08-06",
+   "updated":"2026-10-29",
    "fips":[
     "209"
    ],
    "counties_resolved":[
     "Hays"
    ],
-   "acres":1057.27
+   "acres":475.75
+  },
+  "5282822":{
+   "district_id":"5282822",
+   "name":"La Cima MMD 1B",
+   "type":"MMD",
+   "type_group":"MMD/MD",
+   "counties":[
+    "Hays"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    398.08
+   ],
+   "features":1,
+   "created":"2026-08-06",
+   "boundary_changed":null,
+   "updated":"2026-10-29",
+   "fips":[
+    "209"
+   ],
+   "counties_resolved":[
+    "Hays"
+   ],
+   "acres":398.08
   },
   "5285000":{
    "district_id":"5285000",
@@ -40466,6 +40841,31 @@
     "Comanche"
    ],
    "acres":9602.86
+  },
+  "5311500":{
+   "district_id":"5311500",
+   "name":"Lakeside Estates MUD",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Wiliamson"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    722.07
+   ],
+   "features":1,
+   "created":"2026-07-09",
+   "boundary_changed":null,
+   "updated":"2026-10-29",
+   "fips":[
+    "491"
+   ],
+   "counties_resolved":[],
+   "acres":722.07
   },
   "5311699":{
    "district_id":"5311699",
@@ -42997,19 +43397,100 @@
     "NP"
    ],
    "acres_distinct":[
-    820.13
+    12.98
    ],
    "features":1,
    "created":"2019-05-31",
-   "boundary_changed":null,
-   "updated":"2019-08-05",
+   "boundary_changed":"2026-08-14",
+   "updated":"2026-10-30",
    "fips":[
     "291"
    ],
    "counties_resolved":[
     "Liberty"
    ],
-   "acres":820.13
+   "acres":12.98
+  },
+  "5436713":{
+   "district_id":"5436713",
+   "name":"Liberty Grand MUD 1A",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Liberty"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    16.95
+   ],
+   "features":1,
+   "created":"2026-08-14",
+   "boundary_changed":null,
+   "updated":"2026-10-30",
+   "fips":[
+    "291"
+   ],
+   "counties_resolved":[
+    "Liberty"
+   ],
+   "acres":16.95
+  },
+  "5436794":{
+   "district_id":"5436794",
+   "name":"Liberty Grand MUD 1B",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Liberty"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    680.36
+   ],
+   "features":1,
+   "created":"2026-08-14",
+   "boundary_changed":null,
+   "updated":"2026-10-30",
+   "fips":[
+    "291"
+   ],
+   "counties_resolved":[
+    "Liberty"
+   ],
+   "acres":680.36
+  },
+  "5436835":{
+   "district_id":"5436835",
+   "name":"Liberty Grand MUD 1C",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Liberty"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    109.54
+   ],
+   "features":1,
+   "created":"2026-08-14",
+   "boundary_changed":null,
+   "updated":"2026-10-30",
+   "fips":[
+    "291"
+   ],
+   "counties_resolved":[
+    "Liberty"
+   ],
+   "acres":109.54
   },
   "5436850":{
    "district_id":"5436850",
@@ -43200,6 +43681,33 @@
    ],
    "acres":249596.06
   },
+  "5444745":{
+   "district_id":"5444745",
+   "name":"Lockhart MUD",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Caldwell"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    889.33
+   ],
+   "features":1,
+   "created":"2025-10-23",
+   "boundary_changed":null,
+   "updated":"2026-10-30",
+   "fips":[
+    "055"
+   ],
+   "counties_resolved":[
+    "Caldwell"
+   ],
+   "acres":889.33
+  },
   "5445000":{
    "district_id":"5445000",
    "name":"Logan Slough Creek Improvement District 2",
@@ -43267,19 +43775,19 @@
     "P"
    ],
    "acres_distinct":[
-    328.93
+    592.08
    ],
    "features":1,
    "created":"2019-09-01",
-   "boundary_changed":"2025-05-23",
-   "updated":"2025-10-27",
+   "boundary_changed":"2026-05-08",
+   "updated":"2026-08-14",
    "fips":[
     "187"
    ],
    "counties_resolved":[
     "Guadalupe"
    ],
-   "acres":328.93
+   "acres":592.08
   },
   "5445375":{
    "district_id":"5445375",
@@ -43982,6 +44490,33 @@
     "Collin"
    ],
    "acres":640.57
+  },
+  "5655755":{
+   "district_id":"5655755",
+   "name":"Cole Ranch ID 2",
+   "type":"WID",
+   "type_group":"WID",
+   "counties":[
+    "Denton"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    712.21
+   ],
+   "features":1,
+   "created":"2026-01-20",
+   "boundary_changed":null,
+   "updated":"2026-10-07",
+   "fips":[
+    "121"
+   ],
+   "counties_resolved":[
+    "Denton"
+   ],
+   "acres":712.21
   },
   "5662000":{
    "district_id":"5662000",
@@ -45697,19 +46232,19 @@
     "P"
    ],
    "acres_distinct":[
-    718.66
+    729.08
    ],
    "features":1,
    "created":"2006-03-13",
-   "boundary_changed":"2017-09-22",
-   "updated":"2019-03-18",
+   "boundary_changed":"2026-05-12",
+   "updated":"2026-08-14",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":718.66
+   "acres":729.08
   },
   "5853886":{
    "district_id":"5853886",
@@ -45859,19 +46394,19 @@
     "NP"
    ],
    "acres_distinct":[
-    716.94
+    776.93
    ],
    "features":1,
    "created":"2016-11-08",
-   "boundary_changed":"2022-02-28",
-   "updated":"2022-03-16",
+   "boundary_changed":"2026-04-27",
+   "updated":"2026-08-14",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":716.94
+   "acres":776.93
   },
   "5855636":{
    "district_id":"5855636",
@@ -46021,19 +46556,19 @@
     "P"
    ],
    "acres_distinct":[
-    2842.91
+    2357.76
    ],
    "features":1,
    "created":"2021-06-14",
-   "boundary_changed":"2022-07-21",
-   "updated":"2022-10-18",
+   "boundary_changed":"2026-08-20",
+   "updated":"2026-09-22",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":2842.91
+   "acres":2357.76
   },
   "5857047":{
    "district_id":"5857047",
@@ -46715,19 +47250,19 @@
     "P"
    ],
    "acres_distinct":[
-    497.44
+    546.56
    ],
    "features":1,
    "created":"2022-01-20",
-   "boundary_changed":"2022-05-18",
-   "updated":"2022-07-11",
+   "boundary_changed":"2025-11-19",
+   "updated":"2026-08-17",
    "fips":[
     "333"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":497.44
+   "acres":546.56
   },
   "5857555":{
    "district_id":"5857555",
@@ -46742,19 +47277,19 @@
     "P"
    ],
    "acres_distinct":[
-    511.02
+    1052.04
    ],
    "features":1,
    "created":"2015-06-18",
-   "boundary_changed":"2024-02-06",
-   "updated":"2024-03-22",
+   "boundary_changed":"2026-02-27",
+   "updated":"2026-05-20",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":511.02
+   "acres":1052.04
   },
   "5857556":{
    "district_id":"5857556",
@@ -47012,19 +47547,19 @@
     "P"
    ],
    "acres_distinct":[
-    272.57
+    420.93
    ],
    "features":1,
    "created":"2019-06-14",
-   "boundary_changed":"2024-09-26",
-   "updated":"2024-10-24",
+   "boundary_changed":"2026-04-23",
+   "updated":"2026-10-22",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":272.57
+   "acres":420.93
   },
   "5857622":{
    "district_id":"5857622",
@@ -48440,24 +48975,24 @@
    "counties":[
     "Montgomery"
    ],
-   "status":"I",
+   "status":"A",
    "accuracy":[
     "P"
    ],
    "acres_distinct":[
-    87.66
+    116.42
    ],
    "features":1,
    "created":"2023-10-30",
-   "boundary_changed":null,
-   "updated":"2024-05-23",
+   "boundary_changed":"2026-05-12",
+   "updated":"2026-08-19",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":87.66
+   "acres":116.42
   },
   "5857840":{
    "district_id":"5857840",
@@ -49580,19 +50115,19 @@
     "P"
    ],
    "acres_distinct":[
-    309.49
+    318.22
    ],
    "features":1,
    "created":"2006-08-21",
-   "boundary_changed":"2025-05-05",
-   "updated":"2025-09-04",
+   "boundary_changed":"2025-12-01",
+   "updated":"2026-09-01",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":309.49
+   "acres":318.22
   },
   "5858331":{
    "district_id":"5858331",
@@ -49823,19 +50358,19 @@
     "P"
    ],
    "acres_distinct":[
-    963.05
+    1011.61
    ],
    "features":1,
    "created":"2021-05-24",
-   "boundary_changed":"2022-05-18",
-   "updated":"2022-07-19",
+   "boundary_changed":"2025-11-19",
+   "updated":"2026-09-01",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":963.05
+   "acres":1011.61
   },
   "5861750":{
    "district_id":"5861750",
@@ -52357,24 +52892,49 @@
    "counties":[
     "Fort Bend"
    ],
-   "status":"I",
+   "status":"A",
    "accuracy":[
     "P"
    ],
    "acres_distinct":[
-    251.26
+    1294.42
    ],
    "features":1,
    "created":"2025-02-03",
-   "boundary_changed":null,
-   "updated":"2025-07-01",
+   "boundary_changed":"2026-02-10",
+   "updated":"2026-07-30",
    "fips":[
     "157"
    ],
    "counties_resolved":[
     "Fort Bend"
    ],
-   "acres":251.26
+   "acres":1294.42
+  },
+  "6040021":{
+   "district_id":"6040021",
+   "name":"Fort Bend County MUD 287A",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Fort Bend"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    164.66
+   ],
+   "features":1,
+   "created":"2026-07-28",
+   "boundary_changed":null,
+   "updated":"2026-10-06",
+   "fips":[],
+   "counties_resolved":[
+    "Fort Bend"
+   ],
+   "acres":164.66
   },
   "6041100":{
    "district_id":"6041100",
@@ -53822,8 +54382,8 @@
    ],
    "features":1,
    "created":"2023-02-09",
-   "boundary_changed":"2023-02-16",
-   "updated":"2024-10-17",
+   "boundary_changed":"2026-04-06",
+   "updated":"2026-08-13",
    "fips":[
     "291"
    ],
@@ -56935,6 +57495,33 @@
    ],
    "acres":1068.61
   },
+  "7175875":{
+   "district_id":"7175875",
+   "name":"Ranger Ridge MUD",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Palo Pinto"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    2580.86
+   ],
+   "features":1,
+   "created":"2026-02-03",
+   "boundary_changed":null,
+   "updated":"2026-09-02",
+   "fips":[
+    "363"
+   ],
+   "counties_resolved":[
+    "Palo Pinto"
+   ],
+   "acres":2580.86
+  },
   "7176000":{
    "district_id":"7176000",
    "name":"Rankin Road West MUD",
@@ -57434,19 +58021,19 @@
     "P"
    ],
    "acres_distinct":[
-    514.06
+    527.2
    ],
    "features":1,
-   "created":"1978-06-29",
-   "boundary_changed":"2024-11-14",
-   "updated":"2025-01-16",
+   "created":null,
+   "boundary_changed":"2025-05-15",
+   "updated":"2026-02-24",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":514.06
+   "acres":527.2
   },
   "7281250":{
    "district_id":"7281250",
@@ -58339,6 +58926,33 @@
    ],
    "acres":748.43
   },
+  "7289213":{
+   "district_id":"7289213",
+   "name":"River Ranch MUD 1 of Williamson County",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Williamson"
+   ],
+   "status":"I",
+   "accuracy":[
+    "NP"
+   ],
+   "acres_distinct":[
+    3463.67
+   ],
+   "features":1,
+   "created":"2025-06-20",
+   "boundary_changed":null,
+   "updated":"2026-09-08",
+   "fips":[
+    "491"
+   ],
+   "counties_resolved":[
+    "Williamson"
+   ],
+   "acres":3463.67
+  },
   "7289244":{
    "district_id":"7289244",
    "name":"River Ranch MUD 1",
@@ -59229,6 +59843,33 @@
    ],
    "acres":27532.5
   },
+  "7327883":{
+   "district_id":"7327883",
+   "name":"Cole Ranch ID 3",
+   "type":"WID",
+   "type_group":"WID",
+   "counties":[
+    "Denton"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    2441.27
+   ],
+   "features":1,
+   "created":"2026-01-20",
+   "boundary_changed":null,
+   "updated":"2026-10-07",
+   "fips":[
+    "121"
+   ],
+   "counties_resolved":[
+    "Denton"
+   ],
+   "acres":2441.27
+  },
   "7330313":{
    "district_id":"7330313",
    "name":"Round Rock MUD 1",
@@ -59863,19 +60504,19 @@
     "P"
    ],
    "acres_distinct":[
-    150.91
+    160.91
    ],
    "features":1,
    "created":"2025-07-29",
    "boundary_changed":null,
-   "updated":"2026-06-03",
+   "updated":"2026-09-17",
    "fips":[
     "331"
    ],
    "counties_resolved":[
     "Milam"
    ],
-   "acres":150.91
+   "acres":160.91
   },
   "7468500":{
    "district_id":"7468500",
@@ -59904,6 +60545,33 @@
    ],
    "acres":419.61
   },
+  "7469969":{
+   "district_id":"7469969",
+   "name":"Sandow MUD 1C",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Milam"
+   ],
+   "status":"A",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    10.0
+   ],
+   "features":1,
+   "created":"2025-07-29",
+   "boundary_changed":null,
+   "updated":"2026-09-17",
+   "fips":[
+    "331"
+   ],
+   "counties_resolved":[
+    "Milam"
+   ],
+   "acres":10.0
+  },
   "7474938":{
    "district_id":"7474938",
    "name":"Sandow MUD 1B",
@@ -59912,7 +60580,7 @@
    "counties":[
     "Milam"
    ],
-   "status":"I",
+   "status":"A",
    "accuracy":[
     "P"
    ],
@@ -60106,19 +60774,19 @@
     "P"
    ],
    "acres_distinct":[
-    190.88
+    19.77
    ],
    "features":1,
    "created":"2023-06-11",
    "boundary_changed":"2024-12-17",
-   "updated":"2025-01-23",
+   "updated":"2026-09-17",
    "fips":[
     "331"
    ],
    "counties_resolved":[
     "Milam"
    ],
-   "acres":190.88
+   "acres":19.77
   },
   "7510001":{
    "district_id":"7510001",
@@ -62785,19 +63453,19 @@
     "NP"
    ],
    "acres_distinct":[
-    945.59
+    948.96
    ],
    "features":1,
    "created":"1972-11-21",
-   "boundary_changed":"2025-07-11",
-   "updated":"2025-11-19",
+   "boundary_changed":"2026-03-13",
+   "updated":"2026-09-10",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":945.59
+   "acres":948.96
   },
   "7596500":{
    "district_id":"7596500",
@@ -63106,22 +63774,22 @@
    ],
    "status":"A",
    "accuracy":[
-    "NP"
+    "P"
    ],
    "acres_distinct":[
-    2511.83
+    2423.21
    ],
    "features":1,
    "created":"1995-11-14",
-   "boundary_changed":"2020-01-16",
-   "updated":"2021-03-19",
+   "boundary_changed":"2026-03-19",
+   "updated":"2026-09-10",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":2511.83
+   "acres":2423.21
   },
   "7632700":{
    "district_id":"7632700",
@@ -63568,19 +64236,19 @@
     "P"
    ],
    "acres_distinct":[
-    372.78
+    422.97
    ],
    "features":1,
    "created":"2023-06-09",
-   "boundary_changed":null,
-   "updated":"2023-09-21",
+   "boundary_changed":"2025-10-31",
+   "updated":"2026-03-03",
    "fips":[
     "439"
    ],
    "counties_resolved":[
     "Tarrant"
    ],
-   "acres":372.78
+   "acres":422.97
   },
   "7763500":{
    "district_id":"7763500",
@@ -63784,19 +64452,19 @@
     "P"
    ],
    "acres_distinct":[
-    134.5
+    240.17
    ],
    "features":1,
    "created":"2023-08-15",
-   "boundary_changed":null,
-   "updated":"2024-05-28",
+   "boundary_changed":"2025-11-07",
+   "updated":"2026-09-11",
    "fips":[
     "085"
    ],
    "counties_resolved":[
     "Collin"
    ],
-   "acres":134.5
+   "acres":240.17
   },
   "7782645":{
    "district_id":"7782645",
@@ -66160,19 +66828,19 @@
     "P"
    ],
    "acres_distinct":[
-    577.65
+    816.47
    ],
    "features":1,
    "created":"2021-06-15",
-   "boundary_changed":null,
-   "updated":"2022-11-01",
+   "boundary_changed":"2025-10-23",
+   "updated":"2026-03-05",
    "fips":[
     "085"
    ],
    "counties_resolved":[
     "Collin"
    ],
-   "acres":577.65
+   "acres":816.47
   },
   "818326":{
    "district_id":"818326",
@@ -67565,22 +68233,22 @@
    ],
    "status":"A",
    "accuracy":[
-    "NP"
+    "P"
    ],
    "acres_distinct":[
-    523.52
+    562.11
    ],
    "features":1,
    "created":"2019-08-07",
-   "boundary_changed":"2019-12-02",
-   "updated":"2020-02-25",
+   "boundary_changed":"2025-10-07",
+   "updated":"2026-03-10",
    "fips":[
     "473"
    ],
    "counties_resolved":[
     "Waller"
    ],
-   "acres":523.52
+   "acres":562.11
   },
   "8344181":{
    "district_id":"8344181",
@@ -68014,13 +68682,40 @@
    ],
    "acres":602.82
   },
+  "8344541":{
+   "district_id":"8344541",
+   "name":"Waller County MUD 72",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Waller"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    250.77
+   ],
+   "features":1,
+   "created":"2026-08-13",
+   "boundary_changed":null,
+   "updated":"2026-10-14",
+   "fips":[
+    "257"
+   ],
+   "counties_resolved":[
+    "Waller"
+   ],
+   "acres":250.77
+  },
   "8344549":{
    "district_id":"8344549",
    "name":"Waller County MUD 70",
    "type":"MUD",
    "type_group":"MUD",
    "counties":[
-    "Wallwe"
+    "Waller"
    ],
    "status":"I",
    "accuracy":[
@@ -68040,6 +68735,33 @@
     "Waller"
    ],
    "acres":209.76
+  },
+  "8344552":{
+   "district_id":"8344552",
+   "name":"Waller County MUD 69",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Waller"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    453.09
+   ],
+   "features":1,
+   "created":"2026-03-06",
+   "boundary_changed":null,
+   "updated":"2026-09-14",
+   "fips":[
+    "257"
+   ],
+   "counties_resolved":[
+    "Waller"
+   ],
+   "acres":453.09
   },
   "8344554":{
    "district_id":"8344554",
@@ -68796,6 +69518,33 @@
     "San Jacinto"
    ],
    "acres":1446.15
+  },
+  "8455200":{
+   "district_id":"8455200",
+   "name":"Waxahachie MMD 1",
+   "type":"MMD",
+   "type_group":"MMD/MD",
+   "counties":[
+    "Ellis"
+   ],
+   "status":"I",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    3151.24
+   ],
+   "features":1,
+   "created":"2026-02-26",
+   "boundary_changed":null,
+   "updated":"2026-09-14",
+   "fips":[
+    "139"
+   ],
+   "counties_resolved":[
+    "Ellis"
+   ],
+   "acres":3151.24
   },
   "8455300":{
    "district_id":"8455300",
@@ -71046,22 +71795,22 @@
    ],
    "status":"A",
    "accuracy":[
-    "NP"
+    "P"
    ],
    "acres_distinct":[
-    435.57
+    433.96
    ],
    "features":1,
    "created":"2007-07-06",
    "boundary_changed":"2015-07-30",
-   "updated":"2020-07-17",
+   "updated":"2026-09-30",
    "fips":[
     "491"
    ],
    "counties_resolved":[
     "Williamson"
    ],
-   "acres":435.57
+   "acres":433.96
   },
   "8664250":{
    "district_id":"8664250",
@@ -71993,22 +72742,22 @@
    ],
    "status":"A",
    "accuracy":[
-    "NP"
+    "P"
    ],
    "acres_distinct":[
-    885.97
+    904.52
    ],
    "features":1,
    "created":"2013-06-14",
-   "boundary_changed":"2025-06-06",
-   "updated":"2025-09-17",
+   "boundary_changed":"2025-10-09",
+   "updated":"2026-03-11",
    "fips":[
     "139"
    ],
    "counties_resolved":[
     "Ellis"
    ],
-   "acres":885.97
+   "acres":904.52
   },
   "8684550":{
    "district_id":"8684550",
@@ -73075,22 +73824,22 @@
    ],
    "status":"A",
    "accuracy":[
-    "NP"
+    "P"
    ],
    "acres_distinct":[
-    3168.02
+    16.45
    ],
    "features":1,
    "created":"2019-06-14",
-   "boundary_changed":null,
-   "updated":"2019-09-24",
+   "boundary_changed":"2026-01-20",
+   "updated":"2026-10-07",
    "fips":[
     "121"
    ],
    "counties_resolved":[
     "Denton"
    ],
-   "acres":3168.02
+   "acres":16.45
   },
   "9000011":{
    "district_id":"9000011",
@@ -73591,19 +74340,19 @@
     "P"
    ],
    "acres_distinct":[
-    454.19
+    9.78
    ],
    "features":1,
    "created":"2022-01-31",
-   "boundary_changed":"2025-04-01",
-   "updated":"2025-05-27",
+   "boundary_changed":"2026-07-09",
+   "updated":"2026-10-13",
    "fips":[
     "201"
    ],
    "counties_resolved":[
     "Harris"
    ],
-   "acres":454.19
+   "acres":9.78
   },
   "9000033":{
    "district_id":"9000033",
@@ -73753,19 +74502,19 @@
     "P"
    ],
    "acres_distinct":[
-    716.14
+    707.22
    ],
    "features":1,
    "created":"2022-08-17",
-   "boundary_changed":null,
-   "updated":"2024-10-30",
+   "boundary_changed":"2026-03-26",
+   "updated":"2026-08-18",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":716.14
+   "acres":707.22
   },
   "9000040":{
    "district_id":"9000040",
@@ -73780,19 +74529,19 @@
     "P"
    ],
    "acres_distinct":[
-    584.86
+    584.91
    ],
    "features":1,
    "created":"2022-08-17",
-   "boundary_changed":null,
-   "updated":"2024-10-30",
+   "boundary_changed":"2026-03-26",
+   "updated":"2026-08-18",
    "fips":[
     "339"
    ],
    "counties_resolved":[
     "Montgomery"
    ],
-   "acres":584.86
+   "acres":584.91
   },
   "9000042":{
    "district_id":"9000042",
@@ -74198,6 +74947,33 @@
     "Hays"
    ],
    "acres":301.95
+  },
+  "9000072":{
+   "district_id":"9000072",
+   "name":"Williamson County MUD 60",
+   "type":"MUD",
+   "type_group":"MUD",
+   "counties":[
+    "Williamson"
+   ],
+   "status":"A",
+   "accuracy":[
+    "P"
+   ],
+   "acres_distinct":[
+    220.0
+   ],
+   "features":1,
+   "created":"2025-08-18",
+   "boundary_changed":null,
+   "updated":"2026-09-14",
+   "fips":[
+    "491"
+   ],
+   "counties_resolved":[
+    "Williamson"
+   ],
+   "acres":220.0
   },
   "9000074":{
    "district_id":"9000074",
@@ -74968,12 +75744,12 @@
    }
   },
   "Bexar":{
-   "districts":11,
+   "districts":12,
    "active":10,
    "by_type":{
     "RA":2,
     "OTH":3,
-    "MUD":2,
+    "MUD":3,
     "WCID":1,
     "SUD":1,
     "MMD/MD":2
@@ -75063,11 +75839,11 @@
    }
   },
   "Caldwell":{
-   "districts":19,
+   "districts":20,
    "active":10,
    "by_type":{
     "SUD":3,
-    "MUD":15,
+    "MUD":16,
     "NYD":1
    }
   },
@@ -75130,10 +75906,10 @@
    }
   },
   "Collin":{
-   "districts":65,
-   "active":41,
+   "districts":66,
+   "active":42,
    "by_type":{
-    "MUD":45,
+    "MUD":46,
     "SUD":9,
     "MMD/MD":7,
     "RA":1,
@@ -75150,13 +75926,13 @@
    }
   },
   "Comal":{
-   "districts":29,
-   "active":20,
+   "districts":30,
+   "active":21,
    "by_type":{
     "WCID":3,
     "OTH":1,
     "MUD":13,
-    "WID":10,
+    "WID":11,
     "SUD":1,
     "MMD/MD":1
    }
@@ -75241,7 +76017,7 @@
    }
   },
   "Denton":{
-   "districts":94,
+   "districts":96,
    "active":63,
    "by_type":{
     "MMD/MD":11,
@@ -75250,7 +76026,7 @@
     "LID":1,
     "FWSD":13,
     "OTH":8,
-    "WID":1,
+    "WID":3,
     "SUD":1
    }
   },
@@ -75301,12 +76077,12 @@
    }
   },
   "Ellis":{
-   "districts":30,
-   "active":16,
+   "districts":33,
+   "active":17,
    "by_type":{
     "LID":2,
-    "MMD/MD":11,
-    "MUD":9,
+    "MMD/MD":12,
+    "MUD":11,
     "SUD":2,
     "WCID":2,
     "FWSD":3,
@@ -75338,11 +76114,11 @@
    }
   },
   "Fort Bend":{
-   "districts":292,
-   "active":217,
+   "districts":295,
+   "active":219,
    "by_type":{
-    "MUD":248,
-    "WCID":10,
+    "MUD":250,
+    "WCID":11,
     "MMD/MD":16,
     "LID":16,
     "FWSD":1,
@@ -75395,7 +76171,7 @@
   },
   "Grayson":{
    "districts":47,
-   "active":22,
+   "active":24,
    "by_type":{
     "MUD":40,
     "WCID":3,
@@ -75418,10 +76194,10 @@
    }
   },
   "Guadalupe":{
-   "districts":26,
+   "districts":27,
    "active":15,
    "by_type":{
-    "MUD":19,
+    "MUD":20,
     "SUD":2,
     "MMD/MD":1,
     "WCID":3,
@@ -75469,14 +76245,14 @@
    }
   },
   "Hays":{
-   "districts":54,
+   "districts":55,
    "active":32,
    "by_type":{
     "WCID":7,
     "LID":1,
     "MUD":41,
     "OTH":2,
-    "MMD/MD":3
+    "MMD/MD":4
    }
   },
   "Henderson":{
@@ -75611,12 +76387,12 @@
    }
   },
   "Johnson":{
-   "districts":18,
+   "districts":19,
    "active":8,
    "by_type":{
     "MMD/MD":7,
     "FWSD":1,
-    "MUD":8,
+    "MUD":9,
     "SUD":2
    }
   },
@@ -75628,10 +76404,10 @@
    }
   },
   "Kaufman":{
-   "districts":51,
-   "active":39,
+   "districts":52,
+   "active":40,
    "by_type":{
-    "MUD":21,
+    "MUD":22,
     "OTH":1,
     "LID":2,
     "FWSD":17,
@@ -75712,13 +76488,13 @@
    }
   },
   "Liberty":{
-   "districts":49,
+   "districts":52,
    "active":17,
    "by_type":{
     "MMD/MD":6,
     "WCID":3,
     "DD":3,
-    "MUD":31,
+    "MUD":34,
     "OTH":1,
     "FWSD":3,
     "SUD":1,
@@ -75852,10 +76628,10 @@
    }
   },
   "Milam":{
-   "districts":5,
-   "active":3,
+   "districts":6,
+   "active":5,
    "by_type":{
-    "MUD":4,
+    "MUD":5,
     "WCID":1
    }
   },
@@ -75868,11 +76644,11 @@
    }
   },
   "Montgomery":{
-   "districts":266,
-   "active":165,
+   "districts":267,
+   "active":166,
    "by_type":{
     "MMD/MD":12,
-    "MUD":238,
+    "MUD":239,
     "OTH":2,
     "WCID":8,
     "DD":3,
@@ -75955,12 +76731,12 @@
    }
   },
   "Palo Pinto":{
-   "districts":7,
+   "districts":8,
    "active":5,
    "by_type":{
     "WCID":1,
     "MMD/MD":1,
-    "MUD":3,
+    "MUD":4,
     "OTH":1,
     "SUD":1
    }
@@ -76201,10 +76977,10 @@
    }
   },
   "Travis":{
-   "districts":115,
-   "active":80,
+   "districts":117,
+   "active":81,
    "by_type":{
-    "MUD":91,
+    "MUD":93,
     "WCID":16,
     "MMD/MD":5,
     "RA":1,
@@ -76276,10 +77052,10 @@
    }
   },
   "Waller":{
-   "districts":60,
+   "districts":62,
    "active":21,
    "by_type":{
-    "MUD":53,
+    "MUD":55,
     "DD":1,
     "MMD/MD":4,
     "WCID":2
@@ -76343,10 +77119,10 @@
    }
   },
   "Williamson":{
-   "districts":110,
-   "active":82,
+   "districts":112,
+   "active":83,
    "by_type":{
-    "MUD":103,
+    "MUD":105,
     "WCID":3,
     "SUD":1,
     "OTH":1,
@@ -76364,9 +77140,9 @@
    "districts":13,
    "active":12,
    "by_type":{
+    "MUD":5,
     "SUD":1,
     "WCID":6,
-    "MUD":5,
     "FWSD":1
    }
   },

@@ -1832,6 +1832,9 @@ overlays:
     msd:
       state: COMPLETE
       why: "TCEQ's municipal setting designations: every application's approximate boundary on TCEQ's MSD map (550 on 2026-11-07), each with the status and certification date TCEQ's certificate list gives it (523 certified), where designated groundwater is prohibited from potable use by city ordinance or a restrictive covenant the city enforces. Read at render time by the municipal_setting line; the certificate and the ordinance, not the approximate boundary, define the designated groundwater."
+    aquifer_exemptions:
+      state: COMPLETE
+      why: "EPA's aquifer exemptions in Texas: every exemption's boundary in EPA's 2025 geodatabase (2,816 on 2026-11-07), with the attributes of EPA's 2025 spreadsheet (the well class, activity, formation, depth to its top and approval date). An exempted aquifer is not an underground source of drinking water. Read at render time by the aquifer_exemption line; the approval, not EPA's drawing, defines the exempted aquifer and its depth."
     lcra_wqz:
       state: COMPLETE
       why: "The LCRA water-quality zone, where that authority's own ordinances apply."

@@ -249,6 +249,7 @@ Overlays.where(lat, lon) returns hits from every layer in the directory without 
 
 | layer | state | what it is |
 |---|---|---|
+| `aquifer_exemptions` | COMPLETE | EPA's aquifer exemptions in Texas: every exemption's boundary in EPA's 2025 geodatabase (2,816 on 2026-11-07), with the attributes of EPA's 2025 spreadsheet (the well class, activity, formation, depth to its top and approval date). An exempted aquifer is not an underground source of drinking water. Read at render time by the aquifer_exemption line; the approval, not EPA's drawing, defines the exempted aquifer and its depth. |
 | `aquifers` | COMPLETE | TWDB's major-aquifer delineation, 134 polygons. Which major aquifer, if any, lies under a point. |
 | `brackish_aquifers` | COMPLETE | TWDB BRACS brackish-aquifer extents — where the state has mapped brackish groundwater, which is a mapped extent and not a demonstrated supply. |
 | `capture_zones` | COMPLETE | TCEQ Source Water Assessment capture zones around public-supply intakes. Already carried as a matrix dataset in its own right. |

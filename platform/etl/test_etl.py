@@ -10195,6 +10195,201 @@ if _msm.has_layer():
           f"the committed layer holds every boundary once with the list's status ({_msmeta.get('by_status')}), no "
           f"applicant, site name or address; a point in Fort Worth's MSD 46 is inside it, downtown Austin is near none")
 
+# ---------------------------------------------------------------- aquifer exemptions: groundwater EPA exempted from drinking-water protection
+print("aquifer_exemption: EPA aquifer exemptions")
+import datetime as _dtax                                              # noqa: E402
+import re as _axre                                                    # noqa: E402
+import functools as _ftax                                             # noqa: E402
+import build_aquifer_exemptions as _bae                               # noqa: E402
+import aquiferexempt as _axe                                          # noqa: E402
+import landoverlay as _loax                                           # noqa: E402
+from shapely.geometry import box as _axbox, mapping as _axmap, shape as _axshape  # noqa: E402
+check(_bae.day(_dtax.datetime(2022, 1, 5)) == ("2022-01-05", None)
+      and _bae.day("2/11/2003 (state permit)") == ("2003-02-11", "state permit")
+      and _bae.day("") == (None, None) and _bae.day(None) == (None, None),
+      "an approval date reads as its day, with the note EPA's date carries, and a blank one as none")
+_axbad = []
+for _t in ("13/1/2020", "2022-01-05", "about 1982"):
+    try:
+        _bae.day(_t)
+        _axbad.append(False)
+    except RuntimeError:
+        _axbad.append(True)
+check(all(_axbad), "  and a date that is no date, or in another form, stops the build")
+check(_bae.top(560, "feet below ground (BGS, TVD, or MD)") == (560.0, "below ground")
+      and _bae.top(225, "Feet bgs") == (225.0, "below ground")
+      and _bae.top(-510, "feet above sea level (MSL)") == (-510.0, "sea level")
+      and _bae.top("", "") == (None, None) and _bae.top(100, "") == (100.0, None),
+      "the depth to an exempted aquifer's top: feet below ground, an elevation against sea level, none where blank, and "
+      "no reference where EPA gives no units")
+_axbad = []
+for _d, _u in ((100, "meters"), ("deep", "Feet bgs")):
+    try:
+        _bae.top(_d, _u)
+        _axbad.append(False)
+    except RuntimeError:
+        _axbad.append(True)
+check(all(_axbad), "  and units the build does not know, or a depth that is no number, stop it")
+_axpage = ('<a href="/system/files/other-files/2025-08/aquiferexemptions_geodatabase.zip">zip</a>'
+           '<a href="https://www.epa.gov/system/files/documents/2025-08/aquifer_exemptions_public_spreadsheet_2025.xlsx">x</a>')
+check(_bae.links(_axpage) == ("https://www.epa.gov/system/files/other-files/2025-08/aquiferexemptions_geodatabase.zip",
+                              "https://www.epa.gov/system/files/documents/2025-08/aquifer_exemptions_public_spreadsheet_2025.xlsx")
+      and _bae.release("https://www.epa.gov/x/aquifer_exemptions_public_spreadsheet_2025.xlsx") == "2025",
+      "the geodatabase and spreadsheet are the ones EPA's data page links, made absolute, and the release is the "
+      "spreadsheet's year")
+_axbad = []
+for _p in (_axpage.split("</a>")[1] + "</a>",
+           _axpage + '<a href="/system/files/other-files/2026-08/aquiferexemptions_geodatabase.zip">zip</a>'):
+    try:
+        _bae.links(_p)
+        _axbad.append(False)
+    except RuntimeError:
+        _axbad.append(True)
+check(all(_axbad), "  and a page linking no geodatabase, or two, stops the build")
+check(_bae._sheet_acres({"AE Area": 6131, "AE Area Units": "acres"}) == 6131.0
+      and _bae._sheet_acres({"AE Area": 43560, "AE Area Units": "square feet"}) == 1.0
+      and _bae._sheet_acres({"AE Area": " ", "AE Area Units": "acres"}) is None,
+      "the spreadsheet's area in acres, from acres or square feet")
+_axb1, _axb2 = _axbox(-95.50, 31.65, -95.48, 31.67), _axbox(-95.50, 31.65, -95.47, 31.68)
+_axk, _axa = _bae.resolve([("6_2904", _axb1, {}), ("6_2904", _axb2, {}), ("6_95", _axb1, {})],
+                          {"6_2904": {"AE Area": round(_bae._acres(_axb2)), "AE Area Units": "acres"}})
+check(sorted(k for k, *_r in _axk) == ["6_2904", "6_95"]
+      and next(g for k, g, *_r in _axk if k == "6_2904").equals(_axb2)
+      and [a["ae"] for a in _axa] == ["6_2904"] and _axa[0]["acres"] < _axa[0]["kept_acres"],
+      "an exemption drawn twice keeps the boundary whose acreage is nearest the spreadsheet's, and the meta names the "
+      "other")
+try:
+    _bae.resolve([("6_2904", _axb1, {}), ("6_2904", _axb2, {})], {})
+    check(False, "an exemption drawn twice with no area to choose by must stop the build")
+except RuntimeError:
+    check(True, "  and one drawn twice with no area in acres to choose by stops it")
+_axrow = {"ID": "6_72", "Injection Well ID": "Kingsville Dome", "Well Class": "III", "Injection Activity": "Uranium Mining",
+          "State": "TX", "County": "Kleberg", "Depth": -510, "Depth Units": "feet above sea level (MSL)",
+          "Injection Zone": "Goliad", "Formation Thickness": 200, "Lithology": "clay/mud",
+          "Injectate Characteristics": None, "Approval Date": _dtax.datetime(1996, 11, 18),
+          "Data Quality Category": "Precise location"}
+check(_bae.props("6_72", _axrow, {}, 2409.31) == {
+          "AE": "6_72", "CLASS": "III", "ACTIVITY": "Uranium Mining", "NAME": "Kingsville Dome", "ZONE": "Goliad",
+          "TOP_FT": -510.0, "TOP_REF": "sea level", "THICK": "200", "LITH": "clay/mud", "APPROVED": "1996-11-18",
+          "QUALITY": "Precise location", "COUNTY": "Kleberg", "ACRES": 2409.3}
+      and "TOP_FT" not in _bae.props("6_152", None, {"ID_1": "6_152", "Well_Class": "II", "Depth": 0, "Depth_Units": " ",
+                                                      "Decision_Date": "4/23/1982"}, 900.0),
+      "an exemption keeps the spreadsheet's attributes, and a depth of 0 the geodatabase gives with nothing beside it is "
+      "none")
+_AXT = tempfile.mkdtemp()
+import openpyxl as _axxl                                              # noqa: E402
+_axwb = _axxl.Workbook()
+_axws = _axwb.active
+_axws.title = "Data"
+_axws.append(_bae.HEADER)
+for _r in (["6", 72, "6_72", "Kingsville Dome", "III", None, "Uranium Mining", "TX"],
+           ["6", 95, "6_95", "WDW394", "I", None, "Non-hazardous industrial waste", "TX"],
+           ["6", 3001, "6_3001", "X", "II", None, "Class II activity", "OK"]):
+    _axws.append(_r + [None] * (len(_bae.HEADER) - len(_r)))
+_axwb.save(os.path.join(_AXT, "s.xlsx"))
+check(sorted(_bae.sheet(os.path.join(_AXT, "s.xlsx"))) == ["6_72", "6_95"],
+      "the spreadsheet's Texas rows, by EPA's id, under the header read on 2026-11-07")
+_axbad = []
+for _mut in ("header", "twice"):
+    _axwb2 = _axxl.Workbook()
+    _axws2 = _axwb2.active
+    _axws2.title = "Data"
+    _axws2.append(_bae.HEADER if _mut != "header" else ["Region", "Number", "AE ID"] + _bae.HEADER[3:])
+    for _r in (["6", 72, "6_72"], ["6", 72, "6_72"]):
+        _axws2.append(_r + [None, None, None, None, "TX"] + [None] * (len(_bae.HEADER) - 8))
+    _axwb2.save(os.path.join(_AXT, "s2.xlsx"))
+    try:
+        _bae.sheet(os.path.join(_AXT, "s2.xlsx"))
+        _axbad.append(False)
+    except RuntimeError:
+        _axbad.append(True)
+check(all(_axbad), "  and a changed header, or an id listed twice, stops the build")
+_axsq = lambda x0, y0, d: _axmap(_axbox(x0, y0, x0 + d, y0 + d))  # noqa: E731
+_axfx = [
+    (_axsq(-97.80, 27.40, 0.02), {"AE": "6_901", "CLASS": "III", "ACTIVITY": "Uranium Mining", "NAME": "Fixture Dome",
+                                  "ZONE": "Goliad", "TOP_FT": -510.0, "TOP_REF": "sea level", "APPROVED": "1996-11-18",
+                                  "QUALITY": "Precise location"}),
+    (_axsq(-97.81, 27.39, 0.04), {"AE": "6_902", "CLASS": "II", "ACTIVITY": "Class II activity",
+                                  "NAME": "FIXTURE (WILCOX 5200)", "TOP_FT": 5163.0, "TOP_REF": "below ground",
+                                  "APPROVED": "1982-04-23",
+                                  "QUALITY": "Less precise location and some attributes missing"}),
+    (_axsq(-97.70, 27.40, 0.005), {"AE": "6_903", "CLASS": "IID",
+                                   "ACTIVITY": "Wastewater disposal into a non-producing formation", "NAME": "366",
+                                   "TOP_FT": 2432.0, "TOP_REF": "below ground", "APPROVED": "1982-04-23",
+                                   "QUALITY": "Precise location"})] + [
+    (_axsq(-97.60, 27.40, 0.02), dict(p, CLASS=p.get("CLASS", "II"), ACTIVITY=p.get("ACTIVITY", "Class II activity"),
+                                      TOP_REF="below ground", APPROVED=p.get("APPROVED", "1982-04-23"),
+                                      QUALITY="Precise location"))
+    for p in ({"AE": "6_904", "NAME": "FIXTURE (FRIO)", "TOP_FT": 900.0},
+              {"AE": "6_905", "NAME": "FIXTURE (MIRANDO)", "TOP_FT": 2600.0},
+              {"AE": "6_906", "CLASS": "IIR", "ACTIVITY": "EOR Injection", "NAME": "7", "ZONE": "Carrizo",
+               "TOP_FT": 560.0, "APPROVED": "2022-01-05"},
+              {"AE": "6_907", "NAME": "FIXTURE (WILCOX)", "TOP_FT": 4100.0})]
+with open(os.path.join(_AXT, "aquifer_exemptions.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": dict(p, ACRES=round(_bae._acres(_axshape(g)), 1)), "geometry": g}
+        for g, p in _axfx]}, fh)
+with open(os.path.join(_AXT, "aquifer_exemptions.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"retrieved": "2026-11-07", "release": "2025"}, fh)
+_axe_ov = _axe._ov
+_axe._ov = _ftax.lru_cache(maxsize=1)(lambda: _loax.Overlays(_AXT))
+_axread = " (EPA's aquifer exemption data, 2025 release, read 2026-11-07)"
+_axtail = (" — an exempted aquifer is by definition not an underground source of drinking water under the Safe Drinking "
+           "Water Act, so injection or mining may be authorized in it: an exemption covers the named formation inside the "
+           "boundary, not the aquifers above or below it, and EPA drew the boundary for information, the approval "
+           "defining the exempted aquifer and its depth")
+_axprim = ("; EPA granted the 1982-04-23 exemptions for every existing Class II well and hydrocarbon-producing zone when "
+           "Texas took over the Class II program")
+_ax1 = _slg.LINES["aquifer_exemption"]({"location.lat": 27.41, "location.lon": -97.79})
+check(_ax1 == ("aquifer exemption: the centroid lies inside the boundaries EPA draws for 2 aquifer exemptions: AE 6_902 "
+               "(\"FIXTURE (WILCOX 5200)\"), oil and gas injection (Class II), its top 5,163 ft below ground, approved "
+               "1982-04-23, its location one EPA rates less precise, with some attributes missing; AE 6_901 (\"Fixture "
+               "Dome\"), uranium mining (Class III solution mining), exempting the Goliad, its top at 510 ft below sea "
+               "level, approved 1996-11-18" + _axread + _axtail + _axprim),
+      f"inside two exemptions: each with its activity, class, formation, top, approval and EPA's data quality, no order "
+      f"claimed between a depth and an elevation, and what an exemption is and is not: {_ax1[:160]}")
+_ax2 = _slg.LINES["aquifer_exemption"]({"location.lat": 27.41, "location.lon": -97.59})
+check(_ax2 == ("aquifer exemption: the centroid lies inside the boundaries EPA draws for 4 aquifer exemptions, shallowest "
+               "first: AE 6_906 (\"7\"), EOR injection (Class II enhanced recovery), exempting the Carrizo, its top 560 ft "
+               "below ground, approved 2022-01-05; AE 6_904 (\"FIXTURE (FRIO)\"), oil and gas injection (Class II), its "
+               "top 900 ft below ground, approved 1982-04-23; AE 6_905 (\"FIXTURE (MIRANDO)\"), oil and gas injection "
+               "(Class II), its top 2,600 ft below ground, approved 1982-04-23; and 1 more, its top 4,100 ft below ground"
+               + _axread + _axtail + _axprim),
+      "  four stacked: the three shallowest named, shallowest first, and the rest counted with its depth")
+_ax3 = _slg.LINES["aquifer_exemption"]({"location.lat": 27.4025, "location.lon": -97.6925})
+_ax4 = _slg.LINES["aquifer_exemption"]({"location.lat": 27.4025, "location.lon": -97.675, "parcel.gross_acres": 3000})
+check(_ax3 == ("aquifer exemption: no exemption boundary holds the centroid; one lies within a quarter mile of it, the "
+               "radius of the circle EPA draws around a single disposal or enhanced recovery well: AE 6_903 (\"366\"), "
+               "wastewater disposal into a non-producing formation (Class II disposal), its top 2,432 ft below ground, "
+               "approved 1982-04-23, 247 m away" + _axread + _axtail)
+      and _ax4.startswith("aquifer exemption: no exemption boundary holds the centroid; one lies within the parcel's "
+                          "reach (2.5 km), so the parcel may extend into one: AE 6_903 (\"366\")")
+      and _ax4.endswith("2.0 km away" + _axread + _axtail),
+      "  outside every boundary: the nearest within a quarter mile, or a large parcel's reach, with its distance")
+check(_slg.LINES["aquifer_exemption"]({"location.lat": 27.4025, "location.lon": -97.689}) is None
+      and _slg.LINES["aquifer_exemption"]({"location.lat": 27.0, "location.lon": -97.0}) is None
+      and _slg.LINES["aquifer_exemption"]({}) is None,
+      "  beyond a quarter mile, or without coordinates, no line")
+_axe._ov = _axe_ov
+_axe.reload()
+if _axe.has_layer():
+    _axg = json.load(open(os.path.join(_axe._ov().directory, "aquifer_exemptions.geojson"), encoding="utf-8"))["features"]
+    _axm = _axe.meta()
+    _axids = [f["properties"].get("AE") for f in _axg]
+    _ax72 = next((f for f in _axg if f["properties"].get("AE") == "6_72"), None)
+    _axpt = _axshape(_ax72["geometry"]).representative_point() if _ax72 else None
+    _axl72 = _slg.LINES["aquifer_exemption"]({"location.lat": _axpt.y, "location.lon": _axpt.x}) if _axpt else None
+    check(len(_axg) == _axm.get("exemptions") >= _bae.MIN and len(set(_axids)) == len(_axids)
+          and all(_axre.match(r"^6_\d+$", str(k)) for k in _axids)
+          and all(f["properties"].get("CLASS") in ("I", "II", "IID", "IIR", "III", "V") for f in _axg)
+          and all(f["properties"].get("TOP_REF") in (None, "below ground", "sea level") for f in _axg)
+          and all(_axre.match(r"^\d{4}-\d{2}-\d{2}$", f["properties"].get("APPROVED") or "2000-01-01") for f in _axg)
+          and bool(_axl72 and "AE 6_72 (\"Kingsville Dome\"), uranium mining (Class III solution mining), exempting the "
+                   "Goliad" in _axl72)
+          and _slg.LINES["aquifer_exemption"]({"location.lat": 30.2672, "location.lon": -97.7431}) is None,
+          f"the committed layer holds each Texas exemption once, by EPA's id, with a known class, depth reference and "
+          f"date ({len(_axg):,}); Kingsville Dome reads as the Goliad's uranium exemption, downtown Austin as none")
+
 # ---------------------------------------------------------------- water districts at the parcel: TCEQ's boundaries, an authority and never a service commitment
 print("water_district: TCEQ's water district boundaries at the parcel")
 import functools as _ftwd                                             # noqa: E402

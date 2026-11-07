@@ -46,6 +46,7 @@ import wave_action                                                         # noq
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import msdmap                                                             # noqa: E402
+import aquiferexempt                                                      # noqa: E402
 import waterdistrictmap                                                   # noqa: E402
 import wqpermits                                                          # noqa: E402
 import wqgeneral                                                          # noqa: E402
@@ -3601,6 +3602,24 @@ def municipal_setting_line(r: dict) -> str | None:
     return msdmap.describe(w) if w else None
 
 
+def aquifer_exemption_line(r: dict) -> str | None:
+    """Whether the parcel lies in, or near, an aquifer exemption EPA approved under the Safe Drinking Water Act's
+    underground injection control program (aquiferexempt.py over data/overlays/aquifer_exemptions.geojson: EPA's
+    aquifer exemption geodatabase with the attributes of EPA's spreadsheet, read at render time from location.lat,
+    location.lon and parcel.gross_acres). Inside a boundary: each exemption holding the centroid, up to three, with
+    EPA's id and name, the activity and well class, the formation, the depth to its top or its elevation, the
+    approval date and EPA's data quality where it rates the location less precise. Outside every boundary: the
+    nearest within a quarter mile, the radius EPA draws around a single disposal or recovery well, or the parcel's
+    reach where that is larger. An exempted aquifer is not an underground source of drinking water; an exemption
+    covers the named formation only, and the approval, not EPA's drawing, defines it. Silent elsewhere and without
+    the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    w = aquiferexempt.where(lat, lon, r.get("parcel.gross_acres"))
+    return aquiferexempt.describe(w) if w else None
+
+
 def aquifer_geology_line(r: dict) -> str | None:
     """What rock lies under the area and what the water in it was measured or
     interpreted to be, from TWDB's BRACS GIS point release read at render time
@@ -4480,6 +4499,7 @@ LINES = {
     "source_water_protection": source_water_protection_line,
     "sole_source_aquifer": sole_source_aquifer_line,
     "municipal_setting": municipal_setting_line,
+    "aquifer_exemption": aquifer_exemption_line,
     "water_quality_monitoring": water_quality_monitoring_line,
     "wastewater_capacity": wastewater_capacity_line,
     "outfalls": outfalls_line,

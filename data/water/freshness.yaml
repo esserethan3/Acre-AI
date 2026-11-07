@@ -308,6 +308,15 @@ stores:
     builder: "python3 platform/bulk/build_msd.py"
     also_files:
       - overlays/msd.geojson
+  overlays/aquifer_exemptions.meta.json:
+    source: "EPA's Aquifer Exemption Data (epa.gov/uic/aquifer-exemption-data): the Aquifer Exemptions Geodatabase's polygons and the Aquifer Exemption Public Spreadsheet, Texas records, from the links the page gives"
+    source_cadence: "EPA 'continues to update this dataset annually as new data is collected and/or new aquifer exemptions are approved' (users guide, July 2025); on 2026-11-07 the page, last updated 2026-07-23, still linked the 2025 files of 2025-08-11"
+    basis: source states
+    basis_note: "EPA's users guide (ae-data-users-guide-july2025.pdf) states the annual update; the data page's own date and the files' Last-Modified were read on 2026-11-07"
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_aquifer_exemptions.py"
+    also_files:
+      - overlays/aquifer_exemptions.geojson
   overlays/permian_aus.meta.json:
     source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016), Delaware Basin Wolfcamp Shale and Bone Spring (2018) and the whole province's 2008 assessment, ScienceBase data releases"
     one_off: true

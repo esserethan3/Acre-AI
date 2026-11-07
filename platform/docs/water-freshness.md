@@ -15,7 +15,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
-| UNDECLARED | 13 | no cadence established for the source yet — the interval is a default, not a finding |
+| UNDECLARED | 13 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
 | FRESH | 133 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |

@@ -34,7 +34,11 @@ Statuses:
   DERIVED   built here from the other stores, so it is as fresh as they are
   NO_DATE   the store records no retrieval or build date to measure from
   UNDECLARED  no cadence has been established for the source yet — the recheck
-            interval is a default, not a finding, and these are the backlog
+            interval is a default, not a finding, and these are the backlog.
+            The label holds only inside that interval: past it an undeclared
+            store goes DUE and then STALE like any other, because its age is a
+            fact whatever its source's cadence, and a store that could never come
+            due would never be looked at again
 
 Failures are recorded, not hidden. Where a fetcher keeps a manifest, the
 counties or years it could not retrieve are counted here, so a store that is
@@ -244,12 +248,14 @@ def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
             status = "ONE_OFF"
         elif days is None:
             status = "NO_DATE"
-        elif d.get("basis") == "undeclared":
-            status = "UNDECLARED"
         elif days > 2 * recheck:
             status = "STALE"
         elif days > recheck:
             status = "DUE"
+        elif d.get("basis") == "undeclared":
+            # Inside the default interval an undeclared source is never called FRESH: nobody knows what it does.
+            # Past the interval its age decides, as above, so it comes due like any other store.
+            status = "UNDECLARED"
         else:
             status = "FRESH"
         key = name.replace(".json", "").replace(".meta", "")
@@ -322,7 +328,8 @@ def render(rs: list[dict], meta: dict) -> str:
     for s, mean in (("STALE", "past twice its recheck interval"),
                     ("DUE", "past its recheck interval, under twice it"),
                     ("NO_DATE", "the store records no date to measure from"),
-                    ("UNDECLARED", "no cadence established for the source yet — the interval is a default, not a finding"),
+                    ("UNDECLARED", "no cadence established for the source yet, inside the default interval; past it, "
+                                   "such a store goes DUE and STALE like any other"),
                     ("FRESH", "rechecked inside its interval"),
                     ("ONE_OFF", "a closed archive; never stale, only superseded"),
                     ("DERIVED", "built here from the other stores"),

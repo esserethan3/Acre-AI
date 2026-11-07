@@ -1,7 +1,7 @@
 """NOAA's nearest Texas tide station to the parcel, read at render time from data/water/tide_stations.json
 (build_tide_stations.py): the station's relative sea level trend, NOAA's annual-chance extreme water levels there and
-its high tide flooding days; and the 2022 interagency sea level rise scenarios at the nearest site NOAA projects, within
-50 km. It gives the water at the station, not on the parcel. Said only for a parcel in a county NOAA's sea level rise
+its high tide flooding days, with NOAA's projections of them where it makes them; and the 2022 interagency sea level rise
+scenarios at the nearest site NOAA projects, within 50 km. It gives the water at the station, not on the parcel. Said only for a parcel in a county NOAA's sea level rise
 mapping covers, within 50 km of a station. Nothing is stamped.
 """
 from __future__ import annotations
@@ -121,6 +121,21 @@ def flood_text(f: dict) -> str:
     return out
 
 
+def _rng(lo, hi) -> str:
+    return f"{lo}" if lo == hi else f"{lo} to {hi}"
+
+
+def flood_projection_text(fp: dict) -> str:
+    """'NOAA's 2022 projections put minor high tide flooding there at 30 to 35 days a year in the 2030s and 120 to 250 in
+    the 2050s, from the Low to the High scenario (35 and 170 on the Intermediate)', or ''."""
+    rows = {r[0]: r for r in fp.get("minor") or []}
+    a, b = rows.get(2030), rows.get(2050)
+    if not a or not b:
+        return ""
+    return (f"NOAA's 2022 projections put minor high tide flooding there at {_rng(a[1], a[5])} days a year in the 2030s and "
+            f"{_rng(b[1], b[5])} in the 2050s, from the Low to the High scenario ({a[3]} and {b[3]} on the Intermediate)")
+
+
 def clause(lat, lon) -> str:
     """'NOAA's nearest tide station, Galveston Pier 21, 12 km from the centroid (NOAA CO-OPS, read …): relative sea
     level there rose 2.61 in a decade …', or '' without the store, a position or a station within 50 km."""
@@ -140,14 +155,18 @@ def clause(lat, lon) -> str:
     far = _dist(d)
     parts = [trend_text(s["trend"])]
     p = projection_site(lat, lon)
+    rise = ""
     if p is not None:
         here = p["site"].get("station") == s["id"]
-        parts.append(projection_text(p["site"], "there" if here else f"at {p['site']['name']}, {_dist(p['m'])} from the centroid,"))
+        rise = projection_text(p["site"], "there" if here else f"at {p['site']['name']}, {_dist(p['m'])} from the centroid,")
+    parts.append(rise)
     if s.get("extremes"):
         parts.append(extremes_text(s["extremes"]))
     if s.get("flood_days"):
         parts.append(flood_text(s["flood_days"]))
-    scenario = p is not None and bool(parts[1])
+    days = flood_projection_text(s["flood_projection"]) if s.get("flood_projection") else ""
+    parts.append(days)
+    scenario = bool(rise or days)
     return (f"NOAA's nearest tide station, {s['name']} ({s['id']}), {far} from the centroid (NOAA CO-OPS, read "
             f"{m.get('retrieved') or 'undated'}): " + "; ".join(x for x in parts if x)
             + " — the water at the station, in the bay or pass it stands in, not on the parcel: a trend is a past rate, "

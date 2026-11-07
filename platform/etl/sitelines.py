@@ -3992,7 +3992,7 @@ def tide_station_line(r: dict) -> str | None:
     """NOAA's nearest Texas tide station (tidestations.py over data/water/tide_stations.json, from NOAA CO-OPS's Derived
     Product API; read at render time from location.lat, location.lon and parcel.county): its relative sea level trend,
     the 2022 interagency sea level rise scenarios at the nearest site NOAA projects, its annual-chance extreme water
-    levels and its high tide flooding days. Said only where NOAA's sea level rise
+    levels and its high tide flooding days, with NOAA's projections of them. Said only where NOAA's sea level rise
     mapping (the sea level line's) puts the centroid's pixel, or one beside it, under water at some rise through 10 ft,
     and a station lies within 50 km. The water at the station, never a finding about the parcel's ground."""
     lat, lon = r.get("location.lat"), r.get("location.lon")

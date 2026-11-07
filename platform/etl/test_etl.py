@@ -3786,6 +3786,7 @@ check("a mapped 2,583 sq ft building footprint" in _nb.get("notes", "") and "(2 
 
 print()
 print("NFIP claims")
+_sl._NFIP_POLICIES = {}      # the claims checks read the row without the policies clause; its own block follows
 _sl._NFIP = {"tracts": {"48201311000": [240, 98, 12400000.0, 146], "48453001100": [3, 0, 41000.0, 0],
                         "48167726100": [6471, 900, 73600000.0, 0], "48167721500": [2216, 0, 30000.0, 0]},
              "tract20_to_10only": {"48167726101": [["48167726100", 1.0]], "48167726109": [["48167726100", 0.02]]}}
@@ -3823,6 +3824,59 @@ check(_nft == {"48201311000": [2, 1, 1700, 1]} and _nfn == {"claims": 5, "no_blo
       and _bnf.API.endswith("/v3/NfipClaims"),
       f"claims count by the block group's tract, those since 2015, the dollars paid and the X, B or C zones; a claim with "
       f"no Texas block group counts in none; the builder reads v3 and asks for nothing about the insured ({_nft}, {_nfn})")
+
+print()
+print("NFIP policies in force")
+import build_nfip_policies as _bnp                                     # noqa: E402
+from datetime import date as _npdate                                   # noqa: E402
+_npt, _npn = _bnp.tally([["482013110001", "AE", 1], ["482013110002", "X", 4], ["482013110003", "V", None],
+                         ["", "A", 1], [None, None, None], ["472013110001", "AE", 1]])
+check(_npt == {"48201311000": [3, 5, 2]} and _npn == {"policies": 6, "no_block_group": 3}
+      and _bnp.FIELDS == ("censusGeoid", "ratedFloodZone", "policyCount") and _bnp.API.endswith("/v3/NfipPolicies"),
+      f"policies count by the block group's tract, with the units they insure and those rated in an A or V zone; a "
+      f"policy with no Texas block group counts in none; three fields are read, nothing about the insured "
+      f"({_npt}, {_npn})")
+_npm = _bnp.months(_npdate(2026, 9, 9))
+check(len(_npm) == 37 and _npm[0] == ("2023-09-01", "2023-10-01") and _npm[-1] == ("2026-09-01", "2026-09-10")
+      and all(x[1] == y[0] for x, y in zip(_npm, _npm[1:]))
+      and _bnp.months(_npdate(2027, 1, 31), 1) == [("2026-12-01", "2027-01-01"), ("2027-01-01", "2027-02-01")],
+      f"the effective-date slices run month by month, end to end, from the first of the month 36 months back to the "
+      f"day after the day ({_npm[0]}, {_npm[-1]})")
+_sl._NFIP_POLICIES = {"meta": {"in_force_on": "2026-09-09"},
+                      "tracts": {"48201311000": [412, 430, 120], "48453001100": [1, 1, 0], "48167726101": [3, 3, 0],
+                                 "48113013700": [1, 1, 1]}}
+_np1 = _sl.nfip_policies_clause({"parcel.tract_geoid": "48201311000"})
+_np2 = _sl.nfip_policies_clause({"parcel.tract_geoid": "48453001100"})
+_np3 = _sl.nfip_policies_clause({"parcel.tract_geoid": "48167726101"})
+_np4 = _sl.nfip_policies_clause({"parcel.tract_geoid": "48201311001"})
+check(_np1 == ("NFIP policies in force in this census tract on 2026-09-09: 412 covering 430 insured units, 120 of "
+               "them rated in the Special Flood Hazard Area — OpenFEMA; the tract's insured buildings, not this "
+               "parcel's insurance")
+      and _np2 == ("NFIP policies in force in this census tract on 2026-09-09: 1, rated outside the Special Flood "
+                   "Hazard Area — OpenFEMA; the tract's insured buildings, not this parcel's insurance")
+      and ": 3, none of them rated in the Special Flood Hazard Area — " in _np3
+      and ": 1, rated in the Special Flood Hazard Area — " in _sl.nfip_policies_clause({"parcel.tract_geoid": "48113013700"})
+      and _np4 == ("NFIP policies in force in this census tract on 2026-09-09: none — OpenFEMA; the tract's insured "
+                   "buildings, not this parcel's insurance")
+      and _sl.nfip_policies_clause({}) is None and _sl.nfip_policies_clause({"parcel.tract_geoid": "4820131100"}) is None,
+      f"the tract's policies in force read as a tract fact, the units only where they differ from the policies; a "
+      f"tract with none says so and no tract says nothing: {_np1} | {_np2} | {_np3} | {_np4}")
+_sl._NFIP = {"tracts": {"48201311000": [240, 98, 12400000.0, 146]}}
+_fzp = _sl.floodzones_line({"parcel.tract_geoid": "48201311000"})
+check(_fzp.startswith("NFIP claims in this census tract since 1978: 240 (98 since 2015, 61% outside the mapped SFHA), "
+                      "$12.4M paid — OpenFEMA; a tract count over the programme's history, not this parcel's · NFIP "
+                      "policies in force in this census tract on 2026-09-09: 412 covering 430 insured units"),
+      "the flood zones row gives the tract's policies in force right after its claims: " + _fzp)
+_sl._NFIP = None
+_sl._NFIP_POLICIES = None
+_npst = _sl._nfip_policies()
+_npday = (_npst.get("meta") or {}).get("in_force_on")
+_npbig = max((_npst.get("tracts") or {"": [0]}).items(), key=lambda kv: kv[1][0])[0]
+check(_npst.get("columns") == _bnp.COLUMNS and bool(_npday)
+      and ((_npst.get("meta") or {}).get("counts") or {}).get("policies", 0) >= _bnp.FLOOR
+      and (_sl.nfip_policies_clause({"parcel.tract_geoid": _npbig}) or "").startswith(
+          f"NFIP policies in force in this census tract on {_npday}: "),
+      f"the committed store reads, dated by the day its policies are in force on ({_npday}, {_npbig})")
 
 print()
 print("dwellings on slab")

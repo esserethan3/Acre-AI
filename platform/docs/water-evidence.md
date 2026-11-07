@@ -698,6 +698,41 @@ county-wide on 5,901 structures), the line says that instead of a rate. FEMA's t
 counties. The table does not say why. The flood zones line gives a parcel's zones only where FEMA's map covers it. It is
 a county's count, not the parcel's.
 
+## NFIP policies in force (OpenFEMA) — the tract's, beside its claims on the flood zones row (added 2026-11-07)
+
+`build_nfip_policies.py` reads FEMA's redacted NFIP policies from OpenFEMA (`NfipPolicies` v3, `propertyState eq 'TX'`)
+into `data/facilities/nfip_policies.json`: the 537,911 Texas policies in force on 2026-09-09, the day OpenFEMA last
+refreshed the file. They insure 565,265 units, and 188,540 of the policies were rated in the Special Flood Hazard Area
+(an A or V zone). A policy is in force when it took effect on or before the day and terminates after it. Three fields
+are read: the census block group of the insured address, the zone the policy was rated in and the units it insures.
+Nothing about the insured, the building or the premium is asked for, and only counts per 2020 census tract are kept
+(6,316 tracts).
+
+**The slices.** One whole-state query, sorted by id as paging needs, answers 503. So the builder asks month by month of
+effective date over the 36 months to the day, each month paged by id and held to OpenFEMA's own count for it under the
+network rule. A standard policy runs one year and a Group Flood Insurance Policy three. No Texas policy that took effect
+in the five years before the window was still in force: a month-by-month count from 2018-09 to 2023-08, run on
+2026-11-07, found none. The 972 policies in force that took effect before 2025-09 carry no block group, nor do 523 of
+the rest, and 9 carry another state's. Those 1,504 count statewide and in no tract.
+
+**The vintage and the zone.** No Texas policy in force carries a tract code that exists only in 2010 geography, so the
+parcel's 2020 tract reads its own count, unlike the claims. The builder checks this against the Census Bureau's
+relationship file at every build and writes nothing if more than 1% of policies sit on such codes. The zone is the one
+the policy was rated in. The file's current-map zone is blank on 35% of the policies, so it is not read.
+
+**The line.** The `floodzones` row gives the tract's policies right after its claims. For Galveston's tract
+48167726101: "NFIP policies in force in this census tract on 2026-09-09: 2,218, 2,218 of them rated in the Special
+Flood Hazard Area — OpenFEMA; the tract's insured buildings, not this parcel's insurance". The insured units are given
+where they differ from the policies, as where a condominium's master policy insures each unit: Cameron County's tract
+48061012305 holds 2,812 policies covering 8,417 units. A tract with none says so. It is the tract's count on the day,
+never this parcel's insurance. Beside the claims, it shows whether a tract that has flooded is insured now. Take-up
+outside the mapped floodplain is low, so a tract with few policies may still flood.
+
+**Hand check.** OpenFEMA's own count for the same day, asked by block group prefix with no effective-date slices, gave
+2,218 in force (2,218 rated in an A or V zone) for Galveston's 48167726101 and 58 (43) for Kerr County's 48265960800,
+as the store holds. Declared in `freshness.yaml` (observed, recheck 45 days). It lies outside `data/water/`, beside the
+claims, so the county coverage does not count it.
+
 ## Regional flood plans (TWDB) — the projects, evaluations and strategies listed for the county (added 2026-11-05)
 
 `build_flood_plan_projects.py` reads TWDB's compiled list of what the fifteen regional flood planning groups put in

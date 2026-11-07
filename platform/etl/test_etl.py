@@ -67,6 +67,32 @@ def check(cond, msg):
         _fails.append(msg)
 
 
+# Every reader caches the store it reads (functools.lru_cache), the suite reads nearly every store, and some of its
+# own names keep a whole store after their section is done, so by its end it held them all at once: 9.2 GB at the peak
+# on 2026-11-07, more than the 8 GB of GitHub's standard Linux runner for a private repository. release_stores() runs
+# before the sections that read the most, dropping the names whose last use is behind it and the readers' caches; a
+# later check reads its store again, and what any check sees is unchanged.
+import gc as _gc_rel                                                   # noqa: E402
+_REL_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")) + os.sep
+
+
+def release_stores(*names: str) -> int:
+    """Drop the suite's own names given (each past its last use, so nothing below reads it), clear the lru_cache of
+    every function the repository's own modules hold, then collect; the count of caches cleared."""
+    for _nm in names:
+        globals().pop(_nm, None)
+    n = 0
+    for _m in list(sys.modules.values()):
+        if not (getattr(_m, "__file__", None) or "").startswith(_REL_ROOT):
+            continue
+        for _v in list(vars(_m).values()):
+            if callable(getattr(_v, "cache_clear", None)) and hasattr(_v, "cache_info"):
+                _v.cache_clear()
+                n += 1
+    _gc_rel.collect()
+    return n
+
+
 def row_from_rec(county, apn, rec):
     return dict(zip(COLUMNS, record_to_row(county, apn, rec)))
 
@@ -1168,6 +1194,9 @@ check(not _OWNER_AMBIG.search("SMITH JOHN"),
 
 # ---- lead exports -----------------------------------------------------------
 print()
+_rel_n = release_stores('_ovx')
+check(_rel_n > 50 and "_ovx" not in globals(),
+      f"release_stores clears the readers' caches ({_rel_n} of them) and drops the suite's names it is given")
 print("export_leads")
 from export_leads import (feature as lead_feature, manifest_entry as lead_manifest,
                           slug as lead_slug)
@@ -2106,6 +2135,7 @@ for probe in ("app/leads.json", "app/leads_testville.geojson", "app/leads_testvi
     check(rc == 0, f"{probe} is gitignored (StratMap-derived — never committed)")
 
 print()
+release_stores()
 print("compact lead exports (leadfile)")
 
 import leadfile                                                        # noqa: E402
@@ -4520,6 +4550,7 @@ check(all(k in _tb.FIELDS for k in _ttypes),
       "leaving a nineteen-year figure beside a fresh five-year one")
 
 print()
+release_stores('_xf')
 print("wildfire hazard potential (USFS WHP 2023)")
 import build_wildfire as _bw                                        # noqa: E402
 import wildfire_bulk as _wb2                                        # noqa: E402
@@ -5375,6 +5406,7 @@ print()
 # The Site Readiness Engine: five readiness components against a target,
 # the verdict and its reasons, the fact / estimate / confirm tiers, and the
 # success probability that says it is not calibrated until it is.
+release_stores('_wa')
 print("readiness: components, target scaling, verdict, tiers, calibration placeholder")
 import readiness as _rd
 _r = _rd.readiness(_rd.DEMO, "data_center")
@@ -8108,6 +8140,7 @@ _lf0 = _rdy.land_fit({}, {"acres": (200.0, 2000.0)})
 check(_lf0["score"] is None and not _lf0["facts"],
       "a parcel with no acreage on the roll is still unscored, not scored at zero")
 
+release_stores()
 print("\nsource text, presented readably")
 # ACRE stores what the agency published, character for character. NBI's
 # FEATURES_DESC really is "TOWN CR  &  UP RR" (15 of 3,594 Texas structures
@@ -9154,6 +9187,7 @@ if os.path.exists(_dr.PATH):
     check(_dmm.get("counties", 0) == 254 and len(_dmm.get("maps", [])) >= 12, f"the committed file holds every county for a quarter of weekly maps ({_dmm.get('counties')}, {len(_dmm.get('maps', []))})")
 
 # ---------------------------------------------------------------- impaired waters: nearness to a listed segment, said as nearness
+release_stores()
 print("build_impaired / impaired: TCEQ 303(d) segments simplified, nearest at render time")
 import build_impaired as _bi3                                        # noqa: E402
 import impaired as _im                                               # noqa: E402
@@ -10561,6 +10595,7 @@ if os.path.exists(_usr.PATH):
           "in Amarillo, nothing")
 
 # ---------------------------------------------------------------- FEMA letters of map change (NFHL): the letters near the parcel and the revision it lies in
+release_stores()
 print("flood_map_changes: FEMA's letters of map amendment and revision near the centroid, and the LOMR area holding it")
 import build_flood_map_changes as _bfm                                 # noqa: E402
 import flood_map_changes as _fmc                                       # noqa: E402
@@ -12527,6 +12562,7 @@ if os.path.exists(_lpg):
           f"the printed pumped total adds {', '.join(_y['printed_pumped_total_adds'].split(' producer')[0] for _y in _lpy.values())} producer rows")
 
 # ---------------------------------------------------------------- district production: what the districts themselves report was pumped, beside what they permit
+release_stores()
 print("\ndistrict production: permitted beside reported beside estimated, from the districts' own reports, with the page")
 import districtproduction as _dpr
 _dpp = os.path.join(_REPO, "data", "water", "district_production.json")
@@ -13240,6 +13276,7 @@ if os.path.exists(_dlp):
           "the store says what a reading is not, what was dropped, and that access was public")
 
 # ---------------------------------------------------------------- subsidence-district well registers: which wells and what for, never how much
+release_stores('_dld', '_dlw')
 print("\nsubsidence wells: HGSD's and FBSD's own permit-well layers, the register within a mile, and the sentence that it carries no volume")
 import subsidencewells as _swl
 _swp = os.path.join(_REPO, "data", "water", "subsidence_wells.json")
@@ -15272,6 +15309,7 @@ else:
 
 
 # ---------------------------------------------------------------- district records-request queue: one letter per authority, readiness tracked, nothing sent
+release_stores('_drw', '_ghd', '_ghs', '_ghrd', '_ghr', '_twd', '_tww', '_gcR', '_ncr', '_dlhd', '_dad')
 print("\ndistrict request queue: the letters exist, say what is held and what is asked, carry no officer, and say what went as the send logs record it")
 _drq = os.path.join(_REPO, "data", "water", "district_request_queue.json")
 if os.path.exists(_drq):
@@ -18221,6 +18259,7 @@ if os.path.exists(_sdr.PATH) and os.path.isdir(_sdr.SHARDS):
           f"({_sdm['counts']['lithology']:,} lithology, {_sdm['counts']['casing']:,} casing)")
 
 # ---------------------------------------------------------------- UCMR: a non-detect is not a zero, and an untested system is not a clean one
+release_stores('_rep', '_sdw', '_pwd', '_pws_recs')
 print("build_ucmr / ucmrresults: detections and non-detections counted apart, cycles kept apart, absence kept honest")
 import build_ucmr as _buc                                            # noqa: E402
 import ucmrresults as _ucm                                           # noqa: E402
@@ -18409,9 +18448,25 @@ for _b in ("build_entity_pumpage", "build_gw_pumpage", "build_water_use_sources"
 # two years ago being reported as current. The three dates are kept in separate
 # columns, and an `as_of` — which is the source's vintage — must never be read
 # as a retrieval.
+release_stores('_ucmcy')
 _fresh_decl = os.path.join(_REPO, "data", "water", "freshness.yaml")
 if os.path.exists(_fresh_decl):
     import water_freshness as _wf                                 # noqa: E402
+    # A store is parsed once per version of its file and only its metadata is kept (2026-11-07): an unchanged file is
+    # served from what was kept, a rewrite is read again, and a caller's change to what it got never reaches the next.
+    _wfmt = os.path.join(tempfile.mkdtemp(), "store.json")
+    with open(_wfmt, "w", encoding="utf-8") as fh:
+        json.dump({"meta": {"retrieved": "2026-01-01"}, "rows": [1]}, fh)
+    _wfm1 = _wf._meta(_wfmt)
+    _wfm1["retrieved"] = "changed by the caller"
+    _wfm2 = _wf._meta(_wfmt)
+    with open(_wfmt, "w", encoding="utf-8") as fh:
+        json.dump({"meta": {"retrieved": "2026-02-02"}, "rows": [1, 2]}, fh)
+    _wfm3 = _wf._meta(_wfmt)
+    check(_wfm2 == {"retrieved": "2026-01-01"} and _wfm3 == {"retrieved": "2026-02-02"}
+          and sum(1 for _k in _wf._META_READ if _k[0] == os.path.abspath(_wfmt)) == 2,
+          "the freshness tool keeps a store's metadata per version of its file: a second read is the first's, a "
+          "rewrite is read again, and a caller's change does not reach the next read")
     check("as_of" not in _wf.DATE_KEYS and "as_of" in _wf.PUB_KEYS,
           "a source's as_of counts as its publication date, never as our retrieval")
     _frs, _fmeta = _wf.rows()
@@ -24279,6 +24334,7 @@ check('rec.pop("parcel.soil_mukey", None)\n        rec.pop' not in _sbs,
 # into the rulebook so an expired one outlives itself, asserting a present state
 # the document cannot support, or letting a suspension on ISSUING authorizations
 # read as a change to authorized production.
+release_stores('_wc', '_epd', '_epc', '_doc_ep')
 print("district board orders")
 import importlib as _il_do
 _do = _il_do.import_module("districtorders")
@@ -27291,6 +27347,7 @@ check(_ag.RADIUS_M > 0 and "not to this parcel" in _ag.NOT_UNDER_THIS_PARCEL,
       "aquifergeology: the radius is declared and the caveat is stated")
 
 # ---- sdrwell: the county line is not hydrogeology ---------------------------
+release_stores('_gcw', '_gcw2', '_cpd', '_cps', '_wud', '_wus', '_strat', '_wells')
 print("sdrwell cross-county")
 import sdrwell as _sw                                                      # noqa: E402
 
@@ -28108,6 +28165,7 @@ check(_uic.tests_text({"bhp_wells": 1, "bhp": [(0.49, "2022-01-27")], "srt_wells
 # ---------------------------------------------------------------- the disposal-site screen under the Commission's 2025 Permian guidelines
 # platform/docs/oilfield-water-new-sources.md §5: the guidelines hand-encoded with the words they rest on, and a screen
 # that says what review an application would meet — never whether it would be granted.
+release_stores('_uw', '_sev')
 print("disposal-site screen")
 import swdscreen as _swd                                                  # noqa: E402
 _swr = _swd.rules()
@@ -29308,6 +29366,7 @@ check(_tnpm.get("uic", 0) + _tnpm.get("api", 0) + _tnpm.get("unmatched", 0) == l
 # step 19: three controls — the Hill Country, a district that requires a permit for a frac-supply well, the Midland Basin
 # (platform/etl/golden/oilfield_parcels.json, platform/etl/goldenparcels.py). They render in a process of their own, so no
 # fixture an earlier block swapped into a module can reach them.
+release_stores('_wbc', '_pwall', '_pwplaced')
 print("golden parcels: the oilfield rows at eight places, checked by hand against their sources")
 _gpr = subprocess.run([sys.executable, os.path.join(_REPO, "platform", "etl", "goldenparcels.py"), "--check", "--json"],
                       capture_output=True, text=True, cwd=_REPO, timeout=1800)

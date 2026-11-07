@@ -95,6 +95,9 @@ def _day(v) -> str:
     return ""
 
 
+_META_READ: dict = {}
+
+
 def _meta(path: str) -> dict:
     """The store's own metadata block, or the whole file where it IS one.
 
@@ -103,7 +106,26 @@ def _meta(path: str) -> dict:
     it in a sibling `<name>.meta.json` whose top level is the metadata, and
     reading those for a "meta" key found nothing and reported four acquisitions
     as NO_DATE while their retrieval dates were sitting in the file.
+
+    A store is parsed once per version of its file (its inode, size and
+    modification time), and only the metadata is kept. rows() reads every
+    store, and a process can call it many times -- the ETL suite's freshness
+    checks call it, main() and render() six times and more -- so each call used
+    to parse every store again: about 3 GB of JSON for a few kilobytes of
+    dates, each time. The copy returned is the caller's own.
     """
+    try:
+        st = os.stat(path)
+    except OSError:
+        return {}
+    key = (os.path.abspath(path), st.st_ino, st.st_size, st.st_mtime_ns)
+    if key not in _META_READ:
+        _META_READ[key] = _read_meta(path)
+    return dict(_META_READ[key])
+
+
+def _read_meta(path: str) -> dict:
+    """_meta's read: the whole file parsed, its metadata block kept."""
     try:
         if path.endswith(".gz"):
             with gzip.open(path, "rt", encoding="utf-8") as fh:

@@ -3577,7 +3577,16 @@ record cites by hash is on `main`.
   with #68's main result and #69's record: one commit, `b9aaffc4`. Its smoke job, tests run 3287 (id 42384694090),
   passed every step from 15:05 to 15:09 UTC, the golden check and Pyright among them. #70 merged with a merge commit,
   `18289e4e`, at 15:13 UTC, and the session's branch restarted from it. The push that merged it started the full job on
-  `main`, run 3288 (id 42385374689), at 15:14 UTC; the next pull request records its result.
+  `main`, run 3288 (id 42385374689), at 15:14 UTC, and lost its runner 4 minutes 40 seconds into the ETL suite: GitHub
+  marked the step cancelled at 15:20 UTC and the run cancelled at 15:49 UTC, keeping no log. Run 3286's log puts the
+  suite's freshness checks at that point, from 2 minutes 40 seconds to 5 minutes 35 seconds in. It was the second run on
+  `main` that day whose ETL suite did not finish, after run 3284's. The nightly run, 3289, which GitHub started late at
+  15:45 UTC on the same tree, passed every suite and Pyright (15:45 to 16:05 UTC), its ETL suite in 10 minutes.
+- *2026-11-07, #71:* the pull request named the water district types as TCEQ's own viewer names them, with #69's main
+  result and #70's record: one commit, `0a9c24ca`. Its smoke job, tests run 3290 (id 42388002223), passed every step
+  from 15:46 to 15:50 UTC, the golden check and Pyright among them. #71 merged with a merge commit, `0dc99bae`, at 15:51
+  UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3291 (id
+  42388442680), which passed every suite and Pyright (15:52 to 16:11 UTC), its ETL suite in 9 minutes.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

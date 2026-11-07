@@ -1,0 +1,36 @@
+{
+ "source": "U.S. EPA, National NPL Superfund Site Boundaries, U.S. EPA (Public) (FAC_Superfund_Site_Boundaries_EPA_Public, layer 0), Texas sites",
+ "layer": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/ArcGIS/rest/services/FAC_Superfund_Site_Boundaries_EPA_Public/FeatureServer/0",
+ "description": "Boundaries represent the footprint of a whole site, defined for purposes of this effort as the sum of all of the Operable Units (OUs) and the current understanding of the full Extent of Contamination. For Federal Facility sites, the total site polygon may be the Facility boundary. As site investigation and remediation progress, OUs may be added, modified or refined, and the total site polygon is updated accordingly.",
+ "cadence": "Data are harvested from regional datasets on a weekly basis (the layer's description)",
+ "simplified_m": 1.0,
+ "fields": {
+  "EPA_ID": "EPA's site id",
+  "NAME": "the site's name as EPA gives it",
+  "STATUS": "the NPL status in the words of the layer's own domain",
+  "FEDERAL": "whether the layer codes the site a federal facility",
+  "FEATURE": "the kind of boundary EPA drew (SITE_FEATURE_TYPE)",
+  "CHANGED": "the date EPA last changed the boundary (LAST_CHANGE_DATE)",
+  "COUNTY": "EPA's county",
+  "ACRES": "the boundary's own area, measured in EPSG:3083"
+ },
+ "sites": 70,
+ "by_status": {
+  "Currently on the Final NPL": 55,
+  "Deleted from the Final NPL": 14,
+  "Proposed for NPL": 1
+ },
+ "by_feature": {
+  "Comprehensive Site Area": 34,
+  "Current Ground Boundary": 19,
+  "Total Site Polygon/OU Aggregation": 9,
+  "Extent of Contamination": 7,
+  "OU Boundary Aggregation": 1
+ },
+ "federal_facilities": 4,
+ "newest_change": "2024-04-01",
+ "acres": 41983.9,
+ "not_read": "the site's street address, city and ZIP, and the EPA site contact's name, telephone and e-mail",
+ "retrieved": "2026-11-07",
+ "features": 70
+}

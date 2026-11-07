@@ -52,6 +52,7 @@ import wqpermits                                                          # noqa
 import wqgeneral                                                          # noqa: E402
 import lpst                                                               # noqa: E402
 import remediation                                                        # noqa: E402
+import superfundmap                                                       # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -1872,6 +1873,22 @@ def cleanup_programs_line(r: dict) -> str | None:
         return None
     cty = r.get("parcel.county")
     return remediation.describe(lat, lon, str(cty) if _named(cty) else None)
+
+
+def superfund_site_line(r: dict) -> str | None:
+    """Whether the parcel lies inside, or near, the boundary EPA draws for a Superfund site on the National
+    Priorities List (superfundmap.py over data/overlays/npl_sites.geojson: EPA's National NPL Superfund Site
+    Boundaries layer, Texas sites, read at render time from location.lat, location.lon and parcel.gross_acres).
+    Inside a boundary: the site's name, EPA id and NPL status in EPA's words, a federal facility as one, the kind of
+    boundary, its acreage and the date EPA last changed it. Outside every boundary: the nearest within 1 km, the
+    environment screen's count radius, or the parcel's reach where that is larger. A boundary is EPA's footprint of
+    the site, not a measurement on the parcel; a site deleted from the final NPL is one where no further response
+    is appropriate, in the National Contingency Plan's words. Silent elsewhere and without the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    w = superfundmap.where(lat, lon, r.get("parcel.gross_acres"))
+    return superfundmap.describe(w) if w else None
 
 
 def oil_gas_line(r: dict) -> str | None:
@@ -4532,6 +4549,7 @@ LINES = {
     "environment": environment_line,
     "leaking_tanks": leaking_tanks_line,
     "cleanup_programs": cleanup_programs_line,
+    "superfund_site": superfund_site_line,
     "enforcement": enforcement_line,
     "zoning": zoning_line,
     "schools": schools_line,

@@ -1835,6 +1835,9 @@ overlays:
     aquifer_exemptions:
       state: COMPLETE
       why: "EPA's aquifer exemptions in Texas: every exemption's boundary in EPA's 2025 geodatabase (2,816 on 2026-11-07), with the attributes of EPA's 2025 spreadsheet (the well class, activity, formation, depth to its top and approval date). An exempted aquifer is not an underground source of drinking water. Read at render time by the aquifer_exemption line; the approval, not EPA's drawing, defines the exempted aquifer and its depth."
+    npl_sites:
+      state: COMPLETE
+      why: "EPA's boundaries of the Texas Superfund sites on the National Priorities List (70 on 2026-11-07: 55 final, 14 deleted, 1 proposed), each the site's footprint as the sum of its operable units and EPA's understanding of the full extent of contamination. Read at render time by the superfund_site line; EPA's Institutional Control Boundaries layer holds no Texas feature."
     lcra_wqz:
       state: COMPLETE
       why: "The LCRA water-quality zone, where that authority's own ordinances apply."

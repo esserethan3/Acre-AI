@@ -852,11 +852,57 @@ def nfip_clause(r: dict) -> str | None:
     return head + more + " — OpenFEMA; tract counts over the programme's history, not this parcel's"
 
 
+_NFIP_POLICIES: dict | None = None
+NFIP_POLICIES_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "facilities",
+                                   "nfip_policies.json")
+
+
+def _nfip_policies() -> dict:
+    """build_nfip_policies.py's store: {"meta": {"in_force_on": day, ...}, "tracts": 2020 tract -> [policies, insured
+    units, rated in the SFHA]}; {} when not built."""
+    global _NFIP_POLICIES
+    if _NFIP_POLICIES is None:
+        try:
+            with open(NFIP_POLICIES_TABLE, encoding="utf-8") as fh:
+                _NFIP_POLICIES = json.load(fh)
+        except (OSError, ValueError):
+            _NFIP_POLICIES = {}
+    return _NFIP_POLICIES or {}
+
+
+def nfip_policies_clause(r: dict) -> str | None:
+    """The NFIP policies in force in the parcel's tract on the day OpenFEMA last refreshed its policies file
+    (OpenFEMA): the tract's insured buildings, beside its claims, said as a tract count and never as this parcel's
+    insurance. Every policy in force sits under a 2020 tract code, so the parcel's tract reads its own; a tract with
+    none says so."""
+    t = str(r.get("parcel.tract_geoid") or "")
+    st = _nfip_policies()
+    tracts = st.get("tracts")
+    if not tracts or len(t) != 11 or not t.isdigit() or not t.startswith("48"):
+        return None
+    day = (st.get("meta") or {}).get("in_force_on") or "an undated day"
+    head = f"NFIP policies in force in this census tract on {day}"
+    tail = " — OpenFEMA; the tract's insured buildings, not this parcel's insurance"
+    row = tracts.get(t)
+    if not row or not row[0]:
+        return f"{head}: none{tail}"
+    n, units, sfha = (list(row) + [0, 0, 0])[:3]
+    covering = f" covering {units:,} insured units" if units and units != n else ""
+    if n == 1:
+        rated = ", rated in the Special Flood Hazard Area" if sfha else ", rated outside the Special Flood Hazard Area"
+    else:
+        rated = (f", {sfha:,} of them rated in the Special Flood Hazard Area" if sfha
+                 else ", none of them rated in the Special Flood Hazard Area")
+    return f"{head}: {n:,}{covering}{rated}{tail}"
+
+
 def floodzones_line(r: dict) -> str | None:
     """The floodway and the 0.2% zone (floodzones_bulk), beside the SFHA
     share the flood row already carries. A floodway share is ground that
-    cannot be filled; a 0.2% share is where a lender asks for insurance."""
-    extra = " · ".join(x for x in (nfip_clause(r), disasters_clause(r)) if x)
+    cannot be filled; a 0.2% share is where a lender asks for insurance.
+    After the zones come the tract's NFIP claims, the policies in force there
+    and the county's disaster declarations."""
+    extra = " · ".join(x for x in (nfip_clause(r), nfip_policies_clause(r), disasters_clause(r)) if x)
     if r.get("parcel.flood_zones_checked") is None:
         return extra or None
     fw = _num(r.get("parcel.floodway_fraction")) or 0.0

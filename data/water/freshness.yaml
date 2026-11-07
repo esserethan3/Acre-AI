@@ -1215,6 +1215,13 @@ stores:
     basis_note: "read off the rows' asOfDate and OpenFEMA's DataSets record (lastDataSetRefresh) on 2026-11-07"
     recheck_days: 45
     builder: "python3 platform/bulk/build_nfip_multiple_loss.py"
+  facilities/nfip_policies.json:
+    source: "FEMA OpenFEMA NFIP redacted policies (NfipPolicies v3) — the Texas policies in force on the day OpenFEMA last refreshed the file, counted per 2020 census tract with the units they insure and those rated in an A or V zone; the Census Bureau's 2020-to-2010 tract relationship file for Texas, to check the codes' vintage"
+    source_cadence: "OpenFEMA refreshes the policies file as FEMA processes them and states no schedule (its DataSets record read 2026-09-09T18:03Z on 2026-11-07)"
+    basis: observed
+    basis_note: "read off OpenFEMA's DataSets record (lastDataSetRefresh), which the builder keeps as the store's source_as_of and the day the policies are in force on, on 2026-11-07"
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_nfip_policies.py"
   flood_assistance.json:
     source: "FEMA OpenFEMA Individuals and Households Program valid registrations with flood damage recorded, for Texas's flood disasters since fiscal 2015 that opened individual assistance, counted per census tract and disaster; the Census Bureau's 2020-to-2010 tract relationship file for Texas"
     source_cadence: "OpenFEMA refreshes the registrations as FEMA processes them and states no schedule (its DataSets record read 2026-11-07T06:39Z on 2026-11-07); a new disaster's flood damage arrives weeks to months after its declaration: the July 2026 floods had none recorded 67 days after theirs"

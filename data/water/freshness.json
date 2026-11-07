@@ -3,7 +3,7 @@
   "built":"2026-11-07",
   "by_status":{
    "DERIVED":3,
-   "FRESH":110,
+   "FRESH":111,
    "MISSING":2,
    "NO_DATE":5,
    "ONE_OFF":12,
@@ -11,9 +11,9 @@
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":180,
+  "files_the_declarations_name":181,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":164,
+  "stores":165,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -1513,6 +1513,29 @@
    "store":"evaporation.json",
    "superseded_by":"",
    "version":"evaporation-1"
+  },
+  {
+   "age_days":0,
+   "also_files":[],
+   "basis":"observed",
+   "basis_note":"read off OpenFEMA's DataSets record (lastDataSetRefresh), which the builder keeps as the store's source_as_of and the day the policies are in force on, on 2026-11-07",
+   "builder":"python3 platform/bulk/build_nfip_policies.py",
+   "bytes":153246,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"2026-09-09",
+   "recheck_days":45,
+   "refreshed":"2026-11-07",
+   "retrieved":"2026-11-07",
+   "source":"FEMA OpenFEMA NFIP redacted policies (NfipPolicies v3) \u2014 the Texas policies in force on the day OpenFEMA last refreshed the file, counted per 2020 census tract with the units they insure and those rated in an A or V zone; the Census Bureau's 2020-to-2010 tract relationship file for Texas, to check the codes' vintage",
+   "source_cadence":"OpenFEMA refreshes the policies file as FEMA processes them and states no schedule (its DataSets record read 2026-09-09T18:03Z on 2026-11-07)",
+   "status":"FRESH",
+   "store":"facilities/nfip_policies.json",
+   "superseded_by":"",
+   "version":""
   },
   {
    "age_days":0,

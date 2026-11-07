@@ -3467,6 +3467,13 @@ record cites by hash is on `main`.
   check and Pyright among them. #50 merged with a merge commit, `1a04c352`, at 03:24 UTC, and the session's branch
   restarted from it. The push that merged it ran the full job on `main`, run 3249 (id 42333862067), which passed every
   suite and Pyright (03:24 to 03:42 UTC).
+- *2026-11-07, #51:* the pull request took the NWS impact statements on the gauge line, and the gauge builder under the
+  network rule, into `main`, with #50's record: one commit, `2f2f9496`. Its smoke job, tests run 3250 (id 42336924476),
+  passed every step from 04:06 to 04:09 UTC, the golden check and Pyright among them. #51 merged with a merge commit,
+  `6f803798`, at 04:10 UTC, and the session's branch restarted from it. The push that merged it started the full job on
+  `main`, run 3251 (id 42337294432), at 04:10 UTC. Its ETL transform suite (04:12 to 04:20 UTC) and the nine suites
+  after it had passed by 04:22 UTC. The portal suite and the steps after it were still running when this record was
+  written, and the next pull request records the result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -771,7 +771,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     # residential community leads with development and a data-center memo with power.
     d = s["development"]; dl = d.get("lines") or {}
     env = {k: dl[k] for k in ("environment", "air", "habitat", "protected", "historic", "mineral_sites", "wetlands", "wildfire", "landcover") if k in dl}
-    fld = {k: dl[k] for k in ("floodzones", "flood_map_status", "flood_elevations", "flood_map_changes") if k in dl}
+    fld = {k: dl[k] for k in ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes") if k in dl}
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
     hz = {k: dl[k] for k in ("severe_weather", "hazard_index", "levees", "sea_level", "radon") if k in dl}
     sewer = o.get("sewer_ccn")
@@ -1576,7 +1576,7 @@ FACT_SECTIONS = (("Water", "water", ("water_system", "pws_sources", "ccn_release
                  ("Wastewater", "water", ("wastewater_capacity", "outfalls")),
                  ("Flooding, drainage and surface water", "water", ("watershed", "gauge", "reservoir", "unique_sites", "springs", "impaired", "flood_history", "nfip_community", "coastal_barrier", "flood_plan", "flash_flood_risk", "low_water_crossings", "water_quality_monitoring",
                                                                     "rainfall", "design_storm", "evaporation", "drought")),
-                 ("Soils, ground and hazards", "development", ("floodzones", "flood_map_status", "flood_elevations", "flood_map_changes", "soil", "severe_weather", "hazard_index", "seismicity", "levees", "radon", "historic", "air")),
+                 ("Soils, ground and hazards", "development", ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes", "soil", "severe_weather", "hazard_index", "seismicity", "levees", "radon", "historic", "air")),
                  ("Access and transportation", "transportation", ("road", "highway", "evacuation")),
                  ("Market, taxes and the area", "commercial", ("housing_market", "tax", "city", "agriculture", "cropland", "incentive_geography")),
                  ("Power", "power", ("utilities", "power")))

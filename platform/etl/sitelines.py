@@ -41,6 +41,7 @@ import unique_sites                                                        # noq
 import flood_map_changes                                                   # noqa: E402
 import flood_map_status                                                    # noqa: E402
 import flood_elevations                                                    # noqa: E402
+import wave_action                                                         # noqa: E402
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import rainfall                                                            # noqa: E402
@@ -868,6 +869,19 @@ def flood_elevations_line(r: dict) -> str | None:
     if lat is None or lon is None:
         return None
     return flood_elevations.clause(lat, lon, r.get("parcel.gross_acres")) or None
+
+
+def wave_action_line(r: dict) -> str | None:
+    """FEMA's Limit of Moderate Wave Action near the parcel (wave_action.py over data/water/wave_action.json.gz, from
+    FEMA's National Flood Hazard Layer; read at render time from location.lat, location.lon and parcel.gross_acres): how
+    far the line FEMA draws on a coastal flood map runs from the centroid, whether it lies within the parcel's reach,
+    and, within 250 m, which side the centroid is on. The seaward side faces the VE zone, and the AE ground between the
+    line and the VE zone is a Coastal A Zone. The side is read from FEMA's zones either side of the line, not surveyed.
+    Silent with no line within a mile."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return wave_action.clause(lat, lon, r.get("parcel.gross_acres")) or None
 
 
 def flood_map_changes_line(r: dict) -> str | None:
@@ -4052,6 +4066,7 @@ LINES = {
     "floodzones": floodzones_line,
     "flood_map_status": flood_map_status_line,
     "flood_elevations": flood_elevations_line,
+    "wave_action": wave_action_line,
     "flood_map_changes": flood_map_changes_line,
     "wetlands": wetlands_line,
     "project": project_line,

@@ -623,6 +623,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["floodzones"] = LINES["floodzones"](site)
         props["flood_map_status"] = LINES["flood_map_status"](site)
         props["flood_elevations"] = LINES["flood_elevations"](site)
+        props["wave_action"] = LINES["wave_action"](site)
         props["flood_map_changes"] = LINES["flood_map_changes"](site)
         props["wetlands"] = LINES["wetlands"](site)
         props["incentives"] = LINES["incentives"](site)

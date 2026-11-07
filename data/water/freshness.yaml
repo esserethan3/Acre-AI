@@ -1187,6 +1187,13 @@ stores:
     basis_note: "the two layers' counts, fields, units and vertical datums, read on 2026-11-07"
     recheck_days: 90
     builder: "python3 platform/bulk/build_flood_elevations.py"
+  wave_action.json.gz:
+    source: "FEMA — the National Flood Hazard Layer's Limit of Moderate Wave Action (public/NFHL layer 19), Texas maps, each line's seaward side read from the flood zones beside it (layer 28)"
+    source_cadence: "a line changes when a coastal map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule"
+    basis: observed
+    basis_note: "the layer's count and fields, and the zones' fields on the 11 maps that draw a line, read on 2026-11-07"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_wave_action.py"
   nfip_multiple_loss.json:
     source: "FEMA OpenFEMA NFIP Multiple Loss Properties — Texas structures with repeated NFIP flood claims in the four repetitive-loss categories FEMA tracks, counted per 2020 census tract and per county"
     source_cadence: "the file's rows carry an as-of date (2026-10-21 in the 2026-11-05 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule"

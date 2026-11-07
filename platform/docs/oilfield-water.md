@@ -3518,8 +3518,14 @@ record cites by hash is on `main`.
 - *2026-11-07, #60:* the pull request put the NFIP policies in force per census tract on the flood zones row, with #58's
   main result and #59's record: one commit, `9243e36a`. Its smoke job, tests run 3268 (id 42360935443), passed every
   step from 09:43 to 09:47 UTC, the golden check and Pyright among them. #60 merged with a merge commit, `c262b26c`, at
-  09:50 UTC, and the session's branch restarted from it. The push that merged it started the full job on `main`, run
-  3269 (id 42361425946), at 09:50 UTC; the next pull request records its result.
+  09:50 UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3269
+  (id 42361425946), which passed every suite and Pyright (09:50 to 10:06 UTC).
+- *2026-11-07, #61:* the pull request dated the flash flood risk and FMA stores for the freshness page and made the
+  suite fail on a new undated store, with #59's main result and #60's record: one commit, `42fbe4ac`. Its smoke job,
+  tests run 3270 (id 42362361307), passed every step from 10:04 to 10:07 UTC, the golden check and Pyright among them.
+  #61 merged with a merge commit, `719c03c0`, at 10:08 UTC, and the session's branch restarted from it. The push that
+  merged it started the full job on `main`, run 3271 (id 42362682602), at 10:08 UTC; the next pull request records its
+  result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -129,6 +129,10 @@ DATASETS = (   # key, label, store file, how the county is found
     # FEMA Flood Mitigation Assistance projects TWDB maps (its 2015-2022 applications), by the county holding each point.
     ("flood_fma", "FEMA Flood Mitigation Assistance projects TWDB maps (2015-2022 applications)", "flood_fma.json",
      "county code"),
+    # FEMA Hazard Mitigation Assistance flood work funded (buyouts, elevations, floodproofing, flood control), by the
+    # counties each subapplication names; one naming several counts in each.
+    ("hma_mitigation", "FEMA Hazard Mitigation Assistance flood work funded (buyouts, elevations, floodproofing, flood "
+     "control)", "hma_mitigation.json", "county code"),
     # The 2023 regional flood plans' floodplain management practices table: one entry per county (and per city, which the
     # county count does not add).
     ("floodplain_practices", "counties whose floodplain management practices the 2023 regional flood plans recorded",
@@ -672,6 +676,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("flood_fma.json")
     for f, v in ((d or {}).get("counties") or {}).items():
         add("flood_fma", cs.by_code.get(str(f)[-3:]), len(v or []))
+    d = _load("hma_mitigation.json")
+    for f, v in ((d or {}).get("counties") or {}).items():
+        add("hma_mitigation", cs.by_code.get(str(f)[-3:]), sum((a or [0])[0] for a in (v or {}).values()))
     d = _load("floodplain_practices.json")
     for f in ((d or {}).get("counties") or {}):
         add("floodplain_practices", cs.by_code.get(str(f)[-3:]), 1)

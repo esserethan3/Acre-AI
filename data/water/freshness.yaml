@@ -1138,6 +1138,13 @@ stores:
     basis_note: "the service's two layers and the User Guide read on 2026-11-06"
     recheck_days: 30
     builder: "python3 platform/bulk/build_flash_flood_risk.py"
+  hma_mitigation.json:
+    source: "FEMA OpenFEMA Hazard Mitigation Assistance subapplications (HmaSubapplications v2) — every subapplication a Texas subapplicant filed, its funded flood work (buyouts, elevations, floodproofing, flood control) counted per county named"
+    source_cadence: "OpenFEMA refreshes the subapplications as FEMA's grant systems change and states no schedule (its DataSets record read 2026-11-06T12:08Z on 2026-11-07)"
+    basis: observed
+    basis_note: "read off OpenFEMA's DataSets record (lastDataSetRefresh), which the builder keeps as the store's source_as_of, on 2026-11-07"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_hma_mitigation.py"
   flood_fma.json:
     source: "TWDB — the FEMA Flood Mitigation Assistance projects of the 2015-2022 applications, from TWDB's grants map service"
     source_cadence: "the layer is named for the 2015-2022 applications and states no update schedule; FEMA's FMA application cycle is annual"

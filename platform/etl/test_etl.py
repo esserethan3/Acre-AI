@@ -9290,6 +9290,128 @@ if os.path.exists(_fe.MULTI):
           and _mlh is not None and _mlh["structures"] >= 15_000,
           f"the committed counts hold Texas's structures, Harris County's among them ({_mlm.get('counts')})")
 
+# ---------------------------------------------------------------- FEMA disaster assistance registrations: a tract's count, never the parcel's
+print("flood_history: FEMA's disaster assistance registrations with flood damage in the tract")
+import build_flood_assistance as _bfa                                # noqa: E402
+_fat, _fas = _bfa.tally([["482659603011", 2020, 30, False], ["482659603012", 2020, 50, True],
+                         ["482659603013", 2020, 0, False], ["NO_INTERSECT", None, 10, False], [None, None, None, None]])
+check(_fat == {"48265960301": [3, 2, 2, 2, 1, 1]} and _fas == {"rows": 5, "unplaced": 2, "vintages": {"2020": 3}},
+      f"a tract counts its block groups' registrations, the depths reached and the homes destroyed; a row with no Texas "
+      f"block group is counted unplaced ({_fat}, {_fas})")
+check(_bfa._fips("48", "201") == "48201" and _bfa._fips(48, 1) == "48001" and _bfa._fips("48", "000") is None
+      and _bfa._fips(None, "201") is None,
+      "a designated area's county is its state and county codes; a row with county 000 names none")
+check(set(_bfa.FIELDS) == {"censusGeoid", "censusYear", "waterLevel", "destroyed"},
+      "the builder asks FEMA for no registrant's city, ZIP code, age, income or insurance: only the block group, the census "
+      "year, the water's depth and whether the home was destroyed")
+_FAR = tempfile.mkdtemp()
+
+
+def _fa_raw(name, d):
+    with open(os.path.join(_FAR, name), "w", encoding="utf-8") as fh:
+        json.dump(d, fh)
+
+
+def _fa_dec(n, title, kind, declared, began, county):
+    return {"disasterNumber": n, "declarationTitle": title, "incidentType": kind, "declarationDate": declared + "T00:00:00.000Z",
+            "incidentBeginDate": began + "T00:00:00.000Z", "fipsStateCode": "48", "fipsCountyCode": county}
+
+
+_fadecs = [_fa_dec(9001, "HURRICANE  TESTER", "Hurricane", "2017-08-25", "2017-08-23", "201"),
+           _fa_dec(9002, "SEVERE STORMS AND FLOODING", "Flood", "2025-07-06", "2025-07-02", "265"),
+           _fa_dec(9002, "SEVERE STORMS AND FLOODING", "Flood", "2025-07-06", "2025-07-02", "201"),
+           _fa_dec(9003, "SEVERE STORMS AND FLOODING", "Flood", "2026-09-01", "2026-07-12", "265"),
+           _fa_dec(9004, "COVID-19 PANDEMIC", "Biological", "2020-03-25", "2020-01-20", "265")]
+_fa_raw("declarations.json", {"metadata": {"count": len(_fadecs)}, "DisasterDeclarationsSummaries": _fadecs})
+_fa_raw("dataset.json", {"DataSets": [{"name": "IndividualsAndHouseholdsProgramValidRegistrations", "version": 2,
+                                       "lastDataSetRefresh": "2026-11-07T06:39:49.690Z"}]})
+_fa_raw("registrations_9001.json", {"count": 4, "rows": [["482012323001", 2010, 30, False], ["482012323002", 2010, 26, False],
+                                                        ["482012323001", 2010, 0, False], ["482012324001", 2010, 60, True]]})
+_fa_raw("registrations_9002.json", {"count": 2, "rows": [["482659603011", 2020, 30, False], ["482659603012", 2020, 50, True]]})
+_fa_raw("registrations_9003.json", {"count": 0, "rows": []})
+_fa_raw("tract20_tract10_st48.json", {"text": "GEOID_TRACT_20|GEOID_TRACT_10|AREALAND_TRACT_20|AREALAND_PART\n"
+                                              "48201232301|48201232300|1000|1000\n48201232302|48201232300|1000|880\n"
+                                              "48201232302|48201232400|1000|100\n48201232302|48201232500|1000|20\n"
+                                              "48265960301|48265960300|1000|1000\n"})
+_fa_out = os.path.join(_FAR, "flood_assistance.json")
+_fam = _bfa.build(_FAR, _fa_out)
+with open(_fa_out, encoding="utf-8") as fh:
+    _fad = json.load(fh)
+check(sorted(_fad["disasters"]) == ["9001", "9002", "9003"] and _fad["disasters"]["9002"]["counties"] == ["48201", "48265"]
+      and _fad["disasters"]["9001"]["title"] == "HURRICANE TESTER" and _fad["disasters"]["9001"]["census_year"] == 2010
+      and _fad["disasters"]["9003"]["pending"] is True and _fam["pending"] == ["9003"] and _fam["source_as_of"] == "2026-11-07"
+      and _fad["tracts"]["48201232300"]["9001"] == [3, 2, 2, 2, 0, 0] and _fad["tracts"]["48201232400"]["9001"] == [1] * 6
+      and sorted(_fad["tract20_to_10"]) == ["48201232301", "48201232302"],
+      f"the store keeps each flood disaster's designated counties and census year, one with nothing recorded as pending, "
+      f"OpenFEMA's own refresh date, and the relationship file only where a 2010 tract holds registrations ({_fam})")
+_fa_bad = os.path.join(_FAR, "bad.json")
+_fa_raw("registrations_9001.json", {"count": 2, "rows": [["482012323001", 2010, 30, False], ["482012323001", 2020, 30, False]]})
+try:
+    _bfa.build(_FAR, _fa_bad)
+    _fabad = False
+except RuntimeError:
+    _fabad = True
+_fa_raw("registrations_9001.json", {"count": 3, "rows": [["482012323001", 2010, 30, False], ["484530011001", 2010, 30, False],
+                                                        ["484530011002", 2010, 0, False]]})
+try:
+    _bfa.build(_FAR, _fa_bad)
+    _fabad2 = False
+except RuntimeError:
+    _fabad2 = True
+_fa_raw("registrations_9001.json", {"count": 5, "rows": [["482012323001", 2010, 30, False]]})
+try:
+    _bfa.build(_FAR, _fa_bad)
+    _fabad3 = False
+except RuntimeError:
+    _fabad3 = True
+check(_fabad and _fabad2 and _fabad3 and not os.path.exists(_fa_bad),
+      "a disaster filed on two census vintages, one with more than 1% of its placed registrations outside the counties it "
+      "opened the program in, or rows short of OpenFEMA's count stop the build, and nothing is written")
+_fa_path = _fe.ASSIST
+_fe.ASSIST = _fa_out
+_fe.reload()
+_fa1, _fa2 = _fe.assistance("48201232301"), _fe.assistance("48201232302")
+check([x["name"] for x in _fa1["counted"]] == ["Hurricane Tester (2017)"] and _fa1["counted"][0]["basis"] == "2010 tract"
+      and _fa1["counted"][0]["counts"]["flooded"] == 3 and _fa1["none"] == ["the July 2025 floods"] and _fa1["pending"] == []
+      and _fa2["counted"][0]["counts"] == {"flooded": 4, "depth_recorded": 3, "depth_1ft": 3, "depth_2ft": 3, "depth_4ft": 1,
+                                           "destroyed": 1}
+      and _fa2["counted"][0]["basis"] == "2010 tracts" and _fe.assistance(None) is None,
+      f"a disaster filed on 2010 tracts is read on the 2010 tract covering a split tract, and summed over those holding 5% or "
+      f"more of a straddling one ({_fa1}, {_fa2['counted']})")
+_faL = _slg.LINES["flood_history"]({"location.lat": 29.8, "location.lon": -95.42, "parcel.county": "Harris",
+                                    "parcel.tract_geoid": "48201232302"})
+check("FEMA disaster assistance registrations with flood damage recorded (OpenFEMA, read " + _fam["retrieved"] + "; households "
+      "that applied for help, not every flooded home) in the parcel's census tract: 4 after Hurricane Tester (2017), 3 of them "
+      "with water 2 ft deep or more and 1 destroyed; none after the July 2025 floods, another flood disaster that opened "
+      "individual assistance in Harris County; the disasters FEMA filed on 2010 census tracts counted on the 2010 tracts "
+      "covering the parcel's tract" in _faL
+      and _faL.endswith("not a flood zone determination and not a finding that this parcel flooded"),
+      f"the tract's registrations by disaster, the county's disasters with none there and the 2010 basis, before the caveat: {_faL}")
+_faK = _slg.LINES["flood_history"]({"parcel.county": "Kerr", "parcel.tract_geoid": "48265960301"})
+_faK2 = _slg.LINES["flood_history"]({"parcel.county": "Kerr", "parcel.tract_geoid": "48265960500"})
+_faP = _slg.LINES["flood_history"]({"parcel.county": "Pecos", "parcel.tract_geoid": "48371950100"})
+check("in the parcel's census tract: 2 after the July 2025 floods, 2 of them with water 2 ft deep or more and 1 destroyed; the "
+      "July 2026 floods not yet counted, FEMA's file recording no flood damage for it so far" in _faK
+      and "not every flooded home): none in the parcel's census tract after the July 2025 floods, which opened individual "
+      "assistance in Kerr County; the July 2026 floods not yet counted" in _faK2
+      and "not every flooded home): none of the 3 Texas flood disasters since 2015 with individual assistance opened it in "
+      "Pecos County" in _faP,
+      f"a pending disaster is not yet counted, never none, and a county no flood disaster opened the program in is said: "
+      f"{_faK} | {_faK2} | {_faP}")
+check(_fe.disaster_name({"title": "TROPICAL STORM IMELDA", "began": "2019-09-17"}) == "Tropical Storm Imelda (2019)"
+      and _fe.disaster_name({"title": "SEVERE STORMS AND FLOODING", "began": "2016-04-17"}) == "the April 2016 floods"
+      and _fe.disaster_name({"title": "SEVERE STORMS", "declared": "2015-05-29"}) == "the May 2015 floods",
+      "a named storm keeps its name and year; any other flood disaster is named by the month it began")
+_fe.ASSIST = _fa_path
+_fe.reload()
+if os.path.exists(_fe.ASSIST):
+    _fam2, _fah = _fe.assistance_meta(), _fe.assistance("48201232301")
+    check(_fam2.get("registrations", 0) >= 250_000 and _fam2.get("tracts", 0) >= 3_500 and _fam2.get("disasters", 0) >= 13
+          and _fah is not None
+          and any(x["name"] == "Hurricane Harvey (2017)" and x["counts"]["flooded"] >= 1_500 for x in _fah["counted"]),
+          f"the committed store holds Texas's flood disasters since 2015, Harvey's registrations in Houston's tract "
+          f"48201232301 among them ({_fam2.get('registrations')}, {_fam2.get('tracts')})")
+
 # ---------------------------------------------------------------- regional flood plans: the county's list, never the parcel's
 print("flood_plan: TWDB's regional flood plan projects in the county")
 # The flood plan line closes with the community's floodplain management practices (floodplain_practices.py), which have

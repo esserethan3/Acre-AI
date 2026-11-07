@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-07",
-  "datasets": 154,
+  "datasets": 155,
   "by_state": {
-   "NOT_APPLICABLE": 61,
+   "NOT_APPLICABLE": 62,
    "MEASURE": 50,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 160,
+  "stores_on_disk": 161,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1220,6 +1220,25 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "flood_assistance",
+   "label": "FEMA disaster assistance registrations with flood damage (flood disasters since 2015)",
+   "store": "flood_assistance.json",
+   "counties": 119,
+   "records": 279439,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "FEMA's disaster assistance registrations with flood damage lie in 119 counties, after Texas's 13 flood disasters since 2015 whose registrations are recorded (the July 2026 floods' are not yet). A county without one had no flood disaster open individual assistance there, or no household there registered flood damage, so it has nothing to record; that says nothing about whether it floods. 128 counties were designated for the program by at least one of the 14",
+   "next": null,
+   "rendered_by": [
+    "flood_events.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "springs",

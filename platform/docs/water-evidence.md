@@ -576,6 +576,58 @@ stands alone. It is a count of where claims were paid, under the line's own cave
 determination or a finding that this parcel flooded. Declared in `freshness.yaml` (observed, recheck 45 days) and
 counted in the county coverage (`nfip_multiple_loss`).
 
+### FEMA's disaster assistance registrations on the same line (added 2026-11-07)
+
+`build_flood_assistance.py` reads OpenFEMA's Individuals and Households Program valid registrations
+(`IndividualsAndHouseholdsProgramValidRegistrations` v2, refreshed by OpenFEMA on 2026-11-07) for Texas's major
+disasters since fiscal 2015 that were declared for floods, hurricanes, tropical or coastal storms, severe storms or a dam
+or levee break and opened the program somewhere: 14 disasters, from the May 2015 floods to the July 2026
+floods, in 128 counties between them. The counties each disaster opened the program in come from OpenFEMA's
+`DisasterDeclarationsSummaries`, one row per designated county with the program's flag. For each disaster the builder
+reads the registrations FEMA marked with flood damage, held to OpenFEMA's own count for the same query: 281,000,
+193,618 of them after Hurricane Harvey. It counts them per census tract, the first 11 digits of the block group
+FEMA geocodes the damaged dwelling's address to:
+- the registrations;
+- those with the water's depth recorded, and with 1, 2 and 4 ft or more of water at the dwelling;
+- the homes FEMA recorded as destroyed.
+
+Nothing about a registrant is asked for or kept: no name, address, city, ZIP code, age, income or insurance. 1,561
+registrations carry no Texas block group and count in no tract. 67 (0.02% of the placed ones) lie in
+a tract outside the counties their disaster opened the program in, mostly just across a county line, and count where
+FEMA placed them; the build stops if more than 1% of a disaster's placed registrations do.
+
+FEMA files the disasters through 2019 on 2010 census geography and those from 2024 on 2020 geography (each row says
+which; the build stops on a disaster filed on both): 2,478 2010 tracts and 2,287 2020 tracts hold registrations.
+A parcel's tract is a 2020 tract, so the store keeps, from the Census Bureau's 2020-to-2010 tract relationship file for
+Texas, the 2010 tracts holding each 2020 tract's land and the share each holds, for the 3,662 2020 tracts that touch a
+2010 tract with registrations. The reader counts a disaster filed on 2010 geography on the 2010 tracts holding at least 5%
+of the parcel's tract. Where a 2010 tract was later split, the whole 2010 tract's count is given, and the line says the
+count is the 2010 tract's.
+
+The July 2026 floods (DR-4935, declared 2026-09-01, 20 counties) had 632 registrations in OpenFEMA on
+2026-11-07, none yet marked with flood damage or placed in a block group. A disaster with nothing recorded is kept as
+pending, and the line says it is not yet counted, never that a tract had none, until a rebuild finds its registrations.
+
+The `flood_history` line adds the parcel's tract after the multiple-loss part. For Houston's tract 48201232301: "FEMA
+disaster assistance registrations with flood damage recorded (OpenFEMA, read 2026-11-07; households that applied for
+help, not every flooded home) in the parcel's census tract: 3 after the May 2015 floods; 1 after the October 2015 floods;
+6 after the April 2016 floods, 1 of them with water 2 ft deep or more; 1,954 after Hurricane Harvey (2017),
+620 of them with water 2 ft deep or more and 2 destroyed; 7 after Tropical Storm Imelda (2019), 2 of
+them with water 2 ft deep or more; none after 3 other flood disasters that opened individual assistance in Harris County;
+the disasters FEMA filed on 2010 census tracts counted on the 2010 tract covering the parcel's tract". In Kerr County's
+tract 48265960301 it gives 196 after the July 2025 floods, 104 of them with water 2 ft deep or more and
+51 destroyed, and the July 2026 floods as not yet counted. The line names at most five disasters, those with the
+most registrations, in date order, and counts the rest together. Where the tract has none it names the county's disasters
+it had none after; where no flood disaster opened the program in the county it says so. A named storm keeps its name;
+any other disaster is named by the month it began.
+
+A registration is a household that applied for help: renters and owners register alike, insured households often do not,
+and a tract holds thousands of homes. So the count is the tract's, never this parcel's, under the line's own caveat. A
+depth is the water FEMA recorded at the dwelling, not on the land. Hand check, against OpenFEMA's own count for the same
+block groups on 2026-11-07: tract 48201232301's Harvey registrations (1,954 with flood damage, 620 with
+24 inches of water or more, 2 destroyed) and tract 48265960301's July 2025 ones (196, 104
+and 51). Declared in `freshness.yaml` (observed, recheck 45 days) and counted in the county coverage (`flood_assistance`).
+
 ## Flood insurance standing (FEMA NFIP Community Status Book) — the parcel's community (added 2026-11-05)
 
 `build_nfip_communities.py` reads FEMA's NFIP Community Status Book from OpenFEMA (`NfipCommunityStatusBook` v1,

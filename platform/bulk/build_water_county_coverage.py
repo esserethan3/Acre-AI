@@ -165,6 +165,10 @@ DATASETS = (   # key, label, store file, how the county is found
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
+    # FEMA's disaster assistance registrations with flood damage (Individuals and Households Program, Texas flood
+    # disasters since 2015), by the county code of the census tract FEMA geocodes each damaged dwelling to.
+    ("flood_assistance", "FEMA disaster assistance registrations with flood damage (flood disasters since 2015)",
+     "flood_assistance.json", "census tract (its county code)"),
     ("springs", "USGS springs", "springs.json", "county code"),
     ("swqm", "TCEQ SWQM stations", "swqm_stations.json", "county field"),
     ("reservoirs", "monitored reservoirs", "reservoirs.json", "point"),
@@ -718,6 +722,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])
+    d = _load("flood_assistance.json")
+    for t, by in ((d or {}).get("tracts") or {}).items():
+        add("flood_assistance", cs.by_code.get(str(t)[2:5]), sum(c[0] for c in by.values()))
     d = _load("springs.json")
     for s in (d or {}).get("springs", []):
         add("springs", cs.by_code.get(str(s.get("county_cd") or "").zfill(3)) or cs.at(s.get("lat"), s.get("lon")))

@@ -5,6 +5,10 @@ Storm Events Database holds for Texas from 1996, read at render time from data/w
 A Storm Events row is a REPORT: where an NWS office says flooding was observed, with the deaths, injuries and damage it
 entered. It is not the flood's extent. A report near the centroid says floods were reported nearby, never that the parcel
 flooded or lies in a flood zone; the county's count says what the county's record holds. The site line says both.
+
+The same module reads the line's other flood records: USGS high-water marks (high_water_marks.json), FEMA's structures
+with repeated NFIP claims (nfip_multiple_loss.json) and FEMA's disaster assistance registrations with flood damage, per
+census tract and disaster (flood_assistance.json).
 """
 from __future__ import annotations
 
@@ -24,6 +28,10 @@ RADIUS_M = 2 * pointgrid.MILE_M
 MARKS = os.path.join(ROOT, "data", "water", "high_water_marks.json")
 MARK_RADIUS_M = 1 * pointgrid.MILE_M
 MULTI = os.path.join(ROOT, "data", "water", "nfip_multiple_loss.json")
+ASSIST = os.path.join(ROOT, "data", "water", "flood_assistance.json")
+ASSIST_MIN_SHARE = 0.05      # a 2010 tract holding less of a 2020 tract's land than this is left out of its sum
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
 LABEL = {"flash_flood": "flash flood", "flood": "flood", "coastal_flood": "coastal flood", "storm_surge": "storm surge"}
 
 
@@ -57,6 +65,7 @@ def reload() -> None:
     _load.cache_clear()
     _marks.cache_clear()
     _multi.cache_clear()
+    _assist.cache_clear()
 
 
 def meta() -> dict:
@@ -136,6 +145,61 @@ def multiple_loss(tract) -> dict | None:
 
 def multiple_loss_county(name) -> dict | None:
     return _multi()[2].get(county_key(name)) if name else None
+
+
+@functools.lru_cache(maxsize=1)
+def _assist() -> dict:
+    """build_flood_assistance.py's store; empty without the file."""
+    if not os.path.exists(ASSIST):
+        return {}
+    with open(ASSIST, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def assistance_meta() -> dict:
+    return _assist().get("meta") or {}
+
+
+def disaster_name(info: dict) -> str:
+    """'Hurricane Harvey (2017)' for a named storm, else 'the April 2016 floods' from the incident's first day."""
+    title = " ".join(str(info.get("title") or "").split())
+    day = str(info.get("began") or info.get("declared") or "")
+    if title.upper().startswith(("HURRICANE ", "TROPICAL STORM ")):
+        return f"{title.title()} ({day[:4]})"
+    month = MONTHS[int(day[5:7]) - 1] + " " if day[5:7].isdigit() and 1 <= int(day[5:7]) <= 12 else ""
+    return f"the {month}{day[:4]} floods"
+
+
+def assistance(tract) -> dict | None:
+    """FEMA's registrations with flood damage in a 2020 census tract, by flood disaster, oldest first:
+    {"counted": [{"number", "name", "counts": {column: n}, "basis": "tract", "2010 tract" or "2010 tracts"}],
+     "none": [names], "pending": [names]}.
+    "counted" holds the disasters with registrations there. One FEMA filed on 2020 geography is read on the tract
+    itself; one filed on 2010 geography on the 2010 tracts holding at least 5% of its land, from the Census
+    relationship file, so a 2010 tract later split counts whole. "none" holds the other disasters that opened individual
+    assistance in the tract's county; "pending" those that did, but whose registrations record no flood damage yet.
+    None without the store or a tract."""
+    d = _assist()
+    if not d or not tract:
+        return None
+    t = str(tract)
+    cols = (d.get("meta") or {}).get("columns") or []
+    tracts = d.get("tracts") or {}
+    cw = (d.get("tract20_to_10") or {}).get(t) or [[t, 1.0]]
+    old = [x[0] for x in cw if x[1] >= ASSIST_MIN_SHARE] or [cw[0][0]]
+    out: dict = {"counted": [], "none": [], "pending": []}
+    for n, info in sorted((d.get("disasters") or {}).items(),
+                          key=lambda kv: (kv[1].get("began") or kv[1].get("declared") or "", kv[0])):
+        keys = old if info.get("census_year") == 2010 else [t]
+        rows = [r for r in ((tracts.get(k) or {}).get(n) for k in keys) if r]
+        c = [sum(x) for x in zip(*rows)] if rows else []
+        if c and c[0] > 0:
+            basis = "tract" if info.get("census_year") != 2010 else "2010 tract" if len(keys) == 1 else "2010 tracts"
+            out["counted"].append({"number": n, "name": disaster_name(info), "counts": dict(zip(cols, c)),
+                                   "basis": basis})
+        elif t[:5] in (info.get("counties") or []):
+            out["pending" if info.get("pending") else "none"].append(disaster_name(info))
+    return out
 
 
 def kinds(by: dict) -> str:

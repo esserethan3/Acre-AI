@@ -1835,11 +1835,13 @@ def leaking_tanks_line(r: dict) -> str | None:
     environment pass searches tanks at (lpst.py over TCEQ's LPST list, read at
     render time from location.lat, location.lon; the county named from
     parcel.county): how many releases are placed, how many are still open and
-    the nearest of each, with the dates TCEQ gives, and how many of the
-    county's releases no held site places. The list carries no position: a
-    release is placed only where its regulated-entity number matches a held
-    registered tank, permitted or waste site. A release is a case TCEQ opened,
-    not a measurement under the parcel, and a closed case is not a clean site."""
+    the nearest of each, with the dates TCEQ gives and how TCEQ obtained the
+    point, and how many of the county's releases are never measured from. The
+    list carries no position: a release is placed at the point TCEQ's own LPST
+    map gives it, or, where the map does not list it, where its regulated-entity
+    number matches a held registered tank, permitted or waste site. A release is
+    a case TCEQ opened, not a measurement under the parcel, and a closed case is
+    not a clean site."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None

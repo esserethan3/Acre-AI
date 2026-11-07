@@ -43,8 +43,8 @@ is not a clean site. Two entries need more than that:
   tank records in the held layer carry STATUS "ACTIVE" and nothing else — this
   is TCEQ's register of active tanks. The leaking-tank record (LPST) is a
   different TCEQ dataset. Until 2026-11-07 it was not held; it now is
-  (build_lpst.py, lpst.py), placed where a release's regulated-entity number
-  matches a held site, and the leaking_tanks line reads it. So the tank on this
+  (build_lpst.py, lpst.py), placed at the point TCEQ's own LPST map gives it,
+  and the leaking_tanks line reads it. So the tank on this
   line says a tank is registered there, and that line says where a release was
   reported.
 

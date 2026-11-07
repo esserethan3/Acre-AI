@@ -3611,8 +3611,15 @@ record cites by hash is on `main`.
   measured both permit lists only from points inside their own county, with #74's record: one commit, `9cbfcd27`. Its
   smoke job, tests run 3298 (id 42404474382), passed every step from 19:05 to 19:08 UTC, the golden check and Pyright
   among them. #75 merged with a merge commit, `d96a07b0`, at 19:12 UTC, and the session's branch restarted from it.
-  The push that merged it started the full job on `main`, run 3299 (id 42405079929), at 19:12 UTC; its result is
-  recorded with the next pull request.
+  The push that merged it started the full job on `main`, run 3299 (id 42405079929), at 19:12 UTC. It passed every
+  suite and Pyright (19:12 to 19:26 UTC), its ETL suite in 5 minutes (19:14 to 19:19 UTC).
+- *2026-11-07, #76:* the pull request put TCEQ's leaking petroleum storage tank releases on a `leaking_tanks` line,
+  placed by regulated-entity number through the held sites, and made the environment line's tank row say what it
+  cannot see, with #75's record: one commit, `2d552ab1`. Its smoke job, tests run 3300 (id 42408552753), passed every
+  step from 19:55 to 20:00 UTC, the golden check and Pyright among them. #76 merged with a merge commit, `59d687a6`,
+  at 20:02 UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run
+  3301 (id 42409065934), which passed every suite and Pyright (20:02 to 20:16 UTC), its ETL suite in 6 minutes (20:04
+  to 20:10 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -289,16 +289,18 @@ datasets:
   lpst_open:             {state: NOT_APPLICABLE, why: "of the releases reported, these are the cases TCEQ has not closed: 1,071 on 2026-11-07. A county with none open has no open case, which is the finding"}
   lpst_unplaced:
     state: PARTIAL
-    gap: acquisition
+    gap: source_absence
     why: >
-      TCEQ's list carries no position. A release is placed only where its regulated-entity number matches a held
-      site with one: 8,478 of the 29,866 on 2026-11-07 (551 of the 1,071 open). The other 21,388 have no match, or
-      a match more than a mile outside their own county (92), and TCEQ's tank layer itself gives no position for
-      4,383 of its 19,405 registered facilities. The unplaced are counted in their county and never measured from.
+      TCEQ's list carries no position. TCEQ's own LPST map (gisweb.tceq.texas.gov, Public/LPST) gives a point for
+      29,851 of the 29,866 releases on 2026-11-07, keyed by the LPST id, 22,790 of them by address matching to a house
+      number; it lists ids through 122247, and 14 of the 15 the list adds after that are placed by RN at their
+      registered tank facility. 507 are counted in their county and never measured from: 318 lie more than a mile
+      outside their own county, 188 more than a mile from the site's registered tank facility (two TCEQ points for one
+      site, and nothing says which is right), and one has no point. 29,359 are placed, 1,060 of the 1,071 open.
     next: >
-      Place the rest from a TCEQ source that positions a regulated entity by its RN. The Central Registry files on
-      the portal carry addresses and no coordinates, and the tank layer's own latitude and longitude are 0 where its
-      geometry is; ask TCEQ, through the request queue, for the RN locations its Central Registry holds.
+      Re-read the map on each refresh, which places the newest cases once TCEQ adds them. A surveyed or GPS position
+      for each case is held by neither the map, whose points are mostly address matches collected before 2000, nor
+      the Central Registry files on the portal, which carry addresses and no coordinates.
   sso_reported:          {state: NOT_APPLICABLE, why: "a sanitary sewer overflow is reported where one happened; 39 counties reported none, which is the finding"}
   sso_capacity_related:  {state: NOT_APPLICABLE, why: "of the overflows reported, these are the ones TCEQ attributes to capacity"}
   gw_contamination:      {state: NOT_APPLICABLE, why: "a contamination case exists where one was opened; 25 counties have none on TCEQ's list"}

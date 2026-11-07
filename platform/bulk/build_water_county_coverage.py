@@ -94,7 +94,8 @@ DATASETS = (   # key, label, store file, how the county is found
      "county field"),
     ("lpst_releases", "TCEQ leaking petroleum storage tank releases reported", "lpst_sites.json", "county field"),
     ("lpst_open", "of those, still open", "lpst_sites.json", "county field"),
-    ("lpst_unplaced", "of those, at sites no held layer places", "lpst_sites.json", "county field"),
+    ("lpst_unplaced", "of those, never measured from (no point, or one over a mile out)", "lpst_sites.json",
+     "county field"),
     # RESEARCHED VERSUS FOUND. Every county has the full weekly record, so the
     # first column is a 254 that means only "the record was read". The second is
     # the finding: counties that have actually spent a quarter of the last
@@ -657,13 +658,15 @@ def count(cs: Counties) -> tuple[dict, dict]:
         if p.get("off_county_mi") is not None and p["off_county_mi"] > 1.0:
             add("wq_general_unplaced", n)
     # TCEQ's leaking petroleum storage tank list, by the county each release's record names: the open releases, and
-    # those no held site places (no RN match, or a match more than a mile outside the county), which no line measures.
+    # those no line measures from (no point on TCEQ's map or at a held site, or one more than a mile outside the county
+    # or from the site's registered tank facility).
     for r in (_load("lpst_sites.json") or {}).get("releases", []):
         n = cs.named(r.get("county"))
         add("lpst_releases", n)
         if r.get("open"):
             add("lpst_open", n)
-        if r.get("off_county_mi") is None or r["off_county_mi"] > 1.0:
+        if (r.get("off_county_mi") is None or r["off_county_mi"] > 1.0
+                or (r.get("tank_apart_m") is not None and r["tank_apart_m"] > 1609.344)):
             add("lpst_unplaced", n)
     d = _load("drought_history.json")
     for row in ((d or {}).get("counties") or {}).values():

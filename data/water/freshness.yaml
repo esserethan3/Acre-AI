@@ -866,9 +866,11 @@ stores:
     recheck_days: 30
     builder: "python3 platform/bulk/build_lpst.py"
     note: >-
-      The list carries no position: the builder places a release through the held sites with the same
-      regulated-entity number (data/facilities/tceq_sites.geojson, wq_general_permits.json, wq_permits.json), so
-      rebuild it after any of those moves, as well as on its own recheck.
+      The list carries no position: the builder places a release at the point TCEQ's own LPST map layer
+      (gisweb.tceq.texas.gov, Public/LPST) gives it, read in the same run, and a release the map does not list
+      through the held sites with the same regulated-entity number (data/facilities/tceq_sites.geojson,
+      wq_general_permits.json, wq_permits.json), which also check the map's points. Rebuild it after any of those
+      moves, as well as on its own recheck.
   gw_contamination.json:
     source: TCEQ groundwater contamination viewer
     source_cadence: "the Groundwater Protection Committee reports annually"

@@ -975,6 +975,65 @@ counties have a digital map. It is counted in the county coverage by each panel'
 **Not done.** The preliminary and pending flood hazard zones themselves (`Prelim_NFHL` layer 21, `Pending_NFHL` layer
 34), which would say what a new map proposes at the parcel, are not read.
 
+## FEMA base flood elevations — the lines and cross-sections near the parcel (added 2026-11-07)
+
+`build_flood_elevations.py` reads two layers of FEMA's National Flood Hazard Layer (`hazards.fema.gov`,
+`public/NFHL/MapServer`) for Texas maps into `data/water/flood_elevations.json.gz`:
+- **Layer 16, the base flood elevation lines.** 78,330 lines on 122 maps, each with the elevation FEMA prints for the
+  1%-annual-chance flood's water surface where the line crosses the floodplain: 5 to 6,353 ft, all on NAVD 88, all in
+  feet but six in U.S. survey feet, which are kept so.
+- **Layer 14, the cross-sections.** 57,854 cross-sections of the flood studies on 119 maps, 36,324 of them lettered on
+  the map, each with its stream, letter, station and FEMA's regulatory water surface elevation. 57,381 carry an
+  elevation. 26 on the City of El Paso's 2006 map are on NGVD 29 and are said so: the two datums differ by a foot or
+  more in places, and no conversion is made.
+
+**Set aside.** 333 lines and 76 cross-sections filed under Henderson County's map (48213C) lie on the Ohio River and
+Harmon Creek, by East Liverpool, Ohio: no vertex is in a Texas county or within 1 km of one. They are listed in meta and
+not kept. A cross-section across the Red River or the Sabine reaches the far bank, has vertices in Texas, and is kept.
+
+**Values that cannot be FEMA's meaning.** FEMA's -8888 and -9999 placeholders mean no value (337 cross-sections), and so
+does 0: no Texas flood surface sits at zero, and the 84 that read 0 are all lettered cross-sections on Hunt County's map.
+52 more elevations are set aside and listed, each with its reason:
+- 25 where the cross-section's length unit is miles: its station is in miles, and its elevation's unit is unstated;
+- 12 where elevation and station are equal, one field copied into the other: on Escondido Creek and a tributary in
+  Bexar County (elevations of 2,639 to 2,647 ft beside a creek at 570 to 620 ft), and on two Tarrant County streams
+  (stations of 585.1 and 595.4 ft at the head of a stream whose next station is 4,171.6 ft);
+- one above Texas's highest ground: 52,518 ft on Sloan Creek in Collin County, whose other 48 cross-sections read
+  524.57 to 628.22 ft;
+- 14 where the two FEMA layers disagree: the cross-section's water surface lies more than 100 ft from every base flood
+  elevation line of its own map within 300 m of its middle, where the stream runs, which no 300 m of Texas stream
+  falls. Leon Creek's 2.0 ft beside lines at 950 to 956 ft is one; Kerr County's Elm Creek at 156.8 ft beside lines at
+  1,650 to 1,674 ft, a misplaced decimal, another. Each is listed with the lines' elevations. 31,127 cross-sections have
+  a line of their map so near and are checked; the other 26,268 are not.
+
+Nothing subtler is judged. A check of each elevation against its neighbours on the same stream was tried and refused:
+on Escondido's tributary four wrong values agree with one another and outvote the one right one, and long creeks such
+as Leon Creek rise 500 ft along a single map. A value FEMA publishes otherwise is kept as FEMA's.
+
+**What it is not.** A base flood elevation is the flood's water surface where FEMA draws the line or the cross-section.
+Between them a surveyor reads it along the stream from FEMA's Flood Insurance Study profile. It is not the ground's
+height, and the line makes no comparison with any ground: only an elevation certificate puts a structure's floor beside
+it. Zones FEMA maps with one elevation for the whole zone (lakes, much of the coast, AH and AO zones) carry it on the
+flood zone, which this does not read, so the line's silence does not mean there is no base flood elevation.
+
+**The line.** The `flood_elevations` line works from the parcel's reach: 1 km of the centroid, or half the diagonal of a
+square of its gross acreage, as on the coastal barrier line.
+- It counts the base flood elevation lines within reach, gives their range in each unit and datum, and names the
+  nearest, with its distance and elevation.
+- With none in reach, it names the nearest within a mile.
+- It names the nearest cross-section carrying a regulatory water surface elevation, with its stream, letter, station,
+  elevation, datum and distance: within reach, or, where no line lies in reach, within a mile.
+- It is silent with neither within a mile.
+
+Beside Onion Creek in south Austin it reads: "3 base flood elevation lines within 1.0 km of the centroid, the parcel's
+reach, from 515 to 521 ft (NAVD 88), the nearest 242 m away at 521 ft; the nearest cross-section with a regulatory
+water surface elevation, on Onion Creek (an unlettered cross-section, station 74,752 ft), 53 m away: 520.5 ft (NAVD 88)".
+
+The line sits beside the flood zones line: in the portal's development section, in the memo's Flood block and its
+soils, ground and hazards section, in the lead export and in the map popup. The store is declared in `freshness.yaml`
+(rechecked every 90 days) and in the gap inventory as a MEASURE (135 counties hold a line or a cross-section with an
+elevation), and counted in the county coverage by each line's first vertex. No score reads it.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

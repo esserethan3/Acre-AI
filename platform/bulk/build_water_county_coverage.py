@@ -149,6 +149,10 @@ DATASETS = (   # key, label, store file, how the county is found
     # counts for its map's county only; the preliminary and pending maps beside them are not counted here.
     ("flood_map_status", "FEMA digital FIRM panels in effect (NFHL), by the county of each panel's map",
      "flood_map_status.json", "county field (the map's county)"),
+    # FEMA's base flood elevation lines and its cross-sections with a regulatory water surface elevation (the NFHL's
+    # layers 16 and 14), by the county holding each line's first vertex.
+    ("flood_elevations", "FEMA base flood elevation lines and cross-sections with a water surface (NFHL)",
+     "flood_elevations.json.gz", "point (each line's first vertex)"),
     # Structures with repeated NFIP flood claims (FEMA's multiple-loss file), by the county code FEMA files each under.
     ("nfip_multiple_loss", "FEMA NFIP structures with repeated flood claims (multiple-loss file)", "nfip_multiple_loss.json",
      "county code"),
@@ -686,6 +690,12 @@ def count(cs: Counties) -> tuple[dict, dict]:
         di = (d.get("panel_columns") or []).index("dfirm")
         for p in d.get("panels") or []:
             add("flood_map_status", cs.named((mc.get(p["p"][di]) or {}).get("county")), 1)
+    d = _load("flood_elevations.json.gz")
+    if d:
+        wi = (d.get("xs_columns") or []).index("wsel")
+        for row in (d.get("bfes") or []) + [x for x in d.get("xss") or [] if x["p"][wi] is not None]:
+            q = row["lines"][0][0]
+            add("flood_elevations", cs.at(q[1], q[0]), 1)
     d = _load("nfip_multiple_loss.json")
     for f, row in ((d or {}).get("counties") or {}).items():
         add("nfip_multiple_loss", cs.by_code.get(str(f)[-3:]), row[0])

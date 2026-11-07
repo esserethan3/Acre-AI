@@ -12,13 +12,27 @@ Texas gauge's record (722 on 2026-09-15; about 455 carry defined flood
 categories) and writes one compact record per gauge, caching the raw
 answers so a re-run reads nothing twice.
 
+Impact statements (added 2026-11-07). Each gauge's record also carries
+the forecast office's impact statements: what floods near the gauge at a
+stage, in the office's own words ("Minor overbank flooding of pasture
+land and oil fields will occur..."). 387 of the 724 Texas gauges carry
+them on 2026-11-07, 2,305 statements in all. They are kept with their
+stage, sorted by stage, whitespace collapsed and nothing else changed; a
+statement with the missing sentinel for its stage, or no text, is
+dropped. They name roads, subdivisions, parks and landmarks; a scan of
+all 2,305 found no house number and no one named as a person.
+
+The network rule (netrule.py). A reset, a timeout, a 429 or a server
+error is tried three more times; a 403 or 407 is a refusal, raised at
+once, never retried, and it stops the build with nothing written.
+
 What it is not. A flood category is the stage at which the forecast
 office expects impacts near the gauge, not a finding about any parcel; a
 record crest is one day at one gauge. The gauge site line (sitelines.py)
 adds the categories beside the nearest USGS gauge's record only when that
 gauge is the same station (joined on the USGS site number), and says so.
 
-Sources (read 2026-09-15):
+Sources (read 2026-09-15; re-read 2026-11-07):
   https://api.water.noaa.gov/nwps/v1/gauges            (the national list; the state filter is applied locally)
   https://api.water.noaa.gov/nwps/v1/gauges/{lid}      (one gauge's record)
 
@@ -35,7 +49,10 @@ import sys
 import time
 import urllib.request
 
-VERSION = "floodstages-1"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from netrule import Refused, retry  # noqa: E402  (round 6's network rule: a 403 or 407 is never retried)
+
+VERSION = "floodstages-2"                       # -2 (2026-11-07): the impact statements are kept
 UA = "Mozilla/5.0 (ACRE AI; flood stages)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "flood_stages.json")
@@ -46,29 +63,36 @@ STATE = "TX"
 MISSING = -9999
 CATEGORIES = ("action", "minor", "moderate", "major")
 CRESTS_KEPT = 3
+RETRY_PAUSE = 2.0                               # seconds before the first retry, doubled each time (netrule.retry)
 
 
 def _get(url: str) -> dict:
+    """One GET of a gauge answer, whole: a body short of its stated length is a dropped request (OSError), and one that
+    does not parse is a cut-off answer (ValueError), each tried again under the rule."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as resp:
-        return json.loads(resp.read().decode("utf-8", "replace"))
+        body = resp.read()
+        length = resp.headers.get("Content-Length")
+    if length is not None and len(body) != int(length):
+        raise OSError(f"{len(body):,} of {int(length):,} bytes")
+    return json.loads(body.decode("utf-8", "replace"))
 
 
 def _cached(path: str, url: str, do_download: bool, pause: float = 0.0) -> dict | None:
+    """The cached answer, else one read under the network rule. A refusal (netrule.Refused) is raised, never retried,
+    and stops the build; a read that still fails after three retries is reported and counted unread."""
     if os.path.exists(path) and os.path.getsize(path) > 0:
         with open(path, encoding="utf-8") as fh:
             return json.load(fh)
     if not do_download:
         return None
-    for attempt in range(4):
-        try:
-            d = _get(url)
-            break
-        except (OSError, ValueError) as exc:
-            if attempt == 3:
-                print(f"  {url}: failed ({exc})", file=sys.stderr)
-                return None
-            time.sleep(2.0 * (attempt + 1))
+    try:
+        d = retry(lambda: _get(url), url, pause=RETRY_PAUSE)
+    except Refused:
+        raise
+    except RuntimeError as exc:
+        print(f"  {url}: failed ({exc})", file=sys.stderr)
+        return None
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".part", "w", encoding="utf-8") as fh:
         json.dump(d, fh)
@@ -112,6 +136,9 @@ def normalize(d: dict) -> dict | None:
             e["preliminary"] = True
         crests.append(e)
     crests.sort(key=lambda e: (-e["stage_ft"], e["date"]))
+    impacts = sorted({(st, text) for st, text in ((_num(i.get("stage")), " ".join(str(i.get("statement") or "").split()))
+                                                  for i in (flood.get("impacts") or []) if isinstance(i, dict))
+                      if st is not None and text})
     svc = d.get("inService")
     in_service = bool(svc.get("enabled", True)) if isinstance(svc, dict) else (True if svc is None else bool(svc))
     rec = {"lid": str(d.get("lid") or "").strip(), "name": str(d.get("name") or "").strip(),
@@ -126,6 +153,8 @@ def normalize(d: dict) -> dict | None:
         rec["categories"] = cats
     if crests:
         rec["crests"] = crests[:CRESTS_KEPT]
+    if impacts:
+        rec["impacts"] = [{"stage_ft": st, "statement": text} for st, text in impacts]   # the office's words, by stage
     return rec
 
 
@@ -148,7 +177,10 @@ def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = 
             "listed": len(lids), "read": len(recs), "unread": missing,
             "with_usgs_site": sum(1 for r in recs if r.get("usgs")), "with_categories": sum(1 for r in recs if r.get("categories")),
             "with_crests": sum(1 for r in recs if r.get("crests")), "in_service": sum(1 for r in recs if r["in_service"]),
-            "note": "a flood category is the stage at which the forecast office expects impacts near the gauge, not a finding about any parcel; the missing sentinel -9999 is dropped"}
+            "with_impacts": sum(1 for r in recs if r.get("impacts")), "impact_statements": sum(len(r.get("impacts") or []) for r in recs),
+            "note": "a flood category is the stage at which the forecast office expects impacts near the gauge, not a finding about any parcel; "
+                    "an impact statement is the office's own description of what floods near the gauge at that stage, kept in its words "
+                    "with only whitespace collapsed; the missing sentinel -9999 is dropped"}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump({"meta": meta, "gauges": recs}, fh, separators=(",", ":"))
@@ -157,13 +189,14 @@ def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = 
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--no-download", action="store_true")
     ap.add_argument("--pause", type=float, default=0.3, help="seconds between gauge reads")
     a = ap.parse_args(argv)
     m = build(do_download=not a.no_download, pause=a.pause)
     print(f"{m['read']} Texas NWS gauges ({m['with_categories']} with flood categories, {m['with_usgs_site']} at USGS sites, "
-          f"{m['with_crests']} with crests; {m['unread']} unread) → {OUT_PATH}")
+          f"{m['with_crests']} with crests, {m['with_impacts']} with {m['impact_statements']:,} impact statements; "
+          f"{m['unread']} unread) → {OUT_PATH}")
     return 0
 
 

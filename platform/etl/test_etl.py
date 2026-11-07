@@ -10776,23 +10776,44 @@ _frec = _bfs.normalize({"lid": "AAIT2", "usgsId": "08114000", "name": "Williamso
                         "flood": {"stageUnits": "ft", "categories": {"major": {"stage": 18, "flow": -9999}, "moderate": {"stage": 14, "flow": -9999}, "minor": {"stage": 13, "flow": -9999}, "action": {"stage": -9999, "flow": -9999}},
                                   "crests": {"historic": [{"occurredTime": "2015-10-30T16:12:00Z", "stage": 16.1, "flow": 11293, "preliminary": "O"},
                                                           {"occurredTime": "2019-05-04T03:10:00Z", "stage": 14.94, "flow": 8402, "preliminary": "O"},
-                                                          {"occurredTime": "0001-01-01T00:00:00Z", "stage": 99}]}}})
+                                                          {"occurredTime": "0001-01-01T00:00:00Z", "stage": 99}]},
+                                  "impacts": [{"stage": 16, "statement": "Water  covers the\nlow road. "}, {"stage": 13, "statement": "Minor flooding of the banks."},
+                                              {"stage": 11, "statement": "Water reaches the crossing."}, {"stage": -9999, "statement": "No stage."},
+                                              {"stage": 12, "statement": "  "}, {"stage": 13, "statement": "Minor flooding of the banks."}]}})
 check(_frec["usgs"] == "08114000" and _frec["categories"] == {"minor": {"stage_ft": 13.0}, "moderate": {"stage_ft": 14.0}, "major": {"stage_ft": 18.0}}
       and _frec["crests"][0] == {"stage_ft": 16.1, "date": "2015-10-30", "flow_cfs": 11293.0} and len(_frec["crests"]) == 2 and _frec["in_service"] is True and "fim" not in _frec,
       f"the API record normalizes: -9999 dropped, the undated crest dropped, crests by stage, the service flag read from its object: {_frec}")
+check(_frec["impacts"] == [{"stage_ft": 11.0, "statement": "Water reaches the crossing."}, {"stage_ft": 13.0, "statement": "Minor flooding of the banks."},
+                           {"stage_ft": 16.0, "statement": "Water covers the low road."}],
+      f"the impact statements are kept by stage in the office's words, whitespace collapsed; the -9999 stage, the blank statement and the repeat are dropped: {_frec['impacts']}")
 check(_bfs.normalize({"lid": "X", "latitude": None, "longitude": -97.0}) is None, "a record without a location is dropped")
 _fstmp = _tffs.mkdtemp()
 with open(os.path.join(_fstmp, "flood_stages.json"), "w", encoding="utf-8") as fh:
     _jfs.dump({"meta": {"retrieved": "2026-09-16", "read": 1}, "gauges": [_frec, {"lid": "NOUSGS", "name": "x", "lat": 1.0, "lon": 1.0, "in_service": False, "stage_unit": "ft", "categories": {"minor": {"stage_ft": 5.0}}}]}, fh)
 _fs_path = _fs.PATH; _fs.PATH = os.path.join(_fstmp, "flood_stages.json"); _fs.reload()
-check(_fs.describe(_fs.for_usgs("08114000")) == "NWS flood stages minor 13, moderate 14, major 18 ft; record crest 16.1 ft on 2015-10-30"
+_FSD = ("NWS flood stages minor 13, moderate 14, major 18 ft; record crest 16.1 ft on 2015-10-30; 3 NWS impact statements from 11 to 16 ft, "
+        "the lowest at or above minor flood stage, at 13 ft: “Minor flooding of the banks.”")
+check(_fs.describe(_fs.for_usgs("08114000")) == _FSD
       and _fs.for_usgs("00000000") is None and _fs.for_usgs(None) is None and _fs.describe(None) is None
       and _fs.describe(_fs._load()["by_lid"]["NOUSGS"]) == "NWS flood stages minor 5 ft; gauge listed out of service",
-      "the record is found by USGS site number and described in order; out of service is said; no record is None")
+      "the record is found by USGS site number and described in order, the first statement at or above minor flood stage "
+      "quoted; out of service is said; no record is None")
+_fsi = lambda cats, *imps: {"stage_unit": "ft", "categories": {k: {"stage_ft": v} for k, v in cats.items()},
+                            "impacts": [{"stage_ft": a, "statement": b} for a, b in imps]}
+check(_fs.impacts(_fsi({"minor": 13.0}, (13.0, "A."))) == "1 NWS impact statement at 13 ft, the minor flood stage: “A.”"
+      and _fs.impacts(_fsi({"minor": 13.0}, (14.5, "B."))) == "1 NWS impact statement at 14.5 ft, above minor flood stage: “B.”"
+      and _fs.impacts(_fsi({"minor": 13.0}, (9.0, "C."))) == "1 NWS impact statement at 9 ft, below minor flood stage"
+      and _fs.impacts(_fsi({"minor": 40.0}, (22.0, "D."), (30.0, "E."))) == "2 NWS impact statements from 22 to 30 ft, all below minor flood stage"
+      and _fs.impacts(_fsi({"action": 2012.3}, (2009.7, "F."), (2024.0, "G."))) == "2 NWS impact statements from 2009.7 to 2024 ft"
+      and _fs.first_flooding(_fsi({"action": 2012.3}, (2024.0, "G."))) is None and _fs.first_flooding(None) is None
+      and _fs.impacts(_fsi({"minor": 13.0})) is None and _fs.impacts(None) is None,
+      "  one statement says where it stands against minor flood stage; none at or above it, or no minor stage, is the count "
+      "and span alone, nothing quoted")
 if os.path.exists(_gpath):
     _gg.PATH = _gpath; _gg.reload()
     _gf1 = _slg.LINES["gauge"]({"location.lat": 29.59, "location.lon": -95.75})
-    check("; NWS flood stages minor 13, moderate 14, major 18 ft; record crest 16.1 ft on 2015-10-30 (NWS National Water Prediction Service, read 2026-09-16) — impact stages the forecast office set for that gauge, in gauge-datum feet, not a finding about this parcel" in _gf1
+    check(f"; {_FSD} (NWS National Water Prediction Service, read 2026-09-16) — impact stages the forecast office set for that gauge, in gauge-datum feet, "
+          "and the office's words for what floods near it, not a finding about this parcel" in _gf1
           and _gf1.startswith("nearest USGS stream gauge 08114000 Brazos Rv at Richmond, TX"), f"the gauge line appends the same station's NWS categories after its own record: {_gf1}")
     _gf2 = _slg.LINES["gauge"]({"location.lat": 29.601, "location.lon": -95.70})
     check("NWS flood stages" not in _gf2 and "08999999" in _gf2, "a gauge with no NWS record gets no clause, and no other gauge's is borrowed")
@@ -10802,6 +10823,77 @@ if os.path.exists(_fs_path):
     _fsm = _fs.meta()
     check(_fsm.get("read", 0) >= 600 and _fsm.get("with_categories", 0) >= 300 and (_fs.for_usgs("08158930") or {}).get("lid") == "AAIT2",
           f"the committed store carries the Texas gauges and finds Williamson Creek at Manchaca Road by its USGS number: {_fsm}")
+    # The impact statements as the office wrote them: by stage, no -9999 stage, no blank or untrimmed text, and no house
+    # number before a street name (a scan of all 2,305 on 2026-11-07 found none; a refresh that brings one stops here).
+    _fsall = [i for g in _fs._load()["by_lid"].values() for i in (g.get("impacts") or [])]
+    import re as _refs                                                  # noqa: E402
+    _fsaddr = _refs.compile(r"\b\d{1,6}\s+(?:[NSEW]\.?\s+)?[A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?\s+(?:St|Street|Rd|Road|Dr|Drive|Ln|Lane|Ave|Avenue|Blvd|Ct|Court|Cir|Circle|Way|Trl|Trail|Pl|Place)\b")
+    check(_fsm.get("with_impacts", 0) >= 300 and _fsm.get("impact_statements") == len(_fsall) >= 2000
+          and all([i["stage_ft"] for i in (g.get("impacts") or [])] == sorted(i["stage_ft"] for i in (g.get("impacts") or [])) for g in _fs._load()["by_lid"].values())
+          and all(i["stage_ft"] > -9999 and i["statement"] == " ".join(i["statement"].split()) != "" for i in _fsall)
+          and not [i["statement"] for i in _fsall if _fsaddr.search(i["statement"])],
+          f"the committed store's {len(_fsall):,} impact statements are by stage, trimmed and whole, and none gives a house number")
+
+# The builder reads under the network rule (netrule.py): a 403 or 407 is raised at once, never retried, and stops the build.
+import urllib.error as _uefs                                            # noqa: E402
+
+
+class _FsResp:
+    def __init__(self, body: bytes, length=None):
+        self.body, self.headers = body, {"Content-Length": str(len(body) if length is None else length)}
+
+    def read(self):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _fsstub(answers):
+    calls = []
+
+    def _open(req, timeout=None):
+        calls.append(req.full_url)
+        a = answers[min(len(calls), len(answers)) - 1]
+        if isinstance(a, BaseException):
+            raise a
+        return a
+    return _open, calls
+
+
+_fsopen0, _fspause0, _fsraw = _bfs.urllib.request.urlopen, _bfs.RETRY_PAUSE, _tffs.mkdtemp()
+_bfs.RETRY_PAUSE = 0
+try:
+    _bfs.urllib.request.urlopen, _fscalls = _fsstub([_uefs.HTTPError("https://x", 403, "Forbidden", {}, None)])
+    try:
+        _bfs._cached(os.path.join(_fsraw, "A.json"), "https://x/A", True)
+        _fsr = ""
+    except _bfs.Refused as e:
+        _fsr = str(e)
+    check("403" in _fsr and len(_fscalls) == 1 and not os.path.exists(os.path.join(_fsraw, "A.json")),
+          f"a 403 is a refusal: raised at once, never retried, nothing cached ({len(_fscalls)} call)")
+    _bfs.urllib.request.urlopen, _fscalls = _fsstub([_uefs.HTTPError("https://x", 503, "Service Unavailable", {}, None),
+                                                     _FsResp(b'{"lid": "B"}', 99), _FsResp(b'{"lid": "B"}')])
+    _fsb = _bfs._cached(os.path.join(_fsraw, "B.json"), "https://x/B", True)
+    check(_fsb == {"lid": "B"} and len(_fscalls) == 3 and _bfs._cached(os.path.join(_fsraw, "B.json"), "https://x/B", True) == {"lid": "B"}
+          and len(_fscalls) == 3,
+          f"a server error and a body short of its stated length are tried again; the answer is cached and not read twice ({len(_fscalls)} calls)")
+    _bfs.urllib.request.urlopen, _fscalls = _fsstub([_uefs.HTTPError("https://x", 503, "Service Unavailable", {}, None)] * 5)
+    check(_bfs._cached(os.path.join(_fsraw, "C.json"), "https://x/C", True) is None and len(_fscalls) == 4,
+          f"  a gauge still failing after three retries is reported and counted unread ({len(_fscalls)} calls)")
+    _bfs.urllib.request.urlopen, _fscalls = _fsstub([_uefs.HTTPError("https://x", 407, "Proxy Authentication Required", {}, None)])
+    try:
+        _bfs.build(out_path=os.path.join(_fsraw, "out.json"), raw_dir=os.path.join(_fsraw, "raw"), do_download=True, pause=0)
+        _fsr = ""
+    except _bfs.Refused as e:
+        _fsr = str(e)
+    check("407" in _fsr and len(_fscalls) == 1 and not os.path.exists(os.path.join(_fsraw, "out.json")),
+          f"  a 407 on the gauge list stops the build with nothing written ({len(_fscalls)} call)")
+finally:
+    _bfs.urllib.request.urlopen, _bfs.RETRY_PAUSE = _fsopen0, _fspause0
 
 # ---------------------------------------------------------------- disposal wells: RRC's mapped points, said by API number and distance
 print("disposal.nearby / disposal-wells line")

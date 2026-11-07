@@ -226,8 +226,8 @@ stores:
     recheck_days: 90
     builder: "python3 platform/bulk/build_drought_history.py"
   flood_stages.json:
-    source: NWS flood categories for Texas gauges
-    source_cadence: "changed when a gauge's categories are revised, not on a schedule"
+    source: NWS flood categories, crests and impact statements for Texas gauges
+    source_cadence: "changed when a gauge's categories or impact statements are revised, or a crest is added, not on a schedule"
     basis: observed
     recheck_days: 180
     builder: "python3 platform/bulk/build_floodstages.py"

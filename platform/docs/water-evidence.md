@@ -337,21 +337,53 @@ streams line names that) and is already appropriated to the rights TCEQ
 lists; not water available to this parcel, and not a right to divert".
 No score reads it.
 
-### NWS flood categories and crests on the gauge line
+### NWS flood categories, crests and impact statements on the gauge line
 
 `build_floodstages.py` reads the National Water Prediction Service's gauge
-list, keeps the Texas gauges (722 on 2026-09-15) and reads each gauge's
-record: the USGS site number where the gauge is a USGS station, the
-forecast office's flood categories (action, minor, moderate and major
-stages in feet; about 455 gauges carry them), the historic crests on
-record and the service status, into `data/water/flood_stages.json`.
-`floodstages.py` joins them by USGS site number at render time, and the
-gauge line appends "NWS flood stages minor 13, moderate 14, major 18 ft;
-record crest 16.1 ft on 2015-10-30 (NWPS) — impact stages the forecast
-office set for that gauge, not a finding about this parcel" only when the
-nearest USGS gauge is the same station. A gauge without an NWS record, or
-an NWS gauge that is not a USGS station, adds nothing; nothing is inferred
-from a different gauge nearby. Stages are gauge datum feet, not elevations.
+list, keeps the Texas gauges (722 on 2026-09-15, 724 on 2026-11-07) and
+reads each gauge's record: the USGS site number where the gauge is a USGS
+station, the forecast office's flood categories (action, minor, moderate
+and major stages in feet; 475 gauges carry them), the historic crests on
+record, the service status and, since 2026-11-07, the office's impact
+statements, into `data/water/flood_stages.json`. `floodstages.py` joins
+them by USGS site number at render time, and the gauge line appends them
+only when the nearest USGS gauge is the same station. A gauge without an
+NWS record, or an NWS gauge that is not a USGS station, adds nothing;
+nothing is inferred from a different gauge nearby. Stages are gauge datum
+feet, not elevations.
+
+**Impact statements (2026-11-07).** An impact statement is the forecast
+office's own description of what floods near the gauge at a stage: 387
+of the 724 gauges carry them, 2,305 in all (median 5 a gauge, up to 25),
+mostly 100 to 300 characters. They are kept by stage, in the office's
+words with only whitespace collapsed; a statement whose stage is the
+missing sentinel, or with no text, is dropped. The line gives how many
+there are and the stages they span, and quotes one: the lowest at or
+above the gauge's minor flood stage, where the office's own categories
+say flooding begins. With no minor stage (a lake gauge whose statements
+mark its spillway and dam) or every statement below it, only the count
+and span are said. Beside Hubbard Creek below Albany it reads "NWS flood
+stages action 32, minor 35, moderate 38, major 43 ft; record crest 41.41
+ft on 1978-08-04; 5 NWS impact statements from 32 to 41 ft, the lowest at
+or above minor flood stage, at 35 ft: “Flooding of pastures and oil field
+areas will occur. Secondary roads and low water crossings will be flooded
+and impassible.” (NWS National Water Prediction Service, read 2026-11-07)
+— impact stages the forecast office set for that gauge, in gauge-datum
+feet, and the office's words for what floods near it, not a finding about
+this parcel". Of the 793 USGS gauges the line can name, 468 are NWS
+gauges, 308 of those carry statements and 295 one the line quotes. The
+statements name roads, subdivisions, parks and landmarks; a
+scan of all 2,305 found no house number and no one named as a person,
+and the suite checks the store for a house number before a street name on
+every run.
+
+**The network rule.** The builder reads under `netrule.py`: a reset, a
+timeout, a 429 or a server error is tried three more times, a body short
+of its stated length is a dropped request, and a 403 or 407 is a refusal,
+raised at once, never retried, which stops the build with nothing written.
+Before 2026-11-07 it retried any failure, a refusal included. A gauge still
+failing after three retries is reported and counted unread in the store's
+meta (none on 2026-11-07).
 
 
 ### What a normal and a dry year look like there

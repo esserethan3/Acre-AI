@@ -2320,11 +2320,13 @@ def gauge_line(r: dict) -> str | None:
     whose = f"which may not be the parcel's stream ({near} is the nearest mapped reach)" if _named(near) else "which may not be the parcel's stream (the streams line names that)"
     out = (head + body + f" (USGS Water Data, read {vint}) — the river's measured flow at the gauge, {whose} "
            "and is already appropriated to the rights TCEQ lists; not water available to this parcel, and not a right to divert")
-    nws = floodstages.describe(floodstages.for_usgs(g.get("no")))
+    rec = floodstages.for_usgs(g.get("no"))
+    nws = floodstages.describe(rec)
     if nws:
         fv = floodstages.meta().get("retrieved") or "undated"
+        words = ", and the office's words for what floods near it" if floodstages.first_flooding(rec) else ""
         out += (f"; {nws} (NWS National Water Prediction Service, read {fv}) — impact stages the forecast office set for that gauge, "
-                "in gauge-datum feet, not a finding about this parcel")
+                f"in gauge-datum feet{words}, not a finding about this parcel")
     return out
 
 

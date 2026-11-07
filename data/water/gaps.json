@@ -891,7 +891,7 @@
    "label": "NWS flood-stage gauges",
    "store": "flood_stages.json",
    "counties": 195,
-   "records": 721,
+   "records": 722,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "NWS publishes stages only where it forecasts a stage",
@@ -1143,7 +1143,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "nfip_multiple_loss",

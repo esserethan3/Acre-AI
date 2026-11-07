@@ -1630,12 +1630,12 @@
    "version":""
   },
   {
-   "age_days":52,
+   "age_days":0,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_floodstages.py",
-   "bytes":281532,
+   "bytes":733559,
    "derived":false,
    "failures":{},
    "note":"",
@@ -1643,14 +1643,14 @@
    "present":true,
    "published":"",
    "recheck_days":180,
-   "refreshed":"2026-09-16",
-   "retrieved":"2026-09-16",
-   "source":"NWS flood categories for Texas gauges",
-   "source_cadence":"changed when a gauge's categories are revised, not on a schedule",
+   "refreshed":"2026-11-07",
+   "retrieved":"2026-11-07",
+   "source":"NWS flood categories, crests and impact statements for Texas gauges",
+   "source_cadence":"changed when a gauge's categories or impact statements are revised, or a crest is added, not on a schedule",
    "status":"FRESH",
    "store":"flood_stages.json",
    "superseded_by":"",
-   "version":"floodstages-1"
+   "version":"floodstages-2"
   },
   {
    "age_days":1,
@@ -1819,7 +1819,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":202694,
+   "bytes":202697,
    "derived":false,
    "failures":{},
    "note":"",

@@ -3786,7 +3786,9 @@ check("a mapped 2,583 sq ft building footprint" in _nb.get("notes", "") and "(2 
 
 print()
 print("NFIP claims")
-_sl._NFIP = {"48201311000": [240, 98, 12400000.0, 146], "48453001100": [3, 0, 41000.0, 0]}
+_sl._NFIP = {"tracts": {"48201311000": [240, 98, 12400000.0, 146], "48453001100": [3, 0, 41000.0, 0],
+                        "48167726100": [6471, 900, 73600000.0, 0], "48167721500": [2216, 0, 30000.0, 0]},
+             "tract20_to_10only": {"48167726101": [["48167726100", 1.0]], "48167726109": [["48167726100", 0.02]]}}
 _nc = _sl.nfip_clause({"parcel.tract_geoid": "48201311000"})
 check(_nc == "NFIP claims in this census tract since 1978: 240 (98 since 2015, 61% outside the mapped SFHA), $12.4M paid — OpenFEMA; "
       "a tract count over the programme's history, not this parcel's", "the tract's claim history reads as a tract fact: " + _nc)
@@ -3799,7 +3801,28 @@ check(_fzn is not None and _fzn.endswith("· NFIP claims in this census tract si
 check(_sl.floodzones_line({"parcel.tract_geoid": "48201311000"}).startswith("NFIP claims in this census tract")
       and _sl.floodzones_line({}) is None and "parcel.tract_geoid" in _sl.SITE_FIELDS,
       "with no flood zones pass the row is the claims alone; the tract travels with the site document")
+_sl._NFIP["tract20_to_10only"]["48201311000"] = [["48167721500", 0.08], ["48167726100", 0.06]]
+_nc2 = _sl.nfip_clause({"parcel.tract_geoid": "48167726101"})
+_nc3 = _sl.nfip_clause({"parcel.tract_geoid": "48201311000"})
+check(_nc2 == "NFIP claims in this census tract since 1978: none filed under its 2020 code; and 6,471 filed under the 2010 "
+      "census tract that covered it, $73.6M paid, counted over that whole older tract — OpenFEMA; tract counts over the "
+      "programme's history, not this parcel's"
+      and _nc3.startswith("NFIP claims in this census tract since 1978: 240 (98 since 2015, 61% outside the mapped SFHA), "
+                          "$12.4M paid; and 8,687 filed under the 2010 census tracts that covered it, $73.6M paid, counted "
+                          "over those whole older tracts")
+      and _sl.nfip_clause({"parcel.tract_geoid": "48167726109"}) is None,
+      f"FEMA's claims filed under 2010-only tracts holding 5% or more of the parcel's 2020 tract come apart from its own, "
+      f"as the old tracts' whole counts; a sliver below 5% is not read: {_nc2} | {_nc3}")
 _sl._NFIP = None
+import build_nfip as _bnf                                              # noqa: E402
+_nft, _nfn = _bnf.tally([["482013110001", 2017, 1000.0, 500.0, "X"], ["482013110002", 2001, 200, None, "AE"],
+                         ["", 2019, 10, 0, "X"], [None, None, None, None, None], ["472013110001", 2017, 5, 5, "X"]])
+check(_nft == {"48201311000": [2, 1, 1700, 1]} and _nfn == {"claims": 5, "no_block_group": 3}
+      and set(_bnf.FIELDS) == {"censusGeoid", "yearOfLoss", "amountPaidOnBuildingClaim", "amountPaidOnContentsClaim",
+                               "floodZoneCurrent"}
+      and _bnf.API.endswith("/v3/NfipClaims"),
+      f"claims count by the block group's tract, those since 2015, the dollars paid and the X, B or C zones; a claim with "
+      f"no Texas block group counts in none; the builder reads v3 and asks for nothing about the insured ({_nft}, {_nfn})")
 
 print()
 print("dwellings on slab")

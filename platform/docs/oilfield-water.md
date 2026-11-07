@@ -3496,8 +3496,13 @@ record cites by hash is on `main`.
 - *2026-11-07, #56:* the pull request took NOAA's projected high tide flooding days onto the tide station line, with
   #54's main result and #55's record: one commit, `9cd8e4ee`. Its smoke job, tests run 3260 (id 42349426173), passed
   every step from 07:00 to 07:04 UTC, the golden check and Pyright among them. #56 merged with a merge commit,
-  `758f3cd3`, at 07:11 UTC, and the session's branch restarted from it. The push that merged it started the full job on
-  `main`, run 3261 (id 42350226963), at 07:11 UTC; the next pull request records its result.
+  `758f3cd3`, at 07:11 UTC, and the session's branch restarted from it. The push that merged it ran the full job on
+  `main`, run 3261 (id 42350226963), which passed every suite and Pyright (07:11 to 07:30 UTC).
+- *2026-11-07, #57:* the pull request took FEMA's disaster assistance registrations with flood damage onto the flood
+  history line, with #55's main result and #56's record: one commit, `7bd02e19`. Its smoke job, tests run 3262 (id
+  42352758084), passed every step from 07:47 to 07:51 UTC, the golden check and Pyright among them. #57 merged with a
+  merge commit, `f5f4bbd3`, at 07:51 UTC, and the session's branch restarted from it. The push that merged it started the
+  full job on `main`, run 3263 (id 42353027471), at 07:51 UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

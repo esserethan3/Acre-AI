@@ -10068,6 +10068,148 @@ if _sss.has_layer():
           f"the committed layer holds the two Edwards designations' zones with their notices; a point well inside the San "
           f"Antonio recharge zone reads as in it, downtown Houston is in none ({len(_ssg)} polygons)")
 
+# ---------------------------------------------------------------- water districts at the parcel: TCEQ's boundaries, an authority and never a service commitment
+print("water_district: TCEQ's water district boundaries at the parcel")
+import functools as _ftwd                                             # noqa: E402
+import build_water_district_overlay as _bwdo                          # noqa: E402
+import waterdistrictmap as _wdmap                                     # noqa: E402
+import landoverlay as _lowd                                           # noqa: E402
+import build_districts as _bdis_wd                                    # noqa: E402
+import coastalbarrier as _cbr                                         # noqa: E402
+# A small WCID inside a larger MUD, an inactive MUD inside the WCID, all inside a regional district that covers the
+# whole test area.
+_wdsq = {"type": "Polygon", "coordinates": [[[-95.70, 29.60], [-95.69, 29.60], [-95.69, 29.61], [-95.70, 29.61], [-95.70, 29.60]]]}
+_wdin = {"type": "Polygon", "coordinates": [[[-95.697, 29.603], [-95.693, 29.603], [-95.693, 29.607], [-95.697, 29.607],
+                                             [-95.697, 29.603]]]}
+_wdmid = {"type": "Polygon", "coordinates": [[[-95.72, 29.58], [-95.67, 29.58], [-95.67, 29.63], [-95.72, 29.63], [-95.72, 29.58]]]}
+_wdbig = {"type": "Polygon", "coordinates": [[[-95.75, 29.55], [-95.60, 29.55], [-95.60, 29.70], [-95.75, 29.70], [-95.75, 29.55]]]}
+_wdf = _bwdo.features([
+    {"geometry": _wdmid, "properties": {"OBJECTID": 1, "DISTRICT_ID": " 9990001 ", "NAME": "Test County  MUD 1", "TYPE": "mud ",
+                                        "STATUS": "a", "BNDRY_CHANGE": 1704067200000, "UPDATED": None, "INITIALS": "XX"}},
+    {"geometry": _wdbig, "properties": {"OBJECTID": 2, "DISTRICT_ID": "9990002", "NAME": "Test Regional Water Authority",
+                                        "TYPE": "RD", "STATUS": "I ", "BNDRY_CHANGE": None, "UPDATED": 0}},
+    {"geometry": _wdsq, "properties": {"OBJECTID": 3, "DISTRICT_ID": "9990003", "NAME": "Test County WCID 2",
+                                       "TYPE": "WCID", "STATUS": "A"}},
+    {"geometry": _wdin, "properties": {"OBJECTID": 4, "DISTRICT_ID": "9990004", "NAME": "Test County MUD 9",
+                                       "TYPE": "MUD", "STATUS": "I"}}])
+check([f["properties"] for f in _wdf[:2]] == [
+          {"DISTRICT_ID": "9990001", "NAME": "Test County MUD 1", "TYPE": "MUD", "STATUS": "A", "BNDRY_CHANGE": "2024-01-01",
+           "UPDATED": None},
+          {"DISTRICT_ID": "9990002", "NAME": "Test Regional Water Authority", "TYPE": "RD", "STATUS": "I",
+           "BNDRY_CHANGE": None, "UPDATED": None}]
+      and _wdf[0]["bbox"] == [-95.72, 29.58, -95.67, 29.63],
+      "a district feature keeps its id, name, type and status codes and two dates, and not a staff member's initials")
+for _wdbad in ([{"geometry": _wdsq, "properties": {"DISTRICT_ID": "1", "NAME": "", "TYPE": "MUD"}}],
+               [{"geometry": {"type": "Point", "coordinates": [-95.7, 29.6]}, "properties": {"DISTRICT_ID": "1", "NAME": "X", "TYPE": "MUD"}}]):
+    try:
+        _bwdo.features(_wdbad)
+        check(False, "a nameless district or a feature that is not a polygon must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  and a nameless district or a feature that is not a polygon stops it")
+_WDT = tempfile.mkdtemp()
+with open(os.path.join(_WDT, "water_districts.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": _wdf}, fh)
+with open(os.path.join(_WDT, "water_districts.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"retrieved": "2026-11-07"}, fh)
+_wdmap_ov, _wdmap_act = _wdmap._ov, _wdmap._activity
+_wdmap._ov = _ftwd.lru_cache(maxsize=1)(lambda: _lowd.Overlays(_WDT))
+# The Water Districts Database's statuses for the test districts, as the registry would carry them. MUD 9 is coded I
+# on the map and dissolved in the database: the line says what the database says.
+_WD_ACT = {"9990001": "ACTIVE", "9990002": "INACTIVE", "9990003": "ACTIVE", "9990004": "DELETED/DISSOLVED"}
+_wdmap._activity = lambda did: _WD_ACT.get(str(did)) if did else None
+_WD_TAIL = (" (TCEQ's Water Districts layer, read 2026-11-07, which TCEQ says \"represents only the approximate relative "
+            "location of property boundaries\"; each status is the one TCEQ's Water Districts Database records; a "
+            "district's legal boundary is the one in its creating order or act) — a district is an authority over the "
+            "land, not a service commitment: whether it will serve this tract, and with what capacity, is the district's "
+            "to say")
+_WD_MUD = "Test County MUD 1 (TCEQ district 9990001, a municipal utility district, active)"
+_WD_WCID = "Test County WCID 2 (TCEQ district 9990003, a water control and improvement district, active)"
+_WD_RD = "Test Regional Water Authority (TCEQ district 9990002, a regional district, inactive)"
+_WD_MUD9 = "Test County MUD 9 (TCEQ district 9990004, a municipal utility district, deleted or dissolved)"
+# The WCID is smaller than the MUD around it and still comes second: the MUD is the tighter taxing body
+# (districts_bulk.RANK). The inactive MUD inside the WCID comes after both active districts, and the inactive regional
+# district around them all comes last.
+_wd1 = _slg.LINES["water_district"]({"location.lat": 29.605, "location.lon": -95.695})
+check(_wd1 == f"water districts: the centroid lies inside 4: {_WD_MUD}; {_WD_WCID}; {_WD_MUD9}; {_WD_RD}{_WD_TAIL}",
+      f"inside four districts: each named with its number, TCEQ's type name and status, the active first, the MUD "
+      f"before the smaller WCID inside it, the inactive MUD after them and the regional district last; the first MUD's "
+      f"edge is beyond the reach, so no edge clause: {_wd1}")
+_wd1b = _slg.LINES["water_district"]({"location.lat": 29.585, "location.lon": -95.695})
+check(_wd1b == (f"water districts: the centroid lies inside 2: {_WD_MUD}; {_WD_RD}; the first's mapped boundary is "
+                f"557 m from the centroid, within the parcel's reach (1.0 km), so part of the parcel may lie outside "
+                f"it{_WD_TAIL}"),
+      f"  near the MUD's edge the line says part of the parcel may lie outside it: {_wd1b}")
+_wd1c = _slg.LINES["water_district"]({"location.lat": 29.605, "location.lon": -95.695, "parcel.gross_acres": 4000}) or ""
+check(_wdmap.where(29.605, -95.695, 4000)["reach_m"] == round(_cbr.reach_m(4000))
+      and "the first's mapped boundary is 2.4 km from the centroid, within the parcel's reach (2.8 km)" in _wd1c,
+      f"  a parcel of 4,000 acres reaches 2.8 km, so the MUD's edge 2.4 km away is within it: {_wd1c}")
+_wd2 = _slg.LINES["water_district"]({"location.lat": 29.65, "location.lon": -95.65})
+check(_wd2 == f"water district: the centroid lies inside {_WD_RD}{_WD_TAIL}",
+      "inside one district, far from its edge and from the others: the district alone, no edge clause")
+_wd4 = _slg.LINES["water_district"]({"location.lat": 29.635, "location.lon": -95.695})
+check(_wd4 == (f"water district: the centroid lies inside {_WD_RD}; {_WD_MUD}, whose mapped boundary does not hold the "
+               f"centroid, is 557 m away, within the parcel's reach (1.0 km), so the parcel may extend into it{_WD_TAIL}"),
+      f"  only the regional district holds the centroid and the active MUD 557 m away is named, since the parcel may "
+      f"extend into it: {_wd4}")
+check(_wdmap.where(29.635, -95.695, 4000)["tighter"]["NAME"] == "Test County MUD 1"
+      and _wdmap.where(29.605, -95.695)["tighter"] is None,
+      "  a tighter district beside the parcel is named only when none holding the centroid is as tight")
+_wd3 = _slg.LINES["water_district"]({"location.lat": 29.705, "location.lon": -95.65})
+check(_wd3 == (f"water district: no TCEQ water district's mapped boundary holds the centroid; the nearest, {_WD_RD}, is "
+               f"557 m away, within the parcel's reach (1.0 km), so the parcel may extend into it{_WD_TAIL}")
+      and _slg.LINES["water_district"]({"location.lat": 29.80, "location.lon": -95.65}) is None
+      and _slg.LINES["water_district"]({}) is None,
+      "outside every district the nearest within the parcel's reach is named; beyond it, or without coordinates, no line")
+_wd_bulk_order = [" ".join(_l.replace("&", "and").split()).lower()
+                  for _l, _k in sorted(((_l, _k) for _l, _k in _bdis_wd.LAYERS.values() if _k != "other"),
+                                       key=lambda t: _dbulk.RANK[t[1]])]
+check(list(_wdmap.ORDER) == _wd_bulk_order,
+      "the line names districts in districts_bulk.py's order, kind by kind, by the names build_districts.py gives them")
+check(_wdmap.rank("NYD") == _wdmap.rank("OTH") == len(_wdmap.ORDER) and _wdmap.rank("MD") == _wdmap.rank("MMD"),
+      "  a type the viewer does not name comes last, as Other does, and MD takes MMD's place, as TCEQ's renderer groups them")
+check(_wdmap._status({"DISTRICT_ID": "9990002", "STATUS": "A"}) == "inactive"
+      and _wdmap._status({"DISTRICT_ID": "9990009", "STATUS": "I"}) == "no status in TCEQ's district database, the map's code I"
+      and _wdmap._status({"DISTRICT_ID": None, "STATUS": ""}) == "no status recorded"
+      and not _wdmap._is_active({"DISTRICT_ID": "9990009", "STATUS": "A"}),
+      "  the status is the Water Districts Database's, whatever the map's code; the map's code only where the database's "
+      "is not held, and then said to be the map's, and such a district is not taken to be active")
+_WD_ACT["9990002"] = "ACTIVE"
+_wdord = [p["NAME"] for p in (_wdmap.where(29.605, -95.695) or {}).get("inside") or []]
+_WD_ACT["9990002"] = "INACTIVE"
+check(_wdord == ["Test County MUD 1", "Test County WCID 2", "Test Regional Water Authority", "Test County MUD 9"],
+      f"  a district the map codes I that the database calls active is listed among the active: {_wdord}")
+check([_wdmap._kind(c) for c in ("ID", "OTH", "GCD", "MD", "")]
+      == ["an irrigation district", "a district TCEQ's viewer lists as Other", "a district TCEQ codes GCD",
+          "a municipal management district", "a district with no type on TCEQ's layer"],
+      "  each type in words: an article that fits the name, Other as the viewer lists it, an unnamed code as the code")
+_wdmap._ov, _wdmap._activity = _wdmap_ov, _wdmap_act
+_wdmap.reload()
+if _wdmap.has_layer():
+    _wdg = json.load(open(os.path.join(_wdmap._ov().directory, "water_districts.geojson"), encoding="utf-8"))["features"]
+    _wdm2 = _wdmap.meta()
+    _wdreg = json.load(open(os.path.join(_REPO, "data", "water", "water_districts.json"), encoding="utf-8"))
+    _wdids = {f["properties"]["DISTRICT_ID"] for f in _wdg if f["properties"]["DISTRICT_ID"]}
+    check(len(_wdg) == _wdm2.get("stated_features") and len(_wdg) >= 2800
+          and all(f["geometry"]["type"] in ("Polygon", "MultiPolygon") for f in _wdg)
+          and not any("INITIALS" in f["properties"] for f in _wdg),
+          f"the committed layer holds every feature TCEQ's layer states ({len(_wdg):,}), each a polygon, no initials")
+    check(_wdids == set(_wdreg["districts"]) if _wdreg["meta"]["retrieved"] == _wdm2.get("retrieved") else True,
+          "  read the same day as the registry, it carries exactly the registry's district ids")
+    _wdra = _wdreg["meta"].get("activity_status") or {}
+    _wdrn = sum(1 for d in _wdreg["districts"].values() if d.get("activity_status"))
+    check(_wdra.get("read") is True and _wdrn >= 0.98 * len(_wdreg["districts"])
+          and _wdrn == _wdra.get("from_open_data", 0) + _wdra.get("from_database_list", 0)
+          and _wdra.get("layer_code_disagrees_total") == sum((_wdra.get("layer_code_disagrees") or {}).values()),
+          f"  the registry carries the Water Districts Database's status for {_wdrn:,} of {len(_wdreg['districts']):,} "
+          f"districts and counts the {_wdra.get('layer_code_disagrees_total')} whose map code disagrees with it")
+    del _wdg, _wdreg, _wdids, _wdra, _wdrn
+    _wdl = _wdmap.where(30.363, -97.98) or {}
+    _wdln = [p["NAME"] for p in _wdl.get("inside") or []]
+    check(bool(_wdln) and (_wdl["inside"][0].get("TYPE") == "MUD") and "Lower Colorado River Authority" in _wdln[1:],
+          f"  in Lakeway the line names the municipal utility district before the river authority around it: {_wdln}")
+    _wdmap.reload()
+
 # ---------------------------------------------------------------- flash flood risk: TWDB's SB 3 screening at the 1 km cell, never a parcel determination
 print("flash_flood_risk: TWDB's Senate Bill 3 flash flood hazard grid and provisional risk areas")
 import build_flash_flood_risk as _bff                                 # noqa: E402

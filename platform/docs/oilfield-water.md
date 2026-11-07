@@ -3587,6 +3587,12 @@ record cites by hash is on `main`.
   from 15:46 to 15:50 UTC, the golden check and Pyright among them. #71 merged with a merge commit, `0dc99bae`, at 15:51
   UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3291 (id
   42388442680), which passed every suite and Pyright (15:52 to 16:11 UTC), its ETL suite in 9 minutes.
+- *2026-11-07, #72:* the pull request cut the ETL suite's memory, its peak from 9.2 GB to 4.3 GB on this machine, with
+  #70's main results and #71's record: one commit, `3a9d6b1d`. Its smoke job, tests run 3292 (id 42391571114), passed
+  every step from 16:29 to 16:34 UTC, the golden check and Pyright among them. #72 merged with a merge commit,
+  `4d1b0f0c`, at 16:34 UTC, and the session's branch restarted from it. The push that merged it ran the full job on
+  `main`, run 3293 (id 42391979409), which passed every suite and Pyright (16:34 to 16:50 UTC). Its ETL suite ran in 6
+  minutes (16:36 to 16:42 UTC), against 9 on runs 3286 and 3291 and 10 on the nightly run 3289.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -22,8 +22,14 @@ WHAT THIS IS NOT, and the distinctions that survive here:
   - This store holds NO capacity figure of any kind. Permitted capacity,
     installed capacity, actual production, committed demand and available
     headroom are five different quantities and none of them is here.
-  - STATUS is TCEQ's; an inactive district is not a provider. The codes are
-    kept as codes, each beside the name TCEQ's own viewer gives it (below).
+  - STATUS is the layer's code, kept as the layer gives it; an inactive
+    district is not a provider. The status a reader is told is
+    activity_status, the one TCEQ's Water Districts Database records, read
+    from TCEQ's own dataset on the Texas Open Data Portal and, where it is
+    silent, from the database's list: the layer's letters are the database's
+    codes but are not kept in step with it (meta.activity_status counts the
+    districts where the two disagree). The type codes are kept as codes, each
+    beside the name TCEQ's own viewer gives it (below).
   - COUNTY is the single county TCEQ recorded on the feature. Districts cross
     county lines; this is not a statement of full extent.
   - Acreage is COGO_ACRES as the layer gives it, a boundary computation, not
@@ -86,17 +92,20 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import html
 import json
 import os
 import re
 import ssl
 import sys
+import time
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcgis_pull as AP                                            # noqa: E402
 import storeio                                                      # noqa: E402
-from netrule import Refused, retry                                  # noqa: E402
+from netrule import Refused, counted, portal_count, retry           # noqa: E402
 
 VERSION = "water-districts-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -109,6 +118,22 @@ LAYER = ("https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/"
 VIEWER = ("https://gisweb.tceq.texas.gov/arcgis/rest/services/iwud/"
           "WaterDistricts_PRD/MapServer")
 VIEWER_MAP = "https://www.arcgis.com/home/item.html?id=21f5cc507d584ca6bb6b0adb9971f3cf"
+# Each district's activity status as TCEQ's Water Districts Database (WDD) records it. The layer's STATUS letters are
+# the database's codes, but they are not kept in step with it (meta.activity_status measures by how much), so the
+# status a reader is told comes from the database: TCEQ's own "Texas Water Districts" dataset on the Texas Open Data
+# Portal, which lists the database's active and inactive districts (only the number, the name and the status are read;
+# its business-contact columns, a person's name, address and telephone among them, never are), and, for a district the
+# dataset does not list or lists with two statuses, the database's own list of districts, one request per district.
+PORTAL = "https://data.texas.gov"
+WDD_DATASET = "hr84-s96f"
+WDD_DATASET_PAGE = f"{PORTAL}/d/{WDD_DATASET}"
+WDD_LIST = "https://www14.tceq.texas.gov/iwud/dist/index.cfm?fuseaction=ListDistricts&COMMAND=LIST"
+# The activity statuses as the database's District Information Report form names them (read 2026-11-07,
+# https://www14.tceq.texas.gov/iwud/reports/index.cfm, fuseaction ERPT0001).
+WDD_CODES = {"A": "ACTIVE", "C": "CCN CANCELLED", "D": "DELETED/DISSOLVED", "G": "SB 361", "I": "INACTIVE",
+             "M": "MERGED/ANNEXED", "N": "NON-PUBLIC", "P": "PROPOSED", "U": "UNKNOWN-NO ACTIVITY OR NON-RESPONSIVE",
+             "W": "UTILITY WATER SYS XFER"}
+WDD_PAUSE = 1.0                                                     # seconds between the database's list pages
 
 # TCEQ's own renderer groups these; see the module docstring. Nothing else is
 # regrouped, and no code is given a name its viewer does not give it.
@@ -283,6 +308,148 @@ def _viewer_get(url: str) -> dict:
     return retry(once, url)
 
 
+def _soda(dataset: str, params: dict) -> list:
+    """One query of the Texas Open Data Portal under the network rule."""
+    url = f"{PORTAL}/resource/{dataset}.json?" + urllib.parse.urlencode(params)
+    ctx = ssl.create_default_context(cafile=AP._CA if os.path.exists(AP._CA) else None)
+
+    def once() -> list:
+        req = urllib.request.Request(url, headers={"User-Agent": AP.UA})
+        with urllib.request.urlopen(req, timeout=300, context=ctx) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    return retry(once, f"the portal ({dataset})")
+
+
+def _wdd_get(number: str) -> str:
+    """The database's district list from this district number on, under the network rule; a page shorter than its
+    stated length is a dropped request."""
+    form = urllib.parse.urlencode({"ListStart": number, "DistTypeCode": "", "CreationTypeCode": "",
+                                   "DistFunctionTypeCode": "", "CountyCode": "", "FinancialStatus": "",
+                                   "ActivityStatus": "", "RegionCode": "", "compress": "Y"}).encode()
+    ctx = ssl.create_default_context(cafile=AP._CA if os.path.exists(AP._CA) else None)
+
+    def once() -> str:
+        req = urllib.request.Request(WDD_LIST, data=form, headers={"User-Agent": AP.UA})
+        with urllib.request.urlopen(req, timeout=180, context=ctx) as resp:
+            body = resp.read()
+            n = resp.headers.get("Content-Length")
+        if n is not None and int(n) != len(body):
+            raise ValueError(f"{len(body):,} bytes against a stated {int(n):,}")
+        return body.decode("utf-8", "replace")
+    return retry(once, f"TCEQ's Water Districts Database ({number})")
+
+
+# One row of the database's list: the district's name (the link), its number and its activity status.
+_WDD_ROW = re.compile(r'aria-labelledby="dn(\d+)">\s*([^<]+?)\s*</a>\s*</td>\s*<td[^>]*id="dn\1">\s*\1\s*</td>'
+                      r'\s*<td[^>]*>\s*([^<]+?)\s*</td>', re.S)
+
+
+def wdd_list_rows(page: str) -> list[tuple[str, str, str]]:
+    """(number, name, status) for each district the database's list page prints."""
+    return [(num, " ".join(html.unescape(name).split()), " ".join(html.unescape(st).split()).upper())
+            for num, name, st in _WDD_ROW.findall(page)]
+
+
+def _num(number) -> str:
+    """A district number as a key: the layer writes some with a leading zero (0501963) that the database does not."""
+    return str(number or "").strip().lstrip("0") or "0"
+
+
+def _name_key(name) -> str:
+    return " ".join(re.sub(r"[.,'’]", "", str(name or "")).replace("&", " AND ").upper().split())
+
+
+def _pick(rows: list[tuple[str, str]], name: str) -> str | None:
+    """The status among (name, status) rows sharing a district number: the one status they all carry, else the status
+    of the one row whose name is the district's own (or begins with it); else none, rather than a guess."""
+    statuses = {st for _, st in rows if st}
+    if len(statuses) == 1:
+        return statuses.pop()
+    key = _name_key(name)
+    same = {st for n, st in rows if _name_key(n) == key} or {st for n, st in rows if _name_key(n).startswith(key + " ")}
+    return same.pop() if len(same) == 1 else None
+
+
+def wdd_status(districts: dict, raw_dir: str, do_download: bool) -> tuple[dict, dict]:
+    """({district_id: (status, "open data" | "database list")}, a report) for the registry's districts, from TCEQ's
+    open dataset and, where it is silent or ambiguous, from the database's own list. Both answers are cached beside the
+    layer's pages; under --no-download with nothing cached, ({}, a report that says the status was not read)."""
+    path = os.path.join(raw_dir, "wdd_open_data.json")
+    if os.path.exists(path) and os.path.getsize(path) > 0:
+        with open(path, encoding="utf-8") as fh:
+            rows = json.load(fh)
+    elif do_download:
+        rows = _soda(WDD_DATASET, {"$select": "district_number,distict_name,activity_status",
+                                   "$order": "district_number,distict_name,activity_status", "$limit": 50000})
+        counted(len(rows), portal_count(_soda, WDD_DATASET, {}), WDD_DATASET)   # the portal sends no length
+        os.makedirs(raw_dir, exist_ok=True)
+        with open(path + ".part", "w", encoding="utf-8") as fh:
+            json.dump(rows, fh)
+        os.replace(path + ".part", path)
+    else:
+        return {}, {"read": False, "why": "neither TCEQ's open dataset nor the database was read in this build"}
+    by_num: dict[str, list[tuple[str, str]]] = {}
+    for r in rows:
+        num = _s(r.get("district_number"))
+        if num:
+            st = _s(r.get("activity_status")).upper()
+            by_num.setdefault(_num(num), []).append((_s(r.get("distict_name")), st))
+    out: dict[str, tuple[str, str]] = {}
+    asked, unanswered = [], []
+    for did, d in districts.items():
+        st = _pick(by_num[_num(did)], d["name"]) if _num(did) in by_num else None
+        if st:
+            out[did] = (st, "open data")
+            continue
+        page_path = os.path.join(raw_dir, f"wdd_list_{did}.html")
+        if os.path.exists(page_path) and os.path.getsize(page_path) > 0:
+            with open(page_path, encoding="utf-8") as fh:
+                page = fh.read()
+        elif do_download:
+            page = _wdd_get(did)
+            with open(page_path + ".part", "w", encoding="utf-8") as fh:
+                fh.write(page)
+            os.replace(page_path + ".part", page_path)
+            time.sleep(WDD_PAUSE)
+        else:
+            unanswered.append(did)
+            continue
+        asked.append(did)
+        st = _pick([(n, s) for num, n, s in wdd_list_rows(page) if _num(num) == _num(did)], d["name"])
+        if st:
+            out[did] = (st, "database list")
+        else:
+            unanswered.append(did)
+    counts: dict[str, int] = {}
+    for st, _ in out.values():
+        counts[st] = counts.get(st, 0) + 1
+    disagree: dict[str, int] = {}
+    for did, d in districts.items():
+        if did in out and WDD_CODES.get(d["status"]) != out[did][0]:
+            k = f"layer {d['status'] or 'none'}, database {out[did][0]}"
+            disagree[k] = disagree.get(k, 0) + 1
+    return out, {
+        "read": True,
+        "source": WDD_DATASET_PAGE, "database_list": WDD_LIST,
+        "how": ("TCEQ's Texas Water Districts dataset on the Texas Open Data Portal lists the Water Districts "
+                "Database's active and inactive districts; its number, name and status columns are read and its "
+                "business-contact columns never are. A district it does not list, or lists with two statuses that "
+                "its name cannot settle, is read from the database's own list of districts, one request per district. "
+                "A district number the database gives two districts is settled by the district's name or not at all, "
+                "and a district whose number the database does not hold is left without a status: it is never matched "
+                "by name. Numbers are compared without their leading zeros, which the layer writes and the database "
+                "does not."),
+        "codes": WDD_CODES,
+        "counts": dict(sorted(counts.items(), key=lambda kv: -kv[1])),
+        "from_open_data": sum(1 for _, src in out.values() if src == "open data"),
+        "from_database_list": sum(1 for _, src in out.values() if src == "database list"),
+        "asked_of_the_database": len(asked),
+        "unanswered": sorted(unanswered),
+        "layer_code_disagrees": dict(sorted(disagree.items(), key=lambda kv: -kv[1])),
+        "layer_code_disagrees_total": sum(disagree.values()),
+    }
+
+
 def viewer_type_names(raw_dir: str, do_download: bool) -> tuple[dict, list]:
     """({code: name}, [names of sublayers that draw nothing]) as TCEQ's Water Districts Viewer draws the types, from
     its own service: each sublayer of the "Water Districts" group layer is one type, named in words, and the codes
@@ -356,13 +523,21 @@ def type_report(rows: list[dict], names: dict | None = None) -> dict:
     return dict(sorted(rep.items(), key=lambda kv: -kv[1]["features"]))
 
 
-def by_county(districts: dict) -> dict:
+def is_active(d: dict, database_read: bool) -> bool:
+    """Active as TCEQ's Water Districts Database records it. A district the database holds no status for is not taken
+    to be active; the layer's code A counts only in a build that never read the database (meta.activity_status.read)."""
+    if database_read:
+        return d.get("activity_status") == "ACTIVE"
+    return d.get("status") == "A"
+
+
+def by_county(districts: dict, database_read: bool) -> dict:
     out: dict[str, dict] = {}
     for d in districts.values():
         for c in d.get("counties_resolved") or []:
             e = out.setdefault(c, {"districts": 0, "active": 0, "by_type": {}})
             e["districts"] += 1
-            if d["status"] == "A":
+            if is_active(d, database_read):
                 e["active"] += 1
             e["by_type"][d["type_group"]] = e["by_type"].get(d["type_group"], 0) + 1
     return dict(sorted(out.items()))
@@ -374,7 +549,12 @@ def build(do_download: bool) -> dict:
     names, empty = viewer_type_names(RAW_DIR, do_download)
     codes = sorted({_code(a.get("TYPE")) for a in rows})
     districts, unidentified = collect(rows)
-    counties = by_county(districts)
+    activity, activity_report = wdd_status(districts, RAW_DIR, do_download)
+    for did, d in districts.items():
+        st, src = activity.get(did, (None, None))
+        d["activity_status"] = st
+        d["activity_status_from"] = src
+    counties = by_county(districts, bool(activity_report.get("read")))
     statuses: dict[str, int] = {}
     for d in districts.values():
         statuses[d["status"]] = statuses.get(d["status"], 0) + 1
@@ -391,6 +571,9 @@ def build(do_download: bool) -> dict:
             "counties_with_a_district": len(counties),
             "counties_in_texas": 254,
             "status_counts": dict(sorted(statuses.items())),
+            "status_counts_are": ("the layer's own STATUS codes, per district; the status a reader is told is "
+                                  "activity_status, the Water Districts Database's"),
+            "activity_status": activity_report,
             "county_spelling": {
                 "why": ("TCEQ's COUNTY field carries typos. A typo is corrected only where the "
                         "district's OWN NAME names the county — evidence inside the same record. "
@@ -408,10 +591,11 @@ def build(do_download: bool) -> dict:
                 "sublayers_drawing_nothing": empty,
             } if names else {"source": VIEWER, "read": False,
                              "why": "the viewer's service was not read in this build, so no code carries a name"}),
-            "geometry": ("not acquired in this pass — attributes only. The registry answers "
-                         "which districts exist and where TCEQ records them; deciding whether a "
-                         "PARCEL falls inside one needs the polygons, which is a separate and "
-                         "much larger acquisition"),
+            "geometry": ("not in this store, which holds attributes only. The registry answers "
+                         "which districts exist and where TCEQ records them; the polygons, from the "
+                         "same layer and keyed by the same DISTRICT_ID, are in "
+                         "data/overlays/water_districts.geojson (build_water_district_overlay.py), "
+                         "which the water district line reads to say whether a PARCEL falls inside one"),
             "identifier": ("TCEQ DISTRICT_ID. Districts are keyed by it and never matched by name. "
                            "It is unique per DISTRICT but not per FEATURE: the layer repeats some "
                            "districts and splits others, so each district carries a feature count"),
@@ -423,6 +607,9 @@ def build(do_download: bool) -> dict:
                 "different quantities and none of them is here.",
                 "COUNTY is the single county TCEQ recorded on the feature; districts cross county "
                 "lines and this is not a statement of full extent.",
+                "STATUS is the layer's code. It is not kept in step with TCEQ's Water Districts Database, whose "
+                "status is activity_status (meta.activity_status); the active counts here are the database's, and a "
+                "district the database holds no status for is not counted active.",
                 "A type code's name is the one TCEQ's own Water Districts Viewer gives it (meta.type_names); "
                 "this layer's legend labels each code with the code. A code the viewer does not draw has no "
                 "name, and none is guessed.",

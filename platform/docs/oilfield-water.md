@@ -3530,7 +3530,12 @@ record cites by hash is on `main`.
   onto the flood plan line, with #60's main result and #61's record: one commit, `0ca07ed5`. Its smoke job, tests run
   3272 (id 42364876955), passed every step from 10:39 to 10:43 UTC, the golden check and Pyright among them. #62 merged
   with a merge commit, `d75fe3b0`, at 10:45 UTC, and the session's branch restarted from it. The push that merged it
-  started the full job on `main`, run 3273 (id 42365308223), at 10:45 UTC; the next pull request records its result.
+  ran the full job on `main`, run 3273 (id 42365308223), which passed every suite and Pyright (10:45 to 11:04 UTC).
+- *2026-11-07, #63:* the pull request gave the tract's NFIP claims sentence the years of loss its claims came from, with
+  #61's main result and #62's record: one commit, `efea3a86`. Its smoke job, tests run 3274 (id 42366671096), passed
+  every step from 11:05 to 11:09 UTC, the golden check and Pyright among them. #63 merged with a merge commit,
+  `df153c1b`, at 11:13 UTC, and the session's branch restarted from it. The push that merged it started the full job on
+  `main`, run 3275 (id 42367263071), at 11:13 UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

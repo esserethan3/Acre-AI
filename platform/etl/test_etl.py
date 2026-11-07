@@ -3819,9 +3819,9 @@ import build_nfip as _bnf                                              # noqa: E
 _nft, _nfn = _bnf.tally([["482013110001", 2017, 1000.0, 500.0, "X"], ["482013110002", 2001, 200, None, "AE"],
                          ["", 2019, 10, 0, "X"], [None, None, None, None, None], ["472013110001", 2017, 5, 5, "X"],
                          ["482013110003", 2017, 0, 0, "AE"], ["482013110004", None, 0, 0, "X"]])
-check(_nft == {"48201311000": [4, 2, 1700, 2, 2, 2, [2017]]} and _nfn == {"claims": 7, "no_block_group": 3}
+check(_nft == {"48201311000": [4, 2, 1700, 2, 2, 2, [2017], None]} and _nfn == {"claims": 7, "no_block_group": 3}
       and set(_bnf.FIELDS) == {"censusGeoid", "yearOfLoss", "amountPaidOnBuildingClaim", "amountPaidOnContentsClaim",
-                               "floodZoneCurrent"}
+                               "floodZoneCurrent", "floodEvent"}
       and _bnf.API.endswith("/v3/NfipClaims"),
       f"claims count by the block group's tract, those since 2015, the dollars paid and the X, B or C zones, then the "
       f"different years of loss, the most with one year and that year; a claim without a year counts in no year, one "
@@ -3829,8 +3829,28 @@ check(_nft == {"48201311000": [4, 2, 1700, 2, 2, 2, [2017]]} and _nfn == {"claim
 _nft2, _ = _bnf.tally([["482013110001", 1997, 0, 0, "AE"], ["482013110002", 2001, 0, 0, "AE"],
                        ["482013110003", 2001, 0, 0, "AE"], ["482013110004", 1997, 0, 0, "AE"],
                        ["482013110005", 1983, 0, 0, "AE"], ["484530011001", None, 0, 0, "AE"]])
-check(_nft2 == {"48201311000": [5, 0, 0, 0, 3, 2, [1997, 2001]], "48453001100": [1, 0, 0, 0, 0, 0, []]},
+check(_nft2 == {"48201311000": [5, 0, 0, 0, 3, 2, [1997, 2001], None], "48453001100": [1, 0, 0, 0, 0, 0, [], None]},
       f"years tied at the top are all kept, earliest first; a tract whose claims carry no year keeps none ({_nft2})")
+check(_bnf.storm("Hurricane Harvey") == "Hurricane Harvey" and _bnf.storm(" Tropical  Storm Imelda ") == "Tropical Storm Imelda"
+      and _bnf.storm("June TS Alberto") == "Tropical Storm Alberto" and _bnf.storm("2026-06-Arthur-TS") == "Tropical Storm Arthur"
+      and _bnf.storm("Hurricane Chantel") == "Hurricane Chantal"
+      and all(_bnf.storm(x) is None for x in ("Flooding", "Spring severe storms", "2025 July Central TX Flooding",
+                                               "Texas Severe Winter Storms", "Heavy rains", "", None)),
+      "FEMA's flood event labels name a storm only for a hurricane or tropical storm, its coded forms read as one and its "
+      "Chantel as the Hurricane Center's Chantal; no other label names one")
+_nft3, _ = _bnf.tally([["482013110001", 2017, 0, 0, "AE", "Hurricane Harvey"], ["482013110002", 2017, 0, 0, "AE", "Flooding"],
+                       ["482013110003", 2017, 0, 0, "AE", None], ["482013110004", 2016, 0, 0, "AE", "Hurricane Harvey"],
+                       ["482013110005", 2017, 0, 0, "AE", "Hurricane Harvey"],
+                       ["484530011001", 2008, 0, 0, "AE", "Hurricane Ike"], ["484530011002", 2008, 0, 0, "AE", "Hurricane Dolly"],
+                       ["484530011003", 1983, 0, 0, "AE", "Hurricane Alicia"], ["484530011004", 1983, 0, 0, "AE", "Hurricane Alicia"],
+                       ["482650011001", 2001, 0, 0, "AE", "Tropical Storm Allison"], ["482650011002", 2001, 0, 0, "AE", "Flooding"],
+                       ["482650011003", 2001, 0, 0, "AE", "Flooding"]])
+check(_nft3["48201311000"][4:] == [2, 4, [2017], "Hurricane Harvey"] and _nft3["48453001100"][4:] == [2, 2, [1983, 2008], None]
+      and _nft3["48265001100"][4:] == [1, 3, [2001], None],
+      f"the peak year names the storm FEMA gives half or more of its claims in the tract, a claim in another year not "
+      f"counted; years tied at the top name none, nor a storm under half ({_nft3})")
+_nft4, _ = _bnf.tally([["484530011001", 2008, 0, 0, "AE", "Hurricane Ike"], ["484530011002", 2008, 0, 0, "AE", "Hurricane Dolly"]])
+check(_nft4["48453001100"][4:] == [1, 2, [2008], None], f"two storms holding half each name neither ({_nft4})")
 
 print()
 print("NFIP claims: the years of loss")
@@ -3845,7 +3865,12 @@ _sl._NFIP = {"tracts": {"48201232303": [68, 66, 5824275.0, 61, 6, 61, [2017]],
                         "48201321107": [8, 0, 100000.0, 0, 4, 2, [1981, 1989, 1994, 2001]],
                         "48201321108": [2, 0, 1000.0, 0, 0, 0, []],
                         "48201321109": [5, 0, 1000.0, 0, 1, 3, [2017]],
-                        "48201321110": [4, 0, 0, 0, 2, 2, [2017]]},
+                        "48201321110": [4, 0, 0, 0, 2, 2, [2017]],
+                        "48201321111": [68, 0, 0, 0, 6, 61, [2017], "Hurricane Harvey"],
+                        "48201321112": [3, 0, 0, 0, 1, 3, [2008], "Hurricane Ike"],
+                        "48201321113": [1, 0, 0, 0, 1, 1, [1983], "Hurricane Alicia"],
+                        "48201321114": [5, 0, 0, 0, 1, 3, [2001], "Tropical Storm Allison"],
+                        "48201321115": [9, 0, 0, 0, 3, 3, [1989, 1994, 2001], "Hurricane Chantal"]},
              "tract20_to_10only": {"48201232303": [["48201232300", 0.4]]}}
 _ny1 = _sl.nfip_clause({"parcel.tract_geoid": "48201232303"})
 check(_ny1 == (_nyt + "68 (66 since 2015, 90% outside the mapped SFHA), $5.8M paid, from floods in 6 different years, "
@@ -3863,6 +3888,13 @@ check(_nyc["48201321102"] == _nyt + "3 (3 since 2015), $41,000 paid, all from fl
       and _nyc["48201321110"] == _nyt + "4, from floods in 2 different years, the most in 2017 (2)" + _nyo,
       f"one year reads as all from it (one claim, a flood); one claim a year names no year; a tie names up to three years "
       f"and counts more; a row without years adds nothing; claims without a year stay out of the year: {_nyc}")
+check(_nyc["48201321111"] == _nyt + "68, from floods in 6 different years, the most in 2017 (61, Hurricane Harvey)" + _nyo
+      and _nyc["48201321112"] == _nyt + "3, all from floods in 2008 (Hurricane Ike)" + _nyo
+      and _nyc["48201321113"] == _nyt + "1, from a flood in 1983 (Hurricane Alicia)" + _nyo
+      and _nyc["48201321114"] == _nyt + "5, 3 of them from floods in 2001 (Tropical Storm Allison)" + _nyo
+      and _nyc["48201321115"] == _nyt + "9, from floods in 3 different years, the most in 1989, 1994 and 2001 (3 each)" + _nyo,
+      f"the peak year names its storm where the store keeps one, beside the count or after the one year; years tied at the "
+      f"top name none: {_nyc['48201321111']} | {_nyc['48201321112']}")
 _sl._NFIP["tracts"]["48201232300"] = [2216, 0, 30000.0, 0, 12, 900, [2008]]
 _ny2 = _sl.nfip_clause({"parcel.tract_geoid": "48201232303"})
 check(_ny2 == (_nyt + "68 (66 since 2015, 90% outside the mapped SFHA), $5.8M paid, from floods in 6 different years, "
@@ -3877,12 +3909,15 @@ if _nys.get("tracts"):
     _nyrows = list(_nys["tracts"].values())
     _nyyr = int(str(_nys.get("retrieved") or "9999")[:4])
     _nybig = max(_nys["tracts"].items(), key=lambda kv: kv[1][0])[0]
-    check(len(_nys.get("fields") or []) == 7 and all(len(v) == 7 for v in _nyrows)
+    check(len(_nys.get("fields") or []) == 8 and all(len(v) == 8 for v in _nyrows)
           and all(v[4] <= v[0] and v[5] <= v[0] and v[5] * len(v[6]) <= v[0] and bool(v[6]) == bool(v[4])
                   and all(1978 <= y <= _nyyr for y in v[6]) for v in _nyrows)
+          and all(v[7] is None or (len(v[6]) == 1 and _bnf.storm(v[7]) == v[7]) for v in _nyrows)
+          and any(v[7] == "Hurricane Harvey" for v in _nyrows)
           and "different years" in (_sl.nfip_clause({"parcel.tract_geoid": _nybig}) or ""),
           f"every committed claims row carries its years of loss, each within the claims it counts and the programme's "
-          f"years ({len(_nyrows):,} tract codes; {_nybig}: {_nys['tracts'][_nybig][4:6]})")
+          f"years, and a storm only on a single peak year ({len(_nyrows):,} tract codes; {_nybig}: "
+          f"{_nys['tracts'][_nybig][4:]})")
 _sl._NFIP = None
 
 print()

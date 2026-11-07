@@ -9,7 +9,9 @@ OpenFEMA, pulled once:
                                         dollars paid on buildings and contents,
                                         claims rated outside the SFHA, years of loss,
                                         the most claims with one year of loss,
-                                        [the years of loss with that many]]} for every
+                                        [the years of loss with that many], the
+                                        tropical storm FEMA names for that year's
+                                        claims or null]} for every
                                         Texas tract code with a claim, as FEMA files it,
                                         "tract20_to_10only": {2020 tract: [[2010 tract, share], ...]}}
                                         (394,204 claims as of the 2026-11-07 pull)
@@ -27,6 +29,11 @@ years its claims' losses fell in and the year with the most (every year tied at 
 top, where several are). The sentence gives both after the dollars: Houston's tract
 48201232303 holds 68 claims from floods in 6 different years, 61 of them in 2017,
 while Harris County's 48201522500 holds 150 from floods in 29, no year more than 17.
+Where one year holds the most, the store also keeps the tropical storm FEMA's own
+flood event label names for half or more of that year's claims in the tract
+(floodEvent: "Hurricane Harvey", "Tropical Storm Imelda"), so the sentence reads
+"the most in 2017 (61, Hurricane Harvey)". FEMA's other labels ("Flooding", "Spring
+severe storms", "2025 July Central TX Flooding") name no storm and are not said.
 
 THE TWO CENSUS VINTAGES. FEMA places each claim in the census block group of the
 insured address, on the geography of the day it was geocoded: 113,457 Texas claims
@@ -51,6 +58,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -67,7 +75,10 @@ DATASET = "NfipClaims"
 API = f"https://www.fema.gov/api/open/v3/{DATASET}"
 DATASETS = "https://www.fema.gov/api/open/v1/DataSets"
 UA = "Mozilla/5.0 (ACRE AI; NFIP claims)"
-FIELDS = ("censusGeoid", "yearOfLoss", "amountPaidOnBuildingClaim", "amountPaidOnContentsClaim", "floodZoneCurrent")
+FIELDS = ("censusGeoid", "yearOfLoss", "amountPaidOnBuildingClaim", "amountPaidOnContentsClaim", "floodZoneCurrent",
+          "floodEvent")
+# FEMA's spelling of the National Hurricane Center's 1989 storm, read as the Center names it
+STORM_ALIASES = {"Hurricane Chantel": "Hurricane Chantal"}
 PAGE = 10000
 SINCE = 2015
 PAUSE = 0.2
@@ -112,9 +123,21 @@ def dataset_refreshed(raw: str | None) -> str:
     return str(rows[0]["lastDataSetRefresh"])
 
 
+def storm(label) -> str | None:
+    """FEMA's flood event label as a tropical cyclone's name ('Hurricane Harvey', 'Tropical Storm Imelda'), its coded
+    forms read as one ('June TS Alberto' and '2026-06-Arthur-TS' as 'Tropical Storm Alberto' and 'Tropical Storm
+    Arthur'); None for any other label ('Flooding', 'Spring severe storms', '2025 July Central TX Flooding') or none."""
+    s = " ".join(str(label or "").split())
+    s = STORM_ALIASES.get(s, s)
+    m = re.fullmatch(r"(?:\w+ )?TS (\w+)", s) or re.fullmatch(r"\d{4}-\d{2}-(\w+)-TS", s)
+    if m:
+        return f"Tropical Storm {m.group(1)}"
+    return s if re.fullmatch(r"(?:Hurricane|Tropical Storm|Tropical Depression) [A-Z][a-z]+", s) else None
+
+
 def claims(raw: str | None) -> list[list]:
-    """[[censusGeoid, yearOfLoss, building paid, contents paid, current zone], ...] for every Texas claim, every row
-    OpenFEMA counts for the same query."""
+    """[[censusGeoid, yearOfLoss, building paid, contents paid, current zone, flood event], ...] for every Texas claim,
+    every row OpenFEMA counts for the same query. A cache read with other fields is refused."""
     def fetch():
         rows, skip, total = [], 0, None
         while True:
@@ -130,20 +153,27 @@ def claims(raw: str | None) -> list[list]:
                 break
             time.sleep(PAUSE)
         counted(len(rows), total, "OpenFEMA's Texas NFIP claims")
-        return {"count": total, "rows": rows}
+        return {"count": total, "fields": list(FIELDS), "rows": rows}
     d = cached("claims.json", fetch, raw) or {"count": 0, "rows": []}
+    if d.get("fields") != list(FIELDS):
+        raise RuntimeError(f"the cached claims were read with other fields ({d.get('fields')}); read them again into an "
+                           "empty cache directory; nothing is written")
     counted(len(d["rows"]), d["count"], "the cached Texas NFIP claims")
     return d["rows"]
 
 
 def tally(rows: list[list]) -> tuple[dict, dict]:
     """({tract code: [claims, since SINCE, dollars paid, rated outside the SFHA, years of loss, the most claims with one
-    year of loss, [the years of loss with that many]]}, {"claims", "no_block_group"}). A claim without a year of loss
-    counts in the first four and in no year."""
+    year of loss, [the years of loss with that many], the tropical storm named for half or more of that year's claims
+    where one year holds the most, else None]}, {"claims", "no_block_group"}). A claim without a year of loss counts in
+    the first four and in no year; a row without the flood event names no storm."""
     tracts: dict = {}
     years: dict = {}
+    storms: dict = {}
     none = 0
-    for geoid, year, building, contents, zone in rows:
+    for row in rows:
+        geoid, year, building, contents, zone = row[:5]
+        event = row[5] if len(row) > 5 else None
         t = str(geoid or "").strip()[:11]
         if len(t) != 11 or not t.isdigit() or not t.startswith("48"):
             none += 1
@@ -158,11 +188,21 @@ def tally(rows: list[list]) -> tuple[dict, dict]:
         if isinstance(year, (int, float)) and not isinstance(year, bool) and year > 0:
             by = years.setdefault(t, {})
             by[int(year)] = by.get(int(year), 0) + 1
+            name = storm(event)
+            if name:
+                ev = storms.setdefault((t, int(year)), {})
+                ev[name] = ev.get(name, 0) + 1
     for t, a in tracts.items():
         a[2] = round(a[2])
         by = years.get(t) or {}
         top = max(by.values(), default=0)
-        a += [len(by), top, sorted(y for y, k in by.items() if k == top) if top else []]
+        peak = sorted(y for y, k in by.items() if k == top) if top else []
+        named = None
+        if len(peak) == 1:
+            ranked = sorted((storms.get((t, peak[0])) or {}).items(), key=lambda kv: (-kv[1], kv[0]))
+            if ranked and ranked[0][1] * 2 >= top and (len(ranked) == 1 or ranked[1][1] < ranked[0][1]):
+                named = ranked[0][0]
+        a += [len(by), top, peak, named]
     return tracts, {"claims": len(rows), "no_block_group": none}
 
 
@@ -185,7 +225,9 @@ def build(raw: str | None = None, out_path: str | None = None) -> dict:
            "fields": ["claims", f"claims with year of loss {SINCE} or later",
                       "dollars paid on building and contents claims", "claims whose current-rated zone is X/B/C (outside the SFHA)",
                       "different years of loss", "the most claims with one year of loss",
-                      "the years of loss with that many"],
+                      "the years of loss with that many",
+                      "the tropical storm FEMA's flood event label names for half or more of that year's claims, where "
+                      "one year holds the most"],
            "vintage": vintage,
            "note": ("a tract's count over the programme's history, never this parcel's; a tract without policies has no "
                     "claims however often it floods; FEMA files a claim under the tract code of its own geocoding, 2010 or "

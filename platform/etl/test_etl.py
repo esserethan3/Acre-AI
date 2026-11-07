@@ -3817,13 +3817,73 @@ check(_nc2 == "NFIP claims in this census tract since 1978: none filed under its
 _sl._NFIP = None
 import build_nfip as _bnf                                              # noqa: E402
 _nft, _nfn = _bnf.tally([["482013110001", 2017, 1000.0, 500.0, "X"], ["482013110002", 2001, 200, None, "AE"],
-                         ["", 2019, 10, 0, "X"], [None, None, None, None, None], ["472013110001", 2017, 5, 5, "X"]])
-check(_nft == {"48201311000": [2, 1, 1700, 1]} and _nfn == {"claims": 5, "no_block_group": 3}
+                         ["", 2019, 10, 0, "X"], [None, None, None, None, None], ["472013110001", 2017, 5, 5, "X"],
+                         ["482013110003", 2017, 0, 0, "AE"], ["482013110004", None, 0, 0, "X"]])
+check(_nft == {"48201311000": [4, 2, 1700, 2, 2, 2, [2017]]} and _nfn == {"claims": 7, "no_block_group": 3}
       and set(_bnf.FIELDS) == {"censusGeoid", "yearOfLoss", "amountPaidOnBuildingClaim", "amountPaidOnContentsClaim",
                                "floodZoneCurrent"}
       and _bnf.API.endswith("/v3/NfipClaims"),
-      f"claims count by the block group's tract, those since 2015, the dollars paid and the X, B or C zones; a claim with "
-      f"no Texas block group counts in none; the builder reads v3 and asks for nothing about the insured ({_nft}, {_nfn})")
+      f"claims count by the block group's tract, those since 2015, the dollars paid and the X, B or C zones, then the "
+      f"different years of loss, the most with one year and that year; a claim without a year counts in no year, one "
+      f"with no Texas block group in none; the builder reads v3 and asks for nothing about the insured ({_nft}, {_nfn})")
+_nft2, _ = _bnf.tally([["482013110001", 1997, 0, 0, "AE"], ["482013110002", 2001, 0, 0, "AE"],
+                       ["482013110003", 2001, 0, 0, "AE"], ["482013110004", 1997, 0, 0, "AE"],
+                       ["482013110005", 1983, 0, 0, "AE"], ["484530011001", None, 0, 0, "AE"]])
+check(_nft2 == {"48201311000": [5, 0, 0, 0, 3, 2, [1997, 2001]], "48453001100": [1, 0, 0, 0, 0, 0, []]},
+      f"years tied at the top are all kept, earliest first; a tract whose claims carry no year keeps none ({_nft2})")
+
+print()
+print("NFIP claims: the years of loss")
+_nyt = "NFIP claims in this census tract since 1978: "
+_nyo = " — OpenFEMA; a tract count over the programme's history, not this parcel's"
+_sl._NFIP = {"tracts": {"48201232303": [68, 66, 5824275.0, 61, 6, 61, [2017]],
+                        "48201321102": [3, 3, 41000.0, 0, 1, 3, [2017]],
+                        "48201321103": [1, 0, 5000.0, 0, 1, 1, [1994]],
+                        "48201321104": [3, 0, 41000.0, 0, 3, 1, [1989, 1994, 2001]],
+                        "48201321105": [16, 0, 100000.0, 0, 5, 7, [1997, 2001]],
+                        "48201321106": [9, 0, 100000.0, 0, 3, 3, [1989, 1994, 2001]],
+                        "48201321107": [8, 0, 100000.0, 0, 4, 2, [1981, 1989, 1994, 2001]],
+                        "48201321108": [2, 0, 1000.0, 0, 0, 0, []],
+                        "48201321109": [5, 0, 1000.0, 0, 1, 3, [2017]],
+                        "48201321110": [4, 0, 0, 0, 2, 2, [2017]]},
+             "tract20_to_10only": {"48201232303": [["48201232300", 0.4]]}}
+_ny1 = _sl.nfip_clause({"parcel.tract_geoid": "48201232303"})
+check(_ny1 == (_nyt + "68 (66 since 2015, 90% outside the mapped SFHA), $5.8M paid, from floods in 6 different years, "
+               "the most in 2017 (61)" + _nyo),
+      "a tract's claims say how many different years their floods fell in and the year with the most: " + _ny1)
+_nyc = {t: _sl.nfip_clause({"parcel.tract_geoid": t}) for t in _sl._NFIP["tracts"]}
+check(_nyc["48201321102"] == _nyt + "3 (3 since 2015), $41,000 paid, all from floods in 2017" + _nyo
+      and _nyc["48201321103"] == _nyt + "1, $5,000 paid, from a flood in 1994" + _nyo
+      and _nyc["48201321104"] == _nyt + "3, $41,000 paid, from floods in 3 different years" + _nyo
+      and _nyc["48201321105"] == _nyt + "16, $100,000 paid, from floods in 5 different years, the most in 1997 and 2001 (7 each)" + _nyo
+      and _nyc["48201321106"] == _nyt + "9, $100,000 paid, from floods in 3 different years, the most in 1989, 1994 and 2001 (3 each)" + _nyo
+      and _nyc["48201321107"] == _nyt + "8, $100,000 paid, from floods in 4 different years, the most, 2 each, in 4 of them" + _nyo
+      and _nyc["48201321108"] == _nyt + "2, $1,000 paid" + _nyo
+      and _nyc["48201321109"] == _nyt + "5, $1,000 paid, 3 of them from floods in 2017" + _nyo
+      and _nyc["48201321110"] == _nyt + "4, from floods in 2 different years, the most in 2017 (2)" + _nyo,
+      f"one year reads as all from it (one claim, a flood); one claim a year names no year; a tie names up to three years "
+      f"and counts more; a row without years adds nothing; claims without a year stay out of the year: {_nyc}")
+_sl._NFIP["tracts"]["48201232300"] = [2216, 0, 30000.0, 0, 12, 900, [2008]]
+_ny2 = _sl.nfip_clause({"parcel.tract_geoid": "48201232303"})
+check(_ny2 == (_nyt + "68 (66 since 2015, 90% outside the mapped SFHA), $5.8M paid, from floods in 6 different years, "
+               "the most in 2017 (61); and 2,216 filed under the 2010 census tract that covered it, $30,000 paid, counted "
+               "over that whole older tract — OpenFEMA; tract counts over the programme's history, not this parcel's"),
+      "the years belong to the tract's own claims; the older tract's part keeps its count alone: " + _ny2)
+check(_sl.floodzones_line({"parcel.tract_geoid": "48201232303"}).startswith(_ny2),
+      "the flood zones row carries the years with the claims")
+_sl._NFIP = None
+_nys = _sl._nfip()
+if _nys.get("tracts"):
+    _nyrows = list(_nys["tracts"].values())
+    _nyyr = int(str(_nys.get("retrieved") or "9999")[:4])
+    _nybig = max(_nys["tracts"].items(), key=lambda kv: kv[1][0])[0]
+    check(len(_nys.get("fields") or []) == 7 and all(len(v) == 7 for v in _nyrows)
+          and all(v[4] <= v[0] and v[5] <= v[0] and v[5] * len(v[6]) <= v[0] and bool(v[6]) == bool(v[4])
+                  and all(1978 <= y <= _nyyr for y in v[6]) for v in _nyrows)
+          and "different years" in (_sl.nfip_clause({"parcel.tract_geoid": _nybig}) or ""),
+          f"every committed claims row carries its years of loss, each within the claims it counts and the programme's "
+          f"years ({len(_nyrows):,} tract codes; {_nybig}: {_nys['tracts'][_nybig][4:6]})")
+_sl._NFIP = None
 
 print()
 print("NFIP policies in force")

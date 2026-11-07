@@ -7,7 +7,9 @@ OpenFEMA, pulled once:
 
     data/facilities/nfip_claims.json   {"tracts": {tract GEOID: [claims, claims since 2015,
                                         dollars paid on buildings and contents,
-                                        claims rated outside the SFHA]} for every
+                                        claims rated outside the SFHA, years of loss,
+                                        the most claims with one year of loss,
+                                        [the years of loss with that many]]} for every
                                         Texas tract code with a claim, as FEMA files it,
                                         "tract20_to_10only": {2020 tract: [[2010 tract, share], ...]}}
                                         (394,204 claims as of the 2026-11-07 pull)
@@ -18,6 +20,13 @@ count is the empirical complement to the flood map: Houston's worst floods paid
 out mostly in X zones. It is a count over the tract and its 45-year history,
 never this parcel's — and a tract with no NFIP policies has no claims however
 often it floods. The sentence says both.
+
+THE YEARS OF LOSS. A count alone does not tell a tract one storm flooded from one
+that floods again and again, so the store keeps, per tract code, how many different
+years its claims' losses fell in and the year with the most (every year tied at the
+top, where several are). The sentence gives both after the dollars: Houston's tract
+48201232303 holds 68 claims from floods in 6 different years, 61 of them in 2017,
+while Harris County's 48201522500 holds 150 from floods in 29, no year more than 17.
 
 THE TWO CENSUS VINTAGES. FEMA places each claim in the census block group of the
 insured address, on the geography of the day it was geocoded: 113,457 Texas claims
@@ -128,8 +137,11 @@ def claims(raw: str | None) -> list[list]:
 
 
 def tally(rows: list[list]) -> tuple[dict, dict]:
-    """({tract code: [claims, since SINCE, dollars paid, rated outside the SFHA]}, {"claims", "no_block_group"})."""
+    """({tract code: [claims, since SINCE, dollars paid, rated outside the SFHA, years of loss, the most claims with one
+    year of loss, [the years of loss with that many]]}, {"claims", "no_block_group"}). A claim without a year of loss
+    counts in the first four and in no year."""
     tracts: dict = {}
+    years: dict = {}
     none = 0
     for geoid, year, building, contents, zone in rows:
         t = str(geoid or "").strip()[:11]
@@ -143,8 +155,14 @@ def tally(rows: list[list]) -> tuple[dict, dict]:
         a[2] += float(building or 0) + float(contents or 0)
         if str(zone or "").strip().upper()[:1] in ("X", "B", "C"):
             a[3] += 1
-    for a in tracts.values():
+        if isinstance(year, (int, float)) and not isinstance(year, bool) and year > 0:
+            by = years.setdefault(t, {})
+            by[int(year)] = by.get(int(year), 0) + 1
+    for t, a in tracts.items():
         a[2] = round(a[2])
+        by = years.get(t) or {}
+        top = max(by.values(), default=0)
+        a += [len(by), top, sorted(y for y, k in by.items() if k == top) if top else []]
     return tracts, {"claims": len(rows), "no_block_group": none}
 
 
@@ -165,7 +183,9 @@ def build(raw: str | None = None, out_path: str | None = None) -> dict:
            "source_as_of": refreshed[:10], "dataset_refreshed": refreshed,
            "claims": n["claims"], "since": SINCE, "min_share": tract_vintage.MIN_SHARE,
            "fields": ["claims", f"claims with year of loss {SINCE} or later",
-                      "dollars paid on building and contents claims", "claims whose current-rated zone is X/B/C (outside the SFHA)"],
+                      "dollars paid on building and contents claims", "claims whose current-rated zone is X/B/C (outside the SFHA)",
+                      "different years of loss", "the most claims with one year of loss",
+                      "the years of loss with that many"],
            "vintage": vintage,
            "note": ("a tract's count over the programme's history, never this parcel's; a tract without policies has no "
                     "claims however often it floods; FEMA files a claim under the tract code of its own geocoding, 2010 or "

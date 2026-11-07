@@ -2467,10 +2467,17 @@ def flood_history_line(r: dict) -> str | None:
     the structures with repeated NFIP flood claims FEMA places in the parcel's
     census tract (parcel.tract_geoid) by geocoded address, how many are
     flagged severe repetitive loss, mitigated or rated outside the Special
-    Flood Hazard Area, the latest loss, and the county's count. A report is
-    where an NWS office says flooding was observed, a mark where water once
-    reached and a count where claims were paid, not the flood's extent: not a
-    flood zone determination, and not a finding that this parcel flooded."""
+    Flood Hazard Area, the latest loss, and the county's count. Then FEMA's
+    disaster assistance registrations with flood damage in that tract
+    (flood_assistance.json), for each Texas flood disaster since 2015 that
+    opened individual assistance: how many, how many of them FEMA recorded
+    with water 2 ft deep or more and how many destroyed, and the county's
+    disasters with none there or none counted yet; one FEMA filed on 2010
+    census tracts is read on the 2010 tracts covering the parcel's. A report
+    is where an NWS office says flooding was observed, a mark where water
+    once reached, a count where claims were paid and a registration where a
+    household asked for help, not the flood's extent: not a flood zone
+    determination, and not a finding that this parcel flooded."""
     m_ = flood_events.meta()
     if not m_:
         return None
@@ -2520,8 +2527,72 @@ def flood_history_line(r: dict) -> str | None:
     ml_part = _multiple_loss_part(r.get("parcel.tract_geoid"), county)
     if ml_part:
         parts.append(ml_part)
+    fa_part = _assistance_part(r.get("parcel.tract_geoid"), county)
+    if fa_part:
+        parts.append(fa_part)
     return (f"flood history ({src}): " + "; ".join(parts) + " — reported positions and counts, not flood extents: "
             "not a flood zone determination and not a finding that this parcel flooded")
+
+
+ASSIST_SHOWN = 5             # the disasters the flood history line names; any more are counted together
+
+
+def _names(xs) -> str:
+    xs = [str(x) for x in xs if x]
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else ""
+
+
+def _assistance_part(tract, county) -> str | None:
+    """FEMA's disaster assistance registrations with flood damage in the parcel's census tract, by flood disaster."""
+    am = flood_events.assistance_meta()
+    a = flood_events.assistance(tract) if am else None
+    if a is None:
+        return None
+    cty = re.sub(r"\s+county$", "", str(county or "").strip(), flags=re.I)
+    where = f"{cty} County" if cty else "the parcel's county"
+    head = (f"FEMA disaster assistance registrations with flood damage recorded (OpenFEMA, read "
+            f"{am.get('retrieved') or 'undated'}; households that applied for help, not every flooded home)")
+    since = am.get("since_fy") or 2015
+    tail = []
+    if a["pending"]:
+        it = "it" if len(a["pending"]) == 1 else "them"
+        tail.append(f"{_names(a['pending'])} not yet counted, FEMA's file recording no flood damage for {it} so far")
+    rows = a["counted"]
+    if not rows:
+        k, total = len(a["none"]), int(am.get("disasters") or 0)
+        if k == 1:
+            body = f"none in the parcel's census tract after {a['none'][0]}, which opened individual assistance in {where}"
+        elif k:
+            body = (f"none in the parcel's census tract after the {k} flood disasters since {since} that opened "
+                    f"individual assistance in {where}")
+        else:
+            other = total - len(a["pending"])
+            body = (f"none of the {'other ' if a['pending'] else ''}{other} Texas flood disaster{'s' if other != 1 else ''} "
+                    f"since {since} with individual assistance opened it in {where}")
+        return f"{head}: " + "; ".join([body] + tail)
+    top = {x["number"] for x in sorted(rows, key=lambda x: -x["counts"]["flooded"])[:ASSIST_SHOWN]}
+    bits = []
+    for x in rows:
+        if x["number"] not in top:
+            continue
+        c = x["counts"]
+        two, gone = c.get("depth_2ft") or 0, c.get("destroyed") or 0
+        of = (f", {two:,} of them with water 2 ft deep or more" + (f" and {gone:,} destroyed" if gone else "") if two
+              else f", {gone:,} of them destroyed" if gone else "")
+        bits.append(f"{c['flooded']:,} after {x['name']}{of}")
+    rest = [x for x in rows if x["number"] not in top]
+    if rest:
+        bits.append(f"{sum(x['counts']['flooded'] for x in rest):,} more after {len(rest)} other "
+                    f"disaster{'s' if len(rest) != 1 else ''}")
+    if len(a["none"]) == 1:
+        bits.append(f"none after {a['none'][0]}, another flood disaster that opened individual assistance in {where}")
+    elif a["none"]:
+        bits.append(f"none after {len(a['none'])} other flood disasters that opened individual assistance in {where}")
+    old = {x["basis"] for x in rows} - {"tract"}
+    if old:
+        bits.append("the disasters FEMA filed on 2010 census tracts counted on the 2010 "
+                    f"tract{'s' if '2010 tracts' in old else ''} covering the parcel's tract")
+    return f"{head} in the parcel's census tract: " + "; ".join(bits + tail)
 
 
 def _multiple_loss_part(tract, county) -> str | None:

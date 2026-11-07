@@ -1012,7 +1012,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "NO_DATE"
+   "freshness": "FRESH"
   },
   {
    "key": "flood_fma",
@@ -1030,7 +1030,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "NO_DATE"
+   "freshness": "FRESH"
   },
   {
    "key": "floodplain_practices",

@@ -110,6 +110,7 @@ def build(out_path: str = OUT) -> dict:
         "source": "TWDB — FEMA Flood Mitigation Assistance projects, 2015-2022 applications (TWDB's grants map service)",
         "layer": LAYER,
         "page": PAGE_URL,
+        "retrieved": read_at[:10],             # the freshness page's date: it reads retrieved, fetched or built
         "read_at": read_at,
         "projects": len(flat),
         "counties": len(by),

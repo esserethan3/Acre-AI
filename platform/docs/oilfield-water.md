@@ -3513,8 +3513,13 @@ record cites by hash is on `main`.
   tracts that covered a parcel's 2020 tract, with #57's main result and #58's record: one commit, `9affc4ad`. Its smoke
   job, tests run 3266 (id 42359238068), passed every step from 09:19 to 09:23 UTC, the golden check and Pyright among
   them. #59 merged with a merge commit, `049180a8`, at 09:24 UTC, and the session's branch restarted from it. The push
-  that merged it started the full job on `main`, run 3267 (id 42359571520), at 09:24 UTC; the next pull request records
-  its result.
+  that merged it ran the full job on `main`, run 3267 (id 42359571520), which passed every suite and Pyright (09:24 to
+  09:44 UTC).
+- *2026-11-07, #60:* the pull request put the NFIP policies in force per census tract on the flood zones row, with #58's
+  main result and #59's record: one commit, `9243e36a`. Its smoke job, tests run 3268 (id 42360935443), passed every
+  step from 09:43 to 09:47 UTC, the golden check and Pyright among them. #60 merged with a merge commit, `c262b26c`, at
+  09:50 UTC, and the session's branch restarted from it. The push that merged it started the full job on `main`, run
+  3269 (id 42361425946), at 09:50 UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

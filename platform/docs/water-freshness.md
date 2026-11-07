@@ -14,9 +14,9 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 | Status | Stores | Meaning |
 |---|---:|---|
-| NO_DATE | 5 | the store records no date to measure from |
+| NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 32 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 111 | rechecked inside its interval |
+| FRESH | 113 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
@@ -29,8 +29,6 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers the records request sent 2026-10-31 (due 2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
-| `flash_flood_risk.json` | NO_DATE | provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date | observed | — | — | — | 30 |
-| `flood_fma.json` | NO_DATE | the layer is named for the 2015-2022 applications and states no update schedule; FEMA's FMA application cycle is annual | observed | — | — | — | 180 |
 | `pws_source_wells.json` | NO_DATE | derived | rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own | — | — | — | 180 |
 | `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 5 | 180 |
 | `desal_supply.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 5 | 180 |
@@ -91,9 +89,11 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 52 | 90 |
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 52 | 90 |
 | `facilities/nfip_policies.json` | FRESH | OpenFEMA refreshes the policies file as FEMA processes them and states no schedule (its DataSets record read 2026-09-09T18:03Z on 2026-11-07) | observed | 2026-09-09 | 2026-11-07 | 0 | 45 |
+| `flash_flood_risk.json` | FRESH | provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date | observed | — | 2026-11-06 | 1 | 30 |
 | `flood_assistance.json` | FRESH | OpenFEMA refreshes the registrations as FEMA processes them and states no schedule (its DataSets record read 2026-11-07T06:39Z on 2026-11-07); a new disaster's flood damage arrives weeks to months after its declaration: the July 2026 floods had none recorded 67 days after theirs | observed | 2026-11-07 | 2026-11-07 | 0 | 45 |
 | `flood_elevations.json.gz` | FRESH | a base flood elevation or a cross-section's water surface changes when a map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule | observed | — | 2026-11-07 | 0 | 90 |
 | `flood_events.json` | FRESH | NCEI updates the current year's file each month and may correct earlier years, each shown by a new creation date in the file name (the directory README) | source states | 2026-10-26 | 2026-11-05 | 2 | 45 |
+| `flood_fma.json` | FRESH | the layer is named for the 2015-2022 applications and states no update schedule; FEMA's FMA application cycle is annual | observed | — | 2026-11-06 | 1 | 180 |
 | `flood_funding.json` | FRESH | the workbook states its own update ('Data last updated September 30, 2026'; the file of 2026-10-06); TWDB states no schedule, and its Board commits FIF money at its meetings | observed | — | 2026-11-05 | 2 | 45 |
 | `flood_map_changes.json` | FRESH | FEMA adds a letter to the layer as it is issued (Texas: 868 in 2022, 711 in 2023, 706 in 2024, 728 in 2025, 500 in 2026 to the read) and states no schedule; a LOMR area changes as maps are revised | observed | — | 2026-11-07 | 0 | 90 |
 | `flood_map_status.json` | FRESH | a panel changes when a map revision takes effect (Texas: 132 panels took effect in 2026 to the read, 72 in 2025, 70 in 2024); FEMA lists preliminary maps as it issues them (the layer lists 6 issued in 2025 and 3 in 2026 to the read) and listed each of the five pending maps 4 to 7 months before its date; it states no schedule | observed | — | 2026-11-07 | 0 | 60 |
@@ -261,8 +261,6 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `reclaimed_auth.json` | `python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>` |
 | `ccn_release.json` | `see platform/RUN.md` |
 | `district_fee_requests.json` | `python3 platform/bulk/district_fee_requests.py` |
-| `flash_flood_risk.json` | `python3 platform/bulk/build_flash_flood_risk.py` |
-| `flood_fma.json` | `python3 platform/bulk/build_flood_fma.py` |
 | `pws_source_wells.json` | `python3 platform/bulk/build_pws_source_wells.py` |
 | `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
 | `desal_supply.json` | `python3 platform/bulk/build_desal_supply.py` |
@@ -323,9 +321,11 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
 | `facilities/nfip_policies.json` | `python3 platform/bulk/build_nfip_policies.py` |
+| `flash_flood_risk.json` | `python3 platform/bulk/build_flash_flood_risk.py` |
 | `flood_assistance.json` | `python3 platform/bulk/build_flood_assistance.py` |
 | `flood_elevations.json.gz` | `python3 platform/bulk/build_flood_elevations.py` |
 | `flood_events.json` | `python3 platform/bulk/build_flood_events.py` |
+| `flood_fma.json` | `python3 platform/bulk/build_flood_fma.py` |
 | `flood_funding.json` | `python3 platform/bulk/build_flood_funding.py` |
 | `flood_map_changes.json` | `python3 platform/bulk/build_flood_map_changes.py` |
 | `flood_map_status.json` | `python3 platform/bulk/build_flood_map_status.py` |

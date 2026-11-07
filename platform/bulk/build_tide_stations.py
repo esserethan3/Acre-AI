@@ -13,6 +13,9 @@ Product API, three records for its long-term water level stations:
   epoch before fitting, so an old peak is stated as if it came at the epoch's sea level.
 - THE HIGH TIDE FLOODING DAYS. How many days each calendar year the station's water reached NOAA's minor, moderate and
   major high tide flooding thresholds, with the share of the year the record covers.
+- THE HIGH TIDE FLOODING PROJECTIONS. NOAA's decadal projections of those days under the same report's five scenarios:
+  the average days a year each decade from the 2020s to the 2100s reach the station's minor, moderate and major
+  thresholds, kept for the stations NOAA projects.
 - THE SEA LEVEL RISE SCENARIOS. The 2022 Interagency Sea Level Rise Technical Report's five scenarios (Low,
   Intermediate-Low, Intermediate, Intermediate-High, High) of relative sea level at a tide gauge, in cm above the level
   of 2005 (the year NOAA's data start from, at zero), every decade from 2020 to 2150, each with NOAA's range. They are
@@ -22,7 +25,8 @@ Texas stations are those within a Texas county or 1 km of one. On 2026-11-07, 13
 extreme water level fit (Port Mansfield is listed without one), and 10 have a year of flooding days covered to 90%, 8 of
 them for 2025: Sabine Pass's last such year is 2019 and Corpus Christi's 2021. NOAA projects sea level at 9 sites on the
 Texas coast: 5 of the 13 (Sabine Pass, Galveston Pier 21, Rockport, Corpus Christi and Port Isabel), two closed gauges
-(Galveston's Pleasure Pier and Freeport) and two PSMSL sites (Port Mansfield and Padre Island).
+(Galveston's Pleasure Pier and Freeport) and two PSMSL sites (Port Mansfield and Padre Island). It projects high tide
+flooding days at 6 of the 13: Morgans Point, Eagle Point, Galveston Pier 21, Rockport, Corpus Christi and Port Isabel.
 
 WHAT IT IS NOT. A station's record is the water at the station: the bay or the pass it stands in, not the parcel. A
 trend is a past rate, not a projection, and an exceedance level is still water, without the waves that ride on it. A
@@ -30,7 +34,7 @@ scenario is a possible future the report sets out, not a forecast. None of them 
 sea level line and the flood zones line do that.
 
 Source: https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/ (sealvltrends, extremewaterlevels, htf_annual,
-slr_projections).
+htf_projection_decadal, slr_projections).
 U.S. government work, public domain. Reads under netrule.py: a 403 or 407 stops the build, never retried.
 
 Usage:
@@ -62,6 +66,8 @@ FLOOD_YEAR_MIN_COMPLETE = 90.0             # a flooding year is said only when t
 SCENARIOS = ("Low", "Intermediate-Low", "Intermediate", "Intermediate-High", "High")
 PROJECTION_REPORT = 2022                   # the Interagency Sea Level Rise Technical Report the projections come from
 PROJECTION_BOX = {"min_lat": 25.5, "max_lat": 30.5, "min_lon": -98.0, "max_lon": -93.4}   # the Texas coast, and a margin
+HTF_THRESHOLDS = ("minor", "moderate", "major")
+HTF_KEYS = ("low", "intLow", "intermediate", "intHigh", "high")        # NOAA's keys for SCENARIOS, in the same order
 PAUSE = 0.3
 
 
@@ -200,6 +206,42 @@ def projection_sites(p: dict | None, names: dict | None = None, in_tx=None) -> l
     return sorted(out, key=lambda x: (-x["lat"], x["lon"]))
 
 
+def flood_projections(p: dict | None, ids: set) -> dict:
+    """{station id: {"source", "minor": [[decade, days under each of SCENARIOS], ...], "moderate": ..., "major": ...}} for
+    the stations in ids, from NOAA's decadal high tide flooding projections (one answer for every station it projects)."""
+    blocks = (p or {}).get("DecadalProjection") or []
+    if not blocks:
+        return {}
+    block = blocks[0]
+    total = sum(len(block.get(t) or []) for t in HTF_THRESHOLDS)
+    if len(blocks) != 1 or set(block) != set(HTF_THRESHOLDS) or (p or {}).get("count") != total:
+        raise RuntimeError(f"NOAA's flooding projections: {len(blocks)} blocks with {sorted(block)}, {total:,} rows of the "
+                           f"{(p or {}).get('count')} it counts; nothing is written")
+    out: dict = {}
+    for t in HTF_THRESHOLDS:
+        for r in block[t]:
+            sid = str(r.get("stnId"))
+            if sid not in ids:
+                continue
+            days = [r.get(k) for k in HTF_KEYS]
+            if not all(isinstance(v, int) and 0 <= v <= 366 for v in days) or not isinstance(r.get("decade"), int):
+                raise RuntimeError(f"{sid} {t} {r.get('decade')}: {days} are not days in a year; nothing is written")
+            st = out.setdefault(sid, {"sources": set()})
+            st["sources"].add(str(r.get("source") or ""))
+            st.setdefault(t, []).append([r["decade"], *days])
+    for sid, st in out.items():
+        sources = st.pop("sources")
+        if len(sources) != 1 or set(st) != set(HTF_THRESHOLDS):
+            raise RuntimeError(f"{sid}: projections from {sorted(sources)} at {sorted(st)}; nothing is written")
+        st["source"] = sources.pop()
+        for t in HTF_THRESHOLDS:
+            st[t].sort()
+        decades = {tuple(x[0] for x in st[t]) for t in HTF_THRESHOLDS}
+        if len(decades) != 1 or not {2030, 2050} <= set(next(iter(decades))):
+            raise RuntimeError(f"{sid}: the thresholds do not share their decades, or miss the 2030s or 2050s; nothing is written")
+    return out
+
+
 def build(out_path: str = OUT, do_download: bool = True) -> dict:
     read = datetime.now(timezone.utc)
     t = cached("sealvltrends.json", "product/sealvltrends.json", {}, do_download) or {}
@@ -229,6 +271,11 @@ def build(out_path: str = OUT, do_download: bool = True) -> dict:
         if f:
             rec["flood_days"] = f
         stations.append(rec)
+    htfp = cached("htf_projection_decadal.json", "htf/htf_projection_decadal.json", {}, do_download)
+    fp = flood_projections(htfp, {r["id"] for r in stations})
+    for rec in stations:
+        if rec["id"] in fp:
+            rec["flood_projection"] = fp[rec["id"]]
     proj = cached("slr_projections_tx.json", "product/slr_projections.json", PROJECTION_BOX, do_download)
     names = {r["id"]: r["name"] for r in stations}
     for sid in sorted({str(r["stationId"]) for r in (proj or {}).get("SlrProjections") or [] if r.get("stationId")} - set(names)):
@@ -242,6 +289,7 @@ def build(out_path: str = OUT, do_download: bool = True) -> dict:
             "api": API, "retrieved": read.date().isoformat(), "read_at": read.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "stations": len(stations), "with_extremes": sum(1 for r in stations if r.get("extremes")),
             "with_flood_days": sum(1 for r in stations if r.get("flood_days")),
+            "with_flood_projections": len(fp),
             "projection_sites": len(sites),
             "projections": (f"the {PROJECTION_REPORT} Interagency Sea Level Rise Technical Report's five scenarios of relative "
                             "sea level at each site, cm above its level of the first year (2005), with NOAA's range; gauges "
@@ -262,7 +310,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     m = build(do_download=not a.no_download)
     print(f"{m['stations']} Texas tide stations ({m['with_extremes']} with extreme levels, {m['with_flood_days']} with "
-          f"flooding days), {m['projection_sites']} sites with sea level rise scenarios → {os.path.relpath(OUT, ROOT)}")
+          f"flooding days, {m['with_flood_projections']} with projected ones), {m['projection_sites']} sites with sea level rise "
+          f"scenarios → {os.path.relpath(OUT, ROOT)}")
     return 0
 
 

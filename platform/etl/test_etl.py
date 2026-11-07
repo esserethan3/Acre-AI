@@ -10721,6 +10721,47 @@ for _tdp_ans in ({"count": len(_tdp_ok) + 75, "totalPages": 1, "SlrProjections":
 check(_tdp_bad == [True, True, True, True] and _btide.projection_sites(None) == [],
       "  an answer short of NOAA's own count, in another unit, missing a scenario, or not starting at zero stops the build")
 
+
+def _tdh_rows(sid, days, source="report.pdf", thresholds=("minor", "moderate", "major")):
+    return {t: [{"stnId": sid, "stnName": "x, TX", "decade": dec, "source": source,
+                 **dict(zip(_btide.HTF_KEYS, vals))} for dec, vals in days[t]] for t in thresholds}
+
+
+_tdh_days = {"minor": [(2030, (30, 30, 35, 35, 35)), (2050, (120, 140, 170, 210, 250))],
+             "moderate": [(2030, (1, 1, 2, 2, 2)), (2050, (10, 15, 20, 35, 50))],
+             "major": [(2030, (0, 0, 0, 0, 0)), (2050, (0, 0, 1, 1, 2))]}
+_tdh_a, _tdh_b = _tdh_rows("8771450", _tdh_days), _tdh_rows("9999999", _tdh_days)
+_tdh_ans = {"count": 12, "DecadalProjection": [{t: _tdh_a[t] + _tdh_b[t] for t in _tdh_a}]}
+_tdh_fp = _btide.flood_projections(_tdh_ans, {"8771450", "8770570"})
+check(list(_tdh_fp) == ["8771450"] and _tdh_fp["8771450"]["source"] == "report.pdf"
+      and _tdh_fp["8771450"]["minor"] == [[2030, 30, 30, 35, 35, 35], [2050, 120, 140, 170, 210, 250]]
+      and _tdh_fp["8771450"]["major"][1] == [2050, 0, 0, 1, 1, 2],
+      "NOAA's decadal flooding projections are kept for our stations alone, each decade's days under the five scenarios "
+      "at the minor, moderate and major thresholds")
+_tdh_bad = []
+for _tdh_x in ({"count": 13, "DecadalProjection": _tdh_ans["DecadalProjection"]},
+               {"count": 6, "DecadalProjection": [_tdh_rows("8771450", {**_tdh_days, "minor": [(2030, (30, 30, 35, 35, 400)),
+                                                                                             (2050, (120, 140, 170, 210, 250))]})]},
+               {"count": 4, "DecadalProjection": [{**_tdh_rows("8771450", _tdh_days, thresholds=("minor", "moderate")), "major": []}]},
+               {"count": 6, "DecadalProjection": [{t: [dict(r, source="other.pdf") if r["decade"] == 2050 else r for r in v]
+                                                   for t, v in _tdh_rows("8771450", _tdh_days).items()}]}):
+    try:
+        _btide.flood_projections(_tdh_x, {"8771450"})
+        _tdh_bad.append(False)
+    except RuntimeError:
+        _tdh_bad.append(True)
+check(_tdh_bad == [True, True, True, True] and _btide.flood_projections(None, {"8771450"}) == {},
+      "  an answer short of NOAA's own count, a count that is not days in a year, a missing threshold or two sources for "
+      "one station stops the build")
+check(_tide.flood_projection_text(_tdh_fp["8771450"]) ==
+      "NOAA's 2022 projections put minor high tide flooding there at 30 to 35 days a year in the 2030s and 120 to 250 in "
+      "the 2050s, from the Low to the High scenario (35 and 170 on the Intermediate)"
+      and _tide.flood_projection_text({"minor": [[2030, 15, 15, 15, 15, 15], [2050, 90, 110, 135, 170, 200]]}).startswith(
+          "NOAA's 2022 projections put minor high tide flooding there at 15 days a year in the 2030s and 90 to 200 in")
+      and _tide.flood_projection_text({"minor": [[2020, 5, 5, 5, 5, 5]]}) == "",
+      "  the minor flooding days of the 2030s and the 2050s, Low to High and on the Intermediate, one figure where the "
+      "scenarios agree, and nothing without both decades")
+
 # The reader, on a store of its own: two stations 40 km apart on a line of latitude.
 _TDT = tempfile.mkdtemp()
 with open(os.path.join(_TDT, "tide_stations.json"), "w", encoding="utf-8") as fh:
@@ -10771,6 +10812,25 @@ check("1.4 to 2.1 ft by 2050 from the Low to the High scenario (1.6 ft on the In
       "Low to the High scenario and on the Intermediate, said as scenarios rather than forecasts")
 _tide.PATH = os.path.join(_TDT, "tide_stations.json")
 _tide.reload()
+# The projected flooding days on the line: Galveston Pier 21 with its own, and no site with sea level scenarios.
+with open(os.path.join(_TDT, "tide_stations.json"), encoding="utf-8") as fh:
+    _tdh_store = json.load(fh)
+_tdh_store["stations"][0]["flood_projection"] = _tdh_fp["8771450"]
+with open(os.path.join(_TDT, "tide_stations_htf.json"), "w", encoding="utf-8") as fh:
+    json.dump(_tdh_store, fh)
+_tide.PATH = os.path.join(_TDT, "tide_stations_htf.json")
+_tide.reload()
+_tdh1 = _tide.clause(29.30, -94.80)
+check(_tdh1 == _td1.replace("4 days of minor high tide flooding in 2025 — ",
+                            "4 days of minor high tide flooding in 2025; NOAA's 2022 projections put minor high tide flooding "
+                            "there at 30 to 35 days a year in the 2030s and 120 to 250 in the 2050s, from the Low to the High "
+                            "scenario (35 and 170 on the Intermediate) — ").replace(
+                                "not a projection, ", "a scenario a possible future, not a forecast, ")
+      and "NOAA's 2022 projections" not in _tide.clause(29.31, -95.15),
+      "the station's projected flooding days follow its observed ones, said as scenarios; a station NOAA does not project "
+      "has none")
+_tide.PATH = os.path.join(_TDT, "tide_stations.json")
+_tide.reload()
 _tslr = _slg.levees.slr_at
 _slg.levees.slr_at = lambda la, lo, c: {"connected": 4, "low": None, "near": {"lowest_ft": 3}} if c == "Galveston" else None
 _tdl2 = _slg.LINES["tide_station"]({"location.lat": 29.30, "location.lon": -94.80, "parcel.county": "Galveston"})
@@ -10797,6 +10857,11 @@ if os.path.exists(_tide.PATH):
           and any(s["station"] == "8771450" for s in _tdps)
           and all(list(s["scenarios"]) == list(_btide.SCENARIOS) and s["baseline"] == 2005 for s in _tdps),
           f"  and NOAA's five scenarios at {len(_tdps)} Texas sites, Galveston Pier 21 among them, each from 2005")
+    check(_tdm.get("with_flood_projections", 0) >= 4
+          and sum(1 for s in _tdss if s.get("flood_projection")) == _tdm["with_flood_projections"]
+          and all(set(s["flood_projection"]) == {"source", "minor", "moderate", "major"} for s in _tdss if s.get("flood_projection"))
+          and any(s["id"] == "8771450" and s.get("flood_projection") for s in _tdss),
+          f"  and NOAA's projected flooding days at {_tdm.get('with_flood_projections')} of them, Galveston Pier 21 among them")
 
 # ---------------------------------------------------------------- NOAA's storm surge risk maps: the area around the parcel, Category 1 to 5
 print("stormsurge: NOAA's storm surge risk maps (NHC SLOSH MOMs) summed into cells, read over the parcel's reach")

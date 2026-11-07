@@ -1136,7 +1136,13 @@ vertex), and counted in the county coverage. No score reads it.
 - **The high tide flooding days.** How many days of each calendar year the station's water reached NOAA's minor,
   moderate and major high tide flooding thresholds. The builder keeps the latest finished year the record covers to
   90%: 2025 at 8 stations, 2019 at Sabine Pass and 2021 at Corpus Christi. Eagle Point had 23 minor days in 2025,
-  Galveston Pier 21 had 4.
+  Galveston Pier 21 had 4. NOAA's decadal projections of those days, under the 2022 report's five scenarios, are kept
+  for the 6 stations NOAA projects: Morgans Point, Eagle Point, Galveston Pier 21, Rockport, Corpus Christi (NOAA's Bob
+  Hall Pier) and Port Isabel. They come from one read of NOAA's `htf_projection_decadal` product for every station it
+  projects, held to NOAA's own row count; a count that is not days in a year, a missing threshold or two sources for one
+  station stops the build. At Galveston Pier 21 minor flooding averages 30 to 35 days a year in the 2030s and 120 to 250
+  in the 2050s, from the Low to the High scenario (35 and 170 on the Intermediate); at Eagle Point, 60 to 75 and 185 to
+  280.
 - **The sea level rise scenarios** (added the same day, from NOAA's `slr_projections` product). The 2022 Interagency Sea
   Level Rise Technical Report's five scenarios of relative sea level (Low, Intermediate-Low, Intermediate,
   Intermediate-High and High), in cm above each site's 2005 level, every decade from 2020 to 2150, each with NOAA's
@@ -1153,7 +1159,8 @@ vertex), and counted in the county coverage. No score reads it.
 **The line.** The `tide_station` line names the nearest station within 50 km and its distance, then its trend, its 10%
 and 1% annual-chance levels with the 1% interval, its highest annual high, and its flooding days. After the trend it
 gives the scenarios at the nearest site NOAA projects within 50 km, named where it is not the station: the Low to High
-range by 2050 and by 2100, and the Intermediate. It speaks only where
+range by 2050 and by 2100, and the Intermediate. After the flooding days, it gives NOAA's projected minor flooding days
+there in the 2030s and the 2050s, where NOAA projects them. It speaks only where
 NOAA's sea level rise mapping puts the centroid's pixel, or one beside it, under water at some rise through 10 ft, the
 parcels for which the station's water matters. It always says this is the water at the station, not on the parcel; that
 a trend is a past rate, and a scenario a possible future, not a forecast; and that an extreme level is still water,
@@ -1167,7 +1174,9 @@ level, at 1.4 to 2.1 ft by 2050 from the Low to the High scenario (1.6 ft on the
 (4.8 ft on the Intermediate); NOAA's extreme water levels there are 3.66 ft above mean higher high water with a 10% chance in
 any year and 8.49 ft with a 1% chance (90% interval 6.35 to 12.44 ft), and the highest of its 118 annual highs,
 restated at the sea level of its 1997–2001 datum epoch as NOAA does, was 10.53 ft, in 2008; 4 days of minor high tide
-flooding in 2025 — the water at the station, in the bay or pass it stands in, not on the parcel …".
+flooding in 2025; NOAA's 2022 projections put minor high tide flooding there at 30 to 35 days a year in the 2030s and
+120 to 250 in the 2050s, from the Low to the High scenario (35 and 170 on the Intermediate) — the water at the station,
+in the bay or pass it stands in, not on the parcel …".
 
 The line sits beside the sea level line: in the portal's development section, in the memo's hazard history and area
 risk block, in the lead export and in the map popup. The store is declared in `freshness.yaml` (rechecked every 180

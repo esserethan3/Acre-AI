@@ -3486,8 +3486,13 @@ record cites by hash is on `main`.
 - *2026-11-07, #54:* the pull request took NOAA's storm surge risk maps into `main`, with #52's main result and #53's
   record: one commit, `94650ed9`. Its smoke job, tests run 3256 (id 42345838242), passed every step from 06:10 to 06:14
   UTC, the golden check and Pyright among them. #54 merged with a merge commit, `4bcaab4e`, at 06:15 UTC, and the
-  session's branch restarted from it. The push that merged it started the full job on `main`, run 3257 (id 42346204508),
-  at 06:15 UTC; the next pull request records its result.
+  session's branch restarted from it. The push that merged it ran the full job on `main`, run 3257 (id 42346204508), which
+  passed every suite and Pyright (06:15 to 06:31 UTC).
+- *2026-11-07, #55:* the pull request took NOAA's 2022 sea level rise scenarios onto the tide station line, with #53's
+  main result and #54's record: one commit, `b885a7ad`. Its smoke job, tests run 3258 (id 42347859016), passed every
+  step from 06:37 to 06:41 UTC, the golden check and Pyright among them. #55 merged with a merge commit, `4289717b`, at
+  06:43 UTC, and the session's branch restarted from it. The push that merged it started the full job on `main`, run 3259
+  (id 42348228899), at 06:43 UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

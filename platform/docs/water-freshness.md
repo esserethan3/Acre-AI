@@ -155,7 +155,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-11-02 | 5 | 90 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-11-01 | 6 | 120 |
 | `texnet_injection.json.gz` | FRESH | monthly: operators report each month's daily rows through the tool | observed | — | 2026-11-02 | 5 | 30 |
-| `tide_stations.json` | FRESH | a trend runs to its last full year of monthly means (2025-12 at most stations on 2026-11-07), a flooding year is kept once finished; the API states no schedule | observed | — | 2026-11-07 | 0 | 180 |
+| `tide_stations.json` | FRESH | a trend runs to its last full year of monthly means (2025-12 at most stations on 2026-11-07), a flooding year is kept once finished; the scenarios are the 2022 technical report's until the next one; the API states no schedule | observed | — | 2026-11-07 | 0 | 180 |
 | `twdb_recorder_wells.json.gz` | FRESH | hourly readings posted daily; TWDB approves readings later (status R → approved:final) | observed | — | 2026-11-02 | 5 | 30 |
 | `uic_tests.json` | FRESH | the portal's copies are refreshed as the UIC section receives reports; both were updated in October 2026 | observed | — | 2026-11-02 | 5 | 90 |
 | `uic_wells.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year | observed | — | 2026-11-02 | 5 | 90 |

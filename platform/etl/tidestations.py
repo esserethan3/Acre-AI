@@ -1,7 +1,8 @@
 """NOAA's nearest Texas tide station to the parcel, read at render time from data/water/tide_stations.json
 (build_tide_stations.py): the station's relative sea level trend, NOAA's annual-chance extreme water levels there and
-its high tide flooding days. It gives the water at the station, not on the parcel. Said only for a parcel in a county
-NOAA's sea level rise mapping covers, within 50 km of a station. Nothing is stamped.
+its high tide flooding days; and the 2022 interagency sea level rise scenarios at the nearest site NOAA projects, within
+50 km. It gives the water at the station, not on the parcel. Said only for a parcel in a county NOAA's sea level rise
+mapping covers, within 50 km of a station. Nothing is stamped.
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ import pointgrid                                                           # noq
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "tide_stations.json")
 RADIUS_M = 50_000.0                        # a station farther than this is another stretch of coast
+CM_PER_FT = 30.48
 
 
 @functools.lru_cache(maxsize=1)
@@ -45,8 +47,42 @@ def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     return best
 
 
+def projection_site(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
+    """{"site", "m"} for the nearest site with NOAA's sea level rise scenarios within radius_m, else None."""
+    best = None
+    for s in _load().get("projection_sites") or []:
+        m = pointgrid.distance_m(lat, lon, s["lat"], s["lon"])
+        if m <= radius_m and (best is None or m < best["m"]):
+            best = {"site": s, "m": m}
+    return best
+
+
+def projection_text(site: dict, where: str) -> str:
+    """'NOAA's 2022 interagency sea level rise scenarios there put relative sea level, above its 2005 level, at 1.4 to
+    2.1 ft by 2050 from the Low to the High scenario (1.6 ft on the Intermediate) and …'."""
+    sc = site["scenarios"]
+
+    def at(k, year):
+        v = next((r for r in sc.get(k) or [] if r[0] == year), None)
+        return None if v is None or v[1] is None else v[1] / CM_PER_FT
+
+    parts = []
+    for year in (2050, 2100):
+        lo, mid, hi = at("Low", year), at("Intermediate", year), at("High", year)
+        if lo is None or mid is None or hi is None:
+            return ""
+        parts.append(f"{lo:.1f} to {hi:.1f} ft by {year}" + (" from the Low to the High scenario" if year == 2050 else "")
+                     + f" ({mid:.1f} ft on the Intermediate)")
+    return (f"NOAA's 2022 interagency sea level rise scenarios {where} put relative sea level, above its {site['baseline']} "
+            f"level, at " + " and ".join(parts))
+
+
 def _ft(v) -> str:
     return f"{float(v):,.2f}".rstrip("0").rstrip(".")
+
+
+def _dist(m: float) -> str:
+    return f"{m / 1000:,.1f} km" if m >= 1000 else f"{m:,.0f} m"
 
 
 def _pct(p: float) -> str:
@@ -101,14 +137,20 @@ def clause(lat, lon) -> str:
     if h is None:
         return ""
     s, d = h["station"], h["m"]
-    far = f"{d / 1000:,.1f} km" if d >= 1000 else f"{d:,.0f} m"
+    far = _dist(d)
     parts = [trend_text(s["trend"])]
+    p = projection_site(lat, lon)
+    if p is not None:
+        here = p["site"].get("station") == s["id"]
+        parts.append(projection_text(p["site"], "there" if here else f"at {p['site']['name']}, {_dist(p['m'])} from the centroid,"))
     if s.get("extremes"):
         parts.append(extremes_text(s["extremes"]))
     if s.get("flood_days"):
         parts.append(flood_text(s["flood_days"]))
+    scenario = p is not None and bool(parts[1])
     return (f"NOAA's nearest tide station, {s['name']} ({s['id']}), {far} from the centroid (NOAA CO-OPS, read "
-            f"{m.get('retrieved') or 'undated'}): " + "; ".join(p for p in parts if p)
+            f"{m.get('retrieved') or 'undated'}): " + "; ".join(x for x in parts if x)
             + " — the water at the station, in the bay or pass it stands in, not on the parcel: a trend is a past rate, "
-            "not a projection, and an extreme level is still water without its waves; the sea level line and the flood "
-            "zones compare the parcel's ground with the water")
+            + ("a scenario a possible future, not a forecast, " if scenario else "not a projection, ")
+            + "and an extreme level is still water without its waves; the sea level line and the flood zones compare the "
+            "parcel's ground with the water")

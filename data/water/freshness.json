@@ -3270,7 +3270,7 @@
    "basis":"observed",
    "basis_note":"the layer held 2,809 features on 2026-09-17 and 2,838 on 2026-11-07: 30 district ids new, 1 gone and 63 changed between the two reads; the map service, its layer and TCEQ's ArcGIS Online item state no schedule",
    "builder":"python3 platform/bulk/build_water_districts.py",
-   "bytes":1251328,
+   "bytes":1252714,
    "derived":false,
    "failures":{},
    "note":"",

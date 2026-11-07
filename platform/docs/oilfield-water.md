@@ -3570,8 +3570,14 @@ record cites by hash is on `main`.
   and the gap inventory rebuilt, and #67's main result and #68's record: one commit, `da64a9cc`. Its smoke job, tests
   run 3285 (id 42380495395), passed every step from 14:12 to 14:18 UTC, the golden check and Pyright among them. #69
   merged with a merge commit, `7964d974`, at 14:18 UTC, and the session's branch restarted from it. The push that merged
-  it queued the full job on `main`, run 3286 (id 42381018730), at 14:19 UTC, and it started at 14:30 UTC, when run 3284
-  ended; the next pull request records its result.
+  it queued the full job on `main`, run 3286 (id 42381018730), at 14:19 UTC; it started at 14:30 UTC, when run 3284
+  ended, and passed every suite and Pyright (14:30 to 14:48 UTC). Its ETL suite ran for 9 minutes, against 9½ on run
+  3282, so run 3284's stall did not recur on a tree that holds #68's change.
+- *2026-11-07, #70:* the pull request let a store whose source cadence is undeclared come due by age like any other,
+  with #68's main result and #69's record: one commit, `b9aaffc4`. Its smoke job, tests run 3287 (id 42384694090),
+  passed every step from 15:05 to 15:09 UTC, the golden check and Pyright among them. #70 merged with a merge commit,
+  `18289e4e`, at 15:13 UTC, and the session's branch restarted from it. The push that merged it started the full job on
+  `main`, run 3288 (id 42385374689), at 15:14 UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

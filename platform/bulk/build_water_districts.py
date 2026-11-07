@@ -23,7 +23,7 @@ WHAT THIS IS NOT, and the distinctions that survive here:
     installed capacity, actual production, committed demand and available
     headroom are five different quantities and none of them is here.
   - STATUS is TCEQ's; an inactive district is not a provider. The codes are
-    kept as codes because TCEQ publishes no expansion of them (see below).
+    kept as codes, each beside the name TCEQ's own viewer gives it (below).
   - COUNTY is the single county TCEQ recorded on the feature. Districts cross
     county lines; this is not a statement of full extent.
   - Acreage is COGO_ACRES as the layer gives it, a boundary computation, not
@@ -34,21 +34,35 @@ Two source-quality findings, recorded rather than cleaned away:
   1. THE TYPE CODES CONTAIN EVIDENT ERRORS, and they are not corrected here.
      TYPE=NYD has one member, "Caldwell County MUD 8". TYPE=GCD has one,
      "Harris Galveston Subsidence District" — a subsidence district, not a
-     groundwater conservation district. TYPE=RD has two, both named Water
-     Authority. Reassigning them would be inventing a classification TCEQ did
-     not publish, so each record keeps the code the source gave it and the
-     contradiction is reported in meta.type_codes.
+     groundwater conservation district. TCEQ's own viewer draws neither code
+     (finding 2). Reassigning them would be inventing a classification TCEQ
+     did not publish, so each record keeps the code the source gave it and the
+     contradiction is reported in meta.type_codes. (TYPE=RD's two members,
+     both named Water Authority, were listed here as a third until 2026-11-07:
+     the viewer draws RD as "Regional District", which two regional water
+     authorities' names do not contradict.)
 
      TCEQ's own renderer does group MD with MMD ("MD -> MMD/MD") and folds the
      trailing-space "MUD " into MUD, so those two groupings are applied and
      attributed to the renderer rather than assumed.
 
-  2. TCEQ PUBLISHES NO EXPANSION OF THE ABBREVIATIONS. The service's legend
-     labels each code with the code itself. So no expansion is stored: MUD is
-     recorded as "MUD", not as "Municipal Utility District", however obvious
-     that reading is. name_agreement in meta.type_codes measures how often a
-     code's own members carry a corroborating word in their NAME, which is
-     evidence about the coding, not a licence to expand it.
+  2. THE CODES' NAMES ARE THE ONES TCEQ'S OWN VIEWER GIVES. This layer's
+     legend labels each code with the code itself, and until 2026-11-07 that
+     was read as TCEQ publishing no expansion. But the Water Districts Viewer
+     reads another TCEQ service (iwud/WaterDistricts_PRD, the one its ArcGIS
+     Online web map names), which draws each type as a sublayer named in
+     words: MUD as "Municipal Utility District", RD as "Regional District",
+     OTH as "Other". build_districts.py, which draws the boundaries from that
+     service, has typed those names by sublayer since 2026-09-09; this builder
+     reads them from the service itself, and the ETL suite checks that the
+     two agree. It reads each sublayer's name and the codes its features
+     carry. A code that exactly one sublayer draws, alone, takes that
+     sublayer's name as meta.type_codes[code].tceq_name. A code no sublayer
+     draws (NYD, GCD and MD on 2026-11-07) has none, and nothing is guessed
+     for it. A sublayer that mixes codes, or a code two sublayers draw, stops
+     the build. name_agrees still measures how often a code's own members
+     carry a corroborating word in their NAME: evidence about the coding, not
+     a name for it.
 
 DISTRICT_ID is not unique per FEATURE: on 2026-11-07, 2,838 features carried
 2,793 distinct ids (2,809 and 2,764 on 2026-09-17), because the layer repeats
@@ -62,6 +76,8 @@ identifier and are listed separately instead of being given a made-up key.
 
 Source (read 2026-09-17 and 2026-11-07):
   https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/WaterDistricts/MapServer/0
+and, for the type names (read 2026-11-07), the Water Districts Viewer's own service:
+  https://gisweb.tceq.texas.gov/arcgis/rest/services/iwud/WaterDistricts_PRD/MapServer
 
 Usage:
   python3 platform/bulk/build_water_districts.py [--no-download]
@@ -70,13 +86,17 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import json
 import os
 import re
+import ssl
 import sys
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcgis_pull as AP                                            # noqa: E402
 import storeio                                                      # noqa: E402
+from netrule import Refused, retry                                  # noqa: E402
 
 VERSION = "water-districts-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -84,9 +104,14 @@ OUT_PATH = os.path.join(ROOT, "data", "water", "water_districts.json")
 RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "tceq_water_districts")
 LAYER = ("https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/"
          "WaterDistricts/MapServer/0")
+# The service TCEQ's Water Districts Viewer itself reads (its ArcGIS Online web map, VIEWER_MAP, names it). Each type
+# is a sublayer of its "Water Districts" group layer, named in words: the only place TCEQ names the codes.
+VIEWER = ("https://gisweb.tceq.texas.gov/arcgis/rest/services/iwud/"
+          "WaterDistricts_PRD/MapServer")
+VIEWER_MAP = "https://www.arcgis.com/home/item.html?id=21f5cc507d584ca6bb6b0adb9971f3cf"
 
 # TCEQ's own renderer groups these; see the module docstring. Nothing else is
-# regrouped, and no code is expanded into words TCEQ does not publish.
+# regrouped, and no code is given a name its viewer does not give it.
 RENDER_GROUP = {"MD": "MMD/MD", "MMD": "MMD/MD"}
 # A word in the district's NAME that corroborates its TYPE code. Used only to
 # MEASURE how well the coding holds, never to reassign a record.
@@ -232,13 +257,91 @@ def collect(rows: list[dict]) -> tuple[dict, list]:
     return out, unidentified
 
 
-def type_report(rows: list[dict]) -> dict:
-    """Per type code: how many, how TCEQ renders it, and how often the members'
-    own names corroborate the code. Evidence about the coding, not a legend."""
+def _viewer_get(url: str) -> dict:
+    """One read of the viewer's service info under the network rule (netrule.py), as arcgis_pull.query reads a
+    layer: a 403 or 407, as the status or in the body, is refused at once and never retried; a reset, a timeout, a
+    429 or a server error is tried three more times; a body short of its stated length is a dropped request."""
+    ctx = ssl.create_default_context(cafile=AP._CA if os.path.exists(AP._CA) else None)
+
+    def once() -> dict:
+        req = urllib.request.Request(url, headers={"User-Agent": AP.UA})
+        with urllib.request.urlopen(req, timeout=180, context=ctx) as resp:
+            body = resp.read()
+            n = resp.headers.get("Content-Length")
+        if n is not None and int(n) != len(body):
+            raise ValueError(f"{len(body):,} bytes against a stated {int(n):,}")
+        d = json.loads(body.decode("utf-8", "replace"))
+        err = d.get("error") if isinstance(d, dict) else None
+        if err:
+            code = err.get("code")
+            if code in (403, 407):
+                raise Refused(f"{url}: refused ({code}), not retried")
+            if code == 429 or (isinstance(code, int) and code >= 500):
+                raise ValueError(f"the service answered {code}: {err.get('message')}")
+            raise RuntimeError(f"{url}: the service answered {code}: {err.get('message')}")
+        return d
+    return retry(once, url)
+
+
+def viewer_type_names(raw_dir: str, do_download: bool) -> tuple[dict, list]:
+    """({code: name}, [names of sublayers that draw nothing]) as TCEQ's Water Districts Viewer draws the types, from
+    its own service: each sublayer of the "Water Districts" group layer is one type, named in words, and the codes
+    its features carry are read with one grouped count. A code that one sublayer draws, alone, takes the sublayer's
+    name. A sublayer that mixes codes, or a code two sublayers draw, stops the build: neither names anything. The
+    answers are cached beside the layer's pages, as arcgis_pull caches those; ({}, []) under --no-download with
+    nothing cached."""
+    def cached(name: str, fetch):
+        path = os.path.join(raw_dir, name)
+        if os.path.exists(path) and os.path.getsize(path) > 0:
+            with open(path, encoding="utf-8") as fh:
+                return json.load(fh)
+        if not do_download:
+            return None
+        d = fetch()
+        os.makedirs(raw_dir, exist_ok=True)
+        with open(path + ".part", "w", encoding="utf-8") as fh:
+            json.dump(d, fh)
+        os.replace(path + ".part", path)
+        return d
+
+    svc = cached("viewer_service.json", lambda: _viewer_get(f"{VIEWER}?f=json"))
+    if svc is None:
+        return {}, []
+    layers = svc.get("layers") or []
+    group = [lyr for lyr in layers if lyr.get("parentLayerId") == -1 and lyr.get("name") == "Water Districts"]
+    if len(group) != 1:
+        raise RuntimeError(f"{VIEWER}: no single 'Water Districts' group layer "
+                           f"({[lyr.get('name') for lyr in layers]}); nothing is written")
+    names: dict[str, str] = {}
+    empty: list[str] = []
+    count = json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID", "outStatisticFieldName": "n"}])
+    for lyr in (x for x in layers if x.get("parentLayerId") == group[0]["id"]):
+        stats = cached(f"viewer_types_{lyr['id']}.json", lambda lyr=lyr: AP.query(
+            f"{VIEWER}/{lyr['id']}", {"where": "1=1", "groupByFieldsForStatistics": "TYPE",
+                                    "outStatistics": count, "f": "json"}))
+        codes = sorted({_code((f.get("attributes") or {}).get("TYPE")) for f in stats.get("features") or []} - {""})
+        label = " ".join(str(lyr.get("name") or "").split())
+        if not codes:
+            empty.append(label)
+            continue
+        if len(codes) > 1:
+            raise RuntimeError(f"the viewer's sublayer {label!r} draws {codes}: a mixed sublayer names no code; "
+                               "nothing is written")
+        if codes[0] in names:
+            raise RuntimeError(f"two of the viewer's sublayers draw {codes[0]} ({names[codes[0]]!r} and {label!r}); "
+                               "nothing is written")
+        names[codes[0]] = label
+    return names, empty
+
+
+def type_report(rows: list[dict], names: dict | None = None) -> dict:
+    """Per type code: how many, how TCEQ renders it, the name TCEQ's own viewer gives it (None where the viewer
+    draws no such type), and how often the members' own names corroborate the code."""
+    names = names or {}
     rep: dict[str, dict] = {}
     for a in rows:
         t = _code(a.get("TYPE"))
-        r = rep.setdefault(t, {"features": 0, "render_group": RENDER_GROUP.get(t, t),
+        r = rep.setdefault(t, {"features": 0, "render_group": RENDER_GROUP.get(t, t), "tceq_name": names.get(t),
                                "name_agrees": None, "examples": []})
         r["features"] += 1
         if len(r["examples"]) < 3:
@@ -268,6 +371,8 @@ def by_county(districts: dict) -> dict:
 def build(do_download: bool) -> dict:
     feats = AP.pull(LAYER, RAW_DIR, do_download, out_fields="*", page=2000, geometry=False)
     rows = [f.get("attributes") or {} for f in feats]
+    names, empty = viewer_type_names(RAW_DIR, do_download)
+    codes = sorted({_code(a.get("TYPE")) for a in rows})
     districts, unidentified = collect(rows)
     counties = by_county(districts)
     statuses: dict[str, int] = {}
@@ -293,7 +398,16 @@ def build(do_download: bool) -> dict:
                         "assigned to the nearest-looking county."),
                 "notes": getattr(collect, "county_notes", []),
             },
-            "type_codes": type_report(rows),
+            "type_codes": type_report(rows, names),
+            "type_names": ({
+                "source": VIEWER, "web_map": VIEWER_MAP,
+                "how": ("TCEQ's Water Districts Viewer draws each type as a sublayer of its own map service, named "
+                        "in words; a code takes the name of the one sublayer that draws it"),
+                "named": sorted(c for c in codes if c in names),
+                "not_drawn": sorted(c for c in codes if c not in names),
+                "sublayers_drawing_nothing": empty,
+            } if names else {"source": VIEWER, "read": False,
+                             "why": "the viewer's service was not read in this build, so no code carries a name"}),
             "geometry": ("not acquired in this pass — attributes only. The registry answers "
                          "which districts exist and where TCEQ records them; deciding whether a "
                          "PARCEL falls inside one needs the polygons, which is a separate and "
@@ -309,16 +423,17 @@ def build(do_download: bool) -> dict:
                 "different quantities and none of them is here.",
                 "COUNTY is the single county TCEQ recorded on the feature; districts cross county "
                 "lines and this is not a statement of full extent.",
-                "TCEQ publishes no expansion of the type abbreviations — the service legend labels "
-                "each code with the code — so none is stored. MUD is recorded as MUD.",
+                "A type code's name is the one TCEQ's own Water Districts Viewer gives it (meta.type_names); "
+                "this layer's legend labels each code with the code. A code the viewer does not draw has no "
+                "name, and none is guessed.",
                 "The type codes contain evident errors which are NOT corrected here: NYD's only "
-                "member is named MUD 8, GCD's only member is a subsidence district, and both of "
-                "RD's are named Water Authority. Each keeps the code the source gave it.",
+                "member is named MUD 8 and GCD's only member is a subsidence district, and the "
+                "viewer draws neither code. Each keeps the code the source gave it.",
                 "Acreage is the layer's COGO_ACRES boundary computation, not a service or "
                 "developable area. Where a district's features disagree, every distinct value is "
                 "kept and none is chosen.",
-                "68 of the 254 counties have no district in this layer. That is an answer — most "
-                "of rural Texas has no special-purpose water district — not missing data.",
+                f"{254 - len(counties)} of the 254 counties have no district in this layer. That is an "
+                "answer — most of rural Texas has no special-purpose water district — not missing data.",
             ],
         },
         "districts": dict(sorted(districts.items())),

@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-07",
-  "datasets": 152,
+  "datasets": 153,
   "by_state": {
    "NOT_APPLICABLE": 61,
-   "MEASURE": 48,
+   "MEASURE": 49,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 158,
+  "stores_on_disk": 159,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1158,6 +1158,25 @@
    "rendered_by": [
     "sitelines.py",
     "wave_action.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "tide_stations",
+   "label": "NOAA tide stations with a sea level trend (CO-OPS)",
+   "store": "tide_stations.json",
+   "counties": 8,
+   "records": 13,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "NOAA's long-term tide stations with a sea level trend: 13 on the Texas coast, in 8 counties (Galveston 3, Cameron, Jefferson and Nueces 2 each). The count is the finding: NOAA keeps such stations only on the coast, and the line reads a station within 50 km of a low-lying parcel, not one per county. 9 have an extreme water level fit and 10 a finished year of high tide flooding days",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "tidestations.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

@@ -48,6 +48,7 @@ import rainfall                                                            # noq
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
 import floodstages                                                          # noqa: E402
+import tidestations                                                         # noqa: E402
 import disposal                                                             # noqa: E402
 import capturezones
 import watershedplans
@@ -3986,6 +3987,21 @@ def sea_level_line(r: dict) -> str | None:
     return levees.slr_clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
 
 
+def tide_station_line(r: dict) -> str | None:
+    """NOAA's nearest Texas tide station (tidestations.py over data/water/tide_stations.json, from NOAA CO-OPS's Derived
+    Product API; read at render time from location.lat, location.lon and parcel.county): its relative sea level trend,
+    its annual-chance extreme water levels and its high tide flooding days. Said only where NOAA's sea level rise
+    mapping (the sea level line's) puts the centroid's pixel, or one beside it, under water at some rise through 10 ft,
+    and a station lies within 50 km. The water at the station, never a finding about the parcel's ground."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    h = levees.slr_at(lat, lon, r.get("parcel.county"))
+    if not h or (h.get("connected") is None and h.get("low") is None and (h.get("near") or {}).get("lowest_ft") is None):
+        return None
+    return tidestations.clause(lat, lon) or None
+
+
 def evacuation_line(r: dict) -> str | None:
     """TxDOT's designated hurricane evacuation routes near the centroid
     (levees.py over data/hazards/evacuation_routes_tx.json.gz, from
@@ -4061,6 +4077,7 @@ LINES = {
     "hazard_index": hazard_index_line,
     "levees": levees_line,
     "sea_level": sea_level_line,
+    "tide_station": tide_station_line,
     "radon": radon_line,
     "geology": geology_line,
     "floodzones": floodzones_line,

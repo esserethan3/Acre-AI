@@ -10639,6 +10639,104 @@ if os.path.exists(_wav.PATH):
           f"the committed store holds FEMA's Texas lines, each side the one its own evidence decides "
           f"({_wam.get('lines')} lines, {_wam.get('seaward_left', 0) + _wam.get('seaward_right', 0)} with a side)")
 
+# ---------------------------------------------------------------- NOAA's tide stations: the sea level trend, extreme water levels and flooding days near a low-lying parcel
+print("tidestations: NOAA's nearest Texas tide station, its sea level trend, extreme water levels and high tide flooding days")
+import build_tide_stations as _btide                                  # noqa: E402
+import tidestations as _tide                                          # noqa: E402
+
+_tdt = _btide.trend({"stationId": "8771450", "trendUnits": "inches/decade", "trend": 2.61, "trendError": 0.04,
+                     "startDate": "01/15/1904", "endDate": "12/15/2025", "annotation": None})
+_tdt2 = _btide.trend({"stationId": "8770822", "trendUnits": "inches/decade", "trend": 2.27, "trendError": 0.12,
+                      "startDate": "06/15/1958", "endDate": "12/15/2025",
+                      "annotation": "Combined with station 8770570 from 01/15/1958 to 01/15/2012 with an adjustment of 0 m."})
+check(_tdt == {"in_per_decade": 2.61, "error_in": 0.04, "from": "1904-01", "to": "2025-12"}
+      and _tdt2["note"].startswith("Combined with station 8770570"),
+      "a station's trend keeps its rate, error and months, and NOAA's note where two stations' records are joined")
+try:
+    _btide.trend({"stationId": "x", "trendUnits": "mm/yr", "trend": 6.6, "trendError": 0.1, "startDate": "01/15/1904",
+                  "endDate": "12/15/2025"})
+    check(False, "a trend in another unit must stop the build")
+except RuntimeError:
+    check(True, "  a trend in another unit stops the build")
+_tlv = lambda: [{"probability": p, "level": lv, "lower90CI": lo, "upper90CI": hi}
+                for p, lv, lo, hi in ((0.99, 1.09, 1.01, 1.16), (0.5, 1.94, 1.83, 2.06), (0.1, 3.66, 3.25, 4.28),
+                                      (0.02, 6.59, 5.22, 8.95), (0.01, 8.49, 6.35, 12.44))]
+_tex = _btide.extremes({"ExtremeWaterLevels": [{"stationId": "8771450", "epoch": "1997-2001"}]},
+                       {"units": "feet", "datum": "MHHW", "GEV_HI": {"exceedanceLevels": _tlv()}},
+                       {"extremes": [{"year": 1915, "value": 10.13}, {"year": 2008, "value": 10.53}, {"year": 2009, "value": 2.1}]})
+check(_tex == {"epoch": "1997-2001", "datum": "MHHW", "levels": [[0.5, 1.94, 1.83, 2.06], [0.1, 3.66, 3.25, 4.28],
+                                                                  [0.02, 6.59, 5.22, 8.95], [0.01, 8.49, 6.35, 12.44]],
+               "years": 3, "highest": {"ft": 10.53, "year": 2008}}
+      and _btide.extremes({"ExtremeWaterLevels": []}, None, None) is None
+      and _btide.extremes({"ExtremeWaterLevels": [{"stationId": "x"}]}, {"units": "feet", "datum": "MHHW", "GEV_HI": None}, None) is None,
+      "the 50%, 10%, 2% and 1% levels with their 90% intervals, the highest annual high and the years behind it; a "
+      "station without a fit has none")
+for _tbad in ({"units": "meters", "datum": "MHHW", "GEV_HI": {"exceedanceLevels": _tlv()}},
+              {"units": "feet", "datum": "MHHW", "GEV_HI": {"exceedanceLevels": _tlv()[:3]}}):
+    try:
+        _btide.extremes({"ExtremeWaterLevels": [{"stationId": "x"}]}, _tbad, None)
+        check(False, "extreme levels in another unit, or missing a level, must stop the build")
+    except RuntimeError:
+        pass
+check(True, "  extreme levels in another unit or datum, or missing a kept level, stop the build")
+_tfd = _btide.flood_days({"AnnualFloodCount": [{"year": 2024, "minCount": 27, "modCount": 3, "majCount": 0, "percent_completeness": 100.0},
+                                               {"year": 2025, "minCount": 4, "modCount": 0, "majCount": 0, "percent_completeness": 100.0},
+                                               {"year": 2026, "minCount": 3, "modCount": 0, "majCount": 0, "percent_completeness": 100.0}]}, 2026)
+_tfd2 = _btide.flood_days({"AnnualFloodCount": [{"year": 2019, "minCount": 19, "modCount": 0, "majCount": 0, "percent_completeness": 97.3},
+                                                {"year": 2020, "minCount": 2, "modCount": 0, "majCount": 0, "percent_completeness": 41.0}]}, 2026)
+check(_tfd == {"year": 2025, "minor": 4, "moderate": 0, "major": 0, "complete_pct": 100.0}
+      and _tfd2 is not None and _tfd2["year"] == 2019 and _btide.flood_days(None, 2026) is None,
+      "the flooding days of the latest finished calendar year the record covers to 90%, never the year in progress")
+
+# The reader, on a store of its own: two stations 40 km apart on a line of latitude.
+_TDT = tempfile.mkdtemp()
+with open(os.path.join(_TDT, "tide_stations.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-07"}, "stations": [
+        {"id": "8771450", "name": "Galveston Pier 21", "lat": 29.31, "lon": -94.79, "trend": _tdt, "extremes": _tex,
+         "flood_days": {"year": 2025, "minor": 4, "moderate": 0, "major": 0, "complete_pct": 100.0}},
+        {"id": "8771013", "name": "Eagle Point", "lat": 29.31, "lon": -95.2, "trend": {"in_per_decade": 4.8, "error_in": 0.27,
+         "from": "1993-08", "to": "2025-12"}, "flood_days": {"year": 2025, "minor": 0, "moderate": 0, "major": 0, "complete_pct": 100.0}}]}, fh)
+_tide_path = _tide.PATH
+_tide.PATH = os.path.join(_TDT, "tide_stations.json")
+_tide.reload()
+_td1 = _tide.clause(29.30, -94.80)
+check(_td1 == "NOAA's nearest tide station, Galveston Pier 21 (8771450), 1.5 km from the centroid (NOAA CO-OPS, read "
+              "2026-11-07): relative sea level there rose 2.61 inches a decade (± 0.04 in) over 1904–2025, the land's "
+              "sinking included; NOAA's extreme water levels there are 3.66 ft above mean higher high water with a 10% "
+              "chance in any year and 8.49 ft with a 1% chance (90% interval 6.35 to 12.44 ft), and the highest of its 3 "
+              "annual highs, restated at the sea level of its 1997–2001 datum epoch as NOAA does, was 10.53 ft, in 2008; 4 "
+              "days of minor high tide flooding in 2025 — "
+              "the water at the station, in the bay or pass it stands in, not on the parcel: a trend is a past rate, not "
+              "a projection, and an extreme level is still water without its waves; the sea level line and the flood "
+              "zones compare the parcel's ground with the water",
+      f"the nearest station's trend, extreme levels and flooding days, each as NOAA states it: {_td1[:160]}…")
+check("Eagle Point (8771013)" in _tide.clause(29.31, -95.15) and "no high tide flooding days in 2025" in _tide.clause(29.31, -95.15)
+      and "extreme water levels" not in _tide.clause(29.31, -95.15)
+      and _tide.clause(30.27, -97.74) == "" and _tide.clause(None, -95.0) == "" and _tide.clause("x", -95.0) == ""
+      and _tide.flood_text({"year": 2024, "minor": 27, "moderate": 3, "major": 0}) == "27 days of minor high tide flooding in 2024 (3 moderate, 0 major)",
+      "  the nearer station is named, without a fit where NOAA has none; past 50 km, or with no position, the line is silent")
+_tslr = _slg.levees.slr_at
+_slg.levees.slr_at = lambda la, lo, c: {"connected": 4, "low": None, "near": {"lowest_ft": 3}} if c == "Galveston" else None
+_tdl2 = _slg.LINES["tide_station"]({"location.lat": 29.30, "location.lon": -94.80, "parcel.county": "Galveston"})
+_tdl3 = _slg.LINES["tide_station"]({"location.lat": 29.30, "location.lon": -94.80, "parcel.county": "Travis"})
+_slg.levees.slr_at = lambda la, lo, c: {"connected": None, "low": None, "near": {"lowest_ft": None}}
+_tdl4 = _slg.LINES["tide_station"]({"location.lat": 29.30, "location.lon": -94.80, "parcel.county": "Galveston"})
+_slg.levees.slr_at = _tslr
+check(_tdl2 == _td1 and _tdl3 is None and _tdl4 is None and _slg.LINES["tide_station"]({}) is None,
+      "the line speaks for a parcel NOAA's sea level mapping puts under water at some rise through 10 ft; outside the "
+      "mapping, above 10 ft, or without a position it is silent")
+_tide.PATH = _tide_path
+_tide.reload()
+if os.path.exists(_tide.PATH):
+    _tdm = _tide.meta()
+    _tdss = _tide._load().get("stations") or []
+    check(_tdm.get("stations", 0) >= 10 and len(_tdss) == _tdm["stations"] and any(s["id"] == "8771450" for s in _tdss)
+          and all(isinstance((s.get("trend") or {}).get("in_per_decade"), (int, float)) for s in _tdss)
+          and all(len(s["extremes"]["levels"]) == 4 for s in _tdss if s.get("extremes"))
+          and all(s["flood_days"]["complete_pct"] >= 90 for s in _tdss if s.get("flood_days")),
+          f"the committed store holds NOAA's Texas stations, each with its trend ({len(_tdss)} stations, "
+          f"{_tdm.get('with_extremes')} with extreme levels)")
+
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
 import build_gcd_overlay as _bgo                                      # noqa: E402

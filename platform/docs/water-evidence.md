@@ -1116,6 +1116,46 @@ and its soils, ground and hazards section, in the lead export and in the map pop
 `freshness.yaml` (rechecked every 90 days) and in the gap inventory as a MEASURE (14 counties hold a line's first
 vertex), and counted in the county coverage. No score reads it.
 
+## NOAA's tide stations — the sea level trend, extreme water levels and flooding days near a low-lying parcel (added 2026-11-07)
+
+`build_tide_stations.py` reads three records from NOAA CO-OPS's Derived Product API
+(`api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/`) for every long-term water level station within a Texas county or
+1 km of one, into `data/water/tide_stations.json`:
+- **The sea level trend.** A linear trend in the station's monthly mean sea level over its record, in inches a decade
+  with its 95% error. It is relative sea level, so the land's own sinking is in it. 13 Texas stations carry one, from
+  1.38 in a decade at Freeport Harbor to 4.8 at Eagle Point, in Galveston Bay.
+  Galveston Pier 21's record runs from 1904: 2.61 inches a decade (± 0.04). Five records join two stations, and NOAA's
+  note saying so is kept.
+- **The extreme water levels.** NOAA's generalized extreme value fit to the station's annual highest water levels,
+  giving the level with a 50%, 10%, 2% and 1% chance of being reached in any year, each with its 90% interval, in feet
+  above mean higher high water. Beside it are the annual highs themselves, restated by NOAA at the sea level of the
+  station's datum epoch. 9 stations have a fit; Port Mansfield is listed without one. At Galveston Pier 21 the 1%
+  level is 8.49 ft (6.35 to 12.44), and the highest of its 118 annual highs is 10.53 ft, in 2008. At Texas Point the 1%
+  level is 5.41 ft, yet its record holds 12.47 ft in 2008, the year of Hurricane Ike: the fit is NOAA's, and its
+  interval is wide.
+- **The high tide flooding days.** How many days of each calendar year the station's water reached NOAA's minor,
+  moderate and major high tide flooding thresholds. The builder keeps the latest finished year the record covers to
+  90%: 2025 at 8 stations, 2019 at Sabine Pass and 2021 at Corpus Christi. Eagle Point had 23 minor days in 2025,
+  Galveston Pier 21 had 4.
+
+**The line.** The `tide_station` line names the nearest station within 50 km and its distance, then its trend, its 10%
+and 1% annual-chance levels with the 1% interval, its highest annual high, and its flooding days. It speaks only where
+NOAA's sea level rise mapping puts the centroid's pixel, or one beside it, under water at some rise through 10 ft, the
+parcels for which the station's water matters. It always says this is the water at the station, not on the parcel; that
+a trend is a past rate, not a projection; and that an extreme level is still water, without its waves.
+
+At 29.30° N, 94.80° W, beside Galveston Pier 21, it reads: "NOAA's nearest tide station, Galveston Pier 21 (8771450), 1.3 km from the centroid
+(NOAA CO-OPS, read 2026-11-07): relative sea level there rose 2.61 inches a decade (± 0.04 in) over 1904–2025, the
+land's sinking included; NOAA's extreme water levels there are 3.66 ft above mean higher high water with a 10% chance in
+any year and 8.49 ft with a 1% chance (90% interval 6.35 to 12.44 ft), and the highest of its 118 annual highs,
+restated at the sea level of its 1997–2001 datum epoch as NOAA does, was 10.53 ft, in 2008; 4 days of minor high tide
+flooding in 2025 — the water at the station, in the bay or pass it stands in, not on the parcel …".
+
+The line sits beside the sea level line: in the portal's development section, in the memo's hazard history and area
+risk block, in the lead export and in the map popup. The store is declared in `freshness.yaml` (rechecked every 180
+days) and in the gap inventory as a MEASURE, and counted in the county coverage by each station's position. No score
+reads it.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

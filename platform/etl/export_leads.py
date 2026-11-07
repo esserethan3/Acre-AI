@@ -617,6 +617,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["hazard_index"] = LINES["hazard_index"](site)
         props["levees"] = LINES["levees"](site)
         props["sea_level"] = LINES["sea_level"](site)
+        props["tide_station"] = LINES["tide_station"](site)
         props["radon"] = LINES["radon"](site)
         props["evacuation"] = LINES["evacuation"](site)
         props["geology"] = LINES["geology"](site)

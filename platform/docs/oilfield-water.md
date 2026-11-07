@@ -3470,10 +3470,14 @@ record cites by hash is on `main`.
 - *2026-11-07, #51:* the pull request took the NWS impact statements on the gauge line, and the gauge builder under the
   network rule, into `main`, with #50's record: one commit, `2f2f9496`. Its smoke job, tests run 3250 (id 42336924476),
   passed every step from 04:06 to 04:09 UTC, the golden check and Pyright among them. #51 merged with a merge commit,
-  `6f803798`, at 04:10 UTC, and the session's branch restarted from it. The push that merged it started the full job on
-  `main`, run 3251 (id 42337294432), at 04:10 UTC. Its ETL transform suite (04:12 to 04:20 UTC) and the nine suites
-  after it had passed by 04:22 UTC. The portal suite and the steps after it were still running when this record was
-  written, and the next pull request records the result.
+  `6f803798`, at 04:10 UTC, and the session's branch restarted from it. The push that merged it ran the full job on
+  `main`, run 3251 (id 42337294432), which passed every suite and Pyright (04:10 to 04:28 UTC). (#52's record, written
+  while the run was in its portal suite, said only that its first ten suites had passed.)
+- *2026-11-07, #52:* the pull request took FEMA's Limit of Moderate Wave Action into `main`, with #51's record: one
+  commit, `284d6f77`. Its smoke job, tests run 3252 (id 42340240492), passed every step from 04:51 to 04:55 UTC, the
+  golden check and Pyright among them. #52 merged with a merge commit, `f77d0239`, at 04:57 UTC, and the session's
+  branch restarted from it. The push that merged it started the full job on `main`, run 3253 (id 42340632270), at 04:57
+  UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

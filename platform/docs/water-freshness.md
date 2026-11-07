@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 160 declarations naming 176 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 161 declarations naming 177 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 5 | the store records no date to measure from |
 | UNDECLARED | 32 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 106 | rechecked inside its interval |
+| FRESH | 107 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
@@ -168,6 +168,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_rights_use.json` | FRESH | closed | source states | — | 2026-09-18 | 50 | 365 |
 | `water_use.json` | FRESH | annual | observed | — | 2026-11-01 | 6 | 45 |
 | `water_use_sources.json` | FRESH | annual | observed | — | 2026-11-01 | 6 | 45 |
+| `wave_action.json.gz` | FRESH | a line changes when a coastal map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule | observed | — | 2026-11-07 | 0 | 90 |
 | `wqp_results.json` | FRESH | continuous; agencies submit on their own schedules | source states | — | 2026-09-16 | 52 | 180 |
 | `wqp_stations.json` | FRESH | continuous | source states | — | 2026-09-16 | 52 | 180 |
 | `dfc_2021.json` | ONE_OFF | — | source states | — | 2026-09-16 | 52 | — |
@@ -203,7 +204,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-34 of 160. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+34 of 161. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -395,6 +396,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `water_rights_use.json` | `python3 platform/bulk/build_water_rights_use.py` |
 | `water_use.json` | `python3 platform/bulk/build_water_use.py` |
 | `water_use_sources.json` | `python3 platform/bulk/build_water_use_sources.py --fetch --build` |
+| `wave_action.json.gz` | `python3 platform/bulk/build_wave_action.py` |
 | `wqp_results.json` | `python3 platform/bulk/build_wqp_results.py` |
 | `wqp_stations.json` | `python3 platform/bulk/build_wqp_stations.py` |
 | `dfc_2021.json` | `python3 platform/bulk/build_dfc.py` |

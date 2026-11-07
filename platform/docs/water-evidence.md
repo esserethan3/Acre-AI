@@ -1066,6 +1066,56 @@ soils, ground and hazards section, in the lead export and in the map popup. The 
 (rechecked every 90 days) and in the gap inventory as a MEASURE (135 counties hold a line or a cross-section with an
 elevation), and counted in the county coverage by each line's first vertex. No score reads it.
 
+## FEMA's Limit of Moderate Wave Action — Coastal A Zones near the parcel (added 2026-11-07)
+
+`build_wave_action.py` reads the National Flood Hazard Layer's layer 19 for Texas maps into
+`data/water/wave_action.json.gz`: 384 lines on 11 coastal maps, 166,714 vertices and 1,920 km in all. FEMA draws the
+Limit of Moderate Wave Action as the inland limit of the area where the 1%-annual-chance flood brings breaking waves of
+1.5 ft or more. The AE ground between it and the VE zone is what FEMA calls a Coastal A Zone. FEMA recommends a V
+zone's open foundation there, and a community's flood ordinance or adopted building code may require one. Five coastal
+maps with VE zones draw no such line: Calhoun, Cameron, Jackson, Kleberg and Victoria counties' (48057C, 48061C, 48239C,
+48273C, 48469C). They mark no Coastal A Zone, and the line is silent there.
+
+**Which side faces the waves.** FEMA does not digitize the line in one direction. Of the lines given a side, 169 have
+the waves on their left and 123 on their right, both ways on the same maps. So the builder reads each line's seaward
+side from FEMA's own zones beside it (layer 28, read for this and not stored), probing 15 m and 40 m out from the middle
+of every segment:
+- **VE adjacency.** Where one side lies in a VE zone and the other does not, the VE side is seaward: FEMA draws the line
+  landward of the VE zone.
+- **An elevation step.** Where both sides lie in AE zones that carry one elevation for the zone, on the same datum and
+  unit, and the two differ, the higher side is seaward: a coastal elevation carries the wave on top of the surge, and
+  the waves shrink landward.
+
+A line gets a side when its VE adjacency points one way along at least 90% of the length that shows it, and no
+elevation step points the other way. With no VE adjacency, it gets a side when its elevation steps point one way along
+90% of over 100 m. 292 lines get a side. 92 lines (154 km) keep none, and the line says so. Where both tests speak, on
+74 lines, they agree on 73. Each line's evidence, in metres, is stored with it, and the suite checks that every stored
+side is the one its evidence decides.
+
+**A check of the reader.** Points inside VE zones are seaward by definition. Of 5,686 such points within a mile of a
+line with a side, 15 of the 2,675 within 250 m of the line read landward (0.6%). Beyond 250 m, 94 of 3,011 do (3.1%),
+where another shore or a channel can lie between the point and the line. So the line says the side only within 250 m.
+The check uses the same zones the sides were read from, so it tests the reader's geometry and the one-side-per-line
+rule more than the sides themselves.
+
+**The line.** The `wave_action` line names the nearest such line within a mile, its map and its distance, and whether
+it lies within the parcel's reach (1 km, or half the diagonal of a square of its gross acreage), so that it may cross the
+parcel. Within 250 m it says which side the centroid lies on: seaward, toward the VE zone, or landward. Past 250 m, past
+the end of the line, or on a line with no side, it gives no side and points to the FIRM panel. It always says the side
+is read from FEMA's zones, not surveyed, and is not a flood zone determination. It is silent with no line within a mile.
+
+At a point in Galveston County (29.26615° N, 94.87493° W) it reads: "the line FEMA draws on map 48167C runs 114 m from the centroid, within the
+parcel's reach (1.0 km), so it may cross the parcel, and the centroid lies on its seaward side, toward the VE zone —
+the inland limit of breaking waves of 1.5 ft or more in the 1%-annual-chance flood. FEMA calls the AE ground between it
+and the VE zone a Coastal A Zone and recommends a V zone's open foundation there; a community's flood ordinance or
+building code may require one. The side is read from FEMA's zones either side of the line, not surveyed, and is not a
+flood zone determination".
+
+The line sits beside the base flood elevations line: in the portal's development section, in the memo's Flood block
+and its soils, ground and hazards section, in the lead export and in the map popup. The store is declared in
+`freshness.yaml` (rechecked every 90 days) and in the gap inventory as a MEASURE (14 counties hold a line's first
+vertex), and counted in the county coverage. No score reads it.
+
 ## Flash flood risk areas (TWDB, Senate Bill 3) — the parcel's 1 km cell (added 2026-11-06)
 
 `build_flash_flood_risk.py` reads TWDB's Senate Bill 3 map service into `data/water/flash_flood_risk.json`: the Flash

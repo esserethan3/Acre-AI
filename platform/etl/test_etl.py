@@ -10547,6 +10547,98 @@ if os.path.exists(_fe.PATH):
           f"the committed store holds FEMA's Texas lines and cross-sections, every one read kept or set aside "
           f"({_fem.get('bfe_lines'):,} lines, {_fem.get('cross_sections'):,} cross-sections)")
 
+# ---------------------------------------------------------------- FEMA's Limit of Moderate Wave Action (NFHL layer 19): the side that faces the waves
+print("wave_action: FEMA's Limit of Moderate Wave Action near the centroid, and which side of it the centroid lies on")
+import build_wave_action as _bwav                                      # noqa: E402
+import wave_action as _wav                                             # noqa: E402
+import gzip as _gzwa                                                   # noqa: E402
+
+check(_bwav.decide(300, 0, 0, 0) == "L" and _bwav.decide(0, 300, 0, 0) == "R" and _bwav.decide(300, 20, 0, 0) == "L"
+      and _bwav.decide(300, 100, 0, 0) is None and _bwav.decide(300, 0, 0, 200) is None and _bwav.decide(300, 0, 50, 0) == "L"
+      and _bwav.decide(0, 0, 150, 0) == "L" and _bwav.decide(0, 0, 0, 150) == "R" and _bwav.decide(0, 0, 90, 0) is None
+      and _bwav.decide(0, 0, 0, 0) is None and _bwav.decide(100, 100, 300, 0) is None,
+      "a line's seaward side: VE adjacency one way for 90% of its length, unless an elevation step points the other way; "
+      "with no VE adjacency, a step one way along over 100 m; else no side")
+_wsq = lambda x0, y0, x1, y1: [[x0, y0], [x0, y1], [x1, y1], [x1, y0], [x0, y0]]       # clockwise, an ArcGIS outer ring
+_wz = lambda zone, bfe, ring: {"attributes": {"FLD_ZONE": zone, "STATIC_BFE": bfe, "V_DATUM": "NAVD88", "LEN_UNIT": "Feet"},
+                               "geometry": {"rings": [ring]}}
+_wseg = _bwav.segments([[[-95.01, 29.5], [-95.0, 29.5], [-94.99, 29.5]]])
+check(len(_wseg) == 2 and _wseg[0][2] == 0.0 and _wseg[0][3] > 0 and 960 < _wseg[0][4] < 975,
+      f"a segment eastward has its left normal to the north and its length on GRS80 ({_wseg[0][4]:,.1f} m)")
+_wzs = _bwav.Zones([_wz("VE", 16.0, _wsq(-95.02, 29.5, -94.98, 29.51)), _wz("AE", 13.0, _wsq(-95.02, 29.49, -94.98, 29.5))])
+_wev = _bwav.evidence(_wseg, _wzs)
+_wzs2 = _bwav.Zones([_wz("AE", 12.0, _wsq(-95.02, 29.5, -94.98, 29.51)), _wz("AE", 14.0, _wsq(-95.02, 29.49, -94.98, 29.5))])
+_wev2 = _bwav.evidence(_wseg, _wzs2)
+check(_wev[0] > 1900 and _wev[1] == 0 and _wev[2] == _wev[3] == 0 and _bwav.decide(*_wev) == "L"
+      and _wev2[:2] == (0, 0) and _wev2[3] > 1900 and _wev2[2] == 0 and _bwav.decide(*_wev2) == "R",
+      "the probes 15 m and 40 m either side read a VE zone to the north as the seaward side, and an AE zone of 14 ft "
+      "beside one of 12 ft as the higher, seaward side")
+check(_bwav.placed([[[-95.0, 29.5]]], lambda la, lo: la < 36.6) and not _bwav.placed([[[-80.5, 40.4]]], lambda la, lo: la < 36.6),
+      "  a line is Texas's when any vertex lies in a Texas county or within 1 km of one")
+
+# The reader, on a store of its own: an eastward line at 29.5° N with the waves to its north, a line with no side read
+# at 29.4° N, a line that turns left (east, then north) at 29.6° N and one that turns right (east, then south) at 29.7° N.
+_WAT = tempfile.mkdtemp()
+with _gzwa.open(os.path.join(_WAT, "wave_action.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-07"}, "columns": _bwav.COLUMNS, "lines": [
+        {"p": ["48167C_1", "48167C", "L", 1950, 0, 0, 0], "paths": [[[-95.01, 29.5], [-95.0, 29.5], [-94.99, 29.5]]]},
+        {"p": ["48167C_2", "48167C", None, 0, 0, 0, 0], "paths": [[[-95.01, 29.4], [-94.99, 29.4]]]},
+        {"p": ["48201C_3", "48201C", "L", 900, 0, 0, 0], "paths": [[[-95.0, 29.6], [-94.99, 29.6], [-94.99, 29.61]]]},
+        {"p": ["48201C_4", "48201C", "L", 900, 0, 0, 0], "paths": [[[-95.0, 29.7], [-94.99, 29.7], [-94.99, 29.69]]]}]}, fh)
+_wa_path = _wav.PATH
+_wav.PATH = os.path.join(_WAT, "wave_action.json.gz")
+_wav.reload()
+_WAH = "FEMA's Limit of Moderate Wave Action near the centroid (FEMA's National Flood Hazard Layer, read 2026-11-07): "
+_WAE = (" — the inland limit of breaking waves of 1.5 ft or more in the 1%-annual-chance flood. FEMA calls the AE ground "
+        "between it and the VE zone a Coastal A Zone and recommends a V zone's open foundation there; a community's flood "
+        "ordinance or building code may require one. ")
+_wky = _wav.pointgrid.local_m_per_deg(29.5)[1]
+_wa1 = _wav.clause(29.5 + 100 / _wky, -95.003)
+_wa2 = _wav.clause(29.5 - 100 / _wky, -95.003)
+check(_wa1 == _WAH + "the line FEMA draws on map 48167C runs 100 m from the centroid, within the parcel's reach (1.0 km), so "
+                     "it may cross the parcel, and the centroid lies on its seaward side, toward the VE zone" + _WAE
+      + "The side is read from FEMA's zones either side of the line, not surveyed, and is not a flood zone determination"
+      and "runs 100 m from the centroid" in _wa2 and "the centroid lies on its landward side, away from the VE zone" in _wa2,
+      f"100 m north of a line with its waves to the north is its seaward side, 100 m south its landward side: {_wa1[len(_WAH):len(_WAH) + 120]}…")
+_wa3 = _wav.clause(29.5 + 400 / _wky, -95.003)
+_wa4 = _wav.clause(29.5, -94.985)
+_wa5 = _wav.clause(29.4 + 50 / _wky, -95.0)
+check("runs 400 m from the centroid, within the parcel's reach (1.0 km), so it may cross the parcel, and at that distance, "
+      "over 250 m, which side the centroid lies on is not said here: another shore or channel can lie between, so the "
+      "FIRM panel shows it" in _wa3 and _wa3.endswith("This is not a flood zone determination")
+      and "the centroid lies past the line's end, where FEMA stops drawing it, so neither side is said" in _wa4
+      and "which side faces the waves is not read here, as FEMA's zones beside this line do not say, so the FIRM panel "
+          "shows it" in _wa5
+      and "runs through the centroid, so the parcel lies on both sides of it" in _wav.clause(29.5, -95.003),
+      "  past 250 m, past the line's end, on a line with no side read, and on the line itself, no side is said")
+_wkx = _wav.pointgrid.local_m_per_deg(29.6)[0]
+check(_wav.nearest(29.6 - 40 / _wky, -94.99 + 40 / _wkx)["where"] == "landward"
+      and _wav.nearest(29.7 + 40 / _wky, -94.99 + 40 / _wkx)["where"] == "seaward"
+      and _wav.nearest(29.6 + 30 / _wky, -94.99 - 40 / _wkx)["where"] == "seaward",
+      "  at a corner the two segments decide together: outside a left turn is its right side, outside a right turn its "
+      "left side, inside a left turn its left side")
+check("runs 1.2 km from the centroid, and the centroid" not in _wav.clause(29.5 + 1200 / _wky, -95.003)
+      and "runs 1.2 km from the centroid, and at that distance" in _wav.clause(29.5 + 1200 / _wky, -95.003)
+      and _wav.clause(29.5 + 1700 / _wky, -95.003) == "" and _wav.clause(None, -95.0) == "" and _wav.clause("x", -95.0) == ""
+      and "within the parcel's reach (1.4 km)" in _wav.clause(29.5 + 1200 / _wky, -95.003, 1000),
+      "  beyond the reach the line is only near; past a mile, or with no position, the line is silent; a 1,000-acre "
+      "parcel's reach takes it in")
+check(_slg.LINES["wave_action"]({"location.lat": 29.5 + 100 / _wky, "location.lon": -95.003}) == _wa1
+      and _slg.LINES["wave_action"]({}) is None,
+      "the line is the clause at the parcel's reach, and silent without a position")
+_wav.PATH = _wa_path
+_wav.reload()
+if os.path.exists(_wav.PATH):
+    _wam = _wav.meta()
+    with _gzwa.open(_wav.PATH, "rt", encoding="utf-8") as fh:
+        _warows = [dict(zip(_bwav.COLUMNS, r["p"])) for r in json.load(fh)["lines"]]
+    check(_wam.get("lines", 0) >= 300 and _wam.get("lines") == len(_warows) == _wam.get("lines_read", 0) - len(_wam.get("set_aside_outside_texas") or [])
+          and _wam["seaward_left"] + _wam["seaward_right"] + len(_wam["no_side"]) == _wam["lines"]
+          and all(r["seaward"] == _bwav.decide(r["ve_left_m"], r["ve_right_m"], r["step_left_m"], r["step_right_m"]) for r in _warows)
+          and "48167C" in _wam.get("maps", []),
+          f"the committed store holds FEMA's Texas lines, each side the one its own evidence decides "
+          f"({_wam.get('lines')} lines, {_wam.get('seaward_left', 0) + _wam.get('seaward_right', 0)} with a side)")
+
 # ---------------------------------------------------------------- the district boundaries from TCEQ's layer (build_gcd_overlay.py, 2026-11-06)
 print("gcd overlay: TCEQ's district layer in place of TWDB's November 2019 file")
 import build_gcd_overlay as _bgo                                      # noqa: E402

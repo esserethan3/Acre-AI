@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "district-request-queue-1",
-  "built": "2026-11-06",
+  "built": "2026-11-07",
   "requests": 64,
   "by_readiness": {
    "NARROWED": 17,
@@ -284,8 +284,8 @@
    "reply_due": "2026-11-17",
    "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/15_colorado_county_groundwater_conservation_district.txt",
-   "fee_quoted": null,
-   "response": "partial; clarification"
+   "fee_quoted": "50.00",
+   "response": "partial; clarification; estimate"
   },
   {
    "district": "Comal Trinity Groundwater Conservation District",
@@ -1746,7 +1746,7 @@
    "reply_received": null,
    "sent_copy": "records_requests/water/sent/2026-11-04/69_southwestern_travis_county_groundwater_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "acknowledged"
   },
   {
    "district": "Starr County Drainage and Groundwater Conservation District",
@@ -1976,8 +1976,8 @@
    "reply_due": "2026-11-17",
    "reply_received": "2026-11-02",
    "sent_copy": "records_requests/water/sent/2026-10-31/15_colorado_county_groundwater_conservation_district.txt",
-   "fee_quoted": null,
-   "response": "partial; clarification"
+   "fee_quoted": "50.00",
+   "response": "partial; clarification; estimate"
   },
   {
    "district": "Crockett County Groundwater Conservation District",

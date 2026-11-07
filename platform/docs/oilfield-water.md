@@ -3524,8 +3524,13 @@ record cites by hash is on `main`.
   suite fail on a new undated store, with #59's main result and #60's record: one commit, `42fbe4ac`. Its smoke job,
   tests run 3270 (id 42362361307), passed every step from 10:04 to 10:07 UTC, the golden check and Pyright among them.
   #61 merged with a merge commit, `719c03c0`, at 10:08 UTC, and the session's branch restarted from it. The push that
-  merged it started the full job on `main`, run 3271 (id 42362682602), at 10:08 UTC; the next pull request records its
-  result.
+  merged it ran the full job on `main`, run 3271 (id 42362682602), which passed every suite and Pyright (10:08 to 10:26
+  UTC).
+- *2026-11-07, #62:* the pull request took the flood work FEMA's Hazard Mitigation Assistance funded naming the county
+  onto the flood plan line, with #60's main result and #61's record: one commit, `0ca07ed5`. Its smoke job, tests run
+  3272 (id 42364876955), passed every step from 10:39 to 10:43 UTC, the golden check and Pyright among them. #62 merged
+  with a merge commit, `d75fe3b0`, at 10:45 UTC, and the session's branch restarted from it. The push that merged it
+  started the full job on `main`, run 3273 (id 42365308223), at 10:45 UTC; the next pull request records its result.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -812,13 +812,38 @@ def disasters_clause(r: dict) -> str | None:
             "a county count, and the 2021 ice storm reached every county")
 
 
+def _loss_years(n: int, nyears: int, top: int, peak: list) -> str:
+    """The years of loss a tract's own claims came from: 'from floods in N
+    different years, the most in Y (k)', with the plainer forms for one year,
+    one claim a year and a tie at the top; '' for a row without them (an
+    older store, or no year on the claims)."""
+    peak = [y for y in (peak or []) if y]
+    if not nyears or not peak:
+        return ""
+    if nyears == 1:
+        if top >= n:
+            return f"from a flood in {peak[0]}" if n == 1 else f"all from floods in {peak[0]}"
+        return f"{top:,} of them from floods in {peak[0]}"
+    head = f"from floods in {nyears:,} different years"
+    if top < 2:
+        return head
+    if len(peak) == 1:
+        return f"{head}, the most in {peak[0]} ({top:,})"
+    if len(peak) <= 3:
+        return f"{head}, the most in {', '.join(str(y) for y in peak[:-1])} and {peak[-1]} ({top:,} each)"
+    return f"{head}, the most, {top:,} each, in {len(peak)} of them"
+
+
 def nfip_clause(r: dict) -> str | None:
     """The tract's NFIP claim history (OpenFEMA): the empirical complement to
-    the flood map, said as a tract count and never as this parcel's. FEMA
-    files a claim under the tract code of its own geocoding, 2010 or 2020, so
-    after the claims under the parcel's 2020 tract come, apart, those filed
-    under the 2010-only tracts holding 5% or more of its land: a split 2010
-    tract's claims are the whole old tract's, and said so."""
+    the flood map, said as a tract count and never as this parcel's, with the
+    years of loss its own claims came from (how many different years, and the
+    year with the most), so one storm reads apart from a tract that floods
+    again and again. FEMA files a claim under the tract code of its own
+    geocoding, 2010 or 2020, so after the claims under the parcel's 2020 tract
+    come, apart, those filed under the 2010-only tracts holding 5% or more of
+    its land: a split 2010 tract's claims are the whole old tract's, and said
+    so."""
     t = r.get("parcel.tract_geoid")
     st = _nfip()
     tracts = st.get("tracts") or {}
@@ -830,7 +855,8 @@ def nfip_clause(r: dict) -> str | None:
     if not (row and row[0]) and not old:
         return None
     if row and row[0]:
-        n, recent, paid, xzone = (list(row) + [0, 0, 0])[:4]
+        v = list(row) + [0] * (7 - len(row))
+        n, recent, paid, xzone, nyears, top, peak = v[:7]
         bits = [f"NFIP claims in this census tract since 1978: {n:,}"]
         inner = []
         if recent:
@@ -841,6 +867,9 @@ def nfip_clause(r: dict) -> str | None:
             bits[0] += " (" + ", ".join(inner) + ")"
         if paid:
             bits.append(_paid(paid))
+        when = _loss_years(n, nyears or 0, top or 0, peak if isinstance(peak, list) else [])
+        if when:
+            bits.append(when)
         head = ", ".join(bits)
     else:
         head = "NFIP claims in this census tract since 1978: none filed under its 2020 code"
@@ -901,8 +930,9 @@ def floodzones_line(r: dict) -> str | None:
     """The floodway and the 0.2% zone (floodzones_bulk), beside the SFHA
     share the flood row already carries. A floodway share is ground that
     cannot be filled; a 0.2% share is where a lender asks for insurance.
-    After the zones come the tract's NFIP claims, the policies in force there
-    and the county's disaster declarations."""
+    After the zones come the tract's NFIP claims with the years of loss they
+    came from, the policies in force there and the county's disaster
+    declarations."""
     extra = " · ".join(x for x in (nfip_clause(r), nfip_policies_clause(r), disasters_clause(r)) if x)
     if r.get("parcel.flood_zones_checked") is None:
         return extra or None

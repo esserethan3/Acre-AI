@@ -880,6 +880,13 @@ stores:
       through the held sites with the same regulated-entity number (data/facilities/tceq_sites.geojson,
       wq_general_permits.json, wq_permits.json), which also check the map's points. Rebuild it after any of those
       moves, as well as on its own recheck.
+  remediation_sites.json:
+    source: "TCEQ Remediation Division program layers on TCEQ's public map service (gisweb.tceq.texas.gov, Public/VCP, Public/IHWCA and Public/IOP): the Voluntary Cleanup, Industrial and Hazardous Waste Corrective Action and Innocent Owner/Operator program sites"
+    source_cadence: "TCEQ adds sites through the year (points collected since 2026-01-01: 26 VCP, 53 IHWCA and 17 IOP on 2026-11-07); the layers state no schedule and no edit date"
+    basis: observed
+    basis_note: "the three layers read on 2026-11-07, counted by the date TCEQ gives for collecting each point (HORZ_DATE)"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_remediation_sites.py"
   gw_contamination.json:
     source: TCEQ groundwater contamination viewer
     source_cadence: "the Groundwater Protection Committee reports annually"

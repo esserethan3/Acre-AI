@@ -67,6 +67,13 @@ def check(cond, msg):
         _fails.append(msg)
 
 
+def _owner_text(s: str) -> str:
+    """s lowercased, with the one "owner" a site line may print set aside: TCEQ's program name, Innocent
+    Owner/Operator, on the cleanup programs line, which every parcel with a position carries. The checks that no
+    owner name is printed test what is left, so any other "owner" still fails them."""
+    return s.lower().replace("innocent owner/operator", "")
+
+
 # Every reader caches the store it reads (functools.lru_cache), the suite reads nearly every store, and some of its
 # own names keep a whole store after their section is done, so by its end it held them all at once: 9.2 GB at the peak
 # on 2026-11-07, more than the 8 GB of GitHub's standard Linux runner for a private repository. release_stores() runs
@@ -1212,7 +1219,7 @@ check("AG-VALUED?" in _f["properties"]["flags"], "honesty flags travel onto the 
 _fz = lead_feature({**_t, "edwards_recharge": True}, 1)
 check("Edwards recharge zone" in _fz["properties"]["flags"],
       "the map says WHY a recharge parcel's lot count is lower")
-check("owner" not in json.dumps(_f).lower(), "owner names never enter the export")
+check("owner" not in _owner_text(json.dumps(_f)), "owner names never enter the export")
 check(lead_feature({**_t, "lat": None}, 1) is None, "a lead without a point stays off the map")
 
 # WHAT A PUBLIC SUPPLY BUYS — three outcomes, and the difference between them
@@ -2107,7 +2114,7 @@ check("NOT A LEAD" in _r2 and "0.9 > 0.55" in _r2,
 check("EXCLUDED before ranking" in _r3 and "confesses" in _r3,
       "explain: a confessed parcel says which filter stopped it")
 check("NOT IN THE COUNTY FILE" in _r4, "explain: an unknown APN says so plainly")
-check("owner" not in _r1.lower(), "explain: owner names are not printed")
+check("owner" not in _owner_text(_r1), "explain: owner names are not printed")
 
 # lead_delta: the change report a subscriber actually works from
 from lead_delta import diff_leads
@@ -2561,7 +2568,7 @@ check("ASSUMED" in _ip["entitled_est"] and "rail" in _ip["flags"],
       "the feature carries the labelled entitled value and says rail is unmeasured")
 check(_ip["utilities"].startswith("water: CITY OF CHICO CCN") and "SH 101" in _ip["highway"],
       "the feature carries the shared site lines")
-check("owner" not in json.dumps(_if).lower(), "owner names never enter the export")
+check("owner" not in _owner_text(json.dumps(_if)), "owner names never enter the export")
 check(eil.feature("I1", {**_irec, "location.lon": None}, _isc, 1) is None,
       "a site with no location is dropped rather than placed at null island")
 check(eil.export("Nosuchcounty") is None, "a county with no file exports nothing")
@@ -27820,6 +27827,115 @@ if os.path.exists(_lpt_path):
           f"at TCEQ's own map point and the rest through a held site or with none, every map point accounted for, and "
           f"no site name, address, ZIP or description of the point")
     del _lpall
+
+# ---- TCEQ's remediation programs: VCP, IHW corrective action and innocent owner/operator sites at TCEQ's own point ----
+print("cleanup programs")
+import build_remediation_sites as _brs                                      # noqa: E402
+import remediation as _rmd                                                  # noqa: E402
+_rsr, _rsi = _brs.records("ihwca", [
+    {"OBJECTID": 1, "IHWCA_ID": "t1774", "RN": "rn104676226", "COUNTY": "REFUGIO", "LAT_DD": 28.30512345,
+     "LONG_DD": -97.27512, "HORZ_METH": "ADDMAT_NUM", "HORZ_DATE": "19010101"},
+    {"OBJECTID": 2, "IHWCA_ID": "30024", "RN": "N/A", "COUNTY": "BRAZORIA", "LAT_DD": 29.1, "LONG_DD": -95.4,
+     "HORZ_METH": "DOQ", "HORZ_DATE": "19981208"},
+    {"OBJECTID": 3, "IHWCA_ID": "41000", "RN": "RN100000009", "COUNTY": "EL PASO", "LAT_DD": 0, "LONG_DD": 0,
+     "HORZ_METH": "UNKNOWN", "HORZ_DATE": "20100101"}])
+check([(r["id"], r["rn"], r["county"], r["lat"], r["lon"], r["method"]) for r in _rsr]
+      == [("T1774", "RN104676226", "Refugio", 28.30512345, -97.27512, "ADDMAT_NUM"),
+          ("30024", None, "Brazoria", 29.1, -95.4, "DOQ"), ("41000", "RN100000009", "El Paso", None, None, "UNKNOWN")]
+      and _rsi["outside_texas"] == 1 and _rsi["sites"] == 3
+      and _rsi["collected"] == {"before_2000": 1, "from_2000": 1, "undated": 1, "first_year": 1998, "last_year": 2010}
+      and _rsi["decimals_published"] == {"lat": {"1": 1, "8": 1}, "lon": {"1": 1, "5": 1}},
+      "a cleanup program site keeps its id, RN (none where it is not one), county, TCEQ's point at the decimals the "
+      "layer publishes and its method; a point outside Texas is no position, and 1901-01-01 is TCEQ's placeholder, "
+      "counted as undated")
+check(_brs.records("vcp", [{"OBJECTID": 1, "VCP_ID": 719.0, "RN": "RN101056182", "COUNTY": "HARRIS", "LAT_DD": 29.7,
+                            "LONG_DD": -95.4, "HORZ_METH": "DOQ", "HORZ_DATE": "19980305"}])[0][0]["id"] == "719",
+      "  and a VCP id the layer gives as a number reads as its digits")
+_rsbad = []
+for _rows in ([{"OBJECTID": 1, "IOP_ID": "207"}, {"OBJECTID": 2, "IOP_ID": "207"}], [{"OBJECTID": 1, "IOP_ID": "IOP 9"}],
+              [{"OBJECTID": 1, "IOP_ID": None}]):
+    try:
+        _brs.records("iop", _rows)
+        _rsbad.append(False)
+    except RuntimeError:
+        _rsbad.append(True)
+check(all(_rsbad), "  and a site id listed twice, or one that is not a site id, stops the build")
+_rsp = [dict(_r, program="ihwca") for _r in _rsr[:2]] + [
+    {"program": "vcp", "id": str(_i), "rn": f"RN10000000{_i}", "county": "Travis", "lat": 30.27, "lon": -97.74,
+     "method": "ADDMAT_NUM", "shared_by": None, "off_county_mi": None} for _i in range(3)]
+_brs.place(_rsp, lambda c, la, lo: {"Refugio": 0.0, "Brazoria": 4.2}.get(c, 0.0))
+check([(r["off_county_mi"], r["shared_by"]) for r in _rsp] == [(0.0, None), (4.2, None), (0.0, 3), (0.0, 3), (0.0, 3)]
+      and [_brs.placed(r) for r in _rsp] == [True, False, True, True, True],
+      "a site more than a mile outside the county the layer gives it is kept and never measured from, and a point "
+      "three regulated entities share is marked")
+_RMT = tempfile.mkdtemp()
+
+
+def _rms(prog, sid, lat, lon, county, method="ADDMAT_NUM", rn=None, off=0.0, shared=None):
+    return {"program": prog, "id": sid, "rn": rn, "county": county, "lat": lat, "lon": lon, "method": method,
+            "shared_by": shared, "off_county_mi": off}
+
+
+with open(os.path.join(_RMT, "remediation_sites.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-07"}, "sites": [
+        _rms("vcp", "101", 30.2700, -97.7400, "Travis", rn="RN100000001"),
+        _rms("vcp", "102", 30.2750, -97.7400, "Travis", "DOQ", "RN100000002"),
+        _rms("ihwca", "T9", 30.2650, -97.7450, "Travis", "GPS", "RN100000003", shared=3),
+        _rms("vcp", "103", 30.4000, -97.2000, "Travis", rn="RN100000004", off=3.2),
+        _rms("iop", "55", 31.5500, -97.1500, "Mclennan", "UNKNOWN", "RN100000005")]}, fh)
+_rmd_path = _rmd.PATH
+_rmd.PATH = os.path.join(_RMT, "remediation_sites.json")
+_rmd.reload()
+_rmtail = (" — a site on a program's map is one TCEQ took into the program, not a measurement on this parcel: the maps "
+           "carry no status and no certificate, so a site may have finished its cleanup, withdrawn or still be in the "
+           "program, and none is named here as clean or as contaminated now")
+_rmread = ("cleanup programs: TCEQ's Voluntary Cleanup, Corrective Action and Innocent Owner/Operator program maps (read "
+           "2026-11-07) place ")
+_rm1 = _slg.LINES["cleanup_programs"]({"location.lat": 30.2690, "location.lon": -97.7410, "parcel.county": "Travis"})
+check(_rm1 == (_rmread + "3 sites within 2 km of the centroid in Travis County: 2 in the Voluntary Cleanup Program, the "
+               "nearest VCP 101, 147 m away (placed on TCEQ's map by address matching to a house number); 1 in Industrial "
+               "and Hazardous Waste Corrective Action, IHWCA T9, 587 m away (placed on TCEQ's map by the method TCEQ "
+               "codes GPS, a point TCEQ's maps give 3 regulated entities, which may mark a town or street rather than "
+               "the site); none in the Innocent Owner/Operator Program; Travis County has 4 sites on the three maps, 1 of "
+               "them counted but never measured from, their point more than a mile outside the county" + _rmtail
+               + "; where TCEQ issued a certificate, a VCP certificate of completion protects parties not responsible for "
+               "the contamination, later lenders and buyers among them, from liability to the state for the site's "
+               "cleanup"),
+      f"the cleanup programs line counts each program's sites within 2 km and names the nearest of each with how TCEQ "
+      f"obtained its point, and the county's sites never measured from: {_rm1[:160]}")
+_rm2 = _slg.LINES["cleanup_programs"]({"location.lat": 31.5510, "location.lon": -97.1510, "parcel.county": "McLennan"})
+check(_rm2 == (_rmread + "1 site within 2 km of the centroid in McLennan County: none in the Voluntary Cleanup Program; "
+               "none in Industrial and Hazardous Waste Corrective Action; 1 in the Innocent Owner/Operator Program, IOP "
+               "55, 146 m away (placed on TCEQ's map by a method TCEQ records as unknown)" + _rmtail
+               + "; where TCEQ issued a certificate, an innocent owner/operator certificate does not pass to a later "
+               "buyer or operator")
+      and "owner" not in _owner_text(_rm1 + _rm2) and "innocent owner/operator" in _rm2.lower(),
+      "  an innocent owner/operator certificate is said not to pass to a later buyer, a program with none nearby says "
+      "so, and the line says 'owner' only in the program's own name")
+check(_slg.LINES["cleanup_programs"]({"location.lat": 33.0, "location.lon": -100.0, "parcel.county": "Kent"})
+      == (_rmread + "no site within 2 km of the centroid in Kent County — an absence on these maps, not a finding about "
+          "the parcel")
+      and _slg.LINES["cleanup_programs"]({"parcel.county": "Travis"}) is None
+      and _rmd.county("travis") == {"sites": 4, "unplaced": 1} and _rmd.county("nowhere") is None,
+      "  none within 2 km is an absence on the maps, not a finding; without coordinates, no line")
+_rmd.PATH = _rmd_path
+_rmd.reload()
+if _rmd.meta():
+    _rmm = _rmd.meta()
+    _rmg = json.load(open(_rmd.PATH, encoding="utf-8"))["sites"]
+    _rmby = _rmm.get("by_program") or {}
+    _rmd1 = _slg.LINES["cleanup_programs"]({"location.lat": 32.7767, "location.lon": -96.7970, "parcel.county": "Dallas"})
+    check(len(_rmg) == _rmm.get("sites") == sum(v["sites"] for v in _rmby.values())
+          and all(len({r["id"] for r in _rmg if r["program"] == _p}) == _rmby[_p]["sites"] >= _brs.PROGRAMS[_p]["min"]
+                  for _p in _brs.PROGRAMS)
+          and not any(_k in r for r in _rmg for _k in ("site_name", "address", "city", "zip", "SITE_NAME", "PHYS_ADDR"))
+          and all(25.0 < r["lat"] < 37.0 and -107.0 < r["lon"] < -93.0 for r in _rmg if r["lat"] is not None)
+          and all(sum(1 for r in _rmg if r["program"] == _p and _brs.placed(r)) == _rmby[_p]["placed"]
+                  for _p in _brs.PROGRAMS)
+          and bool(_rmd1 and "in the Voluntary Cleanup Program" in _rmd1),
+          f"the committed store holds each program's sites once, with no name or address, inside Texas, its placed "
+          f"counts as the meta gives them ({ {k: v['placed'] for k, v in _rmby.items()} }); Dallas City Hall has VCP "
+          f"sites within 2 km")
 
 # ---- oilgas: twelve stamped fields that no row had ever shown ---------------
 print("oilgas")

@@ -46,6 +46,7 @@ import wave_action                                                         # noq
 import coastalbarrier                                                      # noqa: E402
 import solesource                                                         # noqa: E402
 import waterdistrictmap                                                   # noqa: E402
+import wqpermits                                                          # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -3673,7 +3674,12 @@ def outfalls_line(r: dict) -> str | None:
     no spare capacity and no sewer connection for this parcel is implied.
     Nor a reclaimed-water supply: the line closes by saying what the county
     has actually REPORTED as reuse and that taking reclaimed water needs a
-    Chapter 210 authorisation held by the provider, which is not held here."""
+    Chapter 210 authorisation held by the provider, which is not held here.
+    Last, the permits within the same radius that no mapped outfall carries
+    (wqpermits.py over TCEQ's water quality individual permits list, matched
+    by TCEQ's permit number): how many, active and pending, and the nearest,
+    by the kind of permit in TCEQ's words; a plant that applies its effluent
+    to land has no outfall to map, and an application has none yet."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
@@ -3696,7 +3702,8 @@ def outfalls_line(r: dict) -> str | None:
             # the provider's permit or its PWS id, never by name.
             + reclaimedauth.clause(lat, lon, pwsids=[a.get("pwsid") for a in (pwsarea.areas_at(lat, lon) or [])]))
     if not hit["nearest"]:
-        return f"wastewater outfalls: no TCEQ-mapped permitted outfall within {hit['searched_m'] / 1609.344:,.0f} mi{where} {tail}"
+        return (f"wastewater outfalls: no TCEQ-mapped permitted outfall within {hit['searched_m'] / 1609.344:,.0f} mi{where} {tail}"
+                + wqpermits.clause(lat, lon, hit["searched_m"], outfalls.permit_keys(), more=False))
     o, m = hit["nearest"]["outfall"], hit["nearest"]["m"]
     who = o.get("permittee") or "permittee not named"
     bits = [f"permit {o['permit']}" + (f" outfall {o['outfall']}" if o.get("outfall") else "")] if o.get("permit") else []
@@ -3706,7 +3713,8 @@ def outfalls_line(r: dict) -> str | None:
     if o.get("segment"):
         bits.append(f"to segment {o['segment']}")
     return (f"wastewater outfalls: nearest TCEQ-mapped permitted outfall {_dist(m)}{where} is {who}'s ({'; '.join(bits)}){npdes.clause(o.get('npdes'))}{dmrflow.clause(o.get('npdes'), o.get('outfall'))}{dmrflow.history_clause(o.get('npdes'), o.get('outfall'))}; "
-            f"{hit['within_1mi']} within 1 mi, {hit['within']} under {hit['permits']} permit{'s' if hit['permits'] != 1 else ''} within {hit['searched_m'] / 1609.344:,.0f} mi {tail}")
+            f"{hit['within_1mi']} within 1 mi, {hit['within']} under {hit['permits']} permit{'s' if hit['permits'] != 1 else ''} within {hit['searched_m'] / 1609.344:,.0f} mi {tail}"
+            + wqpermits.clause(lat, lon, hit["searched_m"], outfalls.permit_keys()))
 
 
 def gw_contamination_line(r: dict) -> str | None:

@@ -278,6 +278,9 @@ datasets:
   outfalls:              {state: NOT_APPLICABLE, why: "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger"}
   dmr_outfalls:          {state: NOT_APPLICABLE, why: "discharge monitoring reports follow the outfalls that exist"}
   permit_flow_outfalls:  {state: NOT_APPLICABLE, why: "a permitted flow limit exists on the outfalls that have one"}
+  wq_permits:            {state: NOT_APPLICABLE, why: "a water quality permit exists where somebody holds or seeks one; a county without one has no individually permitted discharger, plant or feeding operation"}
+  wq_permits_unmapped:   {state: MEASURE, why: "the permits TCEQ's outfall map cannot show, matched by TCEQ's permit number (617 of the 4,107 on 2026-11-07, the 23 Phase I MS4 permits apart): a plant that applies its effluent to land has no outfall, and an application none yet. The count is the finding, not a gap: the outfalls line now names them"}
+  wq_permits_pending_unmapped: {state: MEASURE, why: "pending applications with no mapped outfall (61 on 2026-11-07): a new plant, an amendment or a renewal TCEQ has not yet acted on; rendered on the outfalls line"}
   sso_reported:          {state: NOT_APPLICABLE, why: "a sanitary sewer overflow is reported where one happened; 39 counties reported none, which is the finding"}
   sso_capacity_related:  {state: NOT_APPLICABLE, why: "of the overflows reported, these are the ones TCEQ attributes to capacity"}
   gw_contamination:      {state: NOT_APPLICABLE, why: "a contamination case exists where one was opened; 25 counties have none on TCEQ's list"}

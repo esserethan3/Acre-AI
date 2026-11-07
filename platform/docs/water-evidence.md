@@ -2228,6 +2228,51 @@ and never differenced, because in this data a year can show a higher mean
 for having two reported monitoring periods instead of twelve, which is a
 fact about reporting and not about discharge.
 
+### Permits with no mapped outfall, on the same line
+
+The outfall map shows a permit only through an outfall, where the permit
+lets a discharge enter a water body. `build_wq_permits.py` reads TCEQ's own
+"Water Quality Individual Permits Active/Pending" dataset on the Texas Open
+Data Portal (7fq8-wig2), the individual permits its Water Quality Division
+administers, into `data/water/wq_permits.json`: 4,107 on 2026-11-07, 3,780
+active and 327 pending, each with its number, the kind of authorization in
+the dataset's codes, the status, the date coverage began, the
+regulated-entity number, the county and the coordinates. The permittee's
+name and customer number and the site's name and address are never
+requested. The permit number is TCEQ's key on both sides (WQ0010027005 in
+the dataset is permit 10027-005 on the map), and 3,467 of the 4,107 match a
+mapped outfall. Of the 640 that do not, 23 are Phase I municipal separate
+storm sewer system permits, which cover a city's whole stormwater system at
+a nominal point and are never named as near. That leaves 617: 267 active
+public domestic wastewater permits, 141 active private domestic, 91 active
+industrial wastewater, 49 active concentrated animal feeding operations, 8
+active water treatment permits and 61 pending applications. A plant that
+applies its effluent to land has no outfall to map, and an application has
+none yet.
+
+The `outfalls` line closes with `wqpermits.clause`, over the same five-mile
+radius as its outfall counts. At Dripping Springs, Hays County (30.1902,
+-98.0867), it reads:
+
+> ; TCEQ's water quality individual permits list (read 2026-11-07) has 13
+> more permits within 5 mi that no mapped outfall carries (11 active, 2
+> pending applications): the nearest, 836 m away, is an active private
+> domestic wastewater permit (WQ0016241001); the nearest pending
+> application, 4.3 km away, is for a public domestic wastewater permit
+> (WQ0016927001) — a permit with no mapped outfall may apply its effluent to
+> land or not yet be granted, and a pending one is an application TCEQ has
+> not yet acted on, for a new permit, an amendment or a renewal
+
+Both permits were read again at the portal by number on 2026-11-07, with
+the type, status and coordinates the store holds, and neither has an
+outfall on the map. Where no mapped outfall lies within the radius, the
+count is given without "more". The dataset does not say whether a pending
+application is for a new permit, an amendment or a renewal, and the line
+says so rather than guess. Nor does it carry a flow: a permit here is an
+authorization, not a capacity and not a sewer connection. The county
+coverage counts each county's permits, those on no mapped outfall and the
+pending applications among them. Nothing scores it.
+
 ## Groundwater contamination cases (Texas Groundwater Protection Committee) — files near the parcel
 
 `build_gw_contamination.py` reads TCEQ's Groundwater Contamination Viewer:

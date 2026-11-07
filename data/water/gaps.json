@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-07",
-  "datasets": 156,
+  "datasets": 159,
   "by_state": {
-   "NOT_APPLICABLE": 63,
-   "MEASURE": 50,
+   "NOT_APPLICABLE": 64,
+   "MEASURE": 52,
    "COMPLETE": 25,
    "PARTIAL": 18
   },
-  "stores_on_disk": 162,
+  "stores_on_disk": 163,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -741,6 +741,60 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "wq_permits",
+   "label": "TCEQ water quality individual permits, active or pending",
+   "store": "wq_permits.json",
+   "counties": 251,
+   "records": 4107,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a water quality permit exists where somebody holds or seeks one; a county without one has no individually permitted discharger, plant or feeding operation",
+   "next": null,
+   "rendered_by": [
+    "wqpermits.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "wq_permits_unmapped",
+   "label": "of those, on no mapped outfall (MS4s apart)",
+   "store": "wq_permits.json via outfalls",
+   "counties": 184,
+   "records": 617,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "the permits TCEQ's outfall map cannot show, matched by TCEQ's permit number (617 of the 4,107 on 2026-11-07, the 23 Phase I MS4 permits apart): a plant that applies its effluent to land has no outfall, and an application none yet. The count is the finding, not a gap: the outfalls line now names them",
+   "next": null,
+   "rendered_by": [
+    "wqpermits.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "wq_permits_pending_unmapped",
+   "label": "of those, pending applications",
+   "store": "wq_permits.json via outfalls",
+   "counties": 36,
+   "records": 61,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "pending applications with no mapped outfall (61 on 2026-11-07): a new plant, an amendment or a renewal TCEQ has not yet acted on; rendered on the outfalls line",
+   "next": null,
+   "rendered_by": [
+    "wqpermits.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "drought_history_weeks",

@@ -82,6 +82,10 @@ DATASETS = (   # key, label, store file, how the county is found
     ("outfalls", "TCEQ outfalls", "outfalls.json", "county field"),
     ("dmr_outfalls", "outfalls with FY reported flow", "dmr_flows.json via outfalls", "county field"),
     ("permit_flow_outfalls", "outfalls with a design flow", "npdes_permits.json via outfalls", "county field"),
+    ("wq_permits", "TCEQ water quality individual permits, active or pending", "wq_permits.json", "county field"),
+    ("wq_permits_unmapped", "of those, on no mapped outfall (MS4s apart)", "wq_permits.json via outfalls",
+     "county field"),
+    ("wq_permits_pending_unmapped", "of those, pending applications", "wq_permits.json via outfalls", "county field"),
     # RESEARCHED VERSUS FOUND. Every county has the full weekly record, so the
     # first column is a 254 that means only "the record was read". The second is
     # the finding: counties that have actually spent a quarter of the last
@@ -616,6 +620,21 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("dmr_outfalls", n)
         if pid and (permits.get(pid) or {}).get("design_flow_mgd") is not None:
             add("permit_flow_outfalls", n)
+    # TCEQ's water quality permits list, matched to the outfall map by TCEQ's permit number (10027-005 there is
+    # WQ0010027005 here): a permit on no mapped outfall is one the outfall rows cannot see. A Phase I MS4 permit covers a
+    # city's whole stormwater system and has no outfall of its own on the map, so it is counted apart.
+    mapped = set()
+    for o in (d or {}).get("outfalls", []):
+        digits = re.sub(r"\D", "", str(o.get("permit") or ""))
+        if digits:
+            mapped.add(int(digits))
+    for p in (_load("wq_permits.json") or {}).get("permits", []):
+        n = cs.named(p.get("county")) or cs.at(p.get("lat"), p.get("lon"))
+        add("wq_permits", n)
+        if p.get("type") != "MS4 PHI" and int(re.sub(r"\D", "", p["permit"])) not in mapped:
+            add("wq_permits_unmapped", n)
+            if p.get("status") == "PENDING":
+                add("wq_permits_pending_unmapped", n)
     d = _load("drought_history.json")
     for row in ((d or {}).get("counties") or {}).values():
         n = cs.named(row.get("county"))

@@ -3,7 +3,7 @@
   "built":"2026-11-08",
   "by_status":{
    "DERIVED":3,
-   "FRESH":142,
+   "FRESH":143,
    "MISSING":2,
    "NO_DATE":3,
    "ONE_OFF":12,
@@ -11,9 +11,9 @@
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":195,
+  "files_the_declarations_name":197,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":175,
+  "stores":176,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -1564,7 +1564,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":221439,
+   "bytes":222094,
    "derived":false,
    "failures":{},
    "note":"",
@@ -2388,6 +2388,31 @@
    "source_cadence":"a designation is made or changed by notice in the Federal Register; the service states no data date, and EPA's metadata for the national layer is of 2009",
    "status":"FRESH",
    "store":"overlays/sole_source_aquifers.meta.json",
+   "superseded_by":"",
+   "version":""
+  },
+  {
+   "age_days":0,
+   "also_files":[
+    "overlays/tmdl_watersheds.geojson"
+   ],
+   "basis":"observed",
+   "basis_note":"read 2026-11-08: the summary table's own properties date its last modification 2026-09-18; the I-Plan layer stamps all 37 plans 09/18/2026 and the addendum layer all 116 units 6/11/25 (DATE_); TCEQ's TMDL pages state no update schedule",
+   "builder":"python3 platform/bulk/build_tmdl_watersheds.py",
+   "bytes":915,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"2026-09-18",
+   "recheck_days":90,
+   "refreshed":"2026-11-08",
+   "retrieved":"2026-11-08",
+   "source":"TCEQ's TMDL map service (gisweb.tceq.texas.gov, Public/TMDL_Data: TMDL Projects, Addendum Watersheds, I-Plans) with TCEQ's Summary of Completed TMDLs and I-Plans, linked from the TMDL program page",
+   "source_cadence":"no schedule stated; the table's adoptions fall through the year (in 2024: January, March, April, May, June and August), the newest of 2026-06-30",
+   "status":"FRESH",
+   "store":"overlays/tmdl_watersheds.meta.json",
    "superseded_by":"",
    "version":""
   },

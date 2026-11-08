@@ -1841,6 +1841,9 @@ overlays:
     npl_sites:
       state: COMPLETE
       why: "EPA's boundaries of the Texas Superfund sites on the National Priorities List (70 on 2026-11-07: 55 final, 14 deleted, 1 proposed), each the site's footprint as the sum of its operable units and EPA's understanding of the full extent of contamination. Read at render time by the superfund_site line; EPA's Institutional Control Boundaries layer holds no Texas feature."
+    tmdl_watersheds:
+      state: COMPLETE
+      why: "TCEQ's TMDL watersheds on 2026-11-08: 64 project watersheds of 59 TMDL ids, 116 assessment unit watersheds and 37 I-Plan areas, each layer held to its own count, the units dated from TCEQ's summary of completed TMDLs (modified 2026-09-18). Read at render time by tmdlmap.py for the tmdl_watershed line. The table lists 345 assessment units and the map draws 113 of them as their own watersheds: the line never names a unit the map does not draw, and gives the table's dates where the layer's older status says in development (27 units)."
     lcra_wqz:
       state: COMPLETE
       why: "The LCRA water-quality zone, where that authority's own ordinances apply."

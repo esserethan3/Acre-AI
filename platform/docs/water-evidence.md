@@ -2540,6 +2540,93 @@ The county coverage counts each county's facilities that reported to water and u
 from. The line is on the leads export, the portal's water group, the memo's wastewater facts and the map popup. Nothing
 scores it.
 
+## TMDL watersheds (TCEQ) — whether the parcel drains to a water body under a total maximum daily load
+
+`build_tmdl_watersheds.py` reads TCEQ's TMDL map service into `data/overlays/tmdl_watersheds.geojson`, with the dates
+of TCEQ's *Summary of Completed TMDLs and I-Plans* table. In TCEQ's words (*TMDLs and Their Implementation*), "A TMDL
+is like a budget for pollution—determining how much is too much of a particular pollutant. In other words, it
+estimates the amount (or load) of a pollutant that a body of water can assimilate and still support its designated
+uses", and "An I-Plan puts the TMDL into action by outlining the steps necessary to reduce pollutant loads through
+regulatory and voluntary activities". In EPA's words (*Overview of Total Maximum Daily Loads*), a TMDL "allocates load
+reductions necessary to the source(s) of the pollutant". The point sources, "all sources subject to regulation under
+the National Pollutant Discharge Elimination System (NPDES) program, e.g. wastewater treatment facilities, some
+stormwater discharges and concentrated animal feeding operations (CAFOs)", receive a wasteload allocation.
+
+**What is read.** Three layers of TCEQ's Public/TMDL_Data map service, each held to its own count:
+- **Layer 1, TMDL Projects:** 100 features on 2026-11-08. The layer repeats a project's watershed once for each
+  nonpoint source project TCEQ lists in it, so a watershed is kept once per TMDL id and distinct boundary: 64
+  watersheds of 59 TMDL ids. A nonpoint source project's contract number, contractor, description and dates are never
+  requested.
+- **Layer 0, Addendum Watersheds:** 116 assessment unit watersheds, 23 of them addenda to an earlier TMDL.
+- **Layer 2, I-Plans:** 37 implementation plan areas.
+
+The summary table is linked from TCEQ's TMDL program page. It gives 482 rows for 345 assessment units: each one's
+segment, pollutant, use, the date TCEQ adopted its TMDL, the date EPA approved it, and the I-Plan's status and approval
+date. An assessment unit watershed takes the dates of the table's rows for its id and the same pollutant ("PCBs in
+tissue" for the layer's PCB). The build stops on any of these:
+- a layer that is not its own count, or a boundary missing;
+- a field missing from a layer, or a column from the table;
+- a pollutant code with no words here, or an assessment unit id not in TCEQ's form;
+- fewer than 50 project watersheds, 100 assessment units or 30 I-Plans.
+
+A 403 or 407 is never retried. The boundaries are simplified to 30 m.
+
+On 2026-11-08 the map held:
+
+| Kind | Boundaries | Pollutants | Dates |
+|---|---:|---|---|
+| TMDL project watersheds | 64, of 59 TMDL ids | bacteria 50; dissolved oxygen 3; one each of 11 others, from atrazine and zinc to salinity and legacy pollutants | adopted in fiscal 2001 to 2024; 50 name an I-Plan |
+| Assessment unit watersheds | 116, 23 of them addenda | bacteria 111, dissolved oxygen 3, PCBs 2 | in the table, adopted 2000-11-17 to 2025-07-23 (113 units), with an I-Plan approved (109) |
+| I-Plan areas | 37 | bacteria 24; legacy pollutants 2; dissolved oxygen 2; one each of 9 others | — |
+
+**Where the map and the table disagree, the line goes by the table.**
+- **Status.** The addendum layer's STATUS reads "Development" for 27 assessment units whose TMDLs the summary table
+  dates as adopted by TCEQ and approved by EPA, from 2021 to 2025. Among them is TMDL 114C, for Halls Bayou Tidal and
+  Willow Bayou, adopted 2025-07-23 and approved 2025-10-14. The layer stamps every unit 2025-06-11, and the table's workbook
+  was last modified 2026-09-18. So the line gives the table's dates, and says "in development" only for a unit the
+  table does not date. On 2026-11-08 there is none.
+- **Units the table does not list.** The addendum layer draws three units the table does not list: 0806_01, 1403_01
+  and 1403_02. The line calls each "complete on TCEQ's map".
+- **Units the map does not draw.** The table lists 345 assessment units, and the addendum layer draws 113 of them as
+  their own watersheds. The other 232 include the newest adoption, Cotton Bayou Above Tidal (0801E_01) on 2026-06-30.
+  Where a project watershed holds the centroid, the line names the project. It never names a unit the map does not
+  draw.
+
+`tmdlmap.py` reads the overlay at render time for a `tmdl_watershed` line in the water group, beside the impaired water
+line:
+- **Each TMDL project watershed** holding the centroid: TCEQ's TMDL id, the pollutant, the fiscal year TCEQ adopted it
+  and its I-Plan. Where the plan's own area holds the centroid too, it gives the plan's id.
+- **Each assessment unit watershed** holding it: its segment, the dates TCEQ adopted and EPA approved its TMDL and the
+  I-Plan's approval, and whether it is an addendum.
+- **Each I-Plan area** holding it that no project named.
+- **Always:** what a TMDL and an I-Plan are, in TCEQ's words, and that a TMDL allocates loads to the sources, a
+  wasteload allocation to the NPDES point sources, in EPA's. A watershed is TCEQ's drawing of the land that drains to
+  the water body, not a finding about this parcel's water.
+- **Silent** outside every watershed, and without the layer or a position.
+
+At Dickinson, Galveston County (29.46, -95.05), it reads:
+
+> tmdl watershed: the centroid lies in the watershed of TCEQ's TMDL project "Dickinson Bayou" (TMDL 080) for bacteria,
+> adopted in fiscal 2012, with the I-Plan "Dickinson Bayou" (IP-080), whose own area holds the centroid; in the
+> watershed of assessment unit 1103_02 (Dickinson Bayou Tidal), its bacteria TMDL adopted by TCEQ 2012-02-08 and
+> approved by EPA 2012-06-06, its I-Plan approved 2014-01-15 (TCEQ's TMDL map and its summary of completed TMDLs, read
+> 2026-11-08) — in TCEQ's words, a TMDL "is like a budget for pollution—determining how much is too much of a
+> particular pollutant", …
+
+In downtown Austin, which lies in none of the watersheds, it says nothing.
+
+**What the line does not say.**
+- **What a plan requires.** What an I-Plan requires is in the plan's own document, which the line does not read.
+  After an I-Plan is developed, in TCEQ's words, "stakeholders meet periodically to measure their progress and to
+  determine whether the plan needs to be revised".
+- **Impaired waters without a TMDL.** A TMDL is written for one water body's impairment by one pollutant. A parcel
+  outside every watershed may still drain to a water body TCEQ lists as impaired without one; the impaired water line
+  names the nearest.
+- **Watershed protection plans.** A Clean Water Act §319 watershed protection plan is a different plan, locally
+  written, voluntary and nonregulatory; the source-water protection line names the one over the centroid.
+- **When TCEQ updates.** TCEQ states no schedule for the map or the table. The overlay's meta keeps the workbook's
+  modified date and each layer's own DATE_ stamp, and freshness.yaml rechecks them every 90 days.
+
 ## Groundwater contamination cases (Texas Groundwater Protection Committee) — files near the parcel
 
 `build_gw_contamination.py` reads TCEQ's Groundwater Contamination Viewer:

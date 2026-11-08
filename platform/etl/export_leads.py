@@ -562,6 +562,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["unique_sites"] = LINES["unique_sites"](site)
         props["drought"] = LINES["drought"](site)
         props["impaired"] = LINES["impaired"](site)
+        props["tmdl_watershed"] = LINES["tmdl_watershed"](site)
         props["flood_history"] = LINES["flood_history"](site)
         props["nfip_community"] = LINES["nfip_community"](site)
         props["coastal_barrier"] = LINES["coastal_barrier"](site)

@@ -3689,6 +3689,11 @@ record cites by hash is on `main`.
   commit, `034748f7`, at 23:58 UTC, and the session's branch restarted from it. The push that merged it ran the full
   job on `main`, run 3313 (id 42427649891), which passed every suite and Pyright (23:58 to 00:13 UTC on 2026-11-08),
   its ETL suite in 5½ minutes (00:00 to 00:06 UTC).
+- *2026-11-08, #83:* the pull request put EPA's Toxics Release Inventory in Texas on a `tri_releases` line, with
+  #81's main result and #82's record: one commit, `16cbd17f`. Its smoke job, tests run 3314 (id 42431070566), passed
+  every step from 00:43 to 00:47 UTC, the golden check and Pyright among them. #83 merged with a merge commit,
+  `707eb9fd`, at 00:47 UTC, and the session's branch restarted from it. The push that merged it started the full job
+  on `main`, run 3315 (id 42431404418), at 00:48 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

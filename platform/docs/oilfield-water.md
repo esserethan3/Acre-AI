@@ -141,7 +141,7 @@ Three more, found while working the next steps:
 | 6 | FracFocus | **built 2026-10-30 from the download of 2026-10-29** (see "FracFocus from the real download" below); what follows is the build as first written, before the download: Ethan accepted FracFocus's terms on 2026-10-29 (option A): the original is kept byte for byte with its hash as the source of record, and Texas-only, de-duplicated figures are built from it as a separate dataset credited to FracFocus. `build_fracfocus.py` reads FracFocusCSV.zip from `data/water/raw/fracfocus/` and never alters it; its sha256, bytes and download date go in the store's meta. It keeps one row a job (the well's 10-digit API and the job dates; an amended or re-uploaded disclosure keeps the copy modified last and counts the rest), the base water in gallons with a zero or blank kept as None, NAD27 points moved to NAD83, and a job more than a mile outside its county flagged and not measured from. A disclosure table missing a column it reads is refused by name; any other table in the zip, FracFocus 4.0's water-source fields among them, is listed by its columns and not read. No operator, well name, supplier or ingredient is read. `fracfocus.py` puts the jobs on the `frac_activity` row (within 5 and 10 mi, by year; base water in acre-feet and the median a job). The row is silent until the download is placed. The builder, row and refusals are tested on a zip written in FracFocus's layout. The file host `www.fracfocusdata.org` completes TLS but closes every plain request, its front page included, without an HTTP response (HTTP/1.1: empty reply; HTTP/2: stream cancelled), and the proxy logs no relay failure. A retry presenting a browser's headers was refused by this session's safety check as bot-check circumvention, so nothing further was tried. The zip needs downloading in a browser, where clicking the link is the acceptance, or from the `acre-work` VM, then placing under `data/water/raw/fracfocus/` and running the builder. FracFocus's page states the download is "updated 5 days a week"; `freshness.yaml` declares the store, so until then it reads MISSING. County-coverage columns wait for the store |
 | 7 | RRC wells, permits and completions (bulk) | **wellbores built** from the open-data portal (§1); **permits, spud dates and the bulk files reachable, not yet built** (diagnosed 2026-10-29): `mft.rrc.texas.gov` is not refused by the proxy. A session's first connection can reset during the TLS handshake, and a retry connects with a valid Entrust certificate. Each "link" is a GoAnywhere web client (JSF/PrimeFaces) that lists files 250 to a page, oldest first, and opens a file by a form post, not a plain URL, so a build has to drive that client; headless Chromium renders the listing |
 | 8 | Produced-water chemistry (USGS PWGD v3.0) | **built** — `build_produced_water_chem.py` → `data/water/produced_water_chem.json.gz`: 18,844 Texas samples from the ScienceBase workbook (no query service). Each sample with its own coordinate is tested against the county USGS gives it, in EPSG:3083; 1,640 lie more than a mile outside it (a median 23.8 mi, nearly all marked approximate) and, like the 2,797 centroid placements, are kept and counted but never measured from — 14,402 are. The release carries no censoring flag in these columns, so values are kept as published. Rendered on the `produced_water_chemistry` row |
-| 9 | Groundwater protection depths | **partly built (bound)** — `build_surface_casing.py` → `data/water/surface_casing.json.gz`, read by `surfacecasing.py` on the `usable_water_bound` row. 16 TAC §3.13, read 2026-10-29 as Cornell LII publishes it: surface casing must "protect all usable-quality water strata, as defined by the Groundwater Advisory Unit", and "In no case, however, is surface casing to be set deeper than 200 feet below the specified depth without prior approval from the district director" ((b)(1)(B)(i)). **The rule names no 25-ft margin**: the plan's 25 ft is cited to a Natural Gas Intelligence article, not the rule, so a shoe puts the protection depth between shoe − 200 ft and the shoe, not shoe − 25 ft. The district director can approve more casing for well control by field or area and less only well by well ((b)(1)(H)(i)), and the protection depth "may include zones that contain brackish or saltwater" tied to usable-quality water ((a)(2)(C)); the line says so and calls itself a bound. The casing table names no string's purpose, so the surface string is read as the shallowest string set 100 ft or deeper that is wider than the next, not reported with cement topping out more than 50 ft down, above total depth and no deeper than 5,000 ft; wells completed since 2014 stand in for wells spudded since then (the rule's start), since the table holds no spud date. Each well left out is counted by reason in the store's meta, and each shoe is placed at the surface hole from layer 9 of the RRC GIS viewer (horizontal and directional wells) or at a vertical well's bottom spot. Near Stanton and Gardendale the shoes fall in two groups (about 300–550 ft and 1,300–1,800 ft), which the line reports as a spread wider than the rule's 200 ft rather than as one depth. **The determination itself is not yet read**: WBA091, the Full Wellbore manual (last updated May 20, 2019), still lists segment 11, WBFRESH, "Well Bore Usable Quality Water Protection" — the protection letter's date, a field-rules flag, and the top and bottom of each interval where usable-quality water is found, per API number — and the plugging and H-15 segments carry a base of usable water too. The Full Wellbore file (ASCII or EBCDIC, weekly) is on RRC's GoAnywhere server, the client the permits build must drive; once read, it replaces the bound wherever a well has a letter. The Surface Casing Estimator is interactive only |
+| 9 | Groundwater protection depths | **built** (2026-11-08): RRC's own protection depth for 456,974 wells from the Full Wellbore file, `build_protection_depths.py` → `data/water/protection_depths.json.gz`, read by `protectiondepths.py` first on the `usable_water_bound` row ("The protection depths from RRC's Full Wellbore file", below); and the bound from casing after it — `build_surface_casing.py` → `data/water/surface_casing.json.gz`, read by `surfacecasing.py` on the `usable_water_bound` row. 16 TAC §3.13, read 2026-10-29 as Cornell LII publishes it: surface casing must "protect all usable-quality water strata, as defined by the Groundwater Advisory Unit", and "In no case, however, is surface casing to be set deeper than 200 feet below the specified depth without prior approval from the district director" ((b)(1)(B)(i)). **The rule names no 25-ft margin**: the plan's 25 ft is cited to a Natural Gas Intelligence article, not the rule, so a shoe puts the protection depth between shoe − 200 ft and the shoe, not shoe − 25 ft. The district director can approve more casing for well control by field or area and less only well by well ((b)(1)(H)(i)), and the protection depth "may include zones that contain brackish or saltwater" tied to usable-quality water ((a)(2)(C)); the line says so and calls itself a bound. The casing table names no string's purpose, so the surface string is read as the shallowest string set 100 ft or deeper that is wider than the next, not reported with cement topping out more than 50 ft down, above total depth and no deeper than 5,000 ft; wells completed since 2014 stand in for wells spudded since then (the rule's start), since the table holds no spud date. Each well left out is counted by reason in the store's meta, and each shoe is placed at the surface hole from layer 9 of the RRC GIS viewer (horizontal and directional wells) or at a vertical well's bottom spot. Near Stanton and Gardendale the shoes fall in two groups (about 300–550 ft and 1,300–1,800 ft), which the line reports as a spread wider than the rule's 200 ft rather than as one depth. **The determination is read** since 2026-11-08: segment 11 of the Full Wellbore file, WBFRESH, "Well Bore Usable Quality Water Protection" (WBA091, last updated May 20, 2019), gives each well's protection depth and the date of the letter that set it, and the line now leads with it. The bound stays after it, tested well by well against those depths: it holds at 54 percent of the 119,440 wells with both. The plugging and H-15 segments' base of usable water are not read. The Surface Casing Estimator is interactive only |
 | 10 | Produced-water discharge and land-application permits | **built for pending discharge applications** — `build_produced_water_permits.py` → `data/water/produced_water_permits.json`: of TCEQ's 1,314 pending TPDES applications, the 91 industrial ones west of the 98th meridian or named with an oilfield word had their notice packages read, and 7 are confirmed as produced water by their own words: the four in Reeves the plan named, one in Culberson County the plan did not (WQ0005474000), a desalination plant in Midland County (WQ0005505000), and one in Maverick County (WQ0005372000, technically complete, its outfalls under 40 CFR 435 Subpart E). A desalination plant on Harbor Island was a candidate and is not: its 'produced water' is desalinated seawater. No applicant or facility name is kept, here or in the store. Land application (moving to TCEQ under SB 1145, rules targeted for 2027) has no list to read yet; issued oil and gas discharge permits reach the water-quality row through the O&G-coded outfalls |
 | 11 | Regional context | **written** as a memo, never a parcel row — `produced-water-context.md`, read 2026-10-29 at the sources themselves where they answered: the consortium's 2024 report to the Legislature (12 million bbl a day from horizontal wells in the Texas Permian, split roughly 50/50 between the basins; 15 million in 2042 in its base case), GWPC's 2021 volumes (8,107,645,550 bbl for Texas, approximated from injection reports because RRC requires no produced-water reporting), and the BEG paper's abstract as the publisher deposited it with Crossref (about 5 billion bbl from unconventional wells in 2022, 70% Delaware; Delaware water 3.6 times its frac demand, the Midland's about equal to it). One correction to the plan: the 8.1 million bbl a day it calls current oil and gas water use, taken from Texas Tech's newsletter, matches to the digit the report's forecast peak for fracturing (381,000 acre-feet a year), and the report's text gives no current figure of that size; the two 8.1s in §11 (a day there, a year from GWPC) are unrelated. Frac water is reported job by job under Statewide Rule 29 (16 TAC §3.29(c)(2)(A)(viii)), which is what FracFocus holds |
 | 12 | Produced-water ownership: join to the title tracer | **paused, not built**: the title tracer and Martin County work are paused until Ethan says otherwise, and the plan names Martin and Midland County records first. The flags stay as the plan lists them; *Cactus Water Services v. COG Operating* is cited in the memo's closing section only as why a basin's produced water is not a supply on offer |
@@ -836,7 +836,7 @@ Either way:
 | BRACS database and map layers | quarterly | Actions | `build_bracs.py`, `build_bracs_gis.py` |
 | Seismic Response Areas and RRC's disposal documents | monthly change check | Actions | `build_sra.py`, `source_check.py rrc` |
 | District rulebooks | quarterly change check | Actions | `source_check.py rulebooks` |
-| RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27) | to be built there |
+| RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27); the Full Wellbore from a cloud session since 2026-11-08 | `build_protection_depths.py --fetch`; the others to be built |
 | FracFocus | monthly, by hand | Ethan's computer (step 28) | `build_fracfocus.py` |
 | Mesa UWCD's rulebook (published on Google Drive) | quarterly, by hand | a person | the change check lists it |
 
@@ -897,7 +897,7 @@ the schedule.
 |---|---|
 | FracFocus built from the real download and hand-checked | Done in round 2; its county rule and no-volume wording re-checked at all eight parcels in round 3 |
 | §7's permits in, or declined with a reason | Step 27, on Ethan's computer |
-| §9 has a bound or per-well depths | Met by the casing bound, re-read at all eight parcels in step 24. The Full Wellbore file carries per-well depths (`WBFRESH`) and their builder is written (Part B); the store comes in step 27 |
+| §9 has a bound or per-well depths | Met by the casing bound, re-read at all eight parcels in step 24. The Full Wellbore file carries per-well depths (`WBFRESH`) and their builder is written (Part B); the store comes in step 27, and came from the cloud on 2026-11-08 ("The protection depths from RRC's Full Wellbore file", below) |
 | BRACS current, and every golden row checked at source | Done (step 24): 112 rows, every figure re-read; the SDR technical tables' next read is due 2026-12-15 |
 | Refreshes scheduled; freshness and golden checks green | Drafted (step 26) and revised after review, awaiting Ethan's approval and the route to `main`; both checks green |
 | CI green on PR #2 | Green: runs 3160–3163 passed on this round's pushes |
@@ -907,7 +907,8 @@ the schedule.
 
 RRC's download server (`mft.rrc.texas.gov`) refuses this environment, but the data-sets page and the manuals on
 `rrc.texas.gov` answer here. So step 27's questions about what the files carry are answered from the manuals; the files
-themselves wait for Claude Code on Ethan's computer.
+themselves wait for Claude Code on Ethan's computer. (On 2026-11-08 the server answered the cloud session, and §9's
+checklist below was done here: "The protection depths from RRC's Full Wellbore file", near the end of this file.)
 
 - **§9, protection depths per well: the segment is there.** The Full Wellbore manual (`wba091`, "Last updated May 20,
   2019", sha256 `71891d48…`) has segment 11, `WBFRESH`, "Well Bore Usable Quality Water Protection". It recurs per well,
@@ -997,8 +998,8 @@ by then, which is past twice its recheck.
 - As of 2026-12-31, 19 would have been.
 
 **After them,** as of 2026-11-13 none is STALE: 10 are DUE, past their recheck but not twice it. 2 are MISSING:
-`protection_depths.json.gz`, not yet built (step 36), and `reclaimed_auth.json`, which is not an oilfield store and was
-missing before this round. So the first date is met once these stores are committed.
+`protection_depths.json.gz`, not yet built (step 36; built from the cloud on 2026-11-08), and `reclaimed_auth.json`,
+which is not an oilfield store and was missing before this round. So the first date is met once these stores are committed.
 
 As of 2026-12-31, 18 are STALE:
 - rechecked every 7 days: `drought.json`, `reservoirs.json`, and the gauge conditions with their rows;
@@ -1076,7 +1077,7 @@ drafts attached runs each store's builder as `platform/RUN.md` lists it. The sto
 | `nclimdiv_county.json.gz` and its rows | 35 days | 2026-12-01 | by 2026-12-01 (a read after 2026-10-22 holds to 2026-12-31), with the suite's eight pinned checks re-read at NOAA's nClimDiv files | a cloud session |
 | `npdes_permits.json` | 30 days | 2026-11-15 | by 2026-11-15, then monthly | a session with room for EPA's 358 MB national zip, which has no Texas extract: a fresh cloud container, or Ethan's computer |
 | `fracfocus_tx.json.gz` | 30 days | 2026-12-28 | monthly, the first by 2026-11-29 (step 37) | Ethan downloads it in a browser; Claude Code on his computer builds |
-| `protection_depths.json.gz` | 35 days | missing (not yet built) | step 36 | Claude Code on Ethan's computer |
+| `protection_depths.json.gz` | 35 days | missing (not yet built); read 2026-11-08, due 2026-12-13 | step 36; weekly from a cloud session since 2026-11-08 (`--fetch`) | Claude Code on Ethan's computer; a cloud session since 2026-11-08 |
 | `platform/docs/water-freshness.md` | the ETL suite's 45 days | 2026-12-15 | regenerated and committed by 2026-12-14, and with every refresh | whoever refreshes |
 
 `reclaimed_auth.json` is also missing. It is not an oilfield store, and it was missing before this round.
@@ -1106,7 +1107,7 @@ Ethan's OK (step 32).
 | `produced_water_chem.json.gz` | by hand | yearly, the next check by 2027-10-29 | a cloud session: USGS publishes a new version every one to five years |
 | `district_fees.json`, `district_fee_schedules.json` | by hand | yearly | a cloud session; several districts post their fee documents on Google Drive, which is cited and not fetched |
 | `data/mag/` (the 2021 MAG table and its meta) | static | — | the 2021 joint-planning cycle is closed; the next cycle's MAGs replace it when TWDB adopts them |
-| protection depths per API (§9) | by hand | monthly | Ethan's computer (step 36), when built |
+| protection depths per API (§9) | by hand | monthly | Ethan's computer (step 36), when built; built 2026-11-08 from a cloud session, which `--fetch` serves weekly |
 
 **The SDR technical tables, refreshed from TWDB's current export** (152,195,241 bytes, sha256 `ce363b17…`, its tables
 exported 2026-10-29):
@@ -1311,7 +1312,7 @@ Not retried. It goes to Ethan's computer with the other RRC queries (step 36).
 |---|---|
 | FracFocus built from the real download and hand-checked | Done. In step 34, 426 more jobs were placed by RRC's location for their API number and re-read at source |
 | §7's permits in, or declined with a reason | Step 36, on Ethan's computer |
-| §9 has a bound or per-well depths | Met by the casing bound. The per-well store comes in step 36 |
+| §9 has a bound or per-well depths | Met by the casing bound. The per-well store comes in step 36; it came from the cloud on 2026-11-08 (below) |
 | BRACS current, and every golden row checked at source | Done. The SDR tables are rebuilt from TWDB's export of 2026-10-29 with the four newer reports in (step 31); 120 rows as checked |
 | Refreshes scheduled; freshness and golden checks green | Not yet. The drafts wait for Ethan's route, cadence and approval (step 32). No store is STALE as of 2026-11-13, and step 30's table gives the by-hand rest. The golden check is green |
 | CI green on PR #2 | Run 3164 passed (step 33). `aae6c42e` started no run (step 33, item 3). The commit recording this runs the smoke job again |
@@ -3703,8 +3704,15 @@ record cites by hash is on `main`.
 - *2026-11-08, #85:* the pull request put USACE's National Inventory of Dams in Texas on a `dams` line, with #83's main
   result and #84's record: one commit, `d844b1a4`. Its smoke job, tests run 3318 (id 42437133682), passed every step
   from 02:07 to 02:11 UTC, the golden check and Pyright among them. #85 merged with a merge commit, `7b36297b`, at
-  02:13 UTC, and the session's branch restarted from it. The push that merged it started the full job on `main`, run
-  3319 (id 42437560319), at 02:13 UTC.
+  02:13 UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3319
+  (id 42437560319), which passed every suite and Pyright (02:13 to 02:28 UTC), its ETL suite in 6 minutes (02:15 to
+  02:21 UTC).
+- *2026-11-08, #86:* the pull request built the map's dams layer from the NID store, a dam's name only where every
+  owner is public, with #84's main result and #85's record: one commit, `9b44734c`. Its smoke job, tests run 3320 (id
+  42438899806), passed every step from 02:31 to 02:38 UTC, the golden check and Pyright among them. #86 merged with a
+  merge commit, `4031894f`, at 02:39 UTC, and the session's branch restarted from it. The push that merged it ran the
+  full job on `main`, run 3321 (id 42439418991), which passed every suite and Pyright (02:39 to 02:56 UTC), its ETL
+  suite in 7 minutes (02:40 to 02:47 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -4389,6 +4397,118 @@ Authority, Kenedy County GCD and Plum Creek CD. No county gained or lost half a 
   oilfield-block checks count the dissolved district's rules separately, as its successor's predecessor. The unread
   remainder also accepts a district whose letter asks for its rules.
 
+## The protection depths from RRC's Full Wellbore file (2026-11-08)
+
+RRC's download server (`mft.rrc.texas.gov`) answered the cloud session on 2026-11-08, so step 27's checklist for §9 was
+done here, not on Ethan's computer. The usable-water line now leads with the Railroad Commission's own protection depths.
+
+**The download.** The Data Sets page's Full Wellbore (ASCII) link is a GoAnywhere public page. It lists
+`dbf900.txt.gz`, dated 11/7/26 6:01:09 AM (369.48 MB), beside an EBCDIC copy of the same morning and two uncompressed
+copies dated 4/23/22, which are not this week's file. Posting the file's row with the page's form state answers with a
+redirect to the file. `build_protection_depths.py --fetch` does that in about 36 seconds. The download is held to its
+stated length (387,424,951 bytes) and a gzip stream read to its end, and keeps a note of the date the page listed;
+sha256 `5a3174275b5781c5…`. A 403 or 407 is never retried. The file is git-ignored under `data/water/raw/rrc_wellbore/`.
+
+**What the file holds:**
+- 30,010,580 records and 1,214,063 well bores, one record a line.
+- 817,947 `WBFRESH` records, every one 22 bytes, as the manual lays them out, and none unreadable.
+- Every interval's top is 0, so each runs from the surface to its bottom.
+- 239,119 records have a bottom of 0, with or without a letter date. They are counted and not kept, and 79,148 wells
+  have nothing else.
+- 88,325 records repeat another of the same well exactly and are kept once.
+- Of the records with a depth, 194 carry a letter date that is no calendar date (`19010000`, `19940300`), and 11 one
+  before 1919, the Commission's first oil and gas conservation rules, or after the download (`19000201`,
+  `20660324`). Each interval is kept, undated.
+- 457,763 wells carry 489,712 intervals, letters dated 1922-04-29 to 2026-10-01.
+- The median well's depth is 550 ft; the 99th percentile is 5,100 ft.
+- 5,361 wells are protected to 5,000 ft or more, 92 percent of them in McMullen, Karnes, Live Oak and Atascosa
+  counties. The deepest is 9,951 ft.
+
+**Where each well sits: its surface hole.** That is where surface casing, and so the protection depth, is set.
+- A horizontal or directional well's surface hole comes from layer 9 of the RRC GIS viewer, read whole on 2026-11-08
+  and held to its own count (172,416 features, 171,663 wells; about five minutes).
+- Any other well sits at its bottom spot from `rrc_wellbores.json.gz`, which for a vertical well lies under the
+  surface hole.
+- 456,974 wells are placed, 133,165 of them at a layer 9 surface hole, and 789 have no position.
+- Reading layer 9 moved 57,320 wells off the bottom spot the first build used: a median 0.7 mi, and 14,796 more than a
+  mile, the long Permian laterals among them.
+- One move was 374 mi: API 42-251-30236's bottom spot sits at longitude −104.0, beside New Mexico, while its pad lies
+  in Johnson County.
+- The store keeps degrees × 10⁸ (round 9, step 80) and is 6.8 MB.
+
+**Checked against RRC's own records.** RRC's completions query publishes each completion's Form W-2, which records
+"GAU Groundwater Protection Determination", a depth and a date. Eight wells match the store exactly, depth and date:
+
+| API | W-2 (tracking no.) | Depth on the W-2 | Letter date |
+|---|---|---|---|
+| 42-003-31110 | 319386 | 1650.0 | 07/15/2024 |
+| 42-357-31718 | 355864 and 363438 | 750.0 | 09/03/2024 |
+| 42-297-36483 | 338083 | 6000.0 | 03/28/2025 |
+| 42-297-36204 | 320394 | 5400.0 | 04/25/2024 |
+| 42-311-37629 | 350621 | 4950.0 | 09/04/2025 |
+| 42-389-34347 | 134662 | 750.0 | 06/06/2014 |
+| 42-135-42608 | 148607 and 179327 | 1600.0 | 04/21/2011 |
+| 42-501-33548 | 215048 | 400.0 | 11/21/2017 |
+
+The W-2s of six more wells, nine forms, leave the determination blank, and none disagrees. Three of the eight also give an "SWR 13
+Exception" depth: 3,250 ft at 42-297-36483 and 6,600 ft at 42-297-36204, both in Live Oak County, and 2,238 ft at
+42-357-31718 in Ochiltree County.
+
+**Each well's depth: its latest letter's.** The file keeps a well's letters side by side:
+- 13,993 placed wells hold more than one depth.
+- At 3,614 of them, a later letter set the depth shallower than an earlier one did.
+- So the reader takes the deepest bottom of a well's latest dated letter, and its deepest where no letter is dated
+  (9,011 wells).
+- The line says "each well's latest letter" and that a later letter can change the depth. The builder's first reading,
+  each well's deepest bottom, is not used.
+
+**The casing bound, tested.** Of the 126,462 wells in `surface_casing.json.gz`, 119,440 carry a protection depth on
+file. Where it lies against each well's own shoe:
+
+| Where the protection depth lies | Wells | Share |
+|---|---:|---:|
+| Within the 200 ft above the shoe, the bound | 64,479 | 54.0% |
+| Below the shoe | 13,767 | 11.5% |
+| More than 200 ft above the shoe | 41,194 | 34.5% |
+
+The bound's own clause said the no-deeper-than edge holds more widely than the other, and it does: 88.5 percent
+against 65.5. Among counties with 1,000 or more such wells, the bound holds at 7 percent of DeWitt County's and 87
+percent of Irion County's. The depth lies below the shoe at 37 percent of Ector County's, the most. So where the
+depths are held, the line now tests the bound well by well, after it: of the cased wells within 2 mi, those that
+carry a depth, and how many fall within the bound, below the shoe and more than 200 ft above it. At Tilden all 11 lie
+below their shoes; at Gardendale 83 of 95 lie within.
+
+**The line**, at Orla (Reeves County):
+
+> usable-water protection on file: 117 wells within 2 mi of the centroid carry the Railroad Commission's protection
+> depths (the Full Wellbore file's WBFRESH segment, read 2026-11-08): usable-quality water to be protected to a median
+> 800 ft (650–3,210 ft across the wells), the nearest, API 42-389-34347 at 0.2 mi, to 750 ft (each well's latest
+> letter; letters dated 1974–2025); field rules apply at 3 of them — what each letter found for its well: not today's
+> determination, which a later letter can change, and not the base of fresh water; usable-water bound from surface
+> casing: … ; tested well by well, 59 of these wells carry a protection depth on file: within the 200 ft above the shoe
+> at 30, below the shoe at 4 and more than 200 ft above it at 25
+
+**The golden parcels.** The usable-water rows at the seven parcels with a well near were re-read at source:
+- Every count, median, range, letter span and field-rule count was recomputed by a reader written apart from the
+  builder. It parses the raw records itself, places each well from the RRC GIS viewer queried that day (layer 9 looked
+  up by API number for every well layer 1 maps near the parcel), and measures with pyproj on GRS80. All seven agree
+  with the rows.
+- Each nearest well's raw record was read. Where RRC's completions query holds the well's W-2, the record was checked
+  against it: at Orla, Gardendale, Tilden and Sandy Land. Stanton's and Fort Stockton's letters (1982 and 1983) predate
+  the online forms, and the Reagan County parcel's W-2 leaves the determination blank.
+- Fort Stockton's row, silent before, now names one well, 1.6 m inside the 2-mi ring, from the Commission's hardcopy
+  map.
+- Each casing test was recomputed from the casing store as checked on 2026-10-30.
+- `goldenparcels.py --write` then holds 136 rows.
+
+The lens dates the row by both stores, and its disposal part no longer lists the protection depth as not yet held.
+
+**Not done.**
+- The refresh is by hand from a cloud session. `--fetch` serves the weekly file, but no GitHub runner has been shown
+  to reach the server.
+- The file's plugging segment (`WB-PLUG-FRESH-WATER-DEPTH`) and the H-15 report's base of usable water are not read.
+- §7's drilling permits can take the same route; they are not built yet.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -4399,9 +4519,10 @@ Authority, Kenedy County GCD and Plum Creek CD. No county gained or lost half a 
   sent on 2026-10-31 at Ethan's instruction, and the other 24 that evening at his word; all the replies are due
   2026-11-17 (`oil_set_reply_log.csv`, `frac24_reply_log.csv`).
 - **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
-  forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
-  Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); TCEQ's
-  land-application permits once its SB 1145 rules take effect. FracFocus is built (below); its next download is
+  forward look at demand, and its other bulk files, through RRC's GoAnywhere public links, which answered the cloud
+  session on 2026-11-08 — the Full Wellbore file, whose WBFRESH segment gives the protection depth per API number (§9),
+  was read that day (below), by the same route the permits can take; TCEQ's land-application permits once its SB 1145
+  rules take effect. FracFocus is built (below); its next download is
   Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
   Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).
 - **Round 5 (above):** the refresh workflow is on `main`, and the ETL suite no longer pins the stores it rewrites (step

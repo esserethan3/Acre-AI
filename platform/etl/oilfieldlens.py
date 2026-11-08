@@ -105,8 +105,9 @@ PARTS = (
          ("data/water/orphan_wells.json.gz", "data/water/rrc_wellbores.json.gz"),
          "no well on the Railroad Commission's orphan list within 5 mi"),
         ("usable_water_bound", "within 2 mi of the centroid",
-         ("data/water/surface_casing.json.gz",),
-         "no oil or gas well completed since 2014 with a readable surface string within 2 mi"),
+         ("data/water/protection_depths.json.gz", "data/water/surface_casing.json.gz"),
+         "no well with a protection depth in RRC's Full Wellbore file and no oil or gas well completed since 2014 with a "
+         "readable surface string within 2 mi"),
         ("produced_water_chemistry", "within 10 mi of the centroid, and the county",
          ("data/water/produced_water_chem.json.gz",),
          "no produced-water sample within 10 mi and none placed in the county"),
@@ -122,8 +123,6 @@ PARTS = (
 NOT_HELD = {
     "demand": ("drilling permits and spud dates (the forward look at frac demand): not yet held — RRC's bulk files sit on a "
                "server a build has to drive (oilfield-water-new-sources.md §7)",),
-    "disposal": ("the Groundwater Advisory Unit's protection depth well by well: not yet held — the Full Wellbore file's "
-                 "WBFRESH segment (§9); the usable-water bound above is a bound from Statewide Rule 13",),
 }
 IS_NOT = ("facts on record with their dates and reach — not water available to anyone, not a permit or the chance of one, "
           "not a buyer, a price or a contract, and no part of the Readiness Water score")

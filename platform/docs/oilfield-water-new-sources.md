@@ -211,6 +211,7 @@ From RRC "Data Sets Available for Download":
 - **Full Wellbore "usable quality water protection" segment.** It is listed in the 2014 wellbore manual. Check the current `wba091` manual. If the segment is still there, it gives the GAU depth per API no. and beats the casing bound in §1. **Check this first.**
 - **GW-2 letters:** online search is for registered operators only, so not a route.
 - **Builds:** `data/water/protection_depths.json`. The reader adds a clause to the groundwater line: "oil and gas wells near here protect usable water to about X ft", with the kind of source named.
+- **Built 2026-11-08** as `data/water/protection_depths.json.gz`, from the Full Wellbore file of 2026-11-07: 456,974 wells, each at its latest letter's depth, on the usable-water line ahead of the casing bound, which the line now tests well by well against them (`oilfield-water.md`, "The protection depths from RRC's Full Wellbore file").
 
 ---
 

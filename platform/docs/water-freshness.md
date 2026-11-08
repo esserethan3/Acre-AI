@@ -16,16 +16,15 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 13 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
-| FRESH | 144 | rechecked inside its interval |
+| FRESH | 145 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
-| MISSING | 2 | declared but not on disk |
+| MISSING | 1 | declared but not on disk |
 
 ## Every store
 
 | Store | Status | Source cadence | Basis | Published | Retrieved | Age (d) | Recheck (d) |
 |---|---|---|---|---|---|---:|---:|
-| `protection_depths.json.gz` | MISSING | weekly | source states | — | — | — | 35 |
 | `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers the records request sent 2026-10-31 (due 2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `district_fee_requests.json` | NO_DATE | derived | derived | — | — | — | 180 |
@@ -134,6 +133,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 48 | 365 |
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-11-02 | 6 | 365 |
 | `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-03 | 5 | 30 |
+| `protection_depths.json.gz` | FRESH | weekly | source states | 2026-11-07 | 2026-11-08 | 0 | 35 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 39 | 120 |
 | `puc_water_utilities.json` | FRESH | monthly | source states | — | 2026-09-17 | 52 | 180 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 51 | 120 |
@@ -249,7 +249,6 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 
 | Store | Command |
 |---|---|
-| `protection_depths.json.gz` | `python3 platform/bulk/build_protection_depths.py` |
 | `reclaimed_auth.json` | `python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>` |
 | `ccn_release.json` | `see platform/RUN.md` |
 | `district_fee_requests.json` | `python3 platform/bulk/district_fee_requests.py` |
@@ -358,6 +357,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `prism_normals.json` | `python3 platform/bulk/build_prism_normals.py --fetch` |
 | `produced_water_chem.json.gz` | `python3 platform/bulk/build_produced_water_chem.py` |
 | `produced_water_permits.json` | `python3 platform/bulk/build_produced_water_permits.py` |
+| `protection_depths.json.gz` | `python3 platform/bulk/build_protection_depths.py --fetch` |
 | `provider_costs.json` | `python3 platform/bulk/build_provider_costs.py` |
 | `puc_water_utilities.json` | `python3 platform/bulk/build_puc_water_utilities.py` |
 | `pws/facilities.json` | `python3 platform/bulk/build_pws_facilities.py --force` |

@@ -55,9 +55,7 @@ OPTIONAL = {
                        "the freshness page carries each store's recorded failures from freshness.json as committed"),
     "data/water/raw/*/manifest.json": ("a fetcher's manifest, git-ignored: the freshness page carries each store's "
                                        "recorded failures from freshness.json as committed, and the coverage reads none"),
-    # Declared before they exist, in every checkout: the freshness page marks each MISSING, here as anywhere.
-    "data/water/protection_depths.json.gz": ("declared before it is built (RRC's Full Wellbore, through Ethan's "
-                                             "download): the freshness page marks it MISSING, as in every checkout"),
+    # Declared before it exists, in every checkout: the freshness page marks it MISSING, here as anywhere.
     "data/water/reclaimed_auth.json": ("declared before TCEQ answers the reclaimed-water request: the freshness page "
                                        "marks it MISSING, as in every checkout"),
 }

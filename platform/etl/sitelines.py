@@ -4102,10 +4102,17 @@ def usable_water_bound_line(r: dict) -> str | None:
     (protectiondepths.py over data/water/protection_depths.json.gz), the
     Commission's own protection depths for the wells within 2 mi come first:
     how many, the depth to which usable-quality water must be protected there
-    and the letters' dates. Silent where neither has a well within 2 mi."""
+    and the letters' dates; and the bound is then tested well by well against
+    them — where each cased well's protection depth on file lies against its
+    shoe. Silent where neither has a well within 2 mi."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     held, bound = protectiondepths.clause(lat, lon), surfacecasing.clause(lat, lon)
-    return f"{held}; {bound}" if held and bound else (held or bound)
+    if held and bound:
+        hit = surfacecasing.within(lat, lon, surfacecasing.RADIUS_MI * surfacecasing.MILE_M)
+        c = surfacecasing._load()[1]
+        test = protectiondepths.against_casing(c["api"][hit[0]], c["shoe"][hit[0]]) if hit is not None else None
+        return f"{held}; {bound}{protectiondepths.casing_clause(test)}"
+    return held or bound
 
 
 def produced_water_permits_line(r: dict) -> str | None:

@@ -3680,8 +3680,15 @@ record cites by hash is on `main`.
 - *2026-11-07, #81:* the pull request put EPA's aquifer exemptions in Texas on an `aquifer_exemption` line, with
   #80's record: one commit, `ce68835d`. Its smoke job, tests run 3310 (id 42424143332), passed every step from 23:12
   to 23:16 UTC, the golden check and Pyright among them. #81 merged with a merge commit, `a5f2ce53`, at 23:22 UTC,
-  and the session's branch restarted from it. The push that merged it started the full job on `main`, run 3311 (id
-  42424993523), at 23:22 UTC.
+  and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3311 (id
+  42424993523), which passed every suite and Pyright (23:22 to 23:37 UTC), its ETL suite in 5½ minutes (23:24 to
+  23:30 UTC).
+- *2026-11-07, #82:* the pull request put EPA's Superfund NPL site boundaries in Texas on a `superfund_site` line,
+  with #80's main result and #81's record: one commit, `0796e466`. Its smoke job, tests run 3312 (id 42427232148),
+  passed every step from 23:53 to 23:56 UTC, the golden check and Pyright among them. #82 merged with a merge
+  commit, `034748f7`, at 23:58 UTC, and the session's branch restarted from it. The push that merged it ran the full
+  job on `main`, run 3313 (id 42427649891), which passed every suite and Pyright (23:58 to 00:13 UTC on 2026-11-08),
+  its ETL suite in 5½ minutes (00:00 to 00:06 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

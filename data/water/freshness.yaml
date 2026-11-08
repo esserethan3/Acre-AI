@@ -905,6 +905,13 @@ stores:
     basis_note: "the three layers read on 2026-11-07, counted by the date TCEQ gives for collecting each point (HORZ_DATE)"
     recheck_days: 90
     builder: "python3 platform/bulk/build_remediation_sites.py"
+  tri_releases.json:
+    source: "EPA's Toxics Release Inventory basic data files for Texas, every reporting year the files' page lists (data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/<year>_TX/csv), with the water bodies of Envirofacts' TRI_WATER_STREAM table"
+    source_cadence: "a new reporting year each year: forms are due July 1 for the year before, and the files' page states the date its forms are processed to (November 5, 2025 on 2026-11-07)"
+    basis: source states
+    basis_note: "the basic data files page, read 2026-11-07: 'Includes reporting forms processed as of: November 5, 2025'; EPA's factors guide: 'By July 1 each year, a facility meeting the three TRI reporting criteria must submit a TRI reporting form'"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_tri_releases.py"
   gw_contamination.json:
     source: TCEQ groundwater contamination viewer
     source_cadence: "the Groundwater Protection Committee reports annually"

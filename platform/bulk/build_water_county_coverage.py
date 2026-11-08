@@ -102,6 +102,11 @@ DATASETS = (   # key, label, store file, how the county is found
     ("remediation_iop", "TCEQ Innocent Owner/Operator Program sites", "remediation_sites.json", "county field"),
     ("remediation_unplaced", "of those, never measured from (a point over a mile outside the county)",
      "remediation_sites.json", "county field"),
+    ("tri_water", "EPA TRI facilities that reported a release to water, 1987 on", "tri_releases.json", "county field"),
+    ("tri_underground", "EPA TRI facilities that reported an underground injection, 1987 on", "tri_releases.json",
+     "county field"),
+    ("tri_unplaced", "of those, never measured from (a point over a mile outside the county)", "tri_releases.json",
+     "county field"),
     # RESEARCHED VERSUS FOUND. Every county has the full weekly record, so the
     # first column is a 254 that means only "the record was read". The second is
     # the finding: counties that have actually spent a quarter of the last
@@ -682,6 +687,17 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("remediation_" + r["program"], n)
         if r.get("off_county_mi") is None or r["off_county_mi"] > 1.0:
             add("remediation_unplaced", n)
+    # EPA's Toxics Release Inventory, by the county each facility's newest report names: the facilities that
+    # reported a release to water, or an underground injection, in any year, and those no line measures from.
+    for r in (_load("tri_releases.json") or {}).get("facilities", []):
+        n = cs.named(r.get("county"))
+        ks = {ku.rsplit("_", 1)[0] for q in (r.get("q") or {}).values() for ku in q}
+        if "water" in ks:
+            add("tri_water", n)
+        if ks & {"underground", "class_i", "class_ii_v"}:
+            add("tri_underground", n)
+        if r.get("off_county_mi") is None or r["off_county_mi"] > 1.0:
+            add("tri_unplaced", n)
     d = _load("drought_history.json")
     for row in ((d or {}).get("counties") or {}).values():
         n = cs.named(row.get("county"))

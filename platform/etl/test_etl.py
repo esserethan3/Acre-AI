@@ -28247,6 +28247,261 @@ if _sfm.has_layer():
           f"the committed layer holds each Texas NPL site once, with EPA's status words and no address or contact "
           f"({len(_npg)} sites); a final NPL site reads as one from inside it, downtown Austin as none")
 
+# ---- EPA's Toxics Release Inventory: the facilities that reported releases to water or underground injection ----
+print("toxic releases to water and underground")
+import build_tri_releases as _btr                                     # noqa: E402
+import trireleases as _trr                                            # noqa: E402
+_trget, _tryr = _btr._get, _btr.year_rows
+_trpage = ('<p>Includes reporting forms processed as of: <strong>November 5, 2025</strong></p><select class="usa-select" '
+           'id="select_year" name="Target" title="Select a reporting year">'
+           + "".join(f'<option value="{_y}">{_y}</option>' for _y in range(2024, 1986, -1)) + "</select>")
+_btr._get = lambda url, absent_ok=False: _trpage.encode()
+_trp1 = _btr.page()
+_trbad = []
+for _trpg in (_trpage.replace('<option value="2001">2001</option>', ""), _trpage.replace("processed as of", "as of")):
+    _btr._get = lambda url, absent_ok=False, _trpg=_trpg: _trpg.encode()
+    try:
+        _btr.page()
+        _trbad.append(False)
+    except RuntimeError:
+        _trbad.append(True)
+check(_trp1 == {"years": list(range(1987, 2025)), "processed_as_of": "2025-11-05"} and all(_trbad),
+      "the basic data files page gives the years 1987-2024 and its processed-as-of date; a year missing from the list, "
+      "or a page without the date, stops the build")
+_trhead = ("1. YEAR,2. TRIFD,3. FRS ID,4. FACILITY NAME,5. STREET ADDRESS,6. CITY,7. COUNTY,8. ST,9. ZIP,12. LATITUDE,"
+           "13. LONGITUDE,15. PARENT CO NAME,21. FEDERAL FACILITY,23. INDUSTRY SECTOR,36. DOC_CTRL_NUM,37. CHEMICAL,"
+           "43. CLASSIFICATION,46. CARCINOGEN,47. PBT,48. PFAS,49. FORM TYPE,50. UNIT OF MEASURE,53. 5.3 - WATER,"
+           "54. 5.4 - UNDERGROUND,55. 5.4.1 - UNDERGROUND CL I,56. 5.4.2 - UNDERGROUND C II-V")
+_trcsv = (_trhead + "\n2024,77012FXTRF1000A,110000000001,FIXTURE REFINING CO,1 FIXTURE RD,HOUSTON,HARRIS,TX,77012,29.7,"
+          "-95.25,FIXTURE PARENT,NO,Petroleum,1324220000001,Ammonia,TRI,NO,NO,NO,R,Pounds,12.000,0.000,0.000,0.000\n"
+          "2024,77012FXTRF1000A,110000000001,FIXTURE REFINING CO,1 FIXTURE RD,HOUSTON,HARRIS,TX,77012,29.7,-95.25,"
+          "FIXTURE PARENT,NO,Petroleum,1324220000002,Benzene,TRI,YES,NO,NO,A,Pounds,0.000,0.000,0.000,0.000\n")
+
+
+def _trserve(csv_text, count):
+    def get(url, absent_ok=False):
+        if url.startswith("https://data.epa.gov/efservice/downloads/"):
+            return None if csv_text is None else csv_text.encode("utf-8-sig")
+        return json.dumps([{"TOTALQUERYRESULTS": count}]).encode()
+    return get
+
+
+_btr._get = _trserve(_trcsv, 2)
+_trr1 = _btr.year_rows(2024)
+_trbad = []
+for _trcv, _trnn in ((_trcsv, 3), (_trcsv.replace(",53. 5.3 - WATER", ",53. 5.3 - SURFACE"), 2), (None, 2)):
+    _btr._get = _trserve(_trcv, _trnn)
+    try:
+        _btr.year_rows(2024)
+        _trbad.append(False)
+    except RuntimeError:
+        _trbad.append(True)
+check(len(_trr1) == 2 and list(_trr1[0]) == list(_btr.KEEP) and _trr1[0]["5.3 - WATER"] == "12.000"
+      and not any(_k in _r for _r in _trr1 for _k in _btr.NEVER) and all(_trbad),
+      "a year's rows are projected to the kept fields as they arrive, the street address, city, ZIP and parent company "
+      "never among them, and held to Envirofacts' count; a count that differs, a missing field or a year the download "
+      "does not serve stops the build")
+_btr._get = _trget
+
+
+def _trrow(y, t, chem="Ammonia", form="R", unit="Pounds", cls="TRI", water="0", ug="0", c1="0", c25="0",
+           doc="1324220000001", name="FIXTURE PLANT", carc="NO"):
+    return {"YEAR": str(y), "TRIFD": t, "FRS ID": "110000000009", "FACILITY NAME": name, "COUNTY": "HARRIS",
+            "ST": "TX", "LATITUDE": "29.7", "LONGITUDE": "-95.25", "FEDERAL FACILITY": "NO",
+            "INDUSTRY SECTOR": "Chemicals", "DOC_CTRL_NUM": doc, "CHEMICAL": chem, "CLASSIFICATION": cls,
+            "CARCINOGEN": carc, "PBT": "NO", "PFAS": "NO", "FORM TYPE": form, "UNIT OF MEASURE": unit,
+            "5.3 - WATER": water, "5.4 - UNDERGROUND": ug, "5.4.1 - UNDERGROUND CL I": c1,
+            "5.4.2 - UNDERGROUND C II-V": c25}
+
+
+_tryears = {
+    1995: [_trrow(1995, "77536FXTWS2525B", "Methanol", ug="5000"), _trrow(1995, "77001FXTZR0000Z", water="0.000")],
+    2024: [_trrow(2024, "77536FXTWS2525B", "Methanol", c1="1500000", name="FIXTURE WASTE  SERVICES"),
+           _trrow(2024, "77536FXTWS2525B", "Ammonia", c1="500000", name="FIXTURE WASTE  SERVICES"),
+           _trrow(2024, "77536FXTWS2525B", "Benzene", form="A", name="FIXTURE WASTE  SERVICES"),
+           _trrow(2024, "77571FXTVN2400M", "Nitrate compounds", water="1200", doc="1324220000003"),
+           _trrow(2024, "77571FXTVN2400M", "Benzene", water="300", doc="1324220000004", carc="YES"),
+           _trrow(2024, "77571FXTVN2400M", "Dioxin and dioxin-like compounds", unit="Grams", cls="Dioxin",
+                  water="7.031", doc="1324220000005"),
+           _trrow(2024, "77002FXTFA0000A", form="A")]}
+_btr.year_rows = lambda y: _tryears[y]
+_trfac, _trforms, _trfa = _btr.read_years([1995, 2024], log=lambda *a: None)
+check(sorted(_trfac) == ["77536FXTWS2525B", "77571FXTVN2400M"]
+      and _trfac["77536FXTWS2525B"]["q"] == {"1995": {"underground_lb": 5000.0}, "2024": {"class_i_lb": 2000000.0}}
+      and _trfac["77536FXTWS2525B"]["name"] == "FIXTURE WASTE SERVICES"
+      and _trfac["77571FXTVN2400M"]["q"] == {"2024": {"water_lb": 1500.0, "water_g": 7.031}}
+      and _trfac["77571FXTVN2400M"]["chems"]["2024"]["water_lb"] == {"Nitrate compounds": [1200.0, ""],
+                                                                    "Benzene": [300.0, "C"]}
+      and _trforms == {1995: 2, 2024: 7} and _trfa == {1995: 0, 2024: 2},
+      "a facility is held for a positive quantity on a Form R, by year, kind and unit, with its newest name: before 1996 "
+      "underground injection is one total, after it Class I wells; grams of dioxin stay apart from pounds; a Form A is "
+      "counted, never read, and a facility with only zeroes or Form As is not held")
+_trbad = []
+for _trrw in (_trrow(2024, "77571FXTVN2400M", form="A", water="5"), _trrow(2024, "77571FXTVN2400M", unit="Grams", water="1"),
+             _trrow(2024, "77571FXTVN2400M", unit="Kilograms", water="1"), _trrow(2024, "77571FXTVN2400M", form="B"),
+             _trrow(2024, "7701", water="1"), _trrow(2024, "77571FXTVN2400M", water="-1"),
+             _trrow(2024, "77571FXTVN2400M", water="lots")):
+    _btr.year_rows = lambda y, _trrw=_trrw: [_trrw]
+    try:
+        _btr.read_years([2024], log=lambda *a: None)
+        _trbad.append(False)
+    except RuntimeError:
+        _trbad.append(True)
+check(all(_trbad), "  and a Form A with a quantity, grams for any chemical but dioxin, another unit or form type, an id "
+                   "not in EPA's form, or a quantity negative or not a number stops the build")
+_btr.year_rows = _tryr
+_trstream = [{"doc_ctrl_num": "1324220000003", "water_sequence_num": "2", "stream_name": "HOUSTON SHIP CHANNEL",
+              "storm_water_na": "0", "storm_water_percent": None, "reach_code": None},
+             {"doc_ctrl_num": "1324220000003", "water_sequence_num": "1", "stream_name": " BUFFALO  BAYOU ",
+              "storm_water_na": "0", "storm_water_percent": None, "reach_code": "12040104000037"},
+             {"doc_ctrl_num": "1324220000004", "water_sequence_num": "1", "stream_name": "NA", "storm_water_na": "0",
+              "storm_water_percent": None, "reach_code": None}]
+_btr._get = lambda url, absent_ok=False: json.dumps(_trstream).encode()
+_trw = _btr.streams(["1324220000003", "1324220000004"], log=lambda *a: None)
+_btr._get = lambda url, absent_ok=False: json.dumps([dict(_trstream[0], public_contact_person="A PERSON")]).encode()
+try:
+    _btr.streams(["1324220000003"], log=lambda *a: None)
+    _trok = False
+except RuntimeError:
+    _trok = True
+_btr._get = _trget
+check(_trw == {"1324220000003": ["BUFFALO BAYOU", "HOUSTON SHIP CHANNEL"]} and _trok,
+      "the receiving waters are each form's water bodies in its own order, \"NA\" none, read from TRI_WATER_STREAM "
+      "alone: a field that table did not have, such as a contact's name, stops the build")
+_trrec = _btr.record("77571FXTVN2400M", _trfac["77571FXTVN2400M"],
+                     {"1324220000003": ["BUFFALO BAYOU"], "1324220000004": ["BUFFALO BAYOU", "HOUSTON SHIP CHANNEL"],
+                      "1324220000005": ["GREENS BAYOU"]}, lambda c, la, lo: 0.004)
+check(_trrec["top"] == {"water_g": {"year": 2024, "chems": [["Dioxin and dioxin-like compounds", 7.031, ""]], "of": 1},
+                        "water_lb": {"year": 2024, "chems": [["Nitrate compounds", 1200.0, ""], ["Benzene", 300.0, "C"]],
+                                     "of": 2}}
+      and _trrec["waters"] == {"year": 2024, "names": ["BUFFALO BAYOU", "HOUSTON SHIP CHANNEL", "GREENS BAYOU"]}
+      and _trrec["off_county_mi"] == 0.0 and (_trrec["county"], _trrec["lat"], _trrec["lon"]) == ("Harris", 29.7, -95.25)
+      and not any(_k in _trrec for _k in ("street", "address", "city", "zip", "parent")),
+      "a stored facility keeps its newest year's chemicals of each kind, largest first with TRI's flags, and the water "
+      "bodies of its newest releases to water, the largest release's first")
+check([_trr.chem_name(_c) for _c in (
+          "Nitrate compounds (water dissociable; reportable only when in aqueous solution)", "N-Methyl-2-pyrrolidone",
+          "Chromium  and Chromium Compounds(except for chromite ore mined in the Transvaal Region)",
+          "Dichlorodifluoromethane (CFC-12)", "4,4'-Methylenedi(phenyl isocyanate)",
+          "Isopropyl alcohol (only persons who manufacture by the strong acid process are subject, no supplier "
+          "notification)")]
+      == ["nitrate compounds", "N-methyl-2-pyrrolidone", "chromium and chromium compounds",
+          "dichlorodifluoromethane (CFC-12)", "4,4'-methylenedi(phenyl isocyanate)", "isopropyl alcohol"]
+      and [_trr.amount(_v, "lb") for _v in (2052702.07, 3.1, 10.0, 0.022)] == ["2,052,702 lb", "3.1 lb", "10 lb",
+                                                                              "0.022 lb"],
+      "a chemical is named in EPA's words without a trailing reporting qualifier, in lower case but for locants and "
+      "acronyms, and an amount at the precision it carries")
+_TRT = tempfile.mkdtemp()
+
+
+def _trf(t, name, county, sector, lat, lon, q, top, waters=None, federal=False, off=0.0):
+    r = {"id": t, "frs": None, "name": name, "county": county, "sector": sector, "federal": federal, "lat": lat,
+         "lon": lon, "q": q, "top": top, "off_county_mi": off}
+    if waters:
+        r["waters"] = waters
+    return r
+
+
+with open(os.path.join(_TRT, "tri_releases.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"years": [1987, 2024], "processed_as_of": "2025-11-05", "retrieved": "2026-11-07"},
+               "facilities": [
+        _trf("77012FXTRF1000A", "FIXTURE REFINING CO", "Harris", "Petroleum", 29.70, -95.25,
+             {"2023": {"water_lb": 1000.0}, "2024": {"water_lb": 1500.0}},
+             {"water_lb": {"year": 2024, "chems": [["Nitrate compounds (water dissociable; reportable only when in "
+                                                    "aqueous solution)", 1200.0, ""], ["Benzene", 300.0, "C"]], "of": 2}},
+             {"year": 2024, "names": ["BUFFALO BAYOU", "HOUSTON SHIP CHANNEL", "UNNAMED DITCH"]}),
+        _trf("77536FXTWS2525B", "FIXTURE WASTE SERVICES", "Harris", "Hazardous Waste", 29.71, -95.25,
+             {"1995": {"underground_lb": 5000.0}, "2024": {"class_i_lb": 2000000.0}},
+             {"underground_lb": {"year": 1995, "chems": [["Methanol", 5000.0, ""]], "of": 1},
+              "class_i_lb": {"year": 2024, "chems": [["Methanol", 1500000.0, ""], ["Ammonia", 500000.0, ""]], "of": 2}}),
+        _trf("77571FXTVN2400M", "FIXTURE VINYLS", "Harris", "Chemicals", 29.69, -95.25,
+             {"2024": {"water_lb": 40.0, "water_g": 7.031}},
+             {"water_lb": {"year": 2024, "chems": [["Ammonia", 40.0, ""]], "of": 1},
+              "water_g": {"year": 2024, "chems": [["Dioxin and dioxin-like compounds", 7.031, ""]], "of": 1}},
+             {"year": 2024, "names": ["HOUSTON SHIP CHANNEL"]}),
+        _trf("77520FXTCB9548I", "FIXTURE BAYOU PLANT", "Harris", "Chemicals", 29.83, -94.82,
+             {"2024": {"water_lb": 9.0}}, {"water_lb": {"year": 2024, "chems": [["Ammonia", 9.0, ""]], "of": 1}},
+             off=5.1),
+        _trf("7973WFXTGS8824F", "FIXTURE GAS PLANT", "Crane", "Natural Gas Processing", 31.40, -102.30,
+             {"2022": {"class_ii_v_lb": 100.0}, "2024": {"class_ii_v_lb": 42014980.0}},
+             {"class_ii_v_lb": {"year": 2024, "chems": [["Hydrogen sulfide", 42000000.0, ""],
+                                                         ["Carbonyl sulfide", 14980.0, ""]], "of": 2}}),
+        _trf("75507FXTDP0001W", "US ARMY FIXTURE DEPOT", "Bowie", "Fabricated Metals", 33.42, -94.30,
+             {"2010": {"water_lb": 3.1}}, {"water_lb": {"year": 2010, "chems": [["Lead compounds", 3.1, "P"]], "of": 1}},
+             {"year": 2010, "names": ["ELLIOTT CREEK"]}, federal=True)]}, fh)
+_trr_path = _trr.PATH
+_trr.PATH = os.path.join(_TRT, "tri_releases.json")
+_trr.reload()
+_trread = ("TRI's basic data files for Texas, reporting years 1987–2024, forms processed as of 2025-11-05, read "
+           "2026-11-07")
+_trest = ("TRI's quantities are each facility's own estimates, in EPA's words \"usually annual estimates\" that \"do not "
+          "reflect the duration or frequency of releases\", not a measurement on this parcel")
+_trdown = ("a release to water enters the water body the facility names and moves down it, so a facility's distance is "
+           "not the distance along the water")
+_trcov = ("TRI holds only facilities in its covered industry sectors, and federal facilities, with 10 or more full-time "
+          "employees and above its chemical thresholds")
+_trharris = ("; Harris County has 4 such facilities in TRI, 1 of them counted but never measured from, the point TRI "
+             "gives more than a mile outside the county")
+_trl1 = _slg.LINES["tri_releases"]({"location.lat": 29.70, "location.lon": -95.2505, "parcel.county": "Harris"})
+check(_trl1 == (
+          "toxic releases to water and underground: within 5 mi of the centroid in Harris County, 3 facilities reported "
+          "to EPA's Toxics Release Inventory a release to water or an underground injection (2 to water, 1 into Class I "
+          "wells, 1 underground before 1996; " + _trread + "), 1 of them within 1 km: the nearest, TRI 77012FXTRF1000A "
+          "(\"FIXTURE REFINING CO\", Petroleum), 48 m away: 1,500 lb to water in 2024, the largest part nitrate compounds "
+          "(1,200 lb), into \"BUFFALO BAYOU\", \"HOUSTON SHIP CHANNEL\" and 1 more, in every year 2023–2024; the largest "
+          "in 2024, TRI 77536FXTWS2525B (\"FIXTURE WASTE SERVICES\", Hazardous Waste), 1.1 km away: 2,000,000 lb into "
+          "Class I wells in 2024, the largest part methanol (1,500,000 lb), the only year it reported one; 5,000 lb into "
+          "underground injection wells in 1995, all of it methanol, the only year it reported one" + _trharris + " — "
+          + _trest + "; " + _trdown + "; " + _trr.CLASS_I + "; " + _trr.UNSPLIT + "; " + _trcov),
+      f"within 5 miles, the facilities that reported a release to water or underground by kind and within 1 km, the "
+      f"nearest and the newest year's largest, each kind's newest amount, largest chemical, water bodies and years, the "
+      f"county's facilities never measured from, and what TRI's numbers are: {_trl1[:160]}")
+_trl2 = _slg.LINES["tri_releases"]({"location.lat": 29.6895, "location.lon": -95.25, "parcel.county": "Harris"})
+_trl3 = _slg.LINES["tri_releases"]({"location.lat": 31.40, "location.lon": -102.305, "parcel.county": "Crane"})
+_trl4 = _slg.LINES["tri_releases"]({"location.lat": 33.42, "location.lon": -94.305, "parcel.county": "Bowie"})
+check(bool(_trl2) and "the nearest, TRI 77571FXTVN2400M (\"FIXTURE VINYLS\", Chemicals), 55 m away: 40 lb to water in "
+                      "2024, all of it ammonia, and 7 g of dioxin and dioxin-like compounds, into \"HOUSTON SHIP "
+                      "CHANNEL\", the only year it reported one" in _trl2
+      and _trl3 == ("toxic releases to water and underground: within 5 mi of the centroid in Crane County, 1 facility "
+                    "reported to EPA's Toxics Release Inventory a release to water or an underground injection ("
+                    + _trread + "): the nearest, TRI 7973WFXTGS8824F (\"FIXTURE GAS PLANT\", Natural Gas Processing), "
+                    "476 m away: 42,014,980 lb into Class II–V wells in 2024, the largest part hydrogen sulfide "
+                    "(42,000,000 lb), in 2 of the years 2022–2024 — " + _trest + "; " + _trr.CLASS_II_V + "; " + _trcov)
+      and bool(_trl4) and "TRI 75507FXTDP0001W (\"US ARMY FIXTURE DEPOT\", Fabricated Metals, a federal facility), "
+                          "465 m away: 3.1 lb to water in 2010, all of it lead compounds (a persistent, bioaccumulative "
+                          "and toxic chemical), into \"ELLIOTT CREEK\", the only year it reported one" in _trl4,
+      "  grams of dioxin beside the pounds, one facility without a count by kind, Class II–V wells in EPA's words, a "
+      "federal facility as one and a flagged chemical as TRI's file flags it")
+_trl5 = _slg.LINES["tri_releases"]({"location.lat": 29.95, "location.lon": -95.70, "parcel.county": "Harris"})
+check(_trl5 == ("toxic releases to water and underground: EPA's Toxics Release Inventory names no facility that "
+                "reported a release to water or an underground injection within 5 mi of the centroid in Harris County ("
+                + _trread + ")" + _trharris + " — " + _trcov + ", so this is an absence in TRI, not a finding that "
+                "nothing is discharged near the parcel")
+      and _slg.LINES["tri_releases"]({"parcel.county": "Harris"}) is None
+      and _trr.county("harris") == {"facilities": 4, "unplaced": 1} and _trr.county("nowhere") is None
+      and "owner" not in _owner_text(_trl1 + _trl2 + _trl3 + _trl4 + _trl5),
+      "  none within 5 miles is an absence in TRI, not a finding; without coordinates, no line")
+_trr.PATH = _trr_path
+_trr.reload()
+if _trr.meta():
+    _trm = _trr.meta()
+    _trg = json.load(open(_trr.PATH, encoding="utf-8"))["facilities"]
+    _trids = [r["id"] for r in _trg]
+    _trhou = _slg.LINES["tri_releases"]({"location.lat": 29.7150, "location.lon": -95.2500, "parcel.county": "Harris"})
+    _trfar = _slg.LINES["tri_releases"]({"location.lat": 29.3216, "location.lon": -103.6160, "parcel.county": "Brewster"})
+    check(len(_trg) == _trm.get("facilities") >= _btr.MIN and len(set(_trids)) == len(_trids)
+          and all(_btr._ID.match(t) for t in _trids)
+          and all(r["q"] and all(v > 0 for d in r["q"].values() for v in d.values()) for r in _trg)
+          and sum(1 for r in _trg if not _trr._placed(r)) == _trm.get("unplaced")
+          and _trm.get("years", [0])[0] == _btr.FIRST and set(_trm.get("forms") or {}) == {
+              str(y) for y in range(_btr.FIRST, _trm["years"][1] + 1)}
+          and not any(_k in r for r in _trg for _k in ("street", "address", "city", "zip", "parent"))
+          and bool(_trhou and "TRI 77012HLLPT9701M" in _trhou and " to water in " in _trhou)
+          and bool(_trfar and "names no facility" in _trfar),
+          f"the committed store holds each facility once, every quantity positive, every year EPA lists read, no address "
+          f"or parent company ({len(_trg):,} facilities, {_trm.get('unplaced')} never measured from); the Valero "
+          f"Houston refinery reads from beside it, Terlingua as none")
+
 # ---- oilgas: twelve stamped fields that no row had ever shown ---------------
 print("oilgas")
 import oilgas as _og                                                       # noqa: E402

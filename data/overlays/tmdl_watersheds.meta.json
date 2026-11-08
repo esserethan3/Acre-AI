@@ -1,0 +1,41 @@
+{
+ "source": "TCEQ TMDL map service (gisweb.tceq.texas.gov, Public/TMDL_Data: TMDL Projects, Addendum Watersheds, I-Plans) and TCEQ's Summary of Completed TMDLs and I-Plans",
+ "service": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/TMDL_Data/MapServer",
+ "retrieved": "2026-11-08",
+ "simplified_m": 30.0,
+ "read": {
+  "project": 100,
+  "au": 116,
+  "iplan": 37
+ },
+ "kept": {
+  "project": 64,
+  "au": 116,
+  "iplan": 37
+ },
+ "table_rows": 482,
+ "table_units": 345,
+ "never_requested": [
+  "CONTRACTNO",
+  "CONTRACTOR",
+  "DESCRIPTIO",
+  "NPSPROJECTNAME",
+  "PARTNERPAGE",
+  "STARTDATE",
+  "ENDDATE"
+ ],
+ "table_modified": "2026-09-18",
+ "layer_dates": {
+  "au": "2025-06-11",
+  "iplan": "2026-09-18"
+ },
+ "au_development_dated_in_table": 27,
+ "au_without_table_dates": [
+  "0806_01",
+  "1403_01",
+  "1403_02"
+ ],
+ "table_newest_adoption": "2026-06-30",
+ "source_date": "2026-09-18",
+ "features": 217
+}

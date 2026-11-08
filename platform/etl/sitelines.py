@@ -54,6 +54,7 @@ import trireleases                                                        # noqa
 import lpst                                                               # noqa: E402
 import remediation                                                        # noqa: E402
 import superfundmap                                                       # noqa: E402
+import tmdlmap                                                            # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
@@ -2955,6 +2956,21 @@ def impaired_line(r: dict) -> str | None:
             "a segment TCEQ lists as not meeting a use; nearness to it is not a finding about this parcel's water, well or runoff")
 
 
+def tmdl_watershed_line(r: dict) -> str | None:
+    """Whether the centroid lies in the watershed of one of TCEQ's total maximum daily loads (tmdlmap.py over
+    data/overlays/tmdl_watersheds.geojson: TCEQ's TMDL map service with the dates of TCEQ's summary of completed
+    TMDLs, read at render time from location.lat and location.lon): each TMDL project watershed holding it, with
+    TCEQ's TMDL id, the pollutant, the fiscal year of adoption and the I-Plan; each assessment unit watershed, with
+    its segment and the dates TCEQ adopted and EPA approved its TMDL and approved its I-Plan; each I-Plan area. What
+    a TMDL and an I-Plan are in TCEQ's words, and its allocations in EPA's; a watershed is TCEQ's drawing of the land
+    that drains to the water body, not a finding about this parcel's water. Silent outside every watershed, without a
+    position or the layer."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return tmdlmap.describe(lat, lon)
+
+
 def rainfall_line(r: dict) -> str | None:
     """The 1981–2010 annual precipitation normal for the one-inch band the
     centroid falls in (rainfall.py over TWDB's NRCS/PRISM shapefile, read at
@@ -4515,6 +4531,7 @@ LINES = {
     "unique_sites": unique_sites_line,
     "drought": drought_line,
     "impaired": impaired_line,
+    "tmdl_watershed": tmdl_watershed_line,
     "flood_history": flood_history_line,
     "nfip_community": nfip_community_line,
     "coastal_barrier": coastal_barrier_line,

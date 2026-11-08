@@ -28502,6 +28502,111 @@ if _trr.meta():
           f"or parent company ({len(_trg):,} facilities, {_trm.get('unplaced')} never measured from); the Valero "
           f"Houston refinery reads from beside it, Terlingua as none")
 
+# ---- TCEQ's TMDL watersheds: the parcel inside the watershed of a total maximum daily load, and of its I-Plan ----
+print("tmdl watersheds")
+import functools as _ftmd                                             # noqa: E402
+import build_tmdl_watersheds as _btm                                  # noqa: E402
+import tmdlmap as _tmm                                                # noqa: E402
+import landoverlay as _lotm                                           # noqa: E402
+_tmsq = lambda x0, y0, d: {"type": "Polygon", "coordinates": [[[x0, y0], [x0 + d, y0], [x0 + d, y0 + d], [x0, y0 + d],  # noqa: E731
+                                                              [x0, y0]]]}
+_tmraw = {
+    "project": [
+        {"geometry": _tmsq(-95.20, 29.40, 0.20), "properties": {
+            "OBJECTID": 1, "TMDL_DOCID_1": "080", "TMDL_DOC": "Fixture Bayou", "PARAMETER": "BacT", "FY_ADOPT": "2012",
+            "IPLANNAME": "Fixture Bayou", "AU_ID": None}},
+        {"geometry": _tmsq(-95.20, 29.40, 0.20), "properties": {
+            "OBJECTID": 2, "TMDL_DOCID_1": "080", "TMDL_DOC": "Fixture Bayou", "PARAMETER": "BacT", "FY_ADOPT": "2012",
+            "IPLANNAME": "Fixture Bayou", "AU_ID": None}},
+        {"geometry": _tmsq(-98.30, 32.10, 0.30), "properties": {
+            "OBJECTID": 3, "TMDL_DOCID_1": "006", "TMDL_DOC": "Fixture River", "PARAMETER": "Phosphorus",
+            "FY_ADOPT": "2001", "IPLANNAME": None, "AU_ID": None}}],
+    "au": [
+        {"geometry": _tmsq(-95.15, 29.45, 0.05), "properties": {
+            "OBJECTID": 1, "AU_ID": "1103_02", "PARAMETER": "BacT", "STATUS": "Complete", "TYPE": "Original",
+            "TMDL_ID_AW": "080"}},
+        {"geometry": _tmsq(-95.05, 29.45, 0.05), "properties": {
+            "OBJECTID": 2, "AU_ID": "2481CB_03", "PARAMETER": "BacT", "STATUS": "Development", "TYPE": "Addendum",
+            "TMDL_ID_AW": "080"}}],
+    "iplan": [
+        {"geometry": _tmsq(-95.20, 29.40, 0.20), "properties": {
+            "OBJECTID": 1, "IPLANID": "IP-080", "IPLANNA": "Fixture Bayou", "PARAMETER": "BacT"}},
+        {"geometry": _tmsq(-95.20, 29.40, 0.10), "properties": {
+            "OBJECTID": 2, "IPLANID": "IP-099", "IPLANNA": "Fixture Coast", "PARAMETER": "DO, BacT, pH"}}]}
+_tmrows = {"1103_02": [{"segment": "Fixture Bayou Tidal", "pollutant": "bacteria", "use": "Recreation", "type": "Segment",
+                        "adopted": "2012-02-08", "epa_approved": "2012-06-06", "iplan": "Complete",
+                        "iplan_approved": "2013-08-21", "status": "Complete"},
+                       {"segment": "Fixture Bayou Tidal", "pollutant": "dissolved oxygen", "use": "Aquatic",
+                        "type": "Segment", "adopted": "2001-01-01", "epa_approved": None, "iplan": None,
+                        "iplan_approved": None, "status": "Complete"}]}
+_tmf = _btm.features(_tmraw, _tmrows)
+_tmpr = [f["properties"] for f in _tmf]
+check([p["KIND"] for p in _tmpr] == ["project", "project", "au", "au", "iplan", "iplan"]
+      and _tmpr[0] == {"KIND": "project", "TMDL_ID": "080", "NAME": "Fixture Bayou", "POLLUTANT": "bacteria",
+                      "FY_ADOPTED": "2012", "IPLAN": "Fixture Bayou", "ACRES": _tmpr[0]["ACRES"]}
+      and _tmpr[2]["SEGMENT"] == "Fixture Bayou Tidal" and _tmpr[2]["ADOPTED"] == "2012-02-08"
+      and _tmpr[2]["EPA_APPROVED"] == "2012-06-06" and _tmpr[2]["IPLAN_APPROVED"] == "2013-08-21"
+      and _tmpr[3]["ADDENDUM"] is True and "ADOPTED" not in _tmpr[3]
+      and _tmpr[5]["POLLUTANT"] == "dissolved oxygen, bacteria and pH",
+      "a TMDL project watershed is kept once however many times the layer repeats it, with TCEQ's id, name, pollutant "
+      "in words, fiscal year and I-Plan; an assessment unit takes its segment and the dates of the same pollutant's "
+      "TMDL from TCEQ's summary table")
+_tmbad = []
+for _tmk, _tmmut in (("project", {"PARAMETER": "Mercury"}), ("au", {"AU_ID": "AU-1"})):
+    _tmr = {k: list(v) for k, v in _tmraw.items()}
+    _tmr[_tmk] = [dict(_tmraw[_tmk][0], properties=dict(_tmraw[_tmk][0]["properties"], **_tmmut))]
+    try:
+        _btm.features(_tmr, _tmrows)
+        _tmbad.append(False)
+    except RuntimeError:
+        _tmbad.append(True)
+check(all(_tmbad), "  and a pollutant code with no words here, or an assessment unit id not in TCEQ's form, stops the build")
+_TMT = tempfile.mkdtemp()
+with open(os.path.join(_TMT, "tmdl_watersheds.geojson"), "w", encoding="utf-8") as _tmfh:
+    json.dump({"type": "FeatureCollection", "features": _tmf}, _tmfh)
+with open(os.path.join(_TMT, "tmdl_watersheds.meta.json"), "w", encoding="utf-8") as _tmfh:
+    json.dump({"retrieved": "2026-11-08"}, _tmfh)
+_tmm_ov = _tmm._ov
+_tmm._ov = _ftmd.lru_cache(maxsize=1)(lambda: _lotm.Overlays(_TMT))
+_tmtail = (" (TCEQ's TMDL map and its summary of completed TMDLs, read 2026-11-08) — " + _tmm.BUDGET + "; "
+           + _tmm.ALLOCATION + "; " + _tmm.TAIL)
+_tm1 = _slg.LINES["tmdl_watershed"]({"location.lat": 29.47, "location.lon": -95.12})
+_tm2 = _slg.LINES["tmdl_watershed"]({"location.lat": 29.47, "location.lon": -95.02})
+_tm3 = _slg.LINES["tmdl_watershed"]({"location.lat": 32.20, "location.lon": -98.20})
+check(_tm1 == ("tmdl watershed: the centroid lies in the watershed of TCEQ's TMDL project \"Fixture Bayou\" (TMDL 080) "
+               "for bacteria, adopted in fiscal 2012, with the I-Plan \"Fixture Bayou\" (IP-080), whose own area holds "
+               "the centroid; in the watershed of assessment unit 1103_02 (Fixture Bayou Tidal), its bacteria TMDL "
+               "adopted by TCEQ 2012-02-08 and approved by EPA 2012-06-06, its I-Plan approved 2013-08-21; inside the area "
+               "of the implementation plan "
+               "IP-099 (\"Fixture Coast\", for dissolved oxygen, bacteria and pH)" + _tmtail)
+      and _tm2 is not None and "assessment unit 2481CB_03, its bacteria TMDL still in development on TCEQ's map" in _tm2
+      and _tmm._au({"AU_ID": "0601_01", "POLLUTANT": "bacteria", "STATUS": "Development", "ADOPTED": "2022-10-05",
+                    "EPA_APPROVED": "2023-06-07"}) == ("assessment unit 0601_01, its bacteria TMDL adopted by TCEQ "
+                                                       "2022-10-05 and approved by EPA 2023-06-07")
+      and _tm3 == ("tmdl watershed: the centroid lies in the watershed of TCEQ's TMDL project \"Fixture River\" (TMDL "
+                   "006) for phosphorus, adopted in fiscal 2001, with no I-Plan named on TCEQ's map" + _tmtail),
+      f"inside a TMDL watershed: the project, its pollutant, year and I-Plan, the assessment unit with its dates (the "
+      f"summary table's over the layer's older status), and the I-Plan areas; what a TMDL and an I-Plan are in TCEQ's "
+      f"words and its allocations in EPA's: {_tm1[:150]}")
+check(_slg.LINES["tmdl_watershed"]({"location.lat": 30.27, "location.lon": -97.74}) is None
+      and _slg.LINES["tmdl_watershed"]({}) is None,
+      "  outside every watershed, or without coordinates, no line")
+_tmm._ov = _tmm_ov
+_tmm.reload()
+if _tmm.has_layer():
+    _tmg = json.load(open(os.path.join(_tmm._ov().directory, "tmdl_watersheds.geojson"), encoding="utf-8"))["features"]
+    _tmmeta = _tmm.meta()
+    _tmby = {k: sum(1 for f in _tmg if f["properties"]["KIND"] == k) for k in _btm.LAYERS}
+    _tmd = _slg.LINES["tmdl_watershed"]({"location.lat": 29.46, "location.lon": -95.05})
+    check(_tmby == _tmmeta.get("kept") and all(_tmby[k] >= _btm.MIN[k] for k in _tmby)
+          and bool(_tmmeta.get("source_date")) and bool(_tmmeta.get("table_modified"))
+          and all(f["properties"]["POLLUTANT"] in _btm.WORDS.values() for f in _tmg)
+          and not any(k in f["properties"] for f in _tmg for k in _btm.NEVER)
+          and bool(_tmd and "TMDL project \"Dickinson Bayou\" (TMDL 080) for bacteria" in _tmd)
+          and _slg.LINES["tmdl_watershed"]({"location.lat": 30.2672, "location.lon": -97.7431}) is None,
+          f"the committed layer holds each kind at its floor, every pollutant in words and no contract or contractor "
+          f"({_tmby}); Dickinson Bayou reads as its bacteria TMDL, downtown Austin as none")
+
 # ---- oilgas: twelve stamped fields that no row had ever shown ---------------
 print("oilgas")
 import oilgas as _og                                                       # noqa: E402

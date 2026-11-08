@@ -326,6 +326,15 @@ stores:
     builder: "python3 platform/bulk/build_npl_sites.py"
     also_files:
       - overlays/npl_sites.geojson
+  overlays/tmdl_watersheds.meta.json:
+    source: "TCEQ's TMDL map service (gisweb.tceq.texas.gov, Public/TMDL_Data: TMDL Projects, Addendum Watersheds, I-Plans) with TCEQ's Summary of Completed TMDLs and I-Plans, linked from the TMDL program page"
+    source_cadence: "no schedule stated; the table's adoptions fall through the year (in 2024: January, March, April, May, June and August), the newest of 2026-06-30"
+    basis: observed
+    basis_note: "read 2026-11-08: the summary table's own properties date its last modification 2026-09-18; the I-Plan layer stamps all 37 plans 09/18/2026 and the addendum layer all 116 units 6/11/25 (DATE_); TCEQ's TMDL pages state no update schedule"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_tmdl_watersheds.py"
+    also_files:
+      - overlays/tmdl_watersheds.geojson
   overlays/permian_aus.meta.json:
     source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016), Delaware Basin Wolfcamp Shale and Bone Spring (2018) and the whole province's 2008 assessment, ScienceBase data releases"
     one_off: true

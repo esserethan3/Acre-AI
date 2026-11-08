@@ -3743,10 +3743,20 @@ _sv2 = _svl({"parcel.hospital_m": 22530.0, "parcel.hospital": "X", "parcel.fire_
 check("Oak Grove Cemetery 120 m — the public has a right of access to a cemetery across private land (Health & Safety Code 711.041)" in _sv2,
       "a cemetery within 500 m says the access right")
 check("no hospital within 100 mi" in _svl({"parcel.fire_station_m": 5150.0, "parcel.school_m": 3380.0}), "a missing hospital is said, not skipped")
-_sv3 = _svl({"parcel.hospital_m": 22530.0, "parcel.hospital": "X", "parcel.fire_station_m": 5150.0, "parcel.school_m": 3380.0, "parcel.school": "S",
-             "parcel.dam": "Leatherwood Dam", "parcel.dam_m": 980.0, "parcel.dam_hazard": "Significant", "parcel.dam_storage_af": 157.0})
+_svdam = {"parcel.hospital_m": 22530.0, "parcel.hospital": "X", "parcel.fire_station_m": 5150.0, "parcel.school_m": 3380.0,
+          "parcel.school": "S", "parcel.dam": "Leatherwood Dam", "parcel.dam_m": 980.0, "parcel.dam_hazard": "Significant",
+          "parcel.dam_storage_af": 157.0}
+import nidams as _svnd                                                # noqa: E402
+_svndp = _svnd.PATH
+_svnd.PATH = os.path.join(tempfile.mkdtemp(), "nid_dams.json")
+_svnd.reload()
+_sv3 = _svl(_svdam)
+_svnd.PATH = _svndp
+_svnd.reload()
 check("Leatherwood Dam (significant hazard, 157 ac-ft) 980 m — NID; the hazard class is about what is downstream, not the dam's condition" in _sv3,
-      "a dam within 2 km carries its hazard class and storage: " + _sv3)
+      "without the NID store, a dam within 2 km carries its hazard class and storage: " + _sv3)
+check(not _svnd.meta() or "Leatherwood" not in _svl(_svdam),
+      "  with the NID store, the dam gives way to the dams line, which names no dam with a private owner")
 _svp = {"hospital": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.0, 30.0]}, "properties": {"KIND": "hospital", "NAME": "H"}}],
         "fire": [], "school": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.001, 30.0]}, "properties": {"KIND": "school", "NAME": "S"}}],
         "cemetery": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.002, 30.0]}, "properties": {"KIND": "cemetery", "NAME": "C"}}],
@@ -28606,6 +28616,147 @@ if _tmm.has_layer():
           and _slg.LINES["tmdl_watershed"]({"location.lat": 30.2672, "location.lon": -97.7431}) is None,
           f"the committed layer holds each kind at its floor, every pollutant in words and no contract or contractor "
           f"({_tmby}); Dickinson Bayou reads as its bacteria TMDL, downtown Austin as none")
+
+# ---- USACE's National Inventory of Dams: the dams near the parcel, by hazard potential and condition ----
+print("nid dams")
+import build_nid_dams as _ndb                                         # noqa: E402
+import nidams as _ndm                                                 # noqa: E402
+_ndrows, _nddates, _ndmin = _ndb.rows, _ndb.layer_dates, _ndb.MIN
+
+
+def _ndrow(**kw):
+    """One NID row as the layer returns it, every field asked present."""
+    r = {f: None for f in _ndb.FIELDS}
+    r.update({"OBJECTID": 1, "NIDID": "TX00001", "IS_ASSOCIATED_STRUCTURE": "No", "OWNER_TYPES": "Local Government",
+              "PRIMARY_OWNER_TYPE": "Local Government", "COUNTYSTATE": "Travis, Texas", "RIVER_OR_STREAM": "Fixture Creek",
+              "PRIMARY_PURPOSE": "Flood Risk Reduction", "PRIMARY_DAM_TYPE": "Earth", "NID_HEIGHT": 28.0,
+              "YEAR_COMPLETED": 1919, "NID_STORAGE": 957.0, "LAST_INSPECTION_DATE": 1732017600000,
+              "HAZARD_POTENTIAL": "High", "CONDITION_ASSESSMENT": "Poor", "CONDITION_ASSESS_DATE": 1756123200000,
+              "OPERATIONAL_STATUS": "Normal Operations", "STATE_REGULATORY_AGENCY": "Texas Commission on Environmental Quality",
+              "FEDERALLY_REGULATED_DAM": "No", "NRCS_WATERSHED_DAM_AUTH": "N/A", "DATA_UPDATED": 1791315906000,
+              "LATITUDE": 30.27, "LONGITUDE": -97.74})
+    r.update(kw)
+    return r
+
+
+_ndbase = [
+    _ndrow(),
+    _ndrow(OBJECTID=2, NIDID="TX00002", OWNER_TYPES="Private", PRIMARY_OWNER_TYPE="Private", HAZARD_POTENTIAL="Low",
+           CONDITION_ASSESSMENT="Not Rated", CONDITION_ASSESS_DATE=None, LATITUDE=30.28, NID_HEIGHT=12.0,
+           NID_STORAGE=60.0, YEAR_COMPLETED=1965, RIVER_OR_STREAM="Tr-Fixture Creek", EAP_LAST_REV_DATE=1735732800000),
+    _ndrow(OBJECTID=3, NIDID="TX00003", HAZARD_POTENTIAL="Significant", CONDITION_ASSESSMENT="Satisfactory",
+           EAP_PREPARED="Yes", EAP_LAST_REV_DATE=1767182400000, OPERATIONAL_STATUS="Enforcement Pending/Ongoing",
+           OPERATIONAL_STATUS_DATE=1704196800000, LATITUDE=30.30, LONGITUDE=-97.70,
+           NRCS_WATERSHED_DAM_AUTH="Watershed Protection and Flood Prevention Act of 1954 (Public Law 83-566)"),
+    _ndrow(OBJECTID=4, NIDID="LA00030", OTHER_STRUCTURE_ID="S001", IS_ASSOCIATED_STRUCTURE="Yes", OWNER_TYPES="State",
+           PRIMARY_OWNER_TYPE="State", COUNTYSTATE="Newton, Texas", LATITUDE=30.85, LONGITUDE=-93.75),
+    _ndrow(OBJECTID=5, NIDID="TX00005", HAZARD_POTENTIAL="High", LATITUDE=30.60, LONGITUDE=-97.70)]
+_ndnamed = [{"OBJECTID": 1, "NIDID": "TX00001", "OTHER_STRUCTURE_ID": None, "IS_ASSOCIATED_STRUCTURE": "No",
+             "OWNER_TYPES": "Local Government", "NAME": "Fixture Lake Dam"},
+            {"OBJECTID": 3, "NIDID": "TX00003", "OTHER_STRUCTURE_ID": None, "IS_ASSOCIATED_STRUCTURE": "No",
+             "OWNER_TYPES": "Local Government", "NAME": "Fixture Creek Site 3 Dam"},
+            {"OBJECTID": 4, "NIDID": "LA00030", "OTHER_STRUCTURE_ID": "S001", "IS_ASSOCIATED_STRUCTURE": "Yes",
+             "OWNER_TYPES": "State", "NAME": "Fixture Saddle Dike"}]
+_ndq: dict = {}
+_ndb.rows = lambda where, fields, log=print: [dict(r) for r in (_ndq.get("named", _ndnamed) if fields == _ndb.NAME_FIELDS
+                                                                 else _ndq.get("base", _ndbase))]
+_ndb.layer_dates = lambda: {"layer_data_edited": "2026-11-06", "source_date": "2026-11-06"}
+_ndb.MIN = 1
+_ndd = _ndb.build(log=lambda *a: None)
+_ndr = {(r["id"], r.get("structure")): r for r in _ndd["dams"]}
+check([r["id"] for r in _ndd["dams"]] == ["LA00030", "TX00001", "TX00002", "TX00003", "TX00005"]
+      and _ndr[("TX00001", None)]["name"] == "Fixture Lake Dam" and _ndr[("TX00001", None)]["public"] is True
+      and _ndr[("TX00002", None)]["name"] is None and _ndr[("TX00002", None)]["public"] is False
+      and _ndr[("LA00030", "S001")]["name"] == "Fixture Saddle Dike"
+      and _ndr[("TX00001", None)]["condition_on"] == "2025-08-25" and _ndr[("TX00001", None)]["inspected"] == "2024-11-19"
+      and _ndr[("TX00001", None)]["height_ft"] == 28 and _ndr[("TX00001", None)]["storage_af"] == 957
+      and "nrcs" not in _ndr[("TX00001", None)] and _ndr[("TX00003", None)]["nrcs"].startswith("Watershed Protection")
+      and _ndr[("TX00001", None)]["off_county_mi"] == 0.0 and _ndr[("TX00005", None)]["off_county_mi"] > 1
+      and _ndd["meta"]["named"] == 3 and _ndd["meta"]["unnamed_not_public"] == 1 and _ndd["meta"]["unplaced"] == 1
+      and _ndd["meta"]["records_updated_to"] == "2026-10-06" and _ndd["meta"]["source_date"] == "2026-11-06",
+      "an NID dam keeps its id, a structure's own id, its name only where every owner is public, its dates as UTC "
+      "days, its size, hazard, condition and an NRCS authority; one over a mile outside its county is counted unplaced")
+_ndbad = []
+for _ndk, _ndv in (("named", _ndnamed + [{"OBJECTID": 2, "NIDID": "TX00002", "OTHER_STRUCTURE_ID": None,
+                                          "IS_ASSOCIATED_STRUCTURE": "No", "OWNER_TYPES": "Private", "NAME": "X"}]),
+                   ("base", _ndbase + [_ndrow(OBJECTID=9)]),
+                   ("base", [_ndrow(HAZARD_POTENTIAL="Extreme")]),
+                   ("base", [_ndrow(NIDID="T1")]),
+                   ("base", [_ndrow(LATITUDE=None)])):
+    _ndq.clear()
+    _ndq[_ndk] = _ndv
+    try:
+        _ndb.build(log=lambda *a: None)
+        _ndbad.append(False)
+    except RuntimeError:
+        _ndbad.append(True)
+_ndq.clear()
+check(all(_ndbad), f"  and a name for a privately owned dam, a dam read twice, a hazard outside the dictionary's list, "
+                   f"an id not in USACE's form or a dam with no point stops the build ({_ndbad})")
+_ndb.rows, _ndb.layer_dates, _ndb.MIN = _ndrows, _nddates, _ndmin
+_ndt = tempfile.mkdtemp()
+with open(os.path.join(_ndt, "nid_dams.json"), "w", encoding="utf-8") as _ndfh:
+    json.dump(_ndd, _ndfh)
+_ndm_path = _ndm.PATH
+_ndm.PATH = os.path.join(_ndt, "nid_dams.json")
+_ndm.reload()
+_ndl1 = _slg.LINES["dams"]({"location.lat": 30.271, "location.lon": -97.741, "parcel.county": "Travis"})
+_ndl2 = _slg.LINES["dams"]({"location.lat": 30.281, "location.lon": -97.741, "parcel.county": "Travis"})
+_ndl3 = _slg.LINES["dams"]({"location.lat": 30.301, "location.lon": -97.701, "parcel.county": "Travis"})
+_ndl5 = _slg.LINES["dams"]({"location.lat": 30.601, "location.lon": -97.701, "parcel.county": "Williamson"})
+_ndl4 = _slg.LINES["dams"]({"location.lat": 29.32, "location.lon": -103.62, "parcel.county": "Brewster"})
+check(_ndl1 is not None and _ndl1.startswith(
+          "dams: within 5 mi of the centroid in Travis County, 3 dams in USACE's National Inventory of Dams (1 high, 1 "
+          "significant and 1 low hazard potential; records updated to 2026-10-06, read ")
+      and "2 of them within 1 mi: the nearest, NID TX00001 (\"Fixture Lake Dam\", local government), 147 m away on "
+          "Fixture Creek, 28 ft high and storing 957 acre-ft, completed 1919, of high hazard potential, its condition "
+          "poor (assessed 2025-08-25), last inspected 2024-11-19, regulated by the Texas Commission on Environmental "
+          "Quality — " + _ndm.HAZARD + "; the dictionary's words for a poor condition: " + _ndm.CONDITION["Poor"]
+          + "; " + _ndm.BELOW in _ndl1,
+      f"near dams: the count by hazard potential, the nearest with its name, size, year, hazard, condition and "
+      f"inspection, the dictionary's words for hazard potential and a poor condition: {(_ndl1 or '')[:160]}")
+check(_ndl2 is not None and "the nearest, NID TX00002 (owned privately, not named here)" in _ndl2
+      and "; the nearest of high hazard potential, NID TX00001 (\"Fixture Lake Dam\"" in _ndl2
+      and "the dictionary's words for a dam not rated: " + _ndm.CONDITION["Not Rated"] in _ndl2
+      and "Tr-Fixture Creek, 12 ft high and storing 60 acre-ft, completed 1965, of low hazard potential, its condition "
+          "not rated, last inspected 2024-11-19, with an Emergency Action Plan revised 2025-01-01, regulated" in _ndl2
+      and "owner" not in _owner_text(_ndl1 + _ndl2),
+      "  a privately owned dam is never named, and the nearest of high hazard potential follows when it is another; a "
+      "plan's revision date names the plan where the record leaves blank whether one is prepared")
+check("listed as having no Emergency Action Plan where one is required" in _ndm.dam(
+          {"id": "TX00009", "owner_types": ["Private"], "hazard": "High", "eap": "No", "eap_revised": "2020-01-01"}, 900.0)
+      and "Emergency Action Plan" not in _ndm.dam({"id": "TX00009", "hazard": "High", "eap": "Not Required"}, 900.0),
+      "  a plan the record lists as No is said to be missing where one is required, and one not required is not named")
+check(_ndl3 is not None and _ndl5 is not None and _ndl5.startswith("dams: none") and "TX00005" not in _ndl3
+      and "NID TX00003 (\"Fixture Creek Site 3 Dam\", local government)" in _ndl3
+      and "with an Emergency Action Plan revised 2025-12-31" in _ndl3
+      and "its operational status \"Enforcement Pending/Ongoing\" (2024-01-02)" in _ndl3
+      and "built under the Watershed Protection and Flood Prevention Act of 1954 (Public Law 83-566)" in _ndl3,
+      "  a dam over a mile outside its county is never measured from; a plan, a status other than normal and an "
+      "NRCS authority are named")
+check(_ndl4 is not None and _ndl4.startswith("dams: none of the Texas dams in USACE's National Inventory of Dams lies "
+                                             "within 5 mi of the centroid in Brewster County")
+      and _ndl4.endswith(_ndm.NOT_ALL)
+      and _slg.LINES["dams"]({}) is None and _slg.LINES["dams"]({"location.lat": "x", "location.lon": 1}) is None,
+      "  with none within 5 mi the line says the NID does not hold every dam; without a position, no line")
+_ndm.PATH = _ndm_path
+_ndm.reload()
+if os.path.exists(_ndm.PATH):
+    _ndg = json.load(open(_ndm.PATH, encoding="utf-8"))["dams"]
+    _ndmeta = _ndm.meta()
+    _ndaus = _slg.LINES["dams"]({"location.lat": 30.2672, "location.lon": -97.7431, "parcel.county": "Travis"})
+    _ndfar = _slg.LINES["dams"]({"location.lat": 29.3216, "location.lon": -103.6160, "parcel.county": "Brewster"})
+    check(len({r["id"] for r in _ndg}) == _ndmeta.get("dams", -1) >= _ndb.MIN and len(_ndg) == _ndmeta.get("structures")
+          and not any(r.get("name") and not r.get("public") for r in _ndg)
+          and sum(1 for r in _ndg if not r.get("public")) == _ndmeta.get("unnamed_not_public")
+          and set(_ndmeta.get("by_hazard") or {}) <= set(_ndb.HAZARDS)
+          and set(_ndmeta.get("by_condition") or {}) <= set(_ndb.CONDITIONS)
+          and not any(k in r for r in _ndg for k in ("designer", "other_names", "former_names"))
+          and bool(_ndaus and _ndaus.startswith("dams: within 5 mi of the centroid in Travis County"))
+          and bool(_ndfar and _ndfar.startswith("dams: none")),
+          f"the committed store holds every Texas dam at its floor, no name on a dam with a private owner, the "
+          f"dictionary's hazards and conditions ({_ndmeta.get('by_hazard')}); downtown Austin has dams within 5 mi, "
+          f"Terlingua none")
 
 # ---- oilgas: twelve stamped fields that no row had ever shown ---------------
 print("oilgas")

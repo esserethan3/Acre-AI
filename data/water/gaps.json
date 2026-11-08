@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-08",
-  "datasets": 173,
+  "datasets": 177,
   "by_state": {
-   "NOT_APPLICABLE": 74,
-   "MEASURE": 55,
+   "NOT_APPLICABLE": 77,
+   "MEASURE": 56,
    "COMPLETE": 25,
    "PARTIAL": 19
   },
-  "stores_on_disk": 167,
+  "stores_on_disk": 168,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1045,6 +1045,82 @@
    "rendered_by": [
     "sitelines.py",
     "trireleases.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "nid_dams",
+   "label": "USACE National Inventory of Dams structures",
+   "store": "nid_dams.json",
+   "counties": 242,
+   "records": 7409,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a dam is in USACE's National Inventory of Dams where it meets USACE's criteria: 7,421 Texas structures of 7,418 dams on 2026-11-08, 7,409 of them in 242 counties by the county each record names (the other 12 name no Texas county, so no county's row holds them); a county without one holds no dam the NID lists, which is not a county without dams: in USACE's words, 'The NID does not yet contain all dams in the U.S. that meet these criteria'",
+   "next": null,
+   "rendered_by": [
+    "nidams.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "nid_high_hazard",
+   "label": "of those, of high hazard potential",
+   "store": "nid_dams.json",
+   "counties": 182,
+   "records": 1647,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "1,648 records of high hazard potential, 1,647 of them in 182 counties (one names no county): the consequence downstream of a failure, which in the dictionary's words 'does not speak to the condition of the dam or the risk of the dam failing'",
+   "next": null,
+   "rendered_by": [
+    "nidams.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "nid_poor_condition",
+   "label": "of those, assessed poor or unsatisfactory",
+   "store": "nid_dams.json",
+   "counties": 99,
+   "records": 299,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "299 records assessed poor (166) or unsatisfactory (133); 5,914 are not rated, which in the dictionary's words covers a dam not inspected, not under state or federal jurisdiction, or inspected and not rated, so a county without a poor dam is not a county of sound ones",
+   "next": null,
+   "rendered_by": [
+    "nidams.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "nid_unplaced",
+   "label": "of those, never measured from (a point over a mile outside the county)",
+   "store": "nid_dams.json",
+   "counties": 0,
+   "records": 0,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "a structure whose point lies more than a mile outside the county its own record names is kept and counted, never measured from: none on 2026-11-08, when every structure that names a Texas county lies inside it. The 12 that name none, six with points on the 100th meridian and an Oklahoma county and six with no county, fall in no county's row here; the store counts them (meta.unplaced) and the line never measures from them. The count is the finding, not a gap",
+   "next": null,
+   "rendered_by": [
+    "nidams.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

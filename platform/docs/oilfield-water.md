@@ -3692,8 +3692,14 @@ record cites by hash is on `main`.
 - *2026-11-08, #83:* the pull request put EPA's Toxics Release Inventory in Texas on a `tri_releases` line, with
   #81's main result and #82's record: one commit, `16cbd17f`. Its smoke job, tests run 3314 (id 42431070566), passed
   every step from 00:43 to 00:47 UTC, the golden check and Pyright among them. #83 merged with a merge commit,
-  `707eb9fd`, at 00:47 UTC, and the session's branch restarted from it. The push that merged it started the full job
-  on `main`, run 3315 (id 42431404418), at 00:48 UTC.
+  `707eb9fd`, at 00:47 UTC, and the session's branch restarted from it. The push that merged it ran the full job on
+  `main`, run 3315 (id 42431404418), which passed every suite and Pyright (00:48 to 01:05 UTC), its ETL suite in 7
+  minutes (00:49 to 00:56 UTC).
+- *2026-11-08, #84:* the pull request put TCEQ's TMDL watersheds on a `tmdl_watershed` line, with #83's record: one
+  commit, `aeca8654`. Its smoke job, tests run 3316 (id 42433425741), passed every step from 01:15 to 01:18 UTC, the
+  golden check and Pyright among them. #84 merged with a merge commit, `a28e44d7`, at 01:19 UTC, and the session's
+  branch restarted from it. The push that merged it started the full job on `main`, run 3317 (id 42433717840), at
+  01:19 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

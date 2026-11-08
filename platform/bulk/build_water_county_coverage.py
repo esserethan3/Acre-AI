@@ -107,6 +107,11 @@ DATASETS = (   # key, label, store file, how the county is found
      "county field"),
     ("tri_unplaced", "of those, never measured from (a point over a mile outside the county)", "tri_releases.json",
      "county field"),
+    ("nid_dams", "USACE National Inventory of Dams structures", "nid_dams.json", "county field"),
+    ("nid_high_hazard", "of those, of high hazard potential", "nid_dams.json", "county field"),
+    ("nid_poor_condition", "of those, assessed poor or unsatisfactory", "nid_dams.json", "county field"),
+    ("nid_unplaced", "of those, never measured from (a point over a mile outside the county)", "nid_dams.json",
+     "county field"),
     # RESEARCHED VERSUS FOUND. Every county has the full weekly record, so the
     # first column is a 254 that means only "the record was read". The second is
     # the finding: counties that have actually spent a quarter of the last
@@ -698,6 +703,18 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("tri_underground", n)
         if r.get("off_county_mi") is None or r["off_county_mi"] > 1.0:
             add("tri_unplaced", n)
+    # USACE's National Inventory of Dams, by the county each record names: every structure, those of high hazard
+    # potential, those assessed poor or unsatisfactory, and those no line measures from. A record naming no Texas
+    # county is in no county's row; the store's meta counts those.
+    for r in (_load("nid_dams.json") or {}).get("dams", []):
+        n = cs.named(r.get("county"))
+        add("nid_dams", n)
+        if r.get("hazard") == "High":
+            add("nid_high_hazard", n)
+        if r.get("condition") in ("Poor", "Unsatisfactory"):
+            add("nid_poor_condition", n)
+        if r.get("off_county_mi") is None or r["off_county_mi"] > 1.0:
+            add("nid_unplaced", n)
     d = _load("drought_history.json")
     for row in ((d or {}).get("counties") or {}).values():
         n = cs.named(row.get("county"))

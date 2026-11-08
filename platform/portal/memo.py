@@ -1574,7 +1574,7 @@ FACT_SECTIONS = (("Water", "water", ("water_system", "water_district", "pws_sour
                                      "groundwater_model", "brackish_evidence", "brackish_band", "recoverable_storage", "water_plan", "water_planning_area", "water_use",
                                      "entity_pumpage", "watermaster")),
                  ("Wastewater", "water", ("wastewater_capacity", "outfalls", "general_permits", "tri_releases")),
-                 ("Flooding, drainage and surface water", "water", ("watershed", "gauge", "reservoir", "unique_sites", "springs", "impaired", "tmdl_watershed", "flood_history", "nfip_community", "coastal_barrier", "flood_plan", "flash_flood_risk", "low_water_crossings", "water_quality_monitoring",
+                 ("Flooding, drainage and surface water", "water", ("watershed", "gauge", "reservoir", "dams", "unique_sites", "springs", "impaired", "tmdl_watershed", "flood_history", "nfip_community", "coastal_barrier", "flood_plan", "flash_flood_risk", "low_water_crossings", "water_quality_monitoring",
                                                                     "rainfall", "design_storm", "evaporation", "drought")),
                  ("Soils, ground and hazards", "development", ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes", "soil", "severe_weather", "hazard_index", "seismicity", "levees", "radon", "historic", "air")),
                  ("Access and transportation", "transportation", ("road", "highway", "evacuation")),

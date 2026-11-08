@@ -26,6 +26,7 @@ import ccnrelease                                                          # noq
 import gauges                                                              # noqa: E402
 import reservoirs                                                          # noqa: E402
 import reservoirhist                                                       # noqa: E402
+import nidams                                                              # noqa: E402
 import drought                                                             # noqa: E402
 import droughthistory                                                      # noqa: E402
 import impaired                                                            # noqa: E402
@@ -309,7 +310,9 @@ def streams_line(r: dict) -> str | None:
 def services_line(r: dict) -> str | None:
     """The nearest hospital, fire/EMS station and school (services_bulk, USGS
     structures points), straight-line; and a cemetery within 500 m, which is a
-    right of access across the land (Health & Safety Code 711.041)."""
+    right of access across the land (Health & Safety Code 711.041). A dam within 2 km (the parcel.dam fields, from
+    the map's NID layer, which names every dam) only where the NID store is absent: with it, the dams line speaks for
+    the dams and names none with a private owner."""
     hm, fm, sm = (_num(r.get("parcel.hospital_m")), _num(r.get("parcel.fire_station_m")),
                   _num(r.get("parcel.school_m")))
     if hm is None and fm is None and sm is None:
@@ -325,7 +328,7 @@ def services_line(r: dict) -> str | None:
         bits.append(f"{r.get('parcel.cemetery') or 'a cemetery'} {_m(cm)} — the public has a right of "
                     "access to a cemetery across private land (Health & Safety Code 711.041)")
     dm = _num(r.get("parcel.dam_m"))
-    if dm is not None:
+    if dm is not None and not nidams.meta():
         haz = r.get("parcel.dam_hazard")
         af = _num(r.get("parcel.dam_storage_af"))
         inner = ", ".join(x for x in ((f"{haz.lower()} hazard" if haz else ""), (f"{af:,.0f} ac-ft" if af else "")) if x)
@@ -2586,6 +2589,23 @@ def reservoir_line(r: dict) -> str | None:
             "the reservoir's condition on that day, held under the operating authority's own rights; not water available to this parcel, and a supply contract is that authority's and TCEQ's to give")
 
 
+def dams_line(r: dict) -> str | None:
+    """The dams of USACE's National Inventory of Dams within five miles of the centroid (nidams.py over
+    data/water/nid_dams.json: the NID's Texas rows as Esri's federal data team publishes them, read at render time from
+    location.lat and location.lon; the county named from parcel.county): how many by hazard potential and within a
+    mile; the nearest and, where it is another, the nearest of high hazard potential, each with its NID id, its name
+    where every owner is public, the distance, river, height, storage and year, the hazard potential, the condition
+    assessment, the last inspection, an Emergency Action Plan the record shows, an operational status other than
+    normal, the regulator and an NRCS authority. Hazard potential is the consequence downstream of a failure, not the
+    dam's condition; a dam's distance does not say whether the parcel lies below it. Silent without a position or the
+    store."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    cty = r.get("parcel.county")
+    return nidams.describe(lat, lon, str(cty) if _named(cty) else None)
+
+
 def unique_sites_line(r: dict) -> str | None:
     """The nearest site the Legislature designated as of unique value for a reservoir, or the 2027 State Water Plan
     recommends it designate, within 15 mi of the centroid, and the nearest river or stream segment of unique ecological
@@ -4528,6 +4548,7 @@ LINES = {
     "water_planning_area": water_planning_area_line,
     "gauge": gauge_line,
     "reservoir": reservoir_line,
+    "dams": dams_line,
     "unique_sites": unique_sites_line,
     "drought": drought_line,
     "impaired": impaired_line,

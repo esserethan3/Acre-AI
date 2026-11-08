@@ -474,6 +474,113 @@ from 1965 and one from 2025 then rest on different surveys. Readings are
 daily in recent decades and monthly or sparser in the early record, so the
 shares are of readings, and the clause says "readings". Nothing scores it.
 
+## Dams (USACE National Inventory of Dams) — the dams near the parcel, by hazard potential and condition
+
+`build_nid_dams.py` reads the Texas rows of the U.S. Army Corps of Engineers' National Inventory of Dams into
+`data/water/nid_dams.json`. In USACE's words (the layer's item page), "The National Inventory of Dams (NID) consists of
+dams meeting at least one of the following criteria":
+- dams whose failure would likely cause loss of human life downstream (high hazard potential);
+- dams whose failure would likely disrupt access to critical facilities and damage facilities (significant hazard
+  potential);
+- dams of a minimum height and storage.
+
+"The NID does not yet contain all dams in the U.S. that meet these criteria."
+
+**Hazard potential is not condition.** In the NID Data Dictionary's words (August 2022), the hazard potential is a
+"Category to indicate the potential hazard to the downstream area resulting from failure or mis-operation of the dam or
+facilities", and it "does not speak to the condition of the dam or the risk of the dam failing". The condition
+assessment is the field that does: "Assessment that best describes the condition of the dam based on available
+information".
+
+**What is read.** The NID as Esri's federal data team publishes it on ArcGIS Online (NID_v1, layer 0). In the item
+page's words, "This layer is checked weekly for updates" from USACE's enterprise source; it is CC BY 4.0, credited to
+USACE. The build reads the rows whose STATE is Texas, held to the layer's own count, with only the fields it names.
+USACE's own national CSV, which `build_dams.py` read for the map in September, carries every dam's owner names and
+designer names, so it is not read here.
+- **Never requested:** the designer names, the congressional representative, and the dam's other and former names. The
+  layer carries no owner name.
+- **Names only where every owner is public.** A dam's name is requested only for the rows whose every owner type is
+  public (federal, state, local government, public utility or tribe), and held to that query's own count. In the
+  dictionary's words, "if multiple individuals own one dam, it will list Private", and such a dam is often named for
+  its owner, as an oil lease is. So a dam with any private owner, or with no owner listed, keeps no name; its NID id,
+  county and river identify it.
+- **Associated structures.** A saddle dike or other associated structure keeps its own structure id beside the dam's
+  NID id. Seven Texas records are associated structures. Toledo Bend's three saddle dikes share LA00030, and Wright
+  Patman Dam's saddle dike shares TX00021 with the dam, which is why 7,421 structures are 7,418 dams. The other three,
+  at Canyon Lake, Stillhouse Hollow and Whitney, carry ids of their own.
+
+The build stops on any of these:
+- a query that is not its own count;
+- a field missing from a row, or one never asked;
+- an NID id not in USACE's form, or an id and structure read twice;
+- a hazard potential, condition, owner type or EAP value not in the dictionary's lists;
+- a name returned for a dam with a private owner;
+- a point missing;
+- fewer than 7,000 dams.
+
+A 403 or 407 is never retried.
+
+**What Texas holds.** On 2026-11-08 the layer held 7,421 Texas structures of 7,418 dams, with records updated to
+2026-11-04. They are in 242 counties.
+
+| Hazard potential | Dams | | Condition assessment | Dams |
+|---|---:|---|---|---:|
+| High | 1,648 | | Satisfactory | 288 |
+| Significant | 544 | | Fair | 882 |
+| Low | 5,229 | | Poor | 166 |
+| | | | Unsatisfactory | 133 |
+| | | | Not rated | 5,914 |
+| | | | Not available | 38 |
+
+- **High hazard and deficient:** 217 records of high hazard potential are assessed poor or unsatisfactory.
+- **Enforcement:** 266 records carry the operational status "Enforcement Pending/Ongoing".
+- **NRCS watershed dams:** 2,002 were built under the NRCS watershed authorities (the Flood Control Act of 1944, the
+  Watershed Protection and Flood Prevention Act of 1954 and two others), 685 of them of high hazard potential.
+- **Most high hazard dams:** Collin County has 88, Montgomery 51 and Travis 50.
+- **Names:** 4,594 records have a private owner or none listed, and are not named.
+- **Emergency Action Plans:** only 32 Texas records answer whether a plan is prepared, all "Yes". 1,669 more leave that
+  blank but date the plan's latest revision, which the dictionary defines as the "Date of the most recent revision of
+  the Emergency Action Plan", so they have a plan; 1,281 of them are of high hazard potential. The line names a plan
+  where the record says "Yes" or dates a revision, and says so where a record lists "No", which in the dictionary's
+  words means "an EAP is required and does not have one". A record with neither is not a finding that there is none.
+- **Never measured from:** 12 structures are counted but never measured from. Six have points on the 100th meridian and
+  an Oklahoma county; six name no county.
+
+`nidams.py` reads the store at render time for a `dams` line in the water group, beside the reservoir line:
+- **Within five miles of the centroid** (the outfalls line's radius), it counts the dams by hazard potential, and
+  those within a mile.
+- **It names the nearest** and, where it is another, the nearest of high hazard potential. For each: the NID id, the
+  name (where every owner is public) and owner type, the distance and river, the height, storage and year completed,
+  the hazard potential, and the condition assessment and its date. Then the last inspection, an Emergency Action
+  Plan the record shows, an operational status other than normal, the state regulator, and an NRCS watershed
+  authority.
+- **Always:** the dictionary's words for hazard potential, and its words for a poor, unsatisfactory or not-rated
+  condition where a named dam has one. A dam's distance does not say whether the parcel lies below it, and the NID does
+  not map the land a failure would flood.
+- **With none within five miles,** it says so, and that the NID does not hold every dam.
+
+At Mount Pleasant, Titus County (33.15, -94.97), it reads:
+
+> dams: within 5 mi of the centroid in Titus County, 14 dams in USACE's National Inventory of Dams (6 high, 2
+> significant and 6 low hazard potential; records updated to 2026-11-04, read 2026-11-08), none of them within 1 mi:
+> the nearest, NID TX04021 ("Old City Lake Dam", local government), 3.6 km away on Tr-Hayes Creek, 21 ft high and
+> storing 280 acre-ft, completed 1910, of high hazard potential, its condition unsatisfactory (assessed 2024-01-02),
+> last inspected 2022-07-28, with an Emergency Action Plan revised 2010-03-15, its operational status "Enforcement
+> Pending/Ongoing" (2024-01-02), regulated by the Texas Commission on Environmental Quality — in the NID Data
+> Dictionary's words, the hazard potential indicates "the potential hazard to the downstream area resulting from
+> failure or mis-operation of the dam or facilities" and "does not speak to the condition of the dam or the risk of
+> the dam failing"; the dictionary's words for an unsatisfactory condition: "A dam safety deficiency is recognized
+> that requires immediate or emergency remedial action for problem resolution"; a dam's distance does not say whether
+> this parcel lies below it, and the NID does not map the land a failure would flood
+
+Downtown Austin has five dams of high hazard potential within five miles, the nearest the Waterloo Park Dam on Waller
+Creek, 1.0 km away. Terlingua and Midland have none.
+
+**The older layer.** The services line used to name the nearest NID dam within 2 km from `build_dams.py`'s map layer
+(`data/facilities/dams.geojson`, read 2026-09-02, every dam named), through the `parcel.dam` fields. Where this store
+is present, that clause gives way to the dams line, so no line names a dam with a private owner. The map layer and the
+stamped fields still hold the names of the private dams.
+
 ## Drought (US Drought Monitor) — the county's week
 
 `build_drought.py` reads the Drought Monitor's county statistics for

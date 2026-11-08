@@ -3,8 +3,8 @@
   "built":"2026-11-08",
   "by_status":{
    "DERIVED":3,
-   "FRESH":144,
-   "MISSING":2,
+   "FRESH":143,
+   "MISSING":3,
    "NO_DATE":3,
    "ONE_OFF":12,
    "UNDECLARED":13
@@ -17,6 +17,29 @@
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
+  {
+   "age_days":null,
+   "also_files":[],
+   "basis":"observed",
+   "basis_note":"read off OpenFEMA's DataSets record (lastDataSetRefresh), which the builder keeps as the store's source_as_of and the day the policies are in force on, on 2026-11-07",
+   "builder":"python3 platform/bulk/build_nfip_policies.py",
+   "bytes":0,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":false,
+   "published":"",
+   "recheck_days":45,
+   "refreshed":"",
+   "retrieved":"",
+   "source":"FEMA OpenFEMA NFIP redacted policies (NfipPolicies v3) \u2014 the Texas policies in force on the day OpenFEMA last refreshed the file, counted per 2020 census tract with the units they insure and those rated in an A or V zone; the Census Bureau's 2020-to-2010 tract relationship file for Texas, to check the codes' vintage",
+   "source_cadence":"OpenFEMA refreshes the policies file as FEMA processes them and states no schedule (its DataSets record read 2026-09-09T18:03Z on 2026-11-07)",
+   "status":"MISSING",
+   "store":"facilities/nfip_policies.json",
+   "superseded_by":"",
+   "version":""
+  },
   {
    "age_days":null,
    "also_files":[],
@@ -1168,29 +1191,6 @@
    "version":"evaporation-1"
   },
   {
-   "age_days":1,
-   "also_files":[],
-   "basis":"observed",
-   "basis_note":"read off OpenFEMA's DataSets record (lastDataSetRefresh), which the builder keeps as the store's source_as_of and the day the policies are in force on, on 2026-11-07",
-   "builder":"python3 platform/bulk/build_nfip_policies.py",
-   "bytes":153246,
-   "derived":false,
-   "failures":{},
-   "note":"",
-   "one_off":false,
-   "present":true,
-   "published":"2026-09-09",
-   "recheck_days":45,
-   "refreshed":"2026-11-07",
-   "retrieved":"2026-11-07",
-   "source":"FEMA OpenFEMA NFIP redacted policies (NfipPolicies v3) \u2014 the Texas policies in force on the day OpenFEMA last refreshed the file, counted per 2020 census tract with the units they insure and those rated in an A or V zone; the Census Bureau's 2020-to-2010 tract relationship file for Texas, to check the codes' vintage",
-   "source_cadence":"OpenFEMA refreshes the policies file as FEMA processes them and states no schedule (its DataSets record read 2026-09-09T18:03Z on 2026-11-07)",
-   "status":"FRESH",
-   "store":"facilities/nfip_policies.json",
-   "superseded_by":"",
-   "version":""
-  },
-  {
    "age_days":2,
    "also_files":[],
    "basis":"observed",
@@ -1821,7 +1821,7 @@
    "version":"gw-pumpage-1"
   },
   {
-   "age_days":6,
+   "age_days":0,
    "also_files":[
     "gwdb/wells.parquet",
     "gwdb/levels.parquet",
@@ -1833,7 +1833,7 @@
    "basis":"source states",
    "basis_note":"TWDB's own download page states the database is rebuilt nightly: since gwdbrpt.asp moved, its Groundwater Data and Well Reports page (data-well-reports.asp, read 2026-11-07) gives the full GWDB downloads as 'Updated: Nightly'. That is the source's cadence, not this project's: the zip is 83 MB, and since round 8, step 75 the refresh workflow's gwdb job re-pulls it weekly on GitHub's runner, where the other jobs restore its tables from the workflow's cache.",
    "builder":"python3 platform/bulk/build_gwdb.py",
-   "bytes":4548,
+   "bytes":4558,
    "derived":false,
    "failures":{},
    "note":"One acquisition in seven files. The parquet tables are the observation database itself; parameters.json is the analyte dictionary the chemistry stores read their units and detection limits through, and well_summary.json is the per-well roll-up. Owner, driller and remark columns are never kept.",
@@ -1841,8 +1841,8 @@
    "present":true,
    "published":"",
    "recheck_days":90,
-   "refreshed":"2026-11-02",
-   "retrieved":"2026-11-02",
+   "refreshed":"2026-11-08",
+   "retrieved":"2026-11-08",
    "source":"TWDB Groundwater Database, Full GWDB Database Download (GWDBDownload.zip)",
    "source_cadence":"nightly",
    "status":"FRESH",

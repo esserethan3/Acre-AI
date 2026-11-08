@@ -1,12 +1,12 @@
 {
  "source": "Texas Water Development Board \u2014 Groundwater Database (GWDB), Full GWDB Database Download",
  "source_url": "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip",
- "source_page": "https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp",
+ "source_page": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp",
  "update_cadence": "nightly (the page's own statement)",
- "retrieved": "2026-11-02T04:23Z",
- "zip_last_modified": "Sat, 31 Oct 2026 02:02:49 GMT",
- "zip_sha256": "33a93dfbdb771e7496b50ece8a921448fcee0d3ccee71d0ad7bf30e5e43ccac0",
- "zip_bytes": 83392902,
+ "retrieved": "2026-11-08T16:18Z",
+ "zip_last_modified": "Sat, 07 Nov 2026 03:02:44 GMT",
+ "zip_sha256": "95226ba87e77e8ed7676820b7bd7210543990f665b694397763843407a4439e1",
+ "zip_bytes": 83497279,
  "transformation_version": "gwdb-2",
  "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
  "not_kept": [
@@ -19,14 +19,14 @@
  ],
  "tables": {
   "wells": {
-   "rows": 143291,
-   "source_lines": 143291,
+   "rows": 143293,
+   "source_lines": 143293,
    "aquifers": {
     "Gulf Coast": 25324,
     "Ogallala": 21095,
-    "Trinity": 14298,
+    "Trinity": 14299,
     "Other": 12922,
-    "Edwards-Trinity Plateau": 12581,
+    "Edwards-Trinity Plateau": 12582,
     "Carrizo-Wilcox": 10201,
     "Unassigned": 9932,
     "Seymour": 4786,
@@ -102,14 +102,14 @@
    }
   },
   "levels": {
-   "rows": 2395671,
-   "source_lines": 2395671,
+   "rows": 2404633,
+   "source_lines": 2404633,
    "date_min": "1895-01-01",
    "date_max": "2026-12-08",
    "status": {
-    "Publishable": 2302910,
-    "No Measurement": 53292,
-    "Questionable": 39469
+    "Publishable": 2311508,
+    "No Measurement": 53301,
+    "Questionable": 39824
    },
    "depth_reference": "DepthFromLSD: feet below land surface; WaterElevation: feet above sea level from LandElevation (method stated per row)",
    "questionable": "true where the source's Remarks column explains a reading that may not be the static level"
@@ -137,5 +137,5 @@
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 56
+ "seconds": 60
 }

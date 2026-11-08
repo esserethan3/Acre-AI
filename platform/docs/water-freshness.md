@@ -16,15 +16,16 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 13 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
-| FRESH | 144 | rechecked inside its interval |
+| FRESH | 143 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
-| MISSING | 2 | declared but not on disk |
+| MISSING | 3 | declared but not on disk |
 
 ## Every store
 
 | Store | Status | Source cadence | Basis | Published | Retrieved | Age (d) | Recheck (d) |
 |---|---|---|---|---|---|---:|---:|
+| `facilities/nfip_policies.json` | MISSING | OpenFEMA refreshes the policies file as FEMA processes them and states no schedule (its DataSets record read 2026-09-09T18:03Z on 2026-11-07) | observed | — | — | — | 45 |
 | `protection_depths.json.gz` | MISSING | weekly | source states | — | — | — | 35 |
 | `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers the records request sent 2026-10-31 (due 2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
@@ -75,7 +76,6 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `eaa_withdrawals.json` | FRESH | annual | source states | 2025-02-06 | 2026-09-22 | 47 | 400 |
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 53 | 90 |
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 53 | 90 |
-| `facilities/nfip_policies.json` | FRESH | OpenFEMA refreshes the policies file as FEMA processes them and states no schedule (its DataSets record read 2026-09-09T18:03Z on 2026-11-07) | observed | 2026-09-09 | 2026-11-07 | 1 | 45 |
 | `flash_flood_risk.json` | FRESH | provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date | observed | — | 2026-11-06 | 2 | 30 |
 | `flood_assistance.json` | FRESH | OpenFEMA refreshes the registrations as FEMA processes them and states no schedule (its DataSets record read 2026-11-07T06:39Z on 2026-11-07); a new disaster's flood damage arrives weeks to months after its declaration: the July 2026 floods had none recorded 67 days after theirs | observed | 2026-11-07 | 2026-11-07 | 1 | 45 |
 | `flood_elevations.json.gz` | FRESH | a base flood elevation or a cross-section's water surface changes when a map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule | observed | — | 2026-11-07 | 1 | 90 |
@@ -103,7 +103,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-02 | 6 | 180 |
 | `gw_levels_county.json` | FRESH | nightly | source states | — | 2026-09-18 | 51 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-11-01 | 2026-11-01 | 7 | 45 |
-| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-11-02 | 6 | 90 |
+| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-11-08 | 0 | 90 |
 | `gwdb_chemistry.json` | FRESH | nightly | source states | — | 2026-09-18 | 51 | 180 |
 | `gwdb_construction.json` | FRESH | nightly | source states | — | 2026-09-16 | 53 | 180 |
 | `gwdb_lithology.json` | FRESH | nightly | source states | — | 2026-09-18 | 51 | 180 |
@@ -249,6 +249,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 
 | Store | Command |
 |---|---|
+| `facilities/nfip_policies.json` | `python3 platform/bulk/build_nfip_policies.py` |
 | `protection_depths.json.gz` | `python3 platform/bulk/build_protection_depths.py` |
 | `reclaimed_auth.json` | `python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>` |
 | `ccn_release.json` | `see platform/RUN.md` |
@@ -299,7 +300,6 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `eaa_withdrawals.json` | `python3 platform/bulk/build_eaa_withdrawals.py --fetch` |
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
-| `facilities/nfip_policies.json` | `python3 platform/bulk/build_nfip_policies.py` |
 | `flash_flood_risk.json` | `python3 platform/bulk/build_flash_flood_risk.py` |
 | `flood_assistance.json` | `python3 platform/bulk/build_flood_assistance.py` |
 | `flood_elevations.json.gz` | `python3 platform/bulk/build_flood_elevations.py` |

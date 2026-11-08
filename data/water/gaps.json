@@ -1,15 +1,15 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-07",
-  "datasets": 170,
+  "built": "2026-11-08",
+  "datasets": 173,
   "by_state": {
-   "NOT_APPLICABLE": 72,
-   "MEASURE": 54,
+   "NOT_APPLICABLE": 74,
+   "MEASURE": 55,
    "COMPLETE": 25,
    "PARTIAL": 19
   },
-  "stores_on_disk": 166,
+  "stores_on_disk": 167,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -993,6 +993,63 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "tri_water",
+   "label": "EPA TRI facilities that reported a release to water, 1987 on",
+   "store": "tri_releases.json",
+   "counties": 126,
+   "records": 1122,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a facility is in EPA's Toxics Release Inventory for a release to water where one reported it: 1,122 facilities from 1987 to 2024, in 126 counties by the county each facility's newest report names; a county without one has none in TRI, which reaches only the facilities its criteria cover",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "trireleases.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "tri_underground",
+   "label": "EPA TRI facilities that reported an underground injection, 1987 on",
+   "store": "tri_releases.json",
+   "counties": 49,
+   "records": 116,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a facility is in TRI for an underground injection where one reported it: 116 from 1987 to 2024 (54 into Class I wells, 22 into Class II\u2013V wells, 79 before the split by class in 1996), in 49 counties",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "trireleases.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "tri_unplaced",
+   "label": "of those, never measured from (a point over a mile outside the county)",
+   "store": "tri_releases.json",
+   "counties": 6,
+   "records": 6,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "6 of the 1,157 facilities on 2026-11-07 have a point more than a mile outside the county their own record names, and nothing says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "trireleases.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "drought_history_weeks",

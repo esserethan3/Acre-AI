@@ -2447,6 +2447,99 @@ county's authorizations, its feeding operations (92 counties) and concrete
 production facilities (177 counties), and the points over a mile outside their own
 record's county. Nothing scores it.
 
+## Toxic releases to water and underground (EPA TRI) — the facilities that reported them near the parcel
+
+`build_tri_releases.py` reads EPA's Toxics Release Inventory basic data files for Texas into
+`data/water/tri_releases.json`, one file per reporting year the files' page lists: 1987 to 2024 on 2026-11-07, with
+forms "processed as of" November 5, 2025. In EPA's words (*Factors to Consider When Using TRI Data*, revised 2025), TRI
+"contains data on certain toxic chemicals that are manufactured, processed, otherwise used, and/or managed at thousands
+of facilities". A facility reports when three things hold: it is in a covered industry sector or is federal, it has 10
+or more full-time employee equivalents, and it passes a chemical's threshold. "If a facility does not meet all three of
+these criteria, it is not required to file a TRI reporting form." The store keeps the two kinds of release that reach
+water:
+- **Section 5.3, surface water discharges.** In EPA's words, it "Includes discharges to streams, rivers, lakes, oceans
+  and other bodies of water", and "Facilities must identify the name of each water body into which the TRI chemical is
+  being discharged" (*Common TRI Terms*).
+- **Section 5.4, underground injection on site.** It is one total from 1987 through 1995, then split into Class I wells
+  and Class II–V wells (the basic files' guide).
+
+**What is read, and what is not.** Each year's file arrives with no stated length, so its rows are held to Envirofacts'
+own count of the year's Texas forms. All 38 years matched: 299,199 forms, 27,998 of them Form A. Each row is projected
+as it arrives, and the street address, city, ZIP and parent companies are never kept. The basic files put a zero
+wherever a form gave "NA", left a quantity blank, or was a Form A, which reports no quantities at all. So a facility is
+held only for a positive quantity on a Form R, and a Form A is counted, never read. "Quantities of dioxin and
+dioxin-like compounds are reported in grams, while all other chemicals are reported in pounds" (the files' page): the
+grams stay apart. The build stops on any of these: a year whose rows are not Envirofacts' count, a form type, unit or
+facility id not in EPA's form, grams for any chemical but dioxin, a quantity on a Form A, or a quantity negative or not
+a number.
+
+Each facility keeps EPA's TRI facility id and FRS id, and the name, county, sector and point its newest report gives.
+In EPA's words, the TRI facility id "identifies a specific geographical location", unchanged when ownership changes.
+It also keeps its pounds by year and kind, the chemicals of each kind's newest year (largest first, with the file's
+OSHA carcinogen, PBT and PFAS flags), and the water bodies its newest releases to water entered. The water bodies come
+from Envirofacts' TRI_WATER_STREAM table, read alone by document control number for the 2,599 forms of each facility's
+newest year of releases to water. 2,563 of those forms name a water body, so 1,095 facilities have one. The table is
+never joined to the facility or form tables, whose rows carry the names, telephone numbers and e-mail addresses of a
+facility's contacts and certifying official.
+
+On 2026-11-07 Texas held 1,157 facilities that reported either kind in some year:
+
+| Kind | Facilities, 1987–2024 | Counties | Facilities in 2024 | Pounds in 2024 |
+|---|---:|---:|---:|---:|
+| To water (5.3) | 1,122 | 126 | 392 | 16.6 million, and 26.6 g of dioxin and dioxin-like compounds |
+| Into Class I wells (5.4.1, from 1996) | 54 | 22 | 32 | 67.2 million |
+| Into Class II–V wells (5.4.2, from 1996) | 22 | 16 | 9 | 74.3 million |
+| Underground, before 1996 (5.4) | 79 | 37 | — | — |
+
+Nitrate compounds were 15.1 million of the 16.6 million pounds to water in 2024, 91 percent. Valero's Houston refinery
+reported the most, 2.05 million lb into Buffalo Bayou, then the Sanderson Farms plant in Brazos County and Pilgrim's
+Pride at Mount Pleasant. The largest injections into Class I wells were at Ascend Performance Materials' Chocolate Bayou
+plant (18.3 million lb), the INEOS Nitriles Green Lake plant (14.7 million) and TM Deer Park Services (14.1 million). Of
+the Class II–V total, 73.2 million lb were at the Midway gas plant in Crane County, 73 million of them hydrogen sulfide.
+11 of the 17 natural gas processing plants held first reported in 2022 or 2023. Six facilities' points lie more than a mile outside the county
+their own record names. One is BP Amoco Chemicals' Cedar Bayou plant, whose record names Harris County and whose point
+lies 5.1 miles outside it. They are counted in their county and never measured from (`countyplace.CONFLICT_MI`).
+
+`trireleases.py` reads the store at render time for a new `tri_releases` line in the water group:
+- **Within five miles of the centroid** (the outfalls line's radius), it counts the facilities that reported a release
+  to water or an underground injection, by kind, and those within 1 km.
+- **It names the nearest** and, where it is another, the largest in the newest year. For each: the TRI facility id,
+  name, sector, a federal facility as one, and its distance. Then, for each kind, the newest year's amount, the
+  chemical with the largest part of it as the file flags it, the water bodies for water, and the years with one.
+- **It always says** what TRI's numbers are: in EPA's words, "usually annual estimates" that "do not reflect the
+  duration or frequency of releases", and not a measurement on the parcel. A release to water enters the water body
+  the facility names and moves down it, so a facility's distance is not the distance along the water.
+- **Underground,** it gives EPA's words for each class named: Class I wells "inject hazardous and non-hazardous wastes
+  into deep, isolated rock formations". TRI does not separate Class II from Class V: Class II wells "inject fluids
+  associated with oil and natural gas production", and most Class V wells "dispose of wastes into or above underground
+  sources of drinking water" (EPA's *General Information About Injection Wells*).
+- **With none within five miles,** it says so, and that TRI holds only the facilities its criteria reach: an absence
+  in TRI, not a finding that nothing is discharged near the parcel.
+
+At Mount Pleasant, Titus County (33.15, -94.97), it reads:
+
+> toxic releases to water and underground: within 5 mi of the centroid in Titus County, 5 facilities reported to EPA's
+> Toxics Release Inventory a release to water or an underground injection (5 to water; TRI's basic data files for
+> Texas, reporting years 1987–2024, forms processed as of 2025-11-05, read 2026-11-07), none of them within 1 km: the
+> nearest, TRI 75455PLGR11000S ("PILGRIM'S PRIDE CORP MT PLEASANT COMPLEX", Food), 1.7 km away: 1,648,679 lb to water
+> in 2024, the largest part nitrate compounds (1,647,491 lb), into "TANKERSLEY CREEK", in 34 of the years 1988–2024 —
+> TRI's quantities are each facility's own estimates, in EPA's words "usually annual estimates" that "do not reflect
+> the duration or frequency of releases", not a measurement on this parcel; a release to water enters the water body
+> the facility names and moves down it, so a facility's distance is not the distance along the water; TRI holds only
+> facilities in its covered industry sectors, and federal facilities, with 10 or more full-time employees and above
+> its chemical thresholds
+
+At the INEOS Green Lake plant in Calhoun County it gives the plant's releases to water, its Class I injections since
+1996 and its underground injections of 1987 to 1995, with EPA's words for Class I wells. In Brewster County, at
+Terlingua, it names none. Two 2024 forms were read again on 2026-11-08 in Envirofacts' TRI_RELEASE_QTY table by
+document control number, and each matched the store:
+- Valero Houston's nitrate compounds: 2,051,661 lb to water.
+- INEOS Green Lake's acetonitrile: 5,481,961 lb into Class I wells.
+
+The county coverage counts each county's facilities that reported to water and underground, and those never measured
+from. The line is on the leads export, the portal's water group, the memo's wastewater facts and the map popup. Nothing
+scores it.
+
 ## Groundwater contamination cases (Texas Groundwater Protection Committee) — files near the parcel
 
 `build_gw_contamination.py` reads TCEQ's Groundwater Contamination Viewer:

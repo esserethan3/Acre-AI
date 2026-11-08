@@ -50,6 +50,7 @@ import aquiferexempt                                                      # noqa
 import waterdistrictmap                                                   # noqa: E402
 import wqpermits                                                          # noqa: E402
 import wqgeneral                                                          # noqa: E402
+import trireleases                                                        # noqa: E402
 import lpst                                                               # noqa: E402
 import remediation                                                        # noqa: E402
 import superfundmap                                                       # noqa: E402
@@ -3837,6 +3838,23 @@ def general_permits_line(r: dict) -> str | None:
                               individual_cafos=wqpermits.of_type(lat, lon, wqgeneral.RADIUS_M, {"CAFO IP"}))
 
 
+def tri_releases_line(r: dict) -> str | None:
+    """The facilities that reported to EPA's Toxics Release Inventory a release to water or an underground
+    injection within five miles of the centroid (trireleases.py over data/water/tri_releases.json: EPA's TRI basic
+    data files for Texas, every reporting year EPA publishes, read at render time from location.lat and
+    location.lon; the county named from parcel.county): how many, by kind, and within 1 km; the nearest and the
+    newest year's largest, each with its TRI facility id, name, sector and distance and, for each kind, the newest
+    year's pounds, the chemical with the largest part of them, the water bodies its forms name and the years with
+    one. TRI's quantities are the facilities' own annual estimates, not a measurement on the parcel; a release to
+    water moves down the water body it enters; an absence is an absence in TRI. Silent without a position or the
+    store."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    cty = r.get("parcel.county")
+    return trireleases.describe(lat, lon, str(cty) if _named(cty) else None)
+
+
 def gw_contamination_line(r: dict) -> str | None:
     """Groundwater contamination cases near the centroid (gwcontam.py, read
     at render time from location.lat, location.lon; the county named from
@@ -4521,6 +4539,7 @@ LINES = {
     "wastewater_capacity": wastewater_capacity_line,
     "outfalls": outfalls_line,
     "general_permits": general_permits_line,
+    "tri_releases": tri_releases_line,
     "gw_contamination": gw_contamination_line,
     "oilfield_supply_wells": oilfield_supply_wells_line,
     "oilfield_demand": oilfield_demand_line,

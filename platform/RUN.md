@@ -128,7 +128,7 @@ python3 platform/bulk/build_tax_rates.py            # Comptroller statewide tax 
 python3 platform/bulk/build_wetlands.py             # USFWS NWI state geodatabase, 2.2 GB (needs pyogrio)
 python3 platform/bulk/build_structures.py           # USGS structures: hospitals, fire/EMS, schools, cemeteries
 python3 platform/bulk/build_buildings.py            # Overture building footprints, 94 one-degree cells from the bucket (ODbL; resumable)
-python3 platform/bulk/build_dams.py                 # USACE National Inventory of Dams, Texas
+python3 platform/bulk/build_dams.py                 # the map's NID dams, from data/water/nid_dams.json (build_nid_dams.py); a dam's name only where every owner is public
 python3 platform/bulk/build_wind.py                 # U.S. Wind Turbine Database, Texas
 python3 platform/bulk/build_solar.py                # U.S. Large-Scale Solar PV Database, Texas
 python3 platform/bulk/build_quakes.py               # USGS earthquakes M2.5+ since 2015, Texas box

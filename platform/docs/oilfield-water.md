@@ -3698,8 +3698,13 @@ record cites by hash is on `main`.
 - *2026-11-08, #84:* the pull request put TCEQ's TMDL watersheds on a `tmdl_watershed` line, with #83's record: one
   commit, `aeca8654`. Its smoke job, tests run 3316 (id 42433425741), passed every step from 01:15 to 01:18 UTC, the
   golden check and Pyright among them. #84 merged with a merge commit, `a28e44d7`, at 01:19 UTC, and the session's
-  branch restarted from it. The push that merged it started the full job on `main`, run 3317 (id 42433717840), at
-  01:19 UTC.
+  branch restarted from it. The push that merged it ran the full job on `main`, run 3317 (id 42433717840), which passed
+  every suite and Pyright (01:19 to 01:34 UTC), its ETL suite in 5½ minutes (01:21 to 01:26 UTC).
+- *2026-11-08, #85:* the pull request put USACE's National Inventory of Dams in Texas on a `dams` line, with #83's main
+  result and #84's record: one commit, `d844b1a4`. Its smoke job, tests run 3318 (id 42437133682), passed every step
+  from 02:07 to 02:11 UTC, the golden check and Pyright among them. #85 merged with a merge commit, `7b36297b`, at
+  02:13 UTC, and the session's branch restarted from it. The push that merged it started the full job on `main`, run
+  3319 (id 42437560319), at 02:13 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

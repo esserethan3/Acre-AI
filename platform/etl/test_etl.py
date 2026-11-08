@@ -28758,6 +28758,54 @@ if os.path.exists(_ndm.PATH):
           f"dictionary's hazards and conditions ({_ndmeta.get('by_hazard')}); downtown Austin has dams within 5 mi, "
           f"Terlingua none")
 
+# ---- the map's dams layer: from the NID store, a name only where every owner is public ----
+print("map dams layer")
+import build_dams as _mdlb                                            # noqa: E402
+_mdls = {"meta": {"structures": 3, "retrieved": "2026-11-08", "records_updated_to": "2026-11-04",
+                  "license": "CC BY 4.0, credited to USACE"},
+         "dams": [{"id": "TX00001", "name": "Fixture Lake Dam", "public": True, "owner_type": "Local Government",
+                   "county": "Travis", "river": "Fixture Creek", "purpose": "Flood Risk Reduction", "height_ft": 28,
+                   "year": 1919, "storage_af": 957, "hazard": "High", "condition": "Poor", "lat": 30.27, "lon": -97.74},
+                  {"id": "TX00002", "name": None, "public": False, "owner_type": "Private", "county": "Travis",
+                   "hazard": "Low", "condition": "Not Rated", "storage_af": 60, "lat": 30.28, "lon": -97.74},
+                  {"id": "LA00030", "structure": "S001", "name": "Fixture Saddle Dike", "public": True,
+                   "owner_type": "State", "county": "Newton", "hazard": "High", "lat": 30.85, "lon": -93.75}]}
+_mdlf, _mdlm = _mdlb.build(_mdls)
+_mdlp = {(f["properties"]["NID_ID"], f["properties"]["STRUCTURE"]): f["properties"] for f in _mdlf}
+check(len(_mdlf) == 3 and _mdlp[("TX00001", None)]["NAME"] == "Fixture Lake Dam" and _mdlp[("TX00002", None)]["NAME"] is None
+      and _mdlp[("LA00030", "S001")]["NAME"] == "Fixture Saddle Dike" and _mdlp[("TX00001", None)]["HAZARD"] == "High"
+      and _mdlp[("TX00001", None)]["STORAGE_AF"] == 957 and _mdlp[("TX00002", None)]["OWNER_TYPE"] == "Private"
+      and _mdlf[0]["geometry"]["coordinates"] == [-97.74, 30.27] and all(f["properties"]["KIND"] == "dam" for f in _mdlf)
+      and _mdlm["named"] == 2 and _mdlm["unnamed_not_public"] == 1 and _mdlm["store_retrieved"] == "2026-11-08",
+      "the map's dams layer: every store record a point with the fields the services pass reads, a name only where the "
+      "store calls every owner public, and a structure's own id")
+_mdlbad = []
+for _mdlx in ({**_mdls, "dams": _mdls["dams"] + [{"id": "TX00009", "name": "Fixture Ranch Dam", "public": False,
+                                                    "lat": 30.0, "lon": -97.0}]},
+              {**_mdls, "dams": _mdls["dams"][:2]},
+              {**_mdls, "dams": _mdls["dams"][:2] + [{"id": "TX00009", "public": True, "lat": None, "lon": -97.0}]}):
+    try:
+        _mdlb.build(_mdlx)
+        _mdlbad.append(False)
+    except RuntimeError:
+        _mdlbad.append(True)
+check(all(_mdlbad), f"  and a name on a dam not public, a store short of its own count or a point missing stops it "
+                    f"({_mdlbad})")
+_mdlg = os.path.join(_mdlb.FACILITIES, "dams.geojson")
+if os.path.exists(_mdlg) and os.path.exists(_mdlb.STORE):
+    with open(_mdlg, encoding="utf-8") as _mdlfh:
+        _mdlc = json.load(_mdlfh)["features"]
+    with open(_mdlb.STORE, encoding="utf-8") as _mdlfh:
+        _mdlst = json.load(_mdlfh)
+    _mdlpub = {(r["id"], r.get("structure")): bool(r.get("public")) for r in _mdlst["dams"]}
+    check(len(_mdlc) == _mdlst["meta"]["structures"]
+          and not any(f["properties"].get("NAME") and not _mdlpub.get((f["properties"]["NID_ID"],
+                                                                          f["properties"].get("STRUCTURE")))
+                      for f in _mdlc)
+          and sum(1 for f in _mdlc if f["properties"].get("NAME")) == _mdlst["meta"]["named"],
+          f"the committed map layer holds the store's {len(_mdlc):,} structures and names no dam the store does not "
+          f"call public")
+
 # ---- oilgas: twelve stamped fields that no row had ever shown ---------------
 print("oilgas")
 import oilgas as _og                                                       # noqa: E402

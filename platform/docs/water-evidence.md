@@ -576,10 +576,20 @@ At Mount Pleasant, Titus County (33.15, -94.97), it reads:
 Downtown Austin has five dams of high hazard potential within five miles, the nearest the Waterloo Park Dam on Waller
 Creek, 1.0 km away. Terlingua and Midland have none.
 
-**The older layer.** The services line used to name the nearest NID dam within 2 km from `build_dams.py`'s map layer
-(`data/facilities/dams.geojson`, read 2026-09-02, every dam named), through the `parcel.dam` fields. Where this store
-is present, that clause gives way to the dams line, so no line names a dam with a private owner. The map layer and the
-stamped fields still hold the names of the private dams.
+**The map layer.** The services line used to name the nearest NID dam within 2 km from `build_dams.py`'s map layer
+(`data/facilities/dams.geojson`), through the `parcel.dam` fields. Where this store is present, that clause gives way
+to the dams line. The layer was read once from USACE's national CSV on 2026-09-02 and named every dam, private ones
+included.
+- **Since 2026-11-08** `build_dams.py` derives the layer from this store and reads nothing from the network. It follows
+  the store's rule, so the layer names no dam with a private owner or none listed: 2,827 of its 7,421 points are named.
+- **What stayed the same.** Its points, hazard potentials, heights, conditions, purposes, years and owner types match
+  September's for every dam.
+- **What changed.** Its storage is the mirror's. That differs from the CSV for 464 dams: 383 with another value and 81
+  now blank. 368 of those records were updated by USACE after 2026-08-28. The other 96 were not, and which source is
+  right for them is not settled here. The twelve structures with no Texas county carry none, where the CSV named an
+  Oklahoma county for six.
+- **Stamps made before.** A parcel the services pass stamped before keeps the old name in its `parcel.dam` fields until
+  the pass runs again. Those stamps are in the local county files, not in any committed file.
 
 ## Drought (US Drought Monitor) — the county's week
 
@@ -1090,7 +1100,11 @@ watershed and given one of seven reasons:
 - an Atlas 14 update required (414);
 - data that lacks analytical rigor, BLE (140).
 
-A parcel carries no HUC12 code, so the layer would need its polygons stored as an overlay.
+A parcel carries no HUC12 code, so the layer would need its polygons stored as an overlay. Measured on 2026-11-08, it stays unbuilt:
+- **It overlaps itself.** 4,832 pairs of its polygons overlap by more than a twentieth of the smaller one, and one HUC12 holds 282 of them.
+- **It covers most of the state.** Together the polygons cover about 222,600 sq mi, some 83 percent of Texas.
+- **It mostly restates FEMA's map.** Most of its reasons repeat what the flood map status and flood zones lines already read from FEMA's own map: no panel, an effective date more than ten years old, an approximate Zone A. Only the planning groups' judgement of Fathom, BLE and Atlas 14 data would be new.
+- **It is large.** At a 100 m tolerance it is still a 25 MB overlay.
 
 ## Unique reservoir sites and stream segments (Water Code § 16.051) — a line of their own (added 2026-11-07)
 

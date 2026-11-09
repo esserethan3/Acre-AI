@@ -81,6 +81,10 @@ PARTS = (
          "oilfield water"),
     )),
     ("disposal", "Disposal", "where produced water goes near here, and what bounds putting it there", (
+        ("produced_water_tests", "within 5 and 10 mi of the centroid, each completion's latest test of the 24 months to "
+         "the files' date",
+         ("data/water/well_tests.json.gz",),
+         "no oil or gas well test of the 24 months to the files' date within 10 mi"),
         ("disposal_wells", "within 5 mi of the centroid",
          ("data/water/disposal_wells.json", "data/water/uic_wells.json.gz", "data/water/uic_tests.json"),
          "no disposal well within 5 mi"),

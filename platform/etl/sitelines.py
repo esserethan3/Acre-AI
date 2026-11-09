@@ -95,6 +95,7 @@ import oilfieldsupply                                                     # noqa
 import oilfielddemand                                                     # noqa: E402
 import fracfocus                                                          # noqa: E402
 import drillingpermits                                                    # noqa: E402
+import welltests                                                          # noqa: E402
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
 import producedwater                                                      # noqa: E402
@@ -4036,6 +4037,24 @@ def brackish_band_line(r: dict) -> str | None:
     return brackishband.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 
+def produced_water_tests_line(r: dict) -> str | None:
+    """The water the oil and gas wells near the centroid reported on their
+    test days (welltests.py over data/water/well_tests.json.gz, read at render
+    time from location.lat, location.lon): within 5 and 10 mi, the
+    completions whose latest Form W-10 or G-10 of the 24 months to the files'
+    date reported production, the barrels of water a day they reported between
+    them (the oil wells' and gas wells' each), the median a well and the
+    largest, the water's share of the liquids, and the completions reported
+    shut in. From RRC's Oil Well Status and Gas Well Status files, each test
+    joined to its API number through the Full Wellbore file and placed at its
+    well. A test-day rate is one day's production as the operator reported it:
+    never an annual volume or water for sale, and an oil lease's only well or
+    a gas well at or under 100 MCF a day may file none. Silent where no
+    completion of the 24 months lies within 10 mi, or before the store is
+    built."""
+    return welltests.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def produced_water_chemistry_line(r: dict) -> str | None:
     """The chemistry of water produced with oil or gas near the centroid —
     the USGS National Produced Waters Geochemical Database v3.0
@@ -4613,6 +4632,7 @@ LINES = {
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
     "desal_plant": desal_plant_line,
+    "produced_water_tests": produced_water_tests_line,
     "produced_water_chemistry": produced_water_chemistry_line,
     "produced_water_permits": produced_water_permits_line,
     "seismicity": seismicity_line,

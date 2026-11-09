@@ -856,6 +856,21 @@ stores:
       The line counts its months back from the file's own date. No refresh
       workflow runs it, since no GitHub runner has been shown to reach that
       server.
+  well_tests.json.gz:
+    source: "Railroad Commission of Texas, the Oil Well Status (W-10) and Gas Well Status (G-10) files, EBCDIC, from RRC's download server, joined through the Full Wellbore file"
+    source_cadence: "monthly: 'Available by the 27th'"
+    basis: source states
+    basis_note: "RRC's Data Sets Available for Download page, read 2026-11-08: Oil Well Status (26 Month W-10) and Gas Well Status (26 Month G-10), 'Monthly', 'Available by the 27th'"
+    recheck_days: 40
+    builder: "python3 platform/bulk/build_well_tests.py --fetch"
+    note: >-
+      Built by hand from a Claude Code session, as the protection depths and
+      the drilling permits are: --fetch downloads wlf607.ebc.gz and gse10.ebc
+      through the public links on the Data Sets page, then reads the Full
+      Wellbore file that build_protection_depths.py --fetch downloads and layer
+      9 of the RRC GIS viewer (a few minutes). The files of 2026-10-24 were the
+      first read. No refresh workflow runs it, since no GitHub runner has been
+      shown to reach that server.
   texnet_injection.json.gz:
     source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
     source_cadence: "monthly: operators report each month's daily rows through the tool"

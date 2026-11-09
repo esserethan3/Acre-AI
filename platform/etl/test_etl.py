@@ -30716,6 +30716,231 @@ if os.path.exists(_pmtpath0):
           f"nothing issued after the file's date ({ {k: _pmtck.get(k) for k in ('permits_in_the_window', 'placed')} })")
 _pmtr.reload()
 
+# ---------------------------------------------------------------- produced water on test, RRC's W-10 and G-10 files (step 27)
+# build_well_tests.py reads the Oil Well Status file (OLA001: 110-byte EBCDIC records keyed by district, lease and well
+# number) and the Gas Well Status file (GSA018: 130-byte records keyed by the gas well's RRC identification number), joins
+# each completion's latest test to its API number through the Full Wellbore file's 02 and 21 segments, and places it as
+# protection depths are placed. Its fetch is the Full Wellbore's client, which holds an uncompressed file to its stated length.
+print("produced water on test (W-10 and G-10)")
+import build_well_tests as _wltb                                           # noqa: E402
+import welltests as _wltr                                                  # noqa: E402
+_wltd = _pdtf.mkdtemp()
+
+
+def _wltput(r, a, b, s):
+    r[a - 1:b] = list(s.ljust(b - a + 1)[: b - a + 1])
+
+
+def _wltw10(dist, lease, well, test, oil10, water, gas, tw="00", flag="S", eff="20260101"):
+    r = [" "] * 110
+    for a, b, s in ((1, 2, dist), (3, 7, f"{lease:05d}"), (8, 13, well.rjust(6)), (15, 20, "202601"), (21, 28, eff),
+                    (29, 29, flag), (30, 30, "P"), (31, 50, "OTHER METHOD TEXT"), (51, 58, test), (59, 64, f"{oil10:06d}"),
+                    (65, 68, f"{water:04d}"), (69, 75, f"{gas:07d}"), (76, 92, "0" * 17), (93, 94, tw), (95, 102, "20260105")):
+        _wltput(r, a, b, s)
+    return "".join(r)
+
+
+def _wltg10(rid, test, gas, cond10, water, shut=" ", eff="08012026"):
+    r = [" "] * 130
+    for a, b, s in ((1, 2, "GT"), (3, 4, "08"), (5, 10, f"{rid:06d}"), (12, 19, test), (21, 25, f"{gas:05d}"),
+                    (27, 32, f"{cond10:06d}"), (34, 38, f"{water:05d}"), (40, 53, "0" * 14), (55, 55, shut),
+                    (105, 110, "654321"), (123, 130, eff)):
+        _wltput(r, a, b, s)
+    return "".join(r)
+
+
+_wltw = [_wltw10("08", 12345, "1H", "20251229", 10130, 948, 2672, flag="I"),
+         _wltw10("08", 12345, "1H", "20250101", 9000, 100, 2000),                       # the same completion, earlier
+         _wltw10("8A", 22222, "3", "20251218", 75, 386, 1, tw="PR", flag="W"),          # PR: not a non-producing type
+         _wltw10("6E", 33333, "7", "20250600", 20, 9999, 0),                            # day 00, and water at 9,999
+         _wltw10("08", 44444, "2", "20250301", 0, 0, 0, tw="SH"),
+         _wltw10("08", 55555, "9", "20250815", 0, 500, 0, tw="WS"),                     # a water supply well
+         _wltw10("08", 66666, "1", "20240101", 500, 50, 10),                            # before the window
+         _wltw10("08", 77777, "1", "20251001", 500, 50, 10),                            # no key in the wellbore file
+         _wltw10("08", 88888, "1", "20251001", 500, 50, 10)]                            # a key under two API numbers
+_wltg = [_wltg10(298782, "04052026", 1144, 0, 0), _wltg10(298782, "04102025", 4537, 7690, 2428),
+         _wltg10(300001, "01152026", 0, 0, 0, shut="Y"), _wltg10(300002, "03012026", 500, 100, 5000)]
+_wltwb = [_wbrec("01", "13544077"), _wbrec("02", "O1012345" + "1H"), _wbrec("21", "O1012345" + "1H"),
+          _wbrec("01", "50101651"), _wbrec("21", "O1122222" + "3"),
+          _wbrec("01", "40100001"), _wbrec("02", "O0733333" + "7"),
+          _wbrec("01", "13500002"), _wbrec("02", "O1044444" + "2"), _wbrec("01", "13500003"), _wbrec("02", "O1055555" + "9"),
+          _wbrec("01", "13500004"), _wbrec("02", "O1066666" + "1"),
+          _wbrec("01", "13500005"), _wbrec("02", "O1088888" + "1"), _wbrec("01", "13500006"), _wbrec("21", "O1088888" + "1"),
+          _wbrec("01", "38941025"), _wbrec("21", "G298782"), _wbrec("01", "38900011"), _wbrec("02", "G300001"),
+          _wbrec("01", "38900012"), _wbrec("21", "G300002")]
+_wltfiles = {"wlf607.ebc.gz": _pdgz.compress("".join(_wltw).encode("cp037")), "gse10.ebc": "".join(_wltg).encode("cp037"),
+             "dbf900.txt": ("\n".join(r.rstrip() for r in _wltwb) + "\n").encode("latin-1")}
+for _wltn, _wltbody in _wltfiles.items():
+    with open(os.path.join(_wltd, _wltn), "wb") as fh:
+        fh.write(_wltbody)
+    with open(os.path.join(_wltd, _wltn + ".json"), "w", encoding="utf-8") as fh:
+        json.dump({"name": _wltn, "listed_modified": "2026-10-24T06:02:13", "downloaded": "2026-11-08T06:11:02Z"}, fh)
+_wltcas, _wltwbs = os.path.join(_wltd, "casing.json.gz"), os.path.join(_wltd, "wellbores.json.gz")
+with _pdgz.open(_wltcas, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"position_scale": 10 ** 8}, "api": [13544077], "lat": [3183000000], "lon": [-10392000000],
+               "surface_point": [1]}, fh)
+with _pdgz.open(_wltwbs, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"position_scale": 10 ** 8}, "api": [50101651, 40100001, 13500002, 13500003, 13500004, 38900011],
+               "lat": [3181000000, 3184000000, 3182000000, 3180000000, 3182000000, 3190000000],
+               "lon": [-10393000000, -10395000000, -10394000000, -10392000000, -10393000000, -10393000000]}, fh)
+_wltholes = ({"38941025": (31.835, -103.94)}, {"url": "layer 9 (a fixture)", "features": 1, "wells": 1})
+_wltcas0, _wltwbs0 = _bpd.CASING, _bpd.WELLBORES
+_bpd.CASING, _bpd.WELLBORES = _wltcas, _wltwbs
+try:
+    _wltf = _wltb.build(os.path.join(_wltd, "wlf607.ebc.gz"), os.path.join(_wltd, "gse10.ebc"),
+                        os.path.join(_wltd, "dbf900.txt"), surface_holes=_wltholes)
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _wltcas0, _wltwbs0
+_wltk, _wltm = _wltf["meta"]["counts"], _wltf["meta"]
+check(_wltk["w10_records"] == 9 and _wltk["g10_records"] == 4 and _wltk["w10_completions"] == 8
+      and _wltk["g10_completions"] == 3 and _wltk["w10_latest_test_before_the_window"] == 1
+      and _wltk["unjoined_key_not_in_the_wellbore_file"] == 1 and _wltk["unjoined_key_under_two_apis"] == 1
+      and _wltk["unplaced_no_position"] == 1 and _wltk["kept"] == 7 and _wltk["wellbore_keys_under_two_apis"] == 1
+      and _wltm["window"]["w10"] == {"from": "2024-10-24", "to": "2026-10-24"} and _wltm["as_of"] == "2026-10-24"
+      and _wltm["published"] == "2026-10-24" and _wltm["retrieved"] == "2026-11-08",
+      "each completion's latest test of the 24 months to its file's own date is kept, joined to its API number through the "
+      f"Full Wellbore file's 02 and 21 segments; a key the file lacks, or holds under two API numbers, is counted ({_wltk})")
+_wltrow = {a: i for i, a in enumerate(_wltf["api"])}
+check(_wltf["test"][_wltrow[13544077]] == 20251229 and _wltf["water"][_wltrow[13544077]] == 948
+      and _wltf["liquid"][_wltrow[13544077]] == 10130 and _wltf["state"][_wltrow[13544077]] == 0
+      and _wltf["state"][_wltrow[50101651]] == 0 and _wltf["test"][_wltrow[40100001]] == 20250601
+      and _wltk["w10_test_date_day_00_read_as_the_1st"] == 1 and _wltk["w10_water_at_its_largest_value"] == 1
+      and _wltf["state"][_wltrow[13500002]] == 1 and _wltf["state"][_wltrow[13500003]] == 2,
+      "  the latest of a completion's tests stands; a test of day 00 is read as its month's first; a well flagged shut in is "
+      "shut in, one of a type the manual lists as not producing (water supply) neither, and one of a code it does not list "
+      "(PR, on initial tests) producing")
+check(_wltf["kind"][_wltrow[38941025]] == 1 and _wltf["test"][_wltrow[38941025]] == 20260405
+      and _wltf["water"][_wltrow[38941025]] == 0 and _wltf["state"][_wltrow[38941025]] == 0
+      and _wltf["state"][_wltrow[38900011]] == 1 and 38900012 not in _wltrow
+      and _wltf["placed"][_wltrow[38941025]] == 1 and _wltf["placed"][_wltrow[13544077]] == 1
+      and _wltf["placed"][_wltrow[50101651]] == 0 and _wltf["lat"][_wltrow[38941025]] == 3183500000
+      and _wltm["position_scale"] == 10 ** 8,
+      "  a G-10 is keyed by its RRC identification number (MMDDCCYY dates); its shut-in flag is read; a well sits at layer 9's or "
+      "the casing store's surface hole, else its bottom spot, and one with neither is counted unplaced")
+_wltdump = json.dumps(_wltf)
+check(set(_wltf) == {"meta", "api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid"}
+      and not any(s in _wltdump for s in ("OTHER METHOD", "654321", "298782", "12345")) and "operator's number" in _wltm["not_read"]
+      and _wltm["files"]["w10"]["manual"]["sha256"].startswith("5cb30a2b") and _wltm["files"]["g10"]["manual"]["sha256"].startswith("f70913c8"),
+      "  nothing but the API number, position, kind, date, state, water and liquid is kept: no lease or well number, gas well "
+      "number, operator's number or free text")
+with open(os.path.join(_wltd, "short.ebc"), "wb") as fh:
+    fh.write(b"\x40" * 111)
+with open(os.path.join(_wltd, "garbled.ebc"), "wb") as fh:
+    fh.write(("ZZ" + "X" * 108).encode("cp037") * 5)
+_wltrefused = []
+for _wltn, _wltfn in (("short.ebc", _wltb.w10_tests), ("garbled.ebc", _wltb.w10_tests)):
+    try:
+        list(_wltfn(os.path.join(_wltd, _wltn), "2026-11-08", _wltb.Counter()))
+        _wltrefused.append("")
+    except SystemExit as _wlte:
+        _wltrefused.append(str(_wlte))
+with open(os.path.join(_wltd, "stale.ebc"), "wb") as fh:
+    fh.write(_wltfiles["gse10.ebc"])
+with open(os.path.join(_wltd, "stale.ebc.json"), "w", encoding="utf-8") as fh:
+    json.dump({"listed_modified": "2021-12-09T06:00:00", "downloaded": "2026-11-08T06:11:02Z"}, fh)
+try:
+    _wltb._file_meta(os.path.join(_wltd, "stale.ebc"), "g10")
+    _wltrefused.append("")
+except SystemExit as _wlte:
+    _wltrefused.append(str(_wlte))
+check("are not whole 110-byte records" in _wltrefused[0] and "do not read as OLA001 lays out a W-10" in _wltrefused[1]
+      and "may sit under another name" in _wltrefused[2] and all("nothing is written" in x for x in _wltrefused)
+      and _wltb.main(["--w10", os.path.join(_wltd, "absent.ebc"), "--g10", os.path.join(_wltd, "gse10.ebc")]) == 1,
+      "  a file that is not whole records, or does not read as its manual lays it out, is refused; so is one its page dates more "
+      "than two months before the download, the month's file then sitting under another name")
+# --fetch: each data set's link page lists the month's file beside a stale copy; the uncompressed G-10 is held to its stated length.
+_wltpages = {_wltb.FILES["w10"]["link"]: (("wlf607.ebc", "9/24/21 6:01:00 AM", "60.40 MB"),
+                                           ("wlf607.ebc.gz", "10/24/26 6:02:13 AM", "3.54 MB")),
+             _wltb.FILES["g10"]["link"]: (("gse10.ebc", "10/24/26 6:01:07 AM", "20.22 MB"),
+                                           ("gse10.ebc.gz", "12/9/21 6:00:12 AM", "3.01 MB"))}
+
+
+class _WltServer(_PdwServer):
+    def __init__(self, bodies, stated=True):
+        super().__init__(b"")
+        self.bodies, self.stated, self.link = bodies, stated, ""
+
+    def open(self, req, timeout=None):
+        self.calls.append((req.full_url, req.data))
+        if req.data is None:
+            self.link = req.full_url
+            rows = "".join(f'<tr><td role="gridcell" class="NameColumn"><a id="fileTable:{i}:j_id_2f" href="#" '
+                           f'class="ui-commandlink">{n}</a></td><td role="gridcell" class="ModifiedOnColumn">{d}</td>'
+                           f'<td role="gridcell" class="SizeColumn">{z}</td></tr>' for i, (n, d, z) in enumerate(_wltpages[self.link]))
+            return _PdwAnswer(('<form id="fileList" name="fileList" method="post" action="/webclient/godrive/PublicGoDrive.xhtml">'
+                               + rows + '<input type="hidden" name="javax.faces.ViewState" id="j_id__v_0:javax.faces.ViewState:1" '
+                               'value="WlT=" /></form>').encode("utf-8"), {})
+        name = "wlf607.ebc.gz" if self.link == _wltb.FILES["w10"]["link"] else "gse10.ebc"
+        body = self.bodies[name]
+        head = {"Content-Disposition": f'attachment;filename="{name}"'}
+        if self.stated or name.endswith(".gz"):
+            head["Content-Length"] = str(len(body))
+        return _PdwAnswer(body, head)
+
+
+_wltsrv = _WltServer(_wltfiles)
+_wltgot = _wltb.fetch(os.path.join(_wltd, "raw"), opener=_wltsrv)
+_wltno = ""
+try:
+    _wltb.fetch(os.path.join(_wltd, "raw2"), opener=_WltServer(_wltfiles, stated=False))
+except Exception as _wlte:                                             # noqa: BLE001
+    _wltno = f"{type(_wlte).__name__}: {_wlte}"
+check([os.path.basename(p) for p in _wltgot] == ["wlf607.ebc.gz", "gse10.ebc"]
+      and open(_wltgot[1], "rb").read() == _wltfiles["gse10.ebc"]
+      and json.load(open(_wltgot[1] + ".json", encoding="utf-8"))["listed_modified"] == "2026-10-24T06:01:07"
+      and _wltsrv.calls[0][0] == _wltb.FILES["w10"]["link"] and _wltsrv.calls[2][0] == _wltb.FILES["g10"]["link"]
+      and "cannot be held to its end" in _wltno and not os.path.exists(os.path.join(_wltd, "raw2", "gse10.ebc")),
+      "  --fetch takes each file by its own link through the Full Wellbore's client: the gzipped W-10 read to its end, the "
+      f"uncompressed G-10 held to its stated length and refused without one ({_wltno[:60]})")
+# The reader: the producing completions' water ring by ring, the oil wells' and gas wells' each, the median and the largest.
+_wltout = os.path.join(_wltd, "well_tests.json.gz")
+with _pdgz.open(_wltout, "wt", encoding="utf-8") as fh:
+    json.dump(_wltf, fh)
+_wltpath0 = _wltr.PATH
+_wltr.PATH = _wltout
+_wltr.reload()
+try:
+    _wlts = _wltr.summary(31.82, -103.93)
+    _wltl = _wltr.clause(31.82, -103.93) or ""
+    _wltline = _slg.LINES["produced_water_tests"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _wltfar = _slg.LINES["produced_water_tests"]({"location.lat": 29.76, "location.lon": -95.37})
+    _wltnone = _slg.LINES["produced_water_tests"]({})
+finally:
+    _wltr.PATH = _wltpath0
+    _wltr.reload()
+_wlt5, _wlt10 = _wlts["rings"][5.0], _wlts["rings"][10.0]
+check(_wlt5["producing"] == 4 and _wlt5["oil"] == 3 and _wlt5["gas"] == 1 and _wlt5["water"] == 11333
+      and _wlt5["water_gas"] == 0 and _wlt5["median"] == 667.0 and _wlt5["largest"] == 9999 and _wlt5["shut_in"] == 1
+      and _wlt5["at_ceiling"] == 1 and _wlt5["completions"] == 6 and _wlt10["shut_in"] == 2 and _wlt10["producing"] == 4
+      and _wlt10["tests"] == [20250301, 20260405],
+      f"  within 5 mi: four producing completions, 11,333 barrels a day between them, a median of 667; the water supply well "
+      f"counted in neither; a shut-in gas well 5.5 mi off in the 10 mi ring only ({_wlt5})")
+check(_wltl.startswith("produced water on test: the Railroad Commission's oil and gas well tests (its W-10 and G-10 files of "
+                       "2026-10-24, read 2026-11-08), each completion's latest of the 24 months — within 5 mi, 4 completions "
+                       "reported 11,333 barrels of water a day between them on their latest tests (3 oil wells, 11,333; 1 gas "
+                       "well, none), a median of 667 a well and the largest 9,999 (1 test at 9,999, the most a W-10 records, so "
+                       "at least that), 92 percent of the liquids they made; 1 more completion was reported shut in; within 10 "
+                       "mi, 4 completions reported 11,333 (")
+      and "; 2 more completions were reported shut in; the tests dated 2025-03 to 2026-04 — " in _wltl
+      and _wltl.endswith("not an annual volume and not water anyone sells, and an oil lease's only producing well or a gas "
+                         "well at or under 100 MCF a day may file no test")
+      and _wltline == _wltl and _wltfar is None and _wltnone is None and "owner" not in _wltl,
+      f"  the line says it ring by ring with what a test-day rate is not, and is silent far from any well ({_wltl[220:380]})")
+if os.path.exists(_wltpath0):
+    _wltcm, _wltcc = _wltr._load()
+    _wltck = _wltcm.get("counts") or {}
+    check(_wltcm.get("version") == "well-tests-1" and _wltcm.get("position_scale") == 10 ** 8
+          and _wltck.get("kept", 0) > 200_000 and len(_wltcc["water"]) == _wltck.get("kept") == len(_wltcc["test"])
+          and _wltck.get("placed_at_surface_hole", 0) + _wltck.get("placed_at_bottom_spot", 0) == _wltck.get("kept")
+          and _wltck.get("w10_records_not_as_ola001") == 0 and _wltck.get("g10_records_not_as_gsa018") == 0
+          and (_wltcm.get("surface_holes") or {}).get("features", 0) > 100_000
+          and int(_wltcc["test"].min()) >= int(min(w["from"] for k, w in _wltcm["window"].items() if k != "rule").replace("-", ""))
+          and int(_wltcc["test"].max()) <= int(_wltcm["as_of"].replace("-", "")) <= int(_wltcm["retrieved"].replace("-", ""))
+          and set(_wltcm.get("files") or {}) == {"w10", "g10"} and "operator's number" in (_wltcm.get("not_read") or ""),
+          f"  the committed store: every kept completion placed, every record read as its manual lays it out, every test in "
+          f"its window ({ {k: _wltck.get(k) for k in ('kept', 'w10_records', 'g10_records')} })")
+_wltr.reload()
+
 # ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)
 # platform/docs/oilfield-water-new-sources.md §8: the samples by formation within 10 mi, measured only from a sample's own
 # coordinate where it agrees with its county; one sample from one well on one date, never this parcel's produced water.

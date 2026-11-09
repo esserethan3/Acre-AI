@@ -282,8 +282,9 @@ def fetch(dest: str = RAW, opener=None, name: str = FILE, link: str = LINK, what
     dest, with a sidecar of what the page listed; returns its path.
 
     The link's page gives a session and the form's state; posting the file's row answers with a redirect to the file.
-    The body must be the file the row names, at its stated length, and its gzip stream must read to its end, or nothing
-    replaces the last download. Under the network rule: a reset or a short body is tried again, a 403 or 407 never."""
+    The body must be the file the row names, at its stated length, and a .gz file's gzip stream must read to its end (a
+    file of any other name must come with a stated length, the only end it can be held to), or nothing replaces the last
+    download. Under the network rule: a reset or a short body is tried again, a 403 or 407 never."""
     import http.cookiejar
     import urllib.parse
     import urllib.request
@@ -319,17 +320,21 @@ def fetch(dest: str = RAW, opener=None, name: str = FILE, link: str = LINK, what
                     n += len(chunk)
         if want is not None and n != int(want):
             raise ValueError(f"{name}: {n:,} of the {int(want):,} bytes stated")         # a cut body: tried again
-        return modified, size, n
+        return modified, size, n, want
 
     try:
-        modified, size, n = retry(once, f"{what} ({link})")
-        try:
-            with gzip.open(part, "rb") as fh:
-                while fh.read(1 << 24):
-                    pass
-        except (OSError, EOFError) as e:
-            raise RuntimeError(f"{name}: the download does not read to the end of its gzip stream ({e}); the last "
-                               "download is kept") from e
+        modified, size, n, want = retry(once, f"{what} ({link})")
+        if name.endswith(".gz"):
+            try:
+                with gzip.open(part, "rb") as fh:
+                    while fh.read(1 << 24):
+                        pass
+            except (OSError, EOFError) as e:
+                raise RuntimeError(f"{name}: the download does not read to the end of its gzip stream ({e}); the last "
+                                   "download is kept") from e
+        elif want is None:
+            raise RuntimeError(f"{name}: an uncompressed file with no stated length cannot be held to its end; the last "
+                               "download is kept")
     except BaseException:
         if os.path.exists(part):
             os.remove(part)

@@ -176,12 +176,12 @@ From RRC "Data Sets Available for Download":
 | Well Layers by County | shapefile · twice a week | surface well points |
 | Statewide API Data | ASCII / dBase · twice a week | API no., lease, completion date, plug date |
 | Drilling Permit Master and Trailer (with lat/long) | ASCII · nightly and month-end | permits since 1976, spud dates |
-| Drilling Permits Pending Approval (with lat/long) | ASCII · twice daily | forward activity |
+| Drilling Permits Pending Approval (with lat/long) | ASCII · twice daily | forward activity — on 2026-11-08 its link listed 46 files, dated 2020-08-30 to 2021-02-01 and none since, so it is not read |
 | Horizontal Drilling Permits | ASCII · monthly | horizontal activity |
 | Full Wellbore | ASCII / EBCDIC · weekly | completion, plugging and formation per API no. |
 | Completion Information in Data Format | ASCII · nightly | G-1, W-2 and related forms |
 | Production Data Query Dump | CSV · monthly | lease production since 1993 |
-| Oil and Gas Well Status (26-month W-10 / G-10) | EBCDIC · monthly | check whether tests carry water volumes |
+| Oil and Gas Well Status (26-month W-10 / G-10) | EBCDIC · monthly | test-day water by well: built 2026-11-08 as `data/water/well_tests.json.gz`, the `produced_water_tests` line |
 | UIC Database | ASCII / EBCDIC · monthly | see §1 |
 | RRC Oil / ICE (inspections and violations) | TXT · weekly | violation context |
 

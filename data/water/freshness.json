@@ -4,7 +4,7 @@
   "by_status":{
    "DERIVED":3,
    "DUE":2,
-   "FRESH":144,
+   "FRESH":145,
    "MISSING":1,
    "NO_DATE":3,
    "ONE_OFF":12,
@@ -12,9 +12,9 @@
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":199,
+  "files_the_declarations_name":200,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":178,
+  "stores":179,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -3688,6 +3688,29 @@
    "store":"wave_action.json.gz",
    "superseded_by":"",
    "version":""
+  },
+  {
+   "age_days":1,
+   "also_files":[],
+   "basis":"source states",
+   "basis_note":"RRC's Data Sets Available for Download page, read 2026-11-08: Oil Well Status (26 Month W-10) and Gas Well Status (26 Month G-10), 'Monthly', 'Available by the 27th'",
+   "builder":"python3 platform/bulk/build_well_tests.py --fetch",
+   "bytes":3823287,
+   "derived":false,
+   "failures":{},
+   "note":"Built by hand from a Claude Code session, as the protection depths and the drilling permits are: --fetch downloads wlf607.ebc.gz and gse10.ebc through the public links on the Data Sets page, then reads the Full Wellbore file that build_protection_depths.py --fetch downloads and layer 9 of the RRC GIS viewer (a few minutes). The files of 2026-10-24 were the first read. No refresh workflow runs it, since no GitHub runner has been shown to reach that server.",
+   "one_off":false,
+   "present":true,
+   "published":"2026-10-24",
+   "recheck_days":40,
+   "refreshed":"2026-11-09",
+   "retrieved":"2026-11-08",
+   "source":"Railroad Commission of Texas, the Oil Well Status (W-10) and Gas Well Status (G-10) files, EBCDIC, from RRC's download server, joined through the Full Wellbore file",
+   "source_cadence":"monthly: 'Available by the 27th'",
+   "status":"FRESH",
+   "store":"well_tests.json.gz",
+   "superseded_by":"",
+   "version":"well-tests-1"
   },
   {
    "age_days":8,

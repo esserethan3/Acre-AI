@@ -46,7 +46,7 @@
     frac_activity: 'Frac jobs (FracFocus)', drilling_permits: 'Drilling permits and spuds (RRC)', oilfield_demand: 'Oilfield demand (TWDB mining water)', disposal_wells: 'Disposal wells',
     daily_injection: 'Daily injection (TexNet)',
     swd_screen: 'Disposal-site screen (RRC Permian)', seismic_response_area: 'Seismic response area (RRC)', seismicity: 'Earthquakes',
-    oil_gas_wellbores: 'Oil and gas wellbores (RRC)', orphan_wells: 'Orphan wells (RRC list)', usable_water_bound: 'Usable-water bound (RRC casing)', produced_water_chemistry: 'Produced-water chemistry (USGS)',
+    oil_gas_wellbores: 'Oil and gas wellbores (RRC)', orphan_wells: 'Orphan wells (RRC list)', usable_water_bound: 'Usable-water bound (RRC casing)', produced_water_chemistry: 'Produced-water chemistry (USGS)', produced_water_tests: 'Produced water on test (RRC W-10/G-10)',
     produced_water_permits: 'Produced-water discharge applications (TCEQ)', oilfield_water_quality: 'Oilfield water quality',
     desal_plant: 'Desalination plant (TWDB)', commercial_waste_sites: 'Commercial waste sites (RRC)'};
   const lensRead = f => !f.read ? 'undated' : f.read === f.read_last ? `read ${f.read}` : `read ${f.read} to ${f.read_last}`;

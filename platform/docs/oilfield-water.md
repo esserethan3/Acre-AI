@@ -2492,6 +2492,21 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *Nothing is imported:* an invoice is not a record the request asked for. The request queue is regenerated from
     the logs: of the 33 frac-water and oil-set requests 13 are answered, and of the 36 register letters 8 are answered
     and four acknowledged.
+- *The check-in of 2026-11-08:* no office wrote after 17:48 UTC on 11-07, and nothing bounced; nothing was logged or
+  drafted.
+- *The check-in of 2026-11-09:* one office wrote after 17:48 UTC on 11-08, and nothing bounced. Nothing was sent; one
+  answer is drafted for Ethan.
+  - *How the mail was read:* every thread with mail on 11-08 or 11-09, the promotions and social tabs among them, by
+    its newest message, and the request's own thread in full; and the delivery notices since 11-08. The only other
+    office that wrote is a county clerk's, on the deed-records campaign, which this check-in does not cover.
+  - *Upper Trinity GCD* (`registers` n=70, now `clarification; clarification`): at 14:39 UTC on 11-09 the District's
+    office asked, in the request's own thread, whether the summary in its annual reports would do or the raw data was
+    wanted. An answer is drafted in that thread for Ethan: the annual reports' summary is fine for the reported
+    production, for the most recent five reporting years; for the permit register, the permit list itself as the
+    District's system keeps it, since the request needs each permit's use class, aquifer and permitted volume, which a
+    summary would not show.
+  - *Nothing is imported:* no file came. The request queue is regenerated from the logs: of the 33 frac-water and
+    oil-set requests 13 are answered, and of the 36 register letters 8 are answered and four acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2584,6 +2599,21 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   workflow's nightly run, due at 09:23, started at 15:45 (run 3289). `water_freshness.py --check --as-of 2026-11-14`
   finds nothing STALE: drought, the reservoirs and the two gauge-conditions stores fall due, and run 46's rebuild of
   them, in #43, goes into `main` with Tuesday's batch.
+- *2026-11-08:* GitHub ran both of 11-08's slots late, before the check-in looked (17:48 UTC): Sunday's 09:37 gwdb
+  slot at 16:16 (run 49, 6 h 39 min late), which opened #87, and the 11:17 earthquake slot at 17:05 (run 50, 5 h 48 min
+  late), which updated #8. So nothing was dispatched. The tests workflow's nightly run, due at 09:23, started at 16:05
+  (run 3322) and passed. `water_freshness.py --check --as-of 2026-11-15` finds nothing STALE. That check-in had nothing
+  to record; this entry is the next one's, from the runs as GitHub lists them.
+- *2026-11-09:* The 11:17 earthquake slot of 11-09 had no run when the check-in looked (17:48 UTC); the check-in
+  dispatched it on `main` as run 51 (id 42669572448), 17:57 to 18:00 on `4031894f`, which updated #8. No other slot
+  falls between 11:47 on 11-08 and 11:47 on 11-09: the 9th's 15:11 twdb slot is the next check-in's to look at. That
+  job reads TWDB's `www3.twdb.texas.gov`, whose certificate (issued 2026-10-13) has come without the intermediate that
+  links it to a trusted root since at least 11-08 (the runner parity run of 11-04 still passed), so on `main` it fails
+  until the fix of 2026-11-09 (`platform/bulk/tlsextra.py`) is merged there; a run that failed before then is
+  dispatched again. The tests workflow's nightly run, due at 09:23, had not
+  started by 18:50. `water_freshness.py --check --as-of 2026-11-16` finds drought and the reservoirs STALE on the record
+  as committed (retrieved 11-01): run 46's rebuild of them (11-06), in #43, goes into `main` with Tuesday's batch,
+  which leaves them due, not STALE, on 11-16, and Friday's 13:07 conditions slot (11-13) refreshes them again.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -4564,6 +4594,10 @@ The lens dates the row by both stores, and its disposal part no longer lists the
   District, for two hours of document retrieval: an acceptance is drafted in its thread, due by 2026-11-23, and the
   answer to its question of 11-06 is still a draft in the first thread. Hudspeth County UWCD No. 1's delivery failed
   for good on 11-07; the District's second address, from its own contact page, waits for his word. (Step 55, above.)
+- **For Ethan from the check-in of 2026-11-09:** Upper Trinity GCD's question, the annual reports' summary or the raw
+  data: an answer is drafted in its thread (the summary for production; the permit list itself for the register).
+  Colorado County GCD's $50.00 acceptance and the answer to its question of 11-06 are still drafts; the acceptance is
+  due by 2026-11-23. (Step 55, above.)
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the

@@ -1,9 +1,10 @@
 {
  "meta":{
-  "built":"2026-11-08",
+  "built":"2026-11-09",
   "by_status":{
    "DERIVED":3,
-   "FRESH":145,
+   "DUE":2,
+   "FRESH":143,
    "MISSING":1,
    "NO_DATE":3,
    "ONE_OFF":12,
@@ -39,6 +40,52 @@
    "store":"reclaimed_auth.json",
    "superseded_by":"",
    "version":""
+  },
+  {
+   "age_days":8,
+   "also_files":[],
+   "basis":"source states",
+   "basis_note":"the Drought Monitor publishes each Thursday",
+   "builder":"python3 platform/bulk/build_drought.py",
+   "bytes":807738,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":7,
+   "refreshed":"2026-11-01",
+   "retrieved":"2026-11-01",
+   "source":"U.S. Drought Monitor county statistics",
+   "source_cadence":"weekly",
+   "status":"DUE",
+   "store":"drought.json",
+   "superseded_by":"",
+   "version":"drought-1"
+  },
+  {
+   "age_days":8,
+   "also_files":[],
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_reservoirs.py",
+   "bytes":56768,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":7,
+   "refreshed":"2026-11-01",
+   "retrieved":"2026-11-01",
+   "source":"Water Data for Texas \u2014 recent reservoir conditions",
+   "source_cadence":"daily",
+   "status":"DUE",
+   "store":"reservoirs.json",
+   "superseded_by":"",
+   "version":"reservoirs-1"
   },
   {
    "age_days":null,
@@ -110,7 +157,7 @@
    "version":"pws-source-wells-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -133,7 +180,7 @@
    "version":"dfc-district-tracking-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -156,7 +203,7 @@
    "version":"district-agol-probe-1"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -179,7 +226,7 @@
    "version":"district-fee-docs-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -202,7 +249,7 @@
    "version":"district-permit-registers-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -225,7 +272,7 @@
    "version":"district-production-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -248,7 +295,7 @@
    "version":"district-water-levels-1"
   },
   {
-   "age_days":3,
+   "age_days":4,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -271,7 +318,7 @@
    "version":""
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -294,7 +341,7 @@
    "version":"outfalls-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -317,7 +364,7 @@
    "version":"production-report-docs-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -340,7 +387,7 @@
    "version":"pws-sources-1"
   },
   {
-   "age_days":8,
+   "age_days":9,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -363,7 +410,7 @@
    "version":"springs-2"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -386,7 +433,7 @@
    "version":"swqm-stations-1"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -409,7 +456,7 @@
    "version":"water-conservation-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date",
    "basis_note":"",
@@ -432,7 +479,7 @@
    "version":"bgpz-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -455,7 +502,7 @@
    "version":"bracs-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -478,7 +525,7 @@
    "version":"bracs-geology-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the service draws on TWDB's Desalination Plant Database, whose page (innovativewater/desal/maps.asp, read 2026-11-07) says it was built in 2005 and 'later updated in 2010, 2015, 2020, and 2024 by the TWDB staff'",
@@ -501,7 +548,7 @@
    "version":"desal-plants-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the service draws on TWDB's Desalination Plant Database, whose page (innovativewater/desal/maps.asp, read 2026-11-07) says it was built in 2005 and 'later updated in 2010, 2015, 2020, and 2024 by the TWDB staff'",
@@ -524,7 +571,7 @@
    "version":"desal-supply-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -547,7 +594,7 @@
    "version":"designstorm-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"RRC's Public GIS Viewer page (rrc.texas.gov/resource-center/research/gis-viewer/, read 2026-11-07) says the viewer 'is updated nightly'; these layers are the viewer's own map service (RRC_Public_Viewer_Srvs), which states no edit date",
@@ -570,7 +617,7 @@
    "version":"disposal-2"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -593,7 +640,7 @@
    "version":"district-aquifer-atlas-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -616,7 +663,7 @@
    "version":"district-drilling-permits-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -639,7 +686,7 @@
    "version":"district-fee-schedules-1"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"derived",
    "basis_note":"",
@@ -662,7 +709,7 @@
    "version":"district-fees-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -685,7 +732,7 @@
    "version":"district-mgmt-plans-2"
   },
   {
-   "age_days":10,
+   "age_days":11,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -708,7 +755,7 @@
    "version":"district-oilfield-passages-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -731,7 +778,7 @@
    "version":"district-orders-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -754,7 +801,7 @@
    "version":"district-plan-ocr-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -777,7 +824,7 @@
    "version":"district-production-units-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -800,7 +847,7 @@
    "version":"district-rainfall-2"
   },
   {
-   "age_days":39,
+   "age_days":40,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the records state no as-of date; the store records its retrieval date",
@@ -823,12 +870,12 @@
    "version":"district-registry-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/prepare_district_requests.py",
-   "bytes":116343,
+   "bytes":116358,
    "derived":false,
    "failures":{},
    "note":"One quote-first letter per authority under records_requests/water/districts/, with its readiness; nothing is sent by this project. Rebuilt whenever the locator or an acquisition changes what is already held.",
@@ -836,8 +883,8 @@
    "present":true,
    "published":"",
    "recheck_days":180,
-   "refreshed":"2026-11-07",
-   "retrieved":"2026-11-07",
+   "refreshed":"2026-11-09",
+   "retrieved":"2026-11-09",
    "source":"derived from the permit-register locator, the TWDB directory and the stores acquired since (production reports, water-level networks, subsidence-district well registers)",
    "source_cadence":"derived",
    "status":"FRESH",
@@ -846,7 +893,7 @@
    "version":"district-request-queue-1"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -869,7 +916,7 @@
    "version":"district-rule-docs-9"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -892,7 +939,7 @@
    "version":"district-rule-passages-4"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -915,7 +962,7 @@
    "version":"district-water-quality-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -938,7 +985,7 @@
    "version":"district-well-registers-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -961,30 +1008,7 @@
    "version":"dmr-flows-2"
   },
   {
-   "age_days":7,
-   "also_files":[],
-   "basis":"source states",
-   "basis_note":"the Drought Monitor publishes each Thursday",
-   "builder":"python3 platform/bulk/build_drought.py",
-   "bytes":807738,
-   "derived":false,
-   "failures":{},
-   "note":"",
-   "one_off":false,
-   "present":true,
-   "published":"",
-   "recheck_days":7,
-   "refreshed":"2026-11-01",
-   "retrieved":"2026-11-01",
-   "source":"U.S. Drought Monitor county statistics",
-   "source_cadence":"weekly",
-   "status":"FRESH",
-   "store":"drought.json",
-   "superseded_by":"",
-   "version":"drought-1"
-  },
-  {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1007,7 +1031,7 @@
    "version":"drought-history-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the export read on 2026-11-07 differs, by sha256, from the 2026-09-18 read: 1,999 permits against 1,988",
@@ -1030,7 +1054,7 @@
    "version":"eaa-permits-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the rules PDF read on 2026-11-07 is the 2026-09-18 file, by sha256; its cover states '(Effective Date: September 22, 2023)'",
@@ -1053,7 +1077,7 @@
    "version":"eaa-program-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1076,7 +1100,7 @@
    "version":"eaa-wells-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1099,7 +1123,7 @@
    "version":"eaa-withdrawals-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"observed",
    "basis_note":"same survey and the same report viewer as gw_pumpage; the two reconcile to the acre-foot",
@@ -1122,7 +1146,7 @@
    "version":"entity-pumpage-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1145,7 +1169,7 @@
    "version":"evaporation-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"read off OpenFEMA's DataSets record (lastDataSetRefresh), which the builder keeps as the store's source_as_of and the day the policies are in force on, on 2026-11-07",
@@ -1168,7 +1192,7 @@
    "version":""
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the service's two layers and the User Guide read on 2026-11-06",
@@ -1191,7 +1215,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"read off OpenFEMA's DataSets record (lastDataSetRefresh), which the builder keeps as the store's source_as_of, on 2026-11-07",
@@ -1214,7 +1238,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the two layers' counts, fields, units and vertical datums, read on 2026-11-07",
@@ -1237,7 +1261,7 @@
    "version":""
   },
   {
-   "age_days":3,
+   "age_days":4,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1260,7 +1284,7 @@
    "version":""
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the layer's name and description read on 2026-11-06",
@@ -1283,7 +1307,7 @@
    "version":""
   },
   {
-   "age_days":3,
+   "age_days":4,
    "also_files":[],
    "basis":"observed",
    "basis_note":"read off the workbook's Read Me sheet and the file's Last-Modified on 2026-11-05",
@@ -1306,7 +1330,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the two layers' counts, fields and values, and FEMA's October 2012 fact sheet on the Summary of Map Actions and Revalidation Letter, read on 2026-11-07",
@@ -1329,7 +1353,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the five layers' counts, fields and dates, read on 2026-11-07; Trinity's and Panola's pending maps take effect on 2027-01-22 and 2027-03-30, so a 60-day recheck reads each pending map before its date",
@@ -1352,7 +1376,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1375,7 +1399,7 @@
    "version":"floodstages-2"
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the service's county, city and fee layers and Exhibit D's Table 20 read on 2026-11-06",
@@ -1398,7 +1422,7 @@
    "version":""
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1421,7 +1445,7 @@
    "version":"flow-stats-2"
   },
   {
-   "age_days":10,
+   "age_days":11,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the data-download page, read 2026-10-29: 'This download will be updated 5 days a week with the latest disclosures submitted.'",
@@ -1444,7 +1468,7 @@
    "version":"fracfocus-tx-5"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1467,7 +1491,7 @@
    "version":"gam-county-properties-8"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1490,7 +1514,7 @@
    "version":"gam-grids-2"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1513,7 +1537,7 @@
    "version":"gam-models-1"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1536,7 +1560,7 @@
    "version":"gam-properties-5"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "also_files":[],
    "basis":"derived",
    "basis_note":"",
@@ -1559,7 +1583,7 @@
    "version":"water-gaps-2"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1582,7 +1606,7 @@
    "version":"gauge-conditions-2"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1605,7 +1629,7 @@
    "version":"gauge-conditions-2"
   },
   {
-   "age_days":8,
+   "age_days":9,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1628,7 +1652,7 @@
    "version":"gauges-2"
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[],
    "basis":"derived",
    "basis_note":"",
@@ -1651,7 +1675,7 @@
    "version":"gcd-counties-2"
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1674,7 +1698,7 @@
    "version":"gcd-directory-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1697,7 +1721,7 @@
    "version":"ghcn-precip-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1720,7 +1744,7 @@
    "version":"ghcn-precip-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1743,7 +1767,7 @@
    "version":"gwcontam-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's Groundwater Data and Well Reports page (groundwater/data/data-well-reports.asp, read 2026-11-07; the GWDB downloads moved there from gwdbrpt.asp): 'Complete database files and shapefiles are updated nightly.' Built from the Full GWDB Database Download gwdb/gwdb.meta.json declares; nightly at the source, the recheck is ours",
@@ -1766,7 +1790,7 @@
    "version":"gw-levels-county-1"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the report's year dropdown has gained one further reporting year per cycle; TWDB states the estimates are refreshed periodically without naming a month",
@@ -1798,7 +1822,7 @@
    "version":"gw-pumpage-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[
     "gwdb/wells.parquet",
     "gwdb/levels.parquet",
@@ -1828,7 +1852,7 @@
    "version":""
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's Groundwater Data and Well Reports page (groundwater/data/data-well-reports.asp, read 2026-11-07; the GWDB downloads moved there from gwdbrpt.asp): 'Complete database files and shapefiles are updated nightly.' Built from the Full GWDB Database Download gwdb/gwdb.meta.json declares; nightly at the source, the recheck is ours",
@@ -1851,7 +1875,7 @@
    "version":"gwdb-chemistry-2"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's Groundwater Data and Well Reports page (groundwater/data/data-well-reports.asp, read 2026-11-07; the GWDB downloads moved there from gwdbrpt.asp): 'Complete database files and shapefiles are updated nightly.' Built from the Full GWDB Database Download gwdb/gwdb.meta.json declares; nightly at the source, the recheck is ours",
@@ -1874,7 +1898,7 @@
    "version":"gwdb-construction-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's Groundwater Data and Well Reports page (groundwater/data/data-well-reports.asp, read 2026-11-07; the GWDB downloads moved there from gwdbrpt.asp): 'Complete database files and shapefiles are updated nightly.' Built from the Full GWDB Database Download gwdb/gwdb.meta.json declares; nightly at the source, the recheck is ours",
@@ -1897,7 +1921,7 @@
    "version":"gwdb-lithology-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's Groundwater Data and Well Reports page (groundwater/data/data-well-reports.asp, read 2026-11-07; the GWDB downloads moved there from gwdbrpt.asp): 'Complete database files and shapefiles are updated nightly.' Built from the Full GWDB Database Download gwdb/gwdb.meta.json declares; nightly at the source, the recheck is ours",
@@ -1920,7 +1944,7 @@
    "version":"gwdb-welltest-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"read off OpenFEMA's DataSets record (lastDataSetRefresh), which the builder keeps as the store's source_as_of, on 2026-11-07",
@@ -1943,7 +1967,7 @@
    "version":""
   },
   {
-   "age_days":54,
+   "age_days":55,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1966,7 +1990,7 @@
    "version":"impaired-1"
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the layer's count, fields and domains and Exhibit D's Table 14 read on 2026-11-06",
@@ -1989,7 +2013,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the Texas Open Data Portal's record for the dataset (hedz-nn4q, read 2026-11-07), under Publishing Information: 'Update Frequency: Daily'; its rows were last updated 2026-11-06",
@@ -2012,7 +2036,7 @@
    "version":"lpst-sites-2"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"A survey year is added once the water use survey for that year is finalised; the report currently reaches 2025, a year ahead of the categorical report.",
@@ -2035,7 +2059,7 @@
    "version":"municipal-intake-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"modeled",
    "basis_note":"",
@@ -2058,7 +2082,7 @@
    "version":"nclimdiv-county-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"modeled",
    "basis_note":"",
@@ -2081,7 +2105,7 @@
    "version":"nclimdiv-county-1"
   },
   {
-   "age_days":3,
+   "age_days":4,
    "also_files":[],
    "basis":"observed",
    "basis_note":"read off OpenFEMA's DataSets record (lastDataSetRefresh) and the rows' lastRefresh dates on 2026-11-05; standing changes when a community joins, is suspended or withdraws, or a new map takes effect",
@@ -2104,7 +2128,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"read off the rows' asOfDate and OpenFEMA's DataSets record (lastDataSetRefresh) on 2026-11-07",
@@ -2127,7 +2151,7 @@
    "version":""
   },
   {
-   "age_days":0,
+   "age_days":1,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the item page, read 2026-11-08, states the weekly check; the layer's editingInfo dates its data 2026-11-06",
@@ -2150,7 +2174,7 @@
    "version":""
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"source states",
    "basis_note":"ECHO's Data Downloads page (last updated 2026-09-16): \"The datasets below are updated weekly as part of the ECHO data refresh\"; the zip answered Last-Modified 2026-10-25 when checked on 2026-10-29",
@@ -2173,7 +2197,7 @@
    "version":"npdes-permits-1"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"source states",
    "basis_note":"ECHO's Data Downloads page (last updated 2026-09-16): \"The datasets below are updated weekly as part of the ECHO data refresh\"; the zip answered Last-Modified 2026-10-25 when checked on 2026-10-29",
@@ -2196,7 +2220,7 @@
    "version":"npdes-sics-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the layer's completion dates run to the month it was read; TWDB states no publication schedule for the service",
@@ -2219,7 +2243,7 @@
    "version":"oilfield-supply-wells-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the page, read 2026-10-30: 'Excel version of the entire list of orphan wells for the current month is available for download as a zip file'; it was last updated 2026-10-01 and linked orphanwells-09-26.zip, holding 'Orphan Well List August.xlsx'",
@@ -2242,7 +2266,7 @@
    "version":"orphan-2"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[
     "overlays/aquifer_exemptions.geojson"
    ],
@@ -2267,7 +2291,7 @@
    "version":""
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[
     "overlays/cbrs.geojson"
    ],
@@ -2292,7 +2316,7 @@
    "version":""
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[
     "overlays/gcd.geojson"
    ],
@@ -2317,7 +2341,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[
     "overlays/msd.geojson"
    ],
@@ -2342,7 +2366,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[
     "overlays/npl_sites.geojson"
    ],
@@ -2367,7 +2391,7 @@
    "version":""
   },
   {
-   "age_days":2,
+   "age_days":3,
    "also_files":[
     "overlays/sole_source_aquifers.geojson"
    ],
@@ -2392,7 +2416,7 @@
    "version":""
   },
   {
-   "age_days":0,
+   "age_days":1,
    "also_files":[
     "overlays/tmdl_watersheds.geojson"
    ],
@@ -2417,7 +2441,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[
     "overlays/water_districts.geojson"
    ],
@@ -2442,7 +2466,7 @@
    "version":""
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the database states no as-of date; the store records its retrieval date and the pending report's printed run date",
@@ -2465,7 +2489,7 @@
    "version":"plan-reviews-1"
   },
   {
-   "age_days":48,
+   "age_days":49,
    "also_files":[],
    "basis":"a normal period is fixed for a decade; the 2001\u20132030 normals are the next release and nothing between now and then changes these grids",
    "basis_note":"",
@@ -2488,7 +2512,7 @@
    "version":"prism-normals-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the release's own version history lists v2.0 (April 2014), v2.1 (October 2014), v2.2 (January 2016), v2.3 (January 2019) and v3.0 (revised December 27, 2023)",
@@ -2511,7 +2535,7 @@
    "version":"produced-water-chem-1"
   },
   {
-   "age_days":5,
+   "age_days":6,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the page printed Modified 2026-10-21 when read on 2026-10-29",
@@ -2534,7 +2558,7 @@
    "version":"produced-water-permits-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "also_files":[],
    "basis":"source states",
    "basis_note":"RRC's Data Sets Available for Download page, read 2026-10-30: Full Wellbore, 'Weekly Available by the Following Monday'",
@@ -2557,7 +2581,7 @@
    "version":"protection-depths-2"
   },
   {
-   "age_days":39,
+   "age_days":40,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -2580,7 +2604,7 @@
    "version":"provider-costs-2"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the Texas Open Data Portal's record for the dataset (auk8-env9, read 2026-11-07), under Publishing Information: 'Update Frequency: Monthly'; its rows were last updated 2026-11-05, after this store's 2026-09-17 read",
@@ -2603,7 +2627,7 @@
    "version":"puc-water-utilities-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"EPA refreshes the SDWIS federal reporting extract on a quarterly reporting cycle; the facility inventory changes as systems add and retire wells.",
@@ -2626,7 +2650,7 @@
    "version":"pws-facilities-1"
   },
   {
-   "age_days":60,
+   "age_days":61,
    "also_files":[
     "pws/pws.json",
     "pws/systems.json"
@@ -2652,7 +2676,7 @@
    "version":""
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"States report to SDWIS/FED quarterly; Envirofacts serves the current violations and ECHO rebuilds the archive from each quarterly snapshot.",
@@ -2675,7 +2699,7 @@
    "version":"pws-compliance-2"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"A survey year is added once the water use survey for that year is finalised; the report currently offers 2016 through 2024.",
@@ -2698,7 +2722,7 @@
    "version":"pws-connections-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"States report to SDWIS/FED quarterly and Envirofacts serves the current extract; each type-code prefix is its own counted query.",
@@ -2721,7 +2745,7 @@
    "version":"pws-enforcement-2"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"States report lead-and-copper results to SDWIS/FED quarterly; ECHO rebuilds the archive from each quarterly snapshot and carries Texas rounds back to 1992, where Envirofacts serves only those ending 2016 onward.",
@@ -2744,7 +2768,7 @@
    "version":"pws-lcr-2"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -2767,7 +2791,7 @@
    "version":"pws-restrictions-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"ECHO rebuilds the SDWA archive from each quarterly SDWIS/FED snapshot; the member's SUBMISSIONYEARQUARTER column names the snapshot it came from.",
@@ -2790,7 +2814,7 @@
    "version":"pws-site-visits-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the three layers read on 2026-11-07, counted by the date TCEQ gives for collecting each point (HORZ_DATE)",
@@ -2813,7 +2837,7 @@
    "version":""
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -2838,29 +2862,6 @@
   {
    "age_days":7,
    "also_files":[],
-   "basis":"source states",
-   "basis_note":"",
-   "builder":"python3 platform/bulk/build_reservoirs.py",
-   "bytes":56768,
-   "derived":false,
-   "failures":{},
-   "note":"",
-   "one_off":false,
-   "present":true,
-   "published":"",
-   "recheck_days":7,
-   "refreshed":"2026-11-01",
-   "retrieved":"2026-11-01",
-   "source":"Water Data for Texas \u2014 recent reservoir conditions",
-   "source_cadence":"daily",
-   "status":"FRESH",
-   "store":"reservoirs.json",
-   "superseded_by":"",
-   "version":"reservoirs-1"
-  },
-  {
-   "age_days":6,
-   "also_files":[],
    "basis":"observed",
    "basis_note":"read 2026-10-31: of the 1,218 wells wanted, layer 9 answered for 412 and layer 1 for 585, a bottom spot held placed 1, and RRC's map gave no position for 220",
    "builder":"python3 platform/bulk/build_rrc_api_locations.py",
@@ -2882,7 +2883,7 @@
    "version":"rrc-api-locations-2"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"source states",
    "basis_note":"RRC's Public GIS Viewer page (rrc.texas.gov/resource-center/research/gis-viewer/, read 2026-11-07) says the viewer 'is updated nightly'; the layer itself states no edit date, and RRC's own lists of commercial facility permits, two PDFs, were updated monthly when read in round 5 (2026-09-08)",
@@ -2905,7 +2906,7 @@
    "version":"rrc-waste-sites-2"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the portal recorded rows updated 2026-10-22 (bottom location) and in late October 2026 (plugging and casing) when read on 2026-10-29",
@@ -2928,7 +2929,7 @@
    "version":"rrc-wellbores-2"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[
     "sdr_tech/_cells.json"
    ],
@@ -2953,7 +2954,7 @@
    "version":"sdr-tech-1"
   },
   {
-   "age_days":5,
+   "age_days":6,
    "also_files":[],
    "basis":"source states",
    "basis_note":"ComCat is the USGS real-time and reviewed earthquake catalogue; an event's status moves from automatic to reviewed",
@@ -2976,7 +2977,7 @@
    "version":"seismicity-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"NRCS's Web Soil Survey page (read 2026-11-07): 'The Annual Soils Refresh updates soil survey data and interpretations once a year.' Soil Data Access's sacatalog dates all 232 Texas survey areas' current versions between 2026-09-03 and 2026-09-10, before this store's 2026-09-18 read",
@@ -2999,7 +3000,7 @@
    "version":"soil-water-1"
   },
   {
-   "age_days":8,
+   "age_days":9,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3022,7 +3023,7 @@
    "version":"spring-flow-2"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"incident start date",
    "basis_note":"",
@@ -3045,7 +3046,7 @@
    "version":"sso-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the archive's size and Last-Modified, and each GeoTIFF's CRC-32, grid and classes, read on 2026-11-07",
@@ -3068,7 +3069,7 @@
    "version":""
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3091,7 +3092,7 @@
    "version":"subsidence-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3114,7 +3115,7 @@
    "version":"subsidence-wells-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the portal recorded rows updated 2026-10-20 for RRC-Wellbore Casing when read on 2026-10-29, and the GIS layer held 172,223 surface locations",
@@ -3137,7 +3138,7 @@
    "version":"surface-casing-2"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3160,7 +3161,7 @@
    "version":"swp-workbook-2"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's Total Estimated Recoverable Storage page (groundwater/management_areas/TERS.asp, read 2026-11-07): its table of reports runs from GMA 16's of 3/28/2013 to Aquifer Assessment 16-01 of 12/9/2016",
@@ -3183,7 +3184,7 @@
    "version":"ters-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"read 2026-10-29, the wells' last daily rows ran to 2026-09-30 and the rows carry the date each was added",
@@ -3206,7 +3207,7 @@
    "version":"texnet-injection-3"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the three products' fields, units and datums, read on 2026-11-07",
@@ -3229,7 +3230,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the basic data files page, read 2026-11-07: 'Includes reporting forms processed as of: November 5, 2025'; EPA's factors guide: 'By July 1 each year, a facility meeting the three TRI reporting criteria must submit a TRI reporting form'",
@@ -3252,7 +3253,7 @@
    "version":""
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3275,7 +3276,7 @@
    "version":"twdb-recorder-wells-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the portal recorded rows updated 2026-10-20 (bottom-hole pressure) and 2026-10-01 (step-rate) when read on 2026-10-29",
@@ -3298,7 +3299,7 @@
    "version":"uic-tests-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the portal recorded rows updated 2026-10-27 (well location) and 2026-10-20 (H-10) when read on 2026-10-29",
@@ -3321,7 +3322,7 @@
    "version":"uic-wells-2"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the file's four layers, Water Code \u00a7\u00a7 16.051, 16.143 and 16.144, the enrolled bills and the 2022 and 2027 plans read on 2026-11-07",
@@ -3344,7 +3345,7 @@
    "version":""
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3367,7 +3368,7 @@
    "version":"usgs-aquifer-codes-1"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3390,7 +3391,7 @@
    "version":"usgs-doy-stats-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3413,7 +3414,7 @@
    "version":"usgs-gwlevels-1"
   },
   {
-   "age_days":47,
+   "age_days":48,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3436,7 +3437,7 @@
    "version":"usgs-spring-measurements-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3459,7 +3460,7 @@
    "version":"wam-1"
   },
   {
-   "age_days":6,
+   "age_days":7,
    "also_files":[],
    "basis":"a district's answer to a records request, received 2026-11-02; a later year comes only by asking again",
    "basis_note":"",
@@ -3482,7 +3483,7 @@
    "version":"district-producer-sheets-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the layer held 2,809 features on 2026-09-17 and 2,838 on 2026-11-07: 30 district ids new, 1 gone and 63 changed between the two reads; the map service, its layer and TCEQ's ArcGIS Online item state no schedule. Each district's activity status, read the same day from TCEQ's Texas Water Districts dataset on the Texas Open Data Portal and the Water Districts Database's own list, is refreshed with it",
@@ -3505,7 +3506,7 @@
    "version":"water-districts-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3528,7 +3529,7 @@
    "version":"water-loss-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"TCEQ's Water Rights and Water Use Data page states no schedule. Both workbooks were last modified on 2026-09-14 when first read on 2026-09-15, and on 2026-11-02 when read again on 2026-11-07, which moved 78 expired or cancelled contracts and temporary permits to the inactive workbook",
@@ -3551,7 +3552,7 @@
    "version":"wr-1"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TCEQ publishes the self-reported returns in three workbooks ending in 2014 and nothing later in bulk; the files have not changed since the page was captured by the state's own archive in March 2025.",
@@ -3574,7 +3575,7 @@
    "version":"wr-use-1"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3597,7 +3598,7 @@
    "version":"water-use-1"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3620,7 +3621,7 @@
    "version":"water-use-sources-1"
   },
   {
-   "age_days":52,
+   "age_days":53,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TCEQ's ArcGIS Online item for the Watershed Protection Plans map service (591e911323db4a58974dca9ef8231d33, read 2026-11-07): 'The Nonpoint Source Program updates layer quarterly (4x per year).'",
@@ -3643,7 +3644,7 @@
    "version":"watershed-plans-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the layer's count and fields, and the zones' fields on the 11 maps that draw a line, read on 2026-11-07",
@@ -3666,7 +3667,7 @@
    "version":""
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[
     "wells/wells.json"
    ],
@@ -3691,7 +3692,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the Texas Open Data Portal's record for the dataset (6pm5-am5m, read 2026-11-07), under Publishing Information: 'Update Frequency: Daily'; its rows were last updated 2026-11-07, the day this store was read",
@@ -3714,7 +3715,7 @@
    "version":"wq-general-permits-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the Texas Open Data Portal's record for the dataset (7fq8-wig2, read 2026-11-07), under Publishing Information: 'Update Frequency: Daily'; its rows were last updated 2026-11-07, the day this store was read",
@@ -3737,7 +3738,7 @@
    "version":"wq-permits-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3760,7 +3761,7 @@
    "version":"wqp-results-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3783,7 +3784,7 @@
    "version":"wqp-stations-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3806,7 +3807,7 @@
    "version":"dfc-2021-2"
   },
   {
-   "age_days":51,
+   "age_days":52,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3829,7 +3830,7 @@
    "version":"dfc-county-conditions-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3852,7 +3853,7 @@
    "version":"dfc-reports-1"
   },
   {
-   "age_days":3,
+   "age_days":4,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's flood planning data page calls it the comprehensive list of FMEs, FMPs and FMSs from the 1st planning cycle, 2020 - 2023",
@@ -3875,7 +3876,7 @@
    "version":""
   },
   {
-   "age_days":54,
+   "age_days":55,
    "also_files":[
     "mag/mag_2021.csv"
    ],
@@ -3900,7 +3901,7 @@
    "version":"mag-1"
   },
   {
-   "age_days":8,
+   "age_days":9,
    "also_files":[
     "overlays/eagleford_aus.geojson"
    ],
@@ -3925,7 +3926,7 @@
    "version":"eagleford-aus-1"
   },
   {
-   "age_days":8,
+   "age_days":9,
    "also_files":[
     "overlays/permian_aus.geojson"
    ],
@@ -3950,7 +3951,7 @@
    "version":"permian-aus-2"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3973,7 +3974,7 @@
    "version":"swp-workbook-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -3996,7 +3997,7 @@
    "version":"ucmr-1"
   },
   {
-   "age_days":7,
+   "age_days":8,
    "also_files":[],
    "basis":"observed",
    "basis_note":"built once while the service still answers; build_usgs_statistics_periods.py refuses a flow_stats.json the service did not build",
@@ -4042,7 +4043,7 @@
    "version":"usgs-waterservices-p90-1"
   },
   {
-   "age_days":53,
+   "age_days":54,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -4065,7 +4066,7 @@
    "version":"water-plan-2022-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "also_files":[],
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
@@ -4088,7 +4089,7 @@
    "version":"county-coverage-1"
   },
   {
-   "age_days":39,
+   "age_days":40,
    "also_files":[],
    "basis":"not a source \u2014 rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response",
    "basis_note":"",

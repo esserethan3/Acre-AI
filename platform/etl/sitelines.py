@@ -977,6 +977,14 @@ def floodzones_line(r: dict) -> str | None:
     extra = " · ".join(x for x in (nfip_clause(r), nfip_policies_clause(r), disasters_clause(r)) if x)
     if r.get("parcel.flood_zones_checked") is None:
         return extra or None
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if (lat is not None and lon is not None and flood_map_status.meta()
+            and not flood_map_status.effective_at(lat, lon, r.get("parcel.county"))):
+        # Stamped by the pass that read a neighbouring county's panel rectangle
+        # as this county's map (fixed 2026-11-08, terrain_bulk.pull_mapped_area):
+        # no panel of the county's own maps holds the centroid, so the zones
+        # were never measured, and the flood map status line says why.
+        return extra or None
     fw = _num(r.get("parcel.floodway_fraction")) or 0.0
     f5 = _num(r.get("parcel.flood_500yr_fraction")) or 0.0
     ve = _num(r.get("parcel.flood_ve_fraction")) or 0.0

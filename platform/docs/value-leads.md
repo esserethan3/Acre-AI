@@ -460,11 +460,16 @@ Two signals ride along regardless of verdict:
   ordering.
 - **Flood** — `bulk/terrain_bulk.py --flood --leads` measures each lead's
   share inside a FEMA Special Flood Hazard Area, and the 60% terminal gate
-  then blocks on it: 965 leads statewide. Crucially it also pulls FEMA's
-  **FIRM panels**, because "no SFHA polygon here" and "FEMA never mapped
-  here" are different facts. Outside a panel the measurement is left absent
+  then blocks on it: 965 leads statewide. Crucially it also pulls where
+  FEMA's map has zones, because "no SFHA polygon here" and "FEMA never mapped
+  here" are different facts. Outside the map the measurement is left absent
   and the gate reports UNKNOWN — 528 leads in Real, Gillespie and Blanco,
   which would otherwise have been cleared as dry on a zero nobody measured.
+  Until 2026-11-08 the pass read the map's extent from the **FIRM panels**,
+  whose rectangles reach across county lines, and it still stamped 359 of
+  the 757 large tracts in those three counties at 0.0, on ground FEMA never
+  mapped. It now reads the extent from the zones themselves
+  (`water-evidence.md`, "FEMA's mapped area").
 
 ## The live refinement (`bulk/refine_cad.py`)
 

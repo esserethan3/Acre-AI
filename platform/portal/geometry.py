@@ -114,7 +114,9 @@ def _acres(geom) -> float:
 
 def flood_polys(bb: tuple) -> list[tuple[str, list]] | None:
     """NFHL flood-hazard polygons in the box as (kind, rings): "floodway",
-    "sfha" (the 1% zone outside the floodway), "x500" (the 0.2% zone).
+    "sfha" (the 1% zone outside the floodway), "x500" (the 0.2% zone), and
+    every zone polygon again as "mapped", Zone X included: FEMA's mapped area
+    is tiled by its zones, so ground under none of them was never mapped.
     None when FEMA is out of reach — the caller says so, never 'no flood'."""
     from landingest import _http_get_json, FemaNfhlConnector
     xmin, ymin, xmax, ymax = bb
@@ -134,6 +136,7 @@ def flood_polys(bb: tuple) -> list[tuple[str, list]] | None:
             if not rings or oid in seen:
                 continue
             seen.add(oid)
+            out.append(("mapped", rings))
             sub = str(a.get("ZONE_SUBTY") or "").upper(); zone = str(a.get("FLD_ZONE") or "").upper()
             if "FLOODWAY" in sub:
                 out.append(("floodway", rings))
@@ -398,18 +401,28 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
     if flood is None:
         out["unmeasured"].append("flood (FEMA's NFHL service did not answer)")
     else:
-        parts = {"floodway": [], "sfha": [], "x500": []}
+        parts = {"floodway": [], "sfha": [], "x500": [], "mapped": []}
         for kind, rr in flood:
             g = polygon(rr)
             if g is not None:
                 parts[kind].append(_apply(g, fwd))
+        # Where no zone polygon lies, FEMA never mapped the ground: that part
+        # is unmeasured, not dry, and the tract's facts say so.
+        mapped_a = unary_union(parts["mapped"]).intersection(parcel).area if parts["mapped"] else 0.0
+        share = min(1.0, mapped_a / parcel.area) if parcel.area else 0.0
+        out["flood_mapped_share"] = round(share, 3)
+        if share < 0.005:
+            out["unmeasured"].append("flood (FEMA has no digital flood map here: the tract was never mapped, not measured dry)")
+        elif share < 0.995:
+            out["unmeasured"].append(f"flood (FEMA has no digital flood map over {100 * (1 - share):.0f}% of the tract: "
+                                     "that part was never mapped, not measured dry)")
         fwy = unary_union(parts["floodway"]) if parts["floodway"] else None
         sfha = unary_union(parts["sfha"] + parts["floodway"]) if (parts["sfha"] or parts["floodway"]) else None
         x500 = unary_union(parts["x500"]) if parts["x500"] else None
         take("floodway", "Regulatory floodway", fwy, "FEMA NFHL — no fill, no structures (44 CFR 60.3(d))")
         take("sfha", "1% annual chance floodplain (SFHA)", sfha, "FEMA NFHL zones A/AE/AO/AH/V — fill needs a permit and a no-rise; insurance")
         take("x500", "0.2% annual chance zone", x500, "FEMA NFHL shaded X — freeboard and lender insurance, not a ban", exclude=False)
-        out["flood_panels"] = len(flood)
+        out["flood_panels"] = sum(1 for kind, _ in flood if kind != "mapped")
     # wetlands
     if wetlands is None:
         out["unmeasured"].append("wetlands (the USFWS inventory is not on this host)")
@@ -690,12 +703,15 @@ def measure(county: str, apn: str, rec: dict | None = None, root: str | None = N
 
 
 HOST_ABSENT = ("not on this host", "no grid cache", "no road cache")
+# A layer its source never drew here: asking again the same day finds the same gap.
+SOURCE_ABSENT = ("no digital flood map",)
 
 
 def host_absent_only(g: dict) -> bool:
-    """True when every unmeasured layer is one this host does not hold (pure)."""
+    """True when every unmeasured layer is one this host does not hold, or one
+    its source never mapped here (pure)."""
     u = g.get("unmeasured") or []
-    return bool(u) and all(any(k in x for k in HOST_ABSENT) for x in u)
+    return bool(u) and all(any(k in x for k in HOST_ABSENT + SOURCE_ABSENT) for x in u)
 
 
 # --------------------------------------------------------------------- words --

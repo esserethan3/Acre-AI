@@ -44,6 +44,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landingest import (_http_get_json, _inside_any, _points_in_parcel,     # noqa: E402
                         _ring_area_m2, FemaNfhlConnector, UsgsSlopeConnector)
+from arcgis_pull import query as arcgis_query                             # noqa: E402  (the network rule)
+from netrule import Refused                                               # noqa: E402
 
 PAGE = 1000
 SLOPE_BATCH_POINTS = 150          # measured ceiling; 200+ is rejected outright
@@ -101,35 +103,70 @@ def pull_sfha(bbox: tuple, verbose: bool = True) -> list:
     return polys
 
 
-def pull_panels(bbox: tuple) -> list:
-    """Every FIRM panel polygon in the box — i.e. WHERE FEMA HAS MAPPED.
+def pull_mapped_area(bbox: tuple) -> list:
+    """Every NFHL flood hazard zone polygon in the box, of any zone, Zone X
+    included, as ring lists: WHERE FEMA'S DIGITAL MAP HAS ZONES. A mapped area
+    is tiled by zone polygons, so a point inside none of them was never mapped.
 
     Without this, "no SFHA polygon here" and "FEMA never mapped here" are the
     same answer, and the second one silently becomes sfha_fraction = 0.0: a
     measurement we did not make, feeding a gate that then passes. Measured on
     real counties: only 250 of Real's 473 leads and 67 of Gillespie's 240 sit
-    inside any panel, against 473 of 473 in Llano. Recording those as dry would
-    have cleared ~400 leads on evidence that does not exist.
+    inside any panel, against 473 of 473 in Llano.
+
+    THE FIRM PANELS ARE NOT THE MAPPED AREA, though this pass read them as
+    that until 2026-11-08. FEMA lays its panels on one statewide grid of
+    rectangles, so a neighbouring county's panel reaches over the county line
+    into ground FEMA never mapped. Gillespie, Blanco and Real have no digital
+    map, yet the panel rule took 364 of their 757 large tracts in cad_local
+    as mapped. FEMA's zones hold 2 of those centroids, both across the line
+    in Hays and Kendall, and a third lies 1 m from the edge of Kendall's map.
+    The other 361 were never mapped, and the flood pass stamped 359 of them
+    dry, at 0.0; of 40 of them queried at FEMA one by one, not one had a
+    zone. On a 500 m grid, 11.4% of the land of the 111 counties with no
+    digital map lies inside some panel and outside FEMA's availability
+    layer: 67% of Blanco, 53% of Gillespie, 35% of Real. That layer is no
+    substitute for the zones: its polygon for Live Oak County's community
+    map (481179) leaves out ground where that map's zones lie.
+
+    Pulled at pull_sfha's generalisation (about 5 m). Paged by OBJECTID, and
+    a partial pull is refused, as pull_sfha refuses one. Read under the
+    network rule (arcgis_pull.query): a 403 or 407 stops the pass at once and
+    is never retried.
     """
     xmin, ymin, xmax, ymax = bbox
-    polys, offset = [], 0
+    polys, offset, seen = [], 0, set()
     while True:
-        d = _http_get_json(FemaNfhlConnector.QUERY.replace("/28/query", "/3/query"), {
-            "geometry": f"{xmin},{ymin},{xmax},{ymax}",
-            "geometryType": "esriGeometryEnvelope", "inSR": "4326",
-            "spatialRel": "esriSpatialRelIntersects", "where": "1=1",
-            "outFields": "OBJECTID", "orderByFields": "OBJECTID",
-            "returnGeometry": "true", "outSR": "4326",
-            "maxAllowableOffset": "0.0005", "geometryPrecision": "5", "f": "json",
-            "resultOffset": offset, "resultRecordCount": PAGE}, timeout=90, retries=6)
-        feats = (d or {}).get("features")
-        if feats is None:
-            raise SystemExit(f"FEMA FIRM panels unreachable at offset {offset} — "
+        try:
+            d = arcgis_query(FemaNfhlConnector.source, {
+                "geometry": f"{xmin},{ymin},{xmax},{ymax}",
+                "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+                "spatialRel": "esriSpatialRelIntersects", "where": "1=1",
+                "outFields": "OBJECTID", "orderByFields": "OBJECTID",
+                "returnGeometry": "true", "outSR": "4326",
+                # pull_sfha's own generalisation: a coarser one moves the map's
+                # edge by as much.
+                "maxAllowableOffset": "0.00005", "geometryPrecision": "6", "f": "json",
+                "resultOffset": offset, "resultRecordCount": PAGE}, timeout=180)
+        except Refused as e:
+            raise SystemExit(f"FAILED: FEMA NFHL zones refused at offset {offset}: {e}")
+        except RuntimeError as e:
+            raise SystemExit(f"FEMA NFHL zones unreachable at offset {offset} ({e}) — "
                              "aborting rather than guessing at map coverage")
-        polys += [f["geometry"]["rings"] for f in feats if f.get("geometry")]
+        feats = d.get("features")
+        if feats is None:
+            raise SystemExit(f"FEMA NFHL zones unreachable at offset {offset} — "
+                             "aborting rather than guessing at map coverage")
+        for f in feats:
+            oid = (f.get("attributes") or {}).get("OBJECTID")
+            rings = (f.get("geometry") or {}).get("rings")
+            if rings and oid not in seen:
+                seen.add(oid)
+                polys.append(rings)
         if len(feats) < PAGE:
             return polys
         offset += PAGE
+        time.sleep(0.2)
 
 
 def _valid(g):
@@ -257,7 +294,7 @@ class FloodIndex:
         return _inside_any(lon, lat, self.polys)
 
     def covers(self, lon: float, lat: float) -> bool:
-        """Is this point inside any indexed polygon? Used for FIRM coverage."""
+        """Is this point inside any indexed polygon?"""
         return bool(self.inside_many([lon], [lat])[0])
 
     @staticmethod
@@ -320,6 +357,36 @@ class FloodIndex:
             return None
         mask = self.inside_many([p[0] for p in pts], [p[1] for p in pts])
         return round(int(mask.sum()) / len(pts), 3)
+
+
+class MappedArea:
+    """Is a point inside FEMA's digital flood map? The union of the zone
+    polygons pull_mapped_area returns, grown by GROW (about 5 m, the pull's
+    generalisation) so a point in a sliver that generalising opens between two
+    neighbouring zones still counts, and prepared for one vectorised
+    contains_xy call. Both are kept small because both move the map's outer
+    edge outward, and a parcel just over that edge must stay unknown. A
+    centroid in a wider sliver reads as unmapped and stays unknown too, the
+    safe way round."""
+    GROW = 0.00005
+
+    def __init__(self, polys: list):
+        fi = FloodIndex(polys)
+        self.np, self.shapely = fi.np, fi.shapely
+        self.zones = len(fi.geoms)
+        self.union = None
+        if fi.union is not None:
+            g = fi.union.buffer(self.GROW, quad_segs=2)
+            self.shapely.prepare(g)
+            self.union = g
+
+    def inside_many(self, xs, ys):
+        """Boolean array: is each (x, y) inside FEMA's mapped area."""
+        np = self.np
+        xs = np.asarray(xs, dtype=float); ys = np.asarray(ys, dtype=float)
+        if self.union is None or not len(xs):
+            return np.zeros(len(xs), dtype=bool)
+        return self.shapely.contains_xy(self.union, xs, ys)
 
 
 def points_in_parcel_fast(rings: list, ladder=(9, 17, 33), want: int = 12) -> list:
@@ -623,16 +690,18 @@ def main():
             with open(cache, "w") as fh:
                 json.dump(polys, fh)
         idx = FloodIndex(polys)
-        pcache = os.path.join(os.path.dirname(cad), f".firm_{args.county}.json")
-        if os.path.exists(pcache):
-            with open(pcache) as fh:
-                panels = json.load(fh)
+        # FEMA's mapped area is its zone polygons, never the panel rectangles
+        # (pull_mapped_area). The old rule's panel caches are not read.
+        mcache = os.path.join(os.path.dirname(cad), f".mapped_{args.county}.json")
+        if os.path.exists(mcache):
+            with open(mcache) as fh:
+                zones = json.load(fh)
         else:
-            panels = pull_panels(county_bbox(data))
-            with open(pcache, "w") as fh:
-                json.dump(panels, fh)
-        pidx = FloodIndex(panels)
-        print(f"FIRM panels (mapped area): {len(panels):,}")
+            zones = pull_mapped_area(county_bbox(data))
+            with open(mcache, "w") as fh:
+                json.dump(zones, fh)
+        pidx = MappedArea(zones)
+        print(f"FEMA zone polygons (the mapped area): {len(zones):,}")
         # Same scope rule as slope: a full county is ~20 minutes of pure
         # point-in-polygon and the product only shows the leads.
         scope = data
@@ -646,7 +715,7 @@ def main():
             scope = {a: data[a] for a in lead_apns if a in data}
             print(f"leads: {len(scope):,} of {parcels:,} parcels")
         vals, clipped, unmapped = [], 0, 0
-        # FIRM coverage for every parcel in one vectorised query, not one
+        # Map coverage for every parcel in one vectorised query, not one
         # point-in-polygon call per parcel.
         recs = [rec for rec in scope.values()
                 if isinstance(rec, dict) and rec.get("location.lon") is not None]
@@ -654,7 +723,7 @@ def main():
                                    [r["location.lat"] for r in recs])
         mapped = []
         for rec, cov in zip(recs, covered):
-            # Outside every FIRM panel there is no measurement to make. Leave
+            # Outside FEMA's zones there is no measurement to make. Leave
             # the field ABSENT so the gate reports UNKNOWN rather than passing
             # on a zero nobody measured.
             if not cov:

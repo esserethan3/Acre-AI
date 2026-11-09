@@ -3259,6 +3259,84 @@ check(_got["parcel.sfha_fraction"].value > 0.9 and 0.3 < _got["parcel.floodway_f
 check("parcel.floodway_fraction" in _li.FemaNfhlConnector.fills and _li._check("parcel.floodway_fraction"),
       "the connector declares the fill and the field is an ingest target")
 
+# FEMA's mapped area is its zone polygons, not its panel rectangles (2026-11-08). FEMA lays its panels on one
+# statewide grid, so a neighbouring county's panel reaches over the line into ground it never mapped; the flood pass
+# read that ground as mapped and stamped it dry. A point in a sliver between two zones is mapped; a point no zone
+# reaches is not; the connector measures nothing where no zone lies; and the flood zones line says nothing of zones
+# where no panel of the county's own maps holds the centroid.
+print("flood: unmapped is not dry")
+_tbm = _mod("terrain_bulk")
+_fzm = _mod("floodzones_bulk")
+_ma = _tbm.MappedArea([_sq(-98.02, 30.00, -98.00, 30.02), _sq(-97.99998, 30.00, -97.98, 30.02)])
+check([bool(x) for x in _ma.inside_many([-97.99999, -98.01, -97.97, -98.0], [30.01, 30.01, 30.01, 30.03])]
+      == [True, True, False, False],
+      "the mapped area: a point in a 2 m sliver between two zones counts, a point 1 km past the last zone does not")
+check(not any(_tbm.MappedArea([]).inside_many([-98.0], [30.0])), "no zone pulled, nothing mapped")
+_mcalls = []
+_morig = _tbm.arcgis_query
+_tbm.arcgis_query = lambda url, params, **k: (_mcalls.append((url, dict(params))) or
+                                             {"features": [{"attributes": {"OBJECTID": 7}, "geometry": {"rings": _sq(-98.02, 30.00, -98.00, 30.02)}}]})
+
+
+def _mdown(*a, **k):
+    raise RuntimeError("timed out, three retries")
+
+
+def _mrefuse(*a, **k):
+    raise _tbm.Refused("403 Forbidden (not retried)")
+
+
+try:
+    _mpolys = _tbm.pull_mapped_area((-98.1, 30.0, -98.0, 30.1))
+    _mstop = []
+    for _mf in (_mdown, _mrefuse):
+        _tbm.arcgis_query = _mf
+        try:
+            _tbm.pull_mapped_area((-98.1, 30.0, -98.0, 30.1))
+            _mstop.append(None)
+        except SystemExit as _e:
+            _mstop.append(str(_e))
+finally:
+    _tbm.arcgis_query = _morig
+check(len(_mpolys) == 1 and _mcalls[0][0].endswith("/NFHL/MapServer/28") and _mcalls[0][1]["where"] == "1=1"
+      and _mcalls[0][1]["orderByFields"] == "OBJECTID" and "unreachable" in (_mstop[0] or "")
+      and (_mstop[1] or "").startswith("FAILED:"),
+      f"the mapped area is read from the zone layer, every zone, paged by OBJECTID, under the network rule: a pull that "
+      f"stops answering is refused, and a 403 stops the pass as FAILED ({_mstop})")
+_tbsrc = open(_tbm.__file__, encoding="utf-8").read()
+_fzsrc = open(_fzm.__file__, encoding="utf-8").read()
+check("/3/query" not in _tbsrc and ".firm_" not in _tbsrc and ".firm_" not in _fzsrc
+      and ".mapped_" in _tbsrc and ".mapped_" in _fzsrc and "MappedArea(" in _fzsrc,
+      "neither flood pass reads FIRM panels for coverage, nor the old panel caches; both read the zones' mapped area")
+_li._http_get_json = lambda *a, **k: {"features": []}
+try:
+    _unm = _li.FemaNfhlConnector().fetch(_li.ParcelRef(county="Gillespie", apn="X", lat=30.195, lon=-98.8756, acres=200.0))
+finally:
+    _li._http_get_json = _orig
+check(_unm == {}, "no zone at any sample point: FEMA never mapped there, so the connector measures nothing, never 0.0")
+_li._http_get_json = lambda *a, **k: {"features": [{"attributes": {"SFHA_TF": "F", "ZONE_SUBTY": "AREA OF MINIMAL FLOOD HAZARD"},
+                                                    "geometry": {"rings": _sq(-98.01, 30.00, -98.0, 30.02)}}]}
+try:
+    _half = _li.FemaNfhlConnector().fetch(_li.ParcelRef(county="Comal", apn="X", lat=30.01, lon=-98.0, acres=200.0))
+finally:
+    _li._http_get_json = _orig
+check(_half["parcel.sfha_fraction"].value == 0.0 and "outside FEMA's mapped area" in _half["parcel.sfha_fraction"].source
+      and _half["parcel.sfha_fraction"].confidence <= 0.6,
+      f"half the samples outside every zone: the share is a floor, said so, at lower confidence ({_half['parcel.sfha_fraction'].source})")
+_li._http_get_json = lambda *a, **k: dict(_stub, exceededTransferLimit=True)
+try:
+    _part = _li.FemaNfhlConnector().fetch(_li.ParcelRef(county="Comal", apn="X", lat=30.01, lon=-98.0, acres=200.0))
+finally:
+    _li._http_get_json = _orig
+check(_part == {}, "a partial answer from the service measures nothing")
+_fzg = _sl.floodzones_line({"parcel.flood_zones_checked": True, "location.lat": 30.195, "location.lon": -98.8756,
+                            "parcel.county": "Gillespie"})
+_fzk = _sl.floodzones_line({"parcel.flood_zones_checked": True, "location.lat": 30.05, "location.lon": -99.20,
+                            "parcel.county": "Kerr"})
+check("no floodway" not in (_fzg or "") and "mapped area" not in (_fzg or "") and "no floodway" in (_fzk or ""),
+      f"a Gillespie tract stamped by the old panel rule says nothing of zones (no Gillespie panel holds it); "
+      f"a Kerr tract inside Kerr's map does ({_fzg!r}, {_fzk!r})")
+
 # The pipeline index: the tree's nearest line and nearest gas line equal the
 # ring search's on random lines and points, within the flat-earth tolerance.
 print("pipeline index: tree equals ring search")
@@ -6664,7 +6742,8 @@ _gfwd, _ginv = _geo._tf(_gl0, _gt0)
 _gll = lambda g: _geo._apply(g, _ginv)
 _gr = lambda g: [[list(c) for c in g.exterior.coords]]
 _gsq = _gr(_gll(_gbox(-500, -500, 500, 500)))                      # a 1 km square: 247.1 acres
-_gflood = [("floodway", _gr(_gll(_gbox(-600, -50, 600, 50)))), ("sfha", _gr(_gll(_gbox(-600, -150, 600, 150)))), ("x500", _gr(_gll(_gbox(-600, 150, 600, 200))))]
+_gflood = [("floodway", _gr(_gll(_gbox(-600, -50, 600, 50)))), ("sfha", _gr(_gll(_gbox(-600, -150, 600, 150)))), ("x500", _gr(_gll(_gbox(-600, 150, 600, 200)))),
+           ("mapped", _gr(_gll(_gbox(-700, -700, 700, 700))))]                # FEMA's zones cover the square: it is mapped ground
 _gline = [({"VOLTAGE": 138, "OWNER": "ONCOR"}, [list(c) for c in _gll(_gls([(-700, -400), (700, -400)])).coords])]
 _groads = [("FM", "FM0969", [list(c) for c in _gll(_gls([(-700, -510), (700, -510)])).coords]), ("OSM", "local road", [list(c) for c in _gll(_gls([(510, -700), (510, 700)])).coords])]
 _gg = _geo.analyse(_gsq, _gl0, _gt0, flood=_gflood, wetlands=[("freshwater emergent wetland", _gll(_gpt(300, 300).buffer(100)))], slope=None, lines=_gline, pipes=[], roads=_groads,

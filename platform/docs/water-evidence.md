@@ -1317,6 +1317,58 @@ counties have a digital map. It is counted in the county coverage by each panel'
 **Not done.** The preliminary and pending flood hazard zones themselves (`Prelim_NFHL` layer 21, `Pending_NFHL` layer
 34), which would say what a new map proposes at the parcel, are not read.
 
+## FEMA's mapped area — the zones, not the panel rectangles (fixed 2026-11-08)
+
+Where FEMA has drawn no flood map, "no flood zone on the parcel" is not a measurement. Since the bulk passes were built,
+the SFHA pass (`terrain_bulk.py --flood`) and the flood zones pass (`floodzones_bulk.py`) have left a parcel outside
+FEMA's map unstamped, so its flood gate reads unknown rather than dry. They decided "outside FEMA's map" by the FIRM
+panels (NFHL layer 3), and that was the defect.
+
+**The panels are not the map.** FEMA lays its panels on one statewide grid of rectangles. The panel at a county line
+reaches into the next county, whether or not FEMA mapped that county. The flood map status line already names only the
+parcel's own county's maps for this reason ("A county's map", above). The two bulk passes did not. They took a parcel
+inside a neighbouring county's panel as mapped, found no SFHA polygon there, since FEMA never drew one, and stamped it
+dry.
+
+Measured on 2026-11-08:
+- **In the local files.** Gillespie, Blanco and Real have no digital map. The panel rule took 364 of their 757 large
+  tracts in `cad_local` as mapped. FEMA's zones hold 2 of those centroids, both across the line in Hays and Kendall,
+  and a third lies 1 m from the edge of Kendall's map. The other 361 were never mapped, and 359 of them were stamped
+  `parcel.sfha_fraction` 0.0. Forty of them were queried at FEMA's zone layer one by one; not one had a zone.
+- **Statewide.** On a 500 m grid, 11.4% of the land of the 111 counties with no digital map lies inside some effective
+  panel and outside FEMA's availability layer: 67% of Blanco, 53% of Gillespie and 35% of Real. In the 143 counties
+  with a map, 2.3% does.
+
+**The rule now.** A point is inside FEMA's map where a zone polygon of the NFHL (layer 28), of any zone, Zone X
+included, holds it: a digital map is tiled by its zones. `terrain_bulk.pull_mapped_area` pulls every zone polygon in
+the county's box at the SFHA pull's own generalisation (`maxAllowableOffset` 0.00005, about 5 m), paged by OBJECTID,
+and refuses a partial pull. `MappedArea` grows their union by 5 m, so a centroid in a thin sliver between two zones
+still counts. Both are kept small, since both push the map's outer edge out. Both passes cache it as
+`cad_local/.mapped_<County>.json` and no longer read the old panel caches. FEMA's availability layer (NFHL layer 0) was
+tried and is not the rule. Its polygon for Live Oak County's community map (481179) leaves out ground where that map's
+zones lie.
+
+On the five counties held here, the fixed passes leave Burnet's 157 and Travis's 69 tracts exactly as they were. They
+take the stamps off 64 Blanco tracts, 217 in Gillespie and 80 in Real, and those now read unknown.
+
+**The rest of the fix.**
+- *The live connector.* `landingest.FemaNfhlConnector` now returns nothing, an unknown, where no sample point of the
+  parcel lies in any zone. It used to report 0.0 there, at its usual confidence. Where only some points do, the share is
+  given as a floor: the provenance says how many points lie outside FEMA's map, and the confidence drops to 0.6. A
+  reply the service cut short measures nothing.
+- *The tract geometry.* The portal's usable-acreage measure (`geometry.py`) reads every zone the box holds. Where none
+  covers the tract it lists flood as unmeasured, "FEMA has no digital flood map here: the tract was never mapped, not
+  measured dry". Where zones cover part of it, it says how much was never mapped. It used to subtract nothing and say
+  nothing. A gap of the source's is kept with the day's measurement, as a layer the host lacks is.
+- *The flood zones line.* `floodzones_line` checks a stamp against the flood map status store. Where no panel of the
+  parcel's own county's maps holds the centroid, it says nothing of zones: such a stamp came from the old rule. So the
+  line stops claiming a measurement before the passes are re-run statewide.
+
+**Still to do.** The statewide parcel files are not held here. Every county's flood and flood zones stamps are re-made
+once with `python3 platform/bulk/intake_chain.py --redo flood,floodzones` on the machine that holds them. Until then a
+stamped Gillespie-like tract keeps its `parcel.sfha_fraction` of 0.0 in the scores, though the flood zones line no
+longer repeats it.
+
 ## FEMA base flood elevations — the lines and cross-sections near the parcel (added 2026-11-07)
 
 `build_flood_elevations.py` reads two layers of FEMA's National Flood Hazard Layer (`hazards.fema.gov`,

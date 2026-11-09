@@ -138,7 +138,8 @@ def main() -> None:
     _fwd, _inv = _geo._tf(-97.45, 31.05)
     _ll = lambda g: _geo._apply(g, _inv)
     _rings = lambda g: [[list(c) for c in g.exterior.coords]]
-    _geo.flood_polys = lambda bb: [("floodway", _rings(_ll(_box(-2000, -60, 2000, 60)))), ("sfha", _rings(_ll(_box(-2000, -200, 2000, 200)))), ("x500", _rings(_ll(_box(-2000, 200, 2000, 260))))]
+    _geo.flood_polys = lambda bb: [("floodway", _rings(_ll(_box(-2000, -60, 2000, 60)))), ("sfha", _rings(_ll(_box(-2000, -200, 2000, 200)))), ("x500", _rings(_ll(_box(-2000, 200, 2000, 260)))),
+                                   ("mapped", _rings(_ll(_box(-5000, -5000, 5000, 5000))))]
     _geo.wetland_polys = lambda bb: [("freshwater emergent wetland", _ll(_Pt(500, 500).buffer(120)))]
     _geo.slope_grid = lambda bb, d: None
     _geo.grid_lines = lambda county, cad_dir=None: [({"VOLTAGE": 138, "OWNER": "ONCOR"}, [list(c) for c in _ll(_LS([(-2000, -700), (2000, -700)])).coords])]
@@ -152,6 +153,16 @@ def main() -> None:
     check(_keys["floodway"]["acres"] > 0 and _keys["sfha"]["added_acres"] < _keys["sfha"]["acres"] and _keys["x500"]["added_acres"] is None and _keys["wetlands"]["acres"] > 10 and _keys["transmission"]["row_acres" if "row_acres" in _keys["transmission"] else "acres"] > 0,
           "each constraint carries its gross acres and what it added beyond the ones above it; the 0.2% zone is reported, not subtracted")
     check(round(_g["gross_acres"] - sum(x["added_acres"] or 0 for x in _g["constraints"]), 1) == round(_g["net_developable_acres"], 1), "the added acres sum to what was taken out")
+    # where FEMA drew no zone over the tract it never mapped it: the flood layer is unmeasured, never dry (2026-11-08)
+    _gna = _geo.analyse(_sq, -97.45, 31.05, flood=[], wetlands=[], slope=None, lines=[], pipes=[], roads=[], footprints=None)
+    _ghf = _geo.analyse(_sq, -97.45, 31.05, flood=[("mapped", _rings(_ll(_box(-5000, -5000, 0, 5000))))], wetlands=[], slope=None,
+                        lines=[], pipes=[], roads=[], footprints=None)
+    _fl_na = [u for u in _gna["unmeasured"] if u.startswith("flood")]
+    check(_fl_na == ["flood (FEMA has no digital flood map here: the tract was never mapped, not measured dry)"] and _gna["flood_mapped_share"] == 0.0
+          and any("over 50% of the tract" in u for u in _ghf["unmeasured"]) and 0.45 < _ghf["flood_mapped_share"] < 0.55
+          and _g["flood_mapped_share"] == 1.0 and _geo.host_absent_only({"unmeasured": _fl_na}),
+          f"FEMA's zones decide what was measured: a tract under no zone is unmeasured, never dry, a half-mapped one says how much, and the gap is a "
+          f"source's, kept for the day ({_fl_na}, {_ghf['flood_mapped_share']})")
     # ---- estimated usable acreage: hard vs conditional vs unresolved ----
     check(all(x.get("constraint_class") in ("hard", "conditional") and x.get("class_basis") for x in _g["constraints"])
           and _g["constraint_classes"]["hard"] == ["floodway"]

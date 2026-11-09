@@ -245,8 +245,8 @@ rows into three parts. Each part is a set of dated facts with their reach.
 | Part | What it holds | Rows |
 |---|---|---|
 | Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band; the groundwater district itself where the supply row does not say it, or that there is none |
-| Demand | water oilfield work takes near here | frac jobs (FracFocus), oilfield demand (TWDB's mining water for the county) |
-| Disposal | where produced water goes near here, and what bounds putting it there | disposal wells, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, the usable-water bound, produced-water chemistry, produced-water discharge applications, oilfield water quality |
+| Demand | water oilfield work takes near here | frac jobs (FracFocus), drilling permits and spuds (RRC's Drilling Permit Master), oilfield demand (TWDB's mining water for the county) |
+| Disposal | where produced water goes near here, and what bounds putting it there | produced water on test (the W-10s and G-10s), disposal wells, commercial waste sites, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, orphan wells, the usable-water bound, produced-water chemistry, produced-water discharge applications, inspection violations at wells (Oil/ICE), oilfield water quality |
 
 **What a fact is.** Each fact is the row's own sentence, so the lens and the rows never say different things. It carries:
 - the reach the row measures over;
@@ -254,9 +254,9 @@ rows into three parts. Each part is a set of dated facts with their reach.
 - the span from the oldest store's date to the newest.
 
 A silent row is said as an absence within its reach. A row whose store is not built yet says so: today that is the frac
-row, until FracFocus is downloaded. Each part also names what it would hold and does not yet:
-- drilling permits and spud dates (§7);
-- the protection depth well by well (§9).
+row, until FracFocus is downloaded. A part also named what it would hold and did not yet: the protection depth well by
+well (§9) until RRC's Full Wellbore file was read, and drilling permits and spud dates (§7) until its Drilling Permit
+Master was, both on 2026-11-08; none does now.
 
 The lens's only facts of its own are about the groundwater district:
 - which district the parcel's point lies in, from TWDB's district map where the record carries no stamp;
@@ -836,7 +836,8 @@ Either way:
 | BRACS database and map layers | quarterly | Actions | `build_bracs.py`, `build_bracs_gis.py` |
 | Seismic Response Areas and RRC's disposal documents | monthly change check | Actions | `build_sra.py`, `source_check.py rrc` |
 | District rulebooks | quarterly change check | Actions | `source_check.py rulebooks` |
-| RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27); the Full Wellbore from a cloud session since 2026-11-08 | `build_protection_depths.py --fetch`; the others to be built |
+| RRC Oil/ICE violations | weekly at RRC; by hand with the files below | a cloud session since 2026-11-08 | `build_violations.py --fetch`, after the Full Wellbore's |
+| RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27); all three from a cloud session since 2026-11-08 | `build_protection_depths.py --fetch`, `build_drilling_permits.py --fetch`, then `build_well_tests.py --fetch`, which joins through the Full Wellbore download |
 | FracFocus | monthly, by hand | Ethan's computer (step 28) | `build_fracfocus.py` |
 | Mesa UWCD's rulebook (published on Google Drive) | quarterly, by hand | a person | the change check lists it |
 
@@ -953,6 +954,8 @@ checklist below was done here: "The protection depths from RRC's Full Wellbore f
   - A W-10 record is keyed by district, lease and well number, with no API number. Placing it needs the Full Wellbore
     file's well-ID segment (21, `WBWELLID`: oil district at positions 4–5, lease at 6–10, well number at 11–16, under
     each root's API number), so the W-10 build follows the Full Wellbore read.
+  - Built 2026-11-08 ("Produced water on test", below). Segment 21 holds 81 percent of the W-10s' keys; the completion
+    segment (02) holds them all.
 - **§7, drilling permits.** The Master and Trailer with latitudes and longitudes (OGA049M, sha256 `760a2536…`) carries
   the surface location in NAD27 (`DA-SURF-LOC-LONGITUDE`, `DA-SURF-LOC-LATITUDE`) and `DA-PERMIT-SPUD-DATE`, which the
   build moves to NAD83. It comes as an end-of-month file and a nightly file. The pending permits (with latitudes and
@@ -1305,6 +1308,12 @@ interactive form on `webapps2.rrc.state.tx.us`. Tried once from the cloud sessio
 - the http link RRC's page publishes gave no answer in 60 s.
 
 Not retried. It goes to Ethan's computer with the other RRC queries (step 36).
+
+*2026-11-08:* the query's page answered the cloud session at `webapps2.rrc.texas.gov`. That server offers only TLS 1.2
+with RSA key exchange (AES256-GCM-SHA384), which Python's default cipher list leaves out; curl reaches it, with the
+certificate verified. A search for a county with no operator answers "(Ewa_1028) Operator(s) required.", so the query
+lists a named operator's inactive wells and no county's or the state's. No list can be drawn from it here or on Ethan's
+computer, and item 7 of his download list (below) says so.
 
 ## Round 4, step 39: close the phase (status on 2026-10-30)
 
@@ -2614,6 +2623,9 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   started by 18:50. `water_freshness.py --check --as-of 2026-11-16` finds drought and the reservoirs STALE on the record
   as committed (retrieved 11-01): run 46's rebuild of them (11-06), in #43, goes into `main` with Tuesday's batch,
   which leaves them due, not STALE, on 11-16, and Friday's 13:07 conditions slot (11-13) refreshes them again.
+  After #88 merged (19:11 UTC) the 9th's twdb slot still had no run, so it was dispatched on `main` as run 52 (id
+  42681184134), 19:12 to 19:25 on `d6cea00c`, through the verified session; it passed and opened #89, whose seven
+  `oilfield_demand` rows, one at each oilfield golden parcel, are stale until re-read by hand.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -2963,9 +2975,12 @@ environment, so the session records each file's name, size and sha256 when it is
    https://mft.rrc.texas.gov/link/f5dfea9c-bb39-4a5e-a44e-fb522e088cba (`oga049m`). Also the horizontal permits:
    https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b.
 6. RRC Oil/ICE inspections (TXT, weekly): https://mft.rrc.texas.gov/link/c7c28dc9-b218-4f0a-8278-bf15d009def1.
+   *2026-11-08:* not needed. The cloud session downloads `VIOLATIONS.txt` itself (`build_violations.py --fetch`,
+   "Inspection violations at wells", below).
 7. RRC inactive wells: the EWA Inactive Well Query, https://webapps2.rrc.texas.gov/EWA/inactiveWellAllQueryAction.do.
    Run it statewide and save the results in the download format the form offers. If it offers none, say so, and the
-   session plans another way.
+   session plans another way. *2026-11-08:* not needed. The form will not run statewide or by county, since every search
+   needs an operator number (above, "5. Inactive wells").
 
 For step 69 (added 2026-11-01, after step 63):
 8. TexNet's earthquake catalog for one month, to compare with ComCat: https://catalog.texnet.beg.utexas.edu/. Choose
@@ -3743,6 +3758,19 @@ record cites by hash is on `main`.
   merge commit, `4031894f`, at 02:39 UTC, and the session's branch restarted from it. The push that merged it ran the
   full job on `main`, run 3321 (id 42439418991), which passed every suite and Pyright (02:39 to 02:56 UTC), its ETL
   suite in 7 minutes (02:40 to 02:47 UTC).
+- *2026-11-09, #88:* the pull request read RRC's own protection depths for 456,974 wells from the Full Wellbore file,
+  first on the usable-water line; supplied the intermediate certificate TWDB's report viewer leaves out, with
+  verification on; and took the check-in of 2026-11-09 into `main`, with #85's main result and #86's record: three
+  commits, `aa5daade`, `e520a8f3` and `c9cc1a72`. `checks.sh` ran five times before the pushes. On 11-08 the first run
+  was stopped by the session's two-hour limit for background work in its last section, after `levels` had failed there
+  on HTTP 503 from TWDB's `waterdatafortexas.org`; the second kept the twelve sources that had passed with the same
+  files, passed `levels`, and failed `twdb` in its first second, on the intermediate `www3.twdb.texas.gov` leaves out.
+  On 11-09 the run on the fix's first version (`2611f24f`, never pushed) failed in the twdb job 12½ minutes in, where
+  `build_water_use_sources.py` still opened a plain session; `e520a8f3` passed in full in 25 minutes and the check-in
+  commit in 13. Its smoke job, tests run 3323 (id 42680148029), passed every step from 19:06 to 19:10 UTC, the
+  golden check and Pyright among them. #88 merged with a merge commit, `d6cea00c`, at 19:11 UTC, and the
+  session's branch restarted from it. The push that merged it ran the full job on `main`, run 3324 (id 42681039986),
+  which passed every suite and Pyright (19:12 to 19:28 UTC), its ETL suite in 7 minutes (19:13 to 19:20 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -4537,7 +4565,264 @@ The lens dates the row by both stores, and its disposal part no longer lists the
 - The refresh is by hand from a cloud session. `--fetch` serves the weekly file, but no GitHub runner has been shown
   to reach the server.
 - The file's plugging segment (`WB-PLUG-FRESH-WATER-DEPTH`) and the H-15 report's base of usable water are not read.
-- §7's drilling permits can take the same route; they are not built yet.
+- §7's drilling permits took the same route the same day (below).
+
+## The drilling permits from RRC's Drilling Permit Master (2026-11-08)
+
+The demand part of the lens had FracFocus's jobs and nothing ahead of them. RRC's Drilling Permit Master was read the day
+its download server answered, by the client the Full Wellbore file uses, and the `drilling_permits` row now gives the
+forward look §7 asked for: permits and spuds near the parcel in the last 12 and 36 months.
+
+**The download.** The Data Sets page's Drilling Permit Master link ("Monthly Available By the 7th working day") is a
+GoAnywhere public page listing `daf804.txt.gz`, dated 11/7/26 6:00:48 AM (79.35 MB). `build_drilling_permits.py --fetch`
+posts its row through `build_protection_depths.fetch`, which now takes the link and its label: the same stated-length
+and gzip checks, and a 403 or 407 never retried. 83,207,777 bytes, sha256 `8dbc8e2aaa611a34…`, git-ignored under
+`data/water/raw/rrc_permits/`. A first try at 05:12 UTC met four tunnel resets in a row during the TLS handshake and
+the network rule gave up; the try at 05:18 connected.
+
+**What the file holds.** The drilling permit tape of the OGA049 manual (sha256 `dd78f01b…`): 954,697 records, every one
+a 510-byte permit master segment (02), the positions as OGA049 gives them on every record (OGA049M, the manual for the
+files with latitudes and longitudes, prints the segment two places later). 843,441 permit numbers: 748,499 with one
+filing and 94,942 with amendments, each under its number with sequence 99 for the original and one less for each
+amendment. Every API number is digits; 954,249 begin with the permit's own county code. 5 issue dates, 631 spud dates and
+971 expiry dates are no calendar date or out of range, and are counted and not read; all but 2 of the 15,724 expiries
+after the file's date fall two years to the day after the permit's issue. The cancellation fields carry nothing after
+2005.
+
+**What is kept.** The 98,290 permits issued, or with a well spudded under them, in the ten years to the file's date
+(2016-11-07 to 2026-11-07): the API and permit numbers, the original filing's issue date and type (`01` drill, `07`
+re-enter, `09` field transfer, `14` recompletion, `15` reclass), the latest spud date any filing carries, and the latest
+filing's expiry, total depth and horizontal, directional and sidetrack flags. The lease name, the well number, the
+operator's number, address and ZIP code, the survey and the free text are stepped over unread.
+
+**Where each sits.** At its surface location, where the rig and the frac crew work and the water goes:
+- a horizontal or directional permit at its surface hole on layer 9 of the RRC GIS viewer (172,416 features, read whole
+  and held to the count), which maps permitted wells as well as drilled ones. Its bottom spot lies a median 1.8 mi from
+  the pad (100 horizontal permits of 2026, up to 3.7 mi), so one layer 9 does not place is counted and not kept (72);
+- any other at the casing store's surface hole, else its permitted location on layer 1 (the 114,287 features symbolled
+  "Permitted Location", read whole: 74,364 carry an API number, 73,526 distinct ones, and 39,894 only a county code
+  where the API number goes), else its bottom spot in
+  `rrc_wellbores.json.gz`, which for a vertical well lies under the surface hole.
+
+98,193 are placed (73,269 at a surface hole, 4,674 at a permitted location, 20,250 at a bottom spot); 25 have no position.
+The store is 1.9 MB.
+
+**Statewide**, the permits to drill or re-enter issued in each full year of the window:
+
+| Year | Permits | Horizontal | Wells spudded |
+|---|---:|---:|---:|
+| 2017 | 10,701 | 72% | 8,691 |
+| 2018 | 11,519 | 74% | 9,731 |
+| 2019 | 10,323 | 77% | 9,099 |
+| 2020 | 5,399 | 80% | 4,304 |
+| 2021 | 7,509 | 78% | 6,399 |
+| 2022 | 9,610 | 77% | 8,213 |
+| 2023 | 8,047 | 79% | 7,344 |
+| 2024 | 7,924 | 83% | 7,139 |
+| 2025 | 6,524 | 83% | 6,090 |
+
+and 6,664 in 2026 to the file's date, 84 percent horizontal. The table counts every permit of the window, placed or not;
+a spud is counted in the year its date falls.
+
+**The line.** `drillingpermits.py` counts back from the file's own date, never the day it is read: within 5 and 10 mi,
+the permits to drill or re-enter issued in the 12 and 36 months (how many horizontal) and the wells spudded in them, each
+by its own date, with the permits to recomplete beside them; the permits of the last 24 months with no spud date that
+have not expired; the nearest of the last 12 months; and the busiest full year of the ten within 10 mi. At Orla:
+
+> drilling permits on file: the Railroad Commission's permits to drill or re-enter a well (its Drilling Permit Master of
+> 2026-11-07, read 2026-11-08), counted back from the file's date — within 5 mi, 22 permits issued in the 12 months and
+> 180 in the 36 (20 and 165 horizontal), 24 and 181 wells spudded, and 7 permits to recomplete a well in the 36 months;
+> within 10 mi, 132 permits issued in the 12 months and 631 in the 36 (127 and 592 horizontal), 127 and 595 wells
+> spudded, and 8 permits to recomplete a well in the 36 months; the nearest of the last 12 months, API 42-389-42208 at
+> 1.6 mi, issued 2026-07-09, no spud date yet; 96 permits of the last 24 months within 10 mi carry no spud date and have
+> not expired; the busiest year of 2017–2025 within 10 mi was 2024, with 318 permits — a permit is leave to drill: not a
+> well drilled, not a frac job and not water used, and a permit with no spud date may expire undrilled
+
+It is silent where no permit of the ten years lies within 10 mi (Kendall County's golden parcel). The lens's demand part
+carries it as its own row after the frac jobs, and no part of the lens names anything as not yet held.
+
+**Checked.** At the eight golden parcels a reader written apart from the builder, from the raw records with positions
+queried that day from the RRC GIS viewer by envelope and distances by pyproj on GRS80, gave every count the line gives:
+both rings, both spans, the open permits, the busiest year and the nearest permit. Each parcel's nearest permit was read
+against RRC's online Drilling Permit Query by API number, and its status number, approval date, wellbore profile and
+filing purpose agree with the store; at Fort Stockton the API carries an earlier permit of 2018 that expired undrilled in
+2020, and the line names the one of 2026.
+
+**What it is not.** A permit is the Commission's leave to drill: not a well drilled, not a frac job and not water used or
+bought. A spud date is drilling begun as the operator reported it. A permit to drill can be for a disposal or injection
+well as well as a producing one, so the counts are the drilling around the parcel, not frac demand itself.
+
+## Produced water on test: RRC's W-10 and G-10 files (2026-11-08)
+
+The lens's disposal part said where produced water goes near a parcel and nothing of how much the wells there make.
+Step 27 asked for test-day water rates by area from RRC's oil and gas well status files. Both were read the day RRC's
+download server answered, by the client the Full Wellbore file uses, and the `produced_water_tests` row now leads the
+disposal part.
+
+**The downloads.** The Data Sets page lists both as EBCDIC, "Monthly", "Available by the 27th". The Oil Well Status
+link lists `wlf607.ebc.gz` (10/24/26 6:02:13 AM, 3.54 MB) beside an uncompressed `wlf607.ebc` of 9/24/21. The Gas Well
+Status link lists the month's file uncompressed, `gse10.ebc` (10/24/26 6:01:07 AM, 20.22 MB), beside a `gse10.ebc.gz`
+of 12/9/21. `build_protection_depths.fetch` now holds a `.gz` download to the end of its gzip stream, as before, and any
+other file to the length its server states, refusing one with none; a 403 or 407 is still never retried. 3,715,873 and
+21,204,430 bytes, git-ignored under `data/water/raw/rrc_well_tests/`. The Gas Well Status page reset the tunnel four
+times at 05:53 UTC and answered at 05:59. The builder refuses a file its page dates more than 62 days before the
+download, so a month in which RRC posts the current file under the other name is caught rather than read stale.
+
+**What the files hold.**
+- The Oil Well Status file (OLA001, revised 1998-10-01, sha256 `5cb30a2b…`): 319,484 records of 110 bytes, every one
+  as the manual lays it out. Their effective dates run 2025-10-01 to 2026-10-21 and their processing dates 2025-09-16
+  to 2026-10-22: thirteen months, though the data set is called 26. 282,994 are surveys, 33,428 retests, 1,369 initial
+  tests and 1,693 W-2 potentials. The type-well flag ("type of well if not producing") is `00`, no such type, on 219,385
+  and `SH`, shut in, on 96,515. 2,721 carry `PR`, a code OLA001 does not list, on initial tests and W-2 potentials, every one with
+  oil; a well bearing it is counted as producing, since only the listed codes mark a well that is not. 1,282 test dates
+  carry day 00, a month with no day, and are read as the month's first. 92 records give 9,999 barrels of water, the most
+  the four-digit field holds; 41 of them are a completion's latest test.
+- The Gas Well Status file (GSA018, revised October 2009, sha256 `f70913c8…`): 163,111 records of 130 bytes, all `GT`,
+  for 49,301 gas wells, effective 2024-10-01 to 2026-10-13. 39,550 are shut in; 2 have no test date.
+
+**The join.** Neither file carries an API number. A W-10 is keyed by district, lease and well number, a G-10 by the
+gas well's RRC identification number. The Full Wellbore file holds both keys under each well's API number, in its
+well-ID segment (21) and its completion segment (02). Segment 21 alone holds the keys of 81 percent of the W-10s and of
+3 percent of East Texas's (6E); with segment 02 every W-10 key and every G-10 number is found. The Full Wellbore file
+numbers the districts 1 to 14 (6E as 07, 7B 08, 7C 09, 08 10, 8A 11, 09 13 and 10 14), and every W-10 district joins
+under that numbering. 31 keys sit under two API numbers there and are not read; 3 completions' tests fall on them.
+
+**What is kept.** Each completion's latest test dated in the 24 months to its file's date (2024-10-24 to
+2026-10-24): 213,921 oil completions and 49,299 gas wells carry a test, and for 34 and 3,037 the latest is older. Each
+keeps its API number, its well's position, oil or gas, the test date, whether it reported production, was shut in or
+neither, the water, and the oil or condensate. The lease and well numbers and the gas well's number join a test to its
+API number and are not kept; the "other producing method" text and the G-10's operator number are not read. 258,588
+are placed, as protection depths are: 85,463 at a surface hole (layer 9 of the RRC GIS viewer, or the casing store),
+173,125 at a bottom spot. 1,558 have no position. The store is 3.8 MB.
+
+**Statewide.** 212,498 oil completions (145,349 reporting production on their latest test, 66,536 shut in, 613
+neither) and 46,090 gas wells (35,251 producing, 10,839 shut in). The producing ones reported 40,642,561 barrels of
+water a day between them on their test days: 33,198,271 from oil wells, a median of 26 a well, and 7,444,290 from gas
+wells, a median of 1. Water was 78 percent of the liquids, and 28,684 reported none. Their oil sums to 9.8 million
+barrels a day: test-day rates, often a new well's first, summed across two years of tests, and not the state's
+production on any day. 17 G-10 tests report more than 20,000 barrels of water a day, the largest 52,714. 12 are in
+Rusk County, dated 2026-06-30, and 4 in Webb County, dated 2026-08-31, and those 16 report under 25 MCF of gas and no
+condensate. They are kept as filed, and the line names each ring's largest test so such a one can be seen.
+
+**The line.** `welltests.py` counts, within 5 and 10 mi of the centroid:
+- the completions whose latest test reported production;
+- the barrels of water a day they reported between them, the oil wells' and gas wells' each;
+- the median a well and the largest;
+- the water's share of the liquids;
+- the completions reported shut in;
+- the span of the tests' dates.
+
+At Orla:
+
+> produced water on test: the Railroad Commission's oil and gas well tests (its W-10 and G-10 files of 2026-10-24,
+> read 2026-11-08), each completion's latest of the 24 months — within 5 mi, 316 completions reported 463,616 barrels
+> of water a day between them on their latest tests (23 oil wells, 1,297; 293 gas wells, 462,319), a median of 154 a
+> well and the largest 11,389, 86 percent of the liquids they made; 32 more completions were reported shut in; within
+> 10 mi, 1,150 completions reported 1,544,571 (130 oil wells, 67,619; 1,020 gas wells, 1,476,952), a median of 495 a
+> well and the largest 11,389, 86 percent of the liquids they made; 205 more completions were reported shut in; the
+> tests dated 2024-11 to 2026-09 — a test-day rate is one day's production as the operator reported it on Form W-10 or
+> G-10: not an annual volume and not water anyone sells, and an oil lease's only producing well or a gas well at or
+> under 100 MCF a day may file no test
+
+It is silent where no completion of the 24 months lies within 10 mi (Kendall County's golden parcel).
+
+**Checked.**
+- *An independent reader.* At the eight golden parcels a reader written apart from the builder gave every figure the
+  line gives, in both rings: the completions, the producing, oil and gas counts, the water and its split, the median,
+  the largest, the share, the shut-in and the dates. It has its own parse of both files and its own key map from
+  segments 02 and 21. It reads positions straight from layer 9 and the casing and wellbore stores, and measures by
+  pyproj on GRS80.
+- *RRC's Form W-2.* At Gardendale, Tilden, Stanton, Sandy Land and Reagan County, the nearest initial test or W-2
+  potential within 5 mi matches RRC's own Form W-2 on the Completions query: the date, and the oil, gas and water of its
+  calculated 24-hour rate.
+- *RRC's Form G-1 at Orla.* No initial oil test lies within 10 mi. A gas well's Form G-1 gives the RRC gas ID the G-10
+  joins by (298782, API 42-389-41025). Its initial potential, 4,537 MCF a day on 2025-04-10, is the G-10's earliest
+  test of the well. The G-1 states no water.
+- *Fort Stockton.* No initial test lies within 10 mi, and its figures rest on the independent reader alone.
+
+**What it is not.** A test-day rate is one day's production as the operator reported it: not an annual volume, not the
+well's rate since, and not water anyone sells or has to spare. Not every producing well files a test. Form W-10's
+instructions exempt "a producing well that is the only well on an oil lease" from annual testing. Form G-10's exempt a
+gas well whose deliverability and production stay at or under 100 MCF a day (250 in fields without special field
+rules) "from further G-10 testing". So the counts are a floor.
+
+## Inspection violations at wells: RRC's Oil/ICE file (2026-11-08)
+
+The lens's disposal part had the contamination cases and outfalls near a parcel, and nothing of what RRC's own
+inspectors found at the wells there. The new-sources plan listed RRC's inspections and violations file for "violation
+context". It was read the day RRC's download server answered, and the `oilfield_violations` row now sits before the
+oilfield water quality row.
+
+**The download.** The Data Sets page's "RRC Oil / ICE data" link ("Weekly on Mondays") lists the statewide
+`VIOLATIONS.txt` (11/7/26 5:18:55 PM, 70.37 MB), beside the district files and the inspections files.
+`build_violations.py --fetch` posts its row through `build_protection_depths.fetch`, which holds the uncompressed file
+to its stated length. 73,786,998 bytes, git-ignored under `data/water/raw/rrc_ice/`.
+
+**What the file holds.** The Inspections and Violations Data manual (version 10, sha256 `26f06a85…`) describes
+"inspection and violation data from completed inspections performed by RRC Oil and Gas Division inspectors since
+August 1, 2015". Fields are delimited by `}`, and the first line is the manual's 17 field names. 405,049 violations,
+every one splitting into its 17 fields. 270,324 name an 8-digit API number. Of the rest, 28,499 name a gas well ID,
+94,090 an oil lease number and 12,136 neither. They cite 122 distinct rules; 100 violations cite the Natural Resources
+Code's chapter 91 rather than a statewide rule. The most cited are Rule 8's "Unpermitted Disposal of Oil and Gas Wastes" (75,909) and Rule 14's
+"Inactive Unplugged Well" (68,109).
+
+**Where each sits.** At its well:
+- by its API number;
+- else, for one naming a gas well ID, at the well the Full Wellbore file holds that ID under (28,407);
+- each well at its surface hole or bottom spot, as protection depths are placed.
+
+A violation on an oil lease or a facility with no well named (106,318) is not kept, nor one whose well has no position
+(5,938): a lease can spread over miles. 292,793 are kept, at 111,394 wells. The store is 5.3 MB.
+
+**What is kept.** The rule and RRC's own short description of it, its group, the date first found, whether a backcheck
+found it compliant (169,411), not compliant (25,379) or has not been made (98,003), whether it was classed major (90),
+and the last enforcement action and its date. The operator's name and P-5 number, the lease or facility name, the well
+number, the field name and the drilling permit number are not read.
+
+**The groups**, by the rule's number:
+
+| Group | Rules | Kept |
+|---|---|---:|
+| Waste and pits | Rule 8, Chapter 4 | 49,872 |
+| Spill cleanup | Rule 91 | 5,596 |
+| Plugging and inactive wells | Rules 14, 15 | 72,890 |
+| Casing, cementing and well control | Rules 13, 17 | 37,381 |
+| Disposal and injection wells | Rules 9, 46 | 16,844 |
+| Other | signs, fire walls, power lines, reports and the rest | 110,210 |
+
+31,510 went to State-Managed Plugging and 1,057 to the State-Managed Cleanup Program as their last action.
+
+**The line.** `rrcviolations.py` counts, within 2 and 5 mi of the centroid:
+- the violations and the wells they were found at;
+- how many were found in the five years to the file's date;
+- within 2 mi, how many under each group;
+- how many a backcheck found not corrected, were classed major, or went to the state's plugging or cleanup programs.
+
+At Orla:
+
+> inspection violations on file: the Railroad Commission's inspectors' findings at oil and gas wells since August 2015
+> (its Oil/ICE violations file of 2026-11-07, read 2026-11-08) — within 2 mi, 81 violations at 35 wells, 24 of them in
+> the 5 years to the file's date: by rule, 25 waste and pit, 6 spill cleanup, 3 plugging, 18 casing and well-control,
+> 11 disposal and injection well and 18 other; 4 found not corrected on a backcheck; within 5 mi, 292 violations at 108
+> wells, 83 of them in the 5 years to the file's date; 25 found not corrected on a backcheck, 4 sent to the state's
+> plugging or cleanup programs — a violation is an inspector's finding at a well, certified on RRC's review: not
+> contamination found in water, a finding since corrected stays on file, and a lease's or facility's with no well named
+> is not counted
+
+It is silent where no violation lies within 5 mi (Kendall County's golden parcel).
+
+**Checked.**
+- *An independent reader.* At the eight golden parcels a reader written apart from the builder gave every figure the
+  line gives in both rings. It has its own split of the raw file, its own key map and its own rule groups, reads
+  positions straight from layer 9 and the casing and wellbore stores, and measures by pyproj on GRS80.
+- *RRC's Online Inspection Lookup.* Each parcel's most recent violation within 2 mi was read there by API number. Its
+  inspection of the date first found lists the same rule, major flag, re-inspection compliance and last enforcement
+  action and date. Seven parcels were read this way; Kendall's has no violation to read.
+
+**What it is not.** RRC says its data sets "are not intended to be used as an authoritative public record and have no
+legal force or effect". A violation is an inspector's finding at a well, certified on RRC's technical review: not
+contamination found in groundwater, and a finding since corrected stays on file. Wells are not inspected every year, so
+where none is on file, none was found, not that none was there.
 
 ## Still to do
 
@@ -4548,10 +4833,10 @@ The lens dates the row by both stores, and its disposal part no longer lists the
   2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) was
   sent on 2026-10-31 at Ethan's instruction, and the other 24 that evening at his word; all the replies are due
   2026-11-17 (`oil_set_reply_log.csv`, `frac24_reply_log.csv`).
-- **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
-  forward look at demand, and its other bulk files, through RRC's GoAnywhere public links, which answered the cloud
-  session on 2026-11-08 — the Full Wellbore file, whose WBFRESH segment gives the protection depth per API number (§9),
-  was read that day (below), by the same route the permits can take; TCEQ's land-application permits once its SB 1145
+- **New sources** (`oilfield-water-new-sources.md`): RRC's other bulk files through its GoAnywhere public links,
+  which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number, §9),
+  the Drilling Permit Master (permits and spud dates, §7), the W-10 and G-10 well tests (step 27's test-day water) and
+  the Oil/ICE violations were read that day (above); TCEQ's land-application permits once its SB 1145
   rules take effect. FracFocus is built (below); its next download is
   Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
   Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).
@@ -4620,8 +4905,8 @@ The lens dates the row by both stores, and its disposal part no longer lists the
 - **USGS's statistics service**: done in round 7, step 63 (above). The gauge conditions assign WaterWatch's top class
   from the computed 90th since round 8, step 74 (above), with WaterServices' own 90th, as read on 2026-11-02, at the two
   gauges where they differ. Nothing on the schedule calls WaterServices; the comparison is run by hand while it answers.
-- **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
-  dates are built, and says so in its own not-held line.
+- **The lens's demand part** holds FracFocus's jobs and, since 2026-11-08, RRC's drilling permits and spuds near the
+  parcel, counted back from the permit file's own date; it says nothing of the volumes a permit's well will use.
 
 ## What the new-sources routes look like (checked 2026-10-29; the UIC tables, earthquakes and SRAs since built, above)
 

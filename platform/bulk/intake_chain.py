@@ -56,6 +56,8 @@ value lands early, network-heavy last:
               parcel to parcel (twdb_wells_bulk, previously leads-only)
     soil      USDA Soil Data Access polygons and ratings (septic, hydrologic group, slope, farmland, dwellings)
     floodzones FEMA floodway, 0.2% and velocity-zone shares (floodzones_bulk), after flood
+    ble       FEMA's Base Level Engineering estimate of the 1% and 0.2% floodplains, only where
+              FEMA's digital map has no zone (ble_bulk), after floodzones
     geology   Geologic Atlas of Texas rock unit, lithology, faults (TxGIO, per county)
     pipelines RRC pipelines and disposal wells — nearest line, nearest GAS line
               (rrc_infra_bulk, previously the play counties only)
@@ -99,6 +101,7 @@ PASSES = {
     "pipelines": ["rrc_infra_bulk.py", "--county"],
     "traffic": ["traffic_bulk.py", "--county"],
     "floodzones": ["floodzones_bulk.py", "--county"],
+    "ble": ["ble_bulk.py", "--county"],
     "roads": ["roads_bulk.py", "--county"],
     "streams": ["streams_bulk.py", "--county"],
     "wetlands": ["wetlands_bulk.py", "--county"],
@@ -116,7 +119,7 @@ PASSES = {
     "gwdb": ["gwdb_bulk.py", "--county"],
 }
 ORDER = ["highway", "roads", "traffic", "city", "fiber", "designations", "wetlands", "landcover", "slope", "fuels", "buildings", "zoning", "schools", "projects", "growth", "activity", "facilities", "services", "drivetime",
-         "environment", "wells", "grid", "energy", "soil", "geology", "pipelines", "streams", "flood", "floodzones", "gwcontext", "gwdb", "roll", "taxroll", "deeds", "delinquency"]
+         "environment", "wells", "grid", "energy", "soil", "geology", "pipelines", "streams", "flood", "floodzones", "ble", "gwcontext", "gwdb", "roll", "taxroll", "deeds", "delinquency"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a
 # county with no SSURGO survey named for it was being recorded as ok.

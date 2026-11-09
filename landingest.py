@@ -487,6 +487,11 @@ class FemaNfhlConnector(Connector):
         floodway = [f["geometry"]["rings"] for f in d["features"]
                     if "FLOODWAY" in str(f.get("attributes", {}).get("ZONE_SUBTY") or "").upper()
                     and f.get("geometry", {}).get("rings")]
+        # Every zone, Zone X included: FEMA's mapped area is tiled by them, so a
+        # sample point in none was never mapped (terrain_bulk.pull_mapped_area).
+        zones = [f["geometry"]["rings"] for f in d["features"] if f.get("geometry", {}).get("rings")]
+        if d.get("exceededTransferLimit"):
+            return {}                       # a partial answer measures nothing; stays unknown
         if not samples:                     # box fallback — every grid point counts
             n = self.GRID
             samples = [(xmin + (xmax - xmin) * (a + 0.5) / n,
@@ -498,6 +503,15 @@ class FemaNfhlConnector(Connector):
         else:
             src = f"FEMA NFHL layer 28 (clipped to parcel polygon, {len(samples)} interior samples)"
             conf = 0.9
+        mapped = sum(1 for px, py in samples if _inside_any(px, py, zones))
+        if not mapped:
+            # No zone at any sample point: FEMA's digital map does not reach
+            # here, so there is no measurement. Unknown, never 0.0.
+            return {}
+        if mapped < len(samples):
+            src += (f"; {len(samples) - mapped} of {len(samples)} sample points outside FEMA's mapped area, "
+                    "counted as outside the SFHA")
+            conf = min(conf, 0.6)
         hits = sum(1 for px, py in samples if _inside_any(px, py, polys))
         frac = round(hits / len(samples), 3)
         fw_hits = sum(1 for px, py in samples if _inside_any(px, py, floodway)) if floodway else 0

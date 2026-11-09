@@ -71,6 +71,9 @@ PARTS = (
         ("frac_activity", "within 5 and 10 mi of the centroid, and the county",
          ("data/water/fracfocus_tx.json.gz",),
          "no frac job disclosed to FracFocus ended within 10 mi"),
+        ("drilling_permits", "within 5 and 10 mi of the centroid, counted back from the file's date",
+         ("data/water/drilling_permits.json.gz",),
+         "no drilling permit of the ten years to the file's date within 10 mi"),
         ("oilfield_demand", "the county",
          ("data/water/gw_pumpage.json", "data/water/water_use_sources.json", "data/water/swp_2027.json",
           "data/water/oilfield_supply_wells.json.gz", "data/mag/"),
@@ -78,6 +81,10 @@ PARTS = (
          "oilfield water"),
     )),
     ("disposal", "Disposal", "where produced water goes near here, and what bounds putting it there", (
+        ("produced_water_tests", "within 5 and 10 mi of the centroid, each completion's latest test of the 24 months to "
+         "the files' date",
+         ("data/water/well_tests.json.gz",),
+         "no oil or gas well test of the 24 months to the files' date within 10 mi"),
         ("disposal_wells", "within 5 mi of the centroid",
          ("data/water/disposal_wells.json", "data/water/uic_wells.json.gz", "data/water/uic_tests.json"),
          "no disposal well within 5 mi"),
@@ -114,16 +121,16 @@ PARTS = (
         ("produced_water_permits", "within 50 mi of the centroid, and the county",
          ("data/water/produced_water_permits.json",),
          "no pending application to discharge treated produced water within 50 mi or in the county"),
+        ("oilfield_violations", "within 2 and 5 mi of the centroid, since August 2015",
+         ("data/water/rrc_violations.json.gz",),
+         "no violation RRC's inspectors found at a well within 5 mi since August 2015"),
         ("oilfield_water_quality", "within 2 mi (contamination cases) and 5 mi (outfalls) of the centroid",
          ("data/water/gw_contamination.json", "data/water/outfalls.json", "data/water/npdes_sics.json"),
          "no oil and gas contamination case within 2 mi and no oil and gas-coded outfall within 5 mi"),
     )),
 )
 # What each part would hold and does not yet: said, so an absence of the source is never read as an absence of the thing.
-NOT_HELD = {
-    "demand": ("drilling permits and spud dates (the forward look at frac demand): not yet held — RRC's bulk files sit on a "
-               "server a build has to drive (oilfield-water-new-sources.md §7)",),
-}
+NOT_HELD: dict = {}     # since 2026-11-08 every part holds what it names: RRC's drilling permits and spud dates (§7) last
 IS_NOT = ("facts on record with their dates and reach — not water available to anyone, not a permit or the chance of one, "
           "not a buyer, a price or a contract, and no part of the Readiness Water score")
 

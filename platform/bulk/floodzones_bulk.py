@@ -4,8 +4,8 @@ floodzones_bulk — the two flood facts the SFHA share does not carry: the
 regulatory FLOODWAY and the 0.2% annual chance (500-year) zone.
     python3 platform/bulk/floodzones_bulk.py --county Wise
     python3 platform/bulk/floodzones_bulk.py --county Wise --dry-run
-Stamps, per parcel inside FEMA's mapped area (the FIRM panels the flood pass
-already caches):
+Stamps, per parcel inside FEMA's mapped area (the zone polygons the flood pass
+already caches, never the FIRM panel rectangles: terrain_bulk.pull_mapped_area):
     parcel.flood_zones_checked   True — the pass ran here; absent fractions mean 0
     parcel.floodway_fraction     share of the parcel in a regulatory floodway
     parcel.flood_500yr_fraction  share in the 0.2% annual chance zone (X shaded)
@@ -14,8 +14,8 @@ Why they are separate from parcel.sfha_fraction: the SFHA share says how
 much of the tract floods in the 1% storm; the floodway is the part of it
 that CANNOT be filled or built on at all (44 CFR 60.3(d)), and the 0.2%
 zone is outside the SFHA but is where a lender asks for insurance and a
-city applies freeboard. Same sampling, same FloodIndex, same FIRM-coverage
-rule as terrain_bulk --flood: outside every panel nothing is stamped.
+city applies freeboard. Same sampling, same FloodIndex, same map-coverage
+rule as terrain_bulk --flood: outside FEMA's zones nothing is stamped.
 """
 from __future__ import annotations
 import argparse, json, os, sys, time
@@ -24,7 +24,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landingest import FemaNfhlConnector, _http_get_json          # noqa: E402
-from terrain_bulk import FloodIndex, pull_panels, county_bbox, PAGE   # noqa: E402
+from terrain_bulk import FloodIndex, MappedArea, pull_mapped_area, county_bbox, PAGE   # noqa: E402
 
 ZONES = {
     "floodway": "ZONE_SUBTY LIKE '%FLOODWAY%'",
@@ -72,12 +72,12 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     if not recs:
         raise SystemExit("no coordinates")
     bb = county_bbox(data)
-    pcache = os.path.join(cad_dir, f".firm_{county}.json")
+    pcache = os.path.join(cad_dir, f".mapped_{county}.json")
     if os.path.exists(pcache):
         with open(pcache) as fh:
             panels = json.load(fh)
     else:
-        panels = pull_panels(bb)
+        panels = pull_mapped_area(bb)
         with open(pcache, "w") as fh:
             json.dump(panels, fh)
     zcache = os.path.join(cad_dir, f".zones_{county}.json")
@@ -88,7 +88,7 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         zones = {k: pull_zone(bb, w) for k, w in ZONES.items()}
         with open(zcache, "w") as fh:
             json.dump(zones, fh)
-    covered = FloodIndex(panels).inside_many([r["location.lon"] for r in recs], [r["location.lat"] for r in recs])
+    covered = MappedArea(panels).inside_many([r["location.lon"] for r in recs], [r["location.lat"] for r in recs])
     mapped = [r for r, c in zip(recs, covered) if c]
     for r in recs:
         for k in FIELDS:

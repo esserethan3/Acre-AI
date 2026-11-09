@@ -1317,6 +1317,154 @@ counties have a digital map. It is counted in the county coverage by each panel'
 **Not done.** The preliminary and pending flood hazard zones themselves (`Prelim_NFHL` layer 21, `Pending_NFHL` layer
 34), which would say what a new map proposes at the parcel, are not read.
 
+## FEMA's mapped area — the zones, not the panel rectangles (fixed 2026-11-08)
+
+Where FEMA has drawn no flood map, "no flood zone on the parcel" is not a measurement. Since the bulk passes were built,
+the SFHA pass (`terrain_bulk.py --flood`) and the flood zones pass (`floodzones_bulk.py`) have left a parcel outside
+FEMA's map unstamped, so its flood gate reads unknown rather than dry. They decided "outside FEMA's map" by the FIRM
+panels (NFHL layer 3), and that was the defect.
+
+**The panels are not the map.** FEMA lays its panels on one statewide grid of rectangles. The panel at a county line
+reaches into the next county, whether or not FEMA mapped that county. The flood map status line already names only the
+parcel's own county's maps for this reason ("A county's map", above). The two bulk passes did not. They took a parcel
+inside a neighbouring county's panel as mapped, found no SFHA polygon there, since FEMA never drew one, and stamped it
+dry.
+
+Measured on 2026-11-08:
+- **In the local files.** Gillespie, Blanco and Real have no digital map. The panel rule took 364 of their 757 large
+  tracts in `cad_local` as mapped. FEMA's zones hold 2 of those centroids, both across the line in Hays and Kendall,
+  and a third lies 1 m from the edge of Kendall's map. The other 361 were never mapped, and 359 of them were stamped
+  `parcel.sfha_fraction` 0.0. Forty of them were queried at FEMA's zone layer one by one; not one had a zone.
+- **Statewide.** On a 500 m grid, 11.4% of the land of the 111 counties with no digital map lies inside some effective
+  panel and outside FEMA's availability layer: 67% of Blanco, 53% of Gillespie and 35% of Real. In the 143 counties
+  with a map, 2.3% does.
+
+**The rule now.** A point is inside FEMA's map where a zone polygon of the NFHL (layer 28), of any zone, Zone X
+included, holds it: a digital map is tiled by its zones. `terrain_bulk.pull_mapped_area` pulls every zone polygon in
+the county's box at the SFHA pull's own generalisation (`maxAllowableOffset` 0.00005, about 5 m), paged by OBJECTID,
+and refuses a partial pull. `MappedArea` grows their union by 5 m, so a centroid in a thin sliver between two zones
+still counts. Both are kept small, since both push the map's outer edge out. Both passes cache it as
+`cad_local/.mapped_<County>.json` and no longer read the old panel caches. FEMA's availability layer (NFHL layer 0) was
+tried and is not the rule. Its polygon for Live Oak County's community map (481179) leaves out ground where that map's
+zones lie.
+
+On the five counties held here, the fixed passes leave Burnet's 157 and Travis's 69 tracts exactly as they were. They
+take the stamps off 64 Blanco tracts, 217 in Gillespie and 80 in Real, and those now read unknown.
+
+**The rest of the fix.**
+- *The live connector.* `landingest.FemaNfhlConnector` now returns nothing, an unknown, where no sample point of the
+  parcel lies in any zone. It used to report 0.0 there, at its usual confidence. Where only some points do, the share is
+  given as a floor: the provenance says how many points lie outside FEMA's map, and the confidence drops to 0.6. A
+  reply the service cut short measures nothing.
+- *The tract geometry.* The portal's usable-acreage measure (`geometry.py`) reads every zone the box holds. Where none
+  covers the tract it lists flood as unmeasured, "FEMA has no digital flood map here: the tract was never mapped, not
+  measured dry". Where zones cover part of it, it says how much was never mapped. It used to subtract nothing and say
+  nothing. A gap of the source's is kept with the day's measurement, as a layer the host lacks is.
+- *The flood zones line.* `floodzones_line` checks a stamp against the flood map status store. Where no panel of the
+  parcel's own county's maps holds the centroid, it says nothing of zones: such a stamp came from the old rule. So the
+  line stops claiming a measurement before the passes are re-run statewide.
+
+**Still to do.** The statewide parcel files are not held here. Every county's flood and flood zones stamps are re-made
+once with `python3 platform/bulk/intake_chain.py --redo flood,floodzones,ble` on the machine that holds them (`ble`
+for FEMA's estimate, the next section). Until then a
+stamped Gillespie-like tract keeps its `parcel.sfha_fraction` of 0.0 in the scores, though the flood zones line no
+longer repeats it.
+
+## FEMA's Base Level Engineering — an estimate where FEMA has no digital map (added 2026-11-08)
+
+Where FEMA's digital flood map has no zone (the section above), the flood gates read unknown. On most of that ground
+FEMA has a second, lesser product: **Base Level Engineering** (BLE), hydrology and hydraulics modelled and mapped for a
+whole HUC8 basin, or a county, at once. TWDB, which delivers it for Texas with FEMA, says it "aims to provide technically
+credible flood hazard data" and "is meant to complement the current effective Flood Insurance Rate Map (FIRM) data, but
+not replace it. For areas where no flood hazard data exists, the BLE dataset may be the only source of flood risk data."
+And: "BLE is considered an approximate study and users should always default to the detailed studies on the FIRM if
+they are available. This BLE data can be used as best available information for areas with no flood mapping
+information and areas identified on regulatory FIRM as Zone A" (twdb.texas.gov/flood/science/ble.asp, read
+2026-11-08). The program reads it only in the first case, on ground FEMA's digital map has no zone on.
+
+**What it is not.** Not a FIRM, and not regulatory: no lender's flood insurance requirement, no floodway and no permit
+follows from it. A share of 0 is not a dry tract. The estimate maps the floodplains of the streams its models carry, and
+a draw, a pond or local runoff they do not carry reads as outside it.
+
+**The source.** FEMA Region 6's Estimated Base Flood Elevation viewer (webapps.usgs.gov/infrm/estbfe). Its map service
+(txgeo.usgs.gov, `FEMA_EBFE/EBFE`) holds each study area with its status in layer 0 ("Data Available" or "In
+Progress"), and the estimated flood extents in layer 8: `FLD_ZONE` A or AE for the 1%, X for the 0.2%. Only studies
+with their data available are read.
+
+**The pass.** `platform/bulk/ble_bulk.py --county <County>` stamps a parcel only where FEMA's mapped area
+(`terrain_bulk.MappedArea`, the section above) does not hold its centroid and a study area does:
+
+| field | what it holds |
+|---|---|
+| `parcel.ble_checked` | true where the pass measured; an absent share means 0 |
+| `parcel.ble_1pct_fraction` | the share of the parcel in the estimated 1% annual chance floodplain |
+| `parcel.ble_02pct_fraction` | the share in the estimated 0.2% floodplain, outside the 1% |
+| `parcel.ble_study` | the study area(s) holding the centroid, as "HUC8 12090206 Pedernales" or "county 48299 Llano" |
+
+Inside FEMA's map the FIRM governs and nothing is stamped. A parcel is placed by its centroid, so a tract whose centroid
+lies outside FEMA's map but whose outline reaches into it is measured on its whole outline, the mapped part included;
+the flood passes stamp nothing on such a tract, and the portal's tract geometry reads the estimate on the unmapped ground
+only. The pass measures as the flood pass does: a tract of 100 acres or more on its outline by area, a smaller one by its
+interior points. The chain runs it as `ble`, after `floodzones`.
+
+**The pull.** The studies and extents are pulled once per county box, at the SFHA pull's generalisation (5 m), paged by
+OBJECTID under the network rule, and cached as `cad_local/.ble_<County>.json` with the box they cover; a partial pull is
+refused, and a county held wholly inside FEMA's map reads nothing, which is most of the 143 counties with one. A re-run
+reads the cache, so the studies FEMA adds later are read by removing it.
+
+**One extent can be a basin's whole stream network.** Llano's 1% extent (HUC8 12090204) is one polygon with 28,860 km of
+outline. The service never answered for it at 5, 10 or 20 m of generalisation, but gave it on a 10 m grid in 32 seconds
+(ArcGIS's `quantizationParameters` snap each vertex to a grid rather than simplify the line). So the pull first asks
+which extents in the box have an outline over 20,000 km as the service keeps it: `SHAPE_Length`, in Web Mercator
+metres, about 1.16 times the ground in Texas. Llano's reads 33,532 km; the next longest in Gillespie's box,
+Buchanan-LBJ's at 16,625 km, the service drew in a page. Those are read on a 5 m grid, each ring then simplified here at
+5 m as the service simplifies every other feature, so a vertex moves at most about 8.5 m, and the pages leave them out.
+A page that still does not answer within a minute is not asked again as it was, since the server may still be drawing
+it, but at a fifth of the size, down to one feature, which has five minutes; a feature that does not answer even alone
+goes to the grid as well, and the size grows back after each page that answers (`arcgis_pull.query` takes a `tries` for
+this; a refusal is never retried either way). The cache lists the features read on a grid under `gridded`. Before the
+pull asked about outlines, Gillespie's and Real's each found Llano's extent by timing out on the pages that held it, and
+the service, still drawing those, did not answer for two small extents just ahead of it either; their passes took 27
+and 32 minutes. Asking first, they took 12 and 19. The question also sends Upper Frio's 1% extent (HUC8 12110106,
+36,761 km as the service keeps it) to the grid, though the service had drawn it: an outline's length does not tell the
+two apart. On the grid it moved 111 of Real's 255 shares, by 0.3 points at most, and none of Gillespie's.
+
+**Measured on 2026-11-08**, on the five counties held here (the large tracts in `cad_local`):
+
+| county | large tracts | outside FEMA's map | in a study with its data | with some 1% share | with some 0.2% share | studies read | 1% / 0.2% polygons read |
+|---|---|---|---|---|---|---|---|
+| Blanco | 108 | 105 | 105 | 87 | 81 | 6 | 6,729 / 38,684 |
+| Burnet | 157 | 0 | — | — | — | none: every tract is inside FEMA's map | — |
+| Gillespie | 394 | 394 | 394 | 371 | 364 | 6 | 5,867 / 74,012 (1 on a grid) |
+| Real | 255 | 255 | 255 | 255 | 254 | 5 | 8,448 / 184,114 (2 on a grid) |
+| Travis | 69 | 0 | — | — | — | none: every tract is inside FEMA's map | — |
+
+**Checked a second way.** 14 of the stamped tracts in Blanco, Gillespie and Real were drawn at random, in each county
+four with a 1% share and one without (Real has none without), and measured again apart from the pass: the studies and
+extents read afresh from FEMA's service in each tract's own box on a 5 m grid with no simplification, where the pass
+simplifies the line at 5 m, each hole given to the outer ring that holds it, and the overlap measured on the Texas
+Centric Albers equal-area projection (EPSG:3083). The pass's 1% shares agree to within 0.2 percentage points (median
+0.0), its 0.2% shares to within 0.4 (median 0.1). The 0.2% band outside the 1% is narrow, so 5 m of simplification moves
+its share most: on the 656-acre Gillespie tract where the two differ by 0.4 points, it is 9.5 acres averaging 7 m wide.
+
+**Where it reaches.** The flood zones line says it where it is stamped, in place of the zones it cannot speak of: "FEMA
+has no digital flood map here; its Base Level Engineering estimate (HUC8 12090206 Pedernales) puts 11% of the parcel in
+its estimated 1% annual chance floodplain and 6% more in the 0.2% — an approximate study, not a regulatory map: no
+insurance requirement, floodway or permit follows from it, and a draw its models do not carry reads as outside it". The
+portal's tract geometry asks for the estimate only where FEMA's zones leave the tract unmapped. It reads the pass's
+county cache where that covers the tract's box (the cache records the box it was read for; Real's, the largest here at
+108 MB, takes about 4 seconds and 0.8 GB of memory to read, once per tract, since the portal keeps a complete
+measurement), else FEMA's service as the pass reads it but without the smaller pages, so a measurement does not wait out
+a slow service; an extent with a long outline is still read on the grid, asked once. It lists the estimate beside the
+FIRM's rows on that ground, under the class `estimate` (`usable-acreage.md`), with the studies read and the share of the
+unmapped ground they cover.
+
+**What it moves: nothing.** No score, gate, net developable figure, usable acreage or cost input reads it. Whether FEMA's
+estimate should count against a tract where FEMA has no map is a policy choice left open.
+
+**Still to do.** The pass runs where the statewide parcel files are held, with the flood fix:
+`python3 platform/bulk/intake_chain.py --redo flood,floodzones,ble`.
+
 ## FEMA base flood elevations — the lines and cross-sections near the parcel (added 2026-11-07)
 
 `build_flood_elevations.py` reads two layers of FEMA's National Flood Hazard Layer (`hazards.fema.gov`,

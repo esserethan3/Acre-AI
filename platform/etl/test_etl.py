@@ -3259,6 +3259,388 @@ check(_got["parcel.sfha_fraction"].value > 0.9 and 0.3 < _got["parcel.floodway_f
 check("parcel.floodway_fraction" in _li.FemaNfhlConnector.fills and _li._check("parcel.floodway_fraction"),
       "the connector declares the fill and the field is an ingest target")
 
+# FEMA's mapped area is its zone polygons, not its panel rectangles (2026-11-08). FEMA lays its panels on one
+# statewide grid, so a neighbouring county's panel reaches over the line into ground it never mapped; the flood pass
+# read that ground as mapped and stamped it dry. A point in a sliver between two zones is mapped; a point no zone
+# reaches is not; the connector measures nothing where no zone lies; and the flood zones line says nothing of zones
+# where no panel of the county's own maps holds the centroid.
+print("flood: unmapped is not dry")
+_tbm = _mod("terrain_bulk")
+_fzm = _mod("floodzones_bulk")
+_ma = _tbm.MappedArea([_sq(-98.02, 30.00, -98.00, 30.02), _sq(-97.99998, 30.00, -97.98, 30.02)])
+check([bool(x) for x in _ma.inside_many([-97.99999, -98.01, -97.97, -98.0], [30.01, 30.01, 30.01, 30.03])]
+      == [True, True, False, False],
+      "the mapped area: a point in a 2 m sliver between two zones counts, a point 1 km past the last zone does not")
+check(not any(_tbm.MappedArea([]).inside_many([-98.0], [30.0])), "no zone pulled, nothing mapped")
+_mcalls = []
+_morig = _tbm.arcgis_query
+_tbm.arcgis_query = lambda url, params, **k: (_mcalls.append((url, dict(params))) or
+                                             {"features": [{"attributes": {"OBJECTID": 7}, "geometry": {"rings": _sq(-98.02, 30.00, -98.00, 30.02)}}]})
+
+
+def _mdown(*a, **k):
+    raise RuntimeError("timed out, three retries")
+
+
+def _mrefuse(*a, **k):
+    raise _tbm.Refused("403 Forbidden (not retried)")
+
+
+try:
+    _mpolys = _tbm.pull_mapped_area((-98.1, 30.0, -98.0, 30.1))
+    _mstop = []
+    for _mf in (_mdown, _mrefuse):
+        _tbm.arcgis_query = _mf
+        try:
+            _tbm.pull_mapped_area((-98.1, 30.0, -98.0, 30.1))
+            _mstop.append(None)
+        except SystemExit as _e:
+            _mstop.append(str(_e))
+finally:
+    _tbm.arcgis_query = _morig
+check(len(_mpolys) == 1 and _mcalls[0][0].endswith("/NFHL/MapServer/28") and _mcalls[0][1]["where"] == "1=1"
+      and _mcalls[0][1]["orderByFields"] == "OBJECTID" and "unreachable" in (_mstop[0] or "")
+      and (_mstop[1] or "").startswith("FAILED:"),
+      f"the mapped area is read from the zone layer, every zone, paged by OBJECTID, under the network rule: a pull that "
+      f"stops answering is refused, and a 403 stops the pass as FAILED ({_mstop})")
+_tbsrc = open(_tbm.__file__, encoding="utf-8").read()
+_fzsrc = open(_fzm.__file__, encoding="utf-8").read()
+check("/3/query" not in _tbsrc and ".firm_" not in _tbsrc and ".firm_" not in _fzsrc
+      and ".mapped_" in _tbsrc and ".mapped_" in _fzsrc and "MappedArea(" in _fzsrc,
+      "neither flood pass reads FIRM panels for coverage, nor the old panel caches; both read the zones' mapped area")
+_li._http_get_json = lambda *a, **k: {"features": []}
+try:
+    _unm = _li.FemaNfhlConnector().fetch(_li.ParcelRef(county="Gillespie", apn="X", lat=30.195, lon=-98.8756, acres=200.0))
+finally:
+    _li._http_get_json = _orig
+check(_unm == {}, "no zone at any sample point: FEMA never mapped there, so the connector measures nothing, never 0.0")
+_li._http_get_json = lambda *a, **k: {"features": [{"attributes": {"SFHA_TF": "F", "ZONE_SUBTY": "AREA OF MINIMAL FLOOD HAZARD"},
+                                                    "geometry": {"rings": _sq(-98.01, 30.00, -98.0, 30.02)}}]}
+try:
+    _half = _li.FemaNfhlConnector().fetch(_li.ParcelRef(county="Comal", apn="X", lat=30.01, lon=-98.0, acres=200.0))
+finally:
+    _li._http_get_json = _orig
+check(_half["parcel.sfha_fraction"].value == 0.0 and "outside FEMA's mapped area" in _half["parcel.sfha_fraction"].source
+      and _half["parcel.sfha_fraction"].confidence <= 0.6,
+      f"half the samples outside every zone: the share is a floor, said so, at lower confidence ({_half['parcel.sfha_fraction'].source})")
+_li._http_get_json = lambda *a, **k: dict(_stub, exceededTransferLimit=True)
+try:
+    _part = _li.FemaNfhlConnector().fetch(_li.ParcelRef(county="Comal", apn="X", lat=30.01, lon=-98.0, acres=200.0))
+finally:
+    _li._http_get_json = _orig
+check(_part == {}, "a partial answer from the service measures nothing")
+_fzg = _sl.floodzones_line({"parcel.flood_zones_checked": True, "location.lat": 30.195, "location.lon": -98.8756,
+                            "parcel.county": "Gillespie"})
+_fzk = _sl.floodzones_line({"parcel.flood_zones_checked": True, "location.lat": 30.05, "location.lon": -99.20,
+                            "parcel.county": "Kerr"})
+check("no floodway" not in (_fzg or "") and "mapped area" not in (_fzg or "") and "no floodway" in (_fzk or ""),
+      f"a Gillespie tract stamped by the old panel rule says nothing of zones (no Gillespie panel holds it); "
+      f"a Kerr tract inside Kerr's map does ({_fzg!r}, {_fzk!r})")
+
+# FEMA's Base Level Engineering estimate, read only on ground FEMA's digital map has no zone on (2026-11-08). A parcel
+# inside FEMA's map is left to the FIRM; a parcel in a study with its data available is measured; a parcel in no study
+# gets nothing. The line says it is an approximate study and not a regulatory map.
+print("flood: FEMA's Base Level Engineering estimate where there is no digital map")
+_bleb = _mod("ble_bulk")
+check(set(_bleb.FIELDS) <= set(_sl.SITE_FIELDS) and "ble" in _ic.PASSES
+      and _ic.ORDER.index("ble") == _ic.ORDER.index("floodzones") + 1,
+      "the estimate's fields travel with the site document, and the chain runs the pass right after the flood zones")
+import cadio as _cadio_b                                                    # noqa: E402
+_bt = tempfile.mkdtemp(prefix="ble-")
+try:
+    _pa = lambda x0, y0, x1, y1: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]
+    with open(os.path.join(_bt, "Testco.json"), "w") as _fh:
+        json.dump({"A": {"location.lon": -97.95, "location.lat": 30.05, "rings": _pa(-97.955, 30.045, -97.945, 30.055),
+                         "parcel.gross_acres": 250.0},
+                   "B": {"location.lon": -98.05, "location.lat": 30.05, "rings": _pa(-98.06, 30.04, -98.04, 30.06),
+                         "parcel.gross_acres": 1000.0, "parcel.ble_study": "stale"},
+                   "C": {"location.lon": -98.20, "location.lat": 30.05, "rings": _pa(-98.205, 30.045, -98.195, 30.055),
+                         "parcel.gross_acres": 250.0, "parcel.ble_checked": True}}, _fh)
+    with open(os.path.join(_bt, ".mapped_Testco.json"), "w") as _fh:
+        json.dump([_pa(-97.99, 30.00, -97.90, 30.10)], _fh)
+    with open(os.path.join(_bt, ".ble_Testco.json"), "w") as _fh:
+        json.dump({"read": "2026-11-08", "studies": [["HUC8 12345678 Test", _pa(-98.10, 30.00, -97.90, 30.10)]],
+                   "one": [_pa(-98.06, 30.04, -98.05, 30.06)], "point2": [_pa(-98.05, 30.04, -98.045, 30.06)]}, _fh)
+    _bres = _bleb.run(os.path.join(_bt, "Testco.json"), _bt)
+    _bd, _ = _cadio_b.read_lite(os.path.join(_bt, "Testco.json"), _bleb.FIELDS)
+finally:
+    _shutil.rmtree(_bt, ignore_errors=True)
+_bB = _bd.get("B") or {}
+check(_bd.get("A") == {} and _bd.get("C") == {} and _bB.get("parcel.ble_checked") is True
+      and abs((_bB.get("parcel.ble_1pct_fraction") or 0) - 0.5) < 0.02 and abs((_bB.get("parcel.ble_02pct_fraction") or 0) - 0.25) < 0.02
+      and _bB.get("parcel.ble_study") == "HUC8 12345678 Test" and _bres["in_study"] == 1 and _bres["unmapped"] == 2,
+      f"inside FEMA's map nothing is stamped; outside it, in a study, the 1% and 0.2% shares are measured on the outline; "
+      f"in no study, nothing, and an old stamp is dropped ({_bd}, {_bres})")
+_bt = tempfile.mkdtemp(prefix="ble-")
+_bpc = []
+_bpco = _bleb.pull_county
+_bleb.pull_county = lambda bb: _bpc.append(bb) or {"read": "x", "studies": [], "one": [], "point2": []}
+try:
+    with open(os.path.join(_bt, "Mapco.json"), "w") as _fh:
+        json.dump({"M": {"location.lon": -97.95, "location.lat": 30.05, "rings": _pa(-97.955, 30.045, -97.945, 30.055),
+                         "parcel.gross_acres": 250.0, "parcel.ble_checked": True, "parcel.ble_study": "stale"}}, _fh)
+    with open(os.path.join(_bt, ".mapped_Mapco.json"), "w") as _fh:
+        json.dump([_pa(-97.99, 30.00, -97.90, 30.10)], _fh)
+    _bmres = _bleb.run(os.path.join(_bt, "Mapco.json"), _bt)
+    _bmd, _ = _cadio_b.read_lite(os.path.join(_bt, "Mapco.json"), _bleb.FIELDS)
+    _bmcache = os.path.exists(os.path.join(_bt, ".ble_Mapco.json"))
+finally:
+    _bleb.pull_county = _bpco
+    _shutil.rmtree(_bt, ignore_errors=True)
+check(_bpc == [] and not _bmcache and _bmd.get("M") == {} and _bmres["unmapped"] == 0,
+      f"a county whose parcels all lie inside FEMA's map reads nothing from the BLE service, caches nothing, and drops an "
+      f"old stamp ({_bmres})")
+_bt = tempfile.mkdtemp(prefix="ble-")
+_bleb.pull_county = lambda bb: {"read": "x", "studies": [], "one": [], "point2": [], "gridded": [7]}
+try:
+    with open(os.path.join(_bt, "Boxco.json"), "w") as _fh:
+        json.dump({"U": {"location.lon": -98.05, "location.lat": 30.05, "rings": _pa(-98.055, 30.045, -98.045, 30.055),
+                         "parcel.gross_acres": 250.0}}, _fh)
+    with open(os.path.join(_bt, ".mapped_Boxco.json"), "w") as _fh:
+        json.dump([_pa(-97.99, 30.00, -97.90, 30.10)], _fh)
+    _bxres = _bleb.run(os.path.join(_bt, "Boxco.json"), _bt)
+    with open(os.path.join(_bt, ".ble_Boxco.json")) as _fh:
+        _bxc = json.load(_fh)
+finally:
+    _bleb.pull_county = _bpco
+    _shutil.rmtree(_bt, ignore_errors=True)
+check(_bxc.get("box") == [-98.07, 30.03, -98.03, 30.07] and _bxres["gridded"] == 1,
+      f"a county pulled afresh caches the box it covers, which the portal reads it inside, and counts the features read on a "
+      f"grid ({_bxc.get('box')}, {_bxres})")
+_bcalls = []
+_borig = _bleb.arcgis_query
+_bleb.arcgis_query = lambda url, params, **k: (_bcalls.append(dict(params)) or
+                                               {"features": [{"attributes": {"OBJECTID": len(_bcalls)}, "geometry": {"rings": _pa(0, 0, 1, 1)}}],
+                                                "exceededTransferLimit": len(_bcalls) < 2})
+
+
+def _bdown(*a, **k):
+    raise RuntimeError("timed out, three retries")
+
+
+def _brefuse(*a, **k):
+    raise _bleb.Refused("407 Proxy Authentication Required (not retried)")
+
+
+try:
+    _bp = _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+    _bstop = []
+    for _bf in (_bdown, _brefuse):
+        _bleb.arcgis_query = _bf
+        try:
+            _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+            _bstop.append(None)
+        except SystemExit as _e:
+            _bstop.append(str(_e))
+finally:
+    _bleb.arcgis_query = _borig
+check(len(_bp) == 2 and _bcalls[1]["resultOffset"] == 1 and _bcalls[0]["orderByFields"] == "OBJECTID"
+      and "unreachable" in (_bstop[0] or "") and (_bstop[1] or "").startswith("FAILED:")
+      and _bleb.EXTENT.endswith("FEMA_EBFE/EBFE/MapServer/8") and "Data Available" == _bleb.AVAILABLE,
+      f"the extents are paged by OBJECTID while the service says more remain, under the network rule: a pull that stops "
+      f"answering is refused, and a 407 stops the pass as FAILED ({_bstop})")
+_bpool = list(range(1, 24))                       # 23 features, and the service draws no page of more than 10 in time
+_bsizes = []
+_btries = []
+
+
+def _bheavy(url, params, **k):
+    _bsizes.append(params["resultRecordCount"])
+    _btries.append((params["resultRecordCount"], k.get("tries"), k.get("timeout")))
+    if params["resultRecordCount"] > 10:
+        raise RuntimeError("timed out, three retries")
+    o, n = params["resultOffset"], params["resultRecordCount"]
+    return {"features": [{"attributes": {"OBJECTID": i}, "geometry": {"rings": _pa(0, 0, 1, 1)}} for i in _bpool[o:o + n]],
+            "exceededTransferLimit": o + n < len(_bpool)}
+
+
+_bleb.arcgis_query = _bheavy
+try:
+    _bhv = _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+finally:
+    _bleb.arcgis_query = _borig
+_bsizes_fast = []
+_bleb.arcgis_query = lambda url, params, **k: (_bsizes_fast.append((params["resultRecordCount"], k.get("tries"))) or _bdown())
+try:
+    _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID", shrink=False)
+    _bfast = None
+except SystemExit as _e:
+    _bfast = str(_e)
+finally:
+    _bleb.arcgis_query = _borig
+check(_bsizes_fast == [(250, None)] and "unreachable" in (_bfast or ""),
+      f"without the smaller pages (a tract page) the first page that does not answer stops the pull ({_bsizes_fast})")
+check(sorted(a["OBJECTID"] for a, _ in _bhv) == _bpool and _bsizes[:3] == [250, 50, 10] and max(_bsizes[2:]) <= 20
+      and all(t == 1 and to == _bleb.TIMEOUT for n, t, to in _btries if n > 1),
+      f"a page the service cannot draw in time is asked once, then at a fifth of the size, grows back after each page that "
+      f"answers, and every feature arrives once ({_bsizes})")
+_bone = []
+_bleb.arcgis_query = lambda url, params, **k: (_bone.append((params.get("resultRecordCount") or ("ids" if params.get("returnIdsOnly") else "?"),
+                                                              k.get("tries"), k.get("timeout"))) or _bdown())
+try:
+    _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+    _bonex = None
+except SystemExit as _e:
+    _bonex = str(_e)
+finally:
+    _bleb.arcgis_query = _borig
+check([n for n, _, _ in _bone] == [250, 50, 10, 2, 1, "ids"] and _bone[4][1:] == (1, _bleb.TIMEOUT_ONE)
+      and all(t == 1 for _, t, _ in _bone[:4]) and _bone[5][1] is None and "unreachable" in (_bonex or ""),
+      f"down to one feature, that feature is asked once with the longer wait, then looked up to be read on a grid; a service "
+      f"that answers nothing stops the pull ({_bone})")
+# A feature the service cannot draw even alone is read on a grid of the generalisation's size, by its OBJECTID, and
+# decoded from ArcGIS's quantized form (first vertex absolute, then steps; the grid's origin the box's upper left)
+_gpool = [1, 2, 3, 4, 5]
+_gcalls = []
+
+
+def _gstub(url, params, **k):
+    _gcalls.append(dict(params))
+    if params.get("returnIdsOnly"):
+        return {"objectIds": [5, 3, 1, 4, 2]}
+    if "quantizationParameters" in params:
+        return {"transform": {"originPosition": "upperLeft", "scale": [0.5, 0.5], "translate": [0, 10]},
+                "features": [{"attributes": {"OBJECTID": int(params["objectIds"])},
+                              "geometry": {"rings": [[[0, 0], [2, 0], [0, 2], [-2, 0], [0, -2]]]}}]}
+    o, n = params["resultOffset"], params["resultRecordCount"]
+    if o <= 2 < o + n:
+        raise RuntimeError("Remote end closed connection without response")
+    return {"features": [{"attributes": {"OBJECTID": i}, "geometry": {"rings": _pa(0, 0, 1, 1)}} for i in _gpool[o:o + n]],
+            "exceededTransferLimit": o + n < len(_gpool)}
+
+
+_bleb.arcgis_query = _gstub
+try:
+    _gout = _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+finally:
+    _bleb.arcgis_query = _borig
+_g3 = [rr for a, rr in _gout if a.get("OBJECTID") == 3]
+_gq = [c for c in _gcalls if "quantizationParameters" in c]
+check(sorted(a["OBJECTID"] for a, _ in _gout) == _gpool and len(_g3) == 1
+      and _g3[0] == [[[0.0, 10.0], [1.0, 10.0], [1.0, 9.0], [0.0, 9.0], [0.0, 10.0]]]
+      and [a.get("_grid") for a, _ in _gout if a.get("OBJECTID") == 3] == [float("0.00005")]
+      and len(_gq) == 1 and _gq[0]["objectIds"] == "3" and json.loads(_gq[0]["quantizationParameters"])["tolerance"] == 0.00005,
+      f"the one feature the service cannot draw is read by its OBJECTID on a grid the generalisation's size, decoded, and "
+      f"marked; the others come as before ({[a for a, _ in _gout]})")
+# A feature whose outline passes HEAVY_M is read on the grid before the pages, which leave it out by OBJECTID: asked
+# for whole it holds the service for minutes. If the service does not say which those are, the pages read every
+# feature as before; a refusal of that question stops the pass.
+_hcalls = []
+
+
+def _hpages(params):
+    o, n = params["resultOffset"], params["resultRecordCount"]
+    return {"features": [{"attributes": {"OBJECTID": i}, "geometry": {"rings": _pa(0, 0, 1, 1)}} for i in [1, 2, 3][o:o + n]],
+            "exceededTransferLimit": False}
+
+
+def _hstub(url, params, **k):
+    _hcalls.append((dict(params), k.get("tries"), k.get("timeout")))
+    if params.get("returnIdsOnly"):
+        return {"objectIds": [9]}
+    if "quantizationParameters" in params:
+        return {"transform": {"originPosition": "upperLeft", "scale": [0.5, 0.5], "translate": [0, 10]},
+                "features": [{"attributes": {"OBJECTID": int(params["objectIds"])},
+                              "geometry": {"rings": [[[0, 0], [2, 0], [0, 2], [-2, 0], [0, -2]]]}}]}
+    return _hpages(params)
+
+
+def _hnoanswer(url, params, **k):
+    _hcalls.append((dict(params), k.get("tries"), k.get("timeout")))
+    if params.get("returnIdsOnly"):
+        raise RuntimeError("The read operation timed out")
+    return _hpages(params)
+
+
+def _hrefuse(url, params, **k):
+    if params.get("returnIdsOnly"):
+        raise _bleb.Refused("403 Forbidden (not retried)")
+    return _hpages(params)
+
+
+_hbox = (-98.1, 30.0, -98.0, 30.1)
+_bleb.arcgis_query = _hstub
+try:
+    _hout = _bleb.pull(_bleb.EXTENT, _hbox, _bleb.ONE, "OBJECTID", heavy_m=_bleb.HEAVY_M)
+    _hn = len(_hcalls)
+    _hout_fast = _bleb.pull(_bleb.EXTENT, _hbox, _bleb.ONE, "OBJECTID", shrink=False, heavy_m=_bleb.HEAVY_M)
+    _hm = len(_hcalls)
+    _bleb.arcgis_query = _hnoanswer
+    _hfall = _bleb.pull(_bleb.EXTENT, _hbox, _bleb.ONE, "OBJECTID", heavy_m=_bleb.HEAVY_M)
+    _bleb.arcgis_query = _hrefuse
+    try:
+        _bleb.pull(_bleb.EXTENT, _hbox, _bleb.ONE, "OBJECTID", heavy_m=_bleb.HEAVY_M)
+        _hrf = None
+    except SystemExit as _e:
+        _hrf = str(_e)
+finally:
+    _bleb.arcgis_query = _borig
+_hq = [c for c, _, _ in _hcalls]
+check([a["OBJECTID"] for a, _ in _hout] == [9, 1, 2, 3] and _hout[0][0].get("_grid") == float("0.00005")
+      and _hq[0]["where"] == f"({_bleb.ONE}) AND SHAPE_Length > 20000000" and _hq[0]["returnIdsOnly"] == "true"
+      and _hcalls[0][1:] == (1, _bleb.TIMEOUT) and _hq[1]["objectIds"] == "9" and "quantizationParameters" in _hq[1]
+      and _hcalls[1][1] is None and _hq[2]["where"] == f"({_bleb.ONE}) AND OBJECTID NOT IN (9)" and _hn == 3,
+      f"a feature whose outline passes {_bleb.HEAVY_M:,} m (the service's Web Mercator metres) is read on the grid first, "
+      f"and the pages leave it out by OBJECTID ({[c.get('where') or c.get('objectIds') for c in _hq[:_hn]]})")
+check([a["OBJECTID"] for a, _ in _hout_fast] == [9, 1, 2, 3] and _hcalls[_hn + 1][1] == 1 and _hcalls[_hn + 2][1] is None
+      and [a["OBJECTID"] for a, _ in _hfall] == [1, 2, 3] and _hq[_hm + 1]["where"] == _bleb.ONE and (_hrf or "").startswith("FAILED:"),
+      f"a tract page asks for that feature on the grid once; if the service does not say which features have long outlines "
+      f"the pages read every feature as before, and a refusal of that question stops the pass ({_hrf})")
+_hpc = []
+_bpull = _bleb.pull
+_bleb.pull = lambda url, bbox, where, fields, *a, **k: (_hpc.append((url, k.get("heavy_m"), k.get("shrink"))) or
+                                                         ([({"StudyAreaID": "S1", "HUC": "12345678", "NAME": "Test"}, _pa(0, 0, 1, 1))]
+                                                          if url == _bleb.STATUS else []))
+try:
+    _bleb.pull_county(_hbox, shrink=False)
+finally:
+    _bleb.pull = _bpull
+check(_hpc == [(_bleb.STATUS, None, False), (_bleb.EXTENT, _bleb.HEAVY_M, False), (_bleb.EXTENT, _bleb.HEAVY_M, False)],
+      f"the county's pull and a tract page's ask which features have long outlines among the extents, not the studies ({_hpc})")
+import urllib.error as _ueb, urllib.request as _urb, time as _tmb      # noqa: E402
+import arcgis_pull as _apb                                              # noqa: E402
+_nb = []
+
+
+def _openb(exc):
+    def f(*a, **k):
+        _nb.append(1)
+        raise exc
+    return f
+
+
+_urlopen_b, _sleep_b = _urb.urlopen, _tmb.sleep
+_tmb.sleep = lambda s: None
+_apq = {}
+try:
+    for _lbl, _exc, _tr in (("reset once", _ueb.URLError(ConnectionResetError(104, "reset")), 1),
+                            ("reset rule", _ueb.URLError(ConnectionResetError(104, "reset")), None),
+                            ("403 four", _ueb.HTTPError("https://x", 403, "Forbidden", {}, None), 4)):
+        _nb.clear()
+        _urb.urlopen = _openb(_exc)
+        try:
+            _apb.query("https://x/MapServer/8", {"where": "1=1", "f": "json"}, tries=_tr)
+            _r = None
+        except Exception as e:                                          # noqa: BLE001
+            _r = type(e).__name__
+        _apq[_lbl] = (len(_nb), _r)
+finally:
+    _urb.urlopen, _tmb.sleep = _urlopen_b, _sleep_b
+check(_apq == {"reset once": (1, "RuntimeError"), "reset rule": (4, "RuntimeError"), "403 four": (1, "Refused")},
+      f"arcgis_pull.query asks as often as `tries` says, the rule's four times without it, and never twice on a 403 ({_apq})")
+check(_bleb.study_label({"HUC": "12090204", "NAME": "Llano"}) == "HUC8 12090204 Llano"
+      and _bleb.study_label({"FIPS": "48299", "NAME": "Llano"}) == "county 48299 Llano",
+      "a basin's study is named by its HUC8, a county's by its FIPS code")
+_bl1 = _sl.floodzones_line({"parcel.ble_checked": True, "parcel.ble_1pct_fraction": 0.23, "parcel.ble_02pct_fraction": 0.04,
+                            "parcel.ble_study": "HUC8 12090204 Llano"})
+_bl0 = _sl.ble_clause({"parcel.ble_checked": True})
+_bl2 = _sl.ble_clause({"parcel.ble_checked": True, "parcel.ble_1pct_fraction": 0.002})
+check(_bl1.startswith("FEMA has no digital flood map here; its Base Level Engineering estimate (HUC8 12090204 Llano) puts 23% of the "
+                      "parcel in its estimated 1% annual chance floodplain and 4% more in the 0.2%")
+      and "not a regulatory map" in _bl1 and "no insurance requirement" in _bl1
+      and "puts none of the parcel" in _bl0 and "under 1% of the parcel" in _bl2 and _sl.ble_clause({}) is None,
+      f"the estimate is said as an approximate study, never as a FIRM, and a 0 is said with what it does not cover ({_bl1})")
+
 # The pipeline index: the tree's nearest line and nearest gas line equal the
 # ring search's on random lines and points, within the flat-earth tolerance.
 print("pipeline index: tree equals ring search")
@@ -6664,7 +7046,8 @@ _gfwd, _ginv = _geo._tf(_gl0, _gt0)
 _gll = lambda g: _geo._apply(g, _ginv)
 _gr = lambda g: [[list(c) for c in g.exterior.coords]]
 _gsq = _gr(_gll(_gbox(-500, -500, 500, 500)))                      # a 1 km square: 247.1 acres
-_gflood = [("floodway", _gr(_gll(_gbox(-600, -50, 600, 50)))), ("sfha", _gr(_gll(_gbox(-600, -150, 600, 150)))), ("x500", _gr(_gll(_gbox(-600, 150, 600, 200))))]
+_gflood = [("floodway", _gr(_gll(_gbox(-600, -50, 600, 50)))), ("sfha", _gr(_gll(_gbox(-600, -150, 600, 150)))), ("x500", _gr(_gll(_gbox(-600, 150, 600, 200)))),
+           ("mapped", _gr(_gll(_gbox(-700, -700, 700, 700))))]                # FEMA's zones cover the square: it is mapped ground
 _gline = [({"VOLTAGE": 138, "OWNER": "ONCOR"}, [list(c) for c in _gll(_gls([(-700, -400), (700, -400)])).coords])]
 _groads = [("FM", "FM0969", [list(c) for c in _gll(_gls([(-700, -510), (700, -510)])).coords]), ("OSM", "local road", [list(c) for c in _gll(_gls([(510, -700), (510, 700)])).coords])]
 _gg = _geo.analyse(_gsq, _gl0, _gt0, flood=_gflood, wetlands=[("freshwater emergent wetland", _gll(_gpt(300, 300).buffer(100)))], slope=None, lines=_gline, pipes=[], roads=_groads,
@@ -30540,6 +30923,561 @@ if os.path.exists(_pdwpath0):
           f"the committed store: {_pdwmk.get('placed', 0):,} wells placed, one each, every depth above 0 and every letter date "
           f"between 1919 and the download ({_pdwm.get('letter_dates')})")
 
+# ---------------------------------------------------------------- drilling permits from RRC's Drilling Permit Master (§7)
+# build_drilling_permits.py reads daf804, the drilling permit tape (OGA049): one 510-byte DAPERMIT record (02) a filing, the
+# original filing sequence 99 and each amendment one less, the API number at 503-510. Its fetch is the Full Wellbore's client.
+print("drilling permits (Drilling Permit Master)")
+import build_drilling_permits as _pmtb                                     # noqa: E402
+import drillingpermits as _pmtr                                            # noqa: E402
+_pmtd = _pdtf.mkdtemp()
+
+
+def _pmtrec(permit, seq, api, typ="01", issued="", spud="", expired="", hz="N", dr="N", td="12000"):
+    r = bytearray(b" " * 510)
+
+    def put(a, b, s):
+        v = s.encode("ascii")
+        r[a - 1:b] = v.ljust(b - a + 1)[: b - a + 1]
+    put(1, 2, "02"), put(3, 9, f"{permit:07d}"), put(10, 11, seq), put(12, 14, api[:3]), put(15, 46, "SECRET LEASE NAME")
+    put(47, 48, "08"), put(49, 54, "1H"), put(55, 59, td.rjust(5, "0")), put(60, 65, "123456"), put(66, 67, typ)
+    put(68, 97, "FREE FORM EXPLANATION TEXT"), put(98, 112, "000123787010000"), put(122, 129, issued or "00000000")
+    put(130, 137, issued or "00000000"), put(154, 161, spud or "00000000"), put(179, 186, expired or "00000000")
+    put(195, 224, "CANCELLATION REASON TEXT"), put(244, 300, "SMITH J SURVEY ABSTRACT 99"), put(481, 481, "Y" if spud else "N")
+    put(482, 482, dr), put(483, 483, "N"), put(494, 494, hz), put(503, 510, api)
+    return bytes(r)
+
+
+_pmtrecs = [_pmtrec(916999, "99", "38942208", issued="20260709", expired="20280709"),
+            _pmtrec(916999, "98", "38942208", issued="20260709", spud="20260801", expired="20280709"),
+            _pmtrec(911854, "99", "38900002", issued="20251211", spud="20260226", expired="20271211"),
+            _pmtrec(911854, "98", "38900002", issued="20251211", spud="20260226", expired="20271211", hz="Y"),
+            _pmtrec(900003, "99", "38900003", issued="20240315", expired="20260315", hz="Y"),
+            _pmtrec(911827, "99", "38901265", typ="07", issued="20251118", expired="20271118"),
+            _pmtrec(500005, "99", "38900005", issued="20100101", spud="20100301", expired="20120101"),
+            _pmtrec(800006, "99", "38900006", issued="20150101", spud="20170105", expired="20170101"),
+            _pmtrec(912000, "99", "38900007", typ="14", issued="20260101", expired="20280101"),
+            _pmtrec(912001, "99", "38900008", issued="20261300", spud="20580101", expired="20281001"),
+            _pmtrec(912001, "98", "38900008", issued="20261001", expired="20281001"),
+            _pmtrec(912002, "99", "38900009", issued="20240601", expired="20260601"),
+            _pmtrec(912003, "99", "38900010", issued="20250601", expired="20270601")]
+_pmtraw = b"".join(r + b"\n" for r in _pmtrecs)
+_pmtfiles = {"daf804.txt": _pmtraw, "daf804.txt.gz": _pdgz.compress(_pmtraw)}
+for _pmtn, _pmtbody in _pmtfiles.items():
+    with open(os.path.join(_pmtd, _pmtn), "wb") as fh:
+        fh.write(_pmtbody)
+    with open(os.path.join(_pmtd, _pmtn + ".json"), "w", encoding="utf-8") as fh:
+        json.dump({"link": _pmtb.LINK, "name": "daf804.txt.gz", "listed_modified": "2026-11-07T06:00:48",
+                   "downloaded": "2026-11-08T05:18:02Z"}, fh)
+_pmtcas, _pmtwb = os.path.join(_pmtd, "casing.json.gz"), os.path.join(_pmtd, "wellbores.json.gz")
+with _pdgz.open(_pmtcas, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [], "lat": [], "lon": [], "surface_point": []}, fh)
+with _pdgz.open(_pmtwb, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [38900003, 38901265, 38900006, 38900007, 38900009],
+               "lat": [3181500, 3180000, 3182000, 3182000, 3182500], "lon": [-10392500, -10390000, -10388000, -10395000, -10393500]}, fh)
+_pmtlayers = (({"38900002": (31.83, -103.92)}, {"url": "layer 9 (a fixture)", "features": 1, "wells": 1}),
+              ({"38942208": (31.835, -103.94), "38900008": (32.5, -103.0), "38900010": (31.81, -103.93)},
+               {"url": "layer 1 (a fixture)", "features": 3, "wells": 3}))
+_pmtcas0, _pmtwb0 = _bpd.CASING, _bpd.WELLBORES
+_bpd.CASING, _bpd.WELLBORES = _pmtcas, _pmtwb
+try:
+    _pmtbuilt = {n: _pmtb.build(os.path.join(_pmtd, n), layers=_pmtlayers) for n in _pmtfiles}
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _pmtcas0, _pmtwb0
+_pmtf = _pmtbuilt["daf804.txt"]
+_pmtk, _pmtm = _pmtf["meta"]["counts"], _pmtf["meta"]
+check(_pmtk["records"] == 13 and _pmtk["permit_numbers"] == 10 and _pmtk["permits_in_the_window"] == 9
+      and _pmtm["window"]["from"] == "2016-11-07" and _pmtm["as_of"] == "2026-11-07" == _pmtm["published"]
+      and _pmtm["retrieved"] == "2026-11-08" and _pmtf["permit"] == [800006, 911827, 911854, 912000, 912001, 912002, 912003, 916999],
+      "a permit's filings come together under its number, and a permit is kept when it was issued, or a well spudded under it, in "
+      f"the ten years to the file's own date (one of 2015 spudded in 2017 is; one of 2010 is not) ({_pmtk})")
+check(_pmtf["issued"][_pmtf["permit"].index(916999)] == 20260709 and _pmtf["spud"][_pmtf["permit"].index(916999)] == 20260801
+      and _pmtf["hd"][_pmtf["permit"].index(911854)] == 1 and _pmtf["type"][_pmtf["permit"].index(911827)] == "07"
+      and _pmtf["issued"][_pmtf["permit"].index(912001)] == 20261001 and _pmtf["spud"][_pmtf["permit"].index(912001)] == 0
+      and _pmtk["issued_date_not_a_date"] == 1 and _pmtk["spud_date_out_of_range"] == 1 and _pmtm["dates_read"]["to"] == "2026-11-08"
+      and _pmtf["expired"][_pmtf["permit"].index(916999)] == 20280709,
+      "  the original filing gives the issue date and type, any filing the latest spud date, the latest filing the flags and "
+      "expiry (two years ahead, read); an issue date that is no date gives way to the next filing's, a spud date in 2058 is not read")
+check(_pmtf["placed"] == [0, 0, 2, 0, 1, 0, 1, 1] and _pmtk["placed_at_surface_hole"] == 1
+      and _pmtk["placed_at_permitted_location"] == 3 and _pmtk["placed_at_bottom_spot"] == 4
+      and _pmtk["unplaced_horizontal_or_directional_with_no_surface_hole"] == 1 and _pmtk["placed"] == 8
+      and _pmtf["lat"][_pmtf["permit"].index(911854)] == 3183000000 and _pmtm["position_scale"] == 10 ** 8,
+      "  a horizontal permit sits at layer 9's surface hole or is not kept (never at its bottom spot, which can lie miles from the "
+      "pad); any other at its permitted location in layer 1, else its bottom spot, at degrees × 10^8")
+_pmtdump = json.dumps(_pmtf)
+check(all(_pmtbuilt[n]["permit"] == _pmtf["permit"] and _pmtbuilt[n]["spud"] == _pmtf["spud"] for n in _pmtfiles)
+      and not any(s in _pmtdump for s in ("SECRET LEASE", "SMITH J SURVEY", "FREE FORM", "CANCELLATION REASON", "123787"))
+      and "lease name" in _pmtm["not_read"] and _pmtm["manual"]["sha256"].startswith("dd78f01b"),
+      "  the file reads the same packed or not, and no lease name, survey, address, free text or cancellation reason is read")
+with open(os.path.join(_pmtd, "garbled.txt"), "wb") as fh:
+    fh.write(b"".join((b"01" + b"X" * 300 + b"\n") for _ in range(5)))
+_pmtrefused = ""
+try:
+    _pmtb.read(os.path.join(_pmtd, "garbled.txt"), "2026-11-08", "2016-11-07")
+except SystemExit as _pmte:
+    _pmtrefused = str(_pmte)
+check("do not read as OGA049 lays out the permit master" in _pmtrefused and "nothing is written" in _pmtrefused
+      and _pmtb.main(["--file", os.path.join(_pmtd, "absent.txt")]) == 1,
+      "  a file that does not read as the manual lays it out is refused, never misread; with no file the builder says where one goes")
+_pmtpage = ('<form id="fileList" name="fileList" method="post" action="/webclient/godrive/PublicGoDrive.xhtml">'
+            '<tr><td role="gridcell" class="NameColumn"><a id="fileTable:0:j_id_2f" href="#" class="ui-commandlink">daf804.txt.gz</a>'
+            '</td><td role="gridcell" class="ModifiedOnColumn">11/7/26 6:00:48 AM</td><td role="gridcell" class="SizeColumn">79.35 MB</td></tr>'
+            '<input type="hidden" name="javax.faces.ViewState" id="j_id__v_0:javax.faces.ViewState:1" value="PmT=" /></form>')
+
+
+class _PmtServer(_PdwServer):
+    def open(self, req, timeout=None):
+        self.calls.append((req.full_url, req.data))
+        if self.refuse:
+            raise _pdwue.HTTPError(req.full_url, 403, "Forbidden", {}, None)   # type: ignore[arg-type]
+        if req.data is None:
+            return _PdwAnswer(_pmtpage.encode("utf-8"), {})
+        return _PdwAnswer(self.body, {"Content-Disposition": self.disp, "Content-Length": str(len(self.body))})
+
+
+_pmtsrv = _PmtServer(_pmtfiles["daf804.txt.gz"], disposition='attachment;filename="daf804.txt.gz"')
+_pmtgot = _pmtb.fetch(os.path.join(_pmtd, "raw"), opener=_pmtsrv)
+_pmtside = json.load(open(_pmtgot + ".json", encoding="utf-8"))
+_pmtno = ""
+try:
+    _pmtb.fetch(os.path.join(_pmtd, "raw"), opener=_PmtServer(b"", refuse=True))
+except Exception as _pmte:                                             # noqa: BLE001
+    _pmtno = f"{type(_pmte).__name__}: {_pmte}"
+check(open(_pmtgot, "rb").read() == _pmtfiles["daf804.txt.gz"] and os.path.basename(_pmtgot) == "daf804.txt.gz"
+      and _pmtside["link"] == _pmtb.LINK and _pmtsrv.calls[0][0] == _pmtb.LINK and _pmtside["listed_modified"] == "2026-11-07T06:00:48"
+      and _pmtno.startswith("Refused") and "RRC Drilling Permit Master" in _pmtno,
+      f"  --fetch takes the Drilling Permit Master's own link through the Full Wellbore's client, a 403 never retried ({_pmtno[:70]})")
+# The reader: the months are counted back from the file's date; permits to drill or re-enter, the wells spudded under them,
+# the recompletions beside them, the open permits, the nearest and the busiest full year.
+check(_pmtr.months_before("2026-11-07", 12) == 20251107 and _pmtr.months_before("2026-03-31", 1) == 20260228
+      and _pmtr.months_before("2024-02-29", 12) == 20230228 and _pmtr.months_before("2026-01-15", 36) == 20230115,
+      "  a month back keeps the day where the month has it, else its last day")
+_pmtout = os.path.join(_pmtd, "drilling_permits.json.gz")
+with _pdgz.open(_pmtout, "wt", encoding="utf-8") as fh:
+    json.dump(_pmtf, fh)
+_pmtpath0 = _pmtr.PATH
+_pmtr.PATH = _pmtout
+_pmtr.reload()
+try:
+    _pmts = _pmtr.summary(31.82, -103.93)
+    _pmth = _pmtr.clause(31.82, -103.93) or ""
+    _pmtl = _slg.LINES["drilling_permits"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _pmtfar = _slg.LINES["drilling_permits"]({"location.lat": 29.76, "location.lon": -95.37})
+    _pmtnone = _slg.LINES["drilling_permits"]({})
+finally:
+    _pmtr.PATH = _pmtpath0
+    _pmtr.reload()
+check(_pmts["rings"][5.0]["12"] == {"permits": 3, "horizontal": 1, "spuds": 2, "recompletions": 1}
+      and _pmts["rings"][5.0]["36"] == {"permits": 5, "horizontal": 1, "spuds": 2, "recompletions": 1}
+      and _pmts["open"] == 2 and _pmts["busiest"] == {"year": 2025, "n": 3, "from": 2017, "to": 2025}
+      and _pmts["nearest"]["api"] == 38900002 and _pmts["nearest"]["within"] == "12",
+      f"  within 5 mi: three permits of the 12 months and five of the 36, two wells spudded, one recompletion; two open; 2025 the "
+      f"busiest full year; a spud of 2017 under a permit of 2015 counted in neither ({_pmts['rings'][5.0]})")
+check(_pmth.startswith("drilling permits on file: the Railroad Commission's permits to drill or re-enter a well (its Drilling "
+                       "Permit Master of 2026-11-07, read 2026-11-08), counted back from the file's date — within 5 mi, 3 permits "
+                       "issued in the 12 months and 5 in the 36 (1 and 1 horizontal), 2 and 2 wells spudded, and 1 permit to "
+                       "recomplete a well in the 36 months; within 10 mi, ")
+      and "; the nearest of the last 12 months, API 42-389-00002 at 0.9 mi, issued 2025-12-11, horizontal, a spud date 2026-02-26" in _pmth
+      and "; 2 permits of the last 24 months within 10 mi carry no spud date and have not expired" in _pmth
+      and "; the busiest year of 2017–2025 within 10 mi was 2025, with 3 permits" in _pmth
+      and _pmth.endswith("a permit is leave to drill: not a well drilled, not a frac job and not water used, and a permit with no "
+                         "spud date may expire undrilled")
+      and _pmtl == _pmth and _pmtfar is None and _pmtnone is None and "owner" not in _pmth,
+      f"  the line says it ring by ring, names the nearest and the open permits, and is silent far from any ({_pmth[200:330]})")
+if os.path.exists(_pmtpath0):
+    _pmtcm, _pmtcc = _pmtr._load()
+    _pmtck = _pmtcm.get("counts") or {}
+    check(_pmtcm.get("version") == "drilling-permits-1" and _pmtcm.get("position_scale") == 10 ** 8
+          and _pmtck.get("placed", 0) + _pmtck.get("unplaced_horizontal_or_directional_with_no_surface_hole", 0)
+          + _pmtck.get("unplaced_no_position", 0) == _pmtck.get("permits_in_the_window")
+          and _pmtck.get("placed", 0) > 90_000 and len(_pmtcc["api"]) == _pmtck.get("placed") == len(_pmtcc["issued"])
+          and (_pmtcm.get("surface_holes") or {}).get("features", 0) > 100_000
+          and (_pmtcm.get("permitted_locations") or {}).get("features", 0) > 50_000
+          and _pmtcm.get("as_of") == _pmtcm.get("published") <= _pmtcm.get("retrieved", "")
+          and int(_pmtcc["issued"].max()) <= int(_pmtcm["as_of"].replace("-", ""))
+          and "lease name" in (_pmtcm.get("not_read") or ""),
+          f"  the committed store: every permit of the window placed or counted unplaced, positions at 10^8, both layers read whole, "
+          f"nothing issued after the file's date ({ {k: _pmtck.get(k) for k in ('permits_in_the_window', 'placed')} })")
+_pmtr.reload()
+
+# ---------------------------------------------------------------- produced water on test, RRC's W-10 and G-10 files (step 27)
+# build_well_tests.py reads the Oil Well Status file (OLA001: 110-byte EBCDIC records keyed by district, lease and well
+# number) and the Gas Well Status file (GSA018: 130-byte records keyed by the gas well's RRC identification number), joins
+# each completion's latest test to its API number through the Full Wellbore file's 02 and 21 segments, and places it as
+# protection depths are placed. Its fetch is the Full Wellbore's client, which holds an uncompressed file to its stated length.
+print("produced water on test (W-10 and G-10)")
+import build_well_tests as _wltb                                           # noqa: E402
+import welltests as _wltr                                                  # noqa: E402
+_wltd = _pdtf.mkdtemp()
+
+
+def _wltput(r, a, b, s):
+    r[a - 1:b] = list(s.ljust(b - a + 1)[: b - a + 1])
+
+
+def _wltw10(dist, lease, well, test, oil10, water, gas, tw="00", flag="S", eff="20260101"):
+    r = [" "] * 110
+    for a, b, s in ((1, 2, dist), (3, 7, f"{lease:05d}"), (8, 13, well.rjust(6)), (15, 20, "202601"), (21, 28, eff),
+                    (29, 29, flag), (30, 30, "P"), (31, 50, "OTHER METHOD TEXT"), (51, 58, test), (59, 64, f"{oil10:06d}"),
+                    (65, 68, f"{water:04d}"), (69, 75, f"{gas:07d}"), (76, 92, "0" * 17), (93, 94, tw), (95, 102, "20260105")):
+        _wltput(r, a, b, s)
+    return "".join(r)
+
+
+def _wltg10(rid, test, gas, cond10, water, shut=" ", eff="08012026"):
+    r = [" "] * 130
+    for a, b, s in ((1, 2, "GT"), (3, 4, "08"), (5, 10, f"{rid:06d}"), (12, 19, test), (21, 25, f"{gas:05d}"),
+                    (27, 32, f"{cond10:06d}"), (34, 38, f"{water:05d}"), (40, 53, "0" * 14), (55, 55, shut),
+                    (105, 110, "654321"), (123, 130, eff)):
+        _wltput(r, a, b, s)
+    return "".join(r)
+
+
+_wltw = [_wltw10("08", 12345, "1H", "20251229", 10130, 948, 2672, flag="I"),
+         _wltw10("08", 12345, "1H", "20250101", 9000, 100, 2000),                       # the same completion, earlier
+         _wltw10("8A", 22222, "3", "20251218", 75, 386, 1, tw="PR", flag="W"),          # PR: not a non-producing type
+         _wltw10("6E", 33333, "7", "20250600", 20, 9999, 0),                            # day 00, and water at 9,999
+         _wltw10("08", 44444, "2", "20250301", 0, 0, 0, tw="SH"),
+         _wltw10("08", 55555, "9", "20250815", 0, 500, 0, tw="WS"),                     # a water supply well
+         _wltw10("08", 66666, "1", "20240101", 500, 50, 10),                            # before the window
+         _wltw10("08", 77777, "1", "20251001", 500, 50, 10),                            # no key in the wellbore file
+         _wltw10("08", 88888, "1", "20251001", 500, 50, 10)]                            # a key under two API numbers
+_wltg = [_wltg10(298782, "04052026", 1144, 0, 0), _wltg10(298782, "04102025", 4537, 7690, 2428),
+         _wltg10(300001, "01152026", 0, 0, 0, shut="Y"), _wltg10(300002, "03012026", 500, 100, 5000)]
+_wltwb = [_wbrec("01", "13544077"), _wbrec("02", "O1012345" + "1H"), _wbrec("21", "O1012345" + "1H"),
+          _wbrec("01", "50101651"), _wbrec("21", "O1122222" + "3"),
+          _wbrec("01", "40100001"), _wbrec("02", "O0733333" + "7"),
+          _wbrec("01", "13500002"), _wbrec("02", "O1044444" + "2"), _wbrec("01", "13500003"), _wbrec("02", "O1055555" + "9"),
+          _wbrec("01", "13500004"), _wbrec("02", "O1066666" + "1"),
+          _wbrec("01", "13500005"), _wbrec("02", "O1088888" + "1"), _wbrec("01", "13500006"), _wbrec("21", "O1088888" + "1"),
+          _wbrec("01", "38941025"), _wbrec("21", "G298782"), _wbrec("01", "38900011"), _wbrec("02", "G300001"),
+          _wbrec("01", "38900012"), _wbrec("21", "G300002")]
+_wltfiles = {"wlf607.ebc.gz": _pdgz.compress("".join(_wltw).encode("cp037")), "gse10.ebc": "".join(_wltg).encode("cp037"),
+             "dbf900.txt": ("\n".join(r.rstrip() for r in _wltwb) + "\n").encode("latin-1")}
+for _wltn, _wltbody in _wltfiles.items():
+    with open(os.path.join(_wltd, _wltn), "wb") as fh:
+        fh.write(_wltbody)
+    with open(os.path.join(_wltd, _wltn + ".json"), "w", encoding="utf-8") as fh:
+        json.dump({"name": _wltn, "listed_modified": "2026-10-24T06:02:13", "downloaded": "2026-11-08T06:11:02Z"}, fh)
+_wltcas, _wltwbs = os.path.join(_wltd, "casing.json.gz"), os.path.join(_wltd, "wellbores.json.gz")
+with _pdgz.open(_wltcas, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"position_scale": 10 ** 8}, "api": [13544077], "lat": [3183000000], "lon": [-10392000000],
+               "surface_point": [1]}, fh)
+with _pdgz.open(_wltwbs, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"position_scale": 10 ** 8}, "api": [50101651, 40100001, 13500002, 13500003, 13500004, 38900011],
+               "lat": [3181000000, 3184000000, 3182000000, 3180000000, 3182000000, 3190000000],
+               "lon": [-10393000000, -10395000000, -10394000000, -10392000000, -10393000000, -10393000000]}, fh)
+_wltholes = ({"38941025": (31.835, -103.94)}, {"url": "layer 9 (a fixture)", "features": 1, "wells": 1})
+_wltcas0, _wltwbs0 = _bpd.CASING, _bpd.WELLBORES
+_bpd.CASING, _bpd.WELLBORES = _wltcas, _wltwbs
+try:
+    _wltf = _wltb.build(os.path.join(_wltd, "wlf607.ebc.gz"), os.path.join(_wltd, "gse10.ebc"),
+                        os.path.join(_wltd, "dbf900.txt"), surface_holes=_wltholes)
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _wltcas0, _wltwbs0
+_wltk, _wltm = _wltf["meta"]["counts"], _wltf["meta"]
+check(_wltk["w10_records"] == 9 and _wltk["g10_records"] == 4 and _wltk["w10_completions"] == 8
+      and _wltk["g10_completions"] == 3 and _wltk["w10_latest_test_before_the_window"] == 1
+      and _wltk["unjoined_key_not_in_the_wellbore_file"] == 1 and _wltk["unjoined_key_under_two_apis"] == 1
+      and _wltk["unplaced_no_position"] == 1 and _wltk["kept"] == 7 and _wltk["wellbore_keys_under_two_apis"] == 1
+      and _wltm["window"]["w10"] == {"from": "2024-10-24", "to": "2026-10-24"} and _wltm["as_of"] == "2026-10-24"
+      and _wltm["published"] == "2026-10-24" and _wltm["retrieved"] == "2026-11-08",
+      "each completion's latest test of the 24 months to its file's own date is kept, joined to its API number through the "
+      f"Full Wellbore file's 02 and 21 segments; a key the file lacks, or holds under two API numbers, is counted ({_wltk})")
+_wltrow = {a: i for i, a in enumerate(_wltf["api"])}
+check(_wltf["test"][_wltrow[13544077]] == 20251229 and _wltf["water"][_wltrow[13544077]] == 948
+      and _wltf["liquid"][_wltrow[13544077]] == 10130 and _wltf["state"][_wltrow[13544077]] == 0
+      and _wltf["state"][_wltrow[50101651]] == 0 and _wltf["test"][_wltrow[40100001]] == 20250601
+      and _wltk["w10_test_date_day_00_read_as_the_1st"] == 1 and _wltk["w10_water_at_its_largest_value"] == 1
+      and _wltf["state"][_wltrow[13500002]] == 1 and _wltf["state"][_wltrow[13500003]] == 2,
+      "  the latest of a completion's tests stands; a test of day 00 is read as its month's first; a well flagged shut in is "
+      "shut in, one of a type the manual lists as not producing (water supply) neither, and one of a code it does not list "
+      "(PR, on initial tests) producing")
+check(_wltf["kind"][_wltrow[38941025]] == 1 and _wltf["test"][_wltrow[38941025]] == 20260405
+      and _wltf["water"][_wltrow[38941025]] == 0 and _wltf["state"][_wltrow[38941025]] == 0
+      and _wltf["state"][_wltrow[38900011]] == 1 and 38900012 not in _wltrow
+      and _wltf["placed"][_wltrow[38941025]] == 1 and _wltf["placed"][_wltrow[13544077]] == 1
+      and _wltf["placed"][_wltrow[50101651]] == 0 and _wltf["lat"][_wltrow[38941025]] == 3183500000
+      and _wltm["position_scale"] == 10 ** 8,
+      "  a G-10 is keyed by its RRC identification number (MMDDCCYY dates); its shut-in flag is read; a well sits at layer 9's or "
+      "the casing store's surface hole, else its bottom spot, and one with neither is counted unplaced")
+_wltdump = json.dumps(_wltf)
+check(set(_wltf) == {"meta", "api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid"}
+      and not any(s in _wltdump for s in ("OTHER METHOD", "654321", "298782", "12345")) and "operator's number" in _wltm["not_read"]
+      and _wltm["files"]["w10"]["manual"]["sha256"].startswith("5cb30a2b") and _wltm["files"]["g10"]["manual"]["sha256"].startswith("f70913c8"),
+      "  nothing but the API number, position, kind, date, state, water and liquid is kept: no lease or well number, gas well "
+      "number, operator's number or free text")
+with open(os.path.join(_wltd, "short.ebc"), "wb") as fh:
+    fh.write(b"\x40" * 111)
+with open(os.path.join(_wltd, "garbled.ebc"), "wb") as fh:
+    fh.write(("ZZ" + "X" * 108).encode("cp037") * 5)
+_wltrefused = []
+for _wltn, _wltfn in (("short.ebc", _wltb.w10_tests), ("garbled.ebc", _wltb.w10_tests)):
+    try:
+        list(_wltfn(os.path.join(_wltd, _wltn), "2026-11-08", _wltb.Counter()))
+        _wltrefused.append("")
+    except SystemExit as _wlte:
+        _wltrefused.append(str(_wlte))
+with open(os.path.join(_wltd, "stale.ebc"), "wb") as fh:
+    fh.write(_wltfiles["gse10.ebc"])
+with open(os.path.join(_wltd, "stale.ebc.json"), "w", encoding="utf-8") as fh:
+    json.dump({"listed_modified": "2021-12-09T06:00:00", "downloaded": "2026-11-08T06:11:02Z"}, fh)
+try:
+    _wltb._file_meta(os.path.join(_wltd, "stale.ebc"), "g10")
+    _wltrefused.append("")
+except SystemExit as _wlte:
+    _wltrefused.append(str(_wlte))
+check("are not whole 110-byte records" in _wltrefused[0] and "do not read as OLA001 lays out a W-10" in _wltrefused[1]
+      and "may sit under another name" in _wltrefused[2] and all("nothing is written" in x for x in _wltrefused)
+      and _wltb.main(["--w10", os.path.join(_wltd, "absent.ebc"), "--g10", os.path.join(_wltd, "gse10.ebc")]) == 1,
+      "  a file that is not whole records, or does not read as its manual lays it out, is refused; so is one its page dates more "
+      "than two months before the download, the month's file then sitting under another name")
+# --fetch: each data set's link page lists the month's file beside a stale copy; the uncompressed G-10 is held to its stated length.
+_wltpages = {_wltb.FILES["w10"]["link"]: (("wlf607.ebc", "9/24/21 6:01:00 AM", "60.40 MB"),
+                                           ("wlf607.ebc.gz", "10/24/26 6:02:13 AM", "3.54 MB")),
+             _wltb.FILES["g10"]["link"]: (("gse10.ebc", "10/24/26 6:01:07 AM", "20.22 MB"),
+                                           ("gse10.ebc.gz", "12/9/21 6:00:12 AM", "3.01 MB"))}
+
+
+class _WltServer(_PdwServer):
+    def __init__(self, bodies, stated=True):
+        super().__init__(b"")
+        self.bodies, self.stated, self.link = bodies, stated, ""
+
+    def open(self, req, timeout=None):
+        self.calls.append((req.full_url, req.data))
+        if req.data is None:
+            self.link = req.full_url
+            rows = "".join(f'<tr><td role="gridcell" class="NameColumn"><a id="fileTable:{i}:j_id_2f" href="#" '
+                           f'class="ui-commandlink">{n}</a></td><td role="gridcell" class="ModifiedOnColumn">{d}</td>'
+                           f'<td role="gridcell" class="SizeColumn">{z}</td></tr>' for i, (n, d, z) in enumerate(_wltpages[self.link]))
+            return _PdwAnswer(('<form id="fileList" name="fileList" method="post" action="/webclient/godrive/PublicGoDrive.xhtml">'
+                               + rows + '<input type="hidden" name="javax.faces.ViewState" id="j_id__v_0:javax.faces.ViewState:1" '
+                               'value="WlT=" /></form>').encode("utf-8"), {})
+        name = "wlf607.ebc.gz" if self.link == _wltb.FILES["w10"]["link"] else "gse10.ebc"
+        body = self.bodies[name]
+        head = {"Content-Disposition": f'attachment;filename="{name}"'}
+        if self.stated or name.endswith(".gz"):
+            head["Content-Length"] = str(len(body))
+        return _PdwAnswer(body, head)
+
+
+_wltsrv = _WltServer(_wltfiles)
+_wltgot = _wltb.fetch(os.path.join(_wltd, "raw"), opener=_wltsrv)
+_wltno = ""
+try:
+    _wltb.fetch(os.path.join(_wltd, "raw2"), opener=_WltServer(_wltfiles, stated=False))
+except Exception as _wlte:                                             # noqa: BLE001
+    _wltno = f"{type(_wlte).__name__}: {_wlte}"
+check([os.path.basename(p) for p in _wltgot] == ["wlf607.ebc.gz", "gse10.ebc"]
+      and open(_wltgot[1], "rb").read() == _wltfiles["gse10.ebc"]
+      and json.load(open(_wltgot[1] + ".json", encoding="utf-8"))["listed_modified"] == "2026-10-24T06:01:07"
+      and _wltsrv.calls[0][0] == _wltb.FILES["w10"]["link"] and _wltsrv.calls[2][0] == _wltb.FILES["g10"]["link"]
+      and "cannot be held to its end" in _wltno and not os.path.exists(os.path.join(_wltd, "raw2", "gse10.ebc")),
+      "  --fetch takes each file by its own link through the Full Wellbore's client: the gzipped W-10 read to its end, the "
+      f"uncompressed G-10 held to its stated length and refused without one ({_wltno[:60]})")
+# The reader: the producing completions' water ring by ring, the oil wells' and gas wells' each, the median and the largest.
+_wltout = os.path.join(_wltd, "well_tests.json.gz")
+with _pdgz.open(_wltout, "wt", encoding="utf-8") as fh:
+    json.dump(_wltf, fh)
+_wltpath0 = _wltr.PATH
+_wltr.PATH = _wltout
+_wltr.reload()
+try:
+    _wlts = _wltr.summary(31.82, -103.93)
+    _wltl = _wltr.clause(31.82, -103.93) or ""
+    _wltline = _slg.LINES["produced_water_tests"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _wltfar = _slg.LINES["produced_water_tests"]({"location.lat": 29.76, "location.lon": -95.37})
+    _wltnone = _slg.LINES["produced_water_tests"]({})
+finally:
+    _wltr.PATH = _wltpath0
+    _wltr.reload()
+_wlt5, _wlt10 = _wlts["rings"][5.0], _wlts["rings"][10.0]
+check(_wlt5["producing"] == 4 and _wlt5["oil"] == 3 and _wlt5["gas"] == 1 and _wlt5["water"] == 11333
+      and _wlt5["water_gas"] == 0 and _wlt5["median"] == 667.0 and _wlt5["largest"] == 9999 and _wlt5["shut_in"] == 1
+      and _wlt5["at_ceiling"] == 1 and _wlt5["completions"] == 6 and _wlt10["shut_in"] == 2 and _wlt10["producing"] == 4
+      and _wlt10["tests"] == [20250301, 20260405],
+      f"  within 5 mi: four producing completions, 11,333 barrels a day between them, a median of 667; the water supply well "
+      f"counted in neither; a shut-in gas well 5.5 mi off in the 10 mi ring only ({_wlt5})")
+check(_wltl.startswith("produced water on test: the Railroad Commission's oil and gas well tests (its W-10 and G-10 files of "
+                       "2026-10-24, read 2026-11-08), each completion's latest of the 24 months — within 5 mi, 4 completions "
+                       "reported 11,333 barrels of water a day between them on their latest tests (3 oil wells, 11,333; 1 gas "
+                       "well, none), a median of 667 a well and the largest 9,999 (1 test at 9,999, the most a W-10 records, so "
+                       "at least that), 92 percent of the liquids they made; 1 more completion was reported shut in; within 10 "
+                       "mi, 4 completions reported 11,333 (")
+      and "; 2 more completions were reported shut in; the tests dated 2025-03 to 2026-04 — " in _wltl
+      and _wltl.endswith("not an annual volume and not water anyone sells, and an oil lease's only producing well or a gas "
+                         "well at or under 100 MCF a day may file no test")
+      and _wltline == _wltl and _wltfar is None and _wltnone is None and "owner" not in _wltl,
+      f"  the line says it ring by ring with what a test-day rate is not, and is silent far from any well ({_wltl[220:380]})")
+if os.path.exists(_wltpath0):
+    _wltcm, _wltcc = _wltr._load()
+    _wltck = _wltcm.get("counts") or {}
+    check(_wltcm.get("version") == "well-tests-1" and _wltcm.get("position_scale") == 10 ** 8
+          and _wltck.get("kept", 0) > 200_000 and len(_wltcc["water"]) == _wltck.get("kept") == len(_wltcc["test"])
+          and _wltck.get("placed_at_surface_hole", 0) + _wltck.get("placed_at_bottom_spot", 0) == _wltck.get("kept")
+          and _wltck.get("w10_records_not_as_ola001") == 0 and _wltck.get("g10_records_not_as_gsa018") == 0
+          and (_wltcm.get("surface_holes") or {}).get("features", 0) > 100_000
+          and int(_wltcc["test"].min()) >= int(min(w["from"] for k, w in _wltcm["window"].items() if k != "rule").replace("-", ""))
+          and int(_wltcc["test"].max()) <= int(_wltcm["as_of"].replace("-", "")) <= int(_wltcm["retrieved"].replace("-", ""))
+          and set(_wltcm.get("files") or {}) == {"w10", "g10"} and "operator's number" in (_wltcm.get("not_read") or ""),
+          f"  the committed store: every kept completion placed, every record read as its manual lays it out, every test in "
+          f"its window ({ {k: _wltck.get(k) for k in ('kept', 'w10_records', 'g10_records')} })")
+_wltr.reload()
+
+# ---------------------------------------------------------------- inspection violations at wells, RRC's Oil/ICE file
+# build_violations.py reads VIOLATIONS.txt (the Inspections and Violations Data manual: "}"-delimited, the 17 field names
+# on its first line), places each violation at its well by API number or, failing one, by the gas well ID through the Full
+# Wellbore keys build_well_tests.py reads, and groups the statewide rules. The W-10 block's fixture wellbore file serves.
+print("inspection violations at wells (Oil/ICE)")
+import build_violations as _vlb                                            # noqa: E402
+import rrcviolations as _vlr                                               # noqa: E402
+_vld = _pdtf.mkdtemp()
+
+
+def _vlrow(api="", gid="", rule="SWR 3.3(2)", desc="Well Sign", major="N", reinsp="Y", action="Notice of Violation",
+           adate="20260203", found="20250611"):
+    return "}".join(("SECRET OPERATOR LLC", "654321", "08", gid, "SECRET LEASE", api, "REEVES", "1H", "123456",
+                     "SECRET FIELD (WOLFCAMP)", rule, desc, major, reinsp, action, adate, found))
+
+
+_vlrows = [_vlrow("13544077", "12345", "SWR 3.8(d)(1)", "Unpermitted Disposal of Oil and Gas Wastes"),
+           _vlrow("13544077", "12345", "SWR 3.14(b)(2)", "Inactive Unplugged Well", reinsp="N",
+                  action="Referred to State-Managed Plugging", adate="20200609", found="20190507"),
+           _vlrow("", "298782", "SWR 3.91(d)(1)", "Remediation of Soil", major="Y", reinsp="--", found="20240101"),
+           _vlrow("", "12345", "SWR 3.8(d)(1)", "Unpermitted Disposal of Oil and Gas Wastes"),        # a lease, no well
+           _vlrow("38900099", "", "SWR 3.13(a)(6)(A)", "Surface Control of Well"),                    # a well with no position
+           _vlrow("50101651", "22222", "SWR 3.13(a)(6)(A)", "Surface Control of Well", found="20221215"),
+           _vlrow("40100001", "33333", "SWR 3.46", "Compliance with Permit Conditions", reinsp="--", found="20260101"),
+           _vlrow("13500002", "44444", found="20151001"),
+           _vlrow("13500007", "77777", "SWR 3.9(12)", "Disposal Well Monitoring", found="20250301"),
+           _vlrow("13500003", "55555", "TNRC 91", "Natural Resources Code", found="")]
+_vltext = "}".join(_vlb.FIELDS) + "\r\n" + "\r\n".join(_vlrows) + "\r\n"
+with open(os.path.join(_vld, "VIOLATIONS.txt"), "w", encoding="latin-1", newline="") as fh:
+    fh.write(_vltext)
+with open(os.path.join(_vld, "VIOLATIONS.txt.json"), "w", encoding="utf-8") as fh:
+    json.dump({"name": "VIOLATIONS.txt", "listed_modified": "2026-11-07T17:18:55", "downloaded": "2026-11-08T06:52:23Z"}, fh)
+_vlwbs = os.path.join(_vld, "wellbores.json.gz")
+with _pdgz.open(_vlwbs, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"position_scale": 10 ** 8}, "api": [50101651, 40100001, 13500002, 13500003, 13500007],
+               "lat": [3181000000, 3184000000, 3182000000, 3180000000, 3187000000],
+               "lon": [-10393000000, -10395000000, -10394000000, -10392000000, -10393000000]}, fh)
+_vlcas0, _vlwbs0 = _bpd.CASING, _bpd.WELLBORES
+_bpd.CASING, _bpd.WELLBORES = _wltcas, _vlwbs
+try:
+    _vlf = _vlb.build(os.path.join(_vld, "VIOLATIONS.txt"), os.path.join(_wltd, "dbf900.txt"), surface_holes=_wltholes)
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _vlcas0, _vlwbs0
+_vlk, _vlm = _vlf["meta"]["counts"], _vlf["meta"]
+check(_vlk["records"] == 10 and _vlk["kept"] == 8 and _vlk["wells"] == 7 and _vlk["joined_by_gas_well_id"] == 1
+      and _vlk["unplaced_no_well_named"] == 1 and _vlk["unplaced_no_position"] == 1 and _vlm["as_of"] == "2026-11-07"
+      and _vlm["published"] == "2026-11-07" and _vlm["retrieved"] == "2026-11-08",
+      "each violation sits at its well: by API number, else by its gas well ID through the Full Wellbore file; one on a lease "
+      f"with no well named, or at a well with no position, is counted and not kept ({_vlk})")
+_vlrule = [_vlm["rules"][i][0] for i in _vlf["rule"]]
+check([_vlb.group(r) for r in ("SWR 3.8(d)(1)", "SWR 4.103(a)", "SWR 3.91(d)(1)", "SWR 3.14(b)(2)", "SWR 3.15(f)(2)",
+                               "SWR 3.13(a)(6)(A)", "SWR 3.17(a)", "SWR 3.9(12)", "SWR 3.46", "SWR 3.81", "SWR 3.3(2)",
+                               "TNRC 91")] == [0, 0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5]
+      and _vlf["group"] == [_vlb.group(r) for r in _vlrule] and _vlf["found"][_vlrule.index("TNRC 91")] == 0
+      and _vlf["backcheck"][_vlrule.index("SWR 3.14(b)(2)")] == 0 and _vlf["backcheck"][_vlrule.index("SWR 3.91(d)(1)")] == -1
+      and _vlf["major"][_vlrule.index("SWR 3.91(d)(1)")] == 1
+      and _vlm["actions"][_vlf["action"][_vlrule.index("SWR 3.14(b)(2)")]] == "Referred to State-Managed Plugging",
+      "  the rules group by their number (Rule 8 and Chapter 4, 91, 14 and 15, 13 and 17, 9 and 46, the rest; Rule 81 is not 8), "
+      "and the backcheck, major flag and last enforcement action are kept as the file gives them")
+_vldump = json.dumps(_vlf)
+check(not any(s in _vldump for s in ("SECRET", "654321", "123456", "WOLFCAMP")) and "operator's name" in _vlm["not_read"]
+      and _vlm["manual"]["sha256"].startswith("26f06a85") and _vlf["placed"][_vlf["api"].index(38941025)] == 1
+      and _vlm["position_scale"] == 10 ** 8,
+      "  no operator, lease, well or field name, operator number or permit number reaches the store")
+with open(os.path.join(_vld, "header.txt"), "w", encoding="latin-1") as fh:
+    fh.write("OPERATOR}API_NO}RULE\r\nA}1}2\r\n")
+with open(os.path.join(_vld, "split.txt"), "w", encoding="latin-1") as fh:
+    fh.write("}".join(_vlb.FIELDS) + "\r\n" + "\r\n".join(("x}y",) * 5) + "\r\n")
+_vlrefused = []
+for _vln in ("header.txt", "split.txt"):
+    try:
+        list(_vlb.read(os.path.join(_vld, _vln), "2026-11-08", _vlb.Counter()))
+        _vlrefused.append("")
+    except SystemExit as _vle:
+        _vlrefused.append(str(_vle))
+with open(os.path.join(_vld, "old.txt"), "w", encoding="latin-1", newline="") as fh:
+    fh.write(_vltext)
+with open(os.path.join(_vld, "old.txt.json"), "w", encoding="utf-8") as fh:
+    json.dump({"listed_modified": "2026-09-01T17:18:55", "downloaded": "2026-11-08T06:52:23Z"}, fh)
+try:
+    _vlb.build(os.path.join(_vld, "old.txt"), os.path.join(_wltd, "dbf900.txt"), surface_holes=_wltholes)
+    _vlrefused.append("")
+except SystemExit as _vle:
+    _vlrefused.append(str(_vle))
+check("is not the 17 field names" in _vlrefused[0] and "do not split into the manual's 17 fields" in _vlrefused[1]
+      and "though RRC posts it weekly" in _vlrefused[2] and all("nothing is written" in x for x in _vlrefused)
+      and _vlb.main(["--file", os.path.join(_vld, "absent.txt")]) == 1,
+      "  a file without the manual's header, or whose rows do not split into its 17 fields, is refused, and so is one its page "
+      "dates more than a month before the download")
+_vlpage = ('<form id="fileList" name="fileList" method="post" action="/webclient/godrive/PublicGoDrive.xhtml">'
+           '<tr><td role="gridcell" class="NameColumn"><a id="fileTable:0:j_id_2f" href="#" class="ui-commandlink">VIOLATIONS.txt</a>'
+           '</td><td role="gridcell" class="ModifiedOnColumn">11/7/26 5:18:55 PM</td><td role="gridcell" class="SizeColumn">70.37 MB'
+           '</td></tr><input type="hidden" name="javax.faces.ViewState" id="j_id__v_0:javax.faces.ViewState:1" value="VlT=" /></form>')
+
+
+class _VlServer(_PdwServer):
+    def open(self, req, timeout=None):
+        self.calls.append((req.full_url, req.data))
+        if req.data is None:
+            return _PdwAnswer(_vlpage.encode("utf-8"), {})
+        return _PdwAnswer(self.body, {"Content-Disposition": 'attachment;filename="VIOLATIONS.txt"',
+                                      "Content-Length": str(len(self.body))})
+
+
+_vlsrv = _VlServer(_vltext.encode("latin-1"))
+_vlgot = _vlb.fetch(os.path.join(_vld, "raw"), opener=_vlsrv)
+check(open(_vlgot, "rb").read() == _vltext.encode("latin-1") and _vlsrv.calls[0][0] == _vlb.LINK
+      and json.load(open(_vlgot + ".json", encoding="utf-8"))["listed_modified"] == "2026-11-07T17:18:55",
+      "  --fetch takes the uncompressed file by the Oil/ICE link through the Full Wellbore's client, held to its stated length")
+_vlout = os.path.join(_vld, "rrc_violations.json.gz")
+with _pdgz.open(_vlout, "wt", encoding="utf-8") as fh:
+    json.dump(_vlf, fh)
+_vlpath0 = _vlr.PATH
+_vlr.PATH = _vlout
+_vlr.reload()
+try:
+    _vls = _vlr.summary(31.82, -103.93)
+    _vll = _vlr.clause(31.82, -103.93) or ""
+    _vlline = _slg.LINES["oilfield_violations"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _vlfar = _slg.LINES["oilfield_violations"]({"location.lat": 29.76, "location.lon": -95.37})
+    _vlnone = _slg.LINES["oilfield_violations"]({})
+finally:
+    _vlr.PATH = _vlpath0
+    _vlr.reload()
+check(_vls["since"] == 20211107 and _vls["rings"][2.0] == {"violations": 7, "wells": 6, "recent": 4,
+                                                           "groups": [1, 1, 1, 1, 1, 2], "not_corrected": 1, "major": 1,
+                                                           "state_programs": 1}
+      and _vls["rings"][5.0]["violations"] == 8 and _vls["rings"][5.0]["wells"] == 7 and _vls["rings"][5.0]["recent"] == 5,
+      f"  within 2 mi: seven violations at six wells, four in the five years to the file's date, one of each group but two "
+      f"others; a disposal-well finding 3.5 mi off in the 5 mi ring only ({_vls['rings'][2.0]})")
+check(_vll.startswith("inspection violations on file: the Railroad Commission's inspectors' findings at oil and gas wells since "
+                      "August 2015 (its Oil/ICE violations file of 2026-11-07, read 2026-11-08) — within 2 mi, 7 violations at "
+                      "6 wells, 4 of them in the 5 years to the file's date: by rule, 1 waste and pit, 1 spill cleanup, 1 "
+                      "plugging, 1 casing and well-control, 1 disposal and injection well and 2 other; 1 found not corrected on "
+                      "a backcheck, 1 classed major, 1 sent to the state's plugging or cleanup programs; within 5 mi, 8 "
+                      "violations at 7 wells, 5 of them in the 5 years to the file's date; ")
+      and _vll.endswith("not contamination found in water, a finding since corrected stays on file, and a lease's or "
+                        "facility's with no well named is not counted")
+      and _vlline == _vll and _vlfar is None and _vlnone is None and "owner" not in _vll,
+      f"  the line says it ring by ring, and is silent far from any well ({_vll[180:330]})")
+if os.path.exists(_vlpath0):
+    _vlcm, _vlcc = _vlr._load()
+    _vlck = _vlcm.get("counts") or {}
+    check(_vlcm.get("version") == "rrc-violations-1" and _vlcm.get("position_scale") == 10 ** 8
+          and _vlck.get("kept", 0) > 250_000 and len(_vlcc["group"]) == _vlck.get("kept")
+          and _vlck.get("kept", 0) + _vlck.get("unplaced_no_well_named", 0) + _vlck.get("unplaced_no_position", 0)
+          == _vlck.get("records") and _vlck.get("records_not_17_fields") == 0
+          and (_vlcm.get("surface_holes") or {}).get("features", 0) > 100_000
+          and int(_vlcc["found"].max()) <= int(_vlcm["as_of"].replace("-", ""))
+          and "operator's name" in (_vlcm.get("not_read") or ""),
+          f"  the committed store: every violation kept or counted unplaced, every record split into the manual's fields "
+          f"({ {k: _vlck.get(k) for k in ('records', 'kept', 'wells')} })")
+_vlr.reload()
+
 # ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)
 # platform/docs/oilfield-water-new-sources.md §8: the samples by formation within 10 mi, measured only from a sample's own
 # coordinate where it agrees with its county; one sample from one well on one date, never this parcel's produced water.
@@ -31157,10 +32095,11 @@ check(_olect["district"] is None and _olect["district_from"] == "TWDB's district
 check(_olr["reeves_orla"]["district"] == "Reeves County GGD" and _olr["reeves_orla"]["district_from"] == "the parcel's own stamp"
       and not any(f["row"] == "groundwater_district" for pt in _olr["reeves_orla"]["parts"] for f in pt["facts"]),
       "  and where the supply row already carries the district's own rules, they are not said twice")
-check(all(any("not yet held" in n for n in pt["not_held"]) for lz in _olr.values() for pt in lz["parts"] if pt["part"] == "demand")
-      and all(not pt["not_held"] for lz in _olr.values() for pt in lz["parts"] if pt["part"] == "disposal"),
-      "  what the lens would hold and does not yet — permits and spuds — is named, and the protection depth well by well, held "
-      "since RRC's Full Wellbore file was read, no longer is")
+check(all(not pt["not_held"] for lz in _olr.values() for pt in lz["parts"])
+      and all(any(f["row"] == "drilling_permits" for f in pt["facts"]) for lz in _olr.values() for pt in lz["parts"]
+              if pt["part"] == "demand"),
+      "  no part names anything as not yet held: the protection depth well by well since RRC's Full Wellbore file was read, "
+      "and permits and spuds, the demand part's own row, since its Drilling Permit Master was")
 # None of it touches the Readiness Water score: no score key in the lens, the lens leaves the record it reads unchanged, and
 # the readiness engines' own imports, followed through the repository, never reach the lens or an oilfield reader.
 _olkeys = set()

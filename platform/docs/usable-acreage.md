@@ -13,13 +13,14 @@ jurisdictional determination; a delineation may find nothing jurisdictional, and
 a Section 404 permit can authorise fill. **Steep ground is gradeable.** Treating
 all of them as prohibitions understates usable land, sometimes badly.
 
-## Three classes, not two
+## Four classes, not two
 
 | class | meaning | constraints |
 |---|---|---|
 | **hard** | building is forbidden, with the rule that forbids it | `floodway` — 44 CFR 60.3(d) forbids encroachment that raises base flood elevation; a pad here needs a no-rise certification that fill generally cannot support |
 | **conditional** | a permit, a cost or a design change — not a ban | `sfha`, `x500`, `wetlands`, `steep`, `transmission`, `pipelines` |
 | **unresolved** | a recorded restriction whose location is not mapped | anything in `unresolved_restrictions` |
+| **estimate** | an approximate study read where the regulatory map has none — listed, never subtracted or counted in any figure below | `ble1`, `ble02` — FEMA's Base Level Engineering 1% and 0.2% floodplains, only on ground FEMA's zones leave unmapped (`water-evidence.md`) |
 
 Every constraint carries its `constraint_class` and the `class_basis` that
 justifies it, so a classification can be argued with rather than assumed.

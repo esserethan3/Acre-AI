@@ -94,6 +94,9 @@ import outfalls
 import oilfieldsupply                                                     # noqa: E402
 import oilfielddemand                                                     # noqa: E402
 import fracfocus                                                          # noqa: E402
+import drillingpermits                                                    # noqa: E402
+import welltests                                                          # noqa: E402
+import rrcviolations                                                      # noqa: E402
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
 import producedwater                                                      # noqa: E402
@@ -964,15 +967,52 @@ def nfip_policies_clause(r: dict) -> str | None:
     return f"{head}: {n:,}{covering}{rated}{_insured_share(units or n, t)}{tail}"
 
 
+def ble_clause(r: dict) -> str | None:
+    """FEMA's Base Level Engineering estimate (ble_bulk), on ground where FEMA's
+    digital flood map has no zone: the shares of the parcel in the estimated 1%
+    and 0.2% annual chance floodplains and the study they come from, said as
+    an approximate study and not a regulatory map. None where the pass did not
+    run."""
+    if not r.get("parcel.ble_checked"):
+        return None
+    f1 = _num(r.get("parcel.ble_1pct_fraction")) or 0.0
+    f2 = _num(r.get("parcel.ble_02pct_fraction")) or 0.0
+
+    def pct(x: float) -> str:
+        return "under 1%" if x < 0.005 else f"{x * 100:.0f}%"
+    if f1 <= 0 and f2 <= 0:
+        share = "none of the parcel in its estimated 1% or 0.2% annual chance floodplain"
+    elif f2 <= 0:
+        share = f"{pct(f1)} of the parcel in its estimated 1% annual chance floodplain"
+    elif f1 <= 0:
+        share = f"{pct(f2)} of the parcel in its estimated 0.2% annual chance floodplain and none in the 1%"
+    else:
+        share = f"{pct(f1)} of the parcel in its estimated 1% annual chance floodplain and {pct(f2)} more in the 0.2%"
+    study = " ".join(str(r.get("parcel.ble_study") or "").split())
+    return (f"FEMA has no digital flood map here; its Base Level Engineering estimate{f' ({study})' if study else ''} puts "
+            f"{share} — an approximate study, not a regulatory map: no insurance requirement, floodway or permit follows "
+            "from it, and a draw its models do not carry reads as outside it")
+
+
 def floodzones_line(r: dict) -> str | None:
     """The floodway and the 0.2% zone (floodzones_bulk), beside the SFHA
     share the flood row already carries. A floodway share is ground that
     cannot be filled; a 0.2% share is where a lender asks for insurance.
     After the zones come the tract's NFIP claims with the years of loss they
     came from, the policies in force there set against its housing units, and
-    the county's disaster declarations."""
-    extra = " · ".join(x for x in (nfip_clause(r), nfip_policies_clause(r), disasters_clause(r)) if x)
+    the county's disaster declarations. Where FEMA's digital map has no zone,
+    FEMA's Base Level Engineering estimate (ble_bulk) comes first in place of
+    the zones, said as an approximate study and not a regulatory map."""
+    extra = " · ".join(x for x in (ble_clause(r), nfip_clause(r), nfip_policies_clause(r), disasters_clause(r)) if x)
     if r.get("parcel.flood_zones_checked") is None:
+        return extra or None
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if (lat is not None and lon is not None and flood_map_status.meta()
+            and not flood_map_status.effective_at(lat, lon, r.get("parcel.county"))):
+        # Stamped by the pass that read a neighbouring county's panel rectangle
+        # as this county's map (fixed 2026-11-08, terrain_bulk.pull_mapped_area):
+        # no panel of the county's own maps holds the centroid, so the zones
+        # were never measured, and the flood map status line says why.
         return extra or None
     fw = _num(r.get("parcel.floodway_fraction")) or 0.0
     f5 = _num(r.get("parcel.flood_500yr_fraction")) or 0.0
@@ -2095,6 +2135,8 @@ SITE_FIELDS = (
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
     "parcel.flood_zones_checked", "parcel.floodway_fraction", "parcel.flood_500yr_fraction",
     "parcel.flood_ve_fraction", "parcel.sfha_source",
+    # ble_bulk: FEMA's Base Level Engineering estimate, only where FEMA's digital map has no zone
+    "parcel.ble_checked", "parcel.ble_1pct_fraction", "parcel.ble_02pct_fraction", "parcel.ble_study",
     # outline_bulk: measured on the parcel's own outline. Frontage is written only
     # when positive (a zero is a road-layer gap, see frontage_bulk); it is the
     # engine's road_frontage_ft input through the site document.
@@ -3991,6 +4033,41 @@ def frac_activity_line(r: dict) -> str | None:
     return fracfocus.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 
+def drilling_permits_line(r: dict) -> str | None:
+    """The Railroad Commission's drilling permits near the centroid
+    (drillingpermits.py over data/water/drilling_permits.json.gz, read at
+    render time from location.lat, location.lon): within 5 and 10 mi, the
+    permits to drill or re-enter a well issued in the 12 and 36 months to
+    the file's own date (how many horizontal) and the wells spudded in them,
+    each by its own date, with the permits to recomplete beside them; the
+    permits of the last 24 months that carry no spud date and have not
+    expired; the nearest permit of the last 12 months; and the busiest full
+    year of the ten within 10 mi. From RRC's Drilling Permit Master (daf804,
+    every permit filing), each permit at its surface location: a horizontal
+    or directional well's from layer 9 of the RRC GIS viewer, any other's
+    from the casing store, layer 1's permitted locations or its bottom spot.
+    A permit is leave to drill, not a well drilled, a frac job or water
+    used. Silent where no permit of the ten years lies within 10 mi, or
+    before the store is built."""
+    return drillingpermits.clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def oilfield_violations_line(r: dict) -> str | None:
+    """The violations RRC's inspectors found at oil and gas wells near the
+    centroid since August 2015 (rrcviolations.py over
+    data/water/rrc_violations.json.gz, read at render time from location.lat,
+    location.lon): within 2 and 5 mi, the violations and the wells they were
+    found at, how many in the five years to the file's date, how many under
+    each group of rules (waste and pits, spill cleanup, plugging, casing and
+    well control, disposal and injection wells, the rest), and how many a
+    backcheck found not corrected, were classed major or went to the state's
+    plugging or cleanup programs. From RRC's Oil/ICE violations file, each
+    violation at its well. An inspector's finding, not contamination found in
+    water; a lease's or facility's with no well named is not counted. Silent
+    where none lies within 5 mi, or before the store is built."""
+    return rrcviolations.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def oilfield_water_quality_line(r: dict) -> str | None:
     """The oilfield reading of the contamination and discharge stores near the
     centroid (oilfieldquality.py, read at render time from location.lat,
@@ -4014,6 +4091,24 @@ def brackish_band_line(r: dict) -> str | None:
     interpretation at those wells — never water under the parcel, a yield or a
     supply. Silent where BRACS holds nothing within 5 mi."""
     return brackishband.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
+
+
+def produced_water_tests_line(r: dict) -> str | None:
+    """The water the oil and gas wells near the centroid reported on their
+    test days (welltests.py over data/water/well_tests.json.gz, read at render
+    time from location.lat, location.lon): within 5 and 10 mi, the
+    completions whose latest Form W-10 or G-10 of the 24 months to the files'
+    date reported production, the barrels of water a day they reported between
+    them (the oil wells' and gas wells' each), the median a well and the
+    largest, the water's share of the liquids, and the completions reported
+    shut in. From RRC's Oil Well Status and Gas Well Status files, each test
+    joined to its API number through the Full Wellbore file and placed at its
+    well. A test-day rate is one day's production as the operator reported it:
+    never an annual volume or water for sale, and an oil lease's only well or
+    a gas well at or under 100 MCF a day may file none. Silent where no
+    completion of the 24 months lies within 10 mi, or before the store is
+    built."""
+    return welltests.clause(r.get("location.lat"), r.get("location.lon"))
 
 
 def produced_water_chemistry_line(r: dict) -> str | None:
@@ -4589,9 +4684,12 @@ LINES = {
     "oilfield_supply_wells": oilfield_supply_wells_line,
     "oilfield_demand": oilfield_demand_line,
     "frac_activity": frac_activity_line,
+    "drilling_permits": drilling_permits_line,
+    "oilfield_violations": oilfield_violations_line,
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
     "desal_plant": desal_plant_line,
+    "produced_water_tests": produced_water_tests_line,
     "produced_water_chemistry": produced_water_chemistry_line,
     "produced_water_permits": produced_water_permits_line,
     "seismicity": seismicity_line,

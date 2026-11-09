@@ -176,20 +176,26 @@ From RRC "Data Sets Available for Download":
 | Well Layers by County | shapefile · twice a week | surface well points |
 | Statewide API Data | ASCII / dBase · twice a week | API no., lease, completion date, plug date |
 | Drilling Permit Master and Trailer (with lat/long) | ASCII · nightly and month-end | permits since 1976, spud dates |
-| Drilling Permits Pending Approval (with lat/long) | ASCII · twice daily | forward activity |
+| Drilling Permits Pending Approval (with lat/long) | ASCII · twice daily | forward activity — on 2026-11-08 its link listed 46 files, dated 2020-08-30 to 2021-02-01 and none since, so it is not read |
 | Horizontal Drilling Permits | ASCII · monthly | horizontal activity |
 | Full Wellbore | ASCII / EBCDIC · weekly | completion, plugging and formation per API no. |
 | Completion Information in Data Format | ASCII · nightly | G-1, W-2 and related forms |
 | Production Data Query Dump | CSV · monthly | lease production since 1993 |
-| Oil and Gas Well Status (26-month W-10 / G-10) | EBCDIC · monthly | check whether tests carry water volumes |
+| Oil and Gas Well Status (26-month W-10 / G-10) | EBCDIC · monthly | test-day water by well: built 2026-11-08 as `data/water/well_tests.json.gz`, the `produced_water_tests` line |
 | UIC Database | ASCII / EBCDIC · monthly | see §1 |
-| RRC Oil / ICE (inspections and violations) | TXT · weekly | violation context |
+| RRC Oil / ICE (inspections and violations) | TXT · weekly | violation context: the violations built 2026-11-08 as `data/water/rrc_violations.json.gz`, the `oilfield_violations` line |
 
 - **Coordinates.** RRC digital map data are NAD 27. Reproject before any join to TIGER / NAD 83.
 - **Builds:** `data/oilgas/wells.parquet` (beside `data/gwdb/`) and `data/oilgas/permits.parquet`.
 - **Parcel line:**
   - wellbores within ½ mile and 1 mile, plugged or not;
   - permits and spuds nearby in the last 12 and 36 months, as a forward look at demand.
+- **Permits built 2026-11-08** as `data/water/drilling_permits.json.gz` (JSON, as the other oilfield stores are, not the
+  parquet above), from the Drilling Permit Master of 2026-11-07: the 98,290 permits issued, or with a well spudded under
+  them, in the ten years to the file's date, each at its surface location, on the `drilling_permits` line in the lens's
+  demand part: permits and spuds within 5 and 10 mi in the 12 and 36 months to the file's date (`oilfield-water.md`,
+  "The drilling permits from RRC's Drilling Permit Master"). The coordinates come from RRC's GIS viewer in NAD83, so
+  nothing is reprojected; the end-of-month file's NAD27 points are not read.
 
 ---
 

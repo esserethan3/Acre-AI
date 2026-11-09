@@ -36,6 +36,7 @@ import argparse, collections, csv, datetime as dt, json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_gw_pumpage as _pump                                     # noqa: E402
+import tlsextra                                                      # noqa: E402
 
 RAW = os.path.join(ROOT, "data", "water", "raw", "municipal_intake")
 OUT = os.path.join(ROOT, "data", "water", "municipal_intake.json")
@@ -68,8 +69,7 @@ class Viewer:
     """
 
     def __init__(self):
-        import requests
-        self.s = requests.Session()
+        self.s = tlsextra.session()          # TWDB's www3 server leaves its intermediate out (tlsextra.py); verification stays on
         self.s.headers["User-Agent"] = "acre-ai water research (python-requests)"
         w = self.s.get(_pump.BASE + REPORT, timeout=60)
         w.raise_for_status()

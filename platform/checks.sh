@@ -42,6 +42,10 @@ run "earthquake reader, as of the read" python3 platform/qa/seismicity_check.py 
 # reaches no builder, builder module, refresh driver or requirements.txt returns at once.
 run "runner parity for the sources a change reaches" python3 platform/qa/parity_changed.py
 run "map build suite"         python3 platform/bulk/test_tx_map.py
+# 2026-11-09: TWDB's www3 server leaves its intermediate certificate out; tlsextra.py supplies it from
+# platform/certs/missing_intermediates.pem with verification on. This checks the file, that nothing loosens, and that
+# every caller of that server goes through it.
+run "missing intermediates suite" python3 platform/bulk/test_tlsextra.py
 run "presentation suite"      python3 platform/portal/test_present.py
 run "app smoke"               python3 platform/bulk/smoke_app.py
 run "engine regression suite" python3 landbacktest.py

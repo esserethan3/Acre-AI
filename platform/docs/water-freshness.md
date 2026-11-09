@@ -10,16 +10,16 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 180 declarations naming 201 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 184 declarations naming 205 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | DUE | 2 | past its recheck interval, under twice it |
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 13 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
-| FRESH | 146 | rechecked inside its interval |
+| FRESH | 148 | rechecked inside its interval |
 | ONE_OFF | 12 | a closed archive; never stale, only superseded |
-| DERIVED | 3 | built here from the other stores |
+| DERIVED | 5 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
 
 ## Every store
@@ -110,6 +110,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gwdb_construction.json` | FRESH | nightly | source states | — | 2026-09-16 | 54 | 180 |
 | `gwdb_lithology.json` | FRESH | nightly | source states | — | 2026-09-18 | 52 | 180 |
 | `gwdb_welltest.json` | FRESH | nightly | source states | — | 2026-09-16 | 54 | 180 |
+| `h8_spills.json.gz` | FRESH | the current year's workbook is replaced as reports come in; RRC states no schedule | observed | 2026-09-23 | 2026-11-09 | 0 | 90 |
 | `hma_mitigation.json` | FRESH | OpenFEMA refreshes the subapplications as FEMA's grant systems change and states no schedule (its DataSets record read 2026-11-06T12:08Z on 2026-11-07) | observed | 2026-11-06 | 2026-11-07 | 2 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 55 | 365 |
 | `low_water_crossings.json` | FRESH | the planning groups' inventories in the 2023 regional flood plans, compiled in the 2024 State Flood Plan; the next regional plans are the 2028 cycle's, and the service states no data date | observed | — | 2026-11-06 | 3 | 180 |
@@ -122,6 +123,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `nid_dams.json` | FRESH | 'This layer is checked weekly for updates' (the layer's item page), from USACE's enterprise source; each record carries the date it was last updated, the newest 2026-11-04 on 2026-11-08 | source states | 2026-11-06 | 2026-11-08 | 1 | 90 |
 | `npdes_permits.json` | FRESH | weekly | source states | — | 2026-11-01 | 8 | 30 |
 | `npdes_sics.json` | FRESH | weekly | source states | — | 2026-11-01 | 8 | 30 |
+| `oil/wells.meta.json` | FRESH | monthly: the PDQ dump on the last Saturday of each month and the horizontal permits by the third Monday; the Full Wellbore file weekly | source states | 2026-10-15 | 2026-11-08 | 1 | 40 |
 | `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-11-02 | 7 | 90 |
 | `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-11-02 | 7 | 45 |
 | `overlays/aquifer_exemptions.meta.json` | FRESH | EPA 'continues to update this dataset annually as new data is collected and/or new aquifer exemptions are approved' (users guide, July 2025); on 2026-11-07 the page, last updated 2026-07-23, still linked the 2025 files of 2025-08-11 | source states | — | 2026-11-07 | 2 | 120 |
@@ -204,7 +206,9 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `usgs_waterservices_p90.json` | ONE_OFF | — | observed | — | — | — | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 54 | — |
 | `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-08 | 1 | — |
+| `oil/design_read.json` | DERIVED | — | not a source — rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed | — | 2026-11-09 | 0 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 40 | — |
+| `salinity_trends.json` | DERIVED | — | not a source — rebuild it whenever data/gwdb/ is refreshed; it reads nothing else and fetches nothing | — | 2026-11-09 | 0 | — |
 | `source_checks.json` | DERIVED | — | not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly, and the rulebooks and the MAGs quarterly | — | — | — | — |
 
 ## Closed archives, and what would supersede them
@@ -224,7 +228,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-14 of 180. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+14 of 184. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `dfc_district_tracking.json` — a district's own tracking of its desired future condition — Headwaters GCD's 'DFC and MAG Tracking Report' (one page, 2008 thru 2025: the DFC figures it applies to its Middle and Lower Trinity monitor wells, their yearly averages and drawdown from 2008, the MAG it applies and its permitted-plus-exempt demand), linked from its Water Data page (hgcd.org/water-data); North Plains GCD's Annual Management Plan Progress Reports (2014–2024, linked from its Annual Report page at northplainsgcd.org, the 2023 and 2024 editions from Google Drive links there — county by county, the average depth to water and average well decline in its select monitor wells under the labels printed, the five- and ten-year average declines, the estimated saturated thickness and the year's production against the 2020 MAG with the District's own percentage, from the 2017, 2018, 2019, 2021, 2022 and 2023 editions whose text layers print the tables); Clearwater UWCD's Trinity Aquifer Status Report (the one-page appendix of its FY annual reports, FY2015 and FY2018–FY2025 in the text layer — the DFC it applies by Trinity layer, its trend estimate, the MAG, permit totals, production and what it counts as available, with an Edwards spring-flow block in the January 2026 edition); Wintergarden GCD's drawdown tables (its 2024 and 2025 annual reports — its monitor wells' depths year over year and since the end of 2012 against the 49-foot Carrizo-Wilcox DFC); Panhandle GCD's 2025 District Hydrogeologic Report (linked from its Scientific Publications & Reports page at pgcd.us — county by county and aquifer by aquifer, the MAG it applies for each decade 2020–2080 (attributed by it to Anaya 2023, TWDB's GAM Run 21-007 MAG report), its Ogallala and Dockum production 2020–2024, its estimated 2025 Ogallala saturated thickness, and District-wide the average water-level change by aquifer 2021–2025, with its own statements of its 50/50 and Dockum DFCs)
@@ -337,6 +341,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `gwdb_construction.json` | `python3 platform/bulk/build_gwdb_construction.py` |
 | `gwdb_lithology.json` | `python3 platform/bulk/build_gwdb_lithology.py` |
 | `gwdb_welltest.json` | `python3 platform/bulk/build_gwdb_welltest.py` |
+| `h8_spills.json.gz` | `python3 platform/bulk/build_h8_spills.py --fetch` |
 | `hma_mitigation.json` | `python3 platform/bulk/build_hma_mitigation.py` |
 | `impaired.json` | `python3 platform/bulk/build_impaired.py` |
 | `low_water_crossings.json` | `python3 platform/bulk/build_low_water_crossings.py` |
@@ -349,6 +354,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `nid_dams.json` | `python3 platform/bulk/build_nid_dams.py` |
 | `npdes_permits.json` | `python3 platform/bulk/build_npdes_permits.py --fetch` |
 | `npdes_sics.json` | `python3 platform/bulk/build_npdes_sics.py` |
+| `oil/wells.meta.json` | `python3 platform/bulk/build_oil_wells.py --fetch` |
 | `oilfield_supply_wells.json.gz` | `python3 platform/bulk/build_oilfield_supply_wells.py` |
 | `orphan_wells.json.gz` | `python3 platform/bulk/build_orphan_wells.py` |
 | `overlays/aquifer_exemptions.meta.json` | `python3 platform/bulk/build_aquifer_exemptions.py` |
@@ -431,6 +437,8 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `usgs_waterservices_p90.json` | `python3 platform/qa/usgs_p90_compare.py OUT.json --keep data/water/usgs_waterservices_p90.json` |
 | `water_plan.json` | `python3 platform/bulk/build_water_plan.py` |
 | `county_coverage.json` | `python3 platform/bulk/build_water_county_coverage.py` |
+| `oil/design_read.json` | `python3 platform/bulk/build_oil_design.py` |
 | `provider_links.json` | `python3 platform/bulk/build_provider_links.py` |
+| `salinity_trends.json` | `python3 platform/bulk/build_salinity_trends.py` |
 | `source_checks.json` | `python3 platform/bulk/source_check.py rrc && python3 platform/bulk/source_check.py rulebooks && python3 platform/bulk/source_check.py mag` |
 

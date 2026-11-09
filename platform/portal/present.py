@@ -89,6 +89,8 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          "produced_water_tests",
                          # and the violations RRC's inspectors found at the wells near it
                          "oilfield_violations",
+                         # and the wells themselves, well by well, the offset wells' designs, and the H-8 loss reports
+                         "oil_wells", "offset_design", "h8_spills",
                          # round 6, step 55: RRC's commercial waste disposal sites by type, and the oilfield supply part's
                          # nearest desalination plant (the water-system line keeps its own plant clause)
                          "commercial_waste_sites", "desal_plant"})

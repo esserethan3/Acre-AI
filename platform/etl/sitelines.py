@@ -97,6 +97,10 @@ import fracfocus                                                          # noqa
 import drillingpermits                                                    # noqa: E402
 import welltests                                                          # noqa: E402
 import rrcviolations                                                      # noqa: E402
+import oilwells                                                           # noqa: E402
+import oildesign                                                          # noqa: E402
+import h8spills                                                           # noqa: E402
+import salinitytrends                                                     # noqa: E402
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
 import producedwater                                                      # noqa: E402
@@ -4068,6 +4072,64 @@ def oilfield_violations_line(r: dict) -> str | None:
     return rrcviolations.clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def oil_wells_line(r: dict) -> str | None:
+    """The oil and gas well bores within 2 mi of the centroid, well by well
+    (oilwells.py over data/oil/wells/, read at render time from location.lat,
+    location.lon): how many, how many horizontal, on a lease or gas well
+    reporting production in the last twelve months reported, and plugged; the
+    formations their filings top most often, at the median depth; the parent
+    and child classes of the horizontals; and the nearest well bore with a
+    completion on file and the nearest horizontal, each with its API number,
+    distance, total depth, play, completion, production (the well's own where
+    its lease holds it alone, else the lease's, said so), casing, FracFocus
+    design and latest W-10/G-10 test. From RRC's Full Wellbore file, its
+    Production Data Query dump, its W-10/G-10 files and FracFocus. Not a
+    title, lease or royalty record, a reserve estimate or a forecast. Silent
+    where no well bore lies within 2 mi, or before the store is built."""
+    return oilwells.clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def offset_design_line(r: dict) -> str | None:
+    """The completion designs of the horizontals within 3 mi of the centroid
+    and what came of them (oildesign.py over data/oil/wells/ and
+    data/oil/design_read.json): their lateral, proppant and base water per
+    foot and their first twelve months' output per 1,000 ft of lateral; how
+    the best quarter of them was completed against the rest; and, where the
+    statewide model finds that design explains output beyond place, depth,
+    vintage and parent/child status, how the play's output answers proppant
+    and water per foot inside the range its own wells used, with the model's
+    cross-validated skill. A pattern in what offset wells did, not an
+    engineering design or a forecast. Silent with fewer than four such wells
+    within 3 mi, or before the stores are built."""
+    return oildesign.clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def h8_spills_line(r: dict) -> str | None:
+    """The Railroad Commission's Form H-8 loss reports near the centroid
+    (h8spills.py over data/water/h8_spills.json.gz, read at render time from
+    location.lat, location.lon; the county from parcel.county): those placed
+    closely enough to count within 2 mi (by their own GPS, or at the centre of
+    a lease's wells that lie within a mile of it), the barrels lost and
+    recovered as reported and the nearest with its date, liquid, facility and
+    cause; then the county's whole count since 2009, however placed. A loss
+    the operator reported, as reported: not a spill's footprint, its cleanup
+    or a finding of contamination. Silent where none lies near and the county
+    has none, or before the store is built."""
+    return h8spills.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
+
+
+def salinity_trend_line(r: dict) -> str | None:
+    """Chloride and dissolved solids over time in the water wells within 3 mi
+    of the centroid (salinitytrends.py over data/water/salinity_trends.json,
+    from TWDB's groundwater database): the wells sampled on dates at least
+    three years apart, how many of them rising (the latest result at least
+    half again the first and 100 mg/L above it), and the nearest rising well
+    with its state well number, aquifer, depth and both results. Not a cause
+    or a finding about any site. Silent where no such well lies within 3 mi,
+    or before the store is built."""
+    return salinitytrends.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def oilfield_water_quality_line(r: dict) -> str | None:
     """The oilfield reading of the contamination and discharge stores near the
     centroid (oilfieldquality.py, read at render time from location.lat,
@@ -4686,7 +4748,9 @@ LINES = {
     "frac_activity": frac_activity_line,
     "drilling_permits": drilling_permits_line,
     "oilfield_violations": oilfield_violations_line,
+    "h8_spills": h8_spills_line,
     "oilfield_water_quality": oilfield_water_quality_line,
+    "salinity_trend": salinity_trend_line,
     "brackish_band": brackish_band_line,
     "desal_plant": desal_plant_line,
     "produced_water_tests": produced_water_tests_line,
@@ -4696,6 +4760,8 @@ LINES = {
     "seismic_response_area": seismic_response_area_line,
     "swd_screen": swd_screen_line,
     "oil_gas_wellbores": oil_gas_wellbores_line,
+    "oil_wells": oil_wells_line,
+    "offset_design": offset_design_line,
     "orphan_wells": orphan_wells_line,
     "commercial_waste_sites": commercial_waste_sites_line,
     "usable_water_bound": usable_water_bound_line,

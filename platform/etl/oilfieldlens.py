@@ -124,9 +124,15 @@ PARTS = (
         ("oilfield_violations", "within 2 and 5 mi of the centroid, since August 2015",
          ("data/water/rrc_violations.json.gz",),
          "no violation RRC's inspectors found at a well within 5 mi since August 2015"),
+        ("h8_spills", "within 2 mi of the centroid, and the county, since 2009",
+         ("data/water/h8_spills.json.gz",),
+         "no H-8 loss report placed within 2 mi, and none in the county since 2009"),
         ("oilfield_water_quality", "within 2 mi (contamination cases) and 5 mi (outfalls) of the centroid",
          ("data/water/gw_contamination.json", "data/water/outfalls.json", "data/water/npdes_sics.json"),
          "no oil and gas contamination case within 2 mi and no oil and gas-coded outfall within 5 mi"),
+        ("salinity_trend", "within 3 mi of the centroid",
+         ("data/water/salinity_trends.json",),
+         "no water well within 3 mi that TWDB sampled for chloride or dissolved solids three years apart"),
     )),
 )
 # What each part would hold and does not yet: said, so an absence of the source is never read as an absence of the thing.

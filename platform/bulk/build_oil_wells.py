@@ -1,0 +1,448 @@
+#!/usr/bin/env python3
+"""
+build_oil_wells — every oil and gas well bore in RRC's Full Wellbore file that has a position, with what the public
+record says about it: how deep, in what formations, cased how, perforated where, how much it has produced, how it was
+fractured, whether it is a parent or a child, and what its latest well test made in water:
+
+    python3 platform/bulk/build_oil_wells.py --fetch     # the Production Data Query dump and the horizontal permits
+    python3 platform/bulk/build_oil_wells.py             # build from the downloads held
+
+    data/oil/wells/<county code>.json.gz   the well bores whose API number carries that county code, each a record
+    data/oil/wells.meta.json               the sources, their dates, the counts, the layout and every rule below
+
+WHAT IS READ. Five downloads, none of them committed (data/water/raw/, git-ignored), each read whole:
+  - RRC's Full Wellbore file (dbf900.txt.gz, layout wba091; fetched by build_protection_depths.py --fetch): the well
+    bore's surface location (WBNEWLOC, WGS84), total depth, completion dates, the current completion's perforations
+    and liners, every casing string and formation top its filings record, and its production keys;
+  - RRC's Production Data Query dump (PDQ_DSV.zip): monthly production since January 1993 by oil lease and gas well,
+    and the wells on each lease;
+  - RRC's horizontal drilling permits (DAF318);
+  - the FracFocus registry download (FracFocusCSV.zip, held for build_fracfocus.py), for each job's design;
+  - and, from stores already built, each completion's latest W-10 or G-10 test (data/water/well_tests.json.gz) and
+    RRC's bottom-hole spots (data/water/rrc_wellbores.json.gz).
+
+PRODUCTION BASIS. Texas reports oil by lease and gas by gas well. A lease with one well on it, which is every gas well
+and most allocation and production-sharing horizontals (each gets its own lease number), is that well's production:
+basis "well". A lease with more wells on it is reported as the lease's, with its well count ("lease of N wells"), and is
+never split among them. The dump starts in January 1993, so a well producing before then has its volumes since 1993.
+
+WATER. Texas does not report produced water monthly. Kept: the latest test day's water and liquid (W-10/G-10), the ratio
+between them, and only as a labelled rough figure that ratio times the oil and condensate to date, on a well-basis well.
+
+HORIZONTAL. A well bore on a horizontal drilling permit, else one whose bottom spot lies 1,500 ft or more from its
+surface hole, else one perforated 1,000 ft or more below its total depth (a measured depth past a vertical one). Its
+lateral is the gross perforated interval. Proppant and fluid per foot divide the FracFocus job's pounds and base water by
+it.
+
+PARENT AND CHILD. Among the horizontals with a lateral, a bottom spot and a first producing month (else a completion
+date): two are offsets when their laterals run within 25 degrees of parallel, overlap along at least half the shorter
+one, lie a quarter mile (1,320 ft) or less apart, and sit in the same zone (true vertical depths within 250 ft where both
+are known, else the same field). A well whose offset started producing six months or more before it is a child; one
+with no earlier offset but a later one is a parent; one whose offsets all started within six months of it was
+co-developed; one with no offset is standalone. Laterals are drawn in Texas Centric Albers (EPSG:3083), in feet.
+
+NEVER KEPT. Operator names and numbers, lease names and numbers, gas well ids, well names and numbers, the survey's name
+on the location record (a grantee's name), FracFocus trade names, suppliers and ingredient lists. A lease or gas well
+number joins a well bore to its production in memory and is never written. RRC's field names are kept as RRC publishes
+them; a field is often named for a place, a ranch or a family, as a road is.
+
+STOPS THE BUILD. A download missing or not the file its note names; fewer well bores than MIN_WELLS; a store written
+short of the wells counted for it; a 403 or 407 on a fetch, never retried.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import gzip
+import json
+import math
+import os
+import sys
+from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl"))
+import oil_sources as src                                           # noqa: E402
+from oildesign import play_of                                       # noqa: E402 — the reader's own play rule
+from positions import keep                                          # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT_DIR = os.path.join(ROOT, "data", "oil", "wells")
+META = os.path.join(ROOT, "data", "oil", "wells.meta.json")
+RAW = os.path.join(ROOT, "data", "water", "raw")
+WELLBORE = os.path.join(RAW, "rrc_wellbore", "dbf900.txt.gz")
+PDQ = os.path.join(RAW, "rrc_pdq", "PDQ_DSV.zip")
+DAF318 = os.path.join(RAW, "rrc_horizontal", "daf318")
+FRACFOCUS = os.path.join(RAW, "fracfocus", "FracFocusCSV.zip")
+TESTS = os.path.join(ROOT, "data", "water", "well_tests.json.gz")
+BOTTOMS = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
+LINKS = {"pdq": ("https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d", "PDQ_DSV.zip", os.path.dirname(PDQ)),
+         "daf318": ("https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b", "daf318", os.path.dirname(DAF318))}
+VERSION = "oil-wells-1"
+MIN_WELLS = 1_000_000
+HZ_DISPLACEMENT_FT = 1500
+HZ_PERF_PAST_TD_FT = 1000
+FT_PER_M = 3.28084
+# parent and child
+MAX_SPACING_FT, MAX_ANGLE, MIN_OVERLAP, TVD_BAND_FT, LEAD_MONTHS, CELL_FT = 1320, 25.0, 0.5, 250, 6, 5280
+
+
+def write_gz(path: str, obj) -> None:
+    """A store through a .part file, gzipped with no name or time in its header, so the same content writes the same bytes."""
+    tmp = path + ".part"
+    with open(tmp, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as gz:
+        gz.write(json.dumps(obj, separators=(",", ":")).encode("utf-8"))
+    os.replace(tmp, path)
+
+
+def _dist_ft(la1, lo1, la2, lo2) -> float:
+    p1, p2 = math.radians(la1), math.radians(la2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lo2 - lo1) / 2) ** 2
+    return 2 * 6371008.8 * math.asin(math.sqrt(a)) * FT_PER_M
+
+
+def _note(path: str) -> dict:
+    """The download's own note (its sidecar), which names the file and its length; the build stops without both."""
+    side = path + ".json"
+    if not (os.path.exists(path) and os.path.exists(side)):
+        raise SystemExit(f"{path}: the download or the note beside it, naming the file and its length, is missing "
+                         "(fetch it with --fetch)")
+    n = json.load(open(side, encoding="utf-8"))
+    if not n.get("bytes") or os.path.getsize(path) != n["bytes"]:
+        raise SystemExit(f"{path}: {os.path.getsize(path):,} bytes where its note says {n.get('bytes')}")
+    return n
+
+
+def fetch() -> None:
+    """The PDQ dump and the horizontal permits from RRC's GoAnywhere links, under the network rule (oil_fetch.py)."""
+    import oil_fetch                                                     # noqa: PLC0415
+    for what, (link, name, dest) in LINKS.items():
+        print(f"{what}: {oil_fetch.fetch(link, name, dest)}", flush=True)
+
+
+def _tests() -> dict:
+    if not os.path.exists(TESTS):
+        return {}
+    t = json.load(gzip.open(TESTS, "rt", encoding="utf-8"))
+    out = {}
+    for i, api in enumerate(t["api"]):
+        rec = (t["test"][i], t["state"][i], t["water"][i], t["liquid"][i], t["kind"][i])
+        k = f"{int(api):08d}"
+        if k not in out or rec[0] > out[k][0]:
+            out[k] = rec
+    return out
+
+
+def _bottoms() -> dict:
+    b = json.load(gzip.open(BOTTOMS, "rt", encoding="utf-8"))
+    sc = float(b["meta"]["position_scale"])
+    return {f"{a:08d}": (b["lat"][i] / sc, b["lon"][i] / sc) for i, a in enumerate(b["api"])
+            if a and a > 0 and b["lat"][i] and b["lon"][i]}
+
+
+def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | None]:
+    prod, field = [], None
+    for k in (src.norm(k) for k in keys):
+        L = leases.get(k)
+        if not L:
+            continue
+        field = field or L.get("field")
+        if L.get("cum"):
+            prod.append((L, len(L.get("wells") or [])))
+    if not prod:
+        return None, field
+    single = [p for p in prod if p[1] <= 1]
+    use = single or prod
+    out = {"basis": "well" if single else f"lease of {max(n for _L, n in prod)} wells",
+           "first": min(L["first"] for L, _n in use), "last": max(L["last"] for L, _n in use)}
+    for k in ("cum", "m6", "m12", "m24"):
+        out[k] = [sum(v) for v in zip(*[(L.get(k) or [0, 0, 0, 0]) for L, _n in use])]
+    out["last12"] = [sum(v) for v in zip(*[(L.get("last12") or [0, 0]) for L, _n in use])]
+    out["months"] = max(L.get("months") or 0 for L, _n in use)
+    pk = max(use, key=lambda p: (p[0].get("peak") or [0])[0])[0].get("peak")
+    if pk:
+        out["peak"] = pk
+    if len(use) > 1:                      # each lease's windows start from its own first month: exact for one lease only
+        for k in ("m6", "m12", "m24"):
+            out.pop(k)
+    # A well bore whose own lease stopped reporting and that reports since on a lease of several wells (a unitised or
+    # consolidated lease, a recompletion): its own record stops where that lease's begins to carry it, and the lease it
+    # reports on now is kept beside it, the lease's whole and never split, so the well reads as producing where it is.
+    later = [(L, n) for L, n in prod if (L, n) not in use and L["last"] > out["last"]]
+    if single and later:
+        out["later_lease"] = {"wells": max(n for _L, n in later), "last": max(L["last"] for L, _n in later),
+                              "last12": [sum(v) for v in zip(*[(L.get("last12") or [0, 0]) for L, _n in later])]}
+    return out, field
+
+
+def record(w: dict, leases: dict, hperm: dict, frac: dict, tests: dict, bottoms: dict, counts: Counter) -> dict | None:
+    """The store's record for one well bore, or None for one with no position on either RRC record."""
+    api = w["api"]
+    rec: dict = {"api": api}
+    loc, bot = w.get("loc"), bottoms.get(api)
+    if loc:
+        rec["lat"], rec["lon"] = keep(loc[0]), keep(loc[1])
+    elif bot:
+        rec["lat"], rec["lon"], rec["placed"] = keep(bot[0]), keep(bot[1]), "bottom spot"
+    else:
+        counts["no_position"] += 1
+        return None
+    if bot:
+        rec["blat"], rec["blon"] = keep(bot[0]), keep(bot[1])
+    for k in ("td", "orig_compl", "compl", "w2g1", "drl_compl", "plugged", "shut_in", "allocation", "psa", "plugback",
+              "perf_top", "perf_bottom", "perf_intervals", "casing", "liners", "forms"):
+        if w.get(k) not in (None, [], ""):
+            rec[k] = w[k]
+    disp = _dist_ft(loc[0], loc[1], bot[0], bot[1]) if (loc and bot) else None
+    hp = hperm.get(api)
+    past = (w["perf_bottom"] - w["td"]) if (w.get("perf_bottom") and w.get("td")) else None
+    by = ("horizontal permit" if hp else
+          f"bottom spot {HZ_DISPLACEMENT_FT:,} ft or more from the surface hole" if (disp and disp >= HZ_DISPLACEMENT_FT) else
+          f"perforated {HZ_PERF_PAST_TD_FT:,} ft or more below its total depth" if (past and past >= HZ_PERF_PAST_TD_FT) else None)
+    rec["horizontal"] = by is not None
+    if by:
+        rec["horizontal_by"] = by
+        counts["horizontal"] += 1
+    if hp:
+        rec["hz_permit"] = {"issued": hp[0], "permitted_td": hp[1], "field": hp[2]}
+    if disp:
+        rec["displacement_ft"] = round(disp)
+    if by and w.get("perf_top") and w.get("perf_bottom"):
+        rec["lateral_ft"] = w["perf_bottom"] - w["perf_top"]
+    prod, field = _production(w.get("keys") or [], api, leases)
+    if prod:
+        rec["production"] = prod
+        counts["production_" + ("well" if prod["basis"] == "well" else "lease")] += 1
+    if field or (hp and hp[2]):
+        rec["field"] = field or hp[2]
+    js = frac.get(api) or []
+    if js:
+        pick = next((j for j in js if j.get("proppant_lb") or j.get("water_gal")), js[0])
+        f = {k: pick[k] for k in ("end", "start", "tvd", "water_gal", "proppant_lb", "proppant_method", "proppant_types",
+                                  "mesh", "fluid", "acid") if pick.get(k) not in (None, "")}
+        f["disclosures"] = len(js)
+        later = [j for j in js if (j.get("end") or "") > (pick.get("end") or "9999")]
+        if later:
+            f["later_jobs"] = len(later)
+        rec["frac"] = f
+        counts["with_frac"] += 1
+        if rec.get("lateral_ft"):
+            if f.get("proppant_lb"):
+                rec["proppant_lb_per_ft"] = round(f["proppant_lb"] / rec["lateral_ft"], 1)
+            if f.get("water_gal"):
+                rec["fluid_bbl_per_ft"] = round(f["water_gal"] / 42 / rec["lateral_ft"], 2)
+    tt = tests.get(api)
+    if tt:
+        date, state, water, liquid, kind = tt
+        d = str(date)
+        rec["test"] = {"date": f"{d[:4]}-{d[4:6]}-{d[6:8]}", "form": "G-10" if kind else "W-10", "state": state,
+                       "water_bpd": water, "liquid_bpd": liquid}
+        if water is not None and liquid:
+            wor = water / liquid
+            rec["test"]["water_oil_ratio"] = round(wor, 2)
+            cum = (prod or {}).get("cum") or [0, 0, 0, 0]
+            if prod and prod["basis"] == "well" and cum[0] + cum[2] > 0:
+                rec["water_estimate_bbl"] = round(wor * (cum[0] + cum[2]), -2)
+        counts["with_test"] += 1
+    return rec
+
+
+def _tvd(r: dict):
+    f = (r.get("frac") or {}).get("tvd")
+    if f and 1000 < f < 20000:
+        return f
+    td, pt = r.get("td"), r.get("perf_top")
+    return td if (td and pt and td < pt) else None
+
+
+def parent_child(hz: list) -> tuple[dict, Counter]:
+    """{api: {class, offsets, earlier, later, nearest_offset_ft[, nearest_earlier_ft, months_after_earlier]}}."""
+    import numpy as np
+    from pyproj import Transformer
+    to = Transformer.from_crs("EPSG:4326", "EPSG:3083", always_xy=True)
+    wells = []
+    for r in hz:
+        start = (r.get("production") or {}).get("first") or (r.get("compl") or r.get("orig_compl") or "")[:7]
+        if not (r.get("blat") and len(start) >= 7):
+            continue
+        sx, sy = to.transform(r["lon"], r["lat"])
+        tx, ty = to.transform(r["blon"], r["blat"])
+        sx, sy, tx, ty = (v * FT_PER_M for v in (sx, sy, tx, ty))
+        d = math.hypot(tx - sx, ty - sy)
+        if d < 1000:
+            continue
+        ux, uy = (tx - sx) / d, (ty - sy) / d
+        L = r.get("lateral_ft") or 0.9 * d
+        L = min(L, d) if L > d * 1.5 else L
+        wells.append((r["api"], tx - ux * L, ty - uy * L, tx, ty, ux, uy, L, int(start[:4]) * 12 + int(start[5:7]) - 1,
+                      _tvd(r), r.get("field")))
+    n = len(wells)
+    HX, HY, TX, TY, UX, UY, LL = (np.array([w[i] for w in wells]) for i in range(1, 8))
+    TV = np.array([w[9] or np.nan for w in wells])
+    MX, MY = (HX + TX) / 2, (HY + TY) / 2
+    grid: dict = defaultdict(list)
+    for i in range(n):
+        grid[(int(MX[i] // CELL_FT), int(MY[i] // CELL_FT))].append(i)
+    garr = {k: np.array(v) for k, v in grid.items()}
+    cos_max = math.cos(math.radians(MAX_ANGLE))
+    offsets: dict = defaultdict(list)
+    for i in range(n):
+        cx, cy = int(MX[i] // CELL_FT), int(MY[i] // CELL_FT)
+        cand = [garr[(gx, gy)] for gx in range(cx - 2, cx + 3) for gy in range(cy - 2, cy + 3) if (gx, gy) in garr]
+        if not cand:
+            continue
+        j = np.concatenate(cand)
+        j = j[j > i]
+        j = j[np.abs(UX[i] * UX[j] + UY[i] * UY[j]) >= cos_max]
+        if not j.size:
+            continue
+        def frame(px, py):                                               # noqa: E306
+            dx, dy = px - HX[i], py - HY[i]
+            return dx * UX[i] + dy * UY[i], -dx * UY[i] + dy * UX[i]
+        s1, n1 = frame(HX[j], HY[j])
+        s2, n2 = frame(TX[j], TY[j])
+        overlap = np.minimum(LL[i], np.maximum(s1, s2)) - np.maximum(0.0, np.minimum(s1, s2))
+        spacing = np.abs((n1 + n2) / 2)
+        ok = (overlap >= MIN_OVERLAP * np.minimum(LL[i], LL[j])) & (spacing <= MAX_SPACING_FT)
+        both = ~np.isnan(TV[j]) & (not math.isnan(TV[i]))
+        same_field = np.array([bool(wells[i][10]) and wells[k][10] == wells[i][10] for k in j])
+        ok &= np.where(both, np.abs(TV[j] - TV[i]) <= TVD_BAND_FT, same_field)
+        for k, sp in zip(j[ok].tolist(), spacing[ok].tolist()):
+            offsets[i].append((k, sp))
+            offsets[k].append((i, sp))
+    out, counts = {}, Counter()
+    for i, w in enumerate(wells):
+        offs = offsets.get(i, [])
+        earlier = [(j, sp) for j, sp in offs if wells[j][8] <= w[8] - LEAD_MONTHS]
+        later = [(j, sp) for j, sp in offs if wells[j][8] >= w[8] + LEAD_MONTHS]
+        cls = "child" if earlier else "parent" if later else "co-developed" if offs else "standalone"
+        rec = {"class": cls, "offsets": len(offs), "earlier": len(earlier), "later": len(later)}
+        if offs:
+            rec["nearest_offset_ft"] = round(min(sp for _j, sp in offs))
+        if earlier:
+            j, sp = min(earlier, key=lambda x: x[1])
+            rec["nearest_earlier_ft"], rec["months_after_earlier"] = round(sp), w[8] - wells[j][8]
+        out[w[0]] = rec
+        counts[cls] += 1
+    return out, counts
+
+
+def public(r: dict) -> dict:
+    """A well bore as the store keeps it. Its RRC field name, read in memory for the parent/child zones and the play,
+    gives way to the play: a field takes the name of its discovery lease, and so often of a landowner, and is kept no
+    more than a lease name is."""
+    r["play"] = play_of(r.pop("field", None), r["lat"], r["lon"])
+    if r.get("hz_permit"):
+        r["hz_permit"].pop("field", None)
+    return r
+
+
+def store_dates(sources: dict) -> dict:
+    """The dates the freshness page reads: the OLDEST of the RRC files' downloads and listed dates, since the store is
+    only as current as its stalest input. Each file's own dates stay under sources."""
+    got = sorted(str(n["downloaded"])[:10] for n in sources.values() if n.get("downloaded"))
+    pub = sorted(str(n["listed_modified"])[:10] for n in sources.values() if n.get("listed_modified"))
+    return {"retrieved": got[0] if got else None, "published": pub[0] if pub else None,
+            "dates_note": "retrieved and published are the oldest of the RRC files' download and listed dates; each "
+                          "file's own are under sources"}
+
+
+def build(log=print) -> dict:
+    counts: Counter = Counter()
+    notes = {k: _note(p) for k, p in (("wellbore", WELLBORE), ("pdq", PDQ), ("daf318", DAF318))}
+    if not os.path.exists(FRACFOCUS):
+        raise SystemExit(f"{FRACFOCUS}: the FracFocus download is not held")
+    log("reading the production dump (two passes over its monthly rows)")
+    leases, pmeta = src.leases(PDQ, log=log)
+    log("reading the horizontal permits, FracFocus, the well tests and the bottom spots")
+    hperm = src.horizontal_permits(DAF318)
+    frac = src.frac_jobs(FRACFOCUS, counts)
+    tests, bottoms = _tests(), _bottoms()
+    log(f"  {len(hperm):,} wells on horizontal permits; {len(frac):,} wells with FracFocus jobs; {len(tests):,} tests; "
+        f"{len(bottoms):,} bottom spots")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    tmp = OUT_DIR + ".part"
+    os.makedirs(tmp, exist_ok=True)
+    writers, per, hz = {}, Counter(), []
+    log("joining the Full Wellbore file")
+    for w in src.wellbores(WELLBORE, counts):
+        counts["well_bores"] += 1
+        r = record(w, leases, hperm, frac, tests, bottoms, counts)
+        if r is None:
+            continue
+        cc = r["api"][:3]
+        if cc not in writers:
+            writers[cc] = gzip.open(os.path.join(tmp, f"{cc}.jsonl.gz"), "wt", encoding="utf-8")
+        writers[cc].write(json.dumps(r, separators=(",", ":")) + "\n")
+        per[cc] += 1
+        if r["horizontal"]:
+            hz.append({k: r.get(k) for k in ("api", "lat", "lon", "blat", "blon", "lateral_ft", "td", "perf_top", "compl",
+                                             "orig_compl", "field", "production", "frac")})
+    for f in writers.values():
+        f.close()
+    del leases, frac
+    if counts["well_bores"] < MIN_WELLS:
+        raise SystemExit(f"{counts['well_bores']:,} well bores read, fewer than {MIN_WELLS:,}: not the whole file")
+    log(f"  {counts['well_bores']:,} well bores, {sum(per.values()):,} placed; classifying {len(hz):,} horizontals")
+    pc, pcc = parent_child(hz)
+    counts.update({"parent_child_" + k: v for k, v in pcc.items()})
+    bbox = {}
+    for cc in sorted(per):
+        wells = []
+        with gzip.open(os.path.join(tmp, f"{cc}.jsonl.gz"), "rt", encoding="utf-8") as fh:
+            for line in fh:
+                r = json.loads(line)
+                if r["api"] in pc:
+                    r["parent_child"] = pc[r["api"]]
+                wells.append(public(r))
+        if len(wells) != per[cc]:
+            raise SystemExit(f"county code {cc}: {len(wells):,} wells read back of {per[cc]:,} written")
+        lats, lons = [w["lat"] for w in wells], [w["lon"] for w in wells]
+        bbox[cc] = [min(lats), min(lons), max(lats), max(lons), len(wells)]
+        write_gz(os.path.join(OUT_DIR, f"{cc}.json.gz"), {"county_code": cc, "wells": wells})
+        os.remove(os.path.join(tmp, f"{cc}.jsonl.gz"))
+    os.rmdir(tmp)
+    srcs = {k: {x: n.get(x) for x in ("link", "name", "listed_modified", "bytes", "sha256", "downloaded")}
+            for k, n in notes.items()}
+    meta = {"version": VERSION, "built": _dt.date.today().isoformat(), **store_dates(srcs), "sources": srcs,
+            "fracfocus": {"file": os.path.relpath(FRACFOCUS, ROOT), "bytes": os.path.getsize(FRACFOCUS)},
+            "production": pmeta, "counts": dict(sorted(counts.items())), "county_boxes": bbox,
+            "rules": {"production_basis": "a lease with one well on it is that well's production ('well'); a lease with "
+                                          "more is the lease's ('lease of N wells'), never split",
+                      "water": "the latest W-10/G-10 test day's water and liquid; water_estimate_bbl = that day's water/oil "
+                               "ratio x oil and condensate to date, on a well-basis well, a rough figure and not a measurement",
+                      "horizontal": f"a horizontal permit, else a bottom spot {HZ_DISPLACEMENT_FT} ft or more from the surface "
+                                    f"hole, else perforations {HZ_PERF_PAST_TD_FT} ft or more below total depth",
+                      "parent_child": {"max_spacing_ft": MAX_SPACING_FT, "max_angle_deg": MAX_ANGLE,
+                                       "min_overlap": MIN_OVERLAP, "tvd_band_ft": TVD_BAND_FT, "lead_months": LEAD_MONTHS},
+                      "volumes": "[oil bbl, gas mcf, condensate bbl, casinghead gas mcf]; last12 = [oil+condensate bbl, "
+                                 "gas+casinghead mcf]; peak = [oil+condensate bbl in the best month, the month]",
+                      "casing": "[size in, weight lb/ft, depth set ft, multistage tool ft, cement sacks, hole size in, "
+                                "top of cement]", "liners": "[size in, sacks, top ft, bottom ft]",
+                      "forms": "[formation, top ft] as the completion filings record them"},
+            "positions": "WGS84 from the Full Wellbore file's WBNEWLOC (seven decimals); a well with none sits at its "
+                         "bottom spot (placed: 'bottom spot'), NAD83 from rrc_wellbores.json.gz",
+            "not_kept": "operator names and numbers, lease names and numbers, gas well ids, well names and numbers, field "
+                        "names (each well keeps its play), the survey name, FracFocus trade names, suppliers and "
+                        "ingredients",
+            "is_not": "a title, a lease or a royalty record: what RRC's filings and FracFocus disclosures say of each well "
+                      "bore, as filed"}
+    with open(META + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(meta, fh, indent=1, sort_keys=False)
+    os.replace(META + ".tmp", META)
+    log(json.dumps(meta["counts"]))
+    return meta
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--fetch", action="store_true", help="download the PDQ dump and the horizontal permits first")
+    a = ap.parse_args(argv)
+    if a.fetch:
+        fetch()
+    build()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

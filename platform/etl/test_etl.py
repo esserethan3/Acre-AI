@@ -3337,6 +3337,310 @@ check("no floodway" not in (_fzg or "") and "mapped area" not in (_fzg or "") an
       f"a Gillespie tract stamped by the old panel rule says nothing of zones (no Gillespie panel holds it); "
       f"a Kerr tract inside Kerr's map does ({_fzg!r}, {_fzk!r})")
 
+# FEMA's Base Level Engineering estimate, read only on ground FEMA's digital map has no zone on (2026-11-08). A parcel
+# inside FEMA's map is left to the FIRM; a parcel in a study with its data available is measured; a parcel in no study
+# gets nothing. The line says it is an approximate study and not a regulatory map.
+print("flood: FEMA's Base Level Engineering estimate where there is no digital map")
+_bleb = _mod("ble_bulk")
+check(set(_bleb.FIELDS) <= set(_sl.SITE_FIELDS) and "ble" in _ic.PASSES
+      and _ic.ORDER.index("ble") == _ic.ORDER.index("floodzones") + 1,
+      "the estimate's fields travel with the site document, and the chain runs the pass right after the flood zones")
+import cadio as _cadio_b                                                    # noqa: E402
+_bt = tempfile.mkdtemp(prefix="ble-")
+try:
+    _pa = lambda x0, y0, x1, y1: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]
+    with open(os.path.join(_bt, "Testco.json"), "w") as _fh:
+        json.dump({"A": {"location.lon": -97.95, "location.lat": 30.05, "rings": _pa(-97.955, 30.045, -97.945, 30.055),
+                         "parcel.gross_acres": 250.0},
+                   "B": {"location.lon": -98.05, "location.lat": 30.05, "rings": _pa(-98.06, 30.04, -98.04, 30.06),
+                         "parcel.gross_acres": 1000.0, "parcel.ble_study": "stale"},
+                   "C": {"location.lon": -98.20, "location.lat": 30.05, "rings": _pa(-98.205, 30.045, -98.195, 30.055),
+                         "parcel.gross_acres": 250.0, "parcel.ble_checked": True}}, _fh)
+    with open(os.path.join(_bt, ".mapped_Testco.json"), "w") as _fh:
+        json.dump([_pa(-97.99, 30.00, -97.90, 30.10)], _fh)
+    with open(os.path.join(_bt, ".ble_Testco.json"), "w") as _fh:
+        json.dump({"read": "2026-11-08", "studies": [["HUC8 12345678 Test", _pa(-98.10, 30.00, -97.90, 30.10)]],
+                   "one": [_pa(-98.06, 30.04, -98.05, 30.06)], "point2": [_pa(-98.05, 30.04, -98.045, 30.06)]}, _fh)
+    _bres = _bleb.run(os.path.join(_bt, "Testco.json"), _bt)
+    _bd, _ = _cadio_b.read_lite(os.path.join(_bt, "Testco.json"), _bleb.FIELDS)
+finally:
+    _shutil.rmtree(_bt, ignore_errors=True)
+_bB = _bd.get("B") or {}
+check(_bd.get("A") == {} and _bd.get("C") == {} and _bB.get("parcel.ble_checked") is True
+      and abs((_bB.get("parcel.ble_1pct_fraction") or 0) - 0.5) < 0.02 and abs((_bB.get("parcel.ble_02pct_fraction") or 0) - 0.25) < 0.02
+      and _bB.get("parcel.ble_study") == "HUC8 12345678 Test" and _bres["in_study"] == 1 and _bres["unmapped"] == 2,
+      f"inside FEMA's map nothing is stamped; outside it, in a study, the 1% and 0.2% shares are measured on the outline; "
+      f"in no study, nothing, and an old stamp is dropped ({_bd}, {_bres})")
+_bt = tempfile.mkdtemp(prefix="ble-")
+_bpc = []
+_bpco = _bleb.pull_county
+_bleb.pull_county = lambda bb: _bpc.append(bb) or {"read": "x", "studies": [], "one": [], "point2": []}
+try:
+    with open(os.path.join(_bt, "Mapco.json"), "w") as _fh:
+        json.dump({"M": {"location.lon": -97.95, "location.lat": 30.05, "rings": _pa(-97.955, 30.045, -97.945, 30.055),
+                         "parcel.gross_acres": 250.0, "parcel.ble_checked": True, "parcel.ble_study": "stale"}}, _fh)
+    with open(os.path.join(_bt, ".mapped_Mapco.json"), "w") as _fh:
+        json.dump([_pa(-97.99, 30.00, -97.90, 30.10)], _fh)
+    _bmres = _bleb.run(os.path.join(_bt, "Mapco.json"), _bt)
+    _bmd, _ = _cadio_b.read_lite(os.path.join(_bt, "Mapco.json"), _bleb.FIELDS)
+    _bmcache = os.path.exists(os.path.join(_bt, ".ble_Mapco.json"))
+finally:
+    _bleb.pull_county = _bpco
+    _shutil.rmtree(_bt, ignore_errors=True)
+check(_bpc == [] and not _bmcache and _bmd.get("M") == {} and _bmres["unmapped"] == 0,
+      f"a county whose parcels all lie inside FEMA's map reads nothing from the BLE service, caches nothing, and drops an "
+      f"old stamp ({_bmres})")
+_bt = tempfile.mkdtemp(prefix="ble-")
+_bleb.pull_county = lambda bb: {"read": "x", "studies": [], "one": [], "point2": [], "gridded": [7]}
+try:
+    with open(os.path.join(_bt, "Boxco.json"), "w") as _fh:
+        json.dump({"U": {"location.lon": -98.05, "location.lat": 30.05, "rings": _pa(-98.055, 30.045, -98.045, 30.055),
+                         "parcel.gross_acres": 250.0}}, _fh)
+    with open(os.path.join(_bt, ".mapped_Boxco.json"), "w") as _fh:
+        json.dump([_pa(-97.99, 30.00, -97.90, 30.10)], _fh)
+    _bxres = _bleb.run(os.path.join(_bt, "Boxco.json"), _bt)
+    with open(os.path.join(_bt, ".ble_Boxco.json")) as _fh:
+        _bxc = json.load(_fh)
+finally:
+    _bleb.pull_county = _bpco
+    _shutil.rmtree(_bt, ignore_errors=True)
+check(_bxc.get("box") == [-98.07, 30.03, -98.03, 30.07] and _bxres["gridded"] == 1,
+      f"a county pulled afresh caches the box it covers, which the portal reads it inside, and counts the features read on a "
+      f"grid ({_bxc.get('box')}, {_bxres})")
+_bcalls = []
+_borig = _bleb.arcgis_query
+_bleb.arcgis_query = lambda url, params, **k: (_bcalls.append(dict(params)) or
+                                               {"features": [{"attributes": {"OBJECTID": len(_bcalls)}, "geometry": {"rings": _pa(0, 0, 1, 1)}}],
+                                                "exceededTransferLimit": len(_bcalls) < 2})
+
+
+def _bdown(*a, **k):
+    raise RuntimeError("timed out, three retries")
+
+
+def _brefuse(*a, **k):
+    raise _bleb.Refused("407 Proxy Authentication Required (not retried)")
+
+
+try:
+    _bp = _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+    _bstop = []
+    for _bf in (_bdown, _brefuse):
+        _bleb.arcgis_query = _bf
+        try:
+            _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+            _bstop.append(None)
+        except SystemExit as _e:
+            _bstop.append(str(_e))
+finally:
+    _bleb.arcgis_query = _borig
+check(len(_bp) == 2 and _bcalls[1]["resultOffset"] == 1 and _bcalls[0]["orderByFields"] == "OBJECTID"
+      and "unreachable" in (_bstop[0] or "") and (_bstop[1] or "").startswith("FAILED:")
+      and _bleb.EXTENT.endswith("FEMA_EBFE/EBFE/MapServer/8") and "Data Available" == _bleb.AVAILABLE,
+      f"the extents are paged by OBJECTID while the service says more remain, under the network rule: a pull that stops "
+      f"answering is refused, and a 407 stops the pass as FAILED ({_bstop})")
+_bpool = list(range(1, 24))                       # 23 features, and the service draws no page of more than 10 in time
+_bsizes = []
+_btries = []
+
+
+def _bheavy(url, params, **k):
+    _bsizes.append(params["resultRecordCount"])
+    _btries.append((params["resultRecordCount"], k.get("tries"), k.get("timeout")))
+    if params["resultRecordCount"] > 10:
+        raise RuntimeError("timed out, three retries")
+    o, n = params["resultOffset"], params["resultRecordCount"]
+    return {"features": [{"attributes": {"OBJECTID": i}, "geometry": {"rings": _pa(0, 0, 1, 1)}} for i in _bpool[o:o + n]],
+            "exceededTransferLimit": o + n < len(_bpool)}
+
+
+_bleb.arcgis_query = _bheavy
+try:
+    _bhv = _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+finally:
+    _bleb.arcgis_query = _borig
+_bsizes_fast = []
+_bleb.arcgis_query = lambda url, params, **k: (_bsizes_fast.append((params["resultRecordCount"], k.get("tries"))) or _bdown())
+try:
+    _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID", shrink=False)
+    _bfast = None
+except SystemExit as _e:
+    _bfast = str(_e)
+finally:
+    _bleb.arcgis_query = _borig
+check(_bsizes_fast == [(250, None)] and "unreachable" in (_bfast or ""),
+      f"without the smaller pages (a tract page) the first page that does not answer stops the pull ({_bsizes_fast})")
+check(sorted(a["OBJECTID"] for a, _ in _bhv) == _bpool and _bsizes[:3] == [250, 50, 10] and max(_bsizes[2:]) <= 20
+      and all(t == 1 and to == _bleb.TIMEOUT for n, t, to in _btries if n > 1),
+      f"a page the service cannot draw in time is asked once, then at a fifth of the size, grows back after each page that "
+      f"answers, and every feature arrives once ({_bsizes})")
+_bone = []
+_bleb.arcgis_query = lambda url, params, **k: (_bone.append((params.get("resultRecordCount") or ("ids" if params.get("returnIdsOnly") else "?"),
+                                                              k.get("tries"), k.get("timeout"))) or _bdown())
+try:
+    _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+    _bonex = None
+except SystemExit as _e:
+    _bonex = str(_e)
+finally:
+    _bleb.arcgis_query = _borig
+check([n for n, _, _ in _bone] == [250, 50, 10, 2, 1, "ids"] and _bone[4][1:] == (1, _bleb.TIMEOUT_ONE)
+      and all(t == 1 for _, t, _ in _bone[:4]) and _bone[5][1] is None and "unreachable" in (_bonex or ""),
+      f"down to one feature, that feature is asked once with the longer wait, then looked up to be read on a grid; a service "
+      f"that answers nothing stops the pull ({_bone})")
+# A feature the service cannot draw even alone is read on a grid of the generalisation's size, by its OBJECTID, and
+# decoded from ArcGIS's quantized form (first vertex absolute, then steps; the grid's origin the box's upper left)
+_gpool = [1, 2, 3, 4, 5]
+_gcalls = []
+
+
+def _gstub(url, params, **k):
+    _gcalls.append(dict(params))
+    if params.get("returnIdsOnly"):
+        return {"objectIds": [5, 3, 1, 4, 2]}
+    if "quantizationParameters" in params:
+        return {"transform": {"originPosition": "upperLeft", "scale": [0.5, 0.5], "translate": [0, 10]},
+                "features": [{"attributes": {"OBJECTID": int(params["objectIds"])},
+                              "geometry": {"rings": [[[0, 0], [2, 0], [0, 2], [-2, 0], [0, -2]]]}}]}
+    o, n = params["resultOffset"], params["resultRecordCount"]
+    if o <= 2 < o + n:
+        raise RuntimeError("Remote end closed connection without response")
+    return {"features": [{"attributes": {"OBJECTID": i}, "geometry": {"rings": _pa(0, 0, 1, 1)}} for i in _gpool[o:o + n]],
+            "exceededTransferLimit": o + n < len(_gpool)}
+
+
+_bleb.arcgis_query = _gstub
+try:
+    _gout = _bleb.pull(_bleb.EXTENT, (-98.1, 30.0, -98.0, 30.1), _bleb.ONE, "OBJECTID")
+finally:
+    _bleb.arcgis_query = _borig
+_g3 = [rr for a, rr in _gout if a.get("OBJECTID") == 3]
+_gq = [c for c in _gcalls if "quantizationParameters" in c]
+check(sorted(a["OBJECTID"] for a, _ in _gout) == _gpool and len(_g3) == 1
+      and _g3[0] == [[[0.0, 10.0], [1.0, 10.0], [1.0, 9.0], [0.0, 9.0], [0.0, 10.0]]]
+      and [a.get("_grid") for a, _ in _gout if a.get("OBJECTID") == 3] == [float("0.00005")]
+      and len(_gq) == 1 and _gq[0]["objectIds"] == "3" and json.loads(_gq[0]["quantizationParameters"])["tolerance"] == 0.00005,
+      f"the one feature the service cannot draw is read by its OBJECTID on a grid the generalisation's size, decoded, and "
+      f"marked; the others come as before ({[a for a, _ in _gout]})")
+# A feature whose outline passes HEAVY_M is read on the grid before the pages, which leave it out by OBJECTID: asked
+# for whole it holds the service for minutes. If the service does not say which those are, the pages read every
+# feature as before; a refusal of that question stops the pass.
+_hcalls = []
+
+
+def _hpages(params):
+    o, n = params["resultOffset"], params["resultRecordCount"]
+    return {"features": [{"attributes": {"OBJECTID": i}, "geometry": {"rings": _pa(0, 0, 1, 1)}} for i in [1, 2, 3][o:o + n]],
+            "exceededTransferLimit": False}
+
+
+def _hstub(url, params, **k):
+    _hcalls.append((dict(params), k.get("tries"), k.get("timeout")))
+    if params.get("returnIdsOnly"):
+        return {"objectIds": [9]}
+    if "quantizationParameters" in params:
+        return {"transform": {"originPosition": "upperLeft", "scale": [0.5, 0.5], "translate": [0, 10]},
+                "features": [{"attributes": {"OBJECTID": int(params["objectIds"])},
+                              "geometry": {"rings": [[[0, 0], [2, 0], [0, 2], [-2, 0], [0, -2]]]}}]}
+    return _hpages(params)
+
+
+def _hnoanswer(url, params, **k):
+    _hcalls.append((dict(params), k.get("tries"), k.get("timeout")))
+    if params.get("returnIdsOnly"):
+        raise RuntimeError("The read operation timed out")
+    return _hpages(params)
+
+
+def _hrefuse(url, params, **k):
+    if params.get("returnIdsOnly"):
+        raise _bleb.Refused("403 Forbidden (not retried)")
+    return _hpages(params)
+
+
+_hbox = (-98.1, 30.0, -98.0, 30.1)
+_bleb.arcgis_query = _hstub
+try:
+    _hout = _bleb.pull(_bleb.EXTENT, _hbox, _bleb.ONE, "OBJECTID", heavy_m=_bleb.HEAVY_M)
+    _hn = len(_hcalls)
+    _hout_fast = _bleb.pull(_bleb.EXTENT, _hbox, _bleb.ONE, "OBJECTID", shrink=False, heavy_m=_bleb.HEAVY_M)
+    _hm = len(_hcalls)
+    _bleb.arcgis_query = _hnoanswer
+    _hfall = _bleb.pull(_bleb.EXTENT, _hbox, _bleb.ONE, "OBJECTID", heavy_m=_bleb.HEAVY_M)
+    _bleb.arcgis_query = _hrefuse
+    try:
+        _bleb.pull(_bleb.EXTENT, _hbox, _bleb.ONE, "OBJECTID", heavy_m=_bleb.HEAVY_M)
+        _hrf = None
+    except SystemExit as _e:
+        _hrf = str(_e)
+finally:
+    _bleb.arcgis_query = _borig
+_hq = [c for c, _, _ in _hcalls]
+check([a["OBJECTID"] for a, _ in _hout] == [9, 1, 2, 3] and _hout[0][0].get("_grid") == float("0.00005")
+      and _hq[0]["where"] == f"({_bleb.ONE}) AND SHAPE_Length > 20000000" and _hq[0]["returnIdsOnly"] == "true"
+      and _hcalls[0][1:] == (1, _bleb.TIMEOUT) and _hq[1]["objectIds"] == "9" and "quantizationParameters" in _hq[1]
+      and _hcalls[1][1] is None and _hq[2]["where"] == f"({_bleb.ONE}) AND OBJECTID NOT IN (9)" and _hn == 3,
+      f"a feature whose outline passes {_bleb.HEAVY_M:,} m (the service's Web Mercator metres) is read on the grid first, "
+      f"and the pages leave it out by OBJECTID ({[c.get('where') or c.get('objectIds') for c in _hq[:_hn]]})")
+check([a["OBJECTID"] for a, _ in _hout_fast] == [9, 1, 2, 3] and _hcalls[_hn + 1][1] == 1 and _hcalls[_hn + 2][1] is None
+      and [a["OBJECTID"] for a, _ in _hfall] == [1, 2, 3] and _hq[_hm + 1]["where"] == _bleb.ONE and (_hrf or "").startswith("FAILED:"),
+      f"a tract page asks for that feature on the grid once; if the service does not say which features have long outlines "
+      f"the pages read every feature as before, and a refusal of that question stops the pass ({_hrf})")
+_hpc = []
+_bpull = _bleb.pull
+_bleb.pull = lambda url, bbox, where, fields, *a, **k: (_hpc.append((url, k.get("heavy_m"), k.get("shrink"))) or
+                                                         ([({"StudyAreaID": "S1", "HUC": "12345678", "NAME": "Test"}, _pa(0, 0, 1, 1))]
+                                                          if url == _bleb.STATUS else []))
+try:
+    _bleb.pull_county(_hbox, shrink=False)
+finally:
+    _bleb.pull = _bpull
+check(_hpc == [(_bleb.STATUS, None, False), (_bleb.EXTENT, _bleb.HEAVY_M, False), (_bleb.EXTENT, _bleb.HEAVY_M, False)],
+      f"the county's pull and a tract page's ask which features have long outlines among the extents, not the studies ({_hpc})")
+import urllib.error as _ueb, urllib.request as _urb, time as _tmb      # noqa: E402
+import arcgis_pull as _apb                                              # noqa: E402
+_nb = []
+
+
+def _openb(exc):
+    def f(*a, **k):
+        _nb.append(1)
+        raise exc
+    return f
+
+
+_urlopen_b, _sleep_b = _urb.urlopen, _tmb.sleep
+_tmb.sleep = lambda s: None
+_apq = {}
+try:
+    for _lbl, _exc, _tr in (("reset once", _ueb.URLError(ConnectionResetError(104, "reset")), 1),
+                            ("reset rule", _ueb.URLError(ConnectionResetError(104, "reset")), None),
+                            ("403 four", _ueb.HTTPError("https://x", 403, "Forbidden", {}, None), 4)):
+        _nb.clear()
+        _urb.urlopen = _openb(_exc)
+        try:
+            _apb.query("https://x/MapServer/8", {"where": "1=1", "f": "json"}, tries=_tr)
+            _r = None
+        except Exception as e:                                          # noqa: BLE001
+            _r = type(e).__name__
+        _apq[_lbl] = (len(_nb), _r)
+finally:
+    _urb.urlopen, _tmb.sleep = _urlopen_b, _sleep_b
+check(_apq == {"reset once": (1, "RuntimeError"), "reset rule": (4, "RuntimeError"), "403 four": (1, "Refused")},
+      f"arcgis_pull.query asks as often as `tries` says, the rule's four times without it, and never twice on a 403 ({_apq})")
+check(_bleb.study_label({"HUC": "12090204", "NAME": "Llano"}) == "HUC8 12090204 Llano"
+      and _bleb.study_label({"FIPS": "48299", "NAME": "Llano"}) == "county 48299 Llano",
+      "a basin's study is named by its HUC8, a county's by its FIPS code")
+_bl1 = _sl.floodzones_line({"parcel.ble_checked": True, "parcel.ble_1pct_fraction": 0.23, "parcel.ble_02pct_fraction": 0.04,
+                            "parcel.ble_study": "HUC8 12090204 Llano"})
+_bl0 = _sl.ble_clause({"parcel.ble_checked": True})
+_bl2 = _sl.ble_clause({"parcel.ble_checked": True, "parcel.ble_1pct_fraction": 0.002})
+check(_bl1.startswith("FEMA has no digital flood map here; its Base Level Engineering estimate (HUC8 12090204 Llano) puts 23% of the "
+                      "parcel in its estimated 1% annual chance floodplain and 4% more in the 0.2%")
+      and "not a regulatory map" in _bl1 and "no insurance requirement" in _bl1
+      and "puts none of the parcel" in _bl0 and "under 1% of the parcel" in _bl2 and _sl.ble_clause({}) is None,
+      f"the estimate is said as an approximate study, never as a FIRM, and a 0 is said with what it does not cover ({_bl1})")
+
 # The pipeline index: the tree's nearest line and nearest gas line equal the
 # ring search's on random lines and points, within the flat-earth tolerance.
 print("pipeline index: tree equals ring search")

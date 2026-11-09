@@ -27,11 +27,13 @@ def get_json(url: str, timeout: int = 180) -> dict:
 _CA = "/root/.ccr/ca-bundle.crt"
 
 
-def query(layer_url: str, params: dict, timeout: int = 300, pause: float = 2.0) -> dict:
+def query(layer_url: str, params: dict, timeout: int = 300, pause: float = 2.0, tries: int | None = None) -> dict:
     """One query of an ArcGIS REST layer (.../MapServer/N) under the network rule (netrule.py). A 403 or 407 is a
     refusal, raised at once and never retried, whether it comes as the HTTP status or in a 200 body, where ArcGIS also
     reports its errors; a reset, a timeout, a 429 or a server error is tried three more times; any other error is
-    raised at once. A body short of its stated length is a dropped request."""
+    raised at once. A body short of its stated length is a dropped request. `tries`, for a caller that answers a page
+    the service cannot draw in time by asking for less, sets how many times it is asked in all (one at least); a
+    refusal is never retried either way."""
     url = f"{layer_url}/query?{urllib.parse.urlencode(params)}"
     ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
 
@@ -52,7 +54,7 @@ def query(layer_url: str, params: dict, timeout: int = 300, pause: float = 2.0) 
                 raise ValueError(f"the service answered {code}: {err.get('message')}")
             raise RuntimeError(f"{layer_url}: the service answered {code}: {err.get('message')}")
         return d
-    return retry(once, layer_url, pause=pause)
+    return retry(once, layer_url, pause=pause) if tries is None else retry(once, layer_url, tries=max(1, tries), pause=pause)
 
 
 def pull(layer_url: str, raw_dir: str, do_download: bool, *, out_fields: str = "*", page: int = 1000,

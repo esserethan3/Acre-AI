@@ -150,6 +150,59 @@ def flood_polys(bb: tuple) -> list[tuple[str, list]] | None:
         time.sleep(0.2)
 
 
+def _ring_box(rings: list) -> tuple:
+    xs = [p[0] for r in rings for p in r]
+    ys = [p[1] for r in rings for p in r]
+    return (min(xs), min(ys), max(xs), max(ys)) if xs else (0.0, 0.0, -1.0, -1.0)
+
+
+def ble_polys(bb: tuple, county: str | None = None, cad_dir: str | None = None) -> dict | None:
+    """FEMA's Base Level Engineering estimate in the box: the studies FEMA
+    marks as having their data available, labelled, with their 1% and 0.2%
+    extents. From the BLE pass's county cache where it covers the box
+    (cad_local/.ble_<County>.json: what the parcels' shares were measured on,
+    with the features FEMA's service can only give on a grid), else read by
+    the pass's own pull without its smaller pages (a page view does not wait
+    out a slow service). None when the service does not answer in full, and
+    the tract's facts say so. Asked only where FEMA's zones leave part of the
+    tract unmapped."""
+    import ble_bulk
+    x0, y0, x1, y1 = bb
+    p = os.path.join(cad_dir or os.path.join(ROOT, "cad_local"), f".ble_{county}.json") if county else None
+    c = None
+    if p and os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8") as fh:
+                c = json.load(fh)
+        except (OSError, ValueError):
+            c = None
+    box = c.get("box") if isinstance(c, dict) else None
+    if isinstance(c, dict) and box and box[0] <= x0 and box[1] <= y0 and box[2] >= x1 and box[3] >= y1:
+        def near(rr):
+            a0, b0, a1, b1 = _ring_box(rr)
+            return a0 <= x1 and a1 >= x0 and b0 <= y1 and b1 >= y0
+        return {"read": c.get("read"), "studies": [[lab, rr] for lab, rr in c.get("studies") or [] if near(rr)],
+                "one": [rr for rr in c.get("one") or [] if near(rr)], "point2": [rr for rr in c.get("point2") or [] if near(rr)]}
+    try:
+        return ble_bulk.pull_county(bb, shrink=False)
+    except SystemExit:
+        return None
+
+
+def all_mapped(flood: list | None, rings: list) -> bool:
+    """Whether FEMA's zones cover the outline (on lon/lat), so that its
+    estimate need not be asked. True when FEMA did not answer: then flood is
+    not measured at all and no estimate stands in for it."""
+    from shapely.ops import unary_union
+    if flood is None:
+        return True
+    p = polygon(rings)
+    if p is None or p.area <= 0:
+        return True
+    zones = [z for z in (polygon(rr) for kind, rr in flood if kind == "mapped") if z is not None]
+    return bool(zones) and unary_union(zones).intersection(p).area / p.area >= 0.995
+
+
 def wetland_polys(bb: tuple) -> list[tuple[str, object]] | None:
     """(type, lon/lat polygon) for the inventory's vegetated wetlands touching
     the box; None when the geodatabase is not on this host."""
@@ -354,9 +407,10 @@ def _row_m(kv) -> float:
 # ------------------------------------------------------------------ analysis --
 
 def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, lines, pipes, roads, footprints: dict | None,
-            roll_acres=None) -> dict:
-    """The measurement, from layers already fetched (each None when unmeasured).
-    Pure: nothing is read from disk or the network here."""
+            roll_acres=None, ble=()) -> dict:
+    """The measurement, from layers already fetched (each None when unmeasured;
+    `ble`, FEMA's Base Level Engineering estimate as ble_polys gives it, is ()
+    when it was not asked). Pure: nothing is read from disk or the network here."""
     import numpy as np, shapely
     from shapely.geometry import LineString
     from shapely.ops import unary_union
@@ -423,6 +477,45 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
         take("sfha", "1% annual chance floodplain (SFHA)", sfha, "FEMA NFHL zones A/AE/AO/AH/V — fill needs a permit and a no-rise; insurance")
         take("x500", "0.2% annual chance zone", x500, "FEMA NFHL shaded X — freeboard and lender insurance, not a ban", exclude=False)
         out["flood_panels"] = sum(1 for kind, _ in flood if kind != "mapped")
+        # Where FEMA never mapped the tract, its Base Level Engineering estimate
+        # on the ground no zone covers, by the BLE pass's own pull: listed beside
+        # the FIRM's rows and never taken out of any figure, being an approximate
+        # study and not a regulatory map (class "estimate", counted neither hard
+        # nor conditional). Each piece is clipped to the tract's box in lon/lat
+        # first: one 1% extent can be a basin's whole stream network.
+        if share < 0.995 and ble is None:
+            out["unmeasured"].append("flood estimate (FEMA's Base Level Engineering service did not answer)")
+        elif share < 0.995 and ble:
+            gap = parcel.difference(unary_union(parts["mapped"])) if parts["mapped"] else parcel
+            box_ll = parcel_ll.bounds
+
+            def _here(rr):
+                p = polygon(rr)
+                if p is None:
+                    return None
+                c = shapely.clip_by_rect(p, *box_ll)
+                return None if c.is_empty else _apply(c, fwd)
+
+            studied = []
+            for lab, rr in ble.get("studies") or []:
+                s = _here(rr)
+                if s is not None and s.intersection(gap).area > 0:
+                    studied.append((lab, s))
+            out["ble"] = {"read": ble.get("read"), "studies": sorted({lab for lab, _ in studied})}
+            if studied:
+                modeled = unary_union([s for _, s in studied]).intersection(gap)
+                out["ble"]["modeled_share"] = round(modeled.area / gap.area, 3) if gap.area else 0.0
+                one = [p for p in (_here(rr) for rr in ble.get("one") or []) if p is not None]
+                two = [p for p in (_here(rr) for rr in ble.get("point2") or []) if p is not None]
+                b1 = unary_union(one).intersection(modeled) if one else None
+                b2 = unary_union(two).intersection(modeled) if two else None
+                if b1 is not None and b2 is not None:
+                    b2 = b2.difference(b1)
+                take("ble1", "Estimated 1% annual chance floodplain (FEMA Base Level Engineering)", b1,
+                     "FEMA's Base Level Engineering where FEMA has no digital map — an approximate study, not a regulatory "
+                     "floodplain; reported, not taken out", exclude=False)
+                take("ble02", "Estimated 0.2% annual chance floodplain (FEMA Base Level Engineering)", b2,
+                     "FEMA's Base Level Engineering estimate of the 0.2% flood — reported, not taken out", exclude=False)
     # wetlands
     if wetlands is None:
         out["unmeasured"].append("wetlands (the USFWS inventory is not on this host)")
@@ -639,6 +732,10 @@ CONSTRAINT_CLASS = {
     "sfha": ("conditional", "buildable with fill, a CLOMR/LOMR and finished floor above base flood — a cost and a "
                             "permit, not a prohibition"),
     "x500": ("conditional", "freeboard and lender insurance, not a restriction on building"),
+    # FEMA's estimate where it has no digital map: neither class, so no figure counts it
+    "ble1": ("estimate", "an approximate study where FEMA has no digital map, not a regulatory floodplain: no permit or "
+                         "insurance requirement follows from it, though its model floods this ground in the 1% storm"),
+    "ble02": ("estimate", "an approximate study of the 0.2% flood where FEMA has no digital map"),
     "wetlands": ("conditional", "the inventory is drawn from imagery; a delineation may find no jurisdictional "
                                 "wetland, and a Section 404 permit can authorise fill"),
     "steep": ("conditional", "gradeable at a cost; the grade threshold is a screening choice, not a rule"),
@@ -685,7 +782,9 @@ def measure(county: str, apn: str, rec: dict | None = None, root: str | None = N
     lon0, lat0 = (x0 + x1) / 2, (y0 + y1) / 2
     dem_pad = DEM_PAD_M / 111_000.0
     fp = o.get("footprints") or outline.footprints_inside(rings)
-    g = analyse(rings, lon0, lat0, flood=flood_polys(bb), wetlands=wetland_polys(bb),
+    fl = flood_polys(bb)
+    g = analyse(rings, lon0, lat0, flood=fl, ble=() if all_mapped(fl, rings) else ble_polys(bb, county, cad_dir),
+                wetlands=wetland_polys(bb),
                 slope=slope_grid((x0 - dem_pad, y0 - dem_pad, x1 + dem_pad, y1 + dem_pad), os.path.join(root or GEOM_DIR, ".dem")),
                 lines=grid_lines(county, cad_dir), pipes=pipelines(bb), roads=road_lines(county, bb, cad_dir), footprints=fp,
                 roll_acres=(rec or {}).get("parcel.gross_acres"))
@@ -774,6 +873,29 @@ def facts(g: dict) -> list[str]:
     x500 = next((c for c in g.get("constraints") or [] if c["key"] == "x500"), None)
     if x500 and x500.get("acres"):
         out.append(f"{x500['acres']:,.1f} acres more in the 0.2% zone — freeboard and a lender's insurance, not a ban")
+    bl = g.get("ble")
+    if bl:
+        unm = 1 - (g.get("flood_mapped_share") or 0)
+        where = "here" if unm >= 0.995 else f"over {unm * 100:.0f}% of the tract"
+        if not bl.get("studies"):
+            out.append(f"FEMA has no digital flood map {where}, and no Base Level Engineering study with its data available "
+                       "covers that ground either")
+        else:
+            cons = {c["key"]: c for c in g.get("constraints") or []}
+            b1 = (cons.get("ble1") or {}).get("acres") or 0
+            b2 = (cons.get("ble02") or {}).get("acres") or 0
+            if b1 or b2:
+                est = (f"puts {b1:,.1f} acres of the tract in its estimated 1% annual chance floodplain" if b1
+                       else "puts none of the tract in its estimated 1% annual chance floodplain")
+                est += (f" and {b2:,.1f} {'more' if b1 else 'acres'} in the 0.2%" if b2 else "")
+            else:
+                est = ("puts none of the tract in its estimated 1% or 0.2% floodplain — a draw its models do not carry reads "
+                       "as outside it")
+            part = (f", whose studies cover {bl['modeled_share'] * 100:.0f}% of that ground,"
+                    if (bl.get("modeled_share") or 0) < 0.995 else "")
+            out.append(f"FEMA has no digital flood map {where}; its Base Level Engineering estimate ({'; '.join(bl['studies'])}){part} "
+                       f"{est} — an approximate study, not a regulatory map: no insurance requirement, floodway or permit "
+                       "follows from it, and nothing above is taken out for it")
     sl = g.get("slope") or {}
     if sl.get("cells"):
         out.append(f"grade on the tract: mean {sl['mean_pct']:.1f}%, p90 {sl['p90_pct']:.1f}%; {sl['over_8_acres']:,.1f} acres over 8% and {sl['over_15_acres']:,.1f} over 15% (3DEP at {sl['res_m']:.0f} m)")

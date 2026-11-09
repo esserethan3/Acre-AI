@@ -141,6 +141,8 @@ def main() -> None:
     _geo.flood_polys = lambda bb: [("floodway", _rings(_ll(_box(-2000, -60, 2000, 60)))), ("sfha", _rings(_ll(_box(-2000, -200, 2000, 200)))), ("x500", _rings(_ll(_box(-2000, 200, 2000, 260)))),
                                    ("mapped", _rings(_ll(_box(-5000, -5000, 5000, 5000))))]
     _geo.wetland_polys = lambda bb: [("freshwater emergent wetland", _ll(_Pt(500, 500).buffer(120)))]
+    _ble_polys_real = _geo.ble_polys
+    _geo.ble_polys = lambda bb, *a, **k: {"read": "2026-11-08", "studies": [], "one": [], "point2": []}   # no BLE service in the suite
     _geo.slope_grid = lambda bb, d: None
     _geo.grid_lines = lambda county, cad_dir=None: [({"VOLTAGE": 138, "OWNER": "ONCOR"}, [list(c) for c in _ll(_LS([(-2000, -700), (2000, -700)])).coords])]
     _geo.pipelines = lambda bb: []
@@ -163,6 +165,59 @@ def main() -> None:
           and _g["flood_mapped_share"] == 1.0 and _geo.host_absent_only({"unmeasured": _fl_na}),
           f"FEMA's zones decide what was measured: a tract under no zone is unmeasured, never dry, a half-mapped one says how much, and the gap is a "
           f"source's, kept for the day ({_fl_na}, {_ghf['flood_mapped_share']})")
+    # FEMA's Base Level Engineering estimate on the half FEMA never mapped: listed beside the FIRM's rows, class "estimate",
+    # moving no figure; a study covering part of the gap says how much; a service that does not answer is named and asked again
+    _bh = [("mapped", _rings(_ll(_box(-5000, -5000, 0, 5000))))]
+    _bd = {"read": "2026-11-08", "studies": [["HUC8 12345678 Test", _rings(_ll(_box(-5000, -5000, 5000, 5000)))]],
+           "one": [_rings(_ll(_box(-5000, -300, 5000, 300)))], "point2": [_rings(_ll(_box(-5000, 300, 5000, 400)))]}
+    _ga = dict(wetlands=[], slope=None, lines=[], pipes=[], roads=[], footprints=None)
+    _gbl = _geo.analyse(_sq, -97.45, 31.05, flood=_bh, ble=_bd, **_ga)
+    _gb0 = _geo.analyse(_sq, -97.45, 31.05, flood=_bh, **_ga)
+    _gbp = _geo.analyse(_sq, -97.45, 31.05, flood=_bh, ble=dict(_bd, studies=[["HUC8 12345678 Test", _rings(_ll(_box(0, -5000, 400, 5000)))]]), **_ga)
+    _gbn = _geo.analyse(_sq, -97.45, 31.05, flood=[], ble=None, **_ga)
+    _gbs = _geo.analyse(_sq, -97.45, 31.05, flood=[], ble={"read": "2026-11-08", "studies": [], "one": [], "point2": []}, **_ga)
+    _kb = {x["key"]: x for x in _gbl["constraints"]}
+    _fb = _geo.facts(_gbl)
+    check("ble1" in _kb and 125 < _kb["ble1"]["acres"] < 160 and 18 < _kb["ble02"]["acres"] < 30
+          and _kb["ble1"]["constraint_class"] == "estimate" and _kb["ble1"]["added_acres"] is None and not _kb["ble1"]["excluded"]
+          and _gbl["net_developable_acres"] == _gb0["net_developable_acres"] and _gbl["usable"] == _gb0["usable"]
+          and _gbl["unconstrained_acres"] == _gb0["unconstrained_acres"] and _gbl["constraint_classes"] == _gb0["constraint_classes"]
+          and _gbl["ble"]["studies"] == ["HUC8 12345678 Test"] and _gbl["ble"]["modeled_share"] == 1.0
+          and any("its Base Level Engineering estimate (HUC8 12345678 Test) puts" in f and "more in the 0.2%" in f
+                  and "nothing above is taken out for it" in f for f in _fb),
+          f"FEMA's estimate stands in only on the half FEMA never mapped, listed and never taken out: net developable, usable acreage "
+          f"and the classes are as without it ({_kb.get('ble1', {}).get('acres')}, {_kb.get('ble02', {}).get('acres')}; {_fb[-3:]})")
+    check(0.35 < _gbp["ble"]["modeled_share"] < 0.5 and any("whose studies cover 4" in f for f in _geo.facts(_gbp))
+          and any("FEMA's Base Level Engineering service did not answer" in u for u in _gbn["unmeasured"]) and not _geo.host_absent_only(_gbn)
+          and "ble1" not in {x["key"] for x in _gbs["constraints"]}
+          and any("no Base Level Engineering study with its data available" in f for f in _geo.facts(_gbs))
+          and _geo.all_mapped(None, _sq) and not _geo.all_mapped([], _sq) and not _geo.all_mapped(_bh, _sq)
+          and _geo.all_mapped([("mapped", _rings(_ll(_box(-5000, -5000, 5000, 5000))))], _sq),
+          f"a study over part of the gap says how much it covers; no study says so; a BLE service that does not answer is "
+          f"named and asked again; the estimate is asked only where FEMA's zones leave the tract unmapped ({_gbp['ble']})")
+    # the BLE pass's county cache answers a tract inside the box it covers, without the service; outside it, the live pull
+    import ble_bulk as _bleb_p, tempfile as _tfp
+    _bct = _tfp.mkdtemp(prefix="ble-geo-")
+    with open(os.path.join(_bct, ".ble_Bell.json"), "w") as _fh:
+        json.dump({"read": "2026-11-08", "box": [-97.6, 30.9, -97.3, 31.2],
+                   "studies": [["HUC8 12345678 Test", _rings(_ll(_box(-5000, -5000, 5000, 5000)))]],
+                   "one": [_rings(_ll(_box(-5000, -300, 5000, 300))), [[[-90.0, 20.0], [-89.9, 20.0], [-89.9, 20.1], [-90.0, 20.0]]]],
+                   "point2": []}, _fh)
+    _bpc_calls = []
+    _bpc_orig = _bleb_p.pull_county
+    _bleb_p.pull_county = lambda bb, shrink=True: _bpc_calls.append(bb) or {"read": "live", "studies": [], "one": [], "point2": []}
+    try:
+        _bin = _ble_polys_real((-97.46, 31.04, -97.44, 31.06), "Bell", _bct)
+        _bout = _ble_polys_real((-97.70, 31.04, -97.44, 31.06), "Bell", _bct)
+        _bnone = _ble_polys_real((-97.46, 31.04, -97.44, 31.06), "Coryell", _bct)
+    finally:
+        _bleb_p.pull_county = _bpc_orig
+        import shutil as _shp
+        _shp.rmtree(_bct, ignore_errors=True)
+    check(_bin["read"] == "2026-11-08" and len(_bin["studies"]) == 1 and len(_bin["one"]) == 1 and _bout["read"] == "live"
+          and _bnone["read"] == "live" and len(_bpc_calls) == 2,
+          f"a tract inside the box the BLE pass's county cache covers is read from it, its features near the tract only; a tract "
+          f"reaching past that box, or in a county the pass has not cached, is read live ({_bin['read']}, {len(_bin['one'])}, {_bout['read']})")
     # ---- estimated usable acreage: hard vs conditional vs unresolved ----
     check(all(x.get("constraint_class") in ("hard", "conditional") and x.get("class_basis") for x in _g["constraints"])
           and _g["constraint_classes"]["hard"] == ["floodway"]

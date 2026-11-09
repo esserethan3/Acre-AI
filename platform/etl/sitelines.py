@@ -967,14 +967,43 @@ def nfip_policies_clause(r: dict) -> str | None:
     return f"{head}: {n:,}{covering}{rated}{_insured_share(units or n, t)}{tail}"
 
 
+def ble_clause(r: dict) -> str | None:
+    """FEMA's Base Level Engineering estimate (ble_bulk), on ground where FEMA's
+    digital flood map has no zone: the shares of the parcel in the estimated 1%
+    and 0.2% annual chance floodplains and the study they come from, said as
+    an approximate study and not a regulatory map. None where the pass did not
+    run."""
+    if not r.get("parcel.ble_checked"):
+        return None
+    f1 = _num(r.get("parcel.ble_1pct_fraction")) or 0.0
+    f2 = _num(r.get("parcel.ble_02pct_fraction")) or 0.0
+
+    def pct(x: float) -> str:
+        return "under 1%" if x < 0.005 else f"{x * 100:.0f}%"
+    if f1 <= 0 and f2 <= 0:
+        share = "none of the parcel in its estimated 1% or 0.2% annual chance floodplain"
+    elif f2 <= 0:
+        share = f"{pct(f1)} of the parcel in its estimated 1% annual chance floodplain"
+    elif f1 <= 0:
+        share = f"{pct(f2)} of the parcel in its estimated 0.2% annual chance floodplain and none in the 1%"
+    else:
+        share = f"{pct(f1)} of the parcel in its estimated 1% annual chance floodplain and {pct(f2)} more in the 0.2%"
+    study = " ".join(str(r.get("parcel.ble_study") or "").split())
+    return (f"FEMA has no digital flood map here; its Base Level Engineering estimate{f' ({study})' if study else ''} puts "
+            f"{share} — an approximate study, not a regulatory map: no insurance requirement, floodway or permit follows "
+            "from it, and a draw its models do not carry reads as outside it")
+
+
 def floodzones_line(r: dict) -> str | None:
     """The floodway and the 0.2% zone (floodzones_bulk), beside the SFHA
     share the flood row already carries. A floodway share is ground that
     cannot be filled; a 0.2% share is where a lender asks for insurance.
     After the zones come the tract's NFIP claims with the years of loss they
     came from, the policies in force there set against its housing units, and
-    the county's disaster declarations."""
-    extra = " · ".join(x for x in (nfip_clause(r), nfip_policies_clause(r), disasters_clause(r)) if x)
+    the county's disaster declarations. Where FEMA's digital map has no zone,
+    FEMA's Base Level Engineering estimate (ble_bulk) comes first in place of
+    the zones, said as an approximate study and not a regulatory map."""
+    extra = " · ".join(x for x in (ble_clause(r), nfip_clause(r), nfip_policies_clause(r), disasters_clause(r)) if x)
     if r.get("parcel.flood_zones_checked") is None:
         return extra or None
     lat, lon = r.get("location.lat"), r.get("location.lon")
@@ -2106,6 +2135,8 @@ SITE_FIELDS = (
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
     "parcel.flood_zones_checked", "parcel.floodway_fraction", "parcel.flood_500yr_fraction",
     "parcel.flood_ve_fraction", "parcel.sfha_source",
+    # ble_bulk: FEMA's Base Level Engineering estimate, only where FEMA's digital map has no zone
+    "parcel.ble_checked", "parcel.ble_1pct_fraction", "parcel.ble_02pct_fraction", "parcel.ble_study",
     # outline_bulk: measured on the parcel's own outline. Frontage is written only
     # when positive (a zero is a road-layer gap, see frontage_bulk); it is the
     # engine's road_frontage_ft input through the site document.

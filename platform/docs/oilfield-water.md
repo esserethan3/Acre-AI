@@ -838,6 +838,7 @@ Either way:
 | District rulebooks | quarterly change check | Actions | `source_check.py rulebooks` |
 | RRC Oil/ICE violations | weekly at RRC; by hand with the files below | a cloud session since 2026-11-08 | `build_violations.py --fetch`, after the Full Wellbore's |
 | RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27); all three from a cloud session since 2026-11-08 | `build_protection_depths.py --fetch`, `build_drilling_permits.py --fetch`, then `build_well_tests.py --fetch`, which joins through the Full Wellbore download |
+| RRC Production Data Query dump and horizontal permits (the wells store, then the design read); RRC H-8 workbooks | monthly, by hand; the H-8 workbooks quarterly | a cloud session since 2026-11-09 | `build_oil_wells.py --fetch` after the three above and FracFocus, then `build_oil_design.py` (scikit-learn 1.5.2) and `build_h8_spills.py --fetch` |
 | FracFocus | monthly, by hand | Ethan's computer (step 28) | `build_fracfocus.py` |
 | Mesa UWCD's rulebook (published on Google Drive) | quarterly, by hand | a person | the change check lists it |
 
@@ -3771,6 +3772,17 @@ record cites by hash is on `main`.
   golden check and Pyright among them. #88 merged with a merge commit, `d6cea00c`, at 19:11 UTC, and the
   session's branch restarted from it. The push that merged it ran the full job on `main`, run 3324 (id 42681039986),
   which passed every suite and Pyright (19:12 to 19:28 UTC), its ETL suite in 7 minutes (19:13 to 19:20 UTC).
+- *2026-11-09, #90:* the pull request read three more of RRC's files from the cloud session (the drilling permits,
+  the W-10/G-10 well tests and the Oil/ICE violations), took FEMA's mapped area from its zones rather than its panel
+  rectangles, read FEMA's Base Level Engineering estimate where it has no digital map, and recorded #88: six commits,
+  ending `2292fba1`. `checks.sh` ran four times before the push. The first three failed and nothing was pushed from
+  them: the ETL suite's geometry fixture passed FEMA's zones without their mapped area; the map popup had no row for the
+  three RRC lines; and the land-records suite's OCR test ran out of time while other heavy jobs shared the machine. The
+  fourth passed in full in 14 minutes, and Pyright 1.1.408 gave 0 errors. Its smoke job, tests run 3326 (id
+  42695982501), passed every step from 20:45 to 20:49 UTC, the golden check and Pyright among them. #90 merged with a
+  merge commit, `20140111`, at 20:51 UTC, and the session's branch restarted from it. The push that merged it ran the
+  full job on `main`, run 3327 (id 42697000857), which passed every suite and Pyright (20:52 to 21:08 UTC), its ETL
+  suite in 7 minutes (20:54 to 21:01 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -4823,6 +4835,136 @@ It is silent where no violation lies within 5 mi (Kendall County's golden parcel
 legal force or effect". A violation is an inspector's finding at a well, certified on RRC's technical review: not
 contamination found in groundwater, and a finding since corrected stays on file. Wells are not inspected every year, so
 where none is on file, none was found, not that none was there.
+
+## The oil and gas wells themselves, the offset wells' designs, H-8 losses and salinity over time (2026-11-09)
+
+Ethan asked, on top of the water rows, for each well's production and depth, the formations it reached, how much oil, gas
+and water it has made since completion, its casing and frac design, the type and weight of its proppant, whether it is
+a parent or a child well, and a read of what design works for a new well from the wells around it. Four lines answer
+it. Two are oil and gas subjects, in the portal's development section beside the mineral sites; two are water rows, in
+the lens's disposal part.
+
+**The wells store** (`build_oil_wells.py` → `data/oil/wells/<county code>.json.gz`, one file per API county code, and
+`data/oil/wells.meta.json`). It joins five downloads well bore by well bore, none of them committed:
+- RRC's Full Wellbore file (`dbf900`, of 2026-11-07): 1,214,063 well bores, 1,013,858 of them placed — at the file's own
+  WBNEWLOC position, else at the bottom spot RRC's map gives (200,205 have neither and are counted, not kept). Each
+  keeps its total depth, original and current completion dates, plug-back depth, perforations, casing strings and
+  liners as filed, and the formation tops its filings record.
+- RRC's Production Data Query dump (`PDQ_DSV.zip`, of 2026-10-27; 79,374,069 monthly rows, 1993-01 to 2026-08). A well
+  on a lease that holds it alone gets its own production (241,572 do); a well on a lease of several gets the lease's,
+  said so and never split (419,439). A well whose own lease stopped reporting and that reports since on a lease of
+  several keeps its own record and the lease it reports on now beside it, so it reads as producing where it is. Cum,
+  the first 6, 12 and 24 months, the last 12 months reported and the peak month are kept per lease. Texas reports no
+  produced water monthly.
+- RRC's horizontal drilling permits (`daf318`, of 2026-10-15), for 140,601 wells. A well bore is horizontal on such a
+  permit, or with its bottom spot 1,500 ft or more from its surface hole, or perforated 1,000 ft or more below its
+  total depth: 149,998 are. Its lateral is the span of its current completion's perforations.
+- FracFocus (`FracFocusCSV.zip`, under the terms recorded for `frac_activity`): 123,790 Texas disclosures for 116,873
+  wells. From the job's dates, TVD and base water, and its ingredient rows' purpose, trade name, ingredient name, CAS
+  number and percents, each design types its proppant (sand, ceramic, resin-coated; each product typed by its main
+  ingredient, so a sand's trace alumina is not ceramic), reads its mesh, names the fluid system (slickwater, gel or
+  hybrid) and weighs the proppant: by the disclosed masses where every proppant row has one (56,759 jobs), else from its
+  share of the job and the base water (10,192, said to be estimated), else not at all (56,839). Per foot of lateral it
+  gives proppant in pounds and base water in barrels. No supplier, operator or well name is read.
+- RRC's W-10/G-10 tests (`well_tests.json.gz`): each completion's latest test, its water and liquid a day; for a well
+  on its own lease, a rough water to date at that test's water/oil ratio, said to be an estimate.
+
+The parent/child class of each horizontal compares its lateral with every other's in its zone: within 1,320 ft side by
+side, within 25° of parallel, overlapping by half or more, within 250 ft of true vertical depth. A lateral is a child
+where an offset began producing six months or more before it, a parent where one came on six months or more after,
+co-developed where they began within six months of each other, and standalone with no offset (16,936 parents, 21,222
+children, 47,649 co-developed, 31,631 standalone; the rest have no bottom location or start on file).
+
+No operator or lease name or number, well number, gas well id, survey or abstract name, or free text is kept: the
+lease and gas-well keys join a well to its production in memory and are dropped. Nor is RRC's field name: a field takes
+the name of its discovery lease, and so often of a landowner. It is read in memory, to class the parents and children
+and to name each well's play (Permian Delaware or Midland, Eagle Ford, Barnett, Haynesville or other), and the play is
+kept in its place.
+
+**The oil_wells line** (`oilwells.py`): within 2 mi of the centroid, how many well bores, horizontal, on a lease or gas
+well reporting production in the last 12 months reported, and plugged; the three formations their filings top most
+often, at the median depth of each one's top as its newest filing gives it; the horizontals' parent/child classes, and
+how many could not be classed; then the nearest well bore with a completion on file and, where it is not horizontal, the
+nearest horizontal, each with its API number, distance, total depth (true vertical for a horizontal), lateral, play,
+completion month, plugging, production (with the first 12 months only where its production began after RRC's data did),
+casing, frac design and latest test. It says it is what each well's filings and disclosures say, as filed, and not a
+title, lease or royalty record, a reserve estimate or a forecast. It is silent where no well bore lies within 2 mi.
+
+**The design read** (`build_oil_design.py` → `data/oil/design_read.json`). A gradient-boosted model of the log of the
+first 12 months' BOE per 1,000 ft of lateral, fit to the 12,738 horizontals on their own lease that began producing
+from 2016-01 to 2025-09 with a FracFocus design inside its ranges (lateral 3,000 to 20,000 ft, proppant 100 to 6,000
+lb/ft, base water 3 to 200 bbl/ft) whose job ended no more than six months before the first producing month and no
+later than the month after it. Of the 13,177 wells otherwise in its ranges, 439 fall outside that window, and their
+first year is not that design's output: 17 produced before their job ended (a refrac on a producing well), 183 began
+producing 7 to 24 months after it and 239 more than two years after (a well moved to a new lease, or a recompletion;
+one in Martin County has a job of 2013 and its own lease's first month in 2022). Context: position, true vertical
+depth, vintage, parent/child class and spacing. Design: proppant and water per foot, lateral length, ceramic,
+resin-coated, slickwater, 100 mesh. Validated on 25 km blocks, five folds, with every training well within 2 km of a
+test well dropped: R² 0.390 ± 0.081 on context alone and 0.429 ± 0.076 with design, a gain of 0.039 ± 0.006, positive
+in every fold, so the read finds that design explains output beyond place, depth, vintage and parent/child status.
+Before the window the gain read 0.065 ± 0.030 on lower skill all round (0.298 and 0.363): an early, lighter design
+set beside a later year's output had passed for design at work. Each play's response to proppant and to water per
+foot is computed with the model and said only inside the 10th to 90th percentile its own wells used.
+
+A test of 2026-11-09 asked whether the operator matters on top of that. It gave the model, for each of the 12,738
+wells, the operator that reported its lease's first producing month (read from the PDQ dump in memory, coded, and
+discarded; nothing written), as a category of the 200 commonest in each fold's training wells: R² 0.410 ± 0.078 with it
+against 0.429 without, a gain of −0.020 ± 0.028 (on the wells before the window, 0.330 against 0.363). The operator
+adds no skill on ground the model was not fit to, and no operator is in the model or any store.
+
+**The offset_design line** (`oildesign.py`): the horizontals within 3 mi on their own lease with a design inside the
+model's ranges, first producing within six months of that job, and twelve months of production since 2016 — how many,
+their lateral, proppant and base water per foot and first-year output per 1,000 ft (median and range), how the best
+quarter by that output (the top quarter to the nearest well) was completed against the rest, and the play's response
+to proppant and water with the model's held-out skill. It says it is a pattern in what
+offset wells did and what came of it, not an engineering design or a forecast: the landing zone and the rock beyond
+depth and place are not in it, nor is the operator. It is silent with fewer than four such wells.
+
+**The H-8 losses** (`build_h8_spills.py` → `data/water/h8_spills.json.gz`): RRC's yearly Form H-8 workbooks, 2009 to
+2026, 14,679 reports. Every sheet of a workbook is read, and a report is kept in its own year's workbook only: RRC's 2015
+workbook opens on a sheet named 2021, a partial copy of 2021's reports (187, every one also in the 2021 workbook), and
+keeps its own year's 1,594 on its second sheet. A date of loss is kept as YYYY-MM-DD; the workbooks give a date cell to
+2024 and text, MM/DD/YYYY, from 2025. Each report is placed at its own coordinates where its location text gives them
+inside Texas and within a mile of its county (3,819; 389 more give coordinates farther outside their county, which are
+not used), else at the centre of its lease's positioned wells where those lie within a mile of their centre (9,818),
+else in its county only (1,042). The
+`h8_spills` line counts those placed closely enough within 2 mi, their barrels lost and recovered as reported, and the
+nearest with its date, liquid, facility and cause; then the county's whole count. It says a loss is the operator's
+report, as reported, and not a spill's footprint, its cleanup or a finding of contamination.
+
+**Salinity over time** (`build_salinity_trends.py` → `data/water/salinity_trends.json`): every TWDB groundwater
+database well or spring sampled for chloride (15,544) or dissolved solids (14,311) on dates at least three years apart,
+its first and latest results; rising where the latest is at least half again the first and 100 mg/L above it, neither
+a reporting limit (1,068 for chloride, 1,071 for dissolved solids). The `salinity_trend` line names the nearest rising
+one within 3 mi with both results, and says what a rise can come from and that it is not a cause.
+
+**Checked.** A reader written apart from the builders, from RRC's wba091 manual and the PDQ dump's own column headers,
+parsed the raw Full Wellbore file and the PDQ dump for the eight golden parcels: the well bores within 2 mi, the plugged
+and the producing, the formation tops and, for each parcel's nearest well, its depth, completion, plugging, casing,
+production to date and in the last 12 months and its lease's size all agree with the line. It first found two more
+producing wells than the line at Gardendale and at Reagan County — wells whose own lease stopped and that report on a
+lease of several since — and the store now keeps that lease (above). It also found that a well producing in the data's
+first month was given a first 12 months that were not its own, and the line no longer says them. RRC's Form W-2 for the
+nearest horizontal at Gardendale, Tilden, Stanton and Reagan County gives the line's total depth (true vertical), its
+completion month, every casing string to the foot and its lateral as the span of its producing interval; Orla's W-2s
+leave those fields blank. For salinity, a reader of TWDB's tables apart from the builder gives every count, and TWDB's
+own online report for each nearest rising well (2850704 near Stanton, 5301906 at Fort Stockton) gives its first and
+latest chloride and dissolved solids as the line does; 5301906 is a spring, which the line now says.
+
+For the H-8 losses, a reader apart from the builder, which reads every sheet of every workbook and keeps a report once
+by its year and form number, gives the 14,679 reports and every year's count, and at all eight golden parcels the
+line's count, its placements by GPS and by lease, the barrels lost and recovered, the county's count and the nearest
+report. It first read two GPS points fewer than the builder, at Sandy Land and at Reagan County (`GPS.31.279 &
+-101.566`, `GPS LAT.33.027154, LONG-102.752442`): its own pattern refused a number just after a dot, and the builder
+had them right. And it found the builder counting a lease's completion rows rather than its well bores, 122 for a
+lease of 110 well bores at Sandy Land, and weighting a well with two completions double in the lease's centre; the
+builder counts each well bore once now. For the offsets, a reader apart from `oildesign.py`, with each well's proppant
+and water per foot recomputed from its job's pounds and gallons, gives every count, median and range the line gives at
+the eight parcels, and the best quarter's medians once the line took its quarter to the nearest well: it had kept
+every well at or above a 75th-percentile cut, 11 of 39 at Orla and 6 of 19 at Reagan County.
+
+**What it is not.** Not a title, lease or royalty record, a reserve estimate, a forecast or an engineering design: what
+RRC's filings and FracFocus's disclosures say, as filed, and a pattern in what offset wells did.
 
 ## Still to do
 

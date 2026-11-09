@@ -1,0 +1,277 @@
+"""The oil and gas wells around a parcel, well by well — read at render time from data/oil/wells/ (build_oil_wells.py) and
+said on the `oil_wells` site line.
+
+    wells   data/oil/wells/<county code>.json.gz: every well bore of RRC's Full Wellbore file with a position — its
+            depth, completion dates, perforations, casing, formation tops and field; its production since 1993 from
+            the Production Data Query dump (the well's own where its lease holds it alone, else the lease's, said so);
+            whether it is horizontal, its lateral, its FracFocus design (proppant pounds and type, mesh, base water,
+            fluid system, per foot of lateral) and its parent or child class; and its latest W-10/G-10 test's water
+    meta    data/oil/wells.meta.json: the sources and their dates, and each county code's box, so only the counties a
+            ring can reach are read
+
+The line reports the well bores within 2 mi of the centroid: how many, how many horizontal, producing in the last
+twelve months reported, and plugged; the formations their filings top most often, at the median depth; the parent and
+child classes of the horizontals; then the nearest well bore and the nearest horizontal, each with its API number,
+distance, total depth, play, completion, production, casing, frac design and latest test.
+
+WHAT IT IS NOT. A title, lease or royalty record, a reserve estimate or a forecast: what each well's filings and
+disclosures say, as filed. A lease's production is the lease's, never split among its wells. Water to date is a rough
+figure (the latest test's water/oil ratio times the oil to date), never a measurement: Texas does not report produced
+water monthly. No operator or lease name or number is held.
+"""
+from __future__ import annotations
+
+import functools
+import gzip
+import json
+import math
+import os
+import statistics as st
+import sys
+from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+DIR = os.path.join(ROOT, "data", "oil", "wells")
+META = os.path.join(ROOT, "data", "oil", "wells.meta.json")
+MILE_M = 1609.344
+RADIUS_MI = 2.0
+TOP_FORMATIONS = 3
+
+
+@functools.lru_cache(maxsize=1)
+def meta() -> dict:
+    if not os.path.exists(META):
+        return {}
+    with open(META, encoding="utf-8") as fh:
+        return json.load(fh) or {}
+
+
+@functools.lru_cache(maxsize=8)
+def county(cc: str) -> list:
+    """The well bores of one API county code, [] where its store is absent. Eight are held at once: a big oil county's
+    file (Andrews, 26,097 well bores) holds about 100 MB once read, and a parcel's 3 mi rarely touches more than three."""
+    p = os.path.join(DIR, f"{cc}.json.gz")
+    if not os.path.exists(p):
+        return []
+    with gzip.open(p, "rt", encoding="utf-8") as fh:
+        return (json.load(fh) or {}).get("wells") or []
+
+
+def reload() -> None:
+    meta.cache_clear()
+    county.cache_clear()
+
+
+def within(lat, lon, radius_m: float = RADIUS_MI * MILE_M):
+    """[(metres, well), ...] nearest first, for the well bores inside the radius; None without the store or a point."""
+    m = meta()
+    if not m:
+        return None
+    try:
+        la, lo = float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(la) and math.isfinite(lo)):
+        return None
+    dlat = radius_m / pointgrid.M_PER_DEG_LAT_MIN
+    dlon = radius_m / (111_320.0 * max(0.2, math.cos(math.radians(la))))
+    out = []
+    for cc, (s, w, n, e, _count) in (m.get("county_boxes") or {}).items():
+        if la + dlat < s or la - dlat > n or lo + dlon < w or lo - dlon > e:
+            continue
+        ws = [x for x in county(cc) if abs(x["lat"] - la) <= dlat and abs(x["lon"] - lo) <= dlon]
+        if not ws:
+            continue
+        d = pointgrid.distances_m(la, lo, [x["lat"] for x in ws], [x["lon"] for x in ws])
+        out.extend((float(di), x) for di, x in zip(d, ws) if di < radius_m)
+    out.sort(key=lambda t: (t[0], t[1]["api"]))
+    return out
+
+
+def _api(a: str) -> str:
+    return f"42-{a[:3]}-{a[3:]}"
+
+
+def _n(v) -> str:
+    return f"{v:,.0f}"
+
+
+def _mi(m: float) -> str:
+    return f"{m / MILE_M:.1f} mi"
+
+
+def _big(v: float, unit: str) -> str:
+    if v >= 1e6:
+        return f"{v / 1e6:.1f} million {unit}"
+    return f"{v:,.0f} {unit}"
+
+
+def producing(w: dict, since: str | None) -> bool:
+    """On a lease or gas well that reported production in the last twelve months: its own, or the lease of several
+    wells it reports on now (production.later_lease)."""
+    p = w.get("production") or {}
+    if not since:
+        return False
+    return any(x and x.get("last") and x["last"] >= since and sum(x.get("last12") or [0])
+               for x in (p, p.get("later_lease")))
+
+
+def _months_to(first: str, latest: str) -> int:
+    return (int(latest[:4]) - int(first[:4])) * 12 + int(latest[5:7]) - int(first[5:7]) + 1
+
+
+def production_phrase(w: dict) -> str | None:
+    p = w.get("production")
+    if not p:
+        return None
+    latest = (meta().get("production") or {}).get("latest_month")
+    o, g, c, h = p.get("cum") or [0, 0, 0, 0]
+    basis = "the well's own" if p["basis"] == "well" else f"its lease's ({p['basis']}), not split among them"
+    start = (meta().get("production") or {}).get("first_month") or "1993-01"
+    since = f"{p['first']} (where RRC's production data begins)" if p["first"] <= start else p["first"]
+    parts = [f"{_n(o + c)} bbl of oil and condensate and {_n(g + h)} mcf of gas from {since} to {p['last']}, {basis}"]
+    # a well's first twelve months are its own only where its production began after RRC's data did: one producing in
+    # the data's first month began before it, and its first twelve months on file are not its first twelve months
+    if p.get("m12") and p["basis"] == "well" and latest and _months_to(p["first"], latest) >= 12 and p["first"] > start:
+        mo, mg, mc, mh = p["m12"]
+        parts.append(f"its first 12 months {_n(mo + mc)} bbl and {_n(mg + mh)} mcf")
+    l12 = p.get("last12") or [0, 0]
+    if sum(l12):
+        parts.append(f"the last 12 months reported {_n(l12[0])} bbl and {_n(l12[1])} mcf")
+    ll = p.get("later_lease")
+    if ll:
+        s = f"since then it reports on a lease of {ll['wells']} wells, through {ll['last']}, the lease's not split among them"
+        if sum(ll.get("last12") or [0, 0]):
+            s += f": the lease's last 12 months {_n(ll['last12'][0])} bbl and {_n(ll['last12'][1])} mcf"
+        parts.append(s)
+    return "; ".join(parts)
+
+
+def casing_phrase(w: dict) -> str | None:
+    cs = [c for c in (w.get("casing") or []) if c[0] and c[2]]
+    if not cs:
+        return None
+    cs.sort(key=lambda c: c[2])
+    return ", ".join(f"{c[0]:g} in to {_n(c[2])} ft" for c in cs[:5])
+
+
+def frac_phrase(w: dict) -> str | None:
+    f = w.get("frac")
+    if not f:
+        return None
+    bits = []
+    if f.get("proppant_lb"):
+        b = f"{_big(f['proppant_lb'], 'lb')} of proppant" + (" (estimated from its share of the job)" if f.get("proppant_method") == "estimated" else "")
+        if w.get("proppant_lb_per_ft"):
+            b += f", {_n(w['proppant_lb_per_ft'])} lb/ft"
+        types = [t for t in (f.get("proppant_types") or []) if t != "unknown"]
+        if types:
+            b += f" ({', '.join(types)}" + (f"; {' and '.join(f.get('mesh'))} mesh" if f.get("mesh") else "") + ")"
+        bits.append(b)
+    if f.get("water_gal"):
+        b = f"{_big(f['water_gal'], 'gal')} of base water"
+        if w.get("fluid_bbl_per_ft"):
+            b += f", {w['fluid_bbl_per_ft']:.0f} bbl/ft"
+        bits.append(b)
+    if f.get("fluid") and f["fluid"] != "unknown":
+        bits.append(f["fluid"])
+    when = f.get("end") or f.get("start")
+    return (f"frac ({'FracFocus, ' + when if when else 'FracFocus'}): " + ", ".join(bits)) if bits else None
+
+
+def pc_phrase(w: dict) -> str | None:
+    pc = w.get("parent_child")
+    if not pc:
+        return None
+    if pc["class"] == "child":
+        return (f"a child well: an offset {_n(pc['nearest_earlier_ft'])} ft away began producing "
+                f"{pc['months_after_earlier']} months before it ({pc['offsets']} offsets in all)")
+    if pc["class"] == "parent":
+        return f"a parent well: {pc['later']} offset{'s' if pc['later'] != 1 else ''} came on six months or more after it"
+    if pc["class"] == "co-developed":
+        return f"co-developed with {pc['offsets']} offset{'s' if pc['offsets'] != 1 else ''} begun within six months of it"
+    return "no offset lateral within a quarter mile in its zone"
+
+
+def test_phrase(w: dict) -> str | None:
+    t = w.get("test")
+    if not t or t.get("water_bpd") is None or not ((t.get("water_bpd") or 0) or (t.get("liquid_bpd") or 0)):
+        return None
+    s = f"latest test ({t['form']}, {t['date']}): {_n(t['water_bpd'])} bbl/d of water with {_n(t.get('liquid_bpd') or 0)} bbl/d of liquid"
+    if w.get("water_estimate_bbl"):
+        s += f"; roughly {_big(w['water_estimate_bbl'], 'bbl')} of water to date at that ratio (an estimate, not a measurement)"
+    return s
+
+
+def describe_well(d: float, w: dict) -> str:
+    kind = "horizontal" if w.get("horizontal") else "vertical or directional"
+    head = [f"API {_api(w['api'])} at {_mi(d)}, {kind}"]
+    if w.get("td"):
+        head.append(f"total depth {_n(w['td'])} ft" + (" (true vertical)" if w.get("horizontal") else ""))
+    if w.get("lateral_ft"):
+        head.append(f"lateral {_n(w['lateral_ft'])} ft")
+    if w.get("play") and w["play"] != "other":
+        head.append(f"in the {w['play']} play")
+    when = w.get("compl") or w.get("w2g1") or w.get("orig_compl")
+    if when:
+        head.append(f"completed {when[:7]}")
+    if w.get("plugged"):
+        head.append("plugged")
+    parts = [", ".join(head)]
+    for ph in (production_phrase(w), casing_phrase(w) and f"casing {casing_phrase(w)}", frac_phrase(w), pc_phrase(w),
+               test_phrase(w)):
+        if ph:
+            parts.append(ph)
+    return "; ".join(parts)
+
+
+def _filed(w: dict) -> bool:
+    """A well bore whose filings say something: a depth, a completion, or production."""
+    return bool(w.get("td") or w.get("compl") or w.get("w2g1") or w.get("production"))
+
+
+def clause(lat, lon) -> str | None:
+    """The oil_wells line, or None without the store, a point or a well bore within 2 mi."""
+    near = within(lat, lon)
+    if not near:
+        return None
+    m = meta()
+    since = (m.get("production") or {}).get("last12_from")
+    wells = [w for _d, w in near]
+    hz = [w for w in wells if w.get("horizontal")]
+    prod = sum(1 for w in wells if producing(w, since))
+    plugged = sum(1 for w in wells if w.get("plugged"))
+    tops: dict = {}
+    for w in wells:
+        for nm, dp in w.get("forms") or []:
+            if dp:
+                tops.setdefault(nm, {})[w["api"]] = dp        # a formation counted once per well, at the top its newest filing gives
+    common = sorted(tops.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:TOP_FORMATIONS]
+    pcs = Counter((w.get("parent_child") or {}).get("class") for w in hz)
+    src = m.get("sources") or {}
+    head = (f"oil and gas wells within {RADIUS_MI:g} mi (RRC's Full Wellbore file of "
+            f"{((src.get('wellbore') or {}).get('listed_modified') or '')[:10] or 'undated'}, production through "
+            f"{(m.get('production') or {}).get('latest_month') or 'undated'}, FracFocus): {len(wells):,} well bores, "
+            f"{len(hz):,} horizontal, {prod:,} on a lease or gas well reporting production in the last 12 months, "
+            f"{plugged:,} plugged")
+    parts = [head]
+    if common:
+        parts.append("formations their filings top most often: " + ", ".join(
+            f"{nm} (median {_n(st.median(v.values()))} ft, {len(v)} wells)" for nm, v in common))
+    if hz and any(pcs.get(k) for k in ("parent", "child", "co-developed", "standalone")):
+        unc = len(hz) - sum(pcs.get(k, 0) for k in ("parent", "child", "co-developed", "standalone"))
+        parts.append("the horizontals: " + ", ".join(f"{pcs[k]} {k}" for k in ("parent", "child", "co-developed", "standalone")
+                                                     if pcs.get(k))
+                     + (f", and {unc} not classed for want of a bottom location or a start on file" if unc else ""))
+    filed = [(d, w) for d, w in near if _filed(w)] or near
+    d0, w0 = filed[0]
+    parts.append(("nearest with a completion on file: " if filed is not near else "nearest: ") + describe_well(d0, w0))
+    if hz and not w0.get("horizontal"):
+        dh, wh = next(((d, w) for d, w in filed if w.get("horizontal")), None) or next((d, w) for d, w in near if w.get("horizontal"))
+        parts.append("nearest horizontal: " + describe_well(dh, wh))
+    return (" — ".join(parts) + " — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, "
+            "lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split "
+            "among its wells, and Texas reports no produced water monthly")

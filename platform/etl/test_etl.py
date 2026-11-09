@@ -32062,11 +32062,19 @@ check(all([pt["part"] for pt in lz["parts"]] == ["supply", "demand", "disposal"]
       and all(f.get("reach") and (f.get("text") or f.get("silence")) for _n, _p, f in _olf),
       f"the lens renders at all eight golden parcels in its three parts, every fact with its reach, and an absence said as one "
       f"({len(_olf)} facts)")
-_olmatch = set(_gp.get("match") or [])
+# The golden file also holds rows the lens does not carry: the oil and gas wells and the offset designs sit in the
+# portal's development section (2026-11-09), so the comparison is of the lens's own rows.
+_olrows = {r[0] for _pt in _olz.PARTS for r in _pt[3]}
+_olmatch = {m for m in (_gp.get("match") or []) if m.split("/", 1)[1] in _olrows}
 _olsame = [f"{n}/{f['row']}" for n, _p, f in _olf if f"{n}/{f['row']}" in _olmatch]
 check(len(_olsame) == len(_olmatch) and all(f["text"] == _gpf["parcels"][n]["lines"][f["row"]] for n, _p, f in _olf
                                               if f"{n}/{f['row']}" in _olmatch),
-      f"  each row in it is the row's own sentence: all {len(_olsame)} golden rows still as checked by hand read the same in the lens")
+      f"  each row in it is the row's own sentence: all {len(_olsame)} golden rows of the lens's own, still as checked by "
+      f"hand, read the same in the lens")
+check({"h8_spills", "salinity_trend"} <= _olrows and not ({"oil_wells", "offset_design"} & _olrows)
+      and {"oil_wells", "offset_design"} <= set(_gpm.KEYS),
+      "  the H-8 losses and the salinity over time are the lens's disposal rows; the oil and gas wells and the offset "
+      "designs are golden rows of the portal's development section, not the lens's")
 check(all(f.get("read") for _n, _p, f in _olf if f.get("text")) and all(f["read"] <= f["read_last"] for _n, _p, f in _olf if f.get("read")),
       "  every fact on record is dated by when its stores were read, the oldest first")
 
@@ -33135,6 +33143,156 @@ check(_tnd["meta"].get("rows_added_before") == "2026-10-30" and _tnw9
       and _tnm9.get("rows_added_before") and _tnm9["rows_added_before"] > _tnm9.get("retrieved", "9"),
       f"  every daily-row query of a build read 2026-10-29 counts the rows TexNet added before 2026-10-30 ({len(_tnw9)} queries), "
       f"and the store says its cut-off ({_tnm9.get('rows_added_before')}, the day after its read)")
+
+
+# ---------------------------------------------------------------- oil and gas wells: depth, casing, production, frac design, parent/child, test water (2026-11-09)
+print("\noil and gas wells: the Full Wellbore file, the PDQ dump and FracFocus joined well by well, and what a line says of them")
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import oil_sources as _os11                                               # noqa: E402
+import build_oil_wells as _bow11                                          # noqa: E402
+import oilwells as _ow11                                                  # noqa: E402
+import oildesign as _od11                                                 # noqa: E402
+import salinitytrends as _st11                                            # noqa: E402
+import build_h8_spills as _bh11                                           # noqa: E402
+from collections import Counter as _C11                                    # noqa: E402
+import datetime as _dt11                                                    # noqa: E402
+check(_os11.signed7("031629901B") == 31.6299012 and _os11.signed7("101876543}") == -101.876543 and _os11.signed7("") is None,
+      "  WBNEWLOC's over-punched sign: B is +2 in the last digit, } is -0, a blank is no position")
+check(_os11.lease_key("O", "08", "41234") == "O-08-041234" and _os11.norm("O-08-41234") == "O-08-041234"
+      and _os11.lease_key("G", "08", " ") is None,
+      "  an oil lease's five digits in the Full Wellbore file and six in the PDQ dump join as one key")
+_rows11 = [("carrier / base fluid", "water", "water", "7732-18-5", 88.0, None, 100.0),
+           ("proppant", "premium white 40/70", "crystalline silica, quartz", "14808-60-7", 10.0, None, 99.9),
+           ("proppant", "premium white 40/70", "aluminum oxide", "1344-28-1", 0.01, None, 0.1),
+           ("friction reducer", "fr-1", "polyacrylamide", "9003-05-8", 0.05, None, 30.0)]
+_d11 = _os11._design({"water_gal": 1_000_000.0}, _rows11)
+check(_d11["proppant_types"] == ["sand"] and _d11["mesh"] == ["40/70"] and _d11["fluid"] == "slickwater"
+      and _d11["proppant_method"] == "estimated" and abs(_d11["proppant_lb"] - round(1e6 * 8.33 / 0.88 * 0.10)) <= 1,
+      f"  a sand typed by its main ingredient (the alumina trace is not ceramic), its mesh, slickwater, and its pounds "
+      f"estimated from its share of the job where none are disclosed: {_d11}")
+_L11 = {"O-08-041234": {"wells": ["32912345"], "first": "2019-03", "last": "2026-08", "cum": [400000, 900000, 0, 0],
+                        "m6": [1, 1, 0, 0], "m12": [150000, 300000, 0, 0], "m24": [1, 1, 0, 0], "last12": [20000, 60000], "months": 90},
+        "O-08-055555": {"wells": ["32900001", "32900002", "32900003"], "first": "2001-01", "last": "2026-08",
+                        "cum": [90000, 10000, 0, 0], "m12": [5000, 0, 0, 0], "last12": [1000, 0], "months": 300}}
+_w11 = {"api": "32912345", "loc": [32.0, -102.0], "td": 9800, "perf_top": 10200, "perf_bottom": 20200, "keys": ["O-08-41234"]}
+_r11 = _bow11.record(_w11, _L11, {"32912345": ("2018-10-01", 9900, "SPRABERRY (TREND AREA)")},
+                     {"32912345": [{"end": "2019-02-01", "proppant_lb": 25_000_000, "water_gal": 21_000_000.0, "fluid": "slickwater"}]},
+                     {"32912345": (20260115, 1, 400, 200, 0)}, {"32912345": (32.02, -102.0)}, _C11())
+check(_r11["horizontal"] and _r11["horizontal_by"] == "horizontal permit" and _r11["lateral_ft"] == 10000
+      and _r11["proppant_lb_per_ft"] == 2500.0 and _r11["fluid_bbl_per_ft"] == 50.0 and _r11["production"]["basis"] == "well"
+      and _r11["production"]["m12"] == [150000, 300000, 0, 0] and _r11["water_estimate_bbl"] == 800000
+      and "keys" not in _r11 and _r11["field"] == "SPRABERRY (TREND AREA)",
+      f"  a horizontal on its own lease: its lateral, proppant and water per foot, its own production, and water to date "
+      f"at its test's ratio (2 x 400,000 bbl); its lease key never in the record: {sorted(_r11)}")
+_pub11 = _bow11.public(__import__("copy").deepcopy(_r11))
+check("field" not in _pub11 and "field" not in (_pub11.get("hz_permit") or {}) and _pub11["play"] == "Permian (Midland)",
+      f"  the field name, read in memory for the zones and the play, is not written: the record keeps its play "
+      f"({_pub11.get('play')})")
+_v11 = _bow11.record({"api": "32900002", "loc": [32.1, -102.1], "td": 8000, "keys": ["O-08-55555"]}, _L11, {}, {},
+                     {"32900002": (20260115, 1, 50, 10, 0)}, {}, _C11())
+_L11["O-08-066666"] = {"wells": ["32900009"], "first": "2012-01", "last": "2019-06", "cum": [30000, 1000, 0, 0],
+                       "m12": [9000, 300, 0, 0], "last12": [0, 0], "months": 90}
+_u11 = _bow11.record({"api": "32900009", "loc": [32.2, -102.2], "td": 8500, "keys": ["O-08-66666", "O-08-55555"]}, _L11,
+                     {}, {}, {}, {}, _C11())
+_since11 = "2025-09"
+check(_u11["production"]["basis"] == "well" and _u11["production"]["last"] == "2019-06"
+      and _u11["production"].get("later_lease", {}).get("wells") == 3 and _ow11.producing(_u11, _since11)
+      and not _ow11.producing({"production": {"last": "2019-06", "last12": [0, 0]}}, _since11),
+      f"  a well whose own lease stopped in 2019 and that reports on a lease of three since reads as producing, its own "
+      f"record kept and the lease beside it: {_u11['production']}")
+check(_v11["production"]["basis"] == "lease of 3 wells" and "m12" in _v11["production"] and not _v11["horizontal"]
+      and "water_estimate_bbl" not in _v11,
+      "  a well on a lease of three is the lease's production, said so, and gets no water-to-date figure")
+_p11, _pc11 = _bow11.parent_child([
+    {"api": "A", "lat": 32.0, "lon": -102.0, "blat": 32.025, "blon": -102.0, "lateral_ft": 8000, "production": {"first": "2017-01"}, "field": "F"},
+    {"api": "B", "lat": 32.0, "lon": -101.998, "blat": 32.025, "blon": -101.998, "lateral_ft": 8000, "production": {"first": "2019-06"}, "field": "F"},
+    {"api": "C", "lat": 32.3, "lon": -102.3, "blat": 32.3, "blon": -102.27, "lateral_ft": 8000, "production": {"first": "2019-06"}, "field": "F"}])
+check(_p11["A"]["class"] == "parent" and _p11["B"]["class"] == "child" and _p11["B"]["months_after_earlier"] == 29
+      and 500 <= _p11["B"]["nearest_earlier_ft"] <= 700 and _p11["C"]["class"] == "standalone",
+      f"  parallel laterals about 620 ft apart, 29 months between them, are parent and child; a lone lateral is standalone: {_p11}")
+check(_bh11.gps_point("GPS: 31.938775, -102.182582") == (31.938775, -102.182582)
+      and _bh11.gps_point("GPS: N32.374962 W -102.182582") == (32.374962, -102.182582)
+      and _bh11.gps_point("GPS LAT 33.02345, w 102.75603") == (33.02345, -102.75603)
+      and _bh11.gps_point("GPS: 31.823064,  ") is None
+      and abs(_bh11.gps_point("GPS: N 31 53.871 W 103 08.435")[0] - (31 + 53.871 / 60)) < 1e-9
+      and abs(_bh11.gps_point('GPS 31DE. 50\' 28.64"N 101 DEG. 53\'45.45"W')[1] + (101 + 53 / 60 + 45.45 / 3600)) < 1e-9,
+      "  an H-8 report's coordinates read in decimal pairs, with N/W or LAT between, in degrees and minutes or with seconds; "
+      "a latitude alone places nothing")
+check(_bh11._date("01/02/2025") == "2025-01-02" and _bh11._date(_dt11.datetime(2014, 7, 23)) == "2014-07-23"
+      and _bh11._date("2024-10-29 00:00:00") == "2024-10-29" and _bh11._date("13/40/2025") is None
+      and _bh11._year(2025.0) == 2025 and _bh11._year("2014") == 2014 and _bh11._year(None) is None,
+      "  an H-8 date of loss is kept as YYYY-MM-DD whether the workbook gives a date cell or text (MM/DD/YYYY from 2025)")
+import openpyxl as _ox11                                                    # noqa: E402
+import tempfile as _tf11                                                   # noqa: E402
+with _tf11.TemporaryDirectory() as _td11:
+    _wb11 = _ox11.Workbook()
+    _hd11 = ["MasterYear", "DateofLoss", "LeaseNumber", "Gasident", "Location", "Water", "County"]
+    _ws11 = _wb11.active
+    _ws11.title = "2021"
+    _ws11.append(_hd11)
+    _ws11.append([2021, _dt11.datetime(2021, 1, 7), "1", "0", "", "", "KENT"])
+    _ws11 = _wb11.create_sheet("2015")
+    _ws11.append(_hd11)
+    _ws11.append([2015, _dt11.datetime(2015, 5, 25), "15400", "0", "", "", "HOWARD"])
+    _ws11.append([2015, _dt11.datetime(2015, 6, 1), "15401", "0", "", "", "HOWARD"])
+    _wb11.save(os.path.join(_td11, "h8s-2015.xlsx"))
+    _hc11 = _C11()
+    _got11 = [g(r, "DateofLoss") for g, r in _bh11._report_rows(os.path.join(_td11, "h8s-2015.xlsx"), _hc11)]
+check(len(_got11) == 2 and all(d.year == 2015 for d in _got11) and _hc11["rows_of_another_year_in_a_workbook"] == 1,
+      f"  every sheet of an H-8 workbook is read and only its own year kept: RRC's 2015 workbook opens on a stray copy "
+      f"of 2021 ({len(_got11)} kept, {_hc11['rows_of_another_year_in_a_workbook']} of another year)")
+_owm11 = _ow11.meta()
+if _owm11:
+    _bx11 = _owm11["county_boxes"]
+    _cnt11 = {cc: len(_ow11.county(cc)) for cc in sorted(_bx11, key=lambda c: _bx11[c][4])[:6]}
+    check(all(_cnt11[cc] == _bx11[cc][4] for cc in _cnt11) and sum(b[4] for b in _bx11.values()) >= 1_000_000,
+          f"  each county file holds the wells its box counts ({sum(b[4] for b in _bx11.values()):,} placed in all)")
+    _bad11 = [k for cc in _cnt11 for w in _ow11.county(cc) for k in list(w) + list(w.get("hz_permit") or {})
+              if k in ("keys", "lease", "lease_no", "operator", "operator_no", "well_no", "survey", "field")]
+    check(not _bad11 and all(w.get("play") for cc in _cnt11 for w in _ow11.county(cc)),
+          f"  no lease key, operator, well number, survey or field name in any well record, each with its play "
+          f"instead ({_bad11[:3]})")
+    _ln11 = _ow11.clause(31.997, -102.078)
+    check(_ln11 and "well bores" in _ln11 and "nearest" in _ln11 and "not a title, lease or royalty record" in _ln11,
+          f"  in Midland the line counts the well bores within 2 mi and describes the nearest: {(_ln11 or '')[:240]}")
+    check(_ow11.clause(27.0, -94.0) is None, "  far out in the Gulf, where no well bore lies within 2 mi, the line is silent")
+    _old11 = _ow11.production_phrase({"production": {"basis": "well", "first": "1993-01", "last": "2020-01",
+                                                     "cum": [1000, 0, 0, 0], "m12": [100, 0, 0, 0]}})
+    check(_old11 and "where RRC's production data begins" in _old11 and "first 12 months" not in _old11,
+          f"  a well producing in the data's first month gets no first-twelve-months figure, which would not be its own: {_old11}")
+    _ow11.reload()
+check(_od11.months_after_job({"production": {"first": "2022-04"}, "frac": {"end": "2013-09-28"}}) == 103
+      and _od11.months_after_job({"production": {"first": "2019-04"}, "frac": {"end": "2019-03-02"}}) == 1
+      and _od11.months_after_job({"production": {"first": "2019-04"}, "frac": {}}) is None,
+      "  a first year begun 103 months after the FracFocus job on file is not that job's output, and is counted as such")
+_dr11 = _od11.read()
+if _dr11:
+    _plays11 = _dr11.get("plays") or {}
+    check(isinstance(_dr11.get("design_adds_skill"), bool) and len(_dr11.get("folds") or []) == 5
+          and all(f["min_train_test_km"] >= 2.0 for f in _dr11["folds"]),
+          f"  the design read: five spatial folds, no training well within 2 km of a test well, skill with and without "
+          f"design ({_dr11.get('cv')})")
+    _bd11 = _od11._bounds((_dr11.get("meta") or {}).get("config") or {})
+    check(_bd11 == ((3000.0, 20000.0), (100, 6000), (3, 200))
+          and _od11._window((_dr11.get("meta") or {}).get("config") or {}) == (-1, 6),
+          f"  the offsets are held to the ranges and the job-to-first-month window the model was fit in, read from the "
+          f"read's own config: {_bd11}")
+    check(all(c.get("observed_p10_p50_p90") and len(c["observed_p10_p50_p90"]) == 3
+              for p in _plays11.values() for c in (p.get("prop_ft"), p.get("fluid_ft")) if c),
+          "  every play's curve carries the range its own wells used, which is all a line may speak to")
+_stm11 = _st11.meta()
+if _stm11:
+    _sw11 = _st11._load()[1]
+    _rise11 = [v["chloride"] for _k, v in _sw11 if v.get("chloride") and v["chloride"][9]]
+    check(_rise11 and all(a[4] >= 1.5 * a[1] and a[4] - a[1] >= 100 and not a[2] and not a[5] for a in _rise11),
+          f"  every chloride rise is half again the first result and 100 mg/L above it, neither a reporting limit "
+          f"({len(_rise11):,} wells)")
+    _sp11 = _st11.clause(30.89, -102.88)
+    check(_sp11 and "5301906, a spring," in _sp11, f"  a spring is said to be one: {(_sp11 or '')[:220]}")
+    _sl11 = _st11.clause(32.129, -101.79)
+    check(_sl11 and "rising" in _sl11 and "not a cause" in _sl11,
+          f"  at Stanton the salinity line names the nearest rising well and what a rise is not: {(_sl11 or '')[:200]}")
+release_stores()
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

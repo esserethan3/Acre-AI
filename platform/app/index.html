@@ -370,6 +370,7 @@ function openPopup(lngLat, p) {
         ${row('frac jobs (FracFocus)', p.frac_activity)}
         ${row('drilling permits and spuds (RRC)', p.drilling_permits)}
         ${row('oilfield water quality', p.oilfield_water_quality)}
+        ${row('salinity over time in water wells (TWDB)', p.salinity_trend)}
         ${row('brackish band (1,000–9,999 mg/L)', p.brackish_band)}
         ${row('desalination plant (TWDB)', p.desal_plant)}
         ${row('produced water on test (RRC W-10/G-10)', p.produced_water_tests)}
@@ -378,8 +379,11 @@ function openPopup(lngLat, p) {
         ${row('seismic response area (RRC)', p.seismic_response_area)}
         ${row('disposal-site screen (RRC Permian)', p.swd_screen)}
         ${row('oil and gas wellbores (RRC)', p.oil_gas_wellbores)}
+        ${row('oil and gas wells, well by well (RRC, FracFocus)', p.oil_wells)}
+        ${row('offset completions and what came of them', p.offset_design)}
         ${row('orphan wells (RRC list)', p.orphan_wells)}
         ${row('inspection violations at wells (RRC)', p.oilfield_violations)}
+        ${row('H-8 loss reports (RRC)', p.h8_spills)}
         ${row('commercial waste sites (RRC)', p.commercial_waste_sites)}
         ${row('usable-water bound (RRC casing)', p.usable_water_bound)}
         ${row('groundwater model', p.groundwater_model)}

@@ -919,7 +919,7 @@ stores:
   salinity_trends.json:
     source: derived here from the TWDB groundwater database tables under data/gwdb/ (each well's and spring's chloride and dissolved-solids results)
     derived: true
-    basis: "not a source — rebuild it whenever data/gwdb/ is refreshed; it reads nothing else and fetches nothing"
+    basis: "not a source — the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing"
     builder: "python3 platform/bulk/build_salinity_trends.py"
   usgs_water_proppant.json:
     source: "USGS water and proppant assessments: the Eagle Ford Group's four oil and gas units (2019; Fact Sheet 2020-3037, version 1.1 of March 2022) and the Haynesville Sabine Uplift Continuous Gas unit (2024; Fact Sheet 2025-3053 of January 2026 and its ScienceBase data release, doi:10.5066/P1UCE8FT)"

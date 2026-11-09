@@ -4300,7 +4300,7 @@
   {
    "age_days":0,
    "also_files":[],
-   "basis":"not a source \u2014 rebuild it whenever data/gwdb/ is refreshed; it reads nothing else and fetches nothing",
+   "basis":"not a source \u2014 the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_salinity_trends.py",
    "bytes":3891573,

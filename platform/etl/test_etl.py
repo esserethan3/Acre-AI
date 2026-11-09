@@ -32941,7 +32941,7 @@ _sp75q = _ilu65.spec_from_file_location("runner_parity", os.path.join(_REPO, "pl
 _rp75 = _ilu65.module_from_spec(_sp75q)
 _sp75q.loader.exec_module(_rp75)
 check(_rp75.tools_of("tceq") == {"pdftotext": "poppler-utils"} and "data/water/produced_water_permits.json" in _rp75.stores_of("tceq")
-      and _rp75.stores_of("gwdb") == ["data/gwdb/gwdb.meta.json", "data/gwdb/parameters.json"] and "pdftotext" not in _rp75.RUNNER_PROGRAMS,
+      and _rp75.stores_of("gwdb") == ["data/gwdb/gwdb.meta.json", "data/gwdb/parameters.json", "data/water/salinity_trends.json"] and "pdftotext" not in _rp75.RUNNER_PROGRAMS,
       "the parity harness reads each source's stores and the programs refresh.sh installs from the driver itself")
 # the GWDB tables name the download they came from, and the three readers name the table or carry from the store
 import build_gwdb as _bg75, pyarrow as _pa75                             # noqa: E402
@@ -33374,6 +33374,18 @@ _gy12 = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "
 check(all(k in _gy12["datasets"] for k in ("h8_loss_reports", "salinity_trend_wells", "salinity_trend_rising"))
       and _gy12["datasets"]["salinity_trend_rising"]["state"] == "MEASURE" and "haynesville_aus" in _gy12["overlays"]["water"],
       "  and the gap inventory says what each new row's absent counties mean, a rise being a finding, not coverage")
+release_stores()
+
+# ---------------------------------------------------------------- the gwdb refresh rebuilds the salinity trends (2026-11-09)
+_sp13 = _ilu65.spec_from_file_location("parity_changed", os.path.join(_REPO, "platform", "qa", "parity_changed.py"))
+_pc13 = _ilu65.module_from_spec(_sp13)
+_sp13.loader.exec_module(_pc13)
+_rs13 = open(os.path.join(_REPO, "platform", "refresh.sh"), encoding="utf-8").read()
+_gw13 = _rs13[_rs13.index("  gwdb)"):_rs13.index(";;", _rs13.index("  gwdb)"))]
+check(_pc13.cases(_rs13).get("gwdb") == {"platform/bulk/build_gwdb.py", "platform/bulk/build_salinity_trends.py"}
+      and "data/water/salinity_trends.json" in _gw13 and _gw13.index("build_gwdb.py") < _gw13.index("build_salinity_trends.py"),
+      "  the weekly gwdb refresh rebuilds the salinity trends after the GWDB tables they read, and carries the store in its "
+      "pull request")
 release_stores()
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

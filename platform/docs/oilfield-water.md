@@ -3792,6 +3792,17 @@ record cites by hash is on `main`.
   once `checks.sh` had passed on it (13 minutes). The push that merged it ran the full job on `main`, run 3329 (id
   42707840853), which passed every suite and Pyright (22:00 to 22:17 UTC), its ETL suite in 7 minutes (22:02 to 22:09
   UTC).
+- *2026-11-09, #92:* USGS's water and proppant estimates by assessment unit (the `unit_water` row), the Haynesville
+  Formation's assessment units, the county coverage rows for #91's stores, and #91's record: one commit, `65341c0c`.
+  `checks.sh` ran twice before the push. The first, on `64866a25`, stopped in the ETL suite on three checks, and nothing
+  was pushed from it: two found the freshness page generated before the coverage matrix and the gap inventory were
+  rebuilt, and the third found the inventory rebuilt without `--carry-absent-from`, so that it listed the three
+  git-ignored overlays as declared but absent. The second passed in full in 24 minutes, runner parity for the one source
+  the change reached (climate) among it, and Pyright 1.1.408 gave 0 errors. Its smoke job, tests run 3330 (id
+  42718074277), passed every step from 23:09 to 23:13 UTC, the golden check and Pyright among them. #92 merged with a
+  merge commit, `e5d327f4`, at 23:14 UTC, and the session's branch restarted from it. The push that merged it ran the
+  full job on `main`, run 3331 (id 42718797831), which passed every suite and Pyright (23:14 to 23:32 UTC), its ETL suite
+  in 7 minutes (23:16 to 23:23 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -116,9 +116,10 @@ case "$SOURCE" in
   # Round 8, step 75: TWDB's GWDB download, on a schedule of its own. Its four tables are git-ignored (137 MB with the
   # zip), so a runner's checkout has none: the county coverage carried its two GWDB rows, BRACS its GWDB marks and the
   # recorder wells lacked their GWDB count. This job builds them, the workflow saves them to its cache, and every other
-  # job restores the newest copy before it builds; each table names the download it came from.
-  gwdb)        STORES="data/gwdb/gwdb.meta.json data/gwdb/parameters.json"
-               build() { $PY platform/bulk/build_gwdb.py; } ;;
+  # job restores the newest copy before it builds; each table names the download it came from. The salinity trends
+  # (build_salinity_trends.py) read those tables alone, so the job rebuilds them after them (2026-11-09).
+  gwdb)        STORES="data/gwdb/gwdb.meta.json data/gwdb/parameters.json data/water/salinity_trends.json"
+               build() { $PY platform/bulk/build_gwdb.py && $PY platform/bulk/build_salinity_trends.py; } ;;
   *) echo "unknown source: $SOURCE" >&2; exit 2 ;;
 esac
 

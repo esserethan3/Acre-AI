@@ -183,7 +183,7 @@ From RRC "Data Sets Available for Download":
 | Production Data Query Dump | CSV · monthly | lease production since 1993 |
 | Oil and Gas Well Status (26-month W-10 / G-10) | EBCDIC · monthly | test-day water by well: built 2026-11-08 as `data/water/well_tests.json.gz`, the `produced_water_tests` line |
 | UIC Database | ASCII / EBCDIC · monthly | see §1 |
-| RRC Oil / ICE (inspections and violations) | TXT · weekly | violation context |
+| RRC Oil / ICE (inspections and violations) | TXT · weekly | violation context: the violations built 2026-11-08 as `data/water/rrc_violations.json.gz`, the `oilfield_violations` line |
 
 - **Coordinates.** RRC digital map data are NAD 27. Reproject before any join to TIGER / NAD 83.
 - **Builds:** `data/oilgas/wells.parquet` (beside `data/gwdb/`) and `data/oilgas/permits.parquet`.

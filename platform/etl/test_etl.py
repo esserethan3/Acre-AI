@@ -30941,6 +30941,160 @@ if os.path.exists(_wltpath0):
           f"its window ({ {k: _wltck.get(k) for k in ('kept', 'w10_records', 'g10_records')} })")
 _wltr.reload()
 
+# ---------------------------------------------------------------- inspection violations at wells, RRC's Oil/ICE file
+# build_violations.py reads VIOLATIONS.txt (the Inspections and Violations Data manual: "}"-delimited, the 17 field names
+# on its first line), places each violation at its well by API number or, failing one, by the gas well ID through the Full
+# Wellbore keys build_well_tests.py reads, and groups the statewide rules. The W-10 block's fixture wellbore file serves.
+print("inspection violations at wells (Oil/ICE)")
+import build_violations as _vlb                                            # noqa: E402
+import rrcviolations as _vlr                                               # noqa: E402
+_vld = _pdtf.mkdtemp()
+
+
+def _vlrow(api="", gid="", rule="SWR 3.3(2)", desc="Well Sign", major="N", reinsp="Y", action="Notice of Violation",
+           adate="20260203", found="20250611"):
+    return "}".join(("SECRET OPERATOR LLC", "654321", "08", gid, "SECRET LEASE", api, "REEVES", "1H", "123456",
+                     "SECRET FIELD (WOLFCAMP)", rule, desc, major, reinsp, action, adate, found))
+
+
+_vlrows = [_vlrow("13544077", "12345", "SWR 3.8(d)(1)", "Unpermitted Disposal of Oil and Gas Wastes"),
+           _vlrow("13544077", "12345", "SWR 3.14(b)(2)", "Inactive Unplugged Well", reinsp="N",
+                  action="Referred to State-Managed Plugging", adate="20200609", found="20190507"),
+           _vlrow("", "298782", "SWR 3.91(d)(1)", "Remediation of Soil", major="Y", reinsp="--", found="20240101"),
+           _vlrow("", "12345", "SWR 3.8(d)(1)", "Unpermitted Disposal of Oil and Gas Wastes"),        # a lease, no well
+           _vlrow("38900099", "", "SWR 3.13(a)(6)(A)", "Surface Control of Well"),                    # a well with no position
+           _vlrow("50101651", "22222", "SWR 3.13(a)(6)(A)", "Surface Control of Well", found="20221215"),
+           _vlrow("40100001", "33333", "SWR 3.46", "Compliance with Permit Conditions", reinsp="--", found="20260101"),
+           _vlrow("13500002", "44444", found="20151001"),
+           _vlrow("13500007", "77777", "SWR 3.9(12)", "Disposal Well Monitoring", found="20250301"),
+           _vlrow("13500003", "55555", "TNRC 91", "Natural Resources Code", found="")]
+_vltext = "}".join(_vlb.FIELDS) + "\r\n" + "\r\n".join(_vlrows) + "\r\n"
+with open(os.path.join(_vld, "VIOLATIONS.txt"), "w", encoding="latin-1", newline="") as fh:
+    fh.write(_vltext)
+with open(os.path.join(_vld, "VIOLATIONS.txt.json"), "w", encoding="utf-8") as fh:
+    json.dump({"name": "VIOLATIONS.txt", "listed_modified": "2026-11-07T17:18:55", "downloaded": "2026-11-08T06:52:23Z"}, fh)
+_vlwbs = os.path.join(_vld, "wellbores.json.gz")
+with _pdgz.open(_vlwbs, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"position_scale": 10 ** 8}, "api": [50101651, 40100001, 13500002, 13500003, 13500007],
+               "lat": [3181000000, 3184000000, 3182000000, 3180000000, 3187000000],
+               "lon": [-10393000000, -10395000000, -10394000000, -10392000000, -10393000000]}, fh)
+_vlcas0, _vlwbs0 = _bpd.CASING, _bpd.WELLBORES
+_bpd.CASING, _bpd.WELLBORES = _wltcas, _vlwbs
+try:
+    _vlf = _vlb.build(os.path.join(_vld, "VIOLATIONS.txt"), os.path.join(_wltd, "dbf900.txt"), surface_holes=_wltholes)
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _vlcas0, _vlwbs0
+_vlk, _vlm = _vlf["meta"]["counts"], _vlf["meta"]
+check(_vlk["records"] == 10 and _vlk["kept"] == 8 and _vlk["wells"] == 7 and _vlk["joined_by_gas_well_id"] == 1
+      and _vlk["unplaced_no_well_named"] == 1 and _vlk["unplaced_no_position"] == 1 and _vlm["as_of"] == "2026-11-07"
+      and _vlm["published"] == "2026-11-07" and _vlm["retrieved"] == "2026-11-08",
+      "each violation sits at its well: by API number, else by its gas well ID through the Full Wellbore file; one on a lease "
+      f"with no well named, or at a well with no position, is counted and not kept ({_vlk})")
+_vlrule = [_vlm["rules"][i][0] for i in _vlf["rule"]]
+check([_vlb.group(r) for r in ("SWR 3.8(d)(1)", "SWR 4.103(a)", "SWR 3.91(d)(1)", "SWR 3.14(b)(2)", "SWR 3.15(f)(2)",
+                               "SWR 3.13(a)(6)(A)", "SWR 3.17(a)", "SWR 3.9(12)", "SWR 3.46", "SWR 3.81", "SWR 3.3(2)",
+                               "TNRC 91")] == [0, 0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5]
+      and _vlf["group"] == [_vlb.group(r) for r in _vlrule] and _vlf["found"][_vlrule.index("TNRC 91")] == 0
+      and _vlf["backcheck"][_vlrule.index("SWR 3.14(b)(2)")] == 0 and _vlf["backcheck"][_vlrule.index("SWR 3.91(d)(1)")] == -1
+      and _vlf["major"][_vlrule.index("SWR 3.91(d)(1)")] == 1
+      and _vlm["actions"][_vlf["action"][_vlrule.index("SWR 3.14(b)(2)")]] == "Referred to State-Managed Plugging",
+      "  the rules group by their number (Rule 8 and Chapter 4, 91, 14 and 15, 13 and 17, 9 and 46, the rest; Rule 81 is not 8), "
+      "and the backcheck, major flag and last enforcement action are kept as the file gives them")
+_vldump = json.dumps(_vlf)
+check(not any(s in _vldump for s in ("SECRET", "654321", "123456", "WOLFCAMP")) and "operator's name" in _vlm["not_read"]
+      and _vlm["manual"]["sha256"].startswith("26f06a85") and _vlf["placed"][_vlf["api"].index(38941025)] == 1
+      and _vlm["position_scale"] == 10 ** 8,
+      "  no operator, lease, well or field name, operator number or permit number reaches the store")
+with open(os.path.join(_vld, "header.txt"), "w", encoding="latin-1") as fh:
+    fh.write("OPERATOR}API_NO}RULE\r\nA}1}2\r\n")
+with open(os.path.join(_vld, "split.txt"), "w", encoding="latin-1") as fh:
+    fh.write("}".join(_vlb.FIELDS) + "\r\n" + "\r\n".join(("x}y",) * 5) + "\r\n")
+_vlrefused = []
+for _vln in ("header.txt", "split.txt"):
+    try:
+        list(_vlb.read(os.path.join(_vld, _vln), "2026-11-08", _vlb.Counter()))
+        _vlrefused.append("")
+    except SystemExit as _vle:
+        _vlrefused.append(str(_vle))
+with open(os.path.join(_vld, "old.txt"), "w", encoding="latin-1", newline="") as fh:
+    fh.write(_vltext)
+with open(os.path.join(_vld, "old.txt.json"), "w", encoding="utf-8") as fh:
+    json.dump({"listed_modified": "2026-09-01T17:18:55", "downloaded": "2026-11-08T06:52:23Z"}, fh)
+try:
+    _vlb.build(os.path.join(_vld, "old.txt"), os.path.join(_wltd, "dbf900.txt"), surface_holes=_wltholes)
+    _vlrefused.append("")
+except SystemExit as _vle:
+    _vlrefused.append(str(_vle))
+check("is not the 17 field names" in _vlrefused[0] and "do not split into the manual's 17 fields" in _vlrefused[1]
+      and "though RRC posts it weekly" in _vlrefused[2] and all("nothing is written" in x for x in _vlrefused)
+      and _vlb.main(["--file", os.path.join(_vld, "absent.txt")]) == 1,
+      "  a file without the manual's header, or whose rows do not split into its 17 fields, is refused, and so is one its page "
+      "dates more than a month before the download")
+_vlpage = ('<form id="fileList" name="fileList" method="post" action="/webclient/godrive/PublicGoDrive.xhtml">'
+           '<tr><td role="gridcell" class="NameColumn"><a id="fileTable:0:j_id_2f" href="#" class="ui-commandlink">VIOLATIONS.txt</a>'
+           '</td><td role="gridcell" class="ModifiedOnColumn">11/7/26 5:18:55 PM</td><td role="gridcell" class="SizeColumn">70.37 MB'
+           '</td></tr><input type="hidden" name="javax.faces.ViewState" id="j_id__v_0:javax.faces.ViewState:1" value="VlT=" /></form>')
+
+
+class _VlServer(_PdwServer):
+    def open(self, req, timeout=None):
+        self.calls.append((req.full_url, req.data))
+        if req.data is None:
+            return _PdwAnswer(_vlpage.encode("utf-8"), {})
+        return _PdwAnswer(self.body, {"Content-Disposition": 'attachment;filename="VIOLATIONS.txt"',
+                                      "Content-Length": str(len(self.body))})
+
+
+_vlsrv = _VlServer(_vltext.encode("latin-1"))
+_vlgot = _vlb.fetch(os.path.join(_vld, "raw"), opener=_vlsrv)
+check(open(_vlgot, "rb").read() == _vltext.encode("latin-1") and _vlsrv.calls[0][0] == _vlb.LINK
+      and json.load(open(_vlgot + ".json", encoding="utf-8"))["listed_modified"] == "2026-11-07T17:18:55",
+      "  --fetch takes the uncompressed file by the Oil/ICE link through the Full Wellbore's client, held to its stated length")
+_vlout = os.path.join(_vld, "rrc_violations.json.gz")
+with _pdgz.open(_vlout, "wt", encoding="utf-8") as fh:
+    json.dump(_vlf, fh)
+_vlpath0 = _vlr.PATH
+_vlr.PATH = _vlout
+_vlr.reload()
+try:
+    _vls = _vlr.summary(31.82, -103.93)
+    _vll = _vlr.clause(31.82, -103.93) or ""
+    _vlline = _slg.LINES["oilfield_violations"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _vlfar = _slg.LINES["oilfield_violations"]({"location.lat": 29.76, "location.lon": -95.37})
+    _vlnone = _slg.LINES["oilfield_violations"]({})
+finally:
+    _vlr.PATH = _vlpath0
+    _vlr.reload()
+check(_vls["since"] == 20211107 and _vls["rings"][2.0] == {"violations": 7, "wells": 6, "recent": 4,
+                                                           "groups": [1, 1, 1, 1, 1, 2], "not_corrected": 1, "major": 1,
+                                                           "state_programs": 1}
+      and _vls["rings"][5.0]["violations"] == 8 and _vls["rings"][5.0]["wells"] == 7 and _vls["rings"][5.0]["recent"] == 5,
+      f"  within 2 mi: seven violations at six wells, four in the five years to the file's date, one of each group but two "
+      f"others; a disposal-well finding 3.5 mi off in the 5 mi ring only ({_vls['rings'][2.0]})")
+check(_vll.startswith("inspection violations on file: the Railroad Commission's inspectors' findings at oil and gas wells since "
+                      "August 2015 (its Oil/ICE violations file of 2026-11-07, read 2026-11-08) — within 2 mi, 7 violations at "
+                      "6 wells, 4 of them in the 5 years to the file's date: by rule, 1 waste and pit, 1 spill cleanup, 1 "
+                      "plugging, 1 casing and well-control, 1 disposal and injection well and 2 other; 1 found not corrected on "
+                      "a backcheck, 1 classed major, 1 sent to the state's plugging or cleanup programs; within 5 mi, 8 "
+                      "violations at 7 wells, 5 of them in the 5 years to the file's date; ")
+      and _vll.endswith("not contamination found in water, a finding since corrected stays on file, and a lease's or "
+                        "facility's with no well named is not counted")
+      and _vlline == _vll and _vlfar is None and _vlnone is None and "owner" not in _vll,
+      f"  the line says it ring by ring, and is silent far from any well ({_vll[180:330]})")
+if os.path.exists(_vlpath0):
+    _vlcm, _vlcc = _vlr._load()
+    _vlck = _vlcm.get("counts") or {}
+    check(_vlcm.get("version") == "rrc-violations-1" and _vlcm.get("position_scale") == 10 ** 8
+          and _vlck.get("kept", 0) > 250_000 and len(_vlcc["group"]) == _vlck.get("kept")
+          and _vlck.get("kept", 0) + _vlck.get("unplaced_no_well_named", 0) + _vlck.get("unplaced_no_position", 0)
+          == _vlck.get("records") and _vlck.get("records_not_17_fields") == 0
+          and (_vlcm.get("surface_holes") or {}).get("features", 0) > 100_000
+          and int(_vlcc["found"].max()) <= int(_vlcm["as_of"].replace("-", ""))
+          and "operator's name" in (_vlcm.get("not_read") or ""),
+          f"  the committed store: every violation kept or counted unplaced, every record split into the manual's fields "
+          f"({ {k: _vlck.get(k) for k in ('records', 'kept', 'wells')} })")
+_vlr.reload()
+
 # ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)
 # platform/docs/oilfield-water-new-sources.md §8: the samples by formation within 10 mi, measured only from a sample's own
 # coordinate where it agrees with its county; one sample from one well on one date, never this parcel's produced water.

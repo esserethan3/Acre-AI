@@ -96,6 +96,7 @@ import oilfielddemand                                                     # noqa
 import fracfocus                                                          # noqa: E402
 import drillingpermits                                                    # noqa: E402
 import welltests                                                          # noqa: E402
+import rrcviolations                                                      # noqa: E402
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
 import producedwater                                                      # noqa: E402
@@ -4012,6 +4013,22 @@ def drilling_permits_line(r: dict) -> str | None:
     return drillingpermits.clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def oilfield_violations_line(r: dict) -> str | None:
+    """The violations RRC's inspectors found at oil and gas wells near the
+    centroid since August 2015 (rrcviolations.py over
+    data/water/rrc_violations.json.gz, read at render time from location.lat,
+    location.lon): within 2 and 5 mi, the violations and the wells they were
+    found at, how many in the five years to the file's date, how many under
+    each group of rules (waste and pits, spill cleanup, plugging, casing and
+    well control, disposal and injection wells, the rest), and how many a
+    backcheck found not corrected, were classed major or went to the state's
+    plugging or cleanup programs. From RRC's Oil/ICE violations file, each
+    violation at its well. An inspector's finding, not contamination found in
+    water; a lease's or facility's with no well named is not counted. Silent
+    where none lies within 5 mi, or before the store is built."""
+    return rrcviolations.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def oilfield_water_quality_line(r: dict) -> str | None:
     """The oilfield reading of the contamination and discharge stores near the
     centroid (oilfieldquality.py, read at render time from location.lat,
@@ -4629,6 +4646,7 @@ LINES = {
     "oilfield_demand": oilfield_demand_line,
     "frac_activity": frac_activity_line,
     "drilling_permits": drilling_permits_line,
+    "oilfield_violations": oilfield_violations_line,
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
     "desal_plant": desal_plant_line,

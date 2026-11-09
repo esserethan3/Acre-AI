@@ -871,6 +871,21 @@ stores:
       9 of the RRC GIS viewer (a few minutes). The files of 2026-10-24 were the
       first read. No refresh workflow runs it, since no GitHub runner has been
       shown to reach that server.
+  rrc_violations.json.gz:
+    source: "Railroad Commission of Texas, the Oil/ICE violations file (VIOLATIONS.txt, statewide), TXT, from RRC's download server"
+    source_cadence: "weekly: 'Weekly on Mondays'"
+    basis: source states
+    basis_note: "RRC's Data Sets Available for Download page, read 2026-11-08: RRC Oil / ICE data, 'Weekly on Mondays'"
+    recheck_days: 35
+    builder: "python3 platform/bulk/build_violations.py --fetch"
+    note: >-
+      Built by hand from a Claude Code session, as the protection depths are:
+      --fetch downloads VIOLATIONS.txt through the public link on the Data
+      Sets page, then reads the Full Wellbore file that
+      build_protection_depths.py --fetch downloads and layer 9 of the RRC GIS
+      viewer (a few minutes). The file of 2026-11-07 was the first read. RRC
+      posts it weekly; refreshed with the monthly RRC files, the store can be up
+      to a month behind it, and the line names its date.
   texnet_injection.json.gz:
     source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
     source_cadence: "monthly: operators report each month's daily rows through the tool"

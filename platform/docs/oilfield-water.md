@@ -246,7 +246,7 @@ rows into three parts. Each part is a set of dated facts with their reach.
 |---|---|---|
 | Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band; the groundwater district itself where the supply row does not say it, or that there is none |
 | Demand | water oilfield work takes near here | frac jobs (FracFocus), drilling permits and spuds (RRC's Drilling Permit Master), oilfield demand (TWDB's mining water for the county) |
-| Disposal | where produced water goes near here, and what bounds putting it there | produced water on test (the W-10s and G-10s), disposal wells, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, the usable-water bound, produced-water chemistry, produced-water discharge applications, oilfield water quality |
+| Disposal | where produced water goes near here, and what bounds putting it there | produced water on test (the W-10s and G-10s), disposal wells, commercial waste sites, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, orphan wells, the usable-water bound, produced-water chemistry, produced-water discharge applications, inspection violations at wells (Oil/ICE), oilfield water quality |
 
 **What a fact is.** Each fact is the row's own sentence, so the lens and the rows never say different things. It carries:
 - the reach the row measures over;
@@ -836,6 +836,7 @@ Either way:
 | BRACS database and map layers | quarterly | Actions | `build_bracs.py`, `build_bracs_gis.py` |
 | Seismic Response Areas and RRC's disposal documents | monthly change check | Actions | `build_sra.py`, `source_check.py rrc` |
 | District rulebooks | quarterly change check | Actions | `source_check.py rulebooks` |
+| RRC Oil/ICE violations | weekly at RRC; by hand with the files below | a cloud session since 2026-11-08 | `build_violations.py --fetch`, after the Full Wellbore's |
 | RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27); all three from a cloud session since 2026-11-08 | `build_protection_depths.py --fetch`, `build_drilling_permits.py --fetch`, then `build_well_tests.py --fetch`, which joins through the Full Wellbore download |
 | FracFocus | monthly, by hand | Ethan's computer (step 28) | `build_fracfocus.py` |
 | Mesa UWCD's rulebook (published on Google Drive) | quarterly, by hand | a person | the change check lists it |
@@ -2971,6 +2972,8 @@ environment, so the session records each file's name, size and sha256 when it is
    https://mft.rrc.texas.gov/link/f5dfea9c-bb39-4a5e-a44e-fb522e088cba (`oga049m`). Also the horizontal permits:
    https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b.
 6. RRC Oil/ICE inspections (TXT, weekly): https://mft.rrc.texas.gov/link/c7c28dc9-b218-4f0a-8278-bf15d009def1.
+   *2026-11-08:* not needed. The cloud session downloads `VIOLATIONS.txt` itself (`build_violations.py --fetch`,
+   "Inspection violations at wells", below).
 7. RRC inactive wells: the EWA Inactive Well Query, https://webapps2.rrc.texas.gov/EWA/inactiveWellAllQueryAction.do.
    Run it statewide and save the results in the download format the form offers. If it offers none, say so, and the
    session plans another way. *2026-11-08:* not needed. The form will not run statewide or by county, since every search
@@ -4727,6 +4730,84 @@ instructions exempt "a producing well that is the only well on an oil lease" fro
 gas well whose deliverability and production stay at or under 100 MCF a day (250 in fields without special field
 rules) "from further G-10 testing". So the counts are a floor.
 
+## Inspection violations at wells: RRC's Oil/ICE file (2026-11-08)
+
+The lens's disposal part had the contamination cases and outfalls near a parcel, and nothing of what RRC's own
+inspectors found at the wells there. The new-sources plan listed RRC's inspections and violations file for "violation
+context". It was read the day RRC's download server answered, and the `oilfield_violations` row now sits before the
+oilfield water quality row.
+
+**The download.** The Data Sets page's "RRC Oil / ICE data" link ("Weekly on Mondays") lists the statewide
+`VIOLATIONS.txt` (11/7/26 5:18:55 PM, 70.37 MB), beside the district files and the inspections files.
+`build_violations.py --fetch` posts its row through `build_protection_depths.fetch`, which holds the uncompressed file
+to its stated length. 73,786,998 bytes, git-ignored under `data/water/raw/rrc_ice/`.
+
+**What the file holds.** The Inspections and Violations Data manual (version 10, sha256 `26f06a85…`) describes
+"inspection and violation data from completed inspections performed by RRC Oil and Gas Division inspectors since
+August 1, 2015". Fields are delimited by `}`, and the first line is the manual's 17 field names. 405,049 violations,
+every one splitting into its 17 fields. 270,324 name an 8-digit API number. Of the rest, 28,499 name a gas well ID,
+94,090 an oil lease number and 12,136 neither. They cite 122 distinct rules; 100 violations cite the Natural Resources
+Code's chapter 91 rather than a statewide rule. The most cited are Rule 8's "Unpermitted Disposal of Oil and Gas Wastes" (75,909) and Rule 14's
+"Inactive Unplugged Well" (68,109).
+
+**Where each sits.** At its well:
+- by its API number;
+- else, for one naming a gas well ID, at the well the Full Wellbore file holds that ID under (28,407);
+- each well at its surface hole or bottom spot, as protection depths are placed.
+
+A violation on an oil lease or a facility with no well named (106,318) is not kept, nor one whose well has no position
+(5,938): a lease can spread over miles. 292,793 are kept, at 111,394 wells. The store is 5.3 MB.
+
+**What is kept.** The rule and RRC's own short description of it, its group, the date first found, whether a backcheck
+found it compliant (169,411), not compliant (25,379) or has not been made (98,003), whether it was classed major (90),
+and the last enforcement action and its date. The operator's name and P-5 number, the lease or facility name, the well
+number, the field name and the drilling permit number are not read.
+
+**The groups**, by the rule's number:
+
+| Group | Rules | Kept |
+|---|---|---:|
+| Waste and pits | Rule 8, Chapter 4 | 49,872 |
+| Spill cleanup | Rule 91 | 5,596 |
+| Plugging and inactive wells | Rules 14, 15 | 72,890 |
+| Casing, cementing and well control | Rules 13, 17 | 37,381 |
+| Disposal and injection wells | Rules 9, 46 | 16,844 |
+| Other | signs, fire walls, power lines, reports and the rest | 110,210 |
+
+31,510 went to State-Managed Plugging and 1,057 to the State-Managed Cleanup Program as their last action.
+
+**The line.** `rrcviolations.py` counts, within 2 and 5 mi of the centroid:
+- the violations and the wells they were found at;
+- how many were found in the five years to the file's date;
+- within 2 mi, how many under each group;
+- how many a backcheck found not corrected, were classed major, or went to the state's plugging or cleanup programs.
+
+At Orla:
+
+> inspection violations on file: the Railroad Commission's inspectors' findings at oil and gas wells since August 2015
+> (its Oil/ICE violations file of 2026-11-07, read 2026-11-08) — within 2 mi, 81 violations at 35 wells, 24 of them in
+> the 5 years to the file's date: by rule, 25 waste and pit, 6 spill cleanup, 3 plugging, 18 casing and well-control,
+> 11 disposal and injection well and 18 other; 4 found not corrected on a backcheck; within 5 mi, 292 violations at 108
+> wells, 83 of them in the 5 years to the file's date; 25 found not corrected on a backcheck, 4 sent to the state's
+> plugging or cleanup programs — a violation is an inspector's finding at a well, certified on RRC's review: not
+> contamination found in water, a finding since corrected stays on file, and a lease's or facility's with no well named
+> is not counted
+
+It is silent where no violation lies within 5 mi (Kendall County's golden parcel).
+
+**Checked.**
+- *An independent reader.* At the eight golden parcels a reader written apart from the builder gave every figure the
+  line gives in both rings. It has its own split of the raw file, its own key map and its own rule groups, reads
+  positions straight from layer 9 and the casing and wellbore stores, and measures by pyproj on GRS80.
+- *RRC's Online Inspection Lookup.* Each parcel's most recent violation within 2 mi was read there by API number. Its
+  inspection of the date first found lists the same rule, major flag, re-inspection compliance and last enforcement
+  action and date. Seven parcels were read this way; Kendall's has no violation to read.
+
+**What it is not.** RRC says its data sets "are not intended to be used as an authoritative public record and have no
+legal force or effect". A violation is an inspector's finding at a well, certified on RRC's technical review: not
+contamination found in groundwater, and a finding since corrected stays on file. Wells are not inspected every year, so
+where none is on file, none was found, not that none was there.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -4738,8 +4819,8 @@ rules) "from further G-10 testing". So the counts are a floor.
   2026-11-17 (`oil_set_reply_log.csv`, `frac24_reply_log.csv`).
 - **New sources** (`oilfield-water-new-sources.md`): RRC's other bulk files through its GoAnywhere public links,
   which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number, §9),
-  the Drilling Permit Master (permits and spud dates, §7) and the W-10 and G-10 well tests (step 27's test-day water)
-  were read that day (above); TCEQ's land-application permits once its SB 1145
+  the Drilling Permit Master (permits and spud dates, §7), the W-10 and G-10 well tests (step 27's test-day water) and
+  the Oil/ICE violations were read that day (above); TCEQ's land-application permits once its SB 1145
   rules take effect. FracFocus is built (below); its next download is
   Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
   Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).

@@ -45,11 +45,15 @@ FRESHNESS = os.path.join(ROOT, "data", "water", "freshness.json")
 GCD_LAYER = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 AU_LAYER = os.path.join(ROOT, "data", "overlays", "permian_aus.geojson")
 EF_LAYER = os.path.join(ROOT, "data", "overlays", "eagleford_aus.geojson")
+HV_LAYER = os.path.join(ROOT, "data", "overlays", "haynesville_aus.geojson")
 # The releases the basin label draws on, most particular first: the two shale releases (round 4), then the Permian Basin
-# Province's own 2008 assessment, then the Eagle Ford Group's (round 5, step 44).
+# Province's own 2008 assessment, then the Eagle Ford Group's (round 5, step 44), then the Haynesville Formation's
+# (2026-11-09), whose conventional units lie deep under much of East, Central and South Texas, so an Eagle Ford unit
+# holding the point is said first.
 SHALE_BASINS = ("Midland Basin", "Delaware Basin")
 BROAD = (("Permian Basin Province", "across the Permian Basin Province"),
-         ("Eagle Ford", "for the Eagle Ford Group and associated Cenomanian-Turonian strata"))
+         ("Eagle Ford", "for the Eagle Ford Group and associated Cenomanian-Turonian strata"),
+         ("Haynesville", "for the Haynesville Formation"))
 
 # (key, title, what the part is about, its rows). Each row: (site-line key, the reach the line measures over, the stores it
 # reads — paths under the repository, a per-county directory named by the directory — and what its silence means).
@@ -79,6 +83,11 @@ PARTS = (
           "data/water/oilfield_supply_wells.json.gz", "data/mag/"),
          "no driller's report filed for oilfield supply names the county, so TWDB's mining water there is not read as "
          "oilfield water"),
+        ("unit_water", "the USGS assessment unit holding the centroid",
+         ("data/water/usgs_water_proppant.json", "data/overlays/eagleford_aus.geojson",
+          "data/overlays/haynesville_aus.geojson"),
+         "outside every assessment unit USGS has assessed for water and proppant: the Eagle Ford Group's four oil and "
+         "gas units and the Haynesville Sabine Uplift gas unit (it has assessed none in the Permian Basin)"),
     )),
     ("disposal", "Disposal", "where produced water goes near here, and what bounds putting it there", (
         ("produced_water_tests", "within 5 and 10 mi of the centroid, each completion's latest test of the 24 months to "
@@ -211,10 +220,10 @@ def _districts():
 
 @functools.lru_cache(maxsize=1)
 def _units():
-    """[(shapely geometry, properties)] over USGS's assessment units in both overlays; [] without either layer."""
+    """[(shapely geometry, properties)] over USGS's assessment units in the three overlays; [] without any layer."""
     from shapely.geometry import shape
     out = []
-    for layer in (AU_LAYER, EF_LAYER):
+    for layer in (AU_LAYER, EF_LAYER, HV_LAYER):
         if os.path.exists(layer):
             with open(layer, encoding="utf-8") as fh:
                 out += [(shape(f["geometry"]), f.get("properties") or {}) for f in json.load(fh).get("features") or []]

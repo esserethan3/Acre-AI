@@ -173,6 +173,7 @@ import market as housingmarket                                             # noq
 import levees                                                              # noqa: E402
 import heritage                                                            # noqa: E402
 import cropland                                                            # noqa: E402
+import unitwater                                                           # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -4013,6 +4014,23 @@ def oilfield_demand_line(r: dict) -> str | None:
     return oilfielddemand.clause(r.get("parcel.county"))
 
 
+def unit_water_line(r: dict) -> str | None:
+    """USGS's estimate of what developing the rest of the assessment unit
+    holding the centroid would take (unitwater.py over
+    data/water/usgs_water_proppant.json and the unit outlines, read at render
+    time from location.lat, location.lon): the water for hydraulic fracturing
+    (the mean, in gallons and acre-feet, with its F95 and F5), for drilling and
+    cement, the proppant and the formation water, the per-well inputs USGS
+    used, and for scale the water withdrawn and produced with oil and gas in
+    the unit's map area. For the units USGS has assessed for water and
+    proppant: the Eagle Ford Group's four and the Haynesville Sabine Uplift.
+    An estimate for all of the unit's undiscovered oil and gas, at a rate USGS
+    does not forecast: not the parcel's water or a filed demand. Silent
+    outside every such unit (USGS has assessed none in the Permian), or before
+    the store is built."""
+    return unitwater.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def frac_activity_line(r: dict) -> str | None:
     """Hydraulic fracturing jobs disclosed to FracFocus near the centroid
     (fracfocus.py over data/water/fracfocus_tx.json.gz, read at render time
@@ -4745,6 +4763,7 @@ LINES = {
     "gw_contamination": gw_contamination_line,
     "oilfield_supply_wells": oilfield_supply_wells_line,
     "oilfield_demand": oilfield_demand_line,
+    "unit_water": unit_water_line,
     "frac_activity": frac_activity_line,
     "drilling_permits": drilling_permits_line,
     "oilfield_violations": oilfield_violations_line,

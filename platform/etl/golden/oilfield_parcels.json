@@ -1,11 +1,11 @@
 {
  "meta": {
-  "what": "the twenty oilfield rows rendered at eight parcel records: five in the places the oilfield-water next-steps plan named for its spot check (step 8) — Reeves County inside the Northern Culberson-Reeves area, Ector County inside the Gardendale area, Pecos County under Middle Pecos GCD, McMullen County for the export fee, and Martin County at Stanton — and three controls its second round named (step 19): Kendall County in the Hill Country, where the oilfield rows should say absences; Yoakum County under Sandy Land UWCD, one of the districts whose rules require a permit for a frac-supply well; and Reagan County in the Midland Basin outside Martin County",
+  "what": "the twenty-five oilfield rows rendered at eight parcel records: five in the places the oilfield-water next-steps plan named for its spot check (step 8) — Reeves County inside the Northern Culberson-Reeves area, Ector County inside the Gardendale area, Pecos County under Middle Pecos GCD, McMullen County for the export fee, and Martin County at Stanton — and three controls its second round named (step 19): Kendall County in the Hill Country, where the oilfield rows should say absences; Yoakum County under Sandy Land UWCD, one of the districts whose rules require a permit for a frac-supply well; and Reagan County in the Midland Basin outside Martin County",
   "how": "each row was read against its source records by hand on 2026-10-29 — API, UIC and permit numbers, distances and dates re-queried from the Railroad Commission's tables on the Texas Open Data Portal, TWDB's well-report service, TCEQ's pending-applications page and the applications' own packages, USGS ComCat, RRC's ring shapefiles closed by a separate reader, the districts' rulebooks and the USGS workbook; 'checked' lists those facts with the source each was checked against; the daily-injection row, added with TexNet's store, was checked the same day against TexNet's own export of the daily rows, recomputed apart from the summary TexNet's server returns; on 2026-10-30 (round-2 steps 16 and 18) the rows read only against the store before were read against their sources — the brackish band against TWDB's BRACS Access tables and its October 2026 GIS layers, oilfield demand against TWDB's pumpage report for every year, its 2024 water use survey and the 2027 State Water Plan workbook, oilfield water quality against TCEQ's contamination viewer and outfall layer and EPA ECHO's facility reports — Stanton's daily-injection row against TexNet's export under the Stanton exception, and the new permit clause against the Railroad Commission's UIC records on the Texas Open Data Portal; on 2026-10-30 (round-2 step 19) the three controls' rows were read the same way — every count and nearest record re-queried from the Railroad Commission's tables and GIS viewer, TWDB's well reports, BRACS tables and layers, pumpage report, water use survey, plan workbook and GMA reports, USGS ComCat and NPWGD, TCEQ's layers and pending page, EPA ECHO, TexNet's export, the District's register and the districts' rulebooks — and every distance measured apart from the services' own buffers; the five parcels' rows that the round's fixes changed were re-read against the same sources; 'silent_checked' says what each control's silent rows were checked against; on 2026-10-30 the frac jobs row joined the set with FracFocus's download of 2026-10-29: every count, volume and water-source share read from DisclosureList_1.csv and WaterSource_1.csv by a reader written apart from the builder, and each parcel's nearest and latest job, and the jobs whose copies disagree, against FracFocus's own well registry; on 2026-10-30 (round 4) the orphan wells row, added with RRC's orphan list, was read against the list itself by a separate sheet reader that never touches its name columns, with distances on the ellipsoid and the W-3 records and bottom spots queried apart on the Texas Open Data Portal, and the supply rows' SDR figures were recounted against TWDB's export of 2026-10-29 after the technical tables were rebuilt from it; on 2026-11-08 the usable-water rows were re-read when RRC's Full Wellbore file was first read: every count, median, range, letter span and field-rule count from the file's WBFRESH records by a reader written apart from the builder, each well placed from the RRC GIS viewer queried that day and measured by pyproj, the nearest well's record against its Form W-2 where RRC's completions query holds one, and the casing bound's well-by-well test from the casing store as checked on 2026-10-30; on 2026-11-08 the drilling permits row joined the set with RRC's Drilling Permit Master of 2026-11-07: every ring's permits, horizontal permits, spuds and recompletions, the open permits and the busiest year recounted from the file's records by a reader written apart from the builder, each permit placed from the RRC GIS viewer queried that day and measured by pyproj, and each parcel's nearest permit read against RRC's online Drilling Permit Query: its status number, approval date, wellbore profile and filing purpose; on 2026-11-08 the produced water row joined the set with RRC's W-10 and G-10 files of 2026-10-24: every ring's producing, oil and gas completions, water and its split, median, largest, share of the liquids and shut-in count recounted from the files' records by a reader written apart from the builder, with its own key map from the Full Wellbore file, each well placed from the RRC GIS viewer read that day and measured by pyproj; and at five parcels the nearest initial test or W-2 potential read against its Form W-2 on RRC's Completions query, at Orla a gas well's Form G-1; on 2026-11-08 the violations row joined the set with RRC's Oil/ICE violations file of 2026-11-07: every ring's violations, wells, recent count, groups, backchecks, major flags and state-program referrals recounted from the file's records by a reader written apart from the builder, each well placed from the RRC GIS viewer read that day and measured by pyproj, and each parcel's most recent violation within 2 mi read on RRC's Online Inspection Lookup",
   "records": "a parcel record here is a point with the county and groundwater district a parcel there carries: no owner, account or address",
   "stores": "each row lists the data files it read and their sha256 (first 16 hex); while they are unchanged the row must be this text exactly, and once a store is refreshed the row is re-checked by hand and this file regenerated",
-  "checked_on": "2026-10-29; extended 2026-10-30 (round 2, steps 16, 18 and 19; round 3, step 24); 2026-11-08 (the usable-water rows with RRC's Full Wellbore file, the drilling permits row with its Drilling Permit Master, the produced water row with its W-10 and G-10 files, the violations row with its Oil/ICE file)",
-  "not_checked": "none of the fourteen rows, and since round 3's step 24 (2026-10-30) none of the figures within them: the RRC viewer's injection points within 2 mi were refreshed and re-read at all eight parcels (which found the count of points double-counting wells, now counted by API number); the usable-water bound's counts and percentiles were recomputed at all eight from RRC's casing table with each well at its own surface hole; and the SDR technical tables' depths to water and yields were recomputed from TWDB's export of 2026-10-28, which matches every figure for the reports the tables of 2026-09-16 hold and holds four newer reports (one at Stanton, three at Reagan) and one newer test (Stanton) that the row will take at the tables' next read. The BRACS Access database's release date is the one in its file name (01272025), as TWDB's database page says; the file, its zip member and the server all carry 2026-01-27",
+  "checked_on": "2026-10-29; extended 2026-10-30 (round 2, steps 16, 18 and 19; round 3, step 24); 2026-11-08 (the usable-water rows with RRC's Full Wellbore file, the drilling permits row with its Drilling Permit Master, the produced water row with its W-10 and G-10 files, the violations row with its Oil/ICE file); 2026-11-09 (the oil and gas wells and offset designs against RRC's raw files and Form W-2s, the H-8 losses against RRC's workbooks and the salinity trends against TWDB's tables and well reports, each by a reader written apart; the unit_water row against USGS Fact Sheet 2020-3037's tables and the Eagle Ford release's shapefile, the same way)",
+  "not_checked": "none of the twenty-five rows, and since round 3's step 24 (2026-10-30) none of the figures within them: the RRC viewer's injection points within 2 mi were refreshed and re-read at all eight parcels (which found the count of points double-counting wells, now counted by API number); the usable-water bound's counts and percentiles were recomputed at all eight from RRC's casing table with each well at its own surface hole; and the SDR technical tables' depths to water and yields were recomputed from TWDB's export of 2026-10-28, which matches every figure for the reports the tables of 2026-09-16 hold and holds four newer reports (one at Stanton, three at Reagan) and one newer test (Stanton) that the row will take at the tables' next read. The BRACS Access database's release date is the one in its file name (01272025), as TWDB's database page says; the file, its zip member and the server all carry 2026-01-27",
   "silent": "a row listed under silent must render nothing at that parcel"
  },
  "parcels": {
@@ -41,7 +41,8 @@
     "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 219 well bores, 84 horizontal, 86 on a lease or gas well reporting production in the last 12 months, 72 plugged — formations their filings top most often: CHERRY CANYON (median 3,872 ft, 57 wells), BELL CANYON (median 2,985 ft, 46 wells), DELAWARE (median 2,923 ft, 44 wells) — the horizontals: 13 parent, 20 child, 18 co-developed, 6 standalone, and 27 not classed for want of a bottom location or a start on file — nearest with a completion on file: API 42-389-00102 at 0.1 mi, vertical or directional, total depth 3,011 ft, in the Permian (Delaware) play, completed 1992-06, plugged; 1,037,026 bbl of oil and condensate and 87,800 mcf of gas from 1993-01 (where RRC's production data begins) to 2026-07, its lease's (lease of 44 wells), not split among them; the last 12 months reported 2,617 bbl and 0 mcf; casing 8.625 in to 350 ft, 1.25 in to 2,917 ft, 4.5 in to 3,011 ft — nearest horizontal: API 42-389-41028 at 0.2 mi, horizontal, total depth 10,272 ft (true vertical), lateral 10,321 ft, in the Permian (Delaware) play, completed 2024-12; 140,560 bbl of oil and condensate and 1,648,884 mcf of gas from 2024-12 to 2026-08, the well's own; its first 12 months 102,741 bbl and 1,136,152 mcf; the last 12 months reported 57,497 bbl and 750,539 mcf; casing 11.75 in to 2,960 ft, 8.625 in to 9,830 ft, 5.5 in to 21,152 ft; frac (FracFocus, 2024-11-07): 23.8 million gal of base water, 55 bbl/ft, slickwater; a child well: an offset 1,068 ft away began producing 68 months before it (4 offsets in all) — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
     "offset_design": "offset completions (the 39 horizontals within 3 mi on their own lease with a FracFocus design in the model's ranges, first producing within 6 months of that job, and twelve months of production since 2016): lateral median 4,879 ft (3,686 ft–10,409 ft), proppant median 2,461 lb/ft (1,119 lb/ft–2,989 lb/ft), base water median 53 bbl/ft (32 bbl/ft–68 bbl/ft); first 12 months median 44,913 BOE (5,199 BOE–88,094 BOE) per 1,000 ft of lateral — the best quarter by that output (10 wells) used a median 2,471 lb/ft of proppant and 52 bbl/ft of water, the rest 2,398 and 54 — across the Permian (Delaware) play's 3,479 such wells, no clear change in output with proppant across the 1,631–2,709 lb/ft its wells used (output per foot +3% from 1,750 to 2,500 lb/ft); output gains little from water beyond about 50 bbl/ft, inside the 33–68 bbl/ft its wells used (output per foot +11% from 35 to 60 bbl/ft) — the statewide model explains 43% of the variation in output per foot with design and 39% without it, on wells it was not fit to (25 km blocks, 5 folds) — a pattern in what offset wells did and what came of it, not an engineering design or a forecast: the landing zone and the rock beyond depth and place are not in it, nor is the operator",
     "h8_spills": "oilfield loss reports within 2 mi (RRC Form H-8, 2009–2026): 7 placed closely enough to count here (7 at the centre of the wells on their lease, all within a mile of that centre), 662 bbl lost and 215 recovered as reported — nearest: 2016-01-22, crude, 40 bbl lost and 40 bbl recovered, at a tank battery, equipment failure, 0.2 mi away by its lease's only well — Reeves County holds 596 reports however placed, 0 of them reaching water — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was",
-    "salinity_trend": null
+    "salinity_trend": null,
+    "unit_water": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -149,6 +150,11 @@
     },
     "salinity_trend": {
      "data/water/salinity_trends.json": "8f5238a46c1e174d"
+    },
+    "unit_water": {
+     "data/overlays/eagleford_aus.geojson": "977a00c5e6da84c7",
+     "data/overlays/haynesville_aus.geojson": "b6a51d987e6fc19a",
+     "data/water/usgs_water_proppant.json": "6afd6aca74ef5b7f"
     }
    },
    "checked": {
@@ -468,7 +474,9 @@
      "Reeves County Groundwater Conservation District's own rules on oilfield water"
     ]
    },
-   "silent": []
+   "silent": [
+    "unit_water"
+   ]
   },
   "ector_gardendale": {
    "record": {
@@ -502,7 +510,8 @@
     "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 274 well bores, 34 horizontal, 150 on a lease or gas well reporting production in the last 12 months, 7 plugged — formations their filings top most often: CLEARFORK (median 7,227 ft, 124 wells), SPRABERRY (median 7,965 ft, 105 wells), YATES (median 3,101 ft, 97 wells) — the horizontals: 5 parent, 3 child, 8 co-developed, 3 standalone, and 15 not classed for want of a bottom location or a start on file — nearest with a completion on file: API 42-135-42608 at 0.1 mi, vertical or directional, total depth 11,100 ft, in the Permian (Midland) play, completed 2016-02; 1,297,659 bbl of oil and condensate and 5,663,383 mcf of gas from 2010-08 to 2026-08, its lease's (lease of 16 wells), not split among them; the last 12 months reported 18,102 bbl and 124,437 mcf; casing 11.75 in to 1,655 ft, 8.625 in to 5,525 ft, 5.5 in to 11,110 ft; frac (FracFocus, 2015-06-17): 1.2 million lb of proppant (resin-coated, sand), 1.8 million gal of base water, gel or hybrid; latest test (W-10, 2026-07-29): 6 bbl/d of water with 31 bbl/d of liquid — nearest horizontal: API 42-135-43921 at 0.9 mi, horizontal, total depth 8,672 ft (true vertical), lateral 10,109 ft, in the Permian (Midland) play, completed 2023-09; 273,198 bbl of oil and condensate and 407,391 mcf of gas from 2023-09 to 2026-08, the well's own; its first 12 months 161,313 bbl and 194,326 mcf; the last 12 months reported 47,573 bbl and 115,054 mcf; casing 13.375 in to 1,721 ft, 9.625 in to 8,018 ft, 5.5 in to 19,028 ft; frac (FracFocus, 2023-08-30): 19.9 million gal of base water, 47 bbl/ft, slickwater; co-developed with 2 offsets begun within six months of it; latest test (W-10, 2025-10-19): 138 bbl/d of water with 1,970 bbl/d of liquid; roughly 19,100 bbl of water to date at that ratio (an estimate, not a measurement) — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
     "offset_design": "offset completions (the 6 horizontals within 3 mi on their own lease with a FracFocus design in the model's ranges, first producing within 6 months of that job, and twelve months of production since 2016): lateral median 11,768 ft (9,706 ft–13,079 ft), proppant median 2,228 lb/ft (1,901 lb/ft–2,974 lb/ft), base water median 51 bbl/ft (43 bbl/ft–63 bbl/ft); first 12 months median 23,838 BOE (20,488 BOE–24,857 BOE) per 1,000 ft of lateral — across the Permian (Midland) play's 5,171 such wells, output still rises with proppant at the top of the 1,602–2,598 lb/ft its wells used (output per foot +8% from 1,750 to 2,500 lb/ft); output gains little from water beyond about 50 bbl/ft, inside the 35–61 bbl/ft its wells used (output per foot +8% from 40 to 60 bbl/ft) — the statewide model explains 43% of the variation in output per foot with design and 39% without it, on wells it was not fit to (25 km blocks, 5 folds) — a pattern in what offset wells did and what came of it, not an engineering design or a forecast: the landing zone and the rock beyond depth and place are not in it, nor is the operator",
     "h8_spills": "oilfield loss reports within 2 mi (RRC Form H-8, 2009–2026): 9 placed closely enough to count here (1 by its own GPS; 8 at the centre of the wells on their lease, all within a mile of that centre), 345 bbl lost and 293 recovered as reported — nearest: 2012-11-20, crude, 2 bbl lost and 0 bbl recovered, at a separator-gun barrel-treater, equipment failure, 0.4 mi away by the centre of its lease's 16 wells — Ector County holds 520 reports however placed, 3 of them reaching water — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was",
-    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 5 wells sampled for chloride or dissolved solids on dates at least three years apart, none of them rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site"
+    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 5 wells sampled for chloride or dissolved solids on dates at least three years apart, none of them rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site",
+    "unit_water": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -606,6 +615,11 @@
     },
     "salinity_trend": {
      "data/water/salinity_trends.json": "8f5238a46c1e174d"
+    },
+    "unit_water": {
+     "data/overlays/eagleford_aus.geojson": "977a00c5e6da84c7",
+     "data/overlays/haynesville_aus.geojson": "b6a51d987e6fc19a",
+     "data/water/usgs_water_proppant.json": "6afd6aca74ef5b7f"
     }
    },
    "checked": {
@@ -869,7 +883,8 @@
     ]
    },
    "silent": [
-    "brackish_band"
+    "brackish_band",
+    "unit_water"
    ]
   },
   "pecos_fort_stockton": {
@@ -904,7 +919,8 @@
     "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 4 well bores, 0 horizontal, 2 on a lease or gas well reporting production in the last 12 months, 2 plugged — nearest with a completion on file: API 42-371-30451 at 1.7 mi, vertical or directional, total depth 22,550 ft, in the Permian (Delaware) play, completed 1971-08; 8 bbl of oil and condensate and 2,532,805 mcf of gas from 1993-01 (where RRC's production data begins) to 2026-08, the well's own; the last 12 months reported 0 bbl and 18,742 mcf; casing 13.375 in to 1,000 ft, 4 in to 9,955 ft, 10.75 in to 10,600 ft, 4 in to 12,471 ft, 7.625 in to 16,669 ft — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
     "offset_design": null,
     "h8_spills": "oilfield loss reports (RRC Form H-8, 2009–2026): none placed within 2 mi — Pecos County holds 174 reports however placed, 0 of them reaching water — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was",
-    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 5 wells and springs (one of them a spring) sampled for chloride or dissolved solids on dates at least three years apart, 1 of them rising (rising: the latest result at least half again the first and 100 mg/L above it) — the nearest rising: state well 5301906, a spring, at 0.4 mi (Edwards-Trinity Plateau): chloride 358 mg/L on 1932-04-07 to 567 on 2022-03-05 (19 sample dates); dissolved solids 1,368 mg/L on 1932-04-07 to 2,475 on 2022-03-05 (19 sample dates) — what TWDB's samples show over time, not a cause: a rise can come from brine reaching the aquifer, from pumping that draws in saltier water, from a failed well casing or from a sample taken at another depth"
+    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 5 wells and springs (one of them a spring) sampled for chloride or dissolved solids on dates at least three years apart, 1 of them rising (rising: the latest result at least half again the first and 100 mg/L above it) — the nearest rising: state well 5301906, a spring, at 0.4 mi (Edwards-Trinity Plateau): chloride 358 mg/L on 1932-04-07 to 567 on 2022-03-05 (19 sample dates); dissolved solids 1,368 mg/L on 1932-04-07 to 2,475 on 2022-03-05 (19 sample dates) — what TWDB's samples show over time, not a cause: a rise can come from brine reaching the aquifer, from pumping that draws in saltier water, from a failed well casing or from a sample taken at another depth",
+    "unit_water": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1011,6 +1027,11 @@
     },
     "salinity_trend": {
      "data/water/salinity_trends.json": "8f5238a46c1e174d"
+    },
+    "unit_water": {
+     "data/overlays/eagleford_aus.geojson": "977a00c5e6da84c7",
+     "data/overlays/haynesville_aus.geojson": "b6a51d987e6fc19a",
+     "data/water/usgs_water_proppant.json": "6afd6aca74ef5b7f"
     }
    },
    "checked": {
@@ -1240,7 +1261,8 @@
    "silent": [
     "seismic_response_area",
     "produced_water_permits",
-    "daily_injection"
+    "daily_injection",
+    "unit_water"
    ],
    "silent_checked": {}
   },
@@ -1276,7 +1298,8 @@
     "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 89 well bores, 52 horizontal, 50 on a lease or gas well reporting production in the last 12 months, 21 plugged — formations their filings top most often: ANACACHO (median 10,698 ft, 43 wells), AUSTIN CHALK (median 11,116 ft, 42 wells), OLMOS (median 8,978 ft, 30 wells) — the horizontals: 3 parent, 11 child, 27 co-developed, 7 standalone, and 4 not classed for want of a bottom location or a start on file — nearest with a completion on file: API 42-311-35783 at 0.6 mi, horizontal, total depth 11,445 ft (true vertical), lateral 7,666 ft, in the Eagle Ford play, completed 2014-04; 161,348 bbl of oil and condensate and 392,570 mcf of gas from 2014-04 to 2026-08, the well's own; its first 12 months 78,514 bbl and 174,306 mcf; the last 12 months reported 12,189 bbl and 18,825 mcf; casing 13.375 in to 634 ft, 9.625 in to 7,162 ft, 5.5 in to 19,720 ft; frac (FracFocus, 2014-04-18): 8.3 million lb of proppant, 1,081 lb/ft (sand; 100 and 20/40 and 30/50 mesh), 4.6 million gal of base water, 14 bbl/ft, gel or hybrid; latest test (W-10, 2026-01-19): 6 bbl/d of water with 367 bbl/d of liquid; roughly 2,600 bbl of water to date at that ratio (an estimate, not a measurement) — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
     "offset_design": null,
     "h8_spills": "oilfield loss reports within 2 mi (RRC Form H-8, 2009–2026): 6 placed closely enough to count here (1 by its own GPS; 5 at the centre of the wells on their lease, all within a mile of that centre), 356 bbl lost and 20 recovered as reported — nearest: 2011-11-15, crude, 15 bbl lost and 15 bbl recovered, at a valve, equipment failure, 1.2 mi away by its own GPS — Mcmullen County holds 105 reports however placed, 2 of them reaching water — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was",
-    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 2 wells sampled for chloride or dissolved solids on dates at least three years apart, none of them rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site"
+    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 2 wells sampled for chloride or dissolved solids on dates at least three years apart, none of them rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site",
+    "unit_water": "USGS's estimate of what developing the rest of the assessment unit here would take — the Eagle Ford Marl Continuous Oil unit (USGS's 2019 water and proppant assessment, on its 2018 assessment of the unit's undiscovered oil and gas; Fact Sheet 2020-3037): 439 billion gallons of water for hydraulic fracturing, about 1.35 million acre-feet (the mean; a 95 percent chance of at least 336 billion and a 5 percent chance of at least 563 billion), 10.3 billion for drilling and cement, 274.6 million tons of proppant and 130 billion gallons of formation water brought up with the oil and gas — at a mean 12.6 million gallons of fracturing water a well, 1.25 lb of proppant to the gallon and 0.6 bbl of water for each bbl of oil over a well's life; for scale, 63.9 billion gallons of groundwater and 15.3 billion of surface water were withdrawn in the unit's map area in 2015, and 10.0 billion gallons a year came up there with oil and gas from every formation (2013-2017); 1,038 wells were drilled in the unit in 2017 — an estimate for developing all of the unit's undiscovered, technically recoverable oil and gas, at a rate and over years USGS does not forecast: not this parcel's water, nor a demand anyone has filed"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1376,6 +1399,11 @@
     },
     "salinity_trend": {
      "data/water/salinity_trends.json": "8f5238a46c1e174d"
+    },
+    "unit_water": {
+     "data/overlays/eagleford_aus.geojson": "977a00c5e6da84c7",
+     "data/overlays/haynesville_aus.geojson": "b6a51d987e6fc19a",
+     "data/water/usgs_water_proppant.json": "6afd6aca74ef5b7f"
     }
    },
    "checked": {
@@ -1618,6 +1646,60 @@
       "text": "within 5 mi, 172 violations at 61 wells, 103 of them in the 5 years to the file's date; 17 found not corrected on a backcheck, 39 sent to the state's plugging or cleanup programs",
       "source": "RRC's Oil/ICE violations file of 2026-11-07 (VIOLATIONS.txt, 73,786,998 bytes, downloaded 2026-11-08 through the Data Sets page's public link), its records split by a reader written apart from the builder (each violation at its well by API number or, naming none, by its gas well ID through a key map built apart from the Full Wellbore file; its own rule groups), each well placed from layer 9 of the RRC GIS viewer read 2026-11-08, else the casing or wellbore store, and measured on the GRS80 ellipsoid by pyproj: within 5 mi, 172 violations at 61 wells, 103 found after 2021-11-07, 17 not corrected on a backcheck, 0 major, 39 sent to the state's plugging or cleanup programs"
      }
+    ],
+    "unit_water": [
+     {
+      "text": "the Eagle Ford Marl Continuous Oil unit",
+      "source": "USGS's Eagle Ford assessment units (Whidden, 2019, doi:10.5066/P9KAMXET): the centroid lies inside unit 50490173 only, by ray casting on the release's shapefile rings, apart from the overlay"
+     },
+     {
+      "text": "439 billion gallons of water for hydraulic fracturing",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 2: Eagle Ford Marl Continuous Oil, water for hydraulic fracturing, mean 439,320 Mgal"
+     },
+     {
+      "text": "about 1.35 million acre-feet",
+      "source": "439,320 Mgal at 325,851.4 gallons an acre-foot: 1,348,226 acre-feet"
+     },
+     {
+      "text": "a 95 percent chance of at least 336 billion and a 5 percent chance of at least 563 billion",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 2: F95 336,183 Mgal, F5 562,896 Mgal"
+     },
+     {
+      "text": "10.3 billion for drilling and cement",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 2: water for drilling, mean 10,341 Mgal"
+     },
+     {
+      "text": "274.6 million tons of proppant",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 2: proppant for hydraulic fracturing, mean 274,580 thousand tons"
+     },
+     {
+      "text": "130 billion gallons of formation water",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 2: produced formation water, mean 129,629 Mgal"
+     },
+     {
+      "text": "a mean 12.6 million gallons of fracturing water a well",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 1: water per well for hydraulic fracturing treatment, calculated mean 12.6 Mgal"
+     },
+     {
+      "text": "1.25 lb of proppant to the gallon",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 1: proppant-to-water ratio, calculated mean 1.25 lb/gal"
+     },
+     {
+      "text": "0.6 bbl of water for each bbl of oil",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 1: Eagle Ford Marl Continuous Oil AU, long-term produced water ratio, calculated mean 0.6"
+     },
+     {
+      "text": "63.9 billion gallons of groundwater and 15.3 billion of surface water were withdrawn in the unit's map area in 2015",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 5: groundwater withdrawal 63,850 Mgal, surface water withdrawal 15,262 Mgal, annual totals for 2015"
+     },
+     {
+      "text": "10.0 billion gallons a year came up there with oil and gas",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 5: oil/gas total produced water, mean annual production 2013-2017, 10,046 Mgal"
+     },
+     {
+      "text": "1,038 wells were drilled in the unit in 2017",
+      "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 3: Eagle Ford Marl Continuous Oil, 2017, 1,038 wells"
+     }
     ]
    },
    "always": {
@@ -1665,7 +1747,8 @@
     "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 264 well bores, 113 horizontal, 149 on a lease or gas well reporting production in the last 12 months, 73 plugged — formations their filings top most often: SPRABERRY (median 7,078 ft, 127 wells), DEAN (median 8,400 ft, 107 wells), SAN ANDRES - ACTIVE CO2 FLOOD; H (median 3,893 ft, 104 wells) — the horizontals: 17 parent, 33 child, 55 co-developed, 4 standalone, and 4 not classed for want of a bottom location or a start on file — nearest with a completion on file: API 42-317-32597 at 0.2 mi, vertical or directional, total depth 8,651 ft, in the Permian (Midland) play, completed 1983-04; 44,986 bbl of oil and condensate and 171,293 mcf of gas from 1993-01 (where RRC's production data begins) to 2023-12, the well's own; casing 13.375 in to 326 ft, 8.625 in to 3,760 ft, 2.375 in to 7,055 ft, 4.5 in to 8,651 ft — nearest horizontal: API 42-317-41818 at 0.9 mi, horizontal, total depth 8,288 ft (true vertical), lateral 9,954 ft, in the Permian (Midland) play, completed 2020-01; 1,125,791 bbl of oil and condensate and 2,152,016 mcf of gas from 2020-01 to 2026-08, its lease's (lease of 3 wells), not split among them; the last 12 months reported 37,721 bbl and 273,122 mcf; casing 13.375 in to 1,651 ft, 9.625 in to 7,581 ft, 5.5 in to 18,964 ft; frac (FracFocus, 2020-01-03): 24.8 million lb of proppant, 2,492 lb/ft (sand; 40/70 mesh), 20.1 million gal of base water, 48 bbl/ft, slickwater; a parent well: 1 offset came on six months or more after it — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
     "offset_design": "offset completions (the 29 horizontals within 3 mi on their own lease with a FracFocus design in the model's ranges, first producing within 6 months of that job, and twelve months of production since 2016): lateral median 14,981 ft (7,384 ft–15,381 ft), proppant median 1,915 lb/ft (1,454 lb/ft–2,420 lb/ft), base water median 43 bbl/ft (32 bbl/ft–62 bbl/ft); first 12 months median 22,288 BOE (6,160 BOE–38,259 BOE) per 1,000 ft of lateral — the best quarter by that output (7 wells) used a median 1,705 lb/ft of proppant and 50 bbl/ft of water, the rest 1,996 and 38 — across the Permian (Midland) play's 5,171 such wells, output still rises with proppant at the top of the 1,602–2,598 lb/ft its wells used (output per foot +8% from 1,750 to 2,500 lb/ft); output gains little from water beyond about 50 bbl/ft, inside the 35–61 bbl/ft its wells used (output per foot +8% from 40 to 60 bbl/ft) — the statewide model explains 43% of the variation in output per foot with design and 39% without it, on wells it was not fit to (25 km blocks, 5 folds) — a pattern in what offset wells did and what came of it, not an engineering design or a forecast: the landing zone and the rock beyond depth and place are not in it, nor is the operator",
     "h8_spills": "oilfield loss reports within 2 mi (RRC Form H-8, 2009–2026): 3 placed closely enough to count here (2 by their own GPS; 1 at the centre of the wells on its lease, all within a mile of that centre), 190 bbl lost and 160 recovered as reported — nearest: 2016-01-24, crude, 10 bbl lost and 0 bbl recovered, at a stuffing box, equipment failure, 0.7 mi away by its own GPS — Martin County holds 884 reports however placed, 3 of them reaching water — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was",
-    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 3 wells sampled for chloride or dissolved solids on dates at least three years apart, 1 of them rising (rising: the latest result at least half again the first and 100 mg/L above it) — the nearest rising: state well 2850704 at 3.0 mi (Ogallala, 135 ft deep): chloride 259 mg/L on 1994-09-28 to 2,400 on 2008-08-13 (5 sample dates); dissolved solids 852 mg/L on 1994-09-28 to 5,065 on 2008-08-13 (5 sample dates) — what TWDB's samples show over time, not a cause: a rise can come from brine reaching the aquifer, from pumping that draws in saltier water, from a failed well casing or from a sample taken at another depth"
+    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 3 wells sampled for chloride or dissolved solids on dates at least three years apart, 1 of them rising (rising: the latest result at least half again the first and 100 mg/L above it) — the nearest rising: state well 2850704 at 3.0 mi (Ogallala, 135 ft deep): chloride 259 mg/L on 1994-09-28 to 2,400 on 2008-08-13 (5 sample dates); dissolved solids 852 mg/L on 1994-09-28 to 5,065 on 2008-08-13 (5 sample dates) — what TWDB's samples show over time, not a cause: a rise can come from brine reaching the aquifer, from pumping that draws in saltier water, from a failed well casing or from a sample taken at another depth",
+    "unit_water": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1773,6 +1856,11 @@
     },
     "salinity_trend": {
      "data/water/salinity_trends.json": "8f5238a46c1e174d"
+    },
+    "unit_water": {
+     "data/overlays/eagleford_aus.geojson": "977a00c5e6da84c7",
+     "data/overlays/haynesville_aus.geojson": "b6a51d987e6fc19a",
+     "data/water/usgs_water_proppant.json": "6afd6aca74ef5b7f"
     }
    },
    "checked": {
@@ -2040,7 +2128,8 @@
     ]
    },
    "silent": [
-    "brackish_band"
+    "brackish_band",
+    "unit_water"
    ]
   },
   "kendall_hill_country": {
@@ -2075,7 +2164,8 @@
     "oil_wells": null,
     "offset_design": null,
     "h8_spills": null,
-    "salinity_trend": null
+    "salinity_trend": null,
+    "unit_water": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2170,6 +2260,11 @@
     },
     "salinity_trend": {
      "data/water/salinity_trends.json": "8f5238a46c1e174d"
+    },
+    "unit_water": {
+     "data/overlays/eagleford_aus.geojson": "977a00c5e6da84c7",
+     "data/overlays/haynesville_aus.geojson": "b6a51d987e6fc19a",
+     "data/water/usgs_water_proppant.json": "6afd6aca74ef5b7f"
     }
    },
    "checked": {
@@ -2266,7 +2361,8 @@
     "frac_activity",
     "drilling_permits",
     "produced_water_tests",
-    "oilfield_violations"
+    "oilfield_violations",
+    "unit_water"
    ],
    "silent_checked": {
     "oilfield_supply_wells": "TWDB Public/WellReports (queried 2026-10-30): no Rig Supply or Fracking Supply report within 5 mi, none naming Kendall County; no district register lists an oilfield use there",
@@ -2316,7 +2412,8 @@
     "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 1,265 well bores, 44 horizontal, 1,165 on a lease or gas well reporting production in the last 12 months, 274 plugged — formations their filings top most often: SAN ANDRES (median 4,583 ft, 695 wells), YATES (median 3,120 ft, 377 wells), GRAYBURG (median 4,304 ft, 237 wells) — the horizontals: 1 parent, 1 child, 9 standalone, and 33 not classed for want of a bottom location or a start on file — nearest with a completion on file: API 42-501-33548 at 0.1 mi, vertical or directional, total depth 5,300 ft, in the Permian (Midland) play, completed 2018-08; 16,941,420 bbl of oil and condensate and 32,367,938 mcf of gas from 1993-01 (where RRC's production data begins) to 2026-08, its lease's (lease of 110 wells), not split among them; the last 12 months reported 238,590 bbl and 674,438 mcf; casing 13.375 in to 520 ft, 5.5 in to 5,300 ft; latest test (W-10, 2025-05-02): 870 bbl/d of water with 200 bbl/d of liquid — nearest horizontal: API 42-501-36430 at 0.1 mi, horizontal, total depth 5,934 ft (true vertical), lateral 2,040 ft, in the Permian (Delaware) play, completed 2014-12; 820,967 bbl of oil and condensate and 109,944 mcf of gas from 2014-12 to 2026-08, its lease's (lease of 2 wells), not split among them; the last 12 months reported 68,936 bbl and 4,759 mcf; casing 9.625 in to 2,370 ft, 5.5 in to 9,175 ft; frac (FracFocus, 2014-12-18): 339,160 lb of proppant, 166 lb/ft (sand; 100 mesh), 487,762 gal of base water, 6 bbl/ft, gel or hybrid; no offset lateral within a quarter mile in its zone; latest test (W-10, 2026-04-26): 1,644 bbl/d of water with 2,160 bbl/d of liquid — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
     "offset_design": null,
     "h8_spills": "oilfield loss reports within 2 mi (RRC Form H-8, 2009–2026): 8 placed closely enough to count here (2 by their own GPS; 6 at the centre of the wells on their lease, all within a mile of that centre), 431 bbl lost and 397 recovered as reported — nearest: 2011-02-01, crude, 10 bbl lost and 7 bbl recovered, at a tank battery, equipment failure, 0.6 mi away by the centre of its lease's 110 wells — Yoakum County holds 335 reports however placed, 0 of them reaching water, 10 of produced water — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was",
-    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 1 well sampled for chloride or dissolved solids on dates at least three years apart, not rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site"
+    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 1 well sampled for chloride or dissolved solids on dates at least three years apart, not rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site",
+    "unit_water": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2417,6 +2514,11 @@
     },
     "salinity_trend": {
      "data/water/salinity_trends.json": "8f5238a46c1e174d"
+    },
+    "unit_water": {
+     "data/overlays/eagleford_aus.geojson": "977a00c5e6da84c7",
+     "data/overlays/haynesville_aus.geojson": "b6a51d987e6fc19a",
+     "data/water/usgs_water_proppant.json": "6afd6aca74ef5b7f"
     }
    },
    "checked": {
@@ -2690,7 +2792,8 @@
    "silent": [
     "brackish_band",
     "produced_water_permits",
-    "seismic_response_area"
+    "seismic_response_area",
+    "unit_water"
    ],
    "silent_checked": {
     "brackish_band": "TWDB's BRACS Access tables and October 2026 GIS layers: no zone well, laboratory analysis or log-interpreted figure within 5 mi",
@@ -2730,7 +2833,8 @@
     "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 159 well bores, 64 horizontal, 66 on a lease or gas well reporting production in the last 12 months, 76 plugged — formations their filings top most often: WOLFCAMP (median 7,493 ft, 43 wells), SPRABERRY (median 5,947 ft, 41 wells), DEAN (median 7,267 ft, 37 wells) — the horizontals: 5 parent, 8 child, 31 co-developed, 8 standalone, and 12 not classed for want of a bottom location or a start on file — nearest with a completion on file: API 42-383-35931 at 0.1 mi, vertical or directional, total depth 9,298 ft, in the Permian (Midland) play, completed 2008-01; 488,165 bbl of oil and condensate and 1,301,793 mcf of gas from 2007-06 to 2026-08, its lease's (lease of 6 wells), not split among them; the last 12 months reported 8,257 bbl and 18,121 mcf; casing 8.625 in to 597 ft, 4.5 in to 9,292 ft — nearest horizontal: API 42-383-38513 at 1.2 mi, horizontal, total depth 7,651 ft (true vertical), lateral 7,442 ft, in the Permian (Midland) play, completed 2014-03; 1,217,161 bbl of oil and condensate and 2,588,013 mcf of gas from 2009-03 to 2026-08, its lease's (lease of 9 wells), not split among them; the last 12 months reported 33,669 bbl and 93,118 mcf; casing 13.375 in to 1,021 ft, 9.625 in to 7,015 ft, 5.5 in to 16,121 ft; frac (FracFocus, 2014-02-15): 7.5 million lb of proppant (estimated from its share of the job), 1,014 lb/ft (sand), 7.8 million gal of base water, 25 bbl/ft, gel or hybrid; no offset lateral within a quarter mile in its zone; latest test (W-10, 2026-01-18): 31 bbl/d of water with 150 bbl/d of liquid — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
     "offset_design": "offset completions (the 19 horizontals within 3 mi on their own lease with a FracFocus design in the model's ranges, first producing within 6 months of that job, and twelve months of production since 2016): lateral median 10,403 ft (9,044 ft–14,270 ft), proppant median 2,520 lb/ft (1,702 lb/ft–2,832 lb/ft), base water median 51 bbl/ft (46 bbl/ft–57 bbl/ft); first 12 months median 17,661 BOE (9,870 BOE–26,316 BOE) per 1,000 ft of lateral — the best quarter by that output (5 wells) used a median 2,778 lb/ft of proppant and 55 bbl/ft of water, the rest 2,269 and 50 — across the Permian (Midland) play's 5,171 such wells, output still rises with proppant at the top of the 1,602–2,598 lb/ft its wells used (output per foot +8% from 1,750 to 2,500 lb/ft); output gains little from water beyond about 50 bbl/ft, inside the 35–61 bbl/ft its wells used (output per foot +8% from 40 to 60 bbl/ft) — the statewide model explains 43% of the variation in output per foot with design and 39% without it, on wells it was not fit to (25 km blocks, 5 folds) — a pattern in what offset wells did and what came of it, not an engineering design or a forecast: the landing zone and the rock beyond depth and place are not in it, nor is the operator",
     "h8_spills": "oilfield loss reports within 2 mi (RRC Form H-8, 2009–2026): 8 placed closely enough to count here (4 by their own GPS; 4 at the centre of the wells on their lease, all within a mile of that centre), 184 bbl lost and 110 recovered as reported — nearest: 2012-08-15, crude, 9 bbl lost and 0 bbl recovered, at a tank battery, equipment failure, 0.8 mi away by the centre of its lease's 6 wells — Reagan County holds 968 reports however placed, 1 of them reaching water — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was",
-    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 1 well sampled for chloride or dissolved solids on dates at least three years apart, not rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site"
+    "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 1 well sampled for chloride or dissolved solids on dates at least three years apart, not rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site",
+    "unit_water": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2842,6 +2946,11 @@
     },
     "salinity_trend": {
      "data/water/salinity_trends.json": "8f5238a46c1e174d"
+    },
+    "unit_water": {
+     "data/overlays/eagleford_aus.geojson": "977a00c5e6da84c7",
+     "data/overlays/haynesville_aus.geojson": "b6a51d987e6fc19a",
+     "data/water/usgs_water_proppant.json": "6afd6aca74ef5b7f"
     }
    },
    "checked": {
@@ -3133,7 +3242,8 @@
     ]
    },
    "silent": [
-    "seismic_response_area"
+    "seismic_response_area",
+    "unit_water"
    ],
    "silent_checked": {
     "seismic_response_area": "RRC's three area shapefiles read with pyshp and shapely: Gardendale's outermost ring 75 km away, Stanton's 101 km, Northern Culberson-Reeves's 212 km"

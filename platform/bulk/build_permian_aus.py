@@ -75,6 +75,13 @@ def _get(url: str) -> bytes:
         return r.read()
 
 
+def _file_url(f: dict) -> str:
+    """Where a listed file is served. ScienceBase's newer items hold their files in its public S3 bucket and list a
+    manager page as the file's url, which answers HTML to a client (the Haynesville release of 2025-12-17); the bucket's
+    copy (publishedS3Uri) is the file itself, so it is read where the item lists one."""
+    return f.get("publishedS3Uri") or f["url"]
+
+
 def fetch(item: str, stem: str, raw_dir: str) -> dict:
     """{part: path} for one release's shapefile, each file written as served; for a zipped release, {".zip": path}, the
     zip kept as served and its AU shapefiles unpacked beside it (only members named like one, never a path)."""
@@ -87,7 +94,7 @@ def fetch(item: str, stem: str, raw_dir: str) -> dict:
         if f is None:
             raise SystemExit(f"ScienceBase item {item} no longer lists {stem}; nothing is written")
         path = os.path.join(raw_dir, stem)
-        body = _get(f["url"])
+        body = _get(_file_url(f))
         with open(path + ".part", "wb") as fh:
             fh.write(body)
         os.replace(path + ".part", path)
@@ -98,7 +105,7 @@ def fetch(item: str, stem: str, raw_dir: str) -> dict:
         if f is None:
             raise SystemExit(f"ScienceBase item {item} no longer lists {stem}{ext}; nothing is written")
         path = os.path.join(raw_dir, stem + ext)
-        body = _get(f["url"])
+        body = _get(_file_url(f))
         with open(path + ".part", "wb") as fh:
             fh.write(body)
         os.replace(path + ".part", path)
@@ -147,6 +154,9 @@ def read(stem_path: str, basin: str, assessed: str, year: int, citation: str) ->
     for sr in r.shapeRecords():
         rec = dict(zip(names, sr.record))
         g = shape(sr.shape.__geo_interface__)
+        if g.has_z:                                 # the Haynesville release's polygons carry Z; an outline has no height
+            from shapely import force_2d
+            g = force_2d(g)
         g = g if g.is_valid else g.buffer(0)
         geo = json.loads(json.dumps(mapping(g)), parse_float=lambda s: round(float(s), 6))
         out.append({"type": "Feature", "bbox": [round(x, 5) for x in g.bounds],

@@ -7,14 +7,14 @@
    "FRESH":148,
    "MISSING":1,
    "NO_DATE":3,
-   "ONE_OFF":12,
+   "ONE_OFF":14,
    "UNDECLARED":13
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":205,
+  "files_the_declarations_name":208,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":184,
+  "stores":186,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -1583,12 +1583,12 @@
    "version":"gam-properties-5"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":225167,
+   "bytes":229566,
    "derived":false,
    "failures":{},
    "note":"",
@@ -1596,8 +1596,8 @@
    "present":true,
    "published":"",
    "recheck_days":180,
-   "refreshed":"2026-11-08",
-   "retrieved":"2026-11-08",
+   "refreshed":"2026-11-09",
+   "retrieved":"2026-11-09",
    "source":"derived from the county coverage matrix and data/water/gaps.yaml",
    "source_cadence":"derived",
    "status":"FRESH",
@@ -4041,6 +4041,31 @@
    "version":"eagleford-aus-1"
   },
   {
+   "age_days":0,
+   "also_files":[
+    "overlays/haynesville_aus.geojson"
+   ],
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_haynesville_aus.py",
+   "bytes":1386,
+   "derived":false,
+   "failures":{},
+   "note":"Six units, four reaching Texas, read by the oilfield lens for its basin label where no Permian or Eagle Ford unit holds the point, and by the unit_water line for the Sabine Uplift unit's outline.",
+   "one_off":true,
+   "present":true,
+   "published":"",
+   "recheck_days":null,
+   "refreshed":"2026-11-09",
+   "retrieved":"2026-11-09",
+   "source":"USGS National Oil and Gas Assessment: Haynesville Formation assessment units (2024), ScienceBase data release (Gardner, 2025, doi:10.5066/P1AQ879T)",
+   "source_cadence":"",
+   "status":"ONE_OFF",
+   "store":"overlays/haynesville_aus.meta.json",
+   "superseded_by":"a new USGS assessment of the Haynesville Formation, published as a new data release; an assessment's units do not change once released",
+   "version":"haynesville-aus-1"
+  },
+  {
    "age_days":9,
    "also_files":[
     "overlays/permian_aus.geojson"
@@ -4135,6 +4160,29 @@
    "version":"usgs-statistics-periods-1"
   },
   {
+   "age_days":0,
+   "also_files":[],
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_usgs_water_proppant.py --fetch",
+   "bytes":12901,
+   "derived":false,
+   "failures":{},
+   "note":"Five units read by the unit_water line, each estimate the whole unit's: the water, proppant and formation water developing the rest of its undiscovered oil and gas would take, at a rate USGS does not forecast. The Eagle Ford's figures are read from the fact sheet's tables, each quantity's unit means held to the table's total; the Haynesville's from the data release's tables, held to the fact sheet's table 2.",
+   "one_off":true,
+   "present":true,
+   "published":"2026-01-09",
+   "recheck_days":null,
+   "refreshed":"2026-11-09",
+   "retrieved":"2026-11-09",
+   "source":"USGS water and proppant assessments: the Eagle Ford Group's four oil and gas units (2019; Fact Sheet 2020-3037, version 1.1 of March 2022) and the Haynesville Sabine Uplift Continuous Gas unit (2024; Fact Sheet 2025-3053 of January 2026 and its ScienceBase data release, doi:10.5066/P1UCE8FT)",
+   "source_cadence":"",
+   "status":"ONE_OFF",
+   "store":"usgs_water_proppant.json",
+   "superseded_by":"a new USGS water and proppant assessment of one of these units, or of another unit reaching Texas (it has assessed none in the Permian Basin); an assessment's figures do not change once published, and the Eagle Ford sheet's version 1.1 of March 2022 is the one read",
+   "version":"usgs-water-proppant-1"
+  },
+  {
    "age_days":null,
    "also_files":[],
    "basis":"observed",
@@ -4181,12 +4229,12 @@
    "version":"water-plan-2022-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":1165092,
+   "bytes":1193625,
    "derived":true,
    "failures":{},
    "note":"",
@@ -4194,8 +4242,8 @@
    "present":true,
    "published":"",
    "recheck_days":null,
-   "refreshed":"2026-11-08",
-   "retrieved":"2026-11-08",
+   "refreshed":"2026-11-09",
+   "retrieved":"2026-11-09",
    "source":"derived here from the other water stores",
    "source_cadence":"",
    "status":"DERIVED",

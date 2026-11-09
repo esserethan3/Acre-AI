@@ -3783,6 +3783,15 @@ record cites by hash is on `main`.
   merge commit, `20140111`, at 20:51 UTC, and the session's branch restarted from it. The push that merged it ran the
   full job on `main`, run 3327 (id 42697000857), which passed every suite and Pyright (20:52 to 21:08 UTC), its ETL
   suite in 7 minutes (20:54 to 21:01 UTC).
+- *2026-11-09, #91:* the oil package (the wells store, the offset designs, RRC's H-8 losses and the salinity trends)
+  and #90's record, one commit, `648b52d8`. `checks.sh` ran twice before the push. The first stopped in the ETL suite
+  at the lens's check, which then also counted the sixteen development-section rows the lens does not show, and
+  nothing was pushed from it; the second passed in full in 15 minutes, and Pyright 1.1.408 gave 0 errors. Its smoke
+  job, tests run 3328 (id 42706876733), passed every step from 21:54 to 21:59 UTC, the golden check and Pyright among
+  them. #91 merged with a merge commit, `7d28606a`, at 22:00 UTC, and the session's branch restarted from it, pushed
+  once `checks.sh` had passed on it (13 minutes). The push that merged it ran the full job on `main`, run 3329 (id
+  42707840853), which passed every suite and Pyright (22:00 to 22:17 UTC), its ETL suite in 7 minutes (22:02 to 22:09
+  UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -4965,6 +4974,77 @@ every well at or above a 75th-percentile cut, 11 of 39 at Orla and 6 of 19 at Re
 
 **What it is not.** Not a title, lease or royalty record, a reserve estimate, a forecast or an engineering design: what
 RRC's filings and FracFocus's disclosures say, as filed, and a pattern in what offset wells did.
+
+## What developing an assessment unit would take: USGS's water and proppant estimates (2026-11-09)
+
+USGS has estimated, for five units reaching Texas, what developing the rest of a continuous assessment unit's
+undiscovered, technically recoverable oil and gas would take: the water for drilling and cement, the water and the
+proppant for hydraulic fracturing, and the formation water that would come up with it, each a distribution (F95, a 95
+percent chance of at least that much, to F5, and the mean). They are the four Eagle Ford Group units with drilling enough
+to show a pattern (Fact Sheet 2020-3037, the 2019 assessment on the 2018 petroleum assessment, version 1.1 of March 2022)
+and the Haynesville Sabine Uplift Continuous Gas unit of East Texas and Louisiana (Fact Sheet 2025-3053 of January 2026,
+the 2024 assessment, and its ScienceBase data release, doi:10.5066/P1UCE8FT). USGS has assessed no Permian Basin unit
+for water and proppant: its Permian fact sheet (2021-3053) estimates the basin's water use for 2010 to 2019 instead. Nor
+the Eagle Ford's three Cenomanian-Turonian units, where it found drilling too sparse.
+
+| Unit | Fracturing water, mean (F95 to F5) | Proppant, mean | Formation water, mean | In Texas |
+|---|---:|---:|---:|---:|
+| Eagle Ford Marl Continuous Oil | 439,320 Mgal (336,183 to 562,896) | 274.6 million tons | 129,629 Mgal | all |
+| Eagle Ford Marl Continuous Gas | 186,035 Mgal (123,990 to 254,640) | 116.3 million tons | 37,084 Mgal | all |
+| Submarine Plateau-Karnes Trough Continuous Oil | 11,512 Mgal (4,984 to 18,561) | 7.2 million tons | 1,605 Mgal | all |
+| Submarine Plateau-Karnes Trough Continuous Gas | 34,883 Mgal (26,999 to 43,764) | 21.8 million tons | 8,499 Mgal | all |
+| Haynesville Sabine Uplift Continuous Gas | 267,059 Mgal (83,522 to 456,493) | 140.2 million tons | 50,282 Mgal | 60% of its area |
+
+**The store** (`build_usgs_water_proppant.py --fetch` → `data/water/usgs_water_proppant.json`) keeps, for each unit, those
+quantities and the water for drilling and cement; the inputs USGS used (water per well or per treatment, the
+proppant-to-water ratio, the long-term produced water ratio); the wells drilled in it each year before the assessment;
+the water produced with oil and gas, and withdrawn and used, in the unit's map area as USGS tabulates them; the
+undiscovered resource and the water, proppant and formation water per unit of it; and the share of the unit's area in
+Texas. The Eagle Ford's figures are read from the fact sheet's text, table by table, and each quantity's four unit means
+must add to the table's total within rounding or nothing is written; the Haynesville's are read from the data release's
+tables (their MD5 checked against ScienceBase's listing) and must equal the fact sheet's table 2.
+
+**The Haynesville's units** (`build_haynesville_aus.py` → `data/overlays/haynesville_aus.geojson`): the six units of
+USGS's 2024 Haynesville assessment (Gardner, 2025, doi:10.5066/P1AQ879T), four of them reaching Texas. ScienceBase lists
+the release's shapefile on its manager, which answers a client with an HTML page, so each part is read from the item's
+public S3 copy (`publishedS3Uri`), as `build_permian_aus.py` now does wherever an item lists one; the polygons' Z values
+are dropped. The lens's basin label reaches them too, after the Eagle Ford's: Panola County reads "inside 1 of the 6
+assessment units USGS drew for the Haynesville Formation (2024), its Haynesville Sabine Uplift Continuous Gas unit", and
+a point in both an Eagle Ford and a Haynesville unit (Gonzales County) is said as the Eagle Ford's.
+
+**The line** (`unitwater.py`, the `unit_water` row in the lens's demand part): where the centroid lies inside one of the
+five units, the unit's mean fracturing water in gallons and acre-feet with its F95 and F5, the water for drilling and
+cement, the proppant and the formation water; the per-well inputs; and, for scale, the groundwater and surface water
+withdrawn in the unit's map area in 2015 and the water that came up with oil and gas there each year. At Tilden:
+
+> USGS's estimate of what developing the rest of the assessment unit here would take — the Eagle Ford Marl Continuous Oil
+> unit (USGS's 2019 water and proppant assessment, on its 2018 assessment of the unit's undiscovered oil and gas; Fact
+> Sheet 2020-3037): 439 billion gallons of water for hydraulic fracturing, about 1.35 million acre-feet (the mean; a 95
+> percent chance of at least 336 billion and a 5 percent chance of at least 563 billion), 10.3 billion for drilling and
+> cement, 274.6 million tons of proppant and 130 billion gallons of formation water brought up with the oil and gas — at
+> a mean 12.6 million gallons of fracturing water a well, 1.25 lb of proppant to the gallon and 0.6 bbl of water for each
+> bbl of oil over a well's life; for scale, 63.9 billion gallons of groundwater and 15.3 billion of surface water were
+> withdrawn in the unit's map area in 2015, and 10.0 billion gallons a year came up there with oil and gas from every
+> formation (2013-2017); 1,038 wells were drilled in the unit in 2017 — an estimate for developing all of the unit's
+> undiscovered, technically recoverable oil and gas, at a rate and over years USGS does not forecast: not this parcel's
+> water, nor a demand anyone has filed
+
+It is silent at the seven other golden parcels, none of them in an assessed unit. The golden file holds 200 rows.
+
+**Checked.** A reader apart from the builder, reading the fact sheet with `pdftotext -raw` and plain patterns rather than
+the builder's layout parser, gives every figure in Tilden's row, and a ray-casting test on the release's own shapefile
+rings, without shapely, puts Tilden inside the Eagle Ford Marl Continuous Oil unit alone. Every figure of all five units
+was compared with the fact sheets' tables 1, 2, 3, 5, 6 and 7 by eye, and the Haynesville's data release with its fact
+sheet by the builder.
+
+**The coverage rows.** The county coverage matrix counts the two stores the oil package added: 14,679 H-8 loss reports in
+206 counties (292 marked as reaching water, in 103), and 15,550 GWDB wells and springs sampled for chloride or
+dissolved solids three years apart or more, in all 254 counties, 1,480 of them rising, in 219. `gaps.yaml` says what
+each one's absent counties mean, and classes the Haynesville overlay as a water layer.
+
+**What it is not.** An estimate for a parcel, or a forecast: USGS's estimate for developing all of a unit's
+undiscovered, technically recoverable oil and gas, at a rate and over years it does not forecast. Not a demand anyone has
+filed, a permit or a water right. Flowback water is not assessed (USGS: too little monthly water data).
 
 ## Still to do
 

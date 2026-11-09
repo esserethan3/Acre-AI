@@ -257,6 +257,15 @@ DATASETS = (   # key, label, store file, how the county is found
      "Form P-5 delinquent more than 12", "orphan_wells.json.gz", "the county the list names"),
     ("rrc_waste_sites", "commercial waste disposal sites on the Railroad Commission's map, by permit type (reclamation "
      "plants and stationary treatment facilities)", "rrc_waste_sites.json", "the county the layer names"),
+    # The oil package (2026-11-09): RRC's H-8 loss reports, and the GWDB wells sampled for salinity years apart.
+    ("h8_loss_reports", "oilfield loss reports filed with the Railroad Commission on Form H-8, 2009 on, one a report (the "
+     "yearly workbooks of 2026-11-09)", "h8_spills.json.gz", "the county the report names"),
+    ("h8_loss_reports_reaching_water", "of those, reports the operator marked as reaching water", "h8_spills.json.gz",
+     "the county the report names"),
+    ("salinity_trend_wells", "GWDB wells and springs sampled for chloride or dissolved solids on dates at least three years "
+     "apart", "salinity_trends.json", "county field"),
+    ("salinity_trend_rising", "of those, wells or springs whose latest chloride or dissolved-solids result is at least half "
+     "again the first and 100 mg/L above it, neither a reporting limit", "salinity_trends.json", "county field"),
     ("district_oilfield_rules_read", "counties under a district whose own rules on oilfield water were read by hand into an "
      "oilfield: block (rig supply, frac and production water, registration, metering, export, short-term permits)",
      "district_rules.yaml", "the counties the district directory records for the district"),
@@ -938,6 +947,27 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("rrc_waste_sites", cs.named(s.get("county")))
     else:
         notes["rrc_waste_sites"] = "store absent"
+    # RRC's H-8 loss reports, by the county each report names (the oil package, 2026-11-09).
+    d = _load("h8_spills.json.gz")
+    if d:
+        for r in d.get("reports") or []:
+            n = cs.named(r.get("county"))
+            add("h8_loss_reports", n)
+            if r.get("reached_water"):
+                add("h8_loss_reports_reaching_water", n)
+    else:
+        notes["h8_loss_reports"] = "store absent"
+    # TWDB's wells and springs sampled for salinity three years apart or more, by the county GWDB gives each; a rise is
+    # the store's own flag (index 9 of a parameter's record).
+    d = _load("salinity_trends.json")
+    if d:
+        for _k, w in sorted((d.get("wells") or {}).items()):
+            n = cs.named(w.get("county"))
+            add("salinity_trend_wells", n)
+            if any(len(w.get(par) or []) > 9 and w[par][9] for par in ("chloride", "tds")):
+                add("salinity_trend_rising", n)
+    else:
+        notes["salinity_trend_wells"] = "store absent"
     # THE DISTRICTS' OWN RULES ON OILFIELD WATER, read by hand into district_rules.yaml's oilfield: blocks
     # (districtoilfield.py). Counties come from the district directory's mapped boundary, joined on the directory's own
     # rules_key, as for the management plans. A county under a district whose rules were not read for oilfield water is

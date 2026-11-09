@@ -452,8 +452,8 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None
                     "build listed every one as present")}} if carry_from else {}),
         "absence_here_is_not_rot": (
             "Most of this estate is gitignored on purpose — the GWDB parquet, the 191 MB well register and "
-            "three of the overlays — so a checkout without the data legitimately holds four of the ten files "
-            "and thirty of the thirty-three overlays. A declaration whose file is not present is therefore "
+            "three of the overlays (districts, protected_areas and zoning) — so a checkout without the data "
+            "legitimately lacks those files and those three overlays. A declaration whose file is not present is therefore "
             "recorded rather than refused; refusing on it made this builder unrunnable wherever the data does "
             "not live. What still refuses is the direction that can hide something: a file PRESENT with no "
             "declaration, and an overlay PRESENT that is classified neither way. This list is empty in the "

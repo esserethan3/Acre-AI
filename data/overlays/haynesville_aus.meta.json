@@ -1,0 +1,40 @@
+{
+ "version": "haynesville-aus-1",
+ "retrieved": "2026-11-09",
+ "source": "USGS National Oil and Gas Assessment, Haynesville Formation assessment units (ScienceBase data release)",
+ "releases": [
+  {
+   "basin": "Haynesville",
+   "item": "https://www.sciencebase.gov/catalog/item/6936f39fd4be0207e9139dc1",
+   "assessed": "Haynesville Formation",
+   "year": 2024,
+   "citation": "Gardner, R.D., 2025, USGS National and Global Oil and Gas Assessment Project-Gulf Coast Mesozoic Province, Haynesville Formation: Assessment Unit Boundaries, Assessment Input Tables, and Fact Sheet Data Tables: U.S. Geological Survey data release, https://doi.org/10.5066/P1AQ879T",
+   "units": 6,
+   "shapes": 6
+  }
+ ],
+ "files": {
+  "Haynesville_AUs": {
+   ".shp": {
+    "bytes": 1331096,
+    "sha256": "83d7e76b15000469"
+   },
+   ".shx": {
+    "bytes": 148,
+    "sha256": "779071a047a9983d"
+   },
+   ".dbf": {
+    "bytes": 2648,
+    "sha256": "995e7de839057882"
+   },
+   ".prj": {
+    "bytes": 167,
+    "sha256": "84cf5b9a3c1a444f"
+   }
+  }
+ },
+ "units": 6,
+ "shapes": 6,
+ "datum": "NAD83 degrees as published, written unchanged",
+ "is_not": "assessment units outline the formations USGS assessed for undiscovered oil and gas, not a basin or a field; the conventional units outline where an accumulation might lie, often far below the surface, and nothing here says what resources lie under a parcel"
+}

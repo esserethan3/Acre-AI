@@ -363,6 +363,20 @@ stores:
     note: >-
       Seven units read by the oilfield lens for its basin label where no Permian
       unit holds the point; it says they outline assessed formations, not a basin.
+  overlays/haynesville_aus.meta.json:
+    source: "USGS National Oil and Gas Assessment: Haynesville Formation assessment units (2024), ScienceBase data release (Gardner, 2025, doi:10.5066/P1AQ879T)"
+    one_off: true
+    superseded_by: >-
+      a new USGS assessment of the Haynesville Formation, published as a new
+      data release; an assessment's units do not change once released
+    basis: source states
+    builder: "python3 platform/bulk/build_haynesville_aus.py"
+    also_files:
+      - overlays/haynesville_aus.geojson
+    note: >-
+      Six units, four reaching Texas, read by the oilfield lens for its basin
+      label where no Permian or Eagle Ford unit holds the point, and by the
+      unit_water line for the Sabine Uplift unit's outline.
   mag/mag.meta.json:
     source: "TWDB modeled available groundwater by county (2021 joint planning summaries)"
     one_off: true
@@ -907,6 +921,23 @@ stores:
     derived: true
     basis: "not a source — rebuild it whenever data/gwdb/ is refreshed; it reads nothing else and fetches nothing"
     builder: "python3 platform/bulk/build_salinity_trends.py"
+  usgs_water_proppant.json:
+    source: "USGS water and proppant assessments: the Eagle Ford Group's four oil and gas units (2019; Fact Sheet 2020-3037, version 1.1 of March 2022) and the Haynesville Sabine Uplift Continuous Gas unit (2024; Fact Sheet 2025-3053 of January 2026 and its ScienceBase data release, doi:10.5066/P1UCE8FT)"
+    one_off: true
+    superseded_by: >-
+      a new USGS water and proppant assessment of one of these units, or of
+      another unit reaching Texas (it has assessed none in the Permian Basin);
+      an assessment's figures do not change once published, and the Eagle Ford
+      sheet's version 1.1 of March 2022 is the one read
+    basis: source states
+    builder: "python3 platform/bulk/build_usgs_water_proppant.py --fetch"
+    note: >-
+      Five units read by the unit_water line, each estimate the whole unit's:
+      the water, proppant and formation water developing the rest of its
+      undiscovered oil and gas would take, at a rate USGS does not forecast.
+      The Eagle Ford's figures are read from the fact sheet's tables, each
+      quantity's unit means held to the table's total; the Haynesville's from
+      the data release's tables, held to the fact sheet's table 2.
   oil/wells.meta.json:
     source: "Railroad Commission of Texas, from its download server: the Full Wellbore file (dbf900), the Production Data Query dump (PDQ_DSV.zip) and the horizontal drilling permits (daf318); with FracFocus's disclosures (the FracFocusCSV.zip frac_activity reads) and the W-10/G-10 tests of well_tests.json.gz"
     source_cadence: "monthly: the PDQ dump on the last Saturday of each month and the horizontal permits by the third Monday; the Full Wellbore file weekly"

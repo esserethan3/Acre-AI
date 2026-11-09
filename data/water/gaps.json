@@ -1,15 +1,15 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-08",
-  "datasets": 177,
+  "built": "2026-11-09",
+  "datasets": 181,
   "by_state": {
-   "NOT_APPLICABLE": 77,
-   "MEASURE": 56,
-   "COMPLETE": 25,
+   "NOT_APPLICABLE": 79,
+   "MEASURE": 57,
+   "COMPLETE": 26,
    "PARTIAL": 19
   },
-  "stores_on_disk": 168,
+  "stores_on_disk": 171,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -46,8 +46,8 @@
    ],
    "how": "built on a checkout that lacks these gitignored files; each estate row was written from its declaration and from the code that reads it, as a full build writes it, and the last full build listed every one as present"
   },
-  "absence_here_is_not_rot": "Most of this estate is gitignored on purpose \u2014 the GWDB parquet, the 191 MB well register and three of the overlays \u2014 so a checkout without the data legitimately holds four of the ten files and thirty of the thirty-three overlays. A declaration whose file is not present is therefore recorded rather than refused; refusing on it made this builder unrunnable wherever the data does not live. What still refuses is the direction that can hide something: a file PRESENT with no declaration, and an overlay PRESENT that is classified neither way. This list is empty in the committed gaps.json, which is built where the whole estate is on disk, and that is what shows nothing has rotted.",
-  "water_overlays": 33,
+  "absence_here_is_not_rot": "Most of this estate is gitignored on purpose \u2014 the GWDB parquet, the 191 MB well register and three of the overlays (districts, protected_areas and zoning) \u2014 so a checkout without the data legitimately lacks those files and those three overlays. A declaration whose file is not present is therefore recorded rather than refused; refusing on it made this builder unrunnable wherever the data does not live. What still refuses is the direction that can hide something: a file PRESENT with no declaration, and an overlay PRESENT that is classified neither way. This list is empty in the committed gaps.json, which is built where the whole estate is on disk, and that is what shows nothing has rotted.",
+  "water_overlays": 34,
   "overlays_not_water": 11,
   "the_scope_of_this_page": "Every water dataset held, wherever it lives. The datasets table is the county coverage matrix, whose stores are data/water/*.json. Water data also sits in data/mag/ (the modeled available groundwater, a CSV), data/gwdb/ (the observation store, parquet), data/wells/, data/pws/ and the shared overlay directory, and those are enumerated separately below. The first version of this page had only the matrix and so published a dataset count that silently excluded the modeled available groundwater \u2014 acquired, parsed and rendered on the groundwater-planning line the whole time. Nothing in the page disclosed the limit, which is what made it a defect rather than a scope. Each of those directories is now read off disk and every file in it must be declared.",
   "overlay_reach_is_not_measured": "Overlays.where(lat, lon) returns hits from every layer in the directory without naming any of them, so a layer can be read by a module whose source never mentions it; and the layer names are ordinary words, so searching for the name finds text that is not a read. Both errors point the same way \u2014 towards claiming reach that was not established \u2014 so overlay reach is left unmeasured and said to be, rather than guessed.",
@@ -1696,7 +1696,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "gw_contamination",
@@ -2209,6 +2209,86 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "h8_loss_reports",
+   "label": "oilfield loss reports filed with the Railroad Commission on Form H-8, 2009 on, one a report (the yearly workbooks of 2026-11-09)",
+   "store": "h8_spills.json.gz",
+   "counties": 206,
+   "records": 14679,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "14,679 oilfield loss reports filed with the Railroad Commission on Form H-8, 2009 to the yearly workbooks of 2026-11-09, in 206 counties by the county each report names; Midland 987, Reagan 968, Upton 931, Martin 884 and Andrews 723 lead. A loss is on the workbooks where an operator reported one, and a county with none has no H-8 report since 2009, which the line says. 3,819 reports are placed at their own GPS and 9,818 at the centre of their lease's well bores; 1,042 lie only in their county. Closes the H-8 losses line (h8spills.py)",
+   "next": null,
+   "rendered_by": [
+    "h8spills.py",
+    "oilfieldlens.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "h8_loss_reports_reaching_water",
+   "label": "of those, reports the operator marked as reaching water",
+   "store": "h8_spills.json.gz",
+   "counties": 103,
+   "records": 292,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "292 of them the operator marked as reaching water, in 103 counties; Stephens 16, Wichita 15 and Panola 14 lead. The operator's mark on its own report, not a finding of contamination; a county with none has no report so marked",
+   "next": null,
+   "rendered_by": [
+    "h8spills.py",
+    "oilfieldlens.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "salinity_trend_wells",
+   "label": "GWDB wells and springs sampled for chloride or dissolved solids on dates at least three years apart",
+   "store": "salinity_trends.json",
+   "counties": 254,
+   "records": 15550,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "15,550 GWDB wells and springs sampled for chloride or dissolved solids on dates at least three years apart (15,544 for chloride, 14,311 for dissolved solids), in all 254 counties; Harris 371, El Paso 370 and Bexar 308 lead. A well carries a trend only with two dated results years apart, so most of the GWDB's wells hold none. Closes the salinity line (salinitytrends.py)",
+   "next": null,
+   "rendered_by": [
+    "oilfieldlens.py",
+    "salinitytrends.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "DERIVED"
+  },
+  {
+   "key": "salinity_trend_rising",
+   "label": "of those, wells or springs whose latest chloride or dissolved-solids result is at least half again the first and 100 mg/L above it, neither a reporting limit",
+   "store": "salinity_trends.json",
+   "counties": 219,
+   "records": 1480,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "1,480 of them rising (the latest chloride or dissolved-solids result at least half again the first and 100 mg/L above it, neither a reporting limit), in 219 counties; El Paso 105, Ward 38, Winkler 36, Haskell 32 and Travis 32 lead. The count is the finding: a county with none has no well TWDB sampled years apart whose salinity rose that much, which is not a county without saltier water; and a rise is not a cause",
+   "next": null,
+   "rendered_by": [
+    "oilfieldlens.py",
+    "salinitytrends.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "DERIVED"
   },
   {
    "key": "district_oilfield_rules_read",
@@ -3821,6 +3901,13 @@
    "state": "COMPLETE",
    "gap": null,
    "why": "The 16 groundwater management areas. Joint planning, desired future conditions and modeled available groundwater are all organised by this unit.",
+   "next": null
+  },
+  {
+   "layer": "haynesville_aus",
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "USGS's six assessment units for the Haynesville Formation (2024), four of them reaching Texas: the outlines of formations it assessed for undiscovered oil and gas, two continuous (the Sabine Uplift, 60 percent of it in Texas, and the North Louisiana Salt Basin) and four conventional, the Western Shelf and Western Slope carbonates lying deep under much of East, Central and South Texas. A point outside them has nothing to record; the oilfield lens's basin label names them where no Permian or Eagle Ford unit holds the centroid, and the unit_water line reads the Sabine Uplift unit's outline for USGS's water and proppant estimate.",
    "next": null
   },
   {

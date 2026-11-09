@@ -25791,7 +25791,7 @@ check(_ovdisk <= (_ovw | _ovn) and not (_ovw & _ovn),
       f"every one of the {len(_ovdisk)} overlays on THIS machine is classified water or not-water, exactly once")
 check(_gj["meta"]["declared_but_not_on_disk"]["overlays"] == [],
       "  and the committed inventory classifies no overlay that is not there (zoning, districts and "
-      "protected_areas are gitignored, so a checkout legitimately has 30 of the 33)")
+      "protected_areas are gitignored, so a checkout legitimately lacks those three)")
 check({"aquifers", "gcd", "gma", "pgma", "edwards_zones"} <= _ovw,
       "  the aquifer, district and management-area layers are among the water ones")
 check({"zoning", "school_districts", "military"} <= _ovn,
@@ -33292,6 +33292,88 @@ if _stm11:
     _sl11 = _st11.clause(32.129, -101.79)
     check(_sl11 and "rising" in _sl11 and "not a cause" in _sl11,
           f"  at Stanton the salinity line names the nearest rising well and what a rise is not: {(_sl11 or '')[:200]}")
+release_stores()
+
+# ---------------------------------------------------------------- USGS's water and proppant by assessment unit (2026-11-09)
+print("unit_water: USGS's water and proppant assessments, the Haynesville units, the H-8 and salinity coverage rows")
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import build_usgs_water_proppant as _bwp12                                 # noqa: E402
+import build_permian_aus as _bpa12                                         # noqa: E402
+import unitwater as _uw12                                                  # noqa: E402
+import oilfieldlens as _ol12                                               # noqa: E402
+check(_bwp12._key("Submarine Plateau - Karnes Trough Continuous Oil") == _bwp12._key("Submarine Plateau-Karnes Trough Continuous Oil")
+      and _bwp12._num("1,750") == 1750 and _bwp12._num("12.6") == 12.6,
+      "  a unit's name matches across the overlay's spacing and the fact sheet's, and a table's figures read with their commas")
+check(_bpa12._file_url({"url": "https://sciencebase.usgs.gov/manager/item/x/file/y", "publishedS3Uri": "https://b.s3.amazonaws.com/x/a.shp"})
+      == "https://b.s3.amazonaws.com/x/a.shp" and _bpa12._file_url({"url": "https://www.sciencebase.gov/catalog/file/get/x?f=1"})
+      == "https://www.sciencebase.gov/catalog/file/get/x?f=1",
+      "  a ScienceBase file is read from the item's public S3 copy where it lists one (its manager page answers HTML), else its url")
+_t12 = ("Table 2. results\n                Water for drilling (Mgal)\n"
+        "Eagle Ford Marl Continuous Oil      Oil   7,702   10,223   13,431   10,341\n"
+        "Submarine Plateau-Karnes Trough Continuous Oil   Oil   116   267   441   271\n"
+        "Submarine Plateau-Karnes Trough Continuous Gas   Gas   615   815   1,050   822\n"
+        "Eagle Ford Marl Continuous Gas      Gas   2,870   4,325   6,084   4,381\n"
+        "Estimated total requirement/production      15,999\nTable 3. wells\n")
+try:
+    _bwp12.eagle_ford("Table 1. inputs\n" + _t12)
+    _r12 = None
+except SystemExit as _e12:
+    _r12 = str(_e12)
+check(_r12 is not None and ("add to" in _r12 or "not read" in _r12),
+      f"  the Eagle Ford reader writes nothing when a table's unit means do not add to its total, or a quantity is unread: {(_r12 or '')[:120]}")
+_wpd12 = json.load(open(os.path.join(_REPO, "data", "water", "usgs_water_proppant.json"), encoding="utf-8"))
+_wpu12 = _wpd12["units"]
+_ef12 = [u for u in _wpu12.values() if u["group"] == "Eagle Ford Group"]
+check(sorted(_wpu12) == ["50490161", "50490173", "50490174", "50490175", "50490176"]
+      and all(u[q][0] <= u[q][1] <= u[q][2] and u[q][3] > 0 for u in _wpu12.values()
+              for q in ("water_drilling_mgal", "water_frac_mgal", "proppant_kton", "formation_water_mgal")),
+      "  five units, each quantity's F95 at most its F50 at most its F5, and a mean")
+check(abs(sum(u["water_frac_mgal"][3] for u in _ef12) - 671750) <= 4 and abs(sum(u["water_drilling_mgal"][3] for u in _ef12) - 15815) <= 4
+      and abs(sum(u["proppant_kton"][3] for u in _ef12) - 419851) <= 4 and abs(sum(u["formation_water_mgal"][3] for u in _ef12) - 176817) <= 4,
+      "  the Eagle Ford's four unit means add to Fact Sheet 2020-3037's totals (671,750 and 15,815 Mgal of water, 419,851 thousand "
+      "tons of proppant, 176,817 Mgal of formation water)")
+check(_wpu12["50490161"]["water_frac_mgal"] == [83522, 265100, 456493, 267059] and 0.55 < _wpu12["50490161"]["texas_share"] < 0.65
+      and all(u["texas_share"] > 0.99 for u in _ef12) and "Permian" in _wpd12["meta"]["not_assessed"],
+      "  the Haynesville Sabine Uplift unit's fracturing water as its fact sheet's table 2 gives it, 60 percent of the unit in "
+      "Texas; the Eagle Ford's wholly in Texas; and the store says USGS assessed no Permian unit")
+_gt12 = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))["parcels"]
+_tl12 = _gt12["mcmullen_tilden"]["record"]
+_uwt12 = _uw12.clause(_tl12["location.lat"], _tl12["location.lon"])
+check(_uwt12 and "the Eagle Ford Marl Continuous Oil unit" in _uwt12 and "439 billion gallons of water for hydraulic fracturing" in _uwt12
+      and "about 1.35 million acre-feet" in _uwt12 and "not this parcel's water" in _uwt12,
+      f"  at Tilden the line gives the Eagle Ford Marl oil unit's estimate and what it is not: {(_uwt12 or '')[:200]}")
+_uwp12 = _uw12.clause(32.16, -94.34)
+check(_uwp12 and "Haynesville Sabine Uplift Continuous Gas unit" in _uwp12 and "60% of the unit's area lies in Texas" in _uwp12
+      and "about one treatment a well" in _uwp12,
+      f"  in Panola County the Sabine Uplift unit's, said to be the whole unit's, 60 percent of it in Texas: {(_uwp12 or '')[:200]}")
+_ko12 = _gt12["kendall_hill_country"]["record"]
+_ro12 = _gt12["reeves_orla"]["record"]
+check(_uw12.clause(_ko12["location.lat"], _ko12["location.lon"]) is None and _uw12.clause(_ro12["location.lat"], _ro12["location.lon"]) is None
+      and _uw12.clause(None, None) is None,
+      "  silent in the Hill Country and at Orla, in the Delaware Basin, where USGS has assessed no unit for water and proppant")
+_dem12 = next(pt for pt in _ol12.PARTS if pt[0] == "demand")
+_uwr12 = next((r for r in _dem12[3] if r[0] == "unit_water"), None)
+check(_uwr12 is not None and "none in the Permian Basin" in _uwr12[3] and "data/overlays/haynesville_aus.geojson" in _uwr12[2],
+      "  the lens's demand part carries the row, its silence naming the units USGS assessed and that it assessed none in the Permian")
+_bp12 = _ol12.basin_of({"location.lat": 32.16, "location.lon": -94.34})
+_bg12 = _ol12.basin_of({"location.lat": 29.50, "location.lon": -97.45})
+_bk12 = _ol12.basin_of(_ko12)
+check(_bp12 and _bp12["basin"] == "Haynesville" and "Haynesville Sabine Uplift Continuous Gas unit" in _bp12["label"]
+      and _bg12 and _bg12["basin"] == "Eagle Ford" and _bk12 and "the Haynesville Formation (2024)" in _bk12["label"],
+      "  the basin label reaches the Haynesville's units; a point in both an Eagle Ford and a Haynesville unit is said as the Eagle "
+      "Ford's, and the label outside every unit names the Haynesville release too")
+_cov12 = json.load(open(os.path.join(_REPO, "data", "water", "county_coverage.json"), encoding="utf-8"))
+_ck12 = {d["key"] for d in _cov12["meta"]["datasets"]}
+_h8n12 = len(json.load(__import__("gzip").open(os.path.join(_REPO, "data", "water", "h8_spills.json.gz"), "rt", encoding="utf-8"))["reports"])
+_h8c12 = sum(v.get("h8_loss_reports", 0) for v in _cov12["counties"].values())
+check({"h8_loss_reports", "h8_loss_reports_reaching_water", "salinity_trend_wells", "salinity_trend_rising"} <= _ck12
+      and _h8c12 == _h8n12,
+      f"  the coverage matrix counts the H-8 reports by the county each names, every one of the store's {_h8n12:,}, and the "
+      f"wells sampled for salinity years apart ({_h8c12:,} reports counted)")
+_gy12 = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "gaps.yaml"), encoding="utf-8"))
+check(all(k in _gy12["datasets"] for k in ("h8_loss_reports", "salinity_trend_wells", "salinity_trend_rising"))
+      and _gy12["datasets"]["salinity_trend_rising"]["state"] == "MEASURE" and "haynesville_aus" in _gy12["overlays"]["water"],
+      "  and the gap inventory says what each new row's absent counties mean, a rise being a finding, not coverage")
 release_stores()
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

@@ -1,0 +1,507 @@
+{
+ "meta": {
+  "version": "usgs-water-proppant-1",
+  "built": "2026-11-09",
+  "retrieved": "2026-11-09",
+  "published": "2026-01-09",
+  "published_note": "the newest of the documents: the Haynesville data release of 2026-01-09 (its fact sheet is dated January 2026); the Eagle Ford fact sheet is version 1.1 of March 2022",
+  "documents": [
+   {
+    "name": "fs20203037.pdf",
+    "url": "https://pubs.usgs.gov/fs/2020/3037/fs20203037.pdf",
+    "citation": "Gianoutsos, N.J., Haines, S.S., Varela, B.A., and others, 2020, Assessment of water and proppant quantities associated with petroleum production from the Eagle Ford Group, Gulf Coast, Texas, 2019 (ver. 1.1, March 2022): U.S. Geological Survey Fact Sheet 2020-3037, https://doi.org/10.3133/fs20203037",
+    "bytes": 1385614,
+    "sha256": "c14ac9c6864160c6e7a4252cdf009eaafb4984dedbd8056a84ab7b7d7e3679c7"
+   },
+   {
+    "name": "fs20253053.pdf",
+    "url": "https://pubs.usgs.gov/fs/2025/3053/fs20253053.pdf",
+    "citation": "Gardner, R., Flaum, J.A., Haines, S.S., and others, 2026, Assessment of water and proppant quantities associated with hydrocarbon production from the Haynesville Formation within the onshore United States and State waters of the Gulf Coast Basin, 2024: U.S. Geological Survey Fact Sheet 2025-3053, https://doi.org/10.3133/fs20253053",
+    "bytes": 2751556,
+    "sha256": "1b145c109e64449863e3d762e25296bf28f9ccfa17b115cf9ae45278e0810dec"
+   },
+   {
+    "name": "Tbl_Results_Haynesville_Water_Proppant_Sabine_Continuous.csv",
+    "url": "https://www.sciencebase.gov/catalog/item/693ae3b4d4be0227fbb5809e",
+    "citation": "Gardner, R., 2026, USGS National and Global Oil and Gas Assessment Project-Gulf Coast Mesozoic Province, Haynesville Formation Water and Proppant Assessment: Assessment Input Tables and Fact Sheet Data Tables: U.S. Geological Survey data release, https://doi.org/10.5066/P1UCE8FT",
+    "bytes": 1634,
+    "sha256": "1486c7908b8bf0e8b94d83a4537dd8d793e08d049957351a3d62d186321bf6d5"
+   },
+   {
+    "name": "Tbl_Input_Haynesville_Water_Proppant_Sabine_Continuous.csv",
+    "url": "https://www.sciencebase.gov/catalog/item/693ae3b4d4be0227fbb5809e",
+    "citation": "Gardner, R., 2026, USGS National and Global Oil and Gas Assessment Project-Gulf Coast Mesozoic Province, Haynesville Formation Water and Proppant Assessment: Assessment Input Tables and Fact Sheet Data Tables: U.S. Geological Survey data release, https://doi.org/10.5066/P1UCE8FT",
+    "bytes": 1339,
+    "sha256": "cedbafb25f4edf097da61807237e0fd3e15dc102b54a19f0b8eb8ea396e16276"
+   }
+  ],
+  "quantities": "each a list [F95, F50, F5, mean]: F95 a 95 percent chance of at least that amount, F5 a 5 percent chance; water in million gallons (Mgal), proppant in thousands of tons",
+  "not_assessed": "USGS has assessed no Permian Basin unit for water and proppant; its Permian fact sheet (2021-3053, https://pubs.usgs.gov/fs/2021/3053/fs20213053.pdf) estimates the water used to develop the basin's continuous oil and gas each year from 2010 to 2019 instead. Nor the Eagle Ford's three Cenomanian-Turonian units, where USGS found drilling too sparse to show a pattern",
+  "is_not": "USGS's estimate for developing all of a unit's undiscovered, technically recoverable oil and gas, at a rate and over years it does not forecast: not a parcel's water, a demand anyone has filed, a permit or a water right"
+ },
+ "units": {
+  "50490161": {
+   "name": "Haynesville Sabine Uplift Continuous Gas",
+   "kind": "gas",
+   "group": "Haynesville Formation",
+   "overlay": "overlays/haynesville_aus.geojson",
+   "petroleum_assessment": 2024,
+   "water_assessment": 2024,
+   "document": "Fact Sheet 2025-3053",
+   "water_drilling_mgal": [
+    552,
+    1750,
+    2999,
+    1761
+   ],
+   "water_frac_mgal": [
+    83522,
+    265100,
+    456493,
+    267059
+   ],
+   "proppant_kton": [
+    43576,
+    138744,
+    241474,
+    140208
+   ],
+   "formation_water_mgal": [
+    14926,
+    48400,
+    92014,
+    50282
+   ],
+   "flowback": "insufficient data to determine (USGS)",
+   "inputs": {
+    "unsuccessful_wells_pct": {
+     "min": 0.1,
+     "mode": 1.5,
+     "max": 3,
+     "mean": 1.2
+    },
+    "drill_water_per_well_mgal": {
+     "min": 0.155,
+     "mode": 0.165,
+     "max": 0.175,
+     "mean": 0.165
+    },
+    "frac_water_per_treatment_mgal": {
+     "min": 20,
+     "mode": 25,
+     "max": 30,
+     "mean": 25
+    },
+    "treatments_per_well": {
+     "min": 1,
+     "mode": 1,
+     "max": 1.01,
+     "mean": 1.003
+    },
+    "proppant_lb_per_gal": {
+     "min": 0.9,
+     "mode": 1.05,
+     "max": 1.2,
+     "mean": 1.05
+    },
+    "produced_water_ratio": {
+     "min": 0.8,
+     "mode": 1.2,
+     "max": 2,
+     "mean": 1.33
+    },
+    "produced_water_ratio_unit": "gal water per mcf gas"
+   },
+   "wells_drilled": {
+    "2019": 413,
+    "2020": 360,
+    "2021": 486,
+    "2022": 684,
+    "2023": 503
+   },
+   "budget": {
+    "produced_water_mgal_per_year": 9817,
+    "produced_water_years": "2019-2023",
+    "surface_water_withdrawal_mgal": 296526,
+    "groundwater_withdrawal_mgal": 33143,
+    "use_mgal": {
+     "agriculture": 13502,
+     "industrial": 28875,
+     "municipal": 37617,
+     "thermoelectric": 249675
+    },
+    "withdrawal_year": 2015,
+    "note": "the data release names its use columns 2025; the fact sheet's table 5 gives withdrawals and use as 2015 annual totals from Dieter and others (2018), USGS's 2015 compilation"
+   },
+   "per_resource": {
+    "undiscovered_mean": 37643,
+    "unit": "bcfg",
+    "water_mgal_per": 7.14,
+    "proppant_kton_per": 3.72,
+    "formation_water_mgal_per": 1.34
+   },
+   "area_km2": 23686,
+   "texas_share": 0.602
+  },
+  "50490173": {
+   "name": "Eagle Ford Marl Continuous Oil",
+   "kind": "oil",
+   "group": "Eagle Ford Group",
+   "overlay": "overlays/eagleford_aus.geojson",
+   "petroleum_assessment": 2018,
+   "water_assessment": 2019,
+   "document": "Fact Sheet 2020-3037",
+   "water_drilling_mgal": [
+    7702,
+    10223,
+    13431,
+    10341
+   ],
+   "water_frac_mgal": [
+    336183,
+    433166,
+    562896,
+    439320
+   ],
+   "proppant_kton": [
+    208984,
+    270412,
+    353906,
+    274580
+   ],
+   "formation_water_mgal": [
+    71838,
+    124057,
+    206891,
+    129629
+   ],
+   "flowback": "insufficient data to determine (USGS)",
+   "inputs": {
+    "drill_water_per_well_mgal": {
+     "min": 0.2,
+     "mode": 0.3,
+     "max": 0.4,
+     "mean": 0.3
+    },
+    "frac_water_per_well_mgal": {
+     "min": 10.0,
+     "mode": 12.0,
+     "max": 16.0,
+     "mean": 12.6
+    },
+    "proppant_lb_per_gal": {
+     "min": 1.15,
+     "mode": 1.25,
+     "max": 1.35,
+     "mean": 1.25
+    },
+    "produced_water_ratio": {
+     "min": 0.3,
+     "mode": 0.6,
+     "max": 0.9,
+     "mean": 0.6
+    },
+    "produced_water_ratio_unit": "bbl water per bbl oil"
+   },
+   "wells_drilled": {
+    "2013": 2860,
+    "2014": 3145,
+    "2015": 1998,
+    "2016": 1090,
+    "2017": 1038
+   },
+   "budget": {
+    "produced_water_mgal_per_year": 10046,
+    "produced_water_years": "2013-2017",
+    "surface_water_withdrawal_mgal": 15262,
+    "groundwater_withdrawal_mgal": 63850,
+    "use_mgal": {
+     "agriculture": 44527,
+     "industrial": 15853,
+     "municipal": 16978,
+     "thermoelectric": 1753
+    },
+    "withdrawal_year": 2015
+   },
+   "per_resource": {
+    "undiscovered_mean": 5129,
+    "unit": "mmbo",
+    "water_mgal_per": 87.7,
+    "proppant_kton_per": 53.5,
+    "formation_water_mgal_per": 25.27
+   },
+   "area_km2": 22728,
+   "texas_share": 1.0
+  },
+  "50490174": {
+   "name": "Eagle Ford Marl Continuous Gas",
+   "kind": "gas",
+   "group": "Eagle Ford Group",
+   "overlay": "overlays/eagleford_aus.geojson",
+   "petroleum_assessment": 2018,
+   "water_assessment": 2019,
+   "document": "Fact Sheet 2020-3037",
+   "water_drilling_mgal": [
+    2870,
+    4325,
+    6084,
+    4381
+   ],
+   "water_frac_mgal": [
+    123990,
+    184168,
+    254640,
+    186035
+   ],
+   "proppant_kton": [
+    77089,
+    114906,
+    159960,
+    116274
+   ],
+   "formation_water_mgal": [
+    18346,
+    35304,
+    62090,
+    37084
+   ],
+   "flowback": "insufficient data to determine (USGS)",
+   "inputs": {
+    "drill_water_per_well_mgal": {
+     "min": 0.2,
+     "mode": 0.3,
+     "max": 0.4,
+     "mean": 0.3
+    },
+    "frac_water_per_well_mgal": {
+     "min": 10.0,
+     "mode": 12.0,
+     "max": 16.0,
+     "mean": 12.6
+    },
+    "proppant_lb_per_gal": {
+     "min": 1.15,
+     "mode": 1.25,
+     "max": 1.35,
+     "mean": 1.25
+    },
+    "produced_water_ratio": {
+     "min": 0.42,
+     "mode": 1.05,
+     "max": 1.68,
+     "mean": 1.05
+    },
+    "produced_water_ratio_unit": "gal water per mcf gas"
+   },
+   "wells_drilled": {
+    "2013": 179,
+    "2014": 191,
+    "2015": 120,
+    "2016": 105,
+    "2017": 132
+   },
+   "budget": {
+    "produced_water_mgal_per_year": 1704,
+    "produced_water_years": "2013-2017",
+    "surface_water_withdrawal_mgal": 18458,
+    "groundwater_withdrawal_mgal": 11184,
+    "use_mgal": {
+     "agriculture": 10409,
+     "industrial": 5401,
+     "municipal": 9502,
+     "thermoelectric": 4330
+    },
+    "withdrawal_year": 2015
+   },
+   "per_resource": {
+    "undiscovered_mean": 35304,
+    "unit": "bcfg",
+    "water_mgal_per": 5.39,
+    "proppant_kton_per": 3.3,
+    "formation_water_mgal_per": 1.05
+   },
+   "area_km2": 11406,
+   "texas_share": 1.0
+  },
+  "50490175": {
+   "name": "Submarine Plateau-Karnes Trough Continuous Oil",
+   "kind": "oil",
+   "group": "Eagle Ford Group",
+   "overlay": "overlays/eagleford_aus.geojson",
+   "petroleum_assessment": 2018,
+   "water_assessment": 2019,
+   "document": "Fact Sheet 2020-3037",
+   "water_drilling_mgal": [
+    116,
+    267,
+    441,
+    271
+   ],
+   "water_frac_mgal": [
+    4984,
+    11368,
+    18561,
+    11512
+   ],
+   "proppant_kton": [
+    3108,
+    7094,
+    11640,
+    7195
+   ],
+   "formation_water_mgal": [
+    646,
+    1530,
+    2812,
+    1605
+   ],
+   "flowback": "insufficient data to determine (USGS)",
+   "inputs": {
+    "drill_water_per_well_mgal": {
+     "min": 0.2,
+     "mode": 0.3,
+     "max": 0.4,
+     "mean": 0.3
+    },
+    "frac_water_per_well_mgal": {
+     "min": 10.0,
+     "mode": 12.0,
+     "max": 16.0,
+     "mean": 12.6
+    },
+    "proppant_lb_per_gal": {
+     "min": 1.15,
+     "mode": 1.25,
+     "max": 1.35,
+     "mean": 1.25
+    },
+    "produced_water_ratio": {
+     "min": 0.13,
+     "mode": 0.2,
+     "max": 0.3,
+     "mean": 0.21
+    },
+    "produced_water_ratio_unit": "bbl water per bbl oil"
+   },
+   "wells_drilled": {
+    "2013": 523,
+    "2014": 704,
+    "2015": 660,
+    "2016": 227,
+    "2017": 236
+   },
+   "budget": {
+    "produced_water_mgal_per_year": 1160,
+    "produced_water_years": "2013-2017",
+    "surface_water_withdrawal_mgal": 395,
+    "groundwater_withdrawal_mgal": 3314,
+    "use_mgal": {
+     "agriculture": 447,
+     "industrial": 2532,
+     "municipal": 723,
+     "thermoelectric": 7
+    },
+    "withdrawal_year": 2015
+   },
+   "per_resource": {
+    "undiscovered_mean": 182,
+    "unit": "mmbo",
+    "water_mgal_per": 64.7,
+    "proppant_kton_per": 39.5,
+    "formation_water_mgal_per": 8.82
+   },
+   "area_km2": 1999,
+   "texas_share": 1.0
+  },
+  "50490176": {
+   "name": "Submarine Plateau-Karnes Trough Continuous Gas",
+   "kind": "gas",
+   "group": "Eagle Ford Group",
+   "overlay": "overlays/eagleford_aus.geojson",
+   "petroleum_assessment": 2018,
+   "water_assessment": 2019,
+   "document": "Fact Sheet 2020-3037",
+   "water_drilling_mgal": [
+    615,
+    815,
+    1050,
+    822
+   ],
+   "water_frac_mgal": [
+    26999,
+    34570,
+    43764,
+    34883
+   ],
+   "proppant_kton": [
+    16777,
+    21601,
+    27499,
+    21802
+   ],
+   "formation_water_mgal": [
+    5428,
+    8276,
+    12351,
+    8499
+   ],
+   "flowback": "insufficient data to determine (USGS)",
+   "inputs": {
+    "drill_water_per_well_mgal": {
+     "min": 0.2,
+     "mode": 0.3,
+     "max": 0.4,
+     "mean": 0.3
+    },
+    "frac_water_per_well_mgal": {
+     "min": 10.0,
+     "mode": 12.0,
+     "max": 16.0,
+     "mean": 12.6
+    },
+    "proppant_lb_per_gal": {
+     "min": 1.15,
+     "mode": 1.25,
+     "max": 1.35,
+     "mean": 1.25
+    },
+    "produced_water_ratio": {
+     "min": 0.63,
+     "mode": 1.05,
+     "max": 1.47,
+     "mean": 1.05
+    },
+    "produced_water_ratio_unit": "gal water per mcf gas"
+   },
+   "wells_drilled": {
+    "2013": 75,
+    "2014": 24,
+    "2015": 46,
+    "2016": 10,
+    "2017": 8
+   },
+   "budget": {
+    "produced_water_mgal_per_year": 264,
+    "produced_water_years": "2013-2017",
+    "surface_water_withdrawal_mgal": 244,
+    "groundwater_withdrawal_mgal": 2674,
+    "use_mgal": {
+     "agriculture": 350,
+     "industrial": 2087,
+     "municipal": 481,
+     "thermoelectric": 0
+    },
+    "withdrawal_year": 2015
+   },
+   "per_resource": {
+    "undiscovered_mean": 8100,
+    "unit": "bcfg",
+    "water_mgal_per": 4.41,
+    "proppant_kton_per": 2.7,
+    "formation_water_mgal_per": 1.05
+   },
+   "area_km2": 1755,
+   "texas_share": 1.0
+  }
+ }
+}

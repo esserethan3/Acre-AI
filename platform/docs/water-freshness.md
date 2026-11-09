@@ -10,7 +10,7 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 184 declarations naming 205 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 186 declarations naming 208 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
@@ -18,7 +18,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 13 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
 | FRESH | 148 | rechecked inside its interval |
-| ONE_OFF | 12 | a closed archive; never stale, only superseded |
+| ONE_OFF | 14 | a closed archive; never stale, only superseded |
 | DERIVED | 5 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
 
@@ -94,7 +94,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 53 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 54 | 180 |
 | `gam_properties.json` | FRESH | these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer | observed | — | 2026-09-17 | 53 | 365 |
-| `gaps.json` | FRESH | derived | derived | — | 2026-11-08 | 1 | 180 |
+| `gaps.json` | FRESH | derived | derived | — | 2026-11-09 | 0 | 180 |
 | `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-02 | 7 | 7 |
 | `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-02 | 7 | 7 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-10-31 | 9 | 180 |
@@ -199,13 +199,15 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `flood_plan_projects.json` | ONE_OFF | — | source states | — | 2026-11-05 | 4 | — |
 | `mag/mag.meta.json` | ONE_OFF | — | source states | — | 2026-09-15 | 55 | — |
 | `overlays/eagleford_aus.meta.json` | ONE_OFF | — | source states | — | 2026-10-31 | 9 | — |
+| `overlays/haynesville_aus.meta.json` | ONE_OFF | — | source states | — | 2026-11-09 | 0 | — |
 | `overlays/permian_aus.meta.json` | ONE_OFF | — | source states | — | 2026-10-31 | 9 | — |
 | `swp_2022.json` | ONE_OFF | — | source states | — | 2026-09-16 | 54 | — |
 | `ucmr.json` | ONE_OFF | — | source states | — | 2026-09-16 | 54 | — |
 | `usgs_statistics_periods.json` | ONE_OFF | — | observed | — | 2026-11-01 | 8 | — |
+| `usgs_water_proppant.json` | ONE_OFF | — | source states | 2026-01-09 | 2026-11-09 | 0 | — |
 | `usgs_waterservices_p90.json` | ONE_OFF | — | observed | — | — | — | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 54 | — |
-| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-08 | 1 | — |
+| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-09 | 0 | — |
 | `oil/design_read.json` | DERIVED | — | not a source — rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed | — | 2026-11-09 | 0 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 40 | — |
 | `salinity_trends.json` | DERIVED | — | not a source — rebuild it whenever data/gwdb/ is refreshed; it reads nothing else and fetches nothing | — | 2026-11-09 | 0 | — |
@@ -219,16 +221,18 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `flood_plan_projects.json` — TWDB's compiled list from the second planning cycle's regional flood plans (the plans run in five-year cycles)
 - `mag/mag.meta.json` — the next round of joint planning, which adopts new desired future conditions and produces new MAG runs under new GAM run numbers; the 2021 cycle's figures do not change retrospectively
 - `overlays/eagleford_aus.meta.json` — a new USGS assessment of the Eagle Ford Group, published as a new data release; an assessment's units do not change once released
+- `overlays/haynesville_aus.meta.json` — a new USGS assessment of the Haynesville Formation, published as a new data release; an assessment's units do not change once released
 - `overlays/permian_aus.meta.json` — a new USGS assessment of the Permian Basin Province's continuous resources, published as a new data release; an assessment's units do not change once released
 - `swp_2022.json` — already superseded as the current plan by the 2027 cycle; kept because the two cycles are not interchangeable
 - `ucmr.json` — UCMR 6, when EPA publishes its occurrence data; a closed cycle's archive is not revised
 - `usgs_statistics_periods.json` — the Water Data Statistics API publishing each site's statistics period; until then the service's last periods stand
+- `usgs_water_proppant.json` — a new USGS water and proppant assessment of one of these units, or of another unit reaching Texas (it has assessed none in the Permian Basin); an assessment's figures do not change once published, and the Eagle Ford sheet's version 1.1 of March 2022 is the one read
 - `usgs_waterservices_p90.json` — the computed 90th at those two gauges, once a rebuild of usgs_doy_stats.json.gz matches WaterServices there, or once WaterServices retires in 2027
 - `water_plan.json` — the 2027 cycle's statewide tables
 
 ## Cadences still to establish
 
-14 of 184. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+14 of 186. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `dfc_district_tracking.json` — a district's own tracking of its desired future condition — Headwaters GCD's 'DFC and MAG Tracking Report' (one page, 2008 thru 2025: the DFC figures it applies to its Middle and Lower Trinity monitor wells, their yearly averages and drawdown from 2008, the MAG it applies and its permitted-plus-exempt demand), linked from its Water Data page (hgcd.org/water-data); North Plains GCD's Annual Management Plan Progress Reports (2014–2024, linked from its Annual Report page at northplainsgcd.org, the 2023 and 2024 editions from Google Drive links there — county by county, the average depth to water and average well decline in its select monitor wells under the labels printed, the five- and ten-year average declines, the estimated saturated thickness and the year's production against the 2020 MAG with the District's own percentage, from the 2017, 2018, 2019, 2021, 2022 and 2023 editions whose text layers print the tables); Clearwater UWCD's Trinity Aquifer Status Report (the one-page appendix of its FY annual reports, FY2015 and FY2018–FY2025 in the text layer — the DFC it applies by Trinity layer, its trend estimate, the MAG, permit totals, production and what it counts as available, with an Edwards spring-flow block in the January 2026 edition); Wintergarden GCD's drawdown tables (its 2024 and 2025 annual reports — its monitor wells' depths year over year and since the end of 2012 against the 49-foot Carrizo-Wilcox DFC); Panhandle GCD's 2025 District Hydrogeologic Report (linked from its Scientific Publications & Reports page at pgcd.us — county by county and aquifer by aquifer, the MAG it applies for each decade 2020–2080 (attributed by it to Anaya 2023, TWDB's GAM Run 21-007 MAG report), its Ogallala and Dockum production 2020–2024, its estimated 2025 Ogallala saturated thickness, and District-wide the average water-level change by aquifer 2021–2025, with its own statements of its 50/50 and Dockum DFCs)
@@ -430,10 +434,12 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `flood_plan_projects.json` | `python3 platform/bulk/build_flood_plan_projects.py` |
 | `mag/mag.meta.json` | `python3 platform/bulk/build_mag.py` |
 | `overlays/eagleford_aus.meta.json` | `python3 platform/bulk/build_eagleford_aus.py` |
+| `overlays/haynesville_aus.meta.json` | `python3 platform/bulk/build_haynesville_aus.py` |
 | `overlays/permian_aus.meta.json` | `python3 platform/bulk/build_permian_aus.py` |
 | `swp_2022.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2022` |
 | `ucmr.json` | `python3 platform/bulk/build_ucmr.py` |
 | `usgs_statistics_periods.json` | `python3 platform/bulk/build_usgs_statistics_periods.py` |
+| `usgs_water_proppant.json` | `python3 platform/bulk/build_usgs_water_proppant.py --fetch` |
 | `usgs_waterservices_p90.json` | `python3 platform/qa/usgs_p90_compare.py OUT.json --keep data/water/usgs_waterservices_p90.json` |
 | `water_plan.json` | `python3 platform/bulk/build_water_plan.py` |
 | `county_coverage.json` | `python3 platform/bulk/build_water_county_coverage.py` |

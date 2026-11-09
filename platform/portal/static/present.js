@@ -43,7 +43,7 @@
   // the oilfield lens (oilfieldlens.py): supply, demand and disposal, each fact the row's own sentence with its reach and
   // the date its stores were read; an absence is said, and what is not held yet is named. No tier, score or promise.
   const LENS_ROW = {oilfield_supply_wells: 'Oilfield supply wells', brackish_band: 'Brackish band (1,000–9,999 mg/L)', groundwater_district: 'Groundwater district',
-    frac_activity: 'Frac jobs (FracFocus)', drilling_permits: 'Drilling permits and spuds (RRC)', oilfield_demand: 'Oilfield demand (TWDB mining water)', disposal_wells: 'Disposal wells',
+    frac_activity: 'Frac jobs (FracFocus)', drilling_permits: 'Drilling permits and spuds (RRC)', oilfield_demand: 'Oilfield demand (TWDB mining water)', unit_water: 'Water and proppant to develop the unit (USGS)', disposal_wells: 'Disposal wells',
     daily_injection: 'Daily injection (TexNet)',
     swd_screen: 'Disposal-site screen (RRC Permian)', seismic_response_area: 'Seismic response area (RRC)', seismicity: 'Earthquakes',
     oil_gas_wellbores: 'Oil and gas wellbores (RRC)', orphan_wells: 'Orphan wells (RRC list)', oilfield_violations: 'Inspection violations at wells (RRC)', h8_spills: 'H-8 loss reports (RRC)', usable_water_bound: 'Usable-water bound (RRC casing)', produced_water_chemistry: 'Produced-water chemistry (USGS)', produced_water_tests: 'Produced water on test (RRC W-10/G-10)',

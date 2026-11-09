@@ -2623,6 +2623,9 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   started by 18:50. `water_freshness.py --check --as-of 2026-11-16` finds drought and the reservoirs STALE on the record
   as committed (retrieved 11-01): run 46's rebuild of them (11-06), in #43, goes into `main` with Tuesday's batch,
   which leaves them due, not STALE, on 11-16, and Friday's 13:07 conditions slot (11-13) refreshes them again.
+  After #88 merged (19:11 UTC) the 9th's twdb slot still had no run, so it was dispatched on `main` as run 52 (id
+  42681184134), 19:12 to 19:25 on `d6cea00c`, through the verified session; it passed and opened #89, whose seven
+  `oilfield_demand` rows, one at each oilfield golden parcel, are stale until re-read by hand.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3755,6 +3758,19 @@ record cites by hash is on `main`.
   merge commit, `4031894f`, at 02:39 UTC, and the session's branch restarted from it. The push that merged it ran the
   full job on `main`, run 3321 (id 42439418991), which passed every suite and Pyright (02:39 to 02:56 UTC), its ETL
   suite in 7 minutes (02:40 to 02:47 UTC).
+- *2026-11-09, #88:* the pull request read RRC's own protection depths for 456,974 wells from the Full Wellbore file,
+  first on the usable-water line; supplied the intermediate certificate TWDB's report viewer leaves out, with
+  verification on; and took the check-in of 2026-11-09 into `main`, with #85's main result and #86's record: three
+  commits, `aa5daade`, `e520a8f3` and `c9cc1a72`. `checks.sh` ran five times before the pushes. On 11-08 the first run
+  was stopped by the session's two-hour limit for background work in its last section, after `levels` had failed there
+  on HTTP 503 from TWDB's `waterdatafortexas.org`; the second kept the twelve sources that had passed with the same
+  files, passed `levels`, and failed `twdb` in its first second, on the intermediate `www3.twdb.texas.gov` leaves out.
+  On 11-09 the run on the fix's first version (`2611f24f`, never pushed) failed in the twdb job 12½ minutes in, where
+  `build_water_use_sources.py` still opened a plain session; `e520a8f3` passed in full in 25 minutes and the check-in
+  commit in 13. Its smoke job, tests run 3323 (id 42680148029), passed every step from 19:06 to 19:10 UTC, the
+  golden check and Pyright among them. #88 merged with a merge commit, `d6cea00c`, at 19:11 UTC, and the
+  session's branch restarted from it. The push that merged it ran the full job on `main`, run 3324 (id 42681039986),
+  which passed every suite and Pyright (19:12 to 19:28 UTC), its ETL suite in 7 minutes (19:13 to 19:20 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

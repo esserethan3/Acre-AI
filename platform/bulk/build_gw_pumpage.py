@@ -38,6 +38,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storeio
+import tlsextra                                                      # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "gw_pumpage")
@@ -92,8 +93,7 @@ def _year_options(text: str) -> dict[int, str]:
 
 class Viewer:
     def __init__(self):
-        import requests
-        self.s = requests.Session()
+        self.s = tlsextra.session()          # TWDB's www3 server leaves its intermediate out (tlsextra.py); verification stays on
         self.s.headers["User-Agent"] = "acre-ai water research (python-requests)"
         w = self.s.get(BASE + REPORT, timeout=60)
         w.raise_for_status()

@@ -30323,9 +30323,11 @@ check(_scs(("1500", "13.375", "0", "10000"))[1] == "one string only"
       and _scs(("1500", "13.375", "0", "1500"), ("1600", "5.5", "0", "1500"))[1] == "at or below total depth"
       and _scs(("5200", "13.375", "0", "12000"), ("12000", "5.5", "0", "12000"))[1] == "deeper than 5,000 ft",
       "  and a record that cannot be read so is left out, by reason, never guessed")
-_scl = _slg.LINES["usable_water_bound"]({"location.lat": 31.42, "location.lon": -103.49})
+# The casing bound's own clause: where RRC's protection depths are held it follows them on the line (the block after this).
+_scl = _scg.clause(31.42, -103.49)
 _scy = _scg.summary(31.42, -103.49)
 check(bool(_scl) and _scl.startswith("usable-water bound from surface casing: ") and _scy["n"] >= 10
+      and _scl in (_slg.LINES["usable_water_bound"]({"location.lat": 31.42, "location.lon": -103.49}) or "")
       and f"about {_scy['median'] - 200:,}–{_scy['median']:,} ft for the median well" in _scl
       and "between shoe − 200 ft and the shoe" in _scl and "16 TAC §3.13(b)(1)(B)(i)" in _scl
       and "a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination" in _scl
@@ -30333,7 +30335,7 @@ check(bool(_scl) and _scl.startswith("usable-water bound from surface casing: ")
       and "the determination in force when its well was drilled" in _scl,
       f"in Reeves the line reads the {_scy['n']} wells within 2 mi: the median well's shoe brackets the protection depth "
       "within 200 ft, called a bound from the rule and not a determination")
-_scw = _slg.LINES["usable_water_bound"]({"location.lat": 32.13, "location.lon": -101.79})
+_scw = _scg.clause(32.13, -101.79)
 check(bool(_scw) and "spans more than the rule's 200 ft" in _scw and "where the shallowest stands" in _scw
       and "spans more" not in _scl,
       "  near Stanton, where the shoes fall in two groups, the line says they span more than 200 ft rather than "
@@ -30345,94 +30347,198 @@ check("usable_water_bound" in _pso.OILGAS_KEYS and _pso.clean_text(_scl) is None
       "  and leaves the developer presentation, by key and by sentence")
 
 # ---------------------------------------------------------------- protection depths from RRC's Full Wellbore file (round 3, §9)
-# build_protection_depths.py was written from the wba091 manual before the file could be downloaded here (RRC's download
-# server refuses this environment), so it is held to records built to the manual's layout: a root (01) with the API number at
-# positions 3-10, and segment 11 (WBFRESH) with its letter date at 6-13, field-rule code at 14 and interval at 15-22.
+# build_protection_depths.py was written from the wba091 manual on 2026-10-30 and first read the file on 2026-11-08, when RRC's
+# download server answered the cloud session: a root (01) with the API number at positions 3-10, and segment 11 (WBFRESH)
+# with its letter date at 6-13, field-rule code at 14 and interval at 15-22 — 22 bytes a record in the file, one a line.
 print("protection depths (Full Wellbore WBFRESH)")
 import gzip as _pdgz, tempfile as _pdtf                                    # noqa: E402
 import build_protection_depths as _bpd                                     # noqa: E402
 import protectiondepths as _pdr                                            # noqa: E402
-_pdd = _pdtf.mkdtemp()
+import urllib.error as _pdwue                                              # noqa: E402
+_pdwd = _pdtf.mkdtemp()
 
 
 def _wbrec(rid, body):
     return (rid + body).ljust(247)[:247]
 
 
-_pdrecs = [_wbrec("01", "38934347"), _wbrec("02", "SOME COMPLETION 9999"),
-           _wbrec("11", "001" + "19880304" + "N" + "0000" + "0400"), _wbrec("11", "002" + "19880304" + "N" + "0400" + "1150"),
-           _wbrec("01", "38900001"), _wbrec("11", "001" + "20140601" + "Y" + "0000" + "0900"),
-           _wbrec("11", "002" + "20140601" + "Y" + "00X0" + "0950"),
-           _wbrec("01", "38999999"), _wbrec("11", "001" + "00000000" + "N" + "0000" + "0500")]
-_pdfiles = {"fixed.dat": "".join(_pdrecs).encode("latin-1"), "lines.txt": ("\r\n".join(r.rstrip() for r in _pdrecs) + "\r\n").encode("latin-1"),
-            "ebcdic.dat": "".join(_pdrecs).encode("cp037")}
-for _n, _b in _pdfiles.items():
-    with open(os.path.join(_pdd, _n), "wb") as fh:
-        fh.write(_b)
-_pdcas, _pdwb = os.path.join(_pdd, "casing.json.gz"), os.path.join(_pdd, "wellbores.json.gz")
-with _pdgz.open(_pdcas, "wt", encoding="utf-8") as fh:
+_pdwrecs = [_wbrec("01", "38934347"), _wbrec("02", "SOME COMPLETION 9999"),
+            _wbrec("11", "001" + "19880304" + "N" + "0000" + "0400"), _wbrec("11", "002" + "19880304" + "N" + "0400" + "1150"),
+            _wbrec("11", "001" + "19880304" + "N" + "0000" + "0400"), _wbrec("11", "000" + "19880304" + "N" + "0000" + "0000"),
+            _wbrec("01", "38900001"), _wbrec("11", "001" + "20140601" + "Y" + "0000" + "0900"),
+            _wbrec("11", "002" + "20140601" + "Y" + "00X0" + "0950"),
+            _wbrec("01", "38999999"), _wbrec("11", "001" + "00000000" + "N" + "0000" + "0500"),
+            _wbrec("01", "38900002"), _wbrec("11", "001" + "19900124" + "N" + "0000" + "0600"),
+            _wbrec("11", "001" + "20171121" + "N" + "0000" + "0450"), _wbrec("11", "000" + "00000000" + "N" + "0000" + "0450"),
+            _wbrec("11", "000" + "19891100" + "N" + "0000" + "0600"), _wbrec("11", "000" + "42000101" + "N" + "0000" + "0600"),
+            _wbrec("01", "38900003"), _wbrec("11", "001" + "20010101" + "Y" + "0000" + "0000")]
+_pdwfiles = {"fixed.dat": "".join(_pdwrecs).encode("latin-1"),
+             "lines.txt": ("\r\n".join(r.rstrip() for r in _pdwrecs) + "\r\n").encode("latin-1"),
+             "ebcdic.dat": "".join(_pdwrecs).encode("cp037")}
+for _pdwn, _pdwb in _pdwfiles.items():
+    with open(os.path.join(_pdwd, _pdwn), "wb") as fh:
+        fh.write(_pdwb)
+_pdwcas, _pdwwb = os.path.join(_pdwd, "casing.json.gz"), os.path.join(_pdwd, "wellbores.json.gz")
+with _pdgz.open(_pdwcas, "wt", encoding="utf-8") as fh:
     json.dump({"meta": {}, "api": [38934347], "lat": [3182150], "lon": [-10392850], "shoe": [871], "year": [2014], "surface_point": [1]}, fh)
-with _pdgz.open(_pdwb, "wt", encoding="utf-8") as fh:
-    json.dump({"meta": {}, "api": [38934347, 38900001], "lat": [3182000, 3183000], "lon": [-10392000, -10394000],
-               "w3": [0, 0], "csg": [1, 1], "toc": [0, 0], "td": [0, 0]}, fh)
-_pd_cas0, _pd_wb0 = _bpd.CASING, _bpd.WELLBORES
-_bpd.CASING, _bpd.WELLBORES = _pdcas, _pdwb
+with _pdgz.open(_pdwwb, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [38934347, 38900001, 38900002], "lat": [3182000, 3183000, 3181500],
+               "lon": [-10392000, -10394000, -10393500], "w3": [0, 0, 0], "csg": [1, 1, 1], "toc": [0, 0, 0], "td": [0, 0, 0]}, fh)
+_pdwholes = ({"38900002": (31.81, -103.93)}, {"url": "layer 9 (a fixture)", "features": 1, "wells": 1})
+_pdwcas0, _pdwwb0 = _bpd.CASING, _bpd.WELLBORES
+_bpd.CASING, _bpd.WELLBORES = _pdwcas, _pdwwb
 try:
-    _pdb = {n: _bpd.build(os.path.join(_pdd, n), "2026-11-02") for n in _pdfiles}
+    _pdwbuilt = {n: _bpd.build(os.path.join(_pdwd, n), "2026-11-02", surface_holes=_pdwholes) for n in _pdwfiles}
 finally:
-    _bpd.CASING, _bpd.WELLBORES = _pd_cas0, _pd_wb0
-_pdf = _pdb["fixed.dat"]
-_pdc = _pdf["meta"]["counts"]
-check(_pdf["api"] == [38900001, 38934347] and _pdc["roots"] == 3 and _pdc["wbfresh_records"] == 5 and _pdc["wbfresh_unreadable"] == 1
-      and _pdc["wells_with_an_interval"] == 3 and _pdc["placed"] == 2 and _pdc["unplaced"] == 1,
-      f"the root carries the API number and each WBFRESH record after it is that well's interval; an interval that is not "
-      f"digits is counted and dropped, and a well with no position is counted ({_pdc})")
-check(_pdf["intervals"][1] == [[0, 400, "1988-03-04", 0], [400, 1150, "1988-03-04", 0]] and _pdf["intervals"][0] == [[0, 900, "2014-06-01", 1]]
-      and _pdf["surface_point"] == [0, 1] and _pdf["lat"] == [3183000, 3182150] and _pdf["meta"]["letter_dates"] == ["1988-03-04", "2014-06-01"],
-      "  each interval keeps its top, bottom, letter date and field-rule flag; a well sits at its surface hole where the casing "
-      "store has one, else its bottom spot")
-check(all(_pdb[n]["intervals"] == _pdf["intervals"] and _pdb[n]["api"] == _pdf["api"] for n in _pdfiles)
-      and _pdb["ebcdic.dat"]["meta"]["counts"].get("encoding_ebcdic") == 1 and _pdb["lines.txt"]["meta"]["counts"].get("framing_lines") == 1,
+    _bpd.CASING, _bpd.WELLBORES = _pdwcas0, _pdwwb0
+_pdwf = _pdwbuilt["fixed.dat"]
+_pdwk = _pdwf["meta"]["counts"]
+check(_pdwf["api"] == [38900001, 38900002, 38934347] and _pdwk["roots"] == 5 and _pdwk["wbfresh_records"] == 13
+      and _pdwk["wbfresh_unreadable"] == 1 and _pdwk["wbfresh_zero_bottom"] == 2 and _pdwk["wbfresh_repeated"] == 2
+      and _pdwk["wells_with_an_interval"] == 4 and _pdwk["wells_with_no_depth_kept"] == 1
+      and _pdwk["placed"] == 3 and _pdwk["unplaced"] == 1 and _pdwk["intervals"] == 7,
+      f"the root carries the API number and each WBFRESH record after it is that well's interval; a record that is not digits, "
+      f"one with a bottom of 0 and one repeating another of the same well are counted, and a well with no position too ({_pdwk})")
+check(_pdwf["intervals"][1] == [[0, 450, None, 0], [0, 450, "2017-11-21", 0], [0, 600, None, 0], [0, 600, "1990-01-24", 0]]
+      and _pdwk["wbfresh_letter_date_not_a_date"] == 1 and _pdwk["wbfresh_letter_date_out_of_range"] == 1
+      and _pdwf["meta"]["letter_dates_read"]["to"] == "2026-11-02" and _pdwf["meta"]["letter_dates"] == ["1988-03-04", "2017-11-21"],
+      "  a letter date that is no calendar date (19891100) or falls after the download (4200) is not read as one and its interval "
+      "kept undated, and an undated interval sorts beside a dated one of the same depths")
+check(_pdwf["intervals"][2] == [[0, 400, "1988-03-04", 0], [400, 1150, "1988-03-04", 0]] and _pdwf["intervals"][0] == [[0, 900, "2014-06-01", 1]]
+      and _pdwf["surface_point"] == [0, 1, 1] and _pdwf["lat"] == [3183000000, 3181000000, 3182150000]
+      and _pdwf["meta"]["position_scale"] == 10 ** 8 and _pdwf["meta"]["surface_holes"]["features"] == 1,
+      "  each interval keeps its top, bottom, letter date and field-rule flag; a horizontal well sits at layer 9's surface hole, "
+      "a well the casing store places at its own, any other at its bottom spot, at the stores' own precision (degrees × 10^8)")
+check(all(_pdwbuilt[n]["intervals"] == _pdwf["intervals"] and _pdwbuilt[n]["api"] == _pdwf["api"] for n in _pdwfiles)
+      and _pdwbuilt["ebcdic.dat"]["meta"]["counts"].get("encoding_ebcdic") == 1
+      and _pdwbuilt["lines.txt"]["meta"]["counts"].get("framing_lines") == 1,
       "  the file reads the same as ASCII or EBCDIC, one record a line or fixed-length")
-check(_pdf["meta"]["manual"]["sha256"].startswith("71891d48") and _pdf["meta"]["retrieved"] == "2026-11-02"
-      and "not today's determination" in _pdf["meta"]["is_not"] and "SOME COMPLETION" not in json.dumps(_pdf),
+check(_pdwf["meta"]["manual"]["sha256"].startswith("71891d48") and _pdwf["meta"]["retrieved"] == "2026-11-02"
+      and "not today's determination" in _pdwf["meta"]["is_not"] and "SOME COMPLETION" not in json.dumps(_pdwf),
       "  the manual it follows is named by its hash, and nothing but the root and WBFRESH records is read")
-with open(os.path.join(_pdd, "notroot.dat"), "wb") as fh:
+with open(os.path.join(_pdwd, "notroot.dat"), "wb") as fh:
     fh.write(_wbrec("02", "X").encode("latin-1"))
-with open(os.path.join(_pdd, "garbled.dat"), "wb") as fh:
+with open(os.path.join(_pdwd, "garbled.dat"), "wb") as fh:
     fh.write("".join([_wbrec("01", "38934347")] + [_wbrec("11", "001" + "19880304" + "N" + "AB" + "CD") for _ in range(5)]).encode("latin-1"))
-_pdrefused = []
-for _n in ("notroot.dat", "garbled.dat"):
+_pdwrefused = []
+for _pdwn in ("notroot.dat", "garbled.dat"):
     try:
-        _bpd.read(os.path.join(_pdd, _n))
-        _pdrefused.append("")
-    except SystemExit as _e:
-        _pdrefused.append(str(_e))
-check("is not a well-bore root (id 01)" in _pdrefused[0] and "do not read as wba091 lays them out" in _pdrefused[1]
-      and all("nothing is written" in x for x in _pdrefused) and _bpd.main(["--file", os.path.join(_pdd, "absent.dat")]) == 1,
+        _bpd.read(os.path.join(_pdwd, _pdwn))
+        _pdwrefused.append("")
+    except SystemExit as _pdwe:
+        _pdwrefused.append(str(_pdwe))
+check("is not a well-bore root (id 01)" in _pdwrefused[0] and "do not read as wba091 lays them out" in _pdwrefused[1]
+      and all("nothing is written" in x for x in _pdwrefused) and _bpd.main(["--file", os.path.join(_pdwd, "absent.dat")]) == 1,
       "  a file that does not open on a root, or whose intervals do not read as the manual lays them out, is refused, never "
       "misread; with no file placed the builder says where to put one")
-_pdout = os.path.join(_pdd, "protection_depths.json.gz")
-with _pdgz.open(_pdout, "wt", encoding="utf-8") as fh:
-    json.dump(_pdf, fh)
-_pd_path0 = _pdr.PATH
-_pdr.PATH = _pdout
+# --fetch: RRC's public link page names the file and its date; the page's form answers with the file. Driven here by a
+# stand-in for the server, never the network.
+_pdwpage = ('<form id="fileList" name="fileList" method="post" action="/webclient/godrive/PublicGoDrive.xhtml">'
+            + "".join(f'<tr><td role="gridcell" class="NameColumn"><a id="fileTable:{i}:j_id_2f" href="#" class="ui-commandlink">{n}</a>'
+                      f'</td><td role="gridcell" class="ModifiedOnColumn">{d}</td><td role="gridcell" class="SizeColumn">{s}</td></tr>'
+                      for i, (n, d, s) in enumerate((("dbf900.ebc", "4/23/22 6:01:38 AM", "6.09 GB"),
+                                                     ("dbf900.txt", "4/23/22 6:02:14 AM", "1.97 GB"),
+                                                     ("dbf900.txt.gz", "11/7/26 6:01:09 AM", "369.48 MB"))))
+            + '<input type="hidden" name="javax.faces.ViewState" id="j_id__v_0:javax.faces.ViewState:1" value="AbC+/1=" /></form>')
+_pdwvs, _pdwrows = _bpd.listing(_pdwpage)
+check(_pdwvs == "AbC+/1=" and _pdwrows["dbf900.txt.gz"] == ("fileTable:2:j_id_2f", "11/7/26 6:01:09 AM", "369.48 MB")
+      and _pdwrows["dbf900.txt"][1].startswith("4/23/22") and _bpd._listed("11/7/26 6:01:09 AM") == "2026-11-07T06:01:09",
+      "  --fetch reads the link's page for the form's state and this week's file, beside a stale uncompressed copy of 2022")
+_pdwgz = _pdgz.compress(_pdwfiles["lines.txt"])
+
+
+class _PdwAnswer(io.BytesIO):
+    def __init__(self, body, headers):
+        super().__init__(body)
+        self.headers = headers
+
+
+class _PdwServer:
+    def __init__(self, file_body, disposition='attachment;filename="dbf900.txt.gz"', refuse=False):
+        self.calls, self.body, self.disp, self.refuse = [], file_body, disposition, refuse
+
+    def open(self, req, timeout=None):
+        self.calls.append((req.full_url, req.data))
+        if self.refuse:
+            raise _pdwue.HTTPError(req.full_url, 403, "Forbidden", {}, None)   # type: ignore[arg-type]
+        if req.data is None:
+            return _PdwAnswer(_pdwpage.encode("utf-8"), {})
+        return _PdwAnswer(self.body, {"Content-Disposition": self.disp, "Content-Length": str(len(self.body))})
+
+
+_pdwdest = os.path.join(_pdwd, "raw")
+_pdwsrv = _PdwServer(_pdwgz)
+_pdwgot = _bpd.fetch(_pdwdest, opener=_pdwsrv)
+_pdwside = json.load(open(_pdwgot + ".json", encoding="utf-8"))
+check(open(_pdwgot, "rb").read() == _pdwgz and _pdwside["listed_modified"] == "2026-11-07T06:01:09"
+      and _pdwside["bytes"] == len(_pdwgz) and _pdwside["link"] == _bpd.LINK and len(_pdwsrv.calls) == 2
+      and b"javax.faces.ViewState=AbC%2B%2F1%3D" in _pdwsrv.calls[1][1] and b"fileTable%3A2%3Aj_id_2f" in _pdwsrv.calls[1][1],
+      "  posting the file's row with the form's state brings the file, kept beside a note of the date its page listed")
+_pdwfail = []
+for _pdwsv in (_PdwServer(_pdwgz, refuse=True), _PdwServer(b"<html>not the file</html>", disposition=""),
+               _PdwServer(b"not gzip at all, though every byte stated arrives")):
+    try:
+        _bpd.fetch(_pdwdest, opener=_pdwsv)
+        _pdwfail.append(("", len(_pdwsv.calls)))
+    except Exception as _pdwe:                                   # noqa: BLE001
+        _pdwfail.append((f"{type(_pdwe).__name__}: {_pdwe}", len(_pdwsv.calls)))
+check(_pdwfail[0][0].startswith("Refused") and _pdwfail[0][1] == 1
+      and "not dbf900.txt.gz" in _pdwfail[1][0] and _pdwfail[1][1] == 2
+      and "does not read to the end of its gzip stream" in _pdwfail[2][0]
+      and open(_pdwgot, "rb").read() == _pdwgz and not os.path.exists(_pdwgot + ".part"),
+      f"  a 403 is never retried, an answer that is not the file and a body that is not whole are refused, and the last "
+      f"download stays ({[f[0][:60] for f in _pdwfail]})")
+# The reader: a well's depth is its latest letter's; the line reads the wells within 2 mi and tests the casing bound by them.
+check(_pdr.depth_of([[0, 600, "1990-01-24", 0], [0, 450, "2017-11-21", 0], [0, 600, None, 0]]) == 450
+      and _pdr.depth_of([[0, 400, None, 0], [0, 650, None, 1]]) == 650
+      and _pdr.depth_of([[0, 400, "1988-03-04", 0], [400, 1150, "1988-03-04", 0]]) == 1150,
+      "  a well's protection depth is its latest letter's, deepest where one letter sets two, and its deepest where none is dated")
+_pdwout = os.path.join(_pdwd, "protection_depths.json.gz")
+with _pdgz.open(_pdwout, "wt", encoding="utf-8") as fh:
+    json.dump(_pdwf, fh)
+_pdwpath0 = _pdr.PATH
+_pdr.PATH = _pdwout
 _pdr.reload()
 try:
-    _pdl = _slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
-    _pdh = _pdr.clause(31.82, -103.93) or ""
+    _pdwl = _slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _pdwh = _pdr.clause(31.82, -103.93) or ""
+    _pdwdep = _pdr.depths([38934347, 38900002, 11111111]).tolist()
+    _pdwt = _pdr.against_casing([38934347, 38900002, 38900001], [1200, 400, 1500])
 finally:
-    _pdr.PATH = _pd_path0
+    _pdr.PATH = _pdwpath0
     _pdr.reload()
-check(_pdl.startswith("usable-water protection on file: 2 wells within 2 mi of the centroid carry the Railroad Commission's protection depths")
-      and "to a median 1,025 ft (900–1,150 ft across the wells)" in _pdh and "by letters dated 1988–2014" in _pdh
-      and "field rules apply at 1 of them" in _pdh and "not today's determination" in _pdh
-      and "; usable-water bound from surface casing: " in _pdl,
+check(_pdwh.startswith("usable-water protection on file: 3 wells within 2 mi of the centroid carry the Railroad Commission's "
+                       "protection depths")
+      and "to a median 900 ft (450–1,150 ft across the wells), the nearest, API 42-389-34347 at 0.1 mi, to 1,150 ft" in _pdwh
+      and "(each well's latest letter; letters dated 1988–2017); field rules apply at 1 of them" in _pdwh
+      and "not today's determination, which a later letter can change" in _pdwh
+      and _pdwl.startswith(_pdwh + "; usable-water bound from surface casing: "),
       f"the usable-water line leads with RRC's own protection depths where the file has been read, and keeps the casing bound "
-      f"after them ({_pdh[:160]})")
-check((_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or "").startswith("usable-water bound from surface casing: ")
-      and _pdr.clause(31.82, -103.93) is None,
-      "  and without the store the casing bound stands alone, as it reads today")
+      f"after them ({_pdwh[:160]})")
+check(_pdwdep == [1150, 450, 0] and _pdwt == {"n": 3, "within": 1, "below": 1, "above": 1}
+      and _pdr.casing_clause(_pdwt) == ("; tested well by well, 3 of these wells carry a protection depth on file: within the 200 "
+                                        "ft above the shoe at 1, below the shoe at 1 and more than 200 ft above it at 1")
+      and _pdr.casing_clause({"n": 1, "within": 0, "below": 1, "above": 0}).endswith("1 of these wells carries a protection "
+                                                                                     "depth on file, and it lies below its shoe")
+      and _pdr.casing_clause(None) == ""
+      and _pdwl.endswith("; tested well by well, 1 of these wells carries a protection depth on file, and it lies below its shoe"),
+      "  and tests the bound well by well: where each cased well's protection depth on file lies against its own shoe")
+check((_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or "").startswith("usable-water protection on file: ")
+      if os.path.exists(_pdwpath0) else
+      (_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or "").startswith("usable-water bound from surface casing: "),
+      "  and with the committed store restored, the line reads it again (the casing bound alone where it is absent)")
+if os.path.exists(_pdwpath0):
+    _pdwm, _pdwc = _pdr._load()
+    _pdwmk = _pdwm.get("counts") or {}
+    check(_pdwm.get("version") == "protection-depths-2" and _pdwm.get("position_scale") == 10 ** 8
+          and _pdwmk.get("placed", 0) + _pdwmk.get("unplaced", 0) == _pdwmk.get("wells_with_an_interval")
+          and _pdwmk.get("placed", 0) > 400_000 and len(_pdwc["api"]) == _pdwmk.get("placed")
+          and bool((_pdwc["api"][1:] > _pdwc["api"][:-1]).all()) and int(_pdwc["depth"].min()) > 0
+          and (_pdwm.get("surface_holes") or {}).get("features", 0) > 100_000
+          and _bpd.EARLIEST_LETTER <= (_pdwm.get("letter_dates") or ["", ""])[0] <= (_pdwm.get("letter_dates") or ["", ""])[1]
+          <= _pdwm.get("retrieved", ""),
+          f"the committed store: {_pdwmk.get('placed', 0):,} wells placed, one each, every depth above 0 and every letter date "
+          f"between 1919 and the download ({_pdwm.get('letter_dates')})")
 
 # ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)
 # platform/docs/oilfield-water-new-sources.md §8: the samples by formation within 10 mi, measured only from a sample's own
@@ -31051,8 +31157,10 @@ check(_olect["district"] is None and _olect["district_from"] == "TWDB's district
 check(_olr["reeves_orla"]["district"] == "Reeves County GGD" and _olr["reeves_orla"]["district_from"] == "the parcel's own stamp"
       and not any(f["row"] == "groundwater_district" for pt in _olr["reeves_orla"]["parts"] for f in pt["facts"]),
       "  and where the supply row already carries the district's own rules, they are not said twice")
-check(all(any("not yet held" in n for n in pt["not_held"]) for lz in _olr.values() for pt in lz["parts"] if pt["part"] in ("demand", "disposal")),
-      "  what the lens would hold and does not yet — permits and spuds, the protection depth well by well — is named")
+check(all(any("not yet held" in n for n in pt["not_held"]) for lz in _olr.values() for pt in lz["parts"] if pt["part"] == "demand")
+      and all(not pt["not_held"] for lz in _olr.values() for pt in lz["parts"] if pt["part"] == "disposal"),
+      "  what the lens would hold and does not yet — permits and spuds — is named, and the protection depth well by well, held "
+      "since RRC's Full Wellbore file was read, no longer is")
 # None of it touches the Readiness Water score: no score key in the lens, the lens leaves the record it reads unchanged, and
 # the readiness engines' own imports, followed through the repository, never reach the lens or an oilfield reader.
 _olkeys = set()

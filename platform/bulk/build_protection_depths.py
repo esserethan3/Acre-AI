@@ -2,7 +2,7 @@
 """The Railroad Commission's usable-quality water protection depths, well by well, from the Full Wellbore file
 → data/water/protection_depths.json.gz.
 
-    python3 platform/bulk/build_protection_depths.py [--file PATH] [--downloaded YYYY-MM-DD]
+    python3 platform/bulk/build_protection_depths.py [--fetch] [--file PATH] [--downloaded YYYY-MM-DD]
 
 SOURCE. RRC's "Full Wellbore" data set (Data Sets Available for Download, ASCII or EBCDIC, weekly), laid out in the Oil and
 Gas Well Bore System Magnetic Tape User's Guide (wba091, "Last updated May 20, 2019", sha256 71891d48dede8a82…). The file
@@ -18,16 +18,30 @@ interval a record:
     15-18  WB-UQWP-FROM                    "depth at top of interval where usable quality water is found"
     19-22  WB-UQWP-TO                      "depth of bottom of interval in same zone where usable quality water is found"
 
-WRITTEN BEFORE THE FILE COULD BE READ HERE. RRC's download server (mft.rrc.texas.gov) refuses the cloud session, so this
-builder was written from the manual on 2026-10-30 and is held to records built to the manual's layout in the ETL suite.
-It runs where the file can be downloaded — Claude Code on Ethan's computer (oilfield round 3, step 27). A file that does
-not read as the manual says — no root record first, or interval fields that are not digits — is refused with its counts,
-never misread. The download is placed under data/water/raw/rrc_wellbore/ (git-ignored); a .zip or .gz is read as is.
+THE DOWNLOAD. The builder was written from the manual on 2026-10-30, when RRC's download server (mft.rrc.texas.gov)
+refused the cloud session. On 2026-11-08 the server answered it, and --fetch downloads the file through the public link
+the Data Sets page gives for the Full Wellbore (ASCII): the link's page lists dbf900.txt.gz with its date, and the file
+streams from the page's own form. Its stated length must arrive and the gzip stream must read to its end, or nothing
+replaces the last download; a 403 or 407 is never retried. The page also lists an uncompressed dbf900.txt dated
+2022-04-23, which is not this week's file and is not read. A file placed by hand under data/water/raw/rrc_wellbore/
+(git-ignored) is read as is, a .zip or .gz unpacked. A file that does not read as the manual says — no root record
+first, or interval fields that are not digits — is refused with its counts, never misread.
+
+WHAT THE FILE OF 2026-11-07 HELD (downloaded 2026-11-08): 30,010,580 records, 1,214,063 well bores and 817,947 WBFRESH
+records, every one 22 bytes and every interval's top 0, so each runs from the surface to its bottom. 239,119 have a bottom
+of 0, with or without a letter date; they are counted and not kept, and 79,148 wells have nothing else. 88,325 repeat
+another of the same well exactly and are kept once. Of those with a depth, 194 carry a letter date that is no calendar
+date (19010000, 19940300) and 11 one before 1919, the Railroad Commission's first oil and gas conservation rules, or after
+the download (19000201, 20660324): the interval is kept, undated. 457,763 wells carry 489,712 intervals, letters dated
+1922-04-29 to 2026-10-01; 456,974 are placed, 133,165 at a surface hole from layer 9 (172,416 features, 171,663 wells),
+and 789 have no position.
 
 WHAT IS KEPT, per well with a WBFRESH interval: the 8-digit API number (county code and unique number); each interval's
-top, bottom, letter date and field-rule flag; and a position — the surface hole data/water/surface_casing.json.gz gives
-the well (RRC's layer 9 for a horizontal or directional well), else the bottom spot in data/water/rrc_wellbores.json.gz.
-Only the root and WBFRESH records are read: no operator, lease or well name is.
+top, bottom, letter date and field-rule flag; and a position — the surface hole, where the surface casing and so the
+protection depth is set. A horizontal or directional well's surface hole is read from layer 9 of the RRC GIS viewer
+("Horiz/Dir Surface Locations", every feature, held to the layer's own count): its bottom spot can lie a mile or more
+from the pad. Any other well sits at its bottom spot in data/water/rrc_wellbores.json.gz, which for a vertical well lies
+under the surface hole. Only the root and WBFRESH records are read: no operator, lease or well name is.
 
 WHAT IT IS NOT. An interval is where usable-quality water must be protected at that well, as the letter of that date
 found it: not today's determination (RRC's Permian Basin Disposal Well Review says a determination can deepen after a
@@ -40,8 +54,10 @@ import datetime as _dt
 import glob
 import gzip
 import hashlib
+import html
 import json
 import os
+import re
 import sys
 import zipfile
 from collections import Counter
@@ -51,13 +67,21 @@ OUT = os.path.join(ROOT, "data", "water", "protection_depths.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_wellbore")
 CASING = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
 WELLBORES = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
-VERSION = "protection-depths-1"
+VERSION = "protection-depths-2"
+SCALE = 10 ** 8          # degrees × 10^8: the casing and wellbore stores' own precision (round 9, step 80)
 REC = 247
 ROOT_ID, FRESH_ID = "01", "11"
 MANUAL = {"name": "Oil and Gas Well Bore System Magnetic Tape User's Guide (wba091)", "updated": "2019-05-20",
           "url": "https://www.rrc.texas.gov/media/cx2i4xrm/wba091_well-bore-database.pdf",
           "sha256": "71891d48dede8a82c9ac73d2c35710de28ec18737598bd7e0cce9fd4fa027e24"}
 SOURCE_PAGE = "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/"
+# The Full Wellbore (ASCII) link on SOURCE_PAGE, its page's form, and this week's file on it.
+LINK = "https://mft.rrc.texas.gov/link/b070ce28-5c58-4fe2-9eb7-8b70befb7af9"
+FORM = "https://mft.rrc.texas.gov/webclient/godrive/PublicGoDrive.xhtml"
+FILE = "dbf900.txt.gz"
+UA = "ACRE AI (reading the Railroad Commission's open data)"
+# No letter for a Railroad Commission well file can predate the Commission's first oil and gas conservation rules.
+EARLIEST_LETTER = "1919-01-01"
 # A share of the interval records this large that will not read as digits means the layout is not the manual's.
 UNREADABLE_LIMIT = 0.2
 
@@ -112,17 +136,34 @@ def records(path: str, counts: Counter):
                 yield raw.decode(enc)
 
 
-def _date(s: str) -> str | None:
-    try:
-        return _dt.date(int(s[0:4]), int(s[4:6]), int(s[6:8])).isoformat() if s.isdigit() and int(s) else None
-    except ValueError:
+def _date(s: str, latest: str, counts: Counter) -> str | None:
+    """CCYYMMDD as an ISO date; None for no date (zeros), and None, counted, for one that is not a calendar date or falls
+    before EARLIEST_LETTER or after `latest` (the download's date)."""
+    if not s.strip("0 "):
         return None
+    try:
+        d = _dt.date(int(s[0:4]), int(s[4:6]), int(s[6:8])).isoformat()
+    except ValueError:
+        counts["wbfresh_letter_date_not_a_date"] += 1
+        return None
+    if not EARLIEST_LETTER <= d <= latest:
+        counts["wbfresh_letter_date_out_of_range"] += 1
+        return None
+    return d
 
 
-def read(path: str) -> tuple[dict, Counter]:
-    """({api8: [[top, bottom, letter date or None, field rule 0/1], ...]}, counts) from the Full Wellbore file."""
+def _key(iv):
+    """Intervals in order of top, bottom, letter date (undated first) and field rule."""
+    return iv[0], iv[1], iv[2] or "", iv[3]
+
+
+def read(path: str, latest: str | None = None) -> tuple[dict, Counter]:
+    """({api8: [[top, bottom, letter date or None, field rule 0/1], ...]}, counts) from the Full Wellbore file; a record
+    repeating another of the same well is kept once, and letter dates after `latest` (default today) are not read."""
+    latest = latest or _dt.date.today().isoformat()
     counts: Counter = Counter()
     wells: dict = {}
+    seen_fresh: set = set()
     cur = None
     for rec in records(path, counts):
         counts["records"] += 1
@@ -136,6 +177,7 @@ def read(path: str) -> tuple[dict, Counter]:
             if cur is None:
                 counts["wbfresh_before_any_root"] += 1
                 continue
+            seen_fresh.add(cur)
             frm, to = rec[14:18], rec[18:22]
             if not (frm.strip().isdigit() and to.strip().isdigit()):
                 counts["wbfresh_unreadable"] += 1
@@ -146,18 +188,53 @@ def read(path: str) -> tuple[dict, Counter]:
             if not bottom:
                 counts["wbfresh_zero_bottom"] += 1
                 continue
-            wells.setdefault(cur, []).append([top, bottom, _date(rec[5:13]), 1 if rec[13] == "Y" else 0])
+            iv = (top, bottom, _date(rec[5:13], latest, counts), 1 if rec[13] == "Y" else 0)
+            got = wells.setdefault(cur, set())
+            if iv in got:
+                counts["wbfresh_repeated"] += 1
+            got.add(iv)
     if not counts["roots"]:
         raise SystemExit(f"{path}: no well-bore root record with an API number in {counts['records']:,} records; nothing is written")
     if counts["wbfresh_records"] and counts["wbfresh_unreadable"] > UNREADABLE_LIMIT * counts["wbfresh_records"]:
         raise SystemExit(f"{path}: {counts['wbfresh_unreadable']:,} of {counts['wbfresh_records']:,} WBFRESH records do not read "
                          "as wba091 lays them out (depths at positions 15-22); nothing is written")
-    return wells, counts
+    counts["wells_with_no_depth_kept"] = len(seen_fresh) - len(wells)
+    return {a: [list(iv) for iv in sorted(v, key=_key)] for a, v in wells.items()}, counts
 
 
-def positions() -> tuple[dict, dict]:
-    """({api8: (lat, lon)} surface holes from the casing store, {api8: (lat, lon)} bottom spots), degrees."""
-    surface, bottom = {}, {}
+def layer9() -> tuple[dict, dict]:
+    """({api8: (lat, lon)}, what was read): the surface hole of every horizontal and directional well, from layer 9 of the
+    RRC GIS viewer, every feature read and held to the layer's own count."""
+    import time
+    import urllib.parse
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_surface_casing as bsc                                  # noqa: E402
+    from netrule import counted                                         # noqa: E402
+    count = int(bsc._get(f"{bsc.LAYER}/query?where=1%3D1&returnCountOnly=true&f=json", timeout=120).get("count") or 0)
+    pts: dict = {}
+    off = read = 0
+    while True:
+        q = urllib.parse.urlencode({"where": "1=1", "outFields": "API,GIS_LAT83,GIS_LONG83", "returnGeometry": "false",
+                                    "orderByFields": "OBJECTID", "resultOffset": off, "resultRecordCount": 1000, "f": "json"})
+        feats = bsc._get(f"{bsc.LAYER}/query?{q}", timeout=180).get("features") or []
+        read += len(feats)
+        for f in feats:
+            a = f.get("attributes") or {}
+            api, la, lo = bsc._api(a.get("API")), bsc._num(a.get("GIS_LAT83")), bsc._num(a.get("GIS_LONG83"))
+            if api and la and lo and 25.5 <= la <= 36.8 and -106.9 <= lo <= -93.3:
+                pts.setdefault(f"{api:08d}", (la, lo))
+        if len(feats) < 1000:
+            break
+        off += 1000
+        time.sleep(0.3)
+    counted(read, count, f"{bsc.LAYER} (Horiz/Dir Surface Locations)")
+    return pts, {"url": bsc.LAYER, "features": count, "wells": len(pts), "read": _dt.date.today().isoformat()}
+
+
+def positions(surface_holes: dict | None = None) -> tuple[dict, dict]:
+    """({api8: (lat, lon)} surface holes — layer 9's where given, then the casing store's —, {api8: (lat, lon)} bottom
+    spots), degrees."""
+    surface, bottom = dict(surface_holes or {}), {}
     if os.path.exists(CASING):
         with gzip.open(CASING, "rt", encoding="utf-8") as fh:
             c = json.load(fh)
@@ -182,9 +259,105 @@ def _sha(path: str) -> str:
     return h.hexdigest()
 
 
-def build(path: str, downloaded: str | None = None) -> dict:
-    wells, counts = read(path)
-    surface, bottom = positions()
+def listing(page: str) -> tuple[str, dict]:
+    """(the form's ViewState, {file name: (row link id, date listed, size listed)}) from the link's page."""
+    vs = re.search(r'name="javax\.faces\.ViewState"[^>]*value="([^"]+)"', page)
+    rows = {}
+    for m in re.finditer(r'<a id="(fileTable:\d+:\w+)"[^>]*>([^<]+)</a></td>\s*<td[^>]*class="ModifiedOnColumn"[^>]*>([^<]*)</td>'
+                         r'\s*<td[^>]*class="SizeColumn"[^>]*>([^<]*)</td>', page):
+        rows[html.unescape(m.group(2)).strip()] = (m.group(1), html.unescape(m.group(3)).strip(), html.unescape(m.group(4)).strip())
+    return (html.unescape(vs.group(1)) if vs else ""), rows
+
+
+def _listed(s: str) -> str | None:
+    """The page's "11/7/26 6:01:09 AM" as 2026-11-07T06:01:09 (the server's clock, as listed); None if it does not read."""
+    try:
+        return _dt.datetime.strptime(s, "%m/%d/%y %I:%M:%S %p").isoformat()
+    except ValueError:
+        return None
+
+
+def fetch(dest: str = RAW, opener=None, name: str = FILE) -> str:
+    """Download this week's file through LINK into dest, with a sidecar of what the page listed; returns its path.
+
+    The link's page gives a session and the form's state; posting the file's row answers with a redirect to the file.
+    The body must be the file the row names, at its stated length, and its gzip stream must read to its end, or nothing
+    replaces the last download. Under the network rule: a reset or a short body is tried again, a 403 or 407 never."""
+    import http.cookiejar
+    import urllib.parse
+    import urllib.request
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from netrule import retry                                           # noqa: E402
+    op = opener or urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    os.makedirs(dest, exist_ok=True)
+    out = os.path.join(dest, name)
+    part = out + ".part"
+
+    def once():
+        with op.open(urllib.request.Request(LINK, headers={"User-Agent": UA}), timeout=120) as r:
+            page = r.read().decode("utf-8", "replace")
+        vs, rows = listing(page)
+        if not vs or name not in rows:
+            raise RuntimeError(f"{LINK}: the page lists no {name} (it lists {sorted(rows)}) or carries no form state; "
+                               "nothing is downloaded")
+        row, modified, size = rows[name]
+        form = urllib.parse.urlencode({"fileList": "fileList", "fileList_SUBMIT": "1", "fileTable_selection": "",
+                                       "javax.faces.ViewState": vs, row: row}).encode()
+        req = urllib.request.Request(FORM, data=form, headers={"User-Agent": UA, "Referer": LINK,
+                                                               "Content-Type": "application/x-www-form-urlencoded"})
+        n = 0
+        with op.open(req, timeout=900) as r:
+            disp = r.headers.get("Content-Disposition") or ""
+            if name not in disp:
+                raise RuntimeError(f"{FORM}: the form answered {r.headers.get('Content-Type')!r}, not {name}; nothing is "
+                                   "downloaded")
+            want = r.headers.get("Content-Length")
+            with open(part, "wb") as fh:
+                for chunk in iter(lambda: r.read(1 << 20), b""):
+                    fh.write(chunk)
+                    n += len(chunk)
+        if want is not None and n != int(want):
+            raise ValueError(f"{name}: {n:,} of the {int(want):,} bytes stated")         # a cut body: tried again
+        return modified, size, n
+
+    try:
+        modified, size, n = retry(once, f"RRC Full Wellbore ({LINK})")
+        try:
+            with gzip.open(part, "rb") as fh:
+                while fh.read(1 << 24):
+                    pass
+        except (OSError, EOFError) as e:
+            raise RuntimeError(f"{name}: the download does not read to the end of its gzip stream ({e}); the last "
+                               "download is kept") from e
+    except BaseException:
+        if os.path.exists(part):
+            os.remove(part)
+        raise
+    os.replace(part, out)
+    side = {"link": LINK, "name": name, "listed_modified": _listed(modified) or modified, "listed_size": size, "bytes": n,
+            "downloaded": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    with open(out + ".json", "w", encoding="utf-8") as fh:
+        json.dump(side, fh, indent=1)
+    return out
+
+
+def _sidecar(path: str) -> dict:
+    """What --fetch recorded beside its download (the link, the date the page listed, the download's time), or {}."""
+    try:
+        with open(path + ".json", encoding="utf-8") as fh:
+            return json.load(fh) or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, dict] | None = None) -> dict:
+    """The store from the file; surface_holes is (points, what was read) from layer9(), read here when not given."""
+    side = _sidecar(path)
+    got = (downloaded or (side.get("downloaded") or "")[:10]
+           or _dt.datetime.fromtimestamp(os.path.getmtime(path), _dt.timezone.utc).date().isoformat())
+    wells, counts = read(path, got)
+    holes, layer = surface_holes if surface_holes is not None else layer9()
+    surface, bottom = positions(holes)
     cols = {"api": [], "lat": [], "lon": [], "surface_point": [], "intervals": []}
     unplaced = 0
     for api in sorted(wells):
@@ -196,24 +369,34 @@ def build(path: str, downloaded: str | None = None) -> dict:
             unplaced += 1
             continue
         cols["api"].append(int(api))
-        cols["lat"].append(round(la * 1e5))
-        cols["lon"].append(round(lo * 1e5))
+        cols["lat"].append(round(la * SCALE))
+        cols["lon"].append(round(lo * SCALE))
         cols["surface_point"].append(sp)
-        cols["intervals"].append(sorted(wells[api]))
+        cols["intervals"].append(wells[api])
     dates = sorted(d for iv in cols["intervals"] for _t, _b, d, _f in iv if d)
-    got = downloaded or _dt.datetime.fromtimestamp(os.path.getmtime(path), _dt.timezone.utc).date().isoformat()
     meta = {
         "version": VERSION,
         "source": "Railroad Commission of Texas: the Full Wellbore data set, segment 11 (WBFRESH), well by well",
         "source_page": SOURCE_PAGE, "manual": MANUAL,
-        "file": {"name": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": _sha(path)},
+        "file": {"name": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": _sha(path),
+                 **({k: side[k] for k in ("link", "listed_modified", "downloaded") if side.get(k)})},
         "retrieved": got, "built": _dt.date.today().isoformat(),
+        # the file's own date, as the link's page lists it (--fetch's note); the freshness page's "published"
+        **({"published": side["listed_modified"][:10]} if _date(str(side.get("listed_modified") or "")[:10].replace("-", ""),
+                                                                 got, Counter()) else {}),
         "counts": {**dict(counts), "wells_with_an_interval": len(wells), "placed": len(cols["api"]), "unplaced": unplaced,
+                   "placed_at_a_surface_hole": sum(cols["surface_point"]),
                    "intervals": sum(len(v) for v in cols["intervals"])},
+        "surface_holes": layer,
         "letter_dates": [dates[0], dates[-1]] if dates else None,
-        "layout": ("columns, one position per well: api (8-digit), lat and lon (NAD83 degrees × 100,000: the surface hole "
-                   "from surface_casing.json.gz, else the bottom spot from rrc_wellbores.json.gz), surface_point (1 or 0), "
-                   "intervals ([top ft, bottom ft, letter date, field rule 1/0], as the file gives them)"),
+        "letter_dates_read": {"from": EARLIEST_LETTER, "to": got, "why": "no letter for a Railroad Commission well file "
+                              "predates the Commission's first oil and gas conservation rules (1919) or its download"},
+        "position_scale": SCALE,
+        "layout": ("columns, one position per well: api (8-digit), lat and lon (NAD83 degrees × position_scale: a horizontal or "
+                   "directional well's surface hole from layer 9 of the RRC GIS viewer, else the bottom spot from "
+                   "rrc_wellbores.json.gz), surface_point (1 or 0), "
+                   "intervals ([top ft, bottom ft, letter date or null, field rule 1/0], as the file gives them, a "
+                   "repeated record once and a bottom of 0 not kept)"),
         "not_read": "every segment but the root and WBFRESH: no operator, lease or well name",
         "is_not": ("where usable-quality water must be protected at that well, as the letter of that date found it: not "
                    "today's determination, which can deepen, not the base of fresh water, not a measurement of the aquifer"),
@@ -223,11 +406,15 @@ def build(path: str, downloaded: str | None = None) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--fetch", action="store_true", help=f"download this week's {FILE} through RRC's public link first")
     ap.add_argument("--file", help="the Full Wellbore download (default: the newest file under data/water/raw/rrc_wellbore/)")
     ap.add_argument("--downloaded", help="the date it was downloaded, YYYY-MM-DD (default: the file's modification date)")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args(argv)
-    path = a.file or max(glob.glob(os.path.join(RAW, "*")), key=os.path.getmtime, default=None)
+    if a.fetch:
+        a.file = fetch()
+    path = a.file or max((f for f in glob.glob(os.path.join(RAW, "*")) if not f.endswith((".json", ".part"))),
+                         key=os.path.getmtime, default=None)
     if not path or not os.path.exists(path):
         print(f"no Full Wellbore file under {os.path.relpath(RAW, ROOT)}/: download it from {SOURCE_PAGE} (Full Wellbore, ASCII) "
               "and place it there")

@@ -16,6 +16,7 @@ Export menu gives it. Writes the row's figures as the row phrases them and says 
 import csv
 import html
 import io
+import os
 import re
 import sys
 import time
@@ -23,6 +24,9 @@ import zipfile
 from decimal import ROUND_HALF_UP, Decimal
 
 import qa_common as qa
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
+import tlsextra                                                      # noqa: E402
 
 BASE = "https://www3.twdb.texas.gov/apps/reports/"
 VIEW = "Views/Report/ViewReport.aspx"
@@ -32,8 +36,7 @@ WUS_CATS = (("Municipal", "Muni"), ("Manufacturing", "MFG"), ("Mining", "Mining"
 
 class Viewer:
     def __init__(self, report: str):
-        import requests
-        self.s = requests.Session()
+        self.s = tlsextra.session()          # TWDB's www3 server leaves its intermediate out (tlsextra.py); verification stays on
         self.s.headers["User-Agent"] = qa.UA
         w = self._get(BASE + report)
         v = self._get(BASE + VIEW, headers={"Referer": w.url})

@@ -58,6 +58,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storeio
 import build_gw_pumpage as _pump                                    # the same report viewer
+import tlsextra
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "entity_pumpage")
@@ -115,8 +116,7 @@ class Viewer(_pump.Viewer):
     """The pumpage viewer pointed at the per-entity county report."""
 
     def __init__(self):
-        import requests
-        self.s = requests.Session()
+        self.s = tlsextra.session()          # TWDB's www3 server leaves its intermediate out (tlsextra.py); verification stays on
         self.s.headers["User-Agent"] = "acre-ai water research (python-requests)"
         w = self.s.get(_pump.BASE + REPORT, timeout=60)
         w.raise_for_status()

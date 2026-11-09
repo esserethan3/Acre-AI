@@ -190,6 +190,12 @@ From RRC "Data Sets Available for Download":
 - **Parcel line:**
   - wellbores within ½ mile and 1 mile, plugged or not;
   - permits and spuds nearby in the last 12 and 36 months, as a forward look at demand.
+- **Permits built 2026-11-08** as `data/water/drilling_permits.json.gz` (JSON, as the other oilfield stores are, not the
+  parquet above), from the Drilling Permit Master of 2026-11-07: the 98,290 permits issued, or with a well spudded under
+  them, in the ten years to the file's date, each at its surface location, on the `drilling_permits` line in the lens's
+  demand part: permits and spuds within 5 and 10 mi in the 12 and 36 months to the file's date (`oilfield-water.md`,
+  "The drilling permits from RRC's Drilling Permit Master"). The coordinates come from RRC's GIS viewer in NAD83, so
+  nothing is reprojected; the end-of-month file's NAD27 points are not read.
 
 ---
 

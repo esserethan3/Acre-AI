@@ -245,7 +245,7 @@ rows into three parts. Each part is a set of dated facts with their reach.
 | Part | What it holds | Rows |
 |---|---|---|
 | Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band; the groundwater district itself where the supply row does not say it, or that there is none |
-| Demand | water oilfield work takes near here | frac jobs (FracFocus), oilfield demand (TWDB's mining water for the county) |
+| Demand | water oilfield work takes near here | frac jobs (FracFocus), drilling permits and spuds (RRC's Drilling Permit Master), oilfield demand (TWDB's mining water for the county) |
 | Disposal | where produced water goes near here, and what bounds putting it there | disposal wells, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, the usable-water bound, produced-water chemistry, produced-water discharge applications, oilfield water quality |
 
 **What a fact is.** Each fact is the row's own sentence, so the lens and the rows never say different things. It carries:
@@ -254,9 +254,9 @@ rows into three parts. Each part is a set of dated facts with their reach.
 - the span from the oldest store's date to the newest.
 
 A silent row is said as an absence within its reach. A row whose store is not built yet says so: today that is the frac
-row, until FracFocus is downloaded. Each part also names what it would hold and does not yet:
-- drilling permits and spud dates (§7);
-- the protection depth well by well (§9).
+row, until FracFocus is downloaded. A part also named what it would hold and did not yet: the protection depth well by
+well (§9) until RRC's Full Wellbore file was read, and drilling permits and spud dates (§7) until its Drilling Permit
+Master was, both on 2026-11-08; none does now.
 
 The lens's only facts of its own are about the groundwater district:
 - which district the parcel's point lies in, from TWDB's district map where the record carries no stamp;
@@ -836,7 +836,7 @@ Either way:
 | BRACS database and map layers | quarterly | Actions | `build_bracs.py`, `build_bracs_gis.py` |
 | Seismic Response Areas and RRC's disposal documents | monthly change check | Actions | `build_sra.py`, `source_check.py rrc` |
 | District rulebooks | quarterly change check | Actions | `source_check.py rulebooks` |
-| RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27); the Full Wellbore from a cloud session since 2026-11-08 | `build_protection_depths.py --fetch`; the others to be built |
+| RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27); the Full Wellbore and the Drilling Permit Master from a cloud session since 2026-11-08 | `build_protection_depths.py --fetch`, `build_drilling_permits.py --fetch`; the W-10/G-10 to be built |
 | FracFocus | monthly, by hand | Ethan's computer (step 28) | `build_fracfocus.py` |
 | Mesa UWCD's rulebook (published on Google Drive) | quarterly, by hand | a person | the change check lists it |
 
@@ -4537,7 +4537,92 @@ The lens dates the row by both stores, and its disposal part no longer lists the
 - The refresh is by hand from a cloud session. `--fetch` serves the weekly file, but no GitHub runner has been shown
   to reach the server.
 - The file's plugging segment (`WB-PLUG-FRESH-WATER-DEPTH`) and the H-15 report's base of usable water are not read.
-- §7's drilling permits can take the same route; they are not built yet.
+- §7's drilling permits took the same route the same day (below).
+
+## The drilling permits from RRC's Drilling Permit Master (2026-11-08)
+
+The demand part of the lens had FracFocus's jobs and nothing ahead of them. RRC's Drilling Permit Master was read the day
+its download server answered, by the client the Full Wellbore file uses, and the `drilling_permits` row now gives the
+forward look §7 asked for: permits and spuds near the parcel in the last 12 and 36 months.
+
+**The download.** The Data Sets page's Drilling Permit Master link ("Monthly Available By the 7th working day") is a
+GoAnywhere public page listing `daf804.txt.gz`, dated 11/7/26 6:00:48 AM (79.35 MB). `build_drilling_permits.py --fetch`
+posts its row through `build_protection_depths.fetch`, which now takes the link and its label: the same stated-length
+and gzip checks, and a 403 or 407 never retried. 83,207,777 bytes, sha256 `8dbc8e2aaa611a34…`, git-ignored under
+`data/water/raw/rrc_permits/`. A first try at 05:12 UTC met four tunnel resets in a row during the TLS handshake and
+the network rule gave up; the try at 05:18 connected.
+
+**What the file holds.** The drilling permit tape of the OGA049 manual (sha256 `dd78f01b…`): 954,697 records, every one
+a 510-byte permit master segment (02), the positions as OGA049 gives them on every record (OGA049M, the manual for the
+files with latitudes and longitudes, prints the segment two places later). 843,441 permit numbers: 748,499 with one
+filing and 94,942 with amendments, each under its number with sequence 99 for the original and one less for each
+amendment. Every API number is digits; 954,249 begin with the permit's own county code. 5 issue dates, 631 spud dates and
+971 expiry dates are no calendar date or out of range, and are counted and not read; all but 2 of the 15,724 expiries
+after the file's date fall two years to the day after the permit's issue. The cancellation fields carry nothing after
+2005.
+
+**What is kept.** The 98,290 permits issued, or with a well spudded under them, in the ten years to the file's date
+(2016-11-07 to 2026-11-07): the API and permit numbers, the original filing's issue date and type (`01` drill, `07`
+re-enter, `09` field transfer, `14` recompletion, `15` reclass), the latest spud date any filing carries, and the latest
+filing's expiry, total depth and horizontal, directional and sidetrack flags. The lease name, the well number, the
+operator's number, address and ZIP code, the survey and the free text are stepped over unread.
+
+**Where each sits.** At its surface location, where the rig and the frac crew work and the water goes:
+- a horizontal or directional permit at its surface hole on layer 9 of the RRC GIS viewer (172,416 features, read whole
+  and held to the count), which maps permitted wells as well as drilled ones. Its bottom spot lies a median 1.8 mi from
+  the pad (100 horizontal permits of 2026, up to 3.7 mi), so one layer 9 does not place is counted and not kept (72);
+- any other at the casing store's surface hole, else its permitted location on layer 1 (the 114,287 features symbolled
+  "Permitted Location", read whole: 74,364 carry an API number, 73,526 distinct ones, and 39,894 only a county code
+  where the API number goes), else its bottom spot in
+  `rrc_wellbores.json.gz`, which for a vertical well lies under the surface hole.
+
+98,193 are placed (73,269 at a surface hole, 4,674 at a permitted location, 20,250 at a bottom spot); 25 have no position.
+The store is 1.9 MB.
+
+**Statewide**, the permits to drill or re-enter issued in each full year of the window:
+
+| Year | Permits | Horizontal | Wells spudded |
+|---|---:|---:|---:|
+| 2017 | 10,701 | 72% | 8,691 |
+| 2018 | 11,519 | 74% | 9,731 |
+| 2019 | 10,323 | 77% | 9,099 |
+| 2020 | 5,399 | 80% | 4,304 |
+| 2021 | 7,509 | 78% | 6,399 |
+| 2022 | 9,610 | 77% | 8,213 |
+| 2023 | 8,047 | 79% | 7,344 |
+| 2024 | 7,924 | 83% | 7,139 |
+| 2025 | 6,524 | 83% | 6,090 |
+
+and 6,664 in 2026 to the file's date, 84 percent horizontal. The table counts every permit of the window, placed or not;
+a spud is counted in the year its date falls.
+
+**The line.** `drillingpermits.py` counts back from the file's own date, never the day it is read: within 5 and 10 mi,
+the permits to drill or re-enter issued in the 12 and 36 months (how many horizontal) and the wells spudded in them, each
+by its own date, with the permits to recomplete beside them; the permits of the last 24 months with no spud date that
+have not expired; the nearest of the last 12 months; and the busiest full year of the ten within 10 mi. At Orla:
+
+> drilling permits on file: the Railroad Commission's permits to drill or re-enter a well (its Drilling Permit Master of
+> 2026-11-07, read 2026-11-08), counted back from the file's date — within 5 mi, 22 permits issued in the 12 months and
+> 180 in the 36 (20 and 165 horizontal), 24 and 181 wells spudded, and 7 permits to recomplete a well in the 36 months;
+> within 10 mi, 132 permits issued in the 12 months and 631 in the 36 (127 and 592 horizontal), 127 and 595 wells
+> spudded, and 8 permits to recomplete a well in the 36 months; the nearest of the last 12 months, API 42-389-42208 at
+> 1.6 mi, issued 2026-07-09, no spud date yet; 96 permits of the last 24 months within 10 mi carry no spud date and have
+> not expired; the busiest year of 2017–2025 within 10 mi was 2024, with 318 permits — a permit is leave to drill: not a
+> well drilled, not a frac job and not water used, and a permit with no spud date may expire undrilled
+
+It is silent where no permit of the ten years lies within 10 mi (Kendall County's golden parcel). The lens's demand part
+carries it as its own row after the frac jobs, and no part of the lens names anything as not yet held.
+
+**Checked.** At the eight golden parcels a reader written apart from the builder, from the raw records with positions
+queried that day from the RRC GIS viewer by envelope and distances by pyproj on GRS80, gave every count the line gives:
+both rings, both spans, the open permits, the busiest year and the nearest permit. Each parcel's nearest permit was read
+against RRC's online Drilling Permit Query by API number, and its status number, approval date, wellbore profile and
+filing purpose agree with the store; at Fort Stockton the API carries an earlier permit of 2018 that expired undrilled in
+2020, and the line names the one of 2026.
+
+**What it is not.** A permit is the Commission's leave to drill: not a well drilled, not a frac job and not water used or
+bought. A spud date is drilling begun as the operator reported it. A permit to drill can be for a disposal or injection
+well as well as a producing one, so the counts are the drilling around the parcel, not frac demand itself.
 
 ## Still to do
 
@@ -4548,10 +4633,9 @@ The lens dates the row by both stores, and its disposal part no longer lists the
   2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) was
   sent on 2026-10-31 at Ethan's instruction, and the other 24 that evening at his word; all the replies are due
   2026-11-17 (`oil_set_reply_log.csv`, `frac24_reply_log.csv`).
-- **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
-  forward look at demand, and its other bulk files, through RRC's GoAnywhere public links, which answered the cloud
-  session on 2026-11-08 — the Full Wellbore file, whose WBFRESH segment gives the protection depth per API number (§9),
-  was read that day (below), by the same route the permits can take; TCEQ's land-application permits once its SB 1145
+- **New sources** (`oilfield-water-new-sources.md`): RRC's other bulk files through its GoAnywhere public links,
+  which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number, §9) and
+  the Drilling Permit Master (permits and spud dates, §7) were read that day (above); TCEQ's land-application permits once its SB 1145
   rules take effect. FracFocus is built (below); its next download is
   Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
   Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).
@@ -4620,8 +4704,8 @@ The lens dates the row by both stores, and its disposal part no longer lists the
 - **USGS's statistics service**: done in round 7, step 63 (above). The gauge conditions assign WaterWatch's top class
   from the computed 90th since round 8, step 74 (above), with WaterServices' own 90th, as read on 2026-11-02, at the two
   gauges where they differ. Nothing on the schedule calls WaterServices; the comparison is run by hand while it answers.
-- **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
-  dates are built, and says so in its own not-held line.
+- **The lens's demand part** holds FracFocus's jobs and, since 2026-11-08, RRC's drilling permits and spuds near the
+  parcel, counted back from the permit file's own date; it says nothing of the volumes a permit's well will use.
 
 ## What the new-sources routes look like (checked 2026-10-29; the UIC tables, earthquakes and SRAs since built, above)
 

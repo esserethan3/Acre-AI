@@ -71,6 +71,9 @@ PARTS = (
         ("frac_activity", "within 5 and 10 mi of the centroid, and the county",
          ("data/water/fracfocus_tx.json.gz",),
          "no frac job disclosed to FracFocus ended within 10 mi"),
+        ("drilling_permits", "within 5 and 10 mi of the centroid, counted back from the file's date",
+         ("data/water/drilling_permits.json.gz",),
+         "no drilling permit of the ten years to the file's date within 10 mi"),
         ("oilfield_demand", "the county",
          ("data/water/gw_pumpage.json", "data/water/water_use_sources.json", "data/water/swp_2027.json",
           "data/water/oilfield_supply_wells.json.gz", "data/mag/"),
@@ -120,10 +123,7 @@ PARTS = (
     )),
 )
 # What each part would hold and does not yet: said, so an absence of the source is never read as an absence of the thing.
-NOT_HELD = {
-    "demand": ("drilling permits and spud dates (the forward look at frac demand): not yet held — RRC's bulk files sit on a "
-               "server a build has to drive (oilfield-water-new-sources.md §7)",),
-}
+NOT_HELD: dict = {}     # since 2026-11-08 every part holds what it names: RRC's drilling permits and spud dates (§7) last
 IS_NOT = ("facts on record with their dates and reach — not water available to anyone, not a permit or the chance of one, "
           "not a buyer, a price or a contract, and no part of the Readiness Water score")
 

@@ -30540,6 +30540,182 @@ if os.path.exists(_pdwpath0):
           f"the committed store: {_pdwmk.get('placed', 0):,} wells placed, one each, every depth above 0 and every letter date "
           f"between 1919 and the download ({_pdwm.get('letter_dates')})")
 
+# ---------------------------------------------------------------- drilling permits from RRC's Drilling Permit Master (§7)
+# build_drilling_permits.py reads daf804, the drilling permit tape (OGA049): one 510-byte DAPERMIT record (02) a filing, the
+# original filing sequence 99 and each amendment one less, the API number at 503-510. Its fetch is the Full Wellbore's client.
+print("drilling permits (Drilling Permit Master)")
+import build_drilling_permits as _pmtb                                     # noqa: E402
+import drillingpermits as _pmtr                                            # noqa: E402
+_pmtd = _pdtf.mkdtemp()
+
+
+def _pmtrec(permit, seq, api, typ="01", issued="", spud="", expired="", hz="N", dr="N", td="12000"):
+    r = bytearray(b" " * 510)
+
+    def put(a, b, s):
+        v = s.encode("ascii")
+        r[a - 1:b] = v.ljust(b - a + 1)[: b - a + 1]
+    put(1, 2, "02"), put(3, 9, f"{permit:07d}"), put(10, 11, seq), put(12, 14, api[:3]), put(15, 46, "SECRET LEASE NAME")
+    put(47, 48, "08"), put(49, 54, "1H"), put(55, 59, td.rjust(5, "0")), put(60, 65, "123456"), put(66, 67, typ)
+    put(68, 97, "FREE FORM EXPLANATION TEXT"), put(98, 112, "000123787010000"), put(122, 129, issued or "00000000")
+    put(130, 137, issued or "00000000"), put(154, 161, spud or "00000000"), put(179, 186, expired or "00000000")
+    put(195, 224, "CANCELLATION REASON TEXT"), put(244, 300, "SMITH J SURVEY ABSTRACT 99"), put(481, 481, "Y" if spud else "N")
+    put(482, 482, dr), put(483, 483, "N"), put(494, 494, hz), put(503, 510, api)
+    return bytes(r)
+
+
+_pmtrecs = [_pmtrec(916999, "99", "38942208", issued="20260709", expired="20280709"),
+            _pmtrec(916999, "98", "38942208", issued="20260709", spud="20260801", expired="20280709"),
+            _pmtrec(911854, "99", "38900002", issued="20251211", spud="20260226", expired="20271211"),
+            _pmtrec(911854, "98", "38900002", issued="20251211", spud="20260226", expired="20271211", hz="Y"),
+            _pmtrec(900003, "99", "38900003", issued="20240315", expired="20260315", hz="Y"),
+            _pmtrec(911827, "99", "38901265", typ="07", issued="20251118", expired="20271118"),
+            _pmtrec(500005, "99", "38900005", issued="20100101", spud="20100301", expired="20120101"),
+            _pmtrec(800006, "99", "38900006", issued="20150101", spud="20170105", expired="20170101"),
+            _pmtrec(912000, "99", "38900007", typ="14", issued="20260101", expired="20280101"),
+            _pmtrec(912001, "99", "38900008", issued="20261300", spud="20580101", expired="20281001"),
+            _pmtrec(912001, "98", "38900008", issued="20261001", expired="20281001"),
+            _pmtrec(912002, "99", "38900009", issued="20240601", expired="20260601"),
+            _pmtrec(912003, "99", "38900010", issued="20250601", expired="20270601")]
+_pmtraw = b"".join(r + b"\n" for r in _pmtrecs)
+_pmtfiles = {"daf804.txt": _pmtraw, "daf804.txt.gz": _pdgz.compress(_pmtraw)}
+for _pmtn, _pmtbody in _pmtfiles.items():
+    with open(os.path.join(_pmtd, _pmtn), "wb") as fh:
+        fh.write(_pmtbody)
+    with open(os.path.join(_pmtd, _pmtn + ".json"), "w", encoding="utf-8") as fh:
+        json.dump({"link": _pmtb.LINK, "name": "daf804.txt.gz", "listed_modified": "2026-11-07T06:00:48",
+                   "downloaded": "2026-11-08T05:18:02Z"}, fh)
+_pmtcas, _pmtwb = os.path.join(_pmtd, "casing.json.gz"), os.path.join(_pmtd, "wellbores.json.gz")
+with _pdgz.open(_pmtcas, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [], "lat": [], "lon": [], "surface_point": []}, fh)
+with _pdgz.open(_pmtwb, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [38900003, 38901265, 38900006, 38900007, 38900009],
+               "lat": [3181500, 3180000, 3182000, 3182000, 3182500], "lon": [-10392500, -10390000, -10388000, -10395000, -10393500]}, fh)
+_pmtlayers = (({"38900002": (31.83, -103.92)}, {"url": "layer 9 (a fixture)", "features": 1, "wells": 1}),
+              ({"38942208": (31.835, -103.94), "38900008": (32.5, -103.0), "38900010": (31.81, -103.93)},
+               {"url": "layer 1 (a fixture)", "features": 3, "wells": 3}))
+_pmtcas0, _pmtwb0 = _bpd.CASING, _bpd.WELLBORES
+_bpd.CASING, _bpd.WELLBORES = _pmtcas, _pmtwb
+try:
+    _pmtbuilt = {n: _pmtb.build(os.path.join(_pmtd, n), layers=_pmtlayers) for n in _pmtfiles}
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _pmtcas0, _pmtwb0
+_pmtf = _pmtbuilt["daf804.txt"]
+_pmtk, _pmtm = _pmtf["meta"]["counts"], _pmtf["meta"]
+check(_pmtk["records"] == 13 and _pmtk["permit_numbers"] == 10 and _pmtk["permits_in_the_window"] == 9
+      and _pmtm["window"]["from"] == "2016-11-07" and _pmtm["as_of"] == "2026-11-07" == _pmtm["published"]
+      and _pmtm["retrieved"] == "2026-11-08" and _pmtf["permit"] == [800006, 911827, 911854, 912000, 912001, 912002, 912003, 916999],
+      "a permit's filings come together under its number, and a permit is kept when it was issued, or a well spudded under it, in "
+      f"the ten years to the file's own date (one of 2015 spudded in 2017 is; one of 2010 is not) ({_pmtk})")
+check(_pmtf["issued"][_pmtf["permit"].index(916999)] == 20260709 and _pmtf["spud"][_pmtf["permit"].index(916999)] == 20260801
+      and _pmtf["hd"][_pmtf["permit"].index(911854)] == 1 and _pmtf["type"][_pmtf["permit"].index(911827)] == "07"
+      and _pmtf["issued"][_pmtf["permit"].index(912001)] == 20261001 and _pmtf["spud"][_pmtf["permit"].index(912001)] == 0
+      and _pmtk["issued_date_not_a_date"] == 1 and _pmtk["spud_date_out_of_range"] == 1 and _pmtm["dates_read"]["to"] == "2026-11-08"
+      and _pmtf["expired"][_pmtf["permit"].index(916999)] == 20280709,
+      "  the original filing gives the issue date and type, any filing the latest spud date, the latest filing the flags and "
+      "expiry (two years ahead, read); an issue date that is no date gives way to the next filing's, a spud date in 2058 is not read")
+check(_pmtf["placed"] == [0, 0, 2, 0, 1, 0, 1, 1] and _pmtk["placed_at_surface_hole"] == 1
+      and _pmtk["placed_at_permitted_location"] == 3 and _pmtk["placed_at_bottom_spot"] == 4
+      and _pmtk["unplaced_horizontal_or_directional_with_no_surface_hole"] == 1 and _pmtk["placed"] == 8
+      and _pmtf["lat"][_pmtf["permit"].index(911854)] == 3183000000 and _pmtm["position_scale"] == 10 ** 8,
+      "  a horizontal permit sits at layer 9's surface hole or is not kept (never at its bottom spot, which can lie miles from the "
+      "pad); any other at its permitted location in layer 1, else its bottom spot, at degrees × 10^8")
+_pmtdump = json.dumps(_pmtf)
+check(all(_pmtbuilt[n]["permit"] == _pmtf["permit"] and _pmtbuilt[n]["spud"] == _pmtf["spud"] for n in _pmtfiles)
+      and not any(s in _pmtdump for s in ("SECRET LEASE", "SMITH J SURVEY", "FREE FORM", "CANCELLATION REASON", "123787"))
+      and "lease name" in _pmtm["not_read"] and _pmtm["manual"]["sha256"].startswith("dd78f01b"),
+      "  the file reads the same packed or not, and no lease name, survey, address, free text or cancellation reason is read")
+with open(os.path.join(_pmtd, "garbled.txt"), "wb") as fh:
+    fh.write(b"".join((b"01" + b"X" * 300 + b"\n") for _ in range(5)))
+_pmtrefused = ""
+try:
+    _pmtb.read(os.path.join(_pmtd, "garbled.txt"), "2026-11-08", "2016-11-07")
+except SystemExit as _pmte:
+    _pmtrefused = str(_pmte)
+check("do not read as OGA049 lays out the permit master" in _pmtrefused and "nothing is written" in _pmtrefused
+      and _pmtb.main(["--file", os.path.join(_pmtd, "absent.txt")]) == 1,
+      "  a file that does not read as the manual lays it out is refused, never misread; with no file the builder says where one goes")
+_pmtpage = ('<form id="fileList" name="fileList" method="post" action="/webclient/godrive/PublicGoDrive.xhtml">'
+            '<tr><td role="gridcell" class="NameColumn"><a id="fileTable:0:j_id_2f" href="#" class="ui-commandlink">daf804.txt.gz</a>'
+            '</td><td role="gridcell" class="ModifiedOnColumn">11/7/26 6:00:48 AM</td><td role="gridcell" class="SizeColumn">79.35 MB</td></tr>'
+            '<input type="hidden" name="javax.faces.ViewState" id="j_id__v_0:javax.faces.ViewState:1" value="PmT=" /></form>')
+
+
+class _PmtServer(_PdwServer):
+    def open(self, req, timeout=None):
+        self.calls.append((req.full_url, req.data))
+        if self.refuse:
+            raise _pdwue.HTTPError(req.full_url, 403, "Forbidden", {}, None)   # type: ignore[arg-type]
+        if req.data is None:
+            return _PdwAnswer(_pmtpage.encode("utf-8"), {})
+        return _PdwAnswer(self.body, {"Content-Disposition": self.disp, "Content-Length": str(len(self.body))})
+
+
+_pmtsrv = _PmtServer(_pmtfiles["daf804.txt.gz"], disposition='attachment;filename="daf804.txt.gz"')
+_pmtgot = _pmtb.fetch(os.path.join(_pmtd, "raw"), opener=_pmtsrv)
+_pmtside = json.load(open(_pmtgot + ".json", encoding="utf-8"))
+_pmtno = ""
+try:
+    _pmtb.fetch(os.path.join(_pmtd, "raw"), opener=_PmtServer(b"", refuse=True))
+except Exception as _pmte:                                             # noqa: BLE001
+    _pmtno = f"{type(_pmte).__name__}: {_pmte}"
+check(open(_pmtgot, "rb").read() == _pmtfiles["daf804.txt.gz"] and os.path.basename(_pmtgot) == "daf804.txt.gz"
+      and _pmtside["link"] == _pmtb.LINK and _pmtsrv.calls[0][0] == _pmtb.LINK and _pmtside["listed_modified"] == "2026-11-07T06:00:48"
+      and _pmtno.startswith("Refused") and "RRC Drilling Permit Master" in _pmtno,
+      f"  --fetch takes the Drilling Permit Master's own link through the Full Wellbore's client, a 403 never retried ({_pmtno[:70]})")
+# The reader: the months are counted back from the file's date; permits to drill or re-enter, the wells spudded under them,
+# the recompletions beside them, the open permits, the nearest and the busiest full year.
+check(_pmtr.months_before("2026-11-07", 12) == 20251107 and _pmtr.months_before("2026-03-31", 1) == 20260228
+      and _pmtr.months_before("2024-02-29", 12) == 20230228 and _pmtr.months_before("2026-01-15", 36) == 20230115,
+      "  a month back keeps the day where the month has it, else its last day")
+_pmtout = os.path.join(_pmtd, "drilling_permits.json.gz")
+with _pdgz.open(_pmtout, "wt", encoding="utf-8") as fh:
+    json.dump(_pmtf, fh)
+_pmtpath0 = _pmtr.PATH
+_pmtr.PATH = _pmtout
+_pmtr.reload()
+try:
+    _pmts = _pmtr.summary(31.82, -103.93)
+    _pmth = _pmtr.clause(31.82, -103.93) or ""
+    _pmtl = _slg.LINES["drilling_permits"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _pmtfar = _slg.LINES["drilling_permits"]({"location.lat": 29.76, "location.lon": -95.37})
+    _pmtnone = _slg.LINES["drilling_permits"]({})
+finally:
+    _pmtr.PATH = _pmtpath0
+    _pmtr.reload()
+check(_pmts["rings"][5.0]["12"] == {"permits": 3, "horizontal": 1, "spuds": 2, "recompletions": 1}
+      and _pmts["rings"][5.0]["36"] == {"permits": 5, "horizontal": 1, "spuds": 2, "recompletions": 1}
+      and _pmts["open"] == 2 and _pmts["busiest"] == {"year": 2025, "n": 3, "from": 2017, "to": 2025}
+      and _pmts["nearest"]["api"] == 38900002 and _pmts["nearest"]["within"] == "12",
+      f"  within 5 mi: three permits of the 12 months and five of the 36, two wells spudded, one recompletion; two open; 2025 the "
+      f"busiest full year; a spud of 2017 under a permit of 2015 counted in neither ({_pmts['rings'][5.0]})")
+check(_pmth.startswith("drilling permits on file: the Railroad Commission's permits to drill or re-enter a well (its Drilling "
+                       "Permit Master of 2026-11-07, read 2026-11-08), counted back from the file's date — within 5 mi, 3 permits "
+                       "issued in the 12 months and 5 in the 36 (1 and 1 horizontal), 2 and 2 wells spudded, and 1 permit to "
+                       "recomplete a well in the 36 months; within 10 mi, ")
+      and "; the nearest of the last 12 months, API 42-389-00002 at 0.9 mi, issued 2025-12-11, horizontal, a spud date 2026-02-26" in _pmth
+      and "; 2 permits of the last 24 months within 10 mi carry no spud date and have not expired" in _pmth
+      and "; the busiest year of 2017–2025 within 10 mi was 2025, with 3 permits" in _pmth
+      and _pmth.endswith("a permit is leave to drill: not a well drilled, not a frac job and not water used, and a permit with no "
+                         "spud date may expire undrilled")
+      and _pmtl == _pmth and _pmtfar is None and _pmtnone is None and "owner" not in _pmth,
+      f"  the line says it ring by ring, names the nearest and the open permits, and is silent far from any ({_pmth[200:330]})")
+if os.path.exists(_pmtpath0):
+    _pmtcm, _pmtcc = _pmtr._load()
+    _pmtck = _pmtcm.get("counts") or {}
+    check(_pmtcm.get("version") == "drilling-permits-1" and _pmtcm.get("position_scale") == 10 ** 8
+          and _pmtck.get("placed", 0) + _pmtck.get("unplaced_horizontal_or_directional_with_no_surface_hole", 0)
+          + _pmtck.get("unplaced_no_position", 0) == _pmtck.get("permits_in_the_window")
+          and _pmtck.get("placed", 0) > 90_000 and len(_pmtcc["api"]) == _pmtck.get("placed") == len(_pmtcc["issued"])
+          and (_pmtcm.get("surface_holes") or {}).get("features", 0) > 100_000
+          and (_pmtcm.get("permitted_locations") or {}).get("features", 0) > 50_000
+          and _pmtcm.get("as_of") == _pmtcm.get("published") <= _pmtcm.get("retrieved", "")
+          and int(_pmtcc["issued"].max()) <= int(_pmtcm["as_of"].replace("-", ""))
+          and "lease name" in (_pmtcm.get("not_read") or ""),
+          f"  the committed store: every permit of the window placed or counted unplaced, positions at 10^8, both layers read whole, "
+          f"nothing issued after the file's date ({ {k: _pmtck.get(k) for k in ('permits_in_the_window', 'placed')} })")
+_pmtr.reload()
+
 # ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)
 # platform/docs/oilfield-water-new-sources.md §8: the samples by formation within 10 mi, measured only from a sample's own
 # coordinate where it agrees with its county; one sample from one well on one date, never this parcel's produced water.
@@ -31157,10 +31333,11 @@ check(_olect["district"] is None and _olect["district_from"] == "TWDB's district
 check(_olr["reeves_orla"]["district"] == "Reeves County GGD" and _olr["reeves_orla"]["district_from"] == "the parcel's own stamp"
       and not any(f["row"] == "groundwater_district" for pt in _olr["reeves_orla"]["parts"] for f in pt["facts"]),
       "  and where the supply row already carries the district's own rules, they are not said twice")
-check(all(any("not yet held" in n for n in pt["not_held"]) for lz in _olr.values() for pt in lz["parts"] if pt["part"] == "demand")
-      and all(not pt["not_held"] for lz in _olr.values() for pt in lz["parts"] if pt["part"] == "disposal"),
-      "  what the lens would hold and does not yet — permits and spuds — is named, and the protection depth well by well, held "
-      "since RRC's Full Wellbore file was read, no longer is")
+check(all(not pt["not_held"] for lz in _olr.values() for pt in lz["parts"])
+      and all(any(f["row"] == "drilling_permits" for f in pt["facts"]) for lz in _olr.values() for pt in lz["parts"]
+              if pt["part"] == "demand"),
+      "  no part names anything as not yet held: the protection depth well by well since RRC's Full Wellbore file was read, "
+      "and permits and spuds, the demand part's own row, since its Drilling Permit Master was")
 # None of it touches the Readiness Water score: no score key in the lens, the lens leaves the record it reads unchanged, and
 # the readiness engines' own imports, followed through the repository, never reach the lens or an oilfield reader.
 _olkeys = set()

@@ -277,8 +277,9 @@ def _listed(s: str) -> str | None:
         return None
 
 
-def fetch(dest: str = RAW, opener=None, name: str = FILE) -> str:
-    """Download this week's file through LINK into dest, with a sidecar of what the page listed; returns its path.
+def fetch(dest: str = RAW, opener=None, name: str = FILE, link: str = LINK, what: str = "RRC Full Wellbore") -> str:
+    """Download the file through link (LINK, the Full Wellbore's, unless another RRC data set's link is given) into
+    dest, with a sidecar of what the page listed; returns its path.
 
     The link's page gives a session and the form's state; posting the file's row answers with a redirect to the file.
     The body must be the file the row names, at its stated length, and its gzip stream must read to its end, or nothing
@@ -294,16 +295,16 @@ def fetch(dest: str = RAW, opener=None, name: str = FILE) -> str:
     part = out + ".part"
 
     def once():
-        with op.open(urllib.request.Request(LINK, headers={"User-Agent": UA}), timeout=120) as r:
+        with op.open(urllib.request.Request(link, headers={"User-Agent": UA}), timeout=120) as r:
             page = r.read().decode("utf-8", "replace")
         vs, rows = listing(page)
         if not vs or name not in rows:
-            raise RuntimeError(f"{LINK}: the page lists no {name} (it lists {sorted(rows)}) or carries no form state; "
+            raise RuntimeError(f"{link}: the page lists no {name} (it lists {sorted(rows)}) or carries no form state; "
                                "nothing is downloaded")
         row, modified, size = rows[name]
         form = urllib.parse.urlencode({"fileList": "fileList", "fileList_SUBMIT": "1", "fileTable_selection": "",
                                        "javax.faces.ViewState": vs, row: row}).encode()
-        req = urllib.request.Request(FORM, data=form, headers={"User-Agent": UA, "Referer": LINK,
+        req = urllib.request.Request(FORM, data=form, headers={"User-Agent": UA, "Referer": link,
                                                                "Content-Type": "application/x-www-form-urlencoded"})
         n = 0
         with op.open(req, timeout=900) as r:
@@ -321,7 +322,7 @@ def fetch(dest: str = RAW, opener=None, name: str = FILE) -> str:
         return modified, size, n
 
     try:
-        modified, size, n = retry(once, f"RRC Full Wellbore ({LINK})")
+        modified, size, n = retry(once, f"{what} ({link})")
         try:
             with gzip.open(part, "rb") as fh:
                 while fh.read(1 << 24):
@@ -334,7 +335,7 @@ def fetch(dest: str = RAW, opener=None, name: str = FILE) -> str:
             os.remove(part)
         raise
     os.replace(part, out)
-    side = {"link": LINK, "name": name, "listed_modified": _listed(modified) or modified, "listed_size": size, "bytes": n,
+    side = {"link": link, "name": name, "listed_modified": _listed(modified) or modified, "listed_size": size, "bytes": n,
             "downloaded": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     with open(out + ".json", "w", encoding="utf-8") as fh:
         json.dump(side, fh, indent=1)

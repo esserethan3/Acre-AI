@@ -841,6 +841,21 @@ stores:
       surface holes (about five minutes). The file of 2026-11-07 was the first
       read; the link's page lists each file with its date. No refresh workflow
       runs it, since no GitHub runner has been shown to reach that server.
+  drilling_permits.json.gz:
+    source: "Railroad Commission of Texas, the Drilling Permit Master (daf804, the drilling permit tape), ASCII, from RRC's download server"
+    source_cadence: "monthly: 'Available By the 7th working day'"
+    basis: source states
+    basis_note: "RRC's Data Sets Available for Download page, read 2026-11-08: Drilling Permit Master, 'Monthly Available By the 7th working day'"
+    recheck_days: 40
+    builder: "python3 platform/bulk/build_drilling_permits.py --fetch"
+    note: >-
+      Built by hand from a Claude Code session, as the protection depths are:
+      --fetch downloads daf804.txt.gz through the public link on the Data Sets
+      page, then reads layer 9 and layer 1's permitted locations of the RRC GIS
+      viewer (about ten minutes). The file of 2026-11-07 was the first read.
+      The line counts its months back from the file's own date. No refresh
+      workflow runs it, since no GitHub runner has been shown to reach that
+      server.
   texnet_injection.json.gz:
     source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
     source_cadence: "monthly: operators report each month's daily rows through the tool"

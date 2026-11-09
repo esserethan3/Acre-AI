@@ -94,6 +94,7 @@ import outfalls
 import oilfieldsupply                                                     # noqa: E402
 import oilfielddemand                                                     # noqa: E402
 import fracfocus                                                          # noqa: E402
+import drillingpermits                                                    # noqa: E402
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
 import producedwater                                                      # noqa: E402
@@ -3991,6 +3992,25 @@ def frac_activity_line(r: dict) -> str | None:
     return fracfocus.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 
+def drilling_permits_line(r: dict) -> str | None:
+    """The Railroad Commission's drilling permits near the centroid
+    (drillingpermits.py over data/water/drilling_permits.json.gz, read at
+    render time from location.lat, location.lon): within 5 and 10 mi, the
+    permits to drill or re-enter a well issued in the 12 and 36 months to
+    the file's own date (how many horizontal) and the wells spudded in them,
+    each by its own date, with the permits to recomplete beside them; the
+    permits of the last 24 months that carry no spud date and have not
+    expired; the nearest permit of the last 12 months; and the busiest full
+    year of the ten within 10 mi. From RRC's Drilling Permit Master (daf804,
+    every permit filing), each permit at its surface location: a horizontal
+    or directional well's from layer 9 of the RRC GIS viewer, any other's
+    from the casing store, layer 1's permitted locations or its bottom spot.
+    A permit is leave to drill, not a well drilled, a frac job or water
+    used. Silent where no permit of the ten years lies within 10 mi, or
+    before the store is built."""
+    return drillingpermits.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def oilfield_water_quality_line(r: dict) -> str | None:
     """The oilfield reading of the contamination and discharge stores near the
     centroid (oilfieldquality.py, read at render time from location.lat,
@@ -4589,6 +4609,7 @@ LINES = {
     "oilfield_supply_wells": oilfield_supply_wells_line,
     "oilfield_demand": oilfield_demand_line,
     "frac_activity": frac_activity_line,
+    "drilling_permits": drilling_permits_line,
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
     "desal_plant": desal_plant_line,

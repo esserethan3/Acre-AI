@@ -1,5 +1,5 @@
 {
- "version": "oil-wells-2",
+ "version": "oil-wells-3",
  "built": "2026-11-10",
  "retrieved": "2026-11-08",
  "published": "2026-10-15",
@@ -1949,7 +1949,7 @@
  },
  "rules": {
   "production_basis": "a lease with one well on it is that well's production ('well'); a lease with more is the lease's ('lease of N wells'), never split",
-  "water": "the latest W-10/G-10 test day's water (water_bpd, whole barrels a day) and oil, or a gas well's condensate (oil_bpd, barrels a day, from the tenths the forms give); water_estimate_bbl = that day's water/oil ratio x oil and condensate to date, on a well-basis well, a rough figure and not a measurement",
+  "water": "the latest W-10/G-10 test day's water (water_bpd, whole barrels a day), oil or a gas well's condensate (oil_bpd, barrels a day, from the tenths the forms give) and gas (gas_mcfd, MCF a day); an oil well's water_oil_ratio (bbl/bbl) and a gas well's water_gas_ratio (bbl/MMcf) on that day, none from a G-10 that reports no condensate and no water; water_estimate_bbl = an oil well's ratio x oil and condensate to date, or a gas well's x gas and casinghead gas to date, on a well-basis well, a rough figure and not a measurement",
   "horizontal": "a horizontal permit, else a bottom spot 1500 ft or more from the surface hole, else perforations 1000 ft or more below total depth",
   "parent_child": {
    "max_spacing_ft": 1320,

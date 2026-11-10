@@ -5,8 +5,8 @@ said on the `oil_wells` site line.
             depth, completion dates, perforations, casing, formation tops and field; its production since 1993 from
             the Production Data Query dump (the well's own where its lease holds it alone, else the lease's, said so);
             whether it is horizontal, its lateral, its FracFocus design (proppant pounds and type, mesh, base water,
-            fluid system, per foot of lateral) and its parent or child class; and its latest W-10/G-10 test's water
-            and oil (a gas well's condensate), each a day
+            fluid system, per foot of lateral) and its parent or child class; and its latest W-10/G-10 test's water,
+            oil (a gas well's condensate) and gas, each a day, and its water to its oil (an oil well) or gas (a gas well)
     meta    data/oil/wells.meta.json: the sources and their dates, and each county code's box, so only the counties a
             ring can reach are read
 
@@ -200,13 +200,24 @@ def pc_phrase(w: dict) -> str | None:
 
 def test_phrase(w: dict) -> str | None:
     t = w.get("test")
-    if not t or t.get("water_bpd") is None or not ((t.get("water_bpd") or 0) or (t.get("oil_bpd") or 0)):
+    if not t or t.get("water_bpd") is None or not any(t.get(k) for k in ("water_bpd", "oil_bpd", "gas_mcfd")):
         return None
-    what = "condensate" if t.get("form") == "G-10" else "oil"     # the form's own column: a gas well reports condensate
-    s = (f"latest test ({t['form']}, {t['date']}): {_n(t['water_bpd'])} bbl/d of water with "
-         f"{t.get('oil_bpd') or 0:,.1f} bbl/d of {what}")
+    gas = f"{_n(t['gas_mcfd'])} mcf/d of gas" if t.get("gas_mcfd") is not None else None
+    if t.get("form") == "G-10" and t.get("gas_mcfd") and not t.get("water_bpd") and not t.get("oil_bpd"):
+        return f"latest test (G-10, {t['date']}): {gas}, no condensate or water reported"
+    if t.get("form") == "G-10":                 # the form's own columns: a gas well reports its gas and condensate
+        made = [x for x in (gas, f"{t.get('oil_bpd') or 0:,.1f} bbl/d of condensate") if x]
+        ratio = (f" ({t['water_gas_ratio']:,.0f} bbl of water a million cubic feet)"
+                 if t.get("water_gas_ratio") is not None else "")
+        basis = "its water/gas ratio"
+    else:
+        made = [x for x in (f"{t.get('oil_bpd') or 0:,.1f} bbl/d of oil", gas) if x]
+        ratio = (f" ({t['water_oil_ratio']:,.1f} bbl of water a barrel of oil)"
+                 if t.get("water_oil_ratio") is not None else "")
+        basis = "its water/oil ratio"
+    s = f"latest test ({t['form']}, {t['date']}): {_n(t['water_bpd'])} bbl/d of water with " + " and ".join(made) + ratio
     if w.get("water_estimate_bbl"):
-        s += f"; roughly {_big(w['water_estimate_bbl'], 'bbl')} of water to date at that ratio (an estimate, not a measurement)"
+        s += f"; roughly {_big(w['water_estimate_bbl'], 'bbl')} of water to date at {basis} (an estimate, not a measurement)"
     return s
 
 

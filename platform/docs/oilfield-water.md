@@ -3839,6 +3839,16 @@ record cites by hash is on `main`.
   branch restarted from it. The push that merged it ran the full job on `main`, run 3337 (id 42776917323), which
   passed every suite and the type check over every module (07:40 to 07:59 UTC), its ETL suite in 8 minutes (07:41 to
   07:49 UTC).
+- *2026-11-10, #96:* the 30 modules the refresh jobs run under the type check (22 builders and 8 modules they import,
+  141 errors fixed with no store changed), the road pull's tolerance on every page (since 2026-08-27 every road past a
+  county box's first 2,000 segments had come back as a straight chord), and runner parity running once more a source
+  that did not answer: three commits, `7bd61eac` to `50d58a3b`. `checks.sh` passed in full on `50d58a3b` on its second
+  run, 130 minutes: the container restarted during the first, in runner parity, after five sources had passed, and the
+  second kept those and ran the other 12. Its smoke job, tests run 3338 (id 42799838415), passed every step from 10:31
+  to 10:37 UTC, the road block among them. #96 merged with a merge commit, `d28389d8`, at 10:37 UTC, and the session's
+  branch restarted from it. The push that merged it ran the full job on `main`, run 3339 (id 42800763371), which
+  passed every suite and the type check over every module (10:37 to 10:55 UTC), its ETL suite in 7 minutes (10:39 to
+  10:46 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -4922,9 +4932,10 @@ the lens's disposal part.
   hybrid) and weighs the proppant: by the disclosed masses where every proppant row has one (56,759 jobs), else from its
   share of the job and the base water (10,192, said to be estimated), else not at all (56,839). Per foot of lateral it
   gives proppant in pounds and base water in barrels. No supplier, operator or well name is read.
-- RRC's W-10/G-10 tests (`well_tests.json.gz`): each completion's latest test, its water and its oil (a gas well's
-  condensate) a day, the oil in barrels from the tenths the forms give it in; for a well on its own lease, a rough
-  water to date at that test's water/oil ratio, said to be an estimate.
+- RRC's W-10/G-10 tests (`well_tests.json.gz`): each completion's latest test, its water, its oil (a gas well's
+  condensate) and its gas a day, the oil in barrels from the tenths the forms give it in; an oil well's water/oil and
+  a gas well's water/gas ratio; for a well on its own lease, a rough water to date at that ratio, by its oil and
+  condensate or by its gas, said to be an estimate.
 
 The parent/child class of each horizontal compares its lateral with every other's in its zone: within 1,320 ft side by
 side, within 25° of parallel, overlapping by half or more, within 250 ft of true vertical depth. A lateral is a child
@@ -5557,6 +5568,109 @@ and the design read and the `offset_design` line both take it.
   `offset_design` and `oil_wells` rows are rewritten with it.
 - **Not in it.** The bench within a formation (the Wolfcamp A from the B, the second Bone Spring sand from the third):
   the filings rarely top one.
+
+## The test day's gas, and a gas well's water by it (2026-11-10)
+
+Both forms report the test day's gas, in MCF a day: a W-10's (OLA001's W10-DAILY-GAS, an oil well's casinghead gas)
+and a G-10's (GSA018's G10-DLY-GAS). The well tests store read it, to tell a test that reported production from one
+that reported none, and dropped it. It keeps it now (`well-tests-2`), and the oil wells store carries it
+(`oil-wells-3`).
+
+- The tests store, rebuilt from the same W-10, G-10 and Full Wellbore files, is the store before it row for row: its
+  258,588 completions, tests, states, water and oil the same, the gas beside each. Layer 9 of the RRC GIS viewer, read
+  again, moves 3 surface holes 27 m. On their latest tests that reported production, 90,246 of 145,349 oil wells
+  report casinghead gas and 35,248 of 35,251 gas wells their gas.
+- The oil_wells line says a test day's gas beside its oil or condensate, and its water to its oil (an oil well's
+  barrels a barrel of oil) or to its gas (a gas well's barrels a million cubic feet). A gas well's water to date, a
+  rough figure, is its test's water/gas ratio times its gas and casinghead gas to date, where it was its
+  water/condensate ratio times its oil and condensate: on the 14,471 gas wells on their own lease with both figures
+  above zero, the new is a median 0.86 times the old (0.27 to 7.41 from the 10th to the 90th percentile). 6,566 gas
+  wells have one for the first time (6,446 with no condensate on test, 120 with none to date), and 9 have none now (3
+  with no gas on test, 6 with none to date). An oil well's ratio and figure are as they were.
+- A G-10 that reports its gas and neither condensate nor water is not read as a measurement of none. 11,204 gas wells'
+  latest tests did. Of the 11,196 on their own lease, 3,651 (33%) made condensate or oil in their last 12 months,
+  which such a test's zero does not show; for the rest, the files cannot tell a zero measured from one not reported.
+  Such a test gets no ratio and the well no water to date; the line says it reported gas alone.
+- The oil wells store, rebuilt from the same downloads, is the store before it but for each test's gas and a gas
+  well's ratio and water to date, each recomputed from the new record and equal to it: 23,724 gas wells' water/gas
+  ratios, a median 69 bbl a million cubic feet (0 to 924).
+- The golden oil_wells rows at Orla, Gardendale, Tilden, Sandy Land and Reagan say their test days anew: Orla's
+  "latest test (G-10, 2026-06-06): 1,777 mcf/d of gas, no condensate or water reported" (where it said no test
+  before); Gardendale's "latest test (W-10, 2026-07-29): 6 bbl/d of water with 3.1 bbl/d of oil and 33 mcf/d of gas
+  (1.9 bbl of water a barrel of oil)"; "latest test (W-10, 2025-10-19): 138 bbl/d of water with 197.0 bbl/d of oil and
+  457 mcf/d of gas (0.7 bbl of water a barrel of oil)"; Tilden's "latest test (W-10, 2026-01-19): 6 bbl/d of water
+  with 36.7 bbl/d of oil and 48 mcf/d of gas (0.2 bbl of water a barrel of oil)"; Sandy Land's "latest test (W-10,
+  2025-05-02): 870 bbl/d of water with 20.0 bbl/d of oil and 593 mcf/d of gas (43.5 bbl of water a barrel of oil)";
+  "latest test (W-10, 2026-04-26): 1,644 bbl/d of water with 216.0 bbl/d of oil and 0 mcf/d of gas (7.6 bbl of water a
+  barrel of oil)"; Reagan's "latest test (W-10, 2026-01-18): 31 bbl/d of water with 15.0 bbl/d of oil and 70 mcf/d of
+  gas (2.1 bbl of water a barrel of oil)".
+- The ETL suite holds it: an oil well's 300 mcf/d of gas beside its 20.0 bbl/d of oil and its 20.0 bbl of water a
+  barrel; a gas well's 30 bbl of water to 600 MCF, 50 bbl a million cubic feet and 25,000 bbl to date on 500,000 MCF;
+  a G-10 that reported its gas alone (no ratio, no water to date); and a test from a store before the gas was kept.
+
+## The water a new well makes, on its offsets' latest tests (2026-11-10)
+
+With the test day's oil in barrels and its gas kept (above), a well's latest test gives its water against what it
+made: an oil well's barrels of water a barrel of oil (its W-10), a gas well's barrels a million cubic feet of gas (its
+G-10). The design read (`design-read-3`) keeps them for each play and each formation its wells landed in, in a well's
+first two years on production and after, each said from 20 tested wells or more; of its 12,738 wells, 6,981 tested as
+oil wells and 2,821 as gas wells on a latest test that gives a ratio (one that reported its oil, or its gas and some
+liquid). The offset_design line says the offsets' own median, where four or more of them tested as one kind, beside
+the play's, or the formation's where most of the offsets landed in it and the read holds it: the Midland Basin's
+Wolfcamp oil wells tested a median 1.7 bbl of water a barrel of oil in their first two years on production and 1.9
+after; the Delaware Basin's oil wells 4.0 and 3.4, and its gas wells 555 and 626 bbl a million cubic feet.
+
+| play | wells | kind | in their first two years on production | after that |
+|---|---|---|---:|---:|
+| Permian (Midland) | all its wells | oil wells, bbl a barrel of oil | 2.0 (1,134) | 1.9 (3,536) |
+| Permian (Midland) | landed below the Wolfcamp | oil wells, bbl a barrel of oil | — | 1.6 (37) |
+| Permian (Midland) | landed in the Dean | oil wells, bbl a barrel of oil | 1.7 (64) | 1.7 (145) |
+| Permian (Midland) | landed in the Spraberry | oil wells, bbl a barrel of oil | 2.4 (386) | 2.3 (760) |
+| Permian (Midland) | landed in the Wolfcamp | oil wells, bbl a barrel of oil | 1.7 (629) | 1.9 (2,452) |
+| Permian (Delaware) | all its wells | oil wells, bbl a barrel of oil | 4.0 (206) | 3.4 (1,008) |
+| Permian (Delaware) | all its wells | gas wells, bbl a million cubic feet | 555 (182) | 626 (1,225) |
+| Permian (Delaware) | landed in the Bone Spring | oil wells, bbl a barrel of oil | 3.7 (78) | 3.2 (288) |
+| Permian (Delaware) | landed in the Bone Spring | gas wells, bbl a million cubic feet | 842 (47) | 784 (202) |
+| Permian (Delaware) | landed in the Delaware Mountain Group | oil wells, bbl a barrel of oil | — | 3.7 (20) |
+| Permian (Delaware) | landed in the Wolfcamp | oil wells, bbl a barrel of oil | 4.5 (101) | 3.3 (595) |
+| Permian (Delaware) | landed in the Wolfcamp | gas wells, bbl a million cubic feet | 523 (125) | 607 (990) |
+| Eagle Ford | all its wells | oil wells, bbl a barrel of oil | 0.5 (263) | 0.3 (750) |
+| Eagle Ford | all its wells | gas wells, bbl a million cubic feet | 54 (146) | 16 (767) |
+| Eagle Ford | landed below the Eagle Ford | oil wells, bbl a barrel of oil | — | 0.1 (34) |
+| Eagle Ford | landed in the Austin Chalk | oil wells, bbl a barrel of oil | 0.4 (30) | 0.3 (87) |
+| Eagle Ford | landed in the Austin Chalk | gas wells, bbl a million cubic feet | 36 (48) | 22 (115) |
+| Eagle Ford | landed in the Eagle Ford | oil wells, bbl a barrel of oil | 0.5 (208) | 0.3 (594) |
+| Eagle Ford | landed in the Eagle Ford | gas wells, bbl a million cubic feet | 60 (89) | 16 (588) |
+| Haynesville | all its wells | gas wells, bbl a million cubic feet | 78 (51) | 58 (228) |
+| Haynesville | landed in the Cotton Valley | gas wells, bbl a million cubic feet | — | 107 (80) |
+| Haynesville | landed in the Haynesville or Bossier | gas wells, bbl a million cubic feet | 84 (43) | 47 (145) |
+| Barnett | all its wells | gas wells, bbl a million cubic feet | 164 (49) | 65 (88) |
+| Barnett | landed in the Barnett | gas wells, bbl a million cubic feet | 119 (26) | 62 (58) |
+
+(Each cell is the median and, in brackets, the wells; a dash, fewer than 20.)
+
+Some oil wells' latest tests report no water at all. The read keeps them as the forms give them, in its medians and
+quartiles, and counts them in each cell (`none`); the line says how many of the offsets' tests did. Of the oil wells
+tested in each play, those reporting no water: the Permian (Midland) play's 1% (54 of 4,670); the Permian (Delaware)
+play's 1% (7 of 1,214); the Eagle Ford play's 13% (134 of 1,013).
+
+- At the golden parcels the line says: Orla, 12 of them tested as gas wells (1 reporting no water), a median 384 bbl
+  of water a million cubic feet of gas (the Permian (Delaware) play's Wolfcamp wells: 523 in their first two years on
+  production (125 wells), 607 after that (990 wells)); 18 of them tested as gas wells reporting their gas alone, no
+  condensate or water, which gives no ratio; Stanton, 26 of them tested as oil wells (2 reporting no water), a median
+  1.4 bbl of water a barrel of oil (the Permian (Midland) play's Wolfcamp wells: 1.7 in their first two years on
+  production (629 wells), 1.9 after that (2,452 wells)); Reagan, 19 of them tested as oil wells, a median 2.4 bbl of
+  water a barrel of oil (the Permian (Midland) play's Wolfcamp wells: 1.7 in their first two years on production (629
+  wells), 1.9 after that (2,452 wells)).
+- Checked apart (`indep_water.py`, nothing of the builders' imported): each offset's keys read from the raw Full
+  Wellbore file as wba091 lays its completion and well-ID segments out, its tests from the raw W-10 and G-10 files as
+  OLA001 and GSA018 lay them out (the oil and condensate in tenths), its latest in the store's window: the 79 of the
+  93 offsets at the 4 parcels that filed a test agree with the store in date, form, water, oil and gas, and so do the
+  medians the line says.
+- What it is not: one test day a well, its latest, so a ratio of that day, not of a year's water; an oil lease's only
+  producing well may file no test, and a gas well at or under 100 MCF a day may not; a G-10 that reported its gas and
+  neither condensate nor water gives no ratio and is not in it (the line counts four or more such offsets apart); not
+  a forecast of a new well's water.
 
 ## Still to do
 

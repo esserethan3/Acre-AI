@@ -26,10 +26,12 @@ and most allocation and production-sharing horizontals (each gets its own lease 
 basis "well". A lease with more wells on it is reported as the lease's, with its well count ("lease of N wells"), and is
 never split among them. The dump starts in January 1993, so a well producing before then has its volumes since 1993.
 
-WATER. Texas does not report produced water monthly. Kept: the latest test day's water and oil, or a gas well's
-condensate (W-10/G-10), the ratio between them, and only as a labelled rough figure that ratio times the oil and
-condensate to date, on a well-basis well. The forms give the water in whole barrels a day and the oil and condensate
-in tenths of a barrel, as the tests store keeps them; the oil is kept here in barrels.
+WATER. Texas does not report produced water monthly. Kept: the latest test day's water, oil (a gas well's condensate)
+and gas (W-10/G-10); an oil well's water/oil ratio and a gas well's water/gas ratio on that day (none from a G-10 that
+reports its gas and neither condensate nor water: it says nothing of its liquids); and only as a labelled
+rough figure, on a well-basis well, that ratio times the oil and condensate to date (an oil well) or the gas to date
+(a gas well). The forms give the water in whole barrels a day, the oil and condensate in tenths of a barrel, as the
+tests store keeps them (the oil is kept here in barrels), and the gas in MCF a day.
 
 HORIZONTAL. A well bore on a horizontal drilling permit, else one whose bottom spot lies 1,500 ft or more from its
 surface hole, else one perforated 1,000 ft or more below its total depth (a measured depth past a vertical one). Its
@@ -80,7 +82,7 @@ TESTS = os.path.join(ROOT, "data", "water", "well_tests.json.gz")
 BOTTOMS = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
 LINKS = {"pdq": ("https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d", "PDQ_DSV.zip", os.path.dirname(PDQ)),
          "daf318": ("https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b", "daf318", os.path.dirname(DAF318))}
-VERSION = "oil-wells-2"                       # 2: the test day's oil in barrels, not tenths
+VERSION = "oil-wells-3"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it
 MIN_WELLS = 1_000_000
 HZ_DISPLACEMENT_FT = 1500
 HZ_PERF_PAST_TD_FT = 1000
@@ -128,7 +130,8 @@ def _tests() -> dict:
     t = json.load(gzip.open(TESTS, "rt", encoding="utf-8"))
     out = {}
     for i, api in enumerate(t["api"]):
-        rec = (t["test"][i], t["state"][i], t["water"][i], t["liquid"][i], t["kind"][i])
+        gas = t.get("gas")                     # a store from before 2026-11-10 holds no gas
+        rec = (t["test"][i], t["state"][i], t["water"][i], t["liquid"][i], t["kind"][i], gas[i] if gas else None)
         k = f"{int(api):08d}"
         if k not in out or rec[0] > out[k][0]:
             out[k] = rec
@@ -235,16 +238,26 @@ def record(w: dict, leases: dict, hperm: dict, frac: dict, tests: dict, bottoms:
                 rec["fluid_bbl_per_ft"] = round(f["water_gal"] / 42 / rec["lateral_ft"], 2)
     tt = tests.get(api)
     if tt:
-        date, state, water, tenths, kind = tt
+        date, state, water, tenths, kind, gas = tt
         d = str(date)
         oil = None if tenths is None else round(tenths / 10, 1)     # the forms give oil and condensate in tenths
         rec["test"] = {"date": f"{d[:4]}-{d[4:6]}-{d[6:8]}", "form": "G-10" if kind else "W-10", "state": state,
                        "water_bpd": water, "oil_bpd": oil}
-        if water is not None and oil:
+        if gas is not None:
+            rec["test"]["gas_mcfd"] = gas
+        cum = (prod or {}).get("cum") or [0, 0, 0, 0]
+        own = bool(prod and prod["basis"] == "well")
+        if kind and water is not None and gas and (water or oil):
+            # A gas well's water goes with its gas: barrels a million cubic feet, and its water to date by its gas. A G-10
+            # that reports its gas and no liquid at all, neither condensate nor water, says nothing of its water: no ratio.
+            wgr = water / gas
+            rec["test"]["water_gas_ratio"] = round(wgr * 1000, 1)
+            if own and cum[1] + cum[3] > 0:
+                rec["water_estimate_bbl"] = round(wgr * (cum[1] + cum[3]), -2)
+        elif not kind and water is not None and oil:
             wor = water / oil
             rec["test"]["water_oil_ratio"] = round(wor, 2)
-            cum = (prod or {}).get("cum") or [0, 0, 0, 0]
-            if prod and prod["basis"] == "well" and cum[0] + cum[2] > 0:
+            if own and cum[0] + cum[2] > 0:
                 rec["water_estimate_bbl"] = round(wor * (cum[0] + cum[2]), -2)
         counts["with_test"] += 1
     return rec
@@ -412,9 +425,12 @@ def build(log=print) -> dict:
             "production": pmeta, "counts": dict(sorted(counts.items())), "county_boxes": bbox,
             "rules": {"production_basis": "a lease with one well on it is that well's production ('well'); a lease with "
                                           "more is the lease's ('lease of N wells'), never split",
-                      "water": "the latest W-10/G-10 test day's water (water_bpd, whole barrels a day) and oil, or a gas "
-                               "well's condensate (oil_bpd, barrels a day, from the tenths the forms give); "
-                               "water_estimate_bbl = that day's water/oil ratio x oil and condensate to date, on a "
+                      "water": "the latest W-10/G-10 test day's water (water_bpd, whole barrels a day), oil or a gas "
+                               "well's condensate (oil_bpd, barrels a day, from the tenths the forms give) and gas "
+                               "(gas_mcfd, MCF a day); an oil well's water_oil_ratio (bbl/bbl) and a gas well's "
+                               "water_gas_ratio (bbl/MMcf) on that day, none from a G-10 that reports no condensate and no "
+                               "water; water_estimate_bbl = an oil well's ratio x oil "
+                               "and condensate to date, or a gas well's x gas and casinghead gas to date, on a "
                                "well-basis well, a rough figure and not a measurement",
                       "horizontal": f"a horizontal permit, else a bottom spot {HZ_DISPLACEMENT_FT} ft or more from the surface "
                                     f"hole, else perforations {HZ_PERF_PAST_TD_FT} ft or more below total depth",

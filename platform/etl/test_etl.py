@@ -31201,10 +31201,10 @@ check(_wltf["kind"][_wltrow[38941025]] == 1 and _wltf["test"][_wltrow[38941025]]
       "  a G-10 is keyed by its RRC identification number (MMDDCCYY dates); its shut-in flag is read; a well sits at layer 9's or "
       "the casing store's surface hole, else its bottom spot, and one with neither is counted unplaced")
 _wltdump = json.dumps(_wltf)
-check(set(_wltf) == {"meta", "api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid"}
+check(set(_wltf) == {"meta", "api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid", "gas"}
       and not any(s in _wltdump for s in ("OTHER METHOD", "654321", "298782", "12345")) and "operator's number" in _wltm["not_read"]
       and _wltm["files"]["w10"]["manual"]["sha256"].startswith("5cb30a2b") and _wltm["files"]["g10"]["manual"]["sha256"].startswith("f70913c8"),
-      "  nothing but the API number, position, kind, date, state, water and liquid is kept: no lease or well number, gas well "
+      "  nothing but the API number, position, kind, date, state, water, liquid and gas is kept: no lease or well number, gas well "
       "number, operator's number or free text")
 with open(os.path.join(_wltd, "short.ebc"), "wb") as fh:
     fh.write(b"\x40" * 111)
@@ -31312,7 +31312,7 @@ check(_wltl.startswith("produced water on test: the Railroad Commission's oil an
 if os.path.exists(_wltpath0):
     _wltcm, _wltcc = _wltr._load()
     _wltck = _wltcm.get("counts") or {}
-    check(_wltcm.get("version") == "well-tests-1" and _wltcm.get("position_scale") == 10 ** 8
+    check(_wltcm.get("version") == "well-tests-2" and _wltcm.get("position_scale") == 10 ** 8
           and _wltck.get("kept", 0) > 200_000 and len(_wltcc["water"]) == _wltck.get("kept") == len(_wltcc["test"])
           and _wltck.get("placed_at_surface_hole", 0) + _wltck.get("placed_at_bottom_spot", 0) == _wltck.get("kept")
           and _wltck.get("w10_records_not_as_ola001") == 0 and _wltck.get("g10_records_not_as_gsa018") == 0
@@ -33177,7 +33177,7 @@ _L11 = {"O-08-041234": {"wells": ["32912345"], "first": "2019-03", "last": "2026
 _w11 = {"api": "32912345", "loc": [32.0, -102.0], "td": 9800, "perf_top": 10200, "perf_bottom": 20200, "keys": ["O-08-41234"]}
 _r11 = _bow11.record(_w11, _L11, {"32912345": ("2018-10-01", 9900, "SPRABERRY (TREND AREA)")},
                      {"32912345": [{"end": "2019-02-01", "proppant_lb": 25_000_000, "water_gal": 21_000_000.0, "fluid": "slickwater"}]},
-                     {"32912345": (20260115, 1, 400, 200, 0)}, {"32912345": (32.02, -102.0)}, _C11())
+                     {"32912345": (20260115, 1, 400, 200, 0, 300)}, {"32912345": (32.02, -102.0)}, _C11())
 check(_r11["horizontal"] and _r11["horizontal_by"] == "horizontal permit" and _r11["lateral_ft"] == 10000
       and _r11["proppant_lb_per_ft"] == 2500.0 and _r11["fluid_bbl_per_ft"] == 50.0 and _r11["production"]["basis"] == "well"
       and _r11["production"]["m12"] == [150000, 300000, 0, 0] and _r11["test"]["oil_bpd"] == 20.0
@@ -33186,18 +33186,43 @@ check(_r11["horizontal"] and _r11["horizontal_by"] == "horizontal permit" and _r
       f"  a horizontal on its own lease: its lateral, proppant and water per foot, its own production, and water to date "
       f"at its test's ratio (400 bbl of water to the test's 200 tenths of a barrel of oil, 20.0 bbl: 20 x 400,000 bbl); "
       f"its lease key never in the record: {sorted(_r11)}")
-check(_ow11.test_phrase(_r11) == "latest test (W-10, 2026-01-15): 400 bbl/d of water with 20.0 bbl/d of oil; roughly "
-                                 "8.0 million bbl of water to date at that ratio (an estimate, not a measurement)"
-      and (_ow11.test_phrase({"test": {"date": "2026-02-01", "form": "G-10", "state": 0, "water_bpd": 12,
-                                         "oil_bpd": 0.3}}) or "").endswith("12 bbl/d of water with 0.3 bbl/d of condensate"),
-      f"  the test day says its oil in barrels, to the tenth the form gives (a W-10's oil, a G-10's condensate), and the "
-      f"water to date at that ratio: {_ow11.test_phrase(_r11)}")
+check(_ow11.test_phrase(_r11) == "latest test (W-10, 2026-01-15): 400 bbl/d of water with 20.0 bbl/d of oil and 300 "
+                                 "mcf/d of gas (20.0 bbl of water a barrel of oil); roughly 8.0 million bbl of water to "
+                                 "date at its water/oil ratio (an estimate, not a measurement)"
+      and _r11["test"]["gas_mcfd"] == 300 and "water_gas_ratio" not in _r11["test"],
+      f"  the test day says its oil in barrels, to the tenth the form gives, its gas, and its water to its oil, and "
+      f"the water to date at that ratio: {_ow11.test_phrase(_r11)}")
+_L11["G-08-123456"] = {"wells": ["32954321"], "first": "2020-01", "last": "2026-08", "cum": [0, 500000, 2000, 0],
+                       "m12": [0, 90000, 400, 0], "last12": [300, 40000], "months": 80}
+_g11 = _bow11.record({"api": "32954321", "loc": [32.3, -102.3], "td": 11000, "keys": ["G-08-123456"]}, _L11, {}, {},
+                     {"32954321": (20260201, 0, 30, 25, 1, 600)}, {}, _C11())
+check(_g11["test"] == {"date": "2026-02-01", "form": "G-10", "state": 0, "water_bpd": 30, "oil_bpd": 2.5,
+                        "gas_mcfd": 600, "water_gas_ratio": 50.0}
+      and _g11["water_estimate_bbl"] == 25_000
+      and _ow11.test_phrase(_g11) == "latest test (G-10, 2026-02-01): 30 bbl/d of water with 600 mcf/d of gas and 2.5 "
+                                     "bbl/d of condensate (50 bbl of water a million cubic feet); roughly 25,000 bbl of "
+                                     "water to date at its water/gas ratio (an estimate, not a measurement)",
+      f"  a gas well's water goes with its gas: 30 bbl to 600 MCF a day is 50 bbl a million cubic feet, and 25,000 bbl "
+      f"on its 500,000 MCF to date, where its 2.5 bbl of condensate would have made it 12 bbl a barrel: {_g11}")
+check((_ow11.test_phrase({"test": {"date": "2026-02-01", "form": "G-10", "state": 0, "water_bpd": 12,
+                                    "oil_bpd": 0.3}}) or "").endswith("12 bbl/d of water with 0.3 bbl/d of condensate")
+      and _bow11.record({"api": "32900003", "loc": [32.1, -102.1], "td": 8000, "keys": ["O-08-55555"]}, _L11, {}, {},
+                        {"32900003": (20260115, 0, 5, 20, 0, None)}, {}, _C11())["test"] == {
+          "date": "2026-01-15", "form": "W-10", "state": 0, "water_bpd": 5, "oil_bpd": 2.0, "water_oil_ratio": 2.5},
+      "  a test from a store before the gas was kept says no gas, and its ratio to its oil still stands")
+_q11 = _bow11.record({"api": "32954322", "loc": [32.3, -102.3], "td": 11000, "keys": ["G-08-123456"]}, _L11, {}, {},
+                     {"32954322": (20260301, 0, 0, 0, 1, 2899)}, {}, _C11())
+check(_q11["test"] == {"date": "2026-03-01", "form": "G-10", "state": 0, "water_bpd": 0, "oil_bpd": 0.0,
+                        "gas_mcfd": 2899} and "water_estimate_bbl" not in _q11
+      and _ow11.test_phrase(_q11) == "latest test (G-10, 2026-03-01): 2,899 mcf/d of gas, no condensate or water reported",
+      "  a G-10 that reports its gas and neither condensate nor water says nothing of its water: no ratio, no water to "
+      "date, and the line says what it reported")
 _pub11 = _bow11.public(__import__("copy").deepcopy(_r11))
 check("field" not in _pub11 and "field" not in (_pub11.get("hz_permit") or {}) and _pub11["play"] == "Permian (Midland)",
       f"  the field name, read in memory for the zones and the play, is not written: the record keeps its play "
       f"({_pub11.get('play')})")
 _v11 = _bow11.record({"api": "32900002", "loc": [32.1, -102.1], "td": 8000, "keys": ["O-08-55555"]}, _L11, {}, {},
-                     {"32900002": (20260115, 1, 50, 10, 0)}, {}, _C11())
+                     {"32900002": (20260115, 1, 50, 10, 0, 0)}, {}, _C11())
 _L11["O-08-066666"] = {"wells": ["32900009"], "first": "2012-01", "last": "2019-06", "cum": [30000, 1000, 0, 0],
                        "m12": [9000, 300, 0, 0], "last12": [0, 0], "months": 90}
 _u11 = _bow11.record({"api": "32900009", "loc": [32.2, -102.2], "td": 8500, "keys": ["O-08-66666", "O-08-55555"]}, _L11,
@@ -34418,7 +34443,7 @@ check(set(_odl.LANDING_CLASSES) == {c for t in _odl.TARGETS.values() for c, _rx 
 _drl = _odl.read()
 _lm = (_drl.get("meta") or {}).get("landing") or {}
 _ck = _lm.get("checked_against_field_names") or {}
-check(_drl.get("meta", {}).get("version") == "design-read-2" and (_ck.get("agree_share") or 0) >= 0.8
+check(_drl.get("meta", {}).get("version") == "design-read-3" and (_ck.get("agree_share") or 0) >= 0.8
       and all(sum(v["n"] for v in (p.get("landing") or {}).values()) + p.get("landing_not_named", 0) == p["n"]
               for p in (_drl.get("plays") or {}).values()),
       f"  the read on disk names a landing for its wells, every play's wells counted once, and agrees with the RRC field "
@@ -34433,6 +34458,99 @@ check(all(set(_byl[pl]) == {c for c, v in (p.get("landing") or {}).items() if c 
           if p.get("prop_ft") else not _byl[pl] for pl, p in _drl["plays"].items())
       and all({"n", "prop_ft", "fluid_ft"} <= set(v) for p in _drl["plays"].values() for v in (p.get("by_landing") or {}).values()),
       f"  each play's formations holding {_mpw} of its wells or more have their own curves in the read on disk: {_byl}")
+
+
+# ---------------------------------------------------------------- the water a horizontal makes on its latest test (2026-11-10)
+print("\nthe water a horizontal makes on its latest test: an oil well's to its oil, a gas well's to its gas, by age")
+import oildesign as _odw                                                   # noqa: E402
+import build_oil_design as _bodw                                           # noqa: E402
+
+
+def _ww(form, state, date, first, wor=None, wgr=None):
+    t = {"form": form, "state": state, "date": date, "water_bpd": 10, "oil_bpd": 5.0}
+    if wor is not None:
+        t["water_oil_ratio"] = wor
+    if wgr is not None:
+        t["water_gas_ratio"] = wgr
+    return {"test": t, "production": {"first": first}}
+
+
+check(_odw.water_on_test(_ww("W-10", 0, "2026-01-15", "2024-03", wor=2.5)) == ("oil", 2.5, 22)
+      and _odw.water_on_test(_ww("G-10", 0, "2026-01-15", "2020-01", wgr=450.0)) == ("gas", 450.0, 72)
+      and _odw.water_on_test(_ww("W-10", 1, "2026-01-15", "2024-03", wor=2.5)) is None
+      and _odw.water_on_test(_ww("W-10", 0, "2026-01-15", "", wor=2.5)) is None
+      and _odw.water_on_test(_ww("W-10", 0, "2023-01-15", "2024-03", wor=2.5)) is None
+      and _odw.water_on_test(_ww("W-10", 0, "2026-01-15", "2024-03")) is None
+      and _odw.water_on_test(_ww("G-10", 0, "2026-01-15", "2024-03", wor=2.5)) is None
+      and _odw.water_on_test({"production": {"first": "2024-03"}}) is None,
+      "  a test that reported production gives an oil well's water to its oil and a gas well's to its gas, with the months "
+      "since its first: not a shut-in test, one with no first month, one dated before it, one with no ratio of its kind")
+check(_odw.water_band(0) == _odw.water_band(23) == "in their first two years on production"
+      and _odw.water_band(24) == _odw.water_band(300) == "after that",
+      "  the age bands: the first 24 months on production, and after")
+_rw = ([{"_water": ("oil", 1.0 + i / 10, 5)} for i in range(25)] + [{"_water": ("oil", 3.0, 60)} for _i in range(10)]
+       + [{"_water": ("gas", 400.0, 30)} for _i in range(20)] + [{"_water": None}, {}])
+_tw = _bodw.water_table(_rw)
+check(set(_tw) == {"oil", "gas"} and set(_tw["oil"]) == {"in their first two years on production"}
+      and _tw["oil"]["in their first two years on production"]["n"] == 25
+      and _tw["oil"]["in their first two years on production"]["median"] == 2.2
+      and _tw["gas"] == {"after that": {"n": 20, "p25": 400.0, "median": 400.0, "p75": 400.0, "none": 0}},
+      f"  a play's table keeps each kind's age band from {_odw.MIN_WATER_WELLS} tested wells (25 young oil wells, a median "
+      f"2.2; 10 older ones not said; 20 gas wells after two years): {_tw}")
+_tz = _bodw.water_table([{"_water": ("oil", 0.0, 5)} for _i in range(5)] + [{"_water": ("oil", 2.0, 5)} for _i in range(20)])
+check(_tz == {"oil": {"in their first two years on production": {"n": 25, "p25": 2.0, "median": 2.0, "p75": 2.0,
+                                                                "none": 5}}},
+      f"  a test that reported no water at all is kept as reported and counted: 5 of 25: {_tz}")
+_pw = {"water_on_test": {"all": {"oil": {"in their first two years on production": {"n": 500, "median": 2.0},
+                                         "after that": {"n": 900, "median": 2.2}}},
+                         "by_landing": {"Wolfcamp": {"oil": {"in their first two years on production": {"n": 288, "median": 1.71},
+                                                             "after that": {"n": 2000, "median": 1.9}}}}}}
+_ow = [_ww("W-10", 0, "2026-01-15", "2023-01", wor=r) for r in (1.5, 2.0, 2.5, 3.0)]
+_phw = _odw.water_phrase(_ow, "Permian (Midland)", _pw, "Wolfcamp")
+check(_phw == "water on the offsets' latest tests: 4 of them tested as oil wells, a median 2.2 bbl of water a barrel of oil "
+              "(the Permian (Midland) play's Wolfcamp wells: 1.7 in their first two years on production (288 wells), 1.9 "
+              "after that (2,000 wells))"
+      and (_odw.water_phrase(_ow, "Permian (Midland)", _pw, "Spraberry") or "").endswith(
+          "(the Permian (Midland) play's oil wells: 2.0 in their first two years on production (500 wells), 2.2 after that "
+          "(900 wells))")
+      and _odw.water_phrase(_ow[:3], "Permian (Midland)", _pw, "Wolfcamp") is None
+      and _odw.water_phrase(_ow, "Permian (Midland)", {}, None) == "water on the offsets' latest tests: 4 of them tested "
+                                                                   "as oil wells, a median 2.2 bbl of water a barrel of oil",
+      f"  the line says the offsets' own median from four tests of a kind, beside the formation most of them landed in "
+      f"where the read holds it, else the play's, and alone where the read holds neither: {_phw}")
+check(_odw.water_phrase([_ww("W-10", 0, "2026-01-15", "2023-01", wor=r) for r in (0.0, 2.0, 2.5, 3.0)],
+                        "Permian (Midland)", {}, None)
+      == "water on the offsets' latest tests: 4 of them tested as oil wells (1 reporting no water), a median 2.2 bbl of "
+         "water a barrel of oil",
+      "  the line says how many of the offsets' tests reported no water at all, as the forms give it")
+_gw = [_ww("G-10", 0, "2026-01-15", "2019-01", wgr=g) for g in (300.0, 420.0, 500.0, 610.0, 700.0)]
+check(_odw.water_phrase(_gw + _ow[:2], "Permian (Delaware)", {}, None)
+      == "water on the offsets' latest tests: 5 of them tested as gas wells, a median 500 bbl of water a million cubic "
+         "feet of gas",
+      "  a gas well's water is said to its gas, in whole barrels a million cubic feet; two oil tests are not enough to say")
+_aw = [{"test": {"form": "G-10", "state": 0, "date": "2026-01-15", "water_bpd": 0, "oil_bpd": 0.0, "gas_mcfd": g},
+        "production": {"first": "2019-01"}} for g in (900, 1500, 2899, 4000)]
+check(not any(_odw.water_on_test(w) for w in _aw) and all(_odw.gas_alone(w) for w in _aw)
+      and not _odw.gas_alone(_gw[0]) and not _odw.gas_alone(_ow[0])
+      and _odw.water_phrase(_aw, "Permian (Delaware)", {}, None)
+      == "water on the offsets' latest tests: 4 of them tested as gas wells reporting their gas alone, no condensate or "
+         "water, which gives no ratio"
+      and _odw.water_phrase(_aw[:3] + _gw, "Permian (Delaware)", {}, None)
+      == "water on the offsets' latest tests: 5 of them tested as gas wells, a median 500 bbl of water a million cubic "
+         "feet of gas",
+      "  a gas well's test that reported its gas alone gives no ratio; the line counts four or more such offsets apart")
+_drw = _odw.read()
+_mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
+_tested = _drw["meta"]["water_on_test"]["tested"]
+check(_drw["meta"]["version"] == "design-read-3" and _drw["meta"]["wells_store"] == "oil-wells-3"
+      and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
+      and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
+              for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]
+              for kind in part.values() for v in kind.values())
+      and 0 < _tested["oil"] + _tested["gas"] <= _drw["n"],
+      f"  the read on disk keeps the water on test (design-read-3 over oil-wells-3): the Midland Basin's oil wells in "
+      f"both age bands, each band from {_odw.MIN_WATER_WELLS} wells or more, its quartiles in order; tested {_tested} "
+      f"of {_drw['n']:,}")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

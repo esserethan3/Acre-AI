@@ -3818,6 +3818,16 @@ record cites by hash is on `main`.
   Pyright among them. #93 merged with a merge commit, `838f2f1a`, at 04:01 UTC, and the session's branch restarted
   from it. The push that merged it ran the full job on `main`, run 3333 (id 42753150060), which passed every suite and
   Pyright (04:01 to 04:17 UTC), its ETL suite in 6 minutes (04:03 to 04:09 UTC).
+- *2026-11-10, #94:* University Lands' charges for water and for an operator's use of its surface, the GLO's lease
+  sales of state minerals and its schedule for a right-of-way across state land, USGS ShakeMap's shaking at the
+  parcel, TCEQ's register of quarries and pits, `sitelines.py` and `present.py` under Pyright, and #93's record: eight
+  commits, `d998c681` to `3ae2ec60`. `checks.sh` passed in full on `3ae2ec60`, its first run, in 25 minutes, runner
+  parity for the one source the changes reached (climate, 653 s) among it, and Pyright 1.1.408 gave 0 errors over
+  `pyright.sh`'s list and on every new module. Its smoke job, tests run 3334 (id 42759367866), passed every step from
+  05:00 to 05:05 UTC, the golden check and Pyright among them. #94 merged with a merge commit, `4ca8a99e`, at 05:06
+  UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3335 (id
+  42760056149), which passed every suite and Pyright (05:06 to 05:27 UTC), its ETL suite in 7 minutes (05:08 to 05:16
+  UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

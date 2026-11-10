@@ -33177,7 +33177,7 @@ _L11 = {"O-08-041234": {"wells": ["32912345"], "first": "2019-03", "last": "2026
 _w11 = {"api": "32912345", "loc": [32.0, -102.0], "td": 9800, "perf_top": 10200, "perf_bottom": 20200, "keys": ["O-08-41234"]}
 _r11 = _bow11.record(_w11, _L11, {"32912345": ("2018-10-01", 9900, "SPRABERRY (TREND AREA)")},
                      {"32912345": [{"end": "2019-02-01", "proppant_lb": 25_000_000, "water_gal": 21_000_000.0, "fluid": "slickwater"}]},
-                     {"32912345": (20260115, 1, 400, 200, 0)}, {"32912345": (32.02, -102.0)}, _C11())
+                     {"32912345": (20260115, 1, 400, 200, 0, 300)}, {"32912345": (32.02, -102.0)}, _C11())
 check(_r11["horizontal"] and _r11["horizontal_by"] == "horizontal permit" and _r11["lateral_ft"] == 10000
       and _r11["proppant_lb_per_ft"] == 2500.0 and _r11["fluid_bbl_per_ft"] == 50.0 and _r11["production"]["basis"] == "well"
       and _r11["production"]["m12"] == [150000, 300000, 0, 0] and _r11["test"]["oil_bpd"] == 20.0
@@ -33186,18 +33186,43 @@ check(_r11["horizontal"] and _r11["horizontal_by"] == "horizontal permit" and _r
       f"  a horizontal on its own lease: its lateral, proppant and water per foot, its own production, and water to date "
       f"at its test's ratio (400 bbl of water to the test's 200 tenths of a barrel of oil, 20.0 bbl: 20 x 400,000 bbl); "
       f"its lease key never in the record: {sorted(_r11)}")
-check(_ow11.test_phrase(_r11) == "latest test (W-10, 2026-01-15): 400 bbl/d of water with 20.0 bbl/d of oil; roughly "
-                                 "8.0 million bbl of water to date at that ratio (an estimate, not a measurement)"
-      and (_ow11.test_phrase({"test": {"date": "2026-02-01", "form": "G-10", "state": 0, "water_bpd": 12,
-                                         "oil_bpd": 0.3}}) or "").endswith("12 bbl/d of water with 0.3 bbl/d of condensate"),
-      f"  the test day says its oil in barrels, to the tenth the form gives (a W-10's oil, a G-10's condensate), and the "
-      f"water to date at that ratio: {_ow11.test_phrase(_r11)}")
+check(_ow11.test_phrase(_r11) == "latest test (W-10, 2026-01-15): 400 bbl/d of water with 20.0 bbl/d of oil and 300 "
+                                 "mcf/d of gas (20.0 bbl of water a barrel of oil); roughly 8.0 million bbl of water to "
+                                 "date at its water/oil ratio (an estimate, not a measurement)"
+      and _r11["test"]["gas_mcfd"] == 300 and "water_gas_ratio" not in _r11["test"],
+      f"  the test day says its oil in barrels, to the tenth the form gives, its gas, and its water to its oil, and "
+      f"the water to date at that ratio: {_ow11.test_phrase(_r11)}")
+_L11["G-08-123456"] = {"wells": ["32954321"], "first": "2020-01", "last": "2026-08", "cum": [0, 500000, 2000, 0],
+                       "m12": [0, 90000, 400, 0], "last12": [300, 40000], "months": 80}
+_g11 = _bow11.record({"api": "32954321", "loc": [32.3, -102.3], "td": 11000, "keys": ["G-08-123456"]}, _L11, {}, {},
+                     {"32954321": (20260201, 0, 30, 25, 1, 600)}, {}, _C11())
+check(_g11["test"] == {"date": "2026-02-01", "form": "G-10", "state": 0, "water_bpd": 30, "oil_bpd": 2.5,
+                        "gas_mcfd": 600, "water_gas_ratio": 50.0}
+      and _g11["water_estimate_bbl"] == 25_000
+      and _ow11.test_phrase(_g11) == "latest test (G-10, 2026-02-01): 30 bbl/d of water with 600 mcf/d of gas and 2.5 "
+                                     "bbl/d of condensate (50 bbl of water a million cubic feet); roughly 25,000 bbl of "
+                                     "water to date at its water/gas ratio (an estimate, not a measurement)",
+      f"  a gas well's water goes with its gas: 30 bbl to 600 MCF a day is 50 bbl a million cubic feet, and 25,000 bbl "
+      f"on its 500,000 MCF to date, where its 2.5 bbl of condensate would have made it 12 bbl a barrel: {_g11}")
+check((_ow11.test_phrase({"test": {"date": "2026-02-01", "form": "G-10", "state": 0, "water_bpd": 12,
+                                    "oil_bpd": 0.3}}) or "").endswith("12 bbl/d of water with 0.3 bbl/d of condensate")
+      and _bow11.record({"api": "32900003", "loc": [32.1, -102.1], "td": 8000, "keys": ["O-08-55555"]}, _L11, {}, {},
+                        {"32900003": (20260115, 0, 5, 20, 0, None)}, {}, _C11())["test"] == {
+          "date": "2026-01-15", "form": "W-10", "state": 0, "water_bpd": 5, "oil_bpd": 2.0, "water_oil_ratio": 2.5},
+      "  a test from a store before the gas was kept says no gas, and its ratio to its oil still stands")
+_q11 = _bow11.record({"api": "32954322", "loc": [32.3, -102.3], "td": 11000, "keys": ["G-08-123456"]}, _L11, {}, {},
+                     {"32954322": (20260301, 0, 0, 0, 1, 2899)}, {}, _C11())
+check(_q11["test"] == {"date": "2026-03-01", "form": "G-10", "state": 0, "water_bpd": 0, "oil_bpd": 0.0,
+                        "gas_mcfd": 2899} and "water_estimate_bbl" not in _q11
+      and _ow11.test_phrase(_q11) == "latest test (G-10, 2026-03-01): 2,899 mcf/d of gas, no condensate or water reported",
+      "  a G-10 that reports its gas and neither condensate nor water says nothing of its water: no ratio, no water to "
+      "date, and the line says what it reported")
 _pub11 = _bow11.public(__import__("copy").deepcopy(_r11))
 check("field" not in _pub11 and "field" not in (_pub11.get("hz_permit") or {}) and _pub11["play"] == "Permian (Midland)",
       f"  the field name, read in memory for the zones and the play, is not written: the record keeps its play "
       f"({_pub11.get('play')})")
 _v11 = _bow11.record({"api": "32900002", "loc": [32.1, -102.1], "td": 8000, "keys": ["O-08-55555"]}, _L11, {}, {},
-                     {"32900002": (20260115, 1, 50, 10, 0)}, {}, _C11())
+                     {"32900002": (20260115, 1, 50, 10, 0, 0)}, {}, _C11())
 _L11["O-08-066666"] = {"wells": ["32900009"], "first": "2012-01", "last": "2019-06", "cum": [30000, 1000, 0, 0],
                        "m12": [9000, 300, 0, 0], "last12": [0, 0], "months": 90}
 _u11 = _bow11.record({"api": "32900009", "loc": [32.2, -102.2], "td": 8500, "keys": ["O-08-66666", "O-08-55555"]}, _L11,

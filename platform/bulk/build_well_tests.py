@@ -33,10 +33,11 @@ WHAT IS KEPT, per completion (one oil well on one lease, or one gas well), its l
 file's own date: the API number; the well's position (its surface hole, from layer 9 of the RRC GIS viewer or the casing
 store, else its bottom spot in data/water/rrc_wellbores.json.gz, as protection depths are placed); oil or gas; the test
 date; whether it reported production (oil, condensate, gas or water above zero, on a well neither flagged shut-in nor of
-a non-producing type), was shut in, or neither; the water; and the oil or condensate. A date that is no calendar date, or
-falls before 1900 or after the file's date, is not read and is counted (a W-10 test date of day 00, a month with no day,
-is read as the month's first), as is a record that does not read as its manual lays it out; more than 1 percent of
-either file so is refused.
+a non-producing type), was shut in, or neither; the water; the oil or condensate; and the gas, in MCF a day (an oil
+well's casinghead gas, a gas well's own; kept since 2026-11-10). A date that is no calendar date, or falls before 1900
+or after the file's date, is not read and is counted (a W-10 test date of day 00, a month with no day, is read as the
+month's first), as is a record that does not read as its manual lays it out; more than 1 percent of either file so is
+refused.
 
 NOT READ. W-10: the "other producing method" (31-50), free text, and the gas lift gas, shut-in date and pressures. G-10:
 the operator's number (105-110), the pressures, gravities and ratio. The lease and well numbers and the RRC
@@ -67,7 +68,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "well_tests.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_well_tests")
 WELLBORE = os.path.join(bpd.RAW, bpd.FILE)
-VERSION = "well-tests-1"
+VERSION = "well-tests-2"                     # 2: the test day's gas kept
 SCALE = 10 ** 8          # degrees × 10^8, as the casing, wellbore and protection depth stores (round 9, step 80)
 SOURCE_PAGE = bpd.SOURCE_PAGE
 WINDOW_MONTHS = 24
@@ -158,7 +159,7 @@ def w10_tests(path: str, latest: str, counts: Counter):
         state = 1 if tw in SHUT_IN else 2 if tw in NOT_PRODUCING or not (oil or water or gas) else 0
         rank = (test, r[20:28], r[94:102])
         yield ("O", DISTRICT[dist], int(lease), well), rank, {"kind": 0, "test": test, "state": state, "water": water,
-                                                             "liquid": oil}
+                                                             "liquid": oil, "gas": gas}
     counts["w10_records"] = n
     counts["w10_records_not_as_ola001"] = bad
     if bad > UNREADABLE_LIMIT * n:
@@ -184,7 +185,7 @@ def g10_tests(path: str, latest: str, counts: Counter):
         e = r[122:130]
         state = 1 if r[54] == "Y" else 0 if (gas or cond or water) else 2
         yield ("G", int(rid)), (test, e[4:8] + e[0:4], ""), {"kind": 1, "test": test, "state": state, "water": water,
-                                                             "liquid": cond}
+                                                             "liquid": cond, "gas": gas}
     counts["g10_records"] = n
     counts["g10_records_not_as_gsa018"] = bad
     if bad > UNREADABLE_LIMIT * n:
@@ -286,11 +287,11 @@ def build(w10: str, g10: str, wellbore: str = WELLBORE, surface_holes: tuple[dic
         counts[f"placed_at_{['bottom_spot', 'surface_hole'][how]}"] += 1
         rows.append((int(api), round(la * SCALE), round(lo * SCALE), how, t))
     rows.sort(key=lambda r: (r[0], r[4]["kind"], r[4]["test"]))
-    cols: dict = {k: [] for k in ("api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid")}
+    cols: dict = {k: [] for k in ("api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid", "gas")}
     for api, la, lo, how, t in rows:
         for k, v in (("api", api), ("lat", la), ("lon", lo), ("placed", how), ("kind", t["kind"]),
                      ("test", int(t["test"].replace("-", ""))), ("state", t["state"]), ("water", t["water"]),
-                     ("liquid", t["liquid"])):
+                     ("liquid", t["liquid"]), ("gas", t["gas"])):
             cols[k].append(v)
     counts["kept"] = len(cols["api"])
     counts["w10_water_at_its_largest_value"] = sum(1 for kd, w in zip(cols["kind"], cols["water"])
@@ -323,7 +324,8 @@ def build(w10: str, g10: str, wellbore: str = WELLBORE, surface_holes: tuple[dic
         "layout": ("columns, one row per completion: api (8-digit), lat and lon (NAD83 degrees × position_scale), "
                    "placed (1 surface hole, 0 a vertical well's bottom spot), kind (0 oil well, W-10; 1 gas well, G-10), "
                    "test (its date, YYYYMMDD), state (0 reported production, 1 shut in, 2 neither), water (barrels a "
-                   "day on the test day), liquid (oil, or a gas well's condensate, tenths of a barrel a day)"),
+                   "day on the test day), liquid (oil, or a gas well's condensate, tenths of a barrel a day), gas (MCF a "
+                   "day on the test day: an oil well's casinghead gas, a gas well's own)"),
         "not_read": ("W-10: the other producing method (free text), the gas lift gas, the shut-in date and the pressures; "
                      "G-10: the operator's number, the pressures, the gravities and the ratio. The lease and well "
                      "numbers and the gas well's RRC identification number join a test to its API number and are not "

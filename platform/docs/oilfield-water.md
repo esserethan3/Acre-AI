@@ -3948,6 +3948,12 @@ record cites by hash is on `main`.
   18:59 UTC. #105 merged with a merge commit, `5ef04c8e`, at 18:59 UTC, and the session's branch restarted from it.
   The push that merged it ran the full job on `main`, run 3358 (id 42880704891), which passed every suite and the type
   check over every module (18:59 to 19:20 UTC), its ETL suite in 9 minutes (19:01 to 19:09 UTC).
+- *2026-11-10, #106:* the GLO's easement schedule for fiscal year 2027 and a district's counties by one rule, with
+  #104's CI record and the earthquake slot's note, `6037054b` to `62cb251a`. `checks.sh` passed in full on `62cb251a`,
+  16 minutes. Its smoke job, tests run 3359 (id 42890461958), passed every step from 19:57 to 20:02 UTC. #106 merged
+  with a merge commit, `c03d9ab2`, at 20:06 UTC, and the session's branch restarted from it. The push that merged it
+  ran the full job on `main`, run 3360 (id 42891908012), which passed every suite and the type check over every module
+  (20:06 to 20:24 UTC), its ETL suite in 8 minutes (20:07 to 20:15 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

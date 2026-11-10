@@ -5368,7 +5368,8 @@ line gives the parcel's region its part of it, beside University Lands' surface 
 
 - **The store.** `build_glo_easement_rates.py` reads the application the page links into
   `data/market/glo_easement_rates.json`: the schedule for fiscal year 2026
-  (2025-09-01 to 2026-08-31), the server dating the form 2026-08-12.
+  (2025-09-01 to 2026-08-31), the server dating the form 2026-08-12. Since the same day it holds fiscal year 2027's,
+  from the Surface Leasing and Easements page (the section on fiscal year 2027, below).
   - **Pipelines:** by term (10 and 20 years) and size (up to 13 inches, over 13 inches), the rate a rod in each region,
     the damages a rod on a new easement and the column the table heads "Non-State Oil & Gas". The form does not say what
     that column covers, so it is kept and the line does not use it.
@@ -5395,13 +5396,14 @@ line gives the parcel's region its part of it, beside University Lands' surface 
   pipeline by size and term with the damages, a power line by capacity with the damages, and the least a contract may
   cost. At Fort Stockton:
 
-> The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated
+> The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2027 (September 2026 to August 2027): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated
 
 - **What it is not.** What the state charges to cross its own land: not what a private easement fetches, not an
   appraisal. Nor is it the charge on land the Permanent School Fund acquired, or inside a city or its extraterritorial
   jurisdiction: there, the form says, the rates are negotiated. The schedule names its fiscal year. The base rates may
   rise each September 1 with the CPI-U, so the line says the year the form prints rather than calling it current. On
-  2026-11-10 the form still printed FY 2026, which ended on August 31.
+  2026-11-10 the Easements and Permits page's form still printed FY 2026, which ended on August 31; the Surface Leasing
+  and Easements page's printed FY 2027 (below).
 - **Checked.** A reader written apart from the builder read the schedule with `pdftotext -layout`, one line at a time,
   and its figures agree with the store in all 13 comparisons: the fiscal year, the four pipeline rows, the four power
   line rows, the minimums and the fees. The golden file holds the row at all eight parcels, every one in a Region 3
@@ -6317,3 +6319,24 @@ touched it since #8's branch point. The first try refused there and was aborted,
 gauge-conditions stores and the PWS restrictions fall due; Friday's conditions run refreshes the first four.
 
 **Checks:** `checks.sh` passed before the push.
+
+## The easement schedule for fiscal year 2027 (2026-11-10)
+
+The `state_easement_rates` line read FY 2026's schedule, which ended on August 31. The GLO had posted FY 2027's on
+another page: its Surface Leasing and Easements page links the right-of-way applications as "2027 Rates", the renewal,
+amendment and assignment form (its server dated 2026-09-30) with the schedule on its second page and the new
+right-of-way form with the same schedule on its fourth. The Easements and Permits page, the one the builder read, still
+links FY 2026's form (2026-08-12).
+
+- **The builder** now reads both pages, fetches every renewal form either links, reads the fiscal year each prints, and
+  keeps the latest. The others are recorded in the store's meta (`also_linked`) with their years. Two different forms
+  headed with the same latest year stop the build, as does a page that links more than one renewal form. The new
+  right-of-way form and the surface lease application are other forms and are not read.
+- **What changed.** Every rate, damage and fee is the same in FY 2027 as in FY 2026. The one figure that moved is the
+  least a 20-year pipeline contract may cost, $1,799 (FY 2026: $1,798), which the line does not give. The regions map is
+  the same image, by its sha256. So the line changes only in the year it names: "as its easement application prints it
+  for fiscal year 2027 (September 2026 to August 2027)".
+- **Checked.** The reader written apart from the builder (`pdftotext -layout`, one line at a time) agrees with the
+  rebuilt store in all 13 comparisons. The golden rows at all eight parcels were rendered again and their fiscal-year
+  fact rewritten, with the two rate facts re-read on the FY 2027 form; `goldenparcels.py --check` holds them. The ETL
+  suite holds the page reading, the latest-year rule and the store's meta.

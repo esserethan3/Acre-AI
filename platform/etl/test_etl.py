@@ -33993,6 +33993,47 @@ _fyge = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "
 check("state_easement_rates" in _slge.LINES and "market/glo_easement_rates.json" in (_fyge.get("stores") or {})
       and "state_easement_rates" in _gpge.KEYS,
       "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+# the GLO's current fiscal year (2026-11-10), within the easement section: the latest year either GLO page links
+print("\nthe GLO easement schedule: the renewal form of the latest fiscal year either GLO page links")
+import build_glo_easement_rates as _g7                                     # noqa: E402
+
+# The two pages as they linked the forms on 2026-11-10: the Surface Leasing and Easements page links three applications,
+# of which only the renewal form prints the schedule on its second page; the Easements and Permits page links one.
+_g7surface = ('<a href="/sites/default/files/resources/land/surface-leasing-and-easements/application-for-new-right-of-way.pdf">'
+              'Application for New Right-of-Way 2027 Rates</a> '
+              '<a href="/sites/default/files/resources/land/surface-leasing-and-easements/application-for-renew-amend-and-assign-'
+              'for-right-of-way.pdf">Application for Renewals, Amendments and Assignments for right-of-Way 2027 Rates</a> '
+              '<a href="/sites/default/files/resources/glo/land/App_Upland_Surface_Lease.pdf">Surface Lease Application</a>')
+_g7easements = ('<a href="/sites/default/files/2026-02/Application%20for%20Renew%2C%20Amend%2C%20and%20Assign%20for%20Right-of-Way'
+                '.pdf">Application for Renewals, Amendments and Assignments for Right-of-Way</a>')
+_g7a = _g7.applications(_g7surface, _g7.SURFACE_PAGE)
+_g7b = _g7.applications(_g7easements, _g7.PAGE)
+check(_g7a == ["https://www.glo.texas.gov/sites/default/files/resources/land/surface-leasing-and-easements/"
+               "application-for-renew-amend-and-assign-for-right-of-way.pdf"]
+      and len(_g7b) == 1 and _g7b[0].startswith("https://www.glo.texas.gov/sites/default/files/2026-02/")
+      and _g7.PAGES == (_g7.SURFACE_PAGE, _g7.PAGE),
+      f"  each page's renewal form alone: the new-right-of-way form and the surface lease application are other forms: {_g7a} {_g7b}")
+
+# The latest fiscal year is kept and the others recorded; two different forms headed with the same latest year stop it.
+_g7f26 = {"url": "u26", "page": "p2", "sha256": "a", "bytes": 1, "last_modified": "2026-08-12", "fiscal_year": 2026}
+_g7f27 = {"url": "u27", "page": "p1", "sha256": "b", "bytes": 1, "last_modified": "2026-09-30", "fiscal_year": 2027}
+_g7keep, _g7rest = _g7.latest([_g7f26, _g7f27])
+try:
+    _g7.latest([_g7f27, dict(_g7f27, url="u27b", sha256="c")])
+    _g7tie = False
+except SystemExit:
+    _g7tie = True
+_g7same, _g7none = _g7.latest([_g7f27, dict(_g7f27, page="p2")])
+check(_g7keep is _g7f27 and _g7rest == [_g7f26] and _g7tie and _g7same["page"] == "p1" and _g7none == [],
+      "  the form of the latest fiscal year is kept and the older one recorded; two different forms of that year stop the "
+      "build; the same form on both pages is one")
+
+# The committed store names the page its form came from, and any older form a page still links, each of an earlier year.
+_g7s = json.load(open(os.path.join(_REPO, "data", "market", "glo_easement_rates.json"), encoding="utf-8"))["meta"]
+check(_g7s["page"] in _g7.PAGES and isinstance(_g7s.get("also_linked"), list)
+      and all(a["fiscal_year"] < _g7s["fiscal_year"] and a["page"] in _g7.PAGES for a in _g7s["also_linked"]),
+      f"  the store's form is from one of the two pages and every other form linked is of an earlier year: FY "
+      f"{_g7s['fiscal_year']} from {_g7s['page']}, also {[(a['fiscal_year'], a['page']) for a in _g7s.get('also_linked', [])]}")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

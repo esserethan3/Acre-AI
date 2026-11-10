@@ -7,11 +7,17 @@ data/market/glo_easement_rates.json.
 WHAT. The General Land Office grants easements across land the state owns — the Permanent School Fund's land, the bays,
 the Gulf out to the Three Marine League Line and the riverbeds — under Natural Resources Code §51.291. Its Easements and
 Permits page says "The current fee schedule for oil / gas pipelines and electric power lines are at the bottom of the
-applications". The application's second page prints, for a state fiscal year (September 1 to August 31), what an oil or
-gas pipeline pays a rod by size, term and region, what a power line pays a rod by capacity and region, the damages a rod
-on a new easement, the minimum considerations and the fees, with the notes under each table and a Miscellaneous Easement
-Regions Map. The page read on 2026-11-10 links one application, the renewal, amendment and assignment form; its schedule
-is headed FY 2026 and its server dates it 2026-08-12.
+applications". The renewal, amendment and assignment application's second page prints, for a state fiscal year
+(September 1 to August 31), what an oil or gas pipeline pays a rod by size, term and region, what a power line pays a
+rod by capacity and region, the damages a rod on a new easement, the minimum considerations and the fees, with the notes
+under each table and a Miscellaneous Easement Regions Map.
+
+WHICH APPLICATION. Two GLO pages link that form, and on 2026-11-10 they linked different years: the Surface Leasing and
+Easements page links it as "2027 Rates", headed FY 2027 (its server dated 2026-09-30), beside the new-right-of-way form
+with the same schedule on its fourth page; the Easements and Permits page still links the FY 2026 form (2026-08-12),
+which this store held until that day. So both pages are read, every renewal form either links is fetched, and the one
+whose schedule is headed with the latest fiscal year is kept; the others are recorded in the store's meta with their
+years. Two different forms headed with the same latest year stop the build.
 
 THE REGIONS. The map draws three: Region 1, the Gulf of Mexico (the state's gulf tracts, out to the Three Marine League
 Line); Region 2, the bays and nineteen coastal counties; Region 3, the rest of the state. The boundary between Regions 1
@@ -21,7 +27,7 @@ map on 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_
 and are named below. The map is an image, so it is held to its sha256: a new map stops the build until its regions are
 read again.
 
-HOW IT IS READ. The page is fetched twice and must link the same application both times. pdftotext -bbox gives every word
+HOW IT IS READ. Each page is fetched twice and must link the same renewal form both times. pdftotext -bbox gives every word
 on the application's second page with its position; the page is cut into the pipeline table (left) and the power line
 table (right) between the two tables' titles. A figure belongs to the row whose label shares its line and to the column
 whose heading spans it, and every row must have exactly one figure in each column. The fiscal year printed over the
@@ -67,6 +73,10 @@ RAW = os.path.join(ROOT, "data", "water", "raw", "glo_easements")
 OUT = os.path.join(ROOT, "data", "market", "glo_easement_rates.json")
 VERSION = "glo-easement-rates-1"
 PAGE = "https://www.glo.texas.gov/energy/easements-and-permits"
+# the pages that link the renewal, amendment and assignment form, in the order a tie is read; the first linked FY 2027's
+# form on 2026-11-10 while PAGE still linked FY 2026's
+SURFACE_PAGE = "https://www.glo.texas.gov/land/surface-leasing-and-easements"
+PAGES = (SURFACE_PAGE, PAGE)
 UA = "Mozilla/5.0 (ACRE AI; easement rates)"
 _CA = "/root/.ccr/ca-bundle.crt"
 # The regions map on the application's second page, read on 2026-11-10 (the FY 2026 schedule): the sha256 of its image as
@@ -130,33 +140,73 @@ def _get(url: str) -> tuple[bytes, str | None]:
     return netrule.retry(once, url)
 
 
-def applications(page_html: str) -> list[str]:
-    """The application PDFs the Easements and Permits page links (a link whose words say Application), absolute, each once."""
+def applications(page_html: str, base: str = PAGE) -> list[str]:
+    """The right-of-way renewal forms a page links (a link whose words say Application, Right-of-Way and Renewal: the
+    form whose second page prints the schedule), absolute, each once. The new-right-of-way form and the surface lease
+    application are other forms."""
     out = []
     for href, words in LINK.findall(page_html):
         text = re.sub(r"<[^>]+>|\s+", " ", html.unescape(words)).strip()
-        if re.search(r"\bapplication\b", text, re.I):
-            u = urllib.parse.urljoin(PAGE, html.unescape(href))
+        if (re.search(r"\bapplication\b", text, re.I) and re.search(r"right-of-way", text, re.I)
+                and re.search(r"\brenew", text, re.I)):
+            u = urllib.parse.urljoin(base, html.unescape(href))
             if u not in out:
                 out.append(u)
     return out
 
 
+def fiscal_year_of(pdf: str) -> int:
+    """The fiscal year printed once over the tables on a form's second page."""
+    ws = words(pdf)
+    fy = [b.text for a, b in zip(ws, ws[1:]) if a.text == "FY" and re.fullmatch(r"20\d\d", b.text) and abs(a.yc - b.yc) < 3]
+    if len(fy) != 1:
+        raise ValueError(f"the fiscal year is printed {len(fy)} times over the tables, not once")
+    return int(fy[0])
+
+
+def latest(forms: list[dict]) -> tuple[dict, list[dict]]:
+    """(the form headed with the latest fiscal year, the other forms). Two different forms with that year stop the build;
+    the same form linked from both pages is one."""
+    top = max(f["fiscal_year"] for f in forms)
+    best = [f for f in forms if f["fiscal_year"] == top]
+    if len({f["sha256"] for f in best}) > 1:
+        raise SystemExit(f"two different renewal forms are headed FY {top}: {[f['url'] for f in best]}; nothing is written")
+    keep = best[0]
+    return keep, [f for f in forms if f["sha256"] != keep["sha256"]]
+
+
 def fetch(raw: str = RAW) -> tuple[str, dict]:
-    """The application the page links, written as served beside a note of its URL, sha256, server date and read date."""
+    """The renewal form with the latest fiscal year either page links, written as served beside a note of its URL, the
+    page that links it, sha256, server date and read date, and the other forms linked with their years."""
     os.makedirs(raw, exist_ok=True)
-    urls = netrule.agree(lambda: applications(_get(PAGE)[0].decode("utf-8", "replace")), lambda x: x, PAGE)
-    if len(urls) != 1:
-        raise SystemExit(f"the Easements and Permits page links {len(urls)} applications, not one; nothing is written")
-    body, day = _get(urls[0])
-    if not body.startswith(b"%PDF"):
-        raise SystemExit(f"{urls[0]} did not answer a PDF; nothing is written")
+    linked: dict[str, str] = {}
+    for page in PAGES:
+        urls = netrule.agree(lambda p=page: applications(_get(p)[0].decode("utf-8", "replace"), p), lambda x: x, page)
+        if len(urls) > 1:
+            raise SystemExit(f"{page} links {len(urls)} renewal forms, not one; nothing is written")
+        for u in urls:
+            linked.setdefault(u, page)
+    if not linked:
+        raise SystemExit("neither GLO page links the right-of-way renewal form; nothing is written")
+    forms = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, (u, page) in enumerate(linked.items()):
+            body, day = _get(u)
+            if not body.startswith(b"%PDF"):
+                raise SystemExit(f"{u} did not answer a PDF; nothing is written")
+            part = os.path.join(tmp, f"{i}.pdf")
+            with open(part, "wb") as fh:
+                fh.write(body)
+            forms.append({"url": u, "page": page, "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body),
+                          "last_modified": day, "fiscal_year": fiscal_year_of(part), "body": body})
+        keep, others = latest(forms)
     path = os.path.join(raw, "application.pdf")
     with open(path + ".part", "wb") as fh:
-        fh.write(body)
+        fh.write(keep["body"])
     os.replace(path + ".part", path)
-    note = {"url": urls[0], "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body), "last_modified": day,
-            "retrieved": _dt.date.today().isoformat()}
+    note = {"url": keep["url"], "page": keep["page"], "sha256": keep["sha256"], "bytes": keep["bytes"],
+            "last_modified": keep["last_modified"], "retrieved": _dt.date.today().isoformat(),
+            "also_linked": [{k: f[k] for k in ("page", "url", "fiscal_year", "last_modified")} for f in others]}
     with open(os.path.join(raw, "application.json"), "w", encoding="utf-8") as fh:
         json.dump(note, fh, indent=1)
     return path, note
@@ -371,7 +421,7 @@ def build(pdf: str, note: dict) -> dict:
         "version": VERSION,
         "source": ("Texas General Land Office, Application for State Land Use Lease, Miscellaneous Easement/Right-of-Way: "
                    "the fee schedule and the Miscellaneous Easement Regions Map on its second page"),
-        "page": PAGE, "url": note["url"], "sha256": note["sha256"], "bytes": note["bytes"],
+        "page": note.get("page", PAGE), "url": note["url"], "sha256": note["sha256"], "bytes": note["bytes"],
         "last_modified": note["last_modified"], "retrieved": note["retrieved"],
         "fiscal_year": sched["fiscal_year"], "fiscal_year_runs": fiscal_year_span(sched["fiscal_year"]),
         "rod_ft": 16.5,
@@ -381,6 +431,7 @@ def build(pdf: str, note: dict) -> dict:
                                 "enclose: every county lies wholly in one region (platform/qa/glo_regions_check.py)")},
         "non_state_oil_gas": ("the pipeline table's last column, so headed; the form does not say what it covers, so it is "
                               "kept and not said"),
+        "also_linked": note.get("also_linked", []),
         "is_not": ("what the state charges to cross its own land: not what a private easement fetches, not an appraisal, "
                    "and not the charge on land the Permanent School Fund acquired or inside a city or its "
                    "extraterritorial jurisdiction, where the rates are negotiated"),

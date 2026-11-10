@@ -3858,6 +3858,17 @@ record cites by hash is on `main`.
   landing block among them. #97 merged with a merge commit, `79fecbc5`, at 11:31 UTC, and the session's branch
   restarted from it. The push that merged it ran the full job on `main`, run 3341 (id 42808149573), which passed every
   suite and the type check over every module (11:31 to 11:54 UTC), its ETL suite in 8 minutes (11:33 to 11:41 UTC).
+- *2026-11-10, #98:* #96's CI record, the test day's gas kept (the well tests store had read a W-10's or G-10's gas
+  only to tell a producing test from an empty one, so a gas well's water was said against its condensate), the water a
+  new well makes (the design read's water/oil and water/gas ratios on test by play, landing formation and age, and the
+  `offset_design` line's water phrase), and two of the ETL suite's W-10 checks brought up to the tests store: four
+  commits, `16078485` to `a6f2b8a3`. `checks.sh` passed in full on `a6f2b8a3`, 21 minutes; its first run, on
+  `967775d4`, stopped after 9 minutes at those two checks, which still held the store to its columns and version
+  before its gas was kept. Its smoke job, tests run 3342 (id 42813640837), passed every step from 12:11 to 12:17 UTC,
+  the gas and water blocks among them. #98 merged with a merge commit, `2757ca47`, at 12:19 UTC, and the session's
+  branch restarted from it. The push that merged it ran the full job on `main`, run 3343 (id 42814711107), which
+  passed every suite and the type check over every module (12:19 to 12:38 UTC), its ETL suite in 8 minutes (12:21 to
+  12:28 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

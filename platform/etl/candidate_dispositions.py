@@ -36,7 +36,7 @@ def disposition(acq, in_index: bool, gates_passed, score, in_search: bool, min_a
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("county")
     ap.add_argument("--query", default=None); ap.add_argument("--threshold", type=float, default=85.0)
     ap.add_argument("--scores", default=os.path.join(ROOT, "data", "burnet", "scores_dsl2.jsonl"))

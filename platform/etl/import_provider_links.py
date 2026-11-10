@@ -231,7 +231,7 @@ def merge(existing: dict, judged: dict, source: str, kind: str, path_in: str) ->
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("path")
     ap.add_argument("--source", required=True, help="who answered, the reference and the date received")
     ap.add_argument("--kind", default="ccn_water<->pws", choices=sorted(KINDS))

@@ -234,7 +234,7 @@ def build(out_path: str = OUT) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--years", help="e.g. 2000-2024")

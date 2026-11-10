@@ -373,7 +373,7 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--limit", type=int)
     ap.add_argument("--pause", type=float, default=PAUSE_S)
     ap.add_argument("--refresh", action="store_true",

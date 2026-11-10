@@ -345,7 +345,8 @@ def ccn_clause(ccn_no) -> str:
         ks = _index().get(("ccn_split", str(ccn_no).strip()))
         if ks:
             p = provider(ks)
-            return f"; documented charges withheld at the CCN — {(p.get('ccn_split') or {}).get(str(ccn_no).strip())}"
+            if p:
+                return f"; documented charges withheld at the CCN — {(p.get('ccn_split') or {}).get(str(ccn_no).strip())}"
     p = provider_for("ccn", ccn_no)
     if not p:
         return ""

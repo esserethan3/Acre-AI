@@ -126,7 +126,7 @@ def clause(lat, lon, county=None) -> str | None:
         else:
             b = (f"{s['n']:,} earthquakes located within 25 km{where}"
                  + (f" ({s['dense']:,} since 2017, when TexNet's dense network began)" if s["dense"] != s["n"] else ", all since 2017")
-                 + (f"; the largest {_mag(e)} on {e['time'][:10]}, {_km(d)} away" if e else "")
+                 + (f"; the largest {_mag(e)} on {e['time'][:10]}, {_km(d or 0.0)} away" if e else "")
                  + (f"; the latest {_mag(lt)} on {lt['time'][:10]}" if lt is not e else ""))
         b += (f"; {s['m3_near']:,} of M3 or more" if s["m3_near"] else "; none of M3 or more within 25 km")
     else:
@@ -145,7 +145,7 @@ def clause(lat, lon, county=None) -> str | None:
 def areas_at(lat, lon) -> dict:
     """{area: [ring properties containing the point, innermost first]}; {} outside every ring or without the overlay."""
     _m, rings, fwd = _sra()
-    if not rings:
+    if not rings or fwd is None:
         return {}
     from shapely.geometry import Point
     try:
@@ -162,7 +162,7 @@ def areas_at(lat, lon) -> dict:
 def outside_areas(lat, lon) -> list[tuple[dict, float]]:
     """[(outermost ring's properties, metres to it)] for every area the point lies outside of, nearest first."""
     _m, rings, fwd = _sra()
-    if not rings:
+    if not rings or fwd is None:
         return []
     from shapely.geometry import Point
     try:

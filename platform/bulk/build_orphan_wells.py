@@ -303,7 +303,7 @@ def build(src: dict, out_path: str = OUT_PATH) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--no-download", action="store_true", help="build from the zip the last fetch kept")
     a = ap.parse_args(argv)
     src = held() if a.no_download else fetch()

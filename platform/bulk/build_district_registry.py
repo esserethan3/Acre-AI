@@ -396,7 +396,7 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--no-download", action="store_true")
     a = ap.parse_args(argv)
     m = build(download=not a.no_download)

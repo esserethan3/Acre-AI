@@ -63,7 +63,7 @@ def _d(iso) -> str:
 
 
 def _list(keys) -> str:
-    w = [WORDS.get(k, k) for k in keys]
+    w = [str(WORDS.get(k, k)) for k in keys]
     if len(w) <= 1:
         return "".join(w)
     return ", ".join(w[:-1]) + " and " + w[-1]

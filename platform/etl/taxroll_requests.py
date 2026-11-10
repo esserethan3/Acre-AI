@@ -272,7 +272,7 @@ def manifest(rows: list[dict], directory: str = REQUESTS) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--out", default=REQUESTS); ap.add_argument("--tracker", default=TRACKER)
     a = ap.parse_args()

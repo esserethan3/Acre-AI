@@ -61,7 +61,7 @@ def purge_sql() -> str:
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1],
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[1],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--vendor", help="vendor to purge, e.g. regrid")
     ap.add_argument("--report", action="store_true", help="show licenses present, purge nothing")

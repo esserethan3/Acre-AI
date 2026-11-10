@@ -86,7 +86,7 @@ def apply(path: str, snapshot: str) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("export"); e.add_argument("--county", required=True); e.add_argument("--out", required=True)
     e.add_argument("--cad"); e.add_argument("--apns"); e.add_argument("--note", default="")

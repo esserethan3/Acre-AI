@@ -631,7 +631,7 @@ def floor_counties() -> list[str]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("counties", nargs="*")
     ap.add_argument("--floor", action="store_true", help="every state-floor county with archived documents")
     ap.add_argument("--file", action="append", default=[], help="read this file (needs one --county)")

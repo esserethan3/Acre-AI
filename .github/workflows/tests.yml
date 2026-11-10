@@ -80,8 +80,9 @@ jobs:
       - name: Golden parcels (the oilfield rows as checked by hand)
         run: python platform/etl/goldenparcels.py --check
       # Pyright before the merge (oilfield round 10, step 87): until then it ran only on pushes to main, and the lens's
-      # type error from dc2ab711 reached main unseen. The same list as the full job's, in platform/pyright.sh.
-      - name: Pyright over the portal and the engines
+      # type error from dc2ab711 reached main unseen. The same check as the full job's, platform/pyright.sh: since
+      # 2026-11-10 every module, held to the list of the files not yet clean, which only shrinks.
+      - name: Pyright over every module, held to the list of files not yet clean
         run: python -m pip install pyright==1.1.408 && sh platform/pyright.sh
 
   suites:
@@ -140,5 +141,5 @@ jobs:
         run: python platform/portal/test_tenancy.py
       - name: Portal browser smoke (uvicorn on the two-parcel index, headless Chromium through every page)
         run: python platform/portal/smoke_portal.py
-      - name: Pyright over the portal and the engines
+      - name: Pyright over every module, held to the list of files not yet clean
         run: python -m pip install pyright==1.1.408 && sh platform/pyright.sh

@@ -133,7 +133,7 @@ def _phrase(t: dict, where: str) -> str:
     weak = (agree is not None and agree < AGREE_MIN) or _straddles_zero(t)
     if weak:
         s += ("; the middle half of those wells straddle zero" if _straddles_zero(t)
-              else f"; only {agree * 100:.0f}% of them share the median's direction")
+              else f"; only {(agree or 0) * 100:.0f}% of them share the median's direction")
         s += ", so this is the middle of a disagreement rather than a trend"
     return s
 

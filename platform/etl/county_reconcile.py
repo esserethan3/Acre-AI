@@ -151,7 +151,7 @@ def match(one_sided: dict, other: dict) -> dict:
 
 
 def main(argv=None) -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("county"); ap.add_argument("--stratmap", required=True)
     ap.add_argument("--cad"); ap.add_argument("--out-dir", default=os.path.join(ROOT, "data", "inventory"))
     a = ap.parse_args(argv)

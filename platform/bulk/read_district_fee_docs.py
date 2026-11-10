@@ -686,7 +686,7 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False)
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--pause", type=float, default=PAUSE_S)

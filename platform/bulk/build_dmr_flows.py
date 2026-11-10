@@ -240,7 +240,7 @@ def build(fy, out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: boo
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--fy", default="2024,2025,2026",
                     help="one fiscal year or a comma-separated list; the newest CLOSED one becomes the headline")
     ap.add_argument("--no-download", action="store_true")

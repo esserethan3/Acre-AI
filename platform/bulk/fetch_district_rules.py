@@ -593,7 +593,7 @@ def _write(held: dict, out_path: str) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--pause", type=float, default=PAUSE_S)

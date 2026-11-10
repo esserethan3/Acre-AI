@@ -297,7 +297,7 @@ def build(sleep: float) -> dict:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[1])
     ap.add_argument("--sleep", type=float, default=0.15,
                     help="pause between issuer pages (default 0.15s)")
     a = ap.parse_args(argv)

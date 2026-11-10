@@ -208,7 +208,7 @@ def build(out_path: str = OUT) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.parse_args(argv)
     m = build()
     print(f"{m['districts_prepared']} requests prepared and NOT sent across {m['counties_covered']} counties; "

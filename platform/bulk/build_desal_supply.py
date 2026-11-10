@@ -143,7 +143,7 @@ def build(out_path: str = OUT_PATH, feats: list[dict] | None = None) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.parse_args(argv)
     m = build()
     print(f"{m['plants']:,} TWDB desalination plants by source water ({m['by_source']}) → {OUT_PATH}")

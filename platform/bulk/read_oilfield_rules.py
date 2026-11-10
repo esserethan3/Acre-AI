@@ -149,7 +149,7 @@ def build(only: str | None = None, pause: float = 1.0, out_path: str = OUT) -> d
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--only", help="one district, by the name district_rule_passages.json uses")
     ap.add_argument("--pause", type=float, default=1.0)
     a = ap.parse_args(argv)

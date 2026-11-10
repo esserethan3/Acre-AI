@@ -173,7 +173,7 @@ def run(county, src, store, label="backfile", dry=False, log=print):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("county", help='county name, e.g. "Loving" or "San Patricio"')
     ap.add_argument("source", nargs="?", default="/drive", help="the mounted drive (default /drive, the container's mount)")
     ap.add_argument("--label", default="backfile", help='this delivery\'s folder name (default "backfile")')

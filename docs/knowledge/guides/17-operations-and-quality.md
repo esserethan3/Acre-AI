@@ -40,7 +40,7 @@ data** (fixtures and committed layers only):
 | Delivered archive (page counts, page route and resume, reconciliation, search; needs tesseract + poppler) | `platform/etl/test_archive.py` |
 | Tenancy (customer A against customer B on every id-taking route) | `platform/portal/test_tenancy.py` |
 | Portal browser smoke (uvicorn + headless Chromium through every page) | `platform/portal/smoke_portal.py` |
-| Pyright over the portal and the engines | `pyright …` |
+| Pyright over every module, held to the list of files not yet clean, which only shrinks | `sh platform/pyright.sh` |
 
 `sh platform/checks.sh [--pyright]` runs the same list locally in CI's order and stops at the first failure; the map
 suite checks that every workflow step appears in `checks.sh`, so the two cannot drift. **CI status** (observed October 2026):

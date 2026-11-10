@@ -360,7 +360,7 @@ def build(since: int) -> dict:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[1])
     ap.add_argument("--since", type=int, default=SINCE,
                     help=f"count violations whose compliance period begins in "
                          f"this year or later (default {SINCE})")

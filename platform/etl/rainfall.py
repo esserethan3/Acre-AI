@@ -45,8 +45,11 @@ def normal_inches(lat, lon) -> dict | None:
         return None
     vals = []
     for h in hits:
+        v = h.get("PrecipInch")
+        if v is None:
+            continue
         try:
-            vals.append(float(h.get("PrecipInch")))
+            vals.append(float(v))
         except (TypeError, ValueError):
             continue
     if not vals:

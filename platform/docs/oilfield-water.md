@@ -3818,6 +3818,16 @@ record cites by hash is on `main`.
   Pyright among them. #93 merged with a merge commit, `838f2f1a`, at 04:01 UTC, and the session's branch restarted
   from it. The push that merged it ran the full job on `main`, run 3333 (id 42753150060), which passed every suite and
   Pyright (04:01 to 04:17 UTC), its ETL suite in 6 minutes (04:03 to 04:09 UTC).
+- *2026-11-10, #94:* University Lands' charges for water and for an operator's use of its surface, the GLO's lease
+  sales of state minerals and its schedule for a right-of-way across state land, USGS ShakeMap's shaking at the
+  parcel, TCEQ's register of quarries and pits, `sitelines.py` and `present.py` under Pyright, and #93's record: eight
+  commits, `d998c681` to `3ae2ec60`. `checks.sh` passed in full on `3ae2ec60`, its first run, in 25 minutes, runner
+  parity for the one source the changes reached (climate, 653 s) among it, and Pyright 1.1.408 gave 0 errors over
+  `pyright.sh`'s list and on every new module. Its smoke job, tests run 3334 (id 42759367866), passed every step from
+  05:00 to 05:05 UTC, the golden check and Pyright among them. #94 merged with a merge commit, `4ca8a99e`, at 05:06
+  UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3335 (id
+  42760056149), which passed every suite and Pyright (05:06 to 05:27 UTC), its ETL suite in 7 minutes (05:08 to 05:16
+  UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5317,6 +5327,58 @@ row, because in the Delaware and Midland Basins the question of disposal and the
   IV or more agree at five parcels. They differ by one at Orla (19 against 18; at V or more, 3 against 2) and at Fort
   Stockton (3 against 2), each an event within a tenth of the boundary. The golden file holds the row at all eight
   parcels, and records a count only where the two readers agree.
+
+## The type check over every module (2026-11-10)
+
+- **Until now** `platform/pyright.sh` named 47 files: the portal, the parcel engines and, since #94, `sitelines.py`
+  and `present.py`. A type error in any other module, a builder, a line's reader or a QA tool, reached `main` unseen.
+- **Now** it runs `platform/qa/type_ratchet.py`: Pyright 1.1.408 over every module of the program, 751 files in
+  `platform/etl`, `platform/bulk`, `platform/portal`, `platform/qa`, `platform/deeds`, `platform/delinquency` and
+  `platform/refresh_audit`, with `platform/launch_check.py` and the modules at the repository's root.
+  - A file not on `platform/pyright_pending.txt` must have no error, and a file on it must still have one. Once it is
+    clean it comes off (`sh platform/pyright.sh --prune`), and nothing goes on: the list only shrinks, and a new
+    module is checked from its first commit.
+  - The list holds the 188 files with an error today, 1,285 errors among them. The other 563 are held clean, the old
+    list's 47 among them.
+  - Left out: `test_etl.py`, whose 34,000 lines overflow Pyright's stack in its code-flow analysis and stop the whole
+    run; and the film's scripts, the notebooks and the docs, which are not the program. Checking a module changes
+    nothing in it, so the deed and delinquency modules are held where they stand.
+- **The docstring fix, first.** 92 command lines in 92 modules took their description from the module's own docstring
+  (`__doc__.split(...)`), which Pyright types as Optional, and 53 of those modules had no other error. Each such line
+  now reads `(__doc__ or "")`: the same while the module has a docstring, and an empty description instead of an
+  AttributeError where Python strips docstrings (`-OO`). The two builders #92 added, `build_haynesville_aus.py` and
+  `build_usgs_water_proppant.py`, had that error and no other; #92's type check was `pyright.sh`'s list, which named
+  neither.
+- **The site lines' readers, second.** The 16 modules `sitelines.py` reads that still had an error, 30 among them, are
+  clean: guards Pyright cannot follow written out (a store loaded without its grid, a projection missing with its
+  rings, a share of agreeing wells the condition above has already tested), a None-safe key or a cast where every
+  store's value is a string, an Optional annotation where None was always handled, and `# pyright:
+  ignore[reportCallIssue]` on rasterio's `Window`, an attrs class whose constructor Pyright cannot see. Rendered
+  before and after at 193 places (the 8 golden parcels, 25 towns and 160 random points in Texas), all 139 lines read
+  the same, 26,827 renders; the changed functions give the same on 23 edge inputs (a missing value, an unknown code,
+  an empty list). No module `sitelines.py` imports is on the list now.
+- **The scoring engines, third.** The engines at the repository's root, the launch check and the portal's evidence
+  module held 42 errors in 12 files, now none: guards written out, the weighted sum read over the live subscores as
+  before, the connector lists built in one display, annotations that take what was always passed, and two helpers that
+  hold a launch check's aggregate row and a regression check's score present. The engine regression suite's output is
+  byte for byte the same before and after.
+- **Measured against CI's packages.** Pyright's errors depend on the packages imports resolve to. This container has
+  packages CI doesn't install (pandas and geopandas among them) and lacks three it does (access-parser, construct,
+  tabulate). So the list was measured with `--pythonpath` on a virtualenv of exactly CI's set, `requirements.txt` and
+  the portal stack at their pinned versions. On the container's own packages two files count otherwise:
+  `census_growth_batch.py` (7 errors, from pandas' and geopandas' types; none in CI's set, where those imports don't
+  resolve) and `build_pws_source_wells.py` (18, and 5 in CI's set).
+- **The pinned version.** A bare `pyright` on this container's PATH is 1.1.414, and another version finds other
+  errors. The check runs `python3 -m pyright`, the package CI pins, and stops on any version but 1.1.408. Re-run on
+  1.1.408, `pyright.sh`'s list gives 0 errors at #92's, #93's and #94's heads, as recorded, and the modules #93 and
+  #94 changed give 0.
+- **Time.** Here 64 s and 2.2 GB for the 751 files; run 3333's full job took 16 s over the 47.
+- **Tests,** the ETL suite's block: every module is in the scope and the ETL suite and the film's scripts are not; the
+  list names each file once, each in scope, and none of the old list's 47; an error off the list fails, a listed file
+  that is clean now fails, and so do a path listed twice, a file that is gone and the one file never checked;
+  Pyright's report is read as each file's error lines and a count of warnings; `--prune` takes the clean and the gone
+  files off and keeps the list's comments; another version than 1.1.408 fails; `pyright.sh` runs the check, and both
+  of CI's jobs run `pyright.sh`.
 
 ## Still to do
 

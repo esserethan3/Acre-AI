@@ -32,6 +32,12 @@ SPEC = load("county_rules.yaml")
 STRAT = "develop_and_sell_lots"
 
 
+def _set(v: float | None) -> float:
+    """A score a check below compares: each case here sets it, so None is a fault, as it always was."""
+    assert v is not None
+    return v
+
+
 def _county(name):
     return next(c for c in SPEC["counties"] if c["name"] == name)
 
@@ -175,7 +181,7 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
     mor_eviq = score_water(hays, Parcel(county="Hays", gross_acres=40.0, existing_well=True,
                                         area_supply_well_count=200,
                                         area_well_median_depth_ft=100.0))
-    out.append(("water: moratorium beats well evidence", mor_eviq.value <= mor_bare.value,
+    out.append(("water: moratorium beats well evidence", _set(mor_eviq.value) <= _set(mor_bare.value),
                 f"{mor_bare.value:.1f} vs {mor_eviq.value:.1f} with 200 wells"))
 
     # How well a feed was READ must reach the sub-score. A stage lifted from an
@@ -592,7 +598,7 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     # acres, and until `scale` existed the engine scored a five-acre town lot
     # and a 640-acre section over the identical Wolfcamp the same — which also
     # tied 221 of Midland's top 400 leads on one number.
-    _sc = [es.score_scale({"parcel.gross_acres": a}).value
+    _sc = [_set(es.score_scale({"parcel.gross_acres": a}).value)
            for a in (5.0, 40.0, 160.0, 640.0, 2000.0)]
     out.append(("energy: a section outscores a town lot over the identical rock",
                 all(a < b for a, b in zip(_sc, _sc[1:])),
@@ -822,7 +828,7 @@ def frontage_checks() -> list[tuple[str, bool, str]]:
     landlocked = phys(road_frontage_ft=10.0)
     fronted = phys(road_frontage_ft=600.0)
     out.append(("frontage: an unmeasured parcel takes NO platting deduction",
-                unmeasured.value > landlocked.value,
+                _set(unmeasured.value) > _set(landlocked.value),
                 f"{landlocked.value} -> {unmeasured.value}"))
     out.append(("frontage: ...and says so, rather than staying silent about a "
                 "deduction it did not apply",
@@ -831,14 +837,14 @@ def frontage_checks() -> list[tuple[str, bool, str]]:
                 unmeasured.confidence < fronted.confidence,
                 f"{unmeasured.confidence:.2f} vs {fronted.confidence:.2f}"))
     out.append(("frontage: a MEASURED 10 ft still takes the deduction",
-                landlocked.value < unmeasured.value
+                _set(landlocked.value) < _set(unmeasured.value)
                 and any("measured under 50 ft" in p for p in landlocked.penalties), ""))
     out.append(("frontage: the deduction names the parcel's own county, not the "
                 "one the line was written for",
                 any("Burnet" in p for p in landlocked.penalties)
                 and not any("Hays" in p for p in landlocked.penalties), ""))
     out.append(("frontage: measured frontage still earns its credit",
-                fronted.value > unmeasured.value, ""))
+                _set(fronted.value) > _set(unmeasured.value), ""))
     # The access GATE must keep working with None, since it reads the same field.
     p = ls.Parcel(county="Burnet", gross_acres=100.0, water_strategy="individual_well",
                   recorded_access_easement=True)
@@ -1181,7 +1187,7 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
           "August 10, 2025 based on drought triggers.")
     r = lf.parse_bseacd(bs, "fixture://bseacd")
     out.append(("feeds: bseacd reads the definitive stage sentence with its date",
-                r.ok and "Stage 3" in r.current_stage
+                r.ok and "Stage 3" in (r.current_stage or "")
                 and r.declared_on == "2025-08-10" and "2025-08-10" in r.evidence,
                 f"{r.current_stage} declared {r.declared_on}"))
     out.append(("feeds: a stage in force for a year is not discounted — that is "
@@ -1408,7 +1414,7 @@ def calibrate() -> dict:
         rows.append({"label": r.label, "engine": res["score"], "band": (lo, hi),
                      "human": r.human_score,
                      "in_band": lo <= r.human_score <= hi,
-                     "abs_err": abs((res["score"] or 0) - r.human_score)})
+                     "abs_err": abs((res["score"] or 0) - _set(r.human_score))})
     n = len(rows)
     if n == 0:
         return {"verified": 0, "pending": len(REFERENCES)}

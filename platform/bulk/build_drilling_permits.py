@@ -304,7 +304,7 @@ def fetch(dest: str = RAW, opener=None) -> str:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--fetch", action="store_true", help=f"download this month's {FILE} through RRC's public link first")
     ap.add_argument("--file", help="the Drilling Permit Master download (default: the newest file under data/water/raw/rrc_permits/)")
     ap.add_argument("--downloaded", help="the date it was downloaded, YYYY-MM-DD (default: its note, else its modification date)")

@@ -46,10 +46,11 @@ def _to_albers():
 
 def meta() -> dict:
     global _meta
-    if _meta is None:
+    m = _meta
+    if m is None:
         p = os.path.join(CDL, "cdl.meta.json")
-        _meta = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-    return _meta
+        m = _meta = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    return m
 
 
 def _county_key(county) -> str:
@@ -91,7 +92,8 @@ def point_sample(county, lon, lat) -> dict | None:
     if not (0 <= row < ds.height and 0 <= col < ds.width):
         return {"year": clip["year"], "code": 0, "name": name_of(0), "nodata": True}
     import rasterio.windows
-    code = int(ds.read(1, window=rasterio.windows.Window(col, row, 1, 1))[0, 0])
+    # rasterio's Window is an attrs class, whose constructor Pyright cannot see
+    code = int(ds.read(1, window=rasterio.windows.Window(col, row, 1, 1))[0, 0])  # pyright: ignore[reportCallIssue]
     return {"year": clip["year"], "code": code, "name": name_of(code), "nodata": code == 0}
 
 
@@ -114,7 +116,7 @@ def area_summary(county, rings: list) -> dict | None:
     xs = [x for r in proj for x, _ in r]
     ys = [y for r in proj for _, y in r]
     win = rasterio.windows.from_bounds(min(xs), min(ys), max(xs), max(ys), ds.transform).round_offsets().round_lengths()
-    win = win.intersection(rasterio.windows.Window(0, 0, ds.width, ds.height))
+    win = win.intersection(rasterio.windows.Window(0, 0, ds.width, ds.height))  # pyright: ignore[reportCallIssue]
     band = ds.read(1, window=win)
     wt = ds.window_transform(win)
     # every ring as its own polygon, burned with the even-odd rule: a hole is a ring inside a ring

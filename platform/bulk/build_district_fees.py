@@ -564,7 +564,7 @@ def build(out_path: str = OUT_PATH) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.parse_args(argv)
     m = build()
     print(f"{m['districts_with_a_readable_rules_document']} districts with a readable rules document "

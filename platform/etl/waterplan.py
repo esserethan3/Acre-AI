@@ -249,7 +249,7 @@ def planning_area_at(lat, lon, county=None, acres=None, cycle: str = "2027") -> 
     inside = []
     for f in feats if hit_ids else ():
         if (f.get("properties") or {}).get("ENTITY_ID") in hit_ids:
-            d = dict(_props(f), inside_m=_boundary_m(f, lat, lon))
+            d: dict = dict(_props(f), inside_m=_boundary_m(f, lat, lon))
             d["group"] = wug(d["id"], cycle)
             inside.append(d)
             if len(inside) == len(hit_ids):
@@ -266,7 +266,7 @@ def planning_area_at(lat, lon, county=None, acres=None, cycle: str = "2027") -> 
                 continue
             bm = _boundary_m(f, lat, lon)
             if bm is not None and bm <= r:
-                d = dict(_props(f), boundary_m=bm)
+                d: dict = dict(_props(f), boundary_m=bm)
                 d["group"] = wug(d["id"], cycle)
                 near.append(d)
         near.sort(key=lambda d: (d["boundary_m"], d["name"] or ""))

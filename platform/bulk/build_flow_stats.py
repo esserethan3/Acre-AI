@@ -127,7 +127,7 @@ def build(out_path: str = OUT, doy_path: str = DOY) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--build", action="store_true", help="build from usgs_doy_stats.json.gz")
     a = ap.parse_args(argv)
     if a.build:

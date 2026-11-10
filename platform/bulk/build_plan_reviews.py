@@ -364,7 +364,7 @@ def build(download: bool = True, out_path: str = OUT, full: bool = False) -> dic
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--no-download", action="store_true")
     ap.add_argument("--full", action="store_true", help="read every document page again, carrying nothing from the store")
     a = ap.parse_args(argv)

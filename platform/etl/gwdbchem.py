@@ -142,7 +142,7 @@ def _num(v) -> str:
 
 def _unit(a: str) -> str:
     u = (meta().get("units_of") or {}).get(a, "")
-    return PRETTY_UNIT.get(u, u)
+    return str(PRETTY_UNIT.get(u, u))
 
 
 def _phrase(a: str, label: str, rec: dict) -> str | None:

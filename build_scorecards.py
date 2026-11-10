@@ -49,7 +49,7 @@ def scorecard(label, county_name, apn, lat, lon, story, fields):
     county = next(c for c in spec["counties"] if c["name"] == county_name)
     ref = ParcelRef(county=county_name, apn=apn, lat=lat, lon=lon,
                     acres=fields.get("parcel.gross_acres"))
-    asm = assemble(ref, [ManualConnector(fields)] + DECLARED)
+    asm = assemble(ref, [ManualConnector(fields), *DECLARED])
     r = score(spec, county, asm.parcel, STRATEGY)
 
     subs = []

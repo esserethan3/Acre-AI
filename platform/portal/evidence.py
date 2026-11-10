@@ -177,7 +177,7 @@ def _store_dates(rel: str | None) -> dict:
     return out
 
 
-def fid(county: str, apn: str, key: str) -> str:
+def fid(county: str | None, apn: str | None, key: str) -> str:
     """Stable for a parcel and a finding: the same id whatever the claim's wording or numbers."""
     return "ev-" + hashlib.sha1(f"{str(county).lower()}|{apn}|{key}".encode()).hexdigest()[:10]
 

@@ -293,6 +293,7 @@ def streams_line(r: dict) -> str | None:
     if m is None and checked is None:
         return None
     if m is None:
+        assert checked is not None  # the guard above returned when both were missing
         bits = [f"no mapped stream within {checked / 1000:,.0f} km"]
     else:
         kind = r.get("parcel.stream_kind") or "stream"
@@ -453,6 +454,7 @@ def wetlands_line(r: dict) -> str | None:
     tail = (" — USFWS NWI, an inventory drawn from imagery, not a jurisdictional determination; "
             "fill in a water of the US needs a Section 404 permit")
     if m is None:
+        assert checked is not None  # the guard above returned when both were missing
         return (f"no mapped vegetated wetland within {checked / 1000:,.0f} km; ponds and streams are on "
                 "their own row" + tail)
     t = r.get("parcel.wetland_type") or "wetland"
@@ -473,6 +475,7 @@ def road_line(r: dict) -> str | None:
     if m is None and checked is None:
         return None
     if m is None:
+        assert checked is not None  # the guard above returned when both were missing
         return (f"no mapped public road within {checked / 1000:,.0f} km — very probably landlocked; "
                 "TxDOT inventory, centroid distance")
     name = r.get("parcel.nearest_road")
@@ -524,6 +527,7 @@ def traffic_line(r: dict) -> str | None:
     if aadt is None and checked is None:
         return None
     if aadt is None:
+        assert checked is not None  # the guard above returned when both were missing
         return f"no TxDOT count station within {checked / 1000:,.0f} km — traffic unmeasured here"
     year = _num(r.get("parcel.aadt_year"))
     bits = [f"{r.get('parcel.aadt_road') or 'road'} {aadt:,.0f} vehicles/day"
@@ -798,13 +802,15 @@ def _nfip() -> dict:
     """build_nfip.py's store: {"tracts": tract code -> [claims, since 2015, dollars paid, rated outside the SFHA], as
     FEMA files them, "tract20_to_10only": 2020 tract -> [[2010-only tract, land share], ...]}; {} when not built."""
     global _NFIP
-    if _NFIP is None:
+    table = _NFIP
+    if table is None:
         try:
             with open(NFIP_TABLE, encoding="utf-8") as fh:
-                _NFIP = json.load(fh)
+                table = json.load(fh)
         except (OSError, ValueError):
-            _NFIP = {}
-    return _NFIP
+            table = {}
+        _NFIP = table
+    return table
 
 
 def _paid(v) -> str:
@@ -1353,7 +1359,9 @@ def groundwater_evidence_line(r: dict) -> str | None:
         if tr is not None:
             n, yrs, frm = r.get("parcel.gw_level_trend_n"), r.get("parcel.gw_level_trend_years"), r.get("parcel.gw_level_trend_from")
             way = "falling" if float(tr) > 0.05 else "rising" if float(tr) < -0.05 else "about level"
-            s += f"; there the water level has been {way}, {abs(float(tr)):.1f} ft/yr over {int(frm)}–{int(frm) + int(yrs)} ({int(n)} annual medians)"
+            s += f"; there the water level has been {way}, {abs(float(tr)):.1f} ft/yr"
+            if n is not None and yrs is not None and frm is not None:
+                s += f" over {int(frm)}–{int(frm) + int(yrs)} ({int(n)} annual medians)"
         else:
             s += "; too few years of readings there for a trend"
         s += gwdbwell.clause(r.get("parcel.gw_level_well"), "that well")
@@ -1583,6 +1591,7 @@ def fiber_line(r: dict) -> str | None:
         return None
     src = "FCC Form 477, June 2021 (the last block-level filing)"
     if d is None:
+        assert chk is not None  # the guard above returned when both were missing
         return f"no fiber-served census block within {chk / 1000:,.0f} km — {src}; a long-haul route would not show here"
     prov, n = r.get("parcel.fiber_provider"), _num(r.get("parcel.fiber_providers"))
     who = (prov or "a provider") + (f" and {n - 1:,.0f} more" if n and n > 1 else "")
@@ -3426,7 +3435,8 @@ def water_planning_area_line(r: dict) -> str | None:
     if near:
         r_m = pa.get("radius_m") or 0
         acres = r.get("parcel.gross_acres")
-        head += (f"; within the parcel's own extent ({float(acres):,.1f} acres, about {r_m:,.0f} m about the centroid — a circle standing in for the outline, "
+        ext = f"{float(acres):,.1f} acres, " if acres is not None else ""
+        head += (f"; within the parcel's own extent ({ext}about {r_m:,.0f} m about the centroid — a circle standing in for the outline, "
                  f"not an intersection with it) the boundary of " + "; and of ".join(f"{n['name']} ({n.get('subtype') or 'group'}) lies {n['boundary_m']:,.0f} m away" for n in near[:3])
                  + (f"; {len(near) - 3} more not listed" if len(near) > 3 else "") + " — the parcel may straddle a planning boundary")
     return (head + f" (TWDB WUG_2027 boundaries, read {lm.get('retrieved') or 'undated'}, {lm.get('matched') or '?'} of {lm.get('served') or '?'} joined to the "

@@ -95,6 +95,7 @@ import oilfieldsupply                                                     # noqa
 import oilfielddemand                                                     # noqa: E402
 import fracfocus                                                          # noqa: E402
 import drillingpermits                                                    # noqa: E402
+import fracahead                                                          # noqa: E402
 import welltests                                                          # noqa: E402
 import rrcviolations                                                      # noqa: E402
 import oilwells                                                           # noqa: E402
@@ -4090,6 +4091,24 @@ def drilling_permits_line(r: dict) -> str | None:
     return drillingpermits.clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def frac_water_ahead_line(r: dict) -> str | None:
+    """The frac water the horizontal wells permitted near the centroid would
+    take (fracahead.py over data/water/drilling_permits.json.gz,
+    data/water/fracfocus_tx.json.gz and data/oil/wells/, read at render time
+    from location.lat, location.lon): within 5 and 10 mi, the horizontal
+    wells the Railroad Commission permitted in the 24 months to its permit
+    file's date, not expired, that no frac job has reached (none disclosed
+    to FracFocus since the permit, no completion in the Full Wellbore file
+    since it), how many of them spudded, and what they would take at the
+    play's median job: the base water of its horizontal jobs disclosed with
+    a volume that ended in the 24 months to FracFocus's file, the middle half
+    beside it. An estimate from a median job, as if each were drilled and
+    fracked: not a plan, a forecast of drilling or water bought. Silent
+    where no horizontal well permitted in those months lies within 10 mi, or
+    before the stores are built."""
+    return fracahead.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def oilfield_violations_line(r: dict) -> str | None:
     """The violations RRC's inspectors found at oil and gas wells near the
     centroid since August 2015 (rrcviolations.py over
@@ -4862,6 +4881,7 @@ LINES = {
     "unit_water": unit_water_line,
     "frac_activity": frac_activity_line,
     "drilling_permits": drilling_permits_line,
+    "frac_water_ahead": frac_water_ahead_line,
     "oilfield_violations": oilfield_violations_line,
     "h8_spills": h8_spills_line,
     "oilfield_water_quality": oilfield_water_quality_line,

@@ -372,6 +372,7 @@ def score_takeaway(rec: dict) -> SubScore:
         pens.append("no GAS line within reach — gas would need a new gathering tie")
     else:
         # Searched and found nothing: a real finding about stranded acreage.
+        assert checked is not None              # the guard above returned when both were missing
         s -= 20.0
         pens.append(f"no pipeline within {checked/1000:,.0f} km — takeaway would "
                     f"have to be built")
@@ -472,7 +473,7 @@ def score(rec: dict) -> dict:
     if not live:
         return {"score": None, "band": None, "subscores": subs, "confidence": 0.0}
     wsum = sum(WEIGHTS[k] for k in live)
-    val = sum(subs[k].value * WEIGHTS[k] for k in live) / wsum
+    val = sum((subs[k].value or 0.0) * WEIGHTS[k] for k in live) / wsum   # live: every value is set
 
     # TWO SEPARATE LOSSES, ADDED — not one chain of multiplications.
     #

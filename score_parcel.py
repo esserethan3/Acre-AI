@@ -83,7 +83,7 @@ def run(doc: dict, strategy: str) -> dict:
                     lat=f.get("location.lat"), lon=f.get("location.lon"),
                     acres=f.get("parcel.gross_acres"))
     manual = ManualConnector(f)
-    asm = assemble(ref, [manual] + DECLARED)     # manual wins ties; rest are backlog
+    asm = assemble(ref, [manual, *DECLARED])     # manual wins ties; rest are backlog
 
     result = score(spec, county, asm.parcel, strategy)
     result["_assembled"] = asm

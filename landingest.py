@@ -461,7 +461,7 @@ class FemaNfhlConnector(Connector):
         # the query envelope is the polygon's true extent rather than a square
         # invented from the acreage.
         samples = _points_in_parcel(rings) if rings else []
-        if samples:
+        if samples and rings:                   # samples come only from rings
             xmin, ymin, xmax, ymax = _ring_bbox(rings)
         else:
             acres = ref.acres or 40.0
@@ -557,7 +557,7 @@ class UsgsSlopeConnector(Connector):
         acres = ref.acres or 40.0
         side = math.sqrt(max(acres, 1.0) * 4046.86)
         inside = _points_in_parcel(rings, want=8)[:25] if rings else []
-        if inside:
+        if inside and rings:                    # inside comes only from rings
             pts = [[px, py] for px, py in inside]
             # Divisor from the POLYGON's own area, not the stated acreage. The
             # samples come from the geometry, so the length they are normalised

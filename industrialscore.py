@@ -121,6 +121,7 @@ def wetland_row(rec: dict) -> str:
     if m is None and checked is None:
         return "unmeasured — wetlands pass not run here"
     if m is None:
+        assert checked is not None              # the guard above returned when both were missing
         return f"no mapped vegetated wetland within {checked / 1000:,.0f} km — NWI, not a delineation"
     t = rec.get("parcel.wetland_type") or "wetland"
     return (f"centroid in a mapped {t} — Section 404 before a pad; NWI, not a delineation" if m <= 0
@@ -135,6 +136,7 @@ def road_access(rec: dict) -> str:
     if m is None and checked is None:
         return "unmeasured — roads pass not run here"
     if m is None:
+        assert checked is not None              # the guard above returned when both were missing
         return f"no mapped public road within {checked / 1000:,.0f} km — very probably landlocked"
     name = rec.get("parcel.nearest_road") or "mapped road"
     dist = _m(m) if m < 1000 else f"{m / MI:,.1f} mi"
@@ -692,7 +694,7 @@ def score(rec: dict) -> dict:
                 "why_none": "no highway pass — truck access decides this and is "
                             "unmeasured here"}
     wsum = sum(WEIGHTS[k] for k in live)
-    val = sum(subs[k].value * WEIGHTS[k] for k in live) / wsum
+    val = sum((subs[k].value or 0.0) * WEIGHTS[k] for k in live) / wsum   # live: every value is set
     missing_w = 1.0 - wsum
     conf_pen = sum(WEIGHTS[k] * (1.0 - subs[k].confidence) for k in live)
     conf = max(0.0, min(1.0, 1.0 - missing_w - conf_pen))

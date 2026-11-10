@@ -19,6 +19,7 @@ operator's Python 3.14 box where GDAL has no wheels.
 
 from __future__ import annotations
 import json, os, sys, glob
+from typing import Any
 
 OVERLAY_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "overlays")
 
@@ -65,7 +66,7 @@ class Overlays:
 
     def __init__(self, directory: str = OVERLAY_DIR):
         self.directory = directory
-        self._layers: dict[str, dict] = {}
+        self._layers: dict[str, Any] = {}       # each layer's GeoJSON, its grid, and its unboxed feature list
 
     def layer_names(self) -> list[str]:
         return sorted(os.path.splitext(os.path.basename(p))[0]

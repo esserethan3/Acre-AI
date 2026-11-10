@@ -39,6 +39,13 @@ CRITICAL, ADVISORY = "critical", "advisory"
 results: list = []
 
 
+def _one(cur) -> tuple:
+    """The row an aggregate query returns: there always is one, and a missing row is a fault."""
+    row = cur.fetchone()
+    assert row is not None
+    return row
+
+
 def report(name: str, level: str, ok: bool, detail: str = "", seconds: float | None = None) -> bool:
     results.append({"check": name, "level": level, "ok": ok, "detail": detail,
                     "seconds": round(seconds, 1) if seconds is not None else None})
@@ -426,19 +433,19 @@ def check_data_integrity() -> None:
         con = duckdb.connect()
         V = "read_parquet('" + INDEX + "/*.parquet', union_by_name=true)"
         t0 = time.time()
-        n, d = con.execute("select count(*), count(distinct county||'|'||apn) from " + V).fetchone()
+        n, d = _one(con.execute("select count(*), count(distinct county||'|'||apn) from " + V))
         report("no duplicate parcels", CRITICAL, n == d,
                f"{n:,} rows, {d:,} distinct (county, apn) — {n - d:,} duplicates")
-        nullxy, inside = con.execute(
+        nullxy, inside = _one(con.execute(
             'select sum(case when "location.lon" is null or "location.lat" is null then 1 else 0 end),'
             ' sum(case when "location.lon" between -107 and -93 and "location.lat" between 25 and 37'
-            ' then 1 else 0 end) from ' + V).fetchone()
+            ' then 1 else 0 end) from ' + V))
         outside = n - (nullxy or 0) - (inside or 0)
         report("every parcel sits inside Texas", CRITICAL, outside == 0,
                f"{outside:,} outside the state bounding box; {nullxy or 0:,} carry no coordinate at all")
         bad = 0
         for f in ("parcel.sfha_fraction", "parcel.floodway_fraction"):
-            bad += con.execute('select sum(case when "' + f + '" > 1.0 then 1 else 0 end) from ' + V).fetchone()[0] or 0
+            bad += _one(con.execute('select sum(case when "' + f + '" > 1.0 then 1 else 0 end) from ' + V))[0] or 0
         report("shares are fractions, not percentages", CRITICAL, bad == 0,
                f"{bad:,} values above 1.0 in the fraction columns")
         con.execute('create view _p as select county, apn, "parcel.gross_acres" ac,'
@@ -584,8 +591,8 @@ def check_data_integrity() -> None:
             over = con.execute("select o.county, o.t, a.acres, o.t/a.acres from _once o"
                                " join _area a using (county) where a.acres > 0"
                                " and o.t / a.acres > 1.5 order by 4 desc").fetchall()
-            worst = con.execute("select o.county, o.t/a.acres from _once o join _area a"
-                                " using (county) where a.acres > 0 order by 2 desc limit 1").fetchone()
+            worst = _one(con.execute("select o.county, o.t/a.acres from _once o join _area a"
+                                     " using (county) where a.acres > 0 order by 2 desc limit 1"))
             report("every county's land, counted once per tract, adds up to a county",
                    CRITICAL, not over,
                    "; ".join(f"{c}: {t:,.0f} ac claimed against {ar:,.0f} published ({r:.2f}x)"
@@ -622,8 +629,8 @@ def check_data_integrity() -> None:
         neg = []
         for c in _NONNEGATIVE:
             try:
-                k, lo = con.execute(f'select sum(case when "{c}" < 0 then 1 else 0 end),'
-                                    f' min("{c}") from ' + V).fetchone()
+                k, lo = _one(con.execute(f'select sum(case when "{c}" < 0 then 1 else 0 end),'
+                                         f' min("{c}") from ' + V))
             except Exception:                          # noqa: BLE001  (column absent)
                 continue
             if k:
@@ -656,7 +663,7 @@ def check_data_integrity() -> None:
         # It stays advisory because the product behaves correctly under both
         # readings — a screen for "at least 200 acres" excludes a zero and a null
         # alike, and neither is ever reported to a customer as a measured size.
-        z = con.execute('select sum(case when "parcel.gross_acres" = 0 then 1 else 0 end) from ' + V).fetchone()[0] or 0
+        z = _one(con.execute('select sum(case when "parcel.gross_acres" = 0 then 1 else 0 end) from ' + V))[0] or 0
         report("acreage is measured or absent, never a zero standing for unknown", ADVISORY, z == 0,
                f"{z:,} parcels carry acreage exactly 0.0 — measured against the districts' own "
                f"records, roughly half are improvement-only accounts that genuinely hold no land "

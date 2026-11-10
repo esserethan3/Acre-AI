@@ -159,7 +159,7 @@ def row_of(county: str, apn: str, rec: dict) -> dict:
     """The score_to_db row for a record, with the derived flags folded in."""
     from load_cad_local import record_to_row, COLUMNS
     f = {**flags(rec), **{k: rec[k] for k in FLAG_FIELDS if k in rec}}
-    row = dict(zip(COLUMNS, record_to_row(county, str(apn), rec)))
+    row: dict = dict(zip(COLUMNS, record_to_row(county, str(apn), rec)))
     row["owner_public"] = f.get("ownership.owner_public")
     row["owner_on_record"] = f.get("ownership.owner_on_record")
     row["over_trinity_or_edwards"] = bool(f.get("parcel.over_trinity_or_edwards"))

@@ -363,7 +363,7 @@ def score_location_full(county: dict, loc: LocationInputs):
     delta = 0.0
 
     major = {k: v for k, v in minutes.items() if not MAJOR_CENTERS or k in MAJOR_CENTERS} or minutes
-    best_name = min(major, key=major.get)
+    best_name = min(major, key=lambda k: major[k])
     best = major[best_name]
     if best <= 25:
         delta += 6; drivers.append(f"{best:.0f} min to a major employment center ({best_name}, {MAJOR_CENTER_MIN_JOBS:,}+ jobs)")
@@ -463,4 +463,5 @@ if __name__ == "__main__":
     v2, _, _, c2 = score_location_full({"name": "Hays"}, real)
     print(f"  estimated : {v1:5.1f}  conf {c1:.2f}")
     print(f"  routed    : {v2:5.1f}  conf {c2:.2f}")
+    assert v1 is not None and v2 is not None   # both printed above as numbers
     print(f"  delta     : {v2 - v1:+5.1f} points, confidence {c1:.2f} -> {c2:.2f}")

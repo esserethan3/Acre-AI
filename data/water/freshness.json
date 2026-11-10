@@ -4396,7 +4396,7 @@
    "basis":"not a source \u2014 rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_oil_design.py",
-   "bytes":20905,
+   "bytes":29686,
    "derived":true,
    "failures":{},
    "note":"",
@@ -4411,7 +4411,7 @@
    "status":"DERIVED",
    "store":"oil/design_read.json",
    "superseded_by":"",
-   "version":"design-read-2"
+   "version":"design-read-3"
   },
   {
    "age_days":41,

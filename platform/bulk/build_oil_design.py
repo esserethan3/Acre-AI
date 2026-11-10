@@ -30,6 +30,10 @@ kept). A curve is a pattern in what was done and
 what came of it, not an engineering design: it is said only inside the range a play's wells used (their 10th to 90th
 percentile), and never where the design adds no skill. A play's formation holding min_play_wells of its wells gets its
 own curves too, over its own wells (by_landing), which the line says where most of a parcel's offsets landed in it.
+WATER ON TEST. Each well's latest test that reported production (oildesign.water_on_test): an oil well's barrels of
+water a barrel of oil (its W-10), a gas well's barrels a million cubic feet (its G-10). Per play, and per landing
+formation, each kind's median and quartiles in a well's first two years on production and after, from at least
+MIN_WATER_WELLS tested wells (water_on_test). One test day a well, its latest: not a year's water, nor a forecast.
 """
 from __future__ import annotations
 
@@ -45,14 +49,14 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from oildesign import (LANDING_CLASSES, LANDING_DEPTH_AGREE, LANDING_MIN_TOPS, LANDING_OWN_SLACK_FT,  # noqa: E402
-                       LANDING_RADIUS_M, TARGETS, landing_nearby, landing_of,
-                       months_after_job, play_of, target_of)          # — the reader's own rules
+                       LANDING_RADIUS_M, MIN_WATER_WELLS, TARGETS, WATER_AGES, landing_nearby, landing_of,
+                       months_after_job, play_of, target_of, water_band, water_on_test)   # — the reader's own rules
 
 WELLS = os.path.join(ROOT, "data", "oil", "wells")
 META = os.path.join(ROOT, "data", "oil", "wells.meta.json")
 OUT = os.path.join(ROOT, "data", "oil", "design_read.json")
 RAW_PERMITS = os.path.join(ROOT, "data", "water", "raw", "rrc_horizontal", "daf318")   # held by hand; only to check
-VERSION = "design-read-2"
+VERSION = "design-read-3"                     # 3: the water on test, by play, formation and age
 CFG = {"seed": 42, "block_m": 25_000.0, "folds": 5, "first_min": "2016-01", "lateral_min": 3000.0, "lateral_max": 20000.0,
        "max_iter": 400, "learning_rate": 0.05, "max_leaf_nodes": 31, "min_samples_leaf": 40, "buffer_km": 2.0,
        "min_play_wells": 300, "prop_ft_bounds": [100, 6000], "fluid_ft_bounds": [3, 200], "frac_to_first_months": [-1, 6]}
@@ -128,7 +132,7 @@ def rows(first_max: str) -> list:
                         "ceramic": float("ceramic" in types), "resin": float("resin-coated" in types),
                         "slickwater": 1.0 if f.get("fluid") == "slickwater" else (0.0 if f.get("fluid") == "gel or hybrid" else np.nan),
                         "mesh100": float("100" in (f.get("mesh") or [])), "prop_ft": pft, "fluid_ft": fft,
-                        "y": math.log(boe / L * 1000), "boe_per_kft": boe / L * 1000})
+                        "y": math.log(boe / L * 1000), "boe_per_kft": boe / L * 1000, "_water": water_on_test(r)})
             wells.append({"api": r["api"], "lat": r["lat"], "lon": r["lon"], "frac": {"tvd": f.get("tvd")},
                           "td": r.get("td"), "forms": r.get("forms") or []})
     # The landing formation: the pool's tops within LANDING_RADIUS_M of each well (a planar search a little wider,
@@ -166,6 +170,25 @@ def landing_check(rs: list, log=print) -> dict | None:
     out = {"wells_whose_field_states_a_formation": stated, "named_by_tops": named, "agree": agree,
            "agree_share": round(agree / named, 3) if named else None}
     log(f"  landing against the field names: {out}")
+    return out
+
+
+def water_table(sub: list) -> dict:
+    """{kind: {age band: {n, p25, median, p75, none}}}: each kind's water ratio on the wells' latest tests (an oil
+    well's barrels a barrel of oil, a gas well's a million cubic feet) by age band, where MIN_WATER_WELLS of them tested
+    in it; none, how many of those tests reported no water at all (kept as reported, in the quartiles)."""
+    import statistics as st
+    cells: dict = {}
+    for r in sub:
+        if r.get("_water"):
+            kind, ratio, age = r["_water"]
+            cells.setdefault((kind, water_band(age)), []).append(ratio)
+    out: dict = {}
+    for (kind, band), v in sorted(cells.items()):
+        if len(v) >= MIN_WATER_WELLS:
+            q = st.quantiles(v, n=4)
+            out.setdefault(kind, {})[band] = {"n": len(v), "p25": round(q[0], 2), "median": round(st.median(v), 2),
+                                              "p75": round(q[2], 2), "none": sum(1 for x in v if x == 0)}
     return out
 
 
@@ -263,6 +286,9 @@ def build(log=print) -> dict:
                "median_prop_ft": round(st.median(r["prop_ft"] for r in sub)),
                "median_fluid_ft": round(st.median(r["fluid_ft"] for r in sub), 1),
                "child_share": round(sum(r["child"] for r in sub) / len(sub), 3)}
+        rec["water_on_test"] = {"all": water_table(sub),
+                                "by_landing": {c: t for c in LANDING_CLASSES[:-1]
+                                               for t in [water_table([r for r in sub if r["landing"] == c])] if t}}
         if m is not None and len(idx) >= CFG["min_play_wells"] and pl != "other":
             rec.update(_curves(m, X_all, idx, sub, names))
             by = {}
@@ -292,6 +318,14 @@ def build(log=print) -> dict:
                                 "wells": {c: sum(1 for r in rs if r["landing"] == c) for c in LANDING_CLASSES},
                                 "not_named": sum(1 for r in rs if r["landing"] is None),
                                 "checked_against_field_names": check},
+                    "water_on_test": {"rule": "each well's latest test that reported production: a W-10's water/oil "
+                                              "ratio (bbl a barrel of oil), a G-10's water/gas ratio (bbl a million cubic "
+                                              "feet; none from a G-10 that reported its gas alone), by the months the "
+                                              "well had produced when tested",
+                                      "ages": [[lo, hi, label] for lo, hi, label in WATER_AGES],
+                                      "min_wells": MIN_WATER_WELLS,
+                                      "tested": {k: sum(1 for r in rs if (r.get("_water") or (None,))[0] == k)
+                                                 for k in ("oil", "gas")}},
                     "is_not": "an engineering design or a forecast: a pattern in what offset wells did and what came of it"},
            "n": len(rs), "folds": folds, "cv": cv, "design_adds_skill": adds, "plays": plays}
     with open(OUT + ".tmp", "w", encoding="utf-8") as fh:

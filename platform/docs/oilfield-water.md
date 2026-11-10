@@ -5608,6 +5608,70 @@ that reported none, and dropped it. It keeps it now (`well-tests-2`), and the oi
   barrel; a gas well's 30 bbl of water to 600 MCF, 50 bbl a million cubic feet and 25,000 bbl to date on 500,000 MCF;
   a G-10 that reported its gas alone (no ratio, no water to date); and a test from a store before the gas was kept.
 
+## The water a new well makes, on its offsets' latest tests (2026-11-10)
+
+With the test day's oil in barrels and its gas kept (above), a well's latest test gives its water against what it
+made: an oil well's barrels of water a barrel of oil (its W-10), a gas well's barrels a million cubic feet of gas (its
+G-10). The design read (`design-read-3`) keeps them for each play and each formation its wells landed in, in a well's
+first two years on production and after, each said from 20 tested wells or more; of its 12,738 wells, 6,981 tested as
+oil wells and 2,821 as gas wells on a latest test that gives a ratio (one that reported its oil, or its gas and some
+liquid). The offset_design line says the offsets' own median, where four or more of them tested as one kind, beside
+the play's, or the formation's where most of the offsets landed in it and the read holds it: the Midland Basin's
+Wolfcamp oil wells tested a median 1.7 bbl of water a barrel of oil in their first two years on production and 1.9
+after; the Delaware Basin's oil wells 4.0 and 3.4, and its gas wells 555 and 626 bbl a million cubic feet.
+
+| play | wells | kind | in their first two years on production | after that |
+|---|---|---|---:|---:|
+| Permian (Midland) | all its wells | oil wells, bbl a barrel of oil | 2.0 (1,134) | 1.9 (3,536) |
+| Permian (Midland) | landed below the Wolfcamp | oil wells, bbl a barrel of oil | — | 1.6 (37) |
+| Permian (Midland) | landed in the Dean | oil wells, bbl a barrel of oil | 1.7 (64) | 1.7 (145) |
+| Permian (Midland) | landed in the Spraberry | oil wells, bbl a barrel of oil | 2.4 (386) | 2.3 (760) |
+| Permian (Midland) | landed in the Wolfcamp | oil wells, bbl a barrel of oil | 1.7 (629) | 1.9 (2,452) |
+| Permian (Delaware) | all its wells | oil wells, bbl a barrel of oil | 4.0 (206) | 3.4 (1,008) |
+| Permian (Delaware) | all its wells | gas wells, bbl a million cubic feet | 555 (182) | 626 (1,225) |
+| Permian (Delaware) | landed in the Bone Spring | oil wells, bbl a barrel of oil | 3.7 (78) | 3.2 (288) |
+| Permian (Delaware) | landed in the Bone Spring | gas wells, bbl a million cubic feet | 842 (47) | 784 (202) |
+| Permian (Delaware) | landed in the Delaware Mountain Group | oil wells, bbl a barrel of oil | — | 3.7 (20) |
+| Permian (Delaware) | landed in the Wolfcamp | oil wells, bbl a barrel of oil | 4.5 (101) | 3.3 (595) |
+| Permian (Delaware) | landed in the Wolfcamp | gas wells, bbl a million cubic feet | 523 (125) | 607 (990) |
+| Eagle Ford | all its wells | oil wells, bbl a barrel of oil | 0.5 (263) | 0.3 (750) |
+| Eagle Ford | all its wells | gas wells, bbl a million cubic feet | 54 (146) | 16 (767) |
+| Eagle Ford | landed below the Eagle Ford | oil wells, bbl a barrel of oil | — | 0.1 (34) |
+| Eagle Ford | landed in the Austin Chalk | oil wells, bbl a barrel of oil | 0.4 (30) | 0.3 (87) |
+| Eagle Ford | landed in the Austin Chalk | gas wells, bbl a million cubic feet | 36 (48) | 22 (115) |
+| Eagle Ford | landed in the Eagle Ford | oil wells, bbl a barrel of oil | 0.5 (208) | 0.3 (594) |
+| Eagle Ford | landed in the Eagle Ford | gas wells, bbl a million cubic feet | 60 (89) | 16 (588) |
+| Haynesville | all its wells | gas wells, bbl a million cubic feet | 78 (51) | 58 (228) |
+| Haynesville | landed in the Cotton Valley | gas wells, bbl a million cubic feet | — | 107 (80) |
+| Haynesville | landed in the Haynesville or Bossier | gas wells, bbl a million cubic feet | 84 (43) | 47 (145) |
+| Barnett | all its wells | gas wells, bbl a million cubic feet | 164 (49) | 65 (88) |
+| Barnett | landed in the Barnett | gas wells, bbl a million cubic feet | 119 (26) | 62 (58) |
+
+(Each cell is the median and, in brackets, the wells; a dash, fewer than 20.)
+
+Some oil wells' latest tests report no water at all. The read keeps them as the forms give them, in its medians and
+quartiles, and counts them in each cell (`none`); the line says how many of the offsets' tests did. Of the oil wells
+tested in each play, those reporting no water: the Permian (Midland) play's 1% (54 of 4,670); the Permian (Delaware)
+play's 1% (7 of 1,214); the Eagle Ford play's 13% (134 of 1,013).
+
+- At the golden parcels the line says: Orla, 12 of them tested as gas wells (1 reporting no water), a median 384 bbl
+  of water a million cubic feet of gas (the Permian (Delaware) play's Wolfcamp wells: 523 in their first two years on
+  production (125 wells), 607 after that (990 wells)); 18 of them tested as gas wells reporting their gas alone, no
+  condensate or water, which gives no ratio; Stanton, 26 of them tested as oil wells (2 reporting no water), a median
+  1.4 bbl of water a barrel of oil (the Permian (Midland) play's Wolfcamp wells: 1.7 in their first two years on
+  production (629 wells), 1.9 after that (2,452 wells)); Reagan, 19 of them tested as oil wells, a median 2.4 bbl of
+  water a barrel of oil (the Permian (Midland) play's Wolfcamp wells: 1.7 in their first two years on production (629
+  wells), 1.9 after that (2,452 wells)).
+- Checked apart (`indep_water.py`, nothing of the builders' imported): each offset's keys read from the raw Full
+  Wellbore file as wba091 lays its completion and well-ID segments out, its tests from the raw W-10 and G-10 files as
+  OLA001 and GSA018 lay them out (the oil and condensate in tenths), its latest in the store's window: the 79 of the
+  93 offsets at the 4 parcels that filed a test agree with the store in date, form, water, oil and gas, and so do the
+  medians the line says.
+- What it is not: one test day a well, its latest, so a ratio of that day, not of a year's water; an oil lease's only
+  producing well may file no test, and a gas well at or under 100 MCF a day may not; a G-10 that reported its gas and
+  neither condensate nor water gives no ratio and is not in it (the line counts four or more such offsets apart); not
+  a forecast of a new well's water.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

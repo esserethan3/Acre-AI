@@ -10,14 +10,17 @@ quarter of them by that output was completed, and where it landed, against the r
 statewide model finds that design explains output beyond place, depth, vintage, parent/child status and the formation a
 well landed in, how the play's output answers proppant and fluid per foot inside the range its own wells used, with the
 model's cross-validated skill: the curves of the play's wells in one formation where more than half of the offsets
-landed in it and the read holds them (by_landing, 300 wells or more), else the play's; and each play's median output
-for each formation its offsets landed in.
+landed in it and the read holds them (by_landing, 300 wells or more), else the play's; each play's median output for
+each formation its offsets landed in; and the water the offsets made on their latest tests (water_on_test), an oil
+well's barrels a barrel of oil and a gas well's a million cubic feet, beside the play's in a well's first two years
+on production and after (the formation's most of the offsets landed in, where the read holds it).
 
 WHAT IT IS NOT. An engineering design, a forecast or a recommendation: a pattern in what offset wells did and what came
 of it. The landing formation is named from filed tops, not the bench within it; the rock beyond depth and place is not
 in the model, and neither is the operator: a test on 2026-11-09 that gave the model the operator of each well's first month (read in memory, never kept)
 found no skill on held-out blocks (R² 0.429 without it, 0.410 with it). Production is RRC's lease report for a lease with
-that one well on it.
+that one well on it. A water ratio is one test day's, each well's latest: not a year's water, nor a forecast of a new
+well's.
 """
 from __future__ import annotations
 
@@ -300,6 +303,77 @@ def _curve(var: str, c: dict, unit: str) -> str | None:
     return f"output changes with {var} across {rng} ({step})"
 
 
+# ---------------------------------------------------------------- the water a horizontal makes, on its latest test
+# A well's latest test that reported production gives its water beside its oil (a W-10, an oil well's) or its gas (a
+# G-10, a gas well's): barrels of water a barrel of oil, or a million cubic feet of gas. The read keeps each play's, and
+# each landing formation's, by how long its wells had produced when they were tested, and the line says the offsets'
+# own beside them. One test day a well, its latest: a ratio of that day, not of a year or of the well's life, and a well
+# that files no test (an oil lease's only producing well may not) is not in it.
+WATER_AGES = ((0, 24, "in their first two years on production"), (24, 10 ** 6, "after that"))
+MIN_WATER_WELLS = 20         # a play's or formation's ratio in an age band is said from this many tested wells
+MIN_OFFSET_TESTS = 4         # the offsets' own median from this many of their tests, of one kind
+_WATER_KINDS = {"oil": ("oil wells", "bbl of water a barrel of oil", "{:,.1f}"),
+                "gas": ("gas wells", "bbl of water a million cubic feet of gas", "{:,.0f}")}
+
+
+def water_on_test(w: dict) -> tuple[str, float, int] | None:
+    """('oil', barrels of water a barrel of oil) or ('gas', barrels a million cubic feet), with the months the well had
+    produced when tested, from its latest test where that test reported production; else None."""
+    t = w.get("test") or {}
+    first = (w.get("production") or {}).get("first") or ""
+    if t.get("state") != 0 or len(t.get("date") or "") < 7 or len(first) < 7:
+        return None
+    age = (int(t["date"][:4]) - int(first[:4])) * 12 + int(t["date"][5:7]) - int(first[5:7])
+    if age < 0:
+        return None
+    if t.get("form") == "G-10" and t.get("water_gas_ratio") is not None:
+        return "gas", float(t["water_gas_ratio"]), age
+    if t.get("form") == "W-10" and t.get("water_oil_ratio") is not None:
+        return "oil", float(t["water_oil_ratio"]), age
+    return None
+
+
+def gas_alone(w: dict) -> bool:
+    """A latest test that reported production as its gas alone, a G-10 with neither condensate nor water: it gives
+    no ratio (the store keeps none), and the line counts it apart."""
+    t = w.get("test") or {}
+    return (t.get("form") == "G-10" and t.get("state") == 0 and bool(t.get("gas_mcfd")) and not t.get("water_bpd")
+            and not t.get("oil_bpd"))
+
+
+def water_band(age: int) -> str:
+    return next(label for lo, hi, label in WATER_AGES if lo <= age < hi)
+
+
+def water_phrase(ws: list, play: str, pr: dict, lead: str | None) -> str | None:
+    """What the offsets made in water on their latest tests: each kind's median where MIN_OFFSET_TESTS of them tested as
+    that kind, beside the play's by age (the formation's most of the offsets landed in, where the read holds that kind
+    for it, else the play's); and how many tested as gas wells reporting their gas alone, where MIN_OFFSET_TESTS did."""
+    got = [x for x in (water_on_test(w) for w in ws) if x]
+    wt = pr.get("water_on_test") or {}
+    by = ((wt.get("by_landing") or {}).get(lead) or {}) if lead else {}
+    bits = []
+    for kind, (wells, unit, fmt) in _WATER_KINDS.items():
+        mine = [r for k, r, _a in got if k == kind]
+        if len(mine) < MIN_OFFSET_TESTS:
+            continue
+        none = sum(1 for r in mine if r == 0)       # a test that reported no water at all, kept as reported
+        s = (f"{len(mine)} of them tested as {wells}" + (f" ({none} reporting no water)" if none else "")
+             + f", a median {fmt.format(st.median(mine))} {unit}")
+        bands, who = ((by[kind], f"the {play} play's {_wells_in(lead)}") if lead and by.get(kind)
+                      else ((wt.get("all") or {}).get(kind), f"the {play} play's {wells}"))
+        said = [f"{fmt.format(v['median'])} {label} ({v['n']:,} wells)" for _lo, _hi, label in WATER_AGES
+                for v in [(bands or {}).get(label)] if v]
+        if said:
+            s += f" ({who}: " + ", ".join(said) + ")"
+        bits.append(s)
+    alone = sum(1 for w in ws if gas_alone(w))
+    if alone >= MIN_OFFSET_TESTS:
+        bits.append(f"{alone} of them tested as gas wells reporting their gas alone, no condensate or water, which gives "
+                    f"no ratio")
+    return ("water on the offsets' latest tests: " + "; ".join(bits)) if bits else None
+
+
 def clause(lat, lon) -> str | None:
     """The offset_design line, or None without the stores, a point or MIN_OFFSETS qualifying offsets."""
     dr = read()
@@ -357,6 +431,10 @@ def clause(lat, lon) -> str | None:
         parts.append(f"the {play} play's wells by where they landed, first 12 months per 1,000 ft of lateral: "
                      + ", ".join(f"{_the(k)} median {pl_lands[k]['median_boe_per_kft']:,} BOE ({pl_lands[k]['n']:,} wells)"
                                 for k in mine))
+    water = water_phrase(ws, play, pr, lead)
+    if water:
+        parts.append(water)
     return (" — ".join(parts) + " — a pattern in what offset wells did and what came of it, not an engineering design or "
             "a forecast: the landing formation is named from filed tops, not the bench within it, and the rock beyond depth "
-            "and place is not in it, nor is the operator")
+            "and place is not in it, nor is the operator"
+            + ("; a water ratio is one test day's, each well's latest" if water else ""))

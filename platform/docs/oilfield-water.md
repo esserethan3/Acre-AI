@@ -3849,6 +3849,15 @@ record cites by hash is on `main`.
   branch restarted from it. The push that merged it ran the full job on `main`, run 3339 (id 42800763371), which
   passed every suite and the type check over every module (10:37 to 10:55 UTC), its ETL suite in 7 minutes (10:39 to
   10:46 UTC).
+- *2026-11-10, #97:* #95's CI record, the test day's oil in barrels (the oil wells store had read the W-10 and G-10
+  tenths of a barrel as barrels, so a test day said ten times its oil), the formation each horizontal landed in (in
+  the design read and the `offset_design` and `oil_wells` lines), and the freshness page and manifest brought up to
+  the two stores rebuilt: four commits, `9732d256` to `9d149fe7`. `checks.sh` passed in full on `9d149fe7`, 21
+  minutes; its first run, on `e66d1ccc`, stopped after 9 minutes at the freshness page, a day behind the design read
+  rebuilt that morning. Its smoke job, tests run 3340 (id 42807333536), passed every step from 11:25 to 11:30 UTC, the
+  landing block among them. #97 merged with a merge commit, `79fecbc5`, at 11:31 UTC, and the session's branch
+  restarted from it. The push that merged it ran the full job on `main`, run 3341 (id 42808149573), which passed every
+  suite and the type check over every module (11:31 to 11:54 UTC), its ETL suite in 8 minutes (11:33 to 11:41 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5672,6 +5681,43 @@ play's 1% (7 of 1,214); the Eagle Ford play's 13% (134 of 1,013).
   neither condensate nor water gives no ratio and is not in it (the line counts four or more such offsets apart); not
   a forecast of a new well's water.
 
+## The frac water the wells permitted near a parcel would take (2026-11-10)
+
+The demand part counted the drilling permits near a parcel and said nothing of the water their wells would use. The
+`frac_water_ahead` line (`fracahead.py`) does, as an estimate: within 5 and 10 mi, the horizontal wells the Railroad
+Commission permitted to be drilled or re-entered in the 24 months to its Drilling Permit Master of 2026-11-07, not
+expired by it, each API number once at its latest permit, that no frac job has reached. A well is reached where
+FracFocus (its file of 2026-10-29) holds a job for it that ended on or after the permit's issue date, or where the
+Full Wellbore file shows its well bore completed since then: a job is disclosed weeks after it ends, and at the golden
+parcels 100 of the 1,199 wells permitted within 10 mi are completed with no job disclosed yet, against 566 that
+FracFocus shows fracked. What the 533 left would take is the play's median job: the base water of its horizontal jobs
+disclosed with a volume that ended in the 24 months to FracFocus's file, each in the play the design read names for
+where it lies, from 50 jobs or more, the middle half beside it.
+
+| play | horizontal jobs | median job, million gallons | middle half |
+|---|---:|---:|---|
+| Permian (Midland) | 4,994 | 22.5 | 18.8 to 29.1 |
+| Permian (Delaware) | 2,112 | 21.6 | 18.0 to 26.3 |
+| Eagle Ford | 2,113 | 18.7 | 13.6 to 23.7 |
+| Haynesville | 404 | 34.7 | 25.6 to 42.6 |
+| Barnett | under 50 | — | — |
+
+- At the golden parcels: Orla, 35 of 116 within 5 mi and 152 of 317 within 10 mi not reached (69 of those spudded);
+  Gardendale, 16 of 32 within 5 mi and 134 of 240 within 10 mi not reached (57 of those spudded); Fort Stockton, none
+  permitted within 5 mi and 3 of 5 within 10 mi not reached (3 of those spudded); Tilden, 2 of 12 within 5 mi and 16
+  of 47 within 10 mi not reached (10 of those spudded); Stanton, 37 of 42 within 5 mi and 135 of 327 within 10 mi not
+  reached (75 of those spudded); the Hill Country control, none permitted within 10 mi (the line is silent); Sandy
+  Land, 15 of 31 within 5 mi and 36 of 84 within 10 mi not reached (23 of those spudded); Reagan, 26 of 49 within 5 mi
+  and 57 of 179 within 10 mi not reached (44 of those spudded). Stanton's would take roughly 2,600 acre-feet within 5
+  mi and 9,300 within 10 mi, at the Midland Basin's median job of 22.5 million gallons.
+- Checked apart (`indep_fwa.py`, nothing of the readers imported): the permit, FracFocus and oil wells stores read as
+  JSON, distances on the GRS80 ellipsoid by pyproj, the play by the design read's place rule written out; every ring's
+  counts and every play's median agree with the line at all 8 parcels.
+- What it is not: an estimate from a median job, as if each permitted well were drilled and fracked like the play's
+  middle job; not an operator's plan, a forecast of drilling or of water bought, nor water the parcel holds or could
+  sell. A permit may expire undrilled, and a well fracked after FracFocus's file and not yet filed as completed is
+  counted as not reached.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -5754,7 +5800,8 @@ play's 1% (7 of 1,214); the Eagle Ford play's 13% (134 of 1,013).
   from the computed 90th since round 8, step 74 (above), with WaterServices' own 90th, as read on 2026-11-02, at the two
   gauges where they differ. Nothing on the schedule calls WaterServices; the comparison is run by hand while it answers.
 - **The lens's demand part** holds FracFocus's jobs and, since 2026-11-08, RRC's drilling permits and spuds near the
-  parcel, counted back from the permit file's own date; it says nothing of the volumes a permit's well will use.
+  parcel, counted back from the permit file's own date; since 2026-11-10 the frac water the horizontal wells
+  permitted would take, at the play's median job (`frac_water_ahead`, above).
 
 ## What the new-sources routes look like (checked 2026-10-29; the UIC tables, earthquakes and SRAs since built, above)
 

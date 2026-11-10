@@ -47,7 +47,8 @@
     "ul_surface": null,
     "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Reeves County 54 tracts drew bids, the high bid a median $4,076 an acre (over the 52 whose acres the tabulation prints), from $1,150 to $27,856; 9 of them under a river, a bay or a lake; 6 limited to depths below a well already drilled; the latest here, on October 20, 2026: 2 tracts, the high bid a median $3,854 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for",
     "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated",
-    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI V (moderate, 4.9), from the M5.2 of 2023-11-08 at Coalson Draw, Texas, its epicentre 22.5 km away; 18 of them reached MMI IV or more here, 2 V or more (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause"
+    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI V (moderate, 4.9), from the M5.2 of 2023-11-08 at Coalson Draw, Texas, its epicentre 22.5 km away; 18 of them reached MMI IV or more here, 2 V or more (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause",
+    "frac_water_ahead": "frac water ahead: the horizontal wells the Railroad Commission permitted in the 24 months to its Drilling Permit Master of 2026-11-07, not expired, that no frac job has reached — none disclosed to FracFocus (its file of 2026-10-29) and no completion in the Full Wellbore file since the permit — within 5 mi, 35 of the 116 permitted, 19 of them spudded; within 10 mi, 152 of the 317 permitted, 69 of them spudded; at the Permian (Delaware) play's median job of 21.6 million gallons of base water (the 2,112 horizontal jobs disclosed with a volume that ended in the 24 months to FracFocus's file; the middle half 18.0 to 26.3 million), roughly 2,300 acre-feet within 5 mi and 10,100 within 10 mi if each is drilled and fracked — an estimate from a median job, not a plan, a forecast of drilling or water bought; a permit may expire undrilled"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -177,6 +178,13 @@
     },
     "shaking": {
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
+    },
+    "frac_water_ahead": {
+     "data/oil/wells/109.json.gz": "aa8fa0717c9123d9",
+     "data/oil/wells/301.json.gz": "59f826bccb0c57c4",
+     "data/oil/wells/389.json.gz": "e3ca9646dd0b9235",
+     "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
+     "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     }
    },
    "checked": {
@@ -590,7 +598,8 @@
     "ul_surface": "University Lands' nearest section, Block 1, Section 38, in Andrews County, lies 9.5 mi from the centroid; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard for caliche used on its land and $8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000 — University Lands' charges for its own land: not a market rate, not what an operator would pay for this parcel's surface, and not what any other owner charges or is paid",
     "state_lease_bids": null,
     "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated",
-    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI V (moderate, 4.6), from the M5.2 of 2022-12-16 at Range Hill, Texas, its epicentre 28.8 km away; 3 of them reached MMI IV or more here, 1 V or more (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause"
+    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI V (moderate, 4.6), from the M5.2 of 2022-12-16 at Range Hill, Texas, its epicentre 28.8 km away; 3 of them reached MMI IV or more here, 1 V or more (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause",
+    "frac_water_ahead": "frac water ahead: the horizontal wells the Railroad Commission permitted in the 24 months to its Drilling Permit Master of 2026-11-07, not expired, that no frac job has reached — none disclosed to FracFocus (its file of 2026-10-29) and no completion in the Full Wellbore file since the permit — within 5 mi, 16 of the 32 permitted, 2 of them spudded; within 10 mi, 134 of the 240 permitted, 57 of them spudded; at the Permian (Midland) play's median job of 22.5 million gallons of base water (the 4,994 horizontal jobs disclosed with a volume that ended in the 24 months to FracFocus's file; the middle half 18.8 to 29.1 million), roughly 1,100 acre-feet within 5 mi and 9,200 within 10 mi if each is drilled and fracked — an estimate from a median job, not a plan, a forecast of drilling or water bought; a permit may expire undrilled"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -717,6 +726,13 @@
     },
     "shaking": {
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
+    },
+    "frac_water_ahead": {
+     "data/oil/wells/003.json.gz": "2a3c492313b52cae",
+     "data/oil/wells/135.json.gz": "089d4fc13a3cd5d2",
+     "data/oil/wells/329.json.gz": "4b5f25add1899df4",
+     "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
+     "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     }
    },
    "checked": {
@@ -1127,7 +1143,8 @@
     "ul_surface": "University Lands' nearest section, Block 27, Section 34, in Pecos County, lies 2.3 mi from the centroid; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard for caliche used on its land and $8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000 — University Lands' charges for its own land: not a market rate, not what an operator would pay for this parcel's surface, and not what any other owner charges or is paid",
     "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Pecos County 5 tracts drew bids, the high bid a median $1,000 an acre, from $73 to $2,100; 1 limited to depths below a well already drilled; the latest here, on October 20, 2026: 2 tracts, the high bid a median $1,086 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for",
     "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated",
-    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 3.9), from the M5.4 of 2022-11-16 at Coalson Draw, Texas, its epicentre 134.9 km away; 2 of them reached MMI IV or more here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause"
+    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 3.9), from the M5.4 of 2022-11-16 at Coalson Draw, Texas, its epicentre 134.9 km away; 2 of them reached MMI IV or more here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause",
+    "frac_water_ahead": "frac water ahead: the horizontal wells the Railroad Commission permitted in the 24 months to its Drilling Permit Master of 2026-11-07, not expired, that no frac job has reached — none disclosed to FracFocus (its file of 2026-10-29) and no completion in the Full Wellbore file since the permit — within 5 mi, none permitted; within 10 mi, 3 of the 5 permitted, 3 of them spudded; at the Permian (Delaware) play's median job of 21.6 million gallons of base water (the 2,112 horizontal jobs disclosed with a volume that ended in the 24 months to FracFocus's file; the middle half 18.0 to 26.3 million), roughly 200 acre-feet within 10 mi if each is drilled and fracked — an estimate from a median job, not a plan, a forecast of drilling or water bought; a permit may expire undrilled"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1256,6 +1273,11 @@
     },
     "shaking": {
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
+    },
+    "frac_water_ahead": {
+     "data/oil/wells/371.json.gz": "f0167b86025f3521",
+     "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
+     "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     }
    },
    "checked": {
@@ -1642,7 +1664,8 @@
     "ul_surface": null,
     "state_lease_bids": null,
     "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated",
-    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 4.0), from the M4.8 of 2011-10-20 14 km SSW of Falls City, Texas, its epicentre 64.3 km away; the only one to reach MMI IV here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause"
+    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 4.0), from the M4.8 of 2011-10-20 14 km SSW of Falls City, Texas, its epicentre 64.3 km away; the only one to reach MMI IV here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause",
+    "frac_water_ahead": "frac water ahead: the horizontal wells the Railroad Commission permitted in the 24 months to its Drilling Permit Master of 2026-11-07, not expired, that no frac job has reached — none disclosed to FracFocus (its file of 2026-10-29) and no completion in the Full Wellbore file since the permit — within 5 mi, 2 of the 12 permitted, none of them spudded; within 10 mi, 16 of the 47 permitted, 10 of them spudded; at the Eagle Ford play's median job of 18.7 million gallons of base water (the 2,113 horizontal jobs disclosed with a volume that ended in the 24 months to FracFocus's file; the middle half 13.6 to 23.7 million), roughly 110 acre-feet within 5 mi and 920 within 10 mi if each is drilled and fracked — an estimate from a median job, not a plan, a forecast of drilling or water bought; a permit may expire undrilled"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1764,6 +1787,11 @@
     },
     "shaking": {
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
+    },
+    "frac_water_ahead": {
+     "data/oil/wells/311.json.gz": "9e14f0102e7cdfdb",
+     "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
+     "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     }
    },
    "checked": {
@@ -2156,7 +2184,8 @@
     "ul_surface": null,
     "state_lease_bids": null,
     "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated",
-    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 4.3), from the M4.8 of 2025-02-28 26 km SW of Ackerly, Texas, its epicentre 29.5 km away; 7 of them reached MMI IV or more here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause"
+    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 4.3), from the M4.8 of 2025-02-28 26 km SW of Ackerly, Texas, its epicentre 29.5 km away; 7 of them reached MMI IV or more here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause",
+    "frac_water_ahead": "frac water ahead: the horizontal wells the Railroad Commission permitted in the 24 months to its Drilling Permit Master of 2026-11-07, not expired, that no frac job has reached — none disclosed to FracFocus (its file of 2026-10-29) and no completion in the Full Wellbore file since the permit — within 5 mi, 37 of the 42 permitted, 28 of them spudded; within 10 mi, 135 of the 327 permitted, 75 of them spudded; at the Permian (Midland) play's median job of 22.5 million gallons of base water (the 4,994 horizontal jobs disclosed with a volume that ended in the 24 months to FracFocus's file; the middle half 18.8 to 29.1 million), roughly 2,600 acre-feet within 5 mi and 9,300 within 10 mi if each is drilled and fracked — an estimate from a median job, not a plan, a forecast of drilling or water bought; a permit may expire undrilled"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2287,6 +2316,14 @@
     },
     "shaking": {
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
+    },
+    "frac_water_ahead": {
+     "data/oil/wells/173.json.gz": "8c84bd724aa37e68",
+     "data/oil/wells/227.json.gz": "f22e48626ec59c8c",
+     "data/oil/wells/317.json.gz": "9ad2865a8d9bbdd8",
+     "data/oil/wells/329.json.gz": "4b5f25add1899df4",
+     "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
+     "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     }
    },
    "checked": {
@@ -2639,7 +2676,8 @@
     "ul_surface": null,
     "state_lease_bids": null,
     "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated",
-    "shaking": null
+    "shaking": null,
+    "frac_water_ahead": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2756,6 +2794,10 @@
     },
     "shaking": {
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
+    },
+    "frac_water_ahead": {
+     "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
+     "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     }
    },
    "checked": {
@@ -2935,7 +2977,8 @@
     "ul_surface": null,
     "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Yoakum County one tract drew a bid, on April 15, 2025: 160 acres, the high bid $2,604 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for",
     "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated",
-    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 3.8), from the M5.2 of 2022-12-16 at Range Hill, Texas, its epicentre 111.1 km away; 5 of them reached MMI IV or more here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause"
+    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 3.8), from the M5.2 of 2022-12-16 at Range Hill, Texas, its epicentre 111.1 km away; 5 of them reached MMI IV or more here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause",
+    "frac_water_ahead": "frac water ahead: the horizontal wells the Railroad Commission permitted in the 24 months to its Drilling Permit Master of 2026-11-07, not expired, that no frac job has reached — none disclosed to FracFocus (its file of 2026-10-29) and no completion in the Full Wellbore file since the permit — within 5 mi, 15 of the 31 permitted, 15 of them spudded; within 10 mi, 36 of the 84 permitted, 23 of them spudded; at the Permian (Midland) play's median job of 22.5 million gallons of base water (the 4,994 horizontal jobs disclosed with a volume that ended in the 24 months to FracFocus's file; the middle half 18.8 to 29.1 million), roughly 1,000 acre-feet within 5 mi and 2,500 within 10 mi if each is drilled and fracked — an estimate from a median job, not a plan, a forecast of drilling or water bought; a permit may expire undrilled"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -3058,6 +3101,12 @@
     },
     "shaking": {
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
+    },
+    "frac_water_ahead": {
+     "data/oil/wells/165.json.gz": "3549e3806f89437f",
+     "data/oil/wells/501.json.gz": "df034c0805fff2c3",
+     "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
+     "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     }
    },
    "checked": {
@@ -3430,7 +3479,8 @@
     "ul_surface": "The centroid lies in University Lands' Block 10, Section 2, in Reagan County; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard for caliche used on its land and $8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000 — University Lands' charges for its own land: not a market rate, and not what any other owner charges or is paid",
     "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Reagan County 2 tracts drew bids, the high bid a median $18,563 an acre, from $16,126 to $21,000; the latest here, on May 7, 2024: one tract, the high bid $21,000 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for",
     "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated",
-    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 3.8), from the M5.2 of 2022-12-16 at Range Hill, Texas, its epicentre 113.6 km away; 4 of them reached MMI IV or more here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause"
+    "shaking": "shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI IV (light, 3.8), from the M5.2 of 2022-12-16 at Range Hill, Texas, its epicentre 113.6 km away; 4 of them reached MMI IV or more here (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause",
+    "frac_water_ahead": "frac water ahead: the horizontal wells the Railroad Commission permitted in the 24 months to its Drilling Permit Master of 2026-11-07, not expired, that no frac job has reached — none disclosed to FracFocus (its file of 2026-10-29) and no completion in the Full Wellbore file since the permit — within 5 mi, 26 of the 49 permitted, 24 of them spudded; within 10 mi, 57 of the 179 permitted, 44 of them spudded; at the Permian (Midland) play's median job of 22.5 million gallons of base water (the 4,994 horizontal jobs disclosed with a volume that ended in the 24 months to FracFocus's file; the middle half 18.8 to 29.1 million), roughly 1,800 acre-feet within 5 mi and 3,900 within 10 mi if each is drilled and fracked — an estimate from a median job, not a plan, a forecast of drilling or water bought; a permit may expire undrilled"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -3564,6 +3614,11 @@
     },
     "shaking": {
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
+    },
+    "frac_water_ahead": {
+     "data/oil/wells/383.json.gz": "0ac70a25114ef677",
+     "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
+     "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     }
    },
    "checked": {

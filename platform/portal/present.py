@@ -85,6 +85,8 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          "frac_activity", "daily_injection",
                          # and the drilling permits RRC issued near the parcel, with the wells spudded under them
                          "drilling_permits",
+                         # and the frac water the horizontal wells permitted near it would take, at the play's median job
+                         "frac_water_ahead",
                          # and the water the oil and gas wells near it reported on their test days (W-10 and G-10)
                          "produced_water_tests",
                          # and the violations RRC's inspectors found at the wells near it

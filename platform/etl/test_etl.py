@@ -32084,6 +32084,8 @@ def _olnorm(s):
     # the lens dates both by the directory entry, which store_date resolves to sdr_tech.json
     s = _re.sub(r"^data/water/sdr_tech(?:/.*|\.json)$", "data/water/sdr_tech/", s)
     s = _re.sub(r"^data/mag/.*", "data/mag/", s)
+    # the oil wells' county shards, which the store's meta dates (freshness.json lists oil/wells.meta.json)
+    s = _re.sub(r"^data/oil/wells/.*", "data/oil/wells.meta.json", s)
     return s.replace("data/overlays/sra.meta.json", "data/overlays/sra.geojson")
 
 
@@ -34551,6 +34553,113 @@ check(_drw["meta"]["version"] == "design-read-3" and _drw["meta"]["wells_store"]
       f"  the read on disk keeps the water on test (design-read-3 over oil-wells-3): the Midland Basin's oil wells in "
       f"both age bands, each band from {_odw.MIN_WATER_WELLS} wells or more, its quartiles in order; tested {_tested} "
       f"of {_drw['n']:,}")
+
+
+# ---------------------------------------------------------------- the frac water the wells permitted near a parcel would take (2026-11-10)
+print("\nfrac water ahead: horizontal wells permitted near the parcel that no frac job has reached, at the play's median job")
+import gzip as _fwgz                                                       # noqa: E402
+import tempfile as _fwtf                                                   # noqa: E402
+import drillingpermits as _fwdp                                            # noqa: E402
+import fracfocus as _fwff                                                  # noqa: E402
+import oilwells as _fwow                                                   # noqa: E402
+import fracahead as _fwa                                                   # noqa: E402
+import sitelines as _fwsl                                                  # noqa: E402
+
+_fwd = _fwtf.mkdtemp()
+_FWMI = 0.0145                     # degrees of latitude a mile near 31.8 N
+_fwrows = [  # api, miles north of the parcel, type, horizontal, issued, spud, expired
+    (38900001, 2.0, "01", 1, 20260101, 0, 20280101), (38900001, 2.0, "01", 1, 20260301, 0, 20280301),   # one well, its latest
+    (38900002, 3.0, "01", 1, 20250601, 20250701, 20270601),     # fracked: a FracFocus job after the permit
+    (38900003, 4.0, "01", 1, 20250301, 20250401, 20270301),     # completed: the Full Wellbore file after the permit
+    (38900004, 8.0, "07", 1, 20260201, 20260301, 20280201),     # re-entered horizontally, spudded, 10 mi only
+    (38900005, 2.5, "14", 1, 20260101, 0, 20280101),            # a recompletion: not a new hole
+    (38900006, 2.5, "01", 0, 20260101, 0, 20280101),            # vertical
+    (38900007, 2.5, "01", 1, 20240101, 20240201, 20260101),     # issued before the 24 months
+    (38900008, 2.5, "01", 1, 20250101, 0, 20261001),            # expired by the file's date
+    (38900009, 4.5, "01", 1, 20250601, 20250701, 20270601),     # an older job only, before the permit: not reached
+    (38900010, 12.0, "01", 1, 20260101, 0, 20280101),           # beyond 10 mi
+    (12100001, None, "01", 1, 20260101, 0, 20280101)]           # a mile from a place outside the named plays
+_fwrows += [(38900100 + i, -50.0, "01", 1, 20230101, 20230201, 20250101) for i in range(60)]   # the play's own jobs' wells
+_fwrows += [(38900160, -50.0, "01", 0, 20230101, 20230201, 20250101)]                          # a vertical with a job
+_fwrows += [(38900161 + i, -50.0, "01", 1, 20230101, 20230201, 20250101) for i in range(4)]    # horizontals whose jobs are not counted
+_fwlat = [(33.0 + 0.0145) if d is None else 31.8 + d * _FWMI for _a, d, *_r in _fwrows]
+_fwlon = [-97.0 if d is None else -103.5 for _a, d, *_r in _fwrows]
+with _fwgz.open(os.path.join(_fwd, "permits.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"as_of": "2026-11-07", "retrieved": "2026-11-08", "position_scale": 100000000,
+                        "window": {"from": "2016-11-07", "to": "2026-11-07"}},
+               "api": [r[0] for r in _fwrows], "permit": list(range(len(_fwrows))),
+               "lat": [round(v * 1e8) for v in _fwlat], "lon": [round(v * 1e8) for v in _fwlon],
+               "placed": [2] * len(_fwrows), "issued": [r[4] for r in _fwrows], "type": [r[2] for r in _fwrows],
+               "spud": [r[5] for r in _fwrows], "expired": [r[6] for r in _fwrows], "hd": [r[3] for r in _fwrows],
+               "td": [12000] * len(_fwrows)}, fh)
+_FWF = ["api10", "api14", "job_start", "job_end", "lat", "lon", "county", "water_gal", "nonwater_gal", "ff_version",
+        "off_county_mi", "copies", "volume_conflict", "place_conflict", "sources", "ff_lat", "ff_lon", "placed_by"]
+
+
+def _fwjob(api, end, gal, lat=31.0, lon=-104.0, conflict=0):
+    return [f"42{api:08d}", f"42{api:08d}0000", end, end, lat, lon, "Reeves", gal, None, "4", 0.0, 1, conflict, 0, None,
+            None, None, "own"]
+
+
+_fwjobs = ([_fwjob(38900100 + i, "2025-06-15", 20e6 if i < 30 else 22e6) for i in range(60)]
+           + [_fwjob(38900160, "2025-06-15", 99e6),                 # its permit is not horizontal
+              _fwjob(38900161, "2024-06-01", 99e6),                 # ended before the 24 months to FracFocus's file
+              _fwjob(38900162, "2025-06-15", 99e6, conflict=1),     # its copies disagree on the volume
+              _fwjob(38900163, "2025-06-15", 99e6, 31.9, -101.9),   # in the Midland Basin, not the Delaware
+              _fwjob(38900164, "2025-06-15", None),                 # states no volume
+              _fwjob(38900002, "2025-09-01", None, 31.8435, -103.5), _fwjob(38900009, "2024-01-01", 21e6, 31.865, -103.5)])
+with _fwgz.open(os.path.join(_fwd, "ff.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"as_of": "2026-10-29", "fields": _FWF}, "jobs": _fwjobs}, fh)
+os.makedirs(os.path.join(_fwd, "wells"))
+with _fwgz.open(os.path.join(_fwd, "wells", "389.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"county_code": "389", "wells": [{"api": "38900003", "compl": "2025-08-15"},
+                                              {"api": "38900009", "compl": "2014-05-01"}]}, fh)
+_fwsave = (_fwdp.PATH, _fwff.PATH, _fwow.DIR)
+_fwdp.PATH, _fwff.PATH, _fwow.DIR = (os.path.join(_fwd, "permits.json.gz"), os.path.join(_fwd, "ff.json.gz"),
+                                     os.path.join(_fwd, "wells"))
+for _m in (_fwdp, _fwff, _fwow, _fwa):
+    _m.reload()
+_fws = _fwa.ahead(31.8, -103.5)
+check(_fws and _fws["rings"][5.0] == {"permitted": 4, "fracked": 1, "completed": 1, "ahead": 2, "spudded": 1}
+      and _fws["rings"][10.0] == {"permitted": 5, "fracked": 1, "completed": 1, "ahead": 3, "spudded": 2}
+      and _fws["play"] == "Permian (Delaware)" and _fws["as_of"] == "2026-11-07" and _fws["ff_as_of"] == "2026-10-29",
+      f"  a horizontal well permitted in the 24 months, not expired, is reached by a FracFocus job ended since its permit "
+      f"or a completion filed since it; each API number once at its latest permit; a re-entry counts, a recompletion, a "
+      f"vertical, an older or expired permit and one beyond 10 mi do not, nor does a job before the permit: {_fws and _fws['rings']}")
+_fwj = _fwa.play_jobs("Permian (Delaware)")
+check(_fwj and _fwj["n"] == 60 and _fwj["median"] == 21e6 and _fwj["p25"] == 20e6 and _fwj["p75"] == 22e6
+      and _fwj["from"] == "2024-10-29" and _fwj["to"] == "2026-10-29" and _fwa.play_jobs("other") is None
+      and _fwa.play_jobs("Permian (Midland)") is None,
+      f"  the play's median job: its horizontal jobs disclosed with a volume that ended in the 24 months to FracFocus's "
+      f"file, where each lies (not a vertical's, an older one, one whose copies disagree, one with no volume, one in "
+      f"another play), from {_fwa.MIN_PLAY_JOBS} jobs or more: {_fwj}")
+_fwc = _fwa.clause(31.8, -103.5) or ""
+check("within 5 mi, 2 of the 4 permitted, 1 of them spudded; within 10 mi, 3 of the 5 permitted, 2 of them spudded" in _fwc
+      and "at the Permian (Delaware) play's median job of 21.0 million gallons of base water (the 60 horizontal jobs" in _fwc
+      and "the middle half 20.0 to 22.0 million), roughly 130 acre-feet within 5 mi and 190 within 10 mi if each is drilled "
+          "and fracked" in _fwc
+      and "Drilling Permit Master of 2026-11-07" in _fwc and "(its file of 2026-10-29)" in _fwc
+      and _fwc.endswith("an estimate from a median job, not a plan, a forecast of drilling or water bought; a permit may "
+                        "expire undrilled"),
+      f"  the line: the wells not reached in each ring, how many spudded, and what they would take at the play's median "
+      f"job, in acre-feet rounded as an estimate: {_fwc}")
+_fwo = _fwa.clause(33.0, -97.0) or ""
+check("within 5 mi, 1 of the 1 permitted, none of them spudded" in _fwo
+      and "the parcel lies outside the plays the design read names, so no median job is said and no water estimated" in _fwo
+      and "acre-feet" not in _fwo and _fwa.clause(29.0, -95.0) is None and _fwa.clause(None, None) is None
+      and _fwa._ring(5.0, {"permitted": 3, "fracked": 2, "completed": 1, "ahead": 0, "spudded": 0})
+      == "within 5 mi, every one of the 3 permitted reached",
+      f"  outside the named plays no water is estimated; no permit within 10 mi, no line; every well reached is said so: {_fwo}")
+check(_fwsl.LINES["frac_water_ahead"]({"location.lat": 31.8, "location.lon": -103.5}) == _fwa.clause(31.8, -103.5)
+      and _fwsl.LINES["frac_water_ahead"]({}) is None,
+      "  the site line is the module's clause, silent without a point")
+_fwdp.PATH, _fwff.PATH, _fwow.DIR = _fwsave
+for _m in (_fwdp, _fwff, _fwow, _fwa):
+    _m.reload()
+if os.path.exists(_fwdp.PATH) and os.path.exists(_fwff.PATH):
+    _fwmb = _fwa.play_jobs("Permian (Midland)")
+    check(_fwmb and _fwmb["n"] >= 1000 and 5e6 < _fwmb["median"] < 60e6,
+          f"  the stores on disk give the Midland Basin's median horizontal job: {_fwmb}")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

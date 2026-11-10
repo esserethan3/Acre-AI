@@ -37,7 +37,7 @@ FIXTURE = os.path.join(HERE, "golden", "oilfield_parcels.json")
 KEYS = ("oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality", "brackish_band", "disposal_wells", "seismicity",
         "oil_gas_wellbores", "usable_water_bound", "produced_water_chemistry", "produced_water_permits",
         "seismic_response_area", "swd_screen", "daily_injection", "frac_activity", "orphan_wells",
-        "commercial_waste_sites", "desal_plant", "drilling_permits", "produced_water_tests",
+        "commercial_waste_sites", "desal_plant", "drilling_permits", "frac_water_ahead", "produced_water_tests",
         "oilfield_violations", "oil_wells", "offset_design", "h8_spills", "salinity_trend", "unit_water",
         "ul_water", "ul_surface", "state_lease_bids", "state_easement_rates", "shaking")                           # round 6, step 55
 

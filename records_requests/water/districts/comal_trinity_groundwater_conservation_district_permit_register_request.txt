@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Bexar, Comal, Guadalupe, Hays
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Comal
 Website on record: https://www.comaltrinitygcd.com/
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.comaltrinitygcd.com/, https://www.comaltrinitygcd.com/reporting-and-fees, https://www.comaltrinitygcd.com/news
 Already held, NOT asked for: well locations (TCEQ's Submitted Drillers Report layers, which the District's map shows)

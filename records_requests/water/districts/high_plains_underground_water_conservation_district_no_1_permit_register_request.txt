@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Armstrong, Bailey, Borden, Briscoe, Castro, Cochran, Crosby, Dawson, Deaf Smith, Floyd, Garza, Hale, Hockley, Lamb, Lubbock, Lynn, Oldham, Parmer, Potter, Randall, Swisher, Terry
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Armstrong, Bailey, Castro, Cochran, Crosby, Deaf Smith, Floyd, Hale, Hockley, Lamb, Lubbock, Lynn, Parmer, Potter, Randall, Swisher
 Website on record: http://www.hpwd.org/
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.hpwd.org/, https://www.hpwd.org/well-permitting, https://www.hpwd.org/is-there-enough-water-for-my-home, https://www.hpwd.org/resources-for-water-well-owners
 Already held, NOT asked for: the District's well register as its public map draws it (102,677 rows: permit type and status, use, aquifer, depths; no volume), its observation-well water levels with the 1976-to-date history table behind its map, and its 2026 aquifer atlas, all from its own ArcGIS server

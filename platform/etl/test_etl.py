@@ -26227,8 +26227,10 @@ check(not _ceilings_in_clauses, f"  no ceiling is ever printed as a rate {_ceili
 _cov = json.load(open(os.path.join(_REPO, "data", "water", "county_coverage.json"), encoding="utf-8"))["counties"]
 _pub = sum(1 for v in _cov.values() if v.get("district_fee_schedule_published"))
 _rate = sum(1 for v in _cov.values() if v.get("district_fee_rate_in_schedule"))
-check(_pub == 85 and _rate == 41,
-      f"  85 counties under a district publishing a schedule, 41 where it states a rate ({_pub}, {_rate})")
+# 2026-11-10: 40 and 19 since a district's counties are gcd_counties.json's verdict (0.5% of its area or 5 km2), where
+# the schedule store's copies had carried the directory's tenth-of-a-square-mile floor (85 and 41).
+check(_pub == 40 and _rate == 19,
+      f"  40 counties under a district publishing a schedule, 19 where it states a rate ({_pub}, {_rate})")
 check(_rate <= _pub, "  and the second column is a subset of the first, as its wording says")
 
 # What a downloaded file IS, is decided by its own magic bytes.
@@ -26256,12 +26258,13 @@ check(all(not d.get("rates") for _, d in _scans),
 check(all(_dfe.clause(n) == "" for n, _ in _scans),
       "  no district whose only evidence is an OCR'd scan gets a rate clause")
 _ocr_col = sum(1 for v in _cov.values() if v.get("district_fee_schedule_seen_by_ocr"))
-check(_ocr_col == 22, f"  the matrix counts them in their own column ({_ocr_col})")
-# THE TWO COLUMNS ARE NOT DISJOINT BY COUNTY, and expecting them to be was
-# wrong about Texas rather than about the data: six counties -- Austin,
-# Colorado, DeWitt, Goliad, Matagorda and Victoria -- sit under two districts,
-# one whose schedule was read and one whose scan was OCR'd. What must hold is
-# that no DISTRICT is counted under both, which is where the distinction lives.
+# 2026-11-10: 8 since a district's counties are gcd_counties.json's verdict (22 under the directory's old floor).
+check(_ocr_col == 8, f"  the matrix counts them in their own column ({_ocr_col})")
+# What must hold is that no DISTRICT is counted under both, which is where the distinction lives. By county the
+# columns were taken to overlap at six counties -- Austin, Colorado, DeWitt, Goliad, Matagorda and Victoria -- each
+# thought to sit under two districts, one whose schedule was read and one whose scan was OCR'd. They did not: the
+# second district reached each by a boundary sliver under the directory's old floor of a tenth of a square mile. By
+# gcd_counties.json's rule (0.5% of the district's area or 5 km2, since 2026-11-10) no county carries both.
 check(not [n for n, v in _fsd.items()
            if v["finding"] == "SCHEDULE_STATES_RATES"
            and any(d.get("finding") == "SCHEDULE_SCAN_READ_BY_OCR" for d in v["documents"])
@@ -26269,8 +26272,8 @@ check(not [n for n, v in _fsd.items()
       "  and no district is counted under both, which is where the distinction lives")
 _both = sorted(c for c, v in _cov.items() if v.get("district_fee_schedule_seen_by_ocr")
                and v.get("district_fee_rate_in_schedule"))
-check(_both == ["Austin", "Colorado", "DeWitt", "Goliad", "Matagorda", "Victoria"],
-      f"  six counties carry both because two districts reach them: {_both}")
+check(_both == [],
+      f"  and no county carries both, the six that did reached by a second district only along its edge: {_both}")
 # The qualifier that follows a figure is recorded, and is not the verdict.
 _cal = [d for n, d in _scans if n.startswith("Calhoun")][0]
 _exc = [x for x in _cal["rates_seen_in_the_ocr_text"] if "in excess of" in x["penalty_words_after_the_figure"]]
@@ -26320,18 +26323,17 @@ check(all("rule number read by a person" in
       "  nothing found in OCR text may reach district_rules.yaml")
 
 # The matrix counts it apart and does not add it to the held column. Both columns take a district's counties from the
-# district directory, whose lists follow the district layer: a county counts once the district's polygon covers a
-# tenth of a square mile of it. The boundary refresh of 2026-11-06 (TCEQ's layer in place of TWDB's 2019 file) moved 94
-# of those touches along shared edges, none more than 1.4 km², so these were 30 and 217 with Real among the OCR-only
-# counties, and are 29 and 213 without it: Headwaters GCD, whose plan's text was read, now reaches Real by a sliver just
-# over that floor. No plan changed. So the counts are held to the directory and the two plan stores, not pinned.
+# district directory, which since 2026-11-10 takes gcd_counties.json's verdict: a county counts where the overlap is at
+# least 0.5% of the district's area or 5 km2. Under the directory's old floor (a tenth of a square mile, which an edge
+# digitised twice clears easily) these were 29 and 213; they are 10 and 168. No plan changed. So the counts are held to
+# the directory and the two plan stores, not pinned.
 _dirc = {d["name"]: set((d.get("overlay") or {}).get("counties") or [])
          for d in json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8"))["districts"]}
 _want_ocr = set().union(set(), *(_dirc.get(n, set()) for n, r in _od.items() if r.get("read_by_ocr")))
 _want_held = set().union(set(), *(_dirc.get(n, set()) for n, r in (_mp.get("districts") or {}).items() if r.get("read")))
 _ocr_set = {c for c, v in _cov.items() if v.get("district_mgmt_plan_read_by_ocr")}
 _held_set = {c for c, v in _cov.items() if v.get("district_mgmt_plan_held")}
-check(_ocr_set == _want_ocr and _held_set == _want_held and len(_ocr_set) >= 25 and len(_held_set) >= 200,
+check(_ocr_set == _want_ocr and _held_set == _want_held and len(_ocr_set) >= 8 and len(_held_set) >= 150,
       f"  {len(_ocr_set)} counties reached by an OCR'd plan, {len(_held_set)} by a plan whose text layer was read, each "
       f"exactly the counties the directory gives those districts ({len(_want_ocr)}, {len(_want_held)})")
 _only = sorted(_ocr_set - _held_set)
@@ -34034,6 +34036,52 @@ check(_g7s["page"] in _g7.PAGES and isinstance(_g7s.get("also_linked"), list)
       and all(a["fiscal_year"] < _g7s["fiscal_year"] and a["page"] in _g7.PAGES for a in _g7s["also_linked"]),
       f"  the store's form is from one of the two pages and every other form linked is of an earlier year: FY "
       f"{_g7s['fiscal_year']} from {_g7s['page']}, also {[(a['fiscal_year'], a['page']) for a in _g7s.get('also_linked', [])]}")
+release_stores()
+# ---------------------------------------------------------------- a district's counties, one rule (2026-11-10)
+print("\ndistrict counties: the directory takes gcd_counties.json's verdict, and every store's copy is the directory's")
+import contextlib, io                                                       # noqa: E402
+import build_gcd_directory as _g240                                         # noqa: E402
+import build_gcd_counties as _gc240                                         # noqa: E402
+import restamp_district_counties as _rs240                                  # noqa: E402
+
+_d240 = json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8"))
+_v240 = json.load(open(os.path.join(_REPO, "data", "water", "gcd_counties.json"), encoding="utf-8"))["districts"]
+_bad240 = [d["name"] for d in _d240["districts"] if d.get("overlay")
+           and (d["overlay"].get("counties") != sorted(_v240[_gc240.norm(d["overlay"]["legal_name"])].get("counties") or [])
+                or d["overlay"].get("boundary_slivers")
+                != sorted(_v240[_gc240.norm(d["overlay"]["legal_name"])].get("slivers_rejected") or []))]
+_by240 = {d["name"]: (d.get("overlay") or {}) for d in _d240["districts"]}
+check(not _bad240 and _by240["Santa Rita Underground Water Conservation District"]["counties"] == ["Reagan"]
+      and _by240["Upper Trinity Groundwater Conservation District"]["counties"] == ["Hood", "Montague", "Parker", "Wise"]
+      and "Sterling" in _by240["Santa Rita Underground Water Conservation District"]["boundary_slivers"]
+      and "0.5%" in _d240["meta"]["counties_note"],
+      f"  every authority's counties are gcd_counties' verdict (0.5% of its area or 5 km2), the touches under it its "
+      f"slivers: Santa Rita in Reagan alone, Upper Trinity in its four counties; differing: {_bad240[:3]}")
+
+# Every store that keeps a district's counties keeps the directory's: the restamp's own check finds nothing to change.
+_ck240 = io.StringIO()
+with contextlib.redirect_stdout(_ck240):
+    _rc240 = _rs240.main(["--check"])
+check(_rc240 == 0 and _ck240.getvalue().count(" 0 district(s) restamped") == len(_rs240.STORES),
+      f"  the {len(_rs240.STORES)} district stores carry each district's counties as the directory gives them: "
+      f"{_ck240.getvalue().strip().splitlines()[-1][:110]}")
+
+# The recount refuses when gcd_counties.json has no verdict for an authority on the overlay, and writes nothing.
+with tempfile.TemporaryDirectory() as _t240:
+    _p240, _gp240 = os.path.join(_t240, "dir.json"), os.path.join(_t240, "gc.json")
+    json.dump(_d240, open(_p240, "w", encoding="utf-8"))
+    _v2 = dict(_v240)
+    _v2.pop(_gc240.norm("SANTA RITA UNDERGROUND WATER CONSERVATION DISTRICT"), None)
+    json.dump({"meta": {}, "districts": _v2}, open(_gp240, "w", encoding="utf-8"))
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            _g240.recount(_p240, _gp240)
+        _ref240 = False
+    except SystemExit:
+        _ref240 = True
+    _same240 = json.load(open(_p240, encoding="utf-8")) == _d240
+check(_ref240 and _same240,
+      "  a recount against a gcd_counties.json lacking an authority on the overlay refuses and leaves the directory as it was")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

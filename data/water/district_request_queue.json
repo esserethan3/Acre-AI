@@ -38,9 +38,7 @@
    "website": "http://www.bcragd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bandera",
-    "Kerr",
-    "Uvalde"
+    "Bandera"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -65,10 +63,7 @@
    "website": "https://www.beegcd.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bee",
-    "Goliad",
-    "Live Oak",
-    "Refugio"
+    "Bee"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -93,12 +88,7 @@
    "website": "https://bpgcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Blanco",
-    "Burnet",
-    "Gillespie",
-    "Hays",
-    "Kendall",
-    "Llano"
+    "Blanco"
    ],
    "already_held": "nothing: the well database's data route redirects to a login and was not entered",
    "ask": "an export of the well and permit database the public viewer draws from (the fields the viewer shows), the permit register and reported production",
@@ -123,11 +113,7 @@
    "website": "http://www.westtexasgroundwater.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Brewster",
-    "Jeff Davis",
-    "Pecos",
-    "Presidio",
-    "Terrell"
+    "Brewster"
    ],
    "already_held": "the District's well register (1,182 wells) from the public well layer it publishes through its dashboard vendor (the service's own 'Wells for Search public' layer (7), the District's public variant of its register (1,182 of 1,185 rows; the three it holds back are not on it))",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
@@ -153,11 +139,9 @@
    "read_on": "2026-09-22",
    "counties_by_boundary": [
     "Brooks",
-    "Duval",
     "Hidalgo",
     "Jim Hogg",
-    "Jim Wells",
-    "Nueces"
+    "Jim Wells"
    ],
    "already_held": "the District's well register (3,701 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (BrushCountryGCD_Wells_Prod_Public), loaded by brushcountrygcd.halff.com/Map/Public)",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
@@ -182,9 +166,7 @@
    "website": "https://www.centraltexasgcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Burnet",
-    "Lampasas",
-    "Llano"
+    "Burnet"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -209,11 +191,7 @@
    "website": "",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Fisher",
-    "Jones",
-    "Kent",
-    "Nolan",
-    "Scurry"
+    "Fisher"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -238,11 +216,7 @@
    "website": "",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Coke",
-    "Nolan",
-    "Runnels",
-    "Sterling",
-    "Tom Green"
+    "Coke"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -267,10 +241,7 @@
    "website": "http://www.ccgcd.net/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Austin",
-    "Colorado",
-    "Lavaca",
-    "Wharton"
+    "Colorado"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -295,10 +266,7 @@
    "website": "https://www.comaltrinitygcd.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bexar",
-    "Comal",
-    "Guadalupe",
-    "Hays"
+    "Comal"
    ],
    "already_held": "well locations (TCEQ's Submitted Drillers Report layers, which the District's map shows)",
    "ask": "the permit register and reported production, which the map does not carry",
@@ -323,12 +291,7 @@
    "website": "",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Crockett",
-    "Pecos",
-    "Schleicher",
-    "Sutton",
-    "Terrell",
-    "Val Verde"
+    "Crockett"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -379,9 +342,7 @@
    "website": "http://www.duvalgcd.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Duval",
-    "Jim Wells",
-    "Webb"
+    "Duval"
    ],
    "already_held": "the District's well register (965 wells) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page duvalgcd.halff.com/Map/Public, which the District's website links)",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
@@ -406,12 +367,7 @@
    "website": "https://fbsubsidence.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Austin",
-    "Brazoria",
-    "Fort Bend",
-    "Harris",
-    "Waller",
-    "Wharton"
+    "Fort Bend"
    ],
    "already_held": "the District's well register — 2,774 wells with intended use, status, year drilled, depth and screen — from the public feature service behind its Well Radius Report (data last edited 2025-08-07), and the regulatory-area groundwater totals its Annual Groundwater Report states, from the District's public service",
    "ask": "permitted groundwater volume by regulatory area and calendar year for the most recent five years, at whatever level the District already summarises it, and the Annual Groundwater Report as a document (the District's website answers HTTP 406 to this project's fetcher)",
@@ -436,11 +392,7 @@
    "website": "https://www.garzacounty.net/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Crosby",
-    "Garza",
-    "Kent",
-    "Lynn",
-    "Scurry"
+    "Garza"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -466,16 +418,11 @@
    "read_on": "2026-09-22",
    "counties_by_boundary": [
     "Childress",
-    "Collingsworth",
     "Cottle",
     "Foard",
-    "Hall",
     "Hardeman",
     "King",
-    "Knox",
-    "Motley",
-    "Stonewall",
-    "Wilbarger"
+    "Motley"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -501,8 +448,7 @@
    "read_on": "2026-09-22",
    "counties_by_boundary": [
     "Glasscock",
-    "Reagan",
-    "Sterling"
+    "Reagan"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -527,11 +473,7 @@
    "website": "http://www.goliadcogcd.org",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bee",
-    "DeWitt",
-    "Goliad",
-    "Refugio",
-    "Victoria"
+    "Goliad"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -557,9 +499,7 @@
    "read_on": "2026-09-22",
    "counties_by_boundary": [
     "Caldwell",
-    "Gonzales",
-    "Guadalupe",
-    "Karnes"
+    "Gonzales"
    ],
    "already_held": "the District's well register (5,960 wells, 4 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page gcuwcd.halff.com/Map/Public (its 'Wells For Search' layer, 5,964 rows), which the District's own website (gcuwcd.org) links — the link was found on a re-probe on 2026-09-22; the service's 'Wells with Water Levels' (16,438) and 'Wells with Water Quality' (3,590) layers carry positions and ids only, no readings, and are not read)",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
@@ -584,8 +524,6 @@
    "website": "http://gcgcd.org",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bexar",
-    "Caldwell",
     "Guadalupe"
    ],
    "already_held": "",
@@ -611,13 +549,8 @@
    "website": "https://hgsubsidence.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Brazoria",
-    "Chambers",
     "Galveston",
-    "Harris",
-    "Liberty",
-    "Montgomery",
-    "Waller"
+    "Harris"
    ],
    "already_held": "the District's well register — 15,206 wells with intended use, status, year drilled, depth and screen — from the public feature service behind its Well Radius Report (data last edited 2026-04-24), and the regulatory-area groundwater totals its Annual Groundwater Report states, from the District's public service",
    "ask": "permitted groundwater volume by regulatory area and calendar year for the most recent five years, at whatever level the District already summarises it, and the Annual Groundwater Report as a document (the District's website answers HTTP 406 to this project's fetcher)",
@@ -667,9 +600,7 @@
    "website": "http://www.hemphilluwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Hemphill",
-    "Lipscomb",
-    "Wheeler"
+    "Hemphill"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -695,9 +626,7 @@
    "read_on": "2026-09-22",
    "counties_by_boundary": [
     "Concho",
-    "Gillespie",
     "Kimble",
-    "Llano",
     "Mason",
     "McCulloch",
     "Menard",
@@ -728,26 +657,20 @@
    "counties_by_boundary": [
     "Armstrong",
     "Bailey",
-    "Borden",
-    "Briscoe",
     "Castro",
     "Cochran",
     "Crosby",
-    "Dawson",
     "Deaf Smith",
     "Floyd",
-    "Garza",
     "Hale",
     "Hockley",
     "Lamb",
     "Lubbock",
     "Lynn",
-    "Oldham",
     "Parmer",
     "Potter",
     "Randall",
-    "Swisher",
-    "Terry"
+    "Swisher"
    ],
    "already_held": "the District's well register as its public map draws it (102,677 rows: permit type and status, use, aquifer, depths; no volume), its observation-well water levels with the 1976-to-date history table behind its map, and its 2026 aquifer atlas, all from its own ArcGIS server",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected",
@@ -772,11 +695,7 @@
    "website": "https://www.hcuwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Gillespie",
-    "Kendall",
-    "Kimble",
-    "Llano",
-    "Mason"
+    "Gillespie"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -826,10 +745,7 @@
    "website": "",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Culberson",
-    "Jeff Davis",
-    "Pecos",
-    "Presidio"
+    "Jeff Davis"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -885,13 +801,8 @@
    "website": "http://lipan-kickapoo.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Coke",
-    "Coleman",
     "Concho",
-    "McCulloch",
-    "Menard",
     "Runnels",
-    "Schleicher",
     "Tom Green"
    ],
    "already_held": "",
@@ -917,10 +828,7 @@
    "website": "http://louwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Atascosa",
-    "Bee",
-    "Live Oak",
-    "McMullen"
+    "Live Oak"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -945,10 +853,7 @@
    "website": "https://www.lonestargcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Grimes",
-    "Harris",
-    "Montgomery",
-    "San Jacinto"
+    "Montgomery"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -973,12 +878,7 @@
    "website": "http://www.lonewolfgwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Coke",
-    "Howard",
-    "Mitchell",
-    "Nolan",
-    "Scurry",
-    "Sterling"
+    "Mitchell"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1004,11 +904,7 @@
    "read_on": "2026-09-22",
    "counties_by_boundary": [
     "Bastrop",
-    "Burleson",
-    "Caldwell",
-    "Fayette",
-    "Lee",
-    "Williamson"
+    "Lee"
    ],
    "already_held": "the District's well register (5,239 wells, 13 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page lostpinesgcd.halff.com/Map/Public, which the District's website links)",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
@@ -1033,12 +929,8 @@
    "website": "https://www.waterwells.info/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Angelina",
-    "Liberty",
     "Polk",
-    "San Jacinto",
-    "Tyler",
-    "Walker"
+    "San Jacinto"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1090,10 +982,8 @@
    "website": "https://medinagwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bandera",
     "Frio",
-    "Medina",
-    "Uvalde"
+    "Medina"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1118,7 +1008,6 @@
    "website": "",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Concho",
     "Menard"
    ],
    "already_held": "",
@@ -1144,10 +1033,7 @@
    "website": "https://www.mesauwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Borden",
-    "Dawson",
-    "Gaines",
-    "Lynn"
+    "Dawson"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1175,11 +1061,7 @@
     "Briscoe",
     "Childress",
     "Collingsworth",
-    "Cottle",
-    "Donley",
-    "Hall",
-    "Motley",
-    "Wheeler"
+    "Hall"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1204,19 +1086,11 @@
    "website": "https://www.middletrinitygcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bell",
     "Bosque",
     "Comanche",
     "Coryell",
     "Eastland",
-    "Erath",
-    "Hamilton",
-    "Hill",
-    "Hood",
-    "Lampasas",
-    "McLennan",
-    "Mills",
-    "Somervell"
+    "Erath"
    ],
    "already_held": "the District's well register (31,226 wells, 7 confidential rows counted) from the public well layer its own map page loads on its dashboard vendor's server, and aquifer reference layers",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected",
@@ -1243,15 +1117,7 @@
    "counties_by_boundary": [
     "Anderson",
     "Cherokee",
-    "Freestone",
-    "Henderson",
-    "Houston",
-    "Kaufman",
-    "Nacogdoches",
-    "Navarro",
-    "Rusk",
-    "Smith",
-    "Van Zandt"
+    "Henderson"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1278,9 +1144,7 @@
    "counties_by_boundary": [
     "Collin",
     "Cooke",
-    "Dallas",
     "Denton",
-    "Grayson",
     "Tarrant"
    ],
    "already_held": "",
@@ -1306,9 +1170,7 @@
    "website": "https://www.pvgcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "DeWitt",
-    "Gonzales",
-    "Victoria"
+    "DeWitt"
    ],
    "already_held": "the District's well register (4,560 wells, 17 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page pvgcd.halff.com/Map/Public; the 'All Wells' layer's codes are decoded by the service's own 'Wells by …' and 'For Search' layers)",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
@@ -1334,13 +1196,7 @@
    "read_on": "2026-09-22",
    "counties_by_boundary": [
     "Angelina",
-    "Cherokee",
-    "Jasper",
-    "Nacogdoches",
-    "Rusk",
-    "San Augustine",
-    "Shelby",
-    "Trinity"
+    "Nacogdoches"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1365,8 +1221,6 @@
    "website": "http://plateauuwcsd.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Crockett",
-    "Menard",
     "Schleicher"
    ],
    "already_held": "",
@@ -1418,8 +1272,6 @@
    "website": "https://pcuwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Brewster",
-    "Jeff Davis",
     "Presidio"
    ],
    "already_held": "",
@@ -1445,14 +1297,9 @@
    "website": "http://www.recrd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bandera",
     "Edwards",
-    "Kimble",
     "Kinney",
-    "Real",
-    "Sutton",
-    "Uvalde",
-    "Val Verde"
+    "Real"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1477,11 +1324,8 @@
    "website": "http://redrivergcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Cooke",
     "Fannin",
-    "Grayson",
-    "Hunt",
-    "Lamar"
+    "Grayson"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1532,11 +1376,8 @@
    "read_on": "2026-09-22",
    "counties_by_boundary": [
     "Baylor",
-    "Foard",
     "Haskell",
-    "Knox",
-    "Stonewall",
-    "Wilbarger"
+    "Knox"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1561,10 +1402,7 @@
    "website": "http://www.rcgcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Gregg",
-    "Panola",
-    "Rusk",
-    "Smith"
+    "Rusk"
    ],
    "already_held": "the District's well register (5,699 wells) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page rcgcd.halff.com/Map/Public (the page also loads a 'Well Owners' service, which is not read))",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
@@ -1589,9 +1427,6 @@
    "website": "http://www.spcgcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bee",
-    "Nueces",
-    "Refugio",
     "San Patricio"
    ],
    "already_held": "",
@@ -1617,10 +1452,7 @@
    "website": "http://www.santaritauwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Crockett",
-    "Irion",
-    "Reagan",
-    "Sterling"
+    "Reagan"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1645,10 +1477,7 @@
    "website": "https://www.saratogauwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Coryell",
-    "Lampasas",
-    "Mills",
-    "San Saba"
+    "Lampasas"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",
@@ -1673,9 +1502,7 @@
    "website": "http://www.spuwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Gaines",
     "Hockley",
-    "Lynn",
     "Terry"
    ],
    "already_held": "the District's 139-well water-level series 2014–2025 from its published item",
@@ -1701,11 +1528,6 @@
    "website": "https://southerntrinitygcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Bosque",
-    "Coryell",
-    "Falls",
-    "Hill",
-    "Limestone",
     "McLennan"
    ],
    "already_held": "",
@@ -1756,7 +1578,6 @@
    "website": "",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Hidalgo",
     "Starr"
    ],
    "already_held": "the District's well register (1,649 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (StarrCountyGCD_Wells_Prod_Public); no public map page of the District's was found (the District lists no website))",
@@ -1782,8 +1603,6 @@
    "website": "http://www.co.terrell.tx.us/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Crockett",
-    "Pecos",
     "Terrell"
    ],
    "already_held": "",
@@ -1809,18 +1628,9 @@
    "website": "https://uppertrinitygcd.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Clay",
-    "Cooke",
-    "Denton",
-    "Erath",
     "Hood",
-    "Jack",
-    "Johnson",
     "Montague",
-    "Palo Pinto",
     "Parker",
-    "Somervell",
-    "Tarrant",
     "Wise"
    ],
    "already_held": "",
@@ -1846,7 +1656,6 @@
    "website": "http://www.uvaldecountyuwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Medina",
     "Uvalde",
     "Zavala"
    ],
@@ -1873,9 +1682,7 @@
    "website": "http://www.westexgcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Fisher",
-    "Nolan",
-    "Taylor"
+    "Nolan"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",

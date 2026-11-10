@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Culberson, Hudspeth
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Culberson, Hudspeth
 Website on record: http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict, https://www.co.culberson.tx.us/page/Treasurer.Reports, https://www.co.culberson.tx.us/page/Investment.Reports
 Already held, NOT asked for: the District's well register (945 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (CulbersonCounty/Wells_PROD_Public); no public map page of the District's was found)

@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NEEDS_HUMAN_LOOK_FIRST — the site did not answer this crawler (ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Atascosa, La Salle, McMullen
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Atascosa, La Salle, McMullen
 Website on record: https://www.mcmullengcd.org/
 Locator finding: SITE_UNREACHABLE (read 2026-09-22); pages read: none
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit

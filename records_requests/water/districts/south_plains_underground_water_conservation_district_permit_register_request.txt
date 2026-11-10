@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Gaines, Hockley, Lynn, Terry
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Hockley, Terry
 Website on record: http://www.spuwcd.org/
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://spuwcd.org/, https://spuwcd.org/water-level-recorders/
 Already held, NOT asked for: the District's 139-well water-level series 2014–2025 from its published item

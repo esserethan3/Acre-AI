@@ -361,12 +361,12 @@ datasets:
   gauges_trend_detectable:       {state: MEASURE, why: "15 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 239 as a gap would recast a null result as missing data"}
   soil_units_with_water_table:   {state: MEASURE, why: "214 counties hold a map unit with a seasonal water table inside the described profile; in the others SSURGO records none, which is a soil fact"}
   soil_units_water_table_60cm:   {state: MEASURE, why: "184 counties hold one within 60 cm of the surface"}
-  district_fee_finding:          {state: MEASURE, why: "206 counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
+  district_fee_finding:          {state: MEASURE, why: "144 counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
 
   district_frac_water_answered:
     state: MEASURE
     why: >
-      17 of the 49 districts read for oilfield water answer frac water in their own words, reaching 80 counties: Reeves
+      17 of the 49 districts read for oilfield water answer frac water in their own words, reaching 36 counties: Reeves
       County puts fracturing inside the rig-supply exemption (Rule 15.A.2.b); Starr (Rule 3.2(E)(4)), Goliad County
       (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
       (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
@@ -389,7 +389,7 @@ datasets:
     gap: parsing
     why: >
       49 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 173 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
+      reaching 112 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
       County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen,
       McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr;
       ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
@@ -1390,9 +1390,9 @@ datasets:
       rasterised a page at a time at 300 dpi and read by tesseract 5.3.4 — 1,062 pages, 1.75 million
       characters, between 1,375 and 1,885 characters a page against the 100 this project calls read. Two
       of the eight were located by CONTENT HASH under filenames that do not match the fetcher's
-      convention, and only the sha256 shows they are the right bytes. The 30 counties here are the ones
-      those eight districts reach, and SIX of them — Edwards, Fisher, Jones, Real, Starr and Taylor — had
-      no searchable plan from any district before this.
+      convention, and only the sha256 shows they are the right bytes. The 10 counties here are the ones
+      those eight districts reach, and EIGHT of them — Coke, Edwards, Fisher, Matagorda, Nolan, Real, Starr
+      and Wharton — had no searchable plan from any district before this.
     note: >
       This is not a coverage deficiency and it is not the same evidence as a plan whose own text layer was
       read. Tesseract misreads characters: in these very plans it turned "Fax:" into "Pax:", rendered one
@@ -1407,7 +1407,7 @@ datasets:
       A MANAGEMENT PLAN IS NOT A RULES DOCUMENT, and this column measures the uncommon case where one
       happens to carry the rules anyway. Of the 101 authorities, 98 have a plan listed, all 98 were fetched
       and 90 were read; SEVEN of those 90 carry the district's own adopted rules as an attachment, and
-      those seven reach the 38 counties here. The other 83 publish their rules separately, which is
+      those seven reach the 12 counties here. The other 83 publish their rules separately, which is
       ordinary practice rather than an omission — the store says as much in its own note.
     note: >
       The earlier entry filed this as an acquisition gap whose next action was "continue the per-district
@@ -1425,7 +1425,7 @@ datasets:
       Trinity Valleys, Rusk County). THIRTY-NINE provide for a fee and name no figure, because the board
       sets the rate by a separately adopted schedule or order; SEVEN state only a ceiling; THIRTEEN do not
       address a fee; four carry a figure under wording that classifies as neither and is left unread. The
-      20 counties here are those reached by a district whose RULES state a charge on production. Reading
+      6 counties here are those reached by a district whose RULES state a charge on production. Reading
       more rulebooks cannot raise it, and that is a finding about how districts write rules rather than a
       deficiency: the rate lives in another document, and district_fee_rate_in_schedule is where it was
       read.
@@ -1437,25 +1437,26 @@ datasets:
     why: >
       THIS IS THE OTHER BRANCH, NOT A SHORTFALL, and the earlier entry read it as one. The column is
       defined as "of those, whose stated rate is on EXPORTED water INSTEAD", and the two sets are disjoint:
-      of the counties whose district's rules were read, 20 are reached by a district charging on production
-      or withdrawal and 13 by a district charging on export or transport, and the intersection is EMPTY. At
+      of the counties whose district's rules were read, 6 are reached by a district charging on production
+      or withdrawal and 7 by a district charging on export or transport, and the intersection is EMPTY. At
       district level that is 10 charging on production, 5 on export, 4 where both kinds of language appear,
       and 52 with no figure to charge on at all. A district charging on export instead of production has
       not failed to publish something — it has made a different choice, and one that matters more to a
       project intending to move water off the land than a production rate would.
     note: >
-      Counting 13 as a deficiency against 254 would imply 241 districts are withholding an export rate. The
-      right reading is that 13 counties sit under a district whose fee attaches to taking water OUT.
+      Counting 7 as a deficiency against 254 would imply the districts of 247 counties are withholding an
+      export rate. The right reading is that 7 counties sit under a district whose fee attaches to taking
+      water OUT.
 
   # ---- the fee is in the schedule, not the rulebook ------------------------
   district_fee_schedule_published:
     state: MEASURE
     gap: source_absence
     why: >
-      85 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
+      40 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
       site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by
-      read_district_fee_docs.py — 41 documents across 25 districts. Counting 85 as a deficiency against 254
-      would imply the other 169 counties are missing something: 48 of them have no groundwater district at
+      read_district_fee_docs.py — 41 documents across 25 districts. Counting 40 as a deficiency against 254
+      would imply the other 214 counties are missing something: 75 of them have no groundwater district at
       all and therefore no district fee, and the rest sit under a district that publishes no such document,
       which is the district's choice and not a gap in this work. Records requests are prepared for those 42
       districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.
@@ -1485,7 +1486,7 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      41 counties are reached by a district whose published schedule states a rate priced by VOLUME of
+      19 counties are reached by a district whose published schedule states a rate priced by VOLUME of
       water — 11 districts and 54 such figures, each kept with the clause it applies to and the words
       leading into it. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a
       flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and

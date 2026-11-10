@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Brewster, Jeff Davis, Pecos, Presidio, Terrell
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Brewster
 Website on record: http://www.westtexasgroundwater.com/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.brewstercountygcd.com/, https://www.brewstercountygcd.com/application-packages
 Already held, NOT asked for: the District's well register (1,182 wells) from the public well layer it publishes through its dashboard vendor (the service's own 'Wells for Search public' layer (7), the District's public variant of its register (1,182 of 1,185 rows; the three it holds back are not on it))

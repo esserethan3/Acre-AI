@@ -39,9 +39,7 @@
    "candidates": [],
    "website": "http://www.bcragd.org/",
    "counties": [
-    "Bandera",
-    "Kendall",
-    "Kerr"
+    "Bandera"
    ],
    "read_on": "2026-09-22"
   },
@@ -190,9 +188,7 @@
    "candidates": [],
    "website": "https://www.beegcd.com/",
    "counties": [
-    "Bee",
-    "Goliad",
-    "Live Oak"
+    "Bee"
    ],
    "read_on": "2026-09-22"
   },
@@ -271,12 +267,7 @@
    "page_budget": 8,
    "website": "https://bpgcd.org/",
    "counties": [
-    "Blanco",
-    "Burnet",
-    "Gillespie",
-    "Hays",
-    "Kendall",
-    "Llano"
+    "Blanco"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -335,16 +326,9 @@
    "website": "http://www.bluebonnetgroundwater.org",
    "counties": [
     "Austin",
-    "Brazos",
-    "Colorado",
-    "Fort Bend",
     "Grimes",
-    "Madison",
-    "Montgomery",
-    "Trinity",
     "Walker",
-    "Waller",
-    "Washington"
+    "Waller"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -398,10 +382,7 @@
    "page_budget": 8,
    "website": "https://www.bcgroundwater.org/",
    "counties": [
-    "Brazoria",
-    "Fort Bend",
-    "Harris",
-    "Matagorda"
+    "Brazoria"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -474,13 +455,7 @@
    "website": "https://www.brazosvalleygcd.org",
    "counties": [
     "Brazos",
-    "Burleson",
-    "Grimes",
-    "Leon",
-    "Madison",
-    "Milam",
-    "Robertson",
-    "Washington"
+    "Robertson"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -507,11 +482,7 @@
    "page_budget": 8,
    "website": "http://www.westtexasgroundwater.com/",
    "counties": [
-    "Brewster",
-    "Jeff Davis",
-    "Pecos",
-    "Presidio",
-    "Terrell"
+    "Brewster"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -527,9 +498,7 @@
     "Brooks",
     "Hidalgo",
     "Jim Hogg",
-    "Jim Wells",
-    "Nueces",
-    "San Patricio"
+    "Jim Wells"
    ],
    "read_on": "2026-09-22"
   },
@@ -650,9 +619,7 @@
    "website": "https://calhouncountygcd.org/",
    "counties": [
     "Calhoun",
-    "Matagorda",
-    "Refugio",
-    "Victoria"
+    "Refugio"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -709,10 +676,7 @@
    "page_budget": 8,
    "website": "https://www.centraltexasgcd.org/",
    "counties": [
-    "Burnet",
-    "Lampasas",
-    "Llano",
-    "Travis"
+    "Burnet"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -720,11 +684,7 @@
   "Clear Fork Groundwater Conservation District": {
    "website": null,
    "counties": [
-    "Fisher",
-    "Jones",
-    "Kent",
-    "Nolan",
-    "Scurry"
+    "Fisher"
    ],
    "finding": "NO_WEBSITE",
    "read_on": "2026-09-22",
@@ -1174,9 +1134,7 @@
    "page_budget": 8,
    "website": "http://www.cuwcd.org/",
    "counties": [
-    "Bell",
-    "Burnet",
-    "Milam"
+    "Bell"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -1210,9 +1168,6 @@
    "page_budget": 8,
    "website": "https://www.cbgcd.com/",
    "counties": [
-    "Austin",
-    "Colorado",
-    "Fort Bend",
     "Wharton"
    ],
    "read_on": "2026-09-22",
@@ -1541,8 +1496,6 @@
    "page_budget": 8,
    "website": "https://coastalplainsgcd.com/",
    "counties": [
-    "Brazoria",
-    "Jackson",
     "Matagorda"
    ],
    "read_on": "2026-09-22",
@@ -1551,11 +1504,7 @@
   "Coke County Underground Water Conservation District": {
    "website": null,
    "counties": [
-    "Coke",
-    "Nolan",
-    "Runnels",
-    "Sterling",
-    "Tom Green"
+    "Coke"
    ],
    "finding": "NO_WEBSITE",
    "read_on": "2026-09-22",
@@ -1579,9 +1528,7 @@
    "page_budget": 8,
    "website": "http://www.ccgcd.net/",
    "counties": [
-    "Austin",
-    "Colorado",
-    "Wharton"
+    "Colorado"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -1625,10 +1572,7 @@
    "page_budget": 8,
    "website": "https://www.comaltrinitygcd.com/",
    "counties": [
-    "Bexar",
-    "Comal",
-    "Guadalupe",
-    "Kendall"
+    "Comal"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -1858,8 +1802,6 @@
    "page_budget": 8,
    "website": "https://ccgcd.org/",
    "counties": [
-    "Bexar",
-    "Gillespie",
     "Kendall"
    ],
    "read_on": "2026-09-22",
@@ -1868,12 +1810,7 @@
   "Crockett County Groundwater Conservation District": {
    "website": null,
    "counties": [
-    "Crockett",
-    "Pecos",
-    "Schleicher",
-    "Sutton",
-    "Terrell",
-    "Val Verde"
+    "Crockett"
    ],
    "finding": "NO_WEBSITE",
    "read_on": "2026-09-22",
@@ -1908,8 +1845,7 @@
    "website": "http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict",
    "counties": [
     "Culberson",
-    "Hudspeth",
-    "Jeff Davis"
+    "Hudspeth"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -1936,11 +1872,7 @@
    "page_budget": 8,
    "website": "http://www.duvalgcd.com/",
    "counties": [
-    "Duval",
-    "Jim Hogg",
-    "Jim Wells",
-    "McMullen",
-    "Webb"
+    "Duval"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -2090,7 +2022,6 @@
    "website": "https://www.edwardsaquifer.org/",
    "counties": [
     "Atascosa",
-    "Bandera",
     "Bexar",
     "Caldwell",
     "Comal",
@@ -2099,7 +2030,6 @@
     "Hays",
     "Medina",
     "Uvalde",
-    "Wilson",
     "Zavala"
    ],
    "read_on": "2026-09-22",
@@ -2289,13 +2219,8 @@
    "website": "http://www.evergreenuwcd.org",
    "counties": [
     "Atascosa",
-    "Bee",
     "Frio",
-    "Goliad",
-    "Guadalupe",
     "Karnes",
-    "La Salle",
-    "McMullen",
     "Wilson"
    ],
    "read_on": "2026-09-22",
@@ -2382,11 +2307,7 @@
    "page_budget": 8,
    "website": "http://www.fayettecountygroundwater.com/",
    "counties": [
-    "Austin",
-    "Bastrop",
-    "Colorado",
-    "Fayette",
-    "Lavaca"
+    "Fayette"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -2399,11 +2320,7 @@
    "candidates": [],
    "website": "https://fbsubsidence.org/",
    "counties": [
-    "Austin",
-    "Brazoria",
-    "Fort Bend",
-    "Waller",
-    "Wharton"
+    "Fort Bend"
    ],
    "read_on": "2026-09-22"
   },
@@ -2429,12 +2346,7 @@
    "page_budget": 8,
    "website": "https://www.garzacounty.net/",
    "counties": [
-    "Borden",
-    "Crosby",
-    "Garza",
-    "Kent",
-    "Lynn",
-    "Scurry"
+    "Garza"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -2461,19 +2373,12 @@
    "page_budget": 8,
    "website": "http://gatewaygroundwater.com/",
    "counties": [
-    "Baylor",
     "Childress",
-    "Collingsworth",
     "Cottle",
-    "Dickens",
     "Foard",
-    "Hall",
     "Hardeman",
     "King",
-    "Knox",
-    "Motley",
-    "Stonewall",
-    "Wilbarger"
+    "Motley"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -2511,8 +2416,7 @@
    "website": "http://glasscock-groundwater.org/",
    "counties": [
     "Glasscock",
-    "Reagan",
-    "Sterling"
+    "Reagan"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -2525,10 +2429,7 @@
    "candidates": [],
    "website": "http://www.goliadcogcd.org",
    "counties": [
-    "Bee",
-    "DeWitt",
-    "Goliad",
-    "Victoria"
+    "Goliad"
    ],
    "read_on": "2026-09-22"
   },
@@ -2550,10 +2451,7 @@
    "website": "http://www.gcuwcd.org/",
    "counties": [
     "Caldwell",
-    "Gonzales",
-    "Guadalupe",
-    "Karnes",
-    "Wilson"
+    "Gonzales"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -2590,8 +2488,6 @@
    "page_budget": 8,
    "website": "http://gcgcd.org",
    "counties": [
-    "Bexar",
-    "Caldwell",
     "Guadalupe"
    ],
    "read_on": "2026-09-22",
@@ -2605,13 +2501,8 @@
    "candidates": [],
    "website": "https://hgsubsidence.org/",
    "counties": [
-    "Brazoria",
-    "Chambers",
     "Galveston",
-    "Harris",
-    "Liberty",
-    "Montgomery",
-    "Waller"
+    "Harris"
    ],
    "read_on": "2026-09-22"
   },
@@ -2693,8 +2584,6 @@
    "page_budget": 8,
    "website": "https://hgcd.org/",
    "counties": [
-    "Bandera",
-    "Kendall",
     "Kerr"
    ],
    "read_on": "2026-09-22",
@@ -2752,9 +2641,7 @@
    "page_budget": 8,
    "website": "http://www.hemphilluwcd.org/",
    "counties": [
-    "Hemphill",
-    "Lipscomb",
-    "Wheeler"
+    "Hemphill"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -2856,9 +2743,7 @@
    "website": "https://hickoryuwcd.org",
    "counties": [
     "Concho",
-    "Gillespie",
     "Kimble",
-    "Llano",
     "Mason",
     "McCulloch",
     "Menard",
@@ -2944,25 +2829,20 @@
    "counties": [
     "Armstrong",
     "Bailey",
-    "Briscoe",
     "Castro",
     "Cochran",
     "Crosby",
     "Deaf Smith",
     "Floyd",
-    "Garza",
     "Hale",
     "Hockley",
     "Lamb",
     "Lubbock",
     "Lynn",
-    "Motley",
-    "Oldham",
     "Parmer",
     "Potter",
     "Randall",
-    "Swisher",
-    "Terry"
+    "Swisher"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -2975,11 +2855,7 @@
    "candidates": [],
    "website": "https://www.hcuwcd.org/",
    "counties": [
-    "Gillespie",
-    "Kerr",
-    "Kimble",
-    "Llano",
-    "Mason"
+    "Gillespie"
    ],
    "read_on": "2026-09-22"
   },
@@ -3026,7 +2902,6 @@
    "website": "http://www.irionwcd.org/",
    "counties": [
     "Irion",
-    "Reagan",
     "Tom Green"
    ],
    "read_on": "2026-09-22",
@@ -3035,12 +2910,7 @@
   "Jeff Davis County Underground Water Conservation District": {
    "website": null,
    "counties": [
-    "Brewster",
-    "Culberson",
-    "Jeff Davis",
-    "Pecos",
-    "Presidio",
-    "Reeves"
+    "Jeff Davis"
    ],
    "finding": "NO_WEBSITE",
    "read_on": "2026-09-22",
@@ -3125,8 +2995,7 @@
    "page_budget": 8,
    "website": "http://www.kimblecountygcd.org/",
    "counties": [
-    "Kimble",
-    "Menard"
+    "Kimble"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3196,10 +3065,7 @@
    "page_budget": 8,
    "website": "https://www.kinneycountygcd.org/",
    "counties": [
-    "Kinney",
-    "Maverick",
-    "Uvalde",
-    "Val Verde"
+    "Kinney"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3221,12 +3087,8 @@
    "page_budget": 8,
    "website": "http://lipan-kickapoo.org/",
    "counties": [
-    "Coke",
-    "Coleman",
     "Concho",
-    "Irion",
     "Runnels",
-    "Schleicher",
     "Tom Green"
    ],
    "read_on": "2026-09-22",
@@ -3249,11 +3111,7 @@
    "page_budget": 8,
    "website": "http://louwcd.org/",
    "counties": [
-    "Atascosa",
-    "Jim Wells",
-    "Live Oak",
-    "McMullen",
-    "San Patricio"
+    "Live Oak"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3356,11 +3214,7 @@
    "page_budget": 8,
    "website": "http://www.llanoestacadouwcd.org/index.html",
    "counties": [
-    "Andrews",
-    "Dawson",
-    "Gaines",
-    "Terry",
-    "Yoakum"
+    "Gaines"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3373,10 +3227,7 @@
    "candidates": [],
    "website": "https://www.lonestargcd.org/",
    "counties": [
-    "Grimes",
-    "Harris",
-    "Montgomery",
-    "San Jacinto"
+    "Montgomery"
    ],
    "read_on": "2026-09-22"
   },
@@ -3397,12 +3248,7 @@
    "page_budget": 8,
    "website": "http://www.lonewolfgwcd.org/",
    "counties": [
-    "Coke",
-    "Howard",
-    "Mitchell",
-    "Nolan",
-    "Scurry",
-    "Sterling"
+    "Mitchell"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3416,11 +3262,7 @@
    "website": "http://www.lostpineswater.org/",
    "counties": [
     "Bastrop",
-    "Burleson",
-    "Caldwell",
-    "Lee",
-    "Washington",
-    "Williamson"
+    "Lee"
    ],
    "read_on": "2026-09-22"
   },
@@ -3476,14 +3318,8 @@
    "page_budget": 8,
    "website": "https://www.waterwells.info/",
    "counties": [
-    "Angelina",
-    "Liberty",
-    "Montgomery",
     "Polk",
-    "San Jacinto",
-    "Trinity",
-    "Tyler",
-    "Walker"
+    "San Jacinto"
    ],
    "read_on": "2026-09-22",
    "finding_before_reclassify": "PRODUCTION_REPORT_PUBLISHED",
@@ -3520,10 +3356,8 @@
    "page_budget": 8,
    "website": "https://medinagwcd.org/",
    "counties": [
-    "Bandera",
     "Frio",
-    "Medina",
-    "Uvalde"
+    "Medina"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3531,7 +3365,6 @@
   "Menard County Underground Water District": {
    "website": null,
    "counties": [
-    "Concho",
     "Menard"
    ],
    "finding": "NO_WEBSITE",
@@ -3571,9 +3404,7 @@
    "page_budget": 8,
    "website": "https://www.mesauwcd.org/",
    "counties": [
-    "Borden",
-    "Dawson",
-    "Gaines"
+    "Dawson"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3589,10 +3420,7 @@
     "Briscoe",
     "Childress",
     "Collingsworth",
-    "Cottle",
-    "Donley",
-    "Hall",
-    "Motley"
+    "Hall"
    ],
    "read_on": "2026-09-22"
   },
@@ -3668,15 +3496,9 @@
    "page_budget": 8,
    "website": "http://www.metgcd.org",
    "counties": [
-    "Anderson",
-    "Brazos",
     "Freestone",
-    "Houston",
     "Leon",
-    "Limestone",
-    "Madison",
-    "Robertson",
-    "Walker"
+    "Madison"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3811,12 +3633,7 @@
    "page_budget": 8,
    "website": "https://www.middlepecosgcd.org/",
    "counties": [
-    "Brewster",
-    "Crane",
-    "Crockett",
-    "Pecos",
-    "Terrell",
-    "Ward"
+    "Pecos"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3880,21 +3697,11 @@
    "page_budget": 8,
    "website": "https://www.middletrinitygcd.org/",
    "counties": [
-    "Bell",
     "Bosque",
-    "Brown",
     "Comanche",
     "Coryell",
     "Eastland",
-    "Erath",
-    "Hamilton",
-    "Hill",
-    "Hood",
-    "Johnson",
-    "Lampasas",
-    "McLennan",
-    "Mills",
-    "Somervell"
+    "Erath"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -3928,16 +3735,7 @@
    "counties": [
     "Anderson",
     "Cherokee",
-    "Freestone",
-    "Henderson",
-    "Houston",
-    "Kaufman",
-    "Leon",
-    "Nacogdoches",
-    "Navarro",
-    "Rusk",
-    "Smith",
-    "Van Zandt"
+    "Henderson"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -4031,12 +3829,10 @@
     "Dallam",
     "Hansford",
     "Hartley",
-    "Hemphill",
     "Hutchinson",
     "Lipscomb",
     "Moore",
     "Ochiltree",
-    "Roberts",
     "Sherman"
    ],
    "read_on": "2026-09-22",
@@ -4081,10 +3877,7 @@
    "counties": [
     "Collin",
     "Cooke",
-    "Dallas",
     "Denton",
-    "Grayson",
-    "Rockwall",
     "Tarrant"
    ],
    "read_on": "2026-09-22",
@@ -4319,7 +4112,6 @@
    "page_budget": 8,
    "website": "http://www.ntgcd.com/",
    "counties": [
-    "Johnson",
     "Tarrant"
    ],
    "read_on": "2026-09-22",
@@ -4630,16 +4422,10 @@
    "counties": [
     "Armstrong",
     "Carson",
-    "Collingsworth",
     "Donley",
     "Gray",
-    "Hall",
-    "Hemphill",
     "Hutchinson",
-    "Moore",
-    "Oldham",
     "Potter",
-    "Randall",
     "Roberts",
     "Wheeler"
    ],
@@ -4956,7 +4742,6 @@
    "page_budget": 8,
    "website": "http://pcgcd.org/",
    "counties": [
-    "Harrison",
     "Panola"
    ],
    "read_on": "2026-09-22",
@@ -4979,10 +4764,7 @@
    "page_budget": 8,
    "website": "https://www.pvgcd.org/",
    "counties": [
-    "DeWitt",
-    "Goliad",
-    "Gonzales",
-    "Victoria"
+    "DeWitt"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -5136,8 +4918,7 @@
    "website": "http://www.pbuwcd.com/",
    "counties": [
     "Howard",
-    "Martin",
-    "Mitchell"
+    "Martin"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -5151,14 +4932,7 @@
    "website": "http://www.pgcd.org/",
    "counties": [
     "Angelina",
-    "Cherokee",
-    "Jasper",
-    "Nacogdoches",
-    "Polk",
-    "Rusk",
-    "San Augustine",
-    "Shelby",
-    "Trinity"
+    "Nacogdoches"
    ],
    "read_on": "2026-09-22"
   },
@@ -5194,8 +4968,6 @@
    "page_budget": 8,
    "website": "http://plateauuwcsd.com/",
    "counties": [
-    "Crockett",
-    "Menard",
     "Schleicher"
    ],
    "read_on": "2026-09-22",
@@ -5541,14 +5313,8 @@
    "page_budget": 8,
    "website": "http://www.posgcd.org/",
    "counties": [
-    "Brazos",
     "Burleson",
-    "Falls",
-    "Lee",
-    "Milam",
-    "Robertson",
-    "Washington",
-    "Williamson"
+    "Milam"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -5700,15 +5466,9 @@
    "page_budget": 8,
    "website": "http://www.prairielandsgcd.org/",
    "counties": [
-    "Bosque",
-    "Dallas",
     "Ellis",
     "Hill",
-    "Hood",
     "Johnson",
-    "Kaufman",
-    "McLennan",
-    "Navarro",
     "Somervell"
    ],
    "read_on": "2026-09-22",
@@ -5736,8 +5496,6 @@
    "page_budget": 8,
    "website": "https://pcuwcd.org/",
    "counties": [
-    "Brewster",
-    "Jeff Davis",
     "Presidio"
    ],
    "read_on": "2026-09-22",
@@ -5765,13 +5523,9 @@
    "page_budget": 8,
    "website": "http://www.recrd.org/",
    "counties": [
-    "Bandera",
     "Edwards",
-    "Kerr",
     "Kinney",
-    "Real",
-    "Sutton",
-    "Val Verde"
+    "Real"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -5784,12 +5538,8 @@
    "candidates": [],
    "website": "http://redrivergcd.org/",
    "counties": [
-    "Collin",
-    "Cooke",
     "Fannin",
-    "Grayson",
-    "Hunt",
-    "Lamar"
+    "Grayson"
    ],
    "read_on": "2026-09-22"
   },
@@ -5860,11 +5610,7 @@
    "page_budget": 8,
    "website": "http://www.reevescountygcd.org",
    "counties": [
-    "Jeff Davis",
-    "Loving",
-    "Pecos",
-    "Reeves",
-    "Ward"
+    "Reeves"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -5974,11 +5720,7 @@
    "page_budget": 8,
    "website": "http://www.rgcd.org",
    "counties": [
-    "Aransas",
-    "Calhoun",
-    "Refugio",
-    "San Patricio",
-    "Victoria"
+    "Refugio"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -5992,11 +5734,8 @@
    "website": "http://www.rpgcd.org/",
    "counties": [
     "Baylor",
-    "Foard",
     "Haskell",
-    "Knox",
-    "Throckmorton",
-    "Wilbarger"
+    "Knox"
    ],
    "read_on": "2026-09-22"
   },
@@ -6017,11 +5756,7 @@
    "page_budget": 8,
    "website": "http://www.rcgcd.org/",
    "counties": [
-    "Gregg",
-    "Panola",
-    "Rusk",
-    "Shelby",
-    "Smith"
+    "Rusk"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -6048,9 +5783,6 @@
    "page_budget": 8,
    "website": "http://www.spcgcd.org/",
    "counties": [
-    "Aransas",
-    "Nueces",
-    "Refugio",
     "San Patricio"
    ],
    "read_on": "2026-09-22",
@@ -6163,8 +5895,6 @@
    "page_budget": 8,
    "website": "http://www.santaritauwcd.org/",
    "counties": [
-    "Crockett",
-    "Irion",
     "Reagan"
    ],
    "read_on": "2026-09-22",
@@ -6202,9 +5932,7 @@
    "page_budget": 8,
    "website": "https://www.saratogauwcd.org/",
    "counties": [
-    "Coryell",
-    "Lampasas",
-    "San Saba"
+    "Lampasas"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -6244,7 +5972,6 @@
    "website": "http://www.spuwcd.org/",
    "counties": [
     "Hockley",
-    "Lynn",
     "Terry"
    ],
    "read_on": "2026-09-22",
@@ -6385,10 +6112,8 @@
    "page_budget": 8,
    "website": "http://setgcd.org/",
    "counties": [
-    "Angelina",
     "Hardin",
     "Jasper",
-    "Jefferson",
     "Newton",
     "Tyler"
    ],
@@ -6422,11 +6147,6 @@
    "page_budget": 8,
    "website": "https://southerntrinitygcd.org/",
    "counties": [
-    "Bosque",
-    "Coryell",
-    "Falls",
-    "Hill",
-    "Limestone",
     "McLennan"
    ],
    "read_on": "2026-09-22",
@@ -6440,7 +6160,6 @@
    "candidates": [],
    "website": "https://swtcgcd.com/",
    "counties": [
-    "Hays",
     "Travis"
    ],
    "read_on": "2026-09-22"
@@ -6448,8 +6167,6 @@
   "Starr County Drainage and Groundwater Conservation District": {
    "website": null,
    "counties": [
-    "Hidalgo",
-    "Jim Hogg",
     "Starr"
    ],
    "finding": "NO_WEBSITE",
@@ -6489,7 +6206,6 @@
    "page_budget": 8,
    "website": "http://www.sterlinguwcd.org/",
    "counties": [
-    "Coke",
     "Sterling",
     "Tom Green"
    ],
@@ -6678,8 +6394,6 @@
    "page_budget": 8,
    "website": "http://suttoncountyuwcd.org/",
    "counties": [
-    "Crockett",
-    "Kimble",
     "Schleicher",
     "Sutton"
    ],
@@ -6713,10 +6427,7 @@
    "page_budget": 8,
    "website": "http://www.co.terrell.tx.us/",
    "counties": [
-    "Crockett",
-    "Pecos",
-    "Terrell",
-    "Val Verde"
+    "Terrell"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -6837,11 +6548,7 @@
    "page_budget": 8,
    "website": "http://www.texanagcd.org/",
    "counties": [
-    "Calhoun",
-    "Colorado",
-    "Jackson",
-    "Victoria",
-    "Wharton"
+    "Jackson"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -6934,8 +6641,7 @@
    "counties": [
     "Bexar",
     "Comal",
-    "Kendall",
-    "Medina"
+    "Kendall"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -6948,17 +6654,9 @@
    "candidates": [],
    "website": "https://uppertrinitygcd.com/",
    "counties": [
-    "Clay",
-    "Cooke",
-    "Denton",
-    "Erath",
     "Hood",
-    "Jack",
-    "Johnson",
     "Montague",
     "Parker",
-    "Somervell",
-    "Tarrant",
     "Wise"
    ],
    "read_on": "2026-09-22"
@@ -6995,7 +6693,6 @@
    "page_budget": 8,
    "website": "http://www.uvaldecountyuwcd.org/",
    "counties": [
-    "Medina",
     "Uvalde",
     "Zavala"
    ],
@@ -7107,11 +6804,6 @@
    "page_budget": 8,
    "website": "https://www.vcgcd.org/",
    "counties": [
-    "Calhoun",
-    "DeWitt",
-    "Goliad",
-    "Jackson",
-    "Refugio",
     "Victoria"
    ],
    "read_on": "2026-09-22",
@@ -7144,8 +6836,7 @@
    "page_budget": 8,
    "website": "http://www.westexgcd.org/",
    "counties": [
-    "Nolan",
-    "Taylor"
+    "Nolan"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -7259,10 +6950,7 @@
    "website": "https://wgcd.net/",
    "counties": [
     "Dimmit",
-    "Frio",
     "La Salle",
-    "McMullen",
-    "Webb",
     "Zavala"
    ],
    "read_on": "2026-09-22",

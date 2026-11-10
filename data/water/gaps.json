@@ -15,7 +15,6 @@
    "gam_grids.json",
    "gam_properties.json",
    "gaps.json",
-   "gcd_counties.json",
    "rrc_api_locations.json",
    "usgs_statistics_periods.json",
    "wam.json"
@@ -2338,11 +2337,11 @@
    "key": "district_oilfield_rules_read",
    "label": "counties under a district whose own rules on oilfield water were read by hand into an oilfield: block (rig supply, frac and production water, registration, metering, export, short-term permits)",
    "store": "district_rules.yaml",
-   "counties": 168,
-   "records": 284,
+   "counties": 112,
+   "records": 124,
    "state": "PARTIAL",
    "gap": "parsing",
-   "why": "49 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml, reaching 173 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen, McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr; ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods, Post Oak Savannah, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Brazoria County, Coastal Bend, Colorado County and Coastal Plains; and, ranked by RRC wellbores and active disposal wells inside their boundaries, Upper Trinity, Panhandle, the Edwards Aquifer Authority, North Plains, High Plains, North Texas, Rolling Plains, Lipan-Kickapoo, Llano Estacado, Sutton County and Lone Wolf. Seven questions each: rig supply, frac water, production water, registration, metering or reporting, export, short-term permits. Every quote was found verbatim in the document's text before it was written, and each block carries the document's URL, hash and the date it was read. Some were read from somewhere other than the passages store, and each block says where: Brazos Valley's adopted rules (the store holds a hearing draft), Bluebonnet's 2025 rules, Fayette County's full rules, Lost Pines', Sandy Land's at the address its resources page now links, Gonzales County's Dropbox share by its direct-download form, Lone Wolf's scan by local OCR, and Rolling Plains' rules as revised June 25, 2024, which its 2025 plan names (the store holds the older copy inside TWDB's 2020 plan). The Edwards Aquifer Authority is answered from its own closed list of wells that withdraw without a permit, and it forbids export outright (\u00a7 711.220(a)). SILENT is not NO, and a question not read is left out rather than called silent. Rendered on the oilfield supply wells line (districtoilfield.py)\n",
+   "why": "49 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml, reaching 112 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen, McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr; ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods, Post Oak Savannah, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Brazoria County, Coastal Bend, Colorado County and Coastal Plains; and, ranked by RRC wellbores and active disposal wells inside their boundaries, Upper Trinity, Panhandle, the Edwards Aquifer Authority, North Plains, High Plains, North Texas, Rolling Plains, Lipan-Kickapoo, Llano Estacado, Sutton County and Lone Wolf. Seven questions each: rig supply, frac water, production water, registration, metering or reporting, export, short-term permits. Every quote was found verbatim in the document's text before it was written, and each block carries the document's URL, hash and the date it was read. Some were read from somewhere other than the passages store, and each block says where: Brazos Valley's adopted rules (the store holds a hearing draft), Bluebonnet's 2025 rules, Fayette County's full rules, Lost Pines', Sandy Land's at the address its resources page now links, Gonzales County's Dropbox share by its direct-download form, Lone Wolf's scan by local OCR, and Rolling Plains' rules as revised June 25, 2024, which its 2025 plan names (the store holds the older copy inside TWDB's 2020 plan). The Edwards Aquifer Authority is answered from its own closed list of wells that withdraw without a permit, and it forbids export outright (\u00a7 711.220(a)). SILENT is not NO, and a question not read is left out rather than called silent. Rendered on the oilfield supply wells line (districtoilfield.py)\n",
    "next": "Permian Basin UWCD (Howard and Martin counties), first by oil and gas activity among the districts not yet read, is deferred while Martin County work is paused. Duval County is asked for its rules as adopted, inside its permit-register letter (prepared, not sent): its posted 2026 file leaves the effective date blank and stops at printed page 75, before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments. Then, by wellbores and disposal wells, Gateway, Texana, Victoria County, Northern Trinity, Guadalupe County, San Patricio, Refugio, Kenedy County and Prairielands, whose rules are held, and Brush Country and Garza County, whose rules are not\n",
    "rendered_by": [
     "districtoilfield.py",
@@ -2369,11 +2368,11 @@
    "key": "district_frac_water_answered",
    "label": "of those, under a district whose rules answer whether frac water needs a permit, rather than staying silent",
    "store": "district_rules.yaml",
-   "counties": 73,
-   "records": 92,
+   "counties": 36,
+   "records": 38,
    "state": "MEASURE",
    "gap": null,
-   "why": "17 of the 49 districts read for oilfield water answer frac water in their own words, reaching 80 counties: Reeves County puts fracturing inside the rig-supply exemption (Rule 15.A.2.b); Starr (Rule 3.2(E)(4)), Goliad County (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name; Sandy Land (Rule 3.1(b)) and Upper Trinity (Rule 3.2(b)) say their rig-supply exemption does not take in a well supplying hydraulic fracturing, and Rolling Plains' 2024 rules say a well used for petroleum formation stimulation is not exempt (Rule 3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (\u00a73.4(b)); Gonzales County exempts a frac-supply well only on the lease or field it serves, and in the Yegua-Jackson only below 350 ft (Rules 5.C and 5.D); McMullen (Rules 5(a) and 15(b)(2)), Rusk County (Rules 9.3 and 9.10(c)(2)) and Fayette County (Rules 9.1(a) and 9.9(c)(2)) ask a permit of every well their exemptions do not name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority asks a withdrawal permit of every well outside its closed list, whatever the water is for (\u00a7 711.224(a)); and Panola County permits it only where the water leaves the district or the well is not the Railroad Commission permit holder's (Rule 3.5(b)). The other 32 are SILENT: the statute's rig-supply exemption is all their rules offer, and whether a frac-supply well fits it is for the board to decide. Each of the 32 is asked for its records on such a well in a letter prepared and not sent (prepare_district_requests.py, oilfield_questions). The count is the finding, not a gap to close\n",
+   "why": "17 of the 49 districts read for oilfield water answer frac water in their own words, reaching 36 counties: Reeves County puts fracturing inside the rig-supply exemption (Rule 15.A.2.b); Starr (Rule 3.2(E)(4)), Goliad County (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name; Sandy Land (Rule 3.1(b)) and Upper Trinity (Rule 3.2(b)) say their rig-supply exemption does not take in a well supplying hydraulic fracturing, and Rolling Plains' 2024 rules say a well used for petroleum formation stimulation is not exempt (Rule 3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (\u00a73.4(b)); Gonzales County exempts a frac-supply well only on the lease or field it serves, and in the Yegua-Jackson only below 350 ft (Rules 5.C and 5.D); McMullen (Rules 5(a) and 15(b)(2)), Rusk County (Rules 9.3 and 9.10(c)(2)) and Fayette County (Rules 9.1(a) and 9.9(c)(2)) ask a permit of every well their exemptions do not name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority asks a withdrawal permit of every well outside its closed list, whatever the water is for (\u00a7 711.224(a)); and Panola County permits it only where the water leaves the district or the well is not the Railroad Commission permit holder's (Rule 3.5(b)). The other 32 are SILENT: the statute's rig-supply exemption is all their rules offer, and whether a frac-supply well fits it is for the board to decide. Each of the 32 is asked for its records on such a well in a letter prepared and not sent (prepare_district_requests.py, oilfield_questions). The count is the finding, not a gap to close\n",
    "next": null,
    "rendered_by": [
     "districtoilfield.py",
@@ -2650,11 +2649,11 @@
    "key": "district_fee_finding",
    "label": "districts whose own rules were read for a production fee",
    "store": "district_fees.json",
-   "counties": 206,
-   "records": 396,
+   "counties": 144,
+   "records": 172,
    "state": "MEASURE",
    "gap": null,
-   "why": "206 counties have a district for which a fee finding exists \u2014 including 'this district charges no such fee', which is a finding",
+   "why": "144 counties have a district for which a fee finding exists \u2014 including 'this district charges no such fee', which is a finding",
    "next": null,
    "rendered_by": [
     "gcdnames.py",
@@ -2664,7 +2663,8 @@
    "stamped_by": [
     "district_fee_requests.py",
     "fetch_district_fee_docs.py",
-    "read_district_fee_docs.py"
+    "read_district_fee_docs.py",
+    "restamp_district_counties.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -2674,11 +2674,11 @@
    "key": "district_fee_rate_in_rules",
    "label": "of those, whose rules settle a PRODUCTION rate",
    "store": "district_fees.json",
-   "counties": 20,
-   "records": 23,
+   "counties": 6,
+   "records": 6,
    "state": "MEASURE",
    "gap": "source_absence",
-   "why": "THE DENOMINATOR IS NOT 254 AND THE RATE IS NOT IN THE RULES BY DESIGN. Counted where the work is done \u2014 districts, not counties \u2014 71 of the 101 authorities have a readable rules document and all 71 were read. Only FOUR settle a production rate outright (Cow Creek, Guadalupe County, Neches and Trinity Valleys, Rusk County). THIRTY-NINE provide for a fee and name no figure, because the board sets the rate by a separately adopted schedule or order; SEVEN state only a ceiling; THIRTEEN do not address a fee; four carry a figure under wording that classifies as neither and is left unread. The 20 counties here are those reached by a district whose RULES state a charge on production. Reading more rulebooks cannot raise it, and that is a finding about how districts write rules rather than a deficiency: the rate lives in another document, and district_fee_rate_in_schedule is where it was read.\n",
+   "why": "THE DENOMINATOR IS NOT 254 AND THE RATE IS NOT IN THE RULES BY DESIGN. Counted where the work is done \u2014 districts, not counties \u2014 71 of the 101 authorities have a readable rules document and all 71 were read. Only FOUR settle a production rate outright (Cow Creek, Guadalupe County, Neches and Trinity Valleys, Rusk County). THIRTY-NINE provide for a fee and name no figure, because the board sets the rate by a separately adopted schedule or order; SEVEN state only a ceiling; THIRTEEN do not address a fee; four carry a figure under wording that classifies as neither and is left unread. The 6 counties here are those reached by a district whose RULES state a charge on production. Reading more rulebooks cannot raise it, and that is a finding about how districts write rules rather than a deficiency: the rate lives in another document, and district_fee_rate_in_schedule is where it was read.\n",
    "next": null,
    "rendered_by": [
     "gcdnames.py",
@@ -2688,7 +2688,8 @@
    "stamped_by": [
     "district_fee_requests.py",
     "fetch_district_fee_docs.py",
-    "read_district_fee_docs.py"
+    "read_district_fee_docs.py",
+    "restamp_district_counties.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -2698,11 +2699,11 @@
    "key": "district_export_rate_in_rules",
    "label": "of those, whose stated rate is on EXPORTED water instead",
    "store": "district_fees.json",
-   "counties": 13,
-   "records": 13,
+   "counties": 7,
+   "records": 7,
    "state": "MEASURE",
    "gap": null,
-   "why": "THIS IS THE OTHER BRANCH, NOT A SHORTFALL, and the earlier entry read it as one. The column is defined as \"of those, whose stated rate is on EXPORTED water INSTEAD\", and the two sets are disjoint: of the counties whose district's rules were read, 20 are reached by a district charging on production or withdrawal and 13 by a district charging on export or transport, and the intersection is EMPTY. At district level that is 10 charging on production, 5 on export, 4 where both kinds of language appear, and 52 with no figure to charge on at all. A district charging on export instead of production has not failed to publish something \u2014 it has made a different choice, and one that matters more to a project intending to move water off the land than a production rate would.\n",
+   "why": "THIS IS THE OTHER BRANCH, NOT A SHORTFALL, and the earlier entry read it as one. The column is defined as \"of those, whose stated rate is on EXPORTED water INSTEAD\", and the two sets are disjoint: of the counties whose district's rules were read, 6 are reached by a district charging on production or withdrawal and 7 by a district charging on export or transport, and the intersection is EMPTY. At district level that is 10 charging on production, 5 on export, 4 where both kinds of language appear, and 52 with no figure to charge on at all. A district charging on export instead of production has not failed to publish something \u2014 it has made a different choice, and one that matters more to a project intending to move water off the land than a production rate would.\n",
    "next": null,
    "rendered_by": [
     "gcdnames.py",
@@ -2712,7 +2713,8 @@
    "stamped_by": [
     "district_fee_requests.py",
     "fetch_district_fee_docs.py",
-    "read_district_fee_docs.py"
+    "read_district_fee_docs.py",
+    "restamp_district_counties.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -2722,11 +2724,11 @@
    "key": "district_fee_schedule_published",
    "label": "districts publishing a fee schedule, which was downloaded and read",
    "store": "district_fee_schedules.json",
-   "counties": 85,
-   "records": 122,
+   "counties": 40,
+   "records": 44,
    "state": "MEASURE",
    "gap": "source_absence",
-   "why": "85 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by read_district_fee_docs.py \u2014 41 documents across 25 districts. Counting 85 as a deficiency against 254 would imply the other 169 counties are missing something: 48 of them have no groundwater district at all and therefore no district fee, and the rest sit under a district that publishes no such document, which is the district's choice and not a gap in this work. Records requests are prepared for those 42 districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.\n",
+   "why": "40 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by read_district_fee_docs.py \u2014 41 documents across 25 districts. Counting 40 as a deficiency against 254 would imply the other 214 counties are missing something: 75 of them have no groundwater district at all and therefore no district fee, and the rest sit under a district that publishes no such document, which is the district's choice and not a gap in this work. Records requests are prepared for those 42 districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.\n",
    "next": null,
    "rendered_by": [
     "districtfees.py",
@@ -2734,7 +2736,8 @@
     "oilfieldlens.py"
    ],
    "stamped_by": [
-    "read_district_fee_docs.py"
+    "read_district_fee_docs.py",
+    "restamp_district_counties.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -2744,11 +2747,11 @@
    "key": "district_fee_rate_in_schedule",
    "label": "of those, whose schedule states a rate priced by VOLUME of water",
    "store": "district_fee_schedules.json",
-   "counties": 41,
-   "records": 47,
+   "counties": 19,
+   "records": 21,
    "state": "PARTIAL",
    "gap": "parsing",
-   "why": "41 counties are reached by a district whose published schedule states a rate priced by VOLUME of water \u2014 11 districts and 54 such figures, each kept with the clause it applies to and the words leading into it. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and excluded, and so is the charge for producing beyond a permit \u2014 Medina County's schedule states $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as its production rate would tell a buyer that permitted water costs five hundred dollars an acre-foot.\n",
+   "why": "19 counties are reached by a district whose published schedule states a rate priced by VOLUME of water \u2014 11 districts and 54 such figures, each kept with the clause it applies to and the words leading into it. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and excluded, and so is the charge for producing beyond a permit \u2014 Medina County's schedule states $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as its production rate would tell a buyer that permitted water costs five hundred dollars an acre-foot.\n",
    "next": "THE SCANNED SCHEDULES HAVE NOW BEEN READ. Twelve documents across eight districts \u2014 Calhoun, Clearwater, Colorado, Hemphill, Kinney, Refugio, Texana and Victoria \u2014 went through the same page-at-a-time path ocr_mgmt_plans.py uses, and 22 volume-priced figures came out. NONE of them is published as a rate: they sit in rates_seen_in_the_ocr_text under the finding SCHEDULE_SCAN_READ_BY_OCR, are counted in their own matrix column, and never reach the site line, because a decimal point tesseract misread would be a wrong price for water under a district''s name. A person reads the page; this says which page. Note what those figures are: Calhoun, Refugio, Texana and Victoria each publish a structurally identical resolution \u2014 four different files under four domains with four different hashes, each headed with its own district''s initials \u2014 stating $20, $100 and $500 an acre-foot on production IN EXCESS OF an annual limit, and $67.12 an acre-foot on water transferred out. Those are surcharges and an export fee, not the price of permitted water, and the words that say so follow the figure rather than leading into it. Fayette County publishes its schedule as a WORD 97 DOCUMENT, and it is valid \u2014 file(1) reads its own property stream as \"DEPOSITS AND FEE SCHEDULE\", two pages, 378 words \u2014 but LibreOffice is installed in this environment without its Writer component (pdfimport.xcd and no writer.xcd in the registry; libreoffice-writer not among the installed packages), so it cannot open one. The document is retained and a person can read it; nothing scrapes the binary instead, because a garbled digit in a fee schedule is a wrong price for water. Six more schedules carry no volume-priced figure at all, which may be correct \u2014 a district can charge only flat permit fees \u2014 and needs a person to confirm rather than a wider pattern.\n",
    "rendered_by": [
     "districtfees.py",
@@ -2756,7 +2759,8 @@
     "oilfieldlens.py"
    ],
    "stamped_by": [
-    "read_district_fee_docs.py"
+    "read_district_fee_docs.py",
+    "restamp_district_counties.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -2766,8 +2770,8 @@
    "key": "district_fee_schedule_seen_by_ocr",
    "label": "of those, whose schedule is a SCAN whose figures were read by OCR",
    "store": "district_fee_schedules.json",
-   "counties": 22,
-   "records": 33,
+   "counties": 8,
+   "records": 9,
    "state": "MEASURE",
    "gap": "parsing",
    "why": "Counties whose district publishes a fee schedule that is a SCAN \u2014 no text layer at all, zero characters over one to four pages \u2014 read by tesseract 5.3.4 at 300 dpi. Twelve documents across eight districts, 22 volume-priced figures recovered. This is counted apart from district_fee_rate_in_schedule and is deliberately weaker evidence: a figure a machine read off a picture has not been read, and none of these reaches the groundwater site line.\n",
@@ -2778,7 +2782,8 @@
     "oilfieldlens.py"
    ],
    "stamped_by": [
-    "read_district_fee_docs.py"
+    "read_district_fee_docs.py",
+    "restamp_district_counties.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -2838,8 +2843,8 @@
    "key": "district_mgmt_plan_held",
    "label": "counties under a district whose TWDB-approved management plan is held here",
    "store": "district_mgmt_plans.json",
-   "counties": 213,
-   "records": 468,
+   "counties": 168,
+   "records": 210,
    "state": "PARTIAL",
    "gap": "source_absence",
    "why": "Counted at district level rather than against 254: of the 101 authorities, 99 have a TWDB-approved management plan listed, all 99 were fetched, and 91 were READ from the document's own text layer. The counties in this column are the ones those plans reach. THE EIGHT THAT COULD NOT BE READ HAVE BEEN, by OCR, and they are counted in district_mgmt_plan_read_by_ocr rather than added here, because text a machine read off a picture is not the document's own text.\n",
@@ -2857,11 +2862,11 @@
    "key": "district_rules_inside_the_plan",
    "label": "of those, where the plan carries the district's own adopted rules",
    "store": "district_mgmt_plans.json",
-   "counties": 33,
-   "records": 34,
+   "counties": 12,
+   "records": 12,
    "state": "MEASURE",
    "gap": null,
-   "why": "A MANAGEMENT PLAN IS NOT A RULES DOCUMENT, and this column measures the uncommon case where one happens to carry the rules anyway. Of the 101 authorities, 98 have a plan listed, all 98 were fetched and 90 were read; SEVEN of those 90 carry the district's own adopted rules as an attachment, and those seven reach the 38 counties here. The other 83 publish their rules separately, which is ordinary practice rather than an omission \u2014 the store says as much in its own note.\n",
+   "why": "A MANAGEMENT PLAN IS NOT A RULES DOCUMENT, and this column measures the uncommon case where one happens to carry the rules anyway. Of the 101 authorities, 98 have a plan listed, all 98 were fetched and 90 were read; SEVEN of those 90 carry the district's own adopted rules as an attachment, and those seven reach the 12 counties here. The other 83 publish their rules separately, which is ordinary practice rather than an omission \u2014 the store says as much in its own note.\n",
    "next": null,
    "rendered_by": null,
    "stamped_by": [
@@ -2876,11 +2881,11 @@
    "key": "district_mgmt_plan_read_by_ocr",
    "label": "counties whose district's plan arrived as a SCAN and was read by OCR",
    "store": "district_plan_ocr.json",
-   "counties": 29,
-   "records": 34,
+   "counties": 10,
+   "records": 10,
    "state": "MEASURE",
    "gap": "source_absence",
-   "why": "Eight of the 98 plans held arrived as SCANS: the PDF has a text layer, but it is the cover sheet alone. Coastal Plains is 1,058 characters over 153 pages, and four carry exactly one character per page, so their bodies were pixels and nothing in them had ever been searched. All eight were rasterised a page at a time at 300 dpi and read by tesseract 5.3.4 \u2014 1,062 pages, 1.75 million characters, between 1,375 and 1,885 characters a page against the 100 this project calls read. Two of the eight were located by CONTENT HASH under filenames that do not match the fetcher's convention, and only the sha256 shows they are the right bytes. The 30 counties here are the ones those eight districts reach, and SIX of them \u2014 Edwards, Fisher, Jones, Real, Starr and Taylor \u2014 had no searchable plan from any district before this.\n",
+   "why": "Eight of the 98 plans held arrived as SCANS: the PDF has a text layer, but it is the cover sheet alone. Coastal Plains is 1,058 characters over 153 pages, and four carry exactly one character per page, so their bodies were pixels and nothing in them had ever been searched. All eight were rasterised a page at a time at 300 dpi and read by tesseract 5.3.4 \u2014 1,062 pages, 1.75 million characters, between 1,375 and 1,885 characters a page against the 100 this project calls read. Two of the eight were located by CONTENT HASH under filenames that do not match the fetcher's convention, and only the sha256 shows they are the right bytes. The 10 counties here are the ones those eight districts reach, and EIGHT of them \u2014 Coke, Edwards, Fisher, Matagorda, Nolan, Real, Starr and Wharton \u2014 had no searchable plan from any district before this.\n",
    "next": null,
    "rendered_by": null,
    "stamped_by": [

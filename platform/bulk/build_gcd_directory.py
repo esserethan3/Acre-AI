@@ -35,11 +35,16 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storeio
+from build_gcd_counties import norm as _gc_norm
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OVERLAY = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
-COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
+GCD_COUNTIES = os.path.join(ROOT, "data", "water", "gcd_counties.json")
+COUNTIES_NOTE = ("`overlay.counties` is gcd_counties.json's verdict for the district: the counties its own mapped "
+                 "boundary covers where the overlap reaches 0.5% of the district's area or 5 km2 "
+                 "(build_gcd_counties.py), the touches under that floor listed as boundary_slivers. It is a boundary "
+                 "fact, not a statement about where the district's rules apply.")
 BASE = "https://www.twdb.texas.gov"
 PAGES = {"A-G": "/groundwater/conservation_districts/gcdinfo1.asp",
          "H-N": "/groundwater/conservation_districts/gcdinfo2.asp",
@@ -188,39 +193,23 @@ def _overlay() -> list[dict]:
         return json.load(fh)["features"]
 
 
-def _counties_by_polygon(feats: list[dict]) -> dict:
-    """district short name → the counties its mapped boundary actually covers.
+def _counties_by_verdict(path: str | None = None) -> dict:
+    """district (its legal name normalised as build_gcd_counties.norm does) → the counties gcd_counties.json counts.
 
-    A boundary intersection says which counties a district's own mapped area
-    reaches. It says nothing about the district's rules, and a sliver where two
-    published boundaries disagree is not a county the district governs, so an
-    overlap under a tenth of a square mile is reported separately rather than
-    counted.
+    A district's counties are decided once, in build_gcd_counties.py: its own mapped boundary intersected with the
+    county lines, a county counted where the overlap reaches 0.5% of the district's area or 5 km2, every touch under
+    that floor kept apart as a sliver. This directory used to intersect again with a floor of about a tenth of a square
+    mile, which an edge digitised twice clears easily: on 2026-11-10 it held 515 district-county pairs where the rule
+    holds 223, Upper Trinity GCD in nine counties its boundary only grazes. So the directory takes the verdict, and the
+    touches the verdict rejects are its boundary_slivers.
     """
-    try:
-        from shapely.geometry import shape
-        from shapely.strtree import STRtree
-    except ImportError:
+    path = path or GCD_COUNTIES
+    if not os.path.exists(path):
         return {}
-    if not os.path.exists(COUNTIES):
-        return {}
-    with open(COUNTIES, encoding="utf-8") as fh:
-        cf = json.load(fh)["features"]
-    names = [f["properties"].get("name") or f["properties"].get("NAME") or f["properties"].get("CNTY_NM") for f in cf]
-    geoms = [shape(f["geometry"]).buffer(0) for f in cf]
-    tree = STRtree(geoms)
-    sliver = 0.1 / 3961.0                                           # ~0.1 sq mi in square degrees at 31°N, near enough for a floor
-    out = {}
-    for f in feats:
-        g = shape(f["geometry"]).buffer(0)
-        hit, thin = [], []
-        for i in tree.query(g):
-            inter = g.intersection(geoms[i])
-            if inter.is_empty:
-                continue
-            (hit if inter.area >= sliver else thin).append(names[i])
-        out[f["properties"]["SHORTNAM"]] = {"counties": sorted(hit), "boundary_slivers": sorted(thin)}
-    return out
+    with open(path, encoding="utf-8") as fh:
+        ds = json.load(fh).get("districts") or {}
+    return {k: {"counties": sorted(v.get("counties") or []), "boundary_slivers": sorted(v.get("slivers_rejected") or [])}
+            for k, v in ds.items()}
 
 
 def build(pages: dict | None = None, out_path: str = OUT) -> dict:
@@ -249,14 +238,17 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
             if k:
                 by_norm.setdefault(_norm(k), p)
                 by_name.setdefault(k, p)
-    cover = _counties_by_polygon(feats)
+    cover = _counties_by_verdict()
     matched = set()
     for d in districts:
         p = (by_norm.get(_norm(d["name"])) or by_norm.get(_norm(d["formerly"]))
              or _subset_match(d["name"], by_name) or _subset_match(d["formerly"], by_name))
         if p:
             matched.add(p["SHORTNAM"])
-            c = cover.get(p["SHORTNAM"]) or {}
+            c = cover.get(_gc_norm(p.get("DISTNAME") or ""))
+            if c is None:
+                raise RuntimeError(f"gcd_counties.json has no verdict for {p.get('DISTNAME')!r}: rebuild it from the same "
+                                   "overlay (build_gcd_counties.py) before the directory; nothing is written")
             d["overlay"] = {"short_name": p["SHORTNAM"], "legal_name": p.get("DISTNAME"),
                             "gwpacode": p.get("GWPACODE"), "district_number": p.get("DIST_NUM"),
                             "tceq_registry": p.get("TCEQ_REGIS"), "enabling_act": p.get("ENABLACT"),
@@ -295,9 +287,7 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
                               if d["rules_status"] not in ("NOT_RESEARCHED", "SOURCE_INCOMPLETE")),
             "rules_source_incomplete": sum(1 for d in districts
                                            if d["rules_status"] == "SOURCE_INCOMPLETE"),
-            "counties_note": ("`overlay.counties` is the set of counties the district's own mapped boundary covers by "
-                              "polygon intersection, slivers under about a tenth of a square mile listed separately. It is "
-                              "a boundary fact, not a statement about where the district's rules apply."),
+            "counties_note": COUNTIES_NOTE,
             "note": ("A directory, not a rules compilation. Websites, enabling acts and management plans only; no "
                      "production limit, spacing distance, permit threshold or fee is stated here. A management plan is "
                      "not a district's rules.")}
@@ -381,16 +371,56 @@ def restamp(out_path: str = OUT) -> dict:
     return doc["meta"]
 
 
+def recount(out_path: str = OUT, verdict: str | None = None) -> dict:
+    """Refresh only overlay.counties and overlay.boundary_slivers from gcd_counties.json, fetching nothing.
+
+    The counties are the boundary file's, not TWDB's pages', so a change to the rule or to the boundaries needs no
+    network; every other fact stays as the last build left it. Refuses when an authority matched to the overlay has no
+    verdict, which means gcd_counties.json was built from another overlay.
+    """
+    with open(out_path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    cover = _counties_by_verdict(verdict)
+    if not cover:
+        raise SystemExit(f"{verdict or os.path.relpath(GCD_COUNTIES, ROOT)} is missing or empty; nothing is written")
+    moved, pairs_before, pairs_after = [], 0, 0
+    for d in doc["districts"]:
+        o = d.get("overlay")
+        if not o:
+            continue
+        c = cover.get(_gc_norm(o.get("legal_name") or ""))
+        if c is None:
+            raise SystemExit(f"gcd_counties.json has no verdict for {o.get('legal_name')!r}; nothing is written")
+        was = list(o.get("counties") or [])
+        pairs_before += len(was)
+        pairs_after += len(c["counties"])
+        if was != c["counties"]:
+            moved.append(f"{d['name']}: {', '.join(sorted(set(was) - set(c['counties']))) or '-'} out"
+                         + (f", {', '.join(sorted(set(c['counties']) - set(was)))} in" if set(c["counties"]) - set(was) else ""))
+        o["counties"], o["boundary_slivers"] = c["counties"], c["boundary_slivers"]
+    doc["meta"]["counties_note"] = COUNTIES_NOTE
+    doc["meta"]["counties_recounted"] = _dt.date.today().isoformat()
+    storeio.write_json(out_path, doc, indent=1, sort_keys=True)
+    print(f"→ {out_path}: district-county pairs {pairs_before} → {pairs_after}; {len(moved)} authorities changed")
+    for m in moved:
+        print(f"    {m}")
+    return doc
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--restamp", action="store_true",
                     help="refresh rules_status from district_rules.yaml without fetching anything")
+    ap.add_argument("--recount", action="store_true",
+                    help="refresh each authority's counties from gcd_counties.json without fetching anything")
     a = ap.parse_args(argv)
     if a.build:
         build()
     elif a.restamp:
         restamp()
+    elif a.recount:
+        recount()
     else:
         ap.print_help()
     return 0

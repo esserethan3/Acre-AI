@@ -3879,6 +3879,15 @@ record cites by hash is on `main`.
   the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3345 (id
   42822754420), which passed every suite and the type check over every module (13:14 to 13:33 UTC), its ETL suite in 8
   minutes (13:16 to 13:24 UTC).
+- *2026-11-10, #100:* #98's CI record and the enhanced recovery injection line (the wells the Railroad Commission's
+  UIC records permit to inject for secondary or tertiary recovery near the parcel, and the liquid they reported on
+  Form H-10 beside the disposal wells') in the oilfield lens's disposal part, the golden rows, the lead export, the
+  portal, the statewide map's popup and the tract page's lens card: two commits, `2a036ba9` to `b5512441`. `checks.sh`
+  passed in full on `b5512441`, 24 minutes. Its smoke job, tests run 3346 (id 42828817063), passed every step from
+  13:54 to 13:59 UTC, the enhanced recovery block among them. #100 merged with a merge commit, `88d8970f`, at 13:59
+  UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3347 (id
+  42829627449), which passed every suite and the type check over every module (13:59 to 14:19 UTC), its ETL suite in 8
+  minutes (14:01 to 14:09 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

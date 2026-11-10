@@ -16,15 +16,20 @@ job ended no more than six months before that first month and no later than the 
 after the job (a well moved to a new lease, a recompletion) or before it (a refrac) is not that design's output.
 TARGET. The log of the first twelve months' BOE per 1,000 ft of lateral (BOE = oil + condensate + (gas + casinghead) / 6).
 FEATURES. Context: position (Texas Centric Albers, km), true vertical depth, the first producing month, the parent,
-child or co-developed class and the nearest offset's spacing. Design: proppant and fluid per foot and lateral length
-(logs), ceramic and resin-coated proppant, a slickwater system, 100 mesh.
+child or co-developed class, the nearest offset's spacing and the formation the well landed in (oildesign.landing_of:
+the deepest of its play's target formations whose top lies at or above that depth, as the well's own filings top it,
+else as the well bores within 3 km filed it). Design: proppant and fluid per foot and lateral length (logs), ceramic
+and resin-coated proppant, a slickwater system, 100 mesh.
 VALIDATION. Spatial: 25 km blocks, each wholly in one of five folds (GroupKFold), and every training well within 2 km of
 a test well dropped from that fold, so no test well's pad-mate or section neighbour trains the model that scores it.
 The design is said to add skill only where its mean gain in R² over the folds exceeds the folds' spread of that gain.
-NOT IN THE MODEL, and so in every curve: the operator (no operator is read: the standing rule), the landing zone within
-a field, the rock beyond depth and place, choke and artificial-lift practice. A curve is a pattern in what was done and
+NOT IN THE MODEL, and so in every curve: the operator (no operator is read: the standing rule), the bench within the
+formation a well landed in, the rock beyond depth and place, choke and artificial-lift practice. The landing formation
+is checked, where RAW_PERMITS is held, against the formation an RRC field name states (read in memory, counted, never
+kept). A curve is a pattern in what was done and
 what came of it, not an engineering design: it is said only inside the range a play's wells used (their 10th to 90th
-percentile), and never where the design adds no skill.
+percentile), and never where the design adds no skill. A play's formation holding min_play_wells of its wells gets its
+own curves too, over its own wells (by_landing), which the line says where most of a parcel's offsets landed in it.
 """
 from __future__ import annotations
 
@@ -39,17 +44,28 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
-from oildesign import months_after_job, play_of                      # noqa: E402 — the reader's own rules
+from oildesign import (LANDING_CLASSES, LANDING_DEPTH_AGREE, LANDING_MIN_TOPS, LANDING_OWN_SLACK_FT,  # noqa: E402
+                       LANDING_RADIUS_M, TARGETS, landing_nearby, landing_of,
+                       months_after_job, play_of, target_of)          # — the reader's own rules
 
 WELLS = os.path.join(ROOT, "data", "oil", "wells")
 META = os.path.join(ROOT, "data", "oil", "wells.meta.json")
 OUT = os.path.join(ROOT, "data", "oil", "design_read.json")
-VERSION = "design-read-1"
+RAW_PERMITS = os.path.join(ROOT, "data", "water", "raw", "rrc_horizontal", "daf318")   # held by hand; only to check
+VERSION = "design-read-2"
 CFG = {"seed": 42, "block_m": 25_000.0, "folds": 5, "first_min": "2016-01", "lateral_min": 3000.0, "lateral_max": 20000.0,
        "max_iter": 400, "learning_rate": 0.05, "max_leaf_nodes": 31, "min_samples_leaf": 40, "buffer_km": 2.0,
        "min_play_wells": 300, "prop_ft_bounds": [100, 6000], "fluid_ft_bounds": [3, 200], "frac_to_first_months": [-1, 6]}
 DESIGN = ["log_prop_ft", "log_fluid_ft", "log_lateral", "ceramic", "resin", "slickwater", "mesh100"]
-CONTEXT = ["x_km", "y_km", "tvd_kft", "year", "child", "codev", "parent", "spacing_kft"]
+LANDING = [f"landing: {c}" for c in LANDING_CLASSES]
+CONTEXT = ["x_km", "y_km", "tvd_kft", "year", "child", "codev", "parent", "spacing_kft"] + LANDING
+# An RRC field name that states the formation, for the check only: the Spraberry and Wolfbone trend areas do not.
+FIELD_FORMATION = (("Wolfbone", r"WOLFBONE"), ("Wolfcamp", r"WOLFCAMP"), ("Bone Spring", r"BONE SPRING|AVALON"),
+                   ("Eagle Ford", r"EAGLE ?FORD"), ("Austin Chalk", r"AUSTIN CHALK"),
+                   ("below the Eagle Ford", r"\bBUDA\b|GEORGETOWN"), ("Haynesville or Bossier", r"HAYNESVILLE|BOSSIER"),
+                   ("Cotton Valley", r"COTTON VALLEY"), ("Barnett", r"BARNETT"), ("Dean", r"\(DEAN\)"),
+                   ("Clear Fork", r"CLEAR ?FORK|LEONARD"),
+                   ("Delaware Mountain Group", r"\((?:DELAWARE|BRUSHY CANYON|CHERRY CANYON|BELL CANYON)"))
 GRIDS = {"prop_ft": [500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3500],
          "fluid_ft": [10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80]}
 
@@ -62,13 +78,24 @@ def _first_max(latest: str) -> str:
     return f"{y:04d}-{m:02d}"
 
 
+def _pool_well(r: dict) -> dict | None:
+    """A well bore as the landing rule reads its neighbours: its position and the tops it files for any play's target
+    (the others never count), in its filings' order."""
+    forms = [[nm, d] for nm, d in r.get("forms") or [] if nm and d and any(target_of(nm, pl) for pl in TARGETS)]
+    return {"api": r["api"], "lat": r["lat"], "lon": r["lon"], "forms": forms} if forms else None
+
+
 def rows(first_max: str) -> list:
     import numpy as np
     from pyproj import Transformer
+    from sklearn.neighbors import KDTree
     to = Transformer.from_crs("EPSG:4326", "EPSG:3083", always_xy=True)
-    out = []
+    out, wells, pool = [], [], []
     for p in sorted(glob.glob(os.path.join(WELLS, "*.json.gz"))):
         for r in json.load(gzip.open(p, "rt", encoding="utf-8"))["wells"]:
+            pw = _pool_well(r)
+            if pw:
+                pool.append(pw)
             if not r.get("horizontal"):
                 continue
             pr, f = r.get("production") or {}, r.get("frac") or {}
@@ -102,6 +129,67 @@ def rows(first_max: str) -> list:
                         "slickwater": 1.0 if f.get("fluid") == "slickwater" else (0.0 if f.get("fluid") == "gel or hybrid" else np.nan),
                         "mesh100": float("100" in (f.get("mesh") or [])), "prop_ft": pft, "fluid_ft": fft,
                         "y": math.log(boe / L * 1000), "boe_per_kft": boe / L * 1000})
+            wells.append({"api": r["api"], "lat": r["lat"], "lon": r["lon"], "frac": {"tvd": f.get("tvd")},
+                          "td": r.get("td"), "forms": r.get("forms") or []})
+    # The landing formation: the pool's tops within LANDING_RADIUS_M of each well (a planar search a little wider,
+    # then the reader's own distance on the ellipsoid).
+    pxy = np.array([to.transform(w["lon"], w["lat"]) for w in pool])
+    tree = KDTree(pxy)
+    hits = tree.query_radius(np.array([[o["x_km"] * 1000, o["y_km"] * 1000] for o in out]), r=LANDING_RADIUS_M * 1.05 + 50)
+    for o, w, ix in zip(out, wells, hits):
+        o["landing"] = landing_of(w, o["play"], landing_nearby(w, [pool[i] for i in ix]))
+        o["_api"] = w["api"]
+        for c, col in zip(LANDING_CLASSES, LANDING):
+            o[col] = 1.0 if o["landing"] == c else 0.0
+    return out
+
+
+def landing_check(rs: list, log=print) -> dict | None:
+    """The landing formation against the one an RRC field name states, where RAW_PERMITS is held: counts only, the
+    field names and API numbers read in memory and dropped."""
+    if not os.path.exists(RAW_PERMITS):
+        return None
+    import re
+    import oil_sources
+    hp = oil_sources.horizontal_permits(RAW_PERMITS)
+    named = agree = stated = 0
+    for r in rs:
+        fld = ((hp.get(r["_api"]) or (None, None, None))[2] or "").upper()
+        fc = next((c for c, rx in FIELD_FORMATION if re.search(rx, fld)), None)
+        if not fc or fc == "Wolfbone":
+            continue
+        stated += 1
+        if r["landing"] in LANDING_CLASSES[:-1]:
+            named += 1
+            agree += r["landing"] == fc
+    del hp
+    out = {"wells_whose_field_states_a_formation": stated, "named_by_tops": named, "agree": agree,
+           "agree_share": round(agree / named, 3) if named else None}
+    log(f"  landing against the field names: {out}")
+    return out
+
+
+def _curves(m, X_all, idx, sub: list, names: list) -> dict:
+    """Each design variable's curve over the wells idx: the model's mean prediction with that variable set to each
+    grid value, as a change on the lowest, and where it is said: inside the 10th to 90th percentile those wells used."""
+    import numpy as np
+    out = {}
+    for var, grid in GRIDS.items():
+        col = names.index("log_" + var.replace("_ft", "") + "_ft")
+        vals = []
+        for gv in grid:
+            Xg = X_all[idx].copy()
+            Xg[:, col] = math.log(gv)
+            vals.append(float(np.mean(m.predict(Xg))))
+        rel = [round(math.exp(v - vals[0]) - 1, 3) for v in vals]
+        top = max(rel)
+        obs = sorted(r[var] for r in sub)
+        q = [round(obs[int(p * (len(obs) - 1))], 1) for p in (0.1, 0.5, 0.9)]
+        inside = [(g, c) for g, c in zip(grid, rel) if q[0] <= g <= q[2]]
+        plateau = next((g for g, c in inside if top > 0 and c >= 0.9 * max(c2 for _g2, c2 in inside)), None) if inside else None
+        out[var] = {"grid": grid, "change_vs_lowest": rel, "observed_p10_p50_p90": q,
+                    "reaches_90pct_of_gain_inside_range_at": plateau,
+                    "still_rising_at_p90": bool(inside and inside[-1][1] >= max(c for _g, c in inside))}
     return out
 
 
@@ -127,6 +215,7 @@ def build(log=print) -> dict:
     if len(rs) < 2000:
         raise SystemExit(f"{len(rs):,} wells qualify, fewer than 2,000: the wells store is not whole")
     log(f"{len(rs):,} horizontals with a design, their first month {CFG['first_min']} to {first_max}")
+    check = landing_check(rs, log)
     X_ctx = np.array([[r[k] for k in CONTEXT] for r in rs], dtype=float)
     X_all = np.array([[r[k] for k in CONTEXT + DESIGN] for r in rs], dtype=float)
     y = np.array([r["y"] for r in rs])
@@ -164,27 +253,25 @@ def build(log=print) -> dict:
     for pl in sorted({r["play"] for r in rs}):
         idx = np.array([i for i, r in enumerate(rs) if r["play"] == pl])
         sub = [rs[i] for i in idx]
+        lands = {}
+        for c in LANDING_CLASSES:
+            v = [r["boe_per_kft"] for r in sub if r["landing"] == c]
+            if v:
+                lands[c] = {"n": len(v), "median_boe_per_kft": round(st.median(v))}
         rec = {"n": int(len(idx)), "median_boe_per_kft": round(st.median(r["boe_per_kft"] for r in sub)),
+               "landing": lands, "landing_not_named": sum(1 for r in sub if r["landing"] is None),
                "median_prop_ft": round(st.median(r["prop_ft"] for r in sub)),
                "median_fluid_ft": round(st.median(r["fluid_ft"] for r in sub), 1),
                "child_share": round(sum(r["child"] for r in sub) / len(sub), 3)}
         if m is not None and len(idx) >= CFG["min_play_wells"] and pl != "other":
-            for var, grid in GRIDS.items():
-                col = names.index("log_" + var.replace("_ft", "") + "_ft")
-                vals = []
-                for gv in grid:
-                    Xg = X_all[idx].copy()
-                    Xg[:, col] = math.log(gv)
-                    vals.append(float(np.mean(m.predict(Xg))))
-                rel = [round(math.exp(v - vals[0]) - 1, 3) for v in vals]
-                top = max(rel)
-                obs = sorted(r[var] for r in sub)
-                q = [round(obs[int(p * (len(obs) - 1))], 1) for p in (0.1, 0.5, 0.9)]
-                inside = [(g, c) for g, c in zip(grid, rel) if q[0] <= g <= q[2]]
-                plateau = next((g for g, c in inside if top > 0 and c >= 0.9 * max(c2 for _g2, c2 in inside)), None) if inside else None
-                rec[var] = {"grid": grid, "change_vs_lowest": rel, "observed_p10_p50_p90": q,
-                            "reaches_90pct_of_gain_inside_range_at": plateau,
-                            "still_rising_at_p90": bool(inside and inside[-1][1] >= max(c for _g, c in inside))}
+            rec.update(_curves(m, X_all, idx, sub, names))
+            by = {}
+            for c in LANDING_CLASSES[:-1]:
+                li = np.array([i for i in idx if rs[i]["landing"] == c])
+                if len(li) >= CFG["min_play_wells"]:
+                    by[c] = {"n": int(len(li)), **_curves(m, X_all, li, [rs[i] for i in li], names)}
+            if by:
+                rec["by_landing"] = by
         plays[pl] = rec
     out = {"meta": {"version": VERSION, "built": _dt.date.today().isoformat(), "wells_store": wm.get("version"),
                     "production_latest_month": latest, "first_months": [CFG["first_min"], first_max],
@@ -194,8 +281,17 @@ def build(log=print) -> dict:
                                   "test well dropped from that fold",
                     "rule": "the design adds skill where its mean R2 gain over the folds is positive and exceeds the folds' "
                             "spread of it; curves are said only then, and only inside each play's 10th to 90th percentile",
-                    "not_in_the_model": "the operator, the landing zone within a field, the rock beyond depth and place, "
-                                        "choke and artificial-lift practice",
+                    "not_in_the_model": "the operator, the bench within the formation a well landed in, the rock beyond "
+                                        "depth and place, choke and artificial-lift practice",
+                    "landing": {"rule": "the deepest of the play's target formations whose top lies at or above the "
+                                         f"job's true vertical depth, where it and RRC's total depth agree within "
+                                         f"{LANDING_DEPTH_AGREE:.0%}: the well's own filed top (within "
+                                         f"{LANDING_OWN_SLACK_FT} ft below it), else the median top filed by at "
+                                         f"least {LANDING_MIN_TOPS} well bores within {LANDING_RADIUS_M:,.0f} m",
+                                "targets": {p: [c for c, _rx in t] for p, t in TARGETS.items()},
+                                "wells": {c: sum(1 for r in rs if r["landing"] == c) for c in LANDING_CLASSES},
+                                "not_named": sum(1 for r in rs if r["landing"] is None),
+                                "checked_against_field_names": check},
                     "is_not": "an engineering design or a forecast: a pattern in what offset wells did and what came of it"},
            "n": len(rs), "folds": folds, "cv": cv, "design_adds_skill": adds, "plays": plays}
     with open(OUT + ".tmp", "w", encoding="utf-8") as fh:

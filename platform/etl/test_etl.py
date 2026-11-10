@@ -34349,6 +34349,92 @@ finally:
     _ab_rd.urllib.request.urlopen = _rd_saved_open
 check(_rd_refused and len(_rd_tries) == 1, "  a refusal (403 or 407) stops the pull at the first answer, never retried")
 
+# ---------------------------------------------------------------- the formation a horizontal landed in (2026-11-10)
+print("\nthe formation a horizontal landed in: own tops, else the median of the tops filed around it")
+import oildesign as _odl                                                   # noqa: E402
+import build_oil_design as _bodl                                           # noqa: E402
+
+
+def _wl(api, lat, lon, forms, tvd=None):
+    return {"api": api, "lat": lat, "lon": lon, "forms": forms, "frac": {"tvd": tvd} if tvd else {}}
+
+
+_ML = "Permian (Midland)"
+_hl1 = _wl("L1", 32.0, -102.0, [["SPRABERRY", 7000], ["DEAN", 8200], ["WOLFCAMP - H2S", 8450]], 8400)
+_hl2 = _wl("L2", 32.0, -102.0, [["SPRABERRY", 7000], ["DEAN", 8200], ["WOLFCAMP", 8550]], 8400)
+check(_odl.landing_of(_hl1, _ML, []) == "Wolfcamp" and _odl.landing_of(_hl2, _ML, []) == "Dean",
+      "  a well's own top counts at or above its depth, within 100 ft below it, its remarks (' - H2S') dropped: "
+      "Wolfcamp at 8,450 ft over a lateral at 8,400; at 8,550 the Dean above it")
+_nbl = [(100.0 * i, _wl(f"N{i}", 32.0, -102.0, [["WOLFCAMP", d]])) for i, d in ((1, 8300), (2, 8350), (3, 8390))]
+_hl3 = _wl("L3", 32.0, -102.0, [["SPRABERRY", 7000]], 8400)
+check(_odl.landing_of(_hl3, _ML, _nbl) == "Wolfcamp" and _odl.landing_of(_hl3, _ML, _nbl[:2]) == "Spraberry",
+      "  a target the well's filings do not top is read from the median of at least three tops filed around it "
+      "(8,350 ft over 8,400: the Wolfcamp); two are not enough")
+_nbl2 = [(100.0 * i, _wl(f"M{i}", 32.0, -102.0, [["WOLFCAMP", 8450]])) for i in (1, 2, 3)]
+_hl4 = _wl("L4", 32.0, -102.0, [["SPRABERRY", 7000], ["WOLFCAMP", 8600]], 8400)
+check(_odl.landing_of(_hl3, _ML, _nbl2) == "Spraberry" and _odl.landing_of(_hl4, _ML, _nbl) == "Spraberry",
+      "  a neighbour's top has no slack (8,450 below 8,400 is not landed in), and a well's own top stands over its "
+      "neighbours' (its Wolfcamp at 8,600 keeps it in the Spraberry though theirs lie at 8,350)")
+_hl5 = _wl("L5", 32.0, -102.0, [["SPRABERRY", 7000]], 5200)
+check(_odl.landing_of(_hl5, _ML, []) == _odl.ABOVE_TARGETS
+      and _odl.landing_of(_wl("L6", 32.0, -102.0, [["SAN ANDRES - SALTWATER FLOW", 4300]], 5200), _ML, []) == "San Andres"
+      and _odl.landing_of(_wl("L7", 32.0, -102.0, [], 8000), _ML, []) is None
+      and _odl.landing_of(_wl("L8", 32.0, -102.0, [["WOLFCAMP", 8000]]), _ML, []) is None
+      and _odl.landing_of(_hl1, "other", []) is None,
+      "  above every target top known, the play's targets are named as above it; no tops at all, no depth, or a play "
+      "with no targets named, no landing")
+_hl9 = _wl("L9", 32.0, -102.0, [["TOP OF WOLFCAMP", 8300], ["LOWER SPRAYBERRY", 7600], ["UPPER SPRAYBERRY", 6900]], 8400)
+_hl10 = _wl("L10", 32.0, -102.0, [["SPRABERRY", 7000], ["BASE WOLFCAMP", 8300], ["B/WOLFCAMP", 8310]], 8400)
+check(_odl.landing_of(_hl9, _ML, []) == "Wolfcamp" and _odl.target_tops(_hl9, _ML) == {"Wolfcamp": 8300, "Spraberry": 6900}
+      and _odl.landing_of(_hl10, _ML, []) == "Spraberry" and _odl.target_of("GIDDINGS (AUSTIN CHALK-3)", "Eagle Ford") == "Austin Chalk"
+      and _odl.target_of("T. CLEARFORK C-1", _ML) == "Clear Fork" and _odl.target_of("GRAYBURG-SAN ANDRES", _ML) is None,
+      "  a filed name read as its formation: 'TOP OF WOLFCAMP' and 'LOWER SPRAYBERRY' count, each formation at the shallowest "
+      "top filed for it; a base ('BASE WOLFCAMP', 'B/WOLFCAMP') is never a top; a field-style name by its brackets")
+_hl11 = dict(_wl("L11", 33.0, -102.8, [["SAN ANDRES", 4537], ["WOLFCAMP", 8300], ["PENNSYLVANIAN", 8700]], 9175), td=5934)
+_hl12 = dict(_wl("L12", 33.0, -102.8, [["WOLFCAMP", 8300]], 8400), td=8150)
+check(_odl.landing_depth(_hl11) is None and _odl.landing_of(_hl11, _ML, []) is None and _odl.landing_of(_hl12, _ML, []) == "Wolfcamp",
+      "  a job's true vertical depth that RRC's total depth disagrees with by more than 10% (9,175 ft against 5,934) names "
+      "no landing; one within it (8,400 against 8,150) does")
+_DL = "Permian (Delaware)"
+_hd = _wl("D1", 31.5, -103.5, [["BELL CANYON", 5000], ["3RD BONE SPRING SAND", 9800], ["WOLFCAMP", 10600]], 10100)
+_hd2 = _wl("D2", 31.5, -103.5, [["BRUSHY CANYON", 7000], ["AVALON", 8000]], 8100)
+check(_odl.landing_of(_hd, _DL, []) == "Bone Spring" and _odl.landing_of(_hd2, _DL, []) == "Bone Spring"
+      and _odl.landing_of(_wl("E1", 28.5, -98.5, [["AUSTIN CHALK - H2S", 10500], ["EAGLEFORD", 10900]], 10950), "Eagle Ford", []) == "Eagle Ford"
+      and _odl.landing_of(_wl("E2", 28.5, -98.5, [["AUSTIN CHALK", 10500], ["EAGLE FORD SHALE", 10900]], 10600), "Eagle Ford", []) == "Austin Chalk"
+      and _odl.landing_of(_wl("H1", 32.2, -94.3, [["COTTON VALLEY", 9500], ["HAYNESVILLE SHALE", 11800]], 11900), "Haynesville", []) == "Haynesville or Bossier",
+      "  each play's targets as its filings name them: a Bone Spring sand by number and the Avalon; the Eagle Ford "
+      "under the Austin Chalk, spelt either way; the Haynesville under the Cotton Valley")
+_ring = [_wl("C", 32.0, -102.0, []), _wl("X", 32.0 + 2_990 / 110_850, -102.0, []), _wl("Y", 32.0 + 3_010 / 110_850, -102.0, [])]
+_nn = _odl.landing_nearby(_ring[0], _ring)
+check([x["api"] for _d, x in _nn] == ["X"] and 2_900 < _nn[0][0] < 3_000,
+      f"  the wells around a horizontal are those within {_odl.LANDING_RADIUS_M:,.0f} m on the ellipsoid, itself left "
+      f"out: {[(round(d), x['api']) for d, x in _nn]}")
+check(_odl._landed(["Wolfcamp", "Wolfcamp", "Spraberry", None]) == "the Wolfcamp 2, the Spraberry 1 (1 not named)"
+      and _odl._landed(["below the Wolfcamp"]) == "below the Wolfcamp 1" and _odl._landed([None, None]) == "none named",
+      "  the line says where the offsets landed, the commonest first, and how many no tops name")
+check(set(_odl.LANDING_CLASSES) == {c for t in _odl.TARGETS.values() for c, _rx in t} | {_odl.ABOVE_TARGETS}
+      and all(f"landing: {c}" in _bodl.CONTEXT for c in _odl.LANDING_CLASSES),
+      "  the design read takes every landing class into its context")
+_drl = _odl.read()
+_lm = (_drl.get("meta") or {}).get("landing") or {}
+_ck = _lm.get("checked_against_field_names") or {}
+check(_drl.get("meta", {}).get("version") == "design-read-2" and (_ck.get("agree_share") or 0) >= 0.8
+      and all(sum(v["n"] for v in (p.get("landing") or {}).values()) + p.get("landing_not_named", 0) == p["n"]
+              for p in (_drl.get("plays") or {}).values()),
+      f"  the read on disk names a landing for its wells, every play's wells counted once, and agrees with the RRC field "
+      f"names that state a formation for at least 80% of the wells its tops name: {_ck}")
+check(_odl._lead(["Wolfcamp", "Wolfcamp", "Spraberry"]) == "Wolfcamp" and _odl._lead(["Wolfcamp", "Spraberry", None, None]) is None
+      and _odl._lead([_odl.ABOVE_TARGETS, _odl.ABOVE_TARGETS, "Dean"]) is None and _odl._lead([]) is None
+      and _odl._wells_in("Wolfcamp") == "Wolfcamp wells" and _odl._wells_in("below the Wolfcamp") == "wells below the Wolfcamp",
+      "  the line takes a formation's own curves only where more than half of the offsets landed in it")
+_byl = {pl: sorted(p.get("by_landing") or {}) for pl, p in (_drl.get("plays") or {}).items()}
+_mpw = (_drl.get("meta") or {}).get("config", {}).get("min_play_wells", 300)
+check(all(set(_byl[pl]) == {c for c, v in (p.get("landing") or {}).items() if c != _odl.ABOVE_TARGETS and v["n"] >= _mpw}
+          if p.get("prop_ft") else not _byl[pl] for pl, p in _drl["plays"].items())
+      and all({"n", "prop_ft", "fluid_ft"} <= set(v) for p in _drl["plays"].values() for v in (p.get("by_landing") or {}).values()),
+      f"  each play's formations holding {_mpw} of its wells or more have their own curves in the read on disk: {_byl}")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

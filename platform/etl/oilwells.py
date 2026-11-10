@@ -12,7 +12,8 @@ said on the `oil_wells` site line.
 
 The line reports the well bores within 2 mi of the centroid: how many, how many horizontal, producing in the last
 twelve months reported, and plugged; the formations their filings top most often, at the median depth; the parent and
-child classes of the horizontals; then the nearest well bore and the nearest horizontal, each with its API number,
+child classes of the horizontals; then the nearest well bore and the nearest horizontal (with the formation it landed
+in, oildesign.landing_of), each with its API number,
 distance, total depth, play, completion, production, casing, frac design and latest test.
 
 WHAT IT IS NOT. A title, lease or royalty record, a reserve estimate or a forecast: what each well's filings and
@@ -209,13 +210,27 @@ def test_phrase(w: dict) -> str | None:
     return s
 
 
-def describe_well(d: float, w: dict) -> str:
+def landing(lat, lon, w: dict) -> str | None:
+    """The formation a horizontal landed in (oildesign.landing_of), read from the well bores within its radius of the
+    well; they lie within RADIUS_MI and that radius of the parcel the well was found from."""
+    import oildesign                                   # here, not above: oildesign reads this module's store
+    if not w.get("horizontal"):
+        return None
+    pool = [x for _d, x in (within(lat, lon, RADIUS_MI * MILE_M + oildesign.LANDING_RADIUS_M) or []) if x.get("forms")]
+    play = w.get("play") or oildesign.play_of(None, w["lat"], w["lon"])
+    return oildesign.landing_of(w, play, oildesign.landing_nearby(w, pool))
+
+
+def describe_well(d: float, w: dict, landed: str | None = None) -> str:
     kind = "horizontal" if w.get("horizontal") else "vertical or directional"
     head = [f"API {_api(w['api'])} at {_mi(d)}, {kind}"]
     if w.get("td"):
         head.append(f"total depth {_n(w['td'])} ft" + (" (true vertical)" if w.get("horizontal") else ""))
     if w.get("lateral_ft"):
         head.append(f"lateral {_n(w['lateral_ft'])} ft")
+    if landed:
+        where = landed if landed.startswith(("below ", "above ")) else "in the " + landed
+        head.append(f"landed {where} by the formation tops filed for it and around it")
     if w.get("play") and w["play"] != "other":
         head.append(f"in the {w['play']} play")
     when = w.get("compl") or w.get("w2g1") or w.get("orig_compl")
@@ -271,10 +286,11 @@ def clause(lat, lon) -> str | None:
                      + (f", and {unc} not classed for want of a bottom location or a start on file" if unc else ""))
     filed = [(d, w) for d, w in near if _filed(w)] or near
     d0, w0 = filed[0]
-    parts.append(("nearest with a completion on file: " if filed is not near else "nearest: ") + describe_well(d0, w0))
+    parts.append(("nearest with a completion on file: " if filed is not near else "nearest: ")
+                 + describe_well(d0, w0, landing(lat, lon, w0)))
     if hz and not w0.get("horizontal"):
         dh, wh = next(((d, w) for d, w in filed if w.get("horizontal")), None) or next((d, w) for d, w in near if w.get("horizontal"))
-        parts.append("nearest horizontal: " + describe_well(dh, wh))
+        parts.append("nearest horizontal: " + describe_well(dh, wh, landing(lat, lon, wh)))
     return (" — ".join(parts) + " — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, "
             "lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split "
             "among its wells, and Texas reports no produced water monthly")

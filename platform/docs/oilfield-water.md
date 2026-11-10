@@ -4942,8 +4942,9 @@ kept in its place.
 well reporting production in the last 12 months reported, and plugged; the three formations their filings top most
 often, at the median depth of each one's top as its newest filing gives it; the horizontals' parent/child classes, and
 how many could not be classed; then the nearest well bore with a completion on file and, where it is not horizontal, the
-nearest horizontal, each with its API number, distance, total depth (true vertical for a horizontal), lateral, play,
-completion month, plugging, production (with the first 12 months only where its production began after RRC's data did),
+nearest horizontal, each with its API number, distance, total depth (true vertical for a horizontal), lateral, the
+formation a horizontal landed in (2026-11-10, below), play, completion month, plugging, production (with the first 12
+months only where its production began after RRC's data did),
 casing, frac design and latest test. It says it is what each well's filings and disclosures say, as filed, and not a
 title, lease or royalty record, a reserve estimate or a forecast. It is silent where no well bore lies within 2 mi.
 
@@ -4955,10 +4956,12 @@ later than the month after it. Of the 13,177 wells otherwise in its ranges, 439 
 first year is not that design's output: 17 produced before their job ended (a refrac on a producing well), 183 began
 producing 7 to 24 months after it and 239 more than two years after (a well moved to a new lease, or a recompletion;
 one in Martin County has a job of 2013 and its own lease's first month in 2022). Context: position, true vertical
-depth, vintage, parent/child class and spacing. Design: proppant and water per foot, lateral length, ceramic,
-resin-coated, slickwater, 100 mesh. Validated on 25 km blocks, five folds, with every training well within 2 km of a
-test well dropped: R² 0.390 ± 0.081 on context alone and 0.429 ± 0.076 with design, a gain of 0.039 ± 0.006, positive
-in every fold, so the read finds that design explains output beyond place, depth, vintage and parent/child status.
+depth, vintage, parent/child class, spacing and the formation the well landed in (2026-11-10, below). Design: proppant
+and water per foot, lateral length, ceramic, resin-coated, slickwater, 100 mesh. Validated on 25 km blocks, five
+folds, with every training well within 2 km of a test well dropped: R² 0.394 ± 0.084 on context alone and 0.431 ±
+0.076 with design, a gain of 0.037 ± 0.011, positive in every fold, so the read finds that design explains output
+beyond place, depth, vintage, parent/child status and the formation a well landed in (before that formation was in the
+context: 0.390 ± 0.081, 0.429 ± 0.076 and 0.039 ± 0.006).
 Before the window the gain read 0.065 ± 0.030 on lower skill all round (0.298 and 0.363): an early, lighter design
 set beside a later year's output had passed for design at work. Each play's response to proppant and to water per
 foot is computed with the model and said only inside the 10th to 90th percentile its own wells used.
@@ -4973,9 +4976,11 @@ adds no skill on ground the model was not fit to, and no operator is in the mode
 model's ranges, first producing within six months of that job, and twelve months of production since 2016 — how many,
 their lateral, proppant and base water per foot and first-year output per 1,000 ft (median and range), how the best
 quarter by that output (the top quarter to the nearest well) was completed against the rest, and the play's response
-to proppant and water with the model's held-out skill. It says it is a pattern in what
-offset wells did and what came of it, not an engineering design or a forecast: the landing zone and the rock beyond
-depth and place are not in it, nor is the operator. It is silent with fewer than four such wells.
+to proppant and water with the model's held-out skill; where the offsets landed, the best quarter's landing beside its
+design, and the play's median output for each formation they landed in (2026-11-10, below). It says it is a pattern in
+what offset wells did and what came of it, not an engineering design or a forecast: the landing formation is named
+from filed tops, not the bench within it, and the rock beyond depth and place is not in it, nor is the operator. It
+is silent with fewer than four such wells.
 
 **The H-8 losses** (`build_h8_spills.py` → `data/water/h8_spills.json.gz`): RRC's yearly Form H-8 workbooks, 2009 to
 2026, 14,679 reports. Every sheet of a workbook is read, and a report is kept in its own year's workbook only: RRC's 2015
@@ -5497,6 +5502,61 @@ produced_water_tests line reads the same store in barrels and was right; nothing
   the three fields; their text is unchanged and their stores' hashes are refreshed.
 - The ETL suite holds it: a test of 400 bbl of water and 200 tenths of a barrel of oil is 20.0 bbl/d of oil, a ratio
   of 20 and 8.0 million bbl of water to date on 400,000 bbl of oil; a G-10's test day says condensate.
+
+## The formation each horizontal landed in (2026-11-10)
+
+The design read left out where a horizontal's lateral runs. A well's completion filings top the formations its bore
+went through (the Full Wellbore file's formation record, `forms` in the wells store), and its FracFocus job gives the
+true vertical depth of the lateral where it and RRC's total depth for the well agree within 10% (325 of the read's
+wells disagree by more, and are not named). `oildesign.landing_of` now names the formation each horizontal landed in,
+and the design read and the `offset_design` line both take it.
+
+- **The rule.** The deepest of the play's target formations whose top lies at or above that depth: in the Midland
+  Basin the San Andres, Clear Fork, Spraberry, Dean, Wolfcamp and the formations below it; in the Delaware the
+  Delaware Mountain Group, Bone Spring, Wolfcamp and below it; in the Eagle Ford play the Austin Chalk, Eagle Ford and
+  the Buda and below; in the Haynesville the Cotton Valley and the Haynesville or Bossier; in the Barnett the Barnett
+  and below it. A top is the well's own, the shallowest its filings give for the formation (up to 100 ft below the
+  depth counts: a top read in measured depth, or rounded), else the median top filed by at least three well bores
+  within 3,000 m of it. A filed name is read without its remarks (" - H2S"), as the formation in its brackets
+  ("GIDDINGS (AUSTIN CHALK-3)"), and without a leading top or bench word ("TOP OF WOLFCAMP", "LOWER SPRAYBERRY"); a
+  base ("BASE DEAN", "B/WOLFCAMP") is never read as a top.
+- **Why the wells around it.** A filing often stops at the formation above the one the well was drilled for. On their
+  own tops alone, 445 of the Delaware Basin's horizontals sat in the Delaware Mountain Group, a median 6,301 ft above
+  their laterals; with the tops filed around them, 31 do.
+- **Checked against the field names.** For 7,126 of the 12,738 wells the RRC field name states a formation (the
+  Spraberry and Wolfbone trend areas do not); the rule names a target for 6,632 of them, and 5,783 agree (87.2%),
+  against 79.0% from each well's own tops alone. The field names are read in memory, counted and dropped, and
+  `build_oil_design.py` repeats the check wherever the horizontal permits file is held.
+- **Where they landed.** Of the 12,738: the Wolfcamp 5,791, the Eagle Ford 2,060, the Spraberry 1,200, the Bone Spring
+  721, the Haynesville or Bossier 441, the Austin Chalk 369, the Barnett 261, the Dean 220, the Cotton Valley 183,
+  below the Wolfcamp 159 and the rest fewer; 288 lie above every target top known around them, and 786 are not named
+  (307 of them in no play the rule names).
+- **In the model.** The landing formation is context now. On the same blocks, folds and buffer: R² 0.394 ± 0.084 on
+  context alone and 0.431 ± 0.076 with design, a gain of 0.037 ± 0.011 from design, positive in every fold (0.022 to
+  0.055). Design still explains output beyond place, depth, vintage, parent/child status and the formation a well
+  landed in, and each play's response to proppant and water is read with each well's landing as it was.
+- **By formation.** Each play's median first 12 months per 1,000 ft of lateral by where its wells landed: the Midland
+  Basin's Wolfcamp 20,953 BOE (3,331 wells) and Spraberry 18,285 BOE (1,200 wells); the Delaware's Wolfcamp 31,816 BOE
+  (2,460 wells) and Bone Spring 23,601 BOE (721 wells); the Eagle Ford play's Eagle Ford 22,462 BOE (2,060 wells) and
+  Austin Chalk 30,613 BOE (369 wells); the Haynesville or Bossier 70,422 BOE (441 wells) and the Cotton Valley 39,710
+  BOE (183 wells). Medians of what was drilled where and when, not a ranking of the rock.
+- **Curves by formation.** Where at least 300 of a play's wells landed in one formation, the read keeps that
+  formation's own response to proppant and water, over its own wells, and the line says it where more than half of a
+  parcel's offsets landed there: in the Midland Basin output per foot changes +9% from 1,750 to 2,500 lb/ft of
+  proppant for the Wolfcamp's 3,331 wells and +0% from 1,750 to 2,250 lb/ft for the Spraberry's 1,200, and +7% from 40
+  to 60 and +16% from 35 to 50 bbl/ft of water, where the play's 5,171 together read +8% from 1,750 to 2,500 lb/ft and
+  +7% from 40 to 60 bbl/ft.
+- **The line.** `offset_design` says where its offsets landed ("the Wolfcamp 30, the Bone Spring 8 (1 not named)" at
+  the Reeves County golden parcel), the best quarter's landing beside its design, and the play's median for each
+  formation its offsets landed in that holds at least 30 of the play's wells. It says the landing formation is named
+  from filed tops, not the bench within it.
+- **The oil wells line.** `oil_wells` names the formation its nearest horizontal landed in, by the same rule.
+- **Checked at the golden parcels.** A reader written apart from `oildesign.py` and `oil_sources.py`, from the raw
+  Full Wellbore file with its own reading of the names and pyproj's geodesic, gives the same landing for all 93
+  offsets at the four golden parcels that have them and for each parcel's nearest horizontal; the parcels'
+  `offset_design` and `oil_wells` rows are rewritten with it.
+- **Not in it.** The bench within a formation (the Wolfcamp A from the B, the second Bone Spring sand from the third):
+  the filings rarely top one.
 
 ## Still to do
 

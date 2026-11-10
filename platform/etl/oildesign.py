@@ -5,14 +5,17 @@ The offsets are the horizontals within 3 mi of the centroid on their own lease (
 lateral, a FracFocus design whose job ended no more than six months before the well's first producing month (and no
 later than the month after it), and twelve months of production since 2016. The line says how many; their lateral length,
 proppant per foot and base water per foot (median and range); their first twelve months' output per 1,000 ft of lateral
-(median and range); how the best quarter of them by that output was completed against the rest; and, where the
-statewide model finds that design explains output beyond place, depth, vintage and parent/child status, how the
-play's output answers proppant and fluid per foot inside the range its own wells used, with the model's cross-validated
-skill.
+(median and range); where they landed, by the formation tops filed for each and around it (landing_of); how the best
+quarter of them by that output was completed, and where it landed, against the rest; and, where the
+statewide model finds that design explains output beyond place, depth, vintage, parent/child status and the formation a
+well landed in, how the play's output answers proppant and fluid per foot inside the range its own wells used, with the
+model's cross-validated skill: the curves of the play's wells in one formation where more than half of the offsets
+landed in it and the read holds them (by_landing, 300 wells or more), else the play's; and each play's median output
+for each formation its offsets landed in.
 
 WHAT IT IS NOT. An engineering design, a forecast or a recommendation: a pattern in what offset wells did and what came
-of it. The landing zone within a field and the rock beyond depth and place are not in the model, and neither is the
-operator: a test on 2026-11-09 that gave the model the operator of each well's first month (read in memory, never kept)
+of it. The landing formation is named from filed tops, not the bench within it; the rock beyond depth and place is not
+in the model, and neither is the operator: a test on 2026-11-09 that gave the model the operator of each well's first month (read in memory, never kept)
 found no skill on held-out blocks (R² 0.429 without it, 0.410 with it). Production is RRC's lease report for a lease with
 that one well on it.
 """
@@ -21,17 +24,20 @@ from __future__ import annotations
 import functools
 import json
 import os
+import re
 import statistics as st
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import oilwells                                                            # noqa: E402
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "oil", "design_read.json")
 RADIUS_MI = 3.0
 FIRST_MIN = "2016-01"
 MIN_OFFSETS = 4
+MIN_LANDING_WELLS = 30       # a play's median by landing formation is said from this many of its wells
 PLATEAU_NOTE = 0.9
 
 
@@ -91,6 +97,121 @@ def months_after_job(w: dict) -> int | None:
         return None
 
 
+# ---------------------------------------------------------------- the formation a horizontal landed in
+# A well's filings record the tops of the formations its bore went through (the Full Wellbore file's formation record).
+# A horizontal landed in the deepest of its play's target formations whose top lies at or above the true vertical depth
+# its FracFocus job gives, which is where the lateral runs. Its own filings' top counts first; a target its filings do
+# not top is read from the tops the wells around it filed (the median, from at least LANDING_MIN_TOPS of the well bores
+# within LANDING_RADIUS_M), since a filing often stops at the formation above the one the well was drilled for.
+# Checked on 2026-11-10 against the 7,126 of the read's wells whose RRC field name states a formation (the Spraberry and
+# Wolfbone trend areas do not): 87.2% of those the rule names agree, against 79.0% from a well's own tops alone.
+LANDING_RADIUS_M = 3000.0
+LANDING_MIN_TOPS = 3
+LANDING_OWN_SLACK_FT = 100           # a well's own top may lie this far below its depth: a top read in measured depth, or rounded
+LANDING_DEPTH_AGREE = 0.10           # the job's true vertical depth and the filed total depth agree this closely
+ABOVE_TARGETS = "above the play's targets"
+# A filing names a formation's top many ways: "TOP OF WOLFCAMP", "T. CLEARFORK", "LOWER SPRABERRY", "3RD BONE SPRING SAND",
+# "GIDDINGS (AUSTIN CHALK-3)", now and then "SPRAYBERRY". A name is read without its remarks (" - H2S"), as the formation
+# in its brackets where it has them, and without a leading "top" or bench (upper, middle, lower): a bench's top lies
+# inside its formation. A formation's base ("BASE DEAN", "B/WOLFCAMP") is not its top and never counts.
+_BASE = re.compile(r"^(?:BASE OF |BASE/|BASE |B\. ?|B/)")
+_TOP = re.compile(r"^(?:TOP OF |TOP/|TOP |T\. ?|T/|T )")
+_BENCH = re.compile(r"^(?:UPPER |UPR\.? |UP\. |U\. ?|U/|U |MIDDLE |MID\.? |M\. |LOWER |LWR\.? |LO\. |L\. ?|L/|L )")
+TARGETS: dict = {                    # each play's targets, shallow to deep, as the name reads once tidied (above)
+    "Permian (Midland)": (
+        ("San Andres", r"^SAN ANDREA?S\b"),
+        ("Clear Fork", r"^(?:CLEAR ?FORK|LEONARD)"),
+        ("Spraberry", r"^(?:SPRAY?BERRY|JO MILL)"),
+        ("Dean", r"^DEAN\b"),
+        ("Wolfcamp", r"^WOLF ?CAMP"),
+        ("below the Wolfcamp", r"^(?:STRAWN|ATOKA|BARNETT?\b|WOODFORD|MISSISSIPP|CISCO|CANYON|PENNSYLVANIAN|CLINE)")),
+    "Permian (Delaware)": (
+        ("Delaware Mountain Group", r"^(?:BELL CANYON|CHERRY CANYON|BRUSHY CANYON|DELAWARE|FORD[- /]+DELAWARE|LAMAR)"),
+        ("Bone Spring", r"^(?:AVALON|(?:1ST|2ND|3RD|FIRST|SECOND|THIRD) BONE ?SPRINGS?|BONE ?SPRINGS?)"),
+        ("Wolfcamp", r"^WOLF ?CAMP"),
+        ("below the Wolfcamp", r"^(?:STRAWN|ATOKA|BARNETT?\b|WOODFORD|MISSISSIPP|PENNSYLVANIAN|MORROW)")),
+    "Eagle Ford": (
+        ("Austin Chalk", r"^(?:HAWKVILLE )?AUSTIN CH(?:ALK|K)\b"),
+        ("Eagle Ford", r"^(?:BRISCOE RANCH )?EAGLE ?FORD"),
+        ("below the Eagle Ford", r"^(?:BUDA|GEORGETOWN|EDWARDS|PEARSALL|GLEN ROSE)")),
+    "Haynesville": (
+        ("Cotton Valley", r"^COTTON VALLEY"),
+        ("Haynesville or Bossier", r"^(?:HAYNESVILL?E?|BOSSIER)")),
+    "Barnett": (
+        ("Barnett", r"^BARNETT?\b"),
+        ("below the Barnett", r"^(?:VIOLA|ELLENBURGER)")),
+}
+_TARGET_RX = {p: tuple((c, re.compile(rx)) for c, rx in t) for p, t in TARGETS.items()}
+LANDING_CLASSES = tuple(sorted({c for t in TARGETS.values() for c, _rx in t})) + (ABOVE_TARGETS,)
+
+
+@functools.lru_cache(maxsize=1 << 18)
+def target_of(name: str, play: str) -> str | None:
+    """The play's target whose top a filing's formation name gives (the name tidied as above), else None."""
+    b = re.sub(r"\s*-\s.*$", "", " ".join(str(name).upper().split()))
+    m = re.search(r"\(([^()]*)\)", b)
+    if m and m.group(1).strip():
+        b = m.group(1).strip()
+    if _BASE.match(b):
+        return None
+    b = _BENCH.sub("", _TOP.sub("", b, count=1), count=1)
+    for canon, rx in _TARGET_RX.get(play, ()):
+        if rx.search(b):
+            return canon
+    return None
+
+
+def target_tops(w: dict, play: str) -> dict:
+    """{target: top ft} as a well bore's own filings give them: the shallowest top filed for each of the play's targets."""
+    out: dict = {}
+    for nm, d in w.get("forms") or []:
+        if nm and d:
+            c = target_of(nm, play)
+            if c and (c not in out or d < out[c]):
+                out[c] = d
+    return out
+
+
+def landing_depth(w: dict) -> float | None:
+    """The true vertical depth a horizontal's lateral runs at: its FracFocus job's, between 1,000 and 20,000 ft, where
+    RRC's total depth for the well (true vertical for a horizontal) is not on file or agrees with it within
+    LANDING_DEPTH_AGREE. Where the two disagree (325 of the design read's 12,738 wells on 2026-11-10, one in Yoakum
+    County at 9,175 ft by its job and 5,934 ft by its filings), which depth the lateral runs at is not known."""
+    t = (w.get("frac") or {}).get("tvd")
+    if not (t and 1000 < t < 20000):
+        return None
+    td = w.get("td")
+    return None if td and abs(t / td - 1) > LANDING_DEPTH_AGREE else t
+
+
+def landing_nearby(w: dict, wells: list) -> list:
+    """[(metres, well), ...] for the well bores of wells within LANDING_RADIUS_M of w, w itself left out."""
+    if not wells:
+        return []
+    d = pointgrid.distances_m(w["lat"], w["lon"], [x["lat"] for x in wells], [x["lon"] for x in wells])
+    return [(float(di), x) for di, x in zip(d, wells) if di < LANDING_RADIUS_M and x.get("api") != w.get("api")]
+
+
+def landing_of(w: dict, play: str, nearby: list) -> str | None:
+    """The target formation a horizontal landed in (above), ABOVE_TARGETS where every target top known lies below its
+    depth, None without a depth, in a play with no targets named, or with no target top at all."""
+    tvd = landing_depth(w)
+    if play not in _TARGET_RX or not tvd:
+        return None
+    own = target_tops(w, play)
+    pooled: dict = {}
+    for _d, x in nearby:
+        for c, d in target_tops(x, play).items():
+            if c not in own:
+                pooled.setdefault(c, []).append(d)
+    med = {c: st.median(v) for c, v in pooled.items() if len(v) >= LANDING_MIN_TOPS}
+    cand = ([(d, c) for c, d in own.items() if d <= tvd + LANDING_OWN_SLACK_FT]
+            + [(d, c) for c, d in med.items() if d <= tvd])
+    if cand:
+        return max(cand)[1]
+    return ABOVE_TARGETS if (own or med) else None
+
+
 def offsets(lat, lon, first_max: str | None = None, cfg: dict | None = None) -> list | None:
     """[(metres, well, BOE per 1,000 ft), ...] for the qualifying horizontals within 3 mi, inside the model's ranges of
     lateral, proppant and water per foot; None without the store."""
@@ -114,6 +235,42 @@ def offsets(lat, lon, first_max: str | None = None, cfg: dict | None = None) -> 
         if b:
             out.append((d, w, b))
     return out
+
+
+def offset_landings(lat, lon, offs: list) -> list:
+    """Each offset's landing formation (landing_of), read from the well bores within LANDING_RADIUS_M of it: those
+    lie within RADIUS_MI and LANDING_RADIUS_M of the parcel, so one read of the store serves every offset."""
+    near = oilwells.within(lat, lon, RADIUS_MI * oilwells.MILE_M + LANDING_RADIUS_M) or []
+    wells = [x for _d, x in near if x.get("forms")]
+    return [landing_of(w, w.get("play") or play_of(None, w["lat"], w["lon"]), landing_nearby(w, wells))
+            for _d, w, _b in offs]
+
+
+def _the(c: str) -> str:
+    return c if c.startswith(("below ", "above ")) else "the " + c
+
+
+def _wells_in(c: str) -> str:
+    return f"wells {c}" if c.startswith(("below ", "above ")) else f"{c} wells"
+
+
+def _lead(lands: list) -> str | None:
+    """The formation more than half of the offsets landed in, else None."""
+    from collections import Counter
+    c = Counter(x for x in lands if x and x != ABOVE_TARGETS)
+    if not c:
+        return None
+    k, n = max(c.items(), key=lambda kv: (kv[1], kv[0]))
+    return k if 2 * n > len(lands) else None
+
+
+def _landed(lands: list) -> str:
+    """'the Wolfcamp 12, the Spraberry 7 (1 not named)': where wells landed, the commonest first."""
+    from collections import Counter
+    c = Counter(x for x in lands if x)
+    named = ", ".join(f"{_the(k)} {n}" for k, n in sorted(c.items(), key=lambda kv: (-kv[1], kv[0])))
+    gap = len(lands) - sum(c.values())
+    return (named or "none named") + (f" ({gap} not named)" if gap and named else "")
 
 
 def _rng(vals, fmt) -> str:
@@ -153,6 +310,8 @@ def clause(lat, lon) -> str | None:
     ws = [w for _d, w, _b in offs]
     out = [b for _d, _w, b in offs]
     n = len(offs)
+    lands = offset_landings(lat, lon, offs)
+    land_of = {id(w): x for w, x in zip(ws, lands)}
     w1 = _window((dr.get("meta") or {}).get("config") or {})[1]
     head = (f"offset completions (the {n} horizontals within {RADIUS_MI:g} mi on their own lease with a FracFocus design "
             f"in the model's ranges, first producing within {w1} months of that job, and twelve months of production "
@@ -160,7 +319,8 @@ def clause(lat, lon) -> str | None:
             f"{_rng([w['lateral_ft'] for w in ws], lambda v: f'{v:,.0f} ft')}, proppant "
             f"{_rng([w['proppant_lb_per_ft'] for w in ws], lambda v: f'{v:,.0f} lb/ft')}, base water "
             f"{_rng([w['fluid_bbl_per_ft'] for w in ws], lambda v: f'{v:,.0f} bbl/ft')}; first 12 months "
-            f"{_rng(out, lambda v: f'{v:,.0f} BOE')} per 1,000 ft of lateral")
+            f"{_rng(out, lambda v: f'{v:,.0f} BOE')} per 1,000 ft of lateral; where they landed, by the formation tops "
+            f"filed for each well and around it: {_landed(lands)}")
     parts = [head]
     if n >= 8:
         # The top quarter, to the nearest well: 10 of 39, 7 of 29, 5 of 19. (Cutting at sorted(out)[int(0.75 * (n - 1))]
@@ -169,7 +329,7 @@ def clause(lat, lon) -> str | None:
         ranked = sorted(offs, key=lambda t: (-t[2], t[0], t[1].get("api") or ""))
         top, rest = [w for _d, w, _b in ranked[:k]], [w for _d, w, _b in ranked[k:]]
         if top and rest:
-            parts.append(f"the best quarter by that output ({len(top)} wells) used a median "
+            parts.append(f"the best quarter by that output ({len(top)} wells; {_landed([land_of[id(w)] for w in top])}) used a median "
                          f"{st.median(w['proppant_lb_per_ft'] for w in top):,.0f} lb/ft of proppant and "
                          f"{st.median(w['fluid_bbl_per_ft'] for w in top):,.0f} bbl/ft of water, the rest "
                          f"{st.median(w['proppant_lb_per_ft'] for w in rest):,.0f} and "
@@ -177,15 +337,26 @@ def clause(lat, lon) -> str | None:
     play = ws[0].get("play") or play_of(None, ws[0]["lat"], ws[0]["lon"])
     pr = (dr.get("plays") or {}).get(play) or {}
     cv = dr.get("cv") or {}
-    if dr and dr.get("design_adds_skill") and pr.get("prop_ft"):
-        curves = [c for c in (_curve("proppant", pr["prop_ft"], "lb/ft"), _curve("water", pr.get("fluid_ft") or {}, "bbl/ft")) if c]
+    lead = _lead(lands)
+    by = (pr.get("by_landing") or {}).get(lead) if lead else None
+    src = by or pr                     # the curves of the formation most offsets landed in, where the read has them
+    if dr and dr.get("design_adds_skill") and src.get("prop_ft"):
+        curves = [c for c in (_curve("proppant", src["prop_ft"], "lb/ft"), _curve("water", src.get("fluid_ft") or {}, "bbl/ft")) if c]
         skill = (f"the statewide model explains {cv['r2_context_design'][0]:.0%} of the variation in output per foot "
                  f"with design and {cv['r2_context'][0]:.0%} without it, on wells it was not fit to (25 km blocks, "
                  f"{dr['meta']['config']['folds']} folds)") if cv.get("r2_context_design") else ""
+        who = (f"the {play} play's {by['n']:,} {_wells_in(lead)}" if by and lead else f"the {play} play's {pr['n']:,} such wells")
         if curves:
-            parts.append(f"across the {play} play's {pr['n']:,} such wells, " + "; ".join(curves) + (f" — {skill}" if skill else ""))
+            parts.append(f"across {who}, " + "; ".join(curves) + (f" — {skill}" if skill else ""))
     elif dr and not dr.get("design_adds_skill"):
-        parts.append("the statewide model finds no output that design explains beyond place, depth and vintage, so no "
-                     "response to design is said")
+        parts.append("the statewide model finds no output that design explains beyond place, depth, vintage and the "
+                     "formation a well landed in, so no response to design is said")
+    pl_lands = pr.get("landing") or {}
+    mine = [k for k in dict.fromkeys(x for x in lands if x) if (pl_lands.get(k) or {}).get("n", 0) >= MIN_LANDING_WELLS]
+    if mine:
+        parts.append(f"the {play} play's wells by where they landed, first 12 months per 1,000 ft of lateral: "
+                     + ", ".join(f"{_the(k)} median {pl_lands[k]['median_boe_per_kft']:,} BOE ({pl_lands[k]['n']:,} wells)"
+                                for k in mine))
     return (" — ".join(parts) + " — a pattern in what offset wells did and what came of it, not an engineering design or "
-            "a forecast: the landing zone and the rock beyond depth and place are not in it, nor is the operator")
+            "a forecast: the landing formation is named from filed tops, not the bench within it, and the rock beyond depth "
+            "and place is not in it, nor is the operator")

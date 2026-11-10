@@ -11,6 +11,7 @@ row, and RRC's placeholder API numbers (the county's code and 00000) had been fo
 
     python3 platform/qa/line_lint.py --golden platform/etl/golden/oilfield_parcels.json
     python3 platform/qa/line_lint.py --points 120 --seed 7 --out OUT.json [--root CHECKOUT]
+    python3 platform/qa/line_lint.py --all --points 254 --seed 7 --out OUT.json
     python3 platform/qa/line_lint.py --self-test
 
 --golden lints the rows as the fixture keeps them and exits 1 on any hit (the ETL suite runs the same). --points renders
@@ -29,15 +30,22 @@ import time
 import traceback
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+# A count is a whole 1, not the end of 18.1 or 2,001; a source's own value is quoted (FEMA's “None”) and a source's own
+# name keeps its capitals (TCEQ's station "Lake Meredith Meredith Harbor"), so neither reads as a defect here.
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("placeholder API", re.compile(r"42-\d{3}-00000")),
-    ("None or nan", re.compile(r"\bNone\b|\bnan\b|\binf\b|\bNaN\b")),
+    ("None or nan", re.compile(r"(?<!“)\bNone\b(?!”)|\bnan\b|\binf\b|\bNaN\b")),
     ("empty value", re.compile(r"\(\s*\)|:\s*[;,)]|,\s*,|;\s*;|\s+,|\s+;|\s+\.$")),
     ("unfilled format", re.compile(r"\{[A-Za-z_][^}]*\}|%[sd]\b")),
-    ("one with a plural", re.compile(r"\b1 (?:wells|permits|jobs|cases|sites|projects|applications|reports|spills|events|"
-                                     r"tests|samples|stations|counties|plants|years|months|miles)\b")),
-    ("one of the one", re.compile(r"\b1 of the 1\b")),
-    ("doubled word", re.compile(r"\b(\w{3,}) \1\b", re.I)),
+    ("one with a plural", re.compile(r"(?<![\d.,])\b1 (?:(?!(?:of|in|per|to|and|or|a|an|the) )[a-z-]+ )?(?:wells|permits|jobs|cases|sites|projects|applications|reports|"
+                                     r"reporters|spills|events|tests|samples|stations|gauges|counties|plants|systems|"
+                                     r"districts|letters|claims|structures|facilities|outfalls|dams|releases|losses|"
+                                     r"violations|segments|units|records|policies|tracts|parcels|areas|zones|panels|plans|"
+                                     r"entities|readings|measurements|storms|floods|earthquakes|reservoirs|springs|"
+                                     r"operators|leases|formations|intervals|acres|lots|homes|buildings|crossings|"
+                                     r"years|months|weeks|days|hours|miles)\b")),
+    ("one of the one", re.compile(r"(?<![\d.,])\b1 of the 1\b(?![.,]\d)")),
+    ("doubled word", re.compile(r"\b([a-z]{3,}) \1\b")),
     ("doubled space", re.compile(r"\S  \S")),
 ]
 # The oil counties the random points fall in: the Permian Basin's, the Eagle Ford's, the Gulf Coast's salt domes, East
@@ -75,31 +83,39 @@ def lint_golden(path: str) -> list[tuple[str, str, str, str]]:
 def self_test() -> bool:
     bad = {"placeholder API": "the nearest is UIC 000127406 (API 42-389-00000) 4.5 mi away",
            "None or nan": "a median top of None ft", "empty value": "the counties named (), and so on",
-           "unfilled format": "within {RADIUS_MI} mi", "one with a plural": "GRAYBURG (median 2,660 ft, 1 wells)",
+           "unfilled format": "within {RADIUS_MI} mi", "one with a plural": "GRAYBURG (median 2,660 ft, 1 wells), across 1 reported wells",
            "one of the one": "as 1 of the 1 jobs within 10 mi", "doubled word": "the the wells",
            "doubled space": "the wells  within"}
     good = ("the nearest is UIC 000113443 (API 42-317-40286) 1.4 mi away; 21 wells, 1 well and 11 jobs; as 1 of the 3 "
-            "jobs within 10 mi states it; 4,000–4,500 ft; (Statewide Rule 95; its permit active)")
+            "jobs within 10 mi states it; 4,000–4,500 ft; (Statewide Rule 95; its permit active); in effect since "
+            "2008-09-26, 18.1 years at the read; 2,001 wells; (FEMA's revalidation status: “None”); station 10050 Lake "
+            "Meredith Meredith Harbor")
     ok = all(any(n == name for n, _x in lint(text)) for name, text in bad.items()) and not lint(good)
     print("line_lint self-test", "passed" if ok else "FAILED")
     return ok
 
 
-def render(n: int, seed: int, root: str = ROOT) -> dict:
-    """Every lens row and the oil rows beside it at n random points in the oil counties: what spoke, what matched a
-    pattern, and what raised. root is the checkout whose readers and stores are read."""
+def render(n: int, seed: int, root: str = ROOT, every: bool = False) -> dict:
+    """Every lens row and the oil rows beside it at n random points in the oil counties, or with every=True every site
+    line at n random points in all 254 counties: what spoke, what matched a pattern, and what raised. A point's record
+    carries its coordinates and county only, so a line that needs another field stays silent there, which is not a
+    finding. root is the checkout whose readers and stores are read."""
     sys.path.insert(0, os.path.join(root, "platform", "etl"))
     from shapely.geometry import Point, shape                              # noqa: E402
     from shapely.strtree import STRtree                                    # noqa: E402
 
     import oilfieldlens                                                    # noqa: E402
     import sitelines                                                       # noqa: E402
-    keys = [r[0] for p in oilfieldlens.PARTS for r in p[3]] + [k for k in BESIDE if k in sitelines.LINES]
+    if every:
+        keys = list(sitelines.LINES)
+    else:
+        keys = [r[0] for p in oilfieldlens.PARTS for r in p[3]] + [k for k in BESIDE if k in sitelines.LINES]
     feats = json.load(open(os.path.join(root, "data", "boundaries", "tx_counties.geojson"), encoding="utf-8"))["features"]
     geoms = [shape(f["geometry"]) for f in feats]
     names = [str(f["properties"]["name"]) for f in feats]
     tree = STRtree(geoms)
-    pick = [i for i, nm in enumerate(names) if nm in OIL_COUNTIES]
+    # a county at random, then a point inside it, so a small county is drawn as often as a large one
+    pick = list(range(len(names))) if every else [i for i, nm in enumerate(names) if nm in OIL_COUNTIES]
     rng = random.Random(seed)
 
     def county_at(lat: float, lon: float) -> str | None:
@@ -117,23 +133,31 @@ def render(n: int, seed: int, root: str = ROOT) -> dict:
         if g.contains(Point(lon, lat)):
             pts.append((round(lat, 6), round(lon, 6)))
     spoke = {k: 0 for k in keys}
+    secs = {k: 0.0 for k in keys}
     hits: dict[str, dict[str, list]] = {}
     errors: dict[str, list] = {}
     t0 = time.time()
     for lat, lon in pts:
         rec = {"location.lat": lat, "location.lon": lon, "parcel.county": county_at(lat, lon)}
         for k in keys:
+            t1 = time.time()
             try:
                 text = sitelines.LINES[k](rec)
             except Exception as e:                                         # noqa: BLE001  (every raise is a finding)
                 errors.setdefault(k, []).append([lat, lon, repr(e)[:200], traceback.format_exc().splitlines()[-3:]])
                 continue
+            finally:
+                secs[k] += time.time() - t1
             if not text:
+                continue
+            if not isinstance(text, str):
+                errors.setdefault(k, []).append([lat, lon, f"returned {type(text).__name__}, not text", []])
                 continue
             spoke[k] += 1
             for name, x in lint(text):
                 hits.setdefault(k, {}).setdefault(name, []).append([lat, lon, x])
-    return {"points": len(pts), "seed": seed, "seconds": round(time.time() - t0), "spoke": spoke,
+    return {"points": len(pts), "seed": seed, "lines": "every" if every else "lens", "seconds": round(time.time() - t0),
+            "spoke": spoke, "slowest": sorted(((round(v, 1), k) for k, v in secs.items()), reverse=True)[:10],
             "errors": {k: {"count": len(v), "examples": v[:5]} for k, v in errors.items()},
             "hits": {k: {nm: {"count": len(v), "examples": v[:3]} for nm, v in d.items()} for k, d in hits.items()}}
 
@@ -144,6 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--points", type=int)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out")
+    ap.add_argument("--all", action="store_true", help="every site line, at points in all 254 counties")
     ap.add_argument("--root", default=ROOT, help="the checkout to read (default: this file's)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
@@ -156,11 +181,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"line_lint: {len(hits)} hit(s) in the golden rows")
         return 1 if hits else 0
     if a.points:
-        rep = render(a.points, a.seed, os.path.abspath(a.root))
+        rep = render(a.points, a.seed, os.path.abspath(a.root), every=a.all)
         if a.out:
             with open(a.out, "w", encoding="utf-8") as fh:
                 json.dump(rep, fh, indent=1)
-        print(f"line_lint: {rep['points']} points, {rep['seconds']} s; raised in {sorted(rep['errors'])}; hits in "
+        what = "every line" if rep["lines"] == "every" else "the lens rows"
+        print(f"line_lint: {what} at {rep['points']} points, {rep['seconds']} s; raised in "
+              f"{sorted(rep['errors'])}; hits in "
               f"{ {k: {nm: v['count'] for nm, v in d.items()} for k, d in rep['hits'].items()} }")
         return 1 if rep["hits"] or rep["errors"] else 0
     ap.print_help()

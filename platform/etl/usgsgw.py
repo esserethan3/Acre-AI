@@ -93,7 +93,13 @@ def line(lat, lon, cited=None) -> str | None:
             hist += f"; deepest annual median {_ft(med[hi])} ({hi}), shallowest {_ft(med[lo])} ({lo})"
     aq = f", USGS aquifer code {s['aquifer_code']}" if s.get("aquifer_code") else ""
     dep = f", constructed depth {float(s['depth_ft']):,.0f} ft" if s.get("depth_ft") else ""
-    return (f"USGS groundwater: the nearest USGS-measured site {_dist(hit['m'])} away ({s['id']}{same}{aq}{dep}) has {s['n']:,} depth-to-water readings "
-            f"{s['first'][:4]}–{s['last'][:4]}, latest {_ft(s['latest_ft'])} below land surface on {s['latest_date']}{hist}; "
+    yr0, yr1 = s["first"][:4], s["last"][:4]
+    if s["n"] == 1:     # one reading is the latest, in its one year
+        reads = f"has 1 depth-to-water reading, {_ft(s['latest_ft'])} below land surface on {s['latest_date']}"
+    else:
+        reads = (f"has {s['n']:,} depth-to-water readings " + (f"in {yr0}" if yr0 == yr1 else f"{yr0}–{yr1}")
+                 + f", latest {_ft(s['latest_ft'])} below land surface on {s['latest_date']}")
+    return (f"USGS groundwater: the nearest USGS-measured site {_dist(hit['m'])} away ({s['id']}{same}{aq}{dep}) {reads}"
+            f"{hist}; "
             f"{hit['within']} such site{'s' if hit['within'] != 1 else ''} within 2 mi{src} — field readings at a USGS well, not this parcel's water, "
             "not today's level, not a yield or a supply")

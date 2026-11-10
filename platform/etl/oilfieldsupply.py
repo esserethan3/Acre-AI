@@ -312,7 +312,8 @@ def clause(lat, lon, county=None, district=None) -> str | None:
             labels = ", ".join(f"{k} {n:,}" for k, n in sorted((v.get("labels") or {}).items(), key=lambda kv: (-kv[1], kv[0])))
             conf = ", ".join(f"{k} {n:,}" for k, n in sorted((v.get("confidential") or {}).items(), key=lambda kv: (-kv[1], kv[0])))
             if labels:
-                parts.append(f"{dist} — {labels} of {v.get('register_wells', 0):,} registered wells"
+                nreg = v.get("register_wells", 0)
+                parts.append(f"{dist} — {labels} of {nreg:,} registered well{'' if nreg == 1 else 's'}"
                              + (f", and among the rows it flags Confidential, counted and not carried, {conf}" if conf else ""))
             elif conf:
                 parts.append(f"{dist} — among the rows it flags Confidential, counted and not carried, {conf}")

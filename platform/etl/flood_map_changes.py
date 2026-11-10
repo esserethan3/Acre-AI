@@ -128,7 +128,9 @@ def letter(p: dict) -> str:
     when = f", ended {p['ended']}" if p.get("ended") else ", undated"
     out = f", “{p['outcome']}”" if p.get("outcome") else ", its outcome unstated"
     rv = p.get("reval")
+    # FEMA writes "None" for 13,783 of the letters: quoted, so it reads as FEMA's word and not as a value missing here
     status = (f" (FEMA's revalidation status: Superseded — {SUPERSEDED})" if rv == "Superseded"
+              else " (FEMA's revalidation status: “None”)" if rv == "None"
               else f" (FEMA's revalidation status: {rv})" if rv else "")
     return f"{p.get('category')} {p.get('case')}{when}{lot}{out}{status}"
 

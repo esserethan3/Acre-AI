@@ -129,7 +129,11 @@ def clause(lat, lon, county: str | None = None) -> str | None:
     if in_cty:
         w = sum(1 for r in in_cty if r.get("reached_water"))
         pw = sum(1 for r in in_cty if r.get("liquid") == "produced water")
-        parts.append(f"{cty} County holds {len(in_cty):,} reports however placed, {w:,} of them reaching water"
-                     + (f", {pw:,} of produced water" if pw else ""))
+        if len(in_cty) == 1:
+            parts.append(f"{cty} County holds 1 report however placed, {'reaching' if w else 'not reaching'} water"
+                         + (", of produced water" if pw else ""))
+        else:
+            parts.append(f"{cty} County holds {len(in_cty):,} reports however placed, {w:,} of them reaching water"
+                         + (f", {pw:,} of produced water" if pw else ""))
     return (" — ".join(parts) + " — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a "
             "finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was")

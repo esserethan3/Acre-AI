@@ -178,7 +178,8 @@ def line(county, aquifers=None) -> str | None:
             f"{'entity' if s['entities'] == 1 else 'entities'} reported pumping "
             f"{af(s['surveyed_gallons'])} of groundwater in {s['county']} County"]
     if s["wells_reported"]:
-        bits.append(f"across {s['wells_reported']:,} reported wells")
+        bits.append(f"across {s['wells_reported']:,} reported well"
+                    f"{'' if s['wells_reported'] == 1 else 's'}")
     out = ", ".join(bits) + "."
     if s["top_name"] and s["top_share"] is not None:
         out += (f" The largest single reporter is {s['top_name']} at "
@@ -199,11 +200,18 @@ def line(county, aquifers=None) -> str | None:
             f"modelled demand, not available capacity, and not what remains in the aquifer.")
     if s.get("pairing_held"):
         k, n = s["pws_paired_entities"], s["entities"]
+        if n == 1:
+            # one reporter: "the one reporter is", never "1 of the 1 reporter is"
+            pair = ("the one reporter is a public water system" if k == 1
+                    else "the one reporter is not paired with a public water system")
+        else:
+            pair = (f"{k:,} of the {n:,} reporters "
+                    + ("is a public water system" if k == 1 else "are public water systems"))
+        if k or n > 1:              # a lone reporter left unpaired has no paired share to state
+            pair += f", reporting {(s['pws_paired_share'] or 0) * 100:.0f}% of the surveyed volume"
         out += (f" The survey's SurveyNo is not a TCEQ public water system number; the pairing used "
                 f"here is TWDB's own, from survey rows that carry both identifiers, one-to-one only "
-                f"with conflicts excluded (pws_connections.json). By it, {k:,} of the {n:,} "
-                f"{'reporter is a public water system' if k == 1 else 'reporters are public water systems'}, "
-                f"reporting {(s['pws_paired_share'] or 0) * 100:.0f}% of the surveyed volume; a reporter "
+                f"with conflicts excluded (pws_connections.json). By it, {pair}; a reporter "
                 f"it does not pair is unpaired, not thereby not a system.")
     else:
         out += (" The survey's SurveyNo is not a TCEQ public water system number and no "

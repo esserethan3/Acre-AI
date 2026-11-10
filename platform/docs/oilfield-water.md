@@ -5445,6 +5445,20 @@ row, because in the Delaware and Midland Basins the question of disposal and the
   and tolerance is read, one at another tolerance is pulled again; `frontage_bulk` reads through the same cache; and a
   refusal stops at the first answer.
 
+## A source that did not answer, run once more (2026-11-10)
+
+- **Why.** Runner parity fails a source whose build fails, and a build fails, as it is built to, when its source's own
+  server does not answer. On 2026-11-10 TCEQ's plan-review report timed out in the middle of a checks run and answered
+  again five minutes later; `checks.sh` stopped at runner parity and was run again (the other 13 sources kept their
+  passes). The same day's earlier run had lost levels to waterdatafortexas.org answering 503.
+- **Now** `platform/qa/parity_changed.py` runs such a source once more, after the others: a failed run whose log shows
+  the source's own server timing out, dropping the connection or answering 502, 503 or 504 (`unanswered()`). A run a
+  server refused, with a 403 or 407 the network rule never asks again, is not run again, nor is one that failed in any
+  other way. The second run decides, its pass is kept as any other, and the summary names the sources run twice.
+- **Tests,** the parity self-test (`--self-test`, which `checks.sh` runs): a timeout and a 503 are run again; a
+  refusal, a 407 among the words, a pass and a KeyError are not. Read over the day's two runs, it picks out exactly
+  plan-reviews' timeout and levels' 503.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

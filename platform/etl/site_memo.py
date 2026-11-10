@@ -30,7 +30,7 @@ import leadfile                                                     # noqa: E402
 
 ORDER = ("road", "highway", "traffic", "rail", "city", "zoning", "utilities", "fiber", "groundwater", "streams", "wetlands",
          "floodzones", "terrain", "soil", "geology", "landcover", "structures", "wildfire", "severe_weather", "hazard_index", "levees", "sea_level", "radon", "services", "schools", "growth", "project",
-         "environment", "air", "protected", "historic", "mineral_sites", "habitat", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "evacuation", "tax", "deeds", "notes")
+         "environment", "air", "protected", "historic", "mineral_sites", "aggregate_sites", "habitat", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "evacuation", "tax", "deeds", "notes")
 CARD_ROWS = ("flood_risk", "terrain", "road_access", "highway_access", "power", "water", "rail", "wetlands", "land_cover",
              "environment", "zoning")
 

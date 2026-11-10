@@ -44,7 +44,7 @@ COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
         "cluster", "held", "recent_buyer", "flags", "legal", "district", "pgma",
         # the intake rows, as the map shows them — one sentence each
         "if_public_water", "utilities", "road", "highway", "streams", "rail", "airport", "city", "zoning",
-        "schools", "services", "soil", "landcover", "wildfire", "severe_weather", "hazard_index", "levees", "sea_level", "radon", "geology", "floodzones", "wetlands", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "air", "protected", "historic", "mineral_sites", "habitat", "evacuation", "groundwater", "traffic", "tax", "project", "growth", "environment", "power", "fiber",
+        "schools", "services", "soil", "landcover", "wildfire", "severe_weather", "hazard_index", "levees", "sea_level", "radon", "geology", "floodzones", "wetlands", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "air", "protected", "historic", "mineral_sites", "aggregate_sites", "habitat", "evacuation", "groundwater", "traffic", "tax", "project", "growth", "environment", "power", "fiber",
         "lat", "lon"]
 
 

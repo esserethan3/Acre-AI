@@ -1095,6 +1095,17 @@ stores:
       An authorization starts, ends or goes pending as TCEQ acts on notices of intent, so the daily list is re-read
       monthly. The general permits line names the feeding operations in wq_permits.json beside it when it renders,
       so a refresh of either needs no rebuild of the other.
+  apo_sites.json:
+    source: TCEQ Aggregate Production Operations, Texas open data portal (9ixa-7k3m)
+    source_cadence: daily
+    basis: source states
+    basis_note: "the Texas Open Data Portal's record for the dataset (9ixa-7k3m, read 2026-11-10), under Publishing Information: 'Update Frequency: Daily'; its rows were last updated 2026-11-09"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_apo_sites.py"
+    note: >-
+      A registration is renewed each year, and one is added or cancelled as a quarry or pit opens or closes, so
+      the daily list is re-read monthly. The aggregate sites line reads only the active registrations, and never
+      measures from a point more than a mile outside the county its own record names.
   lpst_sites.json:
     source: TCEQ Leaking Petroleum Storage Tank (LPST) Sites, Texas open data portal (hedz-nn4q)
     source_cadence: daily

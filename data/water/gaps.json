@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-11-10",
-  "datasets": 181,
+  "datasets": 183,
   "by_state": {
-   "NOT_APPLICABLE": 79,
-   "MEASURE": 57,
+   "NOT_APPLICABLE": 80,
+   "MEASURE": 58,
    "COMPLETE": 26,
    "PARTIAL": 19
   },
-  "stores_on_disk": 172,
+  "stores_on_disk": 173,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -988,6 +988,44 @@
    "next": null,
    "rendered_by": [
     "remediation.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "apo_active",
+   "label": "TCEQ aggregate production operations (quarries and pits), active registrations",
+   "store": "apo_sites.json",
+   "counties": 190,
+   "records": 1064,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a registration is on TCEQ's register where a quarry or pit extracts stone, sand, gravel, caliche, dirt or soil for sale: 1,064 active on 2026-11-10, in 190 counties by the county each record names. A county with none has no operation registered, which is the finding; a pit whose material is used on site or next door, only in public works, or not sold need not register",
+   "next": null,
+   "rendered_by": [
+    "aggregates.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "apo_unplaced",
+   "label": "of those, over a mile outside their own record's county",
+   "store": "apo_sites.json",
+   "counties": 45,
+   "records": 61,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "of the 1,064 active registrations on 2026-11-10, 61 lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
+   "next": null,
+   "rendered_by": [
+    "aggregates.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

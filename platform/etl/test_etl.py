@@ -34078,6 +34078,126 @@ check("shaking" in _slsk.LINES and "shakemaps.json.gz" in (_fysk.get("stores") o
       "  the line is registered, sits in the lens's disposal part, the golden file keeps its row, and the freshness page "
       "declares the store")
 release_stores()
+# ---------------------------------------------------------------- TCEQ's aggregate production operations (2026-11-10)
+print("aggregate_sites: TCEQ's register of quarries and pits (aggregate production operations) near the centroid")
+import build_apo_sites as _bap                                              # noqa: E402
+import aggregates as _agg                                                   # noqa: E402
+_aprow = {"registration": "AP0000031", "registration_status": "ACTIVE", "regulated_number": "rn102437274",
+          "county": "COMAL", "site_latitude": "29.672347", "site_longitude": "-98.189165", "city": "NEW BRAUNFELS",
+          "registration_start_date": "2012-10-09T00:00:00.000", "current_expiration_date": "2027-10-09T00:00:00.000",
+          "last_application_type": "MODIFICATION", "last_applicaiton_status": "APPROVED",
+          "last_application_submitted": "2025-10-24T00:00:00.000",
+          "last_application_status_date": "2025-10-24T00:00:00.000", "material_type": "LIMESTONE; LIMESTONE; Sand",
+          "area_disturbed": "1500", "customer_name": "A PERSON", "customer_number": "CN600000001",
+          "regulated_entity_name": "A PERSON PIT", "site_name": "A PERSON PIT", "site_address_description": "1 FIXTURE RD",
+          "organization_name": "A PERSON", "mailing_address": "1 FIXTURE RD", "zip": "78130"}
+_apr = _bap.record(_aprow)
+check(_apr == {"registration": "AP0000031", "status": "ACTIVE", "rn": "RN102437274", "county": "Comal",
+               "lat": 29.672347, "lon": -98.189165, "off_county_mi": None, "city": "New Braunfels",
+               "registered": "2012-10-09", "expires": "2027-10-09",
+               "last_application": {"kind": "modification", "status": "approved", "submitted": "2025-10-24",
+                                    "status_date": "2025-10-24"},
+               "materials": ["limestone", "sand"], "acres_disturbed": 1500.0}
+      and _bap.record({"registration": "AP0000032", "site_latitude": "0", "site_longitude": "0"})["lat"] is None
+      and _bap.record({"registration": "AP0000033", "area_disturbed": "x"})["acres_disturbed"] is None,
+      "  a registration keeps its number, status, RN, county, place, city, dates, last application, its materials once "
+      "each and its acres, never a customer, site or organization name or an address; a 0, 0 point is no place")
+try:
+    _bap.record({"registration": "APO123"})
+    check(False, "a registration number that is not AP and seven digits must stop the build")
+except RuntimeError:
+    check(True, "  and a registration number that is not AP and seven digits stops it")
+_aprows = [dict(_aprow)]
+_ap_soda, _ap_view, _ap_min = _bap.soda, _bap.view_meta, _bap.MIN_SITES
+_bap.MIN_SITES = 1
+_bap.view_meta = lambda: {"name": "Texas Commission on Environmental Quality - Aggregate Production Operations",
+                          "rows_updated": "2026-11-09", "update_frequency": "Daily"}
+_bap.soda = lambda ds, params: ([{"n": str(len(_aprows))}] if params.get("$select", "").startswith("count(")
+                                else [dict(r) for r in _aprows])
+_aprows = _aprows + [dict(_aprows[0])]
+_apst = _bap.build()
+check(len(_apst["sites"]) == 1 and _apst["meta"]["listed_more_than_once"] == {"numbers": 1, "extra_rows": 1}
+      and _apst["sites"][0]["off_county_mi"] == 0.0 and _apst["meta"]["placed"] == 1
+      and _apst["meta"]["rows_updated"] == "2026-11-09" and _apst["meta"]["by_material"] == {"limestone": 1, "sand": 1}
+      and _apst["meta"]["acres_disturbed_active"] == 1500.0,
+      "  a registration the dataset lists twice, identical, is kept once and counted; its point is tested against its "
+      "own record's county, and the meta carries the dataset's own last update")
+_aprows[1]["area_disturbed"] = "1600"
+try:
+    _bap.build()
+    check(False, "a registration listed twice with different values must stop the build")
+except RuntimeError:
+    check(True, "  and a registration listed twice with different values stops it")
+_aprows = _aprows[:1]
+_bap.MIN_SITES = 2
+try:
+    _bap.build()
+    check(False, "fewer registrations than MIN_SITES must stop the build")
+except RuntimeError:
+    check(True, "  and a list shorter than its floor stops it")
+_bap.soda, _bap.view_meta, _bap.MIN_SITES = _ap_soda, _ap_view, _ap_min
+
+
+def _apf(num, lat, lon, mats, acres, status="ACTIVE", off=0.0, since="2018-08-27"):
+    return {"registration": num, "status": status, "rn": None, "county": "Comal", "lat": lat, "lon": lon,
+            "off_county_mi": off, "city": None, "registered": since, "expires": None, "last_application": {},
+            "materials": mats, "acres_disturbed": acres}
+
+
+_apfix = {"meta": {"retrieved": "2026-11-10", "rows_updated": "2026-11-09"},
+          "sites": [_apf("AP0000001", 29.71, -98.20, ["limestone"], 866.0),
+                    _apf("AP0000002", 29.72, -98.19, ["limestone", "sand"], 1500.0, since="2012-10-09"),
+                    _apf("AP0000003", 29.70, -98.25, ["soil"], None),
+                    _apf("AP0000004", 29.705, -98.20, ["sand"], 40.0, off=30.0),
+                    _apf("AP0000005", 29.701, -98.20, ["gravel"], 9.0, status="INACTIVE"),
+                    _apf("AP0000006", 29.95, -98.20, ["caliche", "other"], 1.0)]}
+_agpath = _agg.PATH
+with tempfile.TemporaryDirectory() as _tdap:
+    _agg.PATH = os.path.join(_tdap, "apo_sites.json")
+    with open(_agg.PATH, "w", encoding="utf-8") as _fhap:
+        json.dump(_apfix, _fhap)
+    _agg.reload()
+    _apl3 = _agg.clause(29.70, -98.20) or ""
+    _apl1 = _agg.clause(30.10, -98.20) or ""
+    _apl0 = _agg.clause(31.50, -98.20) or ""
+    _apln = (_agg.clause(None, -98.2), _agg.clause("x", -98.2))
+    _agg.PATH = _agpath
+    _agg.reload()
+_aphead = "aggregate operations: TCEQ's register of aggregate production operations (its rows updated 2026-11-09, read 2026-11-10) has "
+check(_apl3.startswith(_aphead + "3 active registrations within 5 mi of the centroid, producing limestone (2 of "
+                       "them), sand (1) and soil (1), with 2,366 acres disturbed among them (1 with no area stated); the "
+                       "nearest, 0.7 mi away, produces limestone on 866 acres disturbed (AP0000001, registered since "
+                       "2018-08-27); the "
+                       "largest, 1.5 mi away, 1,500 acres disturbed (limestone and sand; AP0000002) — a registration "
+                       "TCEQ requires of a quarry or pit that extracts stone, sand, gravel, caliche, dirt or soil for sale")
+      and "AP0000004" not in _apl3 and "AP0000005" not in _apl3 and "no operator is named" in _apl3,
+      f"  the line counts the active registrations within 5 mi with their acres and materials, names the nearest and "
+      f"the largest, and never an inactive one or a point 30 mi outside its own county: {_apl3[:140]}")
+check(_apl1.startswith(_aphead + "no active registration within 5 mi of the centroid; the nearest, 10.3 mi away, "
+                       "produces caliche and other material on 1 acre disturbed (AP0000006, registered since 2018-08-27) — ")
+      and _apl0.startswith(_aphead + "no active registration within 25 mi of the centroid — ") and _apln == (None, None),
+      f"  with none within 5 mi it names the nearest within 25, past that it says there is none, and with no position it "
+      f"is silent: {_apl1[:150]}")
+if os.path.exists(_agpath):
+    _apm = _agg.meta()
+    _apall = json.load(open(_agpath, encoding="utf-8"))["sites"]
+    check(_apm.get("registrations") == len(_apall) >= 900 and not _apm.get("materials_the_dataset_has_not_named_before")
+          and all(_bap._NUMBER.match(r["registration"]) for r in _apall)
+          and len({r["registration"] for r in _apall}) == len(_apall)
+          and _apm.get("placed", 0) + _apm.get("outside_own_county_over_1mi", 0) + _apm.get("county_not_held", 0)
+          + _apm.get("without_a_location", 0) == len(_apall)
+          and not any(k in r for r in _apall for k in ("customer_name", "customer_number", "regulated_entity_name",
+                                                         "site_name", "site_address_description", "organization_name",
+                                                         "mailing_address", "zip")),
+          f"  the committed register holds each registration once ({len(_apall):,}), every number AP and seven digits, "
+          f"every material named, each placed, over a mile out or without a place, and no name or address")
+    del _apall
+import sitelines as _slap                                                  # noqa: E402
+_fyap = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+check("aggregate_sites" in _slap.LINES and "apo_sites.json" in (_fyap.get("stores") or {})
+      and list(_slap.LINES).index("aggregate_sites") == list(_slap.LINES).index("mineral_sites") + 1,
+      "  the line is registered beside the mineral sites line, and the freshness page declares the store")
+release_stores()
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

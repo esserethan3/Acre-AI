@@ -172,6 +172,7 @@ import programgeo                                                           # no
 import market as housingmarket                                             # noqa: E402
 import levees                                                              # noqa: E402
 import heritage                                                            # noqa: E402
+import aggregates                                                          # noqa: E402
 import cropland                                                            # noqa: E402
 import unitwater                                                           # noqa: E402
 import ulwater                                                             # noqa: E402
@@ -4718,6 +4719,18 @@ def mineral_sites_line(r: dict) -> str | None:
     return heritage.mrds_clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def aggregate_sites_line(r: dict) -> str | None:
+    """TCEQ's register of aggregate production operations near the centroid
+    (aggregates.py over data/water/apo_sites.json, from location.lat,
+    location.lon): the active registrations within 5 mi with their materials
+    and the acres disturbed among them, the nearest and the largest, or with
+    none within 5 mi the nearest within 25. A registration TCEQ requires of a
+    quarry or pit that extracts stone, sand, gravel, caliche, dirt or soil for
+    sale, not a mining permit, a mineral right or a reserve; a pit whose
+    material is used on site or not sold need not register."""
+    return aggregates.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def agriculture_line(r: dict) -> str | None:
     """The parcel's county in USDA NASS's Census of Agriculture (2022, with
     2017 for change) and the Cropland Data Layer's county statistics
@@ -4780,6 +4793,7 @@ LINES = {
     "protected": protected_line,
     "historic": historic_line,
     "mineral_sites": mineral_sites_line,
+    "aggregate_sites": aggregate_sites_line,
     "groundwater": groundwater_line,
     "groundwater_evidence": groundwater_evidence_line,
     "aquifer_condition": aquifer_condition_line,

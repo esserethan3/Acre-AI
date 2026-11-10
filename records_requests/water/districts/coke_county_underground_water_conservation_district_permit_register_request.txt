@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NEEDS_CONTACT_ROUTE — no website on record at TWDB; the contact is TCEQ's GCD contact list
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Coke, Nolan, Runnels, Sterling, Tom Green
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Coke
 Website on record: (none on record)
 Locator finding: NO_WEBSITE (read 2026-09-22); pages read: none
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit

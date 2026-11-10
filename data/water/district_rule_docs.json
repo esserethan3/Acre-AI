@@ -3,9 +3,7 @@
   "Bandera County River Authority and Groundwater District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
    "counties":[
-    "Bandera",
-    "Kendall",
-    "Kerr"
+    "Bandera"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -158,9 +156,7 @@
   "Bee Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
    "counties":[
-    "Bee",
-    "Goliad",
-    "Live Oak"
+    "Bee"
    ],
    "documents":[
     {
@@ -211,12 +207,7 @@
   "Blanco-Pedernales Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
    "counties":[
-    "Blanco",
-    "Burnet",
-    "Gillespie",
-    "Hays",
-    "Kendall",
-    "Llano"
+    "Blanco"
    ],
    "documents":[
     {
@@ -318,16 +309,9 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
    "counties":[
     "Austin",
-    "Brazos",
-    "Colorado",
-    "Fort Bend",
     "Grimes",
-    "Madison",
-    "Montgomery",
-    "Trinity",
     "Walker",
-    "Waller",
-    "Washington"
+    "Waller"
    ],
    "documents":[
     {
@@ -617,10 +601,7 @@
   "Brazoria County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
    "counties":[
-    "Brazoria",
-    "Fort Bend",
-    "Harris",
-    "Matagorda"
+    "Brazoria"
    ],
    "documents":[
     {
@@ -692,13 +673,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
    "counties":[
     "Brazos",
-    "Burleson",
-    "Grimes",
-    "Leon",
-    "Madison",
-    "Milam",
-    "Robertson",
-    "Washington"
+    "Robertson"
    ],
    "documents":[
     {
@@ -804,11 +779,7 @@
   "Brewster County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
    "counties":[
-    "Brewster",
-    "Jeff Davis",
-    "Pecos",
-    "Presidio",
-    "Terrell"
+    "Brewster"
    ],
    "documents":[
     {
@@ -872,9 +843,7 @@
     "Brooks",
     "Hidalgo",
     "Jim Hogg",
-    "Jim Wells",
-    "Nueces",
-    "San Patricio"
+    "Jim Wells"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -890,9 +859,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
    "counties":[
     "Calhoun",
-    "Matagorda",
-    "Refugio",
-    "Victoria"
+    "Refugio"
    ],
    "documents":[
     {
@@ -1078,10 +1045,7 @@
   "Central Texas Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
    "counties":[
-    "Burnet",
-    "Lampasas",
-    "Llano",
-    "Travis"
+    "Burnet"
    ],
    "documents":[
     {
@@ -1147,11 +1111,7 @@
   "Clear Fork Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
    "counties":[
-    "Fisher",
-    "Jones",
-    "Kent",
-    "Nolan",
-    "Scurry"
+    "Fisher"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -1165,9 +1125,7 @@
   "Clearwater Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
    "counties":[
-    "Bell",
-    "Burnet",
-    "Milam"
+    "Bell"
    ],
    "documents":[
     {
@@ -1270,9 +1228,6 @@
   "Coastal Bend Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
    "counties":[
-    "Austin",
-    "Colorado",
-    "Fort Bend",
     "Wharton"
    ],
    "documents":[
@@ -1344,8 +1299,6 @@
   "Coastal Plains Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
    "counties":[
-    "Brazoria",
-    "Jackson",
     "Matagorda"
    ],
    "documents":[
@@ -1562,11 +1515,7 @@
   "Coke County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
    "counties":[
-    "Coke",
-    "Nolan",
-    "Runnels",
-    "Sterling",
-    "Tom Green"
+    "Coke"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -1580,9 +1529,7 @@
   "Colorado County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
    "counties":[
-    "Austin",
-    "Colorado",
-    "Wharton"
+    "Colorado"
    ],
    "documents":[
     {
@@ -1648,10 +1595,7 @@
   "Comal Trinity Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
    "counties":[
-    "Bexar",
-    "Comal",
-    "Guadalupe",
-    "Kendall"
+    "Comal"
    ],
    "documents":[
     {
@@ -1821,8 +1765,6 @@
   "Cow Creek Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
    "counties":[
-    "Bexar",
-    "Gillespie",
     "Kendall"
    ],
    "documents":[
@@ -1949,12 +1891,7 @@
   "Crockett County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
    "counties":[
-    "Crockett",
-    "Pecos",
-    "Schleicher",
-    "Sutton",
-    "Terrell",
-    "Val Verde"
+    "Crockett"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -1969,8 +1906,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
    "counties":[
     "Culberson",
-    "Hudspeth",
-    "Jeff Davis"
+    "Hudspeth"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -1995,11 +1931,7 @@
   "Duval County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
    "counties":[
-    "Duval",
-    "Jim Hogg",
-    "Jim Wells",
-    "McMullen",
-    "Webb"
+    "Duval"
    ],
    "documents":[
     {
@@ -2051,7 +1983,6 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
    "counties":[
     "Atascosa",
-    "Bandera",
     "Bexar",
     "Caldwell",
     "Comal",
@@ -2060,7 +1991,6 @@
     "Hays",
     "Medina",
     "Uvalde",
-    "Wilson",
     "Zavala"
    ],
    "documents":[
@@ -2118,13 +2048,8 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
    "counties":[
     "Atascosa",
-    "Bee",
     "Frio",
-    "Goliad",
-    "Guadalupe",
     "Karnes",
-    "La Salle",
-    "McMullen",
     "Wilson"
    ],
    "documents":[
@@ -2209,11 +2134,7 @@
   "Fayette County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
    "counties":[
-    "Austin",
-    "Bastrop",
-    "Colorado",
-    "Fayette",
-    "Lavaca"
+    "Fayette"
    ],
    "documents":[
     {
@@ -2269,11 +2190,7 @@
   "Fort Bend Subsidence District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
    "counties":[
-    "Austin",
-    "Brazoria",
-    "Fort Bend",
-    "Waller",
-    "Wharton"
+    "Fort Bend"
    ],
    "documents":[],
    "kind":"other groundwater authority",
@@ -2288,12 +2205,7 @@
   "Garza County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
    "counties":[
-    "Borden",
-    "Crosby",
-    "Garza",
-    "Kent",
-    "Lynn",
-    "Scurry"
+    "Garza"
    ],
    "documents":[
     {
@@ -2353,19 +2265,12 @@
   "Gateway Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
    "counties":[
-    "Baylor",
     "Childress",
-    "Collingsworth",
     "Cottle",
-    "Dickens",
     "Foard",
-    "Hall",
     "Hardeman",
     "King",
-    "Knox",
-    "Motley",
-    "Stonewall",
-    "Wilbarger"
+    "Motley"
    ],
    "documents":[
     {
@@ -2445,8 +2350,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
    "counties":[
     "Glasscock",
-    "Reagan",
-    "Sterling"
+    "Reagan"
    ],
    "documents":[
     {
@@ -2487,10 +2391,7 @@
   "Goliad County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
    "counties":[
-    "Bee",
-    "DeWitt",
-    "Goliad",
-    "Victoria"
+    "Goliad"
    ],
    "documents":[
     {
@@ -2527,10 +2428,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
    "counties":[
     "Caldwell",
-    "Gonzales",
-    "Guadalupe",
-    "Karnes",
-    "Wilson"
+    "Gonzales"
    ],
    "documents":[
     {
@@ -2672,8 +2570,6 @@
   "Guadalupe County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
    "counties":[
-    "Bexar",
-    "Caldwell",
     "Guadalupe"
    ],
    "documents":[
@@ -2730,13 +2626,8 @@
   "Harris-Galveston Subsidence District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
    "counties":[
-    "Brazoria",
-    "Chambers",
     "Galveston",
-    "Harris",
-    "Liberty",
-    "Montgomery",
-    "Waller"
+    "Harris"
    ],
    "documents":[],
    "kind":"other groundwater authority",
@@ -2766,8 +2657,6 @@
   "Headwaters Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6",
    "counties":[
-    "Bandera",
-    "Kendall",
     "Kerr"
    ],
    "documents":[
@@ -2834,9 +2723,7 @@
   "Hemphill County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6",
    "counties":[
-    "Hemphill",
-    "Lipscomb",
-    "Wheeler"
+    "Hemphill"
    ],
    "documents":[
     {
@@ -2933,9 +2820,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6",
    "counties":[
     "Concho",
-    "Gillespie",
     "Kimble",
-    "Llano",
     "Mason",
     "McCulloch",
     "Menard",
@@ -2992,25 +2877,20 @@
    "counties":[
     "Armstrong",
     "Bailey",
-    "Briscoe",
     "Castro",
     "Cochran",
     "Crosby",
     "Deaf Smith",
     "Floyd",
-    "Garza",
     "Hale",
     "Hockley",
     "Lamb",
     "Lubbock",
     "Lynn",
-    "Motley",
-    "Oldham",
     "Parmer",
     "Potter",
     "Randall",
-    "Swisher",
-    "Terry"
+    "Swisher"
    ],
    "documents":[
     {
@@ -3065,11 +2945,7 @@
   "Hill Country Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6",
    "counties":[
-    "Gillespie",
-    "Kerr",
-    "Kimble",
-    "Llano",
-    "Mason"
+    "Gillespie"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -3099,7 +2975,6 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7",
    "counties":[
     "Irion",
-    "Reagan",
     "Tom Green"
    ],
    "documents":[
@@ -3151,12 +3026,7 @@
   "Jeff Davis County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7",
    "counties":[
-    "Brewster",
-    "Culberson",
-    "Jeff Davis",
-    "Pecos",
-    "Presidio",
-    "Reeves"
+    "Jeff Davis"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -3252,8 +3122,7 @@
   "Kimble County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7",
    "counties":[
-    "Kimble",
-    "Menard"
+    "Kimble"
    ],
    "documents":[
     {
@@ -3284,10 +3153,7 @@
   "Kinney County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7",
    "counties":[
-    "Kinney",
-    "Maverick",
-    "Uvalde",
-    "Val Verde"
+    "Kinney"
    ],
    "documents":[
     {
@@ -3343,12 +3209,8 @@
   "Lipan-Kickapoo Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7",
    "counties":[
-    "Coke",
-    "Coleman",
     "Concho",
-    "Irion",
     "Runnels",
-    "Schleicher",
     "Tom Green"
    ],
    "documents":[
@@ -3430,11 +3292,7 @@
   "Live Oak Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7",
    "counties":[
-    "Atascosa",
-    "Jim Wells",
-    "Live Oak",
-    "McMullen",
-    "San Patricio"
+    "Live Oak"
    ],
    "documents":[
     {
@@ -3525,11 +3383,7 @@
   "Llano Estacado Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8",
    "counties":[
-    "Andrews",
-    "Dawson",
-    "Gaines",
-    "Terry",
-    "Yoakum"
+    "Gaines"
    ],
    "documents":[
     {
@@ -3570,10 +3424,7 @@
   "Lone Star Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8",
    "counties":[
-    "Grimes",
-    "Harris",
-    "Montgomery",
-    "San Jacinto"
+    "Montgomery"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -3588,12 +3439,7 @@
   "Lone Wolf Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8",
    "counties":[
-    "Coke",
-    "Howard",
-    "Mitchell",
-    "Nolan",
-    "Scurry",
-    "Sterling"
+    "Mitchell"
    ],
    "documents":[
     {
@@ -3644,11 +3490,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8",
    "counties":[
     "Bastrop",
-    "Burleson",
-    "Caldwell",
-    "Lee",
-    "Washington",
-    "Williamson"
+    "Lee"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -3663,14 +3505,8 @@
   "Lower Trinity Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8",
    "counties":[
-    "Angelina",
-    "Liberty",
-    "Montgomery",
     "Polk",
-    "San Jacinto",
-    "Trinity",
-    "Tyler",
-    "Walker"
+    "San Jacinto"
    ],
    "documents":[
     {
@@ -3804,10 +3640,8 @@
   "Medina County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8",
    "counties":[
-    "Bandera",
     "Frio",
-    "Medina",
-    "Uvalde"
+    "Medina"
    ],
    "documents":[
     {
@@ -3888,7 +3722,6 @@
   "Menard County Underground Water District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9",
    "counties":[
-    "Concho",
     "Menard"
    ],
    "documents":[],
@@ -3903,9 +3736,7 @@
   "Mesa Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9",
    "counties":[
-    "Borden",
-    "Dawson",
-    "Gaines"
+    "Dawson"
    ],
    "documents":[
     {
@@ -3955,10 +3786,7 @@
     "Briscoe",
     "Childress",
     "Collingsworth",
-    "Cottle",
-    "Donley",
-    "Hall",
-    "Motley"
+    "Hall"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -3973,15 +3801,9 @@
   "Mid-East Texas Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9",
    "counties":[
-    "Anderson",
-    "Brazos",
     "Freestone",
-    "Houston",
     "Leon",
-    "Limestone",
-    "Madison",
-    "Robertson",
-    "Walker"
+    "Madison"
    ],
    "documents":[
     {
@@ -4097,12 +3919,7 @@
   "Middle Pecos Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9",
    "counties":[
-    "Brewster",
-    "Crane",
-    "Crockett",
-    "Pecos",
-    "Terrell",
-    "Ward"
+    "Pecos"
    ],
    "documents":[
     {
@@ -4163,21 +3980,11 @@
   "Middle Trinity Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9",
    "counties":[
-    "Bell",
     "Bosque",
-    "Brown",
     "Comanche",
     "Coryell",
     "Eastland",
-    "Erath",
-    "Hamilton",
-    "Hill",
-    "Hood",
-    "Johnson",
-    "Lampasas",
-    "McLennan",
-    "Mills",
-    "Somervell"
+    "Erath"
    ],
    "documents":[
     {
@@ -4304,16 +4111,7 @@
    "counties":[
     "Anderson",
     "Cherokee",
-    "Freestone",
-    "Henderson",
-    "Houston",
-    "Kaufman",
-    "Leon",
-    "Nacogdoches",
-    "Navarro",
-    "Rusk",
-    "Smith",
-    "Van Zandt"
+    "Henderson"
    ],
    "documents":[
     {
@@ -4447,12 +4245,10 @@
     "Dallam",
     "Hansford",
     "Hartley",
-    "Hemphill",
     "Hutchinson",
     "Lipscomb",
     "Moore",
     "Ochiltree",
-    "Roberts",
     "Sherman"
    ],
    "documents":[
@@ -4537,10 +4333,7 @@
    "counties":[
     "Collin",
     "Cooke",
-    "Dallas",
     "Denton",
-    "Grayson",
-    "Rockwall",
     "Tarrant"
    ],
    "documents":[
@@ -4598,7 +4391,6 @@
   "Northern Trinity Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=10",
    "counties":[
-    "Johnson",
     "Tarrant"
    ],
    "documents":[
@@ -4647,16 +4439,10 @@
    "counties":[
     "Armstrong",
     "Carson",
-    "Collingsworth",
     "Donley",
     "Gray",
-    "Hall",
-    "Hemphill",
     "Hutchinson",
-    "Moore",
-    "Oldham",
     "Potter",
-    "Randall",
     "Roberts",
     "Wheeler"
    ],
@@ -4725,7 +4511,6 @@
   "Panola County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=10",
    "counties":[
-    "Harrison",
     "Panola"
    ],
    "documents":[
@@ -4802,10 +4587,7 @@
   "Pecan Valley Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=10",
    "counties":[
-    "DeWitt",
-    "Goliad",
-    "Gonzales",
-    "Victoria"
+    "DeWitt"
    ],
    "documents":[
     {
@@ -4877,8 +4659,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=10",
    "counties":[
     "Howard",
-    "Martin",
-    "Mitchell"
+    "Martin"
    ],
    "documents":[
     {
@@ -4945,14 +4726,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11",
    "counties":[
     "Angelina",
-    "Cherokee",
-    "Jasper",
-    "Nacogdoches",
-    "Polk",
-    "Rusk",
-    "San Augustine",
-    "Shelby",
-    "Trinity"
+    "Nacogdoches"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -4967,8 +4741,6 @@
   "Plateau Underground Water Conservation and Supply District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11",
    "counties":[
-    "Crockett",
-    "Menard",
     "Schleicher"
    ],
    "documents":[
@@ -5101,14 +4873,8 @@
   "Post Oak Savannah Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11",
    "counties":[
-    "Brazos",
     "Burleson",
-    "Falls",
-    "Lee",
-    "Milam",
-    "Robertson",
-    "Washington",
-    "Williamson"
+    "Milam"
    ],
    "documents":[
     {
@@ -5199,15 +4965,9 @@
   "Prairielands Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11",
    "counties":[
-    "Bosque",
-    "Dallas",
     "Ellis",
     "Hill",
-    "Hood",
     "Johnson",
-    "Kaufman",
-    "McLennan",
-    "Navarro",
     "Somervell"
    ],
    "documents":[
@@ -5292,8 +5052,6 @@
   "Presidio County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11",
    "counties":[
-    "Brewster",
-    "Jeff Davis",
     "Presidio"
    ],
    "documents":[
@@ -5350,13 +5108,9 @@
   "Real-Edwards Conservation and Reclamation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11",
    "counties":[
-    "Bandera",
     "Edwards",
-    "Kerr",
     "Kinney",
-    "Real",
-    "Sutton",
-    "Val Verde"
+    "Real"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -5371,12 +5125,8 @@
   "Red River Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12",
    "counties":[
-    "Collin",
-    "Cooke",
     "Fannin",
-    "Grayson",
-    "Hunt",
-    "Lamar"
+    "Grayson"
    ],
    "documents":[
     {
@@ -5478,11 +5228,7 @@
   "Reeves County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12",
    "counties":[
-    "Jeff Davis",
-    "Loving",
-    "Pecos",
-    "Reeves",
-    "Ward"
+    "Reeves"
    ],
    "documents":[
     {
@@ -5543,11 +5289,7 @@
   "Refugio Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12",
    "counties":[
-    "Aransas",
-    "Calhoun",
-    "Refugio",
-    "San Patricio",
-    "Victoria"
+    "Refugio"
    ],
    "documents":[
     {
@@ -5694,11 +5436,8 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12",
    "counties":[
     "Baylor",
-    "Foard",
     "Haskell",
-    "Knox",
-    "Throckmorton",
-    "Wilbarger"
+    "Knox"
    ],
    "documents":[],
    "kind":"groundwater conservation district",
@@ -5713,11 +5452,7 @@
   "Rusk County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12",
    "counties":[
-    "Gregg",
-    "Panola",
-    "Rusk",
-    "Shelby",
-    "Smith"
+    "Rusk"
    ],
    "documents":[
     {
@@ -5778,9 +5513,6 @@
   "San Patricio County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12",
    "counties":[
-    "Aransas",
-    "Nueces",
-    "Refugio",
     "San Patricio"
    ],
    "documents":[
@@ -5927,8 +5659,6 @@
   "Santa Rita Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13",
    "counties":[
-    "Crockett",
-    "Irion",
     "Reagan"
    ],
    "documents":[
@@ -5995,9 +5725,7 @@
   "Saratoga Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13",
    "counties":[
-    "Coryell",
-    "Lampasas",
-    "San Saba"
+    "Lampasas"
    ],
    "documents":[
     {
@@ -6072,7 +5800,6 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13",
    "counties":[
     "Hockley",
-    "Lynn",
     "Terry"
    ],
    "documents":[
@@ -6154,10 +5881,8 @@
   "Southeast Texas Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13",
    "counties":[
-    "Angelina",
     "Hardin",
     "Jasper",
-    "Jefferson",
     "Newton",
     "Tyler"
    ],
@@ -6215,11 +5940,6 @@
   "Southern Trinity Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13",
    "counties":[
-    "Bosque",
-    "Coryell",
-    "Falls",
-    "Hill",
-    "Limestone",
     "McLennan"
    ],
    "documents":[
@@ -6258,7 +5978,6 @@
   "Southwestern Travis County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13",
    "counties":[
-    "Hays",
     "Travis"
    ],
    "documents":[
@@ -6335,8 +6054,6 @@
   "Starr County Drainage and Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14",
    "counties":[
-    "Hidalgo",
-    "Jim Hogg",
     "Starr"
    ],
    "documents":[],
@@ -6351,7 +6068,6 @@
   "Sterling County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14",
    "counties":[
-    "Coke",
     "Sterling",
     "Tom Green"
    ],
@@ -6404,8 +6120,6 @@
   "Sutton County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14",
    "counties":[
-    "Crockett",
-    "Kimble",
     "Schleicher",
     "Sutton"
    ],
@@ -6468,10 +6182,7 @@
   "Terrell County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14",
    "counties":[
-    "Crockett",
-    "Pecos",
-    "Terrell",
-    "Val Verde"
+    "Terrell"
    ],
    "documents":[
     {
@@ -6637,11 +6348,7 @@
   "Texana Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14",
    "counties":[
-    "Calhoun",
-    "Colorado",
-    "Jackson",
-    "Victoria",
-    "Wharton"
+    "Jackson"
    ],
    "documents":[
     {
@@ -6799,8 +6506,7 @@
    "counties":[
     "Bexar",
     "Comal",
-    "Kendall",
-    "Medina"
+    "Kendall"
    ],
    "documents":[
     {
@@ -6876,17 +6582,9 @@
   "Upper Trinity Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14",
    "counties":[
-    "Clay",
-    "Cooke",
-    "Denton",
-    "Erath",
     "Hood",
-    "Jack",
-    "Johnson",
     "Montague",
     "Parker",
-    "Somervell",
-    "Tarrant",
     "Wise"
    ],
    "documents":[
@@ -7007,7 +6705,6 @@
   "Uvalde County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15",
    "counties":[
-    "Medina",
     "Uvalde",
     "Zavala"
    ],
@@ -7059,11 +6756,6 @@
   "Victoria County Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15",
    "counties":[
-    "Calhoun",
-    "DeWitt",
-    "Goliad",
-    "Jackson",
-    "Refugio",
     "Victoria"
    ],
    "documents":[
@@ -7230,8 +6922,7 @@
   "Wes-Tex Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15",
    "counties":[
-    "Nolan",
-    "Taylor"
+    "Nolan"
    ],
    "documents":[
     {
@@ -7301,10 +6992,7 @@
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15",
    "counties":[
     "Dimmit",
-    "Frio",
     "La Salle",
-    "McMullen",
-    "Webb",
     "Zavala"
    ],
    "documents":[

@@ -2,16 +2,16 @@
  "meta": {
   "version": "glo-easement-rates-1",
   "source": "Texas General Land Office, Application for State Land Use Lease, Miscellaneous Easement/Right-of-Way: the fee schedule and the Miscellaneous Easement Regions Map on its second page",
-  "page": "https://www.glo.texas.gov/energy/easements-and-permits",
-  "url": "https://www.glo.texas.gov/sites/default/files/2026-02/Application%20for%20Renew%2C%20Amend%2C%20and%20Assign%20for%20Right-of-Way.pdf",
-  "sha256": "e7f5493af910054272831245c1df60c267221fad2fc73ec56f2219f04ba385be",
-  "bytes": 258581,
-  "last_modified": "2026-08-12",
+  "page": "https://www.glo.texas.gov/land/surface-leasing-and-easements",
+  "url": "https://www.glo.texas.gov/sites/default/files/resources/land/surface-leasing-and-easements/application-for-renew-amend-and-assign-for-right-of-way.pdf",
+  "sha256": "e322520ec532754982a6faf5d565ab07422e1267b06f17a181814bb66805326d",
+  "bytes": 284117,
+  "last_modified": "2026-09-30",
   "retrieved": "2026-11-10",
-  "fiscal_year": 2026,
+  "fiscal_year": 2027,
   "fiscal_year_runs": [
-   "2025-09-01",
-   "2026-08-31"
+   "2026-09-01",
+   "2027-08-31"
   ],
   "rod_ft": 16.5,
   "regions_map": {
@@ -20,6 +20,14 @@
    "how": "the state's county outlines fitted to the map (Texas Centric Albers, the outline on the map's drawn line) and Region 2 taken as the area the region line and the bay-gulf line enclose: every county lies wholly in one region (platform/qa/glo_regions_check.py)"
   },
   "non_state_oil_gas": "the pipeline table's last column, so headed; the form does not say what it covers, so it is kept and not said",
+  "also_linked": [
+   {
+    "page": "https://www.glo.texas.gov/energy/easements-and-permits",
+    "url": "https://www.glo.texas.gov/sites/default/files/2026-02/Application%20for%20Renew%2C%20Amend%2C%20and%20Assign%20for%20Right-of-Way.pdf",
+    "fiscal_year": 2026,
+    "last_modified": "2026-08-12"
+   }
+  ],
   "is_not": "what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its extraterritorial jurisdiction, where the rates are negotiated"
  },
  "regions": {
@@ -328,7 +336,7 @@
   },
   "minimum_consideration": {
    "10": 899,
-   "20": 1798
+   "20": 1799
   },
   "minimum_damages": 200,
   "fee_per_event": 350,

@@ -14,7 +14,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Austin, Brazoria, Fort Bend, Harris, Waller, Wharton
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Fort Bend
 Website on record: https://fbsubsidence.org/
 Locator finding: SITE_REFUSED (read 2026-09-22); pages read: none
 Already held, NOT asked for: the District's well register — 2,774 wells with intended use, status, year drilled, depth and screen — from the public feature service behind its Well Radius Report (data last edited 2025-08-07), and the regulatory-area groundwater totals its Annual Groundwater Report states, from the District's public service

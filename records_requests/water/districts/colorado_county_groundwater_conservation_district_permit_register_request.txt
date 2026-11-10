@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Austin, Colorado, Lavaca, Wharton
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Colorado
 Website on record: http://www.ccgcd.net/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.ccgcd.net/
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Colorado County GCD Rules & Regulations, originally adopted September 15, 2010, last amended March 18, 2026, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

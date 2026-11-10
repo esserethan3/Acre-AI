@@ -277,7 +277,8 @@ def render(rs: list[dict], meta: dict) -> str:
     A("")
     A("## The backlog, by authority")
     A("")
-    A("`Counties` is the set of counties the authority's own mapped boundary covers by polygon intersection — a "
+    A("`Counties` is the set of counties the authority's own mapped boundary covers by polygon intersection, a county "
+      "counted where the overlap is at least 0.5% of the authority's area or 5 km² (gcd_counties.json) — a "
       "boundary fact, not a statement about where its rules apply. `Topics` lists the rule topics held.")
     A("")
     A("| Authority | Counties | Rules status | Topics held | Source read | Next step | Where to read |")

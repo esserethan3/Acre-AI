@@ -101,7 +101,7 @@ on the water desk and in the fact memo.
 | 1 | Oilfield supply wells | **built** — `data/water/oilfield_supply_wells.json.gz` (`build_oilfield_supply_wells.py`): 40,978 reports in 206 counties (35,147 rig, 5,831 frac; 3,844 with a plugging report). `SUPPLY_USES` left as it is. Middle Pecos's and every other published register's oilfield rows are counted by the district's own word (9,095 wells in 51 counties); the registers spell DeWitt two ways and the roll-up folds them |
 | 2 | Frac-grade brackish band | **built** as its own row rather than a clause on `aquifer_geology` or `brackish_evidence`, which already run long; neutral wording so the presentation keeps it |
 | 3 | Oilfield demand | **built**; shown for every county holding an oilfield supply report rather than first for RRC Districts 7C, 8 and 8A, because the report count is TWDB's own evidence of oilfield water and needs no district list |
-| 4 | District rules: oilfield provisions | **built for 49 districts, reaching 173 counties.** `read_oilfield_rules.py` reads the document `fetch_district_rules.py` chose, with that script's own fetch and text extraction (a pass of its own, so the production pass is unchanged), for seven questions into `data/water/district_oilfield_passages.json` (75 districts, 72 readable), each passage with its page and the numbered heading above it. The `oilfield:` blocks in `district_rules.yaml` were then read by hand: each answer carries its rule number and the rule's own words, every quote was found verbatim in the document's text before it was written, and each block names the document's URL, sha256 and the date it was read. `districtoilfield.py` closes the supply row with them. The plan's priority list is read in full: Sandy Land at the address its resources page links since the District moved its files (the old address redirects to a 404), Gonzales County from its Dropbox share by the share's direct-download form; Jeff Davis was read from the rules bound into its 2024 plan, which name no rig-supply exemption, so the row names the statute's. Read beyond the list, by rig and frac supply reports since 2016: Santa Rita, Irion County, Mesa, Panola County, Post Oak Savannah, Pineywoods, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Terrell County, Brazoria County, Coastal Bend, Brewster County, Colorado County and Coastal Plains. Then, by RRC wellbores and active disposal wells inside each boundary (next-steps step 7), the next readable districts after Permian Basin UWCD (deferred with Martin County) and Duval County (asked, below): Upper Trinity, Panhandle, the Edwards Aquifer Authority, North Plains, High Plains, North Texas, Rolling Plains, Lipan-Kickapoo, Llano Estacado and Sutton County, with Lone Wolf read by local OCR from its scanned rules. Some came from somewhere other than the passages store, and each block says where: Brazos Valley's adopted rules of July 15, 2026 (the store holds its 8-8-24 hearing draft; they name no oil and gas rig-supply exemption, so the row names the statute's), Bluebonnet's of September 11, 2025 (the store holds its 2018 rules), Fayette County's full rules (the store holds a four-page summary for drillers), Lost Pines' (the store holds none) and Rolling Plains' rules as revised June 25, 2024, which its 2025 management plan names now that the District's site answers (the store holds the older copy inside TWDB's 2020 plan). Rolling Plains' production entry was re-read from the same rules: the 3 acre-feet an acre now attaches to a Groundwater Production Parcel of at most 1,280 acres (Rules 4.5, 6.4), and the 2020 copy's section-line rule, septic setbacks and fee ceilings are gone. Seventeen answer frac water in their own words: Reeves County counts fracturing as part of an active rig's work, so a frac-supply well sits inside the exemption (Rule 15.A.2.b); Starr (3.2(E)(4)), Goliad County (12.8(E)), Post Oak Savannah (7.18), Live Oak (5(a)), Brazos Valley (8.3(a)) and Bluebonnet (8.3(B)(3), with a one-year general permit by rule for a frac well, 8.19(B)) put it under permit by name; Sandy Land (3.1(b)) and Upper Trinity (3.2(b)) keep a frac-supply well out of the rig-supply exemption, and Rolling Plains' 2024 definitions say a well used for petroleum formation stimulation is not exempt (3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (§3.4(b)); Gonzales County exempts one only on the lease or field it serves, and in the Yegua-Jackson only below 350 ft (5.C, 5.D); McMullen (5(a), 15(b)(2)), Rusk County (9.3, 9.10(c)(2)) and Fayette County (9.1(a), 9.9(c)(2)) by permitting every well their exemptions do not name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority by asking a withdrawal permit of every well outside its closed list, whatever the water is for (§ 711.224(a)); Panola only where the water leaves the district or the well is not the Railroad Commission permit holder's (3.5(b)). The Authority also forbids export outright (§ 711.220(a)), a new answer, PROHIBITED, and its closed list answers the rig-supply question, so the row pins no statutory exemption on it. The other thirty-two are SILENT, which is not NO; each is asked for its records on a frac-supply well in a letter prepared and not sent, inside its permit-register letter as item 3 where it has one (20) and in a short letter of its own otherwise (12) (`prepare_district_requests.py`, `oilfield_questions` in the queue). Brewster County's rules exempt the rig-supply well from the drilling permit only (§ 6.201(a)(2)): their list of wells exempt from a production permit does not name it. Duval County is not encoded: its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, partway through Rule 11 and before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments; its permit-register letter now asks for the rules as adopted (item 3, `rules_questions` in the queue). The second reading also corrected six first-pass short-term-permit answers that had been called SILENT where the rules provide one: the four-month temporary permit while a contested case is completed (Pineywoods, McMullen, Mesa), Jeff Davis County's temporary and emergency permits, Crockett County's one-time authorization and Southeast Texas' emergency authorizations. Two county-coverage columns count them (`district_oilfield_rules_read`, `district_frac_water_answered`). Permian Basin UWCD (Howard and Martin counties) is deferred while Martin County work is paused |
+| 4 | District rules: oilfield provisions | **built for 49 districts, reaching 112 counties** (173 by the GCD directory's old floor of a tenth of a square mile; counted by `gcd_counties.json`'s rule since 2026-11-10, in the section at the end). `read_oilfield_rules.py` reads the document `fetch_district_rules.py` chose, with that script's own fetch and text extraction (a pass of its own, so the production pass is unchanged), for seven questions into `data/water/district_oilfield_passages.json` (75 districts, 72 readable), each passage with its page and the numbered heading above it. The `oilfield:` blocks in `district_rules.yaml` were then read by hand: each answer carries its rule number and the rule's own words, every quote was found verbatim in the document's text before it was written, and each block names the document's URL, sha256 and the date it was read. `districtoilfield.py` closes the supply row with them. The plan's priority list is read in full: Sandy Land at the address its resources page links since the District moved its files (the old address redirects to a 404), Gonzales County from its Dropbox share by the share's direct-download form; Jeff Davis was read from the rules bound into its 2024 plan, which name no rig-supply exemption, so the row names the statute's. Read beyond the list, by rig and frac supply reports since 2016: Santa Rita, Irion County, Mesa, Panola County, Post Oak Savannah, Pineywoods, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Terrell County, Brazoria County, Coastal Bend, Brewster County, Colorado County and Coastal Plains. Then, by RRC wellbores and active disposal wells inside each boundary (next-steps step 7), the next readable districts after Permian Basin UWCD (deferred with Martin County) and Duval County (asked, below): Upper Trinity, Panhandle, the Edwards Aquifer Authority, North Plains, High Plains, North Texas, Rolling Plains, Lipan-Kickapoo, Llano Estacado and Sutton County, with Lone Wolf read by local OCR from its scanned rules. Some came from somewhere other than the passages store, and each block says where: Brazos Valley's adopted rules of July 15, 2026 (the store holds its 8-8-24 hearing draft; they name no oil and gas rig-supply exemption, so the row names the statute's), Bluebonnet's of September 11, 2025 (the store holds its 2018 rules), Fayette County's full rules (the store holds a four-page summary for drillers), Lost Pines' (the store holds none) and Rolling Plains' rules as revised June 25, 2024, which its 2025 management plan names now that the District's site answers (the store holds the older copy inside TWDB's 2020 plan). Rolling Plains' production entry was re-read from the same rules: the 3 acre-feet an acre now attaches to a Groundwater Production Parcel of at most 1,280 acres (Rules 4.5, 6.4), and the 2020 copy's section-line rule, septic setbacks and fee ceilings are gone. Seventeen answer frac water in their own words: Reeves County counts fracturing as part of an active rig's work, so a frac-supply well sits inside the exemption (Rule 15.A.2.b); Starr (3.2(E)(4)), Goliad County (12.8(E)), Post Oak Savannah (7.18), Live Oak (5(a)), Brazos Valley (8.3(a)) and Bluebonnet (8.3(B)(3), with a one-year general permit by rule for a frac well, 8.19(B)) put it under permit by name; Sandy Land (3.1(b)) and Upper Trinity (3.2(b)) keep a frac-supply well out of the rig-supply exemption, and Rolling Plains' 2024 definitions say a well used for petroleum formation stimulation is not exempt (3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (§3.4(b)); Gonzales County exempts one only on the lease or field it serves, and in the Yegua-Jackson only below 350 ft (5.C, 5.D); McMullen (5(a), 15(b)(2)), Rusk County (9.3, 9.10(c)(2)) and Fayette County (9.1(a), 9.9(c)(2)) by permitting every well their exemptions do not name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority by asking a withdrawal permit of every well outside its closed list, whatever the water is for (§ 711.224(a)); Panola only where the water leaves the district or the well is not the Railroad Commission permit holder's (3.5(b)). The Authority also forbids export outright (§ 711.220(a)), a new answer, PROHIBITED, and its closed list answers the rig-supply question, so the row pins no statutory exemption on it. The other thirty-two are SILENT, which is not NO; each is asked for its records on a frac-supply well in a letter prepared and not sent, inside its permit-register letter as item 3 where it has one (20) and in a short letter of its own otherwise (12) (`prepare_district_requests.py`, `oilfield_questions` in the queue). Brewster County's rules exempt the rig-supply well from the drilling permit only (§ 6.201(a)(2)): their list of wells exempt from a production permit does not name it. Duval County is not encoded: its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, partway through Rule 11 and before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments; its permit-register letter now asks for the rules as adopted (item 3, `rules_questions` in the queue). The second reading also corrected six first-pass short-term-permit answers that had been called SILENT where the rules provide one: the four-month temporary permit while a contested case is completed (Pineywoods, McMullen, Mesa), Jeff Davis County's temporary and emergency permits, Crockett County's one-time authorization and Southeast Texas' emergency authorizations. Two county-coverage columns count them (`district_oilfield_rules_read`, `district_frac_water_answered`). Permian Basin UWCD (Howard and Martin counties) is deferred while Martin County work is paused |
 | 5 | Export charges | **built** on the supply row: a published schedule's export rate first (`districtfees.export_rates`), else the rules' own finding from `district_fees.json` — its first render-time reader — with ADOPTED / DISCRETIONARY (the rules' own MAY) / CEILING kept apart and an unclassified figure never printed. Bee and McMullen read $0.025 per thousand gallons on transported water; Panola's schedule $0.20 per 1,000 gallons |
 | 6 | Oilfield contamination cases | **built** on the water-quality row, not as a clause on `gw_contamination`: a Railroad Commission clause there would make the presentation drop the TCEQ cases with it |
 | 7 | Oil and gas discharge permits | **built** — the extract held no SIC code, so `build_npdes_sics.py` reads ECHO's `NPDES_SICS.csv` by HTTP range from the same zip: 774 Texas permits carry an oil and gas code; 38 TCEQ-mapped outfalls under 14 of them, in 9 counties. Feeds the permit watch list (new sources §10) once that exists |
@@ -2651,7 +2651,9 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   (run 3325) and passed; 11-10's, due at 09:23, started at 17:08 (run 3354) and passed. `water_freshness.py --check
   --as-of 2026-11-17` finds nothing STALE after Tuesday's merge (below): drought, the reservoirs, the two
   gauge-conditions stores and the PWS restrictions fall due, and `reclaimed_auth.json` waits on TCEQ's answer (due
-  11-17).
+  11-17). The 11:17 earthquake slot's own run came at 18:41 (run 58, id 42877708625, 7 h 24 min late, on
+  `1553f3db`), after Tuesday's merge had taken run 55's store; it updated #8 again, which stays open for the next
+  Tuesday.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3934,6 +3936,12 @@ record cites by hash is on `main`.
   16:51 UTC. #103 merged with a merge commit, `f51b2a36`, at 16:53 UTC, and the session's branch restarted from it.
   The push that merged it ran the full job on `main`, run 3353 (id 42859090502), which passed every suite and the type
   check over every module (16:53 to 17:13 UTC), its ETL suite in 8 minutes (16:55 to 17:03 UTC).
+- *2026-11-10, #104:* #102's CI record and the line linter over every line, with the eight wordings it found across
+  Texas, two commits, `6c67b153` to `ecdaa2e1`. `checks.sh` passed in full on `ecdaa2e1`, 23 minutes, runner parity
+  running earthquakes. Its smoke job, tests run 3355 (id 42866639981), passed every step from 17:36 to 17:43 UTC. #104
+  merged with a merge commit, `1553f3db`, at 17:43 UTC, and the session's branch restarted from it. The push that
+  merged it ran the full job on `main`, run 3356 (id 42867742415), which passed every suite and the type check over
+  every module (17:43 to 18:01 UTC), its ETL suite in 7 minutes (17:44 to 17:52 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5360,7 +5368,8 @@ line gives the parcel's region its part of it, beside University Lands' surface 
 
 - **The store.** `build_glo_easement_rates.py` reads the application the page links into
   `data/market/glo_easement_rates.json`: the schedule for fiscal year 2026
-  (2025-09-01 to 2026-08-31), the server dating the form 2026-08-12.
+  (2025-09-01 to 2026-08-31), the server dating the form 2026-08-12. Since the same day it holds fiscal year 2027's,
+  from the Surface Leasing and Easements page (the section on fiscal year 2027, below).
   - **Pipelines:** by term (10 and 20 years) and size (up to 13 inches, over 13 inches), the rate a rod in each region,
     the damages a rod on a new easement and the column the table heads "Non-State Oil & Gas". The form does not say what
     that column covers, so it is kept and the line does not use it.
@@ -5387,13 +5396,14 @@ line gives the parcel's region its part of it, beside University Lands' surface 
   pipeline by size and term with the damages, a power line by capacity with the damages, and the least a contract may
   cost. At Fort Stockton:
 
-> The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated
+> The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2027 (September 2026 to August 2027): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated
 
 - **What it is not.** What the state charges to cross its own land: not what a private easement fetches, not an
   appraisal. Nor is it the charge on land the Permanent School Fund acquired, or inside a city or its extraterritorial
   jurisdiction: there, the form says, the rates are negotiated. The schedule names its fiscal year. The base rates may
   rise each September 1 with the CPI-U, so the line says the year the form prints rather than calling it current. On
-  2026-11-10 the form still printed FY 2026, which ended on August 31.
+  2026-11-10 the Easements and Permits page's form still printed FY 2026, which ended on August 31; the Surface Leasing
+  and Easements page's printed FY 2027 (below).
 - **Checked.** A reader written apart from the builder read the schedule with `pdftotext -layout`, one line at a time,
   and its figures agree with the store in all 13 comparisons: the fiscal year, the four pipeline rows, the four power
   line rows, the minimums and the fees. The golden file holds the row at all eight parcels, every one in a Region 3
@@ -6309,3 +6319,81 @@ touched it since #8's branch point. The first try refused there and was aborted,
 gauge-conditions stores and the PWS restrictions fall due; Friday's conditions run refreshes the first four.
 
 **Checks:** `checks.sh` passed before the push.
+
+## The easement schedule for fiscal year 2027 (2026-11-10)
+
+The `state_easement_rates` line read FY 2026's schedule, which ended on August 31. The GLO had posted FY 2027's on
+another page: its Surface Leasing and Easements page links the right-of-way applications as "2027 Rates", the renewal,
+amendment and assignment form (its server dated 2026-09-30) with the schedule on its second page and the new
+right-of-way form with the same schedule on its fourth. The Easements and Permits page, the one the builder read, still
+links FY 2026's form (2026-08-12).
+
+- **The builder** now reads both pages, fetches every renewal form either links, reads the fiscal year each prints, and
+  keeps the latest. The others are recorded in the store's meta (`also_linked`) with their years. Two different forms
+  headed with the same latest year stop the build, as does a page that links more than one renewal form. The new
+  right-of-way form and the surface lease application are other forms and are not read.
+- **What changed.** Every rate, damage and fee is the same in FY 2027 as in FY 2026. The one figure that moved is the
+  least a 20-year pipeline contract may cost, $1,799 (FY 2026: $1,798), which the line does not give. The regions map is
+  the same image, by its sha256. So the line changes only in the year it names: "as its easement application prints it
+  for fiscal year 2027 (September 2026 to August 2027)".
+- **Checked.** The reader written apart from the builder (`pdftotext -layout`, one line at a time) agrees with the
+  rebuilt store in all 13 comparisons. The golden rows at all eight parcels were rendered again and their fiscal-year
+  fact rewritten, with the two rate facts re-read on the FY 2027 form; `goldenparcels.py --check` holds them. The ETL
+  suite holds the page reading, the latest-year rule and the store's meta.
+
+## A district's counties, by one rule (2026-11-10)
+
+Santa Rita UWCD's directory entry gave it four counties, Crockett, Irion, Reagan and Sterling, where its enabling
+law (Special District Local Laws Code § 8883.004: the district "includes the territory in Reagan County") and
+`gcd_counties.json` give it Reagan alone. The difference was not Santa Rita's. The GCD directory found a district's
+counties by intersecting the district's boundary with the county lines again, under a floor of about a tenth of a
+square mile, while `gcd_counties.json` (`build_gcd_counties.py`) counts a county only where the overlap is at least
+0.5% of the district's area or 5 km², the program's documented rule. Two boundaries digitised from different sources
+overlap along every shared edge, and a tenth of a square mile is cleared easily there: the directory held 515
+district-county pairs where the rule holds 223, with extra counties at 90 of the 101 authorities (Upper Trinity GCD in
+13 counties, its boundary reaching four: Hood, Montague, Parker and Wise). The rule never names a county the
+directory lacked.
+
+- **The directory** now takes the verdict: `build_gcd_directory.py` reads each authority's counties from
+  `gcd_counties.json` by its legal name, and the touches the rule rejects are its `boundary_slivers`. A build refuses
+  when an authority on the overlay has no verdict, which means `gcd_counties.json` was built from another overlay.
+  `--recount` refreshes only those two fields, fetching nothing, as `--restamp` does for the rules status.
+- **The copies.** Six stores keep a district's counties on its record, copied when their crawls ran and never
+  refreshed, most of them before TCEQ's boundary layer replaced TWDB's 2019 file on 11-06. Every copy was a superset
+  of the verdict. `platform/bulk/restamp_district_counties.py` rewrites only those fields from the directory, each
+  store in its own builder's format (the writer is found by reproducing the file byte for byte), and its `--check`
+  is held by the ETL suite. 412 district records changed: county entries 535 to 223 in the rule-document index,
+  432 to 183 in the rule passages, 373 to 166 in the fee documents, 396 to 172 in the fee findings, 122 to 44 in the
+  fee schedules and 535 to 223 in the permit-register finds.
+- **What the county coverage counts now** (counties, before and after):
+
+  | Column | Before | After |
+  |---|---:|---:|
+  | `district_oilfield_rules_read` | 168 | 112 |
+  | `district_frac_water_answered` | 73 | 36 |
+  | `district_fee_finding` | 206 | 144 |
+  | `district_fee_rate_in_rules` | 20 | 6 |
+  | `district_export_rate_in_rules` | 13 | 7 |
+  | `district_fee_schedule_published` | 85 | 40 |
+  | `district_fee_rate_in_schedule` | 41 | 19 |
+  | `district_fee_schedule_seen_by_ocr` | 22 | 8 |
+  | `district_mgmt_plan_held` | 213 | 168 |
+  | `district_rules_inside_the_plan` | 33 | 12 |
+  | `district_mgmt_plan_read_by_ocr` | 29 | 10 |
+
+  179 counties now lie in a groundwater district and 75 in none; the old floor put 220 in one. The gap inventory's
+  notes on these columns carry the new counts, and so do the status table above and the coverage page.
+- **What the rule costs.** A district of 3,000 km² that reaches 4 km² of a county is not counted there. The rule
+  knows it: `gcd_counties.json` names the 21 districts whose county count differs from the one TCEQ's layer prints
+  (`CNTIESNUM`), and it was not tuned to close them, because some of those counties are edge artifacts and some
+  real extensions of the same size. Every touch stays listed as a sliver.
+- **Prepared letters.** The permit-register letters' prepared header (not part of the letter) now names the rule
+  with the counties, and Santa Rita's says Reagan. The letters sent on 11-04 are kept as sent.
+- **Checked.** The ETL suite holds the directory to the verdict at every authority, Santa Rita to Reagan and Upper
+  Trinity to its four counties, the six stores to the directory, and a recount against a verdict file missing an
+  authority to a refusal that writes nothing. Two checks that pinned counts by the old floor now hold the new ones:
+  the fee schedules' 40 and 19 counties, and the plans' 10 and 168. The oilfield supply row reads the two fee
+  stores, so its seven rows went stale with their words unchanged; `sdr_check.py` re-read them at source and every
+  figure agrees but Stanton's yields, the case recorded above (the reader takes report 268609's "80-40" as a band, the
+  builder refuses it). `goldenparcels.py --write` then re-recorded their stores, and `--check` finds every golden row
+  as checked.

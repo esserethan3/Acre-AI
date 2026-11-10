@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Glasscock, Reagan, Sterling
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Glasscock, Reagan
 Website on record: http://glasscock-groundwater.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.glasscock-groundwater.org/, https://www.glasscock-groundwater.org/fileDownloads/index/rainfall-data/sort:1/direction:0, https://www.glasscock-groundwater.org/fileDownloads/index/meeting-minutes, https://www.glasscock-groundwater.org/fileDownloads/index/meeting-notices
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Rules and By-Laws of the Glasscock GCD, amended and adopted November 21, 2023, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

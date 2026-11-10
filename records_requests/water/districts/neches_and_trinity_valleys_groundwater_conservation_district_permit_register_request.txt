@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages
-Counties the District's mapped boundary touches (TCEQ's district layer, not the District's own statement): Anderson, Cherokee, Freestone, Henderson, Houston, Kaufman, Nacogdoches, Navarro, Rusk, Smith, Van Zandt
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Anderson, Cherokee, Henderson
 Website on record: https://www.ntvgcd.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.ntvgcd.org/, https://www.ntvgcd.org/monitor-wells, https://www.ntvgcd.org/rules-and-documents
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Neches and Trinity Valleys GCD District Rules, effective June 11, 2003, last amended October 15, 2026, read by hand 2026-11-05) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

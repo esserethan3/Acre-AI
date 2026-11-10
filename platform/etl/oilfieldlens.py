@@ -110,6 +110,9 @@ PARTS = (
          ("data/water/class_vi.json",),
          "no Class VI storage project on RRC's notices within 50 mi, and no application on its tracker in the "
          "county or a county that touches it but a withdrawn one"),
+        ("storage_brine", "within 1 and 5 mi of the centroid",
+         ("data/water/uic_wells.json.gz",),
+         "no well permitted for underground storage or brine mining within 5 mi"),
         ("commercial_waste_sites", "the nearest site on RRC's map of commercial waste disposal sites, however far, and "
          "within 5 and 10 mi of the centroid, by RRC's permit type",
          ("data/water/rrc_waste_sites.json",),

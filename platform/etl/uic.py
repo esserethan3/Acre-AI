@@ -93,7 +93,10 @@ def meta() -> dict:
 
 def _api(api) -> str:
     s = str(api or "").strip()
-    return f"42-{s[:3]}-{s[3:]}" if len(s) == 8 and s.isdigit() else (s or "not given")
+    if len(s) == 8 and s.isdigit():
+        # RRC writes a permit not yet tied to a drilled well with the county's code and 00000, not an API number
+        return "not given" if s[3:] == "00000" else f"42-{s[:3]}-{s[3:]}"
+    return s or "not given"
 
 
 def _dist(m: float) -> str:

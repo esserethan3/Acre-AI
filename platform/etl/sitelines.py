@@ -111,6 +111,7 @@ import seismicity                                                         # noqa
 import uic                                                                # noqa: E402
 import recovery                                                           # noqa: E402
 import classvi                                                            # noqa: E402
+import storagewells                                                       # noqa: E402
 import wellbores                                                          # noqa: E402
 import orphanwells                                                        # noqa: E402
 import wastesites                                                         # noqa: E402
@@ -3557,6 +3558,20 @@ def carbon_storage_line(r: dict) -> str | None:
     return classvi.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
 
 
+def storage_brine_line(r: dict) -> str | None:
+    """The wells the Railroad Commission's UIC records permit for
+    underground storage or brine mining near the centroid (storagewells.py
+    over data/water/uic_wells.json.gz, read at render time from location.lat,
+    location.lon): within 1 and 5 mi, the liquid hydrocarbon storage wells
+    in a salt formation (Statewide Rule 95), the gas storage wells in a
+    reservoir (Rule 96) and in a salt formation (Rule 97), and the brine
+    mining wells (Rule 81), each kind by its active permits, and the nearest
+    active well's permit. A permit is not a cavern: the store holds no
+    cavern's size or product. Silent where none lies within 5 mi, or before
+    the store is built."""
+    return storagewells.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def daily_injection_line(r: dict) -> str | None:
     """The disposal wells near the centroid that report daily volume and
     pressure to the Railroad Commission through TexNet (texnetinjection.py
@@ -4902,6 +4917,7 @@ LINES = {
     "disposal_wells": disposal_wells_line,
     "enhanced_recovery": enhanced_recovery_line,
     "carbon_storage": carbon_storage_line,
+    "storage_brine": storage_brine_line,
     "daily_injection": daily_injection_line,
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,

@@ -5729,6 +5729,41 @@ where it lies, from 50 jobs or more, the middle half beside it.
   sell. A permit may expire undrilled, and a well fracked after FracFocus's file and not yet filed as completed is
   counted as not reached.
 
+## The water the floods near a parcel inject: enhanced recovery on Form H-10 (2026-11-10)
+
+The disposal part said where a field's produced water goes into disposal wells and nothing of the floods, which take
+it too: a waterflood, or the water of a CO2 flood, injected into the formation the field produces from to recover more
+oil. The UIC store (`uic_wells.json.gz`, read 2026-11-02) holds those wells already, type 3 in the Commission's codes,
+secondary or tertiary recovery, with what each reported on Form H-10. The `enhanced_recovery` line (`recovery.py`,
+reading the store through `uic.py`'s own load) says within 5 and 10 mi how many there are, how many have an active
+permit, how many reported in the store's window (August 2024 to July 2025) and the liquid barrels they reported, a
+day's average over the window, the median permitted top of the intervals of those that reported a volume, the disposal
+wells' barrels over the same months and rings beside them, and the nearest active well's permit beside its reports.
+
+| parcel | wells within 5 mi | active | reported | bbl | wells within 10 mi | reported | bbl | disposal wells' bbl, 5 mi | 10 mi |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Orla | 35 | 15 | 16 | 41,110 | 253 | 32 | 304,691 | 201.1 million | 508.4 million |
+| Gardendale | 9 | 3 | 3 | 418,636 | 1,627 | 970 | 89.5 million | 6.5 million | 18.3 million |
+| Fort Stockton | 52 | 18 | 18 | 434,269 | 210 | 45 | 1.6 million | 126,535 | 17.2 million |
+| Tilden | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 2.2 million | 14.7 million |
+| Stanton | 4 | 0 | 0 | 0 | 33 | 1 | 15,597 | 42.7 million | 160.7 million |
+| the Hill Country control | none within 10 mi | | | | | | | | |
+| Sandy Land | 1,425 | 987 | 998 | 60.8 million | 3,337 | 2,319 | 189.1 million | 3.9 million | 22.0 million |
+| Reagan | 3 | 0 | 0 | 0 | 53 | 11 | 358,618 | 11.9 million | 54.8 million |
+
+- Statewide, 32,075 of the store's 88,081 recovery wells reported 2.80 billion bbl of liquid over the window, against
+  7.95 billion from 10,673 of its 36,942 disposal wells: the floods took 26% of the liquid the two kinds reported.
+- Where the floods are, they outweigh disposal: within 5 mi of Sandy Land they reported 15.6 times the disposal wells'
+  barrels, and within 10 mi of Gardendale 4.9 times. Where they are not, the line says so: within 10 mi of Stanton, 1
+  of 33 reported, 15,597 bbl beside the disposal wells' 160.7 million.
+- Checked apart (`indep_er.py`, nothing of `recovery.py`, `uic.py` or `pointgrid.py` imported): the store read as JSON
+  by its layout, distances on the GRS80 ellipsoid by pyproj; every ring's counts and barrels, the disposal wells'
+  barrels and the nearest active well agree with the reader at all 8 golden parcels.
+- What it is not: liquid barrels as operators reported them. A waterflood's liquid is water, its reservoir's own
+  produced water returned or water brought in, fresh, brackish or produced elsewhere, and the H-10 does not say which;
+  the store keeps no gas volume, so a CO2 flood's gas is not counted. Permitted is not injected, and a month not
+  reported is not a zero.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

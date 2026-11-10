@@ -2517,6 +2517,21 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     summary would not show.
   - *Nothing is imported:* no file came. The request queue is regenerated from the logs: of the 33 frac-water and
     oil-set requests 13 are answered, and of the 36 register letters 8 are answered and four acknowledged.
+- *The check-in of 2026-11-10:* one office wrote after the check-in of 11-09, and nothing bounced. Nothing was sent or
+  drafted; the files that came wait for Ethan.
+  - *How the mail was read:* the 74 request threads by Gmail id, each by its newest message, none newer than Upper
+    Trinity GCD's of 14:39 UTC on 11-09; then every inbox thread with mail on 11-09 or 11-10, both pages of it, and the
+    delivery notices since 11-08 (none). The only other offices that wrote are four county clerks', on the
+    deed-records campaign, which this check-in does not cover.
+  - *Plum Creek Conservation District* (`registers` n=65, `records`): at 12:57 UTC on 11-10, in a new thread rather
+    than the request's own, the District's office sent the records asked for: its permitted wells workbook for 2026, a
+    draft 2025 water use report and a zip of water use files. It wrote that all its permits are 30-year permits, each
+    reviewed every five years. The message is 20.8 MB, more than the Gmail connector carries (its raw fetch failed),
+    so, as with a Drive link, the files go to Ethan to save; they are hashed into `reply_attachments.csv` and read by
+    the register importer once he has.
+  - *Nothing is imported:* no file could be read yet. The request queue is regenerated from the logs: of the 33
+    frac-water and oil-set requests 13 are answered, and of the 36 register letters 9 are answered and four
+    acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2627,6 +2642,16 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   After #88 merged (19:11 UTC) the 9th's twdb slot still had no run, so it was dispatched on `main` as run 52 (id
   42681184134), 19:12 to 19:25 on `d6cea00c`, through the verified session; it passed and opened #89, whose seven
   `oilfield_demand` rows, one at each oilfield golden parcel, are stale until re-read by hand.
+- *2026-11-10:* GitHub ran the 9th's 15:11 twdb slot late, at 23:45 UTC (run 54, 8 h 34 min late, after the
+  dispatched run 52), which updated #89. The 11:17 earthquake slot of 11-10 had no run when the check-in looked (16:17
+  UTC); the check-in dispatched it on `main` as run 55 (id 42860401400), 17:00 to 17:04 on `f51b2a36`, which updated #8.
+  Tuesday's 14:53 tceq slot had no run either, so tceq was dispatched as run 56 (id 42861430090, 17:06 to 17:15), and
+  rrc with it as run 57 (id 42861438382, 17:06 to 17:21), so that #37's and #44's stores were built the day their rows
+  were re-read; both passed and updated their pull requests. The tests workflow's nightly run of 11-09 started at 19:54
+  (run 3325) and passed; 11-10's, due at 09:23, started at 17:08 (run 3354) and passed. `water_freshness.py --check
+  --as-of 2026-11-17` finds nothing STALE after Tuesday's merge (below): drought, the reservoirs, the two
+  gauge-conditions stores and the PWS restrictions fall due, and `reclaimed_auth.json` waits on TCEQ's answer (due
+  11-17).
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3903,6 +3928,12 @@ record cites by hash is on `main`.
   commit, `690131a6`, at 15:53 UTC, and the session's branch restarted from it. The push that merged it ran the full
   job on `main`, run 3351 (id 42848965721), which passed every suite and the type check over every module (15:53 to
   16:12 UTC), its ETL suite in 8 minutes (15:55 to 16:02 UTC).
+- *2026-11-10, #103:* #101's CI record, the storage and brine mining line, and the line linter with the three wordings
+  it found, three commits, `b431081c` to `ec9e9be5`. `checks.sh` passed in full on `ec9e9be5`, 23 minutes, runner
+  parity running the texnet probe. Its smoke job, tests run 3352 (id 42857872371), passed every step from 16:46 to
+  16:51 UTC. #103 merged with a merge commit, `f51b2a36`, at 16:53 UTC, and the session's branch restarted from it.
+  The push that merged it ran the full job on `main`, run 3353 (id 42859090502), which passed every suite and the type
+  check over every module (16:53 to 17:13 UTC), its ETL suite in 8 minutes (16:55 to 17:03 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6224,3 +6255,57 @@ gauge-conditions stores fall due, and Friday's conditions run refreshes them.
 
 **Main's suites on the merge (confirmed 2026-11-04).** The push that merged #36 (`3faf9a34`, 19:08 UTC) ran the full
 suites on `main` (run 3226, id 41700460985, 19:08 to 19:26), and every suite and Pyright passed.
+
+### 2026-11-10: Tuesday's merge
+
+**Merged (7):** #8 earthquakes, #37 tceq, #39 levels, #43 conditions, #44 rrc, #87 gwdb and #89 twdb, oldest first,
+each as a merge commit, into `main` through the session's branch and one pull request. The four generated files were
+kept from `main`'s side and regenerated after the last merge: the county coverage, the gap inventory (carried from the
+committed one), then the freshness page. The merge script now takes `HEAD`'s copy of the four outright: `git checkout
+--ours` keeps a clean merge's result, which for #8 was the pull request's own coverage file, since `main` had not
+touched it since #8's branch point. The first try refused there and was aborted, nothing written.
+- *#8 earthquakes:* run 55's store, read 17:02:04 to 17:02:38 UTC: 42,807 events (42,635), 41,346 of them TexNet's.
+  Re-read at ComCat as of that read, nothing updated after it, all eight seismicity rows agree, with the six SWD-screen
+  rows the same reader checks (14 of 14), and `swd_screen_check.py` agrees 8 of 8. Orla now counts 3,975 within 25 km
+  (3,970), the latest tx2026wcawdp, M2.1 on 11-09, 23.87 km away; Gardendale 1,175 (1,174).
+- *#37 tceq:* run 56's store: the same seven applications, their read date new. `pw_permits_check.py` read TCEQ's page
+  and the candidate applications live and agrees 8 of 8.
+- *#39 levels:* the 11-04 run: 408 recorder wells (306 active, 305), 33,938,539 readings (33,898,979) through 11-04,
+  and the 122 reservoirs' history through 11-04. No golden row reads them. Its inputs record lists the two files each
+  builder wrote, where 11-02's listed every cache file it made (414 and 124).
+- *#43 conditions:* the 11-06 run: the drought map of 11-03; 545 gauges classed on 11-06 (much above normal 5, 19 before;
+  below normal 106, 93 before); the reservoirs' conditions of 11-06. No golden row reads them.
+- *#44 rrc:* run 57's stores: 12,473 orphan wells (12,317) from RRC's October list (page updated 11-06), 1,005 API
+  positions (998), surface casing from layer 9's 172,431 features (172,311) and the disposal points; the wellbores, UIC
+  wells, UIC tests and waste sites the same records with a new read date.
+- *#87 gwdb:* the 11-08 run on TWDB's zip of 11-07 (its page now `data-well-reports.asp`). TWDB has since posted the zip
+  of 11-10 (03:02 UTC) and no longer serves 11-07's, and the coverage counts the database's tables, which are not
+  committed, so the tables were built here from 11-10's zip (143,293 wells, 2,404,667 levels, 2,911,371 quality rows)
+  and the salinity trends after them, as the gwdb refresh runs them. One well moved: 3043805's position by 12 m (Taylor
+  County, 123 to 272 mi from every golden parcel). `gwdb.meta.json` and `salinity_trends.json` carry that read
+  (17:51 UTC), and the coverage now counts 143,293 wells where 11-02's tables gave 143,291.
+- *#89 twdb:* the 11-09 run: the pumpage and water use sources rebuilt from TWDB's reports, the water use store's read
+  date new.
+
+**Golden rows:** 95 stale after the merges, all re-read at source.
+- Read live by the readers: the 8 seismicity and 8 SWD-screen rows, the 8 produced-water-permit rows, the 8 wellbore
+  rows, the 8 waste-site rows and the 7 oilfield-demand rows (`demand_check.py`, 8 of 8 with the silent one).
+- Read live and compared figure by figure, the readers printing what they measured: the 8 disposal-well rows
+  (`viewer_check.py`: every nearest point, distance and count within 1 and 2 mi; Orla's counts now 14 and 31, Sandy
+  Land's 439 within 2 mi), the 8 usable-water rows (`casing_check.py`: every well count, median, spread and nearest
+  shoe) and the 8 orphan-well rows (`orphan_golden_check.py` on the October list, `orphanwells-10-26.zip`, sha256
+  `9ac78408…`: every nearest well, distance, months and count, and the W-3s within 5 mi). Orla's nearest on the
+  September list, 42-389-31544, is off the list; its nearest is now 42-389-31553 at 2.1 mi, which the list gives no
+  position, placed at RRC's map position for its API number.
+- Unchanged at source: the 8 enhanced-recovery and 8 storage-and-brine rows, whose UIC records are the same records,
+  run 57 having read them again (no reader is named for them), and the 8 salinity rows, whose wells within 5 mi of each
+  parcel are the same before and after.
+- Nine hand-checked facts moved with their rows and were rewritten with dated notes of the re-read: Orla's and Sandy
+  Land's disposal counts, Orla's latest earthquake, and the nearest orphan well at six parcels (each a month longer
+  inactive, Orla's a different well). `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none
+  stale.
+
+**Freshness:** `water_freshness.py --check --as-of 2026-11-17` finds nothing STALE: drought, the reservoirs, the two
+gauge-conditions stores and the PWS restrictions fall due; Friday's conditions run refreshes the first four.
+
+**Checks:** `checks.sh` passed before the push.

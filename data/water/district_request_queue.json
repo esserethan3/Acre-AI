@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "district-request-queue-1",
-  "built": "2026-11-09",
+  "built": "2026-11-10",
   "requests": 64,
   "by_readiness": {
    "NARROWED": 17,
@@ -1405,10 +1405,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-10",
    "sent_copy": "records_requests/water/sent/2026-11-04/65_plum_creek_conservation_district.txt",
    "fee_quoted": null,
-   "response": null
+   "response": "records"
   },
   {
    "district": "Presidio County Underground Water Conservation District",

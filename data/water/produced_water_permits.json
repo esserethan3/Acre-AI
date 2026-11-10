@@ -3,7 +3,7 @@
   "version": "produced-water-permits-1",
   "source": "TCEQ, Pending TPDES Applications (the page's one table), and each confirmed application's notice packages",
   "source_url": "https://www.tceq.texas.gov/permitting/wastewater/pending-permits/tpdes-applications",
-  "retrieved": "2026-11-03",
+  "retrieved": "2026-11-10",
   "page_sha256": "8a4856aa8d32b7448242c0134d07ce1dac4378cd46f41deb6a8a89ccfef3bdc0",
   "page_modified": "2026-10-21",
   "applications_listed": 1314,

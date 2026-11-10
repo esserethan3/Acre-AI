@@ -9,7 +9,7 @@
    "COMPLETE": 26,
    "PARTIAL": 19
   },
-  "stores_on_disk": 173,
+  "stores_on_disk": 174,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -37,7 +37,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-11-09",
+   "inventory_built": "2026-11-10",
    "stores": [],
    "overlays": [
     "districts",
@@ -59,7 +59,7 @@
    "label": "GWDB observation wells",
    "store": "gwdb/wells.parquet",
    "counties": 254,
-   "records": 143291,
+   "records": 143293,
    "state": "COMPLETE",
    "gap": null,
    "why": "TWDB assigns every inventoried well a county; all 254 carry some",
@@ -383,7 +383,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "spring_flow_sites",
@@ -1734,7 +1734,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "gw_contamination",
@@ -2027,7 +2027,7 @@
    "label": "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
    "store": "seismicity.json.gz",
    "counties": 110,
-   "records": 41551,
+   "records": 41714,
    "state": "MEASURE",
    "gap": null,
    "why": "41,441 earthquakes located inside Texas counties (42,520 within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding \u2014 Culberson 16,820, Reeves 5,586 and Martin 5,292, then Frio, Karnes and Howard \u2014 not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)",
@@ -2076,7 +2076,9 @@
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
+    "recovery.py",
     "sitelines.py",
+    "storagewells.py",
     "swdscreen.py",
     "texnetinjection.py",
     "uic.py"
@@ -2098,7 +2100,9 @@
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
+    "recovery.py",
     "sitelines.py",
+    "storagewells.py",
     "swdscreen.py",
     "texnetinjection.py",
     "uic.py"
@@ -2179,6 +2183,7 @@
    "why": "122,084 hydraulic fracturing jobs disclosed to FracFocus in 197 counties (its download of 2026-10-29, one a job on the well's API number and the job dates; Midland 8,583, Martin 8,313, Reeves 6,445, Karnes 5,858 and Andrews 5,288 lead). Statewide Rule 29 has the job disclosed there for a well whose drilling permit was issued on or after February 1, 2012, so a county with none had no such job disclosed, which is not a county never fractured: earlier jobs appear only where an operator filed them. Of the jobs, 1,067 lie more than a mile outside both the county they name and the county their API number codes (1,333 against the named county alone, 266 of those a neighbouring county typed with the point in the county the API number codes), and 95 are placed more than a mile apart by their own copies; both are kept and counted. 1,133 of those 1,156 are measured from the Railroad Commission's location for their API number, which lies within a mile of a county they name: 426 from the casing store (round 4) and 707 from RRC's GIS viewer (round 5; Martin 109, La Salle 93, Reeves 90, Midland 83 and Karnes 54 lead in all). The other 23, which RRC's map does not place either, are not measured from. 14,520 state no base-water volume, 13,890 of them on FracFocus's first form (2011-2012). Closes the frac jobs line (fracfocus.py)",
    "next": null,
    "rendered_by": [
+    "fracahead.py",
     "fracfocus.py",
     "oilfieldlens.py",
     "sitelines.py"
@@ -2199,6 +2204,7 @@
    "why": "11,935 of the jobs, in 137 counties, state where their water came from: the water-source table FracFocus's 4.0 form added on December 1, 2023, optional and filled for most recent jobs; a job that states no source is not a job without one",
    "next": null,
    "rendered_by": [
+    "fracahead.py",
     "fracfocus.py",
     "oilfieldlens.py",
     "sitelines.py"
@@ -2213,7 +2219,7 @@
    "label": "wells on the Railroad Commission's monthly orphan list: inactive at least 12 months, the operator's Form P-5 delinquent more than 12",
    "store": "orphan_wells.json.gz",
    "counties": 203,
-   "records": 12228,
+   "records": 12386,
    "state": "MEASURE",
    "gap": null,
    "why": "12,228 wells on the Railroad Commission's orphan list of 2026-10-01 (the workbook named for August), in 203 counties by the county the list names; 89 more lie in its offshore areas (Brazos, Matagorda Island, Mustang Island, High Island). Pecos 838, Milam 533, Frio 454, Hutchinson 365, Palo Pinto and Ward 347 each lead. The count is the finding: RRC lists a well once it has been inactive at least 12 months and its operator's Form P-5 delinquent more than 12, so a county with none has no well listed this month, which is not a county without old or unplugged wells (rrc_wellbores_no_record counts those the digital files cannot place). 509 listed wells carry no position on the list: since round 5, 312 are placed at RRC's map position for their API number, and the other 197, which RRC's map does not place either, are counted here but never measured from. Closes the orphan wells line (orphanwells.py)",
@@ -2395,7 +2401,7 @@
    "label": "RRC disposal wells",
    "store": "disposal_wells.json",
    "counties": 207,
-   "records": 48662,
+   "records": 48636,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "injection wells follow oil and gas activity; a county without production has none",

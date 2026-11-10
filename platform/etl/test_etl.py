@@ -34083,6 +34083,206 @@ with tempfile.TemporaryDirectory() as _t240:
 check(_ref240 and _same240,
       "  a recount against a gcd_counties.json lacking an authority on the overlay refuses and leaves the directory as it was")
 release_stores()
+# ---------------------------------------------------------------- the districts' enabling laws (2026-11-10)
+print("\nenabling laws: each groundwater district's chapter of the Special District Local Laws Code, read line by line")
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import build_district_enabling_laws as _bel                                # noqa: E402
+import districtlaws as _dlw                                                 # noqa: E402
+import line_lint as _llel                                                   # noqa: E402
+import sitelines as _slel                                                   # noqa: E402
+
+# The table of contents: every chapter it lists, with the headings above it; a page listed twice stops the build. Two
+# chapters may share a number (the code holds 8026A twice), and are refused only when both would be read.
+_toc_el = [{"name": "TITLE 6. WATER AND WASTEWATER", "children": [
+    {"name": "SUBTITLE H. DISTRICTS GOVERNING GROUNDWATER", "children": [
+        {"name": "CHAPTER 8883. SANTA RITA UNDERGROUND  WATER CONSERVATION DISTRICT", "htmLink": "/SD/htm/SD.8883.htm"}]},
+    {"name": "SUBTITLE X. DISTRICTS WITH COMBINED POWERS", "children": [
+        {"name": "CHAPTER 11022. STARR COUNTY DRAINAGE AND GROUNDWATER CONSERVATION DISTRICT", "htmLink": "/SD/htm/SD.11022.htm"},
+        {"name": "CHAPTER 7879A. A MUNICIPAL UTILITY DISTRICT", "htmLink": "/SD/htm/SD.7879A.htm"}]}]}]
+_ch_el = _bel.chapters_of(_toc_el)
+_names_el = {_bel.key("Starr County Drainage and Groundwater Conservation District"): "Starr"}
+_pick_el = _bel.select(_ch_el, _names_el)
+try:
+    _bel.chapters_of(_toc_el + [{"name": "CHAPTER 8883. AGAIN", "htmLink": "/SD/htm/SD.8883.htm"}])
+    _dup_el = False
+except ValueError:
+    _dup_el = True
+check([c[0] for c in _ch_el] == ["8883", "11022", "7879A"] and _ch_el[0][2] == f"{_bel.TITLE_6} / {_bel.SUBTITLE_H}"
+      and _ch_el[0][1] == "SANTA RITA UNDERGROUND WATER CONSERVATION DISTRICT" and [c[0] for c in _pick_el] == ["8883", "11022"]
+      and _dup_el,
+      "  the table of contents gives each chapter's number, title and headings (7879A kept as lettered); Subtitle H's "
+      "chapters are read, and one elsewhere only where its title is an authority's name; a page listed twice stops the build")
+
+# A section: its heading the upper-case words before the first lower-case letter (a missing space after the period read
+# too), its history lines kept apart; a section of another chapter, one printed twice, or text after a history stops it.
+_pg_el = ("<html><head><title>SPECIAL DISTRICT LOCAL LAWS CODE  CHAPTER 8883. SANTA RITA UNDERGROUND WATER"
+          "CONSERVATION DISTRICT</title><style>p{margin:0}</style></head><body><pre>"
+          "<p>SUBCHAPTER A. GENERAL PROVISIONS</p><p>Sec. 8883.004. DISTRICT TERRITORY.(a) Except as provided by Subsection (b), "
+          "the district includes the territory in Reagan County unless the district's territory has been modified under:</p>"
+          "<p>(1) Subchapter J or K, Chapter 36, Water Code; or</p><p>(2) other law.</p>"
+          "<p>Added by Acts 2017, 85th Leg., R.S., Ch. 869 (H.B. 2803), Sec. 1.04, eff. April 1, 2019.</p>"
+          "<p>Sec. 8883.104. PROHIBITION: SUPPLY OF WATER. The district may not contract to or take an action to supply "
+          "groundwater inside or outside the district.</p><p>Amended by:</p>"
+          "<p>Acts 2019, 86th Leg., R.S., Ch. 1135 (S.B. 2), Sec. 1, eff. June 14, 2019.</p></pre></body></html>")
+_se_el = _bel.sections(_pg_el, "8883")
+
+
+def _sec_refused(page, num="8883") -> bool:
+    try:
+        _bel.sections(page, num)
+        return False
+    except ValueError:
+        return True
+
+
+check([s["section"] for s in _se_el] == ["8883.004", "8883.104"] and _se_el[0]["heading"] == "DISTRICT TERRITORY"
+      and _se_el[0]["lines"][0].startswith("(a) Except as provided") and len(_se_el[0]["lines"]) == 3
+      and _se_el[1]["history"][0] == "Amended by:" and _bel.acts(_se_el) == [
+          "Acts 2017, 85th Leg., R.S., Ch. 869 (H.B. 2803)", "Acts 2019, 86th Leg., R.S., Ch. 1135 (S.B. 2)"]
+      and _bel.page_title(_pg_el) == ("8883", "SANTA RITA UNDERGROUND WATERCONSERVATION DISTRICT")
+      and _bel.key("SANTA RITA UNDERGROUND WATERCONSERVATION DISTRICT") == _bel.key("Santa Rita Underground Water Conservation District")
+      and _sec_refused(_pg_el, "8884") and _sec_refused(_pg_el.replace("Sec. 8883.104.", "Sec. 8883.004."))
+      and _sec_refused(_pg_el.replace("</pre>", "<p>a stray line after the history</p></pre>")),
+      "  a chapter's sections, headings and history lines are read apart, every act cited once; the page's title is "
+      "matched by its letters and digits (it loses the space where the heading wraps); a section of another chapter, a "
+      "section printed twice or text after a section's history stops the build")
+
+# A list item is read with each colon-ended line above it; figures only where the code's whole phrase is there.
+_cl_el = _bel.clauses(["(c) The board shall base the initial production fee on the criteria. The initial production fee:",
+                       "(1) may not exceed:", "(A) 25 cents per acre-foot for water used for agricultural irrigation; or",
+                       "(B) 6.75 cents per thousand gallons for water used for any other purpose; and",
+                       "(2) may be increased at a cumulative rate not to exceed three percent per year."])
+_ff_el = _bel.fee_figures("(a) the board may not charge an annual production fee of more than $1 per acre-foot for water "
+                          "permitted for agricultural use or 17 cents per thousand gallons for water permitted for any other purpose.", "")
+_ff2_el = _bel.fee_figures("(2) $40 per acre-foot for water used for a purpose other than an agricultural purpose.", "")
+_tf_el = _bel.tax_figures("an increase in the district's tax rate not to exceed an additional five cents on each $100 of "
+                          "assessed valuation above the rate; at a rate that exceeds 1.5 cents on each $100 valuation")
+check([len(lead) for lead, _ in _cl_el] == [0, 1, 2, 2, 1] and _cl_el[2][0][1] == "(1) may not exceed:"
+      and [(f["dollars"], f["per"], f["use"]) for f in _ff_el] == [(1.0, "acre-foot", "agricultural"),
+                                                                    (0.17, "1,000 gallons", "other than agricultural")]
+      and _ff2_el[0]["use"] == "other than agricultural"
+      and _bel.fee_figures("(B) $0.0425 for each thousand gallons for water used for any other purpose; and", "")[0]["dollars"] == 0.0425
+      and [(f["dollars_per_100"], f["additional"]) for f in _tf_el] == [(0.05, True), (0.015, False)],
+      "  a list item is read under each line introducing it; a fee figure is kept with the use its own words name "
+      "($1 an acre-foot agricultural, 17 cents per 1,000 gallons other; 'other than an agricultural purpose' is other), "
+      "a tax figure per $100, an 'additional five cents' marked additional")
+
+# The counties a territory sentence names: lists and single counties, ", Texas" after one, and never a county named only
+# as part of another body's name.
+check(_bel.counties_named("the initial boundaries of the district are coextensive with the boundaries of Liberty, Polk, "
+                          "and San Jacinto Counties") == ["Liberty", "Polk", "San Jacinto"]
+      and _bel.counties_named("coextensive with the boundaries of Haskell County, Knox County, and Baylor County, ") == [
+          "Haskell", "Knox", "Baylor"]
+      and _bel.counties_named("The district's boundaries are coextensive with the boundaries of Brazoria County, Texas, ") == ["Brazoria"]
+      and _bel.counties_named("territory that was annexed into the Glasscock County Underground Water Conservation District") == []
+      and _bel.counties_named("the district includes the territory located within the boundaries of Harris County and "
+                              "Galveston County, as") == ["Harris", "Galveston"],
+      "  a territory sentence's counties are read from its lists and single names, ', Texas' after one included, and a "
+      "county named only inside another district's name is not one of them")
+
+
+def _sec_el(heading, lines, num="9999.101"):
+    return {"section": num, "heading": heading, "lines": lines, "history": []}
+
+
+_pv_el = _bel.provisions([
+    _sec_el("LIMITATIONS ON DISTRICT POWERS", ["The district may not:", "(1) impose a tax of any type;",
+                                               "(2) exercise the power of eminent domain;", "(3) acquire land; or",
+                                               "(4) purchase, sell, transport, or distribute surface water or groundwater."]),
+    _sec_el("PERMITS", ["The district may not deny the owner of a tract of land the privilege to produce groundwater from the tract."], "9999.102"),
+    _sec_el("TRANSFERS", ["(f) The district may not prohibit the sale, purchase, lease, or trade of groundwater by a private well owner."], "9999.103"),
+    _sec_el("LIMITATION", ["The district does not have the authority granted by Sections 36.020 and 36.201-36.204, Water Code, relating to taxes."], "9999.104"),
+    _sec_el("EMINENT DOMAIN", ["(a) The authority may acquire by condemnation any land.",
+                               "(c) The authority may not use the power of eminent domain for the condemnation of land for "
+                               "the purpose of acquiring rights to groundwater."], "9999.105"),
+    _sec_el("APPEARANCE BEFORE RAILROAD COMMISSION", ["The district may appear before the Railroad Commission of Texas and present "
+                                                      "evidence relating to a pending permit application for an injection well."], "9999.106"),
+])
+_k_el = [(p["kind"], p["section"]) for p in _pv_el]
+check(("no_tax", "9999.101") in _k_el and ("no_water_trade", "9999.101") in _k_el and ("no_tax", "9999.104") in _k_el
+      and not any(p["section"] in ("9999.102", "9999.103") and p["kind"] == "no_water_trade" for p in _pv_el)
+      and [p["power"] for p in _pv_el if p["kind"] == "eminent_domain"] == ["none", "limited"]
+      and ("rrc_injection_standing", "9999.106") in _k_el,
+      "  a bar is read from the lines introducing it ('may not:' then 'impose a tax of any type', 'purchase, sell ... water'); "
+      "'may not deny ... the privilege to produce' and 'may not prohibit the sale' bar nothing the district does; "
+      "the chapter 36 taxing power withheld reads as no tax; eminent domain barred or only limited; standing before "
+      "the Railroad Commission")
+
+# The store: every directory authority, its chapter or none; every provision on a section its chapter holds, every
+# figure's phrase in its own line; Santa Rita's chapter as the code prints it.
+_el = json.load(open(os.path.join(_REPO, "data", "water", "district_enabling_laws.json"), encoding="utf-8"))
+_dir_el = json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8"))
+_owners_el = [v["chapter"] for v in _el["districts"].values() if v["chapter"]]
+_bad_el = []
+for _n_el, _c_el in _el["chapters"].items():
+    _have_el = {s for s, _ in _c_el["sections"]}
+    for _p_el in _c_el["provisions"] + _c_el["territory"]:
+        if _p_el["section"] not in _have_el or not _p_el["lines"] or (_p_el.get("kind") and _p_el["kind"] not in _bel.KINDS):
+            _bad_el.append((_n_el, _p_el["section"]))
+        for _f_el in _p_el.get("figures") or []:
+            if _f_el["phrase"] not in _p_el["lines"][-1]:
+                _bad_el.append((_n_el, _p_el["section"], _f_el["phrase"]))
+_sr_el = _el["chapters"]["8883"]
+check(sorted(_el["districts"]) == sorted(d["name"] for d in _dir_el["districts"]) and len(_owners_el) == len(set(_owners_el))
+      and all(_el["chapters"][c]["authority"] for c in _owners_el) and not _bad_el
+      and _el["meta"]["subtitle_h_chapters"] >= 80 and _el["meta"]["chapters"] == len(_el["chapters"])
+      and _el["districts"]["Santa Rita Underground Water Conservation District"]["chapter"] == "8883"
+      and _el["districts"]["Starr County Drainage and Groundwater Conservation District"]["chapter"] == "11022"
+      and _el["districts"]["Edwards Aquifer Authority"]["chapter"] is None
+      and _sr_el["territory"][0]["counties"] == ["Reagan"]
+      and {(p["kind"], p["section"]) for p in _sr_el["provisions"]} >= {("rrc_injection_standing", "8883.103"), ("no_water_trade", "8883.104")}
+      and _el["meta"]["retrieved"] and _el["meta"]["published"],
+      f"  {_el['meta']['chapters']} chapters ({_el['meta']['subtitle_h_chapters']} in Subtitle H), "
+      f"{_el['meta']['authorities_with_chapter']} of {_el['meta']['directory_authorities']} authorities with one, each "
+      f"chapter one authority's at most; every provision on a section its chapter holds and every figure in its own "
+      f"line; Santa Rita in Reagan County, before the Railroad Commission on injection wells and barred from supplying "
+      f"water; the Edwards Aquifer Authority with none (its act is not in the code); bad: {_bad_el[:3]}")
+
+# The territory check, live against gcd_counties' verdict: where a chapter names its counties, they are mostly the
+# verdict's; where they differ the chapter is not overruled (an annexation, or an edge the verdict admits), and the doc
+# records each difference.
+_vd_el = {d["name"]: sorted((d.get("overlay") or {}).get("counties") or []) for d in _dir_el["districts"]}
+_agree_el = _differ_el = 0
+for _c_el in _el["chapters"].values():
+    _st_el = [t["counties"] for t in _c_el["territory"] if t["counties"] and not t["expands"]]
+    if _c_el["authority"] and _st_el:
+        if sorted(_st_el[0]) == _vd_el[_c_el["authority"]]:
+            _agree_el += 1
+        else:
+            _differ_el += 1
+check(_agree_el >= 50 and _agree_el > 4 * _differ_el
+      and _vd_el["Santa Rita Underground Water Conservation District"] == ["Reagan"]
+      and _vd_el["Glasscock Groundwater Conservation District"] == ["Glasscock", "Reagan"]
+      and any("Glasscock County Underground Water Conservation District" in ln for ln in _sr_el["territory"][0]["lines"]),
+      f"  the counties a chapter names are gcd_counties' verdict in {_agree_el} chapters and differ in {_differ_el}; "
+      f"Santa Rita's chapter itself explains Glasscock GCD's reach into Reagan County (territory annexed before 1989)")
+
+# Rebuilt from the held chapters, the store is the one committed (the chapters are kept out of git, so on a runner
+# without them this is said and skipped).
+_raw_el = os.path.join(_REPO, "data", "water", "raw", "enabling_laws", "note.json")
+if os.path.exists(_raw_el):
+    _rb_el = _bel.build(_bel.held(os.path.dirname(_raw_el)), os.path.dirname(_raw_el))
+    _same_el = ({k: v for k, v in _rb_el["meta"].items() if k != "built"} == {k: v for k, v in _el["meta"].items() if k != "built"}
+                and _rb_el["chapters"] == _el["chapters"] and _rb_el["districts"] == _el["districts"])
+    check(_same_el, "  rebuilt from the chapters held under data/water/raw/enabling_laws/, the store is the one committed")
+else:
+    check(True, "  the chapters are not held here (data/water/raw is out of git), so the rebuild is not compared")
+
+# The clause on the groundwater line: the chapter and each limit with its section; nothing for a district with no chapter;
+# no defect the line linter knows in any authority's clause.
+_cs_el = _dlw.clause("Santa Rita UWCD")
+_cj_el = _dlw.clause("Jeff Davis County UWCD")
+_hits_el = [(n, _llel.lint(_dlw.clause(n))) for n in _el["districts"] if _dlw.clause(n) and _llel.lint(_dlw.clause(n))]
+_gl_el = _slel.groundwater_line({"parcel.gcd": "Santa Rita UWCD", "parcel.county": "Reagan"}) or ""
+check("ch. 8883" in _cs_el and "Railroad Commission on an injection well application (§ 8883.103)" in _cs_el
+      and "may not supply water (§ 8883.104)" in _cs_el and "not what the district charges or levies" in _cs_el
+      and "no property tax (§ 8891.102)" in _cj_el and "$1 an acre-foot for agricultural use and 17¢ per 1,000 gallons for other use" in _cj_el
+      and _dlw.clause("Edwards Aquifer Authority") == "" and _dlw.clause("NONE") == "" and not _hits_el
+      and _cs_el in _gl_el,
+      f"  the groundwater line names the district's chapter and its limits with their sections (Santa Rita: the Railroad "
+      f"Commission, no water supply; Jeff Davis: no tax, $1 an acre-foot and 17¢ per 1,000 gallons), says nothing for a "
+      f"district with no chapter, and the linter finds nothing in any clause: {_hits_el[:1]}")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

@@ -10,12 +10,12 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 194 declarations naming 217 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 195 declarations naming 218 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | UNDECLARED | 14 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
-| FRESH | 158 | rechecked inside its interval |
+| FRESH | 159 | rechecked inside its interval |
 | ONE_OFF | 14 | a closed archive; never stale, only superseded |
 | DERIVED | 7 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -50,6 +50,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `disposal_wells.json` | FRESH | nightly | source states | — | 2026-11-10 | 0 | 180 |
 | `district_aquifer_atlas.json` | FRESH | the atlas is redrawn yearly from the winter measurements; the study is a one-off | observed | — | 2026-11-02 | 8 | 200 |
 | `district_drilling_permits.json` | FRESH | edited as permits are filed; the service states no data-last-edited date | observed | — | 2026-11-02 | 8 | 180 |
+| `district_enabling_laws.json` | FRESH | a chapter changes when an act amending it takes effect, most of them after a regular session of the Legislature (odd years) | observed | 2026-10-03 | 2026-11-10 | 0 | 180 |
 | `district_fee_schedules.json` | FRESH | a fee schedule is usually adopted for a fiscal year, so a district that publishes one replaces it annually; several of those held state their own effective and expiry dates, and one expires 2027-09-30 | source states | — | 2026-09-18 | 53 | 120 |
 | `district_fees.json` | FRESH | derived | derived | — | 2026-09-17 | 54 | 180 |
 | `district_mgmt_plans.json` | FRESH | Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives | observed | — | 2026-09-18 | 53 | 180 |
@@ -238,7 +239,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-14 of 194. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+14 of 195. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `dfc_district_tracking.json` — a district's own tracking of its desired future condition — Headwaters GCD's 'DFC and MAG Tracking Report' (one page, 2008 thru 2025: the DFC figures it applies to its Middle and Lower Trinity monitor wells, their yearly averages and drawdown from 2008, the MAG it applies and its permitted-plus-exempt demand), linked from its Water Data page (hgcd.org/water-data); North Plains GCD's Annual Management Plan Progress Reports (2014–2024, linked from its Annual Report page at northplainsgcd.org, the 2023 and 2024 editions from Google Drive links there — county by county, the average depth to water and average well decline in its select monitor wells under the labels printed, the five- and ten-year average declines, the estimated saturated thickness and the year's production against the 2020 MAG with the District's own percentage, from the 2017, 2018, 2019, 2021, 2022 and 2023 editions whose text layers print the tables); Clearwater UWCD's Trinity Aquifer Status Report (the one-page appendix of its FY annual reports, FY2015 and FY2018–FY2025 in the text layer — the DFC it applies by Trinity layer, its trend estimate, the MAG, permit totals, production and what it counts as available, with an Edwards spring-flow block in the January 2026 edition); Wintergarden GCD's drawdown tables (its 2024 and 2025 annual reports — its monitor wells' depths year over year and since the end of 2012 against the 49-foot Carrizo-Wilcox DFC); Panhandle GCD's 2025 District Hydrogeologic Report (linked from its Scientific Publications & Reports page at pgcd.us — county by county and aquifer by aquifer, the MAG it applies for each decade 2020–2080 (attributed by it to Anaya 2023, TWDB's GAM Run 21-007 MAG report), its Ogallala and Dockum production 2020–2024, its estimated 2025 Ogallala saturated thickness, and District-wide the average water-level change by aquifer 2021–2025, with its own statements of its 50/50 and Dockum DFCs)
@@ -293,6 +294,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
 | `district_aquifer_atlas.json` | `python3 platform/bulk/build_district_aquifer_atlas.py` |
 | `district_drilling_permits.json` | `python3 platform/bulk/build_district_production_units.py` |
+| `district_enabling_laws.json` | `python3 platform/bulk/build_district_enabling_laws.py` |
 | `district_fee_schedules.json` | `python3 platform/bulk/read_district_fee_docs.py --build` |
 | `district_fees.json` | `python3 platform/bulk/build_district_fees.py` |
 | `district_mgmt_plans.json` | `python3 platform/bulk/fetch_district_mgmt_plans.py --build` |

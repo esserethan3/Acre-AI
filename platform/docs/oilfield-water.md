@@ -3942,6 +3942,12 @@ record cites by hash is on `main`.
   merged with a merge commit, `1553f3db`, at 17:43 UTC, and the session's branch restarted from it. The push that
   merged it ran the full job on `main`, run 3356 (id 42867742415), which passed every suite and the type check over
   every module (17:43 to 18:01 UTC), its ETL suite in 7 minutes (17:44 to 17:52 UTC).
+- *2026-11-10, #105:* the check-in of 11-10, Tuesday's seven refresh merges, `f84dc0c3` to `2d3aae76`, then #103's CI
+  record and the check-in itself, `36d8ec5e` and `103899f3`. `checks.sh` passed in full on `103899f3`, 16 minutes,
+  runner parity with nothing to run. Its smoke job, tests run 3357 (id 42879723563), passed every step from 18:53 to
+  18:59 UTC. #105 merged with a merge commit, `5ef04c8e`, at 18:59 UTC, and the session's branch restarted from it.
+  The push that merged it ran the full job on `main`, run 3358 (id 42880704891), which passed every suite and the type
+  check over every module (18:59 to 19:20 UTC), its ETL suite in 9 minutes (19:01 to 19:09 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6397,3 +6403,91 @@ directory lacked.
   figure agrees but Stanton's yields, the case recorded above (the reader takes report 268609's "80-40" as a band, the
   builder refuses it). `goldenparcels.py --write` then re-recorded their stores, and `--check` finds every golden row
   as checked.
+
+## The districts' enabling laws (2026-11-10)
+
+Santa Rita's correction above came from its enabling law, and the same check runs for every district now. Most of
+Texas's groundwater districts were created by a special act, and the Legislative Council has codified those acts in
+the Special District Local Laws Code: Title 6, Subtitle H, "Districts Governing Groundwater", one chapter a district.
+A chapter says what chapter 36 of the Water Code does not: the district's territory, and the limits the Legislature
+set on it. `platform/bulk/build_district_enabling_laws.py` reads them into `data/water/district_enabling_laws.json`.
+
+- **Where from.** The Texas Constitution and Statutes site serves the code's table of contents from
+  `tcss.legis.texas.gov/api` (chunked, with no length, so it is fetched twice and must name the same chapters) and
+  each chapter as HTML from `tcss.legis.texas.gov/resources`, its length held to its Content-Length, under the network
+  rule, 1.5 seconds apart. The chapters are kept as served under `data/water/raw/enabling_laws/` (out of git) with
+  their sha256 and Last-Modified; 87 were last modified on 2026-04-10, two (8811, 8876) on 2026-10-03.
+- **Which chapters.** All 88 of Subtitle H (8801 to 8894), and Starr County Drainage and Groundwater Conservation
+  District's chapter 11022 in Subtitle X, found because its title is an authority's name; a chapter belongs to an
+  authority when its title, letters and digits only, is the authority's name or legal name. 82 of the 101 authorities
+  have a chapter. The 19 without one were created under general law or by an act the code has not taken in: Blanco-
+  Pedernales, Evergreen, Garza County, High Plains No. 1, Hudspeth County No. 1, Llano Estacado, Lone Star, Medina
+  County, Panhandle, Permian Basin, Plateau, Plum Creek, Presidio County, Real-Edwards, Red Sands, Rusk County, Uvalde
+  County, Wintergarden and the Edwards Aquifer Authority. Seven chapters are no authority's: Anderson County UWCD
+  (8809), Aransas County GCD (8823) and Deep East Texas GCD (8873), which TWDB does not list, and four water
+  authorities (North Fort Bend 8813, Central Harris County 8815, West Fort Bend 8878, North Harris County 8888).
+- **How it is read.** Each chapter is cut into its sections, a heading the upper-case words before the first
+  lower-case letter, history lines apart, every act cited listed once; a list item is read with each colon-ended
+  line introducing it, so "(2) exercise the power of eminent domain;" under "The district may not:" reads as the bar
+  it is. A provision is kept as the exact lines it stands on, and a figure only where the code's whole phrase is
+  there ("17 cents per thousand gallons", "five cents on each $100"). The chapters with each kind: a tax limit 35, no
+  tax 14, a fee limit 29, other export provisions 17, a bar on the district's own dealing in water 16, eminent domain
+  39 (most of them withholding it), Railroad Commission standing 4, Railroad Commission wells 5, other oil, gas,
+  mining or injection lines 10.
+- **For the oilfield.** Four chapters let the district appear before the Railroad Commission on an injection well
+  application: Lipan-Kickapoo (§ 8805.109), Sterling County (§ 8814.112), Hill Country (§ 8844.157) and Santa Rita
+  (§ 8883.103). Five put a well the Commission permits outside the district's rules, the water produced under that
+  permit free to leave without a district permit (the lignite counties: Panola § 8819.102, Brazos Valley § 8835.102,
+  Lost Pines § 8849.103, Post Oak Savannah § 8865.102, Mid-East Texas § 8866.102). Refugio GCD may charge its
+  production fee on "any water produced for injection into a geologic formation for the recovery of oil or natural
+  gas" (§ 8854.102(e)), and Anderson County UWCD's chapter lets it require an injection well's permit holder to buy
+  water from it (§ 8809.104).
+- **On the groundwater line.** `platform/etl/districtlaws.py` reads the store at render time, and the line names the
+  district's chapter and each limit with its section after its fee schedule: Santa Rita's says it may appear before
+  the Railroad Commission on an injection well application (§ 8883.103) and may not supply water (§ 8883.104); Jeff
+  Davis County's that it may levy no property tax (§ 8891.102) and its production fee is at most $1 an acre-foot for
+  agricultural use and 17¢ per 1,000 gallons for other use (§ 8891.103(b)). 65 of the 82 get a clause; the rest
+  state none of these limits, and the clause is silent there and on whatever a chapter does not state. A limit is
+  not a rate and a tax limit is not the district's levy.
+- **The territory check.** Of the 82 authorities' chapters, 69 name the counties the district was created in, 10
+  describe its territory by reference to the act that created it or an order, Corpus Christi's by the city's limits,
+  and two (Hickory UWCD No. 1, Gonzales County UWCD) hold only a definition and an election or precinct section. The
+  69 are `gcd_counties.json`'s verdict in 57 and differ in 12, and the chapters explain some of the differences
+  themselves: Santa Rita's § 8883.004(b)
+  excludes the part of Reagan County annexed into Glasscock County's district before 1989, which is Glasscock GCD's
+  248 km² there. Where the verdict holds more counties than the chapter names, the overlap and TCEQ's own county count
+  (`CNTIESNUM`) sort them:
+
+  | District | Chapter names | The verdict adds | Overlap | TCEQ's count |
+  |---|---|---|---:|---:|
+  | Gateway | Foard, Hardeman | Motley, King, Cottle, Childress | 1,776 to 2,604 km² each | 6 of 6 |
+  | Mesquite | Collingsworth | Hall, Childress, Briscoe | 2,387, 114 and 7.6 km² | 3 of 4 |
+  | Glasscock | Glasscock | Reagan | 248 km² (9.7%) | 2 of 2 |
+  | Irion County | Irion | Tom Green | 132 km² (4.7%) | 2 of 2 |
+  | South Plains | Terry | Hockley | 41 km² (1.7%) | 2 of 2 |
+  | Sterling County | Sterling | Tom Green | 33 km² (1.4%) | 2 of 2 |
+  | Calhoun County | Calhoun | Refugio | 30 km² (1.3%) | 1 of 2 |
+  | North Texas | Collin, Cooke, Denton | Tarrant | 12.3 km² (0.2%) | 3 of 4 |
+  | Sutton County | Sutton | Schleicher | 7.3 km² (0.2%) | 1 of 2 |
+  | Middle Trinity | Erath, Comanche, Bosque, Coryell | Eastland | 6.3 km² (0.1%) | 2 of 5 |
+  | McMullen | McMullen | Atascosa, La Salle | 5.6 and 5.2 km² (0.2% each) | 1 of 3 |
+
+  The first six read as districts that grew past the counties they were created in: the overlaps are large, TCEQ's
+  count is the verdict's (Mesquite's but for Briscoe), and the chapters provide for it ("unless the district's
+  territory has been modified under: (1) Subchapter J or K, Chapter 36, Water Code; or (2) other law"). Calhoun
+  County's 30 km² of Refugio County passes the rule's 0.5% leg, yet its chapter and TCEQ's count both give it Calhoun
+  alone. The last four, and Mesquite's Briscoe, are counties the verdict admits only by its 5 km² leg (under 0.5% of
+  the district), where the chapter names none of them and TCEQ's count says fewer; they read as edges, and TCEQ's
+  count says fewer in 13 of the 14 counties that leg admits statewide (the one it supports is High Plains No. 1's
+  107 km² of Potter County).
+  Lower Trinity's chapter names Liberty County among its initial counties, its § 8807.004(b) providing for a county
+  that does not confirm; the verdict and TCEQ give it Polk and San Jacinto. The rule's 5 km² leg is the next thing to
+  look at; the store copies no county list from the directory, and the ETL suite compares the two live.
+- **What it is not.** The chapter as codified when read, not the session law, not the district's rules, and not a fee
+  or tax the district charges. Chapter 36 applies beside every chapter, and a chapter's "notwithstanding" can displace
+  it; nothing here reads chapter 36, and a chapter's silence is not read as anything.
+- **Checked.** The ETL suite holds the table of contents' reading, the section and history split, the list leads, the
+  fee and tax figures, the counties a territory sentence names, the bars that are and are not bars, the store's
+  integrity (every provision on a section its chapter holds, every figure in its own line, each chapter one
+  authority's at most), the territory check against the verdict, a rebuild from the held chapters reproducing the
+  store, and the clause on the groundwater line through the line linter's patterns for all 82 authorities.

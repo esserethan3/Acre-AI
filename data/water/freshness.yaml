@@ -709,6 +709,20 @@ stores:
     basis: observed
     recheck_days: 180
     builder: "python3 platform/bulk/build_gcd_directory.py --build"
+  district_enabling_laws.json:
+    source: "Texas Legislative Council, Texas Constitution and Statutes: the Special District Local Laws Code, Title 6, Subtitle H (Districts Governing Groundwater), and any other chapter named for a groundwater authority"
+    source_cadence: "a chapter changes when an act amending it takes effect, most of them after a regular session of the Legislature (odd years)"
+    basis: observed
+    basis_note: "read 2026-11-10: of the 89 chapters' pages, 87 were last modified 2026-04-10 and two (8811, 8876) 2026-10-03, by the server's Last-Modified"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_district_enabling_laws.py"
+    note: >-
+      Read by the groundwater line's enabling-law clause (districtlaws.py):
+      each chapter's sections and its provisions on tax and fee limits,
+      export, the district's own dealing in water, eminent domain and the
+      Railroad Commission, kept line for line as the code prints them. The
+      chapters are kept as served under data/water/raw/enabling_laws/ (out of
+      git), and --no-download rebuilds from them after checking each sha256.
   uic_wells.json.gz:
     source: Railroad Commission of Texas on the Texas Open Data Portal — RRC-UIC well location and RRC-UIC H10 Injection Monitoring
     source_cadence: "the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year"

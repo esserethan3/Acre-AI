@@ -3,16 +3,16 @@
   "built":"2026-11-10",
   "by_status":{
    "DERIVED":7,
-   "FRESH":158,
+   "FRESH":159,
    "MISSING":1,
    "ONE_OFF":14,
    "UNDECLARED":14
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":217,
+  "files_the_declarations_name":218,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":194,
+  "stores":195,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -613,6 +613,29 @@
    "store":"district_drilling_permits.json",
    "superseded_by":"",
    "version":"district-drilling-permits-1"
+  },
+  {
+   "age_days":0,
+   "also_files":[],
+   "basis":"observed",
+   "basis_note":"read 2026-11-10: of the 89 chapters' pages, 87 were last modified 2026-04-10 and two (8811, 8876) 2026-10-03, by the server's Last-Modified",
+   "builder":"python3 platform/bulk/build_district_enabling_laws.py",
+   "bytes":316088,
+   "derived":false,
+   "failures":{},
+   "note":"Read by the groundwater line's enabling-law clause (districtlaws.py): each chapter's sections and its provisions on tax and fee limits, export, the district's own dealing in water, eminent domain and the Railroad Commission, kept line for line as the code prints them. The chapters are kept as served under data/water/raw/enabling_laws/ (out of git), and --no-download rebuilds from them after checking each sha256.",
+   "one_off":false,
+   "present":true,
+   "published":"2026-10-03",
+   "recheck_days":180,
+   "refreshed":"2026-11-10",
+   "retrieved":"2026-11-10",
+   "source":"Texas Legislative Council, Texas Constitution and Statutes: the Special District Local Laws Code, Title 6, Subtitle H (Districts Governing Groundwater), and any other chapter named for a groundwater authority",
+   "source_cadence":"a chapter changes when an act amending it takes effect, most of them after a regular session of the Legislature (odd years)",
+   "status":"FRESH",
+   "store":"district_enabling_laws.json",
+   "superseded_by":"",
+   "version":"district-enabling-laws-1"
   },
   {
    "age_days":53,

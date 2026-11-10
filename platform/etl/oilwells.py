@@ -6,6 +6,7 @@ said on the `oil_wells` site line.
             the Production Data Query dump (the well's own where its lease holds it alone, else the lease's, said so);
             whether it is horizontal, its lateral, its FracFocus design (proppant pounds and type, mesh, base water,
             fluid system, per foot of lateral) and its parent or child class; and its latest W-10/G-10 test's water
+            and oil (a gas well's condensate), each a day
     meta    data/oil/wells.meta.json: the sources and their dates, and each county code's box, so only the counties a
             ring can reach are read
 
@@ -198,9 +199,11 @@ def pc_phrase(w: dict) -> str | None:
 
 def test_phrase(w: dict) -> str | None:
     t = w.get("test")
-    if not t or t.get("water_bpd") is None or not ((t.get("water_bpd") or 0) or (t.get("liquid_bpd") or 0)):
+    if not t or t.get("water_bpd") is None or not ((t.get("water_bpd") or 0) or (t.get("oil_bpd") or 0)):
         return None
-    s = f"latest test ({t['form']}, {t['date']}): {_n(t['water_bpd'])} bbl/d of water with {_n(t.get('liquid_bpd') or 0)} bbl/d of liquid"
+    what = "condensate" if t.get("form") == "G-10" else "oil"     # the form's own column: a gas well reports condensate
+    s = (f"latest test ({t['form']}, {t['date']}): {_n(t['water_bpd'])} bbl/d of water with "
+         f"{t.get('oil_bpd') or 0:,.1f} bbl/d of {what}")
     if w.get("water_estimate_bbl"):
         s += f"; roughly {_big(w['water_estimate_bbl'], 'bbl')} of water to date at that ratio (an estimate, not a measurement)"
     return s

@@ -4922,8 +4922,9 @@ the lens's disposal part.
   hybrid) and weighs the proppant: by the disclosed masses where every proppant row has one (56,759 jobs), else from its
   share of the job and the base water (10,192, said to be estimated), else not at all (56,839). Per foot of lateral it
   gives proppant in pounds and base water in barrels. No supplier, operator or well name is read.
-- RRC's W-10/G-10 tests (`well_tests.json.gz`): each completion's latest test, its water and liquid a day; for a well
-  on its own lease, a rough water to date at that test's water/oil ratio, said to be an estimate.
+- RRC's W-10/G-10 tests (`well_tests.json.gz`): each completion's latest test, its water and its oil (a gas well's
+  condensate) a day, the oil in barrels from the tenths the forms give it in; for a well on its own lease, a rough
+  water to date at that test's water/oil ratio, said to be an estimate.
 
 The parent/child class of each horizontal compares its lateral with every other's in its zone: within 1,320 ft side by
 side, within 25° of parallel, overlapping by half or more, within 250 ft of true vertical depth. A lateral is a child
@@ -5469,6 +5470,33 @@ row, because in the Delaware and Midland Basins the question of disposal and the
 - **Tests,** the parity self-test (`--self-test`, which `checks.sh` runs): a timeout and a 503 are run again; a
   refusal, a 407 among the words, a pass and a KeyError are not. Read over the day's two runs, it picks out exactly
   plan-reviews' timeout and levels' 503.
+
+## The test day's oil, in barrels (2026-11-10)
+
+The oil wells store (`build_oil_wells.py`, built 2026-11-09) takes each completion's latest W-10 or G-10 test from the
+well tests store, which keeps the oil, and a gas well's condensate, in tenths of a barrel a day, as the two forms give
+it (OLA001's daily oil and GSA018's condensate, each to one decimal) and as that store's layout says. The builder read
+the tenths as barrels. So the oil_wells line said a well's test day made ten times the oil it did (Reagan's nearest
+horizontal: "31 bbl/d of water with 150 bbl/d of liquid" for a test of 15.0 barrels of oil), and its water to date,
+the test's water/oil ratio times the oil and condensate to date, was a tenth of what that ratio gives. The
+produced_water_tests line reads the same store in barrels and was right; nothing else read the field.
+
+- Measured: on the 16,418 oil wells on their own lease that produced through 2026-08 and have a W-10 test with oil,
+  the test day as held was a median 17.2 times the well's own average daily oil over its last twelve months (10.5 to
+  52.5 from the 10th to the 90th percentile); in barrels it is 1.72 times (1.05 to 5.25), a stabilized test day
+  against a year that holds the downtime and the decline.
+- Fixed: the store keeps the test day's oil in barrels (`oil_bpd`, to the tenth), and the ratio and the estimate from
+  it; the line says oil for a W-10 and condensate for a G-10, to the tenth. The store is `oil-wells-2`. Rebuilt from
+  the same downloads, every one of its 1,013,858 well bores is as it was but for those three fields on its 255,816
+  tests (210,705 W-10s, 45,111 G-10s), 162,193 ratios and 37,851 water-to-date figures, each recomputed from the old
+  record and equal to the new.
+- The golden oil_wells rows at Gardendale, Tilden, Sandy Land and Reagan say their wells' test days anew: Gardendale
+  3.1 and 197.0 bbl/d of oil where 31 and 1,970 were held, water to date roughly 191,400 bbl where 19,100; Tilden 36.7
+  bbl/d of oil where 367 were held, water to date roughly 26,400 bbl where 2,600; Sandy Land 20.0 and 216.0 bbl/d of
+  oil where 200 and 2,160 were held; Reagan 15.0 bbl/d of oil where 150 were held. The offset_design rows read none of
+  the three fields; their text is unchanged and their stores' hashes are refreshed.
+- The ETL suite holds it: a test of 400 bbl of water and 200 tenths of a barrel of oil is 20.0 bbl/d of oil, a ratio
+  of 20 and 8.0 million bbl of water to date on 400,000 bbl of oil; a G-10's test day says condensate.
 
 ## Still to do
 

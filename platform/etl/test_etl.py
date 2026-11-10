@@ -33180,10 +33180,18 @@ _r11 = _bow11.record(_w11, _L11, {"32912345": ("2018-10-01", 9900, "SPRABERRY (T
                      {"32912345": (20260115, 1, 400, 200, 0)}, {"32912345": (32.02, -102.0)}, _C11())
 check(_r11["horizontal"] and _r11["horizontal_by"] == "horizontal permit" and _r11["lateral_ft"] == 10000
       and _r11["proppant_lb_per_ft"] == 2500.0 and _r11["fluid_bbl_per_ft"] == 50.0 and _r11["production"]["basis"] == "well"
-      and _r11["production"]["m12"] == [150000, 300000, 0, 0] and _r11["water_estimate_bbl"] == 800000
-      and "keys" not in _r11 and _r11["field"] == "SPRABERRY (TREND AREA)",
+      and _r11["production"]["m12"] == [150000, 300000, 0, 0] and _r11["test"]["oil_bpd"] == 20.0
+      and _r11["test"]["water_oil_ratio"] == 20.0 and _r11["water_estimate_bbl"] == 8_000_000
+      and "keys" not in _r11 and "liquid_bpd" not in _r11["test"] and _r11["field"] == "SPRABERRY (TREND AREA)",
       f"  a horizontal on its own lease: its lateral, proppant and water per foot, its own production, and water to date "
-      f"at its test's ratio (2 x 400,000 bbl); its lease key never in the record: {sorted(_r11)}")
+      f"at its test's ratio (400 bbl of water to the test's 200 tenths of a barrel of oil, 20.0 bbl: 20 x 400,000 bbl); "
+      f"its lease key never in the record: {sorted(_r11)}")
+check(_ow11.test_phrase(_r11) == "latest test (W-10, 2026-01-15): 400 bbl/d of water with 20.0 bbl/d of oil; roughly "
+                                 "8.0 million bbl of water to date at that ratio (an estimate, not a measurement)"
+      and (_ow11.test_phrase({"test": {"date": "2026-02-01", "form": "G-10", "state": 0, "water_bpd": 12,
+                                         "oil_bpd": 0.3}}) or "").endswith("12 bbl/d of water with 0.3 bbl/d of condensate"),
+      f"  the test day says its oil in barrels, to the tenth the form gives (a W-10's oil, a G-10's condensate), and the "
+      f"water to date at that ratio: {_ow11.test_phrase(_r11)}")
 _pub11 = _bow11.public(__import__("copy").deepcopy(_r11))
 check("field" not in _pub11 and "field" not in (_pub11.get("hz_permit") or {}) and _pub11["play"] == "Permian (Midland)",
       f"  the field name, read in memory for the zones and the play, is not written: the record keeps its play "

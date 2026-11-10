@@ -3869,6 +3869,16 @@ record cites by hash is on `main`.
   branch restarted from it. The push that merged it ran the full job on `main`, run 3343 (id 42814711107), which
   passed every suite and the type check over every module (12:19 to 12:38 UTC), its ETL suite in 8 minutes (12:21 to
   12:28 UTC).
+- *2026-11-10, #99:* #97's CI record, the frac water ahead line (the horizontal wells permitted near the parcel in the
+  24 months to the permit file's date that no frac job has reached, and what they would take at the play's median job)
+  in the oilfield lens's demand part, the golden rows, the lead export and the portal, and the line named in the
+  statewide map's popup and on the tract page's lens card: three commits, `3cb603b5` to `14d987c9`. `checks.sh` passed
+  in full on `14d987c9`, 19 minutes; its first run, on `9a05e05e`, stopped after 12 minutes at the map build suite,
+  whose popup did not yet read the line. Its smoke job, tests run 3344 (id 42821897201), passed every step from 13:09
+  to 13:13 UTC, the frac water ahead block among them. #99 merged with a merge commit, `b3bbf144`, at 13:14 UTC, and
+  the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3345 (id
+  42822754420), which passed every suite and the type check over every module (13:14 to 13:33 UTC), its ETL suite in 8
+  minutes (13:16 to 13:24 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

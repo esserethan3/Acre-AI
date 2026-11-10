@@ -2651,7 +2651,9 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   (run 3325) and passed; 11-10's, due at 09:23, started at 17:08 (run 3354) and passed. `water_freshness.py --check
   --as-of 2026-11-17` finds nothing STALE after Tuesday's merge (below): drought, the reservoirs, the two
   gauge-conditions stores and the PWS restrictions fall due, and `reclaimed_auth.json` waits on TCEQ's answer (due
-  11-17).
+  11-17). The 11:17 earthquake slot's own run came at 18:41 (run 58, id 42877708625, 7 h 24 min late, on
+  `1553f3db`), after Tuesday's merge had taken run 55's store; it updated #8 again, which stays open for the next
+  Tuesday.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;

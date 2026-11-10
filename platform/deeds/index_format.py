@@ -554,7 +554,7 @@ def check_text(rep):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("action", choices=["build", "check"])
     ap.add_argument("--profile", required=True)
     ap.add_argument("--root", required=True, help="the county's delivery (the import's <county>/<label> folder)")

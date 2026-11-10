@@ -485,7 +485,7 @@ def drive_path(s, nt=os.name == "nt"):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("county", help='county name, e.g. "Martin"')
     ap.add_argument("source", help=r"the drive, e.g. E:\ on Windows")
     ap.add_argument("--out", help="report folder (default: Desktop\\<county>_drive_report)")

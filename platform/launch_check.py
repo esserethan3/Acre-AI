@@ -860,7 +860,7 @@ print("LAUNCHJSON" + json.dumps(out))
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").strip().splitlines()[0])
     ap.add_argument("--quick", action="store_true", help="skip the long suites")
     ap.add_argument("--json", action="store_true", help="machine-readable result")
     a = ap.parse_args()

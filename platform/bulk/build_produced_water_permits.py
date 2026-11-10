@@ -265,7 +265,7 @@ def build(pause: float = 0.5, out_path: str = OUT) -> dict:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--pause", type=float, default=0.5)
     a = ap.parse_args()
     build(a.pause)

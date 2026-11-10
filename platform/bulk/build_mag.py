@@ -401,7 +401,7 @@ def build(raw_dir: str = RAW_DIR, csv_path: str = CSV_PATH, meta_path: str = MET
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--no-download", action="store_true", help="read the PDFs already in --raw")
     ap.add_argument("--raw", default=RAW_DIR)
     a = ap.parse_args(argv)

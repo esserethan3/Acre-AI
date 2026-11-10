@@ -167,7 +167,7 @@ def run(path: str, cad_dir: str, res: float = S.PX_M, dry: bool = False, only: s
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--county", required=True)
     ap.add_argument("--res", type=float, default=S.PX_M)
     ap.add_argument("--dry-run", action="store_true")

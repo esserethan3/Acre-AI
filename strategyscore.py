@@ -367,7 +367,7 @@ def memo_lines(p: dict) -> list:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("county"); ap.add_argument("apn"); ap.add_argument("--cad")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()

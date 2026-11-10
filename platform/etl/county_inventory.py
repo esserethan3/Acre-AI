@@ -310,7 +310,7 @@ def stamp_cad(cad_path: str, sm: dict, pairs: dict) -> dict:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("county")
     ap.add_argument("--stratmap", required=True, help="the StratMap Land Parcels zip for the county")
     ap.add_argument("--regrid", required=True, help="folder holding the Regrid export (tx_<county>.csv and the zips)")

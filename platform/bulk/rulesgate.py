@@ -426,7 +426,7 @@ def from_pdf(path: str) -> tuple[str, list[str]]:
 
 def main(argv: list[str]) -> int:                               # pragma: no cover
     import argparse
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("pdf")
     ap.add_argument("--county", required=True)
     ap.add_argument("--body", default="commissioners_court", choices=sorted(BODIES))

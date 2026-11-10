@@ -435,7 +435,7 @@ def build(log=print) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--fetch", action="store_true", help="download the PDQ dump and the horizontal permits first")
     a = ap.parse_args(argv)
     if a.fetch:

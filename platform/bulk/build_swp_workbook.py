@@ -488,7 +488,7 @@ def build(cycle: str, do_download: bool = True) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--cycle", default="2027", choices=sorted(FILES))
     ap.add_argument("--no-download", action="store_true")
     a = ap.parse_args(argv)

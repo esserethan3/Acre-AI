@@ -630,7 +630,7 @@ def build(do_download: bool) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--no-download", action="store_true",
                     help="use only pages already cached under data/water/raw/")
     args = ap.parse_args()

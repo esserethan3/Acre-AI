@@ -352,7 +352,7 @@ def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = 
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--no-download", action="store_true")
     ap.add_argument("--dump", action="store_true")
     a = ap.parse_args(argv)

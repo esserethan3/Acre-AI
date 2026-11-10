@@ -166,7 +166,7 @@ def build(out_path: str = OUT_PATH, raw_path: str = RAW_PATH) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--raw", default=RAW_PATH)
     ap.add_argument("--fetch", action="store_true", help="cut a new Texas extract from ECHO's zip first")
     a = ap.parse_args(argv)

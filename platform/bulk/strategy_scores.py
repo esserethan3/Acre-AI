@@ -73,7 +73,7 @@ def clean(p: dict, legal_acres: float | None) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--county", required=True); ap.add_argument("--apns", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--inventory"); ap.add_argument("--cad"); ap.add_argument("--threshold", type=float, default=85.0)
     a = ap.parse_args()

@@ -411,7 +411,7 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--fetch", action="store_true", help=f"download this week's {FILE} through RRC's public link first")
     ap.add_argument("--file", help="the Full Wellbore download (default: the newest file under data/water/raw/rrc_wellbore/)")
     ap.add_argument("--downloaded", help="the date it was downloaded, YYYY-MM-DD (default: the file's modification date)")

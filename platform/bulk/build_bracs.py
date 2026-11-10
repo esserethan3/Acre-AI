@@ -398,7 +398,7 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--zip", default=None, help="the dbBracs_Public_*.zip (default: the newest under data/water/raw/bracs/)")
     ap.add_argument("--extract-only", action="store_true")
     ap.add_argument("--no-extract", action="store_true", help="build from the CSVs already extracted")

@@ -217,7 +217,7 @@ def changed(report: dict) -> list[str]:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("which", choices=("rulebooks", "rrc", "mag"))
     ap.add_argument("--state", default=STATE)
     a = ap.parse_args(argv)

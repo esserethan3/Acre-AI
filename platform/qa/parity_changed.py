@@ -222,7 +222,7 @@ def self_test() -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--base")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--all", action="store_true")

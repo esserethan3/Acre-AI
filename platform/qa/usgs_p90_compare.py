@@ -149,7 +149,7 @@ def compare(mine: dict, ws: dict, sites: list[str]) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("out")
     ap.add_argument("--raw", default=RAW)
     ap.add_argument("--keep", help="write WaterServices' 90th for the sites that do not match to this path")

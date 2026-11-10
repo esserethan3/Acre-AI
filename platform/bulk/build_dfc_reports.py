@@ -141,7 +141,7 @@ def fetch(limit: int | None = None, page_html: str | None = None) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--limit", type=int, default=None)

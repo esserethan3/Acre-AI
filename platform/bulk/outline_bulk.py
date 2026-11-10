@@ -111,7 +111,7 @@ def fields_from(summary: dict, rec: dict) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--county", required=True); ap.add_argument("--apns", required=True)
     ap.add_argument("--cache-dir", default=os.path.join(ROOT, "cad_local", "outline_measure"))
     ap.add_argument("--cad", help="county file (default cad_local/<County>.json)")

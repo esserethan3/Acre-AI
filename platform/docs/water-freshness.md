@@ -159,7 +159,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-11-02 | 8 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-02 | 8 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 9 | 90 |
-| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-03 | 7 | 30 |
+| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-10 | 0 | 30 |
 | `shakemaps.json.gz` | FRESH | as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later | observed | — | 2026-11-10 | 0 | 30 |
 | `soil_water.json` | FRESH | annual: NRCS's Annual Soils Refresh | source states | — | 2026-09-18 | 53 | 365 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 10 | 90 |

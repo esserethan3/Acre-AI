@@ -3828,6 +3828,17 @@ record cites by hash is on `main`.
   UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3335 (id
   42760056149), which passed every suite and Pyright (05:06 to 05:27 UTC), its ETL suite in 7 minutes (05:08 to 05:16
   UTC).
+- *2026-11-10, #95:* every module under Pyright, held to a list of the files not yet clean that only shrinks, the
+  docstring reads, the site lines' readers and the scoring engines fixed first, and #94's record: five commits,
+  `6c48f2ae` to `77f5f06e`. `checks.sh` passed in full on `77f5f06e` on its second run, 25 minutes: the first stopped
+  at runner parity, where TCEQ's plan-review report timed out for plan-reviews (the builder kept its store and failed,
+  as built to); the other 13 sources the changes reached passed then and were not run again, and plan-reviews passed
+  on the second. The type check passed on CI's packages, 563 files held clean and 188 listed with 1,285 errors among
+  them. Its smoke job, tests run 3336 (id 42776262194), passed every step from 07:34 to 07:39 UTC, the golden check
+  and the new Pyright step among them. #95 merged with a merge commit, `93652ab0`, at 07:40 UTC, and the session's
+  branch restarted from it. The push that merged it ran the full job on `main`, run 3337 (id 42776917323), which
+  passed every suite and the type check over every module (07:40 to 07:59 UTC), its ETL suite in 8 minutes (07:41 to
+  07:49 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

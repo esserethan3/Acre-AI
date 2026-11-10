@@ -1,4 +1,4 @@
-"""Golden parcels for the oilfield rows: eight parcel records whose thirty oilfield rows were read by hand against their
+"""Golden parcels for the oilfield rows: eight parcel records whose thirty-three oilfield rows were read by hand against their
 source records, kept in platform/etl/golden/oilfield_parcels.json and checked by the ETL suite.
 
     python3 platform/etl/goldenparcels.py --check      # every row against the text that was checked by hand
@@ -8,7 +8,7 @@ WHAT. Each parcel record is a point with the county and groundwater district a p
 address): five in the places the oilfield-water next-steps plan named for its spot check (step 8), and three controls its
 second round named (step 19) — the Hill Country, where the rows should say absences; a district whose rules require a permit
 for a frac-supply well; and the Midland Basin outside Martin County. For each of the
-thirty rows the file keeps the text as rendered, the data files the row read while rendering (sha256, first 16 hex), the facts
+thirty-three rows the file keeps the text as rendered, the data files the row read while rendering (sha256, first 16 hex), the facts
 that were checked against a source by hand — API, UIC and permit numbers, distances and dates, each with the source record
 it was checked against, and a `differs` note where a store's rounding of a position leaves the row one off its source at a
 ring's edge (round 7, step 62) — the facts that hold whatever a refresh brings (a ring the parcel lies in, its RRC district), and
@@ -39,7 +39,8 @@ KEYS = ("oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality", "b
         "seismic_response_area", "swd_screen", "daily_injection", "enhanced_recovery", "frac_activity", "orphan_wells",
         "commercial_waste_sites", "desal_plant", "drilling_permits", "frac_water_ahead", "produced_water_tests",
         "oilfield_violations", "oil_wells", "offset_design", "h8_spills", "salinity_trend", "unit_water",
-        "ul_water", "ul_surface", "state_lease_bids", "state_easement_rates", "shaking")                           # round 6, step 55
+        "ul_water", "ul_surface", "state_lease_bids", "state_easement_rates", "shaking",
+        "carbon_storage")                           # round 6, step 55
 
 
 def sha16(rel: str) -> str | None:

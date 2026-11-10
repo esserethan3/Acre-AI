@@ -1013,6 +1013,19 @@ stores:
       descriptions are not kept. A tract placed in no county, with no
       bid, or a tabulation with two sale dates writes nothing; the PDFs
       are kept under data/water/raw/glo_lease_bids/.
+  class_vi.json:
+    source: "Railroad Commission of Texas: the Class VI Application Tracker, and the Notices for CO2 Geologic Storage with each noticed project's fact sheet"
+    source_cadence: "as RRC updates it: the trackers its CO2 storage page links are dated 2026-03-11, 2026-05-12, 2026-10-16 and 2026-11-05, and a project is noticed when its draft permit is ready"
+    basis: observed
+    basis_note: "RRC's CO2 storage page, read 2026-11-10, links four tracker PDFs of those dates and names the last 'Class VI Application List'; nothing on the page or the notices page states a schedule"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_class_vi.py"
+    note: >-
+      Read by the carbon storage line: each application on the tracker by
+      column, and each noticed project's injection wells, CO2 planned and area
+      of review from its English fact sheet. A row that does not read as one
+      application, a noticed project not on the tracker, or a sheet with no
+      well position writes nothing.
   shakemaps.json.gz:
     source: "USGS Earthquake Hazards Program: ComCat's earthquakes of M4 or more in and near Texas since 2000 and their ShakeMap products (MMI)"
     source_cadence: "as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later"

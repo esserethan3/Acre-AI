@@ -110,6 +110,7 @@ import texnetinjection                                                    # noqa
 import seismicity                                                         # noqa: E402
 import uic                                                                # noqa: E402
 import recovery                                                           # noqa: E402
+import classvi                                                            # noqa: E402
 import wellbores                                                          # noqa: E402
 import orphanwells                                                        # noqa: E402
 import wastesites                                                         # noqa: E402
@@ -3539,6 +3540,23 @@ def enhanced_recovery_line(r: dict) -> str | None:
     return recovery.clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def carbon_storage_line(r: dict) -> str | None:
+    """The Railroad Commission's Class VI carbon storage projects and
+    applications near the centroid (classvi.py over data/water/class_vi.json,
+    read at render time from location.lat, location.lon; the county from
+    parcel.county): the nearest injection well of a project RRC has noticed
+    or approved within 50 mi, with the project's standing, its wells,
+    formation and interval, the CO2 planned and its area of review, the
+    others within the reach, and the applications RRC's Class VI tracker
+    lists in the county and the counties that touch it, which no notice
+    places yet. An application is not a permit, a permit is not injection,
+    and an area of review is not a plume boundary or an easement. Silent where
+    no noticed project lies within 50 mi and no application but a withdrawn
+    one names the county or a neighbouring county, or before the store is
+    built."""
+    return classvi.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
+
+
 def daily_injection_line(r: dict) -> str | None:
     """The disposal wells near the centroid that report daily volume and
     pressure to the Railroad Commission through TexNet (texnetinjection.py
@@ -4883,6 +4901,7 @@ LINES = {
     "evaporation": evaporation_line,
     "disposal_wells": disposal_wells_line,
     "enhanced_recovery": enhanced_recovery_line,
+    "carbon_storage": carbon_storage_line,
     "daily_injection": daily_injection_line,
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,

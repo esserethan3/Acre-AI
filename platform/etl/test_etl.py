@@ -34842,6 +34842,209 @@ check(isinstance(_wqrs["403"][0], _WqRefused) and _wqrs["403"][1] == 1
       f"(asked {[(k, v[1]) for k, v in _wqrs.items()]})")
 
 
+# ---------------------------------------------------------------- carbon storage (UIC Class VI) near a parcel (2026-11-10)
+print("\ncarbon storage: RRC's Class VI tracker read by column, the notices' fact sheets, and the line")
+import tempfile as _cvtf                                                   # noqa: E402
+import build_class_vi as _cvb                                              # noqa: E402
+import classvi as _cvr                                                     # noqa: E402
+import sitelines as _cvsl                                                  # noqa: E402
+
+# The tracker as pdftotext -layout prints it: a three-line header, a wrapped county and status above and below their
+# row's tracking number, two rows with no blank line between them, an amendment, a withdrawn row and an offshore one.
+_cvhdr = [
+    "   RRC                                                                                                                                           No. of      Inj. Interval    Submittal                                        Referred to               Approval",
+    "                      Operator Name                        Project Name                     County           District        Formation                                                      Application Status    Protested                  Docket #",
+    "Tracking #                                                                                                                                     Inj. Wells        (TVD)          Date                                          Hearing Date                 Date",
+]
+
+
+_cvctr = dict(_cvb._header(_cvhdr)[1])          # each column's center, from the tracker's own header
+
+
+def _cvrow(tr, op, proj, county, dist, form, wells, iv, sub, status, prot, hear, dock, appr):
+    """A tracker line as pdftotext prints it: each cell centered under its column's header."""
+    s = ""
+    for name, t in zip([c for c, _l in _cvb.COLUMNS], (tr, op, proj, county, dist, form, wells, iv, sub, status, prot,
+                                                       hear, dock, appr)):
+        if t:
+            s = s.ljust(max(len(s) + 2, round(_cvctr[name] - len(t) / 2))) + t
+    return s
+
+
+_cvtxt = "\n".join([
+    "                                                   Texas RRC Class VI Application Tracker — Project Summary",
+    "                                                              Last Updated: 11/05/2026", ""] + _cvhdr + [
+    "",
+    _cvrow("55294", "Operator A", "Pelican", "Ector", "08", "Lower San Andres", "3", "4,402'-5,177'", "05/23/2022",
+           "Approved", "No", "-", "-", "10/16/2025"),
+    "",
+    _cvrow("", "", "", "Liberty, Hardin &", "", "", "", "", "", "", "", "", "", ""),
+    _cvrow("57172", "Operator B", "Hub", "", "03", "Frio", "4", "6,000'-7,256'", "10/26/2023", "Withdrawn", "-", "-",
+           "-", "-"),
+    _cvrow("", "", "", "Jefferson", "", "", "", "", "", "", "", "", "", ""),
+    _cvrow("", "Operator C,", "", "", "", "", "", "", "", "Drafting Response to", "", "", "OG-26-", ""),
+    _cvrow("57099", "", "South Facility", "Upton", "7C", "Devonian", "1", "12,200'-13,849'", "12/06/2023", "", "-",
+           "4/28/2026", "", "-"),
+    _cvrow("", "LLC", "", "", "", "", "", "", "", "Comments", "", "", "00031321", ""),
+    "",
+    _cvrow("58947", "Operator D", "Orchard", "Gaines", "8A", "San Andres", "7", "5,230'-6,760", "06/25/2025",
+           "Pending Operator Response", "-", "-", "-", "-"),
+    "",
+    _cvrow("58339", "Operator E", "Bend East", "Jefferson (Offshore)", "03", "Lower Miocene 1 & 2", "6", "5,850’-9,150’",
+           "12/31/2024", "Public Comment Perdiod", "-", "-", "-", "-"),
+    "",
+    _cvrow("59502", "Operator A", "Pelican (Amendment)", "Ector", "08", "Lower San Andres", "3", "4,402'-5,177'",
+           "04/01/2026", "Approved", "No", "-", "-", "08/20/2026"),
+    "", "                                                                                  Page 1 of 1"])
+_cvc = _cvb.tracker_cells(_cvtxt)
+_cvknown = {_cvb.countyplace._key(n) for n in ("Ector", "Liberty", "Hardin", "Jefferson", "Upton", "Gaines")}
+_cva = [_cvb.application(c, _cvknown) for c in _cvc]
+_cvb.amendments(_cva, _cvc)
+_cvby = {a["tracking"]: a for a in _cva}
+check([a["tracking"] for a in _cva] == ["55294", "57172", "57099", "58947", "58339", "59502"]
+      and _cvby["57172"]["counties"] == ["Liberty", "Hardin", "Jefferson"] and _cvby["57172"]["status"] == "Withdrawn"
+      and _cvby["57099"]["status"] == "Drafting Response to Comments" and _cvby["57099"]["hearing_referred"] == "2026-04-28"
+      and _cvby["57099"]["interval_ft"] == [12200, 13849] and _cvby["57099"]["approved"] is None,
+      "  the tracker read by column: a wrapped county and status go to the row whose tracking number they flank, two rows "
+      f"with no blank line between them stay apart, and a dash is no date ({[a['tracking'] for a in _cva]})")
+check(_cvby["58339"]["offshore"] is True and _cvby["58339"]["counties"] == ["Jefferson"]
+      and _cvby["58339"]["interval_ft"] == [5850, 9150] and _cvby["58947"]["interval_ft"] == [5230, 6760]
+      and _cvby["59502"]["amends"] == "55294" and _cvby["55294"]["amends"] is None
+      and _cvby["55294"]["protested"] is False and _cvby["58947"]["protested"] is None
+      and "operator" not in _cvby["55294"] and "project" not in _cvby["55294"],
+      "  an offshore county, an interval with curly or missing foot marks, an amendment tied to the permit it amends by "
+      "its tracking number, and no operator or project name kept")
+check(_cvb.last_updated(_cvtxt) == "2026-11-05", "  the tracker's own 'Last Updated' date is its published date")
+for _cvbad, _cvwhy in ((dict(_cvc[0], county="Atlantis"), "a county the boundaries do not hold"),
+                       (dict(_cvc[0], interval="deep"), "an interval that is not two depths"),
+                       (dict(_cvc[0], tracking="5529"), "a tracking number that is not five digits"),
+                       (dict(_cvc[0], submitted="May 2022"), "a date that is not mm/dd/yyyy")):
+    try:
+        _cvb.application(_cvbad, _cvknown)
+        _cvok = False
+    except RuntimeError:
+        _cvok = True
+    check(_cvok, f"  a row with {_cvwhy} is refused, and nothing is written")
+try:
+    _cvb.tracker_cells("\n".join(_cvhdr + ["", _cvrow("55294", "A", "P", "Ector", "08", "Frio", "3", "1,000'-2,000'",
+                                                       "05/23/2022", "Approved", "No", "-", "-", "-"), "",
+                                           _cvrow("", "", "", "Upton", "", "", "", "", "", "", "", "", "", ""), "",
+                                           _cvrow("57099", "B", "Q", "Ector", "08", "Frio", "1", "1,000'-2,000'",
+                                                  "05/23/2022", "Approved", "No", "-", "-", "-")]))
+    _cvtie = False
+except RuntimeError:
+    _cvtie = True
+check(_cvtie, "  a line as near to two rows is refused rather than given to either")
+
+# The notices page: each project's heading ends in its permit number and is followed by its status and documents; a
+# permit number named in a project's text (the original of an amendment) is not a project.
+_cvhtml = ("<h2>Project List</h2><h3>East Phase 1 Project, Jefferson County - Operator E - Permit No. 58339</h3>"
+           '<p class="subHeading">Status: Notice of Draft Permit</p><a href="/media/a/fact-sheet-english.pdf">Fact Sheet -'
+           ' English</a><a href="/media/b/fact-sheet-spanish.pdf">Fact Sheet - Español</a>'
+           '<h3><a id="x"></a>Pelican Project, Ector County - Operator A - Permit No. 59502</h3>'
+           '<p class="subHeading">Status: Approved</p><a href="/media/c/fact-sheet-english.pdf">Fact Sheet - English</a>'
+           "<p>The original permit,&nbsp; Permit No. 55294 can be found on NeuDocs.</p>"
+           "<h3>Background on the Class VI Program</h3><p>...</p>")
+_cvn = _cvb.notice_projects(_cvhtml)
+check([(p, s) for p, s, _u in _cvn] == [("58339", "Notice of Draft Permit"), ("59502", "Approved")]
+      and _cvn[1][2] == _cvb.NOTICES.split("/oil-and-gas")[0] + "/media/c/fact-sheet-english.pdf",
+      "  the notices read by project heading: a permit named in a project's text is not a project, and each project's "
+      "English fact sheet is its own")
+
+# The fact sheets as RRC prints them: a table with degree marks, one with API and UIC numbers, a slash between the
+# two coordinates, an injection period broken by a line end, and a per-year sentence where no period is stated.
+_cvfs = {
+    "deg": ("Table 1: Well Identification\n            Latitude      Longitude\n  SL1 #W 1   29.5920225°   -93.89526008°\n"
+            "  SL1 #W 2   29.59201108°  -93.89528519°\nOperator plans to inject a cumulative total of 121.5 million metric "
+            "tons (MMT) of carbon dioxide over the 20-year injection period. The AoR for the proposed wells encompasses "
+            "approximately 22 square miles. It will be monitored at least 50 years after."),
+    "api": ("Well Name   API No.   UIC No.   Latitude   Longitude\n BRP #CCS1   135-44040   000127399   31.769743   "
+            "-102.730903\nOxy plans to inject a total of 9.11 Million Metric Tons (MMT) into the proposed wells over a "
+            "12-\nyear injection period. The AoR for the proposed well(s) is 4.8 square miles."),
+    "slash": ("Midland CCS #2           31.615788/-101.990004\nplans to inject approximately 1 million metric tons of "
+              "carbon dioxide per year (MMTPA) for 12 years. ... a cumulative total of 11.9 million metric tons (MMT). The "
+              "Area of Review is approximately 5 square miles."),
+}
+_cvf = {k: _cvb.sheet_facts(v) for k, v in _cvfs.items()}
+check(len(_cvf["deg"]["wells"]) == 2 and _cvf["deg"]["mmt_total"] == 121.5 and _cvf["deg"]["injection_years"] == 20
+      and _cvf["deg"]["aor_sq_mi"] == 22.0 and _cvf["deg"]["wells"][0] == {"lat": 29.5920225, "lon": -93.89526008,
+                                                                          "api": None, "uic": None},
+      "  a sheet's table with degree marks: each well's position, the CO2 planned in all over its injection period, and "
+      "the area of review — the monitoring years after are not the injection years")
+check(_cvf["api"]["wells"] == [{"lat": 31.769743, "lon": -102.730903, "api": "42-135-44040", "uic": "000127399"}]
+      and _cvf["api"]["injection_years"] == 12 and _cvf["api"]["mmt_total"] == 9.11 and _cvf["api"]["aor_sq_mi"] == 4.8,
+      "  a table that gives API and UIC numbers keeps them, and an injection period broken across a line still reads")
+check(_cvf["slash"]["wells"] == [{"lat": 31.615788, "lon": -101.990004, "api": None, "uic": None}]
+      and _cvf["slash"]["injection_years"] == 12 and _cvf["slash"]["mmt_total"] == 11.9
+      and _cvf["slash"]["aor_sq_mi"] == 5.0,
+      "  a position printed with a slash between its coordinates, and the years from the per-year sentence where no "
+      "injection period is stated")
+
+# The reader, on a store of four applications and two placed projects.
+_cvd = _cvtf.mkdtemp()
+_cvstore = {
+    "meta": {"retrieved": "2026-11-10", "published": "2026-11-05", "primacy": "2025-12-15"},
+    "applications": [
+        dict(_cvby["55294"], neighbours=["Andrews", "Upton"]),
+        dict(_cvby["59502"], neighbours=["Andrews", "Upton"]),
+        dict(_cvby["57099"], neighbours=["Ector", "Reagan"]),
+        dict(_cvby["58947"], neighbours=["Andrews", "Yoakum"]),
+        dict(_cvby["57172"], counties=["Loving"], neighbours=["Reeves"])],
+    "projects": [
+        {"tracking": "59502", "notice_status": "Approved", "mmt_total": 9.11, "injection_years": 12, "aor_sq_mi": 4.8,
+         "wells": [{"lat": 31.7697, "lon": -102.7309, "api": "42-135-44040", "uic": "000127399"},
+                   {"lat": 31.7577, "lon": -102.7297, "api": "42-135-44041", "uic": "000127400"},
+                   {"lat": 31.7681, "lon": -102.7130, "api": "42-135-44062", "uic": "000127401"}]},
+        {"tracking": "57099", "notice_status": "Notice of Draft Permit", "mmt_total": 11.9, "injection_years": 12,
+         "aor_sq_mi": 5.0, "wells": [{"lat": 31.6158, "lon": -101.9900, "api": None, "uic": None}]}]}
+with open(os.path.join(_cvd, "class_vi.json"), "w", encoding="utf-8") as fh:
+    json.dump(_cvstore, fh)
+_cvsave = _cvr.PATH
+_cvr.PATH = os.path.join(_cvd, "class_vi.json")
+_cvr.reload()
+_cvg = _cvr.clause(31.9, -102.4, "Ector") or ""                 # 22 mi from the first, 26 from the second
+check(_cvg.startswith("carbon storage (UIC Class VI): the nearest injection well of a storage project the Railroad "
+                      "Commission has noticed or approved lies ")
+      and "in Ector County — approved 2026-08-20, an amendment of the permit approved 2025-10-16: 3 injection wells into "
+          "the Lower San Andres at 4,402–5,177 ft true vertical depth, 9.11 million metric tons of CO2 planned over 12 "
+          "years, an area of review of 4.8 sq mi; 1 more within 50 mi: Upton County" in _cvg
+      and "a draft permit noticed; the tracker's status: drafting response to comments, referred to hearing 2026-04-28"
+          in _cvg
+      and "the tracker lists no other application in Ector County; none in a neighbouring county but those already said"
+          in _cvg and "Gaines" not in _cvg,
+      f"  the nearest noticed project first, its amendment and the permit it amends said once, the next within 50 mi, and "
+      f"the county's applications already said not said again: {_cvg[:160]}")
+_cvstore["projects"][0]["wells"] = _cvstore["projects"][0]["wells"][:1]
+with open(os.path.join(_cvd, "class_vi.json"), "w", encoding="utf-8") as fh:
+    json.dump(_cvstore, fh)
+_cvr.reload()
+check("3 injection wells into the Lower San Andres at 4,402–5,177 ft true vertical depth (1 placed by its fact sheet)"
+      in (_cvr.clause(31.9, -102.4, "Ector") or ""),
+      "  where a sheet places fewer wells than its tracker row counts, the line says how many it places")
+_cvy = _cvr.clause(33.2, -102.8, "Yoakum") or ""                # 95 mi and more from both
+check(_cvy.startswith("carbon storage (UIC Class VI): no storage project the Railroad Commission has noticed or "
+                      "approved has a well within 50 mi of the centroid; its Class VI tracker of 2026-11-05 lists no "
+                      "application in Yoakum County; 1 in a neighbouring county, not noticed, so placed by no fact sheet: "
+                      "Gaines County, 7 injection wells into the San Andres at 5,230–6,760 ft true vertical depth, "
+                      "submitted 2025-06-25, pending operator response"),
+      f"  beyond 50 mi of every placed well, a neighbouring county's application is said by its county alone: {_cvy[:120]}")
+check(_cvr.clause(31.8, -103.9, "Reeves") is None and _cvr.clause(29.9, -98.7, "Kendall") is None,
+      "  a neighbour's withdrawn application alone does not make the line speak, nor does nothing at all")
+_cvstore["applications"][1]["status"] = "Public Comment Perdiod"
+_cvstore["projects"] = []
+with open(os.path.join(_cvd, "class_vi.json"), "w", encoding="utf-8") as fh:
+    json.dump(_cvstore, fh)
+_cvr.reload()
+_cvp = _cvr.clause(31.9, -102.4, "Ector") or ""
+check("public comment period" in _cvp and "perdiod" not in _cvp.lower(),
+      "  the tracker's one misspelt status is read as the word it means")
+check(_cvsl.LINES["carbon_storage"]({"location.lat": 31.9, "location.lon": -102.4, "parcel.county": "Ector"}) == _cvp
+      and _cvsl.LINES["carbon_storage"]({"location.lat": 31.9, "location.lon": -102.4}) != _cvp,
+      "  the site line is the reader's clause, with the county from parcel.county")
+_cvr.PATH = _cvsave
+_cvr.reload()
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

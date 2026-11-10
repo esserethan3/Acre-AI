@@ -52,7 +52,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `desal_plants.json` | FRESH | every four to five years: built in 2005, updated in 2010, 2015, 2020 and 2024 | source states | — | 2026-11-02 | 8 | 180 |
 | `desal_supply.json` | FRESH | every four to five years: built in 2005, updated in 2010, 2015, 2020 and 2024 | source states | — | 2026-11-02 | 8 | 180 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 55 | 365 |
-| `disposal_wells.json` | FRESH | nightly | source states | — | 2026-11-02 | 8 | 180 |
+| `disposal_wells.json` | FRESH | nightly | source states | — | 2026-11-10 | 0 | 180 |
 | `district_aquifer_atlas.json` | FRESH | the atlas is redrawn yearly from the winter measurements; the study is a one-off | observed | — | 2026-11-02 | 8 | 200 |
 | `district_drilling_permits.json` | FRESH | edited as permits are filed; the service states no data-last-edited date | observed | — | 2026-11-02 | 8 | 180 |
 | `district_fee_schedules.json` | FRESH | a fee schedule is usually adopted for a fiscal year, so a district that publishes one replaces it annually; several of those held state their own effective and expiry dates, and one expires 2027-09-30 | source states | — | 2026-09-18 | 53 | 120 |
@@ -127,7 +127,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `oil/university_lands_surface.json` | FRESH | each schedule names the day it takes effect; the one read takes effect on January 1, 2026 | observed | 2026-01-01 | 2026-11-10 | 0 | 120 |
 | `oil/wells.meta.json` | FRESH | monthly: the PDQ dump on the last Saturday of each month and the horizontal permits by the third Monday; the Full Wellbore file weekly | source states | 2026-10-15 | 2026-11-08 | 2 | 40 |
 | `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-11-02 | 8 | 90 |
-| `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-11-02 | 8 | 45 |
+| `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-11-10 | 0 | 45 |
 | `overlays/aquifer_exemptions.meta.json` | FRESH | EPA 'continues to update this dataset annually as new data is collected and/or new aquifer exemptions are approved' (users guide, July 2025); on 2026-11-07 the page, last updated 2026-07-23, still linked the 2025 files of 2025-08-11 | source states | — | 2026-11-07 | 3 | 120 |
 | `overlays/cbrs.meta.json` | FRESH | FWS revises the CBRS when Congress adopts new maps and by administrative updates; the service states no data date (its metadata record was created 2025-04-08), and FWS's prohibitions metadata is of 2023-08-16 | observed | — | 2026-11-06 | 4 | 180 |
 | `overlays/gcd.meta.json` | FRESH | TCEQ edits a district's boundary as an annexation, exclusion, creation or statute is recorded; the layer dates each district's last boundary change (BNDCHGDT), and states no edition | observed | — | 2026-11-06 | 4 | 90 |
@@ -154,10 +154,10 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 53 | 120 |
 | `remediation_sites.json` | FRESH | TCEQ adds sites through the year (points collected since 2026-01-01: 26 VCP, 53 IHWCA and 17 IOP on 2026-11-07); the layers state no schedule and no edit date | observed | — | 2026-11-07 | 3 | 90 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-11-02 | 8 | 30 |
-| `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-02 | 8 | 45 |
+| `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-10 | 0 | 45 |
 | `rrc_violations.json.gz` | FRESH | weekly: 'Weekly on Mondays' | source states | 2026-11-07 | 2026-11-08 | 2 | 35 |
-| `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-11-02 | 8 | 45 |
-| `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-02 | 8 | 90 |
+| `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-11-10 | 0 | 45 |
+| `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-10 | 0 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 9 | 90 |
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-03 | 7 | 30 |
 | `shakemaps.json.gz` | FRESH | as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later | observed | — | 2026-11-10 | 0 | 30 |
@@ -167,15 +167,15 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `storm_surge.json.gz` | FRESH | NHC updates the maps as new SLOSH grids and elevation data are processed, with no schedule; version 4 was reprocessed in June 2026 (the archive's Last-Modified 2026-06-18) | observed | — | 2026-11-07 | 3 | 365 |
 | `subsidence.json` | FRESH | the GNSS rate layer is republished as each measurement period closes; the regulatory areas change by district order | observed | — | 2026-11-02 | 8 | 180 |
 | `subsidence_wells.json` | FRESH | edited as permits are filed; each layer's own data-last-edited date is read from the service (HGSD 2026-04-24, FBSD 2025-08-07 at the first pull) | observed | — | 2026-11-02 | 8 | 180 |
-| `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-11-02 | 8 | 90 |
+| `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-11-10 | 0 | 90 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-11-01 | 9 | 120 |
 | `ters.json` | FRESH | a report per management area, for its districts' vote on desired future conditions (Water Code §36.108(d)); none since 2016 | source states | — | 2026-09-16 | 55 | 365 |
 | `texnet_injection.json.gz` | FRESH | monthly: operators report each month's daily rows through the tool | observed | — | 2026-11-02 | 8 | 30 |
 | `tide_stations.json` | FRESH | a trend runs to its last full year of monthly means (2025-12 at most stations on 2026-11-07), a flooding year is kept once finished; the scenarios are the 2022 technical report's until the next one; the API states no schedule | observed | — | 2026-11-07 | 3 | 180 |
 | `tri_releases.json` | FRESH | a new reporting year each year: forms are due July 1 for the year before, and the files' page states the date its forms are processed to (November 5, 2025 on 2026-11-07) | source states | — | 2026-11-07 | 3 | 90 |
 | `twdb_recorder_wells.json.gz` | FRESH | hourly readings posted daily; TWDB approves readings later (status R → approved:final) | observed | — | 2026-11-02 | 8 | 30 |
-| `uic_tests.json` | FRESH | the portal's copies are refreshed as the UIC section receives reports; both were updated in October 2026 | observed | — | 2026-11-02 | 8 | 90 |
-| `uic_wells.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year | observed | — | 2026-11-02 | 8 | 90 |
+| `uic_tests.json` | FRESH | the portal's copies are refreshed as the UIC section receives reports; both were updated in October 2026 | observed | — | 2026-11-10 | 0 | 90 |
+| `uic_wells.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year | observed | — | 2026-11-10 | 0 | 90 |
 | `unique_sites.json` | FRESH | a designation changes only by act of the Legislature, a recommendation with each state water plan; the 90th Legislature's regular session opens in January 2027 and the 2027 plan's Amendment No. 1 is before TWDB's Board in December 2026; TWDB staged the file on 2025-08-18 and states no schedule, so the recheck falls after that session and its veto period | observed | — | 2026-11-07 | 3 | 240 |
 | `university_lands_water.json` | FRESH | each schedule names the day it takes effect; the one read takes effect on January 1, 2026 | observed | 2026-01-01 | 2026-11-10 | 0 | 120 |
 | `usgs_aquifer_codes.json` | FRESH | a code list; changes rarely | observed | — | 2026-09-16 | 55 | 365 |

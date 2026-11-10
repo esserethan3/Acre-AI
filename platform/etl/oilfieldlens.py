@@ -103,6 +103,9 @@ PARTS = (
         ("disposal_wells", "within 5 mi of the centroid",
          ("data/water/disposal_wells.json", "data/water/uic_wells.json.gz", "data/water/uic_tests.json"),
          "no disposal well within 5 mi"),
+        ("enhanced_recovery", "within 5 and 10 mi of the centroid, the store's twelve H-10 months",
+         ("data/water/uic_wells.json.gz",),
+         "no well permitted for secondary or tertiary recovery within 10 mi"),
         ("commercial_waste_sites", "the nearest site on RRC's map of commercial waste disposal sites, however far, and "
          "within 5 and 10 mi of the centroid, by RRC's permit type",
          ("data/water/rrc_waste_sites.json",),

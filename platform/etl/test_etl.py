@@ -34662,6 +34662,94 @@ if os.path.exists(_fwdp.PATH) and os.path.exists(_fwff.PATH):
           f"  the stores on disk give the Midland Basin's median horizontal job: {_fwmb}")
 
 
+# ---------------------------------------------------------------- enhanced recovery injection near a parcel (2026-11-10)
+print("\nenhanced recovery injection: the wells permitted to inject for secondary or tertiary recovery, with their H-10 reports")
+import gzip as _ergz                                                       # noqa: E402
+import tempfile as _ertf                                                   # noqa: E402
+import uic as _eru                                                         # noqa: E402
+import recovery as _err                                                    # noqa: E402
+import sitelines as _ersl                                                  # noqa: E402
+
+_erd = _ertf.mkdtemp()
+_ERMI = 0.0145                     # degrees of latitude a mile near 31.8 N
+
+
+def _erw(no, typ, mi, active=1, plugged=None, months=12, bbl=0.0, top=4000, bottom=4500, permit=1500, psi=2000):
+    lat = None if mi is None else 31.8 + mi * _ERMI
+    return [f"{no:09d}", f"389{no:05d}", typ, active, None, "2010-01-01", plugged, None, permit, psi, top, bottom,
+            lat, None if mi is None else -103.5, 0, months, (bbl if months else None), 1500 if months else None,
+            "2025-07" if months else "2019-03"]
+
+
+_errows = [
+    _erw(1, 3, 1.0, bbl=365000.0, top=4000, bottom=4500),                   # the nearest active, every month reported
+    _erw(2, 3, 3.0, bbl=730000.0, top=4600, bottom=5000),
+    _erw(3, 3, 4.0, months=6, bbl=0.0, top=5000, bottom=5200),               # reported, only zeros: no top in the median
+    _erw(4, 3, 2.0, active=0, months=0),                                      # its permit not active, nothing reported
+    _erw(5, 3, 0.5, plugged="2020-05-01", months=0),                          # nearer, but plugged: not the nearest active
+    _erw(6, 3, 8.0, bbl=1000000.0, top=3000, bottom=3400),                   # 10 mi only
+    _erw(7, 3, 12.0, bbl=9e6),                                                # beyond 10 mi
+    _erw(8, 1, 2.0, bbl=500000.0),                                            # a disposal well within 5 mi
+    _erw(9, 2, 7.0, bbl=250000.0),                                            # and one within 10 mi
+    _erw(10, 6, 1.0, bbl=8e6),                                                # gas storage: neither
+    _erw(11, 3, None, bbl=7e6)]                                               # not located: never placed
+with _ergz.open(os.path.join(_erd, "uic.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-02", "h10_window": {"first": "2024-08", "last": "2025-07"}},
+               "wells": _errows}, fh)
+_ersave = _eru.PATH
+_eru.PATH = os.path.join(_erd, "uic.json.gz")
+_eru.reload()
+_ers = _err.near(31.8, -103.5) or {}
+_er5, _er10 = (_ers.get("rings") or {}).get(5), (_ers.get("rings") or {}).get(10)
+check(_er5 == {"n": 5, "active": 3, "reporting": 3, "bbl": 1095000.0, "zero": 1, "top_ft": 4300.0}
+      and _er10 == {"n": 6, "active": 4, "reporting": 4, "bbl": 2095000.0, "zero": 1, "top_ft": 4000.0},
+      f"  within 5 and 10 mi: every type-3 well counted, active only with an active permit and no plugging report, the "
+      f"barrels of those that reported, a well that reported only zeros counted and kept out of the median top, a well "
+      f"beyond 10 mi, a disposal or storage well and an unplaced one left out: {_er5} {_er10}")
+check(_ers.get("disposal_bbl") == {5: 500000.0, 10: 750000.0} and (_eru.nearby(31.8, -103.5) or {}).get("bbl") == 500000.0
+      and _ers["nearest"][0]["uic"] == "000000001",
+      "  the disposal wells' barrels over the same months are the disposal-wells line's own; the nearest is the nearest "
+      "active well, not a nearer plugged one")
+_erc = _err.clause(31.8, -103.5) or ""
+check(_erc.startswith("enhanced recovery injection: the Commission's UIC records hold 5 wells permitted to inject for "
+                      "secondary or tertiary recovery within 5 mi of the centroid, 3 with an active permit, and 6 within "
+                      "10 mi, 4 with an active permit; on Form H-10 for August 2024 to July 2025, 3 of those within 5 mi "
+                      "reported 1,095,000 bbl of liquid in all, 3,000 a day over the window's 365 days, into permitted "
+                      "intervals with a median top of 4,300 ft (1 of the 3 reported only zeros); 4 of those within 10 mi "
+                      "reported 2,095,000 bbl, 5,740 a day (1 of the 4 reported only zeros); over the same months the "
+                      "disposal wells within 5 mi reported 500,000 bbl and those within 10 mi 750,000; the nearest active "
+                      "is UIC 000000001 (API 42-389-00001) 1.0 mi away, permitted "
+                      "1,500 bbl/day at up to 2,000 psi into 4,000–4,500 ft; it reported 365,000 bbl in the 12 months it "
+                      "filed for August 2024 to July 2025, an average 1,000 bbl a day over those months (67% of its "
+                      "permitted daily volume — a reported figure against a permit figure, not spare capacity)")
+      and "read 2026-11-02" in _erc and "the H-10 does not say which" in _erc and "a CO2 flood's gas is not counted" in _erc
+      and _erc.endswith("nearness is not a finding about the parcel's groundwater"),
+      f"  the line: the rings, the reports over the window's own days, the disposal wells beside them, the nearest active "
+      f"well's permit beside its reports, and what the H-10 does not say: {_erc[:200]}")
+_errows2 = [_erw(1, 3, 7.0, months=0), _erw(2, 3, 9.0, active=0, months=0), _erw(3, 1, 3.0, bbl=100.0)]
+with _ergz.open(_eru.PATH, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-02", "h10_window": {"first": "2024-08", "last": "2025-07"}},
+               "wells": _errows2}, fh)
+_eru.reload()
+_erq = _err.clause(31.8, -103.5) or ""
+check("hold no well permitted to inject for secondary or tertiary recovery within 5 mi of the centroid and 2 within 10 mi, "
+      "1 with an active permit; none of them reported on Form H-10 for August 2024 to July 2025;" in _erq
+      and "the nearest active is UIC 000000001" in _erq and "no H-10 month reported" in _erq
+      and _err.clause(32.5, -103.5) is None and _err.clause(None, None) is None,
+      f"  none within 5 mi and none reporting is said so; with none within 10 mi, or no point, no line: {_erq[:220]}")
+check(_ersl.LINES["enhanced_recovery"]({"location.lat": 31.8, "location.lon": -103.5}) == _erq
+      and _ersl.LINES["enhanced_recovery"]({}) is None,
+      "  the site line is the module's clause, silent without a point")
+_eru.PATH = _ersave
+_eru.reload()
+if os.path.exists(_eru.PATH):
+    _erm = _eru.meta()
+    _ert3 = sum(1 for _w in _eru._rows()[1] if _w["type"] == _err.RECOVERY)
+    check(_ert3 > 50000 and (_erm.get("by_type") or {}).get("3") == _ert3 and _err.window_days() in (365.0, 366.0),
+          f"  the store on disk holds its {_ert3:,} secondary and tertiary recovery wells as its meta counts them, over a "
+          f"twelve-month window of {_err.window_days()} days")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

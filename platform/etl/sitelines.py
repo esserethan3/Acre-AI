@@ -109,6 +109,7 @@ import producedwaterpermits                                               # noqa
 import texnetinjection                                                    # noqa: E402
 import seismicity                                                         # noqa: E402
 import uic                                                                # noqa: E402
+import recovery                                                           # noqa: E402
 import wellbores                                                          # noqa: E402
 import orphanwells                                                        # noqa: E402
 import wastesites                                                         # noqa: E402
@@ -3521,6 +3522,23 @@ def disposal_wells_line(r: dict) -> str | None:
             + "; nearness is not a finding about the parcel's groundwater")
 
 
+def enhanced_recovery_line(r: dict) -> str | None:
+    """The wells the Railroad Commission's UIC records permit to inject for
+    secondary or tertiary recovery near the centroid (recovery.py over
+    data/water/uic_wells.json.gz, read at render time from location.lat,
+    location.lon): within 5 and 10 mi, how many and how many with an active
+    permit, how many reported on Form H-10 in the store's twelve-month window
+    and the liquid barrels they reported, a day's average over the window, the
+    median permitted top of the intervals of those that reported a volume, the
+    disposal wells' barrels over the same months and rings for scale, and the
+    nearest active well's permit beside its reports. Liquid barrels as
+    reported: a waterflood's water is its reservoir's own produced water
+    returned or water brought in, and the H-10 does not say which; the store
+    keeps no gas volume. Silent where no such well lies within 10 mi, or
+    before the store is built."""
+    return recovery.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def daily_injection_line(r: dict) -> str | None:
     """The disposal wells near the centroid that report daily volume and
     pressure to the Railroad Commission through TexNet (texnetinjection.py
@@ -4864,6 +4882,7 @@ LINES = {
     "design_storm": design_storm_line,
     "evaporation": evaporation_line,
     "disposal_wells": disposal_wells_line,
+    "enhanced_recovery": enhanced_recovery_line,
     "daily_injection": daily_injection_line,
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,

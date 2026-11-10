@@ -34269,6 +34269,78 @@ _trwf = open(os.path.join(_REPO, ".github", "workflows", "tests.yml"), encoding=
 check("exec python3 platform/qa/type_ratchet.py" in _trsh and _trwf.count("sh platform/pyright.sh") == 2,
       "  pyright.sh runs this check, and both of CI's jobs run pyright.sh")
 
+# ---------------------------------------------------------------- the road pull's tolerance on every page (2026-11-10)
+# access_bulk.pull_roads' page counter had taken its tolerance argument's name (2026-08-27), so the pages after the
+# first asked for maxAllowableOffset 2000, 4000 ... degrees and came back as chords. Every page now asks for the
+# caller's tolerance, a road cache is used only at the version and tolerance it was pulled at, and a refusal stops.
+print("\n-- the road pull's tolerance on every page --")
+import access_bulk as _ab_rd                                      # noqa: E402  (platform/bulk, on the path above)
+import frontage_bulk as _fb_rd                                    # noqa: E402
+import urllib.error as _ue_rd                                     # noqa: E402
+_rd_calls: list = []
+
+
+def _rd_fake_get(params, timeout=60):
+    _rd_calls.append(dict(params))
+    n = {0: _ab_rd.PAGE, _ab_rd.PAGE: _ab_rd.PAGE}.get(params["resultOffset"], 3)
+    return {"features": [{"geometry": {"paths": [[[0.0, 0.0], [0.5, 0.5], [1.0, 1.0]]]}}] * n}
+
+
+_rd_saved = _ab_rd._get
+_ab_rd._get = _rd_fake_get
+try:
+    _rd_near = _ab_rd.pull_roads((0, 0, 1, 1))
+    _rd_fine = _ab_rd.pull_roads((0, 0, 1, 1), offset=_ab_rd.OFFSET_FRONTAGE)
+finally:
+    _ab_rd._get = _rd_saved
+check(len(_rd_near) == len(_rd_fine) == 2 * _ab_rd.PAGE + 3
+      and [c["resultOffset"] for c in _rd_calls] == [0, _ab_rd.PAGE, 2 * _ab_rd.PAGE] * 2,
+      "pull_roads pages through the layer by resultOffset, 2,000 records a page, to the short last page")
+check(all(c["maxAllowableOffset"] == _ab_rd.OFFSET_PROXIMITY for c in _rd_calls[:3])
+      and all(c["maxAllowableOffset"] == _ab_rd.OFFSET_FRONTAGE for c in _rd_calls[3:]),
+      "  and every page asks for the caller's tolerance (0.0002 degrees near, 0.00002 for frontage), never the page's "
+      "position: from 2026-08-27 to 2026-11-10 the pages after the first asked for 2000, 4000 ... degrees and came "
+      "back as straight chords")
+_rd_dir = tempfile.mkdtemp()
+_rd_cache = os.path.join(_rd_dir, ".roadsfine_Test.json")
+_rd_pulls: list = []
+_rd_saved_pull = _ab_rd.pull_roads
+_ab_rd.pull_roads = lambda bbox, offset=_ab_rd.OFFSET_PROXIMITY: _rd_pulls.append(offset) or [[[0.0, 0.0], [1.0, 1.0]]]
+try:
+    with open(_rd_cache, "w") as _rd_fh:
+        json.dump([[[5.0, 5.0], [6.0, 6.0]]], _rd_fh)               # a cache from before the fix: a bare list
+    _rd_a = _ab_rd.cached_roads(_rd_cache, (0, 0, 1, 1), _ab_rd.OFFSET_FRONTAGE)
+    _rd_b = _ab_rd.cached_roads(_rd_cache, (0, 0, 1, 1), _ab_rd.OFFSET_FRONTAGE)
+    _rd_c = _ab_rd.cached_roads(_rd_cache, (0, 0, 1, 1), _ab_rd.OFFSET_PROXIMITY)
+finally:
+    _ab_rd.pull_roads = _rd_saved_pull
+check(_rd_a == _rd_b == _rd_c == [[[0.0, 0.0], [1.0, 1.0]]]
+      and _rd_pulls == [_ab_rd.OFFSET_FRONTAGE, _ab_rd.OFFSET_PROXIMITY]
+      and json.load(open(_rd_cache)).get("version") == _ab_rd.ROAD_CACHE,
+      "  a road cache from before the fix is pulled again; one at this version and tolerance is read, not pulled; one "
+      "at another tolerance is pulled again; each written with its version and tolerance")
+check("cached_roads(" in open(_fb_rd.__file__, encoding="utf-8").read(),
+      "  frontage_bulk reads its fine roads through the same versioned cache")
+_rd_tries: list = []
+
+
+def _rd_refuse(*a, **k):
+    _rd_tries.append(1)
+    raise _ue_rd.HTTPError("https://example.test/q", 403, "Forbidden", {}, None)   # type: ignore[arg-type]
+
+
+_rd_saved_open = _ab_rd.urllib.request.urlopen
+_ab_rd.urllib.request.urlopen = _rd_refuse
+try:
+    try:
+        _ab_rd._get({"f": "json"})
+        _rd_refused = False
+    except RuntimeError as _rd_e:
+        _rd_refused = "refused (403), not retried" in str(_rd_e)
+finally:
+    _ab_rd.urllib.request.urlopen = _rd_saved_open
+check(_rd_refused and len(_rd_tries) == 1, "  a refusal (403 or 407) stops the pull at the first answer, never retried")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

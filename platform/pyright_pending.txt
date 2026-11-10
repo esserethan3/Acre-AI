@@ -3,7 +3,6 @@
 # one: a file comes off this list once it is clean (sh platform/pyright.sh --prune), and none goes on, so a new module
 # is checked from its first commit. Made on 2026-11-10 against CI's packages (requirements.txt and the portal stack):
 # 188 of the 751 files checked, with 1,285 errors among them.
-platform/bulk/access_bulk.py
 platform/bulk/acreage_audit.py
 platform/bulk/build_aquifer_exemptions.py
 platform/bulk/build_buildings.py

@@ -5416,6 +5416,35 @@ row, because in the Delaware and Midland Basins the question of disposal and the
   same and equal to the store on disk. Pyright 1.1.408 gives 0 errors on the 31 files; the list holds 158 files, 1,142
   errors among them.
 
+## Roads that came back as chords: the road pull's tolerance (2026-11-10)
+
+- **What happened.** `access_bulk.pull_roads` asks TxDOT's roadway inventory to simplify each road to a tolerance
+  (`maxAllowableOffset`): 0.0002 degrees for the nearest-road distance, 0.00002 for frontage. 5645c9a7 (2026-08-27) added
+  that argument, and the page counter already carried its name, so the first page asked for 0 (no simplification) and
+  the pages after it for 2000, 4000 … degrees: every road past a county box's first 2,000 segments came back as a
+  straight chord between its two ends. Pyright found it once `access_bulk` came under the type check: an int assigned to
+  a name declared a string.
+- **What it reached.** `frontage_bulk`, which writes `parcel.road_frontage_ft` (an engine input, and what lets
+  NO_LEGAL_ACCESS run), and `access_bulk`'s own nearest-road pass. `roads_bulk` and `highway_bulk`, which write today's
+  nearest-road and highway distances, page on their own and fix the tolerance in the request: untouched. Llano's second
+  page, fetched both ways: all 1,157 roads as chords, up to 1,891 m from where the intended tolerance draws them, 98 of
+  them more than 100 m off. Frontage on the held counties' parcel boundaries, walked against both pulls: a county box
+  of one page (Real 661 roads, Gillespie 1,946, Blanco 2,008) barely moves; Burnet (10,204 roads, the 8,204 past its first page chords)
+  has 21–29% of its parcels' frontage move by more than 10 ft, and at 12 m its share with none falls from 63.7% to 59.2%;
+  Travis (43,680 roads, 95% of them chords) has 68–78% move, and at 12 m 40.6% with none falls to 31.9%. None of the held county
+  files carries `road_frontage_ft`: frontage was never run on them.
+- **Fixed.** The page counter has its own name, and every page asks for the caller's tolerance. A road cache records
+  its version and tolerance (`{version, offset, paths}`); one from before, a bare list with its chords, or one at
+  another tolerance is pulled again. `access_bulk`'s fetch no longer retries a 403 or 407.
+- **What to re-run.** Any `road_frontage_ft` written since 2026-08-27 was measured on chords. So was `frontage_bulk`'s
+  threshold sweep (62% with no frontage at 6 m to 31% at 40 m), and its rule that a zero is a gap in the road layer
+  rather than a finding rests on that sweep: `--sweep` should be run again before the rule is leaned on. Its docstring
+  says so.
+- **Tests,** the ETL suite: `pull_roads` pages by resultOffset to the short last page, and every page asks for the
+  caller's tolerance (the code before asks for 0, 2000, 4000); a cache from before is pulled again, one at this version
+  and tolerance is read, one at another tolerance is pulled again; `frontage_bulk` reads through the same cache; and a
+  refusal stops at the first answer.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

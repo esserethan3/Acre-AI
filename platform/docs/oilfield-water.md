@@ -5212,6 +5212,55 @@ share of it.
   sales are the line's. The golden file holds the row at all eight parcels: read at Orla, Fort Stockton, Sandy Land and
   the Reagan County parcel, and silent at the other four, whose counties had no state tract bid on.
 
+## What the state charges a pipeline or power line to cross its land: the GLO's easement schedule (2026-11-10)
+
+The General Land Office grants rights-of-way across the land the state owns: the Permanent School Fund's land, the bays,
+the Gulf out to the Three Marine League Line, and the riverbeds. Its Easements and Permits page says the current fee
+schedule for oil and gas pipelines and electric power lines is at the bottom of the applications. That schedule is a
+published price a rod for a line across state land, by region, renewed each fiscal year. The `state_easement_rates`
+line gives the parcel's region its part of it, beside University Lands' surface rates and the GLO's lease sales.
+
+- **The store.** `build_glo_easement_rates.py` reads the application the page links into
+  `data/market/glo_easement_rates.json`: the schedule for fiscal year 2026
+  (2025-09-01 to 2026-08-31), the server dating the form 2026-08-12.
+  - **Pipelines:** by term (10 and 20 years) and size (up to 13 inches, over 13 inches), the rate a rod in each region,
+    the damages a rod on a new easement and the column the table heads "Non-State Oil & Gas". The form does not say what
+    that column covers, so it is kept and the line does not use it.
+  - **Power lines:** by capacity (under 69 kV, 69-137 kV, 138 kV, over 138 kV), the 10-year rate a rod in each region and
+    the damages a rod.
+  - **Terms, regions and source:** each table's minimum consideration, minimum damages, fees and notes as printed; each of
+    the 254 counties' region; and the PDF's sha256, kept under `data/water/raw/glo_easements/`.
+- **How it is read.** The page is fetched twice, and both fetches must link the same application. `pdftotext -bbox` gives
+  every word on the schedule's page with its position, and the page is cut between the two tables' titles.
+  - A figure belongs to the row whose label shares its line and to the column whose heading spans it. Every row must
+    have exactly one figure in each column.
+  - The fiscal year must be printed once. The minimums, fees and notes are read from each table's own words, each once,
+    and both tables must say a rod is 16.5 feet. Otherwise nothing is written.
+- **The regions.** The schedule's Miscellaneous Easement Regions Map draws three:
+  - Region 1 is the Gulf.
+  - Region 2 is the bays and 19 coastal counties: Aransas, Brazoria, Calhoun, Cameron, Chambers, Galveston, Harris, Jackson, Jefferson, Kenedy, Kleberg, Liberty, Matagorda, Nueces, Orange, Refugio, San Patricio, Victoria and Willacy.
+  - Region 3 is the rest of the state.
+
+  The map is an image, so the counties were read off it by fitting the state's county outlines to it
+  (`platform/qa/glo_regions_check.py`: Texas Centric Albers, 99.7% of the outline on the map's drawn line). Region 2 is
+  the area its region line and its bay-gulf line enclose, and every county lies wholly in one region. The map is held to
+  the sha256 of its image: a new map stops the build until the check reads its regions again.
+- **The line.** Wherever the parcel's county is known, the line gives its region, then what the schedule charges there: a
+  pipeline by size and term with the damages, a power line by capacity with the damages, and the least a contract may
+  cost. At Fort Stockton:
+
+> The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated
+
+- **What it is not.** What the state charges to cross its own land: not what a private easement fetches, not an
+  appraisal. Nor is it the charge on land the Permanent School Fund acquired, or inside a city or its extraterritorial
+  jurisdiction: there, the form says, the rates are negotiated. The schedule names its fiscal year. The base rates may
+  rise each September 1 with the CPI-U, so the line says the year the form prints rather than calling it current. On
+  2026-11-10 the form still printed FY 2026, which ended on August 31.
+- **Checked.** A reader written apart from the builder read the schedule with `pdftotext -layout`, one line at a time,
+  and its figures agree with the store in all 13 comparisons: the fiscal year, the four pipeline rows, the four power
+  line rows, the minimums and the fees. The golden file holds the row at all eight parcels, every one in a Region 3
+  county, read against it.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

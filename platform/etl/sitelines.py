@@ -177,6 +177,7 @@ import unitwater                                                           # noq
 import ulwater                                                             # noqa: E402
 import ulsurface                                                           # noqa: E402
 import glolease                                                            # noqa: E402
+import gloeasement                                                         # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -4152,6 +4153,20 @@ def state_lease_bids_line(r: dict) -> str | None:
     return glolease.clause(r.get("parcel.county"))
 
 
+def state_easement_rates_line(r: dict) -> str | None:
+    """The General Land Office's fee schedule for a right-of-way across state
+    land in the parcel's region (gloeasement.py over
+    data/market/glo_easement_rates.json, read at render time from
+    parcel.county): the region (Region 2, the bays and nineteen coastal
+    counties, or Region 3, the rest of the state, as the schedule's map draws
+    them), then what an oil or gas pipeline pays a rod there by size and term,
+    what a power line pays by capacity, the damages on a new easement and the
+    least a contract may cost, for the fiscal year the GLO's application
+    prints. What the state charges to cross its own land: not what a private
+    easement fetches. Silent where the parcel's county is not known."""
+    return gloeasement.clause(r.get("parcel.county"))
+
+
 def h8_spills_line(r: dict) -> str | None:
     """The Railroad Commission's Form H-8 loss reports near the centroid
     (h8spills.py over data/water/h8_spills.json.gz, read at render time from
@@ -4829,6 +4844,7 @@ LINES = {
     "offset_design": offset_design_line,
     "ul_surface": ul_surface_line,
     "state_lease_bids": state_lease_bids_line,
+    "state_easement_rates": state_easement_rates_line,
     "orphan_wells": orphan_wells_line,
     "commercial_waste_sites": commercial_waste_sites_line,
     "usable_water_bound": usable_water_bound_line,

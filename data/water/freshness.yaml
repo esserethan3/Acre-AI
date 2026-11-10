@@ -1013,6 +1013,20 @@ stores:
       descriptions are not kept. A tract placed in no county, with no
       bid, or a tabulation with two sale dates writes nothing; the PDFs
       are kept under data/water/raw/glo_lease_bids/.
+  market/glo_easement_rates.json:
+    source: "Texas General Land Office, Easements and Permits: the fee schedule for oil and gas pipelines and electric power lines on its easement application"
+    source_cadence: "yearly: the base rates may rise on September 1, the first day of the state's fiscal year"
+    basis: source states
+    basis_note: "the schedule's own note: 'Base rates may increase annually (but not decrease) on September 1 each year by the Consumer Price Index for all Urban Consumers (CPI-U).' The application read on 2026-11-10, its server dated 2026-08-12, prints the schedule for FY 2026 (September 2025 to August 2026)"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_glo_easement_rates.py"
+    note: >-
+      Read by the state_easement_rates line: the pipeline rates by size,
+      term and region, the power line rates by capacity and region, the
+      damages, minimums, fees and notes, and each county's region from the
+      application's regions map, which is held to its sha256. A figure not
+      in its row and column, or a new map, writes nothing; the PDF is kept
+      under data/water/raw/glo_easements/.
   texnet_injection.json.gz:
     source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
     source_cadence: "monthly: operators report each month's daily rows through the tool"

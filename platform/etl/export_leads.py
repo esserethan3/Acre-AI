@@ -601,6 +601,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["offset_design"] = LINES["offset_design"](site)
         props["ul_surface"] = LINES["ul_surface"](site)
         props["state_lease_bids"] = LINES["state_lease_bids"](site)
+        props["state_easement_rates"] = LINES["state_easement_rates"](site)
         props["oilfield_water_quality"] = LINES["oilfield_water_quality"](site)
         props["brackish_band"] = LINES["brackish_band"](site)
         props["produced_water_tests"] = LINES["produced_water_tests"](site)

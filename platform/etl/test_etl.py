@@ -33823,6 +33823,142 @@ check("state_lease_bids" in _slgl.LINES and "oil/glo_lease_bids.json" in (_fygl.
       "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
 release_stores()
 
+# ---------------------------------------------------------------- the GLO's right-of-way rates across state land, by region (2026-11-10)
+print("state_easement_rates: the General Land Office's fee schedule for pipelines and power lines, by region")
+import build_glo_easement_rates as _bge                                    # noqa: E402
+import gloeasement as _gle                                                  # noqa: E402
+_Wge = _bge.Word
+
+
+def _ge_words(rows) -> list:
+    """Words near where the FY 2026 schedule prints them: (x0, y0, text), each letter 4 points wide, 2 between words."""
+    out = []
+    for x0, y0, text in rows:
+        x = x0
+        for w in text.split(" "):
+            out.append(_Wge(x, y0, x + 4 * len(w), y0 + 12, w))
+            x += 4 * len(w) + 2
+    return out
+
+
+_rge = [
+    (164, 20, "Miscellaneous Easement Regions Map"), (272, 412, "FY 2026"),
+    (37, 457, "General Land Office Rates for Oil & Gas Related Pipelines"),
+    (341, 457, "General Land Office Rates for Electric Power Lines"),
+    (62, 469, "All rates based on price per rod (1 rod = 16.5 feet)"),
+    (351, 469, "All rates based on price per rod (1 rod = 16.5 feet)"),
+    (119, 486, "10-Year Term"), (408, 486, "10-Year Term"),
+    (251, 499, "Non-State"), (433, 501, "Base Rate (per rod)"),
+    (34, 507, "Size"), (69, 507, "Region 1"), (122, 507, "Region 2"), (175, 507, "Region 3"), (225, 507, "Damages"),
+    (254, 513, "Oil & Gas"), (532, 514, "Damages"), (317, 515, "Power Line"),
+    (376, 520, "Region 1"), (430, 520, "Region 2"), (484, 520, "Region 3"),
+    (23, 530, 'Up to 13"'), (80, 530, "$19"), (133, 530, "$35"), (186, 530, "$28"), (236, 530, "$25"), (266, 530, "$174"),
+    (322, 527, "Capacity"),
+    (23, 548, '>13"'), (80, 548, "$50"), (133, 548, "$82"), (186, 548, "$66"), (236, 548, "$33"), (266, 548, "$174"),
+    (322, 545, "<69 KV"), (388, 545, "$21"), (442, 545, "$35"), (496, 545, "$28"), (546, 545, "$14"),
+    (119, 566, "20-Year Term"),
+    (322, 566, "69-137 KV"), (388, 566, "$35"), (442, 566, "$49"), (496, 566, "$42"), (546, 566, "$21"),
+    (23, 585, 'Up to 13"'), (80, 585, "$26"), (133, 585, "$47"), (186, 585, "$37"), (236, 585, "$25"), (266, 585, "$238"),
+    (322, 586, "138 KV"), (388, 586, "$63"), (442, 586, "$77"), (496, 586, "$70"), (546, 586, "$24"),
+    (23, 605, '>13"'), (80, 605, "$69"), (133, 605, "$111"), (186, 605, "$90"), (236, 605, "$33"), (266, 605, "$238"),
+    (322, 606, ">138 KV"), (388, 606, "$91"), (442, 606, "$104"), (496, 606, "$98"), (546, 606, "$28"),
+    (18, 628, "Minimum consideration for a 10-year pipeline contract is $899"),
+    (18, 639, "and $1,798 for a 20-year pipeline contract. Minimum fee"),
+    (18, 650, "for damages on new easements is $200. Fees are $350"),
+    (18, 661, "per event of application, renewal, or amendment."),
+    (18, 672, "Assignment fees are $350 per assignment. See notes"),
+    (18, 683, "below. PLEASE NOTE:"), (18, 694, "1. All charges are per line, per crossing."),
+    (18, 705, "2. Base rates may increase annually (but not"),
+    (27, 716, "decrease) on September 1 each year by the CPI-U."),
+    (330, 627, "Minimum consideration for a 10-year electric easement is $1,350."),
+    (330, 638, "Minimum fee for damages on new easements is $200. Fees are $350 per"),
+    (330, 649, "event of application, renewal, or amendment. Assignment fees are $350"),
+    (330, 661, "per easement. See notes below."), (330, 672, "PLEASE NOTE:"),
+    (330, 684, "1. Damages apply to new easements only."),
+    (330, 695, "2. Damages will not be assessed for lines that are directionally drilled/"),
+    (339, 706, "bored under State riverbeds, creeks, etc."),
+]
+_pge = _bge.parse_words(_ge_words(_rge))
+_tge = _pge["pipelines"]["terms"]
+_cge = _pge["power_lines"]["capacities"]
+check(_pge["fiscal_year"] == 2026
+      and _tge["10"]["up_to_13"] == {"region": {"1": 19, "2": 35, "3": 28}, "damages": 25, "non_state_oil_gas": 174}
+      and _tge["10"]["over_13"]["region"] == {"1": 50, "2": 82, "3": 66}
+      and _tge["20"]["up_to_13"]["region"] == {"1": 26, "2": 47, "3": 37} and _tge["20"]["over_13"]["region"]["2"] == 111
+      and _cge["under_69kv"] == {"region": {"1": 21, "2": 35, "3": 28}, "damages": 14}
+      and _cge["over_138kv"] == {"region": {"1": 91, "2": 104, "3": 98}, "damages": 28}
+      and _pge["pipelines"]["minimum_consideration"] == {"10": 899, "20": 1798}
+      and _pge["power_lines"]["minimum_consideration"] == {"10": 1350}
+      and _pge["pipelines"]["assignment_fee"] == 350 == _pge["power_lines"]["fee_per_event"]
+      and _pge["power_lines"]["notes"][-1] == ("Damages will not be assessed for lines that are directionally "
+                                               "drilled/bored under State riverbeds, creeks, etc.")
+      and _bge.fiscal_year_span(2026) == ["2025-09-01", "2026-08-31"],
+      "  each figure is read by its row and column from the words' positions: both pipeline terms, both sizes, the four "
+      "power line capacities, the minimums, fees and notes, and the fiscal year September to August")
+
+
+def _refge(rows) -> str | None:
+    try:
+        _bge.parse_words(_ge_words(rows))
+    except ValueError as _e:
+        return str(_e)
+    return None
+
+
+_mge = _refge([r for r in _rge if r != (496, 566, "$42")])
+_xge = _refge(_rge + [(133, 532, "$36")])
+_yge = _refge(_rge + [(300, 380, "FY 2025")])
+_rodge = _refge([r if r[0] != 351 else (351, 469, "All rates based on price per rod (1 rod = 16 feet)") for r in _rge])
+check(_mge is not None and "not in every column" in _mge and _xge is not None and "two figures" in _xge
+      and _yge is not None and "fiscal year is printed 2 times" in _yge
+      and _rodge is not None and "16.5 feet" in _rodge,
+      f"  a missing figure, a second figure in a cell, a second fiscal year or a rod not of 16.5 ft writes nothing: "
+      f"{(_mge or '')[:70]}")
+check(set(_bge.REGION_2) <= set(_bge.ROSTER) and len(_bge.REGION_2) == 19 and "Liberty" in _bge.REGION_2
+      and "Pecos" not in _bge.REGION_2 and len(_bge.MAP_SHA256) == 64,
+      "  Region 2 is the nineteen counties read off the map, each on the roster, and the map is held to its sha256")
+_sge = {"meta": {"fiscal_year": 2026, "fiscal_year_runs": ["2025-09-01", "2026-08-31"]},
+        "county_region": {"Harris": "2", "Liberty": "2", "Pecos": "3", "Kendall": "3"}, **_pge}
+for _cnge in list(_bge.REGION_2):
+    _sge["county_region"].setdefault(_cnge, "2")
+_gle._load.cache_clear()
+_page = _gle.PATH
+with tempfile.TemporaryDirectory() as _tdge:
+    _gle.PATH = os.path.join(_tdge, "rates.json")
+    json.dump(_sge, open(_gle.PATH, "w", encoding="utf-8"))
+    _pcge = _gle.clause("Pecos") or ""
+    _hrge = _gle.clause("Harris County") or ""
+    _noge = (_gle.clause("Nowhere"), _gle.clause(None), _gle.clause(""))
+    _gle.PATH = _page
+    _gle.reload()
+check("in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application "
+      "prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod "
+      "for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 "
+      "inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a "
+      "10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod" in _pcge
+      and "in Region 2, the bays and the 19 coastal counties, Harris among them" in _hrge and "$35 a rod for a 10-year "
+      "term or $47 for 20 years, and over 13 inches $82 or $111" in _hrge
+      and "not what a private easement fetches" in _pcge and _noge == (None, None, None),
+      f"  the line gives the county's region and what the schedule charges there; silent without a county the store "
+      f"knows: {_pcge[:110]}")
+_sgge = json.load(open(os.path.join(_REPO, "data", "market", "glo_easement_rates.json"), encoding="utf-8"))
+_rgge = _sgge["county_region"]
+_lnge = _gle.clause("Reeves") or ""
+check(len(_rgge) == 254 and sorted(c for c, r in _rgge.items() if r == "2") == sorted(_bge.REGION_2)
+      and set(_rgge.values()) == {"2", "3"} and _sgge["meta"]["regions_map"]["sha256"] == _bge.MAP_SHA256
+      and _sgge["meta"]["fiscal_year_runs"] == _bge.fiscal_year_span(_sgge["meta"]["fiscal_year"])
+      and all(set(_sgge["pipelines"]["terms"][t][z]["region"]) == {"1", "2", "3"} for t in ("10", "20")
+              for z in ("up_to_13", "over_13"))
+      and f"${_sgge['pipelines']['terms']['10']['up_to_13']['region']['3']:,} a rod for a 10-year term" in _lnge,
+      f"  the store gives each of the 254 counties a region, Region 2 the map's nineteen, and the line at Reeves County "
+      f"reads its Region 3 rates: {_lnge[:90]}")
+import sitelines as _slge                                                  # noqa: E402
+import goldenparcels as _gpge                                              # noqa: E402
+_fyge = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+check("state_easement_rates" in _slge.LINES and "market/glo_easement_rates.json" in (_fyge.get("stores") or {})
+      and "state_easement_rates" in _gpge.KEYS,
+      "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+release_stores()
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

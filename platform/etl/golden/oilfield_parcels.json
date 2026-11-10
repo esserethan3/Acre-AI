@@ -1,11 +1,11 @@
 {
  "meta": {
-  "what": "the twenty-eight oilfield rows rendered at eight parcel records: five in the places the oilfield-water next-steps plan named for its spot check (step 8) — Reeves County inside the Northern Culberson-Reeves area, Ector County inside the Gardendale area, Pecos County under Middle Pecos GCD, McMullen County for the export fee, and Martin County at Stanton — and three controls its second round named (step 19): Kendall County in the Hill Country, where the oilfield rows should say absences; Yoakum County under Sandy Land UWCD, one of the districts whose rules require a permit for a frac-supply well; and Reagan County in the Midland Basin outside Martin County",
+  "what": "the twenty-nine oilfield rows rendered at eight parcel records: five in the places the oilfield-water next-steps plan named for its spot check (step 8) — Reeves County inside the Northern Culberson-Reeves area, Ector County inside the Gardendale area, Pecos County under Middle Pecos GCD, McMullen County for the export fee, and Martin County at Stanton — and three controls its second round named (step 19): Kendall County in the Hill Country, where the oilfield rows should say absences; Yoakum County under Sandy Land UWCD, one of the districts whose rules require a permit for a frac-supply well; and Reagan County in the Midland Basin outside Martin County",
   "how": "each row was read against its source records by hand on 2026-10-29 — API, UIC and permit numbers, distances and dates re-queried from the Railroad Commission's tables on the Texas Open Data Portal, TWDB's well-report service, TCEQ's pending-applications page and the applications' own packages, USGS ComCat, RRC's ring shapefiles closed by a separate reader, the districts' rulebooks and the USGS workbook; 'checked' lists those facts with the source each was checked against; the daily-injection row, added with TexNet's store, was checked the same day against TexNet's own export of the daily rows, recomputed apart from the summary TexNet's server returns; on 2026-10-30 (round-2 steps 16 and 18) the rows read only against the store before were read against their sources — the brackish band against TWDB's BRACS Access tables and its October 2026 GIS layers, oilfield demand against TWDB's pumpage report for every year, its 2024 water use survey and the 2027 State Water Plan workbook, oilfield water quality against TCEQ's contamination viewer and outfall layer and EPA ECHO's facility reports — Stanton's daily-injection row against TexNet's export under the Stanton exception, and the new permit clause against the Railroad Commission's UIC records on the Texas Open Data Portal; on 2026-10-30 (round-2 step 19) the three controls' rows were read the same way — every count and nearest record re-queried from the Railroad Commission's tables and GIS viewer, TWDB's well reports, BRACS tables and layers, pumpage report, water use survey, plan workbook and GMA reports, USGS ComCat and NPWGD, TCEQ's layers and pending page, EPA ECHO, TexNet's export, the District's register and the districts' rulebooks — and every distance measured apart from the services' own buffers; the five parcels' rows that the round's fixes changed were re-read against the same sources; 'silent_checked' says what each control's silent rows were checked against; on 2026-10-30 the frac jobs row joined the set with FracFocus's download of 2026-10-29: every count, volume and water-source share read from DisclosureList_1.csv and WaterSource_1.csv by a reader written apart from the builder, and each parcel's nearest and latest job, and the jobs whose copies disagree, against FracFocus's own well registry; on 2026-10-30 (round 4) the orphan wells row, added with RRC's orphan list, was read against the list itself by a separate sheet reader that never touches its name columns, with distances on the ellipsoid and the W-3 records and bottom spots queried apart on the Texas Open Data Portal, and the supply rows' SDR figures were recounted against TWDB's export of 2026-10-29 after the technical tables were rebuilt from it; on 2026-11-08 the usable-water rows were re-read when RRC's Full Wellbore file was first read: every count, median, range, letter span and field-rule count from the file's WBFRESH records by a reader written apart from the builder, each well placed from the RRC GIS viewer queried that day and measured by pyproj, the nearest well's record against its Form W-2 where RRC's completions query holds one, and the casing bound's well-by-well test from the casing store as checked on 2026-10-30; on 2026-11-08 the drilling permits row joined the set with RRC's Drilling Permit Master of 2026-11-07: every ring's permits, horizontal permits, spuds and recompletions, the open permits and the busiest year recounted from the file's records by a reader written apart from the builder, each permit placed from the RRC GIS viewer queried that day and measured by pyproj, and each parcel's nearest permit read against RRC's online Drilling Permit Query: its status number, approval date, wellbore profile and filing purpose; on 2026-11-08 the produced water row joined the set with RRC's W-10 and G-10 files of 2026-10-24: every ring's producing, oil and gas completions, water and its split, median, largest, share of the liquids and shut-in count recounted from the files' records by a reader written apart from the builder, with its own key map from the Full Wellbore file, each well placed from the RRC GIS viewer read that day and measured by pyproj; and at five parcels the nearest initial test or W-2 potential read against its Form W-2 on RRC's Completions query, at Orla a gas well's Form G-1; on 2026-11-08 the violations row joined the set with RRC's Oil/ICE violations file of 2026-11-07: every ring's violations, wells, recent count, groups, backchecks, major flags and state-program referrals recounted from the file's records by a reader written apart from the builder, each well placed from the RRC GIS viewer read that day and measured by pyproj, and each parcel's most recent violation within 2 mi read on RRC's Online Inspection Lookup",
   "records": "a parcel record here is a point with the county and groundwater district a parcel there carries: no owner, account or address",
   "stores": "each row lists the data files it read and their sha256 (first 16 hex); while they are unchanged the row must be this text exactly, and once a store is refreshed the row is re-checked by hand and this file regenerated",
-  "checked_on": "2026-10-29; extended 2026-10-30 (round 2, steps 16, 18 and 19; round 3, step 24); 2026-11-08 (the usable-water rows with RRC's Full Wellbore file, the drilling permits row with its Drilling Permit Master, the produced water row with its W-10 and G-10 files, the violations row with its Oil/ICE file); 2026-11-09 (the oil and gas wells and offset designs against RRC's raw files and Form W-2s, the H-8 losses against RRC's workbooks and the salinity trends against TWDB's tables and well reports, each by a reader written apart; the unit_water row against USGS Fact Sheet 2020-3037's tables and the Eagle Ford release's shapefile, the same way; the ul_water row against University Lands' Rate and Damage Schedule, read with pdftotext -layout, and its section layer, each distance by shapely and pyproj, apart from the builder and the reader; the ul_surface row against the same schedule's surface sections, read with pdftotext -layout line by line apart from the builder, its distances as the ul_water row's; the state_lease_bids row against the GLO's ten Tabulations of Bids, read with pdftotext -raw apart from the builder)",
-  "not_checked": "none of the twenty-eight rows, and since round 3's step 24 (2026-10-30) none of the figures within them: the RRC viewer's injection points within 2 mi were refreshed and re-read at all eight parcels (which found the count of points double-counting wells, now counted by API number); the usable-water bound's counts and percentiles were recomputed at all eight from RRC's casing table with each well at its own surface hole; and the SDR technical tables' depths to water and yields were recomputed from TWDB's export of 2026-10-28, which matches every figure for the reports the tables of 2026-09-16 hold and holds four newer reports (one at Stanton, three at Reagan) and one newer test (Stanton) that the row will take at the tables' next read. The BRACS Access database's release date is the one in its file name (01272025), as TWDB's database page says; the file, its zip member and the server all carry 2026-01-27",
+  "checked_on": "2026-10-29; extended 2026-10-30 (round 2, steps 16, 18 and 19; round 3, step 24); 2026-11-08 (the usable-water rows with RRC's Full Wellbore file, the drilling permits row with its Drilling Permit Master, the produced water row with its W-10 and G-10 files, the violations row with its Oil/ICE file); 2026-11-09 (the oil and gas wells and offset designs against RRC's raw files and Form W-2s, the H-8 losses against RRC's workbooks and the salinity trends against TWDB's tables and well reports, each by a reader written apart; the unit_water row against USGS Fact Sheet 2020-3037's tables and the Eagle Ford release's shapefile, the same way; the ul_water row against University Lands' Rate and Damage Schedule, read with pdftotext -layout, and its section layer, each distance by shapely and pyproj, apart from the builder and the reader; the ul_surface row against the same schedule's surface sections, read with pdftotext -layout line by line apart from the builder, its distances as the ul_water row's; the state_lease_bids row against the GLO's ten Tabulations of Bids, read with pdftotext -raw apart from the builder; the state_easement_rates row against the GLO's easement application, read with pdftotext -layout apart from the builder, and its regions map, fitted to the county outlines)",
+  "not_checked": "none of the twenty-nine rows, and since round 3's step 24 (2026-10-30) none of the figures within them: the RRC viewer's injection points within 2 mi were refreshed and re-read at all eight parcels (which found the count of points double-counting wells, now counted by API number); the usable-water bound's counts and percentiles were recomputed at all eight from RRC's casing table with each well at its own surface hole; and the SDR technical tables' depths to water and yields were recomputed from TWDB's export of 2026-10-28, which matches every figure for the reports the tables of 2026-09-16 hold and holds four newer reports (one at Stanton, three at Reagan) and one newer test (Stanton) that the row will take at the tables' next read. The BRACS Access database's release date is the one in its file name (01272025), as TWDB's database page says; the file, its zip member and the server all carry 2026-01-27",
   "silent": "a row listed under silent must render nothing at that parcel"
  },
  "parcels": {
@@ -45,7 +45,8 @@
     "unit_water": null,
     "ul_water": null,
     "ul_surface": null,
-    "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Reeves County 54 tracts drew bids, the high bid a median $4,076 an acre (over the 52 whose acres the tabulation prints), from $1,150 to $27,856; 9 of them under a river, a bay or a lake; 6 limited to depths below a well already drilled; the latest here, on October 20, 2026: 2 tracts, the high bid a median $3,854 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for"
+    "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Reeves County 54 tracts drew bids, the high bid a median $4,076 an acre (over the 52 whose acres the tabulation prints), from $1,150 to $27,856; 9 of them under a river, a bay or a lake; 6 limited to depths below a well already drilled; the latest here, on October 20, 2026: 2 tracts, the high bid a median $3,854 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for",
+    "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -169,6 +170,9 @@
     },
     "state_lease_bids": {
      "data/oil/glo_lease_bids.json": "13744e4c74d0602c"
+    },
+    "state_easement_rates": {
+     "data/market/glo_easement_rates.json": "91a55bd63d868ee2"
     }
    },
    "checked": {
@@ -489,6 +493,28 @@
       "text": "the latest here, on October 20, 2026: 2 tracts, the high bid a median $3,854 an acre",
       "source": "the ten Tabulations of Bids read with pdftotext -raw apart from the builder, each tract's block from its 'MGL # n' to the next, its county cell a line ending in a roster county and its acres, its high bid the largest sum in the block (indep_glo.py, 2026-11-10); it agrees with the store on 223 of the 224 tracts, the one other a county the column cut short ('Throckmorto'), which it does not read: two Reeves tracts on 2026-10-20 (280 acres, $728,000; 640 acres, $3,269,120)"
      }
+    ],
+    "state_easement_rates": [
+     {
+      "text": "across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties",
+      "source": "the Miscellaneous Easement Regions Map on the application's second page, read 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_regions_check.py, 99.7% of the outline on the map's drawn line): Reeves County lies outside the line around Region 2's nineteen coastal counties, in Region 3"
+     },
+     {
+      "text": "as its easement application prints it for fiscal year 2026 (September 2025 to August 2026)",
+      "source": "'FY 2026' printed once over the tables on the application's second page; the state's fiscal year runs September 1 to August 31"
+     },
+     {
+      "text": "an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: 10-Year Term 'Up to 13\" $19 $35 $28 $25 $174' and '>13\" $50 $82 $66 $33 $174'; 20-Year Term 'Up to 13\" $26 $47 $37 $25 $238' and '>13\" $69 $111 $90 $33 $238'; 'Minimum consideration for a 10-year pipeline contract is $899'"
+     },
+     {
+      "text": "a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: '<69 KV $21 $35 $28 $14', '69-137 KV $35 $49 $42 $21', '138 KV $63 $77 $70 $24', '>138 KV $91 $104 $98 $28'; 'Minimum consideration for a 10-year electric easement is $1,350.'"
+     },
+     {
+      "text": "A rod is 16.5 ft, the charges are per line, per crossing",
+      "source": "both tables: 'All rates based on price per rod (1 rod = 16.5 feet)'; the pipeline notes: 'All charges are per line, per crossing.'"
+     }
     ]
    },
    "always": {
@@ -544,7 +570,8 @@
     "unit_water": null,
     "ul_water": "University Lands' nearest section, Block 1, Section 38, in Andrews County, lies 9.5 mi from the centroid, one of 188 within 25 mi; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $0.55 a barrel for water produced from its land for oil or gas well development — drilling and completions, construction and road maintenance — about $4,267 an acre-foot, or $13.10 per 1,000 gallons; for water from an aquifer piped onto or off its land, a negotiated fee of at least $0.10, and for produced, blended or recycled water piped off it, at least $0.15 a barrel, on a pipeline term of 5 years at most; and for a disposal well on a University lease, a negotiated charge of at least $10,000 prepaid for a 5-year term plus $0.10 a barrel injected, or $1,000 a month if that is more — University Lands' charges for its own land: not a market price, not what water from this parcel would fetch, and not what any other owner charges",
     "ul_surface": "University Lands' nearest section, Block 1, Section 38, in Andrews County, lies 9.5 mi from the centroid; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard for caliche used on its land and $8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000 — University Lands' charges for its own land: not a market rate, not what an operator would pay for this parcel's surface, and not what any other owner charges or is paid",
-    "state_lease_bids": null
+    "state_lease_bids": null,
+    "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -664,6 +691,9 @@
     },
     "state_lease_bids": {
      "data/oil/glo_lease_bids.json": "13744e4c74d0602c"
+    },
+    "state_easement_rates": {
+     "data/market/glo_easement_rates.json": "91a55bd63d868ee2"
     }
    },
    "checked": {
@@ -980,6 +1010,28 @@
       "text": "on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000",
       "source": "University Lands' Rate and Damage Schedule, effective January 1, 2026, read with pdftotext -layout line by line and plain patterns apart from the builder, section I.B: 'Requires a five (5) year contract prior to construction', '1. Fresh water frac pit NEGOTIABLE $0.50/sq. ft. Min. $25,000.00', '2. Produced water frac pit NEGOTIABLE $0.60/sq. ft. Min. $50,000.00'"
      }
+    ],
+    "state_easement_rates": [
+     {
+      "text": "across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties",
+      "source": "the Miscellaneous Easement Regions Map on the application's second page, read 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_regions_check.py, 99.7% of the outline on the map's drawn line): Ector County lies outside the line around Region 2's nineteen coastal counties, in Region 3"
+     },
+     {
+      "text": "as its easement application prints it for fiscal year 2026 (September 2025 to August 2026)",
+      "source": "'FY 2026' printed once over the tables on the application's second page; the state's fiscal year runs September 1 to August 31"
+     },
+     {
+      "text": "an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: 10-Year Term 'Up to 13\" $19 $35 $28 $25 $174' and '>13\" $50 $82 $66 $33 $174'; 20-Year Term 'Up to 13\" $26 $47 $37 $25 $238' and '>13\" $69 $111 $90 $33 $238'; 'Minimum consideration for a 10-year pipeline contract is $899'"
+     },
+     {
+      "text": "a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: '<69 KV $21 $35 $28 $14', '69-137 KV $35 $49 $42 $21', '138 KV $63 $77 $70 $24', '>138 KV $91 $104 $98 $28'; 'Minimum consideration for a 10-year electric easement is $1,350.'"
+     },
+     {
+      "text": "A rod is 16.5 ft, the charges are per line, per crossing",
+      "source": "both tables: 'All rates based on price per rod (1 rod = 16.5 feet)'; the pipeline notes: 'All charges are per line, per crossing.'"
+     }
     ]
    },
    "always": {
@@ -1032,7 +1084,8 @@
     "unit_water": null,
     "ul_water": "University Lands' nearest section, Block 27, Section 34, in Pecos County, lies 2.3 mi from the centroid, one of 191 within 25 mi; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $0.55 a barrel for water produced from its land for oil or gas well development — drilling and completions, construction and road maintenance — about $4,267 an acre-foot, or $13.10 per 1,000 gallons; for water from an aquifer piped onto or off its land, a negotiated fee of at least $0.10, and for produced, blended or recycled water piped off it, at least $0.15 a barrel, on a pipeline term of 5 years at most; and for a disposal well on a University lease, a negotiated charge of at least $10,000 prepaid for a 5-year term plus $0.10 a barrel injected, or $1,000 a month if that is more — University Lands' charges for its own land: not a market price, not what water from this parcel would fetch, and not what any other owner charges",
     "ul_surface": "University Lands' nearest section, Block 27, Section 34, in Pecos County, lies 2.3 mi from the centroid; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard for caliche used on its land and $8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000 — University Lands' charges for its own land: not a market rate, not what an operator would pay for this parcel's surface, and not what any other owner charges or is paid",
-    "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Pecos County 5 tracts drew bids, the high bid a median $1,000 an acre, from $73 to $2,100; 1 limited to depths below a well already drilled; the latest here, on October 20, 2026: 2 tracts, the high bid a median $1,086 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for"
+    "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Pecos County 5 tracts drew bids, the high bid a median $1,000 an acre, from $73 to $2,100; 1 limited to depths below a well already drilled; the latest here, on October 20, 2026: 2 tracts, the high bid a median $1,086 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for",
+    "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1155,6 +1208,9 @@
     },
     "state_lease_bids": {
      "data/oil/glo_lease_bids.json": "13744e4c74d0602c"
+    },
+    "state_easement_rates": {
+     "data/market/glo_easement_rates.json": "91a55bd63d868ee2"
     }
    },
    "checked": {
@@ -1449,6 +1505,28 @@
       "text": "the latest here, on October 20, 2026: 2 tracts, the high bid a median $1,086 an acre",
       "source": "the ten Tabulations of Bids read with pdftotext -raw apart from the builder, each tract's block from its 'MGL # n' to the next, its county cell a line ending in a roster county and its acres, its high bid the largest sum in the block (indep_glo.py, 2026-11-10); it agrees with the store on 223 of the 224 tracts, the one other a county the column cut short ('Throckmorto'), which it does not read"
      }
+    ],
+    "state_easement_rates": [
+     {
+      "text": "across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties",
+      "source": "the Miscellaneous Easement Regions Map on the application's second page, read 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_regions_check.py, 99.7% of the outline on the map's drawn line): Pecos County lies outside the line around Region 2's nineteen coastal counties, in Region 3"
+     },
+     {
+      "text": "as its easement application prints it for fiscal year 2026 (September 2025 to August 2026)",
+      "source": "'FY 2026' printed once over the tables on the application's second page; the state's fiscal year runs September 1 to August 31"
+     },
+     {
+      "text": "an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: 10-Year Term 'Up to 13\" $19 $35 $28 $25 $174' and '>13\" $50 $82 $66 $33 $174'; 20-Year Term 'Up to 13\" $26 $47 $37 $25 $238' and '>13\" $69 $111 $90 $33 $238'; 'Minimum consideration for a 10-year pipeline contract is $899'"
+     },
+     {
+      "text": "a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: '<69 KV $21 $35 $28 $14', '69-137 KV $35 $49 $42 $21', '138 KV $63 $77 $70 $24', '>138 KV $91 $104 $98 $28'; 'Minimum consideration for a 10-year electric easement is $1,350.'"
+     },
+     {
+      "text": "A rod is 16.5 ft, the charges are per line, per crossing",
+      "source": "both tables: 'All rates based on price per rod (1 rod = 16.5 feet)'; the pipeline notes: 'All charges are per line, per crossing.'"
+     }
     ]
    },
    "always": {
@@ -1503,7 +1581,8 @@
     "unit_water": "USGS's estimate of what developing the rest of the assessment unit here would take — the Eagle Ford Marl Continuous Oil unit (USGS's 2019 water and proppant assessment, on its 2018 assessment of the unit's undiscovered oil and gas; Fact Sheet 2020-3037): 439 billion gallons of water for hydraulic fracturing, about 1.35 million acre-feet (the mean; a 95 percent chance of at least 336 billion and a 5 percent chance of at least 563 billion), 10.3 billion for drilling and cement, 274.6 million tons of proppant and 130 billion gallons of formation water brought up with the oil and gas — at a mean 12.6 million gallons of fracturing water a well, 1.25 lb of proppant to the gallon and 0.6 bbl of water for each bbl of oil over a well's life; for scale, 63.9 billion gallons of groundwater and 15.3 billion of surface water were withdrawn in the unit's map area in 2015, and 10.0 billion gallons a year came up there with oil and gas from every formation (2013-2017); 1,038 wells were drilled in the unit in 2017 — an estimate for developing all of the unit's undiscovered, technically recoverable oil and gas, at a rate and over years USGS does not forecast: not this parcel's water, nor a demand anyone has filed",
     "ul_water": null,
     "ul_surface": null,
-    "state_lease_bids": null
+    "state_lease_bids": null,
+    "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1619,6 +1698,9 @@
     },
     "state_lease_bids": {
      "data/oil/glo_lease_bids.json": "13744e4c74d0602c"
+    },
+    "state_easement_rates": {
+     "data/market/glo_easement_rates.json": "91a55bd63d868ee2"
     }
    },
    "checked": {
@@ -1915,6 +1997,28 @@
       "text": "1,038 wells were drilled in the unit in 2017",
       "source": "USGS Fact Sheet 2020-3037 (ver. 1.1, March 2022), table 3: Eagle Ford Marl Continuous Oil, 2017, 1,038 wells"
      }
+    ],
+    "state_easement_rates": [
+     {
+      "text": "across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties",
+      "source": "the Miscellaneous Easement Regions Map on the application's second page, read 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_regions_check.py, 99.7% of the outline on the map's drawn line): McMullen County lies outside the line around Region 2's nineteen coastal counties, in Region 3"
+     },
+     {
+      "text": "as its easement application prints it for fiscal year 2026 (September 2025 to August 2026)",
+      "source": "'FY 2026' printed once over the tables on the application's second page; the state's fiscal year runs September 1 to August 31"
+     },
+     {
+      "text": "an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: 10-Year Term 'Up to 13\" $19 $35 $28 $25 $174' and '>13\" $50 $82 $66 $33 $174'; 20-Year Term 'Up to 13\" $26 $47 $37 $25 $238' and '>13\" $69 $111 $90 $33 $238'; 'Minimum consideration for a 10-year pipeline contract is $899'"
+     },
+     {
+      "text": "a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: '<69 KV $21 $35 $28 $14', '69-137 KV $35 $49 $42 $21', '138 KV $63 $77 $70 $24', '>138 KV $91 $104 $98 $28'; 'Minimum consideration for a 10-year electric easement is $1,350.'"
+     },
+     {
+      "text": "A rod is 16.5 ft, the charges are per line, per crossing",
+      "source": "both tables: 'All rates based on price per rod (1 rod = 16.5 feet)'; the pipeline notes: 'All charges are per line, per crossing.'"
+     }
     ]
    },
    "always": {
@@ -1969,7 +2073,8 @@
     "unit_water": null,
     "ul_water": null,
     "ul_surface": null,
-    "state_lease_bids": null
+    "state_lease_bids": null,
+    "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2093,6 +2198,9 @@
     },
     "state_lease_bids": {
      "data/oil/glo_lease_bids.json": "13744e4c74d0602c"
+    },
+    "state_easement_rates": {
+     "data/market/glo_easement_rates.json": "91a55bd63d868ee2"
     }
    },
    "checked": {
@@ -2349,6 +2457,28 @@
       "text": "within 5 mi, 163 violations at 82 wells, 72 of them in the 5 years to the file's date; 5 found not corrected on a backcheck, 3 sent to the state's plugging or cleanup programs",
       "source": "RRC's Oil/ICE violations file of 2026-11-07 (VIOLATIONS.txt, 73,786,998 bytes, downloaded 2026-11-08 through the Data Sets page's public link), its records split by a reader written apart from the builder (each violation at its well by API number or, naming none, by its gas well ID through a key map built apart from the Full Wellbore file; its own rule groups), each well placed from layer 9 of the RRC GIS viewer read 2026-11-08, else the casing or wellbore store, and measured on the GRS80 ellipsoid by pyproj: within 5 mi, 163 violations at 82 wells, 72 found after 2021-11-07, 5 not corrected on a backcheck, 0 major, 3 sent to the state's plugging or cleanup programs"
      }
+    ],
+    "state_easement_rates": [
+     {
+      "text": "across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties",
+      "source": "the Miscellaneous Easement Regions Map on the application's second page, read 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_regions_check.py, 99.7% of the outline on the map's drawn line): Martin County lies outside the line around Region 2's nineteen coastal counties, in Region 3"
+     },
+     {
+      "text": "as its easement application prints it for fiscal year 2026 (September 2025 to August 2026)",
+      "source": "'FY 2026' printed once over the tables on the application's second page; the state's fiscal year runs September 1 to August 31"
+     },
+     {
+      "text": "an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: 10-Year Term 'Up to 13\" $19 $35 $28 $25 $174' and '>13\" $50 $82 $66 $33 $174'; 20-Year Term 'Up to 13\" $26 $47 $37 $25 $238' and '>13\" $69 $111 $90 $33 $238'; 'Minimum consideration for a 10-year pipeline contract is $899'"
+     },
+     {
+      "text": "a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: '<69 KV $21 $35 $28 $14', '69-137 KV $35 $49 $42 $21', '138 KV $63 $77 $70 $24', '>138 KV $91 $104 $98 $28'; 'Minimum consideration for a 10-year electric easement is $1,350.'"
+     },
+     {
+      "text": "A rod is 16.5 ft, the charges are per line, per crossing",
+      "source": "both tables: 'All rates based on price per rod (1 rod = 16.5 feet)'; the pipeline notes: 'All charges are per line, per crossing.'"
+     }
     ]
    },
    "always": {
@@ -2403,7 +2533,8 @@
     "unit_water": null,
     "ul_water": null,
     "ul_surface": null,
-    "state_lease_bids": null
+    "state_lease_bids": null,
+    "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2514,6 +2645,9 @@
     },
     "state_lease_bids": {
      "data/oil/glo_lease_bids.json": "13744e4c74d0602c"
+    },
+    "state_easement_rates": {
+     "data/market/glo_easement_rates.json": "91a55bd63d868ee2"
     }
    },
    "checked": {
@@ -2594,7 +2728,29 @@
     ],
     "drilling_permits": [],
     "produced_water_tests": [],
-    "oilfield_violations": []
+    "oilfield_violations": [],
+    "state_easement_rates": [
+     {
+      "text": "across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties",
+      "source": "the Miscellaneous Easement Regions Map on the application's second page, read 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_regions_check.py, 99.7% of the outline on the map's drawn line): Kendall County lies outside the line around Region 2's nineteen coastal counties, in Region 3"
+     },
+     {
+      "text": "as its easement application prints it for fiscal year 2026 (September 2025 to August 2026)",
+      "source": "'FY 2026' printed once over the tables on the application's second page; the state's fiscal year runs September 1 to August 31"
+     },
+     {
+      "text": "an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: 10-Year Term 'Up to 13\" $19 $35 $28 $25 $174' and '>13\" $50 $82 $66 $33 $174'; 20-Year Term 'Up to 13\" $26 $47 $37 $25 $238' and '>13\" $69 $111 $90 $33 $238'; 'Minimum consideration for a 10-year pipeline contract is $899'"
+     },
+     {
+      "text": "a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: '<69 KV $21 $35 $28 $14', '69-137 KV $35 $49 $42 $21', '138 KV $63 $77 $70 $24', '>138 KV $91 $104 $98 $28'; 'Minimum consideration for a 10-year electric easement is $1,350.'"
+     },
+     {
+      "text": "A rod is 16.5 ft, the charges are per line, per crossing",
+      "source": "both tables: 'All rates based on price per rod (1 rod = 16.5 feet)'; the pipeline notes: 'All charges are per line, per crossing.'"
+     }
+    ]
    },
    "always": {},
    "silent": [
@@ -2668,7 +2824,8 @@
     "unit_water": null,
     "ul_water": null,
     "ul_surface": null,
-    "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Yoakum County one tract drew a bid, on April 15, 2025: 160 acres, the high bid $2,604 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for"
+    "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Yoakum County one tract drew a bid, on April 15, 2025: 160 acres, the high bid $2,604 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for",
+    "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2785,6 +2942,9 @@
     },
     "state_lease_bids": {
      "data/oil/glo_lease_bids.json": "13744e4c74d0602c"
+    },
+    "state_easement_rates": {
+     "data/market/glo_easement_rates.json": "91a55bd63d868ee2"
     }
    },
    "checked": {
@@ -3055,6 +3215,28 @@
       "text": "in Yoakum County one tract drew a bid, on April 15, 2025: 160 acres, the high bid $2,604 an acre",
       "source": "the ten Tabulations of Bids read with pdftotext -raw apart from the builder, each tract's block from its 'MGL # n' to the next, its county cell a line ending in a roster county and its acres, its high bid the largest sum in the block (indep_glo.py, 2026-11-10); it agrees with the store on 223 of the 224 tracts, the one other a county the column cut short ('Throckmorto'), which it does not read: one Yoakum tract, 160 acres, $416,638.40"
      }
+    ],
+    "state_easement_rates": [
+     {
+      "text": "across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties",
+      "source": "the Miscellaneous Easement Regions Map on the application's second page, read 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_regions_check.py, 99.7% of the outline on the map's drawn line): Yoakum County lies outside the line around Region 2's nineteen coastal counties, in Region 3"
+     },
+     {
+      "text": "as its easement application prints it for fiscal year 2026 (September 2025 to August 2026)",
+      "source": "'FY 2026' printed once over the tables on the application's second page; the state's fiscal year runs September 1 to August 31"
+     },
+     {
+      "text": "an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: 10-Year Term 'Up to 13\" $19 $35 $28 $25 $174' and '>13\" $50 $82 $66 $33 $174'; 20-Year Term 'Up to 13\" $26 $47 $37 $25 $238' and '>13\" $69 $111 $90 $33 $238'; 'Minimum consideration for a 10-year pipeline contract is $899'"
+     },
+     {
+      "text": "a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: '<69 KV $21 $35 $28 $14', '69-137 KV $35 $49 $42 $21', '138 KV $63 $77 $70 $24', '>138 KV $91 $104 $98 $28'; 'Minimum consideration for a 10-year electric easement is $1,350.'"
+     },
+     {
+      "text": "A rod is 16.5 ft, the charges are per line, per crossing",
+      "source": "both tables: 'All rates based on price per rod (1 rod = 16.5 feet)'; the pipeline notes: 'All charges are per line, per crossing.'"
+     }
     ]
    },
    "always": {
@@ -3115,7 +3297,8 @@
     "unit_water": null,
     "ul_water": "The centroid lies in University Lands' Block 10, Section 2, in Reagan County, land of the Permanent University Fund, with 605 more of its sections within 25 mi; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $0.55 a barrel for water produced from its land for oil or gas well development — drilling and completions, construction and road maintenance — about $4,267 an acre-foot, or $13.10 per 1,000 gallons; for water from an aquifer piped onto or off its land, a negotiated fee of at least $0.10, and for produced, blended or recycled water piped off it, at least $0.15 a barrel, on a pipeline term of 5 years at most; and for a disposal well on a University lease, a negotiated charge of at least $10,000 prepaid for a 5-year term plus $0.10 a barrel injected, or $1,000 a month if that is more — University Lands' charges for its own land: not a market price, and not what any other owner charges",
     "ul_surface": "The centroid lies in University Lands' Block 10, Section 2, in Reagan County; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard for caliche used on its land and $8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000 — University Lands' charges for its own land: not a market rate, and not what any other owner charges or is paid",
-    "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Reagan County 2 tracts drew bids, the high bid a median $18,563 an acre, from $16,126 to $21,000; the latest here, on May 7, 2024: one tract, the high bid $21,000 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for"
+    "state_lease_bids": "The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Reagan County 2 tracts drew bids, the high bid a median $18,563 an acre, from $16,126 to $21,000; the latest here, on May 7, 2024: one tract, the high bid $21,000 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for",
+    "state_easement_rates": "The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -3243,6 +3426,9 @@
     },
     "state_lease_bids": {
      "data/oil/glo_lease_bids.json": "13744e4c74d0602c"
+    },
+    "state_easement_rates": {
+     "data/market/glo_easement_rates.json": "91a55bd63d868ee2"
     }
    },
    "checked": {
@@ -3596,6 +3782,28 @@
      {
       "text": "the latest here, on May 7, 2024: one tract, the high bid $21,000 an acre",
       "source": "the ten Tabulations of Bids read with pdftotext -raw apart from the builder, each tract's block from its 'MGL # n' to the next, its county cell a line ending in a roster county and its acres, its high bid the largest sum in the block (indep_glo.py, 2026-11-10); it agrees with the store on 223 of the 224 tracts, the one other a county the column cut short ('Throckmorto'), which it does not read"
+     }
+    ],
+    "state_easement_rates": [
+     {
+      "text": "across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties",
+      "source": "the Miscellaneous Easement Regions Map on the application's second page, read 2026-11-10 by fitting the state's county outlines to it (platform/qa/glo_regions_check.py, 99.7% of the outline on the map's drawn line): Reagan County lies outside the line around Region 2's nineteen coastal counties, in Region 3"
+     },
+     {
+      "text": "as its easement application prints it for fiscal year 2026 (September 2025 to August 2026)",
+      "source": "'FY 2026' printed once over the tables on the application's second page; the state's fiscal year runs September 1 to August 31"
+     },
+     {
+      "text": "an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: 10-Year Term 'Up to 13\" $19 $35 $28 $25 $174' and '>13\" $50 $82 $66 $33 $174'; 20-Year Term 'Up to 13\" $26 $47 $37 $25 $238' and '>13\" $69 $111 $90 $33 $238'; 'Minimum consideration for a 10-year pipeline contract is $899'"
+     },
+     {
+      "text": "a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350",
+      "source": "the GLO's easement application (FY 2026, its server dated 2026-08-12) read with pdftotext -layout one line at a time apart from the builder (indep_ease.py, 2026-11-10), Region 3 the third figure of each row: '<69 KV $21 $35 $28 $14', '69-137 KV $35 $49 $42 $21', '138 KV $63 $77 $70 $24', '>138 KV $91 $104 $98 $28'; 'Minimum consideration for a 10-year electric easement is $1,350.'"
+     },
+     {
+      "text": "A rod is 16.5 ft, the charges are per line, per crossing",
+      "source": "both tables: 'All rates based on price per rod (1 rod = 16.5 feet)'; the pipeline notes: 'All charges are per line, per crossing.'"
      }
     ]
    },

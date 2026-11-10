@@ -3839,6 +3839,16 @@ record cites by hash is on `main`.
   branch restarted from it. The push that merged it ran the full job on `main`, run 3337 (id 42776917323), which
   passed every suite and the type check over every module (07:40 to 07:59 UTC), its ETL suite in 8 minutes (07:41 to
   07:49 UTC).
+- *2026-11-10, #96:* the 30 modules the refresh jobs run under the type check (22 builders and 8 modules they import,
+  141 errors fixed with no store changed), the road pull's tolerance on every page (since 2026-08-27 every road past a
+  county box's first 2,000 segments had come back as a straight chord), and runner parity running once more a source
+  that did not answer: three commits, `7bd61eac` to `50d58a3b`. `checks.sh` passed in full on `50d58a3b` on its second
+  run, 130 minutes: the container restarted during the first, in runner parity, after five sources had passed, and the
+  second kept those and ran the other 12. Its smoke job, tests run 3338 (id 42799838415), passed every step from 10:31
+  to 10:37 UTC, the road block among them. #96 merged with a merge commit, `d28389d8`, at 10:37 UTC, and the session's
+  branch restarted from it. The push that merged it ran the full job on `main`, run 3339 (id 42800763371), which
+  passed every suite and the type check over every module (10:37 to 10:55 UTC), its ETL suite in 7 minutes (10:39 to
+  10:46 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -56,7 +56,14 @@ def build(log=print) -> dict:
     qp, wp = os.path.join(GWDB, "quality.parquet"), os.path.join(GWDB, "wells.parquet")
     if not (os.path.exists(qp) and os.path.exists(wp)):
         raise SystemExit(f"{GWDB}: the GWDB tables are not here (python3 platform/bulk/build_gwdb.py)")
-    q = pq.read_table(qp, columns=["well", "date", "code", "unit", "flag", "value", "sample_no"]).to_pylist()
+    # The four codes are kept as the table is read, before its rows become Python objects: 0.22 million of its 2.9
+    # million, which cut the build's peak memory from 2.1 GB to 0.7 GB, now that the weekly gwdb job runs it on GitHub's
+    # runner (2026-11-09). The filter lists every code the table holds that the loop's own test keeps (the code with its
+    # spaces trimmed), so the store is byte for byte the same.
+    held = pq.read_table(qp, columns=["code"]).column("code").unique().to_pylist()
+    keep = sorted(c for c in held if c is not None and str(c).strip() in CODES)
+    q = pq.read_table(qp, columns=["well", "date", "code", "unit", "flag", "value", "sample_no"],
+                      filters=[("code", "in", keep)]).to_pylist() if keep else []
     w = {r["well"]: r for r in pq.read_table(wp, columns=["well", "lat", "lon", "county", "aquifer", "well_depth_ft",
                                                           "well_type"]).to_pylist()}
     series = defaultdict(dict)                  # (well, param) -> {date: (sample_no, value, less_than)}

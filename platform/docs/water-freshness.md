@@ -210,7 +210,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-09 | 0 | — |
 | `oil/design_read.json` | DERIVED | — | not a source — rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed | — | 2026-11-09 | 0 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 40 | — |
-| `salinity_trends.json` | DERIVED | — | not a source — rebuild it whenever data/gwdb/ is refreshed; it reads nothing else and fetches nothing | — | 2026-11-09 | 0 | — |
+| `salinity_trends.json` | DERIVED | — | not a source — the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing | — | 2026-11-09 | 0 | — |
 | `source_checks.json` | DERIVED | — | not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly, and the rulebooks and the MAGs quarterly | — | — | — | — |
 
 ## Closed archives, and what would supersede them

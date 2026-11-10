@@ -10,7 +10,8 @@ lacks: git-ignored files (the GWDB parquet, the SDR occupied-cell index) and a s
 looks for a file, does not find it and carries on writes a store that reads as complete. So every refresh runs its
 builders under an audit hook (platform/refresh_audit/sitecustomize.py), and this records, per builder, each path under
 the repository it read, classed:
-  tracked    a file git tracks: the checkout's own;
+  tracked    a file git tracks and the checkout holds: the checkout's own (a file a sparse checkout leaves out is
+             not one: looked for, it is missing, as it is on the runner);
   made       a file the run itself wrote: a download, or a store an earlier builder made (with its sha256);
   untracked  present, untracked and never written in the run: on a runner, only a restored cache can be one (sha256);
   missing    looked for and neither found nor written in the run: on a runner it is not there either.
@@ -103,8 +104,12 @@ def _files(paths, root: str, digests: bool = True) -> list:
 
 
 def tracked_files(root: str = ROOT) -> set[str]:
-    out = subprocess.run(["git", "-C", root, "ls-files", "-z"], capture_output=True, text=True, check=True).stdout
-    return {p for p in out.split("\0") if p}
+    """The files git tracks that the checkout holds. A sparse checkout leaves folders out, the runner's among them, and
+    git still lists their files, tagged S (skip-worktree) by `ls-files -t`. Counted as tracked, the oil wells store's
+    wells.meta.json read as the runner's own though its checkout lacked data/oil, and only strace saw the miss
+    (2026-11-10); so those are not counted, and a builder that looks for one is missing it."""
+    out = subprocess.run(["git", "-C", root, "ls-files", "-z", "-t"], capture_output=True, text=True, check=True).stdout
+    return {e[2:] for e in out.split("\0") if e and not e.startswith("S ")}
 
 
 def read_log(log_path: str) -> list[dict]:
@@ -216,7 +221,7 @@ def _git_head(root: str) -> str | None:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("source")
     ap.add_argument("log")
     ap.add_argument("--stores", nargs="*", default=[])

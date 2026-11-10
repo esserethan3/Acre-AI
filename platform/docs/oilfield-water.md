@@ -3792,6 +3792,17 @@ record cites by hash is on `main`.
   once `checks.sh` had passed on it (13 minutes). The push that merged it ran the full job on `main`, run 3329 (id
   42707840853), which passed every suite and Pyright (22:00 to 22:17 UTC), its ETL suite in 7 minutes (22:02 to 22:09
   UTC).
+- *2026-11-09, #92:* USGS's water and proppant estimates by assessment unit (the `unit_water` row), the Haynesville
+  Formation's assessment units, the county coverage rows for #91's stores, and #91's record: one commit, `65341c0c`.
+  `checks.sh` ran twice before the push. The first, on `64866a25`, stopped in the ETL suite on three checks, and nothing
+  was pushed from it: two found the freshness page generated before the coverage matrix and the gap inventory were
+  rebuilt, and the third found the inventory rebuilt without `--carry-absent-from`, so that it listed the three
+  git-ignored overlays as declared but absent. The second passed in full in 24 minutes, runner parity for the one source
+  the change reached (climate) among it, and Pyright 1.1.408 gave 0 errors. Its smoke job, tests run 3330 (id
+  42718074277), passed every step from 23:09 to 23:13 UTC, the golden check and Pyright among them. #92 merged with a
+  merge commit, `e5d327f4`, at 23:14 UTC, and the session's branch restarted from it. The push that merged it ran the
+  full job on `main`, run 3331 (id 42718797831), which passed every suite and Pyright (23:14 to 23:32 UTC), its ETL suite
+  in 7 minutes (23:16 to 23:23 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5045,6 +5056,44 @@ each one's absent counties mean, and classes the Haynesville overlay as a water 
 **What it is not.** An estimate for a parcel, or a forecast: USGS's estimate for developing all of a unit's
 undiscovered, technically recoverable oil and gas, at a rate and over years it does not forecast. Not a demand anyone has
 filed, a permit or a water right. Flowback water is not assessed (USGS: too little monthly water data).
+
+## The runner's checkout, and two stores of one name (2026-11-10)
+
+Runner parity failed the sdr job on `56ef09eb` (exit 1 after 947 s), at the job's own freshness check: "4 of this
+source's stores are tracked for freshness; not refreshed: oil/wells.meta.json (MISSING)". Three things lay behind it.
+- **Two stores share a file name.** The SDR well points keep `data/wells/wells.meta.json`, and the oil wells store
+  `data/oil/wells.meta.json`. `refresh.sh` took a job's own freshness rows by file name alone, so the sdr job counted
+  the oil wells store as its own.
+- **The runner's checkout lacked it.** The workflow checks out only the folders a refresh reads. `data/oil`, added with
+  the oil package (#91, 2026-11-09), was not among them, and nor was `data/facilities`, which holds the NFIP policies
+  store. On GitHub's runner the freshness page gave the oil wells store, its design read and the NFIP policies as
+  MISSING: the earthquakes refresh of 2026-11-09 (`refresh/earthquakes`, `711f4c6b`) gives
+  `facilities/nfip_policies.json` so. In the sdr run the golden check also found the `oil_wells` and `offset_design` rows
+  stale at all eight parcels, their stores absent rather than changed.
+- **The inputs check did not see the absence.** It counted every file git lists as the checkout's own. A sparse
+  checkout's left-out files are still listed (tagged S, skip-worktree, by `git ls-files -t`), so the three read as
+  tracked. Only strace saw them missed, the "strace-only misses 3" on every source's parity line, which parity reports
+  but does not fail on.
+
+**The fixes.**
+- `refresh.sh` takes a row as the job's own when its store is a path the job writes or lies in a folder it writes. The
+  path is found as `water_freshness.py` finds it, now its `store_path()`.
+- The workflow's sparse checkout, and `runner_parity.py`'s copy of it, add `data/oil` (89 MB) and `data/facilities`
+  (53 MB).
+- `refresh_inputs.py` no longer counts a file the checkout leaves out as tracked. A builder that looks for one lacks it,
+  and the run fails as it does for any required input.
+
+**Tests.** Each fails on the code before the fix.
+- `driver_cases.sh` has an eleventh case: a store of the same file name in another folder, missing, leaves the job
+  passing on its own store.
+- The ETL suite holds `runner_parity.py`'s folders to the workflow's, and finds every store the freshness page dates
+  and every store a golden row traces inside them. It runs `refresh.sh`'s check on made-up pages: the two
+  `wells.meta.json` files, a store in a folder the job writes, and every declared store at the path `water_freshness.py`
+  gives it. It also runs the inputs check on a sparse checkout of a made-up repository.
+
+The sdr job runs quarterly, next on 2027-01-20, so no scheduled run had met the failure. The refresh pull requests opened
+since the NFIP policies store was declared give it as MISSING on their freshness page. The weekly merge rebuilds the
+page after its last merge, as it has since the first batch.
 
 ## Still to do
 

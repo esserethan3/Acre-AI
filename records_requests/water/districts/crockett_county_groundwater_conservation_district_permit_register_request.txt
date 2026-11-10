@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NEEDS_CONTACT_ROUTE — no website on record at TWDB; the contact is TCEQ's GCD contact list
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Crockett
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Crockett
 Website on record: (none on record)
 Locator finding: NO_WEBSITE (read 2026-09-22); pages read: none
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Rules of the Crockett County GCD, as amended February 6, 2017, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

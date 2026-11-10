@@ -4393,13 +4393,13 @@
    "name":"McMullen Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Atascosa",
      "Duval",
+     "La Salle",
      "Live Oak",
      "Webb"
     ],
     "counties":[
-     "Atascosa",
-     "La Salle",
      "McMullen"
     ],
     "district_number":"5796500",
@@ -4741,13 +4741,13 @@
    "name":"Mesquite Groundwater Conservation District",
    "overlay":{
     "boundary_slivers":[
+     "Briscoe",
      "Cottle",
      "Donley",
      "Motley",
      "Wheeler"
     ],
     "counties":[
-     "Briscoe",
      "Childress",
      "Collingsworth",
      "Hall"
@@ -5017,6 +5017,7 @@
     "boundary_slivers":[
      "Bell",
      "Brown",
+     "Eastland",
      "Hamilton",
      "Hill",
      "Hood",
@@ -5031,7 +5032,6 @@
      "Bosque",
      "Comanche",
      "Coryell",
-     "Eastland",
      "Erath"
     ],
     "district_number":"5855500",
@@ -5299,13 +5299,13 @@
      "Hunt",
      "Montague",
      "Rockwall",
+     "Tarrant",
      "Wise"
     ],
     "counties":[
      "Collin",
      "Cooke",
-     "Denton",
-     "Tarrant"
+     "Denton"
     ],
     "district_number":"6007500",
     "enabling_act":"SB 2497",
@@ -7777,10 +7777,10 @@
      "Edwards",
      "Kimble",
      "Menard",
+     "Schleicher",
      "Val Verde"
     ],
     "counties":[
-     "Schleicher",
      "Sutton"
     ],
     "district_number":"7634650",
@@ -8682,7 +8682,7 @@
  "meta":{
   "built":"2026-11-06",
   "conservation_districts":98,
-  "counties_note":"`overlay.counties` is gcd_counties.json's verdict for the district: the counties its own mapped boundary covers where the overlap reaches 0.5% of the district's area or 5 km2 (build_gcd_counties.py), the touches under that floor listed as boundary_slivers. It is a boundary fact, not a statement about where the district's rules apply.",
+  "counties_note":"`overlay.counties` is gcd_counties.json's verdict for the district: the counties its own mapped boundary covers where the overlap reaches 0.5% of the district's area, or 5 km2 where the district's enabling law or TCEQ's own county count leaves room for the county (build_gcd_counties.py), the touches under that floor and the edges set aside listed as boundary_slivers. It is a boundary fact, not a statement about where the district's rules apply.",
   "counties_recounted":"2026-11-10",
   "districts":101,
   "fetched":{

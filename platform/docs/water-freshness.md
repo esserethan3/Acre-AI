@@ -96,7 +96,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-06 | 4 | 7 |
 | `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-06 | 4 | 7 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-10-31 | 10 | 180 |
-| `gcd_counties.json` | FRESH | derived | derived | — | 2026-11-06 | 4 | 365 |
+| `gcd_counties.json` | FRESH | derived | derived | — | 2026-11-10 | 0 | 365 |
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-11-06 | 4 | 180 |
 | `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-11-02 | 8 | 30 |
 | `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-11-02 | 8 | 30 |

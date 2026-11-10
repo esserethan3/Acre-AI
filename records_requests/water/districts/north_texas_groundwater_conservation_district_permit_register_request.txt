@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 5 pages
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Collin, Cooke, Denton, Tarrant
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Collin, Cooke, Denton
 Website on record: http://northtexasgcd.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: http://northtexasgcd.org/, http://www.northtexasgcd.org/mailing-list-signup.html, http://www.northtexasgcd.org/well-monitoring-program.html, http://www.northtexasgcd.org/well-registration.html
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Rules of the North Texas GCD, as amended on July 14, 2026, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

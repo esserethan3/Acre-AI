@@ -31,6 +31,17 @@ overlap slightly along a shared edge, so a county is only counted where the
 overlap is at least MIN_SHARE of the district's area or MIN_KM2 in absolute
 terms — and every rejected sliver is counted so the threshold's cost is visible
 rather than assumed.
+
+THE LAW AND THE PUBLISHER, TOGETHER, SETTLE AN EDGE (2026-11-10). The MIN_KM2
+leg keeps a large district's real reach of a few km2 into a county, and it also
+keeps an edge digitised twice; size cannot tell the two apart. Two statements
+can. Where the district's enabling law (its chapter of the Special District
+Local Laws Code, district_enabling_laws.json) names the counties it was created
+in and not this one, AND the publisher's own count says fewer counties than the
+intersect finds, a county admitted by that leg alone is set aside, smallest
+first, until the count is met. Neither alone is enough: a chapter names a
+district's first counties and annexations follow, and CNTIESNUM understates
+real multi-county districts. A county the share leg admits is never touched.
 """
 from __future__ import annotations
 import argparse, datetime as dt, json, os, re
@@ -39,8 +50,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 GCD = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 OUT = os.path.join(ROOT, "data", "water", "gcd_counties.json")
-VERSION = "gcd-counties-2"
+VERSION = "gcd-counties-3"
 PLAN_EXTENT = os.path.join(ROOT, "data", "water", "gcd_plan_extent.yaml")
+ENABLING = os.path.join(ROOT, "data", "water", "district_enabling_laws.json")
+DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 
 MIN_SHARE = 0.005      # 0.5% of the district's own area
 MIN_KM2 = 5.0          # ...or five square kilometres, whichever admits it
@@ -63,7 +76,37 @@ def norm(s: str) -> str:
     return re.sub(r"[^A-Z0-9]+", " ", s).strip()
 
 
-def build(out: str = OUT) -> dict:
+def law_counties(path: str = ENABLING, directory: str = DIRECTORY) -> dict[str, list[str]]:
+    """{a district's key here: every county its enabling law's territory sections name}, for the chapters that name
+    them (build_district_enabling_laws.py); {} where the store is not held. A chapter is keyed by its authority's name
+    on the boundary layer, the link the district directory holds (the chapter's authority is a directory name, the
+    directory's overlay.legal_name the layer's DISTNAME), and by its own title where it has no authority. Five
+    chapters' titles are not their district's name on the layer: the code's "Calhoun County Groundwater Conservation
+    District" is the layer's "CALHOUN GROUNDWATER CONSERVATION DISTRICT", and "and" is "&" in two."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    legal: dict[str, str] = {}
+    if os.path.exists(directory):
+        with open(directory, encoding="utf-8") as fh:
+            for d in json.load(fh).get("districts") or []:
+                ln = (d.get("overlay") or {}).get("legal_name")
+                if ln:
+                    legal[d["name"]] = ln
+    out: dict[str, list[str]] = {}
+    for c in (doc.get("chapters") or {}).values():
+        named: list[str] = []
+        for t in c.get("territory") or []:
+            for n in t.get("counties") or []:
+                if n not in named:
+                    named.append(n)
+        if named:
+            out[norm(legal.get(c.get("authority") or "") or c["title"])] = named
+    return out
+
+
+def build(out: str = OUT, enabling: str = ENABLING) -> dict:
     from shapely.geometry import shape
     from shapely.ops import unary_union
     from shapely.prepared import prep
@@ -86,6 +129,8 @@ def build(out: str = OUT) -> dict:
     KM2_PER_DEG2 = 111.32 * 111.32 * 0.84
 
     districts, disagree, slivers = {}, [], 0
+    law = law_counties(enabling)
+    set_aside_total = 0
     by_norm = {}
     for f in gfs:
         p = f["properties"]
@@ -118,6 +163,24 @@ def build(out: str = OUT) -> dict:
                 slivers += 1
         hits.sort(key=lambda h: -h["share_of_district"])
         published = p.get("CNTIESNUM")
+        # THE LAW AND THE PUBLISHER, TOGETHER, AGAINST AN EDGE (2026-11-10). The 5 km2 leg keeps a large district's real
+        # reach of a few km2 into a county, and it also keeps an edge digitised twice. Where the district's enabling law
+        # names the counties it was created in and not this one, AND the publisher's own count says fewer counties than
+        # the intersect finds, a county admitted by that leg alone (under MIN_SHARE of the district) is set aside,
+        # smallest first, until the count is met. Two independent statements against one edge; either alone is not
+        # enough (a law names a district's first counties and annexations follow; CNTIESNUM understates real
+        # multi-county districts), and a county the share leg admits is never touched.
+        named = law.get(key)
+        set_aside = []
+        if named is not None and published is not None:
+            for h in sorted((h for h in hits if h["share_of_district"] < MIN_SHARE and h["county"] not in named),
+                            key=lambda h: h["km2"]):
+                if len(hits) <= int(published):
+                    break
+                hits.remove(h)
+                set_aside.append(h)
+                rejected.append(h["county"])
+        set_aside_total += len(set_aside)
         # A district's names on the file the layer replaced (build_gcd_overlay.py): FORMER_NAMES are the same
         # district written another way; SUCCEEDS is the district an enabling act replaced, over the territory the
         # successor's boundary now draws. A condition adopted under either name finds this record by it, and says how.
@@ -138,6 +201,8 @@ def build(out: str = OUT) -> dict:
             "slivers_rejected": rejected or None,
             "polygons": len(parts),
         }
+        if set_aside:
+            rec["set_aside_by_enabling_law"] = set_aside
         if earlier:
             rec["earlier_names"] = earlier
         districts[key] = rec
@@ -172,6 +237,14 @@ def build(out: str = OUT) -> dict:
             f"where the overlap reaches {MIN_SHARE:.1%} of the district's area or {MIN_KM2:g} km2. "
             f"{slivers} county touches were rejected on that floor and each is named on its district."),
         "min_share": MIN_SHARE, "min_km2": MIN_KM2,
+        "the_enabling_law_settles_an_edge": (
+            f"A county the {MIN_KM2:g} km2 leg alone admits (under {MIN_SHARE:.1%} of the district) is set aside where "
+            "the district's enabling law (district_enabling_laws.json, the Special District Local Laws Code) names the "
+            "counties it was created in and not this one AND the publisher's own count says fewer counties than found, "
+            f"smallest first until the count is met: {set_aside_total} set aside, each listed on its district under "
+            "set_aside_by_enabling_law and among its slivers. Neither statement alone is enough: a chapter names a "
+            "district's first counties and annexations follow, and the count understates real multi-county districts."),
+        "enabling_laws_read": len(law),
         "do_not_tune_the_threshold_to_close_the_disagreements": (
             "The 22 disagreements on TWDB's 2019 file were examined and they have TWO causes that no area threshold can separate. "
             "Some extra counties are digitising artifacts along a shared edge -- Hudspeth 0.21%, Atascosa 0.13%, "
@@ -183,7 +256,8 @@ def build(out: str = OUT) -> dict:
             "are the same SIZE, so size cannot tell them apart, and moving MIN_SHARE trades one error for the "
             "other. CNTIESNUM is therefore not a reliable statement of extent either -- which is exactly why the "
             "resolution uses only the districts where the two INDEPENDENT sources agree. Settling the rest needs "
-            "each district's own enabling act or management plan, which is document work, not a parameter."),
+            "each district's own enabling act or management plan, which is document work, not a parameter; the "
+            "enabling acts are now read (the_enabling_law_settles_an_edge)."),
         "boundary_types": {},
     }
     for d in districts.values():

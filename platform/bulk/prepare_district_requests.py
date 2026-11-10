@@ -252,7 +252,8 @@ def letter(name: str, rec: dict, d: dict, held: dict, ready: tuple[str, str], te
     lines = ["", "--- PREPARED FOR THIS DISTRICT (not part of the letter) ---",
              f"Readiness: {ready[0]} — {ready[1]}",
              f"Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at "
-             f"least 0.5% of the District's area or 5 km2; not the District's own statement): "
+             f"least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for "
+             f"the county; not the District's own statement): "
              f"{', '.join(counties) or '(none mapped)'}",
              f"Website on record: {site}",
              f"Locator finding: {rec['finding']} (read {rec.get('read_on')}); pages read: {', '.join(pages) if pages else 'none'}"]

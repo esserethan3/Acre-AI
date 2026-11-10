@@ -26157,7 +26157,13 @@ _left = [r for r in _dfc["records"] if r.get("counties_unresolved_because")]
 check(not _left, f"  no adopted condition is left naming a district and no county ({len(_left)})")
 _fromplan = [r for r in _dfc["records"]
              if "management plan" in str(r.get("how_the_counties_were_resolved", ""))]
-check(len(_fromplan) == 15, f"  15 conditions resolved from a district's own plan ({len(_fromplan)})")
+# 14 since 2026-11-10 (15 before): McMullen's two edges are set aside by its enabling law and TCEQ's count, so its boundary
+# and the publisher's count agree on its county and its condition no longer needs the district's plan.
+check(len(_fromplan) == 14, f"  14 conditions resolved from a district's own plan ({len(_fromplan)})")
+_mcm = [r for r in _dfc["records"] if str(r.get("how_the_counties_were_resolved", "")).upper().startswith("MCMULLEN ")]
+check(_mcm and all("own published boundary" in r["how_the_counties_were_resolved"] for r in _mcm)
+      and not any(r in _fromplan for r in _mcm),
+      "  McMullen's condition takes its county from its own boundary, the publisher's count agreeing, not from its plan")
 check(all(r.get("what_the_other_two_sources_said") for r in _fromplan),
       "  each of them keeps what the polygon and the publisher's count had said")
 check(all(not r.get("counties") for r in _fromplan),
@@ -34282,6 +34288,68 @@ check("ch. 8883" in _cs_el and "Railroad Commission on an injection well applica
       f"  the groundwater line names the district's chapter and its limits with their sections (Santa Rita: the Railroad "
       f"Commission, no water supply; Jeff Davis: no tax, $1 an acre-foot and 17¢ per 1,000 gallons), says nothing for a "
       f"district with no chapter, and the linter finds nothing in any clause: {_hits_el[:1]}")
+release_stores()
+# ---------------------------------------------------------------- the enabling law against an edge (2026-11-10)
+print("\ndistrict counties: a county the 5 km2 leg alone admits is set aside where the enabling law and the publisher's count both say no")
+import build_gcd_counties as _gc242                                         # noqa: E402
+
+# Three one-degree counties and a district that covers A and reaches 0.0005 degrees into B: about 5.2 km2, 0.05% of the
+# district, so the 5 km2 leg alone admits B.
+_sq242 = lambda x0, y0, x1, y1: {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}
+
+
+def _run242(published, named) -> dict:
+    with tempfile.TemporaryDirectory() as _t:
+        _c, _g, _e, _o = (os.path.join(_t, f) for f in ("c.json", "g.json", "e.json", "o.json"))
+        json.dump({"features": [{"properties": {"name": "Alpha"}, "geometry": _sq242(0, 0, 1, 1)},
+                                {"properties": {"name": "Beta"}, "geometry": _sq242(1, 0, 2, 1)},
+                                {"properties": {"name": "Gamma"}, "geometry": _sq242(0, 1, 1, 2)}]}, open(_c, "w"))
+        json.dump({"features": [{"properties": {"DISTNAME": "Test GCD", "CNTIESNUM": published, "BNDTYPE": "Coextensive"},
+                                 "geometry": _sq242(0, 0, 1.0005, 0.9999)}]}, open(_g, "w"))
+        json.dump({"chapters": {} if named is None else {"9999": {"title": "TEST GROUNDWATER CONSERVATION DISTRICT",
+                                                                  "territory": [{"counties": named}]}}}, open(_e, "w"))
+        _old = (_gc242.COUNTIES, _gc242.GCD)
+        _gc242.COUNTIES, _gc242.GCD = _c, _g
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                _gc242.build(_o, _e)
+        finally:
+            _gc242.COUNTIES, _gc242.GCD = _old
+        return json.load(open(_o))["districts"]["TEST GCD"]
+
+
+_a242 = _run242(1, ["Alpha"])          # the law names Alpha alone and the count says 1: Beta set aside
+_b242 = _run242(1, ["Alpha", "Beta"])  # the law names Beta: kept
+_c242 = _run242(2, ["Alpha"])          # the count leaves room: kept
+_d242 = _run242(1, None)               # no chapter names counties: kept
+check(_a242["counties"] == ["Alpha"] and [h["county"] for h in _a242["set_aside_by_enabling_law"]] == ["Beta"]
+      and "Beta" in _a242["slivers_rejected"] and _a242["agrees_with_twdb"]
+      and all(r["counties"] == ["Alpha", "Beta"] and "set_aside_by_enabling_law" not in r for r in (_b242, _c242, _d242)),
+      "  a county the 5 km2 leg alone admits is set aside only where the district's chapter names its counties without "
+      "it AND the publisher's count says fewer; the law naming it, a count with room, or no chapter keeps it")
+
+# On the state: the six edges set aside, High Plains No. 1's 107 km2 of Potter County kept (the count supports it), the
+# Edwards Aquifer Authority's three kept (its act is not in the code), and no county the share leg admits touched.
+_v242 = json.load(open(os.path.join(_REPO, "data", "water", "gcd_counties.json"), encoding="utf-8"))
+_sa242 = {(k, h["county"]) for k, d in _v242["districts"].items() for h in (d.get("set_aside_by_enabling_law") or [])}
+_by242 = _v242["districts"]
+check(_sa242 == {("MCMULLEN GCD", "Atascosa"), ("MCMULLEN GCD", "La Salle"), ("MESQUITE GCD", "Briscoe"),
+                 ("MIDDLE TRINITY GCD", "Eastland"), ("NORTH TEXAS GCD", "Tarrant"), ("SUTTON COUNTY UWCD", "Schleicher")}
+      and all(h["share_of_district"] < _gc242.MIN_SHARE for d in _by242.values() for h in (d.get("set_aside_by_enabling_law") or []))
+      and "Potter" in _by242["HIGH PLAINS UWCD NO 1"]["counties"]
+      and {"Atascosa", "Frio", "Zavala"} <= set(_by242["EDWARDS AQUIFER AUTHORITY"]["counties"])
+      and _by242["MCMULLEN GCD"]["counties"] == ["McMullen"] and _v242["meta"]["enabling_laws_read"] >= 60,
+      f"  {len(_sa242)} edge counties set aside on the state's districts (McMullen's Atascosa and La Salle, Mesquite's "
+      f"Briscoe, Middle Trinity's Eastland, North Texas's Tarrant, Sutton's Schleicher), each under 0.5% of its "
+      f"district; High Plains No. 1 keeps Potter and the Edwards Aquifer Authority its three")
+
+# A chapter is matched to its district by the district's name on the boundary layer, through the directory: Calhoun
+# County GCD's chapter reaches the layer's CALHOUN GROUNDWATER CONSERVATION DISTRICT, which its own title would not.
+_lc242 = _gc242.law_counties()
+check(_lc242.get("CALHOUN GCD") == ["Calhoun"] and "CALHOUN COUNTY GCD" not in _lc242
+      and _lc242.get("SANTA RITA UWCD") == ["Reagan"] and len(_lc242) == _v242["meta"]["enabling_laws_read"],
+      f"  {len(_lc242)} chapters' counties keyed by their district's name on the boundary layer, Calhoun County GCD's "
+      f"by the layer's CALHOUN GROUNDWATER CONSERVATION DISTRICT")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

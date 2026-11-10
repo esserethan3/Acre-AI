@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Dawson
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Dawson
 Website on record: https://www.mesauwcd.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.mesauwcd.org/, https://www.mesauwcd.org/transport-permits, https://www.mesauwcd.org/water-well-permits, https://www.mesauwcd.org/resources-links
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Rules of Mesa UWCD, effective December 17, 2014, amended and republished November 29, 2023, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

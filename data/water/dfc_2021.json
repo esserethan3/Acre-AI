@@ -226,8 +226,8 @@
   "district_resolution": {
    "crosswalk": "data/water/gcd_counties.json (build_gcd_counties.py)",
    "plan_extent": "data/water/gcd_plan_extent.yaml (quotes from each district's own approved plan)",
-   "resolved": 38,
-   "resolved_from_the_districts_own_plan": 15,
+   "resolved": 39,
+   "resolved_from_the_districts_own_plan": 14,
    "left_unresolved": 0,
    "rule": "a district-only condition takes the crosswalk's counties where our intersect and TWDB's own county count for that district agree. Where they disagree, it takes the counties the DISTRICT'S OWN TWDB-approved management plan names, quoted; that statement is neither of the two sources in conflict, so it settles them instead of picking a winner, and what each of them said is kept beside it. Where no plan settles it the condition stays unresolved and names its district: attaching an adopted regulatory condition to a county on a basis the publisher contradicts is worse than leaving it unattached.",
    "settled_by_the_districts_own_plan": {
@@ -255,14 +255,6 @@
      ],
      "quote": "The District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.",
      "plan_url": "https://www.twdb.texas.gov/groundwater/docs/GCD/metgcd/metgcd_mgmt_plan2019.pdf",
-     "quote_checked": false
-    },
-    "McMullen Groundwater Conservation District": {
-     "counties": [
-      "McMullen"
-     ],
-     "quote": "McMullen Groundwater Conservation District (MGCD) has the same aerial extent as that of McMullen County.",
-     "plan_url": "https://www.twdb.texas.gov/groundwater/docs/GCD/mcmgcd/mcmgcd_mgmt_plan2024.pdf",
      "quote_checked": false
     },
     "Brush Country Groundwater Conservation District": {
@@ -7801,16 +7793,7 @@
    "county_keys_from_district": [
     "mcmullen"
    ],
-   "how_the_counties_were_resolved": "quoted from McMullen Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cMcMullen Groundwater Conservation District (MGCD) has the same aerial extent as that of McMullen County.\u201d",
-   "what_the_other_two_sources_said": {
-    "our_intersect": [
-     "McMullen",
-     "Atascosa",
-     "La Salle"
-    ],
-    "twdb_county_count": 1
-   },
-   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
+   "how_the_counties_were_resolved": "MCMULLEN GROUNDWATER CONSERVATION DISTRICT's own published boundary intersected with county boundaries; the publisher's own count for it (1) agrees"
   },
   {
    "gma": 16,

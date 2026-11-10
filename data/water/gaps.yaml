@@ -361,12 +361,12 @@ datasets:
   gauges_trend_detectable:       {state: MEASURE, why: "15 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 239 as a gap would recast a null result as missing data"}
   soil_units_with_water_table:   {state: MEASURE, why: "214 counties hold a map unit with a seasonal water table inside the described profile; in the others SSURGO records none, which is a soil fact"}
   soil_units_water_table_60cm:   {state: MEASURE, why: "184 counties hold one within 60 cm of the surface"}
-  district_fee_finding:          {state: MEASURE, why: "144 counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
+  district_fee_finding:          {state: MEASURE, why: "143 counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
 
   district_frac_water_answered:
     state: MEASURE
     why: >
-      17 of the 49 districts read for oilfield water answer frac water in their own words, reaching 36 counties: Reeves
+      17 of the 49 districts read for oilfield water answer frac water in their own words, reaching 35 counties: Reeves
       County puts fracturing inside the rig-supply exemption (Rule 15.A.2.b); Starr (Rule 3.2(E)(4)), Goliad County
       (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
       (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
@@ -389,7 +389,7 @@ datasets:
     gap: parsing
     why: >
       49 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 112 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
+      reaching 110 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
       County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen,
       McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr;
       ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
@@ -1438,14 +1438,14 @@ datasets:
       THIS IS THE OTHER BRANCH, NOT A SHORTFALL, and the earlier entry read it as one. The column is
       defined as "of those, whose stated rate is on EXPORTED water INSTEAD", and the two sets are disjoint:
       of the counties whose district's rules were read, 6 are reached by a district charging on production
-      or withdrawal and 7 by a district charging on export or transport, and the intersection is EMPTY. At
+      or withdrawal and 5 by a district charging on export or transport, and the intersection is EMPTY. At
       district level that is 10 charging on production, 5 on export, 4 where both kinds of language appear,
       and 52 with no figure to charge on at all. A district charging on export instead of production has
       not failed to publish something — it has made a different choice, and one that matters more to a
       project intending to move water off the land than a production rate would.
     note: >
-      Counting 7 as a deficiency against 254 would imply the districts of 247 counties are withholding an
-      export rate. The right reading is that 7 counties sit under a district whose fee attaches to taking
+      Counting 5 as a deficiency against 254 would imply the districts of 249 counties are withholding an
+      export rate. The right reading is that 5 counties sit under a district whose fee attaches to taking
       water OUT.
 
   # ---- the fee is in the schedule, not the rulebook ------------------------
@@ -1456,7 +1456,7 @@ datasets:
       40 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
       site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by
       read_district_fee_docs.py — 41 documents across 25 districts. Counting 40 as a deficiency against 254
-      would imply the other 214 counties are missing something: 75 of them have no groundwater district at
+      would imply the other 214 counties are missing something: 77 of them have no groundwater district at
       all and therefore no district fee, and the rest sit under a district that publishes no such document,
       which is the district's choice and not a gap in this work. Records requests are prepared for those 42
       districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.

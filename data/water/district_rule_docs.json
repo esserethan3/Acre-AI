@@ -3587,8 +3587,6 @@
   "McMullen Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8",
    "counties":[
-    "Atascosa",
-    "La Salle",
     "McMullen"
    ],
    "documents":[
@@ -3783,7 +3781,6 @@
   "Mesquite Groundwater Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9",
    "counties":[
-    "Briscoe",
     "Childress",
     "Collingsworth",
     "Hall"
@@ -3983,7 +3980,6 @@
     "Bosque",
     "Comanche",
     "Coryell",
-    "Eastland",
     "Erath"
    ],
    "documents":[
@@ -4333,8 +4329,7 @@
    "counties":[
     "Collin",
     "Cooke",
-    "Denton",
-    "Tarrant"
+    "Denton"
    ],
    "documents":[
     {
@@ -6120,7 +6115,6 @@
   "Sutton County Underground Water Conservation District":{
    "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14",
    "counties":[
-    "Schleicher",
     "Sutton"
    ],
    "documents":[

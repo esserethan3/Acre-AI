@@ -42,9 +42,10 @@ OUT = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OVERLAY = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 GCD_COUNTIES = os.path.join(ROOT, "data", "water", "gcd_counties.json")
 COUNTIES_NOTE = ("`overlay.counties` is gcd_counties.json's verdict for the district: the counties its own mapped "
-                 "boundary covers where the overlap reaches 0.5% of the district's area or 5 km2 "
-                 "(build_gcd_counties.py), the touches under that floor listed as boundary_slivers. It is a boundary "
-                 "fact, not a statement about where the district's rules apply.")
+                 "boundary covers where the overlap reaches 0.5% of the district's area, or 5 km2 where the district's "
+                 "enabling law or TCEQ's own county count leaves room for the county (build_gcd_counties.py), the "
+                 "touches under that floor and the edges set aside listed as boundary_slivers. It is a boundary fact, "
+                 "not a statement about where the district's rules apply.")
 BASE = "https://www.twdb.texas.gov"
 PAGES = {"A-G": "/groundwater/conservation_districts/gcdinfo1.asp",
          "H-N": "/groundwater/conservation_districts/gcdinfo2.asp",

@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Terrell
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Terrell
 Website on record: http://www.co.terrell.tx.us/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.co.terrell.tx.us/, https://www.co.terrell.tx.us/page/terrell.Treasurer.Reports, https://www.co.terrell.tx.us/page/terrell.County.Library
 Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Terrell County GCD Rules, adopted October 29, 2014, as amended September 3, 2025, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)

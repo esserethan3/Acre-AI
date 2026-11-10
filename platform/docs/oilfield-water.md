@@ -3942,6 +3942,12 @@ record cites by hash is on `main`.
   merged with a merge commit, `1553f3db`, at 17:43 UTC, and the session's branch restarted from it. The push that
   merged it ran the full job on `main`, run 3356 (id 42867742415), which passed every suite and the type check over
   every module (17:43 to 18:01 UTC), its ETL suite in 7 minutes (17:44 to 17:52 UTC).
+- *2026-11-10, #105:* the check-in of 11-10, Tuesday's seven refresh merges, `f84dc0c3` to `2d3aae76`, then #103's CI
+  record and the check-in itself, `36d8ec5e` and `103899f3`. `checks.sh` passed in full on `103899f3`, 16 minutes,
+  runner parity with nothing to run. Its smoke job, tests run 3357 (id 42879723563), passed every step from 18:53 to
+  18:59 UTC. #105 merged with a merge commit, `5ef04c8e`, at 18:59 UTC, and the session's branch restarted from it.
+  The push that merged it ran the full job on `main`, run 3358 (id 42880704891), which passed every suite and the type
+  check over every module (18:59 to 19:20 UTC), its ETL suite in 9 minutes (19:01 to 19:09 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

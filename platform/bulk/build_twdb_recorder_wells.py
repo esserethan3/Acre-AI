@@ -77,7 +77,7 @@ def _get(url: str, tries: int = 4, timeout: int = 300) -> bytes:
                 return r.read()
         except Exception as e:                            # noqa: BLE001
             if getattr(e, "code", None) in (403, 407):     # a refusal is never retried (round 6's network rule)
-                raise RuntimeError(f"{url}: refused ({e.code}), not retried") from e
+                raise RuntimeError(f"{url}: refused ({getattr(e, 'code', None)}), not retried") from e
             last = e
             time.sleep(4 * (i + 1))
     raise RuntimeError(f"{url}: {last}")
@@ -188,7 +188,7 @@ REUSE_DAYS = 3   # a well fetched within three days is reused, so a stopped run 
 
 def _recent(retrieved: str | None) -> bool:
     try:
-        return (dt.date.today() - dt.date.fromisoformat(retrieved)).days < REUSE_DAYS
+        return (dt.date.today() - dt.date.fromisoformat(retrieved or "")).days < REUSE_DAYS
     except (TypeError, ValueError):
         return False
 
@@ -239,7 +239,7 @@ def fetch_fold(swn: str, refetch: bool, download: bool) -> dict:
                 break
         except Exception as e:                            # noqa: BLE001
             if getattr(e, "code", None) in (403, 407):     # a refusal is never retried (round 6's network rule)
-                raise RuntimeError(f"{url}: refused ({e.code}), not retried") from e
+                raise RuntimeError(f"{url}: refused ({getattr(e, 'code', None)}), not retried") from e
             last = e
             time.sleep(5 * (i + 1))
     else:

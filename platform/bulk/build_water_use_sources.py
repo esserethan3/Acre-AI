@@ -127,7 +127,7 @@ def fetch(years=None, limit=None, pause=PAUSE_S) -> dict:
         b = v.export_csv(y)
         rows = parse_csv(b)
         if not rows or {r["Year"] for r in rows} != {str(y)}:
-            raise RuntimeError(f"{y}: export holds years {sorted({r.get('Year') for r in rows})[:3]}")
+            raise RuntimeError(f"{y}: export holds years {sorted({r.get('Year') for r in rows}, key=str)[:3]}")
         os.makedirs(RAW, exist_ok=True)
         with open(os.path.join(RAW, f"{y}.csv"), "wb") as fh:
             fh.write(b)
@@ -164,7 +164,7 @@ def build(out_path: str = OUT) -> dict:
         pop = 0
         for r in rows:
             name = canon.get(re.sub(r"[^a-z0-9]", "", r["CountyName"].lower())) or r["CountyName"].title()
-            rec = {"population": _num(r.get("Population"))}
+            rec: dict = {"population": _num(r.get("Population"))}
             for cat, (tot, gw, sw, ru) in CATS.items():
                 t, g, s_, u = _num(r[tot]), _num(r[gw]), _num(r[sw]), _num(r[ru])
                 if t or g or s_ or u:

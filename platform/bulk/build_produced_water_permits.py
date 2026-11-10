@@ -225,13 +225,14 @@ def build(pause: float = 0.5, out_path: str = OUT) -> dict:
         raise SystemExit(f"{len(unreadable)} package(s) not read: "
                          + "; ".join(f"{u['authorization']} {u['package']}: {u['why']}" for u in unreadable[:5])
                          + ". The store on disk is kept; the packages read are cached as text, so a re-run fetches only the rest.")
+    mod = re.search(rb'ModifiedDate">(\d{4}-\d{2}-\d{2})', body)
     meta = {
         "version": "produced-water-permits-1",
         "source": "TCEQ, Pending TPDES Applications (the page's one table), and each confirmed application's notice packages",
         "source_url": PAGE,
         "retrieved": _dt.date.today().isoformat(),
         "page_sha256": hashlib.sha256(body).hexdigest(),
-        "page_modified": (re.search(rb'ModifiedDate">(\d{4}-\d{2}-\d{2})', body) or [None, b""])[1].decode() or None,
+        "page_modified": mod.group(1).decode() if mod else None,
         "applications_listed": len(table),
         "industrial": len(industrial),
         "candidates": len(cands),

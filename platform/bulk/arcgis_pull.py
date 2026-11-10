@@ -84,7 +84,7 @@ def pull(layer_url: str, raw_dir: str, do_download: bool, *, out_fields: str = "
                     print(f"  {layer_url} offset {offset}: {d['error']}; retry {attempt + 1}", file=sys.stderr)
                 except (OSError, ValueError) as exc:
                     if getattr(exc, "code", None) in (403, 407):           # a refusal is never retried
-                        raise RuntimeError(f"{layer_url}: refused ({exc.code}), not retried") from exc
+                        raise RuntimeError(f"{layer_url}: refused ({getattr(exc, 'code', None)}), not retried") from exc
                     print(f"  {layer_url} offset {offset}: {exc}; retry {attempt + 1}", file=sys.stderr)
                 time.sleep(3.0 * (attempt + 1))
             if d is None or "error" in d:

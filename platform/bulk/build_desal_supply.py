@@ -93,7 +93,7 @@ def _tds(v) -> dict | None:
     if not s or s.lower() in ("no data", "n/a", "na", "none", "unknown"):
         return {"as_published": s or None} if s else None
     nums = [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", s)]
-    out = {"as_published": s}
+    out: dict = {"as_published": s}
     if len(nums) == 1:
         out["value"] = nums[0]
     elif len(nums) == 2 and nums[0] <= nums[1]:

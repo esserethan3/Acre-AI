@@ -168,19 +168,26 @@ def surface_points(sha) -> tuple[dict, int]:
         time.sleep(0.3)
 
 
+def _depth(r: dict) -> float:
+    """A casing row's depth, on the rows surface_string reads: those that report one."""
+    d = _num(r["csg_depth"])
+    assert d is not None
+    return d
+
+
 def surface_string(strings: list) -> tuple[dict | None, str]:
     """(the surface string, '') or (None, the reason it could not be read). `strings` are one well's casing rows with
     csg_depth >= MIN_FT, any order."""
-    s = sorted((r for r in strings if _num(r.get("csg_depth"))), key=lambda r: _num(r["csg_depth"]))
+    s = sorted((r for r in strings if _num(r.get("csg_depth"))), key=_depth)
     if len(s) < 2:
         return None, "one string only"
     s0, s1, deep = s[0], s[1], s[-1]
-    d0 = _num(s0["csg_depth"])
+    d0 = _depth(s0)
     z0, z1 = _num(s0.get("csg_size")), _num(s1.get("csg_size"))
     if z0 and z1:
         if not z0 > z1:
             return None, "shallowest string no wider than the next"
-    elif d0 > 0.5 * _num(deep["csg_depth"]):
+    elif d0 > 0.5 * _depth(deep):
         return None, "sizes unreported and the shallowest string sits below half the deepest"
     toc = _num(s0.get("toc"))
     if toc is not None and toc > TOC_SURFACE_FT:
@@ -236,7 +243,7 @@ def build(out_path: str = OUT) -> dict:
         cols["lat"].append(round(keep(la) * SCALE))
         cols["lon"].append(round(keep(lo) * SCALE))
         tally.add(la, lo)
-        cols["shoe"].append(int(round(_num(s0["csg_depth"]))))
+        cols["shoe"].append(int(round(_depth(s0))))
         cols["year"].append(year)
         cols["surface_point"].append(sp)
     n = len(cols["api"])

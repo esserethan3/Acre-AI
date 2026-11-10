@@ -242,7 +242,7 @@ def permits(wells: list[dict], ctx, a: _dt.date, b: _dt.date) -> dict:
     volume or surface pressure, the days in the window that did, counted on TexNet's server. Returns the join's tally."""
     sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
     import uic                                                             # noqa: E402  (platform/etl)
-    tally = {"uic": 0, "api": 0, "unmatched": 0, "over_bbl_wells": 0, "over_psi_wells": 0}
+    tally: dict = {"uic": 0, "api": 0, "unmatched": 0, "over_bbl_wells": 0, "over_psi_wells": 0}
     for w in wells:
         hit = uic.permit(w["uic"], w["api10"])
         p, how = hit if hit else ({}, None)
@@ -278,7 +278,7 @@ def place(wells: list[dict]) -> dict:
             counts["not_tested"] += 1
             continue
         w["county"] = n
-        w["off_county_mi"] = round(county_shapes.distance_m(n, w["lon"], w["lat"]) / MILE_M, 2)
+        w["off_county_mi"] = round(county_shapes.shapes()[n].distance_m(w["lon"], w["lat"]) / MILE_M, 2)
         counts["outside_by_more_than_a_mile" if w["off_county_mi"] > CONFLICT_MI else "placed"] += 1
     return counts
 

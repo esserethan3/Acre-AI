@@ -23,6 +23,10 @@ depends on (its builders and the modules they import, the derived step's, requir
 and a later run skips a source whose files hash the same, saying so: checks.sh before each push need not repeat a
 47-minute run for builders that have not changed since they passed. --all runs every source whatever is kept, and
 --seed FILE keeps the passes in a results file written by an earlier run, hashed at the commit that run tested.
+A SOURCE THAT DID NOT ANSWER is run once more, after the others: a run that failed because its own server timed out,
+dropped the connection or answered 502, 503 or 504 (unanswered() reads its log), so a server's few minutes down do not
+cost the whole checks run (2026-11-10: TCEQ's plan-review report timed out, and answered five minutes later). A source
+a server refused (403 or 407) is never run again, and one that failed on anything the parity check measures fails.
 """
 from __future__ import annotations
 
@@ -44,6 +48,11 @@ MODULE_DIRS = ("platform/bulk", "platform/etl", "platform/qa")
 VENV = os.path.join(os.path.expanduser("~"), ".cache", "acre-parity-venv")
 PASSES = os.path.join(os.path.expanduser("~"), ".cache", "acre-parity-passes.json")
 DERIVED_PROBE = "earthquakes"         # a quick source, run to exercise a change that reaches only the derived step
+# What a run's log says when the source's own server did not answer, and when a server refused: a refusal is never retried.
+NO_ANSWER = re.compile(r"timed out|Connection (?:reset|refused|aborted)|Remote end closed|RemoteDisconnected|"
+                       r"IncompleteRead|Temporary failure in name resolution|Name or service not known|"
+                       r"HTTP Error 50[234]\b|\b50[234] (?:Bad Gateway|Service (?:Temporarily )?Unavailable|Gateway Time-?out)", re.I)
+REFUSED = re.compile(r"refused \((?:403|407)\)|HTTP Error 40[37]\b|\b40[37] (?:Forbidden|Proxy Authentication)", re.I)
 IMPORT = re.compile(r"^\s*(?:from\s+([A-Za-z_]\w*)\s+import|import\s+([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*))", re.M)
 
 
@@ -199,6 +208,19 @@ def venv_python() -> str:
     return py
 
 
+def unanswered(r: dict) -> str | None:
+    """What a failed run's log shows when the source's own server did not answer (a timeout, a dropped connection, a
+    502, 503 or 504), so one more run may pass; None when the run passed, when no such words are in its log, and when a
+    server refused it (a 403 or 407 is never asked again)."""
+    if r.get("passes"):
+        return None
+    tail = r.get("tail") or ""
+    if REFUSED.search(tail):
+        return None
+    m = NO_ANSWER.search(tail)
+    return m.group(0) if m else None
+
+
 def self_test() -> int:
     text = ("case \"$SOURCE\" in\n  rrc)  build() { $PY platform/bulk/build_uic.py; } ;;\n"
             "  sdr)  build() { $PY platform/bulk/build_oilfield_supply_wells.py; } ;;\nesac\n"
@@ -217,6 +239,13 @@ def self_test() -> int:
     files["platform/bulk/build_uic.py"] = b"a2"                                  # its own builder
     k3 = run_key("rrc", text, read=lambda rel: files.get(rel, b""))
     ok = ok and k1 == k2 != k3 and "requirements.txt" in run_files("rrc", text)
+    # a run whose server did not answer is run again; a refusal, a pass and any other failure are not
+    ok = ok and unanswered({"passes": False, "tail": "pending report failed: The read operation timed out."}) == "timed out"
+    ok = ok and unanswered({"passes": False, "tail": "HTTP Error 503: Service Temporarily Unavailable"}) == "HTTP Error 503"
+    ok = ok and unanswered({"passes": False, "tail": "https://x: refused (403), not retried"}) is None
+    ok = ok and unanswered({"passes": False, "tail": "timed out; then HTTP Error 407: Proxy Authentication"}) is None
+    ok = ok and unanswered({"passes": True, "tail": "timed out"}) is None
+    ok = ok and unanswered({"passes": False, "tail": "KeyError: 'csg_depth'"}) is None
     print("parity_changed self-test", "passed" if ok else "FAILED")
     return 0 if ok else 1
 
@@ -262,8 +291,24 @@ def main(argv=None) -> int:
             _keep_pass(s, keys[s], ref)
         with open(a.out, "w", encoding="utf-8") as fh:
             json.dump(res, fh, indent=1)
+    again = []
+    for i, r in enumerate(res):
+        why = unanswered(r)
+        if not why:
+            continue
+        print(f"runner parity: {r['source']} failed when its source did not answer ({why}); run once more, after the others")
+        r2 = runner_parity.run(r["source"], ref, py, use_strace, False)
+        r2["first_run"] = {"exit": r.get("exit"), "seconds": r.get("seconds"), "did_not_answer": why}
+        res[i] = r2
+        again.append(r["source"])
+        if r2["passes"]:
+            _keep_pass(r["source"], keys[r["source"]], ref)
+        with open(a.out, "w", encoding="utf-8") as fh:
+            json.dump(res, fh, indent=1)
     bad = [r["source"] for r in res if not r["passes"]]
-    print(f"runner parity: {len(res) - len(bad)} of {len(res)} passed" + (f"; FAILED: {', '.join(bad)} (see {a.out})" if bad else ""))
+    print(f"runner parity: {len(res) - len(bad)} of {len(res)} passed"
+          + (f" ({', '.join(again)} run twice, its source not answering the first time)" if again else "")
+          + (f"; FAILED: {', '.join(bad)} (see {a.out})" if bad else ""))
     return 1 if bad else 0
 
 

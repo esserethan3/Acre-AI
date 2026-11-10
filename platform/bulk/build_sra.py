@@ -94,6 +94,7 @@ def rings(area: str, url: str, body: bytes) -> tuple[list, dict]:
         fields = [f[0] for f in r.fields[1:]]
         polys, labels, gap_m = [], [], 0.0
         for sr in r.shapeRecords():
+            assert sr.record is not None and sr.shape is not None   # shapeRecords() pairs each shape with its record
             rec = dict(zip(fields, sr.record))
             labels += [str(rec.get(k) or "").strip() for k in ("comment", "fault_type") if str(rec.get(k) or "").strip()]
             pts, parts = sr.shape.points, list(sr.shape.parts) + [len(sr.shape.points)]
@@ -113,7 +114,9 @@ def rings(area: str, url: str, body: bytes) -> tuple[list, dict]:
             raise SystemExit(f"{n}: no closed ring read; nothing is written")
         if gap_m > 1000:
             raise SystemExit(f"{n}: the ring's ends are {gap_m:,.0f} m apart, too far to close as drawn; nothing is written")
-        tf.transform(*r.shape(0).points[0])           # the operation pyproj chose is named only once one has run
+        first = r.shape(0)
+        assert first is not None                      # its rings were read above
+        tf.transform(*first.points[0][:2])            # the operation pyproj chose is named only once one has run
         op = tf.get_last_used_operation()
         how[crs.name] = f"{op.description} (stated accuracy {op.accuracy:g} m)" if op.accuracy and op.accuracy > 0 else op.description
         g = unary_union(polys)
@@ -129,9 +132,10 @@ def rings(area: str, url: str, body: bytes) -> tuple[list, dict]:
 def _km2(geom) -> float:
     from pyproj import Geod
     from shapely.geometry import shape
+    from shapely.geometry.base import BaseMultipartGeometry
     g = shape(geom)
     geod = Geod(ellps="WGS84")
-    polys = [g] if g.geom_type == "Polygon" else list(g.geoms)
+    polys = list(g.geoms) if isinstance(g, BaseMultipartGeometry) else [g]   # a ring area's Polygon or MultiPolygon
     return abs(sum(geod.geometry_area_perimeter(p)[0] for p in polys)) / 1e6
 
 

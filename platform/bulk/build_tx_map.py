@@ -356,7 +356,7 @@ def build_parcels(src: str, out: str, args) -> list:
     index, done, skipped = [], 0, 0
     for path in files:
         fips = fips_of(path)
-        name = FIPS_NAME.get(fips, fips)
+        name = FIPS_NAME.get(fips or "", fips)
         dest = os.path.join(out, "parcels", f"{fips}.geojson")
         meta_path = dest + ".meta.json"
 

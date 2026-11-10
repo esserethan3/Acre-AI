@@ -396,7 +396,7 @@ def lithology(z, keep: set, drop: dict) -> dict:
     return out
 
 
-def screened(rows: list) -> list:
+def screened(rows: list | None) -> list:
     """The intervals the casing table marks as screen or perforation — where
     water enters. Only rows whose type the report states are read; a blank
     type is left blank, never assumed to be screen or blank casing."""
@@ -407,7 +407,7 @@ def screened(rows: list) -> list:
     return out
 
 
-def build() -> dict:
+def build() -> tuple[dict, dict]:
     z = zipfile.ZipFile(ZIP)
     rep, plug = well_reports()
     keep = set(rep)

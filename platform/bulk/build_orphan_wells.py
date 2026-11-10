@@ -186,7 +186,7 @@ def datum_check(recs: list[dict], cols: dict, path: str | None = None) -> dict |
         if r is None:
             continue
         by, bx = y / s, x / s
-        ly, lx = listed[k]
+        ly, lx = listed[r["api"]]                # k itself: want is keyed by api
         near_listed.append(_metres(ly, lx, by, bx))
         near_moved.append(_metres(r["lat"], r["lon"], by, bx))
     if not near_moved:
@@ -224,7 +224,7 @@ def place_by_api(recs: list[dict], path: str | None = None) -> dict:
         if not named:
             out["no_county_to_test"] += 1
             continue
-        if min(county_shapes.distance_m(k, p[1], p[0]) for k in named) / MILE_M > 1.0:
+        if min(county_shapes.shapes()[k].distance_m(p[1], p[0]) for k in named) / MILE_M > 1.0:   # named: held
             out["outside_its_counties"] += 1
             continue
         r["lat"], r["lon"], r["placed_by"] = p[0], p[1], "rrc_api"

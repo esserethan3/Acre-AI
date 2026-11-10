@@ -160,9 +160,10 @@ def summarize(data: dict) -> dict:
     """Per-county roll-ups from the sheets. Every figure is a sum of the
     county's split rows; the source rows keep the county the source is
     sited in."""
-    by: dict = defaultdict(lambda: {"population": {}, "demand": {}, "demand_by_type": {}, "existing_supply": {}, "need": {}, "surplus": {},
-                                    "wugs": 0, "wugs_with_need": 0, "strategy_supply": {}, "strategy_supply_alternative": {},
-                                    "strategy_by_type": {}, "strategies": [], "projects": {}, "sources": [], "source_availability": {}})
+    by: defaultdict[str, dict] = defaultdict(lambda: {
+        "population": {}, "demand": {}, "demand_by_type": {}, "existing_supply": {}, "need": {}, "surplus": {},
+        "wugs": 0, "wugs_with_need": 0, "strategy_supply": {}, "strategy_supply_alternative": {},
+        "strategy_by_type": {}, "strategies": [], "projects": {}, "sources": [], "source_availability": {}})
     cols, rows = data.get("WUGPopulation&Demand", ([], []))
     for r in rows:
         c = county_key(r.get("WUG Split County"))
@@ -396,7 +397,7 @@ def entities(data: dict) -> dict:
         pid = _sid(r.get("WMS Project Id"))
         p = projects.get(pid)
         w = wug(r) if p is not None else None
-        if w is None:
+        if p is None or w is None:             # w is None whenever p is
             continue
         if pid not in w["projects"]:
             w["projects"].append(pid)

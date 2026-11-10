@@ -128,7 +128,7 @@ def fetch_division_names(path: str, log=print) -> dict:
     member = next(n for n in z.namelist() if n.lower().endswith(".dbf"))
     r = shapefile.Reader(dbf=io.BytesIO(z.read(member)))
     fields = [f[0] for f in r.fields[1:]]
-    rows = [dict(zip(fields, rec)) for rec in r.records()]
+    rows = [dict(zip(fields, rec)) for rec in r.records() if rec is not None]   # None only with deleted_as_None
     tx = sorted(({"CLIMDIV": str(x["CLIMDIV"]), "NAME": str(x.get("NAME") or "").strip()} for x in rows
                  if str(x.get("STATE_CODE")) == "41"), key=lambda x: x["CLIMDIV"])
     if len(tx) != 10 or not all(x["NAME"] for x in tx):

@@ -76,6 +76,7 @@ def _get(url: str, params: dict, timeout: int = 180, retries: int = 4) -> dict:
             if attempt >= retries:
                 raise
             time.sleep(min(30.0, 2.0 * (2 ** attempt)))
+    raise RuntimeError(f"{url}: no attempt made (retries={retries})")   # each attempt above returns or raises
 
 
 def _pull(url: str, where: str, fields: str, page: int = 1000) -> list:
@@ -122,7 +123,7 @@ def build_rail() -> None:
     feats = []
     for f in raw:
         p = f.get("properties") or {}
-        rights = [p.get(k) for k in ("TRKRGHTS1", "TRKRGHTS2") if p.get(k)]
+        rights = [p[k] for k in ("TRKRGHTS1", "TRKRGHTS2") if p.get(k)]
         props = {"OWNER": p.get("RROWNER1") or "", "OWNER2": p.get("RROWNER2") or None,
                  "RIGHTS": ", ".join(rights) or None, "SUBDIV": (p.get("SUBDIV") or "").strip() or None,
                  "NET": p.get("NET") or "", "CLASS": NET_LABEL.get(p.get("NET") or "", "unknown"),

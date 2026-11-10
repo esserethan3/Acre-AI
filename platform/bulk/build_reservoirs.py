@@ -60,7 +60,7 @@ def fetch(raw_path: str = RAW_PATH, do_download: bool = True) -> dict:
         return json.load(fh)
 
 
-def _tag_words(tags: list) -> dict:
+def _tag_words(tags: list | None) -> dict:
     """The tags TWDB publishes, read into words: the basin, the planning
     region, the purpose, and the municipality named as the supplied city."""
     out = {"basin": None, "region": None, "water_supply": False, "flood_control": False, "supplies": []}

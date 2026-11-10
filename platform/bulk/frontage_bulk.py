@@ -39,6 +39,14 @@ smooth spread with no cliff where a right-of-way would put one. That is the
 signature of a road LAYER that does not carry every street these parcels front
 on, not of landlocked parcels.
 
+MEASURED ON CHORDS (2026-11-10). Those shares were measured on roads that
+access_bulk.pull_roads returned as straight chords past each box's first
+2,000 segments: from 2026-08-27 to 2026-11-10 its page counter stood in for
+the tolerance, so pages two on asked for 2000, 4000 ... degrees. On the held
+counties the fix moves the zero share at 12 m from 63.7% to 59.2% in Burnet
+and from 40.6% to 31.9% in Travis, and leaves boxes of one page (Real,
+Gillespie) within a point. Re-run --sweep before leaning on the numbers above.
+
 So a measured frontage is evidence and a measured zero is a data gap:
 
   frontage > 0  -> real, corroborated physical access. The gate runs and
@@ -63,7 +71,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import cadio                                                       # noqa: E402
 
-from access_bulk import pull_roads, county_bbox, _seg_dist_m, OFFSET_FRONTAGE  # noqa: E402
+from access_bulk import cached_roads, county_bbox, _seg_dist_m, OFFSET_FRONTAGE  # noqa: E402
 
 CELL = 0.005                 # ~550 m index cell; frontage searches are local
 FRONTAGE_M = 12.0            # default half-ROW allowance; see --sweep
@@ -134,19 +142,8 @@ def frontage_m(rings: list, idx: FineRoadIndex, d_m: float = FRONTAGE_M,
 
 
 def load_roads(county: str, cad_dir: str, data: dict) -> list:
-    cache = os.path.join(cad_dir, f".roadsfine_{county}.json")
-    if os.path.exists(cache):
-        with open(cache) as fh:
-            paths = json.load(fh)
-        print(f"fine road geometry from cache: {len(paths):,} segments")
-        return paths
-    print("pulling fine road geometry (~2 m tolerance) — separate from the "
-          "proximity cache, which is 10x coarser")
-    paths = pull_roads(county_bbox(data), offset=OFFSET_FRONTAGE)
-    with open(cache, "w") as fh:
-        json.dump(paths, fh)
-    print(f"pulled {len(paths):,} road segments")
-    return paths
+    print("fine road geometry (~2 m tolerance), cached apart from the proximity roads, which are 10x coarser")
+    return cached_roads(os.path.join(cad_dir, f".roadsfine_{county}.json"), county_bbox(data), OFFSET_FRONTAGE)
 
 
 def main() -> None:

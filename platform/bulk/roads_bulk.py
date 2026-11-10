@@ -109,7 +109,7 @@ def pull(bb: tuple) -> list:
                 for path in (f.get("geometry") or {}).get("paths", []):
                     if len(path) >= 2:
                         out.append((hsys, name, path))
-            if len(feats) < PAGE and not d.get("exceededTransferLimit"):
+            if len(feats) < PAGE and not (d or {}).get("exceededTransferLimit"):
                 break
             offset += len(feats)
     return out

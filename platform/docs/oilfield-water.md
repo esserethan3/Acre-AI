@@ -5380,6 +5380,85 @@ row, because in the Delaware and Midland Basins the question of disposal and the
   files off and keeps the list's comments; another version than 1.1.408 fails; `pyright.sh` runs the check, and both
   of CI's jobs run `pyright.sh`.
 
+## The modules the refresh jobs run, under the type check (2026-11-10)
+
+- **What was left.** Once #95 put every module under Pyright, 30 of the modules a refresh job runs were still on
+  `platform/pyright_pending.txt`, with 141 errors among them: 22 builders (`build_bracs`, `build_desal_supply`,
+  `build_disposal`, `build_ghcn_precip`, `build_gw_pumpage`, `build_nclimdiv_county`, `build_oilfield_supply_wells`,
+  `build_orphan_wells`, `build_plan_reviews`, `build_produced_water_permits`, `build_reservoir_history`,
+  `build_reservoirs`, `build_rrc_api_locations`, `build_sdr_tech`, `build_seismicity`, `build_sra`,
+  `build_surface_casing`, `build_swp_workbook`, `build_texnet_injection`, `build_twdb_recorder_wells`,
+  `build_water_use_sources`, `source_check`) and 8 modules they import (`arcgis_pull`, `build_facilities`,
+  `build_tx_map`, `environment_bulk`, `highway_bulk`, `restpull`, `roads_bulk`, `zipremote`). Each is clean now and off
+  the list.
+- **Annotations that say what a value always was.** The State Water Plan's county roll-up, the desal plants' TDS record,
+  TexNet's tally, a water use county row and two lists of nearest matches are declared for what they hold; `_num`,
+  `_tag_words` and `screened` take the None they always handled; `build_sdr_tech.build()` says it returns the pair it
+  returns; and `positions.keep` is typed in two overloads, a number in and a number out, None in and None out (which
+  also clears 2 of `build_district_well_registers.py`'s 4 errors). Every one of these modules defers its annotations
+  (`from __future__ import annotations`), so no annotation is evaluated when it runs.
+- **A refusal's status, read as its guard reads it.** Nine refusal messages printed `e.code` on an exception caught as
+  an OSError or any Exception; the guard on the line above already read it as `getattr(e, "code", None)`, and the
+  message now does too. Only an HTTPError carries a code, and only a 403 or 407 reaches the message.
+- **Guards Pyright cannot follow, written out.** A well id that is None is not looked up (BRACS); a county the boundary
+  layer holds is measured through its own shape (orphan wells, TexNet); the SRA shapefiles' shapes and records are held
+  present; the surface casing rows' depths are read through `_depth()`, on the rows already kept for having one; a
+  stream's member record and a header's columns are held present where the code above has set them; and shapely's
+  point and segment arrays reach `STRtree` as the arrays they are.
+- **Two error messages that could fail before saying what was wrong.** The pumpage and water use builders named the
+  years an export held by sorting them, and a row with no year would have raised a TypeError over the message; they sort
+  by text now, which orders four-digit years the same.
+- **Checked.** Each changed file's syntax tree with its annotations removed: 3 of the 30 have no runtime change at all,
+  and `build_rrc_api_locations.py` needed no change, `keep`'s overloads clearing its 2 errors. Each
+  statement that does differ was run old against new on the same inputs (a missing key, None, blank and bad text,
+  coordinates off the state, 4,000 random wells' casing rows, 86 TexNet wells against the county layer, a zip stream
+  with a short row): all agree. The SRA store, built offline from the held shapefiles both ways, is byte for byte the
+  same and equal to the store on disk. Pyright 1.1.408 gives 0 errors on the 31 files; the list holds 158 files, 1,142
+  errors among them.
+
+## Roads that came back as chords: the road pull's tolerance (2026-11-10)
+
+- **What happened.** `access_bulk.pull_roads` asks TxDOT's roadway inventory to simplify each road to a tolerance
+  (`maxAllowableOffset`): 0.0002 degrees for the nearest-road distance, 0.00002 for frontage. 5645c9a7 (2026-08-27) added
+  that argument, and the page counter already carried its name, so the first page asked for 0 (no simplification) and
+  the pages after it for 2000, 4000 … degrees: every road past a county box's first 2,000 segments came back as a
+  straight chord between its two ends. Pyright found it once `access_bulk` came under the type check: an int assigned to
+  a name declared a string.
+- **What it reached.** `frontage_bulk`, which writes `parcel.road_frontage_ft` (an engine input, and what lets
+  NO_LEGAL_ACCESS run), and `access_bulk`'s own nearest-road pass. `roads_bulk` and `highway_bulk`, which write today's
+  nearest-road and highway distances, page on their own and fix the tolerance in the request: untouched. Llano's second
+  page, fetched both ways: all 1,157 roads as chords, up to 1,891 m from where the intended tolerance draws them, 98 of
+  them more than 100 m off. Frontage on the held counties' parcel boundaries, walked against both pulls: a county box
+  of one page (Real 661 roads, Gillespie 1,946, Blanco 2,008) barely moves; Burnet (10,204 roads, the 8,204 past its first page chords)
+  has 21–29% of its parcels' frontage move by more than 10 ft, and at 12 m its share with none falls from 63.7% to 59.2%;
+  Travis (43,680 roads, 95% of them chords) has 68–78% move, and at 12 m 40.6% with none falls to 31.9%. None of the held county
+  files carries `road_frontage_ft`: frontage was never run on them.
+- **Fixed.** The page counter has its own name, and every page asks for the caller's tolerance. A road cache records
+  its version and tolerance (`{version, offset, paths}`); one from before, a bare list with its chords, or one at
+  another tolerance is pulled again. `access_bulk`'s fetch no longer retries a 403 or 407.
+- **What to re-run.** Any `road_frontage_ft` written since 2026-08-27 was measured on chords. So was `frontage_bulk`'s
+  threshold sweep (62% with no frontage at 6 m to 31% at 40 m), and its rule that a zero is a gap in the road layer
+  rather than a finding rests on that sweep: `--sweep` should be run again before the rule is leaned on. Its docstring
+  says so.
+- **Tests,** the ETL suite: `pull_roads` pages by resultOffset to the short last page, and every page asks for the
+  caller's tolerance (the code before asks for 0, 2000, 4000); a cache from before is pulled again, one at this version
+  and tolerance is read, one at another tolerance is pulled again; `frontage_bulk` reads through the same cache; and a
+  refusal stops at the first answer.
+
+## A source that did not answer, run once more (2026-11-10)
+
+- **Why.** Runner parity fails a source whose build fails, and a build fails, as it is built to, when its source's own
+  server does not answer. On 2026-11-10 TCEQ's plan-review report timed out in the middle of a checks run and answered
+  again five minutes later; `checks.sh` stopped at runner parity and was run again (the other 13 sources kept their
+  passes). The same day's earlier run had lost levels to waterdatafortexas.org answering 503.
+- **Now** `platform/qa/parity_changed.py` runs such a source once more, after the others: a failed run whose log shows
+  the source's own server timing out, dropping the connection or answering 502, 503 or 504 (`unanswered()`). A run a
+  server refused, with a 403 or 407 the network rule never asks again, is not run again, nor is one that failed in any
+  other way. The second run decides, its pass is kept as any other, and the summary names the sources run twice.
+- **Tests,** the parity self-test (`--self-test`, which `checks.sh` runs): a timeout and a 503 are run again; a
+  refusal, a 407 among the words, a pass and a KeyError are not. Read over the day's two runs, it picks out exactly
+  plan-reviews' timeout and levels' 503.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

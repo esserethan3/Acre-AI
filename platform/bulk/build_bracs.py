@@ -299,7 +299,7 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
         gwdb_ids, gwdb_marks = carried_gwdb_marks(out_path)
     # samples
     for r in _rows(tables_dir, "tblBracsWaterQuality"):
-        wid = _i(r.get("WELL_ID")); w = wells.get(wid)
+        wid = _i(r.get("WELL_ID")); w = wells.get(wid) if wid is not None else None
         tds = _f(r.get("q70300_tds"))
         if w is None or tds is None or tds <= 0:
             continue
@@ -353,7 +353,7 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
             w["gc_zone_at_screen"] = (r.get("SALINITY_ZONE") or "").strip()
     # log-interpreted TDS
     for r in _rows(tables_dir, "tblGeophysicalLog_WQ"):
-        wid = _i(r.get("WELL_ID")); w = wells.get(wid)
+        wid = _i(r.get("WELL_ID")); w = wells.get(wid) if wid is not None else None
         tds = _f(r.get("TDS_INTERPRETED"))
         if w is None or not tds or tds <= 0:
             continue

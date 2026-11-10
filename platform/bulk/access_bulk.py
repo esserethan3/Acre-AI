@@ -54,7 +54,9 @@ def _get(params: dict, timeout: int = 60) -> dict | None:
         try:
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
                 return json.loads(r.read().decode("utf-8", "replace"))
-        except Exception:
+        except Exception as e:                                      # noqa: BLE001
+            if getattr(e, "code", None) in (403, 407):              # a refusal is never retried (round 6's network rule)
+                raise RuntimeError(f"TxDOT roadway inventory: refused ({getattr(e, 'code', None)}), not retried") from e
             if attempt == 2:
                 return None
     return None
@@ -67,12 +69,17 @@ def _get(params: dict, timeout: int = 60) -> dict | None:
 # measure against the parcel boundary must ask for the fine tolerance.
 OFFSET_PROXIMITY = "0.0002"
 OFFSET_FRONTAGE = "0.00002"          # ~2.2 m, matching the parcel rings
+# A road cache's format. 2 (2026-11-10): {version, offset, paths}. A cache written before is a bare list, pulled
+# while pull_roads' page counter stood in for its tolerance, so its pages after the first are straight chords.
+ROAD_CACHE = 2
 
 
 def pull_roads(bbox: tuple, offset: str = OFFSET_PROXIMITY) -> list:
-    """Every road segment in the box as a list of (lon, lat) vertex lists."""
+    """Every road segment in the box as a list of (lon, lat) vertex lists, each simplified to `offset` degrees on
+    every page. (From 2026-08-27 to 2026-11-10 the page counter took this argument's name, so the pages after the
+    first asked for 2000, 4000 ... degrees and came back as straight chords between each road's ends.)"""
     xmin, ymin, xmax, ymax = bbox
-    out, offset = [], 0
+    out, start = [], 0
     while True:
         d = _get({"geometry": f"{xmin},{ymin},{xmax},{ymax}",
                   "geometryType": "esriGeometryEnvelope", "inSR": "4326",
@@ -80,11 +87,11 @@ def pull_roads(bbox: tuple, offset: str = OFFSET_PROXIMITY) -> list:
                   "outFields": "OBJECTID", "orderByFields": "OBJECTID",
                   "returnGeometry": "true", "outSR": "4326",
                   "maxAllowableOffset": offset, "geometryPrecision": "6",
-                  "resultOffset": offset, "resultRecordCount": PAGE, "f": "json"})
+                  "resultOffset": start, "resultRecordCount": PAGE, "f": "json"})
         feats = (d or {}).get("features")
         if feats is None:
             raise SystemExit(f"TxDOT roadway inventory unreachable at offset "
-                             f"{offset} — aborting rather than reporting a "
+                             f"{start} — aborting rather than reporting a "
                              f"distance measured against half a road network")
         for f in feats:
             for path in (f.get("geometry") or {}).get("paths", []):
@@ -92,7 +99,27 @@ def pull_roads(bbox: tuple, offset: str = OFFSET_PROXIMITY) -> list:
                     out.append(path)
         if len(feats) < PAGE:
             return out
-        offset += PAGE
+        start += PAGE
+
+
+def cached_roads(path: str, bbox: tuple, offset: str) -> list:
+    """The box's road paths at `offset`: from the cache at `path` when it was pulled at this version and tolerance,
+    else pulled and cached with both."""
+    try:
+        with open(path) as fh:
+            c = json.load(fh)
+        if isinstance(c, dict) and c.get("version") == ROAD_CACHE and c.get("offset") == offset:
+            print(f"road geometry from cache: {len(c['paths']):,} segments")
+            return c["paths"]
+        print(f"{os.path.basename(path)} was pulled at another tolerance, or before 2026-11-10 with its later "
+              "pages as chords: pulled again")
+    except (OSError, ValueError):
+        pass
+    paths = pull_roads(bbox, offset=offset)
+    with open(path, "w") as fh:
+        json.dump({"version": ROAD_CACHE, "offset": offset, "paths": paths}, fh)
+    print(f"pulled {len(paths):,} road segments")
+    return paths
 
 
 def _seg_dist_m(px: float, py: float, ax: float, ay: float,
@@ -175,16 +202,7 @@ def main() -> None:
     # Streamed: centroids and the field it stamps; untouched records keep their value through the light read.
     data, _stamp = cadio.read_lite(cad, ("location.lon", "location.lat", "parcel.nearest_road_m"))
 
-    cache = os.path.join(args.cad_dir, f".roads_{args.county}.json")
-    if os.path.exists(cache):
-        with open(cache) as fh:
-            paths = json.load(fh)
-        print(f"road geometry from cache: {len(paths):,} segments")
-    else:
-        paths = pull_roads(county_bbox(data))
-        with open(cache, "w") as fh:
-            json.dump(paths, fh)
-        print(f"pulled {len(paths):,} road segments")
+    paths = cached_roads(os.path.join(args.cad_dir, f".roads_{args.county}.json"), county_bbox(data), OFFSET_PROXIMITY)
     idx = RoadIndex(paths)
 
     scope = data

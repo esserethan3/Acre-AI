@@ -5095,6 +5095,51 @@ The sdr job runs quarterly, next on 2027-01-20, so no scheduled run had met the 
 since the NFIP policies store was declared give it as MISSING on their freshness page. The weekly merge rebuilds the
 page after its last merge, as it has since the first batch.
 
+## What University Lands charges for water on its land (2026-11-09)
+
+University Lands manages the Permanent University Fund's lands for The University of Texas System, some 2.1 million acres,
+nearly all of them in West Texas. Its Rate and Damage Schedule, effective January 1, 2026, is a published price for water on
+Permian land: what an operator pays for water produced from University land for oil and gas well development, the least it
+pays to pipe water onto or off that land, and what a disposal well on a University lease pays.
+
+- **The store.** `build_university_lands.py` writes `data/water/university_lands_water.json`. It holds four of the
+  schedule's sections:
+  - XII.B.1: $0.55 a barrel for "Water produced from University Lands for oil or gas well development including drilling &
+    completions, construction, road maintenance, etc."
+  - IX.1: NEGOTIABLE, on a pipeline term of five years at most: at least $0.10 for water from an aquifer piped onto or off
+    its land ("FW – Min. $0.10"), and $0.15 a barrel for produced, blended or recycled water piped off it.
+  - XIII.A.1: a disposal well on a University lease, NEGOTIABLE, at least $10,000 prepaid for a five-year term plus $0.10 a
+    barrel injected, or $1,000 a month, the greater of the two.
+  - XII.A.1: municipal sales, NEGOTIABLE, with no figure.
+- **How it is read.** Each figure is read from `pdftotext -raw` in its own section, cut from its heading to the next page's
+  running head, and must be found there exactly once. The contents page names section IX too, and that entry is passed over.
+  The effective date must be the same on the cover and on all 17 page feet. Otherwise nothing is written. The PDF is kept
+  under `data/water/raw/university_lands/` with its sha256; its server dates the file 2026-10-13.
+- **The sections.** The builder also writes `data/overlays/university_lands.geojson`: University Lands' 3,226
+  sections from its own GIS layer, held to the layer's count. They measure 2,112,343 acres in EPSG:3083 against the 2.1
+  million it states. Each keeps its block, section and county, in 22 counties. Two sections near Cisco carry neither a block
+  nor a county, and four in Andrews County are drawn in two parts.
+- **The line.** `ulwater.py` gives the `ul_water` row in the lens's supply part, after the desalination plant. It speaks
+  where a section holds the centroid or lies within 25 mi of it. It says which section, how far (to the nearest point of its
+  outline, measured on the GRS80 ellipsoid) and how many sections lie within 25 mi, then gives the charges. The $0.55 a barrel
+  is also said as about $4,267 an acre-foot and $13.10 per 1,000 gallons. The 25 mi is a reach chosen here, not a market
+  area: it keeps the line to parcels among or beside University Lands' blocks. At Fort Stockton:
+
+> University Lands' nearest section, Block 27, Section 34, in Pecos County, lies 2.3 mi from the centroid, one of 191 within 25 mi; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $0.55 a barrel for water produced from its land for oil or gas well development — drilling and completions, construction and road maintenance — about $4,267 an acre-foot, or $13.10 per 1,000 gallons; for water from an aquifer piped onto or off its land, a negotiated fee of at least $0.10, and for produced, blended or recycled water piped off it, at least $0.15 a barrel, on a pipeline term of 5 years at most; and for a disposal well on a University lease, a negotiated charge of at least $10,000 prepaid for a 5-year term plus $0.10 a barrel injected, or $1,000 a month if that is more — University Lands' charges for its own land: not a market price, not what water from this parcel would fetch, and not what any other owner charges
+
+- **What it is not.** University Lands' charges for its own land: not a market price, not what water from a parcel near it
+  would fetch, and not what any other owner charges. Where the centroid lies on University land, the line says so, and the
+  middle clause is dropped.
+- **Checked.** A reader written apart from the builder read the schedule with `pdftotext -layout` and plain patterns, and
+  every figure and the effective date agree. The distances and counts were recomputed with shapely's nearest points and
+  pyproj's Geod, apart from the reader's plane and ray casting:
+  - Fort Stockton: 2.25 mi from Block 27, Section 34, with 191 sections within 25 mi.
+  - Gardendale: 9.53 mi from Block 1, Section 38, in Andrews County, with 188.
+  - The Reagan County parcel: inside Block 10, Section 2, with 606, its own among them.
+  - Orla (27.5 mi) and Stanton (27.1 mi): beyond the reach, and silent.
+
+  The golden file holds the row at all eight parcels, read by hand at the three where it speaks.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

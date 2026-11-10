@@ -1,0 +1,51 @@
+{
+ "meta": {
+  "version": "university-lands-1",
+  "source": "University Lands (The University of Texas System), Rate and Damage Schedule",
+  "url": "https://universitylands.utsystem.edu/Content/Documents/Operations/Rate_Damage_Schedule.pdf?202601",
+  "page": "https://universitylands.utsystem.edu/Resources",
+  "sha256": "96c76d0a8a8e8218232a756746669af4d0b63da588022f456cf1d2a386ae38f3",
+  "bytes": 352557,
+  "last_modified": "2026-10-13",
+  "retrieved": "2026-11-10",
+  "built": "2026-11-10",
+  "published": "2026-01-01",
+  "overlay": "overlays/university_lands.geojson",
+  "is_not": "University Lands' charges for its own land: not a market price, not what water from a parcel near it would fetch, and not what any other owner charges"
+ },
+ "rates": {
+  "effective": "2026-01-01",
+  "pages": 17,
+  "water_for_oil_gas": {
+   "usd_per_bbl": 0.55,
+   "section": "XII.B.1",
+   "words": "Water produced from University Lands for oil or gas well development including drilling & completions, construction, road maintenance, etc.",
+   "terms": "Water Sales for Oil & Gas Development on University Leases: operators report each water well's monthly meter reading by the 20th of the next month"
+  },
+  "pipeline_import_export": {
+   "basis": "NEGOTIABLE",
+   "fresh_min_usd": 0.1,
+   "produced_min_usd_per_bbl": 0.15,
+   "max_term_years": 5,
+   "section": "IX.1",
+   "words": "Water sourced from an aquifer which is Imported onto and/or Exported from University Lands by temporary or permanent pipeline or produced/blended/recycled water Exported from University Lands by temporary or term Easement pipeline",
+   "note": "the schedule writes the fresh-water minimum as \"FW – Min. $0.10\" and the produced-water one as \"PW - Min. $0.15/bbl\""
+  },
+  "disposal": {
+   "basis": "NEGOTIABLE",
+   "prepaid_min_usd": 10000.0,
+   "term_years": 5,
+   "usd_per_bbl_ul_water": 0.1,
+   "usd_per_bbl_other_water": 0.1,
+   "or_usd_per_month": 1000.0,
+   "section": "XIII.A.1",
+   "words": "Operator of University Oil and Gas Lease - Operates Water Disposal Well Located on the Lease - Pipeline Transport Only; disposal of produced water from both University leases and non-University leases by single or multiple operators",
+   "note": "the greater of the per-barrel fees and the monthly sum; a new disposal well also pays a location fee"
+  },
+  "municipal": {
+   "basis": "NEGOTIABLE",
+   "max_term_years": 5,
+   "section": "XII.A.1"
+  }
+ }
+}

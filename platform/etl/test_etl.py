@@ -33459,6 +33459,149 @@ check(_tf_rc == {"a/x.json"} and _sm_rc["builders"]["w.py"]["tracked"] == ["a/x.
 _shutil.rmtree(_T_rc, ignore_errors=True)
 release_stores()
 
+# ---------------------------------------------------------------- University Lands' water charges beside its sections (2026-11-09)
+print("ul_water: University Lands' Rate and Damage Schedule, beside the nearest of its sections")
+import tempfile as _tf14                                                    # noqa: E402
+import build_university_lands as _bul14                                    # noqa: E402
+import ulwater as _ulw14                                                   # noqa: E402
+import landoverlay as _lo14                                                # noqa: E402
+import sitelines as _sll14                                              # noqa: E402
+_hd14 = " UNIVERSITY LANDS RATE AND DAMAGE SCHEDULE "
+_ft14 = " ".join(f"Rate & Damage Schedule {i} Effective: January 1, 2026" for i in range(1, 13))
+_s14 = ("RATE AND DAMAGE SCHEDULE IX. Water Pipeline Import / Export Fee Page 9 XII. Fresh Water and Sales Page 12 "
+        "EFFECTIVE January 1, 2026 " + _ft14 + _hd14
+        + "IX. Water Pipeline Import / Export Fee Fee 1. Water sourced from an aquifer which is Imported onto and/or Exported "
+        "from University Lands by temporary or permanent pipeline or produced/blended/recycled water Exported from University "
+        "Lands by temporary or term Easement pipeline (term will be limited to a maximum of 5- years). NEGOTIABLE FW – Min. "
+        "$0.10 PW - Min. $0.15/bbl" + _hd14
+        + "XII. FRESH WATER AND SALES A. Water Sales Contracts (Maximum 5-year term) Consideration 1. Water for municipal use "
+        "NEGOTIABLE B. Water Sales for Oil & Gas Development on University Leases Fee 1. Water produced from University Lands "
+        "for oil or gas well development including drilling & completions, construction, road maintenance, etc. $0.55/bbl."
+        + _hd14 + "XIII. SALT WATER DISPOSAL CONTRACTS (SWD) Consideration 1. University leases NEGOTIABLE Min. Prepaid "
+        "$10,000 for 5-year term plus $0.10/bbl. for UL water and $0.10/bbl. for non UL water injected into the disposal "
+        "well, or $1,000 a month (the greater of the two)" + _hd14)
+_r14 = _bul14.parse(_s14)
+check(_r14["effective"] == "2026-01-01" and _r14["water_for_oil_gas"]["usd_per_bbl"] == 0.55
+      and (_r14["pipeline_import_export"]["fresh_min_usd"], _r14["pipeline_import_export"]["produced_min_usd_per_bbl"],
+           _r14["pipeline_import_export"]["max_term_years"]) == (0.10, 0.15, 5)
+      and (_r14["disposal"]["prepaid_min_usd"], _r14["disposal"]["term_years"], _r14["disposal"]["usd_per_bbl_ul_water"],
+           _r14["disposal"]["usd_per_bbl_other_water"], _r14["disposal"]["or_usd_per_month"]) == (10000, 5, 0.10, 0.10, 1000)
+      and _r14["municipal"]["basis"] == "NEGOTIABLE",
+      "  the schedule's water charges are read from their own sections, the contents page's entry for section IX passed over")
+
+
+def _refused14(text: str) -> str | None:
+    try:
+        _bul14.parse(text)
+    except SystemExit as _e:
+        return str(_e)
+    return None
+
+
+_w14 = _refused14(_s14.replace("$0.55/bbl.", "$0.55 per barrel"))
+_d14 = _refused14(_s14.replace("Rate & Damage Schedule 7 Effective: January 1, 2026", "Rate & Damage Schedule 7 Effective: July 1, 2026"))
+check(_w14 is not None and "found 0 times" in _w14 and _d14 is not None and "effective dates disagree" in _d14,
+      f"  a figure whose words changed, or a page foot with another effective date, writes nothing: {(_w14 or '')[:90]}")
+try:
+    _bul14._county("Narnia")
+    _nc14 = False
+except SystemExit:
+    _nc14 = True
+check(_bul14._county("HUDSPETH") == "Hudspeth" and _bul14._county("mclennan") == "McLennan" and _bul14._county(None) is None
+      and _nc14, "  the layer's county is spelt as the platform spells it, and a county the roster does not know stops the build")
+
+
+def _sq14(w, s, e, n, block, section, county):
+    g = {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
+    return {"type": "Feature", "bbox": [w, s, e, n], "geometry": g,
+            "properties": {"BLOCK": block, "SECTION": section, "COUNTY": county, "ACRES": 320.0}}
+
+
+_ov14, _pa14 = _ulw14._ov, _ulw14.PATH
+with _tf14.TemporaryDirectory() as _td14:
+    with open(os.path.join(_td14, "university_lands.geojson"), "w", encoding="utf-8") as _fh:
+        json.dump({"type": "FeatureCollection", "features": [
+            _sq14(-102.005, 30.995, -102.0, 31.005, "1", "1", "Ward"),          # one section drawn in two parts
+            _sq14(-102.0, 30.995, -101.995, 31.005, "1", "1", "Ward"),
+            _sq14(-101.605, 30.995, -101.595, 31.005, "2", "7", "Ward")]}, _fh)
+    with open(os.path.join(_td14, "rates.json"), "w", encoding="utf-8") as _fh:
+        json.dump({"meta": {"published": "2026-01-01"}, "rates": _r14}, _fh)
+    _o14 = _lo14.Overlays(_td14)
+    _ulw14._ov = lambda: _o14
+    _ulw14.PATH = os.path.join(_td14, "rates.json")
+    _ulw14._load.cache_clear()
+    _in14 = _ulw14.near(31.0, -101.9975)
+    _nr14 = _ulw14.near(31.0, -101.82634)
+    _edge14 = _ulw14.pointgrid.distance_m(31.0, -101.82634, 31.0, -101.995)
+    _ci14 = _ulw14.clause(31.0, -101.9975) or ""
+    _cn14 = _ulw14.clause(31.0, -101.82634) or ""
+    _far14 = _ulw14.clause(31.0, -101.0)
+    _ulw14._ov, _ulw14.PATH = _ov14, _pa14
+    _ulw14.reload()
+check(_in14 and _in14["inside"] and _in14["inside"]["SECTION"] == "1" and _in14["within"] == 2
+      and _nr14 and _nr14["inside"] is None and _nr14["nearest"]["SECTION"] == "1"
+      and abs(_nr14["nearest"]["distance_m"] - _edge14) < 0.01 and _nr14["within"] == 2,
+      "  a section holding the centroid is named, one drawn in two parts counts once, and the nearest is measured on the "
+      "ellipsoid to the nearest point of its outline")
+check("The centroid lies in University Lands' Block 1, Section 1, in Ward County" in _ci14 and "1 more of its sections" in _ci14
+      and "$0.55 a barrel for water produced from its land" in _ci14 and "about $4,267 an acre-foot" in _ci14
+      and "$13.10 per 1,000 gallons" in _ci14
+      and "piped onto or off its land, a negotiated fee of at least $0.10, and for produced, blended or recycled water piped "
+          "off it, at least $0.15 a barrel" in _ci14
+      and "at least $10,000 prepaid for a 5-year term plus $0.10 a barrel injected, or $1,000 a month" in _ci14
+      and "not what any other owner charges" in _ci14 and "not what water from this parcel would fetch" not in _ci14,
+      f"  inside a section the line names it and the schedule's charges, with the acre-foot and 1,000-gallon figures: {_ci14[:160]}")
+check("nearest section, Block 1, Section 1, in Ward County, lies 10.0 mi from the centroid, one of 2 within 25 mi" in _cn14
+      and "not what water from this parcel would fetch" in _cn14 and _far14 is None and _ulw14.clause(None, None) is None,
+      f"  near one it says how far and how many lie within 25 mi, and beyond 25 mi of every section it is silent: {_cn14[:120]}")
+_uls14 = json.load(open(os.path.join(_REPO, "data", "water", "university_lands_water.json"), encoding="utf-8"))
+_ulm14 = json.load(open(os.path.join(_REPO, "data", "overlays", "university_lands.meta.json"), encoding="utf-8"))
+check(_uls14["meta"]["published"] == _uls14["rates"]["effective"] and _uls14["meta"]["sha256"]
+      and _ulm14["sections"] >= _bul14.MIN_SECTIONS and abs(_ulm14["acres"] - 2.1e6) < 2.1e5,
+      f"  the store dates the schedule it read and the overlay holds UL's {_ulm14['sections']:,} sections, "
+      f"{_ulm14['acres']:,} acres against the 2.1 million it states")
+_gt14 = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))["parcels"]
+_fs14 = _gt14["pecos_fort_stockton"]["record"]
+_kc14 = _gt14["kendall_hill_country"]["record"]
+_ft14l = _ulw14.clause(_fs14["location.lat"], _fs14["location.lon"]) or ""
+check(f"{_ulw14._usd(_uls14['rates']['water_for_oil_gas']['usd_per_bbl'])} a barrel" in _ft14l and "in Pecos County" in _ft14l
+      and _ulw14.clause(_kc14["location.lat"], _kc14["location.lon"]) is None,
+      f"  at Fort Stockton the line reads the store's own figure; in the Hill Country it is silent: {_ft14l[:110]}")
+import oilfieldlens as _ol14                                               # noqa: E402
+_sup14 = next(pt for pt in _ol14.PARTS if pt[0] == "supply")
+_ulr14 = next((r for r in _sup14[3] if r[0] == "ul_water"), None)
+_gy14 = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "gaps.yaml"), encoding="utf-8"))
+_fy14 = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+_fyk14 = _fy14.get("stores") or {}
+check(_ulr14 is not None and "data/overlays/university_lands.geojson" in _ulr14[2] and "25 mi" in _ulr14[3]
+      and "university_lands" in _gy14["overlays"]["water"] and "ul_water" in _sll14.LINES
+      and "university_lands_water.json" in _fyk14 and "overlays/university_lands.meta.json" in _fyk14,
+      "  the lens's supply part carries the row, its silence saying no section lies within 25 mi; the gap inventory classes "
+      "the sections as a water layer, and the freshness page declares both stores")
+release_stores()
+
+# ---------------------------------------------------------------- freshness dates a store written before the meta convention (2026-11-10)
+print("freshness: a store with no meta block is dated by its own top-level dates")
+import water_freshness as _wfm15                                          # noqa: E402
+with _tf14.TemporaryDirectory() as _td15:
+    _p15 = os.path.join(_td15, "old_store.json")
+    with open(_p15, "w", encoding="utf-8") as _fh:
+        json.dump({"version": "x-1", "built": "2026-09-15", "counties": {"Comal": {"retrieved": "2001-01-01"}},
+                   "published": 2020}, _fh)
+    _m15 = _wfm15._read_meta(_p15)
+    _q15 = os.path.join(_td15, "new_store.json")
+    with open(_q15, "w", encoding="utf-8") as _fh:
+        json.dump({"meta": {"retrieved": "2026-11-01"}, "built": "1999-01-01"}, _fh)
+    _n15 = _wfm15._read_meta(_q15)
+check(_m15 == {"built": "2026-09-15"} and _n15 == {"retrieved": "2026-11-01"},
+      f"  a store with no meta block gives its top-level date strings and nothing else; a meta block, where there is one, "
+      f"is the store's metadata ({_m15}, {_n15})")
+_frs15 = {r["store"]: r for r in _wfm15.rows()[0]}
+check(_frs15["ccn_release.json"]["retrieved"] and _frs15["ccn_release.json"]["status"] != "NO_DATE"
+      and _frs15["district_fee_requests.json"]["status"] == _frs15["pws_source_wells.json"]["status"] == "DERIVED",
+      "  the CCN-release store is dated by its own build, and the two stores built from others are declared derived")
+release_stores()
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

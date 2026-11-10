@@ -174,6 +174,7 @@ import levees                                                              # noq
 import heritage                                                            # noqa: E402
 import cropland                                                            # noqa: E402
 import unitwater                                                           # noqa: E402
+import ulwater                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -4265,6 +4266,21 @@ def desal_plant_line(r: dict) -> str | None:
     return desalsupply.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
 
 
+def ul_water_line(r: dict) -> str | None:
+    """University Lands' published charges for water on its land, beside the
+    nearest of its sections (ulwater.py over data/water/university_lands_water.json
+    and data/overlays/university_lands.geojson, read at render time from
+    location.lat, location.lon): the section that holds the centroid, or the
+    nearest within 25 mi, how far, and how many of its sections lie within
+    25 mi; and what its Rate and Damage Schedule charges — a fee a barrel for
+    water produced from its land for oil or gas well development, said as an
+    acre-foot and per 1,000 gallons; its minimums for water piped onto or off
+    its land; and its charge for a disposal well on a University lease.
+    University Lands' charges for its own land: not a market price, nor what
+    water from the parcel would fetch. Silent beyond 25 mi of every section."""
+    return ulwater.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def usable_water_bound_line(r: dict) -> str | None:
     """A bound on the protection depth near the centroid from the surface
     casing of the oil and gas wells completed since 2014 within 2 mi
@@ -4772,6 +4788,7 @@ LINES = {
     "salinity_trend": salinity_trend_line,
     "brackish_band": brackish_band_line,
     "desal_plant": desal_plant_line,
+    "ul_water": ul_water_line,
     "produced_water_tests": produced_water_tests_line,
     "produced_water_chemistry": produced_water_chemistry_line,
     "produced_water_permits": produced_water_permits_line,

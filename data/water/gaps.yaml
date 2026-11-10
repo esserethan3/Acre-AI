@@ -1803,6 +1803,9 @@ overlays:
     haynesville_aus:
       state: NOT_APPLICABLE
       why: "USGS's six assessment units for the Haynesville Formation (2024), four of them reaching Texas: the outlines of formations it assessed for undiscovered oil and gas, two continuous (the Sabine Uplift, 60 percent of it in Texas, and the North Louisiana Salt Basin) and four conventional, the Western Shelf and Western Slope carbonates lying deep under much of East, Central and South Texas. A point outside them has nothing to record; the oilfield lens's basin label names them where no Permian or Eagle Ford unit holds the centroid, and the unit_water line reads the Sabine Uplift unit's outline for USGS's water and proppant estimate."
+    university_lands:
+      state: NOT_APPLICABLE
+      why: "University Lands' 3,226 sections, the Permanent University Fund's land: eighteen West Texas counties hold nearly all of it, and four others a few sections. A point more than 25 mi from every section has nothing to record; the ul_water line names the section holding the centroid or the nearest within 25 mi, beside what University Lands' Rate and Damage Schedule charges for water on its land."
     sra:
       state: NOT_APPLICABLE
       why: "The Railroad Commission's three Seismic Response Areas, where it manages disposal-well injection after earthquakes — Northern Culberson-Reeves, Gardendale and Stanton. A point outside them has nothing to record; within 25 km of one the line says how far outside it lies."

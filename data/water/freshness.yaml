@@ -377,6 +377,19 @@ stores:
       Six units, four reaching Texas, read by the oilfield lens for its basin
       label where no Permian or Eagle Ford unit holds the point, and by the
       unit_water line for the Sabine Uplift unit's outline.
+  overlays/university_lands.meta.json:
+    source: "University Lands (The University of Texas System): its GIS layer of its sections (services3.arcgis.com, UL_Section, layer 46)"
+    source_cadence: monthly
+    basis: source states
+    basis_note: "University Lands' GIS Data page (universitylands.utsystem.edu/Resources/GIS, read 2026-11-09): 'Files updated at the beginning of each month.' The sections are the Permanent University Fund's land, which changes little; monthly at the source, the recheck is ours"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_university_lands.py"
+    also_files:
+      - overlays/university_lands.geojson
+    note: >-
+      UL's 3,226 sections on 2026-11-09, 2,112,343 acres measured in
+      EPSG:3083, read by the ul_water line for the section holding the
+      centroid or the nearest within 25 mi.
   mag/mag.meta.json:
     source: "TWDB modeled available groundwater by county (2021 joint planning summaries)"
     one_off: true
@@ -938,6 +951,20 @@ stores:
       The Eagle Ford's figures are read from the fact sheet's tables, each
       quantity's unit means held to the table's total; the Haynesville's from
       the data release's tables, held to the fact sheet's table 2.
+  university_lands_water.json:
+    source: "University Lands (The University of Texas System), Rate and Damage Schedule: its water charges (sections IX, XII and XIII)"
+    source_cadence: "each schedule names the day it takes effect; the one read takes effect on January 1, 2026"
+    basis: observed
+    basis_note: "the schedule read on 2026-11-09 from University Lands' Resources page, which links it as Rate_Damage_Schedule.pdf?202601: 'EFFECTIVE January 1, 2026' on its cover and every page; its server dates the file 2026-10-13. The schedule states no cadence"
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_university_lands.py"
+    note: >-
+      Read by the ul_water line: $0.55 a barrel for water produced from
+      University land for oil or gas well development, the minimums for
+      water piped onto or off it, and the disposal charge on a University
+      lease. Each figure is read in its own section and must be found
+      there once, with one effective date on every page, or nothing is
+      written; the PDF is kept under data/water/raw/university_lands/.
   oil/wells.meta.json:
     source: "Railroad Commission of Texas, from its download server: the Full Wellbore file (dbf900), the Production Data Query dump (PDQ_DSV.zip) and the horizontal drilling permits (daf318); with FracFocus's disclosures (the FracFocusCSV.zip frac_activity reads) and the W-10/G-10 tests of well_tests.json.gz"
     source_cadence: "monthly: the PDQ dump on the last Saturday of each month and the horizontal permits by the third Monday; the Full Wellbore file weekly"
@@ -1066,9 +1093,8 @@ stores:
       service state no update schedule and no edit date, so the cadence stays undeclared.
   pws_source_wells.json:
     source: TCEQ's mapped public water system source wells joined to TWDB's groundwater database by the state well number TCEQ publishes
-    source_cadence: derived
-    basis: rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own
-    recheck_days: 180
+    derived: true
+    basis: "not a source — rebuild it whenever pws_sources.json or the GWDB tables move; it fetches nothing of its own"
     builder: "python3 platform/bulk/build_pws_source_wells.py"
   water_districts.json:
     source: TCEQ water districts (the Water Districts Viewer's own map service)
@@ -1085,9 +1111,8 @@ stores:
     builder: "python3 platform/bulk/build_sso.py"
   district_fee_requests.json:
     source: derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
-    source_cadence: derived
-    basis: derived
-    recheck_days: 180
+    derived: true
+    basis: "not a source — rebuild it whenever district_fees.json or district_fee_docs.json is refreshed; it fetches and sends nothing"
     builder: "python3 platform/bulk/district_fee_requests.py"
   district_fee_docs.json:
     source: the districts' own websites, searched for a published fee schedule or fee order

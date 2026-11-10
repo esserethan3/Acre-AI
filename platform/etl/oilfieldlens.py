@@ -70,6 +70,9 @@ PARTS = (
         ("desal_plant", "the nearest public water supply desalination plant on TWDB's map, however far",
          ("data/water/desal_supply.json",),
          "TWDB's desalination map holds no plant"),
+        ("ul_water", "the University Lands section holding the centroid, or the nearest within 25 mi",
+         ("data/water/university_lands_water.json", "data/overlays/university_lands.geojson"),
+         "no University Lands section within 25 mi of the centroid; nearly all of its land lies in West Texas"),
     )),
     ("demand", "Demand", "water oilfield work takes near here", (
         ("frac_activity", "within 5 and 10 mi of the centroid, and the county",

@@ -22,6 +22,7 @@ import sys
 import time
 import zipfile
 from decimal import ROUND_HALF_UP, Decimal
+from typing import Any, cast
 
 import qa_common as qa
 
@@ -41,14 +42,14 @@ class Viewer:
         w = self._get(BASE + report)
         v = self._get(BASE + VIEW, headers={"Referer": w.url})
         self.text = v.text
-        sel = re.search(r'<select[^>]*name="(rptViewer\$ctl08\$ctl03\$ddValue)"[^>]*>(.*?)</select>', v.text, re.S)
+        sel = cast(re.Match, re.search(r'<select[^>]*name="(rptViewer\$ctl08\$ctl03\$ddValue)"[^>]*>(.*?)</select>', v.text, re.S))
         self.years = {int(y): val for val, y in re.findall(r'<option[^>]*value="(\d+)"[^>]*>\s*(\d{4})', sel.group(2))}
 
-    def _get(self, url, **kw):
+    def _get(self, url, **kw) -> Any:
         import requests
         for attempt in range(qa.RETRIES + 1):
             try:
-                r = self.s.get(url, timeout=300, **kw) if "data" not in kw else None
+                r = cast(Any, self.s.get(url, timeout=300, **kw) if "data" not in kw else None)   # no caller passes data
             except requests.RequestException:
                 if attempt == qa.RETRIES:
                     raise

@@ -37,6 +37,7 @@ import os
 import re
 import sys
 import urllib.parse
+from typing import cast
 
 import qa_common as qa
 
@@ -67,7 +68,7 @@ def _event(r: dict, lat: float, lon: float, keep_unplaced: bool = False) -> dict
         mag = None
     return {"id": r.get("id"), "time": r.get("time") or "", "lat": elat, "lon": elon, "mag": mag,
             "updated": r.get("updated") or "", "status": r.get("status") or "",
-            "km": qa.hav(lat, lon, elat, elon) / 1000 if elat is not None else None}
+            "km": qa.hav(lat, lon, elat, cast(float, elon)) / 1000 if elat is not None else None}
 
 
 def events(lat: float, lon: float, km: float, until: str, minmag: float | None = None,
@@ -136,7 +137,7 @@ def listing(after: dict, held: dict, lat: float, lon: float) -> list[dict]:
             kind = "revised since the read: counted as held"
         out.append({"id": i, "kind": kind, "origin": e["time"][:19] or (s or {}).get("time"), "updated": e["updated"],
                     "now": {"mag": e["mag"], "km": None if e["km"] is None else round(e["km"], 2), "status": e["status"]},
-                    "held": None if s is None else {"mag": s["mag"], "km": round(s_km, 2)}})
+                    "held": None if s is None else {"mag": s["mag"], "km": round(cast(float, s_km), 2)}})
     return out
 
 

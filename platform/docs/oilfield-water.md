@@ -3869,6 +3869,16 @@ record cites by hash is on `main`.
   branch restarted from it. The push that merged it ran the full job on `main`, run 3343 (id 42814711107), which
   passed every suite and the type check over every module (12:19 to 12:38 UTC), its ETL suite in 8 minutes (12:21 to
   12:28 UTC).
+- *2026-11-10, #99:* #97's CI record, the frac water ahead line (the horizontal wells permitted near the parcel in the
+  24 months to the permit file's date that no frac job has reached, and what they would take at the play's median job)
+  in the oilfield lens's demand part, the golden rows, the lead export and the portal, and the line named in the
+  statewide map's popup and on the tract page's lens card: three commits, `3cb603b5` to `14d987c9`. `checks.sh` passed
+  in full on `14d987c9`, 19 minutes; its first run, on `9a05e05e`, stopped after 12 minutes at the map build suite,
+  whose popup did not yet read the line. Its smoke job, tests run 3344 (id 42821897201), passed every step from 13:09
+  to 13:13 UTC, the frac water ahead block among them. #99 merged with a merge commit, `b3bbf144`, at 13:14 UTC, and
+  the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3345 (id
+  42822754420), which passed every suite and the type check over every module (13:14 to 13:33 UTC), its ETL suite in 8
+  minutes (13:16 to 13:24 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5763,6 +5773,48 @@ wells' barrels over the same months and rings beside them, and the nearest activ
   produced water returned or water brought in, fresh, brackish or produced elsewhere, and the H-10 does not say which;
   the store keeps no gas volume, so a CO2 flood's gas is not counted. Permitted is not injected, and a month not
   reported is not a zero.
+
+## The oil and water builders and the QA readers, under the type check (2026-11-10)
+
+- **What was left.** After #96, 30 of the files on `platform/pyright_pending.txt` were builders run by hand and the
+  readers the golden checks are made with, 152 errors among them: eleven builders and `oil_sources`, the module the oil
+  wells, the design read and the H-8 losses read RRC's files through (`build_aquifer_exemptions`,
+  `build_drilling_permits`, `build_fracfocus`, `build_h8_spills`, `build_oil_wells`, `build_permian_aus`,
+  `build_produced_water_chem`, `build_spills`, `build_tri_releases`, `build_wqp_results`, `build_wqp_stations`), 79
+  errors; and 18 readers in `platform/qa`, 73. Each is clean now and off the list. No refresh job runs any of them
+  (runner parity reaches no source from them), and no store moves.
+- **What the builders say.** The Full Wellbore reader's well bore, completion and filing are declared for the dicts
+  they are and its member lines for the iterator they are; the spill register's sites, a drilling permit's fields and
+  the Permian assessment units' shape records likewise; a workbook's cells are the values openpyxl hands back (USGS's
+  produced-water chemistry), and a CSV row's are text or None (the portal's stations). Where the code already rests on
+  a value, a cast says so: the H-8 workbook's year from its name (every workbook RRC posts is h8s-YYYY.xlsx), TRI's
+  answer where none may be absent, an aquifer exemption's area (a missing one is None, which `float()` refuses as
+  before), a well's field from its permit, and a county's distance where the county is one the boundary layer holds
+  (FracFocus). `build_fracfocus` holds a table's column map present, as `classify` sets it for every table it names,
+  with two asserts.
+- **One reader's branches, nested.** `oil_sources.wellbores` tested a casing, perforation, liner or form segment's
+  filing in the first of five branches, a test Pyright could not carry into the other four; the four segments sit
+  under the one test now. Run old against new over the held Full Wellbore file, the two give the same 1,214,063 well
+  bores and the same counts.
+- **The QA readers.** The same kinds of edit: a regex match held where the row or the file names it, a workbook's cells
+  as values, a distance on a county the layer holds, a fetch declared to return the answer it returns, and a filter on
+  pyshp's records that drops nothing (pyshp yields None only with `deleted_as_None`). `daily_injection_check`'s
+  `half_text` said it returns two values; it returns three, and says so. Three refusal messages read `e.code` as their
+  guard does, `getattr(e, "code", None)`, and `fracfocus_check` names `urllib.request` in the function whose own
+  `import urllib.error` rebinds the package there (the module imports it at its top).
+- **The Water Quality Portal, under the network rule.** `build_wqp_stations` and `build_wqp_results` asked the portal
+  again on any answer but a 200, a 403 and a 407 among them, four times in all: round 6 brought the rule to the eight
+  refresh clients that retried a refusal (step 54b), and these two, run by hand, were not among them. They keep it now
+  (`netrule.py`): a 403 or 407 is refused at the first answer and never asked again, any other client error but a 429 is
+  raised at once, and a reset, a timeout, a 429 or a server error is asked again, three more times at most. Through the
+  ETL suite's new block, a 403, a 407 and a 404 are each asked once (the code before asked each four times), and a 503,
+  a reset and a 429 before a 200 reach it on the fourth ask, as before.
+- **Checked.** Each file's syntax tree with its annotations removed and each cast read as the value it casts, against
+  the files as they were: 16 differ only by a typing import and `qa_wells.py` not at all; four more differ by a typing
+  import and a return annotation evaluated where the function is defined (three `-> Any` and `half_text`'s), as
+  `fracfocus_check.py` does beside its import (`-> Any`). The statements that do differ are the nesting, the two
+  asserts, the pyshp filter, the three refusal messages, the import and the network rule. Pyright 1.1.408 on CI's
+  packages gives 0 errors on the 30 files; the list holds 127 files, 988 errors among them.
 
 ## Still to do
 

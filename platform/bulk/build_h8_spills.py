@@ -45,6 +45,7 @@ import sys
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
+from typing import cast
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import countyplace                                                   # noqa: E402
@@ -145,7 +146,7 @@ def _report_rows(path: str, counts: Counter):
     reports (forms 1 to 187, to 2021-10-15, every one of them in h8s-2021.xlsx as well) and keeps its own year's 1,594
     on its second sheet. Reading only the first sheet lost 2015 and counted those 187 twice."""
     import openpyxl                                                   # noqa: PLC0415
-    fy = int(re.search(r"(\d{4})\.xlsx$", path).group(1))
+    fy = int(cast(re.Match, re.search(r"(\d{4})\.xlsx$", path)).group(1))   # every workbook RRC posts is h8s-YYYY.xlsx
     took = 0
     for ws in openpyxl.load_workbook(path, read_only=True).worksheets:
         rows = ws.iter_rows(values_only=True)

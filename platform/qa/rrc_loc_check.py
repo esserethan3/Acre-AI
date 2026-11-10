@@ -3,11 +3,12 @@
 against RRC itself: the GIS viewer's Horiz/Dir Surface Locations (layer 9) for a horizontal or directional well, else
 RRC-Well Bottom Location on the Texas Open Data Portal for a vertical one."""
 import json, math, sys, time, urllib.error, urllib.parse, urllib.request
+from typing import Any
 from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
 _GEOD = _Geod(ellps="GRS80")
 rec = json.load(open(sys.argv[1]))
 UA = {"User-Agent": "ACRE AI golden check"}
-def get(url):
+def get(url) -> Any:
     """Round 6's network rule: a reset, a timeout, a 429 or a 5xx is tried three more times at most; a 403 or 407 stops
     the reader at once, never retried."""
     for i in range(4):

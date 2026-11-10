@@ -41,6 +41,7 @@ import hashlib
 import json
 import os
 import re
+from typing import Any
 import sys
 import urllib.request
 import zipfile
@@ -151,6 +152,7 @@ def read(stem_path: str, basin: str, assessed: str, year: int, citation: str) ->
     r = shapefile.Reader(stem_path, encoding="latin-1")
     names = [f[0].upper() for f in r.fields[1:]]
     out = []
+    sr: Any                                     # a shape and its record; every one this reads carries both
     for sr in r.shapeRecords():
         rec = dict(zip(names, sr.record))
         g = shape(sr.shape.__geo_interface__)

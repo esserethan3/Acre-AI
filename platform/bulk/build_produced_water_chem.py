@@ -46,6 +46,7 @@ import re
 import statistics
 import sys
 import urllib.request
+from typing import Any, Iterator, cast
 from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -135,7 +136,8 @@ def build(out_path: str = OUT) -> dict:
     item, path = fetch()
     sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-    rows = wb[wb.sheetnames[0]].iter_rows(values_only=True)
+    # cells as the workbook holds them: the columns read here as text are text in every release read
+    rows = cast(Iterator[tuple[Any, ...]], wb[wb.sheetnames[0]].iter_rows(values_only=True))
     head = next(rows)
     ix = {h: i for i, h in enumerate(head)}
     missing = [c for c in ("IDUSGS", "STATE", "LATITUDE", "LONGITUDE", "COORDAPX", "COUNTY", "TDS", "TDSDESC", *IONS) if c not in ix]

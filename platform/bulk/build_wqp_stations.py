@@ -29,6 +29,10 @@ import json
 import os
 import sys
 import time
+from typing import Any, Iterator, cast
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from netrule import Refused                                       # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "wqp")
@@ -41,18 +45,25 @@ PAUSE_S = 1.0
 
 
 def _get(params: dict, tries: int = 4) -> str:
+    """The portal's answer under the network rule (netrule.py): a 403 or 407 is refused at once and never asked again,
+    any other client error but a 429 raised at once; a reset, a timeout, a 429 or a server error tried again."""
     import requests
-    last = None
+    last: Exception | None = None
     for i in range(tries):
         try:
             r = requests.get(URL, params=params, timeout=300, headers={"User-Agent": "acre-ai water research (python-requests)"})
+        except Exception as e:                       # noqa: BLE001 — a reset or a timeout: retried, then raised
+            last = e
+        else:
             if r.status_code == 200:
                 return r.text
+            if r.status_code in (403, 407):
+                raise Refused(f"{URL}: {r.status_code} (not retried)")
+            if r.status_code != 429 and r.status_code < 500:
+                raise RuntimeError(f"{URL}: {r.status_code} {r.text[:200]}")
             last = RuntimeError(f"{r.status_code} {r.text[:200]}")
-        except Exception as e:                       # noqa: BLE001 — retried, then raised
-            last = e
         time.sleep(2 ** i)
-    raise last
+    raise last if last is not None else RuntimeError(f"{URL}: asked {tries} times, no answer")
 
 
 def counties() -> list[tuple[str, str]]:
@@ -64,7 +75,8 @@ def counties() -> list[tuple[str, str]]:
 def summarise(text: str) -> list[dict]:
     """Per-station summaries from the portal's periodOfRecord CSV."""
     by: dict = {}
-    for r in csv.DictReader(io.StringIO(text)):
+    # each row's cells as text, or None where a row runs short; float() refuses a None below, and the row is passed over
+    for r in cast(Iterator[Any], csv.DictReader(io.StringIO(text))):
         sid = r.get("MonitoringLocationIdentifier")
         if not sid:
             continue

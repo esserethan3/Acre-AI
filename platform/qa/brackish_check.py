@@ -15,6 +15,7 @@ import io
 import os
 import sys
 import zipfile
+from typing import cast
 
 import shapefile
 
@@ -29,7 +30,7 @@ def layer(folder: str, name: str, cols: tuple) -> list[dict]:
     r = shapefile.Reader(dbf=io.BytesIO(z.read(dbf)))
     names = [f[0] for f in r.fields[1:]]
     ix = [names.index(c) for c in cols]
-    return [dict(zip(cols, (rec[i] for i in ix))) for rec in r.iterRecords()]
+    return [dict(zip(cols, (rec[i] for i in ix))) for rec in r.iterRecords() if rec is not None]   # None only with deleted_as_None
 
 
 def num(v):
@@ -62,12 +63,12 @@ def main() -> int:
     results = []
     for name, p in qa.parcels(sys.argv[1]).items():
         lat, lon = p["record"]["location.lat"], p["record"]["location.lon"]
-        near = sorted((qa.hav(lat, lon, la, lo), i) for i, (la, lo) in wells.items() if la is not None and abs(la - lat) < 0.1 and abs(lo - lon) < 0.1)
+        near = sorted((qa.hav(lat, lon, la, cast(float, lo)), i) for i, (la, lo) in wells.items() if la is not None and abs(la - lat) < 0.1 and abs(lo - lon) < 0.1)
         near = [(d, i) for d, i in near if d <= 5 * qa.MILE]
         m_all = [(d, r) for d, i in near for r in meas.get(i, []) if num(r["TDS_mgL"]) is not None]
         c_all = [(d, r) for d, i in near for r in calc.get(i, []) if num(r["TDS"]) is not None]
-        m_band = [(d, r) for d, r in m_all if LOW <= num(r["TDS_mgL"]) <= HIGH]
-        c_band = [(d, r) for d, r in c_all if LOW <= num(r["TDS"]) <= HIGH]
+        m_band = [(d, r) for d, r in m_all if LOW <= cast(float, num(r["TDS_mgL"])) <= HIGH]
+        c_band = [(d, r) for d, r in c_all if LOW <= cast(float, num(r["TDS"])) <= HIGH]
         ph = []
         if m_band:
             d, r = m_band[0]

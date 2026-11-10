@@ -37,6 +37,7 @@ TCEQ via data.texas.gov, public domain.
 from __future__ import annotations
 import argparse, collections, json, os, ssl, sys, urllib.parse, urllib.request
 from datetime import date
+from typing import Any
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_tx_map import FIPS_NAME                                  # noqa: E402
@@ -83,7 +84,7 @@ def main() -> None:
     rows = pull()
     print(f"  {len(rows):,} incidents on the record")
 
-    by: dict = collections.defaultdict(lambda: {
+    by: dict[str, dict[str, Any]] = collections.defaultdict(lambda: {
         "incidents": 0, "incidents_since_2015": 0,
         "media": collections.Counter(), "nature": collections.Counter(),
         "first": None, "last": None})

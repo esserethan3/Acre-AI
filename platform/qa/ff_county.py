@@ -1,5 +1,6 @@
 """FracFocus: the county each job names against the county its API number codes, and the 1,333 by county."""
 import gzip, json, sys, collections
+from typing import cast
 sys.path.insert(0, "platform/bulk")
 from build_tx_map import FIPS_NAME
 import county_shapes
@@ -23,7 +24,7 @@ for r in rows:
     if ac is None or ac not in shapes:
         api_unknown += 1
         continue
-    a_off = county_shapes.distance_m(ac, lon, lat) / MILE
+    a_off = cast(float, county_shapes.distance_m(ac, lon, lat)) / MILE       # ac is one of the layer's counties
     n_bad, a_bad = off > 1.0, a_off > 1.0
     if ac != cty:
         differ += 1

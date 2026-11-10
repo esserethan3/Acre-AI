@@ -24,6 +24,7 @@ import io
 import re
 import zipfile
 from collections import Counter, defaultdict
+from typing import Any, Iterator
 
 OVER = {**{c: (str(i), 1) for i, c in enumerate("{ABCDEFGHI")}, **{c: (str(i), -1) for i, c in enumerate("}JKLMNOPQR")}}
 
@@ -111,7 +112,9 @@ def wellbores(path: str, counts: Counter):
     """Each well bore of the Full Wellbore file as a dict (see _well), in file order. The production keys under "keys"
     are an oil lease (O-district-lease) or a gas well id (G-district-id), held for the join and never written."""
     from build_protection_depths import records                           # noqa: PLC0415 — the file's own reader
-    cur = comp = filing = None
+    cur: dict[str, Any] | None = None
+    comp: dict[str, Any] | None = None
+    filing: dict[str, Any] | None = None
     for r in records(path, counts):
         t = r[:2]
         if t == "01":
@@ -139,23 +142,24 @@ def wellbores(path: str, counts: Counter):
                       "drl_compl": _date(r[47:55]), "plugback": _num(r[55:60]) or None,
                       "psa": r[109] == "Y" or None, "allocation": r[110] == "Y" or None}
             comp["filings"].append(filing)
-        elif t in ("06", "07", "08", "09") and filing is None:
-            counts["segment_without_filing_" + t] += 1
-        elif t == "06":                       # casing: size (in), weight (lb/ft), depth set, multistage tool, sacks, hole, top of cement
-            wt, wt10 = _num(r[11:14]), _num(r[14])
-            filing.setdefault("casing", []).append([
-                _size(r[5:7], r[7:9], r[9:11]), round(wt + (wt10 or 0) / 10, 1) if wt else None,
-                _num(r[19:24]) or None, _num(r[24:29]) or None, _num(r[29:34]) or None,
-                _size(r[35:37], r[37:39], r[39:41]), r[42:49].strip() or None])
-        elif t == "07":
-            filing.setdefault("perfs", []).append([_num(r[5:10]) or None, _num(r[10:15]) or None, r[15:17].strip() or None])
-        elif t == "08":
-            filing.setdefault("liners", []).append([_size(r[5:7], r[7:9], r[9:11]), _num(r[11:16]) or None,
-                                                     _num(r[16:21]) or None, _num(r[21:26]) or None])
-        elif t == "09":
-            nm = " ".join(r[5:37].split())
-            if nm:
-                filing.setdefault("forms", []).append([nm, _num(r[37:42]) or None])
+        elif t in ("06", "07", "08", "09"):
+            if filing is None:
+                counts["segment_without_filing_" + t] += 1
+            elif t == "06":                   # casing: size (in), weight (lb/ft), depth set, multistage tool, sacks, hole, top of cement
+                wt, wt10 = _num(r[11:14]), _num(r[14])
+                filing.setdefault("casing", []).append([
+                    _size(r[5:7], r[7:9], r[9:11]), round(wt + (wt10 or 0) / 10, 1) if wt else None,
+                    _num(r[19:24]) or None, _num(r[24:29]) or None, _num(r[29:34]) or None,
+                    _size(r[35:37], r[37:39], r[39:41]), r[42:49].strip() or None])
+            elif t == "07":
+                filing.setdefault("perfs", []).append([_num(r[5:10]) or None, _num(r[10:15]) or None, r[15:17].strip() or None])
+            elif t == "08":
+                filing.setdefault("liners", []).append([_size(r[5:7], r[7:9], r[9:11]), _num(r[11:16]) or None,
+                                                         _num(r[16:21]) or None, _num(r[21:26]) or None])
+            elif t == "09":
+                nm = " ".join(r[5:37].split())
+                if nm:
+                    filing.setdefault("forms", []).append([nm, _num(r[37:42]) or None])
         elif t == "13":                       # WGS84, the sign over-punched; the survey name (cols 12-66) is never read
             lat, lon = signed7(r[132:142]), signed7(r[142:152])
             if lat and lon:
@@ -171,7 +175,9 @@ WC = "OG_WELL_COMPLETION_DATA_TABLE.dsv"
 FD = "OG_FIELD_DW_DATA_TABLE.dsv"
 
 
-def _lines(z: zipfile.ZipFile, member: str):
+def _lines(z: zipfile.ZipFile, member: str) -> Iterator[Any]:
+    """The member's header split into its names, then its lines as they stand."""
+    raw: Any                                  # a zip member's stream, which BufferedReader reads as a raw one
     with z.open(member) as raw:
         fh = io.TextIOWrapper(io.BufferedReader(raw, 1 << 22), encoding="latin-1", newline="")
         yield fh.readline().rstrip("\r\n").split("}")
@@ -273,7 +279,7 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
         names[f[ix["FIELD_NO"]].strip()] = " ".join(f[ix["FIELD_NAME"]].split())
     out = {}
     for k in set(first) | set(wells):
-        rec = {"wells": sorted(wells.get(k, ()))}
+        rec: dict[str, Any] = {"wells": sorted(wells.get(k, ()))}
         if k in first:
             rec["first"], rec["last"] = f"{first[k][:4]}-{first[k][4:]}", f"{last[k][:4]}-{last[k][4:]}"
         a = agg.get(k)

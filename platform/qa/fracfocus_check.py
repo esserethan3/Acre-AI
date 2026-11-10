@@ -11,6 +11,7 @@ only). The jobs so placed within 10 mi of a parcel are written to argv[4] for rr
 
     python3 platform/qa/fracfocus_check.py data/water/raw/fracfocus/FracFocusCSV.zip data/boundaries/tx_counties.geojson data/water/surface_casing.json.gz PLACED.json"""
 import csv, io, json, math, statistics, sys, zipfile, datetime as dt, re, urllib.parse, urllib.request
+from typing import Any
 from pyproj import Transformer
 from shapely.geometry import shape, Point
 from shapely.ops import transform
@@ -56,9 +57,9 @@ with zipfile.ZipFile(Z).open("DisclosureList_1.csv") as raw:
         w = float(r["TotalBaseWaterVolume"]) if r["TotalBaseWaterVolume"].strip() else None
         jobs.setdefault((api, s, e), []).append((lat, lon, re.sub(r"(?i)\s+county$", "", r["CountyName"].strip()).upper(), w if w and w > 0 else None, r["FFVersion"], src.get(r["DisclosureId"])))
 VIEWER = "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/{}/query"
-def rrc_get(url, tries=3):
+def rrc_get(url, tries=3) -> Any:
     """A reset or timeout is tried again; a 403 or 407 is a refusal, raised at once."""
-    import time, urllib.error
+    import time, urllib.error, urllib.request
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ACRE AI golden check"}), timeout=120) as r:

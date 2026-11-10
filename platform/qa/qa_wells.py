@@ -35,7 +35,7 @@ def spots(lat: float, lon: float, miles: float) -> list[tuple[float, str]]:
     rows = qa.soda("uumf-5r4y", {"$select": "api,gis_lat83,gis_long83",
                                  "$where": f"gis_lat83 between {s:.6f} and {n:.6f} and gis_long83 between {w:.6f} and {e:.6f}", "$order": "api,:id"})
     keys = sorted({k for k in (_key(r.get("api")) for r in rows) if k and not k.startswith("-")})
-    first: dict[str, tuple[float, float]] = {}
+    first: dict[str, tuple[float | None, float | None]] = {}
     for i in range(0, len(keys), 100):                       # every spot those APIs have, statewide: the first is the one kept
         inlist = ",".join(f"'{k}'" for k in keys[i:i + 100])
         for r in qa.soda("uumf-5r4y", {"$select": "api,gis_lat83,gis_long83", "$where": f"api in ({inlist})", "$order": "api,:id"}):

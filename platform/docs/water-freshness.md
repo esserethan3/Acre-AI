@@ -97,8 +97,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-10-31 | 10 | 180 |
 | `gcd_counties.json` | FRESH | derived | derived | — | 2026-11-06 | 4 | 365 |
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-11-06 | 4 | 180 |
-| `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-11-02 | 8 | 30 |
-| `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-11-02 | 8 | 30 |
+| `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-11-10 | 0 | 30 |
+| `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-11-10 | 0 | 30 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-02 | 8 | 180 |
 | `gw_levels_county.json` | FRESH | nightly | source states | — | 2026-09-18 | 53 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-11-09 | 2026-11-09 | 1 | 45 |
@@ -114,8 +114,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `lpst_sites.json` | FRESH | daily | source states | — | 2026-11-07 | 3 | 30 |
 | `market/glo_easement_rates.json` | FRESH | yearly: the base rates may rise on September 1, the first day of the state's fiscal year | source states | — | 2026-11-10 | 0 | 90 |
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 53 | 180 |
-| `nclimdiv_county.json.gz` | FRESH | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-11-02 | 8 | 35 |
-| `nclimdiv_county_rows.json.gz` | FRESH | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-11-02 | 8 | 35 |
+| `nclimdiv_county.json.gz` | FRESH | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-11-10 | 0 | 35 |
+| `nclimdiv_county_rows.json.gz` | FRESH | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-11-10 | 0 | 35 |
 | `nfip_communities.json` | FRESH | OpenFEMA's dataset record carries a refresh of 2026-11-05 and its Texas rows were last changed between 2026-08-25 and 2026-09-18; FEMA states no schedule | observed | 2026-09-18 | 2026-11-05 | 5 | 30 |
 | `nfip_multiple_loss.json` | FRESH | the file's rows carry an as-of date (2026-10-21 in the 2026-11-07 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule | observed | 2026-10-21 | 2026-11-07 | 3 | 45 |
 | `nid_dams.json` | FRESH | 'This layer is checked weekly for updates' (the layer's item page), from USACE's enterprise source; each record carries the date it was last updated, the newest 2026-11-04 on 2026-11-08 | source states | 2026-11-06 | 2026-11-08 | 2 | 90 |

@@ -5173,6 +5173,45 @@ published price for using land in the Permian, for a well pad, a pipeline or roa
   figure agrees. The golden file holds the row at all eight parcels: read by hand at the three where it speaks (Fort
   Stockton, Gardendale and the Reagan County parcel, whose centroid lies in a section), silent at the other five.
 
+## What state mineral leases drew in the parcel's county: the GLO's lease sales (2026-11-10)
+
+The School Land Board leases the minerals of state land by sealed bid, a few sales a year: the Permanent School Fund's
+lands, and the bays, the Gulf and the riverbeds the state owns. The General Land Office's Past Bid Sales page links a
+Tabulation of Bids for each sale, every tract that drew a bid with its county, acres and bids, the high bid first: a
+public, recurring record of what state mineral leases draw. The `state_lease_bids` line gives the parcel's county its
+share of it.
+
+- **The store.** `build_glo_lease_bids.py` reads every tabulation the page links into `data/oil/glo_lease_bids.json`:
+  10 sales from 2019-10-08 to 2026-10-20, 224 tracts in
+  46 counties. Each keeps its sale, area number, county or counties, acres, number of bids, high bid
+  and that bid an acre, whether its description limits it to depths below a well already drilled, whether it lies under
+  water and whether its lease is geothermal (one, in El Paso County in 2022). The bidders, the lease numbers and the legal
+  descriptions, their surveys among them, are not kept.
+- **How it is read.** The page is fetched twice, and the two fetches must agree on the tabulations it links. Each PDF is
+  kept under `data/water/raw/glo_lease_bids/` with its sha256. `pdftotext -layout` gives each tract as a line opening
+  "MGL # n" and ending in its county and acres, then its bids. The county column spells counties as the roster does
+  while the legal descriptions print in capitals, so a county is matched as spelt:
+  - a name glued to the comment before it ("DEPTHReeves") counts;
+  - two counties joined by "and" both count;
+  - a cell wrapped onto the next line is read there;
+  - a name the column cut short ("Throckmorto") counts only where one county begins so.
+  Four 2024 tracts print "#######" for their acres, an overflowed cell: they keep their bids but no figure an acre. A
+  tract placed in no county, a tract with no bid, or a tabulation with two sale dates writes nothing.
+- **The line.** In the parcel's county: how many tracts drew bids, the high bid an acre (the median and the range), how
+  many lie under water and how many were depth-limited, and the latest sale's. It sits with the oil and gas rows. At Orla:
+
+> The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Reeves County 54 tracts drew bids, the high bid a median $4,076 an acre (over the 52 whose acres the tabulation prints), from $1,150 to $27,856; 9 of them under a river, a bay or a lake; 6 limited to depths below a well already drilled; the latest here, on October 20, 2026: 2 tracts, the high bid a median $3,854 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for
+
+- **What it is not.** Preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this
+  parcel's minerals would lease for. The tabulation itself says it "is a preliminary listing of bids received" and not
+  an indication "that all high bids will be accepted". A few acres of riverbed inside a producing unit can draw far more
+  an acre than a whole section: the Pecos River tracts of 2022 in Reeves County did.
+- **Checked.** A reader written apart from the builder read the ten tabulations with `pdftotext -raw`, each tract's
+  block from its header to the next. It agrees with the store on 223 of the 224 tracts, the other being the county the
+  column cut short, which it does not read. From it alone, the four golden counties' counts, medians, ranges and latest
+  sales are the line's. The golden file holds the row at all eight parcels: read at Orla, Fort Stockton, Sandy Land and
+  the Reagan County parcel, and silent at the other four, whose counties had no state tract bid on.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

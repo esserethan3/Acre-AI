@@ -33722,6 +33722,107 @@ check("ul_surface" in _sllus.LINES and "oil/university_lands_surface.json" in (_
       "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
 release_stores()
 
+# ---------------------------------------------------------------- the GLO's lease sales of state minerals, by county (2026-11-10)
+print("state_lease_bids: the General Land Office's Tabulations of Bids, tract by tract")
+import build_glo_lease_bids as _bgl                                        # noqa: E402
+import glolease as _glw                                                     # noqa: E402
+_tgl = "\n".join([
+    "                                         TABULATION OF BIDS",
+    "                                         TUESDAY MAY 12, 2026",
+    "                                         TABULATION OF BIDS",
+    "          AREA             LEGAL DESCRIPTION                                     COUNTY ACRES",
+    "MGL # 2   SURVEYED         160 ACRES, BEING THE NE/4 OF SECTION 24, MIDLAND        Midland 160.00000",
+    "          SCHOOL LAND / T  COUNTY TEXAS, LIMITED TO THE DEPTHS BELOW 10,770' TVD",
+    "          DE West Texas                    $1,200,011.00 MF122470",
+    "MGL # 7   SURVEYED SCHOOL LAND / T. & P. RY. CO. SURVEY   8  Block 54  ALL LIMITED TO DEPTHS BELOWLoving 640",
+    "          Mewbourne Oil Company                                 $3,863,680.00 MF‐120150",
+    "          KBCD Resources, LLC                                   $3,843,200.00",
+    "MGL # 51 GALVESTON BAY / GALVESTON BAY SURVEY 246 SW/2             Chambers and Galveston, TX 320.000",
+    "         Axcess Oil LLC                                             $38,752.00",
+    "MGL # 4   H & G N RY CO     4     Block 6 SE PT                                              Reeves #######",
+    "          Greenlake Energy I, LLC                                   $7,200,320.00        MF-121726",
+    "MGL # 81 SURVEYED SCHOOL LAND / T. & P. RY. CO. SURVEY 32 Block 55 W/2; LIMITED TO DEPTHS BELOW",
+    "                                                                                   Reeves 320",
+    "         A Bidder LLC                                                $1,792,000.00 MF-120190",
+    "MGL # 22 Surveyed School Land / WM. T. HANNIS SURVEY EAST PART      Throckmorto168.35",
+    "         Another Bidder                                             $126,430.85 MF121174",
+    "MGL # 71 Surveyed School Land / PUBLIC SCHOOL LAND SURVEY 17 Block 1   El Paso 640",
+    "         A Geothermal Bidder LLC              $5,414.40 GEL00010",
+    "         A Geothermal Bidder LLC              $5,408.00",
+    "MGL # 6   SURVEYED SCHOOL LAND / W & N W RY CO SURVEY        Loving 480.00",
+    "          One LLC                         $ 4,800,000.00      MF-122053",
+    "          Two LLC                         $ 4,084,800.00",
+])
+_pgl = _bgl.parse(_tgl, "a made-up tabulation")
+_agl = {t["area"]: t for t in _pgl["tracts"]}
+check(_pgl["sale"] == "2026-05-12" and sorted(_agl) == [2, 4, 6, 7, 22, 51, 71, 81]
+      and (_agl[2]["counties"], _agl[2]["acres"], _agl[2]["high_usd"], _agl[2]["depth_limited"]) == (["Midland"], 160.0, 1200011.0, True)
+      and (_agl[7]["counties"], _agl[7]["bids"], _agl[7]["high_usd"], _agl[7]["depth_limited"]) == (["Loving"], 2, 3863680.0, True)
+      and (_agl[51]["counties"], _agl[51]["water"]) == (["Chambers", "Galveston"], True)
+      and (_agl[4]["acres"], _agl[4]["usd_per_acre"], _agl[4]["high_usd"]) == (None, None, 7200320.0)
+      and (_agl[81]["counties"], _agl[81]["acres"], _agl[81]["placed"]) == (["Reeves"], 320.0, "the next line")
+      and (_agl[22]["counties"], _agl[22]["placed"]) == (["Throckmorton"], "a name the column cut short")
+      and (_agl[71]["geothermal"], _agl[71]["bids"], _agl[71]["high_usd"]) == (True, 2, 5414.4)
+      and (_agl[6]["bids"], _agl[6]["usd_per_acre"]) == (2, 10000.0) and not _agl[2]["water"] and not _agl[6]["geothermal"]
+      and not any("Bidder" in json.dumps(t) or "MF" in json.dumps(t) for t in _pgl["tracts"]),
+      "  each tract's county is read from the county column as spelt (glued, two counties, wrapped, cut short), its acres "
+      "where printed, its high bid, depth limit, water and geothermal flags; no bidder or lease number is kept")
+
+
+def _refgl(text: str) -> str | None:
+    try:
+        _bgl.parse(text, "a made-up tabulation")
+    except SystemExit as _e:
+        return str(_e)
+    return None
+
+
+_ugl = _refgl(_tgl + "\nMGL # 9 SURVEYED SCHOOL LAND / SOMEWHERE SURVEY       Nowhere 100\n   A Bidder   $1,000.00")
+_ngl = _refgl(_tgl.replace("         Axcess Oil LLC                                             $38,752.00\n", ""))
+_dgl = _refgl(_tgl.replace("TABULATION OF BIDS\n          AREA", "TABULATION OF BIDS WEDNESDAY MAY 13, 2026\n          AREA"))
+check(_ugl is not None and "placed in no county" in _ugl and _ngl is not None and "shows no bid" in _ngl
+      and _dgl is not None and "not one date" in _dgl,
+      f"  a tract placed in no county, a tract with no bid, or a second sale date writes nothing: {(_ugl or '')[:70]}")
+_sgl = {"sales": [{"date": "2019-10-08"}, {"date": "2026-05-12"}], "tracts": _pgl["tracts"] + [
+    {"sale": "2019-10-08", "area": 3, "counties": ["Loving"], "acres": 160.0, "bids": 1, "high_usd": 800000.0,
+     "usd_per_acre": 5000.0, "depth_limited": False, "water": True, "geothermal": False, "placed": "its line"}]}
+_glw._load.cache_clear()
+_pagl = _glw.PATH
+with tempfile.TemporaryDirectory() as _tdgl:
+    _glw.PATH = os.path.join(_tdgl, "bids.json")
+    json.dump(_sgl, open(_glw.PATH, "w", encoding="utf-8"))
+    _lvgl = _glw.clause("Loving") or ""
+    _mdgl = _glw.clause("Midland") or ""
+    _rvgl = _glw.clause("Reeves") or ""
+    _nogl = _glw.clause("Kendall")
+    _glw.PATH = _pagl
+    _glw.reload()
+check("2 from October 2019 to May 12, 2026 (its Tabulations of Bids): in Loving County 3 tracts drew bids, the high bid a "
+      "median $6,037 an acre, from $5,000 to $10,000; 1 of them under a river, a bay or a lake; 1 limited to depths below "
+      "a well already drilled; the latest here, on May 12, 2026: 2 tracts, the high bid a median $8,018 an acre" in _lvgl
+      and "in Midland County one tract drew a bid, on May 12, 2026: 160 acres, the high bid $7,500 an acre, limited to "
+          "depths below a well already drilled" in _mdgl
+      and "in Reeves County 2 tracts drew bids, the high bid a median $5,600 an acre (over the 1 whose acres the "
+          "tabulation prints)" in _rvgl
+      and "not what this parcel's minerals would lease for" in _lvgl and _nogl is None and _glw.clause(None) is None,
+      f"  the line gives a county's tracts, the median and range an acre, those under water or depth-limited, and the "
+      f"latest sale; silent where no state tract drew a bid: {_lvgl[:120]}")
+_sggl = json.load(open(os.path.join(_REPO, "data", "oil", "glo_lease_bids.json"), encoding="utf-8"))
+_rlgl = _glw.clause("Reeves") or ""
+check(_sggl["meta"]["sales"] == len(_sggl["sales"]) >= 5 and _sggl["meta"]["tracts"] == len(_sggl["tracts"])
+      and all(t["counties"] and t["high_usd"] > 0 for t in _sggl["tracts"])
+      and _sggl["meta"]["published"] == _sggl["sales"][-1]["date"]
+      and f"in Reeves County {sum(1 for t in _sggl['tracts'] if 'Reeves' in t['counties'])} tracts drew bids" in _rlgl,
+      f"  the store's {_sggl['meta']['tracts']} tracts from {_sggl['meta']['sales']} sales are each placed and bid, and the "
+      f"line at Reeves County counts them: {_rlgl[:100]}")
+import sitelines as _slgl                                                  # noqa: E402
+import goldenparcels as _gpgl                                              # noqa: E402
+_fygl = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+check("state_lease_bids" in _slgl.LINES and "oil/glo_lease_bids.json" in (_fygl.get("stores") or {})
+      and "state_lease_bids" in _gpgl.KEYS,
+      "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+release_stores()
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

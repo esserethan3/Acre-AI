@@ -99,7 +99,9 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          # and what University Lands charges for water on the nearest of its sections
                          "ul_water",
                          # and what University Lands charges an operator on the nearest of its sections
-                         "ul_surface"})
+                         "ul_surface",
+                         # and the GLO's lease sales of state minerals in the parcel's county
+                         "state_lease_bids"})
 OILGAS = re.compile(
     r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
     r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"

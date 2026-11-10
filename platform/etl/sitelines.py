@@ -176,6 +176,7 @@ import cropland                                                            # noq
 import unitwater                                                           # noqa: E402
 import ulwater                                                             # noqa: E402
 import ulsurface                                                           # noqa: E402
+import glolease                                                            # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -4138,6 +4139,19 @@ def ul_surface_line(r: dict) -> str | None:
     return ulsurface.clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def state_lease_bids_line(r: dict) -> str | None:
+    """The General Land Office's sealed-bid lease sales of state minerals in
+    the parcel's county (glolease.py over data/oil/glo_lease_bids.json, read
+    at render time from parcel.county): how many state tracts there drew bids
+    in the sales its Past Bid Sales page links (2019 on), the high bid an acre
+    (median and range), how many lie under water or are limited to depths
+    below a well already drilled, and the latest sale's. Preliminary high bids
+    for state-owned minerals: not awards, not a royalty, and not what this
+    parcel's minerals would lease for. Silent where no state tract in the
+    county drew a bid."""
+    return glolease.clause(r.get("parcel.county"))
+
+
 def h8_spills_line(r: dict) -> str | None:
     """The Railroad Commission's Form H-8 loss reports near the centroid
     (h8spills.py over data/water/h8_spills.json.gz, read at render time from
@@ -4814,6 +4828,7 @@ LINES = {
     "oil_wells": oil_wells_line,
     "offset_design": offset_design_line,
     "ul_surface": ul_surface_line,
+    "state_lease_bids": state_lease_bids_line,
     "orphan_wells": orphan_wells_line,
     "commercial_waste_sites": commercial_waste_sites_line,
     "usable_water_bound": usable_water_bound_line,

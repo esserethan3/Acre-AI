@@ -1000,6 +1000,19 @@ stores:
       frac pit. Each figure is read in its own section, cut from its heading
       to the next with the page heads and feet taken out, and must be found
       there once, or nothing is written.
+  oil/glo_lease_bids.json:
+    source: "Texas General Land Office, Past Bid Sales: the School Land Board's sealed-bid lease sales of state minerals, a Tabulation of Bids for each"
+    source_cadence: "a few sales a year; the page links each sale's tabulation"
+    basis: observed
+    basis_note: "the Past Bid Sales page (glo.texas.gov/energy/resources/past-bid-sales), read 2026-11-10, links ten tabulations: 2019-10-08, 2021-01-19, 2022-04-05, 2022-11-02, 2023-09-05, 2024-05-07, 2025-04-15, 2025-10-21, 2026-05-12 and 2026-10-20. It states no schedule"
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_glo_lease_bids.py"
+    note: >-
+      Read by the state_lease_bids line: each tract's sale, county,
+      acres, bid count and high bid. The bidders, lease numbers and legal
+      descriptions are not kept. A tract placed in no county, with no
+      bid, or a tabulation with two sale dates writes nothing; the PDFs
+      are kept under data/water/raw/glo_lease_bids/.
   texnet_injection.json.gz:
     source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
     source_cadence: "monthly: operators report each month's daily rows through the tool"

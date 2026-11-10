@@ -169,9 +169,15 @@ echo "=== checks"
 FAILED=""
 $PY - $STORES > "$OUT/freshness.txt" <<'EOF' || FAILED="$FAILED freshness"
 import json, os, sys
-mine = {os.path.basename(p) for p in sys.argv[1:]}
+# A row is this source's when its store is a path the job writes or lies in a folder the job writes: by path, not by file
+# name. The SDR well points and the oil wells store each keep a wells.meta.json, and taken by name the sdr job failed on
+# the second, which it does not build (2026-11-10). The path is found as water_freshness.py finds it: a bare name is a
+# data/water store, and a name with a folder lies under data/.
+def path(name):
+    return os.path.normpath(os.path.join("data", name) if "/" in name else os.path.join("data", "water", name))
+mine = [os.path.normpath(p) for p in sys.argv[1:]]
 rows = json.load(open("data/water/freshness.json", encoding="utf-8"))["stores"]
-own = [r for r in rows if os.path.basename(r["store"]) in mine]
+own = [r for r in rows if any(path(r["store"]) == p or path(r["store"]).startswith(p + os.sep) for p in mine)]
 late = [f"{r['store']} ({r['status']})" for r in own if r["status"] in ("MISSING", "STALE")]
 print(f"{len(own)} of this source's stores {'is' if len(own) == 1 else 'are'} tracked for freshness; "
       + (f"not refreshed: {', '.join(late)}" if late else "each one refreshed or not date-checked")

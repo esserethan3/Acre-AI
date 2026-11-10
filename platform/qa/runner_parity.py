@@ -41,9 +41,10 @@ import time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REFRESH = os.path.join(ROOT, "platform", "refresh.sh")
-# oilfield-refresh.yml's sparse-checkout list (on main), the paths a runner's checkout holds.
+# oilfield-refresh.yml's sparse-checkout list (on main), the paths a runner's checkout holds; the ETL suite holds the two
+# alike, and every store the freshness page dates or a golden row traces inside them (2026-11-10).
 WORKFLOW_PATHS = ("platform", "data/water", "data/gwdb", "data/mag", "data/pws", "data/wells", "data/overlays",
-                  "data/boundaries", "data/market")
+                  "data/boundaries", "data/market", "data/oil", "data/facilities")
 # Programs GitHub's ubuntu-24.04 image carries, of those a builder might start: its readme's tools and its installed
 # apt packages (image 20261026.354.1, read 2026-11-02). poppler-utils (pdftotext), mdbtools and strace are not among them.
 RUNNER_PROGRAMS = {"sh", "bash", "dash", "env", "git", "gh", "curl", "wget", "unzip", "zip", "tar", "gzip", "bzip2", "xz",
@@ -174,7 +175,7 @@ def run(source: str, ref: str, python: str, use_strace: bool, keep: bool, log=pr
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("out")
     ap.add_argument("sources", nargs="+")
     ap.add_argument("--ref", default="HEAD")

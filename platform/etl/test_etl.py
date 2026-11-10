@@ -33388,6 +33388,77 @@ check(_pc13.cases(_rs13).get("gwdb") == {"platform/bulk/build_gwdb.py", "platfor
       "pull request")
 release_stores()
 
+# ---------------------------------------------------------------- the runner's checkout, and two stores of one name (2026-11-10)
+# Runner parity failed the sdr job: refresh.sh took a job's stores by file name, so the oil wells store's wells.meta.json
+# read as the SDR well points', and the runner's sparse checkout lacked data/oil, so the page gave it as MISSING there.
+import subprocess as _sub_rc                                              # noqa: E402
+import refresh_inputs as _ri_rc                                           # noqa: E402
+import yaml as _yaml_rc                                                   # noqa: E402
+_wfy_rc = _yaml_rc.safe_load(open(os.path.join(_REPO, ".github", "workflows", "oilfield-refresh.yml"), encoding="utf-8"))
+_sparse_rc = [st["with"]["sparse-checkout"].split() for jb in (_wfy_rc.get("jobs") or {}).values()
+              for st in jb.get("steps") or [] if "sparse-checkout" in (st.get("with") or {})]
+check(_sparse_rc == [list(_rp75.WORKFLOW_PATHS)] and {"data/oil", "data/facilities"} <= set(_rp75.WORKFLOW_PATHS),
+      "  runner parity checks out what the refresh workflow's sparse checkout holds, folder for folder, data/oil and "
+      "data/facilities among them")
+_in_rc = lambda p: any(p == q or p.startswith(q + "/") for q in _rp75.WORKFLOW_PATHS)   # noqa: E731
+_decl_rc = _yaml_rc.safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))["stores"]
+_paths_rc = {n: os.path.relpath(_wf75.store_path(n), _REPO).replace(os.sep, "/") for n in _decl_rc}
+_out_rc = sorted(p for p in _paths_rc.values() if not _in_rc(p))
+check(not _out_rc, f"  every store the freshness page dates lies inside the runner's checkout ({len(_paths_rc)} declared; "
+                   f"outside: {_out_rc})")
+with open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8") as _fh:
+    _gold_rc = json.load(_fh)
+_gout_rc = sorted({s for pc in _gold_rc["parcels"].values() for st in (pc.get("stores") or {}).values() for s in st
+                   if not _in_rc(s)})
+check(not _gout_rc, f"  every store a golden row traces lies inside the runner's checkout (outside: {_gout_rc})")
+# refresh.sh's own check, run on made-up pages
+_rsh_rc = open(os.path.join(_REPO, "platform", "refresh.sh"), encoding="utf-8").read()
+_a_rc = _rsh_rc.index("\n", _rsh_rc.index("<<'EOF' || FAILED=\"$FAILED freshness\"")) + 1
+_hd_rc = _rsh_rc[_a_rc:_rsh_rc.index("\nEOF\n", _a_rc) + 1]
+_T_rc = tempfile.mkdtemp(prefix="runner-checkout-")
+os.makedirs(os.path.join(_T_rc, "data", "water"))
+
+
+def _own_rc(rows, stores):
+    with open(os.path.join(_T_rc, "data", "water", "freshness.json"), "w", encoding="utf-8") as fh:
+        json.dump({"stores": rows}, fh)
+    p = _sub_rc.run([sys.executable, "-", *stores], input=_hd_rc, cwd=_T_rc, capture_output=True, text=True)
+    return p.returncode, p.stdout
+
+
+_twins_rc = [{"store": "wells/wells.meta.json", "status": "FRESH"}, {"store": "oil/wells.meta.json", "status": "MISSING"}]
+_sdr_rc = ["data/wells/wells.meta.json", "data/water/sdr_tech.json", "data/water/sdr_tech",
+           "data/water/oilfield_supply_wells.json.gz"]
+_ra_rc = _own_rc(_twins_rc, _sdr_rc)
+_rb_rc = _own_rc([dict(_twins_rc[0], status="STALE"), _twins_rc[1]], _sdr_rc)
+_rf_rc = _own_rc([{"store": "water/district_permit_registers/x.json", "status": "MISSING"}],
+                 ["data/water/district_permit_registers"])
+_rd_rc = _own_rc([{"store": n, "status": "MISSING"} for n in _decl_rc], sorted(set(_paths_rc.values())))
+check(_ra_rc[0] == 0 and "1 of this source's stores is tracked for freshness; each one refreshed" in _ra_rc[1]
+      and _rb_rc[0] == 1 and "not refreshed: wells/wells.meta.json (STALE)" in _rb_rc[1] and "oil/" not in _rb_rc[1]
+      and _rf_rc[0] == 1 and "not refreshed: water/district_permit_registers/x.json (MISSING)" in _rf_rc[1]
+      and _rd_rc[0] == 1 and f"{len(_decl_rc)} of this source's stores are tracked" in _rd_rc[1],
+      "  refresh.sh takes a job's own freshness rows by path: the oil wells store's wells.meta.json, missing, is not the "
+      "sdr job's, its own wells.meta.json is, a store in a folder the job writes is, and every declared store is found at "
+      "the path water_freshness.py gives it")
+# the inputs check: a file a sparse checkout leaves out is not the checkout's own, and a builder that looks for it lacks it
+_G_rc = os.path.join(_T_rc, "sparse")
+for _d_rc, _f_rc in (("a", "x.json"), ("b", "y.json")):
+    os.makedirs(os.path.join(_G_rc, _d_rc))
+    open(os.path.join(_G_rc, _d_rc, _f_rc), "w", encoding="utf-8").write("{}")
+_gq_rc = ["git", "-C", _G_rc, "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+for _c_rc in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "seed"], ["sparse-checkout", "set", "--cone", "a"]):
+    _sub_rc.run(_gq_rc + _c_rc, check=True, capture_output=True)
+_tf_rc = _ri_rc.tracked_files(_G_rc)
+_sm_rc = _ri_rc.summarize([{"by": "w.py", "ev": "open", "path": os.path.join(_G_rc, "a", "x.json"), "mode": "r", "exists": True},
+                           {"by": "w.py", "ev": "stat", "path": os.path.join(_G_rc, "b", "y.json"), "exists": False}],
+                          root=_G_rc, tracked=_tf_rc)
+check(_tf_rc == {"a/x.json"} and _sm_rc["builders"]["w.py"]["tracked"] == ["a/x.json"]
+      and _sm_rc["required_missing"] == [{"builder": "w.py", "input": "b/y.json"}],
+      "  the inputs check counts a file a sparse checkout leaves out as missing, not as the checkout's own")
+_shutil.rmtree(_T_rc, ignore_errors=True)
+release_stores()
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

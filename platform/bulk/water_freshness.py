@@ -67,6 +67,16 @@ DECL = os.path.join(WATER, "freshness.yaml")
 OUT = os.path.join(WATER, "freshness.json")
 DOC = os.path.join(ROOT, "platform", "docs", "water-freshness.md")
 RAW = os.path.join(WATER, "raw")
+
+
+def store_path(name: str) -> str:
+    """Where a declared store lives. A bare name is a data/water store; a name carrying a directory is resolved under
+    data/, because the water estate is not one directory: the modelled available groundwater is under data/mag/, the
+    observation database under data/gwdb/ and the public water systems under data/pws/. refresh.sh's freshness check
+    finds a job's own rows by the same rule (2026-11-10)."""
+    return os.path.join(ROOT, "data", name) if "/" in name else os.path.join(WATER, name)
+
+
 # an `as_of` is the SOURCE's vintage, never our retrieval — it belongs on the
 # published side of the table, and putting it on the other would let an old
 # dataset stamped with a recent vintage read as recently fetched.
@@ -151,7 +161,7 @@ def _failures() -> dict:
                 m = json.load(fh)
         except (OSError, ValueError):
             continue
-        rec = {k: len(m[k]) for k in ("failed", "empty") if isinstance(m.get(k), dict) and m[k]}
+        rec: dict = {k: len(m[k]) for k in ("failed", "empty") if isinstance(m.get(k), dict) and m[k]}
         if rec:
             rec["names"] = {k: sorted(m[k])[:6] for k in rec if k in m}
             out[os.path.basename(os.path.dirname(p))] = rec
@@ -244,12 +254,7 @@ def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
     fails = _failures() or _failures_last_recorded()
     out = []
     for name, d in sorted(decl["stores"].items()):
-        # A bare name is a data/water store; a name carrying a directory is
-        # resolved under data/, because the water estate is not one directory —
-        # the modelled available groundwater is under data/mag/, the observation
-        # database under data/gwdb/ and the public water systems under data/pws/.
-        path = (os.path.join(ROOT, "data", name) if "/" in name
-                else os.path.join(WATER, name))
+        path = store_path(name)
         present = os.path.exists(path)
         m = _meta(path) if present else {}
         retrieved = (max((_day(m.get(k)) for k in DATE_KEYS[:-1]), default="") or _day(m.get(DATE_KEYS[-1])) or "")

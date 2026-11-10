@@ -1,9 +1,10 @@
 #!/bin/sh
-# driver_cases.sh — platform/refresh.sh, as it is in this checkout, run through ten cases on a stand-in repository with
+# driver_cases.sh — platform/refresh.sh, as it is in this checkout, run through eleven cases on a stand-in repository with
 # stub builders and checks and a stand-in for gh (gh_standin.py); each runs on a fresh shallow single-branch clone, as
 # actions/checkout leaves the workflow's. Cases 1-8 were round 3's, step 26; case 9 (the derived steps' order) and this
 # file are round 5's, steps 42 and 43; case 10 (a builder that lacks an input and carries on) is round 8's, step 75, and
-# runs the real input audit and inputs check, which the seed carries.
+# runs the real input audit and inputs check, which the seed carries; case 11 (a store of the same name in another
+# folder) is 2026-11-10's.
 #
 #     sh platform/qa/driver_cases.sh          # prints each case and its result; exits 1 if any case is not as expected
 #
@@ -39,8 +40,10 @@ cat > platform/bulk/water_freshness.py <<'PY'
 import json, os, time
 own = os.environ.get("SIM_OWN_STATUS", "FRESH"); other = "STALE" if os.environ.get("SIM_OTHER_STALE") == "1" else "FRESH"
 cov = json.load(open("data/water/county_coverage.json"))["built"] if os.path.exists("data/water/county_coverage.json") else None
-json.dump({"meta": {"built": time.time(), "coverage_built": cov}, "stores": [{"store": "seismicity.json.gz", "status": own},
-          {"store": "drought.json", "status": other}]}, open("data/water/freshness.json", "w"))
+rows = [{"store": "seismicity.json.gz", "status": own}, {"store": "drought.json", "status": other}]
+if os.environ.get("SIM_TWIN") == "1":   # a store of the same file name in another folder, which the checkout lacks
+    rows.append({"store": "oil/seismicity.json.gz", "status": "MISSING"})
+json.dump({"meta": {"built": time.time(), "coverage_built": cov}, "stores": rows}, open("data/water/freshness.json", "w"))
 open("platform/docs/water-freshness.md", "w").write(f"built {time.time()}\n")
 PY
 cat > platform/bulk/build_water_county_coverage.py <<'PY'
@@ -78,7 +81,7 @@ expect() {  # expect NAME CODE AUTHOR PRS [TEXT]: the exit code, the refresh bra
   else echo "  [FAIL] $1: exit $CODE (want $2), branch by $BY (want $3), pull requests $PRS (want $4)${5:+, log wants '$5'}"; sed 's/^/      /' "$T/$1.log"; FAILS=$((FAILS + 1)); fi
 }
 
-echo "refresh.sh through ten cases on a stand-in repository"
+echo "refresh.sh through eleven cases on a stand-in repository"
 run s1-first SIM_QUAKE=1
 expect s1-first 0 "$BOT" "#1:open:0"
 # 9. The freshness page dates every store, the county coverage among them, so it is written after the coverage: the
@@ -117,5 +120,9 @@ REC=$(python3 -c "import json; r=json.load(open('$T/runner/data/water/inputs/ear
 if [ "$KEPT" = kept ] && [ "$REC" = "data/water/raw/needed_index.json" ]; then
   echo "  [PASS] s10-input-missing: the store is kept as the checkout held it, and the inputs record names the missing index"
 else echo "  [FAIL] s10-input-missing: the store was $KEPT, the record named '$REC'"; FAILS=$((FAILS + 1)); fi
+# 11. A store of the same file name in another folder, missing from the checkout, is not this source's: the job passes on
+# its own store. Taken by name, the sdr job failed on the oil wells store's wells.meta.json (2026-11-10).
+run s11-same-name-elsewhere SIM_QUAKE=11 SIM_TWIN=1
+expect s11-same-name-elsewhere 0 "$BOT" "#1:merged:1 #2:open:3" "1 of this source's stores is tracked for freshness; each one refreshed"
 if [ "$FAILS" -gt 0 ]; then echo "$FAILS case(s) not as expected"; exit 1; fi
-echo "all ten cases as expected"
+echo "all eleven cases as expected"

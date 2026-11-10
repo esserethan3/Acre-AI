@@ -111,8 +111,11 @@ jobs:
       # Only what a refresh reads: the code, the water estate the freshness page walks (data/water, gwdb, mag, pws,
       # wells), the overlays and boundaries the rows and the county coverage read, and data/market for the LODES jobs
       # table the location rows read in the golden check (every file those three open was logged on 2026-10-30, and
-      # that was the only one outside the first list). sources/ and data/records/, 63% of the repository's bytes, stay
-      # out: the smoke job's full checkout took 46 s on 2026-10-30.
+      # that was the only one outside the first list). data/oil and data/facilities hold the three stores the freshness
+      # page dates outside those folders (the oil wells store, its design read and the NFIP policies) and the oil rows
+      # the golden check renders: without them the page gave the three as MISSING and the sdr job failed (2026-11-10).
+      # sources/ and data/records/, 63% of the repository's bytes, stay out: the smoke job's full checkout took 46 s on
+      # 2026-10-30.
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.WORKING_BRANCH }}
@@ -127,6 +130,8 @@ jobs:
             data/overlays
             data/boundaries
             data/market
+            data/oil
+            data/facilities
       - uses: actions/setup-python@v5
         id: py
         with:

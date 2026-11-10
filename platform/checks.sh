@@ -32,7 +32,7 @@ run "syntax of every module" \
 run "ETL transform suite"     python3 platform/etl/test_etl.py
 run "golden parcels (CI's smoke job; the ETL suite runs the same check)" \
     python3 platform/etl/goldenparcels.py --check
-# Not in CI's workflow: the refresh driver's ten cases on a stand-in repository, its input audit and inputs check among
+# Not in CI's workflow: the refresh driver's eleven cases on a stand-in repository, its input audit and inputs check among
 # them (round 8, step 75). A refresh job's own failures reach only its own run, so the driver is tested here.
 run "refresh driver cases"    sh platform/qa/driver_cases.sh
 run "runner parity mapping"   python3 platform/qa/parity_changed.py --self-test

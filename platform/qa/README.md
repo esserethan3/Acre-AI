@@ -110,7 +110,7 @@ run depends on (`~/.cache/acre-parity-passes.json`), so a source whose files are
 
 ## The refresh driver's cases
 
-`driver_cases.sh` runs `platform/refresh.sh`, as it is in this checkout, through ten cases on a stand-in repository. The
+`driver_cases.sh` runs `platform/refresh.sh`, as it is in this checkout, through eleven cases on a stand-in repository. The
 builders and checks are stubs, `gh_standin.py` stands in for `gh`, and each case gets a fresh shallow single-branch clone,
 as the workflow's checkout leaves it. The cases:
 1. a first run;
@@ -126,6 +126,9 @@ as the workflow's checkout leaves it. The cases:
 10. a builder that looks for an input, lacks it and carries on: the inputs check fails the run before anything is
    pushed, the store is kept as the checkout held it, and the inputs record names the input (round 8, step 75). The
    seed carries the real audit hook and inputs check for it.
+11. a store of the same file name in another folder, missing from the checkout: it is not the source's, and the job
+   passes on its own store. By name alone, the sdr job counted the oil wells store's `wells.meta.json` as its own and
+   failed (2026-11-10).
 
 It exits 1 if any case comes out otherwise. Nothing touches the repository or GitHub.
 

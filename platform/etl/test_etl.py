@@ -34198,6 +34198,77 @@ check("aggregate_sites" in _slap.LINES and "apo_sites.json" in (_fyap.get("store
       and list(_slap.LINES).index("aggregate_sites") == list(_slap.LINES).index("mineral_sites") + 1,
       "  the line is registered beside the mineral sites line, and the freshness page declares the store")
 release_stores()
+# ---------------------------------------------------------------- the type check over every module (2026-11-10)
+print("type check: Pyright over every module, held to the list of the files not yet clean, which only shrinks")
+import importlib.util as _ilu_tr                                            # noqa: E402
+import tempfile as _tf_tr                                                   # noqa: E402
+_tr_spec = _ilu_tr.spec_from_file_location("type_ratchet", os.path.join(_REPO, "platform", "qa", "type_ratchet.py"))
+_tr = _ilu_tr.module_from_spec(_tr_spec)                                     # type: ignore[arg-type]
+_tr_spec.loader.exec_module(_tr)                                            # type: ignore[union-attr]
+_tr_scope = _tr.scope()
+check({"platform/etl/sitelines.py", "platform/bulk/build_apo_sites.py", "platform/portal/present.py",
+       "platform/qa/type_ratchet.py", "platform/qa/clock/sitecustomize.py", "platform/deeds/import_drive.py",
+       "platform/delinquency/collect.py", "platform/launch_check.py", "landscore.py", "criteria.py"} <= set(_tr_scope)
+      and "platform/etl/test_etl.py" not in _tr_scope and "platform/etl/test_etl.py" in _tr.UNCHECKABLE
+      and not any(p.startswith(("platform/video/", "platform/notebooks/", "platform/docs/")) for p in _tr_scope)
+      and _tr_scope == sorted(set(_tr_scope)),
+      f"  every module of the program is in the check's scope ({len(_tr_scope)} files: the engines, the builders, the "
+      "portal, the QA readers, the deed and delinquency modules, the root modules); the ETL suite, which Pyright cannot "
+      "analyse, and the film's scripts are not")
+# The 47 files pyright.sh named until now were clean, and stay held to it.
+_TR_HELD = {f"platform/portal/{m}.py" for m in (
+    "app db memo monitor outcomes aerial outline verify geometry pads concept diligence encumbrances changes offers "
+    "research knowledge hooks digest wsexport totp locate landrecords instruments records_sample waterdesk docarchive "
+    "dossier present").split()} | {f"platform/etl/{m}.py" for m in (
+    "lgs_ocr lgs_extract lgs_reconcile lgs_links lgs_causes lgs_verify lgs_volumes lgs_claims assembly costs underwrite "
+    "timeline values incentives power_econ sitelines").split()} | {"readiness.py", "criteria.py"}
+_tr_list = _tr.read_pending()
+check(len(_TR_HELD) == 47 and _TR_HELD <= set(_tr_scope) and not (_TR_HELD & set(_tr_list))
+      and len(_tr_list) == len(set(_tr_list)) and set(_tr_list) <= set(_tr_scope),
+      f"  the pending list ({len(_tr_list)} files) names each file once, each in the check's scope, and none of the 47 "
+      "the old list held clean")
+_trf = ["a.py", "b.py", "c.py"]
+check(_tr.judge(_trf, ["b.py"], {"b.py": ["b.py:1:1 - error: x"]}) == [],
+      "  a listed file that still has an error passes, and so do the clean files off the list")
+check(_tr.judge(_trf, ["b.py"], {"a.py": ["a.py:3:1 - error: y (reportArgumentType)"], "b.py": ["b.py:1:1 - error: x"]})
+      == ["a.py:3:1 - error: y (reportArgumentType)"],
+      "  an error in a file off the list fails, with its line as Pyright gives it")
+check(_tr.judge(_trf, ["a.py"], {}) == [f"a.py: clean now; take it off {_tr.PENDING} (sh platform/pyright.sh --prune)"],
+      "  a listed file that is clean now fails, so the list only shrinks")
+_trb = _tr.judge(_trf, ["c.py", "c.py", "gone.py", "platform/etl/test_etl.py"], {"c.py": ["c.py:1:1 - error: z"]})
+check(len(_trb) == 3 and _trb[0] == f"c.py: on {_tr.PENDING} more than once"
+      and any(b.startswith("gone.py:") and "(gone)" in b for b in _trb)
+      and any(b.startswith("platform/etl/test_etl.py:") and "overflow" in b for b in _trb),
+      "  a path listed twice, a file that is gone and the one file never checked each fail")
+_trr = {"version": "1.1.408", "generalDiagnostics": [
+    {"file": os.path.join(_REPO, "a.py"), "severity": "error", "message": "bad\n  in detail", "rule": "reportCallIssue",
+     "range": {"start": {"line": 4, "character": 2}}},
+    {"file": os.path.join(_REPO, "a.py"), "severity": "warning", "message": "Import \"x\" could not be resolved"},
+    {"file": os.path.join(_REPO, "b.py"), "severity": "information", "message": "noted"}]}
+check(_tr.tally(_trr) == ({"a.py": ["a.py:5:3 - error: bad (reportCallIssue)"]}, 1),
+      "  Pyright's report is read as each file's error lines (its first line of message, one-based) and a count of "
+      "warnings, which never fail")
+_trd = _tf_tr.mkdtemp()
+os.makedirs(os.path.join(_trd, "platform"))
+with open(os.path.join(_trd, _tr.PENDING), "w", encoding="utf-8") as _trfh:
+    _trfh.write("# a comment kept\nb.py\nc.py  # with a note\ngone.py\n")
+check(_tr.read_pending(_trd) == ["b.py", "c.py", "gone.py"]
+      and _tr.prune(["b.py", "c.py", "gone.py"], _trf, {"b.py": ["e"]}, _trd) == ["c.py", "gone.py"]
+      and open(os.path.join(_trd, _tr.PENDING), encoding="utf-8").read() == "# a comment kept\nb.py\n",
+      "  --prune takes the clean and the gone files off the list and keeps its comments")
+_tr_saved = (_tr.scope, _tr.read_pending, _tr.run_pyright)
+_tr.scope, _tr.read_pending = (lambda root=None: list(_trf)), (lambda root=None: ["b.py"])
+_tr.run_pyright = lambda files, py, root=None: dict(_trr, version="1.1.414", generalDiagnostics=[])
+check(_tr.main([]) == 1, "  another Pyright than 1.1.408, the version CI pins and the list was made on, fails")
+_tr.run_pyright = lambda files, py, root=None: {"version": "1.1.408", "generalDiagnostics": [
+    {"file": os.path.join(_REPO, "b.py"), "severity": "error", "message": "x", "range": {"start": {}}}]}
+check(_tr.main([]) == 0, "  on 1.1.408, errors only in listed files pass")
+_tr.scope, _tr.read_pending, _tr.run_pyright = _tr_saved
+_trsh = open(os.path.join(_REPO, "platform", "pyright.sh"), encoding="utf-8").read()
+_trwf = open(os.path.join(_REPO, ".github", "workflows", "tests.yml"), encoding="utf-8").read()
+check("exec python3 platform/qa/type_ratchet.py" in _trsh and _trwf.count("sh platform/pyright.sh") == 2,
+      "  pyright.sh runs this check, and both of CI's jobs run pyright.sh")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

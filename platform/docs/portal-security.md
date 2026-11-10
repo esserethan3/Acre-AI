@@ -30,7 +30,7 @@ The audit log — every activity line the portal writes: sign-ins, invitations, 
 
 Still to do before a public deployment: the `claude-security` plugin's own scan once a session with dynamic workflows is available (its pipeline could not run here).
 
-Tooling: `pyrightconfig.json` makes the Python language server resolve the `platform/bulk`, `platform/etl` and `platform/portal` imports; CI runs Pyright over the portal and the engines. The `claude-security` and `security-guidance` plugins from the official marketplace are installed for the next session's review passes.
+Tooling: `pyrightconfig.json` makes the Python language server resolve the `platform/bulk`, `platform/etl` and `platform/portal` imports; CI runs Pyright over every module of the program, held to a list of the files not yet clean that may only shrink (`platform/pyright.sh`, which runs `platform/qa/type_ratchet.py`; since 2026-11-10). The `claude-security` and `security-guidance` plugins from the official marketplace are installed for the next session's review passes.
 
 ## SAST sweep, 2026-09-07
 

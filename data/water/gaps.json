@@ -1,15 +1,15 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-09",
-  "datasets": 181,
+  "built": "2026-11-10",
+  "datasets": 183,
   "by_state": {
-   "NOT_APPLICABLE": 79,
-   "MEASURE": 57,
+   "NOT_APPLICABLE": 80,
+   "MEASURE": 58,
    "COMPLETE": 26,
    "PARTIAL": 19
   },
-  "stores_on_disk": 171,
+  "stores_on_disk": 173,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -37,7 +37,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-11-08",
+   "inventory_built": "2026-11-09",
    "stores": [],
    "overlays": [
     "districts",
@@ -47,7 +47,7 @@
    "how": "built on a checkout that lacks these gitignored files; each estate row was written from its declaration and from the code that reads it, as a full build writes it, and the last full build listed every one as present"
   },
   "absence_here_is_not_rot": "Most of this estate is gitignored on purpose \u2014 the GWDB parquet, the 191 MB well register and three of the overlays (districts, protected_areas and zoning) \u2014 so a checkout without the data legitimately lacks those files and those three overlays. A declaration whose file is not present is therefore recorded rather than refused; refusing on it made this builder unrunnable wherever the data does not live. What still refuses is the direction that can hide something: a file PRESENT with no declaration, and an overlay PRESENT that is classified neither way. This list is empty in the committed gaps.json, which is built where the whole estate is on disk, and that is what shows nothing has rotted.",
-  "water_overlays": 34,
+  "water_overlays": 35,
   "overlays_not_water": 11,
   "the_scope_of_this_page": "Every water dataset held, wherever it lives. The datasets table is the county coverage matrix, whose stores are data/water/*.json. Water data also sits in data/mag/ (the modeled available groundwater, a CSV), data/gwdb/ (the observation store, parquet), data/wells/, data/pws/ and the shared overlay directory, and those are enumerated separately below. The first version of this page had only the matrix and so published a dataset count that silently excluded the modeled available groundwater \u2014 acquired, parsed and rendered on the groundwater-planning line the whole time. Nothing in the page disclosed the limit, which is what made it a defect rather than a scope. Each of those directories is now read off disk and every file in it must be declared.",
   "overlay_reach_is_not_measured": "Overlays.where(lat, lon) returns hits from every layer in the directory without naming any of them, so a layer can be read by a module whose source never mentions it; and the layer names are ordinary words, so searching for the name finds text that is not a read. Both errors point the same way \u2014 towards claiming reach that was not established \u2014 so overlay reach is left unmeasured and said to be, rather than guessed.",
@@ -383,7 +383,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "spring_flow_sites",
@@ -988,6 +988,44 @@
    "next": null,
    "rendered_by": [
     "remediation.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "apo_active",
+   "label": "TCEQ aggregate production operations (quarries and pits), active registrations",
+   "store": "apo_sites.json",
+   "counties": 190,
+   "records": 1064,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a registration is on TCEQ's register where a quarry or pit extracts stone, sand, gravel, caliche, dirt or soil for sale: 1,064 active on 2026-11-10, in 190 counties by the county each record names. A county with none has no operation registered, which is the finding; a pit whose material is used on site or next door, only in public works, or not sold need not register",
+   "next": null,
+   "rendered_by": [
+    "aggregates.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "apo_unplaced",
+   "label": "of those, over a mile outside their own record's county",
+   "store": "apo_sites.json",
+   "counties": 45,
+   "records": 61,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "of the 1,064 active registrations on 2026-11-10, 61 lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
+   "next": null,
+   "rendered_by": [
+    "aggregates.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -4013,6 +4051,13 @@
    "state": "COMPLETE",
    "gap": null,
    "why": "TCEQ's TMDL watersheds on 2026-11-08: 64 project watersheds of 59 TMDL ids, 116 assessment unit watersheds and 37 I-Plan areas, each layer held to its own count, the units dated from TCEQ's summary of completed TMDLs (modified 2026-09-18). Read at render time by tmdlmap.py for the tmdl_watershed line. The table lists 345 assessment units and the map draws 113 of them as their own watersheds: the line never names a unit the map does not draw, and gives the table's dates where the layer's older status says in development (27 units).",
+   "next": null
+  },
+  {
+   "layer": "university_lands",
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "University Lands' 3,226 sections, the Permanent University Fund's land: eighteen West Texas counties hold nearly all of it, and four others a few sections. A point more than 25 mi from every section has nothing to record; the ul_water line names the section holding the centroid or the nearest within 25 mi, beside what University Lands' Rate and Damage Schedule charges for water on its land.",
    "next": null
   },
   {

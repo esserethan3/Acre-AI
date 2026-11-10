@@ -377,6 +377,19 @@ stores:
       Six units, four reaching Texas, read by the oilfield lens for its basin
       label where no Permian or Eagle Ford unit holds the point, and by the
       unit_water line for the Sabine Uplift unit's outline.
+  overlays/university_lands.meta.json:
+    source: "University Lands (The University of Texas System): its GIS layer of its sections (services3.arcgis.com, UL_Section, layer 46)"
+    source_cadence: monthly
+    basis: source states
+    basis_note: "University Lands' GIS Data page (universitylands.utsystem.edu/Resources/GIS, read 2026-11-09): 'Files updated at the beginning of each month.' The sections are the Permanent University Fund's land, which changes little; monthly at the source, the recheck is ours"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_university_lands.py"
+    also_files:
+      - overlays/university_lands.geojson
+    note: >-
+      UL's 3,226 sections on 2026-11-09, 2,112,343 acres measured in
+      EPSG:3083, read by the ul_water line for the section holding the
+      centroid or the nearest within 25 mi.
   mag/mag.meta.json:
     source: "TWDB modeled available groundwater by county (2021 joint planning summaries)"
     one_off: true
@@ -938,6 +951,20 @@ stores:
       The Eagle Ford's figures are read from the fact sheet's tables, each
       quantity's unit means held to the table's total; the Haynesville's from
       the data release's tables, held to the fact sheet's table 2.
+  university_lands_water.json:
+    source: "University Lands (The University of Texas System), Rate and Damage Schedule: its water charges (sections IX, XII and XIII)"
+    source_cadence: "each schedule names the day it takes effect; the one read takes effect on January 1, 2026"
+    basis: observed
+    basis_note: "the schedule read on 2026-11-09 from University Lands' Resources page, which links it as Rate_Damage_Schedule.pdf?202601: 'EFFECTIVE January 1, 2026' on its cover and every page; its server dates the file 2026-10-13. The schedule states no cadence"
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_university_lands.py"
+    note: >-
+      Read by the ul_water line: $0.55 a barrel for water produced from
+      University land for oil or gas well development, the minimums for
+      water piped onto or off it, and the disposal charge on a University
+      lease. Each figure is read in its own section and must be found
+      there once, with one effective date on every page, or nothing is
+      written; the PDF is kept under data/water/raw/university_lands/.
   oil/wells.meta.json:
     source: "Railroad Commission of Texas, from its download server: the Full Wellbore file (dbf900), the Production Data Query dump (PDQ_DSV.zip) and the horizontal drilling permits (daf318); with FracFocus's disclosures (the FracFocusCSV.zip frac_activity reads) and the W-10/G-10 tests of well_tests.json.gz"
     source_cadence: "monthly: the PDQ dump on the last Saturday of each month and the horizontal permits by the third Monday; the Full Wellbore file weekly"
@@ -960,6 +987,59 @@ stores:
     derived: true
     basis: "not a source — rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed"
     builder: "python3 platform/bulk/build_oil_design.py"
+  oil/university_lands_surface.json:
+    source: "University Lands (The University of Texas System), Rate and Damage Schedule: its surface rates (sections I.A, I.B, II, V.A, VI.A and VII.A)"
+    source_cadence: "each schedule names the day it takes effect; the one read takes effect on January 1, 2026"
+    basis: observed
+    basis_note: "the same schedule the water charges are read from (university_lands_water.json): 'EFFECTIVE January 1, 2026' on its cover and every page; its server dates the file 2026-10-13. The schedule states no cadence"
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_university_lands.py"
+    note: >-
+      Read by the ul_surface line: a new well location by measured depth,
+      a new pipeline easement by pipe size, a road easement, caliche and a
+      frac pit. Each figure is read in its own section, cut from its heading
+      to the next with the page heads and feet taken out, and must be found
+      there once, or nothing is written.
+  oil/glo_lease_bids.json:
+    source: "Texas General Land Office, Past Bid Sales: the School Land Board's sealed-bid lease sales of state minerals, a Tabulation of Bids for each"
+    source_cadence: "a few sales a year; the page links each sale's tabulation"
+    basis: observed
+    basis_note: "the Past Bid Sales page (glo.texas.gov/energy/resources/past-bid-sales), read 2026-11-10, links ten tabulations: 2019-10-08, 2021-01-19, 2022-04-05, 2022-11-02, 2023-09-05, 2024-05-07, 2025-04-15, 2025-10-21, 2026-05-12 and 2026-10-20. It states no schedule"
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_glo_lease_bids.py"
+    note: >-
+      Read by the state_lease_bids line: each tract's sale, county,
+      acres, bid count and high bid. The bidders, lease numbers and legal
+      descriptions are not kept. A tract placed in no county, with no
+      bid, or a tabulation with two sale dates writes nothing; the PDFs
+      are kept under data/water/raw/glo_lease_bids/.
+  shakemaps.json.gz:
+    source: "USGS Earthquake Hazards Program: ComCat's earthquakes of M4 or more in and near Texas since 2000 and their ShakeMap products (MMI)"
+    source_cadence: "as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later"
+    basis: observed
+    basis_note: "ComCat read 2026-11-10: 177 events of M4 or more since 2000 in the seismicity store's box carry a ShakeMap, 87 of them since 2020 and the latest of 2026-10-11, so a new one comes every few weeks. Nothing at the source states a schedule"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_shakemaps.py"
+    note: >-
+      Read by the shaking line: each event's ShakeMap MMI grid (the
+      medium-resolution coverage, or the older maps' grid.xml thinned to
+      about 1/60 degree), held to its axes and shape. A grid not
+      reaching Texas is set aside and counted; any other fault writes
+      nothing.
+  market/glo_easement_rates.json:
+    source: "Texas General Land Office, Easements and Permits: the fee schedule for oil and gas pipelines and electric power lines on its easement application"
+    source_cadence: "yearly: the base rates may rise on September 1, the first day of the state's fiscal year"
+    basis: source states
+    basis_note: "the schedule's own note: 'Base rates may increase annually (but not decrease) on September 1 each year by the Consumer Price Index for all Urban Consumers (CPI-U).' The application read on 2026-11-10, its server dated 2026-08-12, prints the schedule for FY 2026 (September 2025 to August 2026)"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_glo_easement_rates.py"
+    note: >-
+      Read by the state_easement_rates line: the pipeline rates by size,
+      term and region, the power line rates by capacity and region, the
+      damages, minimums, fees and notes, and each county's region from the
+      application's regions map, which is held to its sha256. A figure not
+      in its row and column, or a new map, writes nothing; the PDF is kept
+      under data/water/raw/glo_easements/.
   texnet_injection.json.gz:
     source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
     source_cadence: "monthly: operators report each month's daily rows through the tool"
@@ -1015,6 +1095,17 @@ stores:
       An authorization starts, ends or goes pending as TCEQ acts on notices of intent, so the daily list is re-read
       monthly. The general permits line names the feeding operations in wq_permits.json beside it when it renders,
       so a refresh of either needs no rebuild of the other.
+  apo_sites.json:
+    source: TCEQ Aggregate Production Operations, Texas open data portal (9ixa-7k3m)
+    source_cadence: daily
+    basis: source states
+    basis_note: "the Texas Open Data Portal's record for the dataset (9ixa-7k3m, read 2026-11-10), under Publishing Information: 'Update Frequency: Daily'; its rows were last updated 2026-11-09"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_apo_sites.py"
+    note: >-
+      A registration is renewed each year, and one is added or cancelled as a quarry or pit opens or closes, so
+      the daily list is re-read monthly. The aggregate sites line reads only the active registrations, and never
+      measures from a point more than a mile outside the county its own record names.
   lpst_sites.json:
     source: TCEQ Leaking Petroleum Storage Tank (LPST) Sites, Texas open data portal (hedz-nn4q)
     source_cadence: daily
@@ -1066,9 +1157,8 @@ stores:
       service state no update schedule and no edit date, so the cadence stays undeclared.
   pws_source_wells.json:
     source: TCEQ's mapped public water system source wells joined to TWDB's groundwater database by the state well number TCEQ publishes
-    source_cadence: derived
-    basis: rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own
-    recheck_days: 180
+    derived: true
+    basis: "not a source — rebuild it whenever pws_sources.json or the GWDB tables move; it fetches nothing of its own"
     builder: "python3 platform/bulk/build_pws_source_wells.py"
   water_districts.json:
     source: TCEQ water districts (the Water Districts Viewer's own map service)
@@ -1085,9 +1175,8 @@ stores:
     builder: "python3 platform/bulk/build_sso.py"
   district_fee_requests.json:
     source: derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
-    source_cadence: derived
-    basis: derived
-    recheck_days: 180
+    derived: true
+    basis: "not a source — rebuild it whenever district_fees.json or district_fee_docs.json is refreshed; it fetches and sends nothing"
     builder: "python3 platform/bulk/district_fee_requests.py"
   district_fee_docs.json:
     source: the districts' own websites, searched for a published fee schedule or fee order

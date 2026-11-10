@@ -149,7 +149,11 @@ def _read_meta(path: str) -> dict:
         return {}
     if path.endswith(".meta.json"):
         return d
-    return d.get("meta") or {}
+    if "meta" in d:
+        return d.get("meta") or {}
+    # A store written before the meta convention keeps its dates at its top level (ccn_release.json's built): those
+    # are its metadata. Only the date keys are taken, so no data field can pass for a date (2026-11-10).
+    return {k: d[k] for k in DATE_KEYS + PUB_KEYS if isinstance(d.get(k), str)}
 
 
 def _failures() -> dict:

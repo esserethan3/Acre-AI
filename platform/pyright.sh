@@ -54,5 +54,7 @@ exec pyright \
     platform/etl/values.py \
     platform/etl/incentives.py \
     platform/etl/power_econ.py \
+    platform/etl/sitelines.py \
+    platform/portal/present.py \
     readiness.py \
     criteria.py

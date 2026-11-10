@@ -33459,6 +33459,745 @@ check(_tf_rc == {"a/x.json"} and _sm_rc["builders"]["w.py"]["tracked"] == ["a/x.
 _shutil.rmtree(_T_rc, ignore_errors=True)
 release_stores()
 
+# ---------------------------------------------------------------- University Lands' water charges beside its sections (2026-11-09)
+print("ul_water: University Lands' Rate and Damage Schedule, beside the nearest of its sections")
+import tempfile as _tf14                                                    # noqa: E402
+import build_university_lands as _bul14                                    # noqa: E402
+import ulwater as _ulw14                                                   # noqa: E402
+import landoverlay as _lo14                                                # noqa: E402
+import sitelines as _sll14                                              # noqa: E402
+_hd14 = " UNIVERSITY LANDS RATE AND DAMAGE SCHEDULE "
+_ft14 = " ".join(f"Rate & Damage Schedule {i} Effective: January 1, 2026" for i in range(1, 13))
+_s14 = ("RATE AND DAMAGE SCHEDULE IX. Water Pipeline Import / Export Fee Page 9 XII. Fresh Water and Sales Page 12 "
+        "EFFECTIVE January 1, 2026 " + _ft14 + _hd14
+        + "IX. Water Pipeline Import / Export Fee Fee 1. Water sourced from an aquifer which is Imported onto and/or Exported "
+        "from University Lands by temporary or permanent pipeline or produced/blended/recycled water Exported from University "
+        "Lands by temporary or term Easement pipeline (term will be limited to a maximum of 5- years). NEGOTIABLE FW – Min. "
+        "$0.10 PW - Min. $0.15/bbl" + _hd14
+        + "XII. FRESH WATER AND SALES A. Water Sales Contracts (Maximum 5-year term) Consideration 1. Water for municipal use "
+        "NEGOTIABLE B. Water Sales for Oil & Gas Development on University Leases Fee 1. Water produced from University Lands "
+        "for oil or gas well development including drilling & completions, construction, road maintenance, etc. $0.55/bbl."
+        + _hd14 + "XIII. SALT WATER DISPOSAL CONTRACTS (SWD) Consideration 1. University leases NEGOTIABLE Min. Prepaid "
+        "$10,000 for 5-year term plus $0.10/bbl. for UL water and $0.10/bbl. for non UL water injected into the disposal "
+        "well, or $1,000 a month (the greater of the two)" + _hd14)
+_r14 = _bul14.parse(_s14)
+check(_r14["effective"] == "2026-01-01" and _r14["water_for_oil_gas"]["usd_per_bbl"] == 0.55
+      and (_r14["pipeline_import_export"]["fresh_min_usd"], _r14["pipeline_import_export"]["produced_min_usd_per_bbl"],
+           _r14["pipeline_import_export"]["max_term_years"]) == (0.10, 0.15, 5)
+      and (_r14["disposal"]["prepaid_min_usd"], _r14["disposal"]["term_years"], _r14["disposal"]["usd_per_bbl_ul_water"],
+           _r14["disposal"]["usd_per_bbl_other_water"], _r14["disposal"]["or_usd_per_month"]) == (10000, 5, 0.10, 0.10, 1000)
+      and _r14["municipal"]["basis"] == "NEGOTIABLE",
+      "  the schedule's water charges are read from their own sections, the contents page's entry for section IX passed over")
+
+
+def _refused14(text: str) -> str | None:
+    try:
+        _bul14.parse(text)
+    except SystemExit as _e:
+        return str(_e)
+    return None
+
+
+_w14 = _refused14(_s14.replace("$0.55/bbl.", "$0.55 per barrel"))
+_d14 = _refused14(_s14.replace("Rate & Damage Schedule 7 Effective: January 1, 2026", "Rate & Damage Schedule 7 Effective: July 1, 2026"))
+check(_w14 is not None and "found 0 times" in _w14 and _d14 is not None and "effective dates disagree" in _d14,
+      f"  a figure whose words changed, or a page foot with another effective date, writes nothing: {(_w14 or '')[:90]}")
+try:
+    _bul14._county("Narnia")
+    _nc14 = False
+except SystemExit:
+    _nc14 = True
+check(_bul14._county("HUDSPETH") == "Hudspeth" and _bul14._county("mclennan") == "McLennan" and _bul14._county(None) is None
+      and _nc14, "  the layer's county is spelt as the platform spells it, and a county the roster does not know stops the build")
+
+
+def _sq14(w, s, e, n, block, section, county):
+    g = {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
+    return {"type": "Feature", "bbox": [w, s, e, n], "geometry": g,
+            "properties": {"BLOCK": block, "SECTION": section, "COUNTY": county, "ACRES": 320.0}}
+
+
+_ov14, _pa14 = _ulw14._ov, _ulw14.PATH
+with _tf14.TemporaryDirectory() as _td14:
+    with open(os.path.join(_td14, "university_lands.geojson"), "w", encoding="utf-8") as _fh:
+        json.dump({"type": "FeatureCollection", "features": [
+            _sq14(-102.005, 30.995, -102.0, 31.005, "1", "1", "Ward"),          # one section drawn in two parts
+            _sq14(-102.0, 30.995, -101.995, 31.005, "1", "1", "Ward"),
+            _sq14(-101.605, 30.995, -101.595, 31.005, "2", "7", "Ward")]}, _fh)
+    with open(os.path.join(_td14, "rates.json"), "w", encoding="utf-8") as _fh:
+        json.dump({"meta": {"published": "2026-01-01"}, "rates": _r14}, _fh)
+    _o14 = _lo14.Overlays(_td14)
+    _ulw14._ov = lambda: _o14
+    _ulw14.PATH = os.path.join(_td14, "rates.json")
+    _ulw14._load.cache_clear()
+    _in14 = _ulw14.near(31.0, -101.9975)
+    _nr14 = _ulw14.near(31.0, -101.82634)
+    _edge14 = _ulw14.pointgrid.distance_m(31.0, -101.82634, 31.0, -101.995)
+    _ci14 = _ulw14.clause(31.0, -101.9975) or ""
+    _cn14 = _ulw14.clause(31.0, -101.82634) or ""
+    _far14 = _ulw14.clause(31.0, -101.0)
+    _ulw14._ov, _ulw14.PATH = _ov14, _pa14
+    _ulw14.reload()
+check(_in14 and _in14["inside"] and _in14["inside"]["SECTION"] == "1" and _in14["within"] == 2
+      and _nr14 and _nr14["inside"] is None and _nr14["nearest"]["SECTION"] == "1"
+      and abs(_nr14["nearest"]["distance_m"] - _edge14) < 0.01 and _nr14["within"] == 2,
+      "  a section holding the centroid is named, one drawn in two parts counts once, and the nearest is measured on the "
+      "ellipsoid to the nearest point of its outline")
+check("The centroid lies in University Lands' Block 1, Section 1, in Ward County" in _ci14 and "1 more of its sections" in _ci14
+      and "$0.55 a barrel for water produced from its land" in _ci14 and "about $4,267 an acre-foot" in _ci14
+      and "$13.10 per 1,000 gallons" in _ci14
+      and "piped onto or off its land, a negotiated fee of at least $0.10, and for produced, blended or recycled water piped "
+          "off it, at least $0.15 a barrel" in _ci14
+      and "at least $10,000 prepaid for a 5-year term plus $0.10 a barrel injected, or $1,000 a month" in _ci14
+      and "not what any other owner charges" in _ci14 and "not what water from this parcel would fetch" not in _ci14,
+      f"  inside a section the line names it and the schedule's charges, with the acre-foot and 1,000-gallon figures: {_ci14[:160]}")
+check("nearest section, Block 1, Section 1, in Ward County, lies 10.0 mi from the centroid, one of 2 within 25 mi" in _cn14
+      and "not what water from this parcel would fetch" in _cn14 and _far14 is None and _ulw14.clause(None, None) is None,
+      f"  near one it says how far and how many lie within 25 mi, and beyond 25 mi of every section it is silent: {_cn14[:120]}")
+_uls14 = json.load(open(os.path.join(_REPO, "data", "water", "university_lands_water.json"), encoding="utf-8"))
+_ulm14 = json.load(open(os.path.join(_REPO, "data", "overlays", "university_lands.meta.json"), encoding="utf-8"))
+check(_uls14["meta"]["published"] == _uls14["rates"]["effective"] and _uls14["meta"]["sha256"]
+      and _ulm14["sections"] >= _bul14.MIN_SECTIONS and abs(_ulm14["acres"] - 2.1e6) < 2.1e5,
+      f"  the store dates the schedule it read and the overlay holds UL's {_ulm14['sections']:,} sections, "
+      f"{_ulm14['acres']:,} acres against the 2.1 million it states")
+_gt14 = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))["parcels"]
+_fs14 = _gt14["pecos_fort_stockton"]["record"]
+_kc14 = _gt14["kendall_hill_country"]["record"]
+_ft14l = _ulw14.clause(_fs14["location.lat"], _fs14["location.lon"]) or ""
+check(f"{_ulw14._usd(_uls14['rates']['water_for_oil_gas']['usd_per_bbl'])} a barrel" in _ft14l and "in Pecos County" in _ft14l
+      and _ulw14.clause(_kc14["location.lat"], _kc14["location.lon"]) is None,
+      f"  at Fort Stockton the line reads the store's own figure; in the Hill Country it is silent: {_ft14l[:110]}")
+import oilfieldlens as _ol14                                               # noqa: E402
+_sup14 = next(pt for pt in _ol14.PARTS if pt[0] == "supply")
+_ulr14 = next((r for r in _sup14[3] if r[0] == "ul_water"), None)
+_gy14 = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "gaps.yaml"), encoding="utf-8"))
+_fy14 = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+_fyk14 = _fy14.get("stores") or {}
+check(_ulr14 is not None and "data/overlays/university_lands.geojson" in _ulr14[2] and "25 mi" in _ulr14[3]
+      and "university_lands" in _gy14["overlays"]["water"] and "ul_water" in _sll14.LINES
+      and "university_lands_water.json" in _fyk14 and "overlays/university_lands.meta.json" in _fyk14,
+      "  the lens's supply part carries the row, its silence saying no section lies within 25 mi; the gap inventory classes "
+      "the sections as a water layer, and the freshness page declares both stores")
+release_stores()
+
+# ---------------------------------------------------------------- freshness dates a store written before the meta convention (2026-11-10)
+print("freshness: a store with no meta block is dated by its own top-level dates")
+import water_freshness as _wfm15                                          # noqa: E402
+with _tf14.TemporaryDirectory() as _td15:
+    _p15 = os.path.join(_td15, "old_store.json")
+    with open(_p15, "w", encoding="utf-8") as _fh:
+        json.dump({"version": "x-1", "built": "2026-09-15", "counties": {"Comal": {"retrieved": "2001-01-01"}},
+                   "published": 2020}, _fh)
+    _m15 = _wfm15._read_meta(_p15)
+    _q15 = os.path.join(_td15, "new_store.json")
+    with open(_q15, "w", encoding="utf-8") as _fh:
+        json.dump({"meta": {"retrieved": "2026-11-01"}, "built": "1999-01-01"}, _fh)
+    _n15 = _wfm15._read_meta(_q15)
+check(_m15 == {"built": "2026-09-15"} and _n15 == {"retrieved": "2026-11-01"},
+      f"  a store with no meta block gives its top-level date strings and nothing else; a meta block, where there is one, "
+      f"is the store's metadata ({_m15}, {_n15})")
+_frs15 = {r["store"]: r for r in _wfm15.rows()[0]}
+check(_frs15["ccn_release.json"]["retrieved"] and _frs15["ccn_release.json"]["status"] != "NO_DATE"
+      and _frs15["district_fee_requests.json"]["status"] == _frs15["pws_source_wells.json"]["status"] == "DERIVED",
+      "  the CCN-release store is dated by its own build, and the two stores built from others are declared derived")
+release_stores()
+
+# ---------------------------------------------------------------- University Lands' surface rates beside its sections (2026-11-10)
+print("ul_surface: what University Lands' Rate and Damage Schedule charges an operator on its land")
+import tempfile as _tfus                                                    # noqa: E402
+import build_university_lands as _bulus                                    # noqa: E402
+import ulsurface as _ulsus                                                 # noqa: E402
+import ulwater as _ulwus                                                   # noqa: E402
+import landoverlay as _lous                                                # noqa: E402
+import sitelines as _sllus                                              # noqa: E402
+
+
+def _pgus(n: int) -> str:
+    return f" UNIVERSITY LANDS RATE AND DAMAGE SCHEDULE Rate & Damage Schedule {n} Effective: January 1, 2026 "
+
+
+_sus = ("I. Well Locations and Oil & Gas Lease Appurtenances Page 1 VI. Pipeline Easements – University Lands Mineral Lessee "
+        "Page 6" + _pgus(1)
+        + "I. WELL LOCATIONS AND OIL & GAS LEASE APPURTENANCES • LOCATION FEES ARE BASED ON TOTAL MEASURED DEPTH INCLUDING "
+        "HORIZONTAL SECTION OF THE WELLBORE. A. New Location - Including Multiple Wellbores on Same Pad (Same fees required "
+        "for reentry of PA oil and gas wells) Damages 1. Less than 4,000 feet measured depth (up to 90,000 sq. ft. damaged "
+        "area) $16,000.00 2. 4,000 feet to 7,999 feet measured depth (up to 140,000 sq. ft. damaged area) $24,000.00 3. 8,000 "
+        "feet to 13,000 feet measured depth (up to 200,000 sq. ft. damaged area) $32,000.00 4. Greater than 13,000 feet "
+        "measured depth (up to 250,000 sq. ft. damaged area) $40,000.00 5. Each additional wellbore located on the same well "
+        "pad $10,000.00" + _pgus(2)
+        + "B. Frac Pit Sites • Requires a five (5) year contract prior to construction. • Pit area calculated from the outside "
+        "base of the berm. Consideration 1. Fresh water frac pit NEGOTIABLE $0.50/sq. ft. Min. $25,000.00 2. Produced water "
+        "frac pit NEGOTIABLE $0.60/sq. ft. Min. $50,000.00" + _pgus(3)
+        + "II. MATERIAL SALES Fee 1. Caliche or Limestone (for use on University Lands) NEGOTIABLE Min. $6.00/yd3 2. Caliche "
+        "or Limestone (for use off University Lands) NEGOTIABLE Min. $8.00/yd3 III. GEOPHYSICAL PERMITS" + _pgus(5)
+        + "V. ROADS A. Roads (Maximum 10-year term for roads requiring easements) Consideration Damages 1. Road requiring an "
+        "easement (Not to exceed 40 ft. width) NEGOTIABLE Min. $80.00/rod VI. PIPELINE EASEMENT – UNIVERSITY LANDS MINERAL "
+        "LESSEE A. New Pipeline Easement (Maximum 10-year term) • All Pipe Sizes are Nominal • Ordinary Construction Damages "
+        "Included Consideration 1. Less than 6 inches NEGOTIABLE Min. $68.00/rod 2. 6 inches to Less than 12 inches "
+        "NEGOTIABLE Min. $100.00/rod 3. 12 inches to Less than 24 inches NEGOTIABLE Min. $160.00/rod" + _pgus(7)
+        + "4. 24 inches or Greater NEGOTIABLE Min. $275.00/rod VII. PIPELINE EASEMENTS - NON-UNIVERSITY LANDS MINERAL LESSEE "
+        "A. New Pipeline Easement (Maximum 10-year term) • All Pipe Sizes are Nominal • Ordinary Construction Damages "
+        "Included" + _pgus(8) + "Consideration 1. Less than 6 inches NEGOTIABLE Min. $90.00/rod 2. 6 inches to Less than 12 "
+        "inches NEGOTIABLE Min. $140.00/rod 3. 12 inches to Less than 24 inches NEGOTIABLE Min. $235.00/rod 4. 24 inches or "
+        "Greater NEGOTIABLE Min. $415.00/rod VIII. MAINTENANCE OF ALL PIPELINE EASEMENTS")
+_rus = _bulus.parse_surface(_sus, "2026-01-01")
+_tus = _rus["locations"]["tiers"]
+check([t["usd"] for t in _tus] == [16000, 24000, 32000, 40000] and _tus[0]["md_ft_under"] == 4000
+      and _tus[2]["md_ft_to"] == 13000 and _tus[3]["md_ft_over"] == 13000 and _rus["locations"]["each_added_wellbore_usd"] == 10000
+      and (_rus["frac_pits"]["contract_years"], _rus["frac_pits"]["fresh_water"], _rus["frac_pits"]["produced_water"])
+      == (5, {"usd_per_sqft": 0.5, "min_usd": 25000}, {"usd_per_sqft": 0.6, "min_usd": 50000})
+      and (_rus["caliche"]["on_ul_min_usd_per_yd3"], _rus["caliche"]["off_ul_min_usd_per_yd3"]) == (6, 8)
+      and (_rus["roads"]["easement_min_usd_per_rod"], _rus["roads"]["max_width_ft"], _rus["roads"]["max_term_years"]) == (80, 40, 10)
+      and [s["min_usd_per_rod"] for s in _rus["pipelines"]["ul_lessee"]["sizes"]] == [68, 100, 160, 275]
+      and [s["min_usd_per_rod"] for s in _rus["pipelines"]["other"]["sizes"]] == [90, 140, 235, 415],
+      "  the surface rates are read from their own sections, a pipeline table that runs over a page break read whole and the "
+      "contents page's entries passed over")
+
+
+def _refusedus(text: str) -> str | None:
+    try:
+        _bulus.parse_surface(text, "2026-01-01")
+    except SystemExit as _e:
+        return str(_e)
+    return None
+
+
+_wus = _refusedus(_sus.replace("4. 24 inches or Greater NEGOTIABLE Min. $275.00/rod", "4. 24 inches or more NEGOTIABLE Min. $275.00/rod"))
+_jus = _refusedus(_sus.replace("3. 8,000 feet to 13,000", "3. 8,500 feet to 13,000"))
+_hus = _refusedus(_sus.replace("VIII. MAINTENANCE OF ALL PIPELINE EASEMENTS", ""))
+check(_wus is not None and "found 0 times" in _wus and _jus is not None and "do not join" in _jus
+      and _hus is not None and "not once each" in _hus,
+      f"  a figure whose words changed, depth tiers that do not join, or a section's end not found writes nothing: {(_wus or '')[:80]}")
+
+
+def _squs(w, s, e, n, block, section, county):
+    g = {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
+    return {"type": "Feature", "bbox": [w, s, e, n], "geometry": g,
+            "properties": {"BLOCK": block, "SECTION": section, "COUNTY": county, "ACRES": 320.0}}
+
+
+_ovus, _paus = _ulwus._ov, _ulsus.PATH
+with _tfus.TemporaryDirectory() as _tdus:
+    with open(os.path.join(_tdus, "university_lands.geojson"), "w", encoding="utf-8") as _fh:
+        json.dump({"type": "FeatureCollection", "features": [_squs(-102.005, 30.995, -101.995, 31.005, "1", "1", "Ward")]}, _fh)
+    with open(os.path.join(_tdus, "surface.json"), "w", encoding="utf-8") as _fh:
+        json.dump({"meta": {"published": "2026-01-01"}, "rates": _rus}, _fh)
+    _ous = _lous.Overlays(_tdus)
+    _ulwus._ov = lambda: _ous
+    _ulsus.PATH = os.path.join(_tdus, "surface.json")
+    _ulsus._load.cache_clear()
+    _cius = _ulsus.clause(31.0, -102.0) or ""
+    _cnus = _ulsus.clause(31.0, -101.82634) or ""
+    _farus = _ulsus.clause(31.0, -101.0)
+    _ulwus._ov, _ulsus.PATH = _ovus, _paus
+    _ulsus.reload()
+check("The centroid lies in University Lands' Block 1, Section 1, in Ward County;" in _cius
+      and "charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 "
+          "ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad" in _cius
+      and "at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil "
+          "and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most" in _cius
+      and "at least $80 a rod for a road easement 40 ft wide at most" in _cius
+      and "at least $6 a cubic yard for caliche used on its land and $8 off it" in _cius
+      and "a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, "
+          "at least $50,000" in _cius
+      and "not what an operator would pay for this parcel's surface" not in _cius,
+      f"  inside a section the line names it and the schedule's surface rates: {_cius[:150]}")
+check("nearest section, Block 1, Section 1, in Ward County, lies 10.0 mi from the centroid;" in _cnus
+      and "not what an operator would pay for this parcel's surface, and not what any other owner charges or is paid" in _cnus
+      and _farus is None and _ulsus.clause(None, None) is None,
+      f"  near one it says how far, and beyond 25 mi of every section it is silent: {_cnus[:110]}")
+_ssus = json.load(open(os.path.join(_REPO, "data", "oil", "university_lands_surface.json"), encoding="utf-8"))
+_gtus = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))["parcels"]
+_fsus = _gtus["pecos_fort_stockton"]["record"]
+_kcus = _gtus["kendall_hill_country"]["record"]
+_ftus = _ulsus.clause(_fsus["location.lat"], _fsus["location.lon"]) or ""
+check(_ssus["meta"]["published"] == _ssus["rates"]["effective"] and _ssus["meta"]["sha256"]
+      and f"charges {_ulsus._usd(_ssus['rates']['locations']['tiers'][0]['usd'])} for a new well location" in _ftus
+      and "in Pecos County" in _ftus and _ulsus.clause(_kcus["location.lat"], _kcus["location.lon"]) is None,
+      f"  at Fort Stockton the line reads the store's own figures; in the Hill Country it is silent: {_ftus[:110]}")
+_fyus = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+import goldenparcels as _gpus                                              # noqa: E402
+check("ul_surface" in _sllus.LINES and "oil/university_lands_surface.json" in (_fyus.get("stores") or {})
+      and "ul_surface" in _gpus.KEYS,
+      "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+release_stores()
+
+# ---------------------------------------------------------------- the GLO's lease sales of state minerals, by county (2026-11-10)
+print("state_lease_bids: the General Land Office's Tabulations of Bids, tract by tract")
+import build_glo_lease_bids as _bgl                                        # noqa: E402
+import glolease as _glw                                                     # noqa: E402
+_tgl = "\n".join([
+    "                                         TABULATION OF BIDS",
+    "                                         TUESDAY MAY 12, 2026",
+    "                                         TABULATION OF BIDS",
+    "          AREA             LEGAL DESCRIPTION                                     COUNTY ACRES",
+    "MGL # 2   SURVEYED         160 ACRES, BEING THE NE/4 OF SECTION 24, MIDLAND        Midland 160.00000",
+    "          SCHOOL LAND / T  COUNTY TEXAS, LIMITED TO THE DEPTHS BELOW 10,770' TVD",
+    "          DE West Texas                    $1,200,011.00 MF122470",
+    "MGL # 7   SURVEYED SCHOOL LAND / T. & P. RY. CO. SURVEY   8  Block 54  ALL LIMITED TO DEPTHS BELOWLoving 640",
+    "          Mewbourne Oil Company                                 $3,863,680.00 MF‐120150",
+    "          KBCD Resources, LLC                                   $3,843,200.00",
+    "MGL # 51 GALVESTON BAY / GALVESTON BAY SURVEY 246 SW/2             Chambers and Galveston, TX 320.000",
+    "         Axcess Oil LLC                                             $38,752.00",
+    "MGL # 4   H & G N RY CO     4     Block 6 SE PT                                              Reeves #######",
+    "          Greenlake Energy I, LLC                                   $7,200,320.00        MF-121726",
+    "MGL # 81 SURVEYED SCHOOL LAND / T. & P. RY. CO. SURVEY 32 Block 55 W/2; LIMITED TO DEPTHS BELOW",
+    "                                                                                   Reeves 320",
+    "         A Bidder LLC                                                $1,792,000.00 MF-120190",
+    "MGL # 22 Surveyed School Land / WM. T. HANNIS SURVEY EAST PART      Throckmorto168.35",
+    "         Another Bidder                                             $126,430.85 MF121174",
+    "MGL # 71 Surveyed School Land / PUBLIC SCHOOL LAND SURVEY 17 Block 1   El Paso 640",
+    "         A Geothermal Bidder LLC              $5,414.40 GEL00010",
+    "         A Geothermal Bidder LLC              $5,408.00",
+    "MGL # 6   SURVEYED SCHOOL LAND / W & N W RY CO SURVEY        Loving 480.00",
+    "          One LLC                         $ 4,800,000.00      MF-122053",
+    "          Two LLC                         $ 4,084,800.00",
+])
+_pgl = _bgl.parse(_tgl, "a made-up tabulation")
+_agl = {t["area"]: t for t in _pgl["tracts"]}
+check(_pgl["sale"] == "2026-05-12" and sorted(_agl) == [2, 4, 6, 7, 22, 51, 71, 81]
+      and (_agl[2]["counties"], _agl[2]["acres"], _agl[2]["high_usd"], _agl[2]["depth_limited"]) == (["Midland"], 160.0, 1200011.0, True)
+      and (_agl[7]["counties"], _agl[7]["bids"], _agl[7]["high_usd"], _agl[7]["depth_limited"]) == (["Loving"], 2, 3863680.0, True)
+      and (_agl[51]["counties"], _agl[51]["water"]) == (["Chambers", "Galveston"], True)
+      and (_agl[4]["acres"], _agl[4]["usd_per_acre"], _agl[4]["high_usd"]) == (None, None, 7200320.0)
+      and (_agl[81]["counties"], _agl[81]["acres"], _agl[81]["placed"]) == (["Reeves"], 320.0, "the next line")
+      and (_agl[22]["counties"], _agl[22]["placed"]) == (["Throckmorton"], "a name the column cut short")
+      and (_agl[71]["geothermal"], _agl[71]["bids"], _agl[71]["high_usd"]) == (True, 2, 5414.4)
+      and (_agl[6]["bids"], _agl[6]["usd_per_acre"]) == (2, 10000.0) and not _agl[2]["water"] and not _agl[6]["geothermal"]
+      and not any("Bidder" in json.dumps(t) or "MF" in json.dumps(t) for t in _pgl["tracts"]),
+      "  each tract's county is read from the county column as spelt (glued, two counties, wrapped, cut short), its acres "
+      "where printed, its high bid, depth limit, water and geothermal flags; no bidder or lease number is kept")
+
+
+def _refgl(text: str) -> str | None:
+    try:
+        _bgl.parse(text, "a made-up tabulation")
+    except SystemExit as _e:
+        return str(_e)
+    return None
+
+
+_ugl = _refgl(_tgl + "\nMGL # 9 SURVEYED SCHOOL LAND / SOMEWHERE SURVEY       Nowhere 100\n   A Bidder   $1,000.00")
+_ngl = _refgl(_tgl.replace("         Axcess Oil LLC                                             $38,752.00\n", ""))
+_dgl = _refgl(_tgl.replace("TABULATION OF BIDS\n          AREA", "TABULATION OF BIDS WEDNESDAY MAY 13, 2026\n          AREA"))
+check(_ugl is not None and "placed in no county" in _ugl and _ngl is not None and "shows no bid" in _ngl
+      and _dgl is not None and "not one date" in _dgl,
+      f"  a tract placed in no county, a tract with no bid, or a second sale date writes nothing: {(_ugl or '')[:70]}")
+_sgl = {"sales": [{"date": "2019-10-08"}, {"date": "2026-05-12"}], "tracts": _pgl["tracts"] + [
+    {"sale": "2019-10-08", "area": 3, "counties": ["Loving"], "acres": 160.0, "bids": 1, "high_usd": 800000.0,
+     "usd_per_acre": 5000.0, "depth_limited": False, "water": True, "geothermal": False, "placed": "its line"}]}
+_glw._load.cache_clear()
+_pagl = _glw.PATH
+with tempfile.TemporaryDirectory() as _tdgl:
+    _glw.PATH = os.path.join(_tdgl, "bids.json")
+    json.dump(_sgl, open(_glw.PATH, "w", encoding="utf-8"))
+    _lvgl = _glw.clause("Loving") or ""
+    _mdgl = _glw.clause("Midland") or ""
+    _rvgl = _glw.clause("Reeves") or ""
+    _nogl = _glw.clause("Kendall")
+    _glw.PATH = _pagl
+    _glw.reload()
+check("2 from October 2019 to May 12, 2026 (its Tabulations of Bids): in Loving County 3 tracts drew bids, the high bid a "
+      "median $6,037 an acre, from $5,000 to $10,000; 1 of them under a river, a bay or a lake; 1 limited to depths below "
+      "a well already drilled; the latest here, on May 12, 2026: 2 tracts, the high bid a median $8,018 an acre" in _lvgl
+      and "in Midland County one tract drew a bid, on May 12, 2026: 160 acres, the high bid $7,500 an acre, limited to "
+          "depths below a well already drilled" in _mdgl
+      and "in Reeves County 2 tracts drew bids, the high bid a median $5,600 an acre (over the 1 whose acres the "
+          "tabulation prints)" in _rvgl
+      and "not what this parcel's minerals would lease for" in _lvgl and _nogl is None and _glw.clause(None) is None,
+      f"  the line gives a county's tracts, the median and range an acre, those under water or depth-limited, and the "
+      f"latest sale; silent where no state tract drew a bid: {_lvgl[:120]}")
+_sggl = json.load(open(os.path.join(_REPO, "data", "oil", "glo_lease_bids.json"), encoding="utf-8"))
+_rlgl = _glw.clause("Reeves") or ""
+check(_sggl["meta"]["sales"] == len(_sggl["sales"]) >= 5 and _sggl["meta"]["tracts"] == len(_sggl["tracts"])
+      and all(t["counties"] and t["high_usd"] > 0 for t in _sggl["tracts"])
+      and _sggl["meta"]["published"] == _sggl["sales"][-1]["date"]
+      and f"in Reeves County {sum(1 for t in _sggl['tracts'] if 'Reeves' in t['counties'])} tracts drew bids" in _rlgl,
+      f"  the store's {_sggl['meta']['tracts']} tracts from {_sggl['meta']['sales']} sales are each placed and bid, and the "
+      f"line at Reeves County counts them: {_rlgl[:100]}")
+import sitelines as _slgl                                                  # noqa: E402
+import goldenparcels as _gpgl                                              # noqa: E402
+_fygl = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+check("state_lease_bids" in _slgl.LINES and "oil/glo_lease_bids.json" in (_fygl.get("stores") or {})
+      and "state_lease_bids" in _gpgl.KEYS,
+      "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+release_stores()
+
+# ---------------------------------------------------------------- the GLO's right-of-way rates across state land, by region (2026-11-10)
+print("state_easement_rates: the General Land Office's fee schedule for pipelines and power lines, by region")
+import build_glo_easement_rates as _bge                                    # noqa: E402
+import gloeasement as _gle                                                  # noqa: E402
+_Wge = _bge.Word
+
+
+def _ge_words(rows) -> list:
+    """Words near where the FY 2026 schedule prints them: (x0, y0, text), each letter 4 points wide, 2 between words."""
+    out = []
+    for x0, y0, text in rows:
+        x = x0
+        for w in text.split(" "):
+            out.append(_Wge(x, y0, x + 4 * len(w), y0 + 12, w))
+            x += 4 * len(w) + 2
+    return out
+
+
+_rge = [
+    (164, 20, "Miscellaneous Easement Regions Map"), (272, 412, "FY 2026"),
+    (37, 457, "General Land Office Rates for Oil & Gas Related Pipelines"),
+    (341, 457, "General Land Office Rates for Electric Power Lines"),
+    (62, 469, "All rates based on price per rod (1 rod = 16.5 feet)"),
+    (351, 469, "All rates based on price per rod (1 rod = 16.5 feet)"),
+    (119, 486, "10-Year Term"), (408, 486, "10-Year Term"),
+    (251, 499, "Non-State"), (433, 501, "Base Rate (per rod)"),
+    (34, 507, "Size"), (69, 507, "Region 1"), (122, 507, "Region 2"), (175, 507, "Region 3"), (225, 507, "Damages"),
+    (254, 513, "Oil & Gas"), (532, 514, "Damages"), (317, 515, "Power Line"),
+    (376, 520, "Region 1"), (430, 520, "Region 2"), (484, 520, "Region 3"),
+    (23, 530, 'Up to 13"'), (80, 530, "$19"), (133, 530, "$35"), (186, 530, "$28"), (236, 530, "$25"), (266, 530, "$174"),
+    (322, 527, "Capacity"),
+    (23, 548, '>13"'), (80, 548, "$50"), (133, 548, "$82"), (186, 548, "$66"), (236, 548, "$33"), (266, 548, "$174"),
+    (322, 545, "<69 KV"), (388, 545, "$21"), (442, 545, "$35"), (496, 545, "$28"), (546, 545, "$14"),
+    (119, 566, "20-Year Term"),
+    (322, 566, "69-137 KV"), (388, 566, "$35"), (442, 566, "$49"), (496, 566, "$42"), (546, 566, "$21"),
+    (23, 585, 'Up to 13"'), (80, 585, "$26"), (133, 585, "$47"), (186, 585, "$37"), (236, 585, "$25"), (266, 585, "$238"),
+    (322, 586, "138 KV"), (388, 586, "$63"), (442, 586, "$77"), (496, 586, "$70"), (546, 586, "$24"),
+    (23, 605, '>13"'), (80, 605, "$69"), (133, 605, "$111"), (186, 605, "$90"), (236, 605, "$33"), (266, 605, "$238"),
+    (322, 606, ">138 KV"), (388, 606, "$91"), (442, 606, "$104"), (496, 606, "$98"), (546, 606, "$28"),
+    (18, 628, "Minimum consideration for a 10-year pipeline contract is $899"),
+    (18, 639, "and $1,798 for a 20-year pipeline contract. Minimum fee"),
+    (18, 650, "for damages on new easements is $200. Fees are $350"),
+    (18, 661, "per event of application, renewal, or amendment."),
+    (18, 672, "Assignment fees are $350 per assignment. See notes"),
+    (18, 683, "below. PLEASE NOTE:"), (18, 694, "1. All charges are per line, per crossing."),
+    (18, 705, "2. Base rates may increase annually (but not"),
+    (27, 716, "decrease) on September 1 each year by the CPI-U."),
+    (330, 627, "Minimum consideration for a 10-year electric easement is $1,350."),
+    (330, 638, "Minimum fee for damages on new easements is $200. Fees are $350 per"),
+    (330, 649, "event of application, renewal, or amendment. Assignment fees are $350"),
+    (330, 661, "per easement. See notes below."), (330, 672, "PLEASE NOTE:"),
+    (330, 684, "1. Damages apply to new easements only."),
+    (330, 695, "2. Damages will not be assessed for lines that are directionally drilled/"),
+    (339, 706, "bored under State riverbeds, creeks, etc."),
+]
+_pge = _bge.parse_words(_ge_words(_rge))
+_tge = _pge["pipelines"]["terms"]
+_cge = _pge["power_lines"]["capacities"]
+check(_pge["fiscal_year"] == 2026
+      and _tge["10"]["up_to_13"] == {"region": {"1": 19, "2": 35, "3": 28}, "damages": 25, "non_state_oil_gas": 174}
+      and _tge["10"]["over_13"]["region"] == {"1": 50, "2": 82, "3": 66}
+      and _tge["20"]["up_to_13"]["region"] == {"1": 26, "2": 47, "3": 37} and _tge["20"]["over_13"]["region"]["2"] == 111
+      and _cge["under_69kv"] == {"region": {"1": 21, "2": 35, "3": 28}, "damages": 14}
+      and _cge["over_138kv"] == {"region": {"1": 91, "2": 104, "3": 98}, "damages": 28}
+      and _pge["pipelines"]["minimum_consideration"] == {"10": 899, "20": 1798}
+      and _pge["power_lines"]["minimum_consideration"] == {"10": 1350}
+      and _pge["pipelines"]["assignment_fee"] == 350 == _pge["power_lines"]["fee_per_event"]
+      and _pge["power_lines"]["notes"][-1] == ("Damages will not be assessed for lines that are directionally "
+                                               "drilled/bored under State riverbeds, creeks, etc.")
+      and _bge.fiscal_year_span(2026) == ["2025-09-01", "2026-08-31"],
+      "  each figure is read by its row and column from the words' positions: both pipeline terms, both sizes, the four "
+      "power line capacities, the minimums, fees and notes, and the fiscal year September to August")
+
+
+def _refge(rows) -> str | None:
+    try:
+        _bge.parse_words(_ge_words(rows))
+    except ValueError as _e:
+        return str(_e)
+    return None
+
+
+_mge = _refge([r for r in _rge if r != (496, 566, "$42")])
+_xge = _refge(_rge + [(133, 532, "$36")])
+_yge = _refge(_rge + [(300, 380, "FY 2025")])
+_rodge = _refge([r if r[0] != 351 else (351, 469, "All rates based on price per rod (1 rod = 16 feet)") for r in _rge])
+check(_mge is not None and "not in every column" in _mge and _xge is not None and "two figures" in _xge
+      and _yge is not None and "fiscal year is printed 2 times" in _yge
+      and _rodge is not None and "16.5 feet" in _rodge,
+      f"  a missing figure, a second figure in a cell, a second fiscal year or a rod not of 16.5 ft writes nothing: "
+      f"{(_mge or '')[:70]}")
+check(set(_bge.REGION_2) <= set(_bge.ROSTER) and len(_bge.REGION_2) == 19 and "Liberty" in _bge.REGION_2
+      and "Pecos" not in _bge.REGION_2 and len(_bge.MAP_SHA256) == 64,
+      "  Region 2 is the nineteen counties read off the map, each on the roster, and the map is held to its sha256")
+_sge = {"meta": {"fiscal_year": 2026, "fiscal_year_runs": ["2025-09-01", "2026-08-31"]},
+        "county_region": {"Harris": "2", "Liberty": "2", "Pecos": "3", "Kendall": "3"}, **_pge}
+for _cnge in list(_bge.REGION_2):
+    _sge["county_region"].setdefault(_cnge, "2")
+_gle._load.cache_clear()
+_page = _gle.PATH
+with tempfile.TemporaryDirectory() as _tdge:
+    _gle.PATH = os.path.join(_tdge, "rates.json")
+    json.dump(_sge, open(_gle.PATH, "w", encoding="utf-8"))
+    _pcge = _gle.clause("Pecos") or ""
+    _hrge = _gle.clause("Harris County") or ""
+    _noge = (_gle.clause("Nowhere"), _gle.clause(None), _gle.clause(""))
+    _gle.PATH = _page
+    _gle.reload()
+check("in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application "
+      "prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod "
+      "for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 "
+      "inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a "
+      "10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod" in _pcge
+      and "in Region 2, the bays and the 19 coastal counties, Harris among them" in _hrge and "$35 a rod for a 10-year "
+      "term or $47 for 20 years, and over 13 inches $82 or $111" in _hrge
+      and "not what a private easement fetches" in _pcge and _noge == (None, None, None),
+      f"  the line gives the county's region and what the schedule charges there; silent without a county the store "
+      f"knows: {_pcge[:110]}")
+_sgge = json.load(open(os.path.join(_REPO, "data", "market", "glo_easement_rates.json"), encoding="utf-8"))
+_rgge = _sgge["county_region"]
+_lnge = _gle.clause("Reeves") or ""
+check(len(_rgge) == 254 and sorted(c for c, r in _rgge.items() if r == "2") == sorted(_bge.REGION_2)
+      and set(_rgge.values()) == {"2", "3"} and _sgge["meta"]["regions_map"]["sha256"] == _bge.MAP_SHA256
+      and _sgge["meta"]["fiscal_year_runs"] == _bge.fiscal_year_span(_sgge["meta"]["fiscal_year"])
+      and all(set(_sgge["pipelines"]["terms"][t][z]["region"]) == {"1", "2", "3"} for t in ("10", "20")
+              for z in ("up_to_13", "over_13"))
+      and f"${_sgge['pipelines']['terms']['10']['up_to_13']['region']['3']:,} a rod for a 10-year term" in _lnge,
+      f"  the store gives each of the 254 counties a region, Region 2 the map's nineteen, and the line at Reeves County "
+      f"reads its Region 3 rates: {_lnge[:90]}")
+import sitelines as _slge                                                  # noqa: E402
+import goldenparcels as _gpge                                              # noqa: E402
+_fyge = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+check("state_easement_rates" in _slge.LINES and "market/glo_easement_rates.json" in (_fyge.get("stores") or {})
+      and "state_easement_rates" in _gpge.KEYS,
+      "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+release_stores()
+# ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
+print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
+import build_shakemaps as _bsk                                             # noqa: E402
+import shaking as _skw                                                      # noqa: E402
+
+
+def _sk_cov(x0, y0, step, nx, ny, values, axis_names=("y", "x")) -> dict:
+    return {"type": "Coverage", "domain": {"type": "Domain", "domainType": "Grid", "axes": {
+        "x": {"start": x0, "stop": x0 + step * (nx - 1), "num": nx},
+        "y": {"start": y0, "stop": y0 + step * (ny - 1), "num": ny}}},
+        "ranges": {"MMI": {"type": "NdArray", "dataType": "float", "axisNames": list(axis_names), "shape": [ny, nx],
+                           "values": values}}}
+
+
+# a 3 x 3 grid of 0.1 degree, its south-west corner at (31.0, -104.0): MMI 3.0 along the south row, 5.0 in the middle row,
+# 4.0 along the north row
+_gsk = _bsk.read_grid(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0, 3.0, 3.0, 5.0, 5.0, 5.0, 4.0, 4.0, 4.0]))
+check(_gsk["nx"] == 3 and _gsk["ny"] == 3 and _gsk["mmi10"] == "1e1e1e323232282828" and _gsk["x0"] == -104.0
+      and abs(_skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.05, -103.95) - 4.0) < 1e-9
+      and abs(_skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.15, -103.8) - 4.5) < 1e-9
+      and _skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.25, -103.95) is None
+      and abs((_skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.2, -103.8) or 0) - 4.0) < 1e-9,
+      "  a ShakeMap MMI coverage is kept as ten times the MMI in hex from the south-west corner, and read at a point by "
+      "bilinear interpolation (4.0 halfway between 3.0 and 5.0); a point off the grid has none")
+
+
+def _refsk(cov) -> str | None:
+    try:
+        _bsk.read_grid(cov)
+    except ValueError as _e:
+        return str(_e)
+    return None
+
+
+_ask = _refsk(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0] * 8))
+_bsk_ = _refsk(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0] * 9, axis_names=("x", "y")))
+_csk = _refsk(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0] * 8 + [None]))
+_dsk = _refsk(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0] * 8 + [13.0]))
+check(_ask is not None and "shape" in _ask and _bsk_ is not None and "shape" in _bsk_ and _csk is not None
+      and "missing" in _csk and _dsk is not None and "off the scale" in _dsk
+      and _bsk.reaches_texas(_gsk) and not _bsk.reaches_texas(dict(_gsk, x0=-110.0, y0=40.0)),
+      f"  a grid whose values are not its shape, whose axes are not y then x, or with a missing or off-scale value "
+      f"stops the build; a grid reaching Texas's box is kept, one beyond it set aside: {(_ask or '')[:60]}")
+
+
+def _sk_xml(nodes: list, spec: str = 'lon_min="-104.0" lat_min="31.0" lon_max="-103.8" lat_max="31.2" nlon="3" nlat="3"') -> str:
+    head = ('<shakemap_grid><grid_specification ' + spec + ' />'
+            '<grid_field index="1" name="LON" units="dd" /><grid_field index="2" name="LAT" units="dd" />'
+            '<grid_field index="3" name="PGA" units="pctg" /><grid_field index="4" name="MMI" units="intensity" />')
+    return head + "<grid_data>\n" + "\n".join(f"{x} {y} 0.1 {m}" for x, y, m in nodes) + "\n</grid_data></shakemap_grid>"
+
+
+# the same 3 x 3 grid as above, as an older ShakeMap's grid.xml writes it: from the north-west corner, longitude fastest
+_xnodes = [(x, y, m) for y, m in ((31.2, 4.0), (31.1, 5.0), (31.0, 3.0)) for x in (-104.0, -103.9, -103.8)]
+_xsk = _bsk.read_grid_xml(_sk_xml(_xnodes))
+_fine = [(round(-104.0 + i / 120, 6), round(31.0 + (4 - j) / 120, 6), 3.0 + i + j / 10) for j in range(5) for i in range(5)]
+_fsk = _bsk.read_grid_xml(_sk_xml(_fine, 'lon_min="-104.0" lat_min="31.0" lon_max="%.6f" lat_max="%.6f" nlon="5" nlat="5"'
+                                  % (-104.0 + 4 / 120, 31.0 + 4 / 120)))
+_wsk = None
+try:
+    _bsk.read_grid_xml(_sk_xml([(x + (0.05 if (x, y) == (-103.9, 31.1) else 0), y, m) for x, y, m in _xnodes]))
+except ValueError as _e:
+    _wsk = str(_e)
+check(_xsk == _gsk and (_fsk["nx"], _fsk["ny"]) == (3, 3) and abs(_fsk["dx"] - 1 / 60) < 1e-5
+      and _fsk["mmi10"][:6] == bytes([int(round((3.0 + 0 + 0.4) * 10)), int(round((3.0 + 2 + 0.4) * 10)),
+                                      int(round((3.0 + 4 + 0.4) * 10))]).hex()
+      and _wsk is not None and "not where its specification puts it" in _wsk,
+      "  an older ShakeMap's grid.xml gives the same grid as the coverage, a 1/120-degree grid is thinned to every other "
+      "node, and a node out of its place stops the build")
+check([_skw.roman(v) for v in (3.4, 3.5, 4.8, 6.6)] == ["MMI III (weak, 3.4)", "MMI IV (light, 3.5)",
+                                                        "MMI V (moderate, 4.8)", "MMI VII (very strong, 6.6)"]
+      and _skw._named({"mag": 5.4, "time": "2022-11-16T21:32:44Z", "place": "Coalson Draw, Texas"})
+      == "the M5.4 of 2022-11-16 at Coalson Draw, Texas"
+      and _skw._named({"mag": 5.1, "time": "2024-07-26T00:00:00Z", "place": "17 km NNE of Hermleigh, Texas"})
+      == "the M5.1 of 2024-07-26 17 km NNE of Hermleigh, Texas"
+      and _skw._named({"mag": 5.1, "time": "2024-09-17T00:00:00Z", "place": "2024 North of Tarzan, Texas Earthquake"})
+      == "the M5.1 of 2024-09-17 at North of Tarzan, Texas",
+      "  an intensity is ShakeMap's value rounded to its Roman numeral (IV from 3.5), and an event is named as ComCat "
+      "places it")
+_ev1 = {"id": "a", "mag": 5.4, "time": "2022-11-16T21:32:44Z", "place": "Coalson Draw, Texas", "lat": 31.1, "lon": -103.9,
+        "grid": _gsk}
+_ev2 = {"id": "b", "mag": 4.4, "time": "2020-03-26T00:00:00Z", "place": "15 km W of Mentone, Texas", "lat": 31.2,
+        "lon": -103.9, "grid": _bsk.read_grid(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.6] * 9))}
+_ssk = {"meta": {"events": 2, "query": {"starttime": "2000-01-01"}, "retrieved": "2026-11-10"}, "events": [_ev2, _ev1]}
+_skw.reload()
+_pask = _skw.PATH
+with tempfile.TemporaryDirectory() as _tdsk:
+    _skw.PATH = os.path.join(_tdsk, "shakemaps.json.gz")
+    with __import__("gzip").open(_skw.PATH, "wt", encoding="utf-8") as _fhsk:
+        json.dump(_ssk, _fhsk)
+    _l1sk = _skw.clause(31.12, -103.9) or ""
+    _l2sk = _skw.clause(31.0, -104.0)
+    _l3sk = _skw.clause(35.0, -100.0)
+    _skw.PATH = _pask
+    _skw.reload()
+check(_l1sk.startswith("shaking: of the 2 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the "
+                       "strongest shaking estimated at the centroid is MMI V (moderate, 4.8), from the M5.4 of 2022-11-16 "
+                       "at Coalson Draw, Texas, its epicentre 2.2 km away; 2 of them reached MMI IV or more here, 1 V or more")
+      and "not a measurement here" in _l1sk and _l2sk is not None and "the M4.4 of 2020-03-26 15 km W of Mentone" in _l2sk
+      and "the only one to reach MMI IV here" in _l2sk and _l3sk is None and _skw.clause(None, None) is None,
+      f"  the line gives the strongest estimate at the centroid, its event and distance, and how many reached MMI IV and "
+      f"V there; the weaker event speaks where the stronger one's grid gives under IV; silent off every grid: {_l1sk[:110]}")
+_sgsk = _skw._load()
+_mesk = _sgsk.get("meta") or {}
+check(_mesk.get("events") == len(_sgsk.get("events") or []) > 0
+      and all(len(e["grid"]["mmi10"]) == 2 * e["grid"]["nx"] * e["grid"]["ny"] for e in _sgsk["events"])
+      and all(_bsk.reaches_texas(e["grid"]) for e in _sgsk["events"])
+      and _mesk.get("events_with_a_shakemap", 0) >= _mesk["events"]
+      and sorted(e["time"] for e in _sgsk["events"]) == [e["time"] for e in _sgsk["events"]],
+      f"  the store's {_mesk.get('events')} ShakeMaps each hold a whole grid reaching Texas, in time order")
+import sitelines as _slsk                                                  # noqa: E402
+import goldenparcels as _gpsk                                              # noqa: E402
+import oilfieldlens as _olsk                                               # noqa: E402
+_fysk = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+check("shaking" in _slsk.LINES and "shakemaps.json.gz" in (_fysk.get("stores") or {}) and "shaking" in _gpsk.KEYS
+      and any(r[0] == "shaking" for p in _olsk.PARTS if p[0] == "disposal" for r in p[3]),
+      "  the line is registered, sits in the lens's disposal part, the golden file keeps its row, and the freshness page "
+      "declares the store")
+release_stores()
+# ---------------------------------------------------------------- TCEQ's aggregate production operations (2026-11-10)
+print("aggregate_sites: TCEQ's register of quarries and pits (aggregate production operations) near the centroid")
+import build_apo_sites as _bap                                              # noqa: E402
+import aggregates as _agg                                                   # noqa: E402
+_aprow = {"registration": "AP0000031", "registration_status": "ACTIVE", "regulated_number": "rn102437274",
+          "county": "COMAL", "site_latitude": "29.672347", "site_longitude": "-98.189165", "city": "NEW BRAUNFELS",
+          "registration_start_date": "2012-10-09T00:00:00.000", "current_expiration_date": "2027-10-09T00:00:00.000",
+          "last_application_type": "MODIFICATION", "last_applicaiton_status": "APPROVED",
+          "last_application_submitted": "2025-10-24T00:00:00.000",
+          "last_application_status_date": "2025-10-24T00:00:00.000", "material_type": "LIMESTONE; LIMESTONE; Sand",
+          "area_disturbed": "1500", "customer_name": "A PERSON", "customer_number": "CN600000001",
+          "regulated_entity_name": "A PERSON PIT", "site_name": "A PERSON PIT", "site_address_description": "1 FIXTURE RD",
+          "organization_name": "A PERSON", "mailing_address": "1 FIXTURE RD", "zip": "78130"}
+_apr = _bap.record(_aprow)
+check(_apr == {"registration": "AP0000031", "status": "ACTIVE", "rn": "RN102437274", "county": "Comal",
+               "lat": 29.672347, "lon": -98.189165, "off_county_mi": None, "city": "New Braunfels",
+               "registered": "2012-10-09", "expires": "2027-10-09",
+               "last_application": {"kind": "modification", "status": "approved", "submitted": "2025-10-24",
+                                    "status_date": "2025-10-24"},
+               "materials": ["limestone", "sand"], "acres_disturbed": 1500.0}
+      and _bap.record({"registration": "AP0000032", "site_latitude": "0", "site_longitude": "0"})["lat"] is None
+      and _bap.record({"registration": "AP0000033", "area_disturbed": "x"})["acres_disturbed"] is None,
+      "  a registration keeps its number, status, RN, county, place, city, dates, last application, its materials once "
+      "each and its acres, never a customer, site or organization name or an address; a 0, 0 point is no place")
+try:
+    _bap.record({"registration": "APO123"})
+    check(False, "a registration number that is not AP and seven digits must stop the build")
+except RuntimeError:
+    check(True, "  and a registration number that is not AP and seven digits stops it")
+_aprows = [dict(_aprow)]
+_ap_soda, _ap_view, _ap_min = _bap.soda, _bap.view_meta, _bap.MIN_SITES
+_bap.MIN_SITES = 1
+_bap.view_meta = lambda: {"name": "Texas Commission on Environmental Quality - Aggregate Production Operations",
+                          "rows_updated": "2026-11-09", "update_frequency": "Daily"}
+_bap.soda = lambda ds, params: ([{"n": str(len(_aprows))}] if params.get("$select", "").startswith("count(")
+                                else [dict(r) for r in _aprows])
+_aprows = _aprows + [dict(_aprows[0])]
+_apst = _bap.build()
+check(len(_apst["sites"]) == 1 and _apst["meta"]["listed_more_than_once"] == {"numbers": 1, "extra_rows": 1}
+      and _apst["sites"][0]["off_county_mi"] == 0.0 and _apst["meta"]["placed"] == 1
+      and _apst["meta"]["rows_updated"] == "2026-11-09" and _apst["meta"]["by_material"] == {"limestone": 1, "sand": 1}
+      and _apst["meta"]["acres_disturbed_active"] == 1500.0,
+      "  a registration the dataset lists twice, identical, is kept once and counted; its point is tested against its "
+      "own record's county, and the meta carries the dataset's own last update")
+_aprows[1]["area_disturbed"] = "1600"
+try:
+    _bap.build()
+    check(False, "a registration listed twice with different values must stop the build")
+except RuntimeError:
+    check(True, "  and a registration listed twice with different values stops it")
+_aprows = _aprows[:1]
+_bap.MIN_SITES = 2
+try:
+    _bap.build()
+    check(False, "fewer registrations than MIN_SITES must stop the build")
+except RuntimeError:
+    check(True, "  and a list shorter than its floor stops it")
+_bap.soda, _bap.view_meta, _bap.MIN_SITES = _ap_soda, _ap_view, _ap_min
+
+
+def _apf(num, lat, lon, mats, acres, status="ACTIVE", off=0.0, since="2018-08-27"):
+    return {"registration": num, "status": status, "rn": None, "county": "Comal", "lat": lat, "lon": lon,
+            "off_county_mi": off, "city": None, "registered": since, "expires": None, "last_application": {},
+            "materials": mats, "acres_disturbed": acres}
+
+
+_apfix = {"meta": {"retrieved": "2026-11-10", "rows_updated": "2026-11-09"},
+          "sites": [_apf("AP0000001", 29.71, -98.20, ["limestone"], 866.0),
+                    _apf("AP0000002", 29.72, -98.19, ["limestone", "sand"], 1500.0, since="2012-10-09"),
+                    _apf("AP0000003", 29.70, -98.25, ["soil"], None),
+                    _apf("AP0000004", 29.705, -98.20, ["sand"], 40.0, off=30.0),
+                    _apf("AP0000005", 29.701, -98.20, ["gravel"], 9.0, status="INACTIVE"),
+                    _apf("AP0000006", 29.95, -98.20, ["caliche", "other"], 1.0)]}
+_agpath = _agg.PATH
+with tempfile.TemporaryDirectory() as _tdap:
+    _agg.PATH = os.path.join(_tdap, "apo_sites.json")
+    with open(_agg.PATH, "w", encoding="utf-8") as _fhap:
+        json.dump(_apfix, _fhap)
+    _agg.reload()
+    _apl3 = _agg.clause(29.70, -98.20) or ""
+    _apl1 = _agg.clause(30.10, -98.20) or ""
+    _apl0 = _agg.clause(31.50, -98.20) or ""
+    _apln = (_agg.clause(None, -98.2), _agg.clause("x", -98.2))
+    _agg.PATH = _agpath
+    _agg.reload()
+_aphead = "aggregate operations: TCEQ's register of aggregate production operations (its rows updated 2026-11-09, read 2026-11-10) has "
+check(_apl3.startswith(_aphead + "3 active registrations within 5 mi of the centroid, producing limestone (2 of "
+                       "them), sand (1) and soil (1), with 2,366 acres disturbed among them (1 with no area stated); the "
+                       "nearest, 0.7 mi away, produces limestone on 866 acres disturbed (AP0000001, registered since "
+                       "2018-08-27); the "
+                       "largest, 1.5 mi away, 1,500 acres disturbed (limestone and sand; AP0000002) — a registration "
+                       "TCEQ requires of a quarry or pit that extracts stone, sand, gravel, caliche, dirt or soil for sale")
+      and "AP0000004" not in _apl3 and "AP0000005" not in _apl3 and "no operator is named" in _apl3,
+      f"  the line counts the active registrations within 5 mi with their acres and materials, names the nearest and "
+      f"the largest, and never an inactive one or a point 30 mi outside its own county: {_apl3[:140]}")
+check(_apl1.startswith(_aphead + "no active registration within 5 mi of the centroid; the nearest, 10.3 mi away, "
+                       "produces caliche and other material on 1 acre disturbed (AP0000006, registered since 2018-08-27) — ")
+      and _apl0.startswith(_aphead + "no active registration within 25 mi of the centroid — ") and _apln == (None, None),
+      f"  with none within 5 mi it names the nearest within 25, past that it says there is none, and with no position it "
+      f"is silent: {_apl1[:150]}")
+if os.path.exists(_agpath):
+    _apm = _agg.meta()
+    _apall = json.load(open(_agpath, encoding="utf-8"))["sites"]
+    check(_apm.get("registrations") == len(_apall) >= 900 and not _apm.get("materials_the_dataset_has_not_named_before")
+          and all(_bap._NUMBER.match(r["registration"]) for r in _apall)
+          and len({r["registration"] for r in _apall}) == len(_apall)
+          and _apm.get("placed", 0) + _apm.get("outside_own_county_over_1mi", 0) + _apm.get("county_not_held", 0)
+          + _apm.get("without_a_location", 0) == len(_apall)
+          and not any(k in r for r in _apall for k in ("customer_name", "customer_number", "regulated_entity_name",
+                                                         "site_name", "site_address_description", "organization_name",
+                                                         "mailing_address", "zip")),
+          f"  the committed register holds each registration once ({len(_apall):,}), every number AP and seven digits, "
+          f"every material named, each placed, over a mile out or without a place, and no name or address")
+    del _apall
+import sitelines as _slap                                                  # noqa: E402
+_fyap = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+check("aggregate_sites" in _slap.LINES and "apo_sites.json" in (_fyap.get("stores") or {})
+      and list(_slap.LINES).index("aggregate_sites") == list(_slap.LINES).index("mineral_sites") + 1,
+      "  the line is registered beside the mineral sites line, and the freshness page declares the store")
+release_stores()
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

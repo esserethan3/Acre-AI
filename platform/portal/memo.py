@@ -770,7 +770,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     # engine's own component order), numbered as they print, so a memo scored for a
     # residential community leads with development and a data-center memo with power.
     d = s["development"]; dl = d.get("lines") or {}
-    env = {k: dl[k] for k in ("environment", "leaking_tanks", "cleanup_programs", "superfund_site", "air", "habitat", "protected", "historic", "mineral_sites", "wetlands", "wildfire", "landcover") if k in dl}
+    env = {k: dl[k] for k in ("environment", "leaking_tanks", "cleanup_programs", "superfund_site", "air", "habitat", "protected", "historic", "mineral_sites", "aggregate_sites", "wetlands", "wildfire", "landcover") if k in dl}
     fld = {k: dl[k] for k in ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes") if k in dl}
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
     hz = {k: dl[k] for k in ("severe_weather", "hazard_index", "levees", "sea_level", "tide_station", "storm_surge", "radon") if k in dl}

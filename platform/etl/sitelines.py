@@ -172,8 +172,14 @@ import programgeo                                                           # no
 import market as housingmarket                                             # noqa: E402
 import levees                                                              # noqa: E402
 import heritage                                                            # noqa: E402
+import aggregates                                                          # noqa: E402
 import cropland                                                            # noqa: E402
 import unitwater                                                           # noqa: E402
+import ulwater                                                             # noqa: E402
+import ulsurface                                                           # noqa: E402
+import glolease                                                            # noqa: E402
+import gloeasement                                                         # noqa: E402
+import shaking                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -287,6 +293,7 @@ def streams_line(r: dict) -> str | None:
     if m is None and checked is None:
         return None
     if m is None:
+        assert checked is not None  # the guard above returned when both were missing
         bits = [f"no mapped stream within {checked / 1000:,.0f} km"]
     else:
         kind = r.get("parcel.stream_kind") or "stream"
@@ -447,6 +454,7 @@ def wetlands_line(r: dict) -> str | None:
     tail = (" — USFWS NWI, an inventory drawn from imagery, not a jurisdictional determination; "
             "fill in a water of the US needs a Section 404 permit")
     if m is None:
+        assert checked is not None  # the guard above returned when both were missing
         return (f"no mapped vegetated wetland within {checked / 1000:,.0f} km; ponds and streams are on "
                 "their own row" + tail)
     t = r.get("parcel.wetland_type") or "wetland"
@@ -467,6 +475,7 @@ def road_line(r: dict) -> str | None:
     if m is None and checked is None:
         return None
     if m is None:
+        assert checked is not None  # the guard above returned when both were missing
         return (f"no mapped public road within {checked / 1000:,.0f} km — very probably landlocked; "
                 "TxDOT inventory, centroid distance")
     name = r.get("parcel.nearest_road")
@@ -518,6 +527,7 @@ def traffic_line(r: dict) -> str | None:
     if aadt is None and checked is None:
         return None
     if aadt is None:
+        assert checked is not None  # the guard above returned when both were missing
         return f"no TxDOT count station within {checked / 1000:,.0f} km — traffic unmeasured here"
     year = _num(r.get("parcel.aadt_year"))
     bits = [f"{r.get('parcel.aadt_road') or 'road'} {aadt:,.0f} vehicles/day"
@@ -792,13 +802,15 @@ def _nfip() -> dict:
     """build_nfip.py's store: {"tracts": tract code -> [claims, since 2015, dollars paid, rated outside the SFHA], as
     FEMA files them, "tract20_to_10only": 2020 tract -> [[2010-only tract, land share], ...]}; {} when not built."""
     global _NFIP
-    if _NFIP is None:
+    table = _NFIP
+    if table is None:
         try:
             with open(NFIP_TABLE, encoding="utf-8") as fh:
-                _NFIP = json.load(fh)
+                table = json.load(fh)
         except (OSError, ValueError):
-            _NFIP = {}
-    return _NFIP
+            table = {}
+        _NFIP = table
+    return table
 
 
 def _paid(v) -> str:
@@ -1347,7 +1359,9 @@ def groundwater_evidence_line(r: dict) -> str | None:
         if tr is not None:
             n, yrs, frm = r.get("parcel.gw_level_trend_n"), r.get("parcel.gw_level_trend_years"), r.get("parcel.gw_level_trend_from")
             way = "falling" if float(tr) > 0.05 else "rising" if float(tr) < -0.05 else "about level"
-            s += f"; there the water level has been {way}, {abs(float(tr)):.1f} ft/yr over {int(frm)}–{int(frm) + int(yrs)} ({int(n)} annual medians)"
+            s += f"; there the water level has been {way}, {abs(float(tr)):.1f} ft/yr"
+            if n is not None and yrs is not None and frm is not None:
+                s += f" over {int(frm)}–{int(frm) + int(yrs)} ({int(n)} annual medians)"
         else:
             s += "; too few years of readings there for a trend"
         s += gwdbwell.clause(r.get("parcel.gw_level_well"), "that well")
@@ -1577,6 +1591,7 @@ def fiber_line(r: dict) -> str | None:
         return None
     src = "FCC Form 477, June 2021 (the last block-level filing)"
     if d is None:
+        assert chk is not None  # the guard above returned when both were missing
         return f"no fiber-served census block within {chk / 1000:,.0f} km — {src}; a long-haul route would not show here"
     prov, n = r.get("parcel.fiber_provider"), _num(r.get("parcel.fiber_providers"))
     who = (prov or "a provider") + (f" and {n - 1:,.0f} more" if n and n > 1 else "")
@@ -3420,7 +3435,8 @@ def water_planning_area_line(r: dict) -> str | None:
     if near:
         r_m = pa.get("radius_m") or 0
         acres = r.get("parcel.gross_acres")
-        head += (f"; within the parcel's own extent ({float(acres):,.1f} acres, about {r_m:,.0f} m about the centroid — a circle standing in for the outline, "
+        ext = f"{float(acres):,.1f} acres, " if acres is not None else ""
+        head += (f"; within the parcel's own extent ({ext}about {r_m:,.0f} m about the centroid — a circle standing in for the outline, "
                  f"not an intersection with it) the boundary of " + "; and of ".join(f"{n['name']} ({n.get('subtype') or 'group'}) lies {n['boundary_m']:,.0f} m away" for n in near[:3])
                  + (f"; {len(near) - 3} more not listed" if len(near) > 3 else "") + " — the parcel may straddle a planning boundary")
     return (head + f" (TWDB WUG_2027 boundaries, read {lm.get('retrieved') or 'undated'}, {lm.get('matched') or '?'} of {lm.get('served') or '?'} joined to the "
@@ -4122,6 +4138,58 @@ def offset_design_line(r: dict) -> str | None:
     return oildesign.clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def ul_surface_line(r: dict) -> str | None:
+    """University Lands' published surface rates, beside the nearest of its
+    sections (ulsurface.py over data/oil/university_lands_surface.json and
+    data/overlays/university_lands.geojson, read at render time from
+    location.lat, location.lon): the section that holds the centroid, or the
+    nearest within 25 mi, and how far; then what its Rate and Damage Schedule
+    charges an operator for a new well location by measured depth, a new
+    pipeline easement by pipe size, a road easement, caliche and a frac pit.
+    University Lands' charges for its own land: not a market rate, nor what an
+    operator would pay for this parcel's surface. Silent beyond 25 mi of every
+    section."""
+    return ulsurface.clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def state_lease_bids_line(r: dict) -> str | None:
+    """The General Land Office's sealed-bid lease sales of state minerals in
+    the parcel's county (glolease.py over data/oil/glo_lease_bids.json, read
+    at render time from parcel.county): how many state tracts there drew bids
+    in the sales its Past Bid Sales page links (2019 on), the high bid an acre
+    (median and range), how many lie under water or are limited to depths
+    below a well already drilled, and the latest sale's. Preliminary high bids
+    for state-owned minerals: not awards, not a royalty, and not what this
+    parcel's minerals would lease for. Silent where no state tract in the
+    county drew a bid."""
+    return glolease.clause(r.get("parcel.county"))
+
+
+def state_easement_rates_line(r: dict) -> str | None:
+    """The General Land Office's fee schedule for a right-of-way across state
+    land in the parcel's region (gloeasement.py over
+    data/market/glo_easement_rates.json, read at render time from
+    parcel.county): the region (Region 2, the bays and nineteen coastal
+    counties, or Region 3, the rest of the state, as the schedule's map draws
+    them), then what an oil or gas pipeline pays a rod there by size and term,
+    what a power line pays by capacity, the damages on a new easement and the
+    least a contract may cost, for the fiscal year the GLO's application
+    prints. What the state charges to cross its own land: not what a private
+    easement fetches. Silent where the parcel's county is not known."""
+    return gloeasement.clause(r.get("parcel.county"))
+
+
+def shaking_line(r: dict) -> str | None:
+    """USGS ShakeMap estimates of the shaking at the centroid (shaking.py over
+    data/water/shakemaps.json.gz, read at render time): of the earthquakes of
+    M4 or more since 2000 whose ShakeMap reaches Texas, the strongest
+    Modified Mercalli Intensity estimated at the centroid, the event it came
+    from and how far away, and how many reached MMI IV or more there. A
+    model's estimate, not a measurement here, a forecast or a judgment of
+    damage. Silent where no ShakeMap estimates MMI IV at the centroid."""
+    return shaking.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def h8_spills_line(r: dict) -> str | None:
     """The Railroad Commission's Form H-8 loss reports near the centroid
     (h8spills.py over data/water/h8_spills.json.gz, read at render time from
@@ -4263,6 +4331,21 @@ def desal_plant_line(r: dict) -> str | None:
     plant serves its own system: not water available to the parcel, spare
     capacity or a buyer. Silent only without a point or the store."""
     return desalsupply.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
+
+
+def ul_water_line(r: dict) -> str | None:
+    """University Lands' published charges for water on its land, beside the
+    nearest of its sections (ulwater.py over data/water/university_lands_water.json
+    and data/overlays/university_lands.geojson, read at render time from
+    location.lat, location.lon): the section that holds the centroid, or the
+    nearest within 25 mi, how far, and how many of its sections lie within
+    25 mi; and what its Rate and Damage Schedule charges — a fee a barrel for
+    water produced from its land for oil or gas well development, said as an
+    acre-foot and per 1,000 gallons; its minimums for water piped onto or off
+    its land; and its charge for a disposal well on a University lease.
+    University Lands' charges for its own land: not a market price, nor what
+    water from the parcel would fetch. Silent beyond 25 mi of every section."""
+    return ulwater.clause(r.get("location.lat"), r.get("location.lon"))
 
 
 def usable_water_bound_line(r: dict) -> str | None:
@@ -4646,6 +4729,18 @@ def mineral_sites_line(r: dict) -> str | None:
     return heritage.mrds_clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def aggregate_sites_line(r: dict) -> str | None:
+    """TCEQ's register of aggregate production operations near the centroid
+    (aggregates.py over data/water/apo_sites.json, from location.lat,
+    location.lon): the active registrations within 5 mi with their materials
+    and the acres disturbed among them, the nearest and the largest, or with
+    none within 5 mi the nearest within 25. A registration TCEQ requires of a
+    quarry or pit that extracts stone, sand, gravel, caliche, dirt or soil for
+    sale, not a mining permit, a mineral right or a reserve; a pit whose
+    material is used on site or not sold need not register."""
+    return aggregates.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def agriculture_line(r: dict) -> str | None:
     """The parcel's county in USDA NASS's Census of Agriculture (2022, with
     2017 for change) and the Cropland Data Layer's county statistics
@@ -4708,6 +4803,7 @@ LINES = {
     "protected": protected_line,
     "historic": historic_line,
     "mineral_sites": mineral_sites_line,
+    "aggregate_sites": aggregate_sites_line,
     "groundwater": groundwater_line,
     "groundwater_evidence": groundwater_evidence_line,
     "aquifer_condition": aquifer_condition_line,
@@ -4772,6 +4868,7 @@ LINES = {
     "salinity_trend": salinity_trend_line,
     "brackish_band": brackish_band_line,
     "desal_plant": desal_plant_line,
+    "ul_water": ul_water_line,
     "produced_water_tests": produced_water_tests_line,
     "produced_water_chemistry": produced_water_chemistry_line,
     "produced_water_permits": produced_water_permits_line,
@@ -4781,6 +4878,10 @@ LINES = {
     "oil_gas_wellbores": oil_gas_wellbores_line,
     "oil_wells": oil_wells_line,
     "offset_design": offset_design_line,
+    "ul_surface": ul_surface_line,
+    "state_lease_bids": state_lease_bids_line,
+    "state_easement_rates": state_easement_rates_line,
+    "shaking": shaking_line,
     "orphan_wells": orphan_wells_line,
     "commercial_waste_sites": commercial_waste_sites_line,
     "usable_water_bound": usable_water_bound_line,

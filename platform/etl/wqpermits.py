@@ -71,7 +71,7 @@ def kind(rec: dict) -> str:
     return f"{'an' if st[0] in 'aeiou' else 'a'} {st} {words} permit"
 
 
-def unmapped_within(lat, lon, radius_m: float, mapped_keys: set) -> list:
+def unmapped_within(lat, lon, radius_m: float, mapped_keys: set | frozenset) -> list:
     """[(permit record, metres)] for the permits inside the radius whose number no mapped outfall carries, nearest
     first; never a Phase I MS4 permit, whose point is nominal."""
     _m, pts, g, _by = _load()
@@ -102,7 +102,7 @@ def _dist(m: float) -> str:
     return f"{m:,.0f} m" if m < 1000 else f"{m / 1000:,.1f} km"
 
 
-def clause(lat, lon, radius_m: float, mapped_keys: set, more: bool = True) -> str:
+def clause(lat, lon, radius_m: float, mapped_keys: set | frozenset, more: bool = True) -> str:
     """'; TCEQ's water quality individual permits list (read …) has 3 more permits within 5 mi that no mapped outfall
     carries (2 active, 1 pending application): the nearest, 1.2 km away, is an active public domestic wastewater
     permit (WQ0014535001); the nearest pending application, 3.4 km away, is for … — …', or '' when there is none.

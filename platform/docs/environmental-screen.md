@@ -327,6 +327,57 @@ The `superfund_site` line reads the centroid at render time:
 EPA's Superfund Institutional Control Boundaries layer, the land and resource use restrictions at sites, holds no
 Texas feature on 2026-11-07, so no line reads it.
 
+## The aggregate sites line
+
+`build_apo_sites.py` reads TCEQ's register of aggregate production operations (data.texas.gov, `9ixa-7k3m`, "Update
+Frequency: Daily") into `data/water/apo_sites.json`. Read on 2026-11-10, its rows last updated 2026-11-09, it held
+1,064 registrations, 1,064 of them active, in 190 counties, with 166,084 acres disturbed among them by the
+registrants' own figures. The materials, each counted once per registration: sand at 609, gravel at 351, limestone at
+334, soil at 271, caliche at 96, other at 70 and granite at 20. The most acres are in Parker (7 registrations, 8,164
+acres), Uvalde (12 registrations, 8,134 acres), Williamson (44 registrations, 7,611 acres), Colorado (23
+registrations, 7,263 acres) and Comal (16 registrations, 7,144 acres). In the Permian Basin there are 13 registrations
+in Winkler (6,937 acres), 5 in Ward (2,451 acres), 3 in Crane (2,529 acres), 4 in Loving (1,449 acres) and 1 in
+Andrews (50 acres); the register does not say which sand is industrial sand sold for proppant and which is
+construction sand.
+
+What a registration is, in TCEQ's words (its "How to Register" page, read 2026-11-10): "Owners/operators of quarries,
+sand pits, gravel pits, or other aggregate production operations (APO) in Texas must register", one registration for
+"each location where you remove or extract aggregate from the ground", aggregates being stone, sand, gravel,
+"industrial sand, dirt, soil, or caliche". Under 30 TAC chapter 342 a commercial operation registers and renews each
+year, pays a fee, and undergoes "inspection every three years". **Who need not register:** an operation whose
+aggregate is used "as fill or for other construction purposes on site or at an adjacent site", "exclusively in a
+public works project of a state agency or local government", in a lime kiln or for cement or lightweight aggregate on
+site or at a related site the operator controls, or to build a landfill, or whose "primary purpose ... is not for
+commercial sale"; decorative stone on up to five acres; clay or shale for brick and tile; and, since 2016-09-01, a
+plant that only processes aggregate. So a caliche pit dug for a lease's own pads and roads, or a county's own pit, may
+not be on the list.
+
+Each record keeps its registration number, status, RN, county, TCEQ's point, the nearest city, the current
+registration's start and expiry, the last application's kind, status and dates, the materials and the acres disturbed.
+The customer and its number, the regulated entity's and the site's names, the site's address, location description and
+ZIP, and the owning or operating organization and its mailing address are never requested: a pit's operator can be a
+person. 61 active registrations have a point more than a mile outside the county their own record names (the furthest
+290 mi from Guadalupe County, the county its record names); they are kept and counted, never measured from.
+
+The `aggregate_sites` line sits beside the mineral sites line, whose USGS MRDS inventory stopped its systematic
+updates in 2011: this is the register of the operations working now. It counts the active registrations within 5 mi of
+the centroid, their materials and the acres disturbed among them, and names the nearest and, where it is another, the
+largest; with none within 5 mi it names the nearest within 25, and past that says there is none. Among the golden
+parcels it counts registrations within 5 mi at the Kendall County parcel, names a nearest within 25 mi at Orla,
+Gardendale, Fort Stockton, Stanton and the Reagan County parcel, and finds none within 25 mi at Tilden and Sandy Land.
+At the Kendall County parcel:
+
+> aggregate operations: TCEQ's register of aggregate production operations (its rows updated 2026-11-09, read 2026-11-10) has 3 active registrations within 5 mi of the centroid, producing limestone (2 of them), gravel (1), sand (1) and soil (1), with 35 acres disturbed among them; the nearest, 1.4 mi away, produces limestone on 10 acres disturbed (AP0002668, registered since 2018-04-25); the largest, 4.5 mi away, 15 acres disturbed (gravel, sand and soil; AP0001115) — a registration TCEQ requires of a quarry or pit that extracts stone, sand, gravel, caliche, dirt or soil for sale, renewed each year and inspected every three years (30 TAC chapter 342): not a mining permit, a mineral right or a reserve, and the acres disturbed are the registrant's own figure; an operation whose material is used on site or next door, only in public works, or not for sale need not register, nor a plant that only processes, so a lease's own caliche pit may not be here; no operator is named, and a point more than a mile outside the county its own record names is not measured from
+
+**Checked.** A reader written apart from the builder and the line asked the portal's own geospatial filter, SoQL's
+`within_circle` on the dataset's point column, for the active registrations near the eight golden parcels and three
+more points: north of New Braunfels among the Comal County limestone quarries, southwest Bexar County and east of
+Kermit. Asked for exactly 5 mi on 2026-11-10, the portal's circle left out a registration in southwest Bexar County
+that lies 8,042.8 m from the point on the ellipsoid and 8,030.4 m on the sphere, inside the 8,046.7 m of five miles by
+either measure, so the reader asks for 2% more and holds each registration to the radius by the haversine on a sphere
+of 6,371 km. It takes nothing from the store but the county test. It agrees with the line on the count within 5 mi,
+the acres among them, the nearest, the largest and the nearest within 25 mi at 11 of the 11 points.
+
 ## Blocked
 
 **A better position for most leaking-tank releases.** Since 2026-11-07 the

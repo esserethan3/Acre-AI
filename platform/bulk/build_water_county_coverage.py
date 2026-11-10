@@ -102,6 +102,9 @@ DATASETS = (   # key, label, store file, how the county is found
     ("remediation_iop", "TCEQ Innocent Owner/Operator Program sites", "remediation_sites.json", "county field"),
     ("remediation_unplaced", "of those, never measured from (a point over a mile outside the county)",
      "remediation_sites.json", "county field"),
+    ("apo_active", "TCEQ aggregate production operations (quarries and pits), active registrations", "apo_sites.json",
+     "county field"),
+    ("apo_unplaced", "of those, over a mile outside their own record's county", "apo_sites.json", "county field"),
     ("tri_water", "EPA TRI facilities that reported a release to water, 1987 on", "tri_releases.json", "county field"),
     ("tri_underground", "EPA TRI facilities that reported an underground injection, 1987 on", "tri_releases.json",
      "county field"),
@@ -701,6 +704,15 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("remediation_" + r["program"], n)
         if r.get("off_county_mi") is None or r["off_county_mi"] > 1.0:
             add("remediation_unplaced", n)
+    # TCEQ's register of aggregate production operations: each active registration in the county its own record
+    # names, and those no line measures from (a point more than a mile outside that county).
+    for r in (_load("apo_sites.json") or {}).get("sites", []):
+        if r.get("status") != "ACTIVE":
+            continue
+        n = cs.named(r.get("county"))
+        add("apo_active", n)
+        if r.get("off_county_mi") is None or r["off_county_mi"] > 1.0:
+            add("apo_unplaced", n)
     # EPA's Toxics Release Inventory, by the county each facility's newest report names: the facilities that
     # reported a release to water, or an underground injection, in any year, and those no line measures from.
     for r in (_load("tri_releases.json") or {}).get("facilities", []):

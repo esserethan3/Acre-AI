@@ -109,7 +109,7 @@ def system(pwsid) -> dict | None:
     return (_systems().get("systems") or {}).get(str(pwsid).strip().upper())
 
 
-def describe_system(s: dict) -> str:
+def describe_system(s: dict | None) -> str:
     """'community system, groundwater, 6,035 served, 2,911 connections' from SDWIS facts."""
     if not s:
         return ""

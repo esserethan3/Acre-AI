@@ -47,7 +47,7 @@ def for_usgs(site_no) -> dict | None:
     return _load()["by_usgs"].get(str(site_no).strip())
 
 
-def describe(g: dict) -> str | None:
+def describe(g: dict | None) -> str | None:
     """'NWS flood stages minor 13, moderate 14, major 18 ft; record crest 16.1 ft on 2015-10-30'
     for a record with categories or crests, else None."""
     if not g:
@@ -72,13 +72,13 @@ def describe(g: dict) -> str | None:
     return "; ".join(parts)
 
 
-def first_flooding(g: dict) -> dict | None:
+def first_flooding(g: dict | None) -> dict | None:
     """The gauge's lowest impact statement at or above its minor flood stage, where the forecast office's own
     categories say flooding begins: {"stage_ft", "statement"}, or None with no minor stage or none at or above it."""
     minor = (((g or {}).get("categories") or {}).get("minor") or {}).get("stage_ft")
     if minor is None:
         return None
-    return next((i for i in (g.get("impacts") or []) if i["stage_ft"] >= minor), None)
+    return next((i for i in ((g or {}).get("impacts") or []) if i["stage_ft"] >= minor), None)
 
 
 def impacts(g: dict) -> str | None:

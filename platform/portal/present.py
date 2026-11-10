@@ -95,7 +95,17 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          "unit_water",
                          # round 6, step 55: RRC's commercial waste disposal sites by type, and the oilfield supply part's
                          # nearest desalination plant (the water-system line keeps its own plant clause)
-                         "commercial_waste_sites", "desal_plant"})
+                         "commercial_waste_sites", "desal_plant",
+                         # and what University Lands charges for water on the nearest of its sections
+                         "ul_water",
+                         # and what University Lands charges an operator on the nearest of its sections
+                         "ul_surface",
+                         # and the GLO's lease sales of state minerals in the parcel's county
+                         "state_lease_bids",
+                         # and the GLO's schedule for a right-of-way across state land in the parcel's region
+                         "state_easement_rates",
+                         # and USGS ShakeMap's estimate of the shaking at the centroid
+                         "shaking"})
 OILGAS = re.compile(
     r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
     r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"
@@ -285,8 +295,10 @@ def _without_oilgas_records(data, path: str):
     if isinstance(data, dict) and _RECORDS_DOCS.match(path) and isinstance(data.get("instruments"), list):
         # the oil and gas instruments on a tract — leases, their assignments and pooling — leave the list whole
         data = dict(data, instruments=[r for r in data["instruments"] if not _oilgas_instrument(r)])
-    if isinstance(data, dict) and _RECORDS_DOC.match(path) and _oilgas_instrument(data.get("instrument") or {}):
-        return _Answer({"why": "not part of this presentation"})
+    if isinstance(data, dict) and _RECORDS_DOC.match(path):
+        inst = data.get("instrument")
+        if isinstance(inst, dict) and _oilgas_instrument(inst):
+            return _Answer({"why": "not part of this presentation"})
     if isinstance(data, dict) and path == "/api/records/stats":
         data = {k: v for k, v in data.items() if not k.startswith("wells")}
     return data
@@ -624,7 +636,8 @@ def lot_rules(rules: dict | None) -> list[dict]:
         v = m.get("value")
         if v is None:
             continue
-        minimum = m.get("stated_min_lot_size") if m.get("stated_min_lot_size") is not None else v
+        stated = m.get("stated_min_lot_size")
+        minimum = stated if stated is not None else v
         divisor = m.get("max_density_divisor")
         if divisor is None and r.get("density_formula"):            # Travis: a minimum OR a cap, read conservatively as both
             import re as _re
@@ -770,7 +783,7 @@ def scenario_yield(site: dict, net: float, row_ft: float) -> dict:
     return {"label": "Preliminary scenario yield",
             "walk": walk, "held": held,
             "held_why": (f"the appraisal roll's {legal:,.1f} acres and the drawn outline's {poly:,.1f} acres are {float(disc):.0f}% apart; no lot "
-                         "count is shown until a survey or the district settles the acreage") if held and legal and poly else None,
+                         "count is shown until a survey or the district settles the acreage") if held and legal and poly and disc is not None else None,
             "paths": paths, "row_width_ft": row_ft,
             "street_rule": "street centreline of 180 ft times the square root of the acres per lot, per lot, at the right-of-way width shown — "
                            "a planning rule of thumb, not a layout",

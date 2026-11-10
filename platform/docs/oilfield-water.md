@@ -3803,6 +3803,21 @@ record cites by hash is on `main`.
   merge commit, `e5d327f4`, at 23:14 UTC, and the session's branch restarted from it. The push that merged it ran the
   full job on `main`, run 3331 (id 42718797831), which passed every suite and Pyright (23:14 to 23:32 UTC), its ETL suite
   in 7 minutes (23:16 to 23:23 UTC).
+- *2026-11-10, #93:* the weekly gwdb refresh rebuilds the salinity trends after the GWDB tables they read; the runner's
+  checkout holds `data/oil` and `data/facilities`, and refresh jobs take their freshness rows by path; #92's record: two
+  commits, `56ef09eb` and `97f8e44d`. `checks.sh` ran four times before the push, and nothing was pushed from the first
+  three:
+  - on `56ef09eb`, it stopped in runner parity: the sdr job failed its own freshness check on stores its runner does not
+    check out, which the second commit fixes;
+  - on that fix's first form, `ab0cc0a4`, it stopped in the ETL suite on the fix's own new test, which read the YAML
+    module under a name a later block rebinds; the commit was amended;
+  - on `97f8e44d`, a container restart cut it short part-way through runner parity.
+  The fourth passed in full in 114 minutes. Runner parity reached all 19 sources: the six that had passed on the same
+  files before the restart kept their passes, and the rest passed. Pyright 1.1.408 gave 0 errors on the changed files.
+  Its smoke job, tests run 3332 (id 42752648245), passed every step from 03:56 to 04:00 UTC, the golden check and
+  Pyright among them. #93 merged with a merge commit, `838f2f1a`, at 04:01 UTC, and the session's branch restarted
+  from it. The push that merged it ran the full job on `main`, run 3333 (id 42753150060), which passed every suite and
+  Pyright (04:01 to 04:17 UTC), its ETL suite in 6 minutes (04:03 to 04:09 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5094,6 +5109,214 @@ source's stores are tracked for freshness; not refreshed: oil/wells.meta.json (M
 The sdr job runs quarterly, next on 2027-01-20, so no scheduled run had met the failure. The refresh pull requests opened
 since the NFIP policies store was declared give it as MISSING on their freshness page. The weekly merge rebuilds the
 page after its last merge, as it has since the first batch.
+
+## What University Lands charges for water on its land (2026-11-09)
+
+University Lands manages the Permanent University Fund's lands for The University of Texas System, some 2.1 million acres,
+nearly all of them in West Texas. Its Rate and Damage Schedule, effective January 1, 2026, is a published price for water on
+Permian land: what an operator pays for water produced from University land for oil and gas well development, the least it
+pays to pipe water onto or off that land, and what a disposal well on a University lease pays.
+
+- **The store.** `build_university_lands.py` writes `data/water/university_lands_water.json`. It holds four of the
+  schedule's sections:
+  - XII.B.1: $0.55 a barrel for "Water produced from University Lands for oil or gas well development including drilling &
+    completions, construction, road maintenance, etc."
+  - IX.1: NEGOTIABLE, on a pipeline term of five years at most: at least $0.10 for water from an aquifer piped onto or off
+    its land ("FW – Min. $0.10"), and $0.15 a barrel for produced, blended or recycled water piped off it.
+  - XIII.A.1: a disposal well on a University lease, NEGOTIABLE, at least $10,000 prepaid for a five-year term plus $0.10 a
+    barrel injected, or $1,000 a month, the greater of the two.
+  - XII.A.1: municipal sales, NEGOTIABLE, with no figure.
+- **How it is read.** Each figure is read from `pdftotext -raw` in its own section, cut from its heading to the next page's
+  running head, and must be found there exactly once. The contents page names section IX too, and that entry is passed over.
+  The effective date must be the same on the cover and on all 17 page feet. Otherwise nothing is written. The PDF is kept
+  under `data/water/raw/university_lands/` with its sha256; its server dates the file 2026-10-13.
+- **The sections.** The builder also writes `data/overlays/university_lands.geojson`: University Lands' 3,226
+  sections from its own GIS layer, held to the layer's count. They measure 2,112,343 acres in EPSG:3083 against the 2.1
+  million it states. Each keeps its block, section and county, in 22 counties. Two sections near Cisco carry neither a block
+  nor a county, and four in Andrews County are drawn in two parts.
+- **The line.** `ulwater.py` gives the `ul_water` row in the lens's supply part, after the desalination plant. It speaks
+  where a section holds the centroid or lies within 25 mi of it. It says which section, how far (to the nearest point of its
+  outline, measured on the GRS80 ellipsoid) and how many sections lie within 25 mi, then gives the charges. The $0.55 a barrel
+  is also said as about $4,267 an acre-foot and $13.10 per 1,000 gallons. The 25 mi is a reach chosen here, not a market
+  area: it keeps the line to parcels among or beside University Lands' blocks. At Fort Stockton:
+
+> University Lands' nearest section, Block 27, Section 34, in Pecos County, lies 2.3 mi from the centroid, one of 191 within 25 mi; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $0.55 a barrel for water produced from its land for oil or gas well development — drilling and completions, construction and road maintenance — about $4,267 an acre-foot, or $13.10 per 1,000 gallons; for water from an aquifer piped onto or off its land, a negotiated fee of at least $0.10, and for produced, blended or recycled water piped off it, at least $0.15 a barrel, on a pipeline term of 5 years at most; and for a disposal well on a University lease, a negotiated charge of at least $10,000 prepaid for a 5-year term plus $0.10 a barrel injected, or $1,000 a month if that is more — University Lands' charges for its own land: not a market price, not what water from this parcel would fetch, and not what any other owner charges
+
+- **What it is not.** University Lands' charges for its own land: not a market price, not what water from a parcel near it
+  would fetch, and not what any other owner charges. Where the centroid lies on University land, the line says so, and the
+  middle clause is dropped.
+- **Checked.** A reader written apart from the builder read the schedule with `pdftotext -layout` and plain patterns, and
+  every figure and the effective date agree. The distances and counts were recomputed with shapely's nearest points and
+  pyproj's Geod, apart from the reader's plane and ray casting:
+  - Fort Stockton: 2.25 mi from Block 27, Section 34, with 191 sections within 25 mi.
+  - Gardendale: 9.53 mi from Block 1, Section 38, in Andrews County, with 188.
+  - The Reagan County parcel: inside Block 10, Section 2, with 606, its own among them.
+  - Orla (27.5 mi) and Stanton (27.1 mi): beyond the reach, and silent.
+
+  The golden file holds the row at all eight parcels, read by hand at the three where it speaks.
+
+## What University Lands charges an operator on its land (2026-11-10)
+
+The same Rate and Damage Schedule, effective January 1, 2026, prices an operator's use of University Lands' surface: a
+published price for using land in the Permian, for a well pad, a pipeline or road easement, caliche or a frac pit. The
+`ul_surface` line gives it beside the nearest University Lands section, as `ul_water` gives the water charges.
+
+- **The store.** `build_university_lands.py` also writes `data/oil/university_lands_surface.json`, from six of the
+  schedule's sections:
+  - I.A, a new well location: $16,000 below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and
+    $40,000 deeper, with $10,000 for each more wellbore on the pad. The depth is the total measured depth "INCLUDING
+    HORIZONTAL SECTION OF THE WELLBORE", so a horizontal well whose depth and lateral together pass 13,000 ft falls in
+    the top tier.
+  - I.B, a frac pit, on a five-year contract: NEGOTIABLE, $0.50 a square foot for fresh water (at least $25,000) and $0.60
+    for produced water (at least $50,000).
+  - II.1-2, caliche or limestone: at least $6 a cubic yard used on its land, $8 off it.
+  - V.A.1, a road needing an easement, 40 ft wide at most: at least $80 a rod (16.5 ft).
+  - VI.A and VII.A, a new pipeline easement on a term of ten years at most, at least a rod by nominal pipe size: $68,
+    $100, $160 and $275 for University Lands' own mineral lessees (below 6, 12 and 24 inches, and 24 or more), and $90,
+    $140, $235 and $415 for others.
+- **How it is read.** The pipeline tables run over a page break, so each surface section is cut from its own heading to
+  the next section's, with every page's head and foot taken out first. Each figure must be found there exactly once, in
+  the schedule's words; the depth tiers must join and the pipe sizes run on. Otherwise nothing is written.
+- **The line.** `ulsurface.py` finds the section as `ulwater.py` does (the one holding the centroid, or the nearest within
+  25 mi) and gives the rates. It sits with the oil and gas rows, after the offset designs. At Fort Stockton:
+
+> University Lands' nearest section, Block 27, Section 34, in Pecos County, lies 2.3 mi from the centroid; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard for caliche used on its land and $8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000 — University Lands' charges for its own land: not a market rate, not what an operator would pay for this parcel's surface, and not what any other owner charges or is paid
+
+- **What it is not.** University Lands' charges for its own land: not a market rate, not what an operator would pay for a
+  parcel's surface near it, and not what any other owner charges or is paid.
+- **Checked.** A reader written apart from the builder read the schedule with `pdftotext -layout`, line by line, and every
+  figure agrees. The golden file holds the row at all eight parcels: read by hand at the three where it speaks (Fort
+  Stockton, Gardendale and the Reagan County parcel, whose centroid lies in a section), silent at the other five.
+
+## What state mineral leases drew in the parcel's county: the GLO's lease sales (2026-11-10)
+
+The School Land Board leases the minerals of state land by sealed bid, a few sales a year: the Permanent School Fund's
+lands, and the bays, the Gulf and the riverbeds the state owns. The General Land Office's Past Bid Sales page links a
+Tabulation of Bids for each sale, every tract that drew a bid with its county, acres and bids, the high bid first: a
+public, recurring record of what state mineral leases draw. The `state_lease_bids` line gives the parcel's county its
+share of it.
+
+- **The store.** `build_glo_lease_bids.py` reads every tabulation the page links into `data/oil/glo_lease_bids.json`:
+  10 sales from 2019-10-08 to 2026-10-20, 224 tracts in
+  46 counties. Each keeps its sale, area number, county or counties, acres, number of bids, high bid
+  and that bid an acre, whether its description limits it to depths below a well already drilled, whether it lies under
+  water and whether its lease is geothermal (one, in El Paso County in 2022). The bidders, the lease numbers and the legal
+  descriptions, their surveys among them, are not kept.
+- **How it is read.** The page is fetched twice, and the two fetches must agree on the tabulations it links. Each PDF is
+  kept under `data/water/raw/glo_lease_bids/` with its sha256. `pdftotext -layout` gives each tract as a line opening
+  "MGL # n" and ending in its county and acres, then its bids. The county column spells counties as the roster does
+  while the legal descriptions print in capitals, so a county is matched as spelt:
+  - a name glued to the comment before it ("DEPTHReeves") counts;
+  - two counties joined by "and" both count;
+  - a cell wrapped onto the next line is read there;
+  - a name the column cut short ("Throckmorto") counts only where one county begins so.
+  Four 2024 tracts print "#######" for their acres, an overflowed cell: they keep their bids but no figure an acre. A
+  tract placed in no county, a tract with no bid, or a tabulation with two sale dates writes nothing.
+- **The line.** In the parcel's county: how many tracts drew bids, the high bid an acre (the median and the range), how
+  many lie under water and how many were depth-limited, and the latest sale's. It sits with the oil and gas rows. At Orla:
+
+> The General Land Office's sealed-bid lease sales of state minerals, 10 from October 2019 to October 20, 2026 (its Tabulations of Bids): in Reeves County 54 tracts drew bids, the high bid a median $4,076 an acre (over the 52 whose acres the tabulation prints), from $1,150 to $27,856; 9 of them under a river, a bay or a lake; 6 limited to depths below a well already drilled; the latest here, on October 20, 2026: 2 tracts, the high bid a median $3,854 an acre — preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this parcel's minerals would lease for
+
+- **What it is not.** Preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this
+  parcel's minerals would lease for. The tabulation itself says it "is a preliminary listing of bids received" and not
+  an indication "that all high bids will be accepted". A few acres of riverbed inside a producing unit can draw far more
+  an acre than a whole section: the Pecos River tracts of 2022 in Reeves County did.
+- **Checked.** A reader written apart from the builder read the ten tabulations with `pdftotext -raw`, each tract's
+  block from its header to the next. It agrees with the store on 223 of the 224 tracts, the other being the county the
+  column cut short, which it does not read. From it alone, the four golden counties' counts, medians, ranges and latest
+  sales are the line's. The golden file holds the row at all eight parcels: read at Orla, Fort Stockton, Sandy Land and
+  the Reagan County parcel, and silent at the other four, whose counties had no state tract bid on.
+
+## What the state charges a pipeline or power line to cross its land: the GLO's easement schedule (2026-11-10)
+
+The General Land Office grants rights-of-way across the land the state owns: the Permanent School Fund's land, the bays,
+the Gulf out to the Three Marine League Line, and the riverbeds. Its Easements and Permits page says the current fee
+schedule for oil and gas pipelines and electric power lines is at the bottom of the applications. That schedule is a
+published price a rod for a line across state land, by region, renewed each fiscal year. The `state_easement_rates`
+line gives the parcel's region its part of it, beside University Lands' surface rates and the GLO's lease sales.
+
+- **The store.** `build_glo_easement_rates.py` reads the application the page links into
+  `data/market/glo_easement_rates.json`: the schedule for fiscal year 2026
+  (2025-09-01 to 2026-08-31), the server dating the form 2026-08-12.
+  - **Pipelines:** by term (10 and 20 years) and size (up to 13 inches, over 13 inches), the rate a rod in each region,
+    the damages a rod on a new easement and the column the table heads "Non-State Oil & Gas". The form does not say what
+    that column covers, so it is kept and the line does not use it.
+  - **Power lines:** by capacity (under 69 kV, 69-137 kV, 138 kV, over 138 kV), the 10-year rate a rod in each region and
+    the damages a rod.
+  - **Terms, regions and source:** each table's minimum consideration, minimum damages, fees and notes as printed; each of
+    the 254 counties' region; and the PDF's sha256, kept under `data/water/raw/glo_easements/`.
+- **How it is read.** The page is fetched twice, and both fetches must link the same application. `pdftotext -bbox` gives
+  every word on the schedule's page with its position, and the page is cut between the two tables' titles.
+  - A figure belongs to the row whose label shares its line and to the column whose heading spans it. Every row must
+    have exactly one figure in each column.
+  - The fiscal year must be printed once. The minimums, fees and notes are read from each table's own words, each once,
+    and both tables must say a rod is 16.5 feet. Otherwise nothing is written.
+- **The regions.** The schedule's Miscellaneous Easement Regions Map draws three:
+  - Region 1 is the Gulf.
+  - Region 2 is the bays and 19 coastal counties: Aransas, Brazoria, Calhoun, Cameron, Chambers, Galveston, Harris, Jackson, Jefferson, Kenedy, Kleberg, Liberty, Matagorda, Nueces, Orange, Refugio, San Patricio, Victoria and Willacy.
+  - Region 3 is the rest of the state.
+
+  The map is an image, so the counties were read off it by fitting the state's county outlines to it
+  (`platform/qa/glo_regions_check.py`: Texas Centric Albers, 99.7% of the outline on the map's drawn line). Region 2 is
+  the area its region line and its bay-gulf line enclose, and every county lies wholly in one region. The map is held to
+  the sha256 of its image: a new map stops the build until the check reads its regions again.
+- **The line.** Wherever the parcel's county is known, the line gives its region, then what the schedule charges there: a
+  pipeline by size and term with the damages, a power line by capacity with the damages, and the least a contract may
+  cost. At Fort Stockton:
+
+> The General Land Office's schedule for a right-of-way across state land in Region 3, all of Texas but the Gulf and Region 2's bays and 19 coastal counties, as its easement application prints it for fiscal year 2026 (September 2025 to August 2026): an oil or gas pipeline up to 13 inches, $28 a rod for a 10-year term or $37 for 20 years, and over 13 inches $66 or $90, with damages of $25 a rod ($33 over 13 inches) on a new easement, and at least $899 for a 10-year contract; a power line, $28 a rod under 69 kV for a 10-year term, $42 at 69–137 kV, $70 at 138 kV and $98 above 138 kV, with damages of $14 to $28 a rod on a new easement, and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the base rates may rise each September 1 with the CPI-U — what the state charges to cross its own land: not what a private easement fetches, not an appraisal, and not the charge on land the Permanent School Fund acquired or inside a city or its ETJ, where the rates are negotiated
+
+- **What it is not.** What the state charges to cross its own land: not what a private easement fetches, not an
+  appraisal. Nor is it the charge on land the Permanent School Fund acquired, or inside a city or its extraterritorial
+  jurisdiction: there, the form says, the rates are negotiated. The schedule names its fiscal year. The base rates may
+  rise each September 1 with the CPI-U, so the line says the year the form prints rather than calling it current. On
+  2026-11-10 the form still printed FY 2026, which ended on August 31.
+- **Checked.** A reader written apart from the builder read the schedule with `pdftotext -layout`, one line at a time,
+  and its figures agree with the store in all 13 comparisons: the fiscal year, the four pipeline rows, the four power
+  line rows, the minimums and the fees. The golden file holds the row at all eight parcels, every one in a Region 3
+  county, read against it.
+
+## How hard the ground shook at the parcel: USGS ShakeMap (2026-11-10)
+
+The seismicity row counts the earthquakes ComCat locates near the parcel. It says nothing of how strongly any of them
+shook the parcel itself, and says so: "not a ... ground-motion estimate". For an earthquake of note, USGS's ShakeMap is
+that estimate. It maps the Modified Mercalli Intensity (MMI), the shaking as people feel it and buildings show it, across
+the region around the event. It works from the magnitude, the location, ground-motion models and the stations that
+recorded the event. The `shaking` row reads it at the centroid. It sits in the lens's disposal part beside the seismicity
+row, because in the Delaware and Midland Basins the question of disposal and the question of earthquakes are the same one.
+
+- **The store.** `build_shakemaps.py` asks ComCat for every earthquake of magnitude 4 or more since 2000-01-01
+  in the seismicity store's box that carries a ShakeMap. On 2026-11-10 there were 177, and
+  the list is held to ComCat's count.
+  - For each event, the preferred ShakeMap's MMI grid is read and kept: the medium-resolution coverage, 1/60 of a degree
+    (109 events). The older maps of version 3 publish no coverage, so their
+    grid.xml is read instead, thinned to about the same spacing (68 events).
+  - Each grid is held to its axes and its shape. A grid not reaching Texas's box is set aside and counted:
+    0 were. 0 ShakeMaps published neither file.
+  - 177 grids are kept in `data/water/shakemaps.json.gz`, the largest events being the M5.8 of
+    2016-09-03 (14 km NW of Pawnee, Oklahoma), the M5.7 of 2011-11-06 (8 km NW of Prague, Oklahoma) and the
+    M5.4 of 2022-11-16 (Coalson Draw, Texas).
+- **The line.** Each grid that covers the centroid is read there by bilinear interpolation. The row gives the strongest
+  intensity: its Roman numeral (ShakeMap's value rounded, so IV runs from 3.5 to 4.5), the event, and how far its
+  epicentre lies. It then counts how many events reached MMI IV (light, felt indoors by many) or more there, and how many
+  V (moderate). It is silent where no ShakeMap estimates MMI IV at the centroid: among the golden parcels, at
+  the Kendall County parcel. At Orla:
+
+> shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI V (moderate, 4.9), from the M5.2 of 2023-11-08 at Coalson Draw, Texas, its epicentre 22.5 km away; 18 of them reached MMI IV or more here, 2 V or more (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause
+
+- **What it is not.** A model's estimate of the shaking at the centroid: not a measurement there, not a forecast of
+  earthquakes to come, and not a judgment of damage to any building. ShakeMap marks where an estimate rests on few
+  stations, and this keeps the estimate, not that uncertainty. Nor does it say what caused any earthquake: TexNet and the
+  Railroad Commission study which earthquakes injection or completions induced, and the row says nothing of it.
+- **Checked.** A reader written apart from the builder and the line read each kept event's other grid: ShakeMap's
+  low-resolution coverage (1/30 degree), or the older maps' grid.xml at full resolution. It took the MMI at the nearest
+  node rather than interpolating. At the eight golden parcels, it agrees with the line on the Roman numeral of the
+  strongest shaking at all eight, the Kendall County parcel silent to both. It names the same strongest event at six of
+  the seven where the row speaks. At Orla the two Coalson Draw events lie a tenth apart, and the events' full-resolution
+  grids (1/120 degree) confirm the line's: 4.86 for 2023-11-08 against 4.76 for 2022-11-16. Its counts of events at MMI
+  IV or more agree at five parcels. They differ by one at Orla (19 against 18; at V or more, 3 against 2) and at Fort
+  Stockton (3 against 2), each an event within a tenth of the boundary. The golden file holds the row at all eight
+  parcels, and records a count only where the two readers agree.
 
 ## Still to do
 

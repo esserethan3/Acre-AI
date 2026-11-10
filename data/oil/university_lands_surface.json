@@ -1,0 +1,133 @@
+{
+ "meta": {
+  "version": "university-lands-surface-1",
+  "source": "University Lands (The University of Texas System), Rate and Damage Schedule: its surface rates (sections I.A, I.B, II, V.A, VI.A and VII.A)",
+  "url": "https://universitylands.utsystem.edu/Content/Documents/Operations/Rate_Damage_Schedule.pdf?202601",
+  "page": "https://universitylands.utsystem.edu/Resources",
+  "sha256": "96c76d0a8a8e8218232a756746669af4d0b63da588022f456cf1d2a386ae38f3",
+  "bytes": 352557,
+  "last_modified": "2026-10-13",
+  "retrieved": "2026-11-10",
+  "built": "2026-11-10",
+  "published": "2026-01-01",
+  "overlay": "overlays/university_lands.geojson",
+  "is_not": "University Lands' charges for its own land: not a market rate, not what an operator would pay a surface owner near it, and not what any other owner charges or is paid"
+ },
+ "rates": {
+  "effective": "2026-01-01",
+  "locations": {
+   "section": "I.A",
+   "basis": "damages",
+   "words": "New Location - Including Multiple Wellbores on Same Pad (Same fees required for reentry of PA oil and gas wells)",
+   "measured_depth": "LOCATION FEES ARE BASED ON TOTAL MEASURED DEPTH INCLUDING HORIZONTAL SECTION OF THE WELLBORE",
+   "tiers": [
+    {
+     "md_ft_under": 4000,
+     "damaged_sqft_up_to": 90000,
+     "usd": 16000.0
+    },
+    {
+     "md_ft_from": 4000,
+     "md_ft_to": 7999,
+     "damaged_sqft_up_to": 140000,
+     "usd": 24000.0
+    },
+    {
+     "md_ft_from": 8000,
+     "md_ft_to": 13000,
+     "damaged_sqft_up_to": 200000,
+     "usd": 32000.0
+    },
+    {
+     "md_ft_over": 13000,
+     "damaged_sqft_up_to": 250000,
+     "usd": 40000.0
+    }
+   ],
+   "each_added_wellbore_usd": 10000.0
+  },
+  "frac_pits": {
+   "section": "I.B",
+   "basis": "NEGOTIABLE",
+   "contract_years": 5,
+   "fresh_water": {
+    "usd_per_sqft": 0.5,
+    "min_usd": 25000.0
+   },
+   "produced_water": {
+    "usd_per_sqft": 0.6,
+    "min_usd": 50000.0
+   },
+   "note": "pit area measured from the outside base of the berm"
+  },
+  "caliche": {
+   "section": "II.1-2",
+   "basis": "NEGOTIABLE",
+   "on_ul_min_usd_per_yd3": 6.0,
+   "off_ul_min_usd_per_yd3": 8.0,
+   "note": "caliche or limestone"
+  },
+  "roads": {
+   "section": "V.A.1",
+   "basis": "NEGOTIABLE",
+   "max_term_years": 10,
+   "max_width_ft": 40,
+   "easement_min_usd_per_rod": 80.0,
+   "note": "a road requiring an easement"
+  },
+  "pipelines": {
+   "ul_lessee": {
+    "basis": "NEGOTIABLE",
+    "max_term_years": 10,
+    "sizes": [
+     {
+      "under_in": 6,
+      "min_usd_per_rod": 68.0
+     },
+     {
+      "from_in": 6,
+      "under_in": 12,
+      "min_usd_per_rod": 100.0
+     },
+     {
+      "from_in": 12,
+      "under_in": 24,
+      "min_usd_per_rod": 160.0
+     },
+     {
+      "from_in": 24,
+      "min_usd_per_rod": 275.0
+     }
+    ],
+    "note": "a new easement; pipe sizes nominal; ordinary construction damages included",
+    "section": "VI.A"
+   },
+   "other": {
+    "basis": "NEGOTIABLE",
+    "max_term_years": 10,
+    "sizes": [
+     {
+      "under_in": 6,
+      "min_usd_per_rod": 90.0
+     },
+     {
+      "from_in": 6,
+      "under_in": 12,
+      "min_usd_per_rod": 140.0
+     },
+     {
+      "from_in": 12,
+      "under_in": 24,
+      "min_usd_per_rod": 235.0
+     },
+     {
+      "from_in": 24,
+      "min_usd_per_rod": 415.0
+     }
+    ],
+    "note": "a new easement; pipe sizes nominal; ordinary construction damages included",
+    "section": "VII.A"
+   }
+  }
+ }
+}

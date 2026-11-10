@@ -4,7 +4,6 @@
 # is checked from its first commit. Made on 2026-11-10 against CI's packages (requirements.txt and the portal stack):
 # 188 of the 751 files checked, with 1,285 errors among them.
 platform/bulk/acreage_audit.py
-platform/bulk/build_aquifer_exemptions.py
 platform/bulk/build_buildings.py
 platform/bulk/build_ccn.py
 platform/bulk/build_county_bounds.py
@@ -12,12 +11,10 @@ platform/bulk/build_designstorm.py
 platform/bulk/build_dfc_reports.py
 platform/bulk/build_district_registry.py
 platform/bulk/build_district_well_registers.py
-platform/bulk/build_drilling_permits.py
 platform/bulk/build_entity_pumpage.py
 platform/bulk/build_evaporation.py
 platform/bulk/build_fhfa_hpi.py
 platform/bulk/build_fiber.py
-platform/bulk/build_fracfocus.py
 platform/bulk/build_gam_county_properties.py
 platform/bulk/build_gam_grids.py
 platform/bulk/build_gam_properties.py
@@ -25,15 +22,11 @@ platform/bulk/build_generators.py
 platform/bulk/build_grid_upgrades.py
 platform/bulk/build_gw_levels_county.py
 platform/bulk/build_gwdb_chemistry.py
-platform/bulk/build_h8_spills.py
 platform/bulk/build_impaired.py
 platform/bulk/build_lake_bands.py
 platform/bulk/build_municipal_intake.py
-platform/bulk/build_oil_wells.py
 platform/bulk/build_overlays.py
-platform/bulk/build_permian_aus.py
 platform/bulk/build_power_queue.py
-platform/bulk/build_produced_water_chem.py
 platform/bulk/build_pws_compliance.py
 platform/bulk/build_pws_enforcement.py
 platform/bulk/build_pws_facilities.py
@@ -41,17 +34,13 @@ platform/bulk/build_pws_lcr.py
 platform/bulk/build_pws_source_wells.py
 platform/bulk/build_roads_osm.py
 platform/bulk/build_spc_severe.py
-platform/bulk/build_spills.py
 platform/bulk/build_sso.py
 platform/bulk/build_storm_surge.py
 platform/bulk/build_subsidence.py
 platform/bulk/build_ters.py
-platform/bulk/build_tri_releases.py
 platform/bulk/build_unique_sites.py
 platform/bulk/build_usgs_gwlevels.py
 platform/bulk/build_water_districts.py
-platform/bulk/build_wqp_results.py
-platform/bulk/build_wqp_stations.py
 platform/bulk/build_wug_areas.py
 platform/bulk/build_zoning.py
 platform/bulk/buildings_bulk.py
@@ -71,7 +60,6 @@ platform/bulk/gwdb_bulk.py
 platform/bulk/import_district_permit_register.py
 platform/bulk/large_tracts.py
 platform/bulk/oil_counties.py
-platform/bulk/oil_sources.py
 platform/bulk/ordinance_probe.py
 platform/bulk/polytree.py
 platform/bulk/precision_audit.py
@@ -141,22 +129,4 @@ platform/portal/test_portal.py
 platform/portal/test_present.py
 platform/portal/test_records.py
 platform/portal/test_tenancy.py
-platform/qa/brackish_check.py
-platform/qa/brackish_zones_check.py
-platform/qa/casing_check.py
-platform/qa/daily_injection_check.py
-platform/qa/demand_check.py
-platform/qa/ff_county.py
-platform/qa/fracfocus_check.py
-platform/qa/gh_standin.py
-platform/qa/orphan_cross.py
-platform/qa/orphan_datum_check.py
-platform/qa/orphan_golden_check.py
-platform/qa/pw_chemistry_check.py
-platform/qa/qa_wells.py
-platform/qa/rrc_loc_check.py
-platform/qa/sdr_check.py
-platform/qa/seismicity_check.py
-platform/qa/sra_check.py
-platform/qa/viewer_check.py
 platform/refresh_audit/sitecustomize.py

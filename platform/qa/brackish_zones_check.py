@@ -31,6 +31,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from typing import cast
 
 import qa_common as qa
 
@@ -158,7 +159,7 @@ def main() -> int:
         w, t = _int(wid), _int(top)
         if w not in wells or cls.strip() not in CLASSES or t is None:
             continue
-        picks.setdefault(w, []).append((t, _int(bottom), cls.strip(), (hydro.strip() or strat.strip() or None)))
+        picks.setdefault(cast(int, w), []).append((t, _int(bottom), cls.strip(), (hydro.strip() or strat.strip() or None)))
     zones = {w: merged(p) for w, p in picks.items()}
     print(f"{len(loc):,} well rows ({len(wells):,} in Texas), {len(geo):,} geology rows, {len(zones):,} wells with zones")
     results = []

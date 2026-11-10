@@ -56,6 +56,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections import defaultdict
+from typing import cast
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import countyplace                                                 # noqa: E402
@@ -162,7 +163,7 @@ def year_rows(year: int) -> list[dict]:
     idx = [(k, head.index(k)) for k in KEEP]
     rows = [{k: (r[i].strip() if i < len(r) else "") for k, i in idx} for r in rd if r]
     del body
-    n = json.loads(_get(COUNT_URL.format(year=year)).decode("utf-8"))[0]["TOTALQUERYRESULTS"]
+    n = json.loads(cast(bytes, _get(COUNT_URL.format(year=year))).decode("utf-8"))[0]["TOTALQUERYRESULTS"]   # None only where absent_ok
     counted(len(rows), int(n), f"TRI {year}, Texas")
     return rows
 
@@ -238,7 +239,7 @@ def streams(docs: list[str], log=print) -> dict[str, list[str]]:
     for i in range(0, len(docs), BATCH):
         part = docs[i:i + BATCH]
         url = STREAM_URL.format(docs=",".join(part))
-        rows = json.loads(_get(url).decode("utf-8"))
+        rows = json.loads(cast(bytes, _get(url)).decode("utf-8"))
         if not isinstance(rows, list):
             raise RuntimeError(f"Envirofacts answered the receiving-water query with {str(rows)[:200]}; nothing is "
                                "written")

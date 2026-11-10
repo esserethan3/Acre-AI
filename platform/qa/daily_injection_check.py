@@ -20,6 +20,7 @@ import statistics
 import sys
 import urllib.parse
 from decimal import ROUND_HALF_UP, Decimal
+from typing import cast
 
 import qa_common as qa
 
@@ -52,14 +53,14 @@ def query(layer: int, ctx, **params) -> list[dict]:
 
 
 def window(line: str) -> tuple[dt.date, dt.date, str]:
-    m = re.search(r"for (\w+) (\d{4}) to (\w+) (\d{4})", line or "")
+    m = cast(re.Match, re.search(r"for (\w+) (\d{4}) to (\w+) (\d{4})", line or ""))   # every row names its window
     a = dt.date(int(m.group(2)), MONTHS.index(m.group(1)) + 1, 1)
     last = dt.date(int(m.group(4)), MONTHS.index(m.group(3)) + 1, 1)
     b = (last.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
     return a, b, f"{m.group(1)} {m.group(2)} to {m.group(3)} {m.group(4)}"
 
 
-def half_text(a: dt.date, b: dt.date) -> tuple[str, str]:
+def half_text(a: dt.date, b: dt.date) -> tuple[dt.date, str, str]:
     mid = dt.date(b.year - (1 if b.month <= 6 else 0), (b.month - 7) % 12 + 1, 1)
     e1, e2 = mid - dt.timedelta(days=1), b - dt.timedelta(days=1)
     t1 = f"{MONTHS[a.month - 1]} {a.year} to {MONTHS[e1.month - 1]} {e1.year}"

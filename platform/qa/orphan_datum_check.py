@@ -1,5 +1,6 @@
 """Orphan-list coordinates read as NAD27 and moved to NAD83, against RRC's NAD83 bottom spots."""
 import gzip, io, json, math, statistics, sys, zipfile
+from typing import Any, Iterator, cast
 import openpyxl
 from pyproj import Transformer
 t = Transformer.from_crs("EPSG:4267", "EPSG:4269", always_xy=True)
@@ -7,7 +8,7 @@ print("transform:", t.description)
 z = zipfile.ZipFile(sys.argv[1])
 wb = openpyxl.load_workbook(io.BytesIO(z.read([n for n in z.namelist() if n.lower().endswith(".xlsx")][0])), read_only=True, data_only=True)
 ws = wb.worksheets[0]
-col = lambda c: [r[0] for r in ws.iter_rows(min_row=2, min_col=c, max_col=c, values_only=True)]
+col = lambda c: [r[0] for r in cast(Iterator[tuple[Any, ...]], ws.iter_rows(min_row=2, min_col=c, max_col=c, values_only=True))]
 api, lat, lon = col(2), col(11), col(12)
 o = {a: (float(y), float(x)) for a, y, x in zip(api, lat, lon) if y and x}
 d = json.load(gzip.open(sys.argv[2]))

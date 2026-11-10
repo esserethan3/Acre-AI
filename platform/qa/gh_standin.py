@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+from typing import cast
 
 T = os.environ["SIM_ROOT"]
 LEDGER = os.path.join(T, "prs.json")
@@ -40,13 +41,13 @@ if a[:2] == ["pr", "list"]:
 if a[:2] == ["pr", "create"]:
     n = len(prs) + 1
     prs.append({"number": n, "head": opt("--head"), "base": opt("--base"), "state": "open", "title": opt("--title"),
-                "body": open(opt("--body-file"), encoding="utf-8").read(), "edits": 0})
+                "body": open(cast(str, opt("--body-file")), encoding="utf-8").read(), "edits": 0})
     save()
     print(f"https://example.invalid/pull/{n}")
     sys.exit(0)
 if a[:2] == ["pr", "edit"]:
     p = next(p for p in prs if p["number"] == int(a[2]))
-    p["body"] = open(opt("--body-file"), encoding="utf-8").read()
+    p["body"] = open(cast(str, opt("--body-file")), encoding="utf-8").read()
     p["edits"] += 1
     save()
     sys.exit(0)

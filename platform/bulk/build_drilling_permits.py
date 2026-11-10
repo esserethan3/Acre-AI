@@ -62,6 +62,7 @@ import sys
 import time
 import urllib.parse
 from collections import Counter
+from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_protection_depths as bpd                                      # noqa: E402  (the GoAnywhere client, layer 9)
@@ -131,7 +132,7 @@ def filings(path: str, latest: str, counts: Counter):
             if rec[:2] != MASTER_ID or len(rec) != REC:
                 counts["not_a_510_byte_permit_master"] += 1
                 continue
-            f = {k: _field(rec, k) for k in POS}
+            f: dict[str, Any] = {k: _field(rec, k) for k in POS}
             if not (f["api"].isdigit() and f["permit"].isdigit() and f["seq"].isdigit()):
                 counts["api_or_permit_not_digits"] += 1
                 continue

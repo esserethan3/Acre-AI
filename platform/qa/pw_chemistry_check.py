@@ -17,6 +17,7 @@ import json
 import re
 import statistics
 import sys
+from typing import Any, Iterator, cast
 
 import openpyxl
 from pyproj import Transformer
@@ -57,7 +58,7 @@ def samples(xlsx: str, counties: str) -> tuple[list[dict], list[dict]]:
     with open(counties, encoding="utf-8") as fh:
         shapes = {key(f["properties"]["name"]): (lambda g: (g, prep(g)))(transform(to_m, shape(f["geometry"]))) for f in json.load(fh)["features"]}
     wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
-    rows = wb[wb.sheetnames[0]].iter_rows(values_only=True)
+    rows = cast(Iterator[tuple[Any, ...]], wb[wb.sheetnames[0]].iter_rows(values_only=True))   # a cell's value, whatever it holds
     head = next(rows)
     ix = {h: i for i, h in enumerate(head) if h in COLS}
     placed, centroid = [], []

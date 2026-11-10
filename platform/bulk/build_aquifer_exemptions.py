@@ -52,6 +52,7 @@ import ssl
 import sys
 import urllib.error
 import urllib.request
+from typing import Any, cast
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_facilities import _feature, _write, OVERLAYS            # noqa: E402
@@ -247,7 +248,7 @@ def _sheet_acres(rec: dict | None) -> float | None:
     if not rec:
         return None
     try:
-        a = float(rec.get("AE Area"))
+        a = float(cast(Any, rec.get("AE Area")))          # a missing area is None, which float() refuses below
     except (TypeError, ValueError):
         return None
     u = (_text(rec.get("AE Area Units")) or "").lower()

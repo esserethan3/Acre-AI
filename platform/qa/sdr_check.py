@@ -18,7 +18,7 @@ def get(url):
                 return json.loads(r.read().decode())
         except OSError as e:
             if getattr(e, "code", None) in (403, 407):
-                raise SystemExit(f"refused ({e.code}), not retried: {url[:200]}")
+                raise SystemExit(f"refused ({getattr(e, 'code', None)}), not retried: {url[:200]}")
             print("retry", e, file=sys.stderr); time.sleep(2 ** (i + 1))
     raise SystemExit("no answer")
 

@@ -5,6 +5,7 @@ else layer 1 (Well Locations) -- not the bottom-spot store the builder uses for 
 RRC-Wellbore Casing (data.texas.gov u9m4-xnh6): current record, completed 2014-01-01 or later, strings 100 ft or deeper.
 The surface string is chosen by the rule the builder's docstring states, re-coded here. No operator or lease is read."""
 import json, math, sys, time, urllib.parse, urllib.request, statistics, datetime
+from typing import cast
 from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
 _GEOD = _Geod(ellps="GRS80")
 
@@ -20,7 +21,7 @@ def get(url):
                 return json.loads(r.read().decode())
         except OSError as e:
             if getattr(e, "code", None) in (403, 407):
-                raise SystemExit(f"refused ({e.code}), not retried: {url[:200]}")
+                raise SystemExit(f"refused ({getattr(e, 'code', None)}), not retried: {url[:200]}")
             print("retry", e, file=sys.stderr); time.sleep(2 ** (i + 1))
     raise SystemExit("no answer: " + url[:200])
 
@@ -63,16 +64,16 @@ def num(v):
 
 
 def surface(strings):
-    s = sorted((r for r in strings if num(r.get("csg_depth"))), key=lambda r: num(r["csg_depth"]))
+    s = sorted((r for r in strings if num(r.get("csg_depth"))), key=lambda r: cast(float, num(r["csg_depth"])))
     if len(s) < 2:
         return None
     a, b, deepest = s[0], s[1], s[-1]
-    da = num(a["csg_depth"])
+    da = cast(float, num(a["csg_depth"]))       # s holds only the strings with a depth
     wa, wb = num(a.get("csg_size")), num(b.get("csg_size"))
     if wa and wb:
         if wa <= wb:
             return None
-    elif da > num(deepest["csg_depth"]) / 2:
+    elif da > cast(float, num(deepest["csg_depth"])) / 2:
         return None
     toc = num(a.get("toc"))
     if toc is not None and toc > 50:

@@ -1,6 +1,7 @@
 """Internal checks on the built orphan store: county named vs the API's county code, distance outside the listed county,
 and W-3 plugging records in the Commission's tables for the same API numbers."""
 import collections, gzip, json, os, sys
+from typing import cast
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import county_shapes
@@ -25,7 +26,7 @@ for a, la, lo, cty in zip(d["api"], d["lat"], d["lon"], d["county"]):
         mism += 1
     if la is None or n is None:
         continue
-    m = county_shapes.distance_m(n, lo / _os, la / _os)
+    m = cast(float, county_shapes.distance_m(n, lo / _os, la / _os))       # n is one of the layer's counties
     if m > 1609.344:
         outside["more than a mile outside the listed county"] += 1
         far.append((round(m / 1609.344, 1), a[:3], n))

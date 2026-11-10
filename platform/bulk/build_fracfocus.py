@@ -79,6 +79,7 @@ import re
 import sys
 import zipfile
 from collections import Counter
+from typing import Any, cast
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "fracfocus")
@@ -253,6 +254,7 @@ def read_zip(path: str) -> tuple[dict, Counter, list, str | None]:
             role, m = classify(header)
             tables.append({"file": info.filename, "role": role, "columns": [h.strip() for h in header]})
             if role == "sources":
+                assert m is not None                  # classify maps the columns of every table it names
                 for r in rows:
                     if len(r) <= max(m.values()):
                         continue
@@ -264,12 +266,13 @@ def read_zip(path: str) -> tuple[dict, Counter, list, str | None]:
                 continue
             if role != "disclosures":
                 continue
+            assert m is not None                      # classify maps the columns of every table it names
             counts["disclosure_files"] += 1
             stamps.append(_dt.datetime(*info.date_time).date().isoformat())
             for r in rows:
                 counts["rows"] += 1
 
-                def g(c, r=r, m=m):
+                def g(c, r=r, m=m) -> Any:
                     return r[m[c]] if c in m and m[c] < len(r) else None
 
                 if str(g("StateName") or "").strip().lower() != "texas":
@@ -336,7 +339,8 @@ def place(jobs: dict) -> Counter:
             j["off_county_mi"] = None
             c["not_tested"] += 1
             continue
-        off = {k: county_shapes.distance_m(k, j["lon"], j["lat"]) / MILE_M for k in (n, a) if k is not None}
+        # names and by_code hold only counties the shapes hold, so a distance is always measured
+        off = {k: cast(float, county_shapes.distance_m(k, j["lon"], j["lat"])) / MILE_M for k in (n, a) if k is not None}
         j["off_county_mi"] = round(min(off.values()), 2)
         if n is not None and a is not None and n != a:
             c["filed_county_not_the_api_county"] += 1
@@ -399,7 +403,7 @@ def place_by_api(jobs: dict, path: str | None = None, locations: str | None = No
         if not named:
             c["no_county_to_test"] += 1
             continue
-        if min(county_shapes.distance_m(k, p[1], p[0]) for k in named) / MILE_M > CONFLICT_MI:
+        if min(cast(float, county_shapes.distance_m(k, p[1], p[0])) for k in named) / MILE_M > CONFLICT_MI:
             c["rrc_location_outside_too"] += 1
             continue
         j["ff_lat"], j["ff_lon"] = j["lat"], j["lon"]

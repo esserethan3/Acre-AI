@@ -13,6 +13,7 @@ import io
 import re
 import sys
 import zipfile
+from typing import Any, cast
 
 import pyproj
 import shapefile
@@ -40,7 +41,7 @@ def rings() -> dict[str, list[tuple[float, Polygon]]]:
             prj = z.read(stem + ".prj").decode("utf-8", "replace")
             to_albers = pyproj.Transformer.from_crs(pyproj.CRS.from_wkt(prj), ALBERS, always_xy=True)
             r = shapefile.Reader(shp=io.BytesIO(z.read(name)), shx=io.BytesIO(z.read(stem + ".shx")), dbf=io.BytesIO(z.read(stem + ".dbf")))
-            pts = [to_albers.transform(x, y) for s in r.shapes() for x, y in s.points]
+            pts = [to_albers.transform(x, y) for s in cast(Any, r.shapes()) for x, y in s.points]   # every shape present, its points flat (x, y)
             out.setdefault(area, []).append((float(m.group(1).replace("_", ".")), Polygon(pts)))
     return {a: sorted(v, key=lambda t: t[0]) for a, v in out.items()}
 

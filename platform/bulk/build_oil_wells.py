@@ -63,6 +63,7 @@ import math
 import os
 import sys
 from collections import Counter, defaultdict
+from typing import Any, cast
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl"))
@@ -219,7 +220,7 @@ def record(w: dict, leases: dict, hperm: dict, frac: dict, tests: dict, bottoms:
         rec["production"] = prod
         counts["production_" + ("well" if prod["basis"] == "well" else "lease")] += 1
     if field or (hp and hp[2]):
-        rec["field"] = field or hp[2]
+        rec["field"] = field or cast(Any, hp)[2]      # without a field, the condition holds only on a permit's
     js = frac.get(api) or []
     if js:
         pick = next((j for j in js if j.get("proppant_lb") or j.get("water_gal")), js[0])

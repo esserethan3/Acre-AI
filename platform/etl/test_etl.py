@@ -34750,6 +34750,98 @@ if os.path.exists(_eru.PATH):
           f"twelve-month window of {_err.window_days()} days")
 
 
+# ---------------------------------------------------------------- the network rule in the two WQP builders
+# build_wqp_stations._get and build_wqp_results.download, the two builders that read the Water Quality Portal (run by
+# hand, as the freshness page lists them), asked it again on any answer but a 200, a 403 and a 407 among them, four
+# times in all: round 6 brought the network rule to the eight refresh clients that retried a refusal (step 54b), and
+# these two were not among them. They keep it now (netrule.py): a 403 or 407 is refused at the first answer and never
+# asked again, any other client error but a 429 is raised at once, and a reset, a timeout, a 429 or a server error is
+# asked again, three more times at most. A stand-in for requests answers in turn, and nothing waits; no request leaves
+# the suite.
+print("the network rule in the WQP builders")
+import tempfile as _wqtf                                                  # noqa: E402
+import types as _wqtypes                                                  # noqa: E402
+import build_wqp_results as _wqr                                          # noqa: E402
+import build_wqp_stations as _wqs                                         # noqa: E402
+from netrule import Refused as _WqRefused                                 # noqa: E402
+
+
+class _WqAnswer:
+    def __init__(self, code, body=b"ok"):
+        self.status_code, self._body, self.text = code, body, body.decode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_a):
+        return False
+
+    def iter_content(self, _size):
+        yield self._body
+
+
+class _WqPortal:
+    def __init__(self, *answers):
+        self.answers, self.calls = list(answers), 0
+
+    def get(self, _url, **_kw):
+        self.calls += 1
+        a = self.answers.pop(0)
+        if isinstance(a, BaseException):
+            raise a
+        return _WqAnswer(*a) if isinstance(a, tuple) else _WqAnswer(a)
+
+
+def _wqrun(fn, portal):
+    """fn() with the stand-in as requests and no waiting: (what it returned or raised, how many times it asked)."""
+    saved = sys.modules.get("requests")
+    sys.modules["requests"] = portal                                       # type: ignore[assignment]
+    t0s, t0r = _wqs.time, _wqr.time
+    _wqs.time = _wqr.time = _wqtypes.SimpleNamespace(sleep=lambda _s: None)  # type: ignore[assignment]
+    try:
+        try:
+            out = fn()
+        except Exception as e:                                             # noqa: BLE001
+            out = e
+    finally:
+        _wqs.time, _wqr.time = t0s, t0r
+        if saved is None:
+            sys.modules.pop("requests", None)
+        else:
+            sys.modules["requests"] = saved
+    return out, portal.calls
+
+
+_wqst = {k: _wqrun(lambda: _wqs._get({}), p) for k, p in (
+    ("403", _WqPortal(403)), ("407", _WqPortal(407)), ("404", _WqPortal(404)),
+    ("asked again", _WqPortal(503, ConnectionResetError("reset"), 429, (200, b"rows"))),
+    ("no answer", _WqPortal(502, 503, 504, 500)))}
+check(isinstance(_wqst["403"][0], _WqRefused) and _wqst["403"][1] == 1
+      and isinstance(_wqst["407"][0], _WqRefused) and _wqst["407"][1] == 1
+      and type(_wqst["404"][0]) is RuntimeError and "404" in str(_wqst["404"][0]) and _wqst["404"][1] == 1
+      and _wqst["asked again"] == ("rows", 4)
+      and type(_wqst["no answer"][0]) is RuntimeError and str(_wqst["no answer"][0]).startswith("500") and _wqst["no answer"][1] == 4,
+      "build_wqp_stations asks the portal under the network rule: a 403 or 407 is refused at the first answer, a 404 raised "
+      "at once; a 503, a reset and a 429 are asked again, and four server errors end in the last of them "
+      f"(asked {[(k, v[1]) for k, v in _wqst.items()]})")
+_wqd = _wqtf.mkdtemp()
+_wqp = os.path.join(_wqd, "Chloride.zip")
+_wqrs = {k: _wqrun(lambda: _wqr.download("Chloride", _wqp), p) for k, p in (
+    ("403", _WqPortal(403)), ("407", _WqPortal(407)), ("404", _WqPortal(404)))}
+_wqnone = not os.listdir(_wqd)
+_wqrs["asked again"] = _wqrun(lambda: _wqr.download("Chloride", _wqp), _WqPortal(500, ConnectionResetError("reset"), 429, (200, b"PK whole")))
+_wqrs["no answer"] = _wqrun(lambda: _wqr.download("Chloride", _wqp + ".2"), _WqPortal(*[ConnectionResetError("reset")] * 4))
+check(isinstance(_wqrs["403"][0], _WqRefused) and _wqrs["403"][1] == 1
+      and isinstance(_wqrs["407"][0], _WqRefused) and _wqrs["407"][1] == 1
+      and isinstance(_wqrs["404"][0], RuntimeError) and not isinstance(_wqrs["404"][0], _WqRefused) and _wqrs["404"][1] == 1
+      and _wqnone and _wqrs["asked again"] == (None, 4) and open(_wqp, "rb").read() == b"PK whole"
+      and sorted(os.listdir(_wqd)) == ["Chloride.zip"]
+      and isinstance(_wqrs["no answer"][0], ConnectionResetError) and _wqrs["no answer"][1] == 4,
+      "  build_wqp_results downloads under the same rule: a 403 or 407 refused and a 404 raised at the first answer, nothing "
+      "written; a 500, a reset and a 429 asked again, the file written whole on the 200; four resets end in the last "
+      f"(asked {[(k, v[1]) for k, v in _wqrs.items()]})")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

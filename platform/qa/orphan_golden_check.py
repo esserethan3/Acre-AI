@@ -15,6 +15,7 @@ or the one its API number codes (data/boundaries/tx_counties.geojson, measured i
     python3 platform/qa/orphan_golden_check.py data/water/raw/rrc_orphan/<zip> platform/etl/golden/oilfield_parcels.json OUT.json"""
 import json, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
+from typing import Any, cast
 from pyproj import Geod, Transformer
 from shapely.geometry import Point, shape
 from shapely.ops import transform as reproject
@@ -26,7 +27,7 @@ geod = Geod(ellps="GRS80")
 to83 = Transformer.from_crs("EPSG:4267", "EPSG:4269", always_xy=True)
 
 
-def fetch(url):
+def fetch(url) -> Any:
     """Round 6's network rule: a reset, a timeout, a 429 or a 5xx is tried three more times at most; a 403 or 407 stops
     the reader at once, never retried."""
     for i in range(4):
@@ -101,14 +102,14 @@ def read_list(zpath):
             continue
         rec = {}
         for c in row.findall("m:c", NS):
-            col = re.match(r"[A-Z]+", c.get("r")).group(0)
+            col = cast(re.Match, re.match(r"[A-Z]+", cast(str, c.get("r")))).group(0)   # every cell names its reference
             if col not in COLS:
                 continue                                   # C..H are never dereferenced
             v = c.find("m:v", NS)
             if v is None:
                 rec[COLS[col]] = None
                 continue
-            rec[COLS[col]] = shared[int(v.text)] if c.get("t") == "s" else v.text
+            rec[COLS[col]] = shared[int(cast(str, v.text))] if c.get("t") == "s" else v.text
         rows.append(rec)
         row.clear()
     head = rows[0]

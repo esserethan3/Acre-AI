@@ -327,6 +327,17 @@ def screen_clause(rec: dict) -> str:
             + f" ({scr[0][2].lower()})")
 
 
+# build_sdr_tech.lithology keeps 60 characters of each interval description and counts the ones it trims
+DESC_KEPT = 60
+
+
+def _desc(d: str) -> str:
+    """A driller's description as the store keeps it, a trimmed one marked: one of the full 60 characters may
+    run on in TWDB's file, so it ends in an ellipsis, and the space or comma the cut left is dropped."""
+    s = d.rstrip(" ,;:")
+    return s + "…" if len(d) >= DESC_KEPT else s
+
+
 def log_clause(rec: dict) -> str:
     """The driller's own interval descriptions."""
     rows = [r for r in (rec.get("lithology") or []) if r.get("desc")]
@@ -339,9 +350,9 @@ def log_clause(rec: dict) -> str:
     bits = []
     for r in shown:
         if r.get("top_ft") is not None and r.get("bottom_ft") is not None:
-            bits.append(f"{_n(r['top_ft'])}–{_n(r['bottom_ft'])} ft {r['desc']}")
+            bits.append(f"{_n(r['top_ft'])}–{_n(r['bottom_ft'])} ft {_desc(r['desc'])}")
         else:
-            bits.append(r["desc"])
+            bits.append(_desc(r["desc"]))
     more = len(rows) - len(shown)
     # Many logs carry the depths inside the description text and leave the
     # depth columns blank; then there is no bottom to name and none is

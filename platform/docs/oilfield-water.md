@@ -5946,6 +5946,37 @@ format, a count of one with a plural noun, "1 of the 1", a doubled word or space
   frac water ahead row's rings with one permit. - What it is not: a pattern catches the defects it names, not every
   awkward sentence, and a row it passes is not thereby read; the golden parcels stay the rows read by hand.
 
+## The line linter over every line (2026-11-10)
+
+The linter's first runs read the oilfield lens's rows in the oil counties. `line_lint.py --all` renders every site
+line, 143 of them, at seeded random points in all 254 counties, a county drawn at random and then a point inside it,
+so a small county is drawn as often as a large one. A point's record carries its coordinates and county only, so a
+line that needs another of the parcel's fields stays silent there, which is not a finding.
+
+- At 150 points (seed 7), 102 of the 143 lines spoke, 11,050 times in all. Before this change eight matched a pattern:
+  the gauge line's "1 years behind a typical day" (1 times); the water use survey line's "1 of the 1 reporter is a
+  public water system" and "across 1 reported wells" (17); the H-8 line's "holds 1 reports however placed, 0 of them
+  reaching water" (5); the map change line's "(FEMA's revalidation status: None)" (9), FEMA's own word for 13,783
+  letters printed bare, which reads as a value missing here; and the driller's log, whose interval descriptions the
+  SDR store keeps to 60 characters (188,752 of them trimmed), shown cut with no mark ("fine sand, low ; 20 to 25")
+  (2); the flood history line's "holds 1 structures with repeated NFIP flood claims" (10); the oilfield supply line's
+  "of 1 registered wells" (1); and the USGS groundwater line's "has 1 depth-to-water readings 1992–1992" (5). After it
+  no line matches a pattern and none raises, and each speaks as often as before. - Read by county, the survey sentence
+  was wrong wherever a county has one reporter or one paired: "1 of the 1 reporter is" in 18 counties, "0 of the 1
+  reporters are" in 2, "1 of the 5 reporter is" (one of several paired) in 19, and "across 1 reported wells" in 12. It
+  now says "the one reporter is" (or "is not paired with a public water system"), "1 of the 5 reporters is" and "1
+  reported well". - The patterns were tightened from what the run showed, and none was loosened to pass a line: a
+  count is a whole 1, not the end of "18.1 years" (the flood map status line's map age) or "2,001"; a source's own
+  value is quoted (FEMA's “None”); a doubled word is a lowercase one, as this platform's prose is, so a source's name
+  keeps its own (TCEQ's short descriptions of stations 10050, "Lake Meredith Meredith Harbor", and 10519, "Prairie
+  Creek Creek At Fm 724"); and a word between the count and its noun no longer hides the plural ("1 reported wells").
+  - The ETL suite holds the patterns' edges and each fixed wording on a record built for it: a gauge with one year of
+  statistics, a county's lone reporter paired and not and one of five, a county holding one loss report, FEMA's “None”
+  beside its other statuses, a description kept to 60 characters, a county with one multiple-loss structure, a
+  register of one well, and a USGS site with one reading and one with three in a year. No golden row moves. - What it
+  is not: as for the lens's run, a pattern catches the defects it names, and a line that needs a parcel's acreage,
+  district or tract is not reached by points that carry only a place.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

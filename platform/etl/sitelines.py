@@ -2909,7 +2909,8 @@ def _multiple_loss_part(tract, county) -> str | None:
         return f"{head} places none in the parcel's census tract" + (f" and {in_cty}" if in_cty else
                                                                      f" and none in {cty} County" if cty else "")
     if mc:
-        return f"{head} holds {mc['structures']:,} structures with repeated NFIP flood claims in {cty} County"
+        return (f"{head} holds {mc['structures']:,} structure{'s' if mc['structures'] != 1 else ''} with repeated "
+                f"NFIP flood claims in {cty} County")
     return None
 
 

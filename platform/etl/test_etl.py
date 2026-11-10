@@ -35182,6 +35182,153 @@ check(_llr == ["within 5 mi, the one permitted, not spudded", "within 5 mi, the 
       f"as before: {_llr}")
 
 
+# ---------------------------------------------------------------- the line linter over every line (2026-11-10)
+print("\nthe line linter over every line: the wordings its run in all 254 counties found, and its patterns' edges")
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import gzip as _l5gz                                                       # noqa: E402
+import tempfile as _l5tf                                                   # noqa: E402
+import line_lint as _l5                                                    # noqa: E402
+import flowstats as _l5fs                                                  # noqa: E402
+import entitypumpage as _l5ep                                              # noqa: E402
+import h8spills as _l5h8                                                   # noqa: E402
+import flood_map_changes as _l5mc                                          # noqa: E402
+import sdrwell as _l5sd                                                    # noqa: E402
+
+# The patterns' edges: a count is a whole 1, a source's own value is quoted, a source's own name keeps its capitals,
+# and a word between the count and its noun does not hide the plural.
+_l5clean = ("in effect since 2008-09-26, 18.1 years at the read; 2,001 wells; (FEMA's revalidation status: “None”); "
+            "station 10050 Lake Meredith Meredith Harbor; 1 well and 11 jobs; 1 of the 10 jobs")
+check(_l5.lint(_l5clean) == [] and [n for n, _x in _l5.lint("across 1 reported wells")] == ["one with a plural"]
+      and [n for n, _x in _l5.lint("status: None")] == ["None or nan"],
+      f"  the patterns pass 18.1 years, 2,001 wells, FEMA's quoted “None” and a station's own doubled name, and catch a "
+      f"count of one with a word before its plural and a bare None: {_l5.lint(_l5clean)}")
+
+# The gauge line: one year of day-of-year statistics is "1 year", not "1 years".
+_l5site = {"from": 2025, "to": 2026, "p50_low_cfs": 27.0, "p50_low_when": "08-01", "p50_high_cfs": 27.0,
+           "p50_high_when": "05-01", "years_typical": 1}
+_l5save = _l5fs.site
+try:
+    _l5fs.site = lambda no: dict(_l5site)
+    _l5g1 = _l5fs.clause("08000001")
+    _l5fs.site = lambda no: dict(_l5site, years_typical=2)
+    _l5g2 = _l5fs.clause("08000001")
+finally:
+    _l5fs.site = _l5save
+check(", 1 year behind a typical day," in _l5g1 and ", 2 years behind a typical day," in _l5g2
+      and not _l5.lint(_l5g1),
+      f"  the gauge line: one year of statistics is 1 year behind a typical day, two are 2 years: {_l5g1[:120]}")
+
+# The water use survey line: a county's lone reporter, paired or not, and one of several.
+_l5es = {"year": 2024, "entities": 1, "surveyed_gallons": 45_945_000.0, "county": "Cottle", "wells_reported": 1,
+         "top_name": None, "top_share": None, "top_gallons": None, "matched_aquifer_gallons": None,
+         "non_surveyed_rows": 0, "non_surveyed_gallons": 0, "first_year": 2000, "pairing_held": True,
+         "pws_paired_entities": 1, "pws_paired_share": 1.0}
+_l5save = _l5ep.summary
+try:
+    _l5ep.summary = lambda county, aquifers=None: dict(_l5es)
+    _l5e11 = _l5ep.line("Cottle") or ""
+    _l5ep.summary = lambda county, aquifers=None: dict(_l5es, pws_paired_entities=0, pws_paired_share=0.0)
+    _l5e10 = _l5ep.line("Cottle") or ""
+    _l5ep.summary = lambda county, aquifers=None: dict(_l5es, entities=5, wells_reported=7, pws_paired_share=0.12)
+    _l5e51 = _l5ep.line("Cottle") or ""
+    _l5ep.summary = lambda county, aquifers=None: dict(_l5es, entities=5, wells_reported=7, pws_paired_entities=0,
+                                                       pws_paired_share=0.0)
+    _l5e50 = _l5ep.line("Cottle") or ""
+finally:
+    _l5ep.summary = _l5save
+check("across 1 reported well." in _l5e11
+      and "By it, the one reporter is a public water system, reporting 100% of the surveyed volume; a reporter" in _l5e11
+      and "By it, the one reporter is not paired with a public water system; a reporter" in _l5e10
+      and "By it, 1 of the 5 reporters is a public water system, reporting 12% of the surveyed volume;" in _l5e51
+      and "across 7 reported wells." in _l5e51
+      and "By it, 0 of the 5 reporters are public water systems, reporting 0% of the surveyed volume;" in _l5e50
+      and not any(_l5.lint(t) for t in (_l5e11, _l5e10, _l5e51, _l5e50)),
+      f"  the water use survey line: the one reporter is or is not paired, 1 of the 5 reporters is, across 1 reported "
+      f"well: {_l5e11[-260:]}")
+
+# The H-8 line: a county holding one loss report, placed nowhere near.
+_l5d = _l5tf.mkdtemp()
+with _l5gz.open(os.path.join(_l5d, "h8_one.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"note": "one report, for the test"},
+               "reports": [{"county": "Collin", "year": 2015, "placed": "none", "lat": None, "lon": None,
+                            "reached_water": None, "liquid": "crude oil"}]}, fh)
+_l5save = _l5h8.PATH
+try:
+    _l5h8.PATH = os.path.join(_l5d, "h8_one.json.gz")
+    _l5h8.reload()
+    _l5h1 = _l5h8.clause(33.0459, -96.4284, "Collin") or ""
+finally:
+    _l5h8.PATH = _l5save
+    _l5h8.reload()
+check("none placed within 2 mi — Collin County holds 1 report however placed, not reaching water — " in _l5h1
+      and not _l5.lint(_l5h1),
+      f"  the H-8 line: a county's one report is 1 report, not reaching water: {_l5h1[:160]}")
+
+# The map change line: FEMA's own "None" is quoted; its other statuses read as before.
+_l5mn = _l5mc.letter({"category": "LOMA", "case": "13-06-0001A", "ended": "2013-03-07", "lot": "Single structure",
+                      "outcome": "Structure denied", "reval": "None"})
+_l5mi = _l5mc.letter({"category": "LOMA", "case": "13-06-0002A", "ended": "2013-03-07", "lot": "Single structure",
+                      "outcome": "Structure denied", "reval": "Not incorporated"})
+check(_l5mn.endswith("“Structure denied” (FEMA's revalidation status: “None”)")
+      and _l5mi.endswith("(FEMA's revalidation status: Not incorporated)") and not _l5.lint(_l5mn),
+      f"  the map change line: FEMA's revalidation status None is quoted as FEMA's word, the others as before: {_l5mn}")
+
+# The driller's log: a description the SDR store kept to its 60 characters is marked cut, and the cut's space or comma
+# is dropped; a short one reads as the driller wrote it.
+_l5cut = "15 to 20 7.5yr-6/4 Light Brown finely graded fine sand, low "
+_l5lg = _l5sd.log_clause({"lithology": [{"desc": _l5cut}, {"top_ft": 20, "bottom_ft": 25, "desc": "Clay"}]})
+check(len(_l5cut) == _l5sd.DESC_KEPT
+      and "the driller logged 15 to 20 7.5yr-6/4 Light Brown finely graded fine sand, low…; 20–25 ft Clay — " in _l5lg
+      and not _l5.lint(_l5lg),
+      f"  the driller's log: a description kept to 60 characters ends in an ellipsis, a short one as written: {_l5lg[:140]}")
+
+# The flood history line: a county whose multiple-loss count is one structure.
+import oilfieldsupply as _l5os                                             # noqa: E402
+import sitelines as _l5sl                                                  # noqa: E402
+_l5save = (_l5sl.flood_events.multiple_loss_meta, _l5sl.flood_events.multiple_loss_county)
+try:
+    _l5sl.flood_events.multiple_loss_meta = lambda: {"source_as_of": "2026-10-21"}
+    _l5sl.flood_events.multiple_loss_county = lambda county: {"structures": 1}
+    _l5ml = _l5sl._multiple_loss_part(None, "Gaines County") or ""
+finally:
+    _l5sl.flood_events.multiple_loss_meta, _l5sl.flood_events.multiple_loss_county = _l5save
+check(_l5ml == "FEMA's multiple-loss file (as of 2026-10-21) holds 1 structure with repeated NFIP flood claims in Gaines County",
+      f"  the flood history line: a county with one multiple-loss structure holds 1 structure: {_l5ml}")
+
+# The oilfield supply line: a district register listing one well.
+_l5save = (_l5os.meta, _l5os.county_total, _l5os.registers)
+try:
+    _l5os.meta = lambda: {"note": "for the test"}
+    _l5os.county_total = lambda county: {}
+    _l5os.registers = lambda county: {"Gonzales County Underground Water Conservation District":
+                                      {"labels": {"Rig Supply": 1}, "register_wells": 1}}
+    _l5rg = _l5os.clause(None, None, "Gonzales") or ""
+finally:
+    _l5os.meta, _l5os.county_total, _l5os.registers = _l5save
+check("Gonzales County Underground Water Conservation District — Rig Supply 1 of 1 registered well (the district's own "
+      "words, counted; no row is carried)" in _l5rg and not _l5.lint(_l5rg),
+      f"  the oilfield supply line: a register of one well says 1 registered well: {_l5rg[:200]}")
+
+# The USGS groundwater line: a site with one reading, and one with several in a single year.
+import usgsgw as _l5ug                                                     # noqa: E402
+_l5site1 = {"id": "USGS-291800099150001", "n": 1, "first": "1992-09-03", "last": "1992-09-03", "latest_ft": 10.9,
+            "latest_date": "1992-09-03", "medians": {"1992": 10.9}}
+_l5save = _l5ug.nearest
+try:
+    _l5ug.nearest = lambda lat, lon: {"m": 500.0, "site": dict(_l5site1), "within": 2}
+    _l5u1 = _l5ug.line(29.3, -99.26) or ""
+    _l5ug.nearest = lambda lat, lon: {"m": 500.0, "site": dict(_l5site1, n=3, first="1958-01-21", last="1958-06-02",
+                                                                latest_date="1958-06-02", medians={"1958": 25.0}),
+                                      "within": 2}
+    _l5u3 = _l5ug.line(29.3, -99.26) or ""
+finally:
+    _l5ug.nearest = _l5save
+check("has 1 depth-to-water reading, 10.9 ft below land surface on 1992-09-03; 2 such sites within 2 mi" in _l5u1
+      and "has 3 depth-to-water readings in 1958, latest 10.9 ft below land surface on 1958-06-02;" in _l5u3
+      and not _l5.lint(_l5u1) and not _l5.lint(_l5u3),
+      f"  the USGS groundwater line: one reading is 1 reading on its date, three in one year are in that year: {_l5u1[-210:]}")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

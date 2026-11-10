@@ -80,6 +80,7 @@ import soilwater                                                           # noq
 import districtorders                                                      # noqa: E402
 import gcdnames                                                            # noqa: E402
 import districtfees                                                        # noqa: E402
+import districtlaws                                                        # noqa: E402
 import eaaprogram                                                          # noqa: E402
 import pwsfacilities                                                       # noqa: E402
 import pwsconnections                                                      # noqa: E402
@@ -1203,7 +1204,17 @@ def habitat_line(r: dict) -> str | None:
 
 def groundwater_line(r: dict) -> str | None:
     """The water under the parcel (designations_bulk): the district that
-    permits wells, the major aquifer, the TCEQ Edwards zone, the PGMA."""
+    permits wells, the major aquifer, the TCEQ Edwards zone, the PGMA. After the
+    district's fee schedule, its enabling law where the Special District Local
+    Laws Code holds one (districtlaws.py over data/water/district_enabling_laws.json):
+    the chapter, then each limit it sets with its section — the most the
+    district may tax per $100 of valuation, or that it may levy no tax; the most
+    a production or export fee may be; that it may appear before the Railroad
+    Commission on an injection well application, or that wells the Commission
+    permits are outside its rules; that it may not sell or supply water; that it
+    has no power of eminent domain — the Legislature's limits, not what the
+    district charges or levies. Silent for a district with no chapter in the
+    code and on anything the chapter does not state."""
     gcd, aq = r.get("parcel.gcd"), r.get("parcel.major_aquifer")
     if gcd is None and aq is None:
         return None
@@ -1242,6 +1253,12 @@ def groundwater_line(r: dict) -> str | None:
         _fee = providercosts.district_clause(gcd) or districtfees.clause(gcd)
         if _fee:
             bits.append(_fee)
+        # AND WHAT THE LEGISLATURE LETS IT DO AT ALL (districtlaws.py): the limits its enabling law, a chapter of the
+        # Special District Local Laws Code, sets on its tax and its fees, whether it may sell or supply water or take
+        # land, and what the chapter says of the Railroad Commission — limits, never what the district charges.
+        _law = districtlaws.clause(gcd)
+        if _law:
+            bits.append(_law)
         # AND WHAT THE DISTRICT ITSELF SAYS WAS PUMPED, where it publishes it
         # (districtproduction.py): the reported total beside the permitted
         # total in the district's own report, year by year — a district-wide

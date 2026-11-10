@@ -5261,6 +5261,48 @@ line gives the parcel's region its part of it, beside University Lands' surface 
   line rows, the minimums and the fees. The golden file holds the row at all eight parcels, every one in a Region 3
   county, read against it.
 
+## How hard the ground shook at the parcel: USGS ShakeMap (2026-11-10)
+
+The seismicity row counts the earthquakes ComCat locates near the parcel. It says nothing of how strongly any of them
+shook the parcel itself, and says so: "not a ... ground-motion estimate". For an earthquake of note, USGS's ShakeMap is
+that estimate. It maps the Modified Mercalli Intensity (MMI), the shaking as people feel it and buildings show it, across
+the region around the event. It works from the magnitude, the location, ground-motion models and the stations that
+recorded the event. The `shaking` row reads it at the centroid. It sits in the lens's disposal part beside the seismicity
+row, because in the Delaware and Midland Basins the question of disposal and the question of earthquakes are the same one.
+
+- **The store.** `build_shakemaps.py` asks ComCat for every earthquake of magnitude 4 or more since 2000-01-01
+  in the seismicity store's box that carries a ShakeMap. On 2026-11-10 there were 177, and
+  the list is held to ComCat's count.
+  - For each event, the preferred ShakeMap's MMI grid is read and kept: the medium-resolution coverage, 1/60 of a degree
+    (109 events). The older maps of version 3 publish no coverage, so their
+    grid.xml is read instead, thinned to about the same spacing (68 events).
+  - Each grid is held to its axes and its shape. A grid not reaching Texas's box is set aside and counted:
+    0 were. 0 ShakeMaps published neither file.
+  - 177 grids are kept in `data/water/shakemaps.json.gz`, the largest events being the M5.8 of
+    2016-09-03 (14 km NW of Pawnee, Oklahoma), the M5.7 of 2011-11-06 (8 km NW of Prague, Oklahoma) and the
+    M5.4 of 2022-11-16 (Coalson Draw, Texas).
+- **The line.** Each grid that covers the centroid is read there by bilinear interpolation. The row gives the strongest
+  intensity: its Roman numeral (ShakeMap's value rounded, so IV runs from 3.5 to 4.5), the event, and how far its
+  epicentre lies. It then counts how many events reached MMI IV (light, felt indoors by many) or more there, and how many
+  V (moderate). It is silent where no ShakeMap estimates MMI IV at the centroid: among the golden parcels, at
+  the Kendall County parcel. At Orla:
+
+> shaking: of the 177 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the strongest shaking estimated at the centroid is MMI V (moderate, 4.9), from the M5.2 of 2023-11-08 at Coalson Draw, Texas, its epicentre 22.5 km away; 18 of them reached MMI IV or more here, 2 V or more (USGS ShakeMap, read 2026-11-10) — a model's estimate of the shaking at the centroid, not a measurement here, not a forecast, not a judgment of damage to any building, and no attribution of any earthquake to a cause
+
+- **What it is not.** A model's estimate of the shaking at the centroid: not a measurement there, not a forecast of
+  earthquakes to come, and not a judgment of damage to any building. ShakeMap marks where an estimate rests on few
+  stations, and this keeps the estimate, not that uncertainty. Nor does it say what caused any earthquake: TexNet and the
+  Railroad Commission study which earthquakes injection or completions induced, and the row says nothing of it.
+- **Checked.** A reader written apart from the builder and the line read each kept event's other grid: ShakeMap's
+  low-resolution coverage (1/30 degree), or the older maps' grid.xml at full resolution. It took the MMI at the nearest
+  node rather than interpolating. At the eight golden parcels, it agrees with the line on the Roman numeral of the
+  strongest shaking at all eight, the Kendall County parcel silent to both. It names the same strongest event at six of
+  the seven where the row speaks. At Orla the two Coalson Draw events lie a tenth apart, and the events' full-resolution
+  grids (1/120 degree) confirm the line's: 4.86 for 2023-11-08 against 4.76 for 2022-11-16. Its counts of events at MMI
+  IV or more agree at five parcels. They differ by one at Orla (19 against 18; at V or more, 3 against 2) and at Fort
+  Stockton (3 against 2), each an event within a tenth of the boundary. The golden file holds the row at all eight
+  parcels, and records a count only where the two readers agree.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

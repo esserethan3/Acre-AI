@@ -33959,6 +33959,125 @@ check("state_easement_rates" in _slge.LINES and "market/glo_easement_rates.json"
       and "state_easement_rates" in _gpge.KEYS,
       "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
 release_stores()
+# ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
+print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
+import build_shakemaps as _bsk                                             # noqa: E402
+import shaking as _skw                                                      # noqa: E402
+
+
+def _sk_cov(x0, y0, step, nx, ny, values, axis_names=("y", "x")) -> dict:
+    return {"type": "Coverage", "domain": {"type": "Domain", "domainType": "Grid", "axes": {
+        "x": {"start": x0, "stop": x0 + step * (nx - 1), "num": nx},
+        "y": {"start": y0, "stop": y0 + step * (ny - 1), "num": ny}}},
+        "ranges": {"MMI": {"type": "NdArray", "dataType": "float", "axisNames": list(axis_names), "shape": [ny, nx],
+                           "values": values}}}
+
+
+# a 3 x 3 grid of 0.1 degree, its south-west corner at (31.0, -104.0): MMI 3.0 along the south row, 5.0 in the middle row,
+# 4.0 along the north row
+_gsk = _bsk.read_grid(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0, 3.0, 3.0, 5.0, 5.0, 5.0, 4.0, 4.0, 4.0]))
+check(_gsk["nx"] == 3 and _gsk["ny"] == 3 and _gsk["mmi10"] == "1e1e1e323232282828" and _gsk["x0"] == -104.0
+      and abs(_skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.05, -103.95) - 4.0) < 1e-9
+      and abs(_skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.15, -103.8) - 4.5) < 1e-9
+      and _skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.25, -103.95) is None
+      and abs((_skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.2, -103.8) or 0) - 4.0) < 1e-9,
+      "  a ShakeMap MMI coverage is kept as ten times the MMI in hex from the south-west corner, and read at a point by "
+      "bilinear interpolation (4.0 halfway between 3.0 and 5.0); a point off the grid has none")
+
+
+def _refsk(cov) -> str | None:
+    try:
+        _bsk.read_grid(cov)
+    except ValueError as _e:
+        return str(_e)
+    return None
+
+
+_ask = _refsk(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0] * 8))
+_bsk_ = _refsk(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0] * 9, axis_names=("x", "y")))
+_csk = _refsk(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0] * 8 + [None]))
+_dsk = _refsk(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.0] * 8 + [13.0]))
+check(_ask is not None and "shape" in _ask and _bsk_ is not None and "shape" in _bsk_ and _csk is not None
+      and "missing" in _csk and _dsk is not None and "off the scale" in _dsk
+      and _bsk.reaches_texas(_gsk) and not _bsk.reaches_texas(dict(_gsk, x0=-110.0, y0=40.0)),
+      f"  a grid whose values are not its shape, whose axes are not y then x, or with a missing or off-scale value "
+      f"stops the build; a grid reaching Texas's box is kept, one beyond it set aside: {(_ask or '')[:60]}")
+
+
+def _sk_xml(nodes: list, spec: str = 'lon_min="-104.0" lat_min="31.0" lon_max="-103.8" lat_max="31.2" nlon="3" nlat="3"') -> str:
+    head = ('<shakemap_grid><grid_specification ' + spec + ' />'
+            '<grid_field index="1" name="LON" units="dd" /><grid_field index="2" name="LAT" units="dd" />'
+            '<grid_field index="3" name="PGA" units="pctg" /><grid_field index="4" name="MMI" units="intensity" />')
+    return head + "<grid_data>\n" + "\n".join(f"{x} {y} 0.1 {m}" for x, y, m in nodes) + "\n</grid_data></shakemap_grid>"
+
+
+# the same 3 x 3 grid as above, as an older ShakeMap's grid.xml writes it: from the north-west corner, longitude fastest
+_xnodes = [(x, y, m) for y, m in ((31.2, 4.0), (31.1, 5.0), (31.0, 3.0)) for x in (-104.0, -103.9, -103.8)]
+_xsk = _bsk.read_grid_xml(_sk_xml(_xnodes))
+_fine = [(round(-104.0 + i / 120, 6), round(31.0 + (4 - j) / 120, 6), 3.0 + i + j / 10) for j in range(5) for i in range(5)]
+_fsk = _bsk.read_grid_xml(_sk_xml(_fine, 'lon_min="-104.0" lat_min="31.0" lon_max="%.6f" lat_max="%.6f" nlon="5" nlat="5"'
+                                  % (-104.0 + 4 / 120, 31.0 + 4 / 120)))
+_wsk = None
+try:
+    _bsk.read_grid_xml(_sk_xml([(x + (0.05 if (x, y) == (-103.9, 31.1) else 0), y, m) for x, y, m in _xnodes]))
+except ValueError as _e:
+    _wsk = str(_e)
+check(_xsk == _gsk and (_fsk["nx"], _fsk["ny"]) == (3, 3) and abs(_fsk["dx"] - 1 / 60) < 1e-5
+      and _fsk["mmi10"][:6] == bytes([int(round((3.0 + 0 + 0.4) * 10)), int(round((3.0 + 2 + 0.4) * 10)),
+                                      int(round((3.0 + 4 + 0.4) * 10))]).hex()
+      and _wsk is not None and "not where its specification puts it" in _wsk,
+      "  an older ShakeMap's grid.xml gives the same grid as the coverage, a 1/120-degree grid is thinned to every other "
+      "node, and a node out of its place stops the build")
+check([_skw.roman(v) for v in (3.4, 3.5, 4.8, 6.6)] == ["MMI III (weak, 3.4)", "MMI IV (light, 3.5)",
+                                                        "MMI V (moderate, 4.8)", "MMI VII (very strong, 6.6)"]
+      and _skw._named({"mag": 5.4, "time": "2022-11-16T21:32:44Z", "place": "Coalson Draw, Texas"})
+      == "the M5.4 of 2022-11-16 at Coalson Draw, Texas"
+      and _skw._named({"mag": 5.1, "time": "2024-07-26T00:00:00Z", "place": "17 km NNE of Hermleigh, Texas"})
+      == "the M5.1 of 2024-07-26 17 km NNE of Hermleigh, Texas"
+      and _skw._named({"mag": 5.1, "time": "2024-09-17T00:00:00Z", "place": "2024 North of Tarzan, Texas Earthquake"})
+      == "the M5.1 of 2024-09-17 at North of Tarzan, Texas",
+      "  an intensity is ShakeMap's value rounded to its Roman numeral (IV from 3.5), and an event is named as ComCat "
+      "places it")
+_ev1 = {"id": "a", "mag": 5.4, "time": "2022-11-16T21:32:44Z", "place": "Coalson Draw, Texas", "lat": 31.1, "lon": -103.9,
+        "grid": _gsk}
+_ev2 = {"id": "b", "mag": 4.4, "time": "2020-03-26T00:00:00Z", "place": "15 km W of Mentone, Texas", "lat": 31.2,
+        "lon": -103.9, "grid": _bsk.read_grid(_sk_cov(-104.0, 31.0, 0.1, 3, 3, [3.6] * 9))}
+_ssk = {"meta": {"events": 2, "query": {"starttime": "2000-01-01"}, "retrieved": "2026-11-10"}, "events": [_ev2, _ev1]}
+_skw.reload()
+_pask = _skw.PATH
+with tempfile.TemporaryDirectory() as _tdsk:
+    _skw.PATH = os.path.join(_tdsk, "shakemaps.json.gz")
+    with __import__("gzip").open(_skw.PATH, "wt", encoding="utf-8") as _fhsk:
+        json.dump(_ssk, _fhsk)
+    _l1sk = _skw.clause(31.12, -103.9) or ""
+    _l2sk = _skw.clause(31.0, -104.0)
+    _l3sk = _skw.clause(35.0, -100.0)
+    _skw.PATH = _pask
+    _skw.reload()
+check(_l1sk.startswith("shaking: of the 2 earthquakes of M4 or more since 2000 whose USGS ShakeMap reaches Texas, the "
+                       "strongest shaking estimated at the centroid is MMI V (moderate, 4.8), from the M5.4 of 2022-11-16 "
+                       "at Coalson Draw, Texas, its epicentre 2.2 km away; 2 of them reached MMI IV or more here, 1 V or more")
+      and "not a measurement here" in _l1sk and _l2sk is not None and "the M4.4 of 2020-03-26 15 km W of Mentone" in _l2sk
+      and "the only one to reach MMI IV here" in _l2sk and _l3sk is None and _skw.clause(None, None) is None,
+      f"  the line gives the strongest estimate at the centroid, its event and distance, and how many reached MMI IV and "
+      f"V there; the weaker event speaks where the stronger one's grid gives under IV; silent off every grid: {_l1sk[:110]}")
+_sgsk = _skw._load()
+_mesk = _sgsk.get("meta") or {}
+check(_mesk.get("events") == len(_sgsk.get("events") or []) > 0
+      and all(len(e["grid"]["mmi10"]) == 2 * e["grid"]["nx"] * e["grid"]["ny"] for e in _sgsk["events"])
+      and all(_bsk.reaches_texas(e["grid"]) for e in _sgsk["events"])
+      and _mesk.get("events_with_a_shakemap", 0) >= _mesk["events"]
+      and sorted(e["time"] for e in _sgsk["events"]) == [e["time"] for e in _sgsk["events"]],
+      f"  the store's {_mesk.get('events')} ShakeMaps each hold a whole grid reaching Texas, in time order")
+import sitelines as _slsk                                                  # noqa: E402
+import goldenparcels as _gpsk                                              # noqa: E402
+import oilfieldlens as _olsk                                               # noqa: E402
+_fysk = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+check("shaking" in _slsk.LINES and "shakemaps.json.gz" in (_fysk.get("stores") or {}) and "shaking" in _gpsk.KEYS
+      and any(r[0] == "shaking" for p in _olsk.PARTS if p[0] == "disposal" for r in p[3]),
+      "  the line is registered, sits in the lens's disposal part, the golden file keeps its row, and the freshness page "
+      "declares the store")
+release_stores()
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

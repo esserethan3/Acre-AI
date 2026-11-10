@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 191 declarations naming 214 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 192 declarations naming 215 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | DUE | 4 | past its recheck interval, under twice it |
 | UNDECLARED | 14 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
-| FRESH | 151 | rechecked inside its interval |
+| FRESH | 152 | rechecked inside its interval |
 | ONE_OFF | 14 | a closed archive; never stale, only superseded |
 | DERIVED | 7 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -158,6 +158,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-02 | 8 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 9 | 90 |
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-03 | 7 | 30 |
+| `shakemaps.json.gz` | FRESH | as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later | observed | — | 2026-11-10 | 0 | 30 |
 | `soil_water.json` | FRESH | annual: NRCS's Annual Soils Refresh | source states | — | 2026-09-18 | 53 | 365 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 10 | 90 |
 | `sso.json` | FRESH | undeclared | incident start date | — | 2026-09-17 | 54 | 90 |
@@ -236,7 +237,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-14 of 191. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+14 of 192. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `dfc_district_tracking.json` — a district's own tracking of its desired future condition — Headwaters GCD's 'DFC and MAG Tracking Report' (one page, 2008 thru 2025: the DFC figures it applies to its Middle and Lower Trinity monitor wells, their yearly averages and drawdown from 2008, the MAG it applies and its permitted-plus-exempt demand), linked from its Water Data page (hgcd.org/water-data); North Plains GCD's Annual Management Plan Progress Reports (2014–2024, linked from its Annual Report page at northplainsgcd.org, the 2023 and 2024 editions from Google Drive links there — county by county, the average depth to water and average well decline in its select monitor wells under the labels printed, the five- and ten-year average declines, the estimated saturated thickness and the year's production against the 2020 MAG with the District's own percentage, from the 2017, 2018, 2019, 2021, 2022 and 2023 editions whose text layers print the tables); Clearwater UWCD's Trinity Aquifer Status Report (the one-page appendix of its FY annual reports, FY2015 and FY2018–FY2025 in the text layer — the DFC it applies by Trinity layer, its trend estimate, the MAG, permit totals, production and what it counts as available, with an Edwards spring-flow block in the January 2026 edition); Wintergarden GCD's drawdown tables (its 2024 and 2025 annual reports — its monitor wells' depths year over year and since the end of 2012 against the 49-foot Carrizo-Wilcox DFC); Panhandle GCD's 2025 District Hydrogeologic Report (linked from its Scientific Publications & Reports page at pgcd.us — county by county and aquifer by aquifer, the MAG it applies for each decade 2020–2080 (attributed by it to Anaya 2023, TWDB's GAM Run 21-007 MAG report), its Ogallala and Dockum production 2020–2024, its estimated 2025 Ogallala saturated thickness, and District-wide the average water-level change by aquifer 2021–2025, with its own statements of its 50/50 and Dockum DFCs)
@@ -398,6 +399,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `rrc_wellbores.json.gz` | `python3 platform/bulk/build_rrc_wellbores.py` |
 | `sdr_tech.json` | `curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py` |
 | `seismicity.json.gz` | `python3 platform/bulk/build_seismicity.py` |
+| `shakemaps.json.gz` | `python3 platform/bulk/build_shakemaps.py` |
 | `soil_water.json` | `python3 platform/bulk/build_soil_water.py` |
 | `spring_flow.json.gz` | `python3 platform/bulk/build_spring_flow.py` |
 | `sso.json` | `python3 platform/bulk/build_sso.py` |

@@ -103,7 +103,9 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          # and the GLO's lease sales of state minerals in the parcel's county
                          "state_lease_bids",
                          # and the GLO's schedule for a right-of-way across state land in the parcel's region
-                         "state_easement_rates"})
+                         "state_easement_rates",
+                         # and USGS ShakeMap's estimate of the shaking at the centroid
+                         "shaking"})
 OILGAS = re.compile(
     r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
     r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"

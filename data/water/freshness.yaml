@@ -1013,6 +1013,19 @@ stores:
       descriptions are not kept. A tract placed in no county, with no
       bid, or a tabulation with two sale dates writes nothing; the PDFs
       are kept under data/water/raw/glo_lease_bids/.
+  shakemaps.json.gz:
+    source: "USGS Earthquake Hazards Program: ComCat's earthquakes of M4 or more in and near Texas since 2000 and their ShakeMap products (MMI)"
+    source_cadence: "as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later"
+    basis: observed
+    basis_note: "ComCat read 2026-11-10: 177 events of M4 or more since 2000 in the seismicity store's box carry a ShakeMap, 87 of them since 2020 and the latest of 2026-10-11, so a new one comes every few weeks. Nothing at the source states a schedule"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_shakemaps.py"
+    note: >-
+      Read by the shaking line: each event's ShakeMap MMI grid (the
+      medium-resolution coverage, or the older maps' grid.xml thinned to
+      about 1/60 degree), held to its axes and shape. A grid not
+      reaching Texas is set aside and counted; any other fault writes
+      nothing.
   market/glo_easement_rates.json:
     source: "Texas General Land Office, Easements and Permits: the fee schedule for oil and gas pipelines and electric power lines on its easement application"
     source_cadence: "yearly: the base rates may rise on September 1, the first day of the state's fiscal year"

@@ -178,6 +178,7 @@ import ulwater                                                             # noq
 import ulsurface                                                           # noqa: E402
 import glolease                                                            # noqa: E402
 import gloeasement                                                         # noqa: E402
+import shaking                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -4167,6 +4168,17 @@ def state_easement_rates_line(r: dict) -> str | None:
     return gloeasement.clause(r.get("parcel.county"))
 
 
+def shaking_line(r: dict) -> str | None:
+    """USGS ShakeMap estimates of the shaking at the centroid (shaking.py over
+    data/water/shakemaps.json.gz, read at render time): of the earthquakes of
+    M4 or more since 2000 whose ShakeMap reaches Texas, the strongest
+    Modified Mercalli Intensity estimated at the centroid, the event it came
+    from and how far away, and how many reached MMI IV or more there. A
+    model's estimate, not a measurement here, a forecast or a judgment of
+    damage. Silent where no ShakeMap estimates MMI IV at the centroid."""
+    return shaking.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def h8_spills_line(r: dict) -> str | None:
     """The Railroad Commission's Form H-8 loss reports near the centroid
     (h8spills.py over data/water/h8_spills.json.gz, read at render time from
@@ -4845,6 +4857,7 @@ LINES = {
     "ul_surface": ul_surface_line,
     "state_lease_bids": state_lease_bids_line,
     "state_easement_rates": state_easement_rates_line,
+    "shaking": shaking_line,
     "orphan_wells": orphan_wells_line,
     "commercial_waste_sites": commercial_waste_sites_line,
     "usable_water_bound": usable_water_bound_line,

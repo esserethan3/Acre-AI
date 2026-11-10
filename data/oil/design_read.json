@@ -1,8 +1,8 @@
 {
  "meta": {
-  "version": "design-read-1",
-  "built": "2026-11-09",
-  "wells_store": "oil-wells-1",
+  "version": "design-read-2",
+  "built": "2026-11-10",
+  "wells_store": "oil-wells-2",
   "production_latest_month": "2026-08",
   "first_months": [
    "2016-01",
@@ -44,7 +44,23 @@
    "child",
    "codev",
    "parent",
-   "spacing_kft"
+   "spacing_kft",
+   "landing: Austin Chalk",
+   "landing: Barnett",
+   "landing: Bone Spring",
+   "landing: Clear Fork",
+   "landing: Cotton Valley",
+   "landing: Dean",
+   "landing: Delaware Mountain Group",
+   "landing: Eagle Ford",
+   "landing: Haynesville or Bossier",
+   "landing: San Andres",
+   "landing: Spraberry",
+   "landing: Wolfcamp",
+   "landing: below the Barnett",
+   "landing: below the Eagle Ford",
+   "landing: below the Wolfcamp",
+   "landing: above the play's targets"
   ],
   "design": [
    "log_prop_ft",
@@ -57,7 +73,64 @@
   ],
   "validation": "25 km blocks in Texas Centric Albers, GroupKFold 5, training wells within 2 km of any test well dropped from that fold",
   "rule": "the design adds skill where its mean R2 gain over the folds is positive and exceeds the folds' spread of it; curves are said only then, and only inside each play's 10th to 90th percentile",
-  "not_in_the_model": "the operator, the landing zone within a field, the rock beyond depth and place, choke and artificial-lift practice",
+  "not_in_the_model": "the operator, the bench within the formation a well landed in, the rock beyond depth and place, choke and artificial-lift practice",
+  "landing": {
+   "rule": "the deepest of the play's target formations whose top lies at or above the job's true vertical depth, where it and RRC's total depth agree within 10%: the well's own filed top (within 100 ft below it), else the median top filed by at least 3 well bores within 3,000 m",
+   "targets": {
+    "Permian (Midland)": [
+     "San Andres",
+     "Clear Fork",
+     "Spraberry",
+     "Dean",
+     "Wolfcamp",
+     "below the Wolfcamp"
+    ],
+    "Permian (Delaware)": [
+     "Delaware Mountain Group",
+     "Bone Spring",
+     "Wolfcamp",
+     "below the Wolfcamp"
+    ],
+    "Eagle Ford": [
+     "Austin Chalk",
+     "Eagle Ford",
+     "below the Eagle Ford"
+    ],
+    "Haynesville": [
+     "Cotton Valley",
+     "Haynesville or Bossier"
+    ],
+    "Barnett": [
+     "Barnett",
+     "below the Barnett"
+    ]
+   },
+   "wells": {
+    "Austin Chalk": 369,
+    "Barnett": 261,
+    "Bone Spring": 721,
+    "Clear Fork": 36,
+    "Cotton Valley": 183,
+    "Dean": 220,
+    "Delaware Mountain Group": 31,
+    "Eagle Ford": 2060,
+    "Haynesville or Bossier": 441,
+    "San Andres": 31,
+    "Spraberry": 1200,
+    "Wolfcamp": 5791,
+    "below the Barnett": 42,
+    "below the Eagle Ford": 119,
+    "below the Wolfcamp": 159,
+    "above the play's targets": 288
+   },
+   "not_named": 786,
+   "checked_against_field_names": {
+    "wells_whose_field_states_a_formation": 7126,
+    "named_by_tops": 6632,
+    "agree": 5783,
+    "agree_share": 0.872
+   }
+  },
   "is_not": "an engineering design or a forecast: a pattern in what offset wells did and what came of it"
  },
  "n": 12738,
@@ -68,10 +141,10 @@
    "n_train": 10025,
    "train_dropped_by_buffer": 165,
    "min_train_test_km": 2.02,
-   "r2_context": 0.422,
-   "r2_context_design": 0.464,
-   "mae_context": 0.362,
-   "mae_context_design": 0.345
+   "r2_context": 0.432,
+   "r2_context_design": 0.473,
+   "mae_context": 0.358,
+   "mae_context_design": 0.343
   },
   {
    "fold": 1,
@@ -79,10 +152,10 @@
    "n_train": 9962,
    "train_dropped_by_buffer": 228,
    "min_train_test_km": 2.06,
-   "r2_context": 0.402,
-   "r2_context_design": 0.434,
-   "mae_context": 0.337,
-   "mae_context_design": 0.329
+   "r2_context": 0.413,
+   "r2_context_design": 0.435,
+   "mae_context": 0.332,
+   "mae_context_design": 0.324
   },
   {
    "fold": 2,
@@ -90,10 +163,10 @@
    "n_train": 9948,
    "train_dropped_by_buffer": 242,
    "min_train_test_km": 2.0,
-   "r2_context": 0.232,
-   "r2_context_design": 0.282,
-   "mae_context": 0.333,
-   "mae_context_design": 0.322
+   "r2_context": 0.229,
+   "r2_context_design": 0.284,
+   "mae_context": 0.33,
+   "mae_context_design": 0.321
   },
   {
    "fold": 3,
@@ -101,10 +174,10 @@
    "n_train": 10021,
    "train_dropped_by_buffer": 170,
    "min_train_test_km": 2.0,
-   "r2_context": 0.46,
-   "r2_context_design": 0.495,
-   "mae_context": 0.312,
-   "mae_context_design": 0.296
+   "r2_context": 0.459,
+   "r2_context_design": 0.488,
+   "mae_context": 0.311,
+   "mae_context_design": 0.298
   },
   {
    "fold": 4,
@@ -112,32 +185,32 @@
    "n_train": 9945,
    "train_dropped_by_buffer": 246,
    "min_train_test_km": 2.0,
-   "r2_context": 0.433,
-   "r2_context_design": 0.471,
+   "r2_context": 0.435,
+   "r2_context_design": 0.475,
    "mae_context": 0.315,
    "mae_context_design": 0.301
   }
  ],
  "cv": {
   "r2_context": [
-   0.39,
-   0.081
+   0.394,
+   0.084
   ],
   "r2_context_design": [
-   0.429,
+   0.431,
    0.076
   ],
   "mae_context": [
-   0.332,
-   0.018
+   0.329,
+   0.017
   ],
   "mae_context_design": [
-   0.319,
-   0.018
+   0.317,
+   0.016
   ],
   "r2_gain_from_design": [
-   0.039,
-   0.006
+   0.037,
+   0.011
   ]
  },
  "design_adds_skill": true,
@@ -145,6 +218,21 @@
   "Barnett": {
    "n": 402,
    "median_boe_per_kft": 21872,
+   "landing": {
+    "Barnett": {
+     "n": 261,
+     "median_boe_per_kft": 23102
+    },
+    "below the Barnett": {
+     "n": 42,
+     "median_boe_per_kft": 19934
+    },
+    "above the play's targets": {
+     "n": 40,
+     "median_boe_per_kft": 23767
+    }
+   },
+   "landing_not_named": 59,
    "median_prop_ft": 1053,
    "median_fluid_ft": 35.9,
    "child_share": 0.45,
@@ -165,17 +253,17 @@
     ],
     "change_vs_lowest": [
      0.0,
-     0.067,
+     0.089,
+     0.107,
+     0.071,
+     0.026,
+     0.094,
+     0.053,
+     0.112,
+     0.132,
+     0.084,
      0.103,
-     0.075,
-     0.041,
-     0.081,
-     0.03,
-     0.073,
-     0.086,
-     0.036,
-     0.062,
-     0.061
+     0.105
     ],
     "observed_p10_p50_p90": [
      476.7,
@@ -201,16 +289,16 @@
     ],
     "change_vs_lowest": [
      0.0,
-     0.101,
-     0.11,
-     0.137,
-     0.129,
+     0.117,
+     0.14,
+     0.136,
+     0.132,
      0.213,
-     0.253,
-     0.248,
-     0.222,
-     0.229,
-     0.211
+     0.268,
+     0.27,
+     0.256,
+     0.274,
+     0.268
     ],
     "observed_p10_p50_p90": [
      22.2,
@@ -218,12 +306,31 @@
      51.7
     ],
     "reaches_90pct_of_gain_inside_range_at": 40,
-    "still_rising_at_p90": false
+    "still_rising_at_p90": true
    }
   },
   "Eagle Ford": {
    "n": 2733,
    "median_boe_per_kft": 22914,
+   "landing": {
+    "Austin Chalk": {
+     "n": 369,
+     "median_boe_per_kft": 30613
+    },
+    "Eagle Ford": {
+     "n": 2060,
+     "median_boe_per_kft": 22462
+    },
+    "below the Eagle Ford": {
+     "n": 119,
+     "median_boe_per_kft": 17479
+    },
+    "above the play's targets": {
+     "n": 126,
+     "median_boe_per_kft": 24053
+    }
+   },
+   "landing_not_named": 59,
    "median_prop_ft": 2339,
    "median_fluid_ft": 43.1,
    "child_share": 0.502,
@@ -244,17 +351,17 @@
     ],
     "change_vs_lowest": [
      0.0,
-     0.046,
-     0.13,
-     0.093,
-     0.094,
-     0.138,
-     0.281,
-     0.283,
-     0.362,
-     0.384,
-     0.464,
-     0.555
+     0.073,
+     0.133,
+     0.09,
+     0.068,
+     0.123,
+     0.229,
+     0.258,
+     0.335,
+     0.345,
+     0.413,
+     0.521
     ],
     "observed_p10_p50_p90": [
      1327.5,
@@ -280,16 +387,16 @@
     ],
     "change_vs_lowest": [
      0.0,
-     0.07,
-     0.114,
-     0.188,
-     0.159,
+     0.085,
      0.133,
-     0.109,
-     0.162,
-     0.173,
-     0.204,
-     0.152
+     0.19,
+     0.176,
+     0.143,
+     0.136,
+     0.199,
+     0.195,
+     0.225,
+     0.184
     ],
     "observed_p10_p50_p90": [
      24.2,
@@ -298,11 +405,178 @@
     ],
     "reaches_90pct_of_gain_inside_range_at": 25,
     "still_rising_at_p90": false
+   },
+   "by_landing": {
+    "Austin Chalk": {
+     "n": 369,
+     "prop_ft": {
+      "grid": [
+       500,
+       750,
+       1000,
+       1250,
+       1500,
+       1750,
+       2000,
+       2250,
+       2500,
+       2750,
+       3000,
+       3500
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.07,
+       0.118,
+       0.086,
+       0.076,
+       0.119,
+       0.229,
+       0.288,
+       0.377,
+       0.377,
+       0.448,
+       0.54
+      ],
+      "observed_p10_p50_p90": [
+       1902.2,
+       2473.6,
+       2996.9
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 2500,
+      "still_rising_at_p90": true
+     },
+     "fluid_ft": {
+      "grid": [
+       10,
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.095,
+       0.14,
+       0.173,
+       0.158,
+       0.122,
+       0.126,
+       0.248,
+       0.217,
+       0.225,
+       0.197
+      ],
+      "observed_p10_p50_p90": [
+       33.5,
+       50.3,
+       61.9
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 50,
+      "still_rising_at_p90": false
+     }
+    },
+    "Eagle Ford": {
+     "n": 2060,
+     "prop_ft": {
+      "grid": [
+       500,
+       750,
+       1000,
+       1250,
+       1500,
+       1750,
+       2000,
+       2250,
+       2500,
+       2750,
+       3000,
+       3500
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.07,
+       0.13,
+       0.086,
+       0.06,
+       0.12,
+       0.231,
+       0.252,
+       0.329,
+       0.347,
+       0.417,
+       0.53
+      ],
+      "observed_p10_p50_p90": [
+       1312.3,
+       2285.2,
+       2994.4
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 2500,
+      "still_rising_at_p90": true
+     },
+     "fluid_ft": {
+      "grid": [
+       10,
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.08,
+       0.129,
+       0.194,
+       0.181,
+       0.15,
+       0.14,
+       0.189,
+       0.19,
+       0.221,
+       0.178
+      ],
+      "observed_p10_p50_p90": [
+       23.1,
+       42.4,
+       62.6
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 25,
+      "still_rising_at_p90": false
+     }
+    }
    }
   },
   "Haynesville": {
    "n": 646,
    "median_boe_per_kft": 62696,
+   "landing": {
+    "Cotton Valley": {
+     "n": 183,
+     "median_boe_per_kft": 39710
+    },
+    "Haynesville or Bossier": {
+     "n": 441,
+     "median_boe_per_kft": 70422
+    },
+    "above the play's targets": {
+     "n": 5,
+     "median_boe_per_kft": 11256
+    }
+   },
+   "landing_not_named": 17,
    "median_prop_ft": 3511,
    "median_fluid_ft": 85.5,
    "child_share": 0.102,
@@ -323,17 +597,17 @@
     ],
     "change_vs_lowest": [
      0.0,
-     0.006,
-     0.086,
-     0.176,
-     0.21,
-     0.237,
-     0.209,
-     0.218,
-     0.231,
-     0.259,
-     0.541,
-     0.672
+     0.051,
+     0.085,
+     0.172,
+     0.197,
+     0.212,
+     0.202,
+     0.249,
+     0.278,
+     0.334,
+     0.472,
+     0.584
     ],
     "observed_p10_p50_p90": [
      919.8,
@@ -359,29 +633,129 @@
     ],
     "change_vs_lowest": [
      0.0,
-     -0.012,
-     0.032,
-     0.096,
-     0.068,
-     0.109,
-     0.223,
-     0.256,
-     0.277,
-     0.299,
-     0.3
+     -0.0,
+     0.04,
+     0.059,
+     0.041,
+     0.086,
+     0.161,
+     0.251,
+     0.229,
+     0.253,
+     0.25
     ],
     "observed_p10_p50_p90": [
      32.0,
      85.5,
      99.0
     ],
-    "reaches_90pct_of_gain_inside_range_at": 60,
-    "still_rising_at_p90": true
+    "reaches_90pct_of_gain_inside_range_at": 50,
+    "still_rising_at_p90": false
+   },
+   "by_landing": {
+    "Haynesville or Bossier": {
+     "n": 441,
+     "prop_ft": {
+      "grid": [
+       500,
+       750,
+       1000,
+       1250,
+       1500,
+       1750,
+       2000,
+       2250,
+       2500,
+       2750,
+       3000,
+       3500
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.034,
+       0.071,
+       0.148,
+       0.19,
+       0.205,
+       0.193,
+       0.236,
+       0.286,
+       0.348,
+       0.482,
+       0.604
+      ],
+      "observed_p10_p50_p90": [
+       2356.7,
+       3552.8,
+       4209.4
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 3500,
+      "still_rising_at_p90": true
+     },
+     "fluid_ft": {
+      "grid": [
+       10,
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.0,
+       0.036,
+       0.047,
+       0.029,
+       0.053,
+       0.105,
+       0.195,
+       0.193,
+       0.193,
+       0.198
+      ],
+      "observed_p10_p50_p90": [
+       58.9,
+       90.0,
+       100.3
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 60,
+      "still_rising_at_p90": true
+     }
+    }
    }
   },
   "Permian (Delaware)": {
    "n": 3479,
    "median_boe_per_kft": 28941,
+   "landing": {
+    "Bone Spring": {
+     "n": 721,
+     "median_boe_per_kft": 23601
+    },
+    "Delaware Mountain Group": {
+     "n": 31,
+     "median_boe_per_kft": 17213
+    },
+    "Wolfcamp": {
+     "n": 2460,
+     "median_boe_per_kft": 31816
+    },
+    "below the Wolfcamp": {
+     "n": 54,
+     "median_boe_per_kft": 37661
+    },
+    "above the play's targets": {
+     "n": 58,
+     "median_boe_per_kft": 15965
+    }
+   },
+   "landing_not_named": 155,
    "median_prop_ft": 2422,
    "median_fluid_ft": 51.2,
    "child_share": 0.255,
@@ -402,17 +776,17 @@
     ],
     "change_vs_lowest": [
      0.0,
-     0.021,
-     0.038,
-     -0.014,
-     0.006,
-     0.023,
-     0.043,
-     0.06,
-     0.052,
-     0.074,
-     0.124,
-     0.131
+     0.056,
+     0.034,
+     -0.021,
+     -0.021,
+     0.019,
+     0.04,
+     0.062,
+     0.045,
+     0.08,
+     0.128,
+     0.137
     ],
     "observed_p10_p50_p90": [
      1631.2,
@@ -438,16 +812,16 @@
     ],
     "change_vs_lowest": [
      0.0,
-     -0.049,
-     0.013,
-     0.042,
-     0.024,
-     -0.01,
+     -0.021,
+     0.03,
      0.041,
-     0.121,
-     0.098,
-     0.225,
-     0.211
+     0.035,
+     0.009,
+     0.054,
+     0.143,
+     0.117,
+     0.257,
+     0.274
     ],
     "observed_p10_p50_p90": [
      32.8,
@@ -456,11 +830,194 @@
     ],
     "reaches_90pct_of_gain_inside_range_at": 50,
     "still_rising_at_p90": false
+   },
+   "by_landing": {
+    "Bone Spring": {
+     "n": 721,
+     "prop_ft": {
+      "grid": [
+       500,
+       750,
+       1000,
+       1250,
+       1500,
+       1750,
+       2000,
+       2250,
+       2500,
+       2750,
+       3000,
+       3500
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.04,
+       0.013,
+       -0.047,
+       -0.021,
+       0.015,
+       0.088,
+       0.132,
+       0.151,
+       0.184,
+       0.207,
+       0.219
+      ],
+      "observed_p10_p50_p90": [
+       2001.6,
+       2493.0,
+       2894.7
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 2750,
+      "still_rising_at_p90": true
+     },
+     "fluid_ft": {
+      "grid": [
+       10,
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "change_vs_lowest": [
+       0.0,
+       -0.041,
+       0.016,
+       0.014,
+       0.01,
+       -0.036,
+       0.044,
+       0.155,
+       0.144,
+       0.241,
+       0.259
+      ],
+      "observed_p10_p50_p90": [
+       38.8,
+       51.5,
+       70.8
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 70,
+      "still_rising_at_p90": true
+     }
+    },
+    "Wolfcamp": {
+     "n": 2460,
+     "prop_ft": {
+      "grid": [
+       500,
+       750,
+       1000,
+       1250,
+       1500,
+       1750,
+       2000,
+       2250,
+       2500,
+       2750,
+       3000,
+       3500
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.052,
+       0.03,
+       -0.023,
+       -0.03,
+       0.015,
+       0.024,
+       0.037,
+       0.009,
+       0.053,
+       0.108,
+       0.116
+      ],
+      "observed_p10_p50_p90": [
+       1779.3,
+       2418.0,
+       2676.8
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 2250,
+      "still_rising_at_p90": false
+     },
+     "fluid_ft": {
+      "grid": [
+       10,
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "change_vs_lowest": [
+       0.0,
+       -0.025,
+       0.025,
+       0.041,
+       0.035,
+       0.018,
+       0.05,
+       0.13,
+       0.099,
+       0.248,
+       0.269
+      ],
+      "observed_p10_p50_p90": [
+       33.5,
+       51.4,
+       66.1
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 50,
+      "still_rising_at_p90": false
+     }
+    }
    }
   },
   "Permian (Midland)": {
    "n": 5171,
    "median_boe_per_kft": 20040,
+   "landing": {
+    "Clear Fork": {
+     "n": 36,
+     "median_boe_per_kft": 15474
+    },
+    "Dean": {
+     "n": 220,
+     "median_boe_per_kft": 19257
+    },
+    "San Andres": {
+     "n": 31,
+     "median_boe_per_kft": 8992
+    },
+    "Spraberry": {
+     "n": 1200,
+     "median_boe_per_kft": 18285
+    },
+    "Wolfcamp": {
+     "n": 3331,
+     "median_boe_per_kft": 20953
+    },
+    "below the Wolfcamp": {
+     "n": 105,
+     "median_boe_per_kft": 18873
+    },
+    "above the play's targets": {
+     "n": 59,
+     "median_boe_per_kft": 14064
+    }
+   },
+   "landing_not_named": 189,
    "median_prop_ft": 2006,
    "median_fluid_ft": 47.0,
    "child_share": 0.15,
@@ -481,17 +1038,17 @@
     ],
     "change_vs_lowest": [
      0.0,
-     0.03,
-     0.073,
-     0.055,
-     0.1,
+     0.048,
+     0.047,
+     0.032,
      0.121,
-     0.096,
-     0.139,
-     0.206,
-     0.162,
-     0.182,
-     0.184
+     0.161,
+     0.146,
+     0.196,
+     0.259,
+     0.233,
+     0.244,
+     0.246
     ],
     "observed_p10_p50_p90": [
      1601.6,
@@ -517,16 +1074,16 @@
     ],
     "change_vs_lowest": [
      0.0,
-     0.0,
+     0.015,
+     0.063,
+     0.047,
      0.044,
-     0.05,
-     0.048,
-     0.02,
-     0.045,
-     0.129,
+     0.017,
+     0.052,
      0.125,
-     0.159,
-     0.144
+     0.121,
+     0.16,
+     0.149
     ],
     "observed_p10_p50_p90": [
      35.2,
@@ -535,11 +1092,165 @@
     ],
     "reaches_90pct_of_gain_inside_range_at": 50,
     "still_rising_at_p90": false
+   },
+   "by_landing": {
+    "Spraberry": {
+     "n": 1200,
+     "prop_ft": {
+      "grid": [
+       500,
+       750,
+       1000,
+       1250,
+       1500,
+       1750,
+       2000,
+       2250,
+       2500,
+       2750,
+       3000,
+       3500
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.037,
+       0.038,
+       0.02,
+       0.123,
+       0.145,
+       0.081,
+       0.146,
+       0.219,
+       0.189,
+       0.209,
+       0.211
+      ],
+      "observed_p10_p50_p90": [
+       1644.3,
+       2005.0,
+       2485.6
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 1750,
+      "still_rising_at_p90": true
+     },
+     "fluid_ft": {
+      "grid": [
+       10,
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.005,
+       0.062,
+       0.043,
+       0.044,
+       0.005,
+       0.071,
+       0.169,
+       0.145,
+       0.165,
+       0.167
+      ],
+      "observed_p10_p50_p90": [
+       33.1,
+       41.8,
+       51.9
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 50,
+      "still_rising_at_p90": true
+     }
+    },
+    "Wolfcamp": {
+     "n": 3331,
+     "prop_ft": {
+      "grid": [
+       500,
+       750,
+       1000,
+       1250,
+       1500,
+       1750,
+       2000,
+       2250,
+       2500,
+       2750,
+       3000,
+       3500
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.037,
+       0.038,
+       0.025,
+       0.119,
+       0.167,
+       0.172,
+       0.209,
+       0.274,
+       0.258,
+       0.264,
+       0.264
+      ],
+      "observed_p10_p50_p90": [
+       1666.2,
+       2010.3,
+       2655.5
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 2500,
+      "still_rising_at_p90": true
+     },
+     "fluid_ft": {
+      "grid": [
+       10,
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "change_vs_lowest": [
+       0.0,
+       0.007,
+       0.056,
+       0.039,
+       0.035,
+       0.008,
+       0.031,
+       0.093,
+       0.1,
+       0.139,
+       0.126
+      ],
+      "observed_p10_p50_p90": [
+       39.8,
+       48.4,
+       61.8
+      ],
+      "reaches_90pct_of_gain_inside_range_at": 50,
+      "still_rising_at_p90": true
+     }
+    }
    }
   },
   "other": {
    "n": 307,
    "median_boe_per_kft": 25199,
+   "landing": {},
+   "landing_not_named": 307,
    "median_prop_ft": 1972,
    "median_fluid_ft": 47.8,
    "child_share": 0.322

@@ -31201,10 +31201,10 @@ check(_wltf["kind"][_wltrow[38941025]] == 1 and _wltf["test"][_wltrow[38941025]]
       "  a G-10 is keyed by its RRC identification number (MMDDCCYY dates); its shut-in flag is read; a well sits at layer 9's or "
       "the casing store's surface hole, else its bottom spot, and one with neither is counted unplaced")
 _wltdump = json.dumps(_wltf)
-check(set(_wltf) == {"meta", "api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid"}
+check(set(_wltf) == {"meta", "api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid", "gas"}
       and not any(s in _wltdump for s in ("OTHER METHOD", "654321", "298782", "12345")) and "operator's number" in _wltm["not_read"]
       and _wltm["files"]["w10"]["manual"]["sha256"].startswith("5cb30a2b") and _wltm["files"]["g10"]["manual"]["sha256"].startswith("f70913c8"),
-      "  nothing but the API number, position, kind, date, state, water and liquid is kept: no lease or well number, gas well "
+      "  nothing but the API number, position, kind, date, state, water, liquid and gas is kept: no lease or well number, gas well "
       "number, operator's number or free text")
 with open(os.path.join(_wltd, "short.ebc"), "wb") as fh:
     fh.write(b"\x40" * 111)
@@ -31312,7 +31312,7 @@ check(_wltl.startswith("produced water on test: the Railroad Commission's oil an
 if os.path.exists(_wltpath0):
     _wltcm, _wltcc = _wltr._load()
     _wltck = _wltcm.get("counts") or {}
-    check(_wltcm.get("version") == "well-tests-1" and _wltcm.get("position_scale") == 10 ** 8
+    check(_wltcm.get("version") == "well-tests-2" and _wltcm.get("position_scale") == 10 ** 8
           and _wltck.get("kept", 0) > 200_000 and len(_wltcc["water"]) == _wltck.get("kept") == len(_wltcc["test"])
           and _wltck.get("placed_at_surface_hole", 0) + _wltck.get("placed_at_bottom_spot", 0) == _wltck.get("kept")
           and _wltck.get("w10_records_not_as_ola001") == 0 and _wltck.get("g10_records_not_as_gsa018") == 0

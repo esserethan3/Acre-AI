@@ -97,7 +97,9 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          # nearest desalination plant (the water-system line keeps its own plant clause)
                          "commercial_waste_sites", "desal_plant",
                          # and what University Lands charges for water on the nearest of its sections
-                         "ul_water"})
+                         "ul_water",
+                         # and what University Lands charges an operator on the nearest of its sections
+                         "ul_surface"})
 OILGAS = re.compile(
     r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
     r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"

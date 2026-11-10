@@ -5140,6 +5140,39 @@ pays to pipe water onto or off that land, and what a disposal well on a Universi
 
   The golden file holds the row at all eight parcels, read by hand at the three where it speaks.
 
+## What University Lands charges an operator on its land (2026-11-10)
+
+The same Rate and Damage Schedule, effective January 1, 2026, prices an operator's use of University Lands' surface: a
+published price for using land in the Permian, for a well pad, a pipeline or road easement, caliche or a frac pit. The
+`ul_surface` line gives it beside the nearest University Lands section, as `ul_water` gives the water charges.
+
+- **The store.** `build_university_lands.py` also writes `data/oil/university_lands_surface.json`, from six of the
+  schedule's sections:
+  - I.A, a new well location: $16,000 below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and
+    $40,000 deeper, with $10,000 for each more wellbore on the pad. The depth is the total measured depth "INCLUDING
+    HORIZONTAL SECTION OF THE WELLBORE", so a horizontal well whose depth and lateral together pass 13,000 ft falls in
+    the top tier.
+  - I.B, a frac pit, on a five-year contract: NEGOTIABLE, $0.50 a square foot for fresh water (at least $25,000) and $0.60
+    for produced water (at least $50,000).
+  - II.1-2, caliche or limestone: at least $6 a cubic yard used on its land, $8 off it.
+  - V.A.1, a road needing an easement, 40 ft wide at most: at least $80 a rod (16.5 ft).
+  - VI.A and VII.A, a new pipeline easement on a term of ten years at most, at least a rod by nominal pipe size: $68,
+    $100, $160 and $275 for University Lands' own mineral lessees (below 6, 12 and 24 inches, and 24 or more), and $90,
+    $140, $235 and $415 for others.
+- **How it is read.** The pipeline tables run over a page break, so each surface section is cut from its own heading to
+  the next section's, with every page's head and foot taken out first. Each figure must be found there exactly once, in
+  the schedule's words; the depth tiers must join and the pipe sizes run on. Otherwise nothing is written.
+- **The line.** `ulsurface.py` finds the section as `ulwater.py` does (the one holding the centroid, or the nearest within
+  25 mi) and gives the rates. It sits with the oil and gas rows, after the offset designs. At Fort Stockton:
+
+> University Lands' nearest section, Block 27, Section 34, in Pecos County, lies 2.3 mi from the centroid; University Lands' Rate and Damage Schedule, effective January 1, 2026, charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard for caliche used on its land and $8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least $50,000 — University Lands' charges for its own land: not a market rate, not what an operator would pay for this parcel's surface, and not what any other owner charges or is paid
+
+- **What it is not.** University Lands' charges for its own land: not a market rate, not what an operator would pay for a
+  parcel's surface near it, and not what any other owner charges or is paid.
+- **Checked.** A reader written apart from the builder read the schedule with `pdftotext -layout`, line by line, and every
+  figure agrees. The golden file holds the row at all eight parcels: read by hand at the three where it speaks (Fort
+  Stockton, Gardendale and the Reagan County parcel, whose centroid lies in a section), silent at the other five.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

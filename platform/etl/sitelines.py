@@ -175,6 +175,7 @@ import heritage                                                            # noq
 import cropland                                                            # noqa: E402
 import unitwater                                                           # noqa: E402
 import ulwater                                                             # noqa: E402
+import ulsurface                                                           # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -4123,6 +4124,20 @@ def offset_design_line(r: dict) -> str | None:
     return oildesign.clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def ul_surface_line(r: dict) -> str | None:
+    """University Lands' published surface rates, beside the nearest of its
+    sections (ulsurface.py over data/oil/university_lands_surface.json and
+    data/overlays/university_lands.geojson, read at render time from
+    location.lat, location.lon): the section that holds the centroid, or the
+    nearest within 25 mi, and how far; then what its Rate and Damage Schedule
+    charges an operator for a new well location by measured depth, a new
+    pipeline easement by pipe size, a road easement, caliche and a frac pit.
+    University Lands' charges for its own land: not a market rate, nor what an
+    operator would pay for this parcel's surface. Silent beyond 25 mi of every
+    section."""
+    return ulsurface.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def h8_spills_line(r: dict) -> str | None:
     """The Railroad Commission's Form H-8 loss reports near the centroid
     (h8spills.py over data/water/h8_spills.json.gz, read at render time from
@@ -4798,6 +4813,7 @@ LINES = {
     "oil_gas_wellbores": oil_gas_wellbores_line,
     "oil_wells": oil_wells_line,
     "offset_design": offset_design_line,
+    "ul_surface": ul_surface_line,
     "orphan_wells": orphan_wells_line,
     "commercial_waste_sites": commercial_waste_sites_line,
     "usable_water_bound": usable_water_bound_line,

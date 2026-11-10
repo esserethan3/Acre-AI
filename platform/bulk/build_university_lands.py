@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""University Lands' published charges for water on its land, and its sections → data/water/university_lands_water.json
-and data/overlays/university_lands.geojson (+ .meta.json).
+"""University Lands' published charges for water on its land and for an operator's use of its surface, and its sections
+→ data/water/university_lands_water.json, data/oil/university_lands_surface.json and data/overlays/university_lands.geojson
+(+ .meta.json).
 
     python3 platform/bulk/build_university_lands.py [--no-download]
 
@@ -17,6 +18,18 @@ Three of its sections price water:
          other leases — NEGOTIABLE, at least a prepaid sum for a five-year term plus a fee a barrel injected, or a sum a
          month, the greater of the two.
 Its municipal water sales (XII.A) are NEGOTIABLE and carry no figure, and are kept as such.
+Five more sections price an operator's use of its surface, kept apart in data/oil/university_lands_surface.json
+(2026-11-10):
+  I.A    a new well location, by total measured depth with the horizontal section counted, and each more wellbore
+         on the pad;
+  I.B    a frac pit for fresh or produced water: NEGOTIABLE, a sum a square foot with a minimum, on a five-year
+         contract;
+  II     caliche or limestone used on its land or off it: NEGOTIABLE, a minimum a cubic yard;
+  V.A    a road needing an easement: NEGOTIABLE, a minimum a rod (16.5 ft);
+  VI.A and VII.A  a new pipeline easement: NEGOTIABLE, a minimum a rod by pipe size, for UL's own mineral lessees
+         and for others.
+Those tables run over page breaks, so each such section is cut from its heading to the next section's, with every
+page's head and foot taken out first.
 
 HOW IT IS READ. The PDF is kept as served under data/water/raw/university_lands/ (git-ignored), with its sha256 and the
 date its server gives it. pdftotext -raw gives the schedule in reading order; each section is cut from its own heading
@@ -31,7 +44,8 @@ and four Andrews County sections are each drawn in two parts; both are kept as d
 "updated at the beginning of each month".
 
 WHAT IT IS NOT. University Lands' charges for its own land: not a market price, not what water from a parcel near it would
-fetch, and not what any other owner charges. A section outline is UL's own drawing of its land, not a survey.
+fetch, and not what any other owner charges. Nor are its surface rates what an operator would pay a surface owner
+near it. A section outline is UL's own drawing of its land, not a survey.
 """
 from __future__ import annotations
 
@@ -227,6 +241,127 @@ def parse(text: str) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------- the surface rates
+# What University Lands charges an operator on its land: a well location, a pipeline or road easement, caliche and a frac
+# pit (2026-11-10). Each surface section runs from its heading to the next section's, read after every page's head and foot
+# are taken out, since the pipeline tables run over a page break; each figure must be found there once.
+SURFACE_OUT = os.path.join(ROOT, "data", "oil", "university_lands_surface.json")
+SURFACE_VERSION = "university-lands-surface-1"
+FURNITURE = re.compile(r"UNIVERSITY LANDS RATE AND DAMAGE SCHEDULE Rate & Damage Schedule \d+ Effective: [A-Z][a-z]+ "
+                       r"\d{1,2}, \d{4} ?")
+SURFACE_SECTIONS = {
+    "I": ("I. WELL LOCATIONS AND OIL & GAS LEASE APPURTENANCES", "II. MATERIAL SALES"),
+    "II": ("II. MATERIAL SALES", "III. GEOPHYSICAL PERMITS"),
+    "V": ("V. ROADS", "VI. PIPELINE EASEMENT – UNIVERSITY LANDS MINERAL LESSEE"),
+    "VI": ("VI. PIPELINE EASEMENT – UNIVERSITY LANDS MINERAL LESSEE",
+           "VII. PIPELINE EASEMENTS - NON-UNIVERSITY LANDS MINERAL LESSEE"),
+    "VII": ("VII. PIPELINE EASEMENTS - NON-UNIVERSITY LANDS MINERAL LESSEE", "VIII. MAINTENANCE OF ALL PIPELINE EASEMENTS"),
+}
+FT = r"([\d,]+)"
+PIPE = (r"A\. New Pipeline Easement \(Maximum (\d+)-year term\) • All Pipe Sizes are Nominal • Ordinary Construction Damages "
+        r"Included Consideration 1\. Less than (\d+) inches NEGOTIABLE Min\. " + MONEY + r"/rod 2\. (\d+) inches to Less than "
+        r"(\d+) inches NEGOTIABLE Min\. " + MONEY + r"/rod 3\. (\d+) inches to Less than (\d+) inches NEGOTIABLE Min\. " + MONEY
+        + r"/rod 4\. (\d+) inches or Greater NEGOTIABLE Min\. " + MONEY + r"/rod")
+SURFACE_PATTERNS = {
+    "locations": ("I", r"A\. New Location - Including Multiple Wellbores on Same Pad \(Same fees required for reentry of PA "
+                  r"oil and gas wells\) Damages 1\. Less than " + FT + r" feet measured depth \(up to " + FT + r" sq\. ft\. "
+                  r"damaged area\) " + MONEY + r" 2\. " + FT + r" feet to " + FT + r" feet measured depth \(up to " + FT
+                  + r" sq\. ft\. damaged area\) " + MONEY + r" 3\. " + FT + r" feet to " + FT + r" feet measured depth \(up to "
+                  + FT + r" sq\. ft\. damaged area\) " + MONEY + r" 4\. Greater than " + FT + r" feet measured depth \(up to "
+                  + FT + r" sq\. ft\. damaged area\) " + MONEY + r" 5\. Each additional wellbore located on the same well pad "
+                  + MONEY),
+    "measured": ("I", r"LOCATION FEES ARE BASED ON TOTAL MEASURED DEPTH INCLUDING HORIZONTAL SECTION OF THE WELLBORE"),
+    "frac_pits": ("I", r"B\. Frac Pit Sites • Requires a five \((\d+)\) year contract prior to construction\. .{0,400}? 1\. "
+                  r"Fresh water frac pit NEGOTIABLE " + MONEY + r"/sq\. ft\. Min\. " + MONEY + r" 2\. Produced water frac pit "
+                  r"NEGOTIABLE " + MONEY + r"/sq\. ft\. Min\. " + MONEY),
+    "caliche": ("II", r"1\. Caliche or Limestone \(for use on University Lands\) NEGOTIABLE Min\. " + MONEY + r"/yd3 2\. "
+                r"Caliche or Limestone \(for use off University Lands\) NEGOTIABLE Min\. " + MONEY + r"/yd3"),
+    "roads": ("V", r"A\. Roads \(Maximum (\d+)-year term for roads requiring easements\) Consideration Damages 1\. Road "
+              r"requiring an easement \(Not to exceed (\d+) ft\. width\) NEGOTIABLE Min\. " + MONEY + r"/rod"),
+    "pipelines_ul": ("VI", PIPE),
+    "pipelines_other": ("VII", PIPE),
+}
+
+
+def _surface_section(clean: str, key: str) -> str:
+    """One surface section, from its heading to the next section's heading, in the text with its page heads and feet
+    taken out. The headings are matched in capitals as the sections print them; the contents page gives them otherwise."""
+    head, nxt = SURFACE_SECTIONS[key]
+    at = [m.start() for m in re.finditer(r"(?<![IVX])" + re.escape(head), clean)]
+    to = [m.start() for m in re.finditer(r"(?<![IVX])" + re.escape(nxt), clean)]
+    if len(at) != 1 or len(to) != 1 or to[0] < at[0]:
+        raise SystemExit(f"the schedule holds its heading {head!r} {len(at)} times and {nxt!r} {len(to)} times, not once "
+                         "each in order; nothing is written")
+    return clean[at[0]:to[0]]
+
+
+def _ft(s: str) -> int:
+    return int(s.replace(",", ""))
+
+
+def _pipes(g: tuple) -> dict:
+    years, a, r1, b1, b2, r2, c1, c2, r3, d, r4 = g
+    if not (a == b1 and b2 == c1 and c2 == d):
+        raise SystemExit(f"the pipeline sizes do not join ({a}; {b1}-{b2}; {c1}-{c2}; {d}+); nothing is written")
+    rods = [_money(x) for x in (r1, r2, r3, r4)]
+    if rods != sorted(rods) or not all(1 <= x <= 10_000 for x in rods):
+        raise SystemExit(f"pipeline easement minimums of {rods} a rod are outside any reading of the schedule; nothing is "
+                         "written")
+    return {"basis": "NEGOTIABLE", "max_term_years": int(years),
+            "sizes": [{"under_in": int(a), "min_usd_per_rod": rods[0]},
+                      {"from_in": int(b1), "under_in": int(b2), "min_usd_per_rod": rods[1]},
+                      {"from_in": int(c1), "under_in": int(c2), "min_usd_per_rod": rods[2]},
+                      {"from_in": int(d), "min_usd_per_rod": rods[3]}],
+            "note": "a new easement; pipe sizes nominal; ordinary construction damages included"}
+
+
+def parse_surface(text: str, effective: str) -> dict:
+    """The schedule's surface rates, each found once in its own section: a new well location by measured depth, a frac pit,
+    caliche, a road easement and a new pipeline easement for UL's own mineral lessees and for others."""
+    clean = FURNITURE.sub("", _flat(text))
+    got: dict[str, tuple] = {}
+    for name, (key, pat) in SURFACE_PATTERNS.items():
+        hits = re.findall(pat, _surface_section(clean, key))
+        if len(hits) != 1:
+            raise SystemExit(f"section {key}: its {name} figures are found {len(hits)} times, not once; the schedule's words "
+                             "changed, and nothing is written")
+        got[name] = hits[0] if isinstance(hits[0], tuple) else (hits[0],)
+    (a, sa, ua, b1, b2, sb, ub, c1, c2, sc, uc, d, sd, ud, add) = got["locations"]
+    if not (_ft(a) == _ft(b1) and _ft(b2) + 1 == _ft(c1) and _ft(c2) == _ft(d)):
+        raise SystemExit(f"the measured-depth tiers do not join ({a}; {b1}-{b2}; {c1}-{c2}; {d}+); nothing is written")
+    fees = [_money(x) for x in (ua, ub, uc, ud)]
+    if fees != sorted(fees) or not all(1_000 <= x <= 1_000_000 for x in fees + [_money(add)]):
+        raise SystemExit(f"location fees of {fees} are outside any reading of the schedule; nothing is written")
+    years, fw_sq, fw_min, pw_sq, pw_min = got["frac_pits"]
+    road_years, road_width, road_rod = got["roads"]
+    return {
+        "effective": effective,
+        "locations": {
+            "section": "I.A", "basis": "damages",
+            "words": "New Location - Including Multiple Wellbores on Same Pad (Same fees required for reentry of PA oil "
+                     "and gas wells)",
+            "measured_depth": "LOCATION FEES ARE BASED ON TOTAL MEASURED DEPTH INCLUDING HORIZONTAL SECTION OF THE "
+                              "WELLBORE",
+            "tiers": [{"md_ft_under": _ft(a), "damaged_sqft_up_to": _ft(sa), "usd": fees[0]},
+                      {"md_ft_from": _ft(b1), "md_ft_to": _ft(b2), "damaged_sqft_up_to": _ft(sb), "usd": fees[1]},
+                      {"md_ft_from": _ft(c1), "md_ft_to": _ft(c2), "damaged_sqft_up_to": _ft(sc), "usd": fees[2]},
+                      {"md_ft_over": _ft(d), "damaged_sqft_up_to": _ft(sd), "usd": fees[3]}],
+            "each_added_wellbore_usd": _money(add)},
+        "frac_pits": {
+            "section": "I.B", "basis": "NEGOTIABLE", "contract_years": int(years),
+            "fresh_water": {"usd_per_sqft": _money(fw_sq), "min_usd": _money(fw_min)},
+            "produced_water": {"usd_per_sqft": _money(pw_sq), "min_usd": _money(pw_min)},
+            "note": "pit area measured from the outside base of the berm"},
+        "caliche": {"section": "II.1-2", "basis": "NEGOTIABLE", "on_ul_min_usd_per_yd3": _money(got["caliche"][0]),
+                    "off_ul_min_usd_per_yd3": _money(got["caliche"][1]), "note": "caliche or limestone"},
+        "roads": {"section": "V.A.1", "basis": "NEGOTIABLE", "max_term_years": int(road_years),
+                  "max_width_ft": int(road_width), "easement_min_usd_per_rod": _money(road_rod),
+                  "note": "a road requiring an easement"},
+        "pipelines": {"ul_lessee": dict(_pipes(got["pipelines_ul"]), section="VI.A"),
+                      "other": dict(_pipes(got["pipelines_other"]), section="VII.A")},
+    }
+
+
 def sections() -> list[dict]:
     """Every section on UL's layer (GeoJSON in WGS84), held to the layer's own count."""
     n = int(query(LAYER, {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count", -1))
@@ -287,11 +422,15 @@ def features(polys: list[dict]) -> list[dict]:
     return feats
 
 
-def build(raw: str = RAW, do_download: bool = True, out: str = OUT, overlay: str = OVERLAY) -> dict:
+def build(raw: str = RAW, do_download: bool = True, out: str = OUT, overlay: str = OVERLAY,
+          surface_out: str | None = None) -> dict:
+    surface_out = surface_out or SURFACE_OUT
     if do_download:
         fetch(raw)
     body, note = _held(raw)
-    rates = parse(text_of(body))
+    text = text_of(body)
+    rates = parse(text)
+    surface = parse_surface(text, rates["effective"])
     feats = features(sections())
     by: dict[str, int] = {}
     for f in feats:
@@ -330,7 +469,17 @@ def build(raw: str = RAW, do_download: bool = True, out: str = OUT, overlay: str
         json.dump({"meta": meta, "rates": rates}, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     os.replace(out + ".part", out)
-    return {"meta": meta, "rates": rates, "overlay": ometa}
+    smeta = dict(meta, version=SURFACE_VERSION,
+                 source="University Lands (The University of Texas System), Rate and Damage Schedule: its surface rates "
+                        "(sections I.A, I.B, II, V.A, VI.A and VII.A)",
+                 is_not="University Lands' charges for its own land: not a market rate, not what an operator would pay a "
+                        "surface owner near it, and not what any other owner charges or is paid")
+    os.makedirs(os.path.dirname(surface_out), exist_ok=True)
+    with open(surface_out + ".part", "w", encoding="utf-8") as fh:
+        json.dump({"meta": smeta, "rates": surface}, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+    os.replace(surface_out + ".part", surface_out)
+    return {"meta": meta, "rates": rates, "overlay": ometa, "surface": surface}
 
 
 def _repeats(feats: list[dict]) -> list[tuple]:
@@ -354,6 +503,10 @@ def main(argv=None) -> int:
           f"${w['disposal']['usd_per_bbl_ul_water']:.2f}/bbl or ${w['disposal']['or_usd_per_month']:,.0f} a month")
     print(f"{r['overlay']['sections']:,} sections, {r['overlay']['acres']:,} acres → "
           f"{os.path.relpath(OVERLAY, ROOT)}")
+    s = r["surface"]
+    print(f"surface: a new well location ${s['locations']['tiers'][0]['usd']:,.0f} to "
+          f"${s['locations']['tiers'][-1]['usd']:,.0f}; a new pipeline easement from "
+          f"${s['pipelines']['ul_lessee']['sizes'][0]['min_usd_per_rod']:,.0f} a rod → {os.path.relpath(SURFACE_OUT, ROOT)}")
     return 0
 
 

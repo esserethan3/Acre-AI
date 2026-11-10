@@ -599,6 +599,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["salinity_trend"] = LINES["salinity_trend"](site)
         props["oil_wells"] = LINES["oil_wells"](site)
         props["offset_design"] = LINES["offset_design"](site)
+        props["ul_surface"] = LINES["ul_surface"](site)
         props["oilfield_water_quality"] = LINES["oilfield_water_quality"](site)
         props["brackish_band"] = LINES["brackish_band"](site)
         props["produced_water_tests"] = LINES["produced_water_tests"](site)

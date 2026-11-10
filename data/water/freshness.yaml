@@ -987,6 +987,19 @@ stores:
     derived: true
     basis: "not a source — rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed"
     builder: "python3 platform/bulk/build_oil_design.py"
+  oil/university_lands_surface.json:
+    source: "University Lands (The University of Texas System), Rate and Damage Schedule: its surface rates (sections I.A, I.B, II, V.A, VI.A and VII.A)"
+    source_cadence: "each schedule names the day it takes effect; the one read takes effect on January 1, 2026"
+    basis: observed
+    basis_note: "the same schedule the water charges are read from (university_lands_water.json): 'EFFECTIVE January 1, 2026' on its cover and every page; its server dates the file 2026-10-13. The schedule states no cadence"
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_university_lands.py"
+    note: >-
+      Read by the ul_surface line: a new well location by measured depth,
+      a new pipeline easement by pipe size, a road easement, caliche and a
+      frac pit. Each figure is read in its own section, cut from its heading
+      to the next with the page heads and feet taken out, and must be found
+      there once, or nothing is written.
   texnet_injection.json.gz:
     source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
     source_cadence: "monthly: operators report each month's daily rows through the tool"

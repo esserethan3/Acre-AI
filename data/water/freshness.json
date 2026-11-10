@@ -4,16 +4,16 @@
   "by_status":{
    "DERIVED":7,
    "DUE":4,
-   "FRESH":148,
+   "FRESH":149,
    "MISSING":1,
    "ONE_OFF":14,
    "UNDECLARED":14
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":211,
+  "files_the_declarations_name":212,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":188,
+  "stores":189,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -2217,6 +2217,29 @@
    "store":"npdes_sics.json",
    "superseded_by":"",
    "version":"npdes-sics-1"
+  },
+  {
+   "age_days":0,
+   "also_files":[],
+   "basis":"observed",
+   "basis_note":"the same schedule the water charges are read from (university_lands_water.json): 'EFFECTIVE January 1, 2026' on its cover and every page; its server dates the file 2026-10-13. The schedule states no cadence",
+   "builder":"python3 platform/bulk/build_university_lands.py",
+   "bytes":3396,
+   "derived":false,
+   "failures":{},
+   "note":"Read by the ul_surface line: a new well location by measured depth, a new pipeline easement by pipe size, a road easement, caliche and a frac pit. Each figure is read in its own section, cut from its heading to the next with the page heads and feet taken out, and must be found there once, or nothing is written.",
+   "one_off":false,
+   "present":true,
+   "published":"2026-01-01",
+   "recheck_days":120,
+   "refreshed":"2026-11-10",
+   "retrieved":"2026-11-10",
+   "source":"University Lands (The University of Texas System), Rate and Damage Schedule: its surface rates (sections I.A, I.B, II, V.A, VI.A and VII.A)",
+   "source_cadence":"each schedule names the day it takes effect; the one read takes effect on January 1, 2026",
+   "status":"FRESH",
+   "store":"oil/university_lands_surface.json",
+   "superseded_by":"",
+   "version":"university-lands-surface-1"
   },
   {
    "age_days":2,

@@ -33602,6 +33602,126 @@ check(_frs15["ccn_release.json"]["retrieved"] and _frs15["ccn_release.json"]["st
       "  the CCN-release store is dated by its own build, and the two stores built from others are declared derived")
 release_stores()
 
+# ---------------------------------------------------------------- University Lands' surface rates beside its sections (2026-11-10)
+print("ul_surface: what University Lands' Rate and Damage Schedule charges an operator on its land")
+import tempfile as _tfus                                                    # noqa: E402
+import build_university_lands as _bulus                                    # noqa: E402
+import ulsurface as _ulsus                                                 # noqa: E402
+import ulwater as _ulwus                                                   # noqa: E402
+import landoverlay as _lous                                                # noqa: E402
+import sitelines as _sllus                                              # noqa: E402
+
+
+def _pgus(n: int) -> str:
+    return f" UNIVERSITY LANDS RATE AND DAMAGE SCHEDULE Rate & Damage Schedule {n} Effective: January 1, 2026 "
+
+
+_sus = ("I. Well Locations and Oil & Gas Lease Appurtenances Page 1 VI. Pipeline Easements – University Lands Mineral Lessee "
+        "Page 6" + _pgus(1)
+        + "I. WELL LOCATIONS AND OIL & GAS LEASE APPURTENANCES • LOCATION FEES ARE BASED ON TOTAL MEASURED DEPTH INCLUDING "
+        "HORIZONTAL SECTION OF THE WELLBORE. A. New Location - Including Multiple Wellbores on Same Pad (Same fees required "
+        "for reentry of PA oil and gas wells) Damages 1. Less than 4,000 feet measured depth (up to 90,000 sq. ft. damaged "
+        "area) $16,000.00 2. 4,000 feet to 7,999 feet measured depth (up to 140,000 sq. ft. damaged area) $24,000.00 3. 8,000 "
+        "feet to 13,000 feet measured depth (up to 200,000 sq. ft. damaged area) $32,000.00 4. Greater than 13,000 feet "
+        "measured depth (up to 250,000 sq. ft. damaged area) $40,000.00 5. Each additional wellbore located on the same well "
+        "pad $10,000.00" + _pgus(2)
+        + "B. Frac Pit Sites • Requires a five (5) year contract prior to construction. • Pit area calculated from the outside "
+        "base of the berm. Consideration 1. Fresh water frac pit NEGOTIABLE $0.50/sq. ft. Min. $25,000.00 2. Produced water "
+        "frac pit NEGOTIABLE $0.60/sq. ft. Min. $50,000.00" + _pgus(3)
+        + "II. MATERIAL SALES Fee 1. Caliche or Limestone (for use on University Lands) NEGOTIABLE Min. $6.00/yd3 2. Caliche "
+        "or Limestone (for use off University Lands) NEGOTIABLE Min. $8.00/yd3 III. GEOPHYSICAL PERMITS" + _pgus(5)
+        + "V. ROADS A. Roads (Maximum 10-year term for roads requiring easements) Consideration Damages 1. Road requiring an "
+        "easement (Not to exceed 40 ft. width) NEGOTIABLE Min. $80.00/rod VI. PIPELINE EASEMENT – UNIVERSITY LANDS MINERAL "
+        "LESSEE A. New Pipeline Easement (Maximum 10-year term) • All Pipe Sizes are Nominal • Ordinary Construction Damages "
+        "Included Consideration 1. Less than 6 inches NEGOTIABLE Min. $68.00/rod 2. 6 inches to Less than 12 inches "
+        "NEGOTIABLE Min. $100.00/rod 3. 12 inches to Less than 24 inches NEGOTIABLE Min. $160.00/rod" + _pgus(7)
+        + "4. 24 inches or Greater NEGOTIABLE Min. $275.00/rod VII. PIPELINE EASEMENTS - NON-UNIVERSITY LANDS MINERAL LESSEE "
+        "A. New Pipeline Easement (Maximum 10-year term) • All Pipe Sizes are Nominal • Ordinary Construction Damages "
+        "Included" + _pgus(8) + "Consideration 1. Less than 6 inches NEGOTIABLE Min. $90.00/rod 2. 6 inches to Less than 12 "
+        "inches NEGOTIABLE Min. $140.00/rod 3. 12 inches to Less than 24 inches NEGOTIABLE Min. $235.00/rod 4. 24 inches or "
+        "Greater NEGOTIABLE Min. $415.00/rod VIII. MAINTENANCE OF ALL PIPELINE EASEMENTS")
+_rus = _bulus.parse_surface(_sus, "2026-01-01")
+_tus = _rus["locations"]["tiers"]
+check([t["usd"] for t in _tus] == [16000, 24000, 32000, 40000] and _tus[0]["md_ft_under"] == 4000
+      and _tus[2]["md_ft_to"] == 13000 and _tus[3]["md_ft_over"] == 13000 and _rus["locations"]["each_added_wellbore_usd"] == 10000
+      and (_rus["frac_pits"]["contract_years"], _rus["frac_pits"]["fresh_water"], _rus["frac_pits"]["produced_water"])
+      == (5, {"usd_per_sqft": 0.5, "min_usd": 25000}, {"usd_per_sqft": 0.6, "min_usd": 50000})
+      and (_rus["caliche"]["on_ul_min_usd_per_yd3"], _rus["caliche"]["off_ul_min_usd_per_yd3"]) == (6, 8)
+      and (_rus["roads"]["easement_min_usd_per_rod"], _rus["roads"]["max_width_ft"], _rus["roads"]["max_term_years"]) == (80, 40, 10)
+      and [s["min_usd_per_rod"] for s in _rus["pipelines"]["ul_lessee"]["sizes"]] == [68, 100, 160, 275]
+      and [s["min_usd_per_rod"] for s in _rus["pipelines"]["other"]["sizes"]] == [90, 140, 235, 415],
+      "  the surface rates are read from their own sections, a pipeline table that runs over a page break read whole and the "
+      "contents page's entries passed over")
+
+
+def _refusedus(text: str) -> str | None:
+    try:
+        _bulus.parse_surface(text, "2026-01-01")
+    except SystemExit as _e:
+        return str(_e)
+    return None
+
+
+_wus = _refusedus(_sus.replace("4. 24 inches or Greater NEGOTIABLE Min. $275.00/rod", "4. 24 inches or more NEGOTIABLE Min. $275.00/rod"))
+_jus = _refusedus(_sus.replace("3. 8,000 feet to 13,000", "3. 8,500 feet to 13,000"))
+_hus = _refusedus(_sus.replace("VIII. MAINTENANCE OF ALL PIPELINE EASEMENTS", ""))
+check(_wus is not None and "found 0 times" in _wus and _jus is not None and "do not join" in _jus
+      and _hus is not None and "not once each" in _hus,
+      f"  a figure whose words changed, depth tiers that do not join, or a section's end not found writes nothing: {(_wus or '')[:80]}")
+
+
+def _squs(w, s, e, n, block, section, county):
+    g = {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
+    return {"type": "Feature", "bbox": [w, s, e, n], "geometry": g,
+            "properties": {"BLOCK": block, "SECTION": section, "COUNTY": county, "ACRES": 320.0}}
+
+
+_ovus, _paus = _ulwus._ov, _ulsus.PATH
+with _tfus.TemporaryDirectory() as _tdus:
+    with open(os.path.join(_tdus, "university_lands.geojson"), "w", encoding="utf-8") as _fh:
+        json.dump({"type": "FeatureCollection", "features": [_squs(-102.005, 30.995, -101.995, 31.005, "1", "1", "Ward")]}, _fh)
+    with open(os.path.join(_tdus, "surface.json"), "w", encoding="utf-8") as _fh:
+        json.dump({"meta": {"published": "2026-01-01"}, "rates": _rus}, _fh)
+    _ous = _lous.Overlays(_tdus)
+    _ulwus._ov = lambda: _ous
+    _ulsus.PATH = os.path.join(_tdus, "surface.json")
+    _ulsus._load.cache_clear()
+    _cius = _ulsus.clause(31.0, -102.0) or ""
+    _cnus = _ulsus.clause(31.0, -101.82634) or ""
+    _farus = _ulsus.clause(31.0, -101.0)
+    _ulwus._ov, _ulsus.PATH = _ovus, _paus
+    _ulsus.reload()
+check("The centroid lies in University Lands' Block 1, Section 1, in Ward County;" in _cius
+      and "charges $16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, $32,000 to 13,000 "
+          "ft and $40,000 deeper, the horizontal section counted in the depth, and $10,000 for each more wellbore on the pad" in _cius
+      and "at least $68 a rod (16.5 ft) below 6 inches, $100 below 12, $160 below 24 and $275 at 24 or more for its own oil "
+          "and gas lessees, and $90, $140, $235 and $415 for others, on a term of 10 years at most" in _cius
+      and "at least $80 a rod for a road easement 40 ft wide at most" in _cius
+      and "at least $6 a cubic yard for caliche used on its land and $8 off it" in _cius
+      and "a negotiated $0.50 a square foot for a fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, "
+          "at least $50,000" in _cius
+      and "not what an operator would pay for this parcel's surface" not in _cius,
+      f"  inside a section the line names it and the schedule's surface rates: {_cius[:150]}")
+check("nearest section, Block 1, Section 1, in Ward County, lies 10.0 mi from the centroid;" in _cnus
+      and "not what an operator would pay for this parcel's surface, and not what any other owner charges or is paid" in _cnus
+      and _farus is None and _ulsus.clause(None, None) is None,
+      f"  near one it says how far, and beyond 25 mi of every section it is silent: {_cnus[:110]}")
+_ssus = json.load(open(os.path.join(_REPO, "data", "oil", "university_lands_surface.json"), encoding="utf-8"))
+_gtus = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))["parcels"]
+_fsus = _gtus["pecos_fort_stockton"]["record"]
+_kcus = _gtus["kendall_hill_country"]["record"]
+_ftus = _ulsus.clause(_fsus["location.lat"], _fsus["location.lon"]) or ""
+check(_ssus["meta"]["published"] == _ssus["rates"]["effective"] and _ssus["meta"]["sha256"]
+      and f"charges {_ulsus._usd(_ssus['rates']['locations']['tiers'][0]['usd'])} for a new well location" in _ftus
+      and "in Pecos County" in _ftus and _ulsus.clause(_kcus["location.lat"], _kcus["location.lon"]) is None,
+      f"  at Fort Stockton the line reads the store's own figures; in the Hill Country it is silent: {_ftus[:110]}")
+_fyus = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+import goldenparcels as _gpus                                              # noqa: E402
+check("ul_surface" in _sllus.LINES and "oil/university_lands_surface.json" in (_fyus.get("stores") or {})
+      and "ul_surface" in _gpus.KEYS,
+      "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+release_stores()
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

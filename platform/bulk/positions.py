@@ -12,9 +12,16 @@ FracFocus job 0.03 m inside a 5-mile ring that its own point lies 0.31 m outside
 from __future__ import annotations
 
 from collections import Counter
+from typing import overload
 
 PLACES = 8
 SCALE = 10 ** PLACES
+
+
+@overload
+def keep(v: None) -> None: ...
+@overload
+def keep(v: float | int | str) -> float: ...
 
 
 def keep(v):

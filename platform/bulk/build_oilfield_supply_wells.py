@@ -86,15 +86,15 @@ def _day(ms) -> str | None:
 
 def record(a: dict) -> list | None:
     """[tracking, use, lat, lon, county, completed, depth_ft, plugged] from one feature's attributes, or None."""
-    use = USES.get(a.get("ProposedUse"))
+    use = USES.get(a.get("ProposedUse") or "")
     tn = str(a.get("WellReportTrackingNumber") or "").strip()
     try:
-        lat, lon = float(a.get("LatitudeDD")), float(a.get("LongitudeDD"))
-    except (TypeError, ValueError):
+        lat, lon = float(a["LatitudeDD"]), float(a["LongitudeDD"])
+    except (KeyError, TypeError, ValueError):
         lat = lon = None
     if not use or not tn:
         return None
-    if lat is not None and not (25.0 < lat < 37.0 and -107.0 < lon < -93.0):   # off the state: kept, unlocated
+    if lat is not None and lon is not None and not (25.0 < lat < 37.0 and -107.0 < lon < -93.0):   # off the state
         lat = lon = None
     depth = a.get("BoreholeDepthFt")
     depth = float(depth) if isinstance(depth, (int, float)) and depth > 0 else None

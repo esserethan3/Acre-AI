@@ -118,8 +118,8 @@ def row(r: dict) -> list | None:
         return None
     def num(k, nd=2):
         try:
-            return round(float(r.get(k)), nd)
-        except (TypeError, ValueError):
+            return round(float(r[k]), nd)
+        except (KeyError, TypeError, ValueError):
             return None
     t = (r.get("time") or "")[:19]
     # The position as ComCat publishes it, unrounded (round 7, step 62): rounded to four decimals, about 11 m, an event

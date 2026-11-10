@@ -72,7 +72,7 @@ def pull(layer: int, raw_dir: str, do_download: bool) -> list[dict]:
                     break
                 except (OSError, ValueError) as exc:
                     if getattr(exc, "code", None) in (403, 407):           # a refusal is never retried
-                        raise RuntimeError(f"layer {layer}: refused ({exc.code}), not retried") from exc
+                        raise RuntimeError(f"layer {layer}: refused ({getattr(exc, 'code', None)}), not retried") from exc
                     print(f"  layer {layer} offset {offset}: {exc}; retry {attempt + 1}", file=sys.stderr)
                     time.sleep(3.0 * (attempt + 1))
             if d is None or "error" in d:

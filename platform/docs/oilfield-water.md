@@ -5380,6 +5380,42 @@ row, because in the Delaware and Midland Basins the question of disposal and the
   files off and keeps the list's comments; another version than 1.1.408 fails; `pyright.sh` runs the check, and both
   of CI's jobs run `pyright.sh`.
 
+## The modules the refresh jobs run, under the type check (2026-11-10)
+
+- **What was left.** Once #95 put every module under Pyright, 30 of the modules a refresh job runs were still on
+  `platform/pyright_pending.txt`, with 141 errors among them: 22 builders (`build_bracs`, `build_desal_supply`,
+  `build_disposal`, `build_ghcn_precip`, `build_gw_pumpage`, `build_nclimdiv_county`, `build_oilfield_supply_wells`,
+  `build_orphan_wells`, `build_plan_reviews`, `build_produced_water_permits`, `build_reservoir_history`,
+  `build_reservoirs`, `build_rrc_api_locations`, `build_sdr_tech`, `build_seismicity`, `build_sra`,
+  `build_surface_casing`, `build_swp_workbook`, `build_texnet_injection`, `build_twdb_recorder_wells`,
+  `build_water_use_sources`, `source_check`) and 8 modules they import (`arcgis_pull`, `build_facilities`,
+  `build_tx_map`, `environment_bulk`, `highway_bulk`, `restpull`, `roads_bulk`, `zipremote`). Each is clean now and off
+  the list.
+- **Annotations that say what a value always was.** The State Water Plan's county roll-up, the desal plants' TDS record,
+  TexNet's tally, a water use county row and two lists of nearest matches are declared for what they hold; `_num`,
+  `_tag_words` and `screened` take the None they always handled; `build_sdr_tech.build()` says it returns the pair it
+  returns; and `positions.keep` is typed in two overloads, a number in and a number out, None in and None out (which
+  also clears 2 of `build_district_well_registers.py`'s 4 errors). Every one of these modules defers its annotations
+  (`from __future__ import annotations`), so no annotation is evaluated when it runs.
+- **A refusal's status, read as its guard reads it.** Nine refusal messages printed `e.code` on an exception caught as
+  an OSError or any Exception; the guard on the line above already read it as `getattr(e, "code", None)`, and the
+  message now does too. Only an HTTPError carries a code, and only a 403 or 407 reaches the message.
+- **Guards Pyright cannot follow, written out.** A well id that is None is not looked up (BRACS); a county the boundary
+  layer holds is measured through its own shape (orphan wells, TexNet); the SRA shapefiles' shapes and records are held
+  present; the surface casing rows' depths are read through `_depth()`, on the rows already kept for having one; a
+  stream's member record and a header's columns are held present where the code above has set them; and shapely's
+  point and segment arrays reach `STRtree` as the arrays they are.
+- **Two error messages that could fail before saying what was wrong.** The pumpage and water use builders named the
+  years an export held by sorting them, and a row with no year would have raised a TypeError over the message; they sort
+  by text now, which orders four-digit years the same.
+- **Checked.** Each changed file's syntax tree with its annotations removed: 3 of the 30 have no runtime change at all,
+  and `build_rrc_api_locations.py` needed no change, `keep`'s overloads clearing its 2 errors. Each
+  statement that does differ was run old against new on the same inputs (a missing key, None, blank and bad text,
+  coordinates off the state, 4,000 random wells' casing rows, 86 TexNet wells against the county layer, a zip stream
+  with a short row): all agree. The SRA store, built offline from the held shapefiles both ways, is byte for byte the
+  same and equal to the store on disk. Pyright 1.1.408 gives 0 errors on the 31 files; the list holds 158 files, 1,142
+  errors among them.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

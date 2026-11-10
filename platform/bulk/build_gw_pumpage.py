@@ -164,7 +164,7 @@ def fetch(years=None, limit=None, pause=PAUSE_S) -> dict:
             time.sleep(pause)
             continue
         if {r["ReportingYear"] for r in rows} != {str(y)}:
-            raise RuntimeError(f"{y}: export holds years {sorted({r.get('ReportingYear') for r in rows})[:3]}")
+            raise RuntimeError(f"{y}: export holds years {sorted({r.get('ReportingYear') for r in rows}, key=str)[:3]}")
         os.makedirs(RAW, exist_ok=True)
         with open(os.path.join(RAW, f"{y}.csv"), "wb") as fh:
             fh.write(b)

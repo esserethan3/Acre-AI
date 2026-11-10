@@ -73,7 +73,7 @@ def _get(url: str, timeout: int = 180, tries: int = 3) -> bytes:
                 return resp.read()
         except OSError as e:                     # TWDB answered HTTP 500 for Conroe once on 2026-10-30, and the next try read it
             if getattr(e, "code", None) in (403, 407):               # a refusal is never retried (round 6's network rule)
-                raise RuntimeError(f"{url}: refused ({e.code}), not retried") from e
+                raise RuntimeError(f"{url}: refused ({getattr(e, 'code', None)}), not retried") from e
             last = e
             time.sleep(5 * (i + 1))
     raise OSError(f"{url}: {last}")
@@ -127,7 +127,7 @@ def fetch_series(slug: str, raw_dir: str = RAW_DIR, do_download: bool = True, re
     return path if os.path.exists(path) else None
 
 
-def _num(s: str) -> float | None:
+def _num(s: str | None) -> float | None:
     s = (s or "").strip()
     if not s:
         return None

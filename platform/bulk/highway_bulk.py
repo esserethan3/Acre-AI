@@ -149,7 +149,7 @@ class Index:
                 from shapely import STRtree
                 coords = np.stack([np.stack([self.ax, self.ay], axis=1),
                                    np.stack([self.bx, self.by], axis=1)], axis=1)
-                self._tree = STRtree(shapely.linestrings(coords))
+                self._tree = STRtree(np.asarray(shapely.linestrings(coords)))   # an array of segments, as built
             except ImportError:
                 self._tree = None
 
@@ -166,7 +166,7 @@ class Index:
             pts = shapely.points(px_all, py_all)
             idx, dist = self._tree.query_nearest(pts, max_distance=FAR_M, return_distance=True,
                                                  all_matches=False)
-            out = [None] * len(lons)
+            out: list = [None] * len(lons)
             for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
                 hs, hw = self.meta[b]
                 out[a] = (float(d), hs, hw)

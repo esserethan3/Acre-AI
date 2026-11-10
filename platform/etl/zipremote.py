@@ -144,6 +144,7 @@ def pull(url: str, pattern: str, dest: str) -> tuple[str, dict]:
                 m = piece[1]; break
             fh.write(piece); got += len(piece); lines += piece.count(b"\n")
     os.replace(dest + ".part", dest)
+    assert m is not None                          # stream() ends with its member's record
     return m["name"], {"compressed_bytes": m["csize"], "bytes": got, "lines": lines, "seconds": round(time.time() - t, 1)}
 
 
@@ -152,7 +153,7 @@ def pull_columns(url: str, pattern: str, dest: str, delim: str, columns: list, e
     `dest` — the whole file, which may carry names and addresses this never
     keeps, is not written anywhere. `delim` is a character or "csv" for a
     quoted comma file. The .meta.json beside dest says what was kept."""
-    t = time.time(); buf = b""; hdr = None; ix = None; rows = bad = streamed = 0; m = None
+    t = time.time(); buf = b""; hdr = None; ix: list = []; rows = bad = streamed = 0; m = None
     os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
 
     def split(s: str) -> list:

@@ -113,7 +113,7 @@ class Points:
             try:
                 import shapely
                 from shapely import STRtree
-                self._tree = STRtree(shapely.points(self.xs, self.ys))
+                self._tree = STRtree(np.asarray(shapely.points(self.xs, self.ys)))   # an array of points, as built
             except ImportError:
                 self._tree = None
 
@@ -134,7 +134,7 @@ class Points:
                 pi, _ = self._tree.query(pts, predicate="dwithin", distance=count_within)
                 if len(pi):
                     cnt = np.bincount(pi, minlength=len(lons))
-            out = [(None, None, int(c)) for c in cnt]
+            out: list = [(None, None, int(c)) for c in cnt]
             for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
                 out[a] = (float(d), self.meta[b], int(cnt[a]))
             return out

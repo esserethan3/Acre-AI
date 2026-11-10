@@ -2697,7 +2697,7 @@
    "version":"produced-water-chem-1"
   },
   {
-   "age_days":7,
+   "age_days":0,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the page printed Modified 2026-10-21 when read on 2026-10-29",
@@ -2710,8 +2710,8 @@
    "present":true,
    "published":"",
    "recheck_days":30,
-   "refreshed":"2026-11-03",
-   "retrieved":"2026-11-03",
+   "refreshed":"2026-11-10",
+   "retrieved":"2026-11-10",
    "source":"TCEQ Pending TPDES Applications page, with each confirmed application's notice packages",
    "source_cadence":"the page changes as applications are filed and move through notice; it carries its own modified date",
    "status":"FRESH",

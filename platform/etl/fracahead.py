@@ -178,6 +178,9 @@ def _mgal(gal: float) -> str:
 def _ring(r: float, g: dict) -> str:
     if not g["permitted"]:
         return f"within {r:g} mi, none permitted"
+    if g["permitted"] == 1:          # a lone permit is the one permitted, never "1 of the 1" or "every one of the 1"
+        return (f"within {r:g} mi, the one permitted"
+                + (" reached" if not g["ahead"] else ", spudded" if g["spudded"] else ", not spudded"))
     if not g["ahead"]:
         return f"within {r:g} mi, every one of the {g['permitted']:,} permitted reached"
     sp = f", {g['spudded']:,} of them spudded" if g["spudded"] else ", none of them spudded"

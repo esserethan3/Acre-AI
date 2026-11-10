@@ -289,7 +289,8 @@ def clause(lat, lon) -> str | None:
     parts = [head]
     if common:
         parts.append("formations their filings top most often: " + ", ".join(
-            f"{nm} (median {_n(st.median(v.values()))} ft, {len(v)} wells)" for nm, v in common))
+            f"{nm} (median {_n(st.median(v.values()))} ft, {len(v)} well{'' if len(v) == 1 else 's'})"
+            for nm, v in common))
     if hz and any(pcs.get(k) for k in ("parent", "child", "co-developed", "standalone")):
         unc = len(hz) - sum(pcs.get(k, 0) for k in ("parent", "child", "co-developed", "standalone"))
         parts.append("the horizontals: " + ", ".join(f"{pcs[k]} {k}" for k in ("parent", "child", "co-developed", "standalone")

@@ -34644,7 +34644,7 @@ check("within 5 mi, 2 of the 4 permitted, 1 of them spudded; within 10 mi, 3 of 
       f"  the line: the wells not reached in each ring, how many spudded, and what they would take at the play's median "
       f"job, in acre-feet rounded as an estimate: {_fwc}")
 _fwo = _fwa.clause(33.0, -97.0) or ""
-check("within 5 mi, 1 of the 1 permitted, none of them spudded" in _fwo
+check("within 5 mi, the one permitted, not spudded" in _fwo
       and "the parcel lies outside the plays the design read names, so no median job is said and no water estimated" in _fwo
       and "acre-feet" not in _fwo and _fwa.clause(29.0, -95.0) is None and _fwa.clause(None, None) is None
       and _fwa._ring(5.0, {"permitted": 3, "fracked": 2, "completed": 1, "ahead": 0, "spudded": 0})
@@ -35133,6 +35133,53 @@ if os.path.exists(_sbu.PATH):
           and "8" not in (_sbm.get("type_codes") or {}),
           f"  the store on disk holds its storage and brine mining wells as its meta counts them ({_sbby}), and its own "
           f"type codes still leave 8 unnamed: the reading is this line's")
+
+
+# ---------------------------------------------------------------- the line linter (2026-11-10)
+print("\nthe line linter: the defects' patterns, the golden rows through them, and the two plurals it found")
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import gzip as _llgz                                                       # noqa: E402
+import tempfile as _lltf                                                   # noqa: E402
+import line_lint as _ll                                                    # noqa: E402
+import fracfocus as _llff                                                  # noqa: E402
+import sitelines as _llsl                                                  # noqa: E402
+
+check(_ll.self_test(),
+      "  each pattern catches the defect it names (a placeholder API number, None, an empty value, an unfilled format, "
+      "one with a plural, 1 of the 1, a doubled word, a doubled space) and passes clean text")
+_llg = _ll.lint_golden(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"))
+check(_llg == [], f"  no golden row, as the fixture keeps it, matches a defect's pattern: {_llg[:3]}")
+if "_ffdoc" in globals():                   # the FracFocus block's jobs, so this part runs in the whole suite
+    # The frac row's water sources where the one job on the 4.0 form states them: the FracFocus block's own jobs, D7 alone
+    # (API 42-389-12348, 7 mi north, its sources 60% produced water and 40% groundwater over 1,000 TDS).
+    _lld = _lltf.mkdtemp()
+    _llone = dict(_ffdoc)
+    _llone["jobs"] = [_j for _j in _ffdoc["jobs"] if _j[0] == "4238912348"]
+    with _llgz.open(os.path.join(_lld, "ff_one.json.gz"), "wt", encoding="utf-8") as fh:
+        json.dump(_llone, fh)
+    _llsave = _llff.PATH
+    _llff.PATH = os.path.join(_lld, "ff_one.json.gz")
+    _llff.reload()
+    _llf = _llsl.LINES["frac_activity"]({"location.lat": 31.82, "location.lon": -103.93, "parcel.county": "Reeves"}) or ""
+    _llff.PATH = _llsave
+    _llff.reload()
+    check(len(_llone["jobs"]) == 1
+          and "where the water came from, as the one job within 10 mi filed on FracFocus's 4.0 form states it, by volume: "
+              "produced water 60%, groundwater over 1,000 TDS 40%" in _llf and "1 of the 1" not in _llf,
+          f"  where one job filed on the 4.0 form states its sources, the row says the one job, not 1 of the 1: {_llf[:160]}")
+else:
+    print("  (the frac row's one-job case reads the FracFocus block's jobs; it runs in the whole suite)")
+# The frac water ahead row's rings: a lone permit is the one permitted, never "1 of the 1" or "every one of the 1".
+import fracahead as _llfa                                                  # noqa: E402
+_llr = [_llfa._ring(5.0, {"permitted": 1, "ahead": 1, "spudded": 0}),
+        _llfa._ring(5.0, {"permitted": 1, "ahead": 1, "spudded": 1}),
+        _llfa._ring(5.0, {"permitted": 1, "ahead": 0, "spudded": 0}),
+        _llfa._ring(10.0, {"permitted": 7, "ahead": 6, "spudded": 3})]
+check(_llr == ["within 5 mi, the one permitted, not spudded", "within 5 mi, the one permitted, spudded",
+               "within 5 mi, the one permitted reached", "within 10 mi, 6 of the 7 permitted, 3 of them spudded"]
+      and not any(_ll.lint(x) for x in _llr),
+      f"  the frac water ahead row: a lone permit in a ring is the one permitted, spudded or not or reached; more read "
+      f"as before: {_llr}")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

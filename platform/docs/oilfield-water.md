@@ -5922,6 +5922,24 @@ lines count them), and gives the nearest active well's kind, permitted pressure 
   store holds for some reservoir gas storage wells; nearness is not a finding about subsidence, a sinkhole or the
   parcel's groundwater. Operator, lease and field are not read, as for the store's other lines.
 
+## The line linter: wording only other places show (2026-11-10)
+
+The golden parcels are eight places read by hand, and a row's wording is only ever seen there; a plural or a
+placeholder that only some other place produces stays unseen. `platform/qa/line_lint.py` renders every row of the
+oilfield lens, and the oil rows beside it, at random points in the oil counties (seeded, so a run repeats) and lists
+each piece of text that matches a defect's pattern: a placeholder API number, None or nan, an empty value, an unfilled
+format, a count of one with a plural noun, "1 of the 1", a doubled word or space; and every row that raises.
+
+- At 120 points (seed 7) the 31 rows spoke 2,593 times. Before this change the oil wells row gave a formation topped
+  by one well as "1 wells" 35 times; the frac row said "as 1 of the 1 jobs" 4 times where the one job on FracFocus's
+  4.0 form states its water sources; and the frac water ahead row said "1 of the 1 permitted" 3 times where one
+  horizontal permit lies in a ring, which now reads "the one permitted" (the suite's own pin on that case moved with
+  it). The placeholder API number had been found the same day, in the storage line's work (above). After it, no row
+  matches a pattern and none raises. - The ETL suite runs the patterns' own test, the golden rows as the fixture keeps
+  them through every pattern (none matches), the frac row's one-job case on the FracFocus block's own jobs, and the
+  frac water ahead row's rings with one permit. - What it is not: a pattern catches the defects it names, not every
+  awkward sentence, and a row it passes is not thereby read; the golden parcels stay the rows read by hand.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

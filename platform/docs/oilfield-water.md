@@ -3903,6 +3903,12 @@ record cites by hash is on `main`.
   commit, `690131a6`, at 15:53 UTC, and the session's branch restarted from it. The push that merged it ran the full
   job on `main`, run 3351 (id 42848965721), which passed every suite and the type check over every module (15:53 to
   16:12 UTC), its ETL suite in 8 minutes (15:55 to 16:02 UTC).
+- *2026-11-10, #103:* #101's CI record, the storage and brine mining line, and the line linter with the three wordings
+  it found, three commits, `b431081c` to `ec9e9be5`. `checks.sh` passed in full on `ec9e9be5`, 23 minutes, runner
+  parity running the texnet probe. Its smoke job, tests run 3352 (id 42857872371), passed every step from 16:46 to
+  16:51 UTC. #103 merged with a merge commit, `f51b2a36`, at 16:53 UTC, and the session's branch restarted from it.
+  The push that merged it ran the full job on `main`, run 3353 (id 42859090502), which passed every suite and the type
+  check over every module (16:53 to 17:13 UTC), its ETL suite in 8 minutes (16:55 to 17:03 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

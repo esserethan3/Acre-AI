@@ -106,6 +106,10 @@ PARTS = (
         ("enhanced_recovery", "within 5 and 10 mi of the centroid, the store's twelve H-10 months",
          ("data/water/uic_wells.json.gz",),
          "no well permitted for secondary or tertiary recovery within 10 mi"),
+        ("carbon_storage", "within 50 mi of the centroid, and the county and the counties that touch it",
+         ("data/water/class_vi.json",),
+         "no Class VI storage project on RRC's notices within 50 mi, and no application on its tracker in the "
+         "county or a county that touches it but a withdrawn one"),
         ("commercial_waste_sites", "the nearest site on RRC's map of commercial waste disposal sites, however far, and "
          "within 5 and 10 mi of the centroid, by RRC's permit type",
          ("data/water/rrc_waste_sites.json",),

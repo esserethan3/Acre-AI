@@ -85,6 +85,8 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          "frac_activity", "daily_injection",
                          # and the wells permitted to inject for secondary or tertiary recovery, with their H-10 reports
                          "enhanced_recovery",
+                         # and the Class VI carbon storage projects RRC has noticed near it, and its county's applications
+                         "carbon_storage",
                          # and the drilling permits RRC issued near the parcel, with the wells spudded under them
                          "drilling_permits",
                          # and the frac water the horizontal wells permitted near it would take, at the play's median job

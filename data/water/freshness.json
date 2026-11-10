@@ -4,16 +4,16 @@
   "by_status":{
    "DERIVED":7,
    "DUE":4,
-   "FRESH":153,
+   "FRESH":154,
    "MISSING":1,
    "ONE_OFF":14,
    "UNDECLARED":14
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":216,
+  "files_the_declarations_name":217,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":193,
+  "stores":194,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -545,6 +545,29 @@
    "store":"bracs_geology.json",
    "superseded_by":"",
    "version":"bracs-geology-1"
+  },
+  {
+   "age_days":0,
+   "also_files":[],
+   "basis":"observed",
+   "basis_note":"RRC's CO2 storage page, read 2026-11-10, links four tracker PDFs of those dates and names the last 'Class VI Application List'; nothing on the page or the notices page states a schedule",
+   "builder":"python3 platform/bulk/build_class_vi.py",
+   "bytes":12413,
+   "derived":false,
+   "failures":{},
+   "note":"Read by the carbon storage line: each application on the tracker by column, and each noticed project's injection wells, CO2 planned and area of review from its English fact sheet. A row that does not read as one application, a noticed project not on the tracker, or a sheet with no well position writes nothing.",
+   "one_off":false,
+   "present":true,
+   "published":"2026-11-05",
+   "recheck_days":30,
+   "refreshed":"2026-11-10",
+   "retrieved":"2026-11-10",
+   "source":"Railroad Commission of Texas: the Class VI Application Tracker, and the Notices for CO2 Geologic Storage with each noticed project's fact sheet",
+   "source_cadence":"as RRC updates it: the trackers its CO2 storage page links are dated 2026-03-11, 2026-05-12, 2026-10-16 and 2026-11-05, and a project is noticed when its draft permit is ready",
+   "status":"FRESH",
+   "store":"class_vi.json",
+   "superseded_by":"",
+   "version":"class-vi-1"
   },
   {
    "age_days":8,

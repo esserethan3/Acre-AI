@@ -3879,6 +3879,15 @@ record cites by hash is on `main`.
   the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3345 (id
   42822754420), which passed every suite and the type check over every module (13:14 to 13:33 UTC), its ETL suite in 8
   minutes (13:16 to 13:24 UTC).
+- *2026-11-10, #100:* #98's CI record and the enhanced recovery injection line (the wells the Railroad Commission's
+  UIC records permit to inject for secondary or tertiary recovery near the parcel, and the liquid they reported on
+  Form H-10 beside the disposal wells') in the oilfield lens's disposal part, the golden rows, the lead export, the
+  portal, the statewide map's popup and the tract page's lens card: two commits, `2a036ba9` to `b5512441`. `checks.sh`
+  passed in full on `b5512441`, 24 minutes. Its smoke job, tests run 3346 (id 42828817063), passed every step from
+  13:54 to 13:59 UTC, the enhanced recovery block among them. #100 merged with a merge commit, `88d8970f`, at 13:59
+  UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3347 (id
+  42829627449), which passed every suite and the type check over every module (13:59 to 14:19 UTC), its ETL suite in 8
+  minutes (14:01 to 14:09 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5815,6 +5824,51 @@ wells' barrels over the same months and rings beside them, and the nearest activ
   `fracfocus_check.py` does beside its import (`-> Any`). The statements that do differ are the nesting, the two
   asserts, the pyshp filter, the three refusal messages, the import and the network rule. Pyright 1.1.408 on CI's
   packages gives 0 errors on the 30 files; the list holds 127 files, 988 errors among them.
+
+## Carbon storage near a parcel: the Railroad Commission's Class VI applications and notices (2026-11-10)
+
+A Class VI well stores carbon dioxide in a deep saline formation below every underground source of drinking water, and
+the Railroad Commission has held the program in Texas since 2025-12-15 (16 TAC chapter 5, subchapter B; EPA's
+applications here passed to it). A storage project fills the pore space of a formation that can reach under
+neighbouring land, and its area of review reaches miles from its wells; in the Permian Basin the approved project
+injects into the Lower San Andres, the formation the shallow disposal wells use. A new store, `class_vi.json`
+(`build_class_vi.py`, read 2026-11-10), reads RRC's Class VI Application Tracker by column, the PDF its CO2 storage
+page names "Class VI Application List" (last updated 2026-11-05), and each project its notices page lists, with the
+English fact sheet's injection wells, the CO2 planned and the area of review. The `carbon_storage` line (`classvi.py`)
+says the nearest injection well of a noticed or approved project within 50 mi, with its standing, wells, formation,
+interval, tonnage and area of review, the others within the reach, and the applications in the county and the counties
+that touch it, which no notice places yet.
+
+| permit | counties | formation | interval, ft TVD | wells (placed by the sheet) | CO2 planned | area of review | standing |
+|---|---|---|---|---:|---|---:|---|
+| 57099 | Upton | Devonian | 12,200–13,849 | 1 (1) | 11.9 MMT over 12 years | 5 sq mi | draft permit noticed; tracker: drafting response to comments |
+| 57803 | Jefferson | Fleming, Upper Frio | 3,340–8,455 | 3 (3) | 53 MMT over 13 years | 10.2 sq mi | draft permit noticed; tracker: hearing |
+| 57900 | Chambers, Liberty | Frio, Hackberry | 7,346–8,286 | 6 (6) | 157.2 MMT over 20 years | 22 sq mi | draft permit noticed; tracker: public comment period closed |
+| 58339 | Jefferson (offshore) | Lower Miocene 1 & 2 | 5,850–9,150 | 6 (5) | 121.5 MMT over 20 years | 22 sq mi | draft permit noticed; tracker: public comment period |
+| 58608 | Jefferson, Liberty | Frio, Fleming | 4,188–7,687 | 3 (3) | 25.3 MMT over 11 years | 10 sq mi | draft permit noticed; tracker: public comment period |
+| 59502 | Ector | Lower San Andres | 4,402–5,177 | 3 (3) | 9.11 MMT over 12 years | 4.8 sq mi | approved 2026-08-20 (amends 55294, approved 2025-10-16) |
+
+- The tracker lists 20 applications in 15 counties: 4 on hold by operator, 4 under review, 3 pending operator
+  response, 2 approved, 2 public comment period, 2 withdrawn, 1 drafting response to comments, 1 hearing, 1 public
+  comment period closed. 6 projects are at the notice of a draft permit or approved, with 21 injection wells placed by
+  their sheets; the other 14 have no position until RRC notices them, and the line says them by county.
+- Read by hand against the documents as printed: the tracker's 20 rows (a wrapped county or status goes to the row
+  whose tracking number it flanks), and each sheet's well table, tonnage, injection years and area of review. Permit
+  58339's tracker row counts 6 wells and its sheet places 5.
+- At the golden parcels the line speaks at 4: Gardendale, 26.6 mi from Ector County's approved project; Reagan, 33.9
+  mi from Upton County's noticed project; Stanton, 37.3 mi from Upton County's noticed project, with Gaines County's
+  application beside it; and Sandy Land, from Gaines County's application alone. It is silent at the other 4 (Orla,
+  Fort Stockton, Tilden, the Hill Country control), where no noticed well lies within 50 mi and no live application
+  names the county or a neighbouring one (Orla's neighbour, Loving County, holds a withdrawn one).
+- Checked apart (`indep_cvi.py`, nothing of `classvi.py`, `build_class_vi.py`, `countyplace.py` or `pointgrid.py`
+  imported): the store read as JSON, distances on the GRS80 ellipsoid by pyproj, the counties that touch each from the
+  boundary file by shapely; every parcel's projects within 50 mi, county and neighbouring applications agree with the
+  reader at all 8 golden parcels.
+- Not kept: the operator's, the project's and the wells' names (some well names are a surface owner's or a lease's),
+  the ranch, survey, abstract, block and section a sheet names, and the docket number.
+- What it is not: an application is not a permit and a permit is not injection. The tonnage is the operator's plan,
+  and an area of review is the operator's modelled reach for finding and fixing old wells, re-evaluated every five
+  years: not a plume boundary, an easement, a pore-space right or a finding about any tract in it.
 
 ## Still to do
 

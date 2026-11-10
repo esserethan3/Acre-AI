@@ -3803,6 +3803,21 @@ record cites by hash is on `main`.
   merge commit, `e5d327f4`, at 23:14 UTC, and the session's branch restarted from it. The push that merged it ran the
   full job on `main`, run 3331 (id 42718797831), which passed every suite and Pyright (23:14 to 23:32 UTC), its ETL suite
   in 7 minutes (23:16 to 23:23 UTC).
+- *2026-11-10, #93:* the weekly gwdb refresh rebuilds the salinity trends after the GWDB tables they read; the runner's
+  checkout holds `data/oil` and `data/facilities`, and refresh jobs take their freshness rows by path; #92's record: two
+  commits, `56ef09eb` and `97f8e44d`. `checks.sh` ran four times before the push, and nothing was pushed from the first
+  three:
+  - on `56ef09eb`, it stopped in runner parity: the sdr job failed its own freshness check on stores its runner does not
+    check out, which the second commit fixes;
+  - on that fix's first form, `ab0cc0a4`, it stopped in the ETL suite on the fix's own new test, which read the YAML
+    module under a name a later block rebinds; the commit was amended;
+  - on `97f8e44d`, a container restart cut it short part-way through runner parity.
+  The fourth passed in full in 114 minutes. Runner parity reached all 19 sources: the six that had passed on the same
+  files before the restart kept their passes, and the rest passed. Pyright 1.1.408 gave 0 errors on the changed files.
+  Its smoke job, tests run 3332 (id 42752648245), passed every step from 03:56 to 04:00 UTC, the golden check and
+  Pyright among them. #93 merged with a merge commit, `838f2f1a`, at 04:01 UTC, and the session's branch restarted
+  from it. The push that merged it ran the full job on `main`, run 3333 (id 42753150060), which passed every suite and
+  Pyright (04:01 to 04:17 UTC), its ETL suite in 6 minutes (04:03 to 04:09 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

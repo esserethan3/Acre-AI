@@ -3849,6 +3849,15 @@ record cites by hash is on `main`.
   branch restarted from it. The push that merged it ran the full job on `main`, run 3339 (id 42800763371), which
   passed every suite and the type check over every module (10:37 to 10:55 UTC), its ETL suite in 7 minutes (10:39 to
   10:46 UTC).
+- *2026-11-10, #97:* #95's CI record, the test day's oil in barrels (the oil wells store had read the W-10 and G-10
+  tenths of a barrel as barrels, so a test day said ten times its oil), the formation each horizontal landed in (in
+  the design read and the `offset_design` and `oil_wells` lines), and the freshness page and manifest brought up to
+  the two stores rebuilt: four commits, `9732d256` to `9d149fe7`. `checks.sh` passed in full on `9d149fe7`, 21
+  minutes; its first run, on `e66d1ccc`, stopped after 9 minutes at the freshness page, a day behind the design read
+  rebuilt that morning. Its smoke job, tests run 3340 (id 42807333536), passed every step from 11:25 to 11:30 UTC, the
+  landing block among them. #97 merged with a merge commit, `79fecbc5`, at 11:31 UTC, and the session's branch
+  restarted from it. The push that merged it ran the full job on `main`, run 3341 (id 42808149573), which passed every
+  suite and the type check over every module (11:31 to 11:54 UTC), its ETL suite in 8 minutes (11:33 to 11:41 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

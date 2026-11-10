@@ -64,7 +64,7 @@ def links_for(kind: str, ident) -> list[dict]:
     return [rows[i] for i in idx if i < len(rows)]
 
 
-def _other(row: dict, kind: str, ident: str) -> dict:
+def _other(row: dict, kind: str, ident: str | None) -> dict:
     return row["b"] if row["a"]["type"] == kind and row["a"]["id"] == ident else row["a"]
 
 

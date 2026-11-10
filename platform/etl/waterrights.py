@@ -59,4 +59,4 @@ def describe(right_id) -> dict:
 
 
 def type_words(types) -> str:
-    return " and ".join(TYPE_NAMES.get(t, t.lower()) for t in (types or [])) or "water right"
+    return " and ".join(str(TYPE_NAMES.get(t, t.lower())) for t in (types or [])) or "water right"

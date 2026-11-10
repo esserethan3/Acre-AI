@@ -100,7 +100,7 @@ def _dist(m: float) -> str:
     return f"{m:,.0f} m" if m < 1000 else f"{m / MILE_M:,.1f} mi"
 
 
-def _month(ym: str) -> str:
+def _month(ym) -> str:
     try:
         return _dt.date(int(ym[:4]), int(ym[5:7]), 1).strftime("%B %Y")
     except (TypeError, ValueError):
@@ -222,7 +222,7 @@ def _years(dates) -> str:
     return "" if not ys else (f"measured {ys[0]}" if ys[0] == ys[-1] else f"measured {ys[0]}–{ys[-1]}")
 
 
-def tests_text(t: dict) -> str:
+def tests_text(t: dict | None) -> str:
     """'3 have filed a bottom-hole pressure test, the latest of each at ... ; 1 has filed a step-rate test, ...' or ''."""
     if not t or not (t["bhp_wells"] or t["srt_wells"]):
         return ""

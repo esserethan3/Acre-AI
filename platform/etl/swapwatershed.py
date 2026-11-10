@@ -55,8 +55,11 @@ def watersheds_at(lat, lon) -> list[dict] | None:
     names = meta().get("reservoir_names") or {}
     by: dict[int, dict] = {}
     for h in hits:
+        v = h.get("WSHD_ID")
+        if v is None:
+            continue
         try:
-            wid = int(h.get("WSHD_ID"))
+            wid = int(v)
         except (TypeError, ValueError):
             continue
         e = by.setdefault(wid, {"wshd_id": wid, "reservoirs": list(names.get(str(wid)) or []), "primary_influence": False})

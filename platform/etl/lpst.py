@@ -108,7 +108,7 @@ def _how(r: dict) -> str:
     src = r.get("placed_from")
     if src == "lpst_map":
         code = r.get("method")
-        s = "placed on TCEQ's map " + (HOW.get(code) or (f"by the method TCEQ codes {code}" if code
+        s = "placed on TCEQ's map " + (HOW.get(code or "") or (f"by the method TCEQ codes {code}" if code
                                                          else "by a method TCEQ does not give"))
         if r.get("shared_by"):
             s += (f", a point it gives {r['shared_by']} regulated entities, which may mark a town or street rather "

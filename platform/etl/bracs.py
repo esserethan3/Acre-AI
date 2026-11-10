@@ -52,6 +52,8 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> list[dict] | None:
     except (TypeError, ValueError):
         return None
     d, g = _load()
+    if g is None:                               # no store; available() said so already
+        return None
     pts = d.get("wells") or []
     return [{"well": pts[i], "m": round(m, 1)} for i, m in within(pts, g, la, lo, radius_m)]
 

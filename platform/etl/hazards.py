@@ -260,7 +260,7 @@ def nri_hazards(row: dict, floor: int = 4) -> list[tuple[str, str, float | None]
     out = []
     for code, name in names.items():
         rt = row.get(f"{code}_RISKR")
-        if RANK.get(rt, 0) >= floor:
+        if RANK.get(rt or "", 0) >= floor:
             out.append((name, rt, row.get(f"{code}_EALT")))
     out.sort(key=lambda h: (-RANK.get(h[1], 0), -(h[2] or 0)))
     return out

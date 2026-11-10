@@ -3888,6 +3888,15 @@ record cites by hash is on `main`.
   UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3347 (id
   42829627449), which passed every suite and the type check over every module (13:59 to 14:19 UTC), its ETL suite in 8
   minutes (14:01 to 14:09 UTC).
+- *2026-11-10, #101:* #99's CI record, the tests rows' store hashes in the golden parcels as #98 rebuilt the store,
+  and the oil and water builders and the QA readers under the type check, with the Water Quality Portal's two builders
+  under the network rule: three commits, `66ef5e1f` to `20e7a428`. `checks.sh` passed in full on `20e7a428`, 21
+  minutes; its first run, on the same commit, stopped after 21 minutes at the land records suite, whose OCR checks ran
+  out of time while a scratch run loaded the machine (the suite passes in 3 seconds alone). Its smoke job, tests run
+  3348 (id 42838316448), passed every step from 14:51 to 14:57 UTC, the network-rule block among them. #101 merged
+  with a merge commit, `1e544edb`, at 14:58 UTC, and the session's branch restarted from it. The push that merged it
+  ran the full job on `main`, run 3349 (id 42839526321), which passed every suite and the type check over every module
+  (14:58 to 15:18 UTC), its ETL suite in 6 minutes (15:00 to 15:06 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

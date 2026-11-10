@@ -34644,7 +34644,7 @@ check("within 5 mi, 2 of the 4 permitted, 1 of them spudded; within 10 mi, 3 of 
       f"  the line: the wells not reached in each ring, how many spudded, and what they would take at the play's median "
       f"job, in acre-feet rounded as an estimate: {_fwc}")
 _fwo = _fwa.clause(33.0, -97.0) or ""
-check("within 5 mi, 1 of the 1 permitted, none of them spudded" in _fwo
+check("within 5 mi, the one permitted, not spudded" in _fwo
       and "the parcel lies outside the plays the design read names, so no median job is said and no water estimated" in _fwo
       and "acre-feet" not in _fwo and _fwa.clause(29.0, -95.0) is None and _fwa.clause(None, None) is None
       and _fwa._ring(5.0, {"permitted": 3, "fracked": 2, "completed": 1, "ahead": 0, "spudded": 0})
@@ -35043,6 +35043,143 @@ check(_cvsl.LINES["carbon_storage"]({"location.lat": 31.9, "location.lon": -102.
       "  the site line is the reader's clause, with the county from parcel.county")
 _cvr.PATH = _cvsave
 _cvr.reload()
+
+
+# ---------------------------------------------------------------- storage and brine mining wells near a parcel (2026-11-10)
+print("\nstorage and brine mining wells: RRC's UIC types 5 to 8 near the parcel, by kind and active permit")
+import gzip as _sbgz                                                       # noqa: E402
+import tempfile as _sbtf                                                   # noqa: E402
+import uic as _sbu                                                         # noqa: E402
+import storagewells as _sbw                                                # noqa: E402
+import sitelines as _sbsl                                                  # noqa: E402
+
+_sbd = _sbtf.mkdtemp()
+_SBMI = 0.0145                     # degrees of latitude a mile near 31.8 N
+
+
+def _sbr(no, typ, mi, active=1, plugged=None, top=2000, bottom=2600, psi=600, api=None):
+    lat = None if mi is None else 31.8 + mi * _SBMI
+    return [f"{no:09d}", api or f"389{no:05d}", typ, active, None, "2010-01-01", plugged, None, 0, psi, top, bottom,
+            lat, None if mi is None else -103.5, None, 0, None, None, None]
+
+
+_sbrows = [
+    _sbr(1, 8, 0.8, top=1650, bottom=2200, psi=500),                         # the nearest active: a brine mining well
+    _sbr(2, 8, 0.3, plugged="2023-07-13"),                                    # nearer, but plugged: not the nearest active
+    _sbr(3, 8, 2.0, active=0),                                                # its permit not active
+    _sbr(4, 5, 3.0, top=2800, bottom=4200, psi=1500),                        # liquid storage in a salt formation
+    _sbr(5, 5, 4.0, top=2900, bottom=4300, psi=1500),
+    _sbr(6, 6, 0.9, top=5200, bottom=5600, psi=2400),                        # gas storage in a reservoir, within a mile
+    _sbr(7, 7, 4.5, top=3100, bottom=4800, psi=2000),                        # gas storage in a salt formation
+    _sbr(8, 7, 6.0),                                                          # beyond 5 mi
+    _sbr(9, 1, 1.0),                                                          # a disposal well: not this line's
+    _sbr(10, 3, 0.2),                                                         # a recovery well: not this line's
+    _sbr(11, 8, None)]                                                        # not located: never placed
+with _sbgz.open(os.path.join(_sbd, "uic.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-02", "h10_window": {"first": "2024-08", "last": "2025-07"}},
+               "wells": _sbrows}, fh)
+_sbsave = _sbu.PATH
+_sbu.PATH = os.path.join(_sbd, "uic.json.gz")
+_sbu.reload()
+_sbs = _sbw.near(31.8, -103.5) or {}
+_sb1, _sb5 = (_sbs.get("rings") or {}).get(1), (_sbs.get("rings") or {}).get(5)
+check(_sb1 == {8: {"n": 2, "active": 1}, 6: {"n": 1, "active": 1}}
+      and _sb5 == {8: {"n": 3, "active": 1}, 5: {"n": 2, "active": 2}, 6: {"n": 1, "active": 1}, 7: {"n": 1, "active": 1}}
+      and _sbs["nearest"][0]["uic"] == "000000001",
+      f"  within 1 and 5 mi: each kind counted, active only with an active permit and no plugging report, a well beyond "
+      f"5 mi, a disposal or recovery well and an unplaced one left out; the nearest is the nearest active, not a nearer "
+      f"plugged one: {_sb1} {_sb5}")
+_sbc = _sbw.clause(31.8, -103.5) or ""
+check(_sbc.startswith("storage and brine mining wells: the Commission's UIC records hold 7 wells within 5 mi of the "
+                      "centroid permitted for underground storage or brine mining: 2 liquid hydrocarbon storage wells in a "
+                      "salt formation (Statewide Rule 95; each with an active permit), 1 gas storage well in a reservoir "
+                      "(Statewide Rule 96; its permit active), 1 gas storage well in a salt formation (Statewide Rule 97; "
+                      "its permit active) and 3 brine mining wells (Statewide Rule 81: fresh water injected to dissolve "
+                      "salt and the brine produced; 1 with an active permit); within 1 mi, 1 gas storage well in a "
+                      "reservoir and 2 brine mining wells; the nearest active is a brine mining well, UIC 000000001 (API "
+                      "42-389-00001) 0.8 mi away, permitted up to 500 psi into 1,650–2,200 ft (RRC-UIC well location, "
+                      "Texas Open Data Portal, read 2026-11-02; type 8 read as brine mining from RRC's own query list and "
+                      "well map)")
+      and _sbc.endswith("nearness is not a finding about subsidence, a sinkhole or the parcel's groundwater")
+      and "this line reads no injection report" in _sbc,
+      f"  the line: each kind by its rule and active permits, the mile ring, the nearest active well's permit, and what "
+      f"the store does not hold: {_sbc[:200]}")
+_sbrows2 = [_sbr(1, 8, 2.5, active=0, api="38900000"), _sbr(2, 8, 3.5, plugged="2019-01-02"), _sbr(3, 1, 1.0)]
+with _sbgz.open(_sbu.PATH, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-02"}, "wells": _sbrows2}, fh)
+_sbu.reload()
+_sbq = _sbw.clause(31.8, -103.5) or ""
+check(_sbq.startswith("storage and brine mining wells: the Commission's UIC records hold 2 brine mining wells (Statewide "
+                      "Rule 81: fresh water injected to dissolve salt and the brine produced; none with an active permit) "
+                      "within 5 mi of the centroid; none within 1 mi; the nearest is a brine mining well, UIC 000000001 "
+                      "(API not given) 2.5 mi away, its permit not active, permitted up to 600 psi into "
+                      "2,000–2,600 ft")
+      and _sbw.clause(32.5, -103.5) is None and _sbw.clause(None, None) is None,
+      f"  one kind alone is said once; none active, the nearest; a permit with RRC's county code and 00000 has no API "
+      f"number; with none within 5 mi, or no point, no line: {_sbq[:240]}")
+check(_sbu._api("38900000") == "not given" and _sbu._api("38900001") == "42-389-00001" and _sbu._api("") == "not given"
+      and _sbu._api("4238900001") == "4238900001",
+      "  uic.py's API helper: RRC's county code and 00000 is not an API number, so the disposal, recovery and storage "
+      "lines say it is not given; a real one is written 42-ccc-nnnnn, anything else as given")
+check(_sbsl.LINES["storage_brine"]({"location.lat": 31.8, "location.lon": -103.5}) == _sbq
+      and _sbsl.LINES["storage_brine"]({}) is None,
+      "  the site line is the module's clause, silent without a point")
+_sbu.PATH = _sbsave
+_sbu.reload()
+if os.path.exists(_sbu.PATH):
+    _sbm = _sbu.meta()
+    _sbby = {t: sum(1 for _w in _sbu._rows()[1] if _w["type"] == t) for t in _sbw.KINDS}
+    check(all((_sbm.get("by_type") or {}).get(str(t)) == n and n > 0 for t, n in _sbby.items())
+          and "8" not in (_sbm.get("type_codes") or {}),
+          f"  the store on disk holds its storage and brine mining wells as its meta counts them ({_sbby}), and its own "
+          f"type codes still leave 8 unnamed: the reading is this line's")
+
+
+# ---------------------------------------------------------------- the line linter (2026-11-10)
+print("\nthe line linter: the defects' patterns, the golden rows through them, and the two plurals it found")
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import gzip as _llgz                                                       # noqa: E402
+import tempfile as _lltf                                                   # noqa: E402
+import line_lint as _ll                                                    # noqa: E402
+import fracfocus as _llff                                                  # noqa: E402
+import sitelines as _llsl                                                  # noqa: E402
+
+check(_ll.self_test(),
+      "  each pattern catches the defect it names (a placeholder API number, None, an empty value, an unfilled format, "
+      "one with a plural, 1 of the 1, a doubled word, a doubled space) and passes clean text")
+_llg = _ll.lint_golden(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"))
+check(_llg == [], f"  no golden row, as the fixture keeps it, matches a defect's pattern: {_llg[:3]}")
+if "_ffdoc" in globals():                   # the FracFocus block's jobs, so this part runs in the whole suite
+    # The frac row's water sources where the one job on the 4.0 form states them: the FracFocus block's own jobs, D7 alone
+    # (API 42-389-12348, 7 mi north, its sources 60% produced water and 40% groundwater over 1,000 TDS).
+    _lld = _lltf.mkdtemp()
+    _llone = dict(_ffdoc)
+    _llone["jobs"] = [_j for _j in _ffdoc["jobs"] if _j[0] == "4238912348"]
+    with _llgz.open(os.path.join(_lld, "ff_one.json.gz"), "wt", encoding="utf-8") as fh:
+        json.dump(_llone, fh)
+    _llsave = _llff.PATH
+    _llff.PATH = os.path.join(_lld, "ff_one.json.gz")
+    _llff.reload()
+    _llf = _llsl.LINES["frac_activity"]({"location.lat": 31.82, "location.lon": -103.93, "parcel.county": "Reeves"}) or ""
+    _llff.PATH = _llsave
+    _llff.reload()
+    check(len(_llone["jobs"]) == 1
+          and "where the water came from, as the one job within 10 mi filed on FracFocus's 4.0 form states it, by volume: "
+              "produced water 60%, groundwater over 1,000 TDS 40%" in _llf and "1 of the 1" not in _llf,
+          f"  where one job filed on the 4.0 form states its sources, the row says the one job, not 1 of the 1: {_llf[:160]}")
+else:
+    print("  (the frac row's one-job case reads the FracFocus block's jobs; it runs in the whole suite)")
+# The frac water ahead row's rings: a lone permit is the one permitted, never "1 of the 1" or "every one of the 1".
+import fracahead as _llfa                                                  # noqa: E402
+_llr = [_llfa._ring(5.0, {"permitted": 1, "ahead": 1, "spudded": 0}),
+        _llfa._ring(5.0, {"permitted": 1, "ahead": 1, "spudded": 1}),
+        _llfa._ring(5.0, {"permitted": 1, "ahead": 0, "spudded": 0}),
+        _llfa._ring(10.0, {"permitted": 7, "ahead": 6, "spudded": 3})]
+check(_llr == ["within 5 mi, the one permitted, not spudded", "within 5 mi, the one permitted, spudded",
+               "within 5 mi, the one permitted reached", "within 10 mi, 6 of the 7 permitted, 3 of them spudded"]
+      and not any(_ll.lint(x) for x in _llr),
+      f"  the frac water ahead row: a lone permit in a ring is the one permitted, spudded or not or reached; more read "
+      f"as before: {_llr}")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

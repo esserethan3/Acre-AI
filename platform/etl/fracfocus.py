@@ -188,7 +188,9 @@ def clause(lat, lon, county=None) -> str | None:
     if s["sourced"]:
         parts = sorted(s["sources"].items(), key=lambda kv: (-kv[1], kv[0]))
         rest = 1 - sum(s["sources"].values())
-        bits.append(f"where the water came from, as {s['sourced']:,} of the {s['form4']:,} jobs within 10 mi filed on "
+        which = ("the one job" if s["sourced"] == s["form4"] == 1
+                 else f"{s['sourced']:,} of the {s['form4']:,} jobs")
+        bits.append(f"where the water came from, as {which} within 10 mi filed on "
                     f"FracFocus's 4.0 form {'states' if s['sourced'] == 1 else 'state'} it, by volume: "
                     + ", ".join(f"{_label(k)} {_share(v)}" for k, v in parts)
                     + (f", not stated {_share(rest)}" if rest >= 0.005 else ""))

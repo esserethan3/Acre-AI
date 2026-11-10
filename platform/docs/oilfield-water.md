@@ -3888,6 +3888,15 @@ record cites by hash is on `main`.
   UTC, and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3347 (id
   42829627449), which passed every suite and the type check over every module (13:59 to 14:19 UTC), its ETL suite in 8
   minutes (14:01 to 14:09 UTC).
+- *2026-11-10, #101:* #99's CI record, the tests rows' store hashes in the golden parcels as #98 rebuilt the store,
+  and the oil and water builders and the QA readers under the type check, with the Water Quality Portal's two builders
+  under the network rule: three commits, `66ef5e1f` to `20e7a428`. `checks.sh` passed in full on `20e7a428`, 21
+  minutes; its first run, on the same commit, stopped after 21 minutes at the land records suite, whose OCR checks ran
+  out of time while a scratch run loaded the machine (the suite passes in 3 seconds alone). Its smoke job, tests run
+  3348 (id 42838316448), passed every step from 14:51 to 14:57 UTC, the network-rule block among them. #101 merged
+  with a merge commit, `1e544edb`, at 14:58 UTC, and the session's branch restarted from it. The push that merged it
+  ran the full job on `main`, run 3349 (id 42839526321), which passed every suite and the type check over every module
+  (14:58 to 15:18 UTC), its ETL suite in 6 minutes (15:00 to 15:06 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5869,6 +5878,67 @@ that touch it, which no notice places yet.
 - What it is not: an application is not a permit and a permit is not injection. The tonnage is the operator's plan,
   and an area of review is the operator's modelled reach for finding and fixing old wells, re-evaluated every five
   years: not a plume boundary, an easement, a pore-space right or a finding about any tract in it.
+
+## Storage and brine mining wells near a parcel: RRC's UIC types 5 to 8 (2026-11-10)
+
+The UIC store holds the wells the Railroad Commission permits for underground storage and brine mining beside its
+disposal and recovery wells, and no line read them. A salt cavern, for storage or from brine mining, is dissolved out
+of a salt formation with fresh water and stays when its well is plugged, and gas is stored in depleted reservoirs too;
+a parcel next to them has neighbours under the ground as well as on it. A new line, `storage_brine`
+(`storagewells.py`, on the UIC store already held, read through uic.py's own load), counts within 1 and 5 mi the wells
+of each kind and those with an active permit (an active permit and no plugging report, as the disposal and recovery
+lines count them), and gives the nearest active well's kind, permitted pressure and interval.
+
+| type | what RRC permits it for | wells | with an active permit | placed | most of those placed, by county | median permitted top, ft |
+|---|---|---:|---:|---:|---|---:|
+| 5 | liquid or liquefied hydrocarbons stored in a salt cavern (Statewide Rule 95) | 775 | 485 | 479 | Chambers 167, Brazoria 132, Jefferson 44, Hutchinson 25 | 2,064 |
+| 6 | natural gas stored in a depleted or productive reservoir (Rule 96) | 488 | 317 | 315 | Harrison 79, Jack 58, Harris 35, Gaines 27 | 6,126 |
+| 7 | gas stored in a salt cavern (Rule 97) | 135 | 110 | 110 | Liberty 21, Jefferson 18, Anderson 14, Matagorda 14 | 3,455 |
+| 8 | brine mining: fresh water injected to dissolve salt, the brine produced (Rule 81) | 349 | 172 | 171 | Brazoria 47, Matagorda 14, Reeves 14, Howard 8 | 2,200 |
+
+- **Type 8 is read as brine mining.** RRC's UIC database manual (uia010) names types 1 to 7 and not 8, and the store
+  keeps 8 unnamed. RRC's own UIC query lists eight injection types: the manual's seven and Brine Mining. And RRC's
+  well map, asked on 2026-11-10 for each type's API numbers (its public viewer's well layer, by API), shows 120 of the
+  289 type-8 wells it places with a brine-mining symbol (88 Brine Mining, 21 Plugged Brine Mining and the rest storage
+  or disposal from brine mining), against 12 of the 1,148 wells of types 5 to 7; most of type 8's other symbols are
+  what the map first recorded for the hole (67 dry holes, 23 permitted locations, 20 plugged oil wells) or the storage
+  a mined cavern can be permitted for afterwards (41 storage wells). The line names the reading where it uses it.
+- **API numbers.** 6,655 of the store's 126,780 UIC numbers carry the county's code and 00000 where an API number
+  goes, a permit not tied to a drilled well's number. uic.py's helper wrote them as 42-ccc-00000, so the disposal and
+  recovery lines could give a nearest well an API number it does not have (none of the golden rows did); it now says
+  the API is not given, for all three lines. The TexNet injection builder imports uic.py and joins its wells to their
+  permits by UIC and API number, not through the helper, so its store does not move; runner parity runs it all the
+  same.
+- At the golden parcels the line speaks at 6 and is silent at 2 (Tilden, the Hill Country control). Stanton has 7
+  brine mining wells within 5 mi, 3 with an active permit, and 2 within a mile, both plugged; Sandy Land, the only one
+  with storage near it, has 2 liquid storage wells in a salt formation within 5 mi, none with an active permit, beside
+  a brine well 0.8 mi away, plugged.
+- Checked apart (`indep_storage.py`, nothing of `storagewells.py`, `uic.py` or `pointgrid.py` imported until the
+  comparison): the store read as JSON by its own row layout, distances on the GRS80 ellipsoid by pyproj; every
+  parcel's counts by kind within 1 and 5 mi, active permits and nearest well agree with the reader at all 8 golden
+  parcels.
+- What it is not: a permit, not a cavern. The store holds no cavern's size, product or pressure history; the storage
+  wells' monthly report (Form H-10H in RRC's UIC manual) is not in it, and the line reads none of the H-10 volumes the
+  store holds for some reservoir gas storage wells; nearness is not a finding about subsidence, a sinkhole or the
+  parcel's groundwater. Operator, lease and field are not read, as for the store's other lines.
+
+## The line linter: wording only other places show (2026-11-10)
+
+The golden parcels are eight places read by hand, and a row's wording is only ever seen there; a plural or a
+placeholder that only some other place produces stays unseen. `platform/qa/line_lint.py` renders every row of the
+oilfield lens, and the oil rows beside it, at random points in the oil counties (seeded, so a run repeats) and lists
+each piece of text that matches a defect's pattern: a placeholder API number, None or nan, an empty value, an unfilled
+format, a count of one with a plural noun, "1 of the 1", a doubled word or space; and every row that raises.
+
+- At 120 points (seed 7) the 31 rows spoke 2,593 times. Before this change the oil wells row gave a formation topped
+  by one well as "1 wells" 35 times; the frac row said "as 1 of the 1 jobs" 4 times where the one job on FracFocus's
+  4.0 form states its water sources; and the frac water ahead row said "1 of the 1 permitted" 3 times where one
+  horizontal permit lies in a ring, which now reads "the one permitted" (the suite's own pin on that case moved with
+  it). The placeholder API number had been found the same day, in the storage line's work (above). After it, no row
+  matches a pattern and none raises. - The ETL suite runs the patterns' own test, the golden rows as the fixture keeps
+  them through every pattern (none matches), the frac row's one-job case on the FracFocus block's own jobs, and the
+  frac water ahead row's rings with one permit. - What it is not: a pattern catches the defects it names, not every
+  awkward sentence, and a row it passes is not thereby read; the golden parcels stay the rows read by hand.
 
 ## Still to do
 

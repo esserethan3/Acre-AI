@@ -94,6 +94,14 @@ ISSUE_ROWS = ("drilling_permits", "oilfield_violations", "h8_spills", "orphan_we
 AROUND = ("power", "rail", "highway")                 # site lines beside the lens that speak at a bare point
 WELLS_LISTED = 12
 PERMITS_LISTED = 4                                    # of an entity's own permits, how many the sentence spells out
+HISTORY_LISTED = 4                                    # of an entity's well bores, how many have their dates spelled out
+# The wells store's dates of a well bore and how a dossier says each: the first four are the Full Wellbore file's, in
+# the words of RRC's Well Bore System user's guide (WB-ORIG-COMPL-DATE, WB-DRL-COMPL-DATE, WB-COMPL-DATE and
+# WB-W2-G1-DATE); the "current" filing is the wells store's, the latest with perforations, else the latest.
+BORE_DATES = (("orig_compl", "originally completed (the date its W-2 or G-1 reported)"),
+              ("drl_compl", "drilling completed (its current completion filing)"),
+              ("compl", "completed (its current completion filing)"),
+              ("w2g1", "its current completion filing's form received by RRC's district office"))
 VINTAGE_MONTHS = 24                                   # a similar well first produced within this many months
 MIN_SIMILAR = 5                                       # and a comparison is said from this many of them
 P5_ACTIVE = "A"                                       # the P-5 status the operators store's code table gives as active
@@ -232,6 +240,109 @@ def _asset(key: str, ix: dict, rows: list[dict]) -> dict:
     return {"statements": out, "unknown": unknown}
 
 
+def _events(w: dict | None, permits: list[dict]) -> list[dict]:
+    """A well bore's dated events as its records give them, in date order: [{"date", "what", "store"}]. `w` is its
+    record in the wells store (None where that holds none) and `permits` its permits in the permits store. Each date
+    is the event's, as an operator reported it or RRC filed it; the day a filing was first read here is not an event
+    and is not kept. Dates on one day keep the order they are read in: the permit, the spud date, then the file's.
+    A date the record gives only to the month (the shut-in date) follows the days of its month."""
+    ev: list[dict] = []
+    for p in permits:
+        if p.get("issued"):
+            ev.append({"date": p["issued"], "what": f"drilling permit {p['permit']} issued", "store": DP_STORE})
+        if p.get("spud"):
+            ev.append({"date": p["spud"], "what": f"spud date (permit {p['permit']})", "store": DP_STORE})
+    w = w or {}
+    for k, what in BORE_DATES:
+        if w.get(k):
+            ev.append({"date": w[k], "what": what, "store": W_STORE})
+    fr = w.get("frac") or {}
+    if fr.get("end"):
+        ev.append({"date": fr["end"], "what": "frac job ended, as disclosed to FracFocus", "store": W_STORE})
+    elif fr.get("start"):
+        ev.append({"date": fr["start"], "what": "frac job began, as disclosed to FracFocus", "store": W_STORE})
+    t = w.get("test") or {}
+    if t.get("date"):
+        ev.append({"date": t["date"], "what": f"latest test on file ({t.get('form') or 'W-10 or G-10'})", "store": W_STORE})
+    if w.get("shut_in"):
+        ev.append({"date": w["shut_in"], "what": "shut-in date (in RRC's guide to the file, the date that all wells in "
+                   "the well bore have been inactive)", "store": W_STORE})
+    ev.sort(key=lambda e: e["date"] if len(e["date"]) > 7 else e["date"] + "-99")
+    return ev
+
+
+def _drilled_after(w: dict | None) -> list[str]:
+    """What a bore's drilling-completed date is later than, of the dates a hole's drilling comes before: its frac
+    job's end and the completion date on the same filing. The wells store keeps the current filing's dates, the latest
+    filing's with perforations, so the date can be a later operation's; it is said where found and not smoothed away."""
+    w = w or {}
+    dc = w.get("drl_compl")
+    return [what for what, d in (("its frac job's end", (w.get("frac") or {}).get("end")),
+                                 ("the completion date on the same filing", w.get("compl"))) if dc and d and dc > d]
+
+
+def _history(apis: list[str], records: dict[str, dict | None], permits: dict[str, list[dict]]) -> tuple[list[dict], list[str]]:
+    """(statements, what is not known) on the dates of an entity's well bores: for each of the first HISTORY_LISTED
+    with a date on record, its events in date order (`_events`); the rest in the last statement's detail; and, for
+    an entity of more bores than that, the span of their spud and completion dates first. A bore with a spud date and
+    no completion date is never said to be uncompleted: the file not holding a date is all that is known."""
+    hist = {a: ev for a in apis if (ev := _events(records.get(a), permits.get(a) or []))}
+    if not hist:
+        return [], (["a date for any of its well bores: neither the wells store nor the permits store holds one"]
+                    if apis else [])
+
+    def opened(evs: list[dict]) -> dict[str, str | None]:
+        return _d(*sorted({e["store"] for e in evs}))
+
+    out: list[dict] = []
+    order = sorted(hist)
+    if len(order) > HISTORY_LISTED:
+        spans = []
+        for what, said in (("spud date", "spud dates"), ("completed (", "completion dates on their current filings")):
+            ds = sorted(e["date"] for ev in hist.values() for e in ev if e["what"].startswith(what))
+            if ds:
+                n = sum(1 for ev in hist.values() if any(e["what"].startswith(what) for e in ev))
+                spans.append(f"{said} from {ds[0]} to {ds[-1]} ({_s(n, 'bore', 'bores')})")
+        if spans:
+            out.append(_st(f"Of its {len(apis):,} well bores, {len(order):,} have a date on record: " + "; ".join(spans)
+                           + ".", "calculated", opened([e for ev in hist.values() for e in ev]), {"bores": len(order)}))
+    for a in order[:HISTORY_LISTED]:
+        ev = hist[a]
+        w = records.get(a) or {}
+        says = (f"API {_api(a)}, its dates as each record gives them, in date order: "
+                + "; ".join(f"{e['date']} {e['what']}" for e in ev) + ".")
+        if any(e["what"].startswith("spud date") for e in ev) and not (w.get("orig_compl") or w.get("compl")):
+            says += (" No completion date is on file for it in the Full Wellbore file; that is not a finding that it "
+                     "is uncompleted.")
+        later = _drilled_after(w)
+        if later:
+            says += (" Its drilling-completed date is later than " + " and ".join(later) + "; the dates are each "
+                     "record's own and are not reconciled here.")
+        out.append(_st(says, "reported", opened(ev), {"api": a, "events": ev, **({"drilled_after": later} if later else {})}))
+    rest = order[HISTORY_LISTED:]
+    if rest:
+        odd = {a: later for a in rest if (later := _drilled_after(records.get(a)))}
+        out.append(_st(f"The dates of its other {_s(len(rest), 'well bore', 'well bores')} are in this dossier's detail, "
+                       "read the same way."
+                       + (f" {_s(len(odd), 'has', 'have')} a drilling-completed date later than the frac job's end or "
+                          "the completion date on the same filing; the dates are each record's own and are not "
+                          "reconciled here." if odd else ""), "reported", opened([e for a in rest for e in hist[a]]),
+                       {"history": {a: hist[a] for a in rest}, **({"drilled_after": odd} if odd else {})}))
+    unknown = []
+    if len(hist) < len(apis):
+        unknown.append(f"a date for {_s(len(apis) - len(hist), 'well bore', 'well bores')} of its {len(apis):,}: neither "
+                       "the wells store nor the permits store holds one")
+    npl = sum(1 for a in apis if (records.get(a) or {}).get("plugged"))
+    if npl:
+        unknown.append(f"when its {_s(npl, 'well bore', 'well bores')} marked plugged {'was' if npl == 1 else 'were'} "
+                       "plugged: the wells store keeps RRC's mark and no date")
+    unknown.append("the dates of a bore's other completion filings, a recompletion among them: the wells store keeps "
+                   "the current filing's only, the latest with perforations, else the latest")
+    unknown.append("the day each filing was first read here: a date above is the event's as reported or, for the form "
+                   "received, the day it reached RRC's district office, and no first-seen date is kept")
+    return out, unknown
+
+
 def _wells(key: str, ix: dict) -> dict:
     apis = list(ix.get("wells") or [])
     found = [(a, _well(a)) for a in apis]
@@ -278,7 +389,8 @@ def _wells(key: str, ix: dict) -> dict:
         if n:
             out.append(_st(f"{n} of its well bores carr{'y' if n != 1 else 'ies'} RRC's {what} flag on a completion "
                            "filing in the Full Wellbore file.", "reported", _d(W_STORE)))
-    return {"statements": out, "unknown": unknown, "wells": wells}
+    dated, undated = _history(apis, dict(found), drillingpermits.of(apis))
+    return {"statements": out + dated, "unknown": unknown + undated, "wells": wells}
 
 
 def _year_table(rows: list[dict]) -> dict[int, dict[str, Any]]:
@@ -292,6 +404,53 @@ def _year_table(rows: list[dict]) -> dict[int, dict[str, Any]]:
         else:
             y["not_filed"] += 1
     return out
+
+
+def _change(rows: list[dict], mine: tuple[str, str], lease: bool = False) -> dict | str:
+    """The twelve months to an entity's last filed month against the twelve before: a statement where all twenty-four
+    are filed, else the reason no comparison is made, for the section's list of what is not known. The months of
+    cycle after the last filed one are set aside and counted in the sentence: reports reach RRC after the month they
+    are of. It is arithmetic on two years of reports and says so: a decline curve is a model, and an outage, a
+    workover or a late report moves a year's sum, as does a well put on an oil lease or taken off it (`lease`)."""
+    since = 0
+    while since < len(rows) and rows[-1 - since]["state"] != "filed":
+        since += 1
+    core = rows[:len(rows) - since]
+    if not core:
+        return "the change from one year to the next: no month of its reporting cycle is filed"
+    if len(core) < 24:
+        return (f"the change from one year to the next: its reporting cycle runs {_s(len(core), 'month', 'months')} to "
+                "its last filed month, fewer than twenty-four")
+    last, prev = core[-12:], core[-24:-12]
+    nf = [r["month"] for r in prev + last if r["state"] != "filed"]
+    if nf:
+        return (f"the change from one year to the next: of the twenty-four months to {last[-1]['month']}, its last "
+                f"filed month, {_s(len(nf), 'is', 'are')} not filed ({', '.join(nf[:4])}{' and others' if len(nf) > 4 else ''}), "
+                "and a year with a month missing is not compared")
+    a = {s: sum(r[s] or 0 for r in last) for s in STREAMS}
+    b = {s: sum(r[s] or 0 for r in prev) for s in STREAMS}
+    late = (f", its last filed month ({_s(since, 'month', 'months')} of cycle since {'is' if since == 1 else 'are'} "
+            "not filed)" if since else "")
+    span = (f"The twelve months to {last[-1]['month']}{late}{',' if since else ''} against the twelve before "
+            f"({prev[0]['month']} to {prev[-1]['month']}), all twenty-four filed")
+    detail = {"to": last[-1]["month"], "these12": a, "previous12": b, "not_filed_since": since}
+    parts, pct = [], {}
+    for s in mine:
+        if not (a[s] or b[s]):
+            continue
+        if not b[s]:
+            parts.append(f"{_n(a[s])} {UNITS[s]} against none")
+            continue
+        p = (a[s] - b[s]) / b[s] * 100
+        pct[s] = round(p, 1)
+        how = ("the same to the nearest percent" if round(p) == 0 else
+               f"{a[s] / b[s]:.1f} times as much" if p > 100 else f"{'up' if p > 0 else 'down'} {abs(p):.0f}%")
+        parts.append(f"{_n(a[s])} {UNITS[s]} against {_n(b[s])}, {how}")
+    if not parts:
+        return _st(f"{span}: nothing was produced in either.", "calculated", _d(P_STORE), detail)
+    return _st(f"{span}: " + "; ".join(parts) + ". That is arithmetic on two years of reports, not a decline curve: "
+               + ("a well put on the lease or taken off it, " if lease else "") + "an outage, a workover or a late "
+               "report moves it.", "calculated", _d(P_STORE), {**detail, "change_pct": pct})
 
 
 def _production(key: str, rows: list[dict]) -> dict:
@@ -325,6 +484,11 @@ def _production(key: str, rows: list[dict]) -> dict:
                    + f" over {len(lf)} filed month{'s' if len(lf) != 1 else ''}"
                    + (f"; {len(last) - len(lf)} not filed" if len(lf) < len(last) else "") + ".",
                    "calculated", _d(P_STORE), {"last12": l12, "filed": len(lf), "not_filed": len(last) - len(lf)}))
+    change = _change(rows, mine, key[0] == "O")
+    if isinstance(change, dict):
+        out.append(change)
+    else:
+        unknown.append(change)
     odd = [r for r in notf if any(r[s] for s in STREAMS)]
     if odd:
         out.append(_st(f"{len(odd)} month{'s' if len(odd) != 1 else ''} RRC flags not filed carr{'y' if len(odd) != 1 else 'ies'} "

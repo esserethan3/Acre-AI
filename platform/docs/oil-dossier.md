@@ -94,11 +94,12 @@ is never filled in from a neighbour.
 - **2, the wells.** The well bores on file for it, by API number, from the production store's index, which joins
   the dump's completion table to the Full Wellbore file's filings; how many are horizontal, marked plugged or carry
   a shut-in date; any that also reported on another entity; any that carry RRC's allocation or production sharing
-  agreement flag. The path of a bore and the unit behind a horizontal are not known here.
+  agreement flag; and each bore's dates in date order, by the rule below. The path of a bore and the unit behind a
+  horizontal are not known here.
 - **3, the production.** The months of its cycle in three states (filed with a volume, filed with nothing, not
-  filed), its sums over the filed months, its last twelve months, any month flagged not filed that carries a figure,
-  any closed month a later dump changed, and where its oil and gas went in the latest full calendar year, by RRC's
-  disposition codes.
+  filed), its sums over the filed months, its last twelve months, the twelve months to its last filed month against
+  the twelve before (by the rule below), any month flagged not filed that carries a figure, any closed month a later
+  dump changed, and where its oil and gas went in the latest full calendar year, by RRC's disposition codes.
 - **4, similar wells.** By the rule below.
 - **5, geology and completion.** For each well bore, what the wells store holds: depth (true vertical for a
   horizontal), completion date, lateral length, the formation it landed in by the formation tops filed, casing, the
@@ -156,13 +157,58 @@ apply, in a fixed order.
 - For one that made nothing in them: its months not filed; its operator's standing; the cost to plug its wells;
   whether anything would bring it back.
 
+## A well bore's dates, and one year against the one before
+
+Section 2 says each well bore's dates as its records give them, in date order: a drilling permit's issue and the
+spud date under it, from the permits store; the four dates the wells store keeps from RRC's Full Wellbore file; the
+end of its frac job as disclosed to FracFocus; its latest test; and its shut-in date. Each date opens to the store
+it came from. Four bores are said in full and the rest are in the statement's detail, and an entity of more than
+four says first the span of its bores' spud dates and completion dates. The roadmap's first module collects "status
+changes; drilling, completion, recompletion and plugging events", and its limits shape the sentence.
+
+- "A known event date is different from the date ACRE first saw its filing." Every date said is the event's, as
+  reported, or, for the form received, the day it reached RRC's district office. No first-seen date is kept for a
+  filing, and the section lists that as not known.
+- "Do not label a well “drilled but uncompleted” solely because no completion has yet been found." A bore with a
+  spud date and no completion date is said to have none on file, and the sentence adds that this is not a finding
+  that it is uncompleted.
+- The dates are each record's own and are not reconciled with one another. The wells store keeps the dates of a
+  bore's current completion filing, the latest with perforations, else the latest; where a bore has more than one
+  filing, the others' dates are not kept. Of the 114,889 well bores statewide with both a frac job's end date and a
+  drilling-completed date, 44,486 have the drilling-completed date the later of the two (35,076 of the 84,425
+  horizontals among them), and 18,425 of 578,651 have it later than the completion date on the same filing. A bore
+  whose dates run so says it in words, and no date is moved or dropped.
+
+Two things the stores do not hold are listed as not known: when a bore marked plugged was plugged, and the dates of
+a bore's other completion filings, a recompletion among them.
+
+Section 3 sets the twelve months to the entity's last filed month against the twelve before. The window ends at the
+last filed month and not at the store's latest, because reports reach RRC after the month they are of, and the
+months of cycle since are counted in the sentence. All twenty-four must be filed: a year with a month not filed is
+not compared, and fewer than twenty-four months is no comparison, each listed as not known with its reason. A fall
+or a rise is a percent, and a year more than double the one before is said as so many times as much. The sentence
+ends by saying that it is arithmetic on two years of reports and not a decline curve, and names what moves it: an
+outage, a workover, a late report and, for an oil lease, a well put on the lease or taken off it. The roadmap's
+glossary gives the reason, a decline curve being "A model of how production changes over time. ACRE must
+distinguish natural decline from outages, reporting gaps and interventions." No model is fitted here.
+
+Of Martin County's 6,461 entities as the stores stood on 2026-11-11, 6,457 have a well bore with a date, 5,115 are
+compared year on year and 1,346 are not: 760 with fewer than twenty-four months to the last filed one, 371 with no
+filed month and 215 with a month not filed among the twenty-four.
+
 ## The codes' meanings
 
 Each comes from RRC's own document, never from memory.
 
 - **Shut-in date.** RRC's Oil and Gas Well Bore System user's guide (last updated May 20, 2019), `WB-SHUT-IN-DATE`:
   "THIS DATA ITEM REFLECTS THE DATE THAT ALL WELLS IN A WELLBORE HAVE BEEN INACTIVE."
-- **Plugged.** The same guide, `WB-PLUG-FLAG`: "INDICATES WHETHER OR NOT WELL BORE HAS BEEN PLUGGED."
+- **Plugged.** The same guide, `WB-PLUG-FLAG`: "INDICATES WHETHER OR NOT WELL BORE HAS BEEN PLUGGED." Its plugging
+  segment has `WB-DATE-WELL-BORE-PLUGGED`, "THE DATE REPORTED ON W-3 FORM BY OPERATOR.", and `WB-DATE-W3-FILED`,
+  "THE DATE STAMPED ON FORM WHEN IT IS RECEIVED IN THE RRC DISTRICT OFFICE." The wells store reads neither yet.
+- **A well bore's four dates.** The same guide. `WB-ORIG-COMPL-DATE`: "DATE REPORTED ON W-2 OR G-1 WHEN WELL WAS
+  ORIGINALLY COMPLETED." And of a completion filing, `WB-DRL-COMPL-DATE`: "DATE THAT DRILLING WAS COMPLETED.";
+  `WB-COMPL-DATE`: "DATE IN SHICH THE WELL WAS COMPLETED." (the guide's spelling); `WB-W2-G1-DATE`: "DATE FORM WAS
+  RECEIVED BY DISTRICT OFFICE."
 - **Allocation and production sharing agreement.** The same guide: "'Y' = WELL IS AN ALLOCATION WELL", and of the
   other flag, "PERTAINS TO HORIZONTAL WELLS (PRODUCTION SHARING AGREEMENT)."
 - **P-5 status and financial assurance option.** The operators store's code tables (`oil-operators.md`).
@@ -236,6 +282,10 @@ bores report on it, and a well bore's production is never added from the well.
 - The path of a lateral. A horizontal is tied to a tract by its two points and the straight line between them. No
   directional survey is read, and the roadmap's check on horizontal relations waits on one.
 - Whether a permit with no spud date belongs among the three open questions. The rule does not name it yet.
+- When a bore was plugged, and the dates of its other completion filings. Both are in the Full Wellbore file and
+  wait on the wells store's next rebuild.
+- A first-seen date for a filing. The production store logs a month a later dump changed, and nothing does the same
+  for a well bore's filings.
 
 ## Checked
 
@@ -259,3 +309,12 @@ none.
 It holds an entity's own permits to the permits store's columns for one Martin County bore, number by number and
 date by date; to made-up leases, one with a permit in the store and a bore without, one with none; and to the
 dossier of the entity that bore reports on, where every bore named is the entity's.
+
+It holds a bore's dates to a made-up bore with every date the stores can hold, in date order, each with the store
+it opens to and a date given only to the month after the days of that month; and to made-up leases, where a
+drilling-completed date later than the frac job's end is said, a bore with a spud date and no completion date is
+not called uncompleted, and a lease of six says four bores in full and two in the detail. It holds the change to
+made-up months: a fall as a percent, a year more than doubled as so many times as much, the months since the last
+filed one set aside, and twenty-three months or a month not filed as no comparison. And it holds both to Martin
+County's five cases, where each year's sum is the store's own months, every bore dated is the entity's and every
+completion date is the wells store's.

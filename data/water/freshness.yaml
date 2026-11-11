@@ -1010,6 +1010,18 @@ stores:
       revisions.json beside them; this file is the store's record. Every file is gzipped with no name or time
       in its header, so a county whose history did not change writes the same bytes. No refresh workflow runs
       it, since no GitHub runner has been shown to reach RRC's download server.
+  oil/dispositions/meta.json:
+    source: "Railroad Commission of Texas, from its download server: the Production Data Query dump (PDQ_DSV.zip), its lease cycle disposition table"
+    source_cadence: "monthly: the PDQ dump on the last Saturday of each month"
+    basis: source states
+    basis_note: "RRC's Data Sets Available for Download page, read 2026-11-09: Production Data Query Dump, 'Last Saturday each month'. Dated by the dump's download and its listed date, as the production store is"
+    recheck_days: 40
+    builder: "python3 platform/bulk/build_oil_dispositions.py"
+    note: >-
+      Built by hand from a Claude Code session, after build_oil_production.py and from the same dump. One
+      closed file a county under data/oil/dispositions/closed/, rewritten only by --reclose; recent.json.gz
+      and revisions.json beside them; this file is the store's record. No refresh workflow runs it, since no
+      GitHub runner has been shown to reach RRC's download server.
   oil/design_read.json:
     source: derived here from the wells store (data/oil/wells/) — a gradient-boosted model fit to its horizontals, with its held-out skill; nothing is fetched
     derived: true

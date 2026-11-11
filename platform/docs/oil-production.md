@@ -102,7 +102,7 @@ are an entity key's O and G and a month's Y, N or ?.
 
 ## Next
 
-The disposition table (`OG_LEASE_CYCLE_DISP`, 9.4 GB) says where each month's oil and gas went, gas vented or flared
-among it; the county table splits a lease that crosses a county line. Each is a pass of its own over the same dump.
-With them and EIA's benchmark prices, the statewide layers are what Ethan set as the bar for the Martin County proof
-of concept.
+Where each month's oil and gas went, gas vented or flared among it, is a store of its own from the same dump's
+disposition table (`oil-dispositions.md`). The operator table, and the county table that splits a lease crossing a
+county line, are each a pass of their own over the same dump. With them and EIA's benchmark prices, the statewide
+layers are what Ethan set as the bar for the Martin County proof of concept.

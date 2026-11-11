@@ -5024,9 +5024,10 @@ the lens's disposal part.
 - RRC's Production Data Query dump (`PDQ_DSV.zip`, of 2026-10-27; 79,374,069 monthly rows, 1993-01 to 2026-08). A well
   on a lease that holds it alone gets its own production (241,572 do); a well on a lease of several gets the lease's,
   said so and never split (419,439). A well whose own lease stopped reporting and that reports since on a lease of
-  several keeps its own record and the lease it reports on now beside it, so it reads as producing where it is. Cum,
-  the first 6, 12 and 24 months, the last 12 months reported and the peak month are kept per lease. Texas reports no
-  produced water monthly.
+  several keeps its own record and the lease it reports on now beside it, so it reads as producing where it is. A
+  lease a well's filings name more than once is one lease, its months counted once (2026-11-10, below). Cum, the first
+  6, 12 and 24 months, the last 12 months reported and the peak month are kept per lease. Texas reports no produced
+  water monthly.
 - RRC's horizontal drilling permits (`daf318`, of 2026-10-15), for 140,601 wells. A well bore is horizontal on such a
   permit, or with its bottom spot 1,500 ft or more from its surface hole, or perforated 1,000 ft or more below its
   total depth: 149,998 are. Its lateral is the span of its current completion's perforations.
@@ -5065,19 +5066,20 @@ casing, frac design and latest test. It says it is what each well's filings and 
 title, lease or royalty record, a reserve estimate or a forecast. It is silent where no well bore lies within 2 mi.
 
 **The design read** (`build_oil_design.py` → `data/oil/design_read.json`). A gradient-boosted model of the log of the
-first 12 months' BOE per 1,000 ft of lateral, fit to the 12,738 horizontals on their own lease that began producing
+first 12 months' BOE per 1,000 ft of lateral, fit to the 12,755 horizontals on their own lease that began producing
 from 2016-01 to 2025-09 with a FracFocus design inside its ranges (lateral 3,000 to 20,000 ft, proppant 100 to 6,000
 lb/ft, base water 3 to 200 bbl/ft) whose job ended no more than six months before the first producing month and no
-later than the month after it. Of the 13,177 wells otherwise in its ranges, 439 fall outside that window, and their
-first year is not that design's output: 17 produced before their job ended (a refrac on a producing well), 183 began
-producing 7 to 24 months after it and 239 more than two years after (a well moved to a new lease, or a recompletion;
+later than the month after it. Of the 13,198 wells otherwise in its ranges, 443 fall outside that window, and their
+first year is not that design's output: 17 produced before their job ended (a refrac on a producing well), 184 began
+producing 7 to 24 months after it and 242 more than two years after (a well moved to a new lease, or a recompletion;
 one in Martin County has a job of 2013 and its own lease's first month in 2022). Context: position, true vertical
 depth, vintage, parent/child class, spacing and the formation the well landed in (2026-11-10, below). Design: proppant
 and water per foot, lateral length, ceramic, resin-coated, slickwater, 100 mesh. Validated on 25 km blocks, five
-folds, with every training well within 2 km of a test well dropped: R² 0.394 ± 0.084 on context alone and 0.431 ±
-0.076 with design, a gain of 0.037 ± 0.011, positive in every fold, so the read finds that design explains output
+folds, with every training well within 2 km of a test well dropped: R² 0.401 ± 0.077 on context alone and 0.421 ±
+0.079 with design, a gain of 0.021 ± 0.005, positive in every fold, so the read finds that design explains output
 beyond place, depth, vintage, parent/child status and the formation a well landed in (before that formation was in the
-context: 0.390 ± 0.081, 0.429 ± 0.076 and 0.039 ± 0.006).
+context: 0.390 ± 0.081, 0.429 ± 0.076 and 0.039 ± 0.006; before a lease named twice was counted once, on 12,738 wells:
+0.394 ± 0.084, 0.431 ± 0.076 and 0.037 ± 0.011, 2026-11-10 below).
 Before the window the gain read 0.065 ± 0.030 on lower skill all round (0.298 and 0.363): an early, lighter design
 set beside a later year's output had passed for design at work. Each play's response to proppant and to water per
 foot is computed with the model and said only inside the 10th to 90th percentile its own wells used.
@@ -6559,3 +6561,57 @@ CONSERVATION DISTRICT", and two write "and" where the layer writes "&".
   oilfield supply row reads two of the restamped fee stores, so its seven golden rows went stale with their words
   unchanged; `sdr_check.py` re-read them at source with the same figures as #240's re-read, and `goldenparcels.py
   --write` re-recorded their stores, after which every golden row is as checked.
+
+## A lease a well's filings name twice is one lease (2026-11-10)
+
+The production store (`oil-production.md`) holds each lease's months, and its ETL check holds a well that reports only
+on entities of its own to the wells store's figures for it. The check's first run found two wells of a hundred at
+twice their production in the wells store. The cause was one line of `build_oil_wells._production`. A well bore's
+completion segments in the Full Wellbore file each name the lease or gas well it reports on; a well recompleted on the
+lease it was already on names that lease again; and the join summed a lease once for each time it was named.
+
+- **How many.** 36,072 well bores name an entity more than once, most of them twice and a few as many as seven times.
+  33,682 of them have production in the wells store, and 31,520 of those records change: 2,661 wells on a lease of
+  their own and 28,859 on a lease of several, whose total the line gives as the lease's. The other 2,162 name twice an
+  entity their record does not sum: one with no production on file, or a lease of several beside a lease of the
+  well's own. No well outside the 36,072 changes, and nothing but production changes on any well.
+- **What was wrong on them.** Production to date was the lease's counted once a mention (30,685 wells) and so were the
+  last 12 months (22,017). The first 6, 12 and 24 months were dropped (25,263): a well's own leases are summed, two
+  leases' first-year windows are not one window, and a lease named twice read as two. The lease a well reports on now
+  (868) and the rough water to date made from oil or gas to date (223) took the same doubling. API 42-329-00352, on a
+  lease of its own in Midland County, read 18,010 bbl of oil and 154,674 mcf of casinghead gas since 1993 where the
+  lease's months give 9,005 and 77,337.
+- **The fix.** The join takes each entity once, in the order the filings first name it. The store is `oil-wells-4`,
+  rebuilt from the same Full Wellbore file and dump: the same 1,214,063 well bores in the same 269 county files, 196 of
+  them changed; 241,572 wells on a lease of their own and 419,439 on a lease of several, as before; every horizontal's
+  parent/child class as before. The ETL suite gives the builder a well whose filings name its lease twice, in five
+  digits and in six, and holds it to the lease's figures once with its windows kept.
+- **The design read, refit.** A first year that had been dropped is back, so 17 more horizontals meet the read's rules:
+  12,755 where 12,738 (of 13,198 otherwise in its ranges, where 13,177). No well it had is gone or changed. On the same
+  blocks, folds and buffer: R² 0.401 ± 0.077 on context alone and 0.421 ± 0.079 with design, a gain of 0.021 ± 0.005,
+  positive in every fold (0.015 to 0.027), where it read 0.394 ± 0.084, 0.431 ± 0.076 and 0.037 ± 0.011 (0.022 to
+  0.055). Design still explains output beyond the context, by less. The `offset_design` line now says the model
+  explains 42% of the variation with design and 40% without it, where 43% and 39%, and one response reads differently:
+  for the Midland Basin's Wolfcamp wells, output per foot rises 5% from 40 to 60 bbl/ft of water where it rose 7%, and
+  the line's words for that are "gains little from water beyond about 50 bbl/ft" where they were "still rises with
+  water". The other responses at the golden parcels move by one to three points, their words as they were.
+- **Why 17 wells move it that far.** Two of the 17 made almost nothing in their first year on their lease: 21 and 196
+  BOE per 1,000 ft of lateral against a median 22,882 (API 42-389-35359, four months of oil and then none; API
+  42-151-33237, four months and a new completion filed two years on). On the log scale the model fits, they sit 11
+  and 7 standard deviations below the mean, and held-out R² is the measure such a point moves most. They are not new in
+  kind: 46 of the 12,738 wells already made under 1,000 BOE per 1,000 ft in their first year, five of them under 100.
+  **Open:** whether a first year of almost nothing is a completion's output or something else (a well shut in, a
+  lease that barely reported), and whether the read should hold out such years. The production store now has each
+  lease's months to answer it from; until it is answered, the read is fit to every well its rules admit, and its
+  response wording can turn on a few of them.
+- **The golden rows.** 23 rows read a changed store: `oil_wells` and `offset_design` at the eight parcels and
+  `frac_water_ahead` at seven. 19 are unchanged in words, every `oil_wells` row among them: no figure of a well named
+  at a golden parcel was among the doubled. The four `offset_design` rows at Orla, Gardendale, Stanton and Reagan
+  County change only in the play's figures from the read: the counts by play and landing formation rise by exactly the
+  added wells (the Delaware's Wolfcamp 2,460 to 2,462 and Bone Spring 721 to 722; the Midland Basin's 5,171 to 5,179,
+  its Wolfcamp 3,331 to 3,334, Spraberry 1,200 to 1,202 and below the Wolfcamp 105 to 107), and the medians, the
+  responses, the tested wells behind a water ratio and the two percentages are the refit read's. The offsets counted
+  around each parcel, and their own medians, are as they were. The design read builds to the same bytes twice. The
+  rows were re-recorded.
+- **What it does not touch.** The production store counted each entity once from its first build. The H-8 losses take
+  only positions from the wells store, and the wells' depths, casing, tops, designs and tests are as they were.

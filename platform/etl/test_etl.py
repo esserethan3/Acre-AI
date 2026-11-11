@@ -33246,6 +33246,12 @@ check(_u11["production"]["basis"] == "well" and _u11["production"]["last"] == "2
 check(_v11["production"]["basis"] == "lease of 3 wells" and "m12" in _v11["production"] and not _v11["horizontal"]
       and "water_estimate_bbl" not in _v11,
       "  a well on a lease of three is the lease's production, said so, and gets no water-to-date figure")
+_twice11 = _bow11.record({"api": "32912345", "loc": [32.0, -102.0], "td": 9800, "keys": ["O-08-41234", "O-08-041234"]},
+                         _L11, {}, {}, {}, {}, _C11())["production"]
+check(_twice11["cum"] == [400000, 900000, 0, 0] and _twice11["m12"] == [150000, 300000, 0, 0]
+      and _twice11["last12"] == [20000, 60000] and _twice11["basis"] == "well",
+      f"  a well whose filings name its lease twice (five digits and six) has the lease's figures once and keeps its "
+      f"windows: {_twice11}")
 _p11, _pc11 = _bow11.parent_child([
     {"api": "A", "lat": 32.0, "lon": -102.0, "blat": 32.025, "blon": -102.0, "lateral_ft": 8000, "production": {"first": "2017-01"}, "field": "F"},
     {"api": "B", "lat": 32.0, "lon": -101.998, "blat": 32.025, "blon": -101.998, "lateral_ft": 8000, "production": {"first": "2019-06"}, "field": "F"},
@@ -34901,13 +34907,13 @@ check(not any(_odw.water_on_test(w) for w in _aw) and all(_odw.gas_alone(w) for 
 _drw = _odw.read()
 _mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
 _tested = _drw["meta"]["water_on_test"]["tested"]
-check(_drw["meta"]["version"] == "design-read-3" and _drw["meta"]["wells_store"] == "oil-wells-3"
+check(_drw["meta"]["version"] == "design-read-3" and _drw["meta"]["wells_store"] == "oil-wells-4"
       and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
       and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
               for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]
               for kind in part.values() for v in kind.values())
       and 0 < _tested["oil"] + _tested["gas"] <= _drw["n"],
-      f"  the read on disk keeps the water on test (design-read-3 over oil-wells-3): the Midland Basin's oil wells in "
+      f"  the read on disk keeps the water on test (design-read-3 over oil-wells-4): the Midland Basin's oil wells in "
       f"both age bands, each band from {_odw.MIN_WATER_WELLS} wells or more, its quartiles in order; tested {_tested} "
       f"of {_drw['n']:,}")
 

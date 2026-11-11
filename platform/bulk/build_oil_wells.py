@@ -83,7 +83,8 @@ TESTS = os.path.join(ROOT, "data", "water", "well_tests.json.gz")
 BOTTOMS = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
 LINKS = {"pdq": ("https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d", "PDQ_DSV.zip", os.path.dirname(PDQ)),
          "daf318": ("https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b", "daf318", os.path.dirname(DAF318))}
-VERSION = "oil-wells-3"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it
+VERSION = "oil-wells-4"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it;
+                                              # 4: a lease a well's filings name twice counted once, not once a mention
 MIN_WELLS = 1_000_000
 HZ_DISPLACEMENT_FT = 1500
 HZ_PERF_PAST_TD_FT = 1000
@@ -148,7 +149,7 @@ def _bottoms() -> dict:
 
 def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | None]:
     prod, field = [], None
-    for k in (src.norm(k) for k in keys):
+    for k in dict.fromkeys(src.norm(k) for k in keys):  # a lease its filings name twice is one lease, its months once
         L = leases.get(k)
         if not L:
             continue

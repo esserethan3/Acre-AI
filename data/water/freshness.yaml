@@ -1058,9 +1058,9 @@ stores:
       months.json.gz are the store and this file its record. No refresh workflow runs it, since no GitHub
       runner has been shown to reach RRC's download server.
   oil/design_read.json:
-    source: derived here from the wells store (data/oil/wells/) — a gradient-boosted model fit to its horizontals, with its held-out skill; nothing is fetched
+    source: derived here from the wells store (data/oil/wells/) and the production store (data/oil/production/) — a gradient-boosted model fit to the horizontals whose first year is on file, with its held-out skill; nothing is fetched
     derived: true
-    basis: "not a source — rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed"
+    basis: "not a source — rebuild it after the wells store or the production store is rebuilt, the two of one dump. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed"
     builder: "python3 platform/bulk/build_oil_design.py"
   oil/dossier_cases/317.json:
     source: derived here from the production, disposition and county stores and a second reading of the dump they were built from (PDQ_DSV.zip), for five Martin County entities chosen by rule; nothing is fetched

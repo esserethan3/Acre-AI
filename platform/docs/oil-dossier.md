@@ -344,7 +344,9 @@ bores report on it, and a well bore's production is never added from the well.
 - Whether the product shows WTI and Henry Hub beside EIA's Texas first purchase price is Ethan's to decide; the
   dossier shows the Texas price alone until then.
 - Title. Nothing recorded is read into a dossier, and the county records work is a separate track.
-- The design read's floor for a first year of almost nothing is undecided, and the comparison here uses no floor.
+- The design read now sets aside a well whose first twelve months are not all on file with production in at least
+  nine of them (2026-11-11, `oilfield-water.md`). The comparison here does not apply that rule yet: it takes each
+  well's first twelve months as the wells store sums them.
 - The path of a lateral. A horizontal is tied to a tract by its two points and the straight line between them. No
   directional survey is read, and the roadmap's check on horizontal relations waits on one. The Full Wellbore file
   marks a survey as filed for 116,406 of the state's 149,998 horizontals; the survey itself is in no file read

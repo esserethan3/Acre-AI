@@ -35955,6 +35955,202 @@ check(all(("m12" in w["production"]) == (not w["production"].get("leases")) for 
       f"and the {len(_ws263):,} that sum entities of their own are the well's own")
 del _by263, _alone263, _own263, _pr263, _ls263, _ws263, _ph263
 release_stores()
+# ---------------------------------------------------------------- the design read's fourth version: a first year on file as a year, folds a block keeps, a fit of fixed length, curves with their band (2026-11-11)
+print("\nthe design read: a first year on file as a year, folds that hold still, and each curve with its band")
+import oildesign as _od264                                                   # noqa: E402
+import oilproduction as _op264                                               # noqa: E402
+import oilwells as _ow264                                                    # noqa: E402
+import build_oil_design as _bd264                                            # noqa: E402
+
+
+def _ser264(start, months):
+    """An entity's months from `start`, as oilproduction.series gives them: a number is a month filed with that much
+    oil (0 for one filed with nothing), "g" a month filed with gas alone, None a month not filed, "-" a month outside
+    the reporting cycle, which the series leaves out."""
+    out, (y, mo) = [], (int(start[:4]), int(start[5:7]))
+    for v in months:
+        m = f"{y:04d}-{mo:02d}"
+        if v is None:
+            out.append({"month": m, "state": "not_filed", "oil": None, "gas": None, "cnd": None, "csg": None})
+        elif v != "-":
+            out.append({"month": m, "state": "filed", "oil": 0 if v == "g" else v, "gas": 500 if v == "g" else 0, "cnd": 0,
+                        "csg": 0})
+        y, mo = y + (mo == 12), mo % 12 + 1
+    return out
+
+
+_fy264 = _od264.first_year_months
+check(_fy264(_ser264("2021-09", [900] * 14), "2021-09") == (12, 12)
+      and _fy264(_ser264("2021-09", [900, 800, 0, 0, 0, 700] + [600] * 8), "2021-09") == (12, 9)
+      and _fy264(_ser264("2021-09", [900, 0, 0, 0, 0, 700] + [600] * 8), "2021-09") == (12, 8)
+      and _fy264(_ser264("2021-09", [900, "g", "g"] + [600] * 9), "2021-09") == (12, 12),
+      "  a first year's twelve months, a year's end crossed: all filed and all producing; three filed with nothing leave "
+      "nine, four leave eight; a month of gas alone is a producing month")
+check(_fy264(_ser264("2021-09", [900, 800, None] + [600] * 11), "2021-09") == (11, 11)
+      and _fy264(_ser264("2021-09", [900] * 7), "2021-09") == (7, 7)
+      and _fy264(_ser264("2021-09", [900] * 5 + ["-", "-"] + [600] * 7), "2021-09") == (10, 10),
+      "  a month not filed is not a month filed with nothing: the year holding one has eleven on file, a cycle that "
+      "ended after seven has seven, and months outside the cycle are not on file either")
+check(_fy264(_ser264("2021-08", [0, 900] + [600] * 12), "2021-08") is None
+      and _fy264(_ser264("2021-08", [0, 900] + [600] * 12), "2021-09") == (12, 12)
+      and _fy264(_ser264("2021-08", [None, 900] + [600] * 12), "2021-09") == (12, 12)
+      and _fy264(_ser264("2021-06", [900] * 14), "2021-09") is None and _fy264([], "2021-09") is None,
+      "  the twelve months are read only from the entity whose own first producing month is the well's: a month filed "
+      "with nothing before it does not start the year, and an entity that began earlier is not that well's first year")
+check(_od264.FIRST_YEAR_MIN_PRODUCING == 9 and _bd264.ASIDE_FEW_MONTHS == "production in fewer than 9 of the twelve"
+      and _od264.set_aside({"meta": {"first_year": {"set_aside_apis": ["38935359", "17734442"]}}})
+      == frozenset({"38935359", "17734442"}) and _od264.set_aside({}) == frozenset() and _od264.set_aside({"meta": {}}) == frozenset(),
+      "  the read lists the wells its first-year rule set aside, and a read from before the rule lists none")
+
+# folds a block keeps, and block weights that are read off a hash and not drawn
+_bl264 = [(i, j) for i in range(-20, 20) for j in range(-20, 20)]
+_fo264 = {b: _bd264.fold_of(b) for b in _bl264}
+check(_bd264.block_of(1234.5, -77.2) == (49, -4) and _bd264.block_of(1249.999, -75.0) == (49, -3)
+      and set(_fo264.values()) == {0, 1, 2, 3, 4} and all(sum(1 for f in _fo264.values() if f == k) == 320 for k in range(5))
+      and all(_fo264[(i, j)] not in {_bd264.fold_of(n) for n in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1))}
+              for i, j in _bl264),
+      "  a 25 km block's fold is read off its column and row: a fifth of any square of blocks in each fold, and the four "
+      "blocks beside a block always in other folds, so a test block's neighbours train")
+_wt264 = [_bd264.block_weight(b, 0) for b in _bl264]
+_WT264 = [0, 2, 2, 2, 0, 0, 1, 1]                 # block (49, -4) in resamples 0 to 7, as sha256 gives them anywhere
+check(all(isinstance(w, int) and w >= 0 for w in _wt264) and _wt264 == [_bd264.block_weight(b, 0) for b in _bl264]
+      and 0.9 < sum(_wt264) / len(_wt264) < 1.1 and 0.33 < _wt264.count(0) / len(_wt264) < 0.41
+      and _wt264 != [_bd264.block_weight(b, 1) for b in _bl264]
+      and [_bd264.block_weight((49, -4), r) for r in range(8)] == _WT264,
+      f"  a block's weight in a resample is a Poisson(1) count read off a hash of the two: the same on every call and "
+      f"in every build ({_WT264} for block (49, -4) in the first eight), a mean of {sum(_wt264) / len(_wt264):.2f} and "
+      f"{_wt264.count(0) / len(_wt264):.0%} of blocks left out over 1,600 blocks, and another set in the next resample")
+
+# a curve from its resamples, and what the line says of it
+# Three resamples' mean log predictions at four grid values, over wells that used 940 to 2,060 (the 10th and 90th
+# percentile of 800, 870, ... 2,200, each a well's own value). The means are 0, 0.1, 0.2 and 0.3, so the curve is
+# e^0.1 - 1 and so on. At the two ends of that range the three resamples read (0.10, 0.25), (0.20, 0.35) and (0, 0.30):
+# they move by 0.15, 0.15 and 0.30 across it, a mean of 0.2 (e^0.2 - 1 = 0.221) and a 5th to 95th percentile of 0.15 to
+# 0.285 (e^0.15 - 1 = 0.162, e^0.285 - 1 = 0.330).
+_g264 = [500, 1000, 1500, 2000]
+_ob264 = [800 + 70 * i for i in range(21)]
+_gr264 = [[0.0, 0.10, 0.20, 0.25], [0.0, 0.20, 0.20, 0.35], [0.0, 0.0, 0.20, 0.30]]
+_c264 = _bd264.curve_record(_g264, _gr264, _ob264, [[0.10, 0.25], [0.20, 0.35], [0.0, 0.30]])
+check(_bd264.used_range(_ob264) == [940, 1500, 2060] and _c264["observed_p10_p50_p90"] == [940, 1500, 2060]
+      and _c264["change_vs_lowest"] == [0.0, 0.105, 0.221, 0.35]
+      and _c264["inside_range"] == {"from": 940, "to": 2060, "change": 0.221, "band": [0.162, 0.33], "resamples": 3}
+      and _c264["still_rising_at_p90"] and _c264["reaches_90pct_of_gain_inside_range_at"] == 2000,
+      f"  a curve is the resamples' mean, as a change on its lowest grid value; and it keeps the change across the "
+      f"range its wells used, from their 10th percentile to their 90th, with the 5th to 95th percentile of that "
+      f"change over the resamples: {_c264['inside_range']}")
+# With the first resample falling across the range (0.10 to 0.05), the three move by -0.05, 0.15 and 0.30: the mean
+# still rises (0.133, e^0.133 - 1 = 0.143) and the band now holds zero (-0.03 to 0.285).
+_c264b = _bd264.curve_record(_g264, _gr264, _ob264, [[0.10, 0.05], [0.20, 0.35], [0.0, 0.30]])
+_n264 = _bd264.curve_record(_g264, _gr264, [1100 + 20 * i for i in range(21)], [[0.12, 0.19]] * 3)
+check(_c264b["inside_range"] == {"from": 940, "to": 2060, "change": 0.143, "band": [-0.03, 0.33], "resamples": 3}
+      and _n264["inside_range"] == {"from": 1140, "to": 1460, "change": 0.073, "band": [0.073, 0.073], "resamples": 3}
+      and _n264["reaches_90pct_of_gain_inside_range_at"] is None and not _n264["still_rising_at_p90"]
+      and "inside_range" not in _bd264.curve_record(_g264, _gr264, _ob264)
+      and "inside_range" not in _bd264.curve_record(_g264, _gr264, [1500] * 21, [[0.1, 0.2]] * 3),
+      f"  one resample that falls where the others rise leaves a mean that rises and a band that holds zero "
+      f"({_c264b['inside_range']['band']}); wells whose range passes no grid value still have their change across it, "
+      f"since its ends are their own; and wells that all used one value have no range to say a change across")
+_cv264 = {"grid": [1500, 1750, 2000, 2250, 2500, 2750], "change_vs_lowest": [0.0, 0.02, 0.05, 0.07, 0.09, 0.1],
+          "observed_p10_p50_p90": [1668.0, 2080.0, 2656.0], "reaches_90pct_of_gain_inside_range_at": 2500,
+          "still_rising_at_p90": True,
+          "inside_range": {"from": 1668.0, "to": 2656.0, "change": 0.069, "band": [0.032, 0.104], "resamples": 50}}
+_w264 = _od264._curve("proppant", _cv264, "lb/ft")
+check(_w264 == "output still rises with proppant at the top of the 1,668–2,656 lb/ft its wells used (output per foot +7% "
+               "across it, +3% to +10% over 50 refits on resampled blocks)",
+      f"  a response whose band stays clear of zero is said, with the band: {_w264}")
+_z264 = _od264._curve("proppant", {**_cv264, "inside_range": {**_cv264["inside_range"], "change": 0.052, "band": [-0.011, 0.094]}}, "lb/ft")
+_e264 = _od264._curve("proppant", {**_cv264, "inside_range": {**_cv264["inside_range"], "change": 0.037, "band": [0.001, 0.094]}}, "lb/ft")
+check(_z264 == "no clear change in output with proppant across the 1,668–2,656 lb/ft its wells used (output per foot +5% "
+               "across it, -1% to +9% over 50 refits on resampled blocks)"
+      and (_e264 or "").startswith("no clear change in output with proppant") and "+4% across it, 0% to +9% over" in (_e264 or ""),
+      f"  a band that holds zero, or that reaches it in the whole percent it is said in, is no response to say, however "
+      f"large the mean: {_z264}")
+_p264 = _od264._curve("water", {**_cv264, "still_rising_at_p90": False, "reaches_90pct_of_gain_inside_range_at": 50,
+                                "observed_p10_p50_p90": [40.0, 50.0, 62.0],
+                                "inside_range": {"from": 40.0, "to": 62.0, "change": 0.05, "band": [0.021, 0.081], "resamples": 50}}, "bbl/ft")
+_o264 = _od264._curve("proppant", {k: v for k, v in _cv264.items() if k != "inside_range"}, "lb/ft")
+check(_p264 == "output gains little from water beyond about 50 bbl/ft, inside the 40–62 bbl/ft its wells used (output per "
+               "foot +5% across it, +2% to +8% over 50 refits on resampled blocks)"
+      and _o264 == "output still rises with proppant at the top of the 1,668–2,656 lb/ft its wells used (output per foot "
+                   "+7% from 1,750 to 2,500 lb/ft)"
+      and [_od264._pct(v) for v in (0.004, -0.004, 0.066, -0.031)] == ["0%", "0%", "+7%", "-3%"],
+      "  a response that levels off inside the range says where, with its band; a read from before the resamples is "
+      "still read, one fit's curve and no band; and a change that rounds to nothing is a plain 0%")
+
+# The read as built: its own account of itself, the wells it set aside held to the production store, and the line.
+_dr264 = _od264.read()
+_m264 = _dr264["meta"]
+_fy264m, _ft264, _cf264 = _m264["first_year"], _m264["fit"], _m264["config"]
+_hb264 = _ft264["held_out_by_rounds"]
+check(_m264["version"] == "design-read-4" and _m264["wells_store"] == _ow264.meta()["version"]
+      and _m264["production_latest_month"] == _op264.meta()["latest_month"] == _fy264m["production_store"]["latest_month"]
+      and _fy264m["production_store"]["built"] == _op264.meta()["built"] and "seed" not in _cf264,
+      f"  the read on disk is design-read-4 over the wells store as held ({_m264['wells_store']}) and the production "
+      f"store of the same dump (to {_m264['production_latest_month']}), and its config holds no seed")
+_as264 = _fy264m["set_aside_apis"]
+check(len(_as264) == len(set(_as264)) == sum(_fy264m["set_aside"].values()) > 0 and _as264 == sorted(_as264)
+      and all(len(a) == 8 and a.isdigit() for a in _as264) and _fy264m["min_producing_months"] == _od264.FIRST_YEAR_MIN_PRODUCING
+      and set(_fy264m["set_aside"]) == {_bd264.ASIDE_NOT_FILED, _bd264.ASIDE_FEW_MONTHS, _bd264.ASIDE_NO_ENTITY},
+      f"  it counts the wells its first-year rule set aside by reason and lists each once by API number: "
+      f"{_fy264m['set_aside']}, beside the {_dr264['n']:,} it reads")
+_fl264 = _dr264["folds"]
+_at264 = _hb264["rounds"].index(_ft264["rounds"])
+check(len(_fl264) == 5 and sum(f["n_test"] for f in _fl264) == _dr264["n"] and all(f["blocks"] > 0 for f in _fl264)
+      and _ft264["rounds"] == _cf264["max_iter"] and max(_hb264["r2_context_design"]) - _hb264["r2_context_design"][_at264] <= 0.01
+      and len(_hb264["r2_context"]) == len(_hb264["r2_context_design"]) == len(_hb264["rounds"])
+      and all(abs(_dr264["cv"][k][0] - sum(f[k] for f in _fl264) / 5) < 0.001 for k in ("r2_context", "r2_context_design")),
+      f"  every well is a test well in one fold; the fit's {_ft264['rounds']} rounds sit within 0.01 of R² of the best "
+      f"length it checked ({dict(zip(_hb264['rounds'], _hb264['r2_context_design']))}); and the skill said is the "
+      f"folds' mean ({_dr264['cv']['r2_context_design'][0]} with design, {_dr264['cv']['r2_context'][0]} without)")
+_cu264 = [(pl, c, var, v[var]) for pl, p in _dr264["plays"].items()
+          for c, v in [(None, p)] + list((p.get("by_landing") or {}).items()) for var in ("prop_ft", "fluid_ft") if v.get(var)]
+_ir264 = [r["inside_range"] for _pl, _c, _v, r in _cu264 if r.get("inside_range")]
+check(_dr264["design_adds_skill"] and _cu264 and len(_ir264) >= 0.9 * len(_cu264)
+      and all(r["resamples"] == _cf264["resamples"] == 50 and r["band"][0] <= r["band"][1] and r["from"] < r["to"]
+              for r in _ir264)
+      and all([r["inside_range"]["from"], r["inside_range"]["to"]] == [r["observed_p10_p50_p90"][0], r["observed_p10_p50_p90"][2]]
+              for _pl, _c, _v, r in _cu264 if r.get("inside_range"))
+      and {pl for pl, c, _v, _r in _cu264 if c is None} == {pl for pl, p in _dr264["plays"].items()
+                                                              if p["n"] >= _cf264["min_play_wells"] and pl != "other"},
+      f"  {len(_ir264)} of its {len(_cu264)} curves keep the change across their wells' own range with the band of "
+      f"{_cf264['resamples']} resamples, for every play of {_cf264['min_play_wells']} wells or more: "
+      f"{sum(1 for r in _ir264 if round(r['band'][0] * 100) <= 0 <= round(r['band'][1] * 100))} of them with a band "
+      f"that holds zero, where the line says no response")
+# The wells set aside, read again from the production store: each fails the rule, by the reason counted.
+_first264 = {}
+for _a in _as264:
+    _first264.setdefault(_a[:3], set()).add(_a)
+_got264 = {}
+for _cc, _want in sorted(_first264.items()):
+    for _w in _ow264.county(_cc):
+        if _w["api"] in _want:
+            _got264[_w["api"]] = _bd264.own_first_year(_w["api"], _w["production"]["first"])
+_nf264 = sum(1 for v in _got264.values() if v is not None and v[0] < 12)
+_fw264 = sum(1 for v in _got264.values() if v is not None and v[0] == 12 and v[1] < _od264.FIRST_YEAR_MIN_PRODUCING)
+check(len(_got264) == len(_as264) and _nf264 == _fy264m["set_aside"][_bd264.ASIDE_NOT_FILED]
+      and _fw264 == _fy264m["set_aside"][_bd264.ASIDE_FEW_MONTHS]
+      and sum(1 for v in _got264.values() if v is None) == _fy264m["set_aside"][_bd264.ASIDE_NO_ENTITY],
+      f"  read again from the production store, every well set aside fails the rule by the reason the read counts: "
+      f"{_nf264} with a month of the twelve not on file, {_fw264} with all twelve filed and fewer than nine producing")
+# The line at Orla and at Stanton: the offsets it counts are the model's own wells.
+for _nm264, _lat264, _lon264 in (("Orla", 31.82, -103.93), ("Stanton", 32.13, -101.79)):
+    _of264 = _od264.offsets(_lat264, _lon264, _m264["first_months"][1], _cf264) or []
+    _k264 = sum(1 for _d, w, _b in _of264 if w["api"] in set(_as264))
+    _cl264 = _od264.clause(_lat264, _lon264) or ""
+    _kept264 = [w for _d, w, _b in _of264 if w["api"] not in set(_as264)]
+    check(f"offset completions (the {len(_of264) - _k264} horizontals within 3 mi" in _cl264
+          and ", all twelve filed and at least 9 of them with production" in _cl264
+          and (f"; {_k264} more set aside by that test)" in _cl264) == bool(_k264)
+          and ("more set aside" in _cl264) == bool(_k264),
+          f"  at {_nm264} the line counts {len(_of264) - _k264} offsets and says {_k264} more were set aside by the "
+          f"first-year test")
+    check(all((_bd264.own_first_year(w["api"], w["production"]["first"]) or (0, 0))[0] == 12
+              and (_bd264.own_first_year(w["api"], w["production"]["first"]) or (0, 0))[1] >= _od264.FIRST_YEAR_MIN_PRODUCING
+              for w in _kept264)
+          and " over 50 refits on resampled blocks" in _cl264 and " with design from fold to fold)" in _cl264,
+          f"  and each of the {len(_kept264)} it keeps has its twelve months on file with nine or more producing; the "
+          f"response is said with its band and the skill with its range over the folds")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402
@@ -36406,7 +36602,7 @@ check(set(_odl.LANDING_CLASSES) == {c for t in _odl.TARGETS.values() for c, _rx 
 _drl = _odl.read()
 _lm = (_drl.get("meta") or {}).get("landing") or {}
 _ck = _lm.get("checked_against_field_names") or {}
-check(_drl.get("meta", {}).get("version") == "design-read-3" and (_ck.get("agree_share") or 0) >= 0.8
+check(_drl.get("meta", {}).get("version") == "design-read-4" and (_ck.get("agree_share") or 0) >= 0.8
       and all(sum(v["n"] for v in (p.get("landing") or {}).values()) + p.get("landing_not_named", 0) == p["n"]
               for p in (_drl.get("plays") or {}).values()),
       f"  the read on disk names a landing for its wells, every play's wells counted once, and agrees with the RRC field "
@@ -36505,13 +36701,13 @@ check(not any(_odw.water_on_test(w) for w in _aw) and all(_odw.gas_alone(w) for 
 _drw = _odw.read()
 _mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
 _tested = _drw["meta"]["water_on_test"]["tested"]
-check(_drw["meta"]["version"] == "design-read-3" and _drw["meta"]["wells_store"] == "oil-wells-4"
+check(_drw["meta"]["version"] == "design-read-4" and _drw["meta"]["wells_store"] == "oil-wells-5"
       and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
       and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
               for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]
               for kind in part.values() for v in kind.values())
       and 0 < _tested["oil"] + _tested["gas"] <= _drw["n"],
-      f"  the read on disk keeps the water on test (design-read-3 over oil-wells-4): the Midland Basin's oil wells in "
+      f"  the read on disk keeps the water on test (design-read-4 over oil-wells-5): the Midland Basin's oil wells in "
       f"both age bands, each band from {_odw.MIN_WATER_WELLS} wells or more, its quartiles in order; tested {_tested} "
       f"of {_drw['n']:,}")
 

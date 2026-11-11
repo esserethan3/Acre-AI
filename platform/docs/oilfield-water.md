@@ -3973,6 +3973,13 @@ record cites by hash is on `main`.
   restarted from it. The push that merged it ran the full job on `main`, run 3366 (id 42943960336), which passed every
   suite and the type check over every module (02:08 to 02:26 UTC), its ETL suite in seven and a half minutes (02:10 to
   02:17 UTC).
+- *2026-11-11, #112:* production by county, the county or counties a lease's wells are in and its split between them
+  as RRC's estimate, with #111's CI record, `6eb2a5c1` to `976a2b97`. `checks.sh` passed in full on `976a2b97`, 21
+  minutes. Its smoke job, tests run 3367 (id 42951278356), passed every step from 03:13 to 03:20 UTC. #112 merged with
+  a merge commit, `2a516403`, at 03:20 UTC, and the session's branch restarted from it. With it the statewide layers
+  Ethan set as the bar for the Martin County proof of concept are on `main`. The push that merged it ran the full job
+  on `main`, run 3368 (id 42952149205), which passed every suite and the type check over every module (03:20 to 03:40
+  UTC), its ETL suite in eight and a quarter minutes (03:22 to 03:30 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -36397,6 +36397,137 @@ check(_wm265.get("version") == "oil-wells-6" and _pc265 is not None
       f"holds for that entity ({len(_part265):,} of them with fewer than twelve filed or producing)")
 del _ls265, _two265, _ws265, _cmp265, _same265, _part265
 release_stores()
+# ---------------------------------------------------------------- the district's enabling law in the oilfield lens (2026-11-11)
+print("\noilfield lens: what the district's enabling law says of oilfield water, as a fact of the district")
+import districtlaws as _dl243                                                # noqa: E402
+import oilfieldlens as _olz243                                               # noqa: E402
+
+# A made-up code: one chapter with every kind the lens takes and two it must leave, one chapter that says nothing of
+# the kind, and a district with no chapter.
+_lead243 = "(c) In addition to the fee authorized under Subsection (b), the district may impose an export fee using one of the following methods:"
+_fake243 = {"meta": {"retrieved": "2026-11-10"},
+            "districts": {"Alpha Groundwater Conservation District": {"chapter": "9901"},
+                          "Beta Groundwater Conservation District": {"chapter": "9902"},
+                          "Gamma Groundwater Conservation District": {}},
+            "chapters": {"9901": {"provisions": [
+                {"kind": "oil_gas_mining", "section": "9901.001", "heading": "DEFINITIONS",
+                 "lines": ['(4) "Groundwater" means water located beneath the earth\'s surface. The term does not include water '
+                           "produced with oil in the production of oil and gas."]},
+                {"kind": "oil_gas_mining", "section": "9901.051", "heading": "APPOINTMENT OF DIRECTORS",
+                 "lines": ["(a) The commissioners court shall appoint directors as follows:",
+                           "(4) one director to represent the industrial and mining interests of the county."]},
+                {"kind": "rrc_permitted_wells", "section": "9901.102", "heading": "WELLS UNDER JURISDICTION OF RAILROAD COMMISSION",
+                 "lines": ["(b) A groundwater well drilled or operated in the district under a permit issued by the railroad "
+                           "commission is under the exclusive jurisdiction of the railroad commission."]},
+                {"kind": "rrc_injection_standing", "section": "9901.103", "heading": "APPEARANCE BEFORE RAILROAD COMMISSION",
+                 "lines": ["The district may appear before the Railroad Commission of Texas and present evidence relating to a "
+                           "pending permit application for an injection well to be located in the district."]},
+                {"kind": "no_water_trade", "section": "9901.104", "heading": "PROHIBITION: SUPPLY OF WATER",
+                 "lines": ["The district may not contract to or take an action to supply groundwater inside or outside the district."]},
+                {"kind": "export", "section": "9901.151", "heading": "FEES", "lines": [_lead243]},
+                {"kind": "fee_limit", "section": "9901.151", "heading": "FEES", "export": True,
+                 "lines": [_lead243, "(2) a combined production and export fee not to exceed 17 cents for each thousand gallons for water used."],
+                 "figures": [{"phrase": "17 cents for each thousand gallons", "dollars": 0.17, "per": "1,000 gallons", "use": None,
+                              "for": "for water used"}]},
+                {"kind": "export", "section": "9901.152", "heading": "OTHER FEES",
+                 "lines": ["The district may:", "(1) impose a fee on water exported from the district; and"]},
+                {"kind": "export", "section": "9901.153", "heading": "TRANSFERS",
+                 "lines": ["(c) A transfer of groundwater for use outside the district is not a transfer outside the district if the transfer:"]},
+            ]}, "9902": {"provisions": [
+                {"kind": "no_tax", "section": "9902.151", "heading": "TAXES PROHIBITED", "lines": ["The district may not impose a tax."]}]}}}
+_real243 = _dl243._load
+try:
+    _dl243._load = lambda: _fake243
+    _a243 = _dl243.oilfield("Alpha Groundwater Conservation District") or {}
+    _b243 = _dl243.oilfield("Beta Groundwater Conservation District")
+    _cl243 = _dl243.clause("Alpha Groundwater Conservation District")
+    _sup243, _dis243 = _a243.get("supply") or [], _a243.get("disposal") or []
+    check(_a243.get("chapter") == "9901" and _a243.get("read") == "2026-11-10" and len(_sup243) == 5
+          and _sup243[0] == "wells the Railroad Commission permits are outside its rules, and water produced under that permit "
+                            "may leave the district without its permit (§ 9901.102)"
+          and _sup243[1] == "production and export fee together at most 17¢ per 1,000 gallons (§ 9901.151(c))"
+          and _sup243[2] == "\"(4) 'Groundwater' means water located beneath the earth's surface. The term does not include water "
+                            "produced with oil in the production of oil and gas.\" (§ 9901.001)"
+          and _sup243[3] == '"The district may: (1) impose a fee on water exported from the district" (§ 9901.152)'
+          and _sup243[4] == '"(c) A transfer of groundwater for use outside the district is not a transfer outside the district if '
+                            'the transfer: …" (§ 9901.153(c))'
+          and _dis243 == ["may appear before the Railroad Commission on an injection well application (§ 9901.103)"],
+          "  a made-up chapter: wells the Commission permits and the export fee's limit in the groundwater line's words, then "
+          "the chapter's own lines in quotation marks with their sections, in the chapter's order (a quotation mark inside "
+          "one written single, a list item with the line that introduces it and without its closing 'and', a line that "
+          f"only introduces a list ended with an ellipsis); its standing before the Commission apart: {_dis243}")
+    check(not any("9901.051" in s or "9901.104" in s for s in _sup243 + _dis243)
+          and sum("9901.151" in s for s in _sup243) == 1
+          and all(s in _cl243 for s in _sup243[:2] + _dis243),
+          "  a line that names mining and neither oil nor gas is left (the director for mining interests), a bar on the "
+          "district's own supply of water is the groundwater line's to say, the line that only introduces the export fee's "
+          "methods is left where the limit read from them is said, and each sentence the two readers share is the same "
+          "sentence in both")
+    check(_b243 == {"chapter": "9902", "read": "2026-11-10", "supply": [], "disposal": []}
+          and _dl243.oilfield("Gamma Groundwater Conservation District") is None and _dl243.oilfield(None) is None
+          and _dl243.oilfield("NONE") is None,
+          "  a chapter that says nothing of the kind gives two empty lists, and a district with no chapter in the code gives "
+          "nothing at all")
+    _ls243 = _olz243._law_facts("supply", "Alpha Groundwater Conservation District / Beta Groundwater Conservation District",
+                                "TWDB's district map at the centroid")
+    _ld243 = _olz243._law_facts("disposal", "Alpha Groundwater Conservation District", "the parcel's own stamp")
+    check(len(_ls243) == 1 and _ls243[0]["row"] == "district_enabling_law"
+          and _ls243[0]["reach"] == "Alpha Groundwater Conservation District, the parcel's groundwater district (TWDB's district "
+                                    "map at the centroid)"
+          and _ls243[0]["text"] == "its enabling law (Special District Local Laws Code ch. 9901): " + "; ".join(_sup243)
+          + " — the chapter as the code prints it, beside chapter 36 of the Water Code; not the district's rules, and not a permit"
+          and set(_ls243[0]["stores"]) == {"data/water/district_enabling_laws.json", "data/overlays/gcd.geojson"}
+          and len(_ld243) == 1 and _ld243[0]["text"].startswith("its enabling law (Special District Local Laws Code ch. 9901): may "
+                                                                "appear before the Railroad Commission")
+          and _olz243._law_facts("demand", "Alpha Groundwater Conservation District", "the parcel's own stamp") == []
+          and _olz243._law_facts("supply", "Gamma Groundwater Conservation District", "the parcel's own stamp") == []
+          and _olz243._law_facts("supply", None, "unknown") == [],
+          "  the lens says it as a fact of the district, dated by the code's store and the district map: one fact for each "
+          "district the point lies in whose chapter speaks, in the part it bears on, and none for a chapter that is silent, "
+          "a district with no chapter or a point in no district")
+    _lz243 = _olz243.lens({"parcel.gcd": "Alpha Groundwater Conservation District"}, lines={})
+    _in243 = {p["part"]: [f["row"] for f in p["facts"]] for p in _lz243["parts"]}
+    check(_in243["supply"][-1] == "district_enabling_law" and _in243["disposal"][-1] == "district_enabling_law"
+          and "district_enabling_law" not in _in243["demand"]
+          and _in243["supply"].index("district_enabling_law") >= len(_olz243.PARTS[0][3]),
+          "  in the lens it follows the supply part's rows and the disposal part's, and the demand part has none")
+finally:
+    _dl243._load = _real243
+# The code as held: whatever the lens says of a chapter is in the groundwater line's clause or is the chapter's own line.
+_doc243 = _dl243._load()
+_all243 = {n: _dl243.oilfield(n) for n in (_doc243.get("districts") or {})}
+_with243 = {n: o for n, o in _all243.items() if o and (o["supply"] or o["disposal"])}
+_bad243 = []
+for _n, _o in _with243.items():
+    _ch = (_doc243["chapters"][_o["chapter"]].get("provisions") or [])
+    _own = {" ".join(ln.strip() for ln in p["lines"]).replace('"', "'") for p in _ch}
+    _cl = _dl243.clause(_n)
+    for _s in _o["supply"] + _o["disposal"]:
+        if _s.startswith('"'):
+            _body = _s[1:_s.rindex('" (§')]
+            _body = _body[:-2] if _body.endswith(" …") else _body
+            if not any(x == _body or (x.startswith(_body) and x[len(_body):] in ("; and", "; or", ";")) for x in _own):
+                _bad243.append((_n, _s[:60]))
+        elif _s not in _cl:
+            _bad243.append((_n, _s[:60]))
+_js243 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check(_doc243 and _with243 and not _bad243 and "district_enabling_law: 'District enabling law'" in _js243,
+      f"  on the code as held: {len(_with243)} districts' chapters say something of the kind, {sum(bool(o['disposal']) for o in _with243.values())} "
+      "of them of an injection well before the Commission; every quotation is a provision's own lines and every other "
+      f"sentence is in the groundwater line's clause for that district (not so: {_bad243[:2]}); the tract page names the row")
+_gp243 = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))["parcels"]
+_at243 = {n: _olz243.lens(_gp243[n]["record"], lines={}) for n in ("reagan_midland_basin", "pecos_fort_stockton", "martin_stanton")}
+_f243 = {n: {p["part"]: [f["text"] for f in p["facts"] if f["row"] == "district_enabling_law"] for p in lz["parts"]} for n, lz in _at243.items()}
+check(len(_f243["reagan_midland_basin"]["disposal"]) == 1 and "§ 8883.103" in _f243["reagan_midland_basin"]["disposal"][0]
+      and not _f243["reagan_midland_basin"]["supply"]
+      and len(_f243["pecos_fort_stockton"]["supply"]) == 1 and "§ 8851.104(a)" in _f243["pecos_fort_stockton"]["supply"][0]
+      and "§ 8851.104(b)" in _f243["pecos_fort_stockton"]["supply"][0] and not _f243["pecos_fort_stockton"]["disposal"]
+      and not any(_f243["martin_stanton"].values()),
+      "  at the golden parcels: Santa Rita's standing before the Commission is said in the Reagan County parcel's disposal "
+      "part (§ 8883.103), Middle Pecos's two lines on water leaving the district in Fort Stockton's supply part "
+      "(§ 8851.104), and nothing at Stanton, whose district has no chapter in the code")
+del _doc243, _all243, _with243, _gp243, _at243
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

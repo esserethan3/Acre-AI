@@ -13,6 +13,12 @@ store parsed it from the code's own phrase, never converted between units. A lim
 charges is in its schedule (districtfees.py), and a tax limit is not the rate the district levies. Where the chapter is
 silent the clause says nothing about it, because chapter 36 of the Water Code governs there and it is not read here. A
 district with no chapter in the code gets no clause.
+
+FOR THE OILFIELD LENS. oilfield() gives what a chapter says that bears on oilfield water, apart from the rest: for the
+supply part, wells the Railroad Commission permits, a limit on an export fee, the chapter's own lines on water leaving
+the district and its own lines naming oil, gas, injection, coal or lignite; for the disposal part, the district's
+standing before the Commission on an injection well. A provision clause() also says is said in the same words, and a
+provision no reader paraphrases is given as the code's own line in quotation marks.
 """
 from __future__ import annotations
 
@@ -31,6 +37,12 @@ _USE = {"agricultural": "for agricultural use", "other than agricultural": "for 
 _USE_ORDER = ("agricultural", "other than agricultural", "any purpose", None)
 # what a bar on the district's own dealing in water names, in the order a reader takes it
 _VERBS = ("purchase", "sell", "transport", "export", "distribute", "supply")
+# the two Railroad Commission provisions, in the words the groundwater line and the oilfield lens both say them
+_STANDING = "may appear before the Railroad Commission on an injection well application"
+_RRC_WELLS = ("wells the Railroad Commission permits are outside its rules, and water produced under that permit "
+              "may leave the district without its permit")
+# a line of a chapter's oil, gas and mining provisions that bears on oilfield water names one of these
+_OILFIELD_WORDS = re.compile(r"\boil\b|\bgas\b|\binjection\b|\blignite\b|\bcoal\b", re.I)
 
 
 @functools.lru_cache(maxsize=1)
@@ -191,11 +203,10 @@ def clause(district) -> str:
     bits = [b for b in [_tax(ps)] + _fee(ps) if b]
     st = [p for p in ps if p["kind"] == "rrc_injection_standing"]
     if st:
-        bits.append(f"may appear before the Railroad Commission on an injection well application ({_secs(st)})")
+        bits.append(f"{_STANDING} ({_secs(st)})")
     rw = [p for p in ps if p["kind"] == "rrc_permitted_wells"]
     if rw:
-        bits.append(f"wells the Railroad Commission permits are outside its rules, and water produced under that permit "
-                    f"may leave the district without its permit ({_secs(rw)})")
+        bits.append(f"{_RRC_WELLS} ({_secs(rw)})")
     tr = _trade(ps)
     if tr:
         bits.append(tr)
@@ -207,3 +218,43 @@ def clause(district) -> str:
     read = meta().get("retrieved") or ""
     return (f"its enabling law (Special District Local Laws Code ch. {num}" + (f", read {read}" if read else "") + "): "
             + "; ".join(bits) + " — the Legislature's limits, not what the district charges or levies")
+
+
+def _quote(p: dict) -> str:
+    """A provision in the code's own words, with its section: the lines that introduce a list item and then the item,
+    the "; and" or "; or" that closes an item dropped, and a line that only introduces a list ended with an ellipsis.
+    A quotation mark inside the line is written as a single one."""
+    text = re.sub(r";\s*(?:and|or)$", "", " ".join(ln.strip() for ln in p["lines"])).rstrip(";").replace('"', "'")
+    return f'"{text}{" …" if text.endswith(":") else ""}" ({_secs([p])})'
+
+
+def oilfield(district) -> dict | None:
+    """What the district's enabling law says that bears on oilfield water: {"chapter", "read", "supply": [...],
+    "disposal": [...]}, each list empty where the chapter says nothing of the kind; None for a district with no chapter
+    in the code. supply: wells the Railroad Commission permits and a limit on an export fee, each in clause()'s words,
+    then the chapter's own lines on water leaving the district and its own lines naming oil, gas, injection, coal or
+    lignite (a line that only introduces a list is left out where an item of the list, or a limit read from it, is
+    said). disposal: the district's standing before the Commission on an injection well, in clause()'s words. A
+    chapter's silence is not read as anything: chapter 36 of the Water Code governs there."""
+    hit = chapter_for(district)
+    if not hit:
+        return None
+    num, ch = hit
+    ps = ch.get("provisions") or []
+    supply: list[str] = []
+    rw = [p for p in ps if p["kind"] == "rrc_permitted_wells"]
+    if rw:
+        supply.append(f"{_RRC_WELLS} ({_secs(rw)})")
+    supply += [s for s in _fee(ps) if s.startswith(("export fee", "production and export fee"))]
+    own = [p for p in ps if p["kind"] == "export"
+           or (p["kind"] == "oil_gas_mining" and _OILFIELD_WORDS.search(p["lines"][-1]))]
+    for p in own:
+        # a line that only introduces a list says nothing the list's own items, or a limit read from them, do not
+        lead_only = p["lines"][-1].rstrip().endswith(":")
+        said_already = any(f"({_secs([p])})" in s for s in supply) or any(
+            q is not p and q["section"] == p["section"] and q["lines"][:len(p["lines"])] == p["lines"] for q in own)
+        if not (lead_only and said_already):
+            supply.append(_quote(p))
+    st = [p for p in ps if p["kind"] == "rrc_injection_standing"]
+    return {"chapter": num, "read": meta().get("retrieved") or None, "supply": supply,
+            "disposal": [f"{_STANDING} ({_secs(st)})"] if st else []}

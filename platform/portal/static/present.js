@@ -42,7 +42,7 @@
   };
   // the oilfield lens (oilfieldlens.py): supply, demand and disposal, each fact the row's own sentence with its reach and
   // the date its stores were read; an absence is said, and what is not held yet is named. No tier, score or promise.
-  const LENS_ROW = {oilfield_supply_wells: 'Oilfield supply wells', brackish_band: 'Brackish band (1,000–9,999 mg/L)', groundwater_district: 'Groundwater district',
+  const LENS_ROW = {oilfield_supply_wells: 'Oilfield supply wells', brackish_band: 'Brackish band (1,000–9,999 mg/L)', groundwater_district: 'Groundwater district', district_enabling_law: 'District enabling law',
     frac_activity: 'Frac jobs (FracFocus)', drilling_permits: 'Drilling permits and spuds (RRC)', frac_water_ahead: 'Frac water ahead (RRC permits, FracFocus)', oilfield_demand: 'Oilfield demand (TWDB mining water)', unit_water: 'Water and proppant to develop the unit (USGS)', disposal_wells: 'Disposal wells',
     daily_injection: 'Daily injection (TexNet)', enhanced_recovery: 'Enhanced recovery injection (RRC H-10)', carbon_storage: 'Carbon storage (RRC Class VI)', storage_brine: 'Storage and brine mining wells (RRC)',
     swd_screen: 'Disposal-site screen (RRC Permian)', seismic_response_area: 'Seismic response area (RRC)', seismicity: 'Earthquakes', shaking: 'Shaking (USGS ShakeMap)',

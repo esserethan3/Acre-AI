@@ -7014,3 +7014,52 @@ months as twelve whatever was on file in them. Both were named as open earlier t
   counts. The two agree for every well compared, and one of them could go. A lease of several wells keeps the counts
   too, and no line says them.
 - **What it does not touch.** The production store, the dossier's sentences, and every line but `oil_wells`.
+
+## The enabling law in the oilfield lens (2026-11-11)
+
+The districts' enabling laws were read into a store on 2026-11-10 (above), and the groundwater line says each
+district's limits from it. The oilfield lens did not have them: what it said of a district was the district's own
+rules on oilfield water and its export charge. A chapter says things neither holds, and the lens now says them as a
+fact of the district.
+
+- **What it takes.** `districtlaws.oilfield` gives what a chapter says that bears on oilfield water. For the supply
+  part: that wells the Railroad Commission permits are outside the district's rules (5 districts), the limit on an
+  export fee (10), and the chapter's own lines on water leaving the district or naming oil, gas, injection, coal or
+  lignite (27 lines in 20 districts). For the disposal part: that the district may appear before the Commission on an
+  injection well application (4 districts). 31 of the 82 districts with a chapter get a fact, 27 in the supply part
+  and 4 in the disposal part.
+- **In whose words.** A provision the groundwater line also says is said in the same words, from one constant in the
+  reader. A provision no reader paraphrases is the code's own line in quotation marks with its section. Refugio GCD's
+  reads "(e) Notwithstanding Section 36.117, Water Code, the district may assess a production fee under Subsection (c)
+  of this section for any water produced for injection into a geologic formation for the recovery of oil or natural
+  gas." (§ 8854.102(e)). A list item is quoted with the line that introduces it, and a line that only introduces a
+  list is left out where one of its items, or a limit read from them, is said.
+- **What it leaves.** A line among a chapter's oil, gas and mining provisions that names none of oil, gas, injection,
+  coal or lignite: the general list of beneficial uses in the two subsidence districts' definitions, and the director
+  Brush Country's chapter gives its industrial and mining interests. A bar on the district's own dealing in water, a
+  tax limit and eminent domain stay the groundwater line's.
+- **At the golden parcels.** The Reagan County parcel's disposal part says Santa Rita may appear before the Commission
+  on an injection well application (§ 8883.103). Fort Stockton's supply part quotes Middle Pecos's two lines on water
+  leaving the district: "(a) The district may not impose a rule on the production of groundwater for use outside the
+  district that is in addition to the rules the district imposes on the production of groundwater for use inside the
+  district." (§ 8851.104(a)) and "(b) In addition to other fees assessed by the district, the district may assess a
+  fee on groundwater transferred out of the district in an amount not to exceed 10 percent of the amount of the fee
+  assessed for the production of water for use in the district." (§ 8851.104(b)). The other six have no fact. Four lie
+  in districts whose chapters say nothing of the kind (Reeves County, McMullen, Cow Creek, Sandy Land), Stanton's
+  district has no chapter in the code, and Gardendale lies in no district.
+- **Where it shows.** On the tract page's lens card, where the row is named "District enabling law"; in the fact
+  memo's lens; and in a dossier's water section, which reads the lens at the mean of its wells' points. Martin
+  County's five dossiers are as they were: Permian Basin UWCD has no chapter in the code.
+- **What it is not.** The chapter as the code prints it, beside chapter 36 of the Water Code: not the district's
+  rules, not a fee the district charges and not a permit. A chapter's silence is not said, and a district with no
+  chapter gets no fact.
+- **Checked.** The ETL suite gives the reader a made-up chapter with every kind the lens takes and two it must leave,
+  and holds each sentence, its order and its section; the lead line of a list left out where the limit read from the
+  list is said; a chapter that is silent and a district with no chapter; and the lens's fact, its reach, its stores
+  and its place after the rows of the supply and disposal parts. On the code as held it holds every quotation to a
+  provision's own lines and every other sentence to the groundwater line's clause for that district, and the facts at
+  the Reagan County, Fort Stockton and Stanton parcels.
+- **Open.** A fact is as long as its chapter's lines: Red River's supply fact runs to 1,092 characters. The lens dates
+  the fact by the day the code was read, 2026-11-10, and a chapter amended since is not known here until the store is
+  rebuilt.
+- **What it does not touch.** The store, the groundwater line's words, every site line and the golden rows.

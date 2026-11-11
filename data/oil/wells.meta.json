@@ -1,6 +1,6 @@
 {
- "version": "oil-wells-4",
- "built": "2026-11-10",
+ "version": "oil-wells-5",
+ "built": "2026-11-11",
  "retrieved": "2026-11-08",
  "published": "2026-10-15",
  "dates_note": "retrieved and published are the oldest of the RRC files' download and listed dates; each file's own are under sources",
@@ -51,13 +51,16 @@
   "frac_rows": 3663430,
   "framing_lines": 1,
   "horizontal": 149998,
+  "leases_with_a_bore_by_its_filings_alone": 17244,
   "no_position": 200205,
   "parent_child_child": 21222,
   "parent_child_co-developed": 47649,
   "parent_child_parent": 16936,
   "parent_child_standalone": 31631,
-  "production_lease": 419439,
-  "production_well": 241572,
+  "production_lease": 424702,
+  "production_lease_of_more_than_one_lease": 36856,
+  "production_well": 236309,
+  "production_well_of_more_than_one_lease": 22619,
   "well_bores": 1214063,
   "with_frac": 116873,
   "with_test": 255816
@@ -1948,7 +1951,7 @@
   ]
  },
  "rules": {
-  "production_basis": "a lease with one well on it is that well's production ('well'); a lease with more is the lease's ('lease of N wells'), never split",
+  "production_basis": "a lease with one well on it is that well's production ('well'); a lease with more is the lease's ('lease of N wells'), never split; a lease's wells are the dump's completion table's and the Full Wellbore file's filings' together, so a lease another bore reported on before is not one well's own; a record that sums more than one lease says how many under 'leases', and N is then the largest lease's count",
   "water": "the latest W-10/G-10 test day's water (water_bpd, whole barrels a day), oil or a gas well's condensate (oil_bpd, barrels a day, from the tenths the forms give) and gas (gas_mcfd, MCF a day); an oil well's water_oil_ratio (bbl/bbl) and a gas well's water_gas_ratio (bbl/MMcf) on that day, none from a G-10 that reports no condensate and no water; water_estimate_bbl = an oil well's ratio x oil and condensate to date, or a gas well's x gas and casinghead gas to date, on a well-basis well, a rough figure and not a measurement",
   "horizontal": "a horizontal permit, else a bottom spot 1500 ft or more from the surface hole, else perforations 1000 ft or more below total depth",
   "parent_child": {
@@ -1961,9 +1964,15 @@
   "volumes": "[oil bbl, gas mcf, condensate bbl, casinghead gas mcf]; last12 = [oil+condensate bbl, gas+casinghead mcf]; peak = [oil+condensate bbl in the best month, the month]",
   "casing": "[size in, weight lb/ft, depth set ft, multistage tool ft, cement sacks, hole size in, top of cement]",
   "liners": "[size in, sacks, top ft, bottom ft]",
-  "forms": "[formation, top ft] as the completion filings record them"
+  "forms": "[formation, top ft] as the completion filings record them",
+  "filings": "[form received, completed, drilling completed] of each completion filing, oldest first, where a bore has more than one; compl, w2g1 and drl_compl are the current filing's, the latest with perforations, else the latest",
+  "elev": "[feet above mean sea level, the point measured from: GL ground level, DF derrick floor, KB kelly bushing, RT rotary table, GR ground] from the latest filing that gives one",
+  "plugs": "[date plugged as the W-3 reports it, date the W-3 reached RRC's district office, type of well at time of plugging: O oil, G gas, D dry hole, S service] of each plugging record",
+  "permits": "the drilling permit numbers the Full Wellbore file lists for the bore",
+  "ext": "the Rule 14(b)(2) extension on file: status (A approved, C cancelled, D denied, E expired), approved, expires, denied, flags (the guide's names of the violations that would cause an extension to be denied) and options (the guide's names of the HB 2259 options, each with the byte the file gives)",
+  "h15": "reports: how many H-15 records; current: the most current; last_test: the latest with a test date where that is another. status: A approved, C compliant, D delinquent, N filed but not approved, P approval pending, W a W3A plugging extension filed, U UIC H5 violation, E no test project extension, X W1X denied; type: F fluid level test, M mechanical integrity test"
  },
  "positions": "WGS84 from the Full Wellbore file's WBNEWLOC (seven decimals); a well with none sits at its bottom spot (placed: 'bottom spot'), NAD83 from rrc_wellbores.json.gz",
- "not_kept": "operator names and numbers, lease names and numbers, gas well ids, well names and numbers, field names (each well keeps its play), the survey name, FracFocus trade names, suppliers and ingredients",
+ "not_kept": "operator names and numbers, lease names and numbers, gas well ids, well names and numbers, field names (each well keeps its play), the survey name, the cementing company on a plugging record, the application, surety and bond numbers on a 14(b)(2) record, FracFocus trade names, suppliers and ingredients",
  "is_not": "a title, a lease or a royalty record: what RRC's filings and FracFocus disclosures say of each well bore, as filed"
 }

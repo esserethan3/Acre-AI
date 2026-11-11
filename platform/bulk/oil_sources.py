@@ -1,8 +1,11 @@
 """The four raw sources behind the oil and gas wells store (build_oil_wells.py), each read into memory and none kept whole.
 
     wellbores(path)       RRC's Full Wellbore file (dbf900.txt.gz, layout wba091): per well bore, its surface location,
-                          total depth, completion dates, the current completion's perforations and liners, every casing
-                          string and formation top the filings record, and its production keys (held in memory only)
+                          total depth, completion dates (the current filing's, and every filing's where it has more
+                          than one), the current completion's perforations and liners, every casing string and
+                          formation top the filings record, its elevation, whether a directional survey or an
+                          inclination report is on file, its plugging records, its drilling permit numbers, its Rule
+                          14(b)(2) extension and its H-15 reports, and its production keys (held in memory only)
     leases(path)          RRC's Production Data Query dump (PDQ_DSV.zip): per oil lease or gas well, the monthly
                           production since January 1993 summed (to date, the first 6, 12 and 24 months, the best month,
                           the last twelve), its latest field, and the wells on it
@@ -13,8 +16,10 @@
                           and fluid system
 
 NEVER KEPT, in memory or out. Operator names and numbers, lease names, well names and numbers, the survey's name in
-WBNEWLOC (a grantee's name), trade names, suppliers and the FracFocus ingredient list. A lease or gas well number is read
-only to join a well bore to its production, and leaves this module only as the join's key, never in a store.
+WBNEWLOC (a grantee's name), the cementing company and the party a log was released to on a plugging record, the
+operator, lease, well, application, surety and bond numbers on a 14(b)(2) or H-15 record, trade names, suppliers and the
+FracFocus ingredient list. A lease or gas well number is read only to join a well bore to its production, and leaves
+this module only as the join's key, never in a store.
 """
 from __future__ import annotations
 
@@ -62,6 +67,37 @@ def signed7(s: str) -> float | None:
     return sign * v if v else None
 
 
+ELEV_REFS = ("GL", "DF", "KB", "RT", "GR")    # WB-ELEVATION-CODE: ground level, derrick floor, kelly bushing, rotary table, ground
+PLUG_TYPES = "OGDS"                           # WB-PLUG-TYPE-WELL, the type of well at time of plugging: oil, gas, dry hole, service
+EXT_STATUS = "ACDE"                           # WB14B2-EXT-STATUS-FLAG: approved, cancelled, denied, expired
+# WB14B2-WELL-VIOLATIONS: one byte each from position 59, in the guide's order and under its names. A flag is set where
+# its byte is not blank: the guide's letters for them differ between its layout and its text, and the positions do not.
+EXT_FLAGS = ("MECH-INTEG-VIOL", "PLUG-ORDER-SF-HOLD", "POLLUTION-VIOL", "FIELD-OPS-HOLD", "H15-PROBLEM", "H15-NOT-FILED",
+             "OPER-DELQ", "DISTRICT-HOLD-SFP", "DIST-SF-CLEAN-UP", "DIST-STATE-PLUG", "GOOD-FAITH-VIOL",
+             "WELL-OTHER-VIOL", "W3C-SURF-EQP-VIOL", "W3X-VIOL")
+# WB14B2-HB2259-W3X-OPTIONS: one byte each from position 80, kept with the byte the file gives ('R' is the guide's
+# "rejected" for four of them)
+EXT_OPTIONS = ("PUB-ENT", "10PCT", "BONDING", "H13-EOR", "AOP", "MIT", "ESCROW")
+H15_STATUS = "ACDNPWUEX"                      # WB-H15-STATUS, in the guide's words under the wells store's meta
+H15_TESTS = "FM"                              # WB-H15-TYPE-TEST-FLAG: fluid level test, mechanical integrity test
+
+
+def _flag(ch: str, among: str) -> str | None:
+    return ch if ch.strip(" \x00") and ch in among else None
+
+
+def _month(s: str) -> str | None:
+    return f"{s[:4]}-{s[4:]}" if len(s) == 6 and s.isdigit() and 1900 <= int(s[:4]) <= 2100 and 1 <= int(s[4:]) <= 12 else None
+
+
+def _h15(r: str) -> dict:
+    """One H-15 record: its status, the date that status was assigned, the test's date and type, and the month the
+    next is due. The operator, lease, well and gas well numbers on it are never read."""
+    h = {"status": _flag(r[10], H15_STATUS), "status_date": _date(r[107:115]), "test": _date(r[61:69]),
+         "type": _flag(r[75], H15_TESTS), "next_due": _month(r[17:23])}
+    return {k: v for k, v in h.items() if v}
+
+
 def _size(inch: str, num_: str, den: str) -> float | None:
     i, n, d = _num(inch), _num(num_), _num(den)
     if not i:
@@ -88,8 +124,30 @@ def _well(w: dict) -> dict:
             if (nm, dp) not in seen:
                 seen.add((nm, dp))
                 forms.append([nm, dp])
-    rec = {k: w[k] for k in ("api", "orig_compl", "td", "plugged", "shut_in", "loc") if w.get(k) is not None}
+    rec = {k: w[k] for k in ("api", "orig_compl", "td", "plugged", "shut_in", "loc", "ext") if w.get(k) is not None}
     rec["keys"] = [c["key"] for c in w["completions"] if c.get("key")]
+    dated: list[list] = []
+    for f in sorted(fl, key=order):
+        d = [f.get("w2g1"), f.get("compl"), f.get("drl_compl")]
+        if any(d) and d not in dated:
+            dated.append(d)
+    if len(dated) > 1:                        # one filing's dates are the record's own, below
+        rec["filings"] = dated
+    for k in ("dir_survey", "w12"):
+        if any(f.get(k) for f in fl):
+            rec[k] = True
+    ev = next((f for f in sorted(fl, key=order, reverse=True) if f.get("elev")), None)
+    if ev:
+        rec["elev"] = [ev["elev"], ev.get("elev_ref")]
+    if w.get("plugs"):
+        rec["plugs"] = sorted(w["plugs"], key=lambda p: p[0] or p[1] or "")
+    if w.get("permits"):
+        rec["permits"] = sorted(set(w["permits"]))
+    hs = w.get("h15") or []
+    if hs:                                    # the file gives the most current first
+        tested = next((h for h in hs if h.get("test")), None)
+        rec["h15"] = {"reports": len(hs), **({"current": hs[0]} if hs[0] else {}),
+                      **({"last_test": tested} if tested and tested is not hs[0] else {})}
     if cur:
         for k in ("w2g1", "compl", "drl_compl", "plugback", "psa", "allocation"):
             if cur.get(k) not in (None, "", False):
@@ -140,7 +198,9 @@ def wellbores(path: str, counts: Counter):
                 cur["completions"].append(comp)
             filing = {"filed": _date(r[10:18]), "w2g1": _date(r[31:39]), "compl": _date(r[39:47]),
                       "drl_compl": _date(r[47:55]), "plugback": _num(r[55:60]) or None,
-                      "psa": r[109] == "Y" or None, "allocation": r[110] == "Y" or None}
+                      "psa": r[109] == "Y" or None, "allocation": r[110] == "Y" or None,
+                      "dir_survey": r[30] == "Y" or None, "w12": r[29] == "Y" or None,
+                      "elev": _num(r[85:89]) or None, "elev_ref": r[89:91] if r[89:91] in ELEV_REFS else None}
             comp["filings"].append(filing)
         elif t in ("06", "07", "08", "09"):
             if filing is None:
@@ -160,6 +220,22 @@ def wellbores(path: str, counts: Counter):
                 nm = " ".join(r[5:37].split())
                 if nm:
                     filing.setdefault("forms", []).append([nm, _num(r[37:42]) or None])
+        elif t == "14":                       # a plugging record: the date plugged as the W-3 reports it, the date the W-3
+            p = [_date(r[10:18]), _date(r[2:10]), _flag(r[199], PLUG_TYPES)]         # reached RRC, the type of well then
+            if any(p):
+                cur.setdefault("plugs", []).append(p)
+        elif t == "20":
+            n = _num(r[2:8])
+            if n:
+                cur.setdefault("permits", []).append(n)
+        elif t == "22":                       # the Rule 14(b)(2) extension on file for the bore (the segment does not recur)
+            ext = {"status": _flag(r[24], EXT_STATUS), "approved": _date(r[26:34]), "expires": _date(r[34:42]),
+                   "denied": _date(r[42:50]),
+                   "flags": [n for n, ch in zip(EXT_FLAGS, r[58:72]) if ch.strip(" \x00")],
+                   "options": {n: ch for n, ch in zip(EXT_OPTIONS, r[79:86]) if ch.strip(" \x00")}}
+            cur["ext"] = {k: v for k, v in ext.items() if v}
+        elif t == "23":
+            cur.setdefault("h15", []).append(_h15(r))
         elif t == "13":                       # WGS84, the sign over-punched; the survey name (cols 12-66) is never read
             lat, lon = signed7(r[132:142]), signed7(r[142:152])
             if lat and lon:

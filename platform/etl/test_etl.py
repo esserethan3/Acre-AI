@@ -35601,16 +35601,16 @@ check(len(_hs261) == 2 and [x["detail"]["api"] for x in _hs261] == ["99900001", 
       and all(x["basis"] == "reported" for x in _hs261) and "API 42-999-00001" in _hs261[0]["says"]
       and "2021-05-05 drilling permit 869498 issued; 2021-07-13 spud date (permit 869498)" in _hs261[0]["says"]
       and "uncompleted" not in _hs261[0]["says"] and sorted(_hs261[0]["stores"]) == sorted([_ods261.DP_STORE, _ods261.W_STORE])
-      and _hs261[0]["says"].endswith("Its drilling-completed date is later than its frac job's end; the dates are each "
-                                     "record's own and are not reconciled here.")
+      and _hs261[0]["says"].endswith("Its current filing's drilling-completed date is later than its frac job's end; "
+                                     "the dates are each record's own and are not reconciled here.")
       and _hs261[0]["detail"]["drilled_after"] == ["its frac job's end"]
       and _ods261._drilled_after({"drl_compl": "2020-03", "compl": "2020-02-11", "frac": {"end": "2020-03-09"}})
       == ["the completion date on the same filing"] and _ods261._drilled_after(None) == []
       and _hs261[1]["says"].endswith("that is not a finding that it is uncompleted.") and list(_hs261[1]["stores"]) == [_ods261.DP_STORE]
       and "drilled_after" not in _hs261[1]["detail"]
       and _hu261[0].startswith("a date for 1 well bore of its 3") and len(_hu261) == 4
-      and _hu261[1].startswith("when its 1 well bore marked plugged was plugged")
-      and "other completion filings" in _hu261[2] and "no first-seen date is kept" in _hu261[3]
+      and _hu261[1].startswith("when its 1 well bore marked plugged with no date plugged on file was plugged")
+      and "what work each completion filing reports" in _hu261[2] and "no first-seen date is kept" in _hu261[3]
       and _ods261._history([], {}, {}) == ([], [])
       and _ods261._history(["99900003"], {"99900003": {}}, {})
       == ([], ["a date for any of its well bores: neither the wells store nor the permits store holds one"])
@@ -35618,7 +35618,7 @@ check(len(_hs261) == 2 and [x["detail"]["api"] for x in _hs261] == ["99900001", 
       and "spud dates from 2024-10-01 to 2024-11-06 (6 bores)" in _hm261[0]["says"]
       and "completion dates on their current filings from 2025-01-15 to 2025-06-15 (6 bores)" in _hm261[0]["says"]
       and [x["detail"].get("api") for x in _hm261[1:5]] == _six261[:4] and sorted(_hm261[5]["detail"]["history"]) == _six261[4:]
-      and "other 2 well bores" in _hm261[5]["says"] and "2 have a drilling-completed date later than" in _hm261[5]["says"]
+      and "other 2 well bores" in _hm261[5]["says"] and "2 have a current filing whose drilling-completed date is later than" in _hm261[5]["says"]
       and sorted(_hm261[5]["detail"]["drilled_after"]) == _six261[4:],
       "  on made-up leases: each bore's dates are one sentence, as reported; a drilling-completed date later than the "
       "frac job's end or the filing's own completion date is said and not smoothed; a bore with a spud date and no "
@@ -35690,12 +35690,270 @@ for _nm261, _c261 in _cr261.items():
             _ks261 = [e["date"] if len(e["date"]) > 7 else e["date"] + "-99" for e in _e261]
             _ok261 = (_ok261 and _a261 in (_opr261.entity(_k261) or {}).get("wells", []) and _ks261 == sorted(_ks261)
                       and all(os.path.exists(os.path.join(_REPO, e["store"])) for e in _e261)
-                      and [e["date"] for e in _e261 if e["what"].startswith("completed (")] == ([_wr261["compl"]] if _wr261.get("compl") else []))
+                      and [e["date"] for e in _e261 if e["what"] == "completed (its current completion filing)"] == ([_wr261["compl"]] if _wr261.get("compl") else []))
 check(_ok261 and _n261["compared"] + _n261["not"] == 5 and _n261["bores"] >= 5,
       f"  on the stores as built, Martin County's five cases: {_n261['compared']} compared year on year, each sum the "
       f"store's own months and every month of the twenty-four filed, and {_n261['not']} listed as not compared; the "
       f"dates of {_n261['bores']} well bores in date order, each bore the entity's own, each date opening to a store "
       "that exists, and each completion date the wells store's")
+release_stores()
+# ---------------------------------------------------------------- the wells store's fifth version: a well bore's own records, and a lease's wells counted from both records (2026-11-11)
+print("\noil wells: a bore's filings, plugging, permits, 14(b)(2) extension and H-15 from the Full Wellbore file, and a lease's wells from both records")
+import gzip as _gz262                                                        # noqa: E402
+import tempfile as _tf262                                                    # noqa: E402
+from collections import Counter as _C262                                     # noqa: E402
+import oil_sources as _os262                                                 # noqa: E402
+import build_oil_wells as _bow262                                            # noqa: E402
+import build_oil_production as _bop262                                       # noqa: E402
+
+
+def _rec262(seg, at=None):
+    """One 247-character record of the Full Wellbore file: its two-character id, then text at 1-based positions, as
+    RRC's guide gives them."""
+    b = [" "] * 247
+    b[0:2] = seg
+    for pos, txt in (at or {}).items():
+        b[pos - 1:pos - 1 + len(txt)] = txt
+    return "".join(b)
+
+
+_rows262 = [
+    _rec262("01", {3: "99900001", 21: "20100315", 29: "09800", 91: "Y", 146: "202403"}),
+    _rec262("02", {3: "O", 4: "08", 6: "41234"}),
+    _rec262("03", {11: "20100401", 30: "Y", 31: "Y", 32: "20100420", 40: "20100315", 48: "20100301", 86: "2875", 90: "KB"}),
+    _rec262("07", {6: "09000", 11: "09500"}),
+    _rec262("03", {11: "20180601", 30: "N", 31: "N", 32: "20180612", 40: "20180520", 48: "20180518", 86: "2870", 90: "GL"}),
+    _rec262("07", {6: "08000", 11: "08400"}),
+    _rec262("03", {11: "20190101", 32: "20190115", 40: "20190105", 48: "00000000", 90: "\x00\x00"}),
+    _rec262("14", {3: "20240410", 11: "20240322", 24: "A CEMENTING COMPANY NAME", 200: "O"}),
+    _rec262("14", {3: "19990105", 11: "19981210", 200: "D"}),
+    _rec262("20", {3: "654321"}), _rec262("20", {3: "123456"}), _rec262("20", {3: "654321"}),
+    _rec262("22", {3: "O", 4: "08", 6: "41234", 17: "250644", 25: "A", 26: "\x00", 27: "20260612", 35: "20260630", 63: "V",
+                   64: "X", 84: "Y", 85: "R", 151: "BOND-NUMBER-0001"}),
+    _rec262("23", {3: "79739070", 11: " ", 12: "777777", 18: "202701", 62: "00000000", 76: "0", 108: "00000000"}),
+    _rec262("23", {3: "79749072", 11: "A", 12: "777777", 18: "202701", 62: "20260303", 76: "F", 108: "20260310"}),
+    _rec262("23", {3: "79759072", 11: "D", 18: "202601", 62: "20241231", 76: "M", 108: "20250131"}),
+    _rec262("13", {133: "032000000{", 143: "102000000}"}),
+    _rec262("01", {3: "99900002", 21: "20200101", 29: "08000"}),
+    _rec262("02", {3: "O", 4: "08", 6: "41234"}),
+    _rec262("03", {11: "20200110", 32: "20200120", 40: "20200101", 48: "20191220"}),
+    _rec262("13", {133: "032010000{", 143: "102010000}"}),
+]
+_d262 = _tf262.mkdtemp()
+_p262 = os.path.join(_d262, "dbf900.txt.gz")
+with _gz262.open(_p262, "wt", encoding="latin-1") as _fh262:
+    _fh262.write("\n".join(_rows262) + "\n")
+_w262 = list(_os262.wellbores(_p262, _C262()))
+_a262, _b262 = _w262[0], _w262[1]
+check(len(_w262) == 2 and _a262["compl"] == "2018-05-20" and _a262["w2g1"] == "2018-06-12" and _a262["drl_compl"] == "2018-05-18"
+      and _a262["filings"] == [["2010-04-20", "2010-03-15", "2010-03-01"], ["2018-06-12", "2018-05-20", "2018-05-18"],
+                               ["2019-01-15", "2019-01-05", None]]
+      and "filings" not in _b262 and _b262["compl"] == "2020-01-01",
+      "  a bore of three completion filings keeps each filing's form-received, completed and drilling-completed dates, "
+      "oldest first, beside the current filing's own (the latest with perforations); a bore of one filing keeps that "
+      "filing's dates alone")
+check(_a262["dir_survey"] is True and _a262["w12"] is True and _a262["elev"] == [2870, "GL"]
+      and "dir_survey" not in _b262 and "elev" not in _b262,
+      "  a directional survey and an inclination report on file with any filing are flagged; the elevation is the "
+      "latest filing's that gives one, with the point it was measured from, and a reference the guide does not list "
+      "is not kept")
+check(_a262["plugs"] == [["1998-12-10", "1999-01-05", "D"], ["2024-03-22", "2024-04-10", "O"]] and _a262["plugged"] is True
+      and _a262["permits"] == [123456, 654321] and "plugs" not in _b262 and "permits" not in _b262,
+      "  each plugging record keeps the date plugged, the date its W-3 reached RRC and the type of well then, oldest "
+      "first; the drilling permit numbers the file lists are kept once each")
+check(_a262["ext"] == {"status": "A", "approved": "2026-06-12", "expires": "2026-06-30",
+                       "flags": ["H15-PROBLEM", "H15-NOT-FILED"], "options": {"AOP": "Y", "MIT": "R"}}
+      and _a262["h15"] == {"reports": 3, "current": {"next_due": "2027-01"},
+                           "last_test": {"status": "A", "status_date": "2026-03-10", "test": "2026-03-03", "type": "F",
+                                         "next_due": "2027-01"}}
+      and "ext" not in _b262 and "h15" not in _b262,
+      "  the Rule 14(b)(2) extension keeps its status, its dates, the flags set by their place in the record under the "
+      "guide's names, and the options with the byte the file gives; the H-15 reports keep the most current, which the "
+      "file gives first, and the latest with a test date where that is another")
+_txt262 = json.dumps(_w262)
+check(all(x not in _txt262 for x in ("CEMENTING", "BOND-NUMBER", "250644", "777777")),
+      "  the cementing company on a plugging record, the bond and application numbers on a 14(b)(2) record and the "
+      "operator number on an H-15 are never read into a record")
+_L262 = {"O-08-041234": {"wells": ["99900002"], "first": "2020-02", "last": "2026-08", "cum": [1000, 0, 0, 0],
+                         "m12": [500, 0, 0, 0], "last12": [100, 0], "months": 70},
+         "O-08-077777": {"wells": ["99900009"], "first": "2020-02", "last": "2026-08", "cum": [5, 0, 0, 0]}}
+_was262 = _bow262.record(dict(_b262), _L262, {}, {}, {}, {}, _C262())["production"]
+_ln262 = _bop262.wellbore_links(_p262, log=lambda *_a: None)
+_more262 = _bow262.add_filed_wells(_L262, _ln262)
+_now262 = _bow262.record(dict(_b262), _L262, {}, {}, {}, {}, _C262())
+_old262 = _bow262.record(dict(_a262), _L262, {}, {}, {}, {}, _C262())
+check(_was262["basis"] == "well" and _more262 == 1 and _L262["O-08-041234"]["wells"] == ["99900001", "99900002"]
+      and _L262["O-08-077777"]["wells"] == ["99900009"] and _now262["production"]["basis"] == "lease of 2 wells"
+      and _now262["production"]["cum"] == [1000, 0, 0, 0] and "water_estimate_bbl" not in _now262
+      and _bow262.add_filed_wells(_L262, _ln262) == 0 and _bow262.add_filed_wells(_L262, {"O-08-000001": {"99900003"}}) == 0,
+      "  a lease the completion table gives one well and another bore's filings also name is a lease of two: the well "
+      "that read as producing alone is the lease's, its figures the lease's own and unsplit; a lease no filing adds to "
+      "is left as it was, and a lease the dump does not hold is not made")
+check(all(k in _old262 for k in ("filings", "dir_survey", "w12", "elev", "plugs", "permits", "ext", "h15"))
+      and "keys" not in _old262 and _bow262.VERSION == "oil-wells-5",
+      "  the builder's record carries each of them, and never the lease key that joined it")
+# A record that sums more than one lease says how many, and the site line says a total of several leases as one.
+import oilwells as _ow262                                                    # noqa: E402
+_M262 = {"O-08-050001": {"wells": ["99900011", "99900012", "99900013"], "first": "1995-03", "last": "2010-06",
+                         "cum": [5000, 0, 0, 700], "m12": [600, 0, 0, 80], "last12": [0, 0], "months": 184},
+         "O-08-050002": {"wells": ["99900011", "99900014"], "first": "2010-07", "last": "2026-08", "cum": [3000, 0, 0, 300],
+                         "m12": [500, 0, 0, 40], "last12": [240, 30], "months": 194},
+         "O-08-050003": {"wells": ["99900015"], "first": "2001-01", "last": "2005-12", "cum": [800, 0, 0, 0],
+                         "m12": [200, 0, 0, 0], "last12": [0, 0], "months": 60},
+         "G-08-050004": {"wells": ["99900015"], "first": "2006-01", "last": "2006-09", "cum": [0, 4000, 10, 0],
+                         "m12": [0, 4000, 10, 0], "last12": [0, 0], "months": 9}}
+_two262 = _bow262._production(["O-08-50001", "O-08-50002"], "99900011", _M262)[0]
+_one262 = _bow262._production(["O-08-50001"], "99900012", _M262)[0]
+_own262 = _bow262._production(["O-08-50003", "G-08-050004", "O-08-50001", "O-08-50002"], "99900015", _M262)[0]
+check(_two262["basis"] == "lease of 3 wells" and _two262["leases"] == 2 and _two262["cum"] == [8000, 0, 0, 1000]
+      and "m12" not in _two262 and "leases" not in _one262 and "m12" in _one262
+      and _own262["basis"] == "well" and _own262["leases"] == 2 and _own262["cum"] == [800, 4000, 10, 0]
+      and _own262["later_lease"] == {"wells": 3, "last": "2026-08", "last12": [240, 30], "leases": 2},
+      "  a bore whose filings name two leases of several has their total and says it sums two, the count of wells the "
+      "larger lease's; a bore on one lease says nothing of the kind; a bore with two entities of its own that reports "
+      "since on two leases of several says two of each")
+_ph262 = [_ow262.production_phrase({"production": x}) or "" for x in (_two262, _one262, _own262)]
+check("8,000 bbl of oil and condensate and 1,000 mcf of gas from 1995-03 to 2026-08, the total of the 2 leases its "
+      "filings name (the largest a lease of 3 wells), not split among their wells" in _ph262[0]
+      and "its lease's" not in _ph262[0]
+      and "from 1995-03 to 2010-06, its lease's (lease of 3 wells), not split among them" in _ph262[1]
+      and "from 2001-01 to 2006-09, the well's own" in _ph262[2]
+      and _ph262[2].endswith("since then it reports on 2 leases of several wells (the largest of 3), through 2026-08, the "
+                             "leases' not split among their wells: the leases' last 12 months together 240 bbl and 30 mcf"),
+      "  the oil wells line says a total of two leases as the total of two leases, never as its lease's, and two later "
+      f"leases as two: {_ph262[0][:150]}")
+del _w262, _txt262
+release_stores()
+# ---------------------------------------------------------------- the dossier on a well bore's own records (2026-11-11)
+print("\noil dossier: a bore's other filings and its plugging among its dates; its plugging, 14(b)(2) extension and H-15 among what needs investigation")
+import oildossier as _ods263                                                 # noqa: E402
+import oilproduction as _opr263                                              # noqa: E402
+import oilwells as _owl263                                                   # noqa: E402
+from collections import Counter as _C263                                     # noqa: E402
+
+_w263 = {"api": "99900001", "orig_compl": "2010-03-15", "compl": "2018-05-20", "w2g1": "2018-06-12", "drl_compl": "2018-05-18",
+         "filings": [["2010-04-20", "2010-03-15", "2010-03-01"], ["2018-06-12", "2018-05-20", "2018-05-18"],
+                     ["2019-01-15", "2018-05-20", None]],
+         "plugs": [["1998-12-10", "1999-01-05", "D"], ["2024-03-22", "2024-04-10", "O"]], "plugged": True}
+_ev263 = _ods263._events(_w263, [])
+check([(e["date"], e["what"]) for e in _ev263] == [
+    ("1998-12-10", "plugged, the date its W-3 reports (type of well at the time: dry hole)"),
+    ("1999-01-05", "its W-3 plugging report received in RRC's district office"),
+    ("2010-03-01", "drilling completed (completion filing 1 of 3)"),
+    ("2010-03-15", "originally completed (the date its W-2 or G-1 reported)"),
+    ("2010-03-15", "completed (completion filing 1 of 3)"),
+    ("2010-04-20", "form received by RRC's district office (completion filing 1 of 3)"),
+    ("2018-05-18", "drilling completed (its current completion filing)"),
+    ("2018-05-20", "completed (its current completion filing)"),
+    ("2018-06-12", "its current completion filing's form received by RRC's district office"),
+    ("2019-01-15", "form received by RRC's district office (completion filing 3 of 3)"),
+    ("2024-03-22", "plugged, the date its W-3 reports (type of well at the time: oil)"),
+    ("2024-04-10", "its W-3 plugging report received in RRC's district office")]
+      and all(e["store"] == _ods263.W_STORE for e in _ev263),
+      "  a bore's dates take in every completion filing by its place among them and each plugging record, in date "
+      "order; a date another filing shares with the current filing is said once, under the current")
+_hs263, _hu263 = _ods263._history(["99900001", "99900002"], {"99900001": _w263, "99900002": {"api": "99900002", "plugged": True}}, {})
+check(len(_hs263) == 1 and "its dates as each record gives them" in _hs263[0]["says"]
+      and not any("other completion filings" in u for u in _hu263)
+      and any(u.startswith("when its 1 well bore marked plugged with no date plugged on file was plugged") for u in _hu263)
+      and any(u.startswith("what work each completion filing reports") for u in _hu263),
+      "  a bore marked plugged with a plugging date is not listed as undated, and one with the mark alone is; what "
+      "work each filing reports is listed as not known, the store keeping a filing's dates and not its kind")
+_wl263 = [{"api": "99900001", "plugged": True, "plugs": _w263["plugs"], "permits": [123456, 654321]},
+          {"api": "99900002", "plugs": [["1975-05-05", "1975-05-07", "D"]]},
+          {"api": "99900003", "ext": {"status": "D", "approved": "2025-08-23", "denied": "2026-05-27", "expires": "2022-07-31",
+                                      "flags": ["OPER-DELQ"], "options": {"MIT": "R", "BONDING": "Y"}},
+           "h15": {"reports": 2, "current": {"next_due": "2027-01"},
+                   "last_test": {"status": "A", "status_date": "2026-03-10", "test": "2026-03-03", "type": "F",
+                                 "next_due": "2027-01"}}}]
+_or263 = _ods263._own_records(_wl263)
+check(len(_or263) == 3 and all(x["basis"] == "reported" and list(x["stores"]) == [_ods263.W_STORE] for x in _or263)
+      and _or263[0]["says"].startswith("1 of its well bores has a plugging record in RRC's Full Wellbore file and no plugged "
+                                       "mark (API 42-999-00002: plugged 1975-05-05, its W-3 received 1975-05-07, type of "
+                                       "well at the time dry hole). Nothing read here says why.")
+      and "for 1 of its 3 well bores (API 42-999-00003: status D (denied), approved 2025-08-23, denied 2026-05-27, scheduled "
+          "to expire 2022-07-31, flag OPER-DELQ, options MIT rejected, BONDING)" in _or263[1]["says"]
+      and "exists only when a well is subject to Rule 14(b)(2) and has an extension on file" in _or263[1]["says"]
+      and "a flag is a violation that would cause an extension to be denied" in _or263[1]["says"]
+      and _or263[1]["says"].endswith("what follows for a buyer is not in the records read.")
+      and " Its approval date is later than its scheduled expiry date. The dates are the file's own" in _or263[1]["says"]
+      and _or263[1]["detail"]["extensions"] == {"99900003": _wl263[2]["ext"]}
+      and '(API 42-999-00003: next due 2027-01, no status on that record; its latest record with a test date: status A '
+          '("H15 filed was APPROVED") assigned 2026-03-10, test 2026-03-03 (fluid level test), next due 2027-01)' in _or263[2]["says"]
+      and "the 25+ year old inactive wellbore relative to H-15 test requirements" in _or263[2]["says"]
+      and _ods263._own_records([{"api": "99900009"}]) == [],
+      "  on a made-up lease: a plugging record with no plugged mark, a Rule 14(b)(2) extension with its status, dates, "
+      "flag and options, and an H-15 with its most current record and its latest test, each as the file gives it, in "
+      "the guide's words, with nothing said of what follows for a buyer; a bore with none of them says nothing")
+_e263 = [{"api": "99900004", "ext": {"status": "A", "approved": "2026-01-10", "expires": "2026-12-31"}},
+         {"api": "99900005", "ext": {"status": "A", "approved": "2026-02-01", "expires": "2021-05-31"}}]
+_or263b = _ods263._own_records(_e263)
+check(len(_or263b) == 1 and "for 2 of its 2 well bores" in _or263b[0]["says"]
+      and " 1 of them has an approval date later than the scheduled expiry date. The dates are" in _or263b[0]["says"]
+      and "flag is a violation" not in _or263b[0]["says"] and "an option is one" not in _or263b[0]["says"]
+      and " later than " not in _ods263._own_records(_e263[:1])[0]["says"],
+      "  an extension whose approval date is later than its scheduled expiry date is said to be so, the dates left as "
+      "the file gives them; one whose dates run in order says nothing of it, and a record with no flag or option says "
+      "nothing of flags or options")
+_pm263 = _ods263._permits("O-00-000000", _wl263, {"statements": [], "unknown": []}, [])
+_np263 = [x for x in _pm263["statements"] if "permit_numbers" in (x.get("detail") or {})]
+check(_pm263["statements"][0]["says"] == "1 of its well bores is marked plugged in RRC's Full Wellbore file (API "
+                                         "42-999-00001: plugged 2024-03-22, its W-3 received 2024-04-10, type of well at the "
+                                         "time oil)."
+      and len(_np263) == 1 and _np263[0]["detail"]["permit_numbers"] == {"99900001": [123456, 654321]}
+      and "lists a drilling permit number for 1 well bore with none in that store (API 42-999-00001: permits 123456, 654321)"
+          in _np263[0]["says"] and "dates and terms are not held" in _np263[0]["says"]
+      and [x["says"][:40] for x in _pm263["statements"]][-3:] == [x["says"][:40] for x in _or263],
+      "  the section on permits says a plugged bore's plugging date, the permit numbers the Full Wellbore file lists "
+      "for a bore the permits store holds none for, and then the bores' own records")
+
+# The stores as built: Martin County's five cases, and the wells store against the production store.
+_cr263 = json.load(open(os.path.join(_REPO, "data", "oil", "dossier_cases", "317.json"), encoding="utf-8"))["cases"]
+_by263 = {w["api"]: w for w in _owl263.county("317")}
+_ok263, _n263 = True, _C263()
+for _nm263, _c263 in _cr263.items():
+    _d263 = _ods263.dossier(_c263["key"], around=False)
+    for _r263 in _d263["wells"]:
+        _s263 = _by263.get(_r263["api"]) or {}
+        _ok263 = _ok263 and all(_r263.get(k) == _s263.get(k) for k in ("plugs", "ext", "h15", "dir_survey", "permits", "elev"))
+        for k in ("plugs", "ext", "h15", "dir_survey", "permits", "filings"):
+            _n263[k] += k in _s263
+    _sv263 = [x for x in _d263["sections"][1]["statements"] if "directional survey" in x["says"]]
+    _ex263 = [x for x in _d263["sections"][7]["statements"] if "extensions" in (x.get("detail") or {})]
+    _h263 = [x for x in _d263["sections"][7]["statements"] if "h15" in (x.get("detail") or {})]
+    _ok263 = (_ok263 and len(_sv263) == 1
+              and _sv263[0]["detail"]["apis"] == [r["api"] for r in _d263["wells"] if (_by263.get(r["api"]) or {}).get("dir_survey")]
+              and (_ex263[0]["detail"]["extensions"] if _ex263 else {}) == {r["api"]: _by263[r["api"]]["ext"] for r in _d263["wells"]
+                                                                            if (_by263.get(r["api"]) or {}).get("ext")}
+              and (_h263[0]["detail"]["h15"] if _h263 else {}) == {r["api"]: _by263[r["api"]]["h15"] for r in _d263["wells"]
+                                                                   if (_by263.get(r["api"]) or {}).get("h15")})
+check(_ok263 and _n263["dir_survey"] >= 1 and _n263["permits"] >= 1 and _n263["filings"] >= 1,
+      f"  on the stores as built, Martin County's five cases: every bore's plugging records, extension, H-15, survey "
+      f"mark, permit numbers and elevation in a dossier are the wells store's own ({dict(_n263)} bores with each), and "
+      "the survey, extension and H-15 statements name exactly the bores that carry one")
+_wm263 = _owl263.meta()
+_alone263 = {v["wells"][0] for v in _opr263._index().values() if len(v.get("wells") or []) == 1}
+_own263 = [a for a, w in _by263.items() if (w.get("production") or {}).get("basis") == "well"]
+check(_wm263.get("version") == "oil-wells-5" and (_wm263.get("counts") or {}).get("leases_with_a_bore_by_its_filings_alone", 0) > 0
+      and all(k in (_wm263.get("rules") or {}) for k in ("filings", "elev", "plugs", "permits", "ext", "h15"))
+      and len(_own263) > 1000 and all(a in _alone263 for a in _own263),
+      f"  the wells store is oil-wells-5, its meta gives each new key's layout, and every one of the {len(_own263):,} "
+      "Martin County well bores it says produces on its own basis is the only well bore of an entity in the production "
+      "store's index: the two stores count a lease's wells alike")
+_pr263 = [w for w in _by263.values() if w.get("production")]
+_ls263 = [w for w in _pr263 if w["production"].get("leases") and w["production"]["basis"] != "well"]
+_ws263 = [w for w in _pr263 if w["production"].get("leases") and w["production"]["basis"] == "well"]
+_ph263 = {w["api"]: _owl263.production_phrase(w) or "" for w in _ls263 + _ws263}
+check(all(("m12" in w["production"]) == (not w["production"].get("leases")) for w in _pr263)
+      and (_wm263.get("counts") or {}).get("production_lease_of_more_than_one_lease", 0) >= len(_ls263) > 100
+      and all("its lease's" not in _ph263[w["api"]]
+              and f"the total of the {w['production']['leases']} leases its filings name (the largest a "
+                  f"{w['production']['basis']}), not split among their wells" in _ph263[w["api"]] for w in _ls263)
+      and len(_ws263) > 10 and all("the well's own" in _ph263[w["api"]] for w in _ws263),
+      f"  a record says how many leases it sums wherever it sums more than one, and only there: the {len(_ls263):,} "
+      f"Martin County bores on the total of several leases are said so by the oil wells line, none as its lease's, "
+      f"and the {len(_ws263):,} that sum entities of their own are the well's own")
+del _by263, _alone263, _own263, _pr263, _ls263, _ws263, _ph263
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

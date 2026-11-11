@@ -102,6 +102,18 @@ BORE_DATES = (("orig_compl", "originally completed (the date its W-2 or G-1 repo
               ("drl_compl", "drilling completed (its current completion filing)"),
               ("compl", "completed (its current completion filing)"),
               ("w2g1", "its current completion filing's form received by RRC's district office"))
+# Another completion filing's three dates, in the order the wells store keeps them under "filings"; {} is which filing.
+FILING_DATES = ("form received by RRC's district office ({})", "completed ({})", "drilling completed ({})")
+# The codes on a plugging record, a Rule 14(b)(2) extension and an H-15, in the words of RRC's guide to the Full
+# Wellbore file (oil-dossier.md quotes each as the guide prints it; an H-15 status is kept here as printed).
+PLUG_TYPE = {"O": "oil", "G": "gas", "D": "dry hole", "S": "service"}
+EXT_STATUS = {"A": "approved", "C": "cancelled", "D": "denied", "E": "expired"}
+H15_STATUS = {"A": "H15 filed was APPROVED", "C": "Wellbore status has changed and bore is now COMPLIANT",
+              "D": "H15 is DELINQUENT", "N": "H15 was filed but not APPROVED", "P": "H15 APPROVAL is PENDING",
+              "W": "A W3A plugging extension was filed for the wellbore", "U": "UIC H5 Violation",
+              "E": "H15 no test proj ext", "X": "Denied W1X application due to invalid H5 Test."}
+H15_TEST = {"F": "fluid level test", "M": "mechanical integrity test"}
+LISTED = 4                                            # of an entity's bores with a record of a kind, how many a sentence spells out
 VINTAGE_MONTHS = 24                                   # a similar well first produced within this many months
 MIN_SIMILAR = 5                                       # and a comparison is said from this many of them
 P5_ACTIVE = "A"                                       # the P-5 status the operators store's code table gives as active
@@ -256,6 +268,22 @@ def _events(w: dict | None, permits: list[dict]) -> list[dict]:
     for k, what in BORE_DATES:
         if w.get(k):
             ev.append({"date": w[k], "what": what, "store": W_STORE})
+    current = [w.get("w2g1"), w.get("compl"), w.get("drl_compl")]
+    filings = [list(f) for f in w.get("filings") or []]
+    said = {(j, d) for j, d in enumerate(current) if d}       # a date two filings share is said once, the current's first
+    for i, f in enumerate(filings):
+        if f != current:
+            which = f"completion filing {i + 1} of {len(filings)}"
+            for j, d in enumerate(f):
+                if d and (j, d) not in said:
+                    said.add((j, d))
+                    ev.append({"date": d, "what": FILING_DATES[j].format(which), "store": W_STORE})
+    for on, w3, ty in w.get("plugs") or []:
+        if on:
+            ev.append({"date": on, "what": "plugged, the date its W-3 reports"
+                       + (f" (type of well at the time: {PLUG_TYPE[ty]})" if ty in PLUG_TYPE else ""), "store": W_STORE})
+        if w3:
+            ev.append({"date": w3, "what": "its W-3 plugging report received in RRC's district office", "store": W_STORE})
     fr = w.get("frac") or {}
     if fr.get("end"):
         ev.append({"date": fr["end"], "what": "frac job ended, as disclosed to FracFocus", "store": W_STORE})
@@ -298,7 +326,8 @@ def _history(apis: list[str], records: dict[str, dict | None], permits: dict[str
     order = sorted(hist)
     if len(order) > HISTORY_LISTED:
         spans = []
-        for what, said in (("spud date", "spud dates"), ("completed (", "completion dates on their current filings")):
+        for what, said in (("spud date", "spud dates"),
+                           ("completed (its current", "completion dates on their current filings")):
             ds = sorted(e["date"] for ev in hist.values() for e in ev if e["what"].startswith(what))
             if ds:
                 n = sum(1 for ev in hist.values() if any(e["what"].startswith(what) for e in ev))
@@ -316,28 +345,30 @@ def _history(apis: list[str], records: dict[str, dict | None], permits: dict[str
                      "is uncompleted.")
         later = _drilled_after(w)
         if later:
-            says += (" Its drilling-completed date is later than " + " and ".join(later) + "; the dates are each "
-                     "record's own and are not reconciled here.")
+            says += (" Its current filing's drilling-completed date is later than " + " and ".join(later) + "; the "
+                     "dates are each record's own and are not reconciled here.")
         out.append(_st(says, "reported", opened(ev), {"api": a, "events": ev, **({"drilled_after": later} if later else {})}))
     rest = order[HISTORY_LISTED:]
     if rest:
         odd = {a: later for a in rest if (later := _drilled_after(records.get(a)))}
         out.append(_st(f"The dates of its other {_s(len(rest), 'well bore', 'well bores')} are in this dossier's detail, "
                        "read the same way."
-                       + (f" {_s(len(odd), 'has', 'have')} a drilling-completed date later than the frac job's end or "
-                          "the completion date on the same filing; the dates are each record's own and are not "
-                          "reconciled here." if odd else ""), "reported", opened([e for a in rest for e in hist[a]]),
+                       + (f" {_s(len(odd), 'has', 'have')} a current filing whose drilling-completed date is later "
+                          "than the frac job's end or the completion date on the same filing; the dates are each "
+                          "record's own and are not reconciled here." if odd else ""), "reported",
+                       opened([e for a in rest for e in hist[a]]),
                        {"history": {a: hist[a] for a in rest}, **({"drilled_after": odd} if odd else {})}))
     unknown = []
     if len(hist) < len(apis):
         unknown.append(f"a date for {_s(len(apis) - len(hist), 'well bore', 'well bores')} of its {len(apis):,}: neither "
                        "the wells store nor the permits store holds one")
-    npl = sum(1 for a in apis if (records.get(a) or {}).get("plugged"))
+    npl = sum(1 for a in apis if (records.get(a) or {}).get("plugged")
+              and not any(p[0] for p in (records.get(a) or {}).get("plugs") or []))
     if npl:
-        unknown.append(f"when its {_s(npl, 'well bore', 'well bores')} marked plugged {'was' if npl == 1 else 'were'} "
-                       "plugged: the wells store keeps RRC's mark and no date")
-    unknown.append("the dates of a bore's other completion filings, a recompletion among them: the wells store keeps "
-                   "the current filing's only, the latest with perforations, else the latest")
+        unknown.append(f"when its {_s(npl, 'well bore', 'well bores')} marked plugged with no date plugged on file "
+                       f"{'was' if npl == 1 else 'were'} plugged: the Full Wellbore file gives the mark and no date")
+    unknown.append("what work each completion filing reports, a recompletion among them: the wells store keeps a "
+                   "filing's dates and not its kind")
     unknown.append("the day each filing was first read here: a date above is the event's as reported or, for the form "
                    "received, the day it reached RRC's district office, and no first-seen date is kept")
     return out, unknown
@@ -373,7 +404,7 @@ def _wells(key: str, ix: dict) -> dict:
         rec: dict[str, Any] = {"api": a, "also_on": also}
         if w:
             for k in ("horizontal", "lateral_ft", "td", "orig_compl", "compl", "plugged", "shut_in", "allocation", "psa",
-                      "lat", "lon"):
+                      "lat", "lon", "plugs", "ext", "h15", "dir_survey", "permits", "elev"):
                 if w.get(k) is not None:
                     rec[k] = w[k]
         wells.append(rec)
@@ -389,6 +420,19 @@ def _wells(key: str, ix: dict) -> dict:
         if n:
             out.append(_st(f"{n} of its well bores carr{'y' if n != 1 else 'ies'} RRC's {what} flag on a completion "
                            "filing in the Full Wellbore file.", "reported", _d(W_STORE)))
+    if held:
+        surveyed = [r["api"] for r in wells if r.get("dir_survey")]
+        hz = [r for r in wells if r.get("horizontal")]
+        if not surveyed:
+            marks = "marks no directional survey as filed for " + ("its well bore" if len(apis) == 1 else
+                                                                   f"any of its {len(apis)} well bores")
+        elif len(apis) == 1:
+            marks = "marks a directional survey as filed for its well bore"
+        else:
+            marks = (f"marks a directional survey as filed for {len(surveyed)} of its {len(apis)} well bores"
+                     + (f", {sum(1 for r in hz if r.get('dir_survey'))} of its {len(hz)} horizontal" if hz else ""))
+        out.append(_st(f"RRC's Full Wellbore file {marks}. The mark says whether a survey is on file at RRC; no survey "
+                       "is read here.", "reported", _d(W_STORE), {"apis": surveyed}))
     dated, undated = _history(apis, dict(found), drillingpermits.of(apis))
     return {"statements": out + dated, "unknown": unknown + undated, "wells": wells}
 
@@ -730,10 +774,19 @@ def _own_permits(wells: list[dict]) -> tuple[list[dict], list[str]]:
     span = f"among the permits issued, or with a well spudded under them, from {win.get('from')} to {win.get('to')}"
     of_its = f"its {_s(len(apis), 'well bore', 'well bores')}"
     stores = _d(DP_STORE)
+    filed = [(w["api"], list(w["permits"])) for w in wells if w.get("permits") and w["api"] not in own]
+    numbered = []
+    if filed:
+        said = "; ".join(f"API {_api(a)}: permit{'s' if len(ns) != 1 else ''} " + ", ".join(str(n) for n in ns[:3])
+                         + (" and others" if len(ns) > 3 else "") for a, ns in filed[:PERMITS_LISTED])
+        more = f"; and {len(filed) - PERMITS_LISTED:,} more" if len(filed) > PERMITS_LISTED else ""
+        numbered = [_st(f"RRC's Full Wellbore file lists a drilling permit number for {_s(len(filed), 'well bore', 'well bores')} "
+                        f"with none in that store ({said}{more}). A number is all the file gives of it: the permit's "
+                        "dates and terms are not held.", "reported", _d(W_STORE), {"permit_numbers": dict(filed)})]
     if not own:
         return ([_st(f"RRC's Drilling Permit Master of {asof} holds no permit for {of_its} {span}. A permit issued "
                      "before then, with no well spudded since, is not in the store.", "reported", stores,
-                     {"nothing_on_record": True, "window": win})], [])
+                     {"nothing_on_record": True, "window": win})] + numbered, [])
     flat = [(a, p) for a in sorted(own) for p in own[a]]
     said = "; ".join(_permit_phrase(a, p, asof) for a, p in flat[:PERMITS_LISTED])
     more = f"; and {len(flat) - PERMITS_LISTED:,} more" if len(flat) > PERMITS_LISTED else ""
@@ -751,7 +804,88 @@ def _own_permits(wells: list[dict]) -> tuple[list[dict], list[str]]:
                        {"permits_waiting": [{"api": a, "permit": p["permit"], "expires": p["expires"]} for a, p in waiting]}))
     unknown = ([f"the drilling permits of the {_s(len(apis) - len(own), 'well bore', 'well bores')} of its {len(apis):,} "
                 "with none in the store, which keeps the ten years to its file's date"] if len(own) < len(apis) else [])
-    return out, unknown
+    return out + numbered, unknown
+
+
+def _plug_phrase(p: list) -> str:
+    on, w3, ty = p
+    return ((f"plugged {on}" if on else "a plugging record with no date plugged")
+            + (f", its W-3 received {w3}" if w3 else "")
+            + (f", type of well at the time {PLUG_TYPE[ty]}" if ty in PLUG_TYPE else ""))
+
+
+def _ext_phrase(e: dict) -> str:
+    bits = [f"status {e['status']} ({EXT_STATUS[e['status']]})" if e.get("status") in EXT_STATUS else "no status on the record"]
+    bits += [f"{what} {e[k]}" for k, what in (("approved", "approved"), ("denied", "denied"), ("expires", "scheduled to expire"))
+             if e.get(k)]
+    if e.get("flags"):
+        bits.append(f"flag{'s' if len(e['flags']) != 1 else ''} " + ", ".join(e["flags"]))
+    opts = [n + ("" if v == "Y" else " rejected" if v == "R" else f" ({v})") for n, v in (e.get("options") or {}).items()]
+    if opts:
+        bits.append(f"option{'s' if len(opts) != 1 else ''} " + ", ".join(opts))
+    return ", ".join(bits)
+
+
+def _h15_phrase(h: dict) -> str:
+    def one(r: dict) -> list[str]:
+        bits = []
+        if r.get("status") in H15_STATUS:
+            bits.append(f"status {r['status']} (\"{H15_STATUS[r['status']]}\")"
+                        + (f" assigned {r['status_date']}" if r.get("status_date") else ""))
+        if r.get("test"):
+            bits.append(f"test {r['test']}" + (f" ({H15_TEST[r['type']]})" if r.get("type") in H15_TEST else ""))
+        if r.get("next_due"):
+            bits.append(f"next due {r['next_due']}")
+        return bits
+    cur, last = h.get("current") or {}, h.get("last_test")
+    said = ", ".join(one(cur)) or "nothing on its most current record"
+    if not cur.get("status"):
+        said += ", no status on that record"
+    if last:
+        said += "; its latest record with a test date: " + ", ".join(one(last))
+    return said
+
+
+def _own_records(wells: list[dict]) -> list[dict]:
+    """What RRC's Full Wellbore file holds on the entity's own well bores that bears on closing them: the plugging
+    records of bores not marked plugged, the Rule 14(b)(2) extensions on file and the H-15 records, each as the file
+    gives it and in the words of RRC's guide. Nothing here says what follows for a buyer."""
+    out: list[dict] = []
+    n = len(wells)
+
+    def listed(rows: list, phrase) -> str:
+        return ("; ".join(f"API {_api(a)}: {phrase(x)}" for a, x in rows[:LISTED])
+                + (f"; and {len(rows) - LISTED:,} more" if len(rows) > LISTED else ""))
+    loose = [(r["api"], r["plugs"][-1]) for r in wells if r.get("plugs") and not r.get("plugged")]
+    if loose:
+        out.append(_st(f"{_s(len(loose), 'of its well bores has', 'of its well bores have')} a plugging record in RRC's "
+                       f"Full Wellbore file and no plugged mark ({listed(loose, _plug_phrase)}). Nothing read here says "
+                       "why.", "reported", _d(W_STORE), {"plugs": {r["api"]: r["plugs"] for r in wells if r.get("plugs")
+                                                                   and not r.get("plugged")}}))
+    ext = [(r["api"], r["ext"]) for r in wells if r.get("ext")]
+    if ext:
+        notes = ["RRC's guide to the file says the record exists only when a well is subject to Rule 14(b)(2) and has an "
+                 "extension on file"]
+        if any(e.get("flags") for _a, e in ext):
+            notes.append("that a flag is a violation that would cause an extension to be denied")
+        if any(e.get("options") for _a, e in ext):
+            notes.append("that an option is one of those of which the operator must meet at least one to fulfil HB "
+                         "2259's requirements")
+        nl = sum(1 for _a, e in ext if e.get("approved") and e.get("expires") and e["approved"] > e["expires"])
+        late = ("" if not nl else " Its approval date is later than its scheduled expiry date." if len(ext) == 1 else
+                f" {_s(nl, 'of them has', 'of them have')} an approval date later than the scheduled expiry date.")
+        out.append(_st(f"RRC's Full Wellbore file holds a Rule 14(b)(2) extension record for {len(ext)} of its {n} well "
+                       f"bore{'s' if n != 1 else ''} ({listed(ext, _ext_phrase)}). " + ", ".join(notes[:-1])
+                       + (", and " if len(notes) > 1 else "") + notes[-1] + "." + late + " The dates are the file's own "
+                       "and are not reconciled here, and what follows for a buyer is not in the records read.", "reported",
+                       _d(W_STORE), {"extensions": dict(ext)}))
+    h15 = [(r["api"], r["h15"]) for r in wells if r.get("h15")]
+    if h15:
+        out.append(_st(f"RRC's Full Wellbore file holds H-15 records for {len(h15)} of its {n} well bore{'s' if n != 1 else ''} "
+                       f"({listed(h15, _h15_phrase)}). RRC's guide gives an H-15 status as that of \"the 25+ year old "
+                       "inactive wellbore relative to H-15 test requirements\", and a status in quotation marks is the "
+                       "guide's own wording.", "reported", _d(W_STORE), {"h15": dict(h15)}))
+    return out
 
 
 def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict:
@@ -759,9 +893,14 @@ def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict
     out = own + list(issues.get("statements") or [])
     plugged = [r["api"] for r in wells if r.get("plugged")]
     shut = [(r["api"], r["shut_in"]) for r in wells if r.get("shut_in")]
+    out[len(own):len(own)] = _own_records(wells)
     if plugged:
+        dated = [(r["api"], r["plugs"][-1]) for r in wells if r.get("plugged") and r.get("plugs")]
+        when = (" (" + "; ".join(f"API {_api(a)}: {_plug_phrase(p)}" for a, p in dated[:LISTED])
+                + (f"; and {len(dated) - LISTED:,} more" if len(dated) > LISTED else "") + ")") if dated else ""
         out.insert(0, _st(f"{len(plugged)} of its well bores {'are' if len(plugged) != 1 else 'is'} marked plugged in RRC's "
-                          "Full Wellbore file.", "reported", _d(W_STORE), {"apis": plugged}))
+                          f"Full Wellbore file{when}.", "reported", _d(W_STORE),
+                          {"apis": plugged, "plugs": {r["api"]: r["plugs"] for r in wells if r.get("plugged") and r.get("plugs")}}))
     if shut:
         out.insert(0, _st(f"{len(shut)} of its well bores carr{'y' if len(shut) != 1 else 'ies'} a shut-in date in RRC's "
                           "Full Wellbore file (" + ", ".join(f"API {_api(a)}: {m}" for a, m in shut[:4])

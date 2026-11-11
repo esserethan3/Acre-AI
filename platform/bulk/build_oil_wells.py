@@ -13,7 +13,9 @@ fractured, whether it is a parent or a child, and what its latest well test made
 WHAT IS READ. Five downloads, none of them committed (data/water/raw/, git-ignored), each read whole:
   - RRC's Full Wellbore file (dbf900.txt.gz, layout wba091; fetched by build_protection_depths.py --fetch): the well
     bore's surface location (WBNEWLOC, WGS84), total depth, completion dates, the current completion's perforations
-    and liners, every casing string and formation top its filings record, and its production keys;
+    and liners, every casing string and formation top its filings record, its elevation, whether a directional
+    survey or an inclination report is on file, its plugging records, its drilling permit numbers, its Rule 14(b)(2)
+    extension, its H-15 reports, and its production keys;
   - RRC's Production Data Query dump (PDQ_DSV.zip): monthly production since January 1993 by oil lease and gas well,
     and the wells on each lease;
   - RRC's horizontal drilling permits (DAF318);
@@ -25,6 +27,25 @@ PRODUCTION BASIS. Texas reports oil by lease and gas by gas well. A lease with o
 and most allocation and production-sharing horizontals (each gets its own lease number), is that well's production:
 basis "well". A lease with more wells on it is reported as the lease's, with its well count ("lease of N wells"), and is
 never split among them. The dump starts in January 1993, so a well producing before then has its volumes since 1993.
+A lease's wells are counted from two records together: the dump's completion table, which puts a well on the lease it
+is on now, and the Full Wellbore file's filings, which name every lease a well bore has reported on. A lease another
+bore reported on before is not one well's own, whatever the completion table says today.
+
+A well bore whose filings name more than one lease has their total, and its record says how many it sums under
+"leases": on a "well" basis they are entities of its own, and on a lease basis they are leases of several wells, N
+then being the largest lease's count. A reader must say a total of several leases as one, never as "its lease's".
+
+A WELL BORE'S OWN RECORDS, each kept as the file gives it and in RRC's guide's words under the store's meta:
+  - "filings": where it has more than one completion filing, each filing's [form received, completed, drilling
+    completed], oldest first; the record's own three dates are the current filing's (the latest with perforations);
+  - "dir_survey" and "w12": a directional survey, an inclination report, on file with any filing;
+  - "elev": [feet above mean sea level, the point it was measured from] from the latest filing that gives one;
+  - "plugs": each plugging record's [date plugged as the W-3 reports it, date the W-3 reached RRC's district office,
+    type of well at the time of plugging], oldest first;
+  - "permits": the drilling permit numbers the file lists for it, of any year;
+  - "ext": the Rule 14(b)(2) extension on file for it: its status, the dates it was approved, is scheduled to expire
+    and was denied, the flags the guide says would cause an extension to be denied, and the HB 2259 options marked;
+  - "h15": its H-15 reports: how many, the most current, and the latest with a test date where that is another.
 
 WATER. Texas does not report produced water monthly. Kept: the latest test day's water, oil (a gas well's condensate)
 and gas (W-10/G-10); an oil well's water/oil ratio and a gas well's water/gas ratio on that day (none from a G-10 that
@@ -46,7 +67,8 @@ with no earlier offset but a later one is a parent; one whose offsets all starte
 co-developed; one with no offset is standalone. Laterals are drawn in Texas Centric Albers (EPSG:3083), in feet.
 
 NEVER KEPT. Operator names and numbers, lease names and numbers, gas well ids, well names and numbers, the survey's name
-on the location record (a grantee's name), FracFocus trade names, suppliers and ingredient lists. A lease or gas well
+on the location record (a grantee's name), the cementing company on a plugging record, the application, surety and
+bond numbers on a 14(b)(2) record, FracFocus trade names, suppliers and ingredient lists. A lease or gas well
 number joins a well bore to its production in memory and is never written. RRC's field names are kept as RRC publishes
 them; a field is often named for a place, a ranch or a family, as a road is.
 
@@ -83,8 +105,11 @@ TESTS = os.path.join(ROOT, "data", "water", "well_tests.json.gz")
 BOTTOMS = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
 LINKS = {"pdq": ("https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d", "PDQ_DSV.zip", os.path.dirname(PDQ)),
          "daf318": ("https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b", "daf318", os.path.dirname(DAF318))}
-VERSION = "oil-wells-4"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it;
-                                              # 4: a lease a well's filings name twice counted once, not once a mention
+VERSION = "oil-wells-5"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it;
+                                              # 4: a lease a well's filings name twice counted once, not once a mention;
+                                              # 5: a lease's wells from the completion table and the filings together;
+                                              #    every filing's dates, plugging records, permit numbers, the 14(b)(2)
+                                              #    extension, H-15 reports, elevation, survey and inclination flags
 MIN_WELLS = 1_000_000
 HZ_DISPLACEMENT_FT = 1500
 HZ_PERF_PAST_TD_FT = 1000
@@ -147,6 +172,23 @@ def _bottoms() -> dict:
             if a and a > 0 and b["lat"][i] and b["lon"][i]}
 
 
+def add_filed_wells(leases: dict, links: dict) -> int:
+    """Each lease's wells as the dump's completion table and the Full Wellbore file's filings give them together
+    (`links`: {lease key: API numbers}, build_oil_production.wellbore_links). The completion table puts a well on the
+    lease it is on now; a bore that reported on the lease before is on it by its own filings alone, and a lease it
+    reported on is not another well's own. How many leases gained a well bore."""
+    more = 0
+    for k, apis in links.items():
+        L = leases.get(k)
+        if L is None:
+            continue
+        both = sorted(set(L.get("wells") or ()) | set(apis))
+        if len(both) > len(L.get("wells") or ()):
+            more += 1
+            L["wells"] = both
+    return more
+
+
 def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | None]:
     prod, field = [], None
     for k in dict.fromkeys(src.norm(k) for k in keys):  # a lease its filings name twice is one lease, its months once
@@ -170,6 +212,7 @@ def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | 
     if pk:
         out["peak"] = pk
     if len(use) > 1:                      # each lease's windows start from its own first month: exact for one lease only
+        out["leases"] = len(use)          # the record is that many leases' total, and a reader must say so
         for k in ("m6", "m12", "m24"):
             out.pop(k)
     # A well bore whose own lease stopped reporting and that reports since on a lease of several wells (a unitised or
@@ -179,6 +222,8 @@ def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | 
     if single and later:
         out["later_lease"] = {"wells": max(n for _L, n in later), "last": max(L["last"] for L, _n in later),
                               "last12": [sum(v) for v in zip(*[(L.get("last12") or [0, 0]) for L, _n in later])]}
+        if len(later) > 1:
+            out["later_lease"]["leases"] = len(later)
     return out, field
 
 
@@ -197,7 +242,8 @@ def record(w: dict, leases: dict, hperm: dict, frac: dict, tests: dict, bottoms:
     if bot:
         rec["blat"], rec["blon"] = keep(bot[0]), keep(bot[1])
     for k in ("td", "orig_compl", "compl", "w2g1", "drl_compl", "plugged", "shut_in", "allocation", "psa", "plugback",
-              "perf_top", "perf_bottom", "perf_intervals", "casing", "liners", "forms"):
+              "perf_top", "perf_bottom", "perf_intervals", "casing", "liners", "forms", "filings", "dir_survey", "w12",
+              "elev", "plugs", "permits", "ext", "h15"):
         if w.get(k) not in (None, [], ""):
             rec[k] = w[k]
     disp = _dist_ft(loc[0], loc[1], bot[0], bot[1]) if (loc and bot) else None
@@ -220,6 +266,8 @@ def record(w: dict, leases: dict, hperm: dict, frac: dict, tests: dict, bottoms:
     if prod:
         rec["production"] = prod
         counts["production_" + ("well" if prod["basis"] == "well" else "lease")] += 1
+        if prod.get("leases"):
+            counts["production_" + ("well" if prod["basis"] == "well" else "lease") + "_of_more_than_one_lease"] += 1
     if field or (hp and hp[2]):
         rec["field"] = field or cast(Any, hp)[2]      # without a field, the condition holds only on a permit's
     js = frac.get(api) or []
@@ -372,6 +420,8 @@ def build(log=print) -> dict:
         raise SystemExit(f"{FRACFOCUS}: the FracFocus download is not held")
     log("reading the production dump (two passes over its monthly rows)")
     leases, pmeta = src.leases(PDQ, log=log)
+    from build_oil_production import wellbore_links                       # noqa: PLC0415 — the production store's own join
+    counts["leases_with_a_bore_by_its_filings_alone"] = add_filed_wells(leases, wellbore_links(WELLBORE, log=log))
     log("reading the horizontal permits, FracFocus, the well tests and the bottom spots")
     hperm = src.horizontal_permits(DAF318)
     frac = src.frac_jobs(FRACFOCUS, counts)
@@ -426,7 +476,11 @@ def build(log=print) -> dict:
             "fracfocus": {"file": os.path.relpath(FRACFOCUS, ROOT), "bytes": os.path.getsize(FRACFOCUS)},
             "production": pmeta, "counts": dict(sorted(counts.items())), "county_boxes": bbox,
             "rules": {"production_basis": "a lease with one well on it is that well's production ('well'); a lease with "
-                                          "more is the lease's ('lease of N wells'), never split",
+                                          "more is the lease's ('lease of N wells'), never split; a lease's wells are "
+                                          "the dump's completion table's and the Full Wellbore file's filings' together, "
+                                          "so a lease another bore reported on before is not one well's own; a "
+                                          "record that sums more than one lease says how many under 'leases', and N "
+                                          "is then the largest lease's count",
                       "water": "the latest W-10/G-10 test day's water (water_bpd, whole barrels a day), oil or a gas "
                                "well's condensate (oil_bpd, barrels a day, from the tenths the forms give) and gas "
                                "(gas_mcfd, MCF a day); an oil well's water_oil_ratio (bbl/bbl) and a gas well's "
@@ -442,12 +496,30 @@ def build(log=print) -> dict:
                                  "gas+casinghead mcf]; peak = [oil+condensate bbl in the best month, the month]",
                       "casing": "[size in, weight lb/ft, depth set ft, multistage tool ft, cement sacks, hole size in, "
                                 "top of cement]", "liners": "[size in, sacks, top ft, bottom ft]",
-                      "forms": "[formation, top ft] as the completion filings record them"},
+                      "forms": "[formation, top ft] as the completion filings record them",
+                      "filings": "[form received, completed, drilling completed] of each completion filing, oldest first, "
+                                 "where a bore has more than one; compl, w2g1 and drl_compl are the current filing's, "
+                                 "the latest with perforations, else the latest",
+                      "elev": "[feet above mean sea level, the point measured from: GL ground level, DF derrick floor, "
+                              "KB kelly bushing, RT rotary table, GR ground] from the latest filing that gives one",
+                      "plugs": "[date plugged as the W-3 reports it, date the W-3 reached RRC's district office, type of "
+                               "well at time of plugging: O oil, G gas, D dry hole, S service] of each plugging record",
+                      "permits": "the drilling permit numbers the Full Wellbore file lists for the bore",
+                      "ext": "the Rule 14(b)(2) extension on file: status (A approved, C cancelled, D denied, E expired), "
+                             "approved, expires, denied, flags (the guide's names of the violations that would cause an "
+                             "extension to be denied) and options (the guide's names of the HB 2259 options, each with "
+                             "the byte the file gives)",
+                      "h15": "reports: how many H-15 records; current: the most current; last_test: the latest with a "
+                             "test date where that is another. status: A approved, C compliant, D delinquent, N filed "
+                             "but not approved, P approval pending, W a W3A plugging extension filed, U UIC H5 "
+                             "violation, E no test project extension, X W1X denied; type: F fluid level test, M "
+                             "mechanical integrity test"},
             "positions": "WGS84 from the Full Wellbore file's WBNEWLOC (seven decimals); a well with none sits at its "
                          "bottom spot (placed: 'bottom spot'), NAD83 from rrc_wellbores.json.gz",
             "not_kept": "operator names and numbers, lease names and numbers, gas well ids, well names and numbers, field "
-                        "names (each well keeps its play), the survey name, FracFocus trade names, suppliers and "
-                        "ingredients",
+                        "names (each well keeps its play), the survey name, the cementing company on a plugging record, "
+                        "the application, surety and bond numbers on a 14(b)(2) record, FracFocus trade names, suppliers "
+                        "and ingredients",
             "is_not": "a title, a lease or a royalty record: what RRC's filings and FracFocus disclosures say of each well "
                       "bore, as filed"}
     with open(META + ".tmp", "w", encoding="utf-8") as fh:

@@ -14,7 +14,10 @@ the reach the line measures over and the date each store under it was read (data
 a rules file's own date); the fact is dated by its oldest store. A line with nothing to say is said as an absence within
 its reach, never left out, and a line whose store is not built yet says so. The lens adds no figure the rows do not
 carry: the only facts of its own are which groundwater district the parcel's point lies in, from TWDB's district map,
-that district's own rules where the supply row is silent, and a basin label: which of USGS's assessment units hold the
+that district's own rules where the supply row is silent, what its enabling law says of oilfield water (districtlaws.py:
+wells the Railroad Commission permits, water leaving the district and the chapter's own lines on oil and gas in the
+supply part, its standing before the Commission on an injection well in the disposal part),
+and a basin label: which of USGS's assessment units hold the
 point (build_permian_aus.py: the Midland and Delaware Basins' shale releases, then the Permian Basin Province's 2008
 assessment; build_eagleford_aus.py: the Eagle Ford Group), said as assessment units, never as the basin itself.
 
@@ -36,6 +39,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import districtlaws                                                        # noqa: E402
 import districtoilfield                                                    # noqa: E402
 import oilfieldsupply                                                      # noqa: E402
 import sitelines                                                           # noqa: E402
@@ -43,6 +47,7 @@ import sitelines                                                           # noq
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 FRESHNESS = os.path.join(ROOT, "data", "water", "freshness.json")
 GCD_LAYER = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
+LAW_STORE = "data/water/district_enabling_laws.json"
 AU_LAYER = os.path.join(ROOT, "data", "overlays", "permian_aus.geojson")
 EF_LAYER = os.path.join(ROOT, "data", "overlays", "eagleford_aus.geojson")
 HV_LAYER = os.path.join(ROOT, "data", "overlays", "haynesville_aus.geojson")
@@ -334,6 +339,8 @@ def lens(record: dict, lines: dict | None = None) -> dict:
         facts = [_row(k, reach, stores, silence, rec, district, lines) for k, reach, stores, silence in rows]
         if key == "supply":
             facts += _district_facts(facts[0], rec, district, known_by)
+        if key in ("supply", "disposal"):
+            facts += _law_facts(key, district, known_by)
         parts.append({"part": key, "title": title, "about": about, "facts": facts, "not_held": list(NOT_HELD.get(key, ()))})
     return {"parts": parts, "district": district, "district_from": known_by, "basin": basin_of(rec), "is_not": IS_NOT}
 
@@ -362,6 +369,26 @@ def _district_facts(supply: dict, rec: dict, district: str | None, known_by: str
         if text:
             out.append({"row": "groundwater_district", "reach": f"{district}, the parcel's groundwater district ({known_by})",
                         "text": text, "stores": dated, **_span(dated)})
+    return out
+
+
+def _law_facts(part: str, district: str | None, known_by: str) -> list[dict]:
+    """What the district's enabling law says of oilfield water, as a fact of the district in the part it bears on: one
+    fact for each district the parcel lies in whose chapter says anything of the kind. A chapter's silence is not said,
+    and a district with no chapter in the code gets no fact: chapter 36 of the Water Code governs there, and it is not
+    read here."""
+    out = []
+    for name in (district.split(" / ") if district else ()):
+        law = districtlaws.oilfield(name)
+        said = (law or {}).get(part) or []
+        if not law or not said:
+            continue
+        dated = {LAW_STORE: store_date(LAW_STORE), "data/overlays/gcd.geojson": store_date("data/overlays/gcd.geojson")}
+        out.append({"row": "district_enabling_law", "reach": f"{name}, the parcel's groundwater district ({known_by})",
+                    "text": (f"its enabling law (Special District Local Laws Code ch. {law['chapter']}): "
+                             + "; ".join(said) + " — the chapter as the code prints it, beside chapter 36 of the "
+                             "Water Code; not the district's rules, and not a permit"),
+                    "stores": dated, **_span(dated)})
     return out
 
 

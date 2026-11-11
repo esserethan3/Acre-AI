@@ -115,7 +115,14 @@ is never filled in from a neighbour.
 - **8, permits and obligations.** The shut-in dates and plug flags on its well bores, its operator's standing where
   the P-5 status is not the active one, the operator number's financial assurance option, and the lens's rows on
   drilling permits, inspection violations, loss reports, orphan wells and seismicity, a row with nothing on record
-  said as in section 7 and with the same caution.
+  said as in section 7 and with the same caution. Its own well bores' drilling permits stand before the rows around
+  it: the permits RRC's Drilling Permit Master holds for each bore by API number, each with its permit number, its
+  issue date, its type of application in the words of RRC's manual, its horizontal or directional flag, the total
+  depth on the permit and its spud date. The store keeps the permits issued, or with a well spudded under them, in
+  the ten years to its file's date, so a lease drilled before then has none there; the sentence gives the window, and
+  the bores with no permit in the store are listed as not known. A permit with no spud date that had not expired on
+  the file's date is said apart. The sentence ends by saying that a permit is leave to drill, not a well drilled;
+  the roadmap's limit is "A permit is not a drilling commitment."
 - **9, cash flow.** Its last twelve months' gross volumes, and EIA's Texas first purchase price for those months
   as a range. The price is never multiplied by the volume. The roadmap's limit is the reason: "Market benchmark
   price is not realized net price. Reported production is not profit." A cash-flow range needs the interest's
@@ -228,6 +235,7 @@ bores report on it, and a well bore's production is never added from the well.
 - The design read's floor for a first year of almost nothing is undecided, and the comparison here uses no floor.
 - The path of a lateral. A horizontal is tied to a tract by its two points and the straight line between them. No
   directional survey is read, and the roadmap's check on horizontal relations waits on one.
+- Whether a permit with no spud date belongs among the three open questions. The rule does not name it yet.
 
 ## Checked
 
@@ -247,3 +255,7 @@ County vertical's surface location, where every bore listed is on an entity name
 one midway along a horizontal, which is listed by its line as an estimate and whose distances agree with the wells
 store's figure between its points to within half a percent; and to a square in the Chisos Mountains, which has
 none.
+
+It holds an entity's own permits to the permits store's columns for one Martin County bore, number by number and
+date by date; to made-up leases, one with a permit in the store and a bore without, one with none; and to the
+dossier of the entity that bore reports on, where every bore named is the entity's.

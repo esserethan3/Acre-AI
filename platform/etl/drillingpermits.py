@@ -13,6 +13,9 @@ of the last 12 months (else 36), and the busiest year of the ten within 10 mi. T
 date, never from the day the line is read, so a store not refreshed says what its file held. Where the store is not
 built, or no permit of the ten years lies within 10 mi, it says nothing.
 
+`of(apis)` gives the permits the store holds for given well bores, by API number: what a dossier says of an entity's
+own wells. The store keeps the ten years to its file's date, so a well bore with no permit here may have an older one.
+
 WHAT IT IS NOT. A permit is the Commission's leave to drill: not a well drilled, not a frac job, not water used or
 bought. A spud date is when the operator reported drilling began, and a permit with none may yet be drilled, or may
 expire undrilled. No operator, lease or well name is read.
@@ -65,7 +68,9 @@ def _load():
             "spud": np.asarray(d.get("spud") or [], dtype=np.int32),
             "expired": np.asarray(d.get("expired") or [], dtype=np.int32),
             "type": np.asarray([int(t) if str(t).isdigit() else -1 for t in d.get("type") or []], dtype=np.int16),
-            "hd": np.asarray(d.get("hd") or [], dtype=np.int8)}
+            "hd": np.asarray(d.get("hd") or [], dtype=np.int8),
+            "permit": np.asarray(d.get("permit") or [], dtype=np.int64),
+            "td": np.asarray(d.get("td") or [], dtype=np.int32)}
     return meta, cols
 
 
@@ -99,6 +104,40 @@ def within(lat, lon, radius_m: float):
     idx, dist = box[keep], dist[keep]
     order = np.argsort(dist, kind="stable")
     return idx[order], dist[order]
+
+
+def of(apis) -> dict[str, list[dict]]:
+    """{API number (eight digits): its permits in the store, the earliest issued first} for the well bores given that
+    have one; {} without the store. A permit is {"permit": RRC's permit number, "issued", "type": the type of
+    application's code as RRC files it, "type_means": that code in the words the store's meta gives from RRC's manual
+    (None for a code it does not list), "spud": the latest spud date any filing carries or None, "expires": the latest
+    filing's expiry or None, "horizontal", "directional", "sidetrack": the latest filing's flags, "total_depth_ft": the
+    latest filing's total depth or None}. Dates are YYYY-MM-DD."""
+    m, c = _load()
+    if not m:
+        return {}
+    import numpy as np
+    want = sorted({int(str(a)[-8:]) for a in apis if str(a)[-8:].isdigit()})
+    if not want or not len(c["api"]):
+        return {}
+    bits = m.get("hd_bits") or {}
+    words = m.get("types") or {}
+    out: dict[str, list[dict]] = {}
+    for i in np.nonzero(np.isin(c["api"], np.asarray(want, dtype=np.int64)))[0]:
+        code = f"{int(c['type'][i]):02d}" if int(c["type"][i]) >= 0 else ""
+        hd = int(c["hd"][i])
+        out.setdefault(f"{int(c['api'][i]):08d}", []).append({
+            "permit": int(c["permit"][i]), "issued": _d(int(c["issued"][i])) if int(c["issued"][i]) else None,
+            "type": code, "type_means": words.get(code),
+            "spud": _d(int(c["spud"][i])) if int(c["spud"][i]) else None,
+            "expires": _d(int(c["expired"][i])) if int(c["expired"][i]) else None,
+            "horizontal": bool(hd & int(bits.get("horizontal", HORIZONTAL))),
+            "directional": bool(hd & int(bits.get("directional", DIRECTIONAL))),
+            "sidetrack": bool(hd & int(bits.get("sidetrack", 4))),
+            "total_depth_ft": int(c["td"][i]) if int(c["td"][i]) > 0 else None})
+    for v in out.values():
+        v.sort(key=lambda p: (p["issued"] or "", p["permit"]))
+    return out
 
 
 def summary(lat, lon) -> dict | None:

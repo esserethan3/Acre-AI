@@ -35501,6 +35501,68 @@ check(_ods259.wells_on(_sq259(29.25, -103.25, 100)) == [] and _no259["dossiers"]
       and _no259["entities"] == {} and _no259["without_an_entity"] == [],
       "  a square in the Chisos Mountains, with no well bore within reach, lists none and has no dossier")
 release_stores()
+# ---------------------------------------------------------------- the entity's own drilling permits (2026-11-11)
+print("\noil dossier: the drilling permits RRC's file holds for the entity's own well bores, by API number")
+import gzip as _gz260                                                        # noqa: E402
+import drillingpermits as _dp260                                             # noqa: E402
+import oildossier as _ods260                                                 # noqa: E402
+import oilproduction as _opr260                                              # noqa: E402
+
+with _gz260.open(os.path.join(_REPO, "data", "water", "drilling_permits.json.gz"), "rt", encoding="utf-8") as _fh260:
+    _raw260 = json.load(_fh260)
+_m260 = _raw260["meta"]
+# A Martin County well bore with a permit that carries a spud date, on an entity the production store holds.
+_ix260 = next((i for i, a in enumerate(_raw260["api"]) if 31700000 <= a < 31800000 and _raw260["spud"][i]
+               and _opr260.entities_of([f"{a:08d}"])), None)
+_a260 = f"{_raw260['api'][_ix260]:08d}" if _ix260 is not None else ""
+_rows260 = [i for i, a in enumerate(_raw260["api"]) if _a260 and a == int(_a260)]
+_of260 = _dp260.of([_a260, "99900001"]) if _a260 else {}
+_mine260 = _of260.get(_a260) or []
+
+
+def _iso260(v):
+    return f"{v // 10000:04d}-{v // 100 % 100:02d}-{v % 100:02d}" if v else None
+
+
+check(bool(_a260) and list(_of260) == [_a260] and len(_mine260) == len(_rows260) > 0
+      and all(any(p["permit"] == _raw260["permit"][i] and p["issued"] == _iso260(_raw260["issued"][i])
+                  and p["spud"] == _iso260(_raw260["spud"][i]) and p["expires"] == _iso260(_raw260["expired"][i])
+                  and p["type"] == _raw260["type"][i] and p["type_means"] == _m260["types"].get(_raw260["type"][i])
+                  and p["horizontal"] == bool(_raw260["hd"][i] & _m260["hd_bits"]["horizontal"])
+                  and p["directional"] == bool(_raw260["hd"][i] & _m260["hd_bits"]["directional"])
+                  and p["total_depth_ft"] == (_raw260["td"][i] or None) for p in _mine260) for i in _rows260)
+      and [p["issued"] for p in _mine260] == sorted(p["issued"] for p in _mine260)
+      and _dp260.of([]) == {} and _dp260.of(["not a number"]) == {},
+      f"  the permits of one well bore (API {_a260}) as the store's own columns hold them: {len(_mine260)} permit"
+      f"{'s' if len(_mine260) != 1 else ''}, each with its number, its dates as dates, its type of application in the "
+      "words the store's meta gives from RRC's manual, its flags and its total depth; a bore with no permit in the store "
+      "is left out, and nothing asked gives nothing")
+_st260, _un260 = _ods260._own_permits([{"api": _a260}, {"api": "99900001"}]) if _a260 else ([], [])
+_no260, _nu260 = _ods260._own_permits([{"api": "99900001"}])
+_pp260 = _ods260._permits("O-00-000000", [{"api": "99900001"}], {"statements": [], "unknown": []}, [])
+check(len(_st260) >= 1 and _st260[0]["basis"] == "reported" and "for 1 of its 2 well bores" in _st260[0]["says"]
+      and f"permit {_mine260[0]['permit']}" in _st260[0]["says"] and _ods260._api(_a260) in _st260[0]["says"]
+      and _st260[0]["detail"]["permits"] == {_a260: _mine260} and _st260[0]["stores"] == {_ods260.DP_STORE: _m260["retrieved"]}
+      and _m260["window"]["from"] in _st260[0]["says"] and _m260["window"]["to"] in _st260[0]["says"]
+      and "not a well drilled" in _st260[0]["says"] and "$" not in _st260[0]["says"]
+      and len(_un260) == 1 and "the 1 well bore of its 2 with none in the store" in _un260[0]
+      and len(_no260) == 1 and _no260[0]["detail"]["nothing_on_record"] is True and _nu260 == []
+      and "holds no permit for its 1 well bore" in _no260[0]["says"] and _m260["window"]["from"] in _no260[0]["says"]
+      and _pp260["statements"][0] == _no260[0] and _pp260["unknown"][-1] == _ods260.ABSENCE,
+      "  on made-up leases: a lease of that bore and one more says the permit by its number, the bore by its API number "
+      "and the store's ten years by their dates, as reported, and lists the other bore's permits as not known; a lease "
+      "with no permit in the store says so with the window, and its section lists what an absence leaves open")
+_k260 = sorted(_opr260.entities_of([_a260]))[0] if _a260 else None
+_d260 = _ods260.dossier(_k260, around=False) if _k260 else None
+_p260 = [x for x in (_d260["sections"][7]["statements"] if _d260 else []) if "permits" in (x.get("detail") or {})]
+check(_d260 is not None and _d260["sections"][7]["id"] == "permits" and len(_p260) == 1
+      and _a260 in _p260[0]["detail"]["permits"]
+      and set(_p260[0]["detail"]["permits"]) <= {w["api"] for w in _d260["wells"]}
+      and all(v and os.path.exists(os.path.join(_REPO, p)) for p, v in _p260[0]["stores"].items()),
+      f"  on the stores as built, the dossier of the entity that bore reports on ({_k260}) says its own permits in the "
+      "section on permits, every bore named being one of the entity's, and opens to the permits store with its date")
+del _raw260
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

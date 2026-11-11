@@ -35563,6 +35563,140 @@ check(_d260 is not None and _d260["sections"][7]["id"] == "permits" and len(_p26
       "section on permits, every bore named being one of the entity's, and opens to the permits store with its date")
 del _raw260
 release_stores()
+# ---------------------------------------------------------------- a well bore's dates, and one year against the one before (2026-11-11)
+print("\noil dossier: each well bore's dates in order, and the twelve months to the last filed month against the twelve before")
+import oildossier as _ods261                                                 # noqa: E402
+import oilproduction as _opr261                                              # noqa: E402
+import oilwells as _owl261                                                   # noqa: E402
+
+# A made-up bore with every date the stores can hold, and its permit.
+_w261 = {"api": "99900001", "orig_compl": "2021-09-14", "drl_compl": "2022-04-05", "compl": "2022-05-11", "w2g1": "2024-04-09",
+         "frac": {"start": "2022-02-10", "end": "2022-02-27"}, "test": {"date": "2025-11-27", "form": "W-10"}, "shut_in": "2022-05"}
+_p261 = [{"permit": 869498, "issued": "2021-05-05", "spud": "2021-07-13"}]
+_ev261 = _ods261._events(_w261, _p261)
+check([e["date"] for e in _ev261] == ["2021-05-05", "2021-07-13", "2021-09-14", "2022-02-27", "2022-04-05", "2022-05-11", "2022-05",
+                                      "2024-04-09", "2025-11-27"]
+      and [e["store"] for e in _ev261] == [_ods261.DP_STORE] * 2 + [_ods261.W_STORE] * 7
+      and _ev261[0]["what"] == "drilling permit 869498 issued" and _ev261[1]["what"] == "spud date (permit 869498)"
+      and [e["what"] for e in _ev261[2:6]] == ["originally completed (the date its W-2 or G-1 reported)",
+                                              "frac job ended, as disclosed to FracFocus",
+                                              "drilling completed (its current completion filing)",
+                                              "completed (its current completion filing)"]
+      and _ev261[6]["what"].startswith("shut-in date") and "district office" in _ev261[7]["what"] and "W-10" in _ev261[8]["what"]
+      and _ods261._events(None, []) == []
+      and [e["what"] for e in _ods261._events({"frac": {"start": "2020-01-02"}}, [])] == ["frac job began, as disclosed to FracFocus"],
+      "  a bore's dates come out in date order, each with the store it opens to: the permit and the spud date from the "
+      "permits store, the four dates of the Full Wellbore file in the words of RRC's guide, the frac job, the test and "
+      "the shut-in date from the wells store; a date given only to the month follows the days of its month")
+_hs261, _hu261 = _ods261._history(
+    ["99900001", "99900002", "99900003"],
+    {"99900001": _w261, "99900002": None, "99900003": {"api": "99900003", "plugged": True}},
+    {"99900001": _p261, "99900002": [{"permit": 900001, "issued": "2025-01-02", "spud": "2025-03-04"}]})
+_six261 = [f"9990001{i}" for i in range(6)]
+_hm261, _ = _ods261._history(
+    _six261, {a: {"api": a, "compl": f"2025-0{i + 1}-15", **({"drl_compl": "2025-12-01"} if i > 3 else {})}
+              for i, a in enumerate(_six261)},
+    {a: [{"permit": 910000 + i, "issued": "2024-06-01", "spud": f"2024-1{i % 2}-0{i + 1}"}] for i, a in enumerate(_six261)})
+check(len(_hs261) == 2 and [x["detail"]["api"] for x in _hs261] == ["99900001", "99900002"]
+      and all(x["basis"] == "reported" for x in _hs261) and "API 42-999-00001" in _hs261[0]["says"]
+      and "2021-05-05 drilling permit 869498 issued; 2021-07-13 spud date (permit 869498)" in _hs261[0]["says"]
+      and "uncompleted" not in _hs261[0]["says"] and sorted(_hs261[0]["stores"]) == sorted([_ods261.DP_STORE, _ods261.W_STORE])
+      and _hs261[0]["says"].endswith("Its drilling-completed date is later than its frac job's end; the dates are each "
+                                     "record's own and are not reconciled here.")
+      and _hs261[0]["detail"]["drilled_after"] == ["its frac job's end"]
+      and _ods261._drilled_after({"drl_compl": "2020-03", "compl": "2020-02-11", "frac": {"end": "2020-03-09"}})
+      == ["the completion date on the same filing"] and _ods261._drilled_after(None) == []
+      and _hs261[1]["says"].endswith("that is not a finding that it is uncompleted.") and list(_hs261[1]["stores"]) == [_ods261.DP_STORE]
+      and "drilled_after" not in _hs261[1]["detail"]
+      and _hu261[0].startswith("a date for 1 well bore of its 3") and len(_hu261) == 4
+      and _hu261[1].startswith("when its 1 well bore marked plugged was plugged")
+      and "other completion filings" in _hu261[2] and "no first-seen date is kept" in _hu261[3]
+      and _ods261._history([], {}, {}) == ([], [])
+      and _ods261._history(["99900003"], {"99900003": {}}, {})
+      == ([], ["a date for any of its well bores: neither the wells store nor the permits store holds one"])
+      and len(_hm261) == 6 and _hm261[0]["basis"] == "calculated"
+      and "spud dates from 2024-10-01 to 2024-11-06 (6 bores)" in _hm261[0]["says"]
+      and "completion dates on their current filings from 2025-01-15 to 2025-06-15 (6 bores)" in _hm261[0]["says"]
+      and [x["detail"].get("api") for x in _hm261[1:5]] == _six261[:4] and sorted(_hm261[5]["detail"]["history"]) == _six261[4:]
+      and "other 2 well bores" in _hm261[5]["says"] and "2 have a drilling-completed date later than" in _hm261[5]["says"]
+      and sorted(_hm261[5]["detail"]["drilled_after"]) == _six261[4:],
+      "  on made-up leases: each bore's dates are one sentence, as reported; a drilling-completed date later than the "
+      "frac job's end or the filing's own completion date is said and not smoothed; a bore with a spud date and no "
+      "completion date is never said to be uncompleted; a bore with no date, the date a plugged bore was plugged and "
+      "the dates of other filings are listed as not known; and a lease of six bores says the span of their spud and "
+      "completion dates first, four bores in full and the other two in the detail")
+
+
+def _m261(i, state="filed", oil=0, csg=0):
+    return {"month": f"{2024 + i // 12}-{i % 12 + 1:02d}", "state": state, "oil": oil, "gas": 0, "cnd": 0, "csg": csg}
+
+
+_r261 = [_m261(i, oil=200 if i < 12 else 150, csg=10 if i < 12 else 30) for i in range(24)]
+_c1_261 = _ods261._change(_r261, ("oil", "csg"))
+_c2_261 = _ods261._change(_r261 + [_m261(24, "not_filed"), _m261(25, "not_filed")], ("oil", "csg"))
+_c3_261 = _ods261._change(_r261[1:], ("oil", "csg"))
+_c4_261 = _ods261._change(_r261[:5] + [_m261(5, "not_filed")] + _r261[6:], ("oil", "csg"))
+_c5_261 = _ods261._change([_m261(i) for i in range(24)], ("oil", "csg"))
+_c6_261 = _ods261._change([_m261(i, oil=0 if i < 12 else 7) for i in range(24)], ("oil", "csg"))
+_c7_261 = _ods261._change(_r261, ("oil", "csg"), True)
+check(isinstance(_c1_261, dict) and _c1_261["basis"] == "calculated"
+      and "1,800 bbl of oil against 2,400, down 25%" in _c1_261["says"]
+      and "360 mcf of casinghead gas against 120, 3.0 times as much" in _c1_261["says"]
+      and "not a decline curve" in _c1_261["says"] and "$" not in _c1_261["says"]
+      and _c1_261["detail"]["to"] == "2025-12" and _c1_261["detail"]["not_filed_since"] == 0
+      and _c1_261["detail"]["change_pct"] == {"oil": -25.0, "csg": 200.0}
+      and isinstance(_c2_261, dict) and _c2_261["detail"]["these12"] == _c1_261["detail"]["these12"]
+      and "The twelve months to 2025-12, its last filed month (2 months of cycle since are not filed)," in _c2_261["says"]
+      and "a well put on the lease" not in _c1_261["says"] and isinstance(_c7_261, dict)
+      and "not a decline curve: a well put on the lease or taken off it, an outage" in _c7_261["says"]
+      and isinstance(_c3_261, str) and "runs 23 months to its last filed month" in _c3_261 and "fewer than twenty-four" in _c3_261
+      and _ods261._change([_m261(0, "not_filed")], ("oil", "csg"))
+      == "the change from one year to the next: no month of its reporting cycle is filed"
+      and isinstance(_c4_261, str) and "1 is not filed (2024-06)" in _c4_261 and "is not compared" in _c4_261
+      and isinstance(_c5_261, dict) and _c5_261["says"].endswith("nothing was produced in either.")
+      and isinstance(_c6_261, dict) and "84 bbl of oil against none" in _c6_261["says"],
+      "  on made-up months: two filed years are compared stream by stream, a fall as a percent and a more than doubled "
+      "year as so many times as much, with the words that it is arithmetic and not a decline curve, and for an oil "
+      "lease that a well put on it or taken off moves it; the months of cycle after the last filed one are set aside "
+      "and counted; fewer than twenty-four months, or one of them not filed, is no comparison and is listed as not known")
+
+# The stores as built: Martin County's five cases.
+_cr261 = json.load(open(os.path.join(_REPO, "data", "oil", "dossier_cases", "317.json"), encoding="utf-8"))["cases"]
+_ok261, _n261 = True, {"compared": 0, "not": 0, "bores": 0}
+for _nm261, _c261 in _cr261.items():
+    _k261 = _c261["key"]
+    _d261 = _ods261.dossier(_k261, around=False)
+    _rows261 = _opr261.series(_k261)
+    _st261 = [x for x in _d261["sections"][2]["statements"] if "previous12" in (x.get("detail") or {})]
+    _un261 = [u for u in _d261["sections"][2]["unknown"] if u.startswith("the change from one year to the next")]
+    _ok261 = _ok261 and len(_st261) + len(_un261) == 1
+    if _st261:
+        _n261["compared"] += 1
+        _i261 = next(i for i, r in enumerate(_rows261) if r["month"] == _st261[0]["detail"]["to"])
+        _ok261 = (_ok261 and all(r["state"] == "filed" for r in _rows261[_i261 - 23:_i261 + 1])
+                  and all(r["state"] != "filed" for r in _rows261[_i261 + 1:])
+                  and len(_rows261) - 1 - _i261 == _st261[0]["detail"]["not_filed_since"]
+                  and {s: sum(r[s] or 0 for r in _rows261[_i261 - 11:_i261 + 1]) for s in ("oil", "gas", "cnd", "csg")}
+                  == _st261[0]["detail"]["these12"]
+                  and {s: sum(r[s] or 0 for r in _rows261[_i261 - 23:_i261 - 11]) for s in ("oil", "gas", "cnd", "csg")}
+                  == _st261[0]["detail"]["previous12"])
+    else:
+        _n261["not"] += 1
+    for _x261 in _d261["sections"][1]["statements"]:
+        _dt261 = _x261.get("detail") or {}
+        for _a261, _e261 in ([(_dt261["api"], _dt261["events"])] if "events" in _dt261 else list((_dt261.get("history") or {}).items())):
+            _n261["bores"] += 1
+            _wr261 = next((w for w in _owl261.county(_a261[:3]) if w["api"] == _a261), {})
+            _ks261 = [e["date"] if len(e["date"]) > 7 else e["date"] + "-99" for e in _e261]
+            _ok261 = (_ok261 and _a261 in (_opr261.entity(_k261) or {}).get("wells", []) and _ks261 == sorted(_ks261)
+                      and all(os.path.exists(os.path.join(_REPO, e["store"])) for e in _e261)
+                      and [e["date"] for e in _e261 if e["what"].startswith("completed (")] == ([_wr261["compl"]] if _wr261.get("compl") else []))
+check(_ok261 and _n261["compared"] + _n261["not"] == 5 and _n261["bores"] >= 5,
+      f"  on the stores as built, Martin County's five cases: {_n261['compared']} compared year on year, each sum the "
+      f"store's own months and every month of the twenty-four filed, and {_n261['not']} listed as not compared; the "
+      f"dates of {_n261['bores']} well bores in date order, each bore the entity's own, each date opening to a store "
+      "that exists, and each completion date the wells store's")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

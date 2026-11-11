@@ -3993,6 +3993,13 @@ record cites by hash is on `main`.
   Martin County proof of concept is on `main`. The push that merged it ran the full job on `main`, run 3372 (id
   42965185687), which passed every suite and the type check over every module (05:21 to 05:39 UTC), its ETL suite in
   just over seven and a half minutes (05:22 to 05:30 UTC).
+- *2026-11-11, #115:* from a tract's polygon to the well bores that touch it and one dossier for each entity, and a
+  row with nothing on record said as a finding, with #113's and #114's CI records, `65ef026c` to `e926457d`.
+  `checks.sh` passed in full on `e926457d`, 22 minutes. Its smoke job, tests run 3373 (id 42971516002), passed every
+  step from 06:18 to 06:24 UTC. #115 merged with a merge commit, `2021f988`, at 06:24 UTC, and the session's branch
+  restarted from it. The push that merged it ran the full job on `main`, run 3374 (id 42972218968), which passed every
+  suite and the type check over every module (06:24 to 06:43 UTC), its ETL suite in just over eight minutes (06:26 to
+  06:34 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

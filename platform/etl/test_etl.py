@@ -34514,6 +34514,428 @@ for _f244 in ("index.json.gz", "recent.json.gz", os.path.join("closed", "329.jso
 check(not _names244, f"  no name in the store: its strings are keys, months, states and numbers ({_names244[:2]})")
 _opr.reload()
 release_stores()
+# ---------------------------------------------------------------- RRC's dispositions by reporting entity (2026-11-11)
+print("\noil dispositions: where each lease's oil and gas went by RRC's codes, a year a code; flared gas by the month")
+import build_oil_dispositions as _bod                                        # noqa: E402
+import oildispositions as _odi                                               # noqa: E402
+
+_DC248 = (["OIL_GAS_CODE", "DISTRICT_NO", "LEASE_NO", "CYCLE_YEAR", "CYCLE_MONTH", "OPERATOR_NO", "FIELD_NO", "CYCLE_YEAR_MONTH"]
+          + [f"LEASE_OIL_DISPCD{c}_VOL" for c in ("00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "99")]
+          + [f"LEASE_GAS_DISPCD{c}_VOL" for c in ("01", "02", "03", "04", "05", "06", "07", "08", "09", "99")]
+          + [f"LEASE_COND_DISPCD{c}_VOL" for c in ("00", "01", "02", "03", "04", "05", "06", "07", "08", "99")]
+          + [f"LEASE_CSGD_DISPCDE{c}_VOL" for c in ("01", "02", "03", "04", "05", "06", "07", "08", "99")]
+          + ["DISTRICT_NAME", "LEASE_NAME", "OPERATOR_NAME", "FIELD_NAME"])
+
+
+def _drow248(code, dist, lease, ym, **vols):
+    v = {c: "0" for c in _DC248}
+    v.update({"OIL_GAS_CODE": code, "DISTRICT_NO": dist, "LEASE_NO": lease, "CYCLE_YEAR": ym[:4], "CYCLE_MONTH": ym[4:],
+              "OPERATOR_NO": "111111", "FIELD_NO": "12345678", "CYCLE_YEAR_MONTH": ym, "DISTRICT_NAME": "08",
+              "LEASE_NAME": "SMITH, JANE 1", "OPERATOR_NAME": "ACME } OPERATING", "FIELD_NAME": "SPRABERRY (TREND AREA)"})
+    for k, x in vols.items():
+        v[next(c for c in _DC248 if _bod.code_of(c) == k)] = str(x)
+    return "}".join(v[c] for c in _DC248)
+
+
+def _dump248(path, prows, drows):
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(_bop.LC, _LC244 + "\n" + "\n".join(prows) + "\n")
+        z.writestr(_bop.WC, "OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}API_COUNTY_CODE}API_UNIQUE_NO\n"
+                            "O}10}012345}329}43977\nG}09}654321}383}00099\n")
+        z.writestr(_bop.GD, "DISTRICT_NO}DISTRICT_NAME}OFFICE_PHONE_NO}OFFICE_LOCATION\n10}08}0}X\n09}7C}0}Y\n")
+        z.writestr(_bod.DT, "}".join(_DC248) + "\n" + "\n".join(drows) + "\n")
+    json.dump({"listed_modified": "2026-10-27T06:01:52", "downloaded": "2026-11-09T17:06:29Z"}, open(path + ".json", "w"))
+
+
+check(_bod.code_of("LEASE_CSGD_DISPCDE04_VOL") == "csg04" and _bod.code_of("LEASE_OIL_DISPCD00_VOL") == "oil00"
+      and _bod.code_of("LEASE_GAS_PROD_VOL") is None and _bod.meaning("gas04") == "vented or flared"
+      and _bod.meaning("oil01") == "transferred off site (lease) by truck",
+      "  a column is its stream and RRC's two-digit code, and a code's meaning is the dump manual's words for its column")
+with tempfile.TemporaryDirectory() as _t248:
+    _p248, _po248, _do248 = (os.path.join(_t248, n) for n in ("PDQ_DSV.zip", "production", "dispositions"))
+    _pr248 = [_row244("O", "10", "012345", "202407", "111111", "Y", oil=1000, csg=1500),
+              _row244("O", "10", "012345", "202408", "111111", "Y", oil=900, csg=1450),
+              _row244("O", "10", "012345", "202509", "111111", "Y", oil=500, csg=700),
+              _row244("G", "09", "654321", "202412", "222222", "Y", gas=6000, cnd=50),
+              _row244("G", "09", "654321", "202501", "222222", "Y", gas=5000, cnd=40),
+              _row244("G", "09", "654321", "202601", "222222", "Y", gas=10)]
+    _dr248 = [_drow248("O", "10", "012345", "202407", oil01=950, csg03=1200, csg04=300),
+              _drow248("O", "10", "012345", "202408", oil00=900, csg03=1200, csg04=250, oil05=7),
+              _drow248("O", "10", "012345", "202509", oil00=480, csg03=600, csg04=100),
+              _drow248("G", "09", "654321", "202412", gas02=5800, gas01=200, cnd01=50, gas09=55),
+              _drow248("G", "09", "654321", "202501", gas03=4900, gas04=100, cnd00=40),
+              _drow248("G", "09", "654321", "202603", gas02=1)]                # past the latest month: not a report
+    _dump248(_p248, _pr248, _dr248)
+    try:
+        _bod.build(_p248, _do248, _po248, log=_quiet244)
+        _e248 = ""
+    except SystemExit as _x248:
+        _e248 = str(_x248)
+    _bop.build(_p248, _po248, log=_quiet244, wellbore=None)
+    _m248 = _bod.build(_p248, _do248, _po248, log=_quiet244)
+    _c248 = _bop._read(os.path.join(_do248, "closed", "329.json.gz"))["entities"]["O-10-012345"]
+    _r248 = _bop._read(os.path.join(_do248, "recent.json.gz"))
+    check("build_oil_production.py" in _e248 and _m248["closed_through"] == "2024-12"
+          and _m248["counts"]["rows_past_the_latest_month"] == 1 and _r248["from_year"] == 2025,
+          "  it refuses without the production store, closes where that store does and drops a row past its latest month")
+    check(_c248 == {"y": 2024, "oil00": [900], "oil01": [950], "oil05": [7], "csg03": [2400], "csg04": [550],
+                    "m": {"csg04": {"s": "2024-07", "v": [300, 250]}, "oil05": {"s": "2024-08", "v": [7]}}}
+          and _r248["entities"]["G-09-654321"] == {"y": 2025, "gas03": [4900], "gas04": [100], "cnd00": [40],
+                                                    "m": {"gas04": {"s": "2025-01", "v": [100]}}},
+          f"  a lease's year by code, its flared gas and lost oil by the month, and the years after the close apart: {_c248}")
+    _blob248 = b"".join(gzip.decompress(open(os.path.join(dp, f), "rb").read()) if f.endswith(".gz")
+                        else open(os.path.join(dp, f), "rb").read() for dp, _d, fs in os.walk(_do248) for f in fs)
+    check(b"SMITH" not in _blob248 and b"ACME" not in _blob248 and b"SPRABERRY" not in _blob248 and b"111111" not in _blob248,
+          "  no lease, operator or field name reaches the store, a brace in a name included, and no operator number")
+    _dr2_248 = [r for r in _dr248 if "}202408}" not in r and "}202407}" not in r] + [
+        _drow248("O", "10", "012345", "202407", oil01=940, csg03=1200, csg04=300),
+        _drow248("O", "10", "012345", "202408", oil00=900, csg03=1200, csg04=260, oil05=7, csg01=15)]
+    _dump248(_p248, _pr248, _dr2_248)
+    _bop.build(_p248, _po248, log=_quiet244, wellbore=None)
+    _bod.build(_p248, _do248, _po248, log=_quiet244)
+    _ch248 = {(c[0], c[1], c[2]): (c[3], c[4])
+              for c in json.load(open(os.path.join(_do248, "revisions.json")))["refreshes"][-1]["changes"]}
+    _old_opr248, _old_odi248 = _opr.DIR, _odi.DIR
+    _opr.DIR, _odi.DIR = _po248, _do248
+    _opr.reload()
+    _odi.reload()
+    _by248 = _odi.by_year("O-10-012345")
+    _mo248 = _odi.monthly("O-10-012345", "csg04")
+    _fl248 = _odi.flared("O-10-012345")
+    _opr.DIR, _odi.DIR = _old_opr248, _old_odi248
+    _opr.reload()
+    _odi.reload()
+    check(_ch248 == {("O-10-012345", "oil01", 2024): (950, 940), ("O-10-012345", "csg04", 2024): (550, 560),
+                     ("O-10-012345", "csg04", "2024-08"): (250, 260), ("O-10-012345", "csg01", 2024): (0, 15)}
+          and _bop._read(os.path.join(_do248, "closed", "329.json.gz"))["entities"]["O-10-012345"] == _c248,
+          "  a refresh logs each closed year and month it changes, the figure that was and the one that is, and leaves "
+          "the closed history as it was")
+    check(_by248[2024] == {"oil00": 900, "oil01": 940, "oil05": 7, "csg01": 15, "csg03": 2400, "csg04": 560}
+          and [(r["month"], r["volume"], r.get("revised")) for r in _mo248] == [("2024-07", 300, None), ("2024-08", 260, True), ("2025-09", 100, None)]
+          and [(r["month"], r["mcf"], r["produced_mcf"], r["state"]) for r in _fl248] == [("2024-07", 300, 1500, "filed"), ("2024-08", 260, 1450, "filed"), ("2025-09", 100, 700, "filed")],
+          f"  the reader applies the revisions, marks the month revised and sets flared gas beside the gas produced: {_fl248}")
+
+# The store as built. Form PR asks that the gas reported produced equal the gas reported disposed of, so the two stores,
+# read from two tables of the dump, must agree entity by entity and year by year wherever every month was filed.
+_dm248 = _odi.meta()
+_agree248 = _n248 = 0
+for _cc248 in ("003", "255", "329", "389"):
+    _ents248 = json.load(gzip.open(os.path.join(_REPO, "data", "oil", "production", "closed", f"{_cc248}.json.gz")))["entities"]
+    for _k248 in list(_ents248)[:150]:
+        _st248 = "csg" if _k248[0] == "O" else "gas"
+        _yr248: dict = {}
+        for _r in _opr.series(_k248):
+            _a = _yr248.setdefault(int(_r["month"][:4]), [0, True])
+            if _r["state"] != "filed":
+                _a[1] = False
+            else:
+                _a[0] += _r[_st248] or 0
+        _dy248 = _odi.by_year(_k248)
+        for _y, (_prod, _all) in _yr248.items():
+            if _all and _y < int(_dm248["latest_month"][:4]):
+                _disp = sum(v for c, v in (_dy248.get(_y) or {}).items() if c[:3] == _st248 and c[3:] != "09")
+                _n248 += 1
+                _agree248 += abs(_prod - _disp) <= max(2, 0.01 * max(_prod, _disp))
+check(_dm248["production_store"] == _pm244["version"] and _dm248["latest_month"] == _pm244["latest_month"]
+      and _dm248["closed_through"] == _pm244["closed_through"] and _dm248["entities"] > 300000
+      and len(_dm248["codes"]) >= 38 and all(v["what"] and v["unit"] in ("bbl", "mcf") for v in _dm248["codes"].values())
+      and [c for c, v in _dm248["codes"].items() if v["by_month"]] == sorted(_bod.MONTHLY)
+      and _n248 >= 5000 and _agree248 >= 0.97 * _n248,
+      f"  {_dm248['entities']:,} entities, {len(_dm248['codes'])} codes, closed with the production store; over {_n248:,} "
+      f"entity-years with every month filed, the gas disposed of is the gas produced within 1% in {_agree248:,}")
+_names248 = []
+for _f248 in ("recent.json.gz", os.path.join("closed", "329.json.gz"), os.path.join("closed", "000.json.gz")):
+    _fp248 = os.path.join(_odi.DIR, _f248)
+    if os.path.exists(_fp248):
+        _txt248 = re.sub(r'"[a-z_0-9]+":', "", gzip.decompress(open(_fp248, "rb").read()).decode("utf-8"))
+        _odd248 = set(re.findall(r"[A-FH-NP-Za-z]", _txt248))
+        if _odd248:
+            _names248.append((_f248, sorted(_odd248)[:10]))
+        del _txt248
+check(not _names248, f"  no name in the store: its strings are entity keys, code keys and months ({_names248[:2]})")
+_odi.reload()
+_opr.reload()
+release_stores()
+# ---------------------------------------------------------------- RRC's operators by P-5 number (2026-11-11)
+print("\noil operators: each P-5 number's standing in RRC's codes and what it reported, held to RRC's own table by operator")
+import build_oil_operators as _boo                                           # noqa: E402
+import oiloperators as _oop                                                  # noqa: E402
+
+_OT249 = ("OPERATOR_NO}OPERATOR_NAME}P5_STATUS_CODE}P5_LAST_FILED_DT}OPERATOR_TAX_CERT_FLAG}OPERATOR_SB639_FLAG}"
+          "FA_OPTION_CODE}RECORD_STATUS_CODE}EFILE_STATUS_CODE}EFILE_EFFECTIVE_DT}CREATE_BY}CREATE_DT}MODIFY_BY}MODIFY_DT")
+_OTR249 = ["111111}ACME } OPERATING, LLC}A   }20260708}Y}N}02}}}}ORF169 mainframe file}20-OCT-26}}",   # a brace in a name
+           "222222}SMITH, JOHN}X   }20250812}Y}Y}01}}}}ORF169 mainframe file}20-OCT-26}}",
+           "333333}IDLE CO}I   }00000000}N}}NS}}}}ORF169 mainframe file}20-OCT-26}}"]
+_OC249 = ["111111}2025}01}202501}ACME } OPERATING, LLC}100}0}0}0",            # before the twelve months
+          "111111}2025}03}202503}ACME } OPERATING, LLC}500}0}0}700",
+          "222222}2025}09}202509}SMITH, JOHN}300}0}0}0",
+          "222222}2026}01}202601}SMITH, JOHN}0}10}0}0"]
+
+
+def _dump249(path, prows, orows, crows, listed="2026-10-27T06:01:52"):
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(_bop.LC, _LC244 + "\n" + "\n".join(prows) + "\n")
+        z.writestr(_bop.WC, "OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}API_COUNTY_CODE}API_UNIQUE_NO\n"
+                            "O}10}012345}329}43977\nG}09}654321}383}00099\n")
+        z.writestr(_bop.GD, "DISTRICT_NO}DISTRICT_NAME}OFFICE_PHONE_NO}OFFICE_LOCATION\n10}08}0}X\n09}7C}0}Y\n02}02}0}Z\n")
+        z.writestr(_boo.OT, _OT249 + "\n" + "\n".join(orows) + "\n")
+        z.writestr(_boo.OC, "}".join(_boo.OC_COLUMNS) + "\n" + "\n".join(crows) + "\n")
+    json.dump({"listed_modified": listed, "downloaded": "2026-11-09T17:06:29Z"}, open(path + ".json", "w"))
+
+
+def _build249(pdq, tmp, prod):
+    try:
+        return _boo.build(pdq, os.path.join(tmp, "operators.json.gz"), os.path.join(tmp, "operators.meta.json"), prod,
+                          log=_quiet244), ""
+    except SystemExit as x:
+        return None, str(x)
+
+
+with tempfile.TemporaryDirectory() as _t249:
+    _p249, _po249 = os.path.join(_t249, "PDQ_DSV.zip"), os.path.join(_t249, "production")
+    _pr249 = [_row244("O", "10", "012345", "202501", "111111", "Y", oil=100),          # before the twelve months
+              _row244("O", "10", "012345", "202503", "111111", "Y", oil=500, csg=700),
+              _row244("O", "10", "012345", "202509", "222222", "Y", oil=300),           # the lease changes hands
+              _row244("O", "10", "012345", "202510", "222222", "N"),
+              _row244("G", "09", "654321", "202601", "222222", "Y", gas=10),
+              _row244("O", "02", "000777", "202506", "333333", "N")]                    # of record, nothing filed
+    _dump249(_p249, _pr249, _OTR249 + ["44444}SHORT NUMBER CO}A   }20250101}Y}Y}02}}}}ORF169 mainframe file}20-OCT-26}}"], _OC249)
+    _bop.build(_p249, _po249, log=_quiet244, wellbore=None)
+    _, _e249a = _build249(_p249, _t249, _po249)
+    _dump249(_p249, _pr249, _OTR249, _OC249, listed="2026-11-28T06:00:00")
+    _, _e249b = _build249(_p249, _t249, _po249)
+    check("could not be read" in _e249a and "build_oil_production.py first" in _e249b,
+          "  it refuses a table with a row it cannot read, and a dump the production store was not built from")
+    _dump249(_p249, _pr249, _OTR249, _OC249)
+    _m249, _e249 = _build249(_p249, _t249, _po249)
+    _s249 = _bop._read(os.path.join(_t249, "operators.json.gz"))["operators"] if _m249 else {}
+    check(bool(_m249) and _s249.get("111111") == {"p5": ["A", "2026-07-08", "Y", "N", "02"], "reported": {
+              "oil_leases": 0, "gas_wells": 0, "counties": 0, "last12": [500, 0, 0, 700], "months_filed": 1, "latest": "2025-03"}}
+          and _s249.get("222222") == {"p5": ["X", "2025-08-12", "Y", "Y", "01"], "reported": {
+              "oil_leases": 1, "gas_wells": 1, "counties": 2, "last12": [300, 10, 0, 0], "months_filed": 2, "latest": "2026-01"}}
+          and _s249.get("333333") == {"p5": ["I", None, "N", "", "NS"], "reported": {
+              "oil_leases": 1, "gas_wells": 0, "counties": 0, "last12": [0, 0, 0, 0], "months_filed": 0, "latest": None}},
+          f"  a lease that changed hands gives each operator the months it filed and the lease to the one of record last; "
+          f"an operator of record that filed nothing has no months and no latest month, never a zero report: {_e249} {_s249}")
+    check(bool(_m249) and _m249["window"]["from"] == "2025-02" and _m249["window"]["to"] == "2026-01"
+          and [_m249["window"][s] for s in ("oil", "gas", "cnd", "csg")] == [800, 10, 0, 700]
+          and _m249["counts"]["operators_equal_to_rrc_table_by_operator"] == 2
+          and _m249["counts"]["operators_differing_from_rrc_table_by_operator"] == 0
+          and _m249["held_to"]["state"] == {"oil": 800, "gas": 10, "cnd": 0, "csg": 700},
+          "  the twelve months to the latest month, the month before them left out; the operators' totals are the state's "
+          "and each equals RRC's own table by operator")
+    _blob249 = gzip.decompress(open(os.path.join(_t249, "operators.json.gz"), "rb").read()) + open(
+        os.path.join(_t249, "operators.meta.json"), "rb").read() if _m249 else b"ACME"
+    check(b"ACME" not in _blob249 and b"SMITH" not in _blob249 and b"IDLE" not in _blob249 and b"mainframe" not in _blob249,
+          "  no organization's name reaches the store or its record, a brace in a name included")
+    _old249 = (_oop.PATH, _oop.META, _opr.DIR)
+    _oop.PATH, _oop.META, _opr.DIR = os.path.join(_t249, "operators.json.gz"), os.path.join(_t249, "operators.meta.json"), _po249
+    _oop.reload()
+    _opr.reload()
+    _g1_249, _g2_249, _g3_249, _g9_249 = (_oop.get(n) for n in ("111111", "222222", "333333", "999999"))
+    _oe249 = _oop.of_entity("O-10-012345")
+    _oop.PATH, _oop.META, _opr.DIR = _old249
+    _oop.reload()
+    _opr.reload()
+    check(bool(_g1_249 and _g2_249 and _g3_249) and _g9_249 is None
+          and _g1_249["p5"]["status_means"].startswith("active") and _g1_249["p5"]["tax_certificate_means"] == "certificate on file"
+          and _g1_249["p5"]["financial_assurance_means"].startswith("Option 2") and _g1_249["reported"]["oil"] == 500
+          and _g1_249["reported"]["from"] == "2025-02" and _g1_249["as_of"] == "2026-10-27"
+          and _g2_249["p5"]["status"] == "X" and _g2_249["p5"]["status_means"] is None
+          and _g2_249["p5"]["financial_assurance_means"].startswith("Option 1") and _g2_249["p5"]["sb639_means"] is None
+          and _g3_249["p5"]["last_filed"] is None and _g3_249["p5"]["financial_assurance_means"] is None
+          and _g3_249["reported"]["months_filed"] == 0 and _g3_249["reported"]["latest"] is None,
+          "  the reader gives a code RRC's words where a document defines it and None where none does, a status letter the "
+          "P-5 manual does not list among them")
+    check([(r["from"], r["operator"]["number"], (r["operator"].get("p5") or {}).get("status")) for r in _oe249]
+          == [("2025-01", "111111", "A"), ("2025-09", "222222", "X")],
+          f"  an entity's operators, oldest first, each with its record: {[(r['from'], r['operator']['number']) for r in _oe249]}")
+    _dump249(_p249, _pr249, _OTR249, [r.replace("}300}0}0}0", "}310}0}0}0") for r in _OC249])
+    _m249d, _ = _build249(_p249, _t249, _po249)
+    check(bool(_m249d) and _m249d["held_to"]["differing"] == ["222222"]
+          and _m249d["counts"]["operators_equal_to_rrc_table_by_operator"] == 1,
+          "  an operator whose total in RRC's table by operator is not the sum of its leases' months is named, by number")
+
+# The store as built: the operators' twelve months are the state's, recomputed here from the production store's recent
+# window, and equal RRC's own table by operator for all but a handful (none, on the dump of 2026-10-27).
+_om249 = _oop.meta()
+_os249 = _oop._ops()
+_pm249 = _opr.meta()
+_w249 = _om249["window"]
+_tot249 = [sum((v.get("reported") or {}).get("last12", [0, 0, 0, 0])[i] for v in _os249.values()) for i in range(4)]
+_lo249, _hi249 = _bop.month_index(_w249["from"].replace("-", "")), _bop.month_index(_w249["to"].replace("-", ""))
+_re249 = [0, 0, 0, 0]
+for _k, _rec in _opr._recent().items():
+    _m0 = _bop.month_index(_rec["s"].replace("-", ""))
+    for _i, _fl in enumerate(_rec["f"]):
+        if _fl == "Y" and _lo249 <= _m0 + _i <= _hi249:
+            for _n, _s in enumerate(("oil", "gas", "cnd", "csg")):
+                _re249[_n] += (_rec.get(_s) or [None] * len(_rec["f"]))[_i] or 0
+_c249 = _om249["counts"]
+_eq249, _df249 = _c249["operators_equal_to_rrc_table_by_operator"], _c249["operators_differing_from_rrc_table_by_operator"]
+check(_om249["version"] == _boo.VERSION and _w249["published"] == _pm249["published"] and _w249["to"] == _pm249["latest_month"]
+      and _c249["operators"] > 70000 and _c249["operators_of_record_in_the_twelve_months"] > 5000
+      and _tot249 == [_w249[s] for s in ("oil", "gas", "cnd", "csg")] and _tot249 == _re249,
+      f"  {_c249['operators']:,} operators, {_c249['operators_of_record_in_the_twelve_months']:,} of record in {_w249['from']} to "
+      f"{_w249['to']}; their totals are the production store's for those months, {_tot249[0]:,} bbl of oil among them")
+check(_eq249 >= 0.99 * (_eq249 + _df249) and _eq249 > 2000 and len(_om249["held_to"]["differing"]) == min(_df249, 200),
+      f"  {_eq249:,} of the {_eq249 + _df249:,} operators with a volume have in RRC's own table by operator the four totals "
+      "summed here from their leases and gas wells")
+_bad249 = [k for k, v in _os249.items() if not (len(k) == 6 and k.isdigit()) or (v.get("p5") is not None and not (
+    len(v["p5"]) == 5 and len(v["p5"][0]) <= 1 and (v["p5"][1] is None or re.fullmatch(r"\d{4}-\d\d-\d\d", v["p5"][1]))
+    and len(v["p5"][2]) <= 1 and len(v["p5"][3]) <= 1 and len(v["p5"][4]) <= 2))]
+check(not _bad249 and all(_oop.means("p5_status", c) for c in "AIDS") and _oop.means("p5_status", "X") is None
+      and "undefined" in _om249["codes"]["p5_status"]["note"] and "name" in _om249["not_kept"],
+      f"  every key is a six-digit number and every P-5 column a code of a letter or two, a date or nothing, so no name "
+      f"fits in the store ({_bad249[:3]}); a status the P-5 manual does not list has no meaning supplied")
+_oop.reload()
+_opr.reload()
+release_stores()
+# ---------------------------------------------------------------- EIA's benchmark prices by month (2026-11-11)
+print("\nbenchmark prices: EIA's Texas first purchase price, WTI and Henry Hub by month; a month not published never filled")
+import hashlib                                                               # noqa: E402
+import build_eia_prices as _bep                                              # noqa: E402
+import oilprices as _opx                                                     # noqa: E402
+
+
+def _page246(title, unit, rows, released="11/4/2026", nxt="11/12/2026", head=None):
+    """A history page as EIA serves one: the titled table, a year a row, and the release dates at its foot."""
+    h = "".join(f"<th class='G'>{c}</th>" for c in (head or ["Year", *_bep.MONTHS]))
+    body = ""
+    for y, cells in rows:
+        cells = list(cells) + [""] * (12 - len(cells))
+        body += f"<tr><td class='B4'>&nbsp;&nbsp;{y}</td>" + "".join(f"<td class='B3'>{c}</td>" for c in cells) + "</tr>\n"
+    return (f"<html><body><table SUMMARY='{title} ({unit})'><tr><td>{title} ({unit})</td></tr></table>\n"
+            f"<table><tr bgcolor='#339999'>{h}</tr>\n{body}</table>\n"
+            f"<table><tr><td>Release Date: {released}</td></tr><tr><td>Next Release Date: {nxt}</td></tr></table></body></html>")
+
+
+def _refused246(page, title="Henry Hub Natural Gas Spot Price", unit="Dollars per Million Btu", first="2025-01"):
+    try:
+        _bep.read_page(page, title, unit, first)
+        return ""
+    except SystemExit as x:
+        return str(x)
+
+
+_T246, _U246 = "Henry Hub Natural Gas Spot Price", "Dollars per Million Btu"
+_y25_246 = ["4.13", "4.19", "4.12", "3.42", "3.12", "3.02", "3.20", "2.91", "2.97", "3.19", "3.79", "4.26"]
+_good246 = _bep.read_page(_page246(_T246, _U246, [("2025", _y25_246), ("2026", ["7.72", "3.62", "3.04"])], released="4/8/2026"),
+                          _T246, _U246, "2025-01")
+check(len(_good246["months"]) == 15 and _good246["first"] == "2025-01" and _good246["latest"] == "2026-03"
+      and _good246["months"]["2025-12"] == 4.26 and _good246["months"]["2026-01"] == 7.72 and "2026-04" not in _good246["months"]
+      and _good246["released"] == "2026-04-08" and _good246["next_release"] == "2026-11-12",
+      f"  a page's years and months read as printed, an empty cell after the latest month no price, the release date from "
+      f"its foot: {_good246['first']} to {_good246['latest']}, released {_good246['released']}")
+check("has no price" in _refused246(_page246(_T246, _U246, [("2025", _y25_246[:5] + [""] + _y25_246[6:])]))
+      and "follows" in _refused246(_page246(_T246, _U246, [("2025", _y25_246), ("2027", ["3.00"])]))
+      and "is 'NA'" in _refused246(_page246(_T246, _U246, [("2025", _y25_246[:3] + ["NA"])]))
+      and "not titled" in _refused246(_page246("Some Other Price", _U246, [("2025", _y25_246)]))
+      and "starts 2025-01" in _refused246(_page246(_T246, _U246, [("2025", _y25_246)]), first="1997-01")
+      and "not over" in _refused246(_page246(_T246, _U246, [("2025", _y25_246), ("2026", ["7.72"])], released="1/20/2026"))
+      and "no table" in _refused246(_page246(_T246, _U246, [("2025", _y25_246)], head=["Year", "Q1", "Q2", "Q3", "Q4"]))
+      and "no release date" in _refused246(_page246(_T246, _U246, [("2025", _y25_246)]).replace("Release Date", "Issued")),
+      "  a month missing inside the run, a year skipped, a cell that is not a number, another table's title, a series "
+      "starting elsewhere, a price for a month not over, a table not by month and a page with no release date each stop it")
+with tempfile.TemporaryDirectory() as _t246:
+    _raw246, _out246 = os.path.join(_t246, "raw"), os.path.join(_t246, "benchmark_prices.json")
+    os.makedirs(_raw246)
+    _old246 = dict(_bep.SERIES)
+    _bep.SERIES = {"wti": dict(_old246["wti"], first="2025-01"), "henry_hub": dict(_old246["henry_hub"], first="2025-01")}
+    try:
+        for _k246, _rows246, _rel246 in (("wti", [("2025", ["70.10"] * 12), ("2026", ["80.46", "83.90"])], "3/4/2026"),
+                                         ("henry_hub", [("2025", _y25_246), ("2026", ["7.72", "3.62", "3.04"])], "4/8/2026")):
+            _s246 = _bep.SERIES[_k246]
+            _b246 = _page246(_s246["title"], _s246["unit"], _rows246, released=_rel246).encode()
+            open(os.path.join(_raw246, _s246["file"]), "wb").write(_b246)
+            json.dump({"url": _s246["page"], "sha256": hashlib.sha256(_b246).hexdigest(), "fetched": "2026-04-09T01:02:03Z",
+                       "last_modified": None}, open(os.path.join(_raw246, _s246["file"] + ".json"), "w"))
+        _st246 = _bep.build(_raw246, _out246, log=lambda *_a: None)
+        _s246 = _bep.SERIES["wti"]                    # a later page: December revised, March added
+        _b246 = _page246(_s246["title"], _s246["unit"], [("2025", ["70.10"] * 11 + ["70.35"]), ("2026", ["80.46", "83.90", "97.31"])],
+                         released="4/15/2026").encode()
+        open(os.path.join(_raw246, "wti.html"), "wb").write(_b246)
+        json.dump({"url": _s246["page"], "sha256": hashlib.sha256(_b246).hexdigest(), "fetched": "2026-04-16T01:02:03Z",
+                   "last_modified": None}, open(os.path.join(_raw246, "wti.html.json"), "w"))
+        _st2_246 = _bep.build(_raw246, _out246, log=lambda *_a: None)
+        _b246 = _page246(_s246["title"], _s246["unit"], [("2025", ["70.10"] * 11 + ["70.35"]), ("2026", ["80.46", "83.90"])],
+                         released="4/22/2026").encode()                               # a page that has lost a month
+        open(os.path.join(_raw246, "wti.html"), "wb").write(_b246)
+        json.dump({"url": _s246["page"], "sha256": hashlib.sha256(_b246).hexdigest(), "fetched": "2026-04-23T01:02:03Z",
+                   "last_modified": None}, open(os.path.join(_raw246, "wti.html.json"), "w"))
+        try:
+            _bep.build(_raw246, _out246, log=lambda *_a: None)
+            _g246 = ""
+        except SystemExit as _x246:
+            _g246 = str(_x246)
+        open(os.path.join(_raw246, "wti.html"), "ab").write(b" ")
+        try:
+            _bep.build(_raw246, _out246, log=lambda *_a: None)
+            _e246 = ""
+        except SystemExit as _x246:
+            _e246 = str(_x246)
+    finally:
+        _bep.SERIES = _old246
+    _oldp246 = _opx.PATH
+    _opx.PATH = _out246
+    _opx.reload()
+    _at246, _at2_246, _opx_apr246 = _opx.at("2026-02"), _opx.at("2026-03"), _opx.at("2026-04")
+    _lt246 = (_opx.latest("wti"), _opx.latest("henry_hub"), _opx.price("wti", "2024-12"), _opx.price("henry_hub", "2025-12"),
+              _opx.latest("texas_first_purchase"))
+    _opx.PATH = _oldp246
+    _opx.reload()
+    check(_st246["meta"]["published"] == "2026-04-08" and _st246["meta"]["retrieved"] == "2026-04-09"
+          and _st246["series"]["wti"]["latest"] == "2026-02" and _st246["series"]["wti"]["released"] == "2026-03-04"
+          and _st246["meta"]["acknowledgement"] == "Source: U.S. Energy Information Administration (Apr 2026)"
+          and _st246["meta"]["revised_from_the_store_before"] is None and "is not the page its note describes" in _e246,
+          "  the store is dated by the later release and the day the pages were fetched, each series by its own release, "
+          "and carries the acknowledgement EIA asks for; a held page that is not the one its note describes stops the build")
+    check(_st2_246["meta"]["revised_from_the_store_before"] == {"its_release": "2026-04-08", "months": {"wti": [["2025-12", 70.1, 70.35]]}}
+          and _st2_246["series"]["wti"]["latest"] == "2026-03" and _st2_246["meta"]["published"] == "2026-04-15"
+          and "no longer has ['2026-03']" in _g246,
+          f"  a later page's change to a month the store holds is recorded, the figure that was and the one that is; a page "
+          f"that has lost a month the store holds stops the build: {_st2_246['meta']['revised_from_the_store_before']}")
+    check(_at246["wti"] == {"price": 83.9, "unit": "Dollars per Barrel", "title": "Cushing, OK WTI Spot Price FOB"}
+          and _at246["henry_hub"]["price"] == 3.62 and _at246["henry_hub"]["unit"] == "Dollars per Million Btu"
+          and _at246["texas_first_purchase"] is None and _at2_246["wti"]["price"] == 97.31 and _opx_apr246["wti"] is None
+          and _opx_apr246["henry_hub"] is None and _at246["released"] == "2026-04-15"
+          and _lt246 == (("2026-03", 97.31), ("2026-03", 3.04), None, 4.26, None),
+          f"  the reader gives each series with its unit and EIA's title; a month a series has not reached, or a series the "
+          f"store lacks, is None and never the month before's: {_opx_apr246['wti']}, {_at246['texas_first_purchase']}")
+
+# The store as built: both series unbroken from their first month, no price for a month not over at the release, and
+# the months the production store holds all priced, so a lease's latest month can be set beside its benchmark.
+_px246 = _opx.meta()
+_runs246 = {}
+for _k246 in _opx.SERIES:
+    _s246 = _opx.series(_k246)
+    _ks246 = sorted(_s246.get("months") or {})
+    _y246, _m246 = int(_ks246[0][:4]), int(_ks246[0][5:])
+    _ok246 = True
+    for _mm246 in _ks246:
+        _ok246 = _ok246 and _mm246 == f"{_y246}-{_m246:02d}" and isinstance(_s246["months"][_mm246], float)
+        _y246, _m246 = _y246 + (_m246 == 12), _m246 % 12 + 1
+    _runs246[_k246] = (_ok246 and _ks246[0] == _s246["first"] == _bep.SERIES[_k246]["first"] and _ks246[-1] == _s246["latest"]
+                       and _s246["latest"] < _s246["released"][:7] and _s246["title"] == _bep.SERIES[_k246]["title"]
+                       and _s246["unit"] == _bep.SERIES[_k246]["unit"] and len(_s246["page_sha256"]) == 64)
+_plm246 = _opr.meta()["latest_month"]
+check(_px246.get("version") == _bep.VERSION and all(_runs246.values()) and len(_runs246) == 3
+      and _px246["published"] == max(_opx.series(k)["released"] for k in _opx.SERIES) and _px246["retrieved"] >= _px246["published"]
+      and "never revenue" in _px246["is_not"] and "mcf" in _px246["is_not"],
+      f"  the Texas first purchase price from {_opx.series('texas_first_purchase')['first']}, WTI from "
+      f"{_opx.series('wti')['first']} and the Henry Hub from {_opx.series('henry_hub')['first']}, each an unbroken run of "
+      f"months, to {_opx.series('texas_first_purchase')['latest']}, {_opx.series('wti')['latest']} and "
+      f"{_opx.series('henry_hub')['latest']}; released {_px246.get('published')}")
+_fp246 = _opx.series("texas_first_purchase")
+check(_opx.price("wti", _plm246) is not None and _opx.price("henry_hub", _plm246) is not None
+      and _opx.price("wti", "1985-12") is None and _opx.at("2999-01")["wti"] is None
+      and "EIA-182" in _fp246["figures_from"] and "at the lease (or wellhead)" in _fp246["what"]
+      and "Refinitiv" in _opx.series("henry_hub")["figures_from"] and "public domain" in _px246["reuse"]
+      and _px246["acknowledgement"].startswith("Source: U.S. Energy Information Administration ("),
+      f"  the production store's latest month, {_plm246}, has both hub prices; a month before a series or not yet published "
+      f"has none; each series says where EIA gets its figures, the first purchase price from EIA's own survey")
+_opx.reload()
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

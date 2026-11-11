@@ -1010,6 +1010,41 @@ stores:
       revisions.json beside them; this file is the store's record. Every file is gzipped with no name or time
       in its header, so a county whose history did not change writes the same bytes. No refresh workflow runs
       it, since no GitHub runner has been shown to reach RRC's download server.
+  oil/dispositions/meta.json:
+    source: "Railroad Commission of Texas, from its download server: the Production Data Query dump (PDQ_DSV.zip), its lease cycle disposition table"
+    source_cadence: "monthly: the PDQ dump on the last Saturday of each month"
+    basis: source states
+    basis_note: "RRC's Data Sets Available for Download page, read 2026-11-09: Production Data Query Dump, 'Last Saturday each month'. Dated by the dump's download and its listed date, as the production store is"
+    recheck_days: 40
+    builder: "python3 platform/bulk/build_oil_dispositions.py"
+    note: >-
+      Built by hand from a Claude Code session, after build_oil_production.py and from the same dump. One
+      closed file a county under data/oil/dispositions/closed/, rewritten only by --reclose; recent.json.gz
+      and revisions.json beside them; this file is the store's record. No refresh workflow runs it, since no
+      GitHub runner has been shown to reach RRC's download server.
+  oil/operators.meta.json:
+    source: "Railroad Commission of Texas, from its download server: the Production Data Query dump (PDQ_DSV.zip), its operator table and its production by operator and month; the production store for what each number reported"
+    source_cadence: "monthly: the PDQ dump on the last Saturday of each month"
+    basis: source states
+    basis_note: "RRC's Data Sets Available for Download page, read 2026-11-09: Production Data Query Dump, 'Last Saturday each month'. Dated by the dump's download and its listed date, as the production store is"
+    recheck_days: 40
+    builder: "python3 platform/bulk/build_oil_operators.py"
+    note: >-
+      Built by hand from a Claude Code session, after build_oil_production.py and from the same dump: the
+      builder refuses a dump the production store was not built from. data/oil/operators.json.gz is the
+      store and this file its record. No refresh workflow runs it, since no GitHub runner has been shown
+      to reach RRC's download server.
+  oil/benchmark_prices.json:
+    source: "U.S. Energy Information Administration: its monthly history pages for the Texas crude oil first purchase price, the WTI spot price at Cushing and the Henry Hub natural gas spot price"
+    source_cadence: "each page prints its release date and the next: the two spot prices about weekly, the first purchase price monthly; a month's figure appears once the month is over"
+    basis: source states
+    basis_note: "The pages as read 2026-11-11: the spot prices released 2026-11-04 with the next release 2026-11-12, the first purchase price released 2026-11-02 with the next 2026-12-01. Dated by the day the pages were fetched (retrieved) and the later release date (published)"
+    recheck_days: 40
+    builder: "python3 platform/bulk/build_eia_prices.py"
+    note: >-
+      Built by hand from a Claude Code session. The pages are public and small, so a refresh job could run
+      the builder; none does yet. A build over the store records the months EIA revised, the figure that
+      was and the one that is.
   oil/design_read.json:
     source: derived here from the wells store (data/oil/wells/) — a gradient-boosted model fit to its horizontals, with its held-out skill; nothing is fetched
     derived: true

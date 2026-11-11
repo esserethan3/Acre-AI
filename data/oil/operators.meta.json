@@ -1,0 +1,100 @@
+{
+ "a_record":"p5 = [P-5 status code, date of the last P-5 filed or null, tax certificate flag, SB 639 flag, financial assurance option code], as the dump holds them. reported = the oil leases and gas wells whose latest month on RRC's cycle in the window is under this number, filed or not, the counties they are filed in, last12 = [oil bbl, gas mcf, condensate bbl, casinghead gas mcf] of the months it filed in the window, months_filed = the entity-months behind them, latest = the latest month it filed, null where it filed none",
+ "built":"2026-11-11",
+ "codes":{
+  "financial_assurance_option":{
+   "from":"RRC's Production Data Query Dump user manual, on its Data Sets Available for Download page; RRC's Summary of Requirements and Responsibilities page (Organization Reports, Form P-5), read 2026-11-11",
+   "note":"the dump manual calls the column the Financial Assurance option code and describes option 1 as its example; it lists no code, so 01 and 02 are read as options 1 and 2 by their numbers, and every other value (03, 41, 42, 99, NS among them) is kept as its code, undefined",
+   "values":{
+    "01":"Option 1, by the code's number: the individual performance bond or letter of credit based on the total aggregate well depth of all the wells the organization operates, available only to organizations that are oil or gas operators only (the dump manual's example)",
+    "02":"Option 2, by the code's number: financial assurance in an amount set by the number of wells the organization operates (RRC's summary of requirements for Form P-5)"
+   },
+   "what":"the Financial Assurance option code (dump manual)"
+  },
+  "p5_status":{
+   "from":"RRC's P-5 Organization data set manual (ora001, October 2014), on its Data Sets Available for Download page",
+   "note":"the P-5 manual tells I from D by whether the organization holds specialty codes or activity indicators; a status the manual does not list is kept as its letter and is undefined here. RRC's organization query form (read 2026-11-11) lists the statuses in words, Active, Active-Ext, Conditional, Delinquent, Division, Hearing, Inactive, Injunction and Revoked, and no RRC document read ties a letter of the dump to one of them, so none is tied here",
+   "values":{
+    "A":"active (required to refile Form P-5 annually)",
+    "D":"delinquent (required to refile, but did not file)",
+    "I":"inactive (required to refile, but did not file)",
+    "S":"see remarks (not required to file)"
+   },
+   "what":"the status of the organization (dump manual); the status of Form P-5 annual refiling (P-5 manual)"
+  },
+  "sb639":{
+   "from":"RRC's Production Data Query Dump user manual, on its Data Sets Available for Download page",
+   "note":"no RRC document read says what Y and N mean; kept as the flag it is",
+   "values":{},
+   "what":"the SB639 status of the Operator (dump manual)"
+  },
+  "tax_certificate":{
+   "from":"RRC's P-5 Organization data set manual (ora001, October 2014), on its Data Sets Available for Download page",
+   "values":{
+    "":"not requested",
+    "N":"certificate not on file",
+    "X":"certificate not required",
+    "Y":"certificate on file"
+   },
+   "what":"whether the tax certificate for the operator has been received from the comptroller (dump manual)"
+  }
+ },
+ "counts":{
+  "entities_in_the_twelve_months":241859,
+  "fa_01":1118,
+  "fa_02":13130,
+  "fa_03":8990,
+  "fa_41":805,
+  "fa_42":3166,
+  "fa_99":13249,
+  "fa_NS":37955,
+  "operators":78413,
+  "operators_differing_from_rrc_table_by_operator":0,
+  "operators_equal_to_rrc_table_by_operator":3165,
+  "operators_of_record_in_the_twelve_months":8453,
+  "operators_that_filed_a_month_in_them":3499,
+  "rows":78413,
+  "rows_of_rrc_table_by_operator":3746768,
+  "sb639_N":9785,
+  "sb639_Y":68592,
+  "sb639_blank":36,
+  "status_A":5920,
+  "status_D":4970,
+  "status_H":9,
+  "status_I":66891,
+  "status_R":4,
+  "status_S":179,
+  "status_X":440,
+  "tax_N":1073,
+  "tax_X":77,
+  "tax_Y":77263
+ },
+ "held_to":{
+  "differing":[],
+  "state":{
+   "cnd":338290568,
+   "csg":5731274428,
+   "gas":8033063435,
+   "oil":1664649419
+  },
+  "table":"OG_OPERATOR_CYCLE, RRC's production by operator and month, in the same dump"
+ },
+ "is_not":"a finding about any operator. A status code is RRC's on the dump's date and changes; financial assurance on file is not a statement of an operator's means; a number is not a person",
+ "kept":"the organization (P-5) number and the five coded columns (Ethan, 2026-11-10: operator numbers kept, names never)",
+ "not_kept":"the organization's name, and the table's record, e-file, creation and modification columns",
+ "published":"2026-10-27",
+ "retrieved":"2026-11-09",
+ "source":"RRC Production Data Query dump (PDQ_DSV.zip), its operator table; the production store for what each reported",
+ "source_link":"https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d",
+ "version":"oil-operators-1",
+ "window":{
+  "cnd":338290568,
+  "csg":5731274428,
+  "from":"2025-09",
+  "gas":8033063435,
+  "oil":1664649419,
+  "production_store":"oil-production-1",
+  "published":"2026-10-27",
+  "to":"2026-08"
+ }
+}

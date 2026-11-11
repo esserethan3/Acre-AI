@@ -36528,6 +36528,115 @@ check(len(_f243["reagan_midland_basin"]["disposal"]) == 1 and "§ 8883.103" in _
       "(§ 8851.104), and nothing at Stanton, whose district has no chapter in the code")
 del _doc243, _all243, _with243, _gp243, _at243
 release_stores()
+# ---------------------------------------------------------------- the produced-water applications builder under the network rule (2026-11-11)
+print("\nproduced-water discharge applications: the builder fetches under the network rule")
+import contextlib as _cl273                                                  # noqa: E402
+import importlib.util as _ilu273                                             # noqa: E402
+import io as _io273                                                          # noqa: E402
+import urllib.error as _ue273                                                # noqa: E402
+import urllib.request as _ur273                                              # noqa: E402
+
+_s273 = _ilu273.spec_from_file_location("bpw273", os.path.join(_REPO, "platform", "bulk", "build_produced_water_permits.py"))
+_b273 = _ilu273.module_from_spec(_s273)
+_s273.loader.exec_module(_b273)
+_PKG273 = "https://www.tceq.texas.gov/downloads/x/wq0001234000-someapplicantllc-somefacility-reeves-tpdes-adminpackage.pdf"
+_PAGE273 = (b"<html><table><tr><th>Applicant Name</th><th>Facility Name</th><th>Authorization Number</th><th>County</th></tr>"
+            b"</table></html>")
+
+
+class _Resp273:
+    """What urlopen gives: a body, and the length the server states for it (None for no Content-Length at all)."""
+
+    def __init__(self, body, stated="as read"):
+        self._body = body
+        self.headers = {} if stated is None else {"Content-Length": str(len(body) if stated == "as read" else stated)}
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _run273(script, url, call=None):
+    """(what the fetch gave or the error it raised, how many times urlopen was called): each call to urlopen takes the
+    script's next step, an error to raise or a response to give, and the last step repeats."""
+    calls = []
+
+    def _open(req, timeout=None):
+        calls.append(req.full_url)
+        step = script[min(len(calls), len(script)) - 1]
+        if isinstance(step, BaseException):
+            raise step
+        return step
+    real, pause = _ur273.urlopen, _b273.RETRY_PAUSE
+    _ur273.urlopen, _b273.RETRY_PAUSE = _open, 0
+    try:
+        return (call or _b273._get)(url), len(calls)
+    except (RuntimeError, SystemExit) as e:
+        return e, len(calls)
+    finally:
+        _ur273.urlopen, _b273.RETRY_PAUSE = real, pause
+
+
+def _refused273():
+    return _ue273.URLError(ConnectionRefusedError(111, "Connection refused"))
+
+
+def _http273(code, reason):
+    return _ue273.HTTPError(_b273.PAGE, code, reason, {}, None)                # type: ignore[arg-type]
+
+
+check(_b273.RETRY_PAUSE == 2.0 and _b273.netrule.RETRIES == 3,
+      "  the builder waits two seconds before its first retry, doubled each time, and retries three times at most")
+_g273, _n273 = _run273([_refused273(), _refused273(), _Resp273(_PAGE273)], _b273.PAGE)
+check(_g273 == _PAGE273 and _n273 == 3,
+      f"  a connection TCEQ refuses is tried again: refused twice, the page is read at the third call ({_n273} calls); "
+      "the scheduled refresh of 2026-11-10 stopped at the first")
+_g273, _n273 = _run273([_refused273()], _b273.PAGE)
+check(isinstance(_g273, RuntimeError) and _n273 == 4 and str(_g273).startswith("TCEQ's pending TPDES applications page: ")
+      and "Connection refused" in str(_g273),
+      f"  refused every time, it stops after the first call and three retries ({_n273} calls) and says what it was reading")
+_r273 = [_run273([_http273(c, r)], _b273.PAGE) for c, r in ((403, "Forbidden"), (407, "Proxy Authentication Required"))]
+check(all(isinstance(g, _b273.netrule.Refused) and n == 1 and "not retried" in str(g) for g, n in _r273),
+      "  a 403 or a 407 is a refusal: raised at the first answer, never retried")
+_g273, _n273 = _run273([_http273(404, "Not Found")], _b273.PAGE)
+check(isinstance(_g273, RuntimeError) and not isinstance(_g273, _b273.netrule.Refused) and _n273 == 1 and "404" in str(_g273),
+      "  any other client error is raised at once too")
+_g273, _n273 = _run273([_http273(503, "Service Unavailable"), _http273(429, "Too Many Requests"), _Resp273(_PAGE273)], _b273.PAGE)
+check(_g273 == _PAGE273 and _n273 == 3, "  a server error and a rate limit are tried again")
+_g273, _n273 = _run273([_Resp273(_PAGE273[:40], stated=len(_PAGE273)), _Resp273(_PAGE273)], _b273.PAGE)
+_h273, _m273 = _run273([_Resp273(_PAGE273, stated=None)], _b273.PAGE)
+check(_g273 == _PAGE273 and _n273 == 2 and _h273 == _PAGE273 and _m273 == 1,
+      "  a body short of the length the server states is a cut download, fetched again; a body with no stated length is "
+      "taken as it comes")
+_g273, _n273 = _run273([_refused273()], _PKG273)
+check(isinstance(_g273, RuntimeError) and str(_g273).startswith("a TCEQ application package (adminpackage): ")
+      and "someapplicant" not in str(_g273) and "somefacility" not in str(_g273) and "wq0001234000" not in str(_g273),
+      "  a package that will not come is named by its kind, never by its URL, whose file name carries the applicant's "
+      "and the facility's names")
+# The whole build, as on 2026-11-10: the page refused, then read. Its table has a header and no application.
+_sv273 = (_b273.RAW, _b273.shutil.which, _b273.west_counties)
+with tempfile.TemporaryDirectory() as _td273:
+    _o273 = os.path.join(_td273, "produced_water_permits.json")
+    _b273.RAW, _b273.shutil.which, _b273.west_counties = os.path.join(_td273, "raw"), (lambda name: "/usr/bin/" + name), (lambda: {"Reeves"})
+    try:
+        with _cl273.redirect_stdout(_io273.StringIO()):                      # the build's own closing line
+            _g273, _n273 = _run273([_refused273(), _Resp273(_PAGE273)], _b273.PAGE,
+                                   call=lambda url: _b273.build(pause=0, out_path=_o273))
+        with open(_o273, encoding="utf-8") as _fh:
+            _st273 = json.load(_fh)
+    finally:
+        _b273.RAW, _b273.shutil.which, _b273.west_counties = _sv273
+check(not isinstance(_g273, BaseException) and _n273 == 2 and _st273["meta"]["applications_listed"] == 0 and _st273["permits"] == {}
+      and _st273["meta"]["page_sha256"] == __import__("hashlib").sha256(_PAGE273).hexdigest(),
+      "  and the build that stopped on 2026-11-10 goes through: the page refused once, then read, and the store written "
+      "from it carries the page's own hash")
+del _b273, _s273, _st273, _r273
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

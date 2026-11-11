@@ -2532,6 +2532,51 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *Nothing is imported:* no file could be read yet. The request queue is regenerated from the logs: of the 33
     frac-water and oil-set requests 13 are answered, and of the 36 register letters 9 are answered and four
     acknowledged.
+- *The check-in of 2026-11-11:* five offices wrote after the check-in of 11-10, two of them with records, and nothing
+  bounced. Nothing was sent; three replies are drafted for Ethan, and one office's files wait for him to save.
+  - *How the mail was read:* each of the 73 request threads and Plum Creek's new one by its Gmail id, the four with
+    new mail in full and the rest as metadata, none of the rest holding a message newer than the check-in of 11-10
+    recorded; every inbox thread with mail on 11-10 or 11-11, both pages of it; all mail since 11-10 that Ethan did
+    not send, as ids, which gave the same threads and one more that returns no message; and the delivery notices since
+    11-10 and Spam (none). Duval County GCD's message came in a thread of its own, found in the inbox pass. The only
+    other offices that wrote are three county clerks', on the deed-records campaign, which this check-in does not
+    cover.
+  - *Duval County GCD* (`oil_set` n=9, `clarification`): at 20:59 UTC on 11-10, in a new thread rather than the
+    request's own, the District's office wrote that its production permits from prior years "have expired and have
+    been renewed by owners", that they are for a five-year period, that a letter went to the landowners with
+    production permits and "no renewals were forward to the Duval GCD office", and that "Most production permits have
+    new land owners with no interest in the production permits, up to November 2026". It asks: "Please give Duval
+    County Groundwater information about yourself and who you represent." It says nothing of reported production or of
+    the rules as adopted, the letter's second and third items, so its block takes nothing. A reply is drafted in that
+    thread: who Ethan is, the organization he gave North Texas GCD on 11-02, and the purpose as the letter stated it.
+    Whether the permits were renewed is not clear from the message; the office gives its telephone number for
+    questions.
+  - *Brewster County GCD* (`frac24` n=12, acknowledged): at 20:39 UTC on 11-10 the District's office wrote that it has
+    the request and is processing it, its general manager being new to the role, and that "there are currently no fees
+    associated with this request". Its follow-up still comes after 11-17 if nothing more does.
+  - *Central Texas GCD* (`registers` n=35, `records`): at 19:50 UTC on 11-10, "Pursuant to your public information
+    request on 11-4-26, please find the attached files." Nine files: three CSV exports dated 11-10 (permits,
+    production volumes and a search result) and six PDF and image files named for 2025's total production by aquifer
+    and its permit production by aquifer. The message is 11.8 MB, more than the Gmail connector carries (its raw fetch
+    failed on 11-11), so, as with Plum Creek's, the files go to Ethan to save; they are hashed into
+    `reply_attachments.csv` and read once he has.
+  - *Comal Trinity GCD* (`registers` n=52, `clarification`): at 18:14 UTC on 11-11, "Please use the attached form to
+    submit your request." The form is the Texas Public Information Act request form (rev. 10/1/2019), a fillable PDF
+    with no signature line. It is completed outside the repository with the details Ethan sent North Texas GCD on
+    11-02 and a description of the two records, by e-mail, as electronic copies; its two questions on agreeing to
+    redactions keep the form's own answer, No, and are his to change. A reply is drafted in the thread, with a note to
+    attach the form: the Gmail connector attaches a local file only to a new message, not to a reply in a thread.
+  - *Menard County UWD* (`registers` n=57, `partial`): at 18:03 UTC on 11-11 the District's office sent a report from
+    its database, made "to include the fields identified in your public information request": 43 non-exempt wells, all
+    in Menard County, each with its use, aquifer, estimated depth, status and how its use is determined (38 by meter,
+    5 by observation); 7 carry a permitted annual production, 1,292 acre-feet a year in all. It holds nothing on
+    reported production and the message says nothing of it, so a two-line question is drafted in the thread.
+  - *Nothing is imported.* Menard's list gives a permitted volume for 7 wells, and the register importer keeps a sum
+    for every use and aquifer however few permits it adds: four of its sums here (one use and three aquifers) would be
+    one well's own figure, which the letter said would not be published. The importer gets a floor of three, as the
+    producer sheets' route has, before a register this small goes in ("Still to do"). The request queue is regenerated
+    from the logs: of the 33 frac-water and oil-set requests 14 are answered and one acknowledged, and of the 36
+    register letters 12 are answered and four acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2654,6 +2699,23 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   11-17). The 11:17 earthquake slot's own run came at 18:41 (run 58, id 42877708625, 7 h 24 min late, on
   `1553f3db`), after Tuesday's merge had taken run 55's store; it updated #8 again, which stays open for the next
   Tuesday.
+- *2026-11-11:* GitHub ran two of the 10th's slots late, after that day's check-in: the monthly 14:13 climate slot at
+  20:47 UTC (run 59, id 42898729389, 6 h 34 min late, on `c03d9ab2`), which passed and opened #107, and Tuesday's
+  14:53 tceq slot at 21:03 (run 60, id 42901277571, 6 h 10 min late), which failed. Its step "Refresh tceq" stopped
+  sixteen seconds in (21:04:59 to 21:05:15) on `ConnectionRefusedError: [Errno 111] Connection refused`: TCEQ's site
+  refused the connection for the pending-applications page, which `build_produced_water_permits.py` fetched once,
+  outside the network rule. The run opened issue #108. No store was lost by it: the check-in's own run 56 had rebuilt
+  the store at 17:06 the same day, and Tuesday's merge took it. The builder now fetches under `netrule.retry` ("The
+  applications builder under the network rule", below); once that is on `main`, tceq is dispatched there and #108
+  closed when the run passes. GitHub ran the 11:17 earthquake slot of 11-11 at 18:43 (run 61, id 43080439228, 7 h 26
+  min late, on `a6627217`), before the check-in read the runs, which updated #8. So every slot between 11:47 on 11-10
+  and 11:47 on 11-11 had a run, and nothing was dispatched. The tests workflow's nightly run, due at 09:23, started at
+  17:16 (run 3385) and passed, the first full job to pass since #119 merged (#121's record, below).
+  `water_freshness.py --check --as-of 2026-11-18` finds nothing STALE: drought, the reservoirs and the two
+  gauge-conditions stores fall due, and Friday's 13:07 conditions slot (11-13) refreshes them; the PWS restrictions
+  fall due, and the 15th's 13:19 slot refreshes them; the districts' board orders (`district_orders.json`, read by
+  hand on 09-18) come due on 11-18, a re-read by hand; and `reclaimed_auth.json` waits on TCEQ's answer (due 11-17).
+  Open pull requests into `main`: #107 and #8, for Tuesday's merge of 11-17, and #1.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6182,6 +6244,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
   importer to take a header below a title and to keep a sheet's own foot total apart from its permits; its production
   workbooks and Jeff Davis County UWCD's billing sheets, a district's own production by well, have no route, like
   Colorado County's summary. All are held in `replies/`; a plan round decides.
+- **The registers held, and the importer (from the check-in of 2026-11-11):** Menard County UWD's list is the first
+  register small enough to show that `import_district_permit_register.py` would give single permits back: it keeps a
+  sum for every use, county and aquifer however few permits it adds, its median is one permit's volume, and its
+  largest-permit share times its total is the largest permit's volume. No register has gone through that route yet
+  (Lost Pines' went by the producer sheets, which have a floor of three). The importer gets the same floor, and
+  figures that give no one permit back, before San Patricio's, Neches and Trinity Valleys', Menard's, Central Texas's
+  or Plum Creek's goes in.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -6201,6 +6270,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
   data: an answer is drafted in its thread (the summary for production; the permit list itself for the register).
   Colorado County GCD's $50.00 acceptance and the answer to its question of 11-06 are still drafts; the acceptance is
   due by 2026-11-23. (Step 55, above.)
+- **For Ethan from the check-in of 2026-11-11:** Duval County GCD asks who he is and whom he represents: a reply is
+  drafted in its thread with the organization he gave North Texas GCD, his to confirm. Comal Trinity GCD wants its own
+  request form: the completed form was sent to him in the session, to attach to the draft in its thread, with the
+  form's two redaction answers his to settle. Menard County UWD sent its well list and nothing on reported production:
+  a two-line question is drafted. Central Texas GCD's nine files (11.8 MB) and Plum Creek's (20.8 MB) are his to save
+  from Gmail, since the connector cannot carry them. The drafts to Culberson County, Colorado County (two, the $50.00
+  acceptance due by 2026-11-23), Mesquite, Upper Trinity and North Texas GCD still wait. (Step 55, above.)
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
@@ -7076,3 +7152,26 @@ fact of the district.
   the fact by the day the code was read, 2026-11-10, and a chapter amended since is not known here until the store is
   rebuilt.
 - **What it does not touch.** The store, the groundwater line's words, every site line and the golden rows.
+
+## The applications builder under the network rule (2026-11-11)
+
+Tuesday's scheduled tceq refresh (run 60, 2026-11-10) failed in sixteen seconds: TCEQ's site refused the connection
+for the pending-applications page, and `build_produced_water_permits.py` fetched each URL once. Step 54b put the
+network rule into the eight refresh clients that retried a refusal. This builder retried nothing, and was left as it
+was.
+
+- **The fetch.** `_get` runs under `netrule.retry`: a refused or reset connection, a timeout, a rate limit or a server
+  error is tried again, three more times at most, two seconds before the first retry and doubled each time; a 403 or a
+  407 is raised at once and never retried; any other client error is raised at once; and a body short of the length
+  the server states is tried again.
+- **What an error names.** The page by what it is, a package by its kind ("adminpackage"), never by its URL: TCEQ's
+  file names carry the applicant's and the facility's names, and a failed package's reason is printed when the build
+  stops.
+- **Tests.** Nine checks in the ETL suite drive the builder against a stand-in for `urlopen`: refused twice then read;
+  refused every time, four calls and then it stops; a 403 and a 407, one call each; a 404; a 503 and a 429; a short
+  body; a package's error; and the whole build with the page refused once, whose store carries the page's own hash.
+- **Not changed.** The store, its reader and its line. The builder still stops, the store on disk kept, when a package
+  cannot be read.
+- **Still fetching once.** A first pass over the builders `platform/refresh.sh` runs finds others with a network call
+  and no retry of their own; each is read and put under the rule next.
+- **After the merge.** tceq is dispatched on `main` once, and issue #108 closed when it passes.
